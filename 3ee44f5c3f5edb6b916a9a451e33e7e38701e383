@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "2581bb17_e7c1c20f",
+        "filename": "chrome-git-fu/detail.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1001706
+      },
+      "writtenOn": "2014-04-25T00:12:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "85b427df_ae3fafd4",
+      "revId": "3ee44f5c3f5edb6b916a9a451e33e7e38701e383",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c5e8dfcd_91520698",
         "filename": "chrome-git-fu/detail.js",
         "patchSetId": 2
@@ -30,6 +48,24 @@
       "writtenOn": "2014-04-24T23:01:05Z",
       "side": 1,
       "message": "are these embedded tabs that should be cleaned up?",
+      "revId": "3ee44f5c3f5edb6b916a9a451e33e7e38701e383",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a593eb68_eb62714e",
+        "filename": "chrome-git-fu/detail.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1001706
+      },
+      "writtenOn": "2014-04-25T00:12:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c5e8dfcd_91520698",
       "revId": "3ee44f5c3f5edb6b916a9a451e33e7e38701e383",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "6587332a_2921ed38",
+        "filename": "chrome-git-fu/detail.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1001706
+      },
+      "writtenOn": "2014-04-25T00:12:54Z",
+      "side": 1,
+      "message": "Each bugdroid comment is handled independently.  annotate_shas() works on a single comment.",
+      "parentUuid": "c5e8dfcd_25401469",
+      "revId": "3ee44f5c3f5edb6b916a9a451e33e7e38701e383",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c5e8dfcd_2572d4f8",
         "filename": "chrome-git-fu/detail.js",
         "patchSetId": 2
@@ -70,6 +124,24 @@
     },
     {
       "key": {
+        "uuid": "2581bb17_a7deeaea",
+        "filename": "chrome-git-fu/detail.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1001706
+      },
+      "writtenOn": "2014-04-25T00:12:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c5e8dfcd_2572d4f8",
+      "revId": "3ee44f5c3f5edb6b916a9a451e33e7e38701e383",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a5e5abf4_0484fcf5",
         "filename": "chrome-git-fu/popup.js",
         "patchSetId": 2
@@ -81,6 +153,24 @@
       "writtenOn": "2014-04-24T23:24:21Z",
       "side": 1,
       "message": "I would wrap all of the js with a closure\n\n(function() {\n  ...\n})();\n\nSo that `window` doesn\u0027t get polluted.",
+      "revId": "3ee44f5c3f5edb6b916a9a451e33e7e38701e383",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2581bb17_27483ae9",
+        "filename": "chrome-git-fu/popup.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1001706
+      },
+      "writtenOn": "2014-04-25T00:12:54Z",
+      "side": 1,
+      "message": "This code doesn\u0027t get injected into the target page; it only gets injected into the background page for the extension.",
+      "parentUuid": "a5e5abf4_0484fcf5",
       "revId": "3ee44f5c3f5edb6b916a9a451e33e7e38701e383",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
