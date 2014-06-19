@@ -11,19 +11,33 @@ infra.
 
 assert __name__ == '__main__'
 
+import argparse
 import os
+import runpy
+import shlex
 import sys
 import textwrap
 
+from infra.ext import argcomplete
+
 def main(args):
+  completing = os.getenv('_ARGCOMPLETE') == '1'
+  if completing:
+    assert not args
+    line = os.getenv('COMP_LINE')
+    args = shlex.split(line)[1:]
+    if len(args) == 1 and not line.endswith(' '):
+      args = []
+
   if not args or not args[0].startswith('infra.'):
     commands = []
     for root, _, files in os.walk('infra'):
       if '__main__.py' in files:
         commands.append(root.replace(os.path.sep, '.'))
 
-    if args[0] == '--complete':
-      print '\n'.join(commands)
+    if completing:
+      with os.fdopen(8, 'wb') as f:
+        print >> f, '\n'.join(commands)
       return
 
     print textwrap.dedent("""\
@@ -37,7 +51,18 @@ def main(args):
     return 1
 
   os.chdir(os.path.dirname(os.path.abspath(__file__)))
-  os.execv(sys.executable, [sys.executable, '-u', '-m'] + args)
+
+  if completing:
+    orig_parse_args = argparse.ArgumentParser.parse_args
+    def new_parse_args(self, *args, **kwargs):
+      argcomplete.autocomplete(self)
+      return orig_parse_args(*args, **kwargs)
+    argparse.ArgumentParser.parse_args = new_parse_args
+  else:
+    # remove the module from sys.argv
+    del sys.argv[1]
+
+  runpy.run_module(args[0], run_name='__main__', alter_sys=True)
 
 if __name__ == '__main__':
   sys.exit(main(sys.argv[1:]))

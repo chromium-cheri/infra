@@ -21,6 +21,7 @@ _add_ext_dirs_to_path()
 # make python import them immediately at runtime.
 if False:
   import requests
+  import argcomplete
 
 class _LazyImportHack(object):
   def __getattr__(self, name):
