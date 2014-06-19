@@ -16,6 +16,24 @@
       "revId": "bd086319e6b766a81dfd8b023298db98a1335f23",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e43fa9e6_9db4c3bf",
+        "filename": "infra/services/bundy/__main__.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2014-06-19T20:59:21Z",
+      "side": 1,
+      "message": "Nope. There are integration tests for \u0027inner_loop\u0027 though.",
+      "parentUuid": "84ba6d9a_33691a01",
+      "revId": "bd086319e6b766a81dfd8b023298db98a1335f23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
