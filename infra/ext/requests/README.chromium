@@ -7,4 +7,7 @@ Description:
 Python HTTP Client
 
 Local Modifications:
-Unpackaged (ALLCAPS files moved into requests/, auxiliary files removed.)
+Removed:
+  * ext
+  * docs
+  * Makefile

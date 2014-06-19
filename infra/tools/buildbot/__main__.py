@@ -4,13 +4,11 @@
 # found in the LICENSE file.
 
 import argparse
-import os
 import sys
 import time
 
-up = os.path.dirname
-sys.path.insert(0, up(up(up(os.path.abspath(__file__)))))
-from third_party import requests
+import infra.ext  # pylint: disable=W0611
+import requests
 
 
 def get_builders(json_base):
