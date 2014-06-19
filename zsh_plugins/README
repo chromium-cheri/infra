@@ -1,0 +1,7 @@
+Assuming you already have working completion for zsh, add the following to your
+.zshrc:
+
+fpath=(/path/to/infra/zsh_plugins/completion $fpath)
+
+And then reload your shell. Now `./run.py <tab>` should autocomplete modules in
+infra.
