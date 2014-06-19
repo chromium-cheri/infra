@@ -36,6 +36,24 @@
     },
     {
       "key": {
+        "uuid": "c4a70589_8d8f89d6",
+        "filename": "infra/ext/__init__.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2014-06-19T19:14:35Z",
+      "side": 1,
+      "message": "The other way to do this would be to make everyone who imports infra.ext also call infra.ext.setup(). This solves the pylint problem, and makes the magic more explicit.",
+      "parentUuid": "84ba6d9a_b333ca7b",
+      "revId": "fdc5d33464e403eedaf1fd71a400562665f64751",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6471f9c6_8ec307d0",
         "filename": "infra/ext/requests/README.chromium",
         "patchSetId": 5
