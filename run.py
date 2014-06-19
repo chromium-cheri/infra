@@ -54,7 +54,7 @@ def main(args):
 
   if completing:
     to_nuke = ' '+args[0]
-    os.environ['COMP_LINE'] = os.environ['COMP_LINE'].replace(to_nuke, '')
+    os.environ['COMP_LINE'] = os.environ['COMP_LINE'].replace(to_nuke, '', 1)
     os.environ['COMP_POINT'] = str(int(os.environ['COMP_POINT']) - len(to_nuke))
     orig_parse_args = argparse.ArgumentParser.parse_args
     def new_parse_args(self, *args, **kwargs):
