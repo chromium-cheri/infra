@@ -18,6 +18,7 @@ DISABLED_TESTS = [
 DISABLED_PROJECTS = [
     '.*appengine/chromium_build',
     '.*services/lkgr_finder',
+    'infra/ext/[^/]*/.*',
 ]
 
 

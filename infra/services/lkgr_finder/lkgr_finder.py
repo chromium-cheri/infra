@@ -71,8 +71,11 @@ import xml.etree.ElementTree as xml
 if __name__ == '__main__' and __package__ is None:
   up = os.path.dirname
   sys.path.insert(1, up(up(up(os.path.abspath(__file__)))))
-from pylib import git
-from third_party import requests
+
+from infra import git
+
+import infra.ext  # pylint: disable=W0611
+import requests
 
 
 LOGGER = logging.getLogger(__name__)
@@ -879,7 +882,7 @@ def main(argv):
 
   if candidate and (args.force or revkey(candidate) > revkey(lkgr)):
     # We found a new LKGR!
-    LOGGER.info('Candidate is%snewer than current %s LKGR!', 
+    LOGGER.info('Candidate is%snewer than current %s LKGR!',
         ' (forcefully) ' if args.force else ' ', args.project)
 
     candidate_alt = candidate

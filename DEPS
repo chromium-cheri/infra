@@ -10,7 +10,7 @@ hooks = [
   {
     "pattern": ".",
     "action": [
-      "python", "infra/bootstrap/hooks/get_appengine.py", "--dest=.",
+      "python", "-m", "infra.tools.bootstrap.get_appengine", "--dest=.",
     ],
   },
 ]
