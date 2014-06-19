@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "84ba6d9a_7324724c",
+        "filename": "PRESUBMIT.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2014-06-19T17:01:51Z",
+      "side": 1,
+      "message": "Provide full paths to these projects now.",
+      "revId": "fdc5d33464e403eedaf1fd71a400562665f64751",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "84ba6d9a_b333ca7b",
+        "filename": "infra/ext/__init__.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2014-06-19T17:01:51Z",
+      "side": 1,
+      "message": "It would be good if this also defined __all__.\n\nThat way, things in ext/ can just \"import requests\" like the normally would. But all of *our* scripts can say \"from infra.ext import requests\" and not have to deal with things that look like magic imports (\"import infra.ext; import requests\") or pylint disables.",
+      "revId": "fdc5d33464e403eedaf1fd71a400562665f64751",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6471f9c6_8ec307d0",
+        "filename": "infra/ext/requests/README.chromium",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2014-06-19T17:01:51Z",
+      "side": 1,
+      "message": "Now that we\u0027re using requests as a true python package, the way it\u0027s designed, would it be better to just add\n\n{ ...\n  \"infra/ext/requests\": \"https://github.com/kennethreitz/requests@6366d3dd190a9e58ca582955cddf7e2ac5f32dcc\",\n}\n\nto DEPS instead? (That hash is the hash of the v2.3.0 release tag, btw.)",
+      "revId": "fdc5d33464e403eedaf1fd71a400562665f64751",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c4a70589_24a1d251",
+        "filename": "infra/ext/requests/requests/PKG-INFO",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2014-06-19T17:01:51Z",
+      "side": 1,
+      "message": "I believe this file should be up a directory, at the top of requests/, not inside the package.",
+      "revId": "fdc5d33464e403eedaf1fd71a400562665f64751",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "84ba6d9a_d3b19e7f",
+        "filename": "infra/git.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2014-06-19T17:01:51Z",
+      "side": 1,
+      "message": "I\u0027m still not convinced we want this free-floating in infra/. Why not have a libs subdirectory? I think this is better as infra.libs.git.",
+      "revId": "fdc5d33464e403eedaf1fd71a400562665f64751",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
