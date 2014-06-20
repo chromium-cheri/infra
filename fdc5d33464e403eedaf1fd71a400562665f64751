@@ -125,6 +125,24 @@
     },
     {
       "key": {
+        "uuid": "242541ef_f6a50e2c",
+        "filename": "infra/ext/requests/README.chromium",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2014-06-20T19:29:47Z",
+      "side": 1,
+      "message": "No, if we\u0027re directly mirroring, we won\u0027t need it.\n\nThe repo for requests has been created (chromium.googlesource.com/infra/third_party/requests) and replication should be set up but doesn\u0027t appear to be running yet. Just delete all of these files and point DEPS directly at that repo instead.\n\nWe\u0027ll add a README.chromium onto our branch if we ever find a need to create a branch of our own.",
+      "parentUuid": "642bb9c3_d210d570",
+      "revId": "fdc5d33464e403eedaf1fd71a400562665f64751",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c4a70589_24a1d251",
         "filename": "infra/ext/requests/requests/PKG-INFO",
         "patchSetId": 5
