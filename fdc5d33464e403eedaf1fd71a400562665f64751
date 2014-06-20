@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "242541ef_d6844afc",
+        "filename": "PRESUBMIT.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2014-06-20T19:18:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "84ba6d9a_7324724c",
+      "revId": "fdc5d33464e403eedaf1fd71a400562665f64751",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "84ba6d9a_b333ca7b",
         "filename": "infra/ext/__init__.py",
         "patchSetId": 5
@@ -54,6 +72,24 @@
     },
     {
       "key": {
+        "uuid": "642bb9c3_d2e7354c",
+        "filename": "infra/ext/__init__.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2014-06-20T19:18:27Z",
+      "side": 1,
+      "message": "All I heard was \"Damn it, Robbie, why can\u0027t you ever make python magical?\"\n\nYour wish is my command :P.",
+      "parentUuid": "c4a70589_8d8f89d6",
+      "revId": "fdc5d33464e403eedaf1fd71a400562665f64751",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6471f9c6_8ec307d0",
         "filename": "infra/ext/requests/README.chromium",
         "patchSetId": 5
@@ -65,6 +101,24 @@
       "writtenOn": "2014-06-19T17:01:51Z",
       "side": 1,
       "message": "Now that we\u0027re using requests as a true python package, the way it\u0027s designed, would it be better to just add\n\n{ ...\n  \"infra/ext/requests\": \"https://github.com/kennethreitz/requests@6366d3dd190a9e58ca582955cddf7e2ac5f32dcc\",\n}\n\nto DEPS instead? (That hash is the hash of the v2.3.0 release tag, btw.)",
+      "revId": "fdc5d33464e403eedaf1fd71a400562665f64751",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "642bb9c3_d210d570",
+        "filename": "infra/ext/requests/README.chromium",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2014-06-20T19:18:27Z",
+      "side": 1,
+      "message": "Do we still need to have a readme.chromium? Can you add it to our mirror on a branch?",
+      "parentUuid": "6471f9c6_8ec307d0",
       "revId": "fdc5d33464e403eedaf1fd71a400562665f64751",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -88,6 +142,24 @@
     },
     {
       "key": {
+        "uuid": "442075de_d701e6d2",
+        "filename": "infra/ext/requests/requests/PKG-INFO",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2014-06-20T19:18:27Z",
+      "side": 1,
+      "message": "I thought so too but I think it\u0027s actually a generated file. I decided not to touch it.",
+      "parentUuid": "c4a70589_24a1d251",
+      "revId": "fdc5d33464e403eedaf1fd71a400562665f64751",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "84ba6d9a_d3b19e7f",
         "filename": "infra/git.py",
         "patchSetId": 5
@@ -99,6 +171,24 @@
       "writtenOn": "2014-06-19T17:01:51Z",
       "side": 1,
       "message": "I\u0027m still not convinced we want this free-floating in infra/. Why not have a libs subdirectory? I think this is better as infra.libs.git.",
+      "revId": "fdc5d33464e403eedaf1fd71a400562665f64751",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "442075de_17bd3ec5",
+        "filename": "infra/git.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2014-06-20T19:18:27Z",
+      "side": 1,
+      "message": "fine",
+      "parentUuid": "84ba6d9a_d3b19e7f",
       "revId": "fdc5d33464e403eedaf1fd71a400562665f64751",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
