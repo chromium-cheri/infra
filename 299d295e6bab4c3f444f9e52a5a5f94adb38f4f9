@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e4db2937_86cd70fb",
+        "filename": "DEPS",
+        "patchSetId": 7
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2014-06-20T23:09:29Z",
+      "side": 1,
+      "message": "We may need to revisit this recursion level after we start adding our own repos with their own deps to infra/infra/ext. But it\u0027s fine for now.",
+      "revId": "299d295e6bab4c3f444f9e52a5a5f94adb38f4f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "04df5d24_87e64c79",
+        "filename": "run.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2014-06-20T23:09:29Z",
+      "side": 1,
+      "message": "Wrapper for `python -m` to make running tools simpler.\n\nIn particular, allows gclient to change directories when running hooks for infra.",
+      "revId": "299d295e6bab4c3f444f9e52a5a5f94adb38f4f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e4db2937_4697e8f2",
+        "filename": "run.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2014-06-20T23:09:29Z",
+      "side": 1,
+      "message": "for root, dirs, files?\nThat\u0027s the canonical example and I think more explicative.",
+      "revId": "299d295e6bab4c3f444f9e52a5a5f94adb38f4f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "04df5d24_92e3ec41",
+        "filename": "run.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2014-06-20T23:09:29Z",
+      "side": 1,
+      "message": "Technically don\u0027t need the else, due to sys.exit above.",
+      "revId": "299d295e6bab4c3f444f9e52a5a5f94adb38f4f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
