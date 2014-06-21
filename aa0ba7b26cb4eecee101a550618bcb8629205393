@@ -67,6 +67,57 @@
       "revId": "aa0ba7b26cb4eecee101a550618bcb8629205393",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "04df5d24_58b0a515",
+        "filename": "infra/services/lkgr_finder/__main__.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2014-06-21T00:43:29Z",
+      "side": 1,
+      "message": "from infra.ext import requests",
+      "revId": "aa0ba7b26cb4eecee101a550618bcb8629205393",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e4db2937_0c7c1fc2",
+        "filename": "infra/tools/buildbot/__main__.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2014-06-21T00:43:29Z",
+      "side": 1,
+      "message": "from infra.ext import requests",
+      "revId": "aa0ba7b26cb4eecee101a550618bcb8629205393",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e4db2937_cc4a378f",
+        "filename": "run.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2014-06-21T00:43:29Z",
+      "side": 1,
+      "message": "If we can make this support slash-delimited paths, including possibly stripping off the __main__.py if someone tab-completes too far, would be sweet.",
+      "revId": "aa0ba7b26cb4eecee101a550618bcb8629205393",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
