@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "04df5d24_b2ff0812",
+        "filename": "infra/ext/__init__.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2014-06-21T00:39:13Z",
+      "side": 1,
+      "message": "I still think the user should have to explicitly call this. Solves the pylint problem on \"import infra.ext\", saves potential confusion. But it\u0027s okay since you love your magic so much :)",
+      "revId": "aa0ba7b26cb4eecee101a550618bcb8629205393",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "442075de_05d6a5f9",
+        "filename": "infra/ext/__init__.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2014-06-21T00:39:13Z",
+      "side": 1,
+      "message": "oh my god what this is lulzy",
+      "revId": "aa0ba7b26cb4eecee101a550618bcb8629205393",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e4db2937_511c043d",
+        "filename": "infra/services/lkgr_finder/__main__.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2014-06-21T00:39:13Z",
+      "side": 1,
+      "message": "Remove these three lines.",
+      "revId": "aa0ba7b26cb4eecee101a550618bcb8629205393",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "04df5d24_327bf803",
+        "filename": "infra/services/lkgr_finder/__main__.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2014-06-21T00:39:13Z",
+      "side": 1,
+      "message": "import infra.libs.git",
+      "revId": "aa0ba7b26cb4eecee101a550618bcb8629205393",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
