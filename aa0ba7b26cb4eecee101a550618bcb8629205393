@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "e4db2937_4c5f0752",
+        "filename": "infra/ext/__init__.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2014-06-21T00:48:33Z",
+      "side": 1,
+      "message": "Well currently this will let you do\n\nfrom infra.ext import requests\n\nwhich won\u0027t warn (and pylint/jedi will be happy with them if they\u0027re on your system python path).",
+      "parentUuid": "04df5d24_b2ff0812",
+      "revId": "aa0ba7b26cb4eecee101a550618bcb8629205393",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "442075de_05d6a5f9",
         "filename": "infra/ext/__init__.py",
         "patchSetId": 9
@@ -53,6 +71,24 @@
     },
     {
       "key": {
+        "uuid": "04df5d24_982b0d71",
+        "filename": "infra/services/lkgr_finder/__main__.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2014-06-21T00:48:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e4db2937_511c043d",
+      "revId": "aa0ba7b26cb4eecee101a550618bcb8629205393",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "04df5d24_327bf803",
         "filename": "infra/services/lkgr_finder/__main__.py",
         "patchSetId": 9
@@ -70,6 +106,24 @@
     },
     {
       "key": {
+        "uuid": "04df5d24_782641ad",
+        "filename": "infra/services/lkgr_finder/__main__.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2014-06-21T00:48:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "04df5d24_327bf803",
+      "revId": "aa0ba7b26cb4eecee101a550618bcb8629205393",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "04df5d24_58b0a515",
         "filename": "infra/services/lkgr_finder/__main__.py",
         "patchSetId": 9
@@ -81,6 +135,23 @@
       "writtenOn": "2014-06-21T00:43:29Z",
       "side": 1,
       "message": "from infra.ext import requests",
+      "revId": "aa0ba7b26cb4eecee101a550618bcb8629205393",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e4db2937_d7164462",
+        "filename": "infra/services/lkgr_finder/__main__.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 587,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2014-06-21T00:48:33Z",
+      "side": 1,
+      "message": "Is this variable used for anything? Is git.Git having a side effect here which is important? pylint is complaining.",
       "revId": "aa0ba7b26cb4eecee101a550618bcb8629205393",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
