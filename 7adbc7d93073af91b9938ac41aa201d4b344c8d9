@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "e4db2937_5f02462d",
+        "filename": "DEPS",
+        "patchSetId": 16
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2014-06-23T15:50:55Z",
+      "side": 1,
+      "message": "File a bug to get a googlesource mirror of this too.",
+      "revId": "7adbc7d93073af91b9938ac41aa201d4b344c8d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c4e8e5cd_853568fe",
         "filename": "infra/ext/__init__.py",
         "patchSetId": 16
@@ -30,6 +47,23 @@
       "writtenOn": "2014-06-23T15:47:57Z",
       "side": 1,
       "message": "Explain that it\u0027s for autocompletion in other files and that the below list should be complete. (unless I\u0027m mistaken)",
+      "revId": "7adbc7d93073af91b9938ac41aa201d4b344c8d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c4e8e5cd_e5238cc5",
+        "filename": "run.py",
+        "patchSetId": 16
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2014-06-23T15:50:55Z",
+      "side": 1,
+      "message": "Shiny. This just passes the rest of sys.argv through by passing all of sys through?",
       "revId": "7adbc7d93073af91b9938ac41aa201d4b344c8d9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
