@@ -1,0 +1,140 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e4c40963_4480b8a3",
+        "filename": "infra/ext/__init__.py",
+        "patchSetId": 18
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2014-06-23T20:49:57Z",
+      "side": 1,
+      "message": "This stuff will diverge. There\u0027s an even more evil hack possible to keep this synchronized with _add_ext_dirs_to_path(): afaik it\u0027s possible to monkey patch __import__ in builtins. Not sure it\u0027s worth it :)",
+      "revId": "d44f0be4622f173c2fafbb76221e77d942dcc9ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c4c1c553_3dc3d3d1",
+        "filename": "infra/services/lkgr_finder/__main__.py",
+        "patchSetId": 18
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2014-06-23T20:49:57Z",
+      "side": 1,
+      "message": "how is this different/better than \u0027import requests\u0027?\n\nThird party code will do \"import requests\".",
+      "revId": "d44f0be4622f173c2fafbb76221e77d942dcc9ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e4db2937_8e02d92a",
+        "filename": "infra/tools/buildbot/__main__.py",
+        "patchSetId": 18
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2014-06-23T20:49:57Z",
+      "side": 1,
+      "message": "what about run.py? is it optional?",
+      "revId": "d44f0be4622f173c2fafbb76221e77d942dcc9ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c4c1c553_5de16f61",
+        "filename": "run.py",
+        "patchSetId": 18
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2014-06-23T20:49:57Z",
+      "side": 1,
+      "message": "nit: + \\n",
+      "revId": "d44f0be4622f173c2fafbb76221e77d942dcc9ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e4c40963_84cd70fb",
+        "filename": "run.py",
+        "patchSetId": 18
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2014-06-23T20:49:57Z",
+      "side": 1,
+      "message": "assert not windows here? just in case\nor fdopen(8) line works on windows too?",
+      "revId": "d44f0be4622f173c2fafbb76221e77d942dcc9ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c4c1c553_3d8d93b3",
+        "filename": "run.py",
+        "patchSetId": 18
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2014-06-23T20:49:57Z",
+      "side": 1,
+      "message": "huh? what\u0027s 8? :) add a comment at least",
+      "revId": "d44f0be4622f173c2fafbb76221e77d942dcc9ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c4c1c553_bd98c3ed",
+        "filename": "run.py",
+        "patchSetId": 18
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2014-06-23T20:49:57Z",
+      "side": 1,
+      "message": "nit: spaces around +",
+      "revId": "d44f0be4622f173c2fafbb76221e77d942dcc9ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c4c1c553_1de7f77a",
+        "filename": "run.py",
+        "patchSetId": 18
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2014-06-23T20:49:57Z",
+      "side": 1,
+      "message": "nit: + \\n",
+      "revId": "d44f0be4622f173c2fafbb76221e77d942dcc9ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
