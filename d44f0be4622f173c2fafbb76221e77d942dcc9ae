@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "240c6177_e95a59aa",
+        "filename": "infra/ext/__init__.py",
+        "patchSetId": 18
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1113494
+      },
+      "writtenOn": "2014-06-23T21:42:29Z",
+      "side": 1,
+      "message": "It\u0027s not critical since it\u0027s only used by autocompletion. But this should be clear in the code.",
+      "parentUuid": "e4c40963_4480b8a3",
+      "revId": "d44f0be4622f173c2fafbb76221e77d942dcc9ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c4c1c553_3dc3d3d1",
         "filename": "infra/services/lkgr_finder/__main__.py",
         "patchSetId": 18
@@ -81,6 +99,24 @@
       "writtenOn": "2014-06-23T20:49:57Z",
       "side": 1,
       "message": "assert not windows here? just in case\nor fdopen(8) line works on windows too?",
+      "revId": "d44f0be4622f173c2fafbb76221e77d942dcc9ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "240c6177_299741f4",
+        "filename": "run.py",
+        "patchSetId": 18
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1113494
+      },
+      "writtenOn": "2014-06-23T21:42:29Z",
+      "side": 1,
+      "message": "Is there a reason to use assert instead of a check + raise an exception? An assert is supposed to check for internal consistency, not that we\u0027ve been called correctly.",
+      "parentUuid": "e4c40963_84cd70fb",
       "revId": "d44f0be4622f173c2fafbb76221e77d942dcc9ae",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
