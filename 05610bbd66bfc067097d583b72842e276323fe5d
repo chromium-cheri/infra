@@ -1,0 +1,667 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e4c40963_d5571c34",
+        "filename": "infra/services/gnumbd/__main__.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2014-06-23T21:39:03Z",
+      "side": 1,
+      "message": "__name__",
+      "revId": "05610bbd66bfc067097d583b72842e276323fe5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c4e8e5cd_e5daacf3",
+        "filename": "infra/services/gnumbd/__main__.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2014-06-23T21:39:03Z",
+      "side": 1,
+      "message": "...must use https, git, or file protocol.",
+      "revId": "05610bbd66bfc067097d583b72842e276323fe5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e4c40963_d8f11106",
+        "filename": "infra/services/gnumbd/__main__.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2014-06-23T21:39:03Z",
+      "side": 1,
+      "message": "This is the only uncapitalized help text.",
+      "revId": "05610bbd66bfc067097d583b72842e276323fe5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e4db2937_1fa35e27",
+        "filename": "infra/services/gnumbd/__main__.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2014-06-23T21:39:03Z",
+      "side": 1,
+      "message": "I can\u0027t decide whether I love this or hate this :P",
+      "revId": "05610bbd66bfc067097d583b72842e276323fe5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c4e8e5cd_a53c244f",
+        "filename": "infra/services/gnumbd/__main__.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2014-06-23T21:39:03Z",
+      "side": 1,
+      "message": "don\u0027t you mean raise? Or set a flag to False and have \"while flag\" instead of \"while True\" at the top.",
+      "revId": "05610bbd66bfc067097d583b72842e276323fe5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c4c1c553_f46338e4",
+        "filename": "infra/services/gnumbd/inner_loop.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2014-06-23T21:39:03Z",
+      "side": 1,
+      "message": "inner_loop.py is great for development, but consider something like gnumd_lib.py for landing this.",
+      "revId": "05610bbd66bfc067097d583b72842e276323fe5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e4db2937_fa0de057",
+        "filename": "infra/services/gnumbd/inner_loop.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2014-06-23T21:39:03Z",
+      "side": 1,
+      "message": "Gnumd",
+      "revId": "05610bbd66bfc067097d583b72842e276323fe5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c4e8e5cd_65f69c43",
+        "filename": "infra/services/gnumbd/inner_loop.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2014-06-23T21:39:03Z",
+      "side": 1,
+      "message": "Obsolete.",
+      "revId": "05610bbd66bfc067097d583b72842e276323fe5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e4c40963_d8983196",
+        "filename": "infra/services/gnumbd/inner_loop.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2014-06-23T21:39:03Z",
+      "side": 1,
+      "message": "__name__\n\nThis is super handy for libraries, since python loggers are logically laid out as a tree by their dot-separated package paths. If you set a log filter for \"foo.bar\", it will apply to all loggers with names that match \"foo.bar.*\". So using consistent (i.e. actually named after the package path) loggers is fun and easy.",
+      "revId": "05610bbd66bfc067097d583b72842e276323fe5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e4db2937_da42e450",
+        "filename": "infra/services/gnumbd/inner_loop.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2014-06-23T21:39:03Z",
+      "side": 1,
+      "message": "Woah we\u0027re actually using format instead of string interpolation? I approve.",
+      "revId": "05610bbd66bfc067097d583b72842e276323fe5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c4c1c553_daf10506",
+        "filename": "infra/services/gnumbd/inner_loop.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2014-06-23T21:39:03Z",
+      "side": 1,
+      "message": "content_of may be a better name",
+      "revId": "05610bbd66bfc067097d583b72842e276323fe5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e4c40963_b87a953f",
+        "filename": "infra/services/gnumbd/inner_loop.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2014-06-23T21:39:03Z",
+      "side": 1,
+      "message": "comparable? Sounds like this function is producing a sort key or something.",
+      "revId": "05610bbd66bfc067097d583b72842e276323fe5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c4c1c553_3454d00d",
+        "filename": "infra/services/gnumbd/inner_loop.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2014-06-23T21:39:03Z",
+      "side": 1,
+      "message": "I like starting with the git-svn numbers.",
+      "revId": "05610bbd66bfc067097d583b72842e276323fe5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e4c40963_f8f08d71",
+        "filename": "infra/services/gnumbd/inner_loop.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2014-06-23T21:39:03Z",
+      "side": 1,
+      "message": "May be worth giving \u0027git-svn-id\u0027 it\u0027s own constant at the top of the file.",
+      "revId": "05610bbd66bfc067097d583b72842e276323fe5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c4c1c553_d4eb9cc4",
+        "filename": "infra/services/gnumbd/inner_loop.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2014-06-23T21:39:03Z",
+      "side": 1,
+      "message": "the new parent\u0027s...",
+      "revId": "05610bbd66bfc067097d583b72842e276323fe5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e4db2937_5a925404",
+        "filename": "infra/services/gnumbd/inner_loop.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2014-06-23T21:39:03Z",
+      "side": 1,
+      "message": "I don\u0027t find this whole docstring to be super helpful. Not sure what\u0027s wrong with it, but I really didn\u0027t get a good sense of what this function was actually doing. I think type annotations would help.",
+      "revId": "05610bbd66bfc067097d583b72842e276323fe5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c4c1c553_940a04ef",
+        "filename": "infra/services/gnumbd/inner_loop.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2014-06-23T21:39:03Z",
+      "side": 1,
+      "message": "I\u0027d prefer that this be done outside the .alter() call.",
+      "revId": "05610bbd66bfc067097d583b72842e276323fe5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e4db2937_9a23fc32",
+        "filename": "infra/services/gnumbd/inner_loop.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2014-06-23T21:39:03Z",
+      "side": 1,
+      "message": "triply-nested alter calls? You\u0027re crazy :P",
+      "revId": "05610bbd66bfc067097d583b72842e276323fe5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e4db2937_1a90ccf3",
+        "filename": "infra/services/gnumbd/inner_loop.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2014-06-23T21:39:03Z",
+      "side": 1,
+      "message": "Copy commits from pending_ref to real_ref, starting at pending_tag.\nor\nCopy commits in the range pending_start..pending_end to real_ref.\n\nThe fact that there\u0027s a \"ref\", a \"tag\", and a \"tip\" is needlessly confusing.  Type annotations would help clarify that real_ref is a ref, while the two pending objects are commits.",
+      "revId": "05610bbd66bfc067097d583b72842e276323fe5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c4c1c553_d78d5e6f",
+        "filename": "infra/services/gnumbd/inner_loop.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2014-06-23T21:39:03Z",
+      "side": 1,
+      "message": "How do you know they don\u0027t match?",
+      "revId": "05610bbd66bfc067097d583b72842e276323fe5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e4c40963_feab1573",
+        "filename": "infra/services/gnumbd/inner_loop.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2014-06-23T21:39:03Z",
+      "side": 1,
+      "message": "Describe what the heck this loop is doing. \"Iterate through the maybe new commits until we find one that matches the current tip of real_ref. Then we\u0027ll start processing commits after that one.\"\n\nOr move this loop into its own function.",
+      "revId": "05610bbd66bfc067097d583b72842e276323fe5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e4c40963_5e3fa9a4",
+        "filename": "infra/services/gnumbd/inner_loop.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2014-06-23T21:39:03Z",
+      "side": 1,
+      "message": "typo: commit",
+      "revId": "05610bbd66bfc067097d583b72842e276323fe5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c4c1c553_77700aec",
+        "filename": "infra/services/gnumbd/inner_loop.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2014-06-23T21:39:03Z",
+      "side": 1,
+      "message": "lagging *for*?",
+      "revId": "05610bbd66bfc067097d583b72842e276323fe5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e4db2937_d0e9e590",
+        "filename": "infra/services/gnumbd/inner_loop.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2014-06-23T21:39:03Z",
+      "side": 1,
+      "message": "Enough with the clock references already :P",
+      "revId": "05610bbd66bfc067097d583b72842e276323fe5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e4c40963_9eff8112",
+        "filename": "infra/services/gnumbd/inner_loop.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 279,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2014-06-23T21:39:03Z",
+      "side": 1,
+      "message": "Why does the inner loop care which loop number it is? I think the outer loop should handle keeping track of how many times this has run (and maybe even of how long it takes) and this should be agnostic.",
+      "revId": "05610bbd66bfc067097d583b72842e276323fe5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c4c1c553_9a422d50",
+        "filename": "infra/services/gnumbd/support/config_ref.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2014-06-23T21:39:03Z",
+      "side": 1,
+      "message": "__name__",
+      "revId": "05610bbd66bfc067097d583b72842e276323fe5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e4c40963_a910856f",
+        "filename": "infra/services/gnumbd/support/data.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2014-06-23T21:39:03Z",
+      "side": 1,
+      "message": "These need leading underscores.",
+      "revId": "05610bbd66bfc067097d583b72842e276323fe5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c4c1c553_ba636997",
+        "filename": "infra/services/gnumbd/support/data.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2014-06-23T21:39:03Z",
+      "side": 1,
+      "message": "Dammit, python.",
+      "revId": "05610bbd66bfc067097d583b72842e276323fe5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e4c40963_84aad0a3",
+        "filename": "infra/services/gnumbd/support/data.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2014-06-23T21:39:03Z",
+      "side": 1,
+      "message": "I\u0027m not a fan of the name \"alter\". Not sure what\u0027s better though.",
+      "revId": "05610bbd66bfc067097d583b72842e276323fe5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e4db2937_eb0a6fef",
+        "filename": "infra/services/gnumbd/support/data.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2014-06-23T21:39:03Z",
+      "side": 1,
+      "message": "assert isinstance(user, basestring)?",
+      "revId": "05610bbd66bfc067097d583b72842e276323fe5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e4c40963_e498e495",
+        "filename": "infra/services/gnumbd/support/data.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2014-06-23T21:39:03Z",
+      "side": 1,
+      "message": "These data objects all have to_dict, alter, and from_raw. Consider having them all inherit from an abstract base class.",
+      "revId": "05610bbd66bfc067097d583b72842e276323fe5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e4c40963_241c9c55",
+        "filename": "infra/services/gnumbd/support/data.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2014-06-23T21:39:03Z",
+      "side": 1,
+      "message": "Note that gcl / git-cl calls similar things \"tags\". I think I like footers better, but keep it in mind.",
+      "revId": "05610bbd66bfc067097d583b72842e276323fe5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c4c1c553_bdb443bf",
+        "filename": "infra/services/gnumbd/support/data.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2014-06-23T21:39:03Z",
+      "side": 1,
+      "message": "Consider renaming this to hash. The hilighting can be dealt with, and I think pylint won\u0027t complain.",
+      "revId": "05610bbd66bfc067097d583b72842e276323fe5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e4db2937_8e4ad939",
+        "filename": "infra/services/gnumbd/support/data.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 262,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2014-06-23T21:39:03Z",
+      "side": 1,
+      "message": "Why allow footers/other_headers to be valid inputs to .alter() at all? Oh, this is confusing. I *think* that:\n* if foo_lines is in kwargs, it will override whatever was there previously.\n* if foos is in kwargs, it will get merged with the old foo_lines.\n\nThis is not documented anywhere as far as I can tell. It\u0027s also really really not clear why the in-place storage is a list of pairs, but the update format is a dictionary. They should probably both be OrderedDicts. Except then the in-place storage is mutable. Blargh.\n\nAt least justify the data types in comments so that future adventurers aren\u0027t as lost as I :)",
+      "revId": "05610bbd66bfc067097d583b72842e276323fe5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e4c40963_4ff371c2",
+        "filename": "infra/services/gnumbd/support/git.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2014-06-23T21:39:03Z",
+      "side": 1,
+      "message": "Note the type of this -- it\u0027s a repo object, not a git url or something.",
+      "revId": "05610bbd66bfc067097d583b72842e276323fe5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e4c40963_8ffd898d",
+        "filename": "infra/services/gnumbd/support/git.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2014-06-23T21:39:03Z",
+      "side": 1,
+      "message": "None, not INVALID?",
+      "revId": "05610bbd66bfc067097d583b72842e276323fe5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e4c40963_6f110d24",
+        "filename": "infra/services/gnumbd/support/git.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2014-06-23T21:39:03Z",
+      "side": 1,
+      "message": "Move this to the top so that readers know what a Repo is before they see Commit or Ref, which have-a Repo.",
+      "revId": "05610bbd66bfc067097d583b72842e276323fe5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c4c1c553_a8e083ad",
+        "filename": "infra/services/gnumbd/test/__main__.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2014-06-23T21:39:03Z",
+      "side": 1,
+      "message": "These will go away with the new expect-tests repo and awesomeness. yay.",
+      "revId": "05610bbd66bfc067097d583b72842e276323fe5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c4c1c553_a81243e5",
+        "filename": "infra/services/gnumbd/testing_tools/ref_test_combination_finder.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2014-06-23T21:39:03Z",
+      "side": 1,
+      "message": "if o[0] \u003d\u003d \u0027\u003d\u003d\u0027 \u003d\u003d o[1]:\n\nBut also are you sure that this doesn\u0027t parse to\nif True \u003d\u003d \u0027\u003d\u003d\u0027:\n?",
+      "revId": "05610bbd66bfc067097d583b72842e276323fe5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
