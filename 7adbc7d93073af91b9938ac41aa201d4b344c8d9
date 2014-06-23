@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "e4c40963_24c2dc6d",
+        "filename": "DEPS",
+        "patchSetId": 16
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2014-06-23T20:21:30Z",
+      "side": 1,
+      "message": "I\u0027ll wait for the googlesource mirror: crbug.com/387748",
+      "parentUuid": "e4db2937_5f02462d",
+      "revId": "7adbc7d93073af91b9938ac41aa201d4b344c8d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c4e8e5cd_853568fe",
         "filename": "infra/ext/__init__.py",
         "patchSetId": 16
@@ -30,6 +48,24 @@
       "writtenOn": "2014-06-23T15:47:57Z",
       "side": 1,
       "message": "Drive-by: could you add a comment explaining why importing sys under two different names is required?",
+      "revId": "7adbc7d93073af91b9938ac41aa201d4b344c8d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e4c40963_c4b20822",
+        "filename": "infra/ext/__init__.py",
+        "patchSetId": 16
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2014-06-23T20:21:30Z",
+      "side": 1,
+      "message": "It\u0027s not required, but it\u0027s good practice. Names with a preceding underscore are not exported when you do `from x import *`.\n\nSince I\u0027m replacing the module in sys.modules, it\u0027s actually not necessary here at all.",
+      "parentUuid": "c4e8e5cd_853568fe",
       "revId": "7adbc7d93073af91b9938ac41aa201d4b344c8d9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "e4db2937_0b087bf5",
+        "filename": "infra/ext/__init__.py",
+        "patchSetId": 16
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2014-06-23T20:21:30Z",
+      "side": 1,
+      "message": "Right, added.",
+      "parentUuid": "e4db2937_7ff702f6",
+      "revId": "7adbc7d93073af91b9938ac41aa201d4b344c8d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c4e8e5cd_e5238cc5",
         "filename": "run.py",
         "patchSetId": 16
@@ -64,6 +118,24 @@
       "writtenOn": "2014-06-23T15:50:55Z",
       "side": 1,
       "message": "Shiny. This just passes the rest of sys.argv through by passing all of sys through?",
+      "revId": "7adbc7d93073af91b9938ac41aa201d4b344c8d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c4c1c553_bdb1a3e7",
+        "filename": "run.py",
+        "patchSetId": 16
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2014-06-23T20:21:30Z",
+      "side": 1,
+      "message": "Yep",
+      "parentUuid": "c4e8e5cd_e5238cc5",
       "revId": "7adbc7d93073af91b9938ac41aa201d4b344c8d9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
