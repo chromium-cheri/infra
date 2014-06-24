@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "649e596e_4bc7f97c",
+        "filename": "infra/ext/__init__.py",
+        "patchSetId": 18
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2014-06-24T20:54:55Z",
+      "side": 1,
+      "message": "Phillippe is right, this is ONLY to hint pylint + jedi. Notice that the code can never execute anyway (`if False`). No evil necessary.",
+      "parentUuid": "240c6177_e95a59aa",
+      "revId": "d44f0be4622f173c2fafbb76221e77d942dcc9ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c4c1c553_3dc3d3d1",
         "filename": "infra/services/lkgr_finder/__main__.py",
         "patchSetId": 18
@@ -48,6 +66,24 @@
       "writtenOn": "2014-06-23T20:49:57Z",
       "side": 1,
       "message": "how is this different/better than \u0027import requests\u0027?\n\nThird party code will do \"import requests\".",
+      "revId": "d44f0be4622f173c2fafbb76221e77d942dcc9ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "048d9d44_11452e2d",
+        "filename": "infra/services/lkgr_finder/__main__.py",
+        "patchSetId": 18
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2014-06-24T20:54:55Z",
+      "side": 1,
+      "message": "`import requests` works as well, but this avoids\n\n  import infra.ext  # \u003c\u003d pylint complains\n  import requests",
+      "parentUuid": "c4c1c553_3dc3d3d1",
       "revId": "d44f0be4622f173c2fafbb76221e77d942dcc9ae",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -71,6 +107,24 @@
     },
     {
       "key": {
+        "uuid": "048d9d44_7144b22e",
+        "filename": "infra/tools/buildbot/__main__.py",
+        "patchSetId": 18
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2014-06-24T20:54:55Z",
+      "side": 1,
+      "message": "yes, run.py is optional. I could bake it in here though...",
+      "parentUuid": "e4db2937_8e02d92a",
+      "revId": "d44f0be4622f173c2fafbb76221e77d942dcc9ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c4c1c553_5de16f61",
         "filename": "run.py",
         "patchSetId": 18
@@ -82,6 +136,24 @@
       "writtenOn": "2014-06-23T20:49:57Z",
       "side": 1,
       "message": "nit: + \\n",
+      "revId": "d44f0be4622f173c2fafbb76221e77d942dcc9ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "649e596e_8baac1a3",
+        "filename": "run.py",
+        "patchSetId": 18
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2014-06-24T20:54:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c4c1c553_5de16f61",
       "revId": "d44f0be4622f173c2fafbb76221e77d942dcc9ae",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -123,6 +195,24 @@
     },
     {
       "key": {
+        "uuid": "048d9d44_71fd928a",
+        "filename": "run.py",
+        "patchSetId": 18
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2014-06-24T20:54:55Z",
+      "side": 1,
+      "message": "fdopen works on windows just fine.... I don\u0027t think they\u0027ll have _ARGCOMPLETE\u003d1 in their environment ever though, unless they\u0027re running from bash, in which case there\u0027s no reason to assert.",
+      "parentUuid": "240c6177_299741f4",
+      "revId": "d44f0be4622f173c2fafbb76221e77d942dcc9ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c4c1c553_3d8d93b3",
         "filename": "run.py",
         "patchSetId": 18
@@ -134,6 +224,24 @@
       "writtenOn": "2014-06-23T20:49:57Z",
       "side": 1,
       "message": "huh? what\u0027s 8? :) add a comment at least",
+      "revId": "d44f0be4622f173c2fafbb76221e77d942dcc9ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "048d9d44_d1eba6c4",
+        "filename": "run.py",
+        "patchSetId": 18
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2014-06-24T20:54:55Z",
+      "side": 1,
+      "message": "Part of argcomplete: https://github.com/kislyuk/argcomplete/blob/master/scripts/register-python-argcomplete#L27",
+      "parentUuid": "c4c1c553_3d8d93b3",
       "revId": "d44f0be4622f173c2fafbb76221e77d942dcc9ae",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -157,6 +265,24 @@
     },
     {
       "key": {
+        "uuid": "44a315b3_99369f1e",
+        "filename": "run.py",
+        "patchSetId": 18
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2014-06-24T20:54:55Z",
+      "side": 1,
+      "message": "next change to infra: auto_M_A.py",
+      "parentUuid": "c4c1c553_bd98c3ed",
+      "revId": "d44f0be4622f173c2fafbb76221e77d942dcc9ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c4c1c553_1de7f77a",
         "filename": "run.py",
         "patchSetId": 18
@@ -168,6 +294,24 @@
       "writtenOn": "2014-06-23T20:49:57Z",
       "side": 1,
       "message": "nit: + \\n",
+      "revId": "d44f0be4622f173c2fafbb76221e77d942dcc9ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "44a315b3_b933632d",
+        "filename": "run.py",
+        "patchSetId": 18
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2014-06-24T20:54:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c4c1c553_1de7f77a",
       "revId": "d44f0be4622f173c2fafbb76221e77d942dcc9ae",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
