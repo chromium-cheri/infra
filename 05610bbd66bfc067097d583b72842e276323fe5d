@@ -996,6 +996,24 @@
     },
     {
       "key": {
+        "uuid": "649e596e_6075bc0c",
+        "filename": "infra/services/gnumbd/inner_loop.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2014-06-24T01:12:09Z",
+      "side": 1,
+      "message": "Yeah... that\u0027s not a thing. \"Tag was lagging behind...\" maybe.",
+      "parentUuid": "24a8e18f_75a10051",
+      "revId": "05610bbd66bfc067097d583b72842e276323fe5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e4db2937_f16c22da",
         "filename": "infra/services/gnumbd/inner_loop.py",
         "patchSetId": 11
@@ -1345,6 +1363,24 @@
     },
     {
       "key": {
+        "uuid": "44a315b3_399773f4",
+        "filename": "infra/services/gnumbd/support/data.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2014-06-24T01:12:09Z",
+      "side": 1,
+      "message": "Sorry, hadn\u0027t seen the accessors yet when I wrote this comment and forgot to delete it.",
+      "parentUuid": "649e596e_c5e4ba4a",
+      "revId": "05610bbd66bfc067097d583b72842e276323fe5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c4c1c553_ba636997",
         "filename": "infra/services/gnumbd/support/data.py",
         "patchSetId": 11
@@ -1513,6 +1549,24 @@
       "side": 1,
       "message": "bleh, much not like. I\u0027m annoyed that hash and id are builtins, too, but I don\u0027t think the confusion is worth it.",
       "parentUuid": "c4c1c553_bdb443bf",
+      "revId": "05610bbd66bfc067097d583b72842e276323fe5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "44a315b3_b98283ae",
+        "filename": "infra/services/gnumbd/support/data.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2014-06-24T01:12:09Z",
+      "side": 1,
+      "message": "sha, then? I don\u0027t actually care a whole lot, just throwing other ideas out there.",
+      "parentUuid": "048d9d44_8e19fb93",
       "revId": "05610bbd66bfc067097d583b72842e276323fe5d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
