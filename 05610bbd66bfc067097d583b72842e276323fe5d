@@ -54,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "e4a7a9cf_11433c7b",
+        "filename": "infra/services/gnumbd/__main__.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2014-06-24T23:09:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c4c1c553_e8f19b05",
+      "revId": "05610bbd66bfc067097d583b72842e276323fe5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c4e8e5cd_e5daacf3",
         "filename": "infra/services/gnumbd/__main__.py",
         "patchSetId": 11
@@ -141,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "e4a7a9cf_f147b082",
+        "filename": "infra/services/gnumbd/__main__.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2014-06-24T23:09:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e4c40963_042ec0c5",
+      "revId": "05610bbd66bfc067097d583b72842e276323fe5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e4db2937_6e458d2c",
         "filename": "infra/services/gnumbd/__main__.py",
         "patchSetId": 11
@@ -152,6 +188,24 @@
       "writtenOn": "2014-06-23T21:49:59Z",
       "side": 1,
       "message": "import errno\nerrno.EEXIST\n\nself-documenting code!",
+      "revId": "05610bbd66bfc067097d583b72842e276323fe5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "04abdd9e_7881413b",
+        "filename": "infra/services/gnumbd/__main__.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2014-06-24T23:09:06Z",
+      "side": 1,
+      "message": "Sweet! Done",
+      "parentUuid": "e4db2937_6e458d2c",
       "revId": "05610bbd66bfc067097d583b72842e276323fe5d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -239,6 +293,24 @@
       "writtenOn": "2014-06-23T21:49:59Z",
       "side": 1,
       "message": "hm? it\u0027s already caught...",
+      "revId": "05610bbd66bfc067097d583b72842e276323fe5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "04abdd9e_18591d36",
+        "filename": "infra/services/gnumbd/__main__.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2014-06-24T23:09:06Z",
+      "side": 1,
+      "message": "raised now, was typo before",
+      "parentUuid": "e4db2937_ee2fdd7a",
       "revId": "05610bbd66bfc067097d583b72842e276323fe5d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -1619,6 +1691,24 @@
       "writtenOn": "2014-06-23T21:39:03Z",
       "side": 1,
       "message": "Note the type of this -- it\u0027s a repo object, not a git url or something.",
+      "revId": "05610bbd66bfc067097d583b72842e276323fe5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e4a7a9cf_ac2aeb6b",
+        "filename": "infra/services/gnumbd/support/git.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2014-06-24T23:09:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e4c40963_4ff371c2",
       "revId": "05610bbd66bfc067097d583b72842e276323fe5d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
