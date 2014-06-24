@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "24a8e18f_2ffba95a",
+        "filename": "infra/services/gnumbd/__main__.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2014-06-24T00:52:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e4c40963_d5571c34",
+      "revId": "05610bbd66bfc067097d583b72842e276323fe5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c4c1c553_e8f19b05",
         "filename": "infra/services/gnumbd/__main__.py",
         "patchSetId": 11
@@ -53,6 +71,24 @@
     },
     {
       "key": {
+        "uuid": "44a315b3_d060fc8c",
+        "filename": "infra/services/gnumbd/__main__.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2014-06-24T00:52:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c4e8e5cd_e5daacf3",
+      "revId": "05610bbd66bfc067097d583b72842e276323fe5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e4c40963_d8f11106",
         "filename": "infra/services/gnumbd/__main__.py",
         "patchSetId": 11
@@ -64,6 +100,24 @@
       "writtenOn": "2014-06-23T21:39:03Z",
       "side": 1,
       "message": "This is the only uncapitalized help text.",
+      "revId": "05610bbd66bfc067097d583b72842e276323fe5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "649e596e_914d9caa",
+        "filename": "infra/services/gnumbd/__main__.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2014-06-24T00:52:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e4c40963_d8f11106",
       "revId": "05610bbd66bfc067097d583b72842e276323fe5d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -121,6 +175,24 @@
     },
     {
       "key": {
+        "uuid": "44a315b3_30a9486b",
+        "filename": "infra/services/gnumbd/__main__.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2014-06-24T00:52:41Z",
+      "side": 1,
+      "message": "Love it!",
+      "parentUuid": "e4db2937_1fa35e27",
+      "revId": "05610bbd66bfc067097d583b72842e276323fe5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c4e8e5cd_a53c244f",
         "filename": "infra/services/gnumbd/__main__.py",
         "patchSetId": 11
@@ -132,6 +204,24 @@
       "writtenOn": "2014-06-23T21:39:03Z",
       "side": 1,
       "message": "don\u0027t you mean raise? Or set a flag to False and have \"while flag\" instead of \"while True\" at the top.",
+      "revId": "05610bbd66bfc067097d583b72842e276323fe5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "44a315b3_50aecc73",
+        "filename": "infra/services/gnumbd/__main__.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2014-06-24T00:52:41Z",
+      "side": 1,
+      "message": "Yeah good catch.",
+      "parentUuid": "c4e8e5cd_a53c244f",
       "revId": "05610bbd66bfc067097d583b72842e276323fe5d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -206,6 +296,24 @@
     },
     {
       "key": {
+        "uuid": "24a8e18f_6f4f71f2",
+        "filename": "infra/services/gnumbd/inner_loop.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2014-06-24T00:52:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e4db2937_2eec65dd",
+      "revId": "05610bbd66bfc067097d583b72842e276323fe5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c4e8e5cd_65f69c43",
         "filename": "infra/services/gnumbd/inner_loop.py",
         "patchSetId": 11
@@ -217,6 +325,24 @@
       "writtenOn": "2014-06-23T21:39:03Z",
       "side": 1,
       "message": "Obsolete.",
+      "revId": "05610bbd66bfc067097d583b72842e276323fe5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "44a315b3_b0b458bf",
+        "filename": "infra/services/gnumbd/inner_loop.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2014-06-24T00:52:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c4e8e5cd_65f69c43",
       "revId": "05610bbd66bfc067097d583b72842e276323fe5d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -257,6 +383,24 @@
     },
     {
       "key": {
+        "uuid": "44a315b3_f38a6a54",
+        "filename": "infra/services/gnumbd/inner_loop.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2014-06-24T00:52:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e4c40963_8fe3c941",
+      "revId": "05610bbd66bfc067097d583b72842e276323fe5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e4db2937_da42e450",
         "filename": "infra/services/gnumbd/inner_loop.py",
         "patchSetId": 11
@@ -268,6 +412,24 @@
       "writtenOn": "2014-06-23T21:39:03Z",
       "side": 1,
       "message": "Woah we\u0027re actually using format instead of string interpolation? I approve.",
+      "revId": "05610bbd66bfc067097d583b72842e276323fe5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "649e596e_f4a25621",
+        "filename": "infra/services/gnumbd/inner_loop.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2014-06-24T00:52:41Z",
+      "side": 1,
+      "message": "I thought it was clearer... we should standardize on format over % everywhere, actually....",
+      "parentUuid": "e4db2937_da42e450",
       "revId": "05610bbd66bfc067097d583b72842e276323fe5d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -291,6 +453,24 @@
     },
     {
       "key": {
+        "uuid": "44a315b3_f3634ae4",
+        "filename": "infra/services/gnumbd/inner_loop.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2014-06-24T00:52:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e4db2937_2e0545df",
+      "revId": "05610bbd66bfc067097d583b72842e276323fe5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c4c1c553_daf10506",
         "filename": "infra/services/gnumbd/inner_loop.py",
         "patchSetId": 11
@@ -302,6 +482,24 @@
       "writtenOn": "2014-06-23T21:39:03Z",
       "side": 1,
       "message": "content_of may be a better name",
+      "revId": "05610bbd66bfc067097d583b72842e276323fe5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "649e596e_7442e673",
+        "filename": "infra/services/gnumbd/inner_loop.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2014-06-24T00:52:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c4c1c553_daf10506",
       "revId": "05610bbd66bfc067097d583b72842e276323fe5d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -325,6 +523,24 @@
     },
     {
       "key": {
+        "uuid": "24a8e18f_d2ae4286",
+        "filename": "infra/services/gnumbd/inner_loop.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2014-06-24T00:52:41Z",
+      "side": 1,
+      "message": "Oh... stale docstring.",
+      "parentUuid": "e4c40963_b87a953f",
+      "revId": "05610bbd66bfc067097d583b72842e276323fe5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c4c1c553_085b37b0",
         "filename": "infra/services/gnumbd/inner_loop.py",
         "patchSetId": 11
@@ -336,6 +552,24 @@
       "writtenOn": "2014-06-23T21:49:59Z",
       "side": 1,
       "message": "Hm.. I think it may be too fragile with respect to human error. What if somebody mistakenly push cherry-pick with old Cr-Commit-Position to master? Would it \"restart\" numbering?\n\nIs there a way to double-check this by checking git commits graph? Maybe have a set of known \"good\" commits in refs/tags?",
+      "revId": "05610bbd66bfc067097d583b72842e276323fe5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "649e596e_d7f1d405",
+        "filename": "infra/services/gnumbd/inner_loop.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2014-06-24T00:52:41Z",
+      "side": 1,
+      "message": "Incoming commits have all Cr- prefixed footers (and git-svn-id) stripped out before positioning is calculated.  ACLs will prevent non-gnumbd commits from pushing to the real ref.",
+      "parentUuid": "c4c1c553_085b37b0",
       "revId": "05610bbd66bfc067097d583b72842e276323fe5d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -359,6 +593,24 @@
     },
     {
       "key": {
+        "uuid": "649e596e_5730840c",
+        "filename": "infra/services/gnumbd/inner_loop.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2014-06-24T00:52:41Z",
+      "side": 1,
+      "message": "OK",
+      "parentUuid": "c4c1c553_3454d00d",
+      "revId": "05610bbd66bfc067097d583b72842e276323fe5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e4c40963_f8f08d71",
         "filename": "infra/services/gnumbd/inner_loop.py",
         "patchSetId": 11
@@ -370,6 +622,24 @@
       "writtenOn": "2014-06-23T21:39:03Z",
       "side": 1,
       "message": "May be worth giving \u0027git-svn-id\u0027 it\u0027s own constant at the top of the file.",
+      "revId": "05610bbd66bfc067097d583b72842e276323fe5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "24a8e18f_f2d7c6ca",
+        "filename": "infra/services/gnumbd/inner_loop.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2014-06-24T00:52:41Z",
+      "side": 1,
+      "message": "k",
+      "parentUuid": "e4c40963_f8f08d71",
       "revId": "05610bbd66bfc067097d583b72842e276323fe5d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -393,6 +663,24 @@
     },
     {
       "key": {
+        "uuid": "44a315b3_5326d6ac",
+        "filename": "infra/services/gnumbd/inner_loop.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2014-06-24T00:52:41Z",
+      "side": 1,
+      "message": "yep, clarified",
+      "parentUuid": "c4c1c553_d4eb9cc4",
+      "revId": "05610bbd66bfc067097d583b72842e276323fe5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e4db2937_5a925404",
         "filename": "infra/services/gnumbd/inner_loop.py",
         "patchSetId": 11
@@ -404,6 +692,24 @@
       "writtenOn": "2014-06-23T21:39:03Z",
       "side": 1,
       "message": "I don\u0027t find this whole docstring to be super helpful. Not sure what\u0027s wrong with it, but I really didn\u0027t get a good sense of what this function was actually doing. I think type annotations would help.",
+      "revId": "05610bbd66bfc067097d583b72842e276323fe5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "649e596e_37b06015",
+        "filename": "infra/services/gnumbd/inner_loop.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2014-06-24T00:52:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e4db2937_5a925404",
       "revId": "05610bbd66bfc067097d583b72842e276323fe5d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -427,6 +733,24 @@
     },
     {
       "key": {
+        "uuid": "649e596e_573fa4a4",
+        "filename": "infra/services/gnumbd/inner_loop.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2014-06-24T00:52:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c4c1c553_940a04ef",
+      "revId": "05610bbd66bfc067097d583b72842e276323fe5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e4db2937_9a23fc32",
         "filename": "infra/services/gnumbd/inner_loop.py",
         "patchSetId": 11
@@ -438,6 +762,24 @@
       "writtenOn": "2014-06-23T21:39:03Z",
       "side": 1,
       "message": "triply-nested alter calls? You\u0027re crazy :P",
+      "revId": "05610bbd66bfc067097d583b72842e276323fe5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "24a8e18f_9253da9a",
+        "filename": "infra/services/gnumbd/inner_loop.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2014-06-24T00:52:41Z",
+      "side": 1,
+      "message": "Moved out to be only doubly-nested...",
+      "parentUuid": "e4db2937_9a23fc32",
       "revId": "05610bbd66bfc067097d583b72842e276323fe5d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -461,6 +803,24 @@
     },
     {
       "key": {
+        "uuid": "24a8e18f_b55528d8",
+        "filename": "infra/services/gnumbd/inner_loop.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2014-06-24T00:52:41Z",
+      "side": 1,
+      "message": "It would certainly clarify it, if that were true. All three are refs...",
+      "parentUuid": "e4db2937_1a90ccf3",
+      "revId": "05610bbd66bfc067097d583b72842e276323fe5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c4c1c553_d78d5e6f",
         "filename": "infra/services/gnumbd/inner_loop.py",
         "patchSetId": 11
@@ -472,6 +832,24 @@
       "writtenOn": "2014-06-23T21:39:03Z",
       "side": 1,
       "message": "How do you know they don\u0027t match?",
+      "revId": "05610bbd66bfc067097d583b72842e276323fe5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "24a8e18f_75cca045",
+        "filename": "infra/services/gnumbd/inner_loop.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2014-06-24T00:52:41Z",
+      "side": 1,
+      "message": "Made clearer w/ an assert, but the caller already checks this.",
+      "parentUuid": "c4c1c553_d78d5e6f",
       "revId": "05610bbd66bfc067097d583b72842e276323fe5d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -495,6 +873,24 @@
     },
     {
       "key": {
+        "uuid": "24a8e18f_3545b8d4",
+        "filename": "infra/services/gnumbd/inner_loop.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2014-06-24T00:52:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e4c40963_feab1573",
+      "revId": "05610bbd66bfc067097d583b72842e276323fe5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e4c40963_5e3fa9a4",
         "filename": "infra/services/gnumbd/inner_loop.py",
         "patchSetId": 11
@@ -506,6 +902,24 @@
       "writtenOn": "2014-06-23T21:39:03Z",
       "side": 1,
       "message": "typo: commit",
+      "revId": "05610bbd66bfc067097d583b72842e276323fe5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "24a8e18f_b550c88e",
+        "filename": "infra/services/gnumbd/inner_loop.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2014-06-24T00:52:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e4c40963_5e3fa9a4",
       "revId": "05610bbd66bfc067097d583b72842e276323fe5d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -529,6 +943,24 @@
     },
     {
       "key": {
+        "uuid": "649e596e_9acbf153",
+        "filename": "infra/services/gnumbd/inner_loop.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2014-06-24T00:52:41Z",
+      "side": 1,
+      "message": "Yep. Tree is included in content_for() though",
+      "parentUuid": "e4c40963_cf506190",
+      "revId": "05610bbd66bfc067097d583b72842e276323fe5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c4c1c553_77700aec",
         "filename": "infra/services/gnumbd/inner_loop.py",
         "patchSetId": 11
@@ -540,6 +972,24 @@
       "writtenOn": "2014-06-23T21:39:03Z",
       "side": 1,
       "message": "lagging *for*?",
+      "revId": "05610bbd66bfc067097d583b72842e276323fe5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "24a8e18f_75a10051",
+        "filename": "infra/services/gnumbd/inner_loop.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2014-06-24T00:52:41Z",
+      "side": 1,
+      "message": "e.g. \u0027Tag was lagging for refs/heads/master by 4...\u0027",
+      "parentUuid": "c4c1c553_77700aec",
       "revId": "05610bbd66bfc067097d583b72842e276323fe5d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -563,6 +1013,24 @@
     },
     {
       "key": {
+        "uuid": "649e596e_bab195e7",
+        "filename": "infra/services/gnumbd/inner_loop.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2014-06-24T00:52:41Z",
+      "side": 1,
+      "message": "Yeah it is. I\u0027ll rename to fast_forward_push",
+      "parentUuid": "e4db2937_f16c22da",
+      "revId": "05610bbd66bfc067097d583b72842e276323fe5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e4db2937_d0e9e590",
         "filename": "infra/services/gnumbd/inner_loop.py",
         "patchSetId": 11
@@ -574,6 +1042,24 @@
       "writtenOn": "2014-06-23T21:39:03Z",
       "side": 1,
       "message": "Enough with the clock references already :P",
+      "revId": "05610bbd66bfc067097d583b72842e276323fe5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "44a315b3_364a203c",
+        "filename": "infra/services/gnumbd/inner_loop.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2014-06-24T00:52:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e4db2937_d0e9e590",
       "revId": "05610bbd66bfc067097d583b72842e276323fe5d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -597,6 +1083,24 @@
     },
     {
       "key": {
+        "uuid": "24a8e18f_75e6607c",
+        "filename": "infra/services/gnumbd/inner_loop.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 266,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2014-06-24T00:52:41Z",
+      "side": 1,
+      "message": "Manual debugging. The deamon stops at the first sign of trouble. I don\u0027t expect these to be common.",
+      "parentUuid": "c4c1c553_e8c19b13",
+      "revId": "05610bbd66bfc067097d583b72842e276323fe5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e4c40963_9eff8112",
         "filename": "infra/services/gnumbd/inner_loop.py",
         "patchSetId": 11
@@ -614,6 +1118,24 @@
     },
     {
       "key": {
+        "uuid": "44a315b3_960aecee",
+        "filename": "infra/services/gnumbd/inner_loop.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 279,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2014-06-24T00:52:41Z",
+      "side": 1,
+      "message": "Switched this up a bit.",
+      "parentUuid": "e4c40963_9eff8112",
+      "revId": "05610bbd66bfc067097d583b72842e276323fe5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c4c1c553_083a57df",
         "filename": "infra/services/gnumbd/inner_loop.py",
         "patchSetId": 11
@@ -625,6 +1147,24 @@
       "writtenOn": "2014-06-23T21:49:59Z",
       "side": 1,
       "message": "huh? you are catching exceptions in time.sleep. It can only by something from signal handler (like KeyboardInterrupt).\n\nYou probably meant for this \u0027except\u0027 section to be before finally?",
+      "revId": "05610bbd66bfc067097d583b72842e276323fe5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "44a315b3_f64fb843",
+        "filename": "infra/services/gnumbd/inner_loop.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 299,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2014-06-24T00:52:41Z",
+      "side": 1,
+      "message": "no, I was intending to put more code here later, I\u0027ll take out the exception clause for now",
+      "parentUuid": "c4c1c553_083a57df",
       "revId": "05610bbd66bfc067097d583b72842e276323fe5d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -665,6 +1205,24 @@
     },
     {
       "key": {
+        "uuid": "649e596e_da36596d",
+        "filename": "infra/services/gnumbd/support/config_ref.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2014-06-24T00:52:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e4c40963_4ff1b148",
+      "revId": "05610bbd66bfc067097d583b72842e276323fe5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e4c40963_2f1555a3",
         "filename": "infra/services/gnumbd/support/config_ref.py",
         "patchSetId": 11
@@ -682,6 +1240,24 @@
     },
     {
       "key": {
+        "uuid": "649e596e_9a36911e",
+        "filename": "infra/services/gnumbd/support/config_ref.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2014-06-24T00:52:41Z",
+      "side": 1,
+      "message": "`in` uses __eq__ though, which is wrong for INVALID. Nothing equals INVALID, ever (not even INVALID), because we don\u0027t know that the two invalid things are invalid for the same reason.",
+      "parentUuid": "e4c40963_2f1555a3",
+      "revId": "05610bbd66bfc067097d583b72842e276323fe5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e4c40963_8fe66979",
         "filename": "infra/services/gnumbd/support/config_ref.py",
         "patchSetId": 11
@@ -693,6 +1269,24 @@
       "writtenOn": "2014-06-23T21:49:59Z",
       "side": 1,
       "message": "evil, breaks cached_property interface\n\nhow about:\n\nself.current.clear_cache()\n\nwhere clear_cache is a function attached to callable by cached_property decorator.",
+      "revId": "05610bbd66bfc067097d583b72842e276323fe5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "24a8e18f_9858590f",
+        "filename": "infra/services/gnumbd/support/config_ref.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2014-06-24T00:52:41Z",
+      "side": 1,
+      "message": "oh, actually.. I forgot that I already added this already to cached_property as __del__. Fixed.",
+      "parentUuid": "e4c40963_8fe66979",
       "revId": "05610bbd66bfc067097d583b72842e276323fe5d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -727,6 +1321,24 @@
       "writtenOn": "2014-06-23T21:39:03Z",
       "side": 1,
       "message": "These need leading underscores.",
+      "revId": "05610bbd66bfc067097d583b72842e276323fe5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "649e596e_c5e4ba4a",
+        "filename": "infra/services/gnumbd/support/data.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2014-06-24T00:52:41Z",
+      "side": 1,
+      "message": "Then pylint will yell at me... what\u0027s wrong with using the accessors?",
+      "parentUuid": "e4c40963_a910856f",
       "revId": "05610bbd66bfc067097d583b72842e276323fe5d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -784,6 +1396,24 @@
     },
     {
       "key": {
+        "uuid": "24a8e18f_b807dde7",
+        "filename": "infra/services/gnumbd/support/data.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2014-06-24T00:52:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e4db2937_eb0a6fef",
+      "revId": "05610bbd66bfc067097d583b72842e276323fe5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e4c40963_e498e495",
         "filename": "infra/services/gnumbd/support/data.py",
         "patchSetId": 11
@@ -795,6 +1425,24 @@
       "writtenOn": "2014-06-23T21:39:03Z",
       "side": 1,
       "message": "These data objects all have to_dict, alter, and from_raw. Consider having them all inherit from an abstract base class.",
+      "revId": "05610bbd66bfc067097d583b72842e276323fe5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "44a315b3_365f8053",
+        "filename": "infra/services/gnumbd/support/data.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2014-06-24T00:52:41Z",
+      "side": 1,
+      "message": "I\u0027m really not sure what that buys here, but ok...",
+      "parentUuid": "e4c40963_e498e495",
       "revId": "05610bbd66bfc067097d583b72842e276323fe5d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -818,6 +1466,24 @@
     },
     {
       "key": {
+        "uuid": "048d9d44_cef14306",
+        "filename": "infra/services/gnumbd/support/data.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2014-06-24T00:52:41Z",
+      "side": 1,
+      "message": "Yeah I knew that, but it\u0027s a poor choice though, because \u0027tag\u0027 has meaning in git.",
+      "parentUuid": "e4c40963_241c9c55",
+      "revId": "05610bbd66bfc067097d583b72842e276323fe5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c4c1c553_bdb443bf",
         "filename": "infra/services/gnumbd/support/data.py",
         "patchSetId": 11
@@ -835,6 +1501,24 @@
     },
     {
       "key": {
+        "uuid": "048d9d44_8e19fb93",
+        "filename": "infra/services/gnumbd/support/data.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2014-06-24T00:52:41Z",
+      "side": 1,
+      "message": "bleh, much not like. I\u0027m annoyed that hash and id are builtins, too, but I don\u0027t think the confusion is worth it.",
+      "parentUuid": "c4c1c553_bdb443bf",
+      "revId": "05610bbd66bfc067097d583b72842e276323fe5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e4db2937_8e4ad939",
         "filename": "infra/services/gnumbd/support/data.py",
         "patchSetId": 11
@@ -846,6 +1530,24 @@
       "writtenOn": "2014-06-23T21:39:03Z",
       "side": 1,
       "message": "Why allow footers/other_headers to be valid inputs to .alter() at all? Oh, this is confusing. I *think* that:\n* if foo_lines is in kwargs, it will override whatever was there previously.\n* if foos is in kwargs, it will get merged with the old foo_lines.\n\nThis is not documented anywhere as far as I can tell. It\u0027s also really really not clear why the in-place storage is a list of pairs, but the update format is a dictionary. They should probably both be OrderedDicts. Except then the in-place storage is mutable. Blargh.\n\nAt least justify the data types in comments so that future adventurers aren\u0027t as lost as I :)",
+      "revId": "05610bbd66bfc067097d583b72842e276323fe5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "44a315b3_79d1fb32",
+        "filename": "infra/services/gnumbd/support/data.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 262,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2014-06-24T00:52:41Z",
+      "side": 1,
+      "message": "Added words in places.",
+      "parentUuid": "e4db2937_8e4ad939",
       "revId": "05610bbd66bfc067097d583b72842e276323fe5d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -886,6 +1588,24 @@
     },
     {
       "key": {
+        "uuid": "048d9d44_0ea18b9c",
+        "filename": "infra/services/gnumbd/support/git.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2014-06-24T00:52:41Z",
+      "side": 1,
+      "message": "in what way is this not readable?\n\nWhen there are many of these, they stack up. I would much rather have\n\n  a \u003d property(lambda self: self._a)\n  b \u003d property(lambda self: self._b)\n  c \u003d property(lambda self: self._c)\n  d \u003d property(lambda self: self._d)\n\nThan:\n\n  @property\n  def a(self):\n    return self._a\n\n  @property\n  def b(self):\n    return self._b\n\n  @property\n  def d(self):\n    return self._c\n\n  @property\n  def d(self):\n    return self._d\n\n\nFind the bug :)",
+      "parentUuid": "240c6177_491565a2",
+      "revId": "05610bbd66bfc067097d583b72842e276323fe5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e4c40963_8ffd898d",
         "filename": "infra/services/gnumbd/support/git.py",
         "patchSetId": 11
@@ -897,6 +1617,24 @@
       "writtenOn": "2014-06-23T21:39:03Z",
       "side": 1,
       "message": "None, not INVALID?",
+      "revId": "05610bbd66bfc067097d583b72842e276323fe5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "048d9d44_6e720f66",
+        "filename": "infra/services/gnumbd/support/git.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2014-06-24T00:52:41Z",
+      "side": 1,
+      "message": "Having no parent is a perfectly fine state of affairs",
+      "parentUuid": "e4c40963_8ffd898d",
       "revId": "05610bbd66bfc067097d583b72842e276323fe5d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -920,6 +1658,24 @@
     },
     {
       "key": {
+        "uuid": "649e596e_e098cc95",
+        "filename": "infra/services/gnumbd/support/git.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2014-06-24T00:52:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e4c40963_6f110d24",
+      "revId": "05610bbd66bfc067097d583b72842e276323fe5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c4c1c553_a8e083ad",
         "filename": "infra/services/gnumbd/test/__main__.py",
         "patchSetId": 11
@@ -937,6 +1693,24 @@
     },
     {
       "key": {
+        "uuid": "048d9d44_0ea42b94",
+        "filename": "infra/services/gnumbd/test/__main__.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2014-06-24T00:52:41Z",
+      "side": 1,
+      "message": "yep",
+      "parentUuid": "c4c1c553_a8e083ad",
+      "revId": "05610bbd66bfc067097d583b72842e276323fe5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c4c1c553_a81243e5",
         "filename": "infra/services/gnumbd/testing_tools/ref_test_combination_finder.py",
         "patchSetId": 11
@@ -948,6 +1722,24 @@
       "writtenOn": "2014-06-23T21:39:03Z",
       "side": 1,
       "message": "if o[0] \u003d\u003d \u0027\u003d\u003d\u0027 \u003d\u003d o[1]:\n\nBut also are you sure that this doesn\u0027t parse to\nif True \u003d\u003d \u0027\u003d\u003d\u0027:\n?",
+      "revId": "05610bbd66bfc067097d583b72842e276323fe5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "048d9d44_6ecccf45",
+        "filename": "infra/services/gnumbd/testing_tools/ref_test_combination_finder.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2014-06-24T00:52:41Z",
+      "side": 1,
+      "message": "discussed offline, this parses to\n\nif o[0] \u003d\u003d o[1] and o[1] \u003d\u003d \u0027\u003d\u003d\u0027:\n\nexcept that o[1] is only evaluated once.\n\nhttps://docs.python.org/2/reference/expressions.html#not-in",
+      "parentUuid": "c4c1c553_a81243e5",
       "revId": "05610bbd66bfc067097d583b72842e276323fe5d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
