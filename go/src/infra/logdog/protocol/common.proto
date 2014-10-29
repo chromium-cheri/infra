@@ -1,0 +1,53 @@
+// Copyright (c) 2014 The Chromium Authors. All rights reserved.
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+
+package protocol;
+
+/*
+ * Individual log entry
+ */
+message LogEntry {
+  // The timestamp for these lines.
+  required uint64 timestamp = 1;
+  // The message index (unique within this log's SESSION:NAME).
+  required uint64 index = 2;
+
+  // (Text) The log lines. Newlines are not included.
+  repeated string lines = 3;
+
+  // The chunk data
+  optional bytes data = 4;
+}
+
+/*
+ * An message for a set of contiguous log records that belong to the same stream.
+ */
+message LogRecord {
+  // The log's session.
+  required string session = 1;
+  // The log's stream name.
+  required string name = 2;
+  // The stream's content type. This will correspond to the included log
+  // messages.
+  required string content_type = 3;
+  // If present and 'true', this is the last log in the stream. This field is
+  // used to indicate that the receiver may terminate/store the stream.
+  //
+  // Note that it's possible additional logs can arrive with the same name/id
+  // after a terminal message is sent for various reasons. The log receiver
+  // needs to handle this situation gracefully.
+  optional bool finished = 4;
+
+  // The log entries.
+  repeated LogEntry entries = 5;
+
+  // Arbitrary tags associated with this log record.
+  message Tag {
+    // The tag key.
+    required string key = 1;
+    // The tag value.
+    optional string value = 2;
+  }
+  repeated Tag tags = 6;
+}
