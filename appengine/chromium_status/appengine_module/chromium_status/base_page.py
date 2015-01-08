@@ -148,6 +148,7 @@ class BasePage(webapp.RequestHandler):
       'current_UTC_time': datetime.datetime.now(),
       'write_access': self.write_access,
       'user': self.user,
+      'logout_url': users.create_logout_url(self.request.url),
     }
     return template_values
 
