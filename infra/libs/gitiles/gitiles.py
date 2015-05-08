@@ -22,14 +22,17 @@ class GitilesError(Exception):
   pass
 
 
-def call_gitiles(url, response_format, netrc_path, max_attempts=10):
+def call_gitiles(url, response_format, netrc_path=None, max_attempts=10):
   """Invokes Gitiles API and parses the JSON result."""
   assert response_format in ('json', 'text'), (
       'response must be either json or text')
   assert '?' not in url, 'url must not have a query parameter (?)'
 
   http = httplib2.Http()
-  token = get_oauth_token_from_netrc(url, netrc_path)
+  headers = {}
+  if netrc_path:
+    token = get_oauth_token_from_netrc(url, netrc_path)
+    headers['Authorization'] = 'OAuth %s' % token
   attempt = 0
   while attempt < max_attempts:
     time.sleep(attempt)
@@ -38,7 +41,8 @@ def call_gitiles(url, response_format, netrc_path, max_attempts=10):
     response, content = http.request(
         '%s?format=%s' % (url, response_format),
         'GET',
-        headers={'Authorization': 'OAuth %s' % token})
+        headers=headers
+    )
     if response['status'] != '200':
       LOGGER.warning('GET %s failed with HTTP code %s', url, response['status'])
       if attempt != max_attempts:

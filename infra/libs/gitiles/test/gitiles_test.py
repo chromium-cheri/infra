@@ -92,3 +92,12 @@ class TestGitiles(auto_stub.TestCase):
           'http://twirly',
           'json',
           os.path.join(DATA_DIR, 'netrc'))
+
+  def testNoAuth(self):
+    with open(os.path.join(DATA_DIR, 'scripts_slave')) as f:
+      self.content = f.read()
+    result = gitiles.call_gitiles(
+        'http://twirly',
+        'json'
+    )
+    self.assertEqual(result['id'], '24a7f79e278700fab6dfd3866b1b8508c44ddb55')

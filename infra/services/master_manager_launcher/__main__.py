@@ -61,9 +61,6 @@ def parse_args():
   if args.json_file and args.json_gitiles:
     parser.error('Can\'t specify --json-file and --json-gitiles simultaneously')
 
-  if args.json_gitiles and not args.netrc:
-    parser.error('Must specify netrc location if using --json-gitiles.')
-
   if not args.json_gitiles and not args.json_file:
     parser.error('Must specify either --json-gitiles or --json-file.')
 
@@ -118,7 +115,7 @@ def main():
         args.json_file)
   else:
     desired_state_data = gitiles.call_gitiles(
-        args.json_gitiles, 'text', args.netrc)
+        args.json_gitiles, 'text', netrc_path=args.netrc)
     desired_state = desired_state_parser.parse_desired_state(desired_state_data)
 
   if args.verify:
