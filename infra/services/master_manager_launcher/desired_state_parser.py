@@ -28,7 +28,10 @@ def load_desired_state_file(filename):
 
 
 def parse_desired_state(data):
-  desired_state = json.loads(data)
+  try:
+    desired_state = json.loads(data)
+  except ValueError:
+    raise InvalidDesiredMasterState()
   if not desired_master_state_is_valid(desired_state):
     raise InvalidDesiredMasterState()
   return desired_state
