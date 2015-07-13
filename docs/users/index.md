@@ -9,7 +9,7 @@ found in the LICENSE file.
 ## User guides
 
 * [How to set up a new buildbot master](new_master.md)
-* [Recipes user guide](recipes.md)
+* [Recipes user guide](https://chromium.googlesource.com/chromium/tools/build/+/master/third_party/recipe_engine/doc/user_guide.md)
 * [The builders.pyl file format for masters](builders.pyl.md)
 
 ## Other topics
