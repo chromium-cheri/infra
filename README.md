@@ -9,7 +9,7 @@ found in the LICENSE file.
 Welcome to the Chrome Infra repository!
 
 Wondering where to start? Checkout [General Chrome Infrastructure
-documentation](doc/index.md). The rest of the doc is specific to this repo.
+documentation](docs/index.md). The rest of the doc is specific to this repo.
 
 ## Entry points
 

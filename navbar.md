@@ -12,10 +12,10 @@ https://gerrit.googlesource.com/gitiles/+/master/Documentation/markdown.md#Navig
 
 # Chrome infrastructure
 
-* [Home](/doc/index.md)
-* [Users](/doc/users/index.md)
-* [Developers](/doc/developers.md)
-* [Troopers](/doc/troopers.md)
+* [Home](/docs/index.md)
+* [Users](/docs/users/index.md)
+* [Developers](/docs/developers.md)
+* [Troopers](/docs/troopers.md)
 
-[home]: /doc/index.md
-[logo]: /doc/images/chrome-infra-logo-32x32.png
+[home]: /docs/index.md
+[logo]: /docs/images/chrome-infra-logo-32x32.png
