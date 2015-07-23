@@ -35,7 +35,7 @@ found in the LICENSE file-->
   <template id="temp">
     <paper-drawer-panel id="paperDrawerPanel">
       <div drawer id="drawer">
-        <img id="chromeInfraImg" 
+        <img id="chromeInfraImg"
         src="../../images/chrome-infra-logo-200x200.png"
         alt="chrome_infra_icon">
         <project-dropdown pname="{{project}}"></project-dropdown>
@@ -49,7 +49,7 @@ found in the LICENSE file-->
             <iron-icon icon="help"></iron-icon>
             <span>Help</span>
           </paper-item>
- 
+
           <paper-item id="feedbackItem" on-click="feedbackClicked">
             <iron-icon icon="mail"></iron-icon>
             <span>Feedback</span>
@@ -63,7 +63,7 @@ found in the LICENSE file-->
           <paper-icon-button id="paperToggle" icon="menu" paper-drawer-toggle>
           </paper-icon-button>
           <span class="flex"></span>
-          <google-signin id="s" raised toggles elevation="4" client-id="{{clientID}}" 
+          <google-signin id="s" raised toggles elevation="4" client-id="{{clientID}}"
           scopes="https://www.googleapis.com/auth/userinfo.email"></google-signin>
           <paper-icon-button id="refresh" icon="refresh" on-click="refresh">
           </paper-icon-button>
@@ -80,14 +80,14 @@ found in the LICENSE file-->
           <iron-pages selected="0">
 
             <div>
-              <console-home project-name="{{project}}"></console-home>            
+              <console-home project-name="{{project}}"></console-home>
             </div>
 
             <div>
               <paper-material class="paper" elevation="1">
                 <div class="paperContent">
                   <h2>Help</h2>
-                  <p><a href="https://chromium.googlesource.com/infra/infra/+/master/docs/index.md" 
+                  <p><a href="https://chromium.googlesource.com/infra/infra/+/master/doc/index.md"
                   target="_blank">Chrome Infrastructure Documentation</a></p>
                 </div>
               </paper-material>
@@ -97,7 +97,7 @@ found in the LICENSE file-->
               <paper-material class="paper" elevation="1">
                 <div class="paperContent">
                   <h2>Feedback</h2>
-                  <p><a href="https://sites.google.com/a/chromium.org/dev/developers/testing/contacting-a-trooper" 
+                  <p><a href="https://sites.google.com/a/chromium.org/dev/developers/testing/contacting-a-trooper"
                   target="_blank">
                   File a bug to Chromium troopers.</a></p>
                 </div>
@@ -123,7 +123,7 @@ found in the LICENSE file-->
           value: "422368769108-rfeessef0hqvn4vki2kek098mvodp01h.apps.googleusercontent.com"
         }
       },
-  
+
       listeners: {
         'selected': 'homeClicked',
         'google-signin-success': 'signinSuccess',
@@ -157,7 +157,7 @@ found in the LICENSE file-->
 
       signinSuccess: function() {
         console.log('SignIn');
-        user = gapi.auth2.getAuthInstance().currentUser.get();   
+        user = gapi.auth2.getAuthInstance().currentUser.get();
       },
     });
 
