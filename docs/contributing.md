@@ -1,4 +1,4 @@
-# Contributing to infra.git
+# Contributing to infra repositories.
 
 [TOC]
 
@@ -41,15 +41,6 @@ If Gerrit is the only codereview you use for a given repo, install
 [commit-msg hook](https://gerrit.googlecode.com/svn/documentation/2.0/cmd-hook-commit-msg.html)
 to avoid copying Change-Id.
 
-## Deployment process
-
-As of July 2015 there is no formal deployment process. To make your
-changes live, you have to ask on chrome-troopers@google.com.
-
-## How to add a dependency
-
-Sometimes it is necessary to add a new Python package to the virtual
-environment. See instructions in [/bootstrap/](../bootstrap/README.md).
 
 ## Troubleshooting
 
@@ -82,3 +73,8 @@ If that is insufficient, then do this:
     rm -rf .git/svn
     git checkout master
     git svn fetch
+
+## See also
+
+* [Deployment of code](deployment.md)
+* [Adding a Python dependency to infra.git](../bootstrap/README.md)
