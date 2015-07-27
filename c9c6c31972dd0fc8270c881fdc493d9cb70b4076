@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4d9d1a6f_2bc39503",
+        "filename": "docs/contributing.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1113494
+      },
+      "writtenOn": "2015-07-27T16:45:54Z",
+      "side": 1,
+      "message": "Note that git cl upload works when gerrit is configured in codereview.settings. Let me point out that it\u0027s pretty bad practice in general to use a difference code review tool than the one chosen by the team. It makes looking for reviews more complicated.",
+      "range": {
+        "startLine": 28,
+        "startChar": 16,
+        "endLine": 28,
+        "endChar": 22
+      },
+      "revId": "c9c6c31972dd0fc8270c881fdc493d9cb70b4076",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
