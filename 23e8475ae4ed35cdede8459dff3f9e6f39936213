@@ -25,6 +25,29 @@
     },
     {
       "key": {
+        "uuid": "8dbd52cc_0dfc25a9",
+        "filename": "docs/users/services/documenting.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1002931
+      },
+      "writtenOn": "2015-07-27T17:53:28Z",
+      "side": 1,
+      "message": "Maybe reword this to say \"example\" rather than \"how it looks like\"?  So something like \"Is there an example of another public project I can follow?\"",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 71
+      },
+      "revId": "23e8475ae4ed35cdede8459dff3f9e6f39936213",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2da466b9_65bf8c4c",
         "filename": "docs/users/services/hello_world.md",
         "patchSetId": 2
