@@ -22,6 +22,30 @@
       "revId": "c9c6c31972dd0fc8270c881fdc493d9cb70b4076",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "879c532b_9bceeba6",
+        "filename": "docs/contributing.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2015-08-07T19:37:11Z",
+      "side": 1,
+      "message": "I\u0027ve removed gerrit section because we don\u0027t use gerrit for our repos.",
+      "parentUuid": "4d9d1a6f_2bc39503",
+      "range": {
+        "startLine": 28,
+        "startChar": 16,
+        "endLine": 28,
+        "endChar": 22
+      },
+      "revId": "c9c6c31972dd0fc8270c881fdc493d9cb70b4076",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
