@@ -20,5 +20,9 @@ Runs builds and tests. Enables Chromium CI and tryserver.
 * [Simpler builder configuration](builders.pyl.md)
 * [Infra steps in the builds](steps.md)
 
+[master.chromium.win]: https://build.chromium.org/p/chromium.win
+[master.tryserver.chromium.linux]: https://build.chromium.org/p/tryserver.chromium.linux
+[master.clint.v8]: https://build.chromium.org/p/clint.v8
+[master.tryserver.v8]: https://build.chromium.org/p/tryserver.v8
 [go/chrome-infra-mastermap]: http://go/chrome-infra-mastermap
 [go/botmap]: http://go/botmap

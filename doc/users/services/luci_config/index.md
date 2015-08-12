@@ -67,3 +67,7 @@ A project declares its visibility in `project.cfg` configuration file in
 
 Means the project is public. If not set, it is visible only to a whitelist of
 trusted services.
+
+## See also
+
+* [FAQ](faq.md)

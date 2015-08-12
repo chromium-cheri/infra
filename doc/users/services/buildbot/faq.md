@@ -60,7 +60,7 @@ impersonate locally.
 Use [buildbucket](/appengine/cr-buildbucket/README.md) to schedule builds and
 check their status:
 
-1.  [Create a build bucket](/appengine/cr-buildbucket/faq.md#How-to-create-a-new-bucket)
+1.  [Create a build bucket](/appengine/cr-buildbucket/doc/faq.md#How-to-create-a-new-bucket)
 2.  Set `buildbucket_bucket` attribute in your [builders.pyl](builders.pyl.md)
 3.  Call [buildbucket.put](https://cr-buildbucket.appspot.com/_ah/api/explorer/#p/buildbucket/v1/buildbucket.put).
 4.  Check that your build was created using [buildbucket.get] or
