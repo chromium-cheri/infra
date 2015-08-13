@@ -62,7 +62,7 @@ check their status:
 
 1.  [Create a build bucket](/appengine/cr-buildbucket/doc/faq.md)
 2.  Set `buildbucket_bucket` attribute in your [builders.pyl](builders.pyl.md)
-3.  Call [buildbucket.put](https://cr-buildbucket.appspot.com/_ah/api/explorer/#p/buildbucket/v1/buildbucket.put).
+3.  Call [buildbucket.put].
 4.  Check that your build was created using [buildbucket.get] or
     [buildbucket.search].
 5.  Buildbot master will poll the build and schedule it on buildbot.
