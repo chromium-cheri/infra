@@ -1,27 +1,19 @@
-# Chrome Infra Configuration service (luci-config)
+# Luci-config
 
-* Owner: nodir@
-* Prod instance: luci-config.appspot.com
+Stores a registery of projects.
+Imports config files from repos and provides unified API to read them.
+
+*   Locations
+    *   Prod instance: [luci-config.appspot.com](http://luci-config.appspot.com)
+*   [Documentation](doc.md)
+*   [Design Doc](http://go/luci-config)
+*   [API](https://luci-config.appspot.com/_ah/api/explorer#p/config/v1/)
+*   Safe to use for internal projects: yes, has ACLs.
+*   Has SLA: no.
+*   Crbug label: [Infra-Config](https://code.google.com/p/chromium/issues/list?q=Infra%3DConfig)
+*   Owner: nodir@
 
 [TOC]
-
-## Overview
-
-* Stores a registry of projects (clients) and chrome infra services
-* Gathers configuration files scattered across repositories and provides unified
-  API to discover and read them.
-* Validates config files
-
-Non-chromium detailed documentation can be found on
-[GitHub](https://github.com/luci/luci-py/tree/master/appengine/config_service).
-This page explains specifics of chromium's instance.
-
-## Project registry
-
-Projects that want to use CQ or BuildBucket must be registered in
-[projects.cfg](https://chrome-internal.googlesource.com/infradata/config/+/master/configs/luci-config/projects.cfg).
-
-Send a CL or file a bug to nodir@ or sergiyb@.
 
 ## Import
 
@@ -40,18 +32,7 @@ Luci-config imports config files from
 ConfigSet->Location mapping can be found by calling
 [get_mapping API](https://luci-config.appspot.com/_ah/api/explorer#p/config/v1/config.get_mapping).
 
-## Who uses it?
-
-* CQ [reads cq.cfg files](https://luci-config.appspot.com/_ah/api/explorer#p/config/v1/config.get_ref_configs?path=cq.cfg),
-  discovers projects and reads a list of builders to trigger
-* [BuildBucket](https://cr-buildbucket.appspot.com)
-  [reads cr-buildbucket.cfg](https://luci-config.appspot.com/_ah/api/explorer#p/config/v1/config.get_project_configs?path=cr-buildbucket.cfg),
-  discovers and registers buckets.
-* [CIA](https://chrome-infra-auth.appspot.com) reads
-  [its configs](https://chrome-internal.googlesource.com/infradata/config/+/master/configs/chrome-infra-auth/)
-  and updates its internal state.
-
-## Validation
+### Validation
 
 * luci-config validates
   [its owns configs](https://chrome-internal.googlesource.com/infradata/config/+/master/configs/luci-config),
@@ -76,3 +57,17 @@ and ereporter2 sends an email to
 [config-ereporeter2-config group](https://chrome-infra-auth.appspot.com/auth/groups#config-ereporter2-reports)
 with max an hour latency. The plan is to implement presubmit check for configs
 through luci-config API, and maybe send an email to a commit author.
+
+## Security
+
+A project declares its visibility in `project.cfg` configuration file in
+`infra/config` branch:
+
+    access: "group:all"
+
+Means the project is public. If not set, it is visible only to a whitelist of
+trusted services.
+
+## See also
+
+* [FAQ](faq.md)
