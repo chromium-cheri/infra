@@ -17,8 +17,12 @@ it and report a result back.
 
 ## Buildbot
 
-Buildbot is integrated with buildbot, you can use buildbucket as your cloud API
-to buildbot, e.g. schedule, cancel, search builds and check their build results.
+Buildbucket is integrated with buildbot. You can schedule, cancel, search for
+buildbot builds and check their results using buildbucket API.
 
 [go/buildbucket-design]: http://go/buildbucket-design
 [go/buildbucket]: http://go/buildbucket
+
+## See also
+
+* [FAQ](doc/faq.md)

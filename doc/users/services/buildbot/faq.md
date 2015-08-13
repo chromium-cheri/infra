@@ -61,12 +61,14 @@ Use [buildbucket](/appengine/cr-buildbucket/README.md) to schedule builds and
 check their status:
 
 1.  [Create a build bucket](/appengine/cr-buildbucket/doc/faq.md)
-2.  Set `buildbucket_bucket` attribute in your [builders.pyl](builders.pyl.md)
-3.  Call [buildbucket.put](https://cr-buildbucket.appspot.com/_ah/api/explorer/#p/buildbucket/v1/buildbucket.put).
-4.  Check that your build was created using [buildbucket.get] or
+1.  Set `buildbucket_bucket` attribute in your [builders.pyl](builders.pyl.md)
+1.  Set `service_account_file` attribute in your [builders.pyl](builders.pyl.md)
+    [File a bug][master-service-account-bug]
+1.  Call [buildbucket.put].
+1.  Check that your build was created using [buildbucket.get] or
     [buildbucket.search].
-5.  Buildbot master will poll the build and schedule it on buildbot.
-6.  When the buildbot build is completed, buildbucket build will be updated.
+1.  Buildbot master will poll the build and schedule it on buildbot.
+1.  When the buildbot build is completed, buildbucket build will be updated.
 
 ## How to write a build/test script?
 
@@ -76,3 +78,4 @@ Use [recipes](../../recipes.md)
 [buildbucket.get]: https://cr-buildbucket.appspot.com/_ah/api/explorer/#p/buildbucket/v1/buildbucket.get
 [buildbucket.search]: https://cr-buildbucket.appspot.com/_ah/api/explorer/#p/buildbucket/v1/buildbucket.search
 [go/bug-a-trooper]: http://go/bug-a-trooper
+[master-service-account-bug]: https://code.google.com/p/chromium/issues/entry?cc=nodir@chromium.org&labels=Infra-Buildbucket,Restrict-View-Google&summary=Service%20account%20[short%20name]%20for%20master.[master_name]&comment=Please%20provide%20a%20service%20account%20json%20key%20file%20%22service-account-[short%20name].json%22%20for%20[master%20name]%0A%0APlease%20remove%20Restrict-View-Google%20label%20if%20this%20not%20for%20an%20internal%20master.

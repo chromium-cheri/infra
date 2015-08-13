@@ -13,6 +13,27 @@ Runs builds and tests. Enables Chromium CI and tryserver.
 *   Safe to use for internal projects: yes
 *   Owner: infra-dev@chromium.org, chrome-infrastructure-team@google.com
 
+## Configuration
+
+Master configurations are stored in
+[build.git/masters/](https://chromium.googlesource.com/chromium/tools/build/+/master/masters/)
+and [build.git/masters/](https://chrome-internal.googlesource.com/chrome/tools/build/+/master/masters/)
+
+New masters are normally configured using [builders.pyl](builders.pyl.md).
+
+Build/test scripts are written using [recipes](../../recipes.md).
+
+## Security
+
+Groups of buildbot masters are isolated from each other by VLANs.
+Buildbot masters and slaves within the same VLAN have network access to each
+other.
+
+## Limitations
+
+* Buildbot does not scale with the number of builds and slaves.
+* Buildbot master has to be restarted on every configuration change.
+
 ## See also
 
 * [go/botmap]: list of all build slaves.

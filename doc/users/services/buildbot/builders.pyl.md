@@ -133,7 +133,7 @@ their scheduler set to `None`, so, equivalently, if any of the builders
 have their scheduler set to `None`, this field must be present.
 
 If set, it should contain the string value of the
-[buildbucket bucket](/appengine/cr-buildbucket/index.md) created for this
+[buildbucket bucket](/appengine/cr-buildbucket/README.md) created for this
 buildbot master. If it is not set, it defaults to `None`. By convention, buckets
 are named to match the master name, e.g. "master.tryserver.nacl".
 
