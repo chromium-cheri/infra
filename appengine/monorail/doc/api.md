@@ -17,13 +17,13 @@ In details, API provides the following methods to read/write user/issue/comment 
 * Description: Create a new user group.
 * Permission: The requester has permission to create groups.
 * Parameters:
-  * groupName(required, string): The name of the group to create.
-  * who_can_view_members(required, string): The visibility setting of the group. Available options are 'ANYONE', 'MEMBERS' and 'OWNERS'.
-  * ext_group_type(optional, string): The type of the source group if the new group is imported from the source. Available options are 'BAGGINS', 'CHROME_INFRA_AUTH' and 'MDB'.
+	* groupName(required, string): The name of the group to create.
+	* who_can_view_members(required, string): The visibility setting of the group. Available options are 'ANYONE', 'MEMBERS' and 'OWNERS'.
+	* ext_group_type(optional, string): The type of the source group if the new group is imported from the source. Available options are 'BAGGINS', 'CHROME_INFRA_AUTH' and 'MDB'.
 * Return message:
-  * groupID(int): The ID of the newly created group. 
+	* groupID(int): The ID of the newly created group. 
 * Error code:
-  * 403: The requester has no permission to create a group.
+	* 403: The requester has no permission to create a group.
 
 ## monorail.groups.get
 
