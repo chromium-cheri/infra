@@ -7,7 +7,7 @@ Monorail API v1 aims to provide nearly identical interface to Google Code issue 
 * [Design doc](https://docs.google.com/document/d/1FcmDVP5PwlMHi3ozi98lgK1E-ZU7WWrLYN8g9KIwnbU)
   
   
-  	
+
 In details, API provides the following methods to read/write user/issue/comment objects in Monorail:
 
 [TOC]
@@ -28,11 +28,16 @@ In details, API provides the following methods to read/write user/issue/comment 
 ## monorail.groups.get
 
 * Description: Get a group's settings and users.
-* Permission: The requester has permission to vuew this group.
+* Permission: The requester has permission to view this group.
 * Parameters:
-  - groupName(required, string): The name of the group to view.
+	* groupName(required, string): The name of the group to view.
 * Return message:
-  - groupID(int): The ID of the newly created group.
-  - groupSettings(dict): 
+	* groupID(int): The ID of the newly created group.
+	* groupSettings(dict):
+		* groupName(string): The name of the group.
+		* last_sync_time(int): The timestamp when the group was last synced from the source. This field is only meaningful for groups with ext_group_type set.
+		* who_can_view_members(string): The visibility setting of the group.
+	* groupOwners(list): A list of group owners' emails.
+	* groupMembers(list): A list of group members' emails.
 * Error code:
-  - 403: The requester has no permission to view this group.
+	* 403: The requester has no permission to view this group.
