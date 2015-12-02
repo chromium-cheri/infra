@@ -5,9 +5,9 @@ Monorail API v1 aims to provide nearly identical interface to Google Code issue 
 * [One-page getting started](https://docs.google.com/document/d/1Loz3NIqpTrKWLR5rV3tNGLl-7Rn9ZyrmG9MFOft35Pc)
 * [Code example in python](query_issues.py)
 * [Design doc](https://docs.google.com/document/d/1FcmDVP5PwlMHi3ozi98lgK1E-ZU7WWrLYN8g9KIwnbU)
-  
-  
-  
+	
+
+	
 In details, API provides the following methods to read/write user/issue/comment objects in Monorail:
 
 [TOC]
