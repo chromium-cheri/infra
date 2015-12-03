@@ -14,12 +14,8 @@ DISCOVERY_URL = (
 # Get credentials to authorize http object
 storage = Storage('Your-local-credential-file')
 storage.acquire_lock()
-try:
-  credentials = storage.locked_get()
-finally:
-  storage.release_lock()
-http = httplib2.Http()
-http = credentials.authorize(http)
+credentials = storage.get()
+http = credentials.authorize(httplib2.Http())
 
 # Create monorail client using Google APIs Client for Python
 monorail = apiclient.discovery.build(
