@@ -320,52 +320,52 @@ This API provides the following methods to read/write user/issue/comment objects
 * Description:  Delete a component.
 * Permission: The requester needs permission to edit the requested component.
 * Parameters:
-  * projectId(required, string): The name of the project.
-  * componentPath(required, string): The full path of the component to delete.
+	* projectId(required, string): The name of the project.
+	* componentPath(required, string): The full path of the component to delete.
 * Return message: None.
 * Error code:
-  * 403: The requester has no permission to delete this component, or tries to delete component that has subcomponents.
-  * 404: The component does not exist, or the project does not exist.
+	* 403: The requester has no permission to delete this component, or tries to delete component that has subcomponents.
+	* 404: The component does not exist, or the project does not exist.
 
 ## monorail.components.list
 
 * Description:  List all components of a given project.
 * Permission: None.
 * Parameters:
-  * projectId(required, string): The name of the project.
+	* projectId(required, string): The name of the project.
 * Return message:
-  * components(list of dict):
-    * componentId(int): The ID of the new component.
-    * projectName(string): The name of the project this new component belongs to.
-    * componentPath(string): The full path of the component.
-    * description(string): Description of the new component.
-    * admin(list of string): A list of user emails who can administer this component.
-    * cc(list of string): A list of user emails who will be added to cc list when this component is added to an issue.
-    * deprecated(boolean): A flag indicating whether this component is deprecated.
-    * created(datetime): Created datetime.
-    * creator(string): Email of the creator.
-    * modified(datetime): Last modified datetime.
-    * modifier(string): Email of last modifier.
+	* components(list of dict):
+		* componentId(int): The ID of the new component.
+		* projectName(string): The name of the project this new component belongs to.
+		* componentPath(string): The full path of the component.
+		* description(string): Description of the new component.
+		* admin(list of string): A list of user emails who can administer this component.
+		* cc(list of string): A list of user emails who will be added to cc list when this component is added to an issue.
+		* deprecated(boolean): A flag indicating whether this component is deprecated.
+		* created(datetime): Created datetime.
+		* creator(string): Email of the creator.
+		* modified(datetime): Last modified datetime.
+		* modifier(string): Email of last modifier.
 * Error code:
-  * 403: The requester has no permission to delete this component, or tries to delete component that has subcomponents.
-  * 404: The project does not exist.
+	* 403: The requester has no permission to delete this component, or tries to delete component that has subcomponents.
+	* 404: The project does not exist.
 
 ## monorail.components.update
 
 * Description:  Update a component.
 * Permission: The requester needs permission to edit the requested component.
 * Parameters:
-  * projectId(required, string): The name of the project.
-  * componentPath(required, string): The full path of the component to delete.
-  * updates(list of dict):
-    * field(required, string): Component field to update. Available options are 'LEAF_NAME', 'DESCRIPTION', 'ADMIN', 'CC' and 'DEPRECATED'.
-    * leafName(string): The new leaf name of the component.
-    * description(string): The new description of the component.
-    * admin(list of string): The new list of user emails who can administer this component.
-    * cc (list of string): The new list of user emails who will be added to cc list when this component is added to an issue.
-    * deprecated(boolean): The new boolean value indicating whether this component is deprecated.
+	* projectId(required, string): The name of the project.
+	* componentPath(required, string): The full path of the component to delete.
+	* updates(list of dict):
+		* field(required, string): Component field to update. Available options are 'LEAF_NAME', 'DESCRIPTION', 'ADMIN', 'CC' and 'DEPRECATED'.
+		* leafName(string): The new leaf name of the component.
+		* description(string): The new description of the component.
+		* admin(list of string): The new list of user emails who can administer this component.
+		* cc (list of string): The new list of user emails who will be added to cc list when this component is added to an issue.
+		* deprecated(boolean): The new boolean value indicating whether this component is deprecated.
 * Return message: None.
 * Error code:
-  * 400: The new component name is invalid or already in use.
-  * 403: The requester has no permission to edit this component.
-  * 404: The component does not exist, or the project does not exist.
+	* 400: The new component name is invalid or already in use.
+	* 403: The requester has no permission to edit this component.
+	* 404: The component does not exist, or the project does not exist.
