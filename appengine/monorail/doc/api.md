@@ -290,30 +290,30 @@ This API provides the following methods to read/write user/issue/comment objects
 * Description:  Create a component.
 * Permission: The requester needs permission to edit the requested project.
 * Parameters:
-  * projectId(required, string): The name of the project.
-  * componentName(required, string): The leaf name of the component to create.
-  * body(dict):
-    * parentPath(string): Path of the parent component.
-    * description(string): Description of the new component.
-    * admin(list of string): A list of user emails who can administer this component.
-    * cc(list of string): A list of user emails who will be added to cc list when this component is added to an issue.
-    * deprecated(boolean): A flag indicating whether this component is deprecated. The default is False.
+	* projectId(required, string): The name of the project.
+	* componentName(required, string): The leaf name of the component to create.
+	* body(dict):
+		* parentPath(string): Path of the parent component.
+		* description(string): Description of the new component.
+		* admin(list of string): A list of user emails who can administer this component.
+		* cc(list of string): A list of user emails who will be added to cc list when this component is added to an issue.
+		* deprecated(boolean): A flag indicating whether this component is deprecated. The default is False.
 * Return message:
-  * componentId(int): The ID of the new component.
-  * projectName(string): The name of the project this new component belongs to.
-  * componentPath(string): The full path of the component.
-  * description(string): Description of the new component.
-  * admin(list of string): A list of user emails who can administer this component.
-  * cc(list of string): A list of user emails who will be added to cc list when this component is added to an issue.
-  * deprecated(boolean): A flag indicating whether this component is deprecated.
-  * created(datetime): Created datetime.
-  * creator(string): Email of the creator.
-  * modified(datetime): Last modified datetime.
-  * modifier(string): Email of last modifier.
+	* componentId(int): The ID of the new component.
+	* projectName(string): The name of the project this new component belongs to.
+	* componentPath(string): The full path of the component.
+	* description(string): Description of the new component.
+	* admin(list of string): A list of user emails who can administer this component.
+	* cc(list of string): A list of user emails who will be added to cc list when this component is added to an issue.
+	* deprecated(boolean): A flag indicating whether this component is deprecated.
+	* created(datetime): Created datetime.
+	* creator(string): Email of the creator.
+	* modified(datetime): Last modified datetime.
+	* modifier(string): Email of last modifier.
 * Error code:
-  * 400: The component name is invalid or already in use.
-  * 403: The requester has no permission to create components in the project.
-  * 404: The parent component does not exist, or the project does not exist.
+	* 400: The component name is invalid or already in use.
+	* 403: The requester has no permission to create components in the project.
+	* 404: The parent component does not exist, or the project does not exist.
 
 ## monorail.components.delete
 
