@@ -293,7 +293,7 @@ This API provides the following methods to read/write user/issue/comment objects
 	* projectId(required, string): The name of the project.
 	* componentName(required, string): The leaf name of the component to create.
 	* body(dict):
-		* parentPath(string): Path of the parent component.
+		* parentPath(string): Full path of the parent component.
 		* description(string): Description of the new component.
 		* admin(list of string): A list of user emails who can administer this component.
 		* cc(list of string): A list of user emails who will be added to cc list when this component is added to an issue.
