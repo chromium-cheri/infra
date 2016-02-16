@@ -107,6 +107,7 @@ This API provides the following methods to read/write user/issue/comment objects
 			* blockedOn(list of string): The ID of the issues on which the current issue is blocked.
 			* blocking(list of string): The ID of the issues which the current issue is blocking.
 			* mergedInto(string): The ID of the issue to merge into.
+			* components(list of string): The components to add/remove.
 * Return message:
 	* author(dict):
 		* htmlLink(string): The link to the author profile.
@@ -183,6 +184,7 @@ This API provides the following methods to read/write user/issue/comment objects
 	* projectId(string): The name of the project.
 	* canComment(boolean): Whether the requester can comment on this issue.
 	* canEdit(boolean): Whether the requester can edit this issue.
+	* components(list of string): Components of the issue.
 * Error code:
 	* 403: The requester has no permission to view this issue.
 	* 404: The issue does not exist.
@@ -203,6 +205,7 @@ This API provides the following methods to read/write user/issue/comment objects
 		* owner(dict): The owner of this issue.
 		* status(string): Status of this issue.
 		* summary(string): Summary of this issue.
+		* components(list of string): Components of this issue.
 * Return message:
 	* id(int): ID of this issue.
 	* summary(string): Summary of this issue.
