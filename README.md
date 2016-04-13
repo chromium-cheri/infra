@@ -36,3 +36,10 @@ documentation](doc/index.md). The rest of this page is specific to this repo.
         * the list of CLs that made this push necessary
         * the output of the `git push` command
 
+
+## Use Gerrit for codreview
+
+TODO(tandrii): how do we register all the cc-ed folks?
+
+    git cl upload --gerrit --bypass-hooks --squash
+
