@@ -36,3 +36,7 @@ documentation](doc/index.md). The rest of this page is specific to this repo.
         * the list of CLs that made this push necessary
         * the output of the `git push` command
 
+
+## Use Gerrit for codereview
+
+    git cl upload --gerrit --bypass-hooks --squash
