@@ -16,6 +16,24 @@
       "revId": "78bb336549923004c338219635fe1a30b2b7679d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2831d982_16555cb5",
+        "filename": "appengine/chromium_try_flakes/handlers/test/flake_issues_test.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1116954
+      },
+      "writtenOn": "2016-05-02T18:51:42Z",
+      "side": 1,
+      "message": "No, this is one comment for all 3. Ignoring steps is because both #1 and #2 are present. Checking the suffixes is because of \"aa\", \"xx\", and \"yy\", \"bb\" in their names and summary step without suffix in #3 is correctly handled in a sense that we ignore it as well given that we have #1 and #2.",
+      "parentUuid": "48060dd1_d7ecdca1",
+      "revId": "78bb336549923004c338219635fe1a30b2b7679d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
