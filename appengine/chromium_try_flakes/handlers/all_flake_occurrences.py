@@ -2,6 +2,7 @@
 # Use of this source code is governed by a BSD-style license that can be
 # found in the LICENSE file.
 
+from google.appengine.api import users
 from google.appengine.ext import ndb
 from google.appengine.ext.webapp import template
 
@@ -97,3 +98,32 @@ class AllFlakeOccurrences(webapp2.RequestHandler):  # pragma: no cover
       return
 
     self.response.write(show_all_flakes(flake, bug_friendly))
+
+class OverrideIssueId(webapp2.RequestHandler):
+  def get(self):
+    # 'login: required' in app.yaml guanrantees that we'll get a valid user here
+    if not users.get_current_user().email().endswith('@chromium.org'):
+      self.response.set_status(401)
+      self.response.write(
+          'Please login with your chromium.org account. <a href="%s">Logout'
+          '</a>.' % users.create_logout_url(self.request.url))
+      return
+
+    try:
+      issue_id = int(self.request.get('issue_id'))
+    except Exception as e:
+      self.response.set_status(400)
+      self.response.write('Failed to parse issue id as an integer:<br/>%s' % e)
+      return
+
+    if issue_id < 0:
+      self.response.set_status(400)
+      self.response.write('Issue ID must be positive.')
+      return
+
+    key = self.request.get('key')
+    flake = ndb.Key(urlsafe=key).get()
+    flake.issue_id = issue_id
+    flake.put()
+
+    self.redirect('/all_flake_occurrences?key=%s' % key)
