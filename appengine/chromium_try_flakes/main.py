@@ -23,6 +23,7 @@ from handlers.cron_dispatch import CronDispatch
 from handlers.index import Index
 from handlers.post_comment import PostComment
 from handlers.all_flake_occurrences import AllFlakeOccurrences
+from handlers.all_flake_occurrences import OverrideIssueId
 from handlers.search import Search
 from handlers import flake_issues
 
@@ -30,6 +31,7 @@ handlers = [
   (r'/', Index),
   (r'/post_comment', PostComment),
   (r'/all_flake_occurrences', AllFlakeOccurrences),
+  (r'/override_issue_id', OverrideIssueId),
   (r'/search', Search),
   (r'/cron/(.*)', CronDispatch),
   (r'/issues/process/(.*)', flake_issues.ProcessIssue),
