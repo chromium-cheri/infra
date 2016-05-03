@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6d53e355_7898e179",
+        "filename": "appengine/chromium_try_flakes/handlers/flake_issues.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 617,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2016-05-03T20:56:34Z",
+      "side": 1,
+      "message": "ah, i see. So 0 is valid value that means create new issue.",
+      "revId": "f8a2943503ee13f13e864d9a66799beff558d9fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "edfb5384_6c983b7a",
+        "filename": "appengine/chromium_try_flakes/handlers/flake_issues.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 619,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2016-05-03T20:56:34Z",
+      "side": 1,
+      "message": "nit: or 0",
+      "revId": "f8a2943503ee13f13e864d9a66799beff558d9fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cdf68f9d_ebab7182",
+        "filename": "appengine/chromium_try_flakes/handlers/flake_issues.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 629,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2016-05-03T20:56:34Z",
+      "side": 1,
+      "message": "s/Monorail/issue tracker",
+      "revId": "f8a2943503ee13f13e864d9a66799beff558d9fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
