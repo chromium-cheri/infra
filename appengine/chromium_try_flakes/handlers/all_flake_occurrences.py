@@ -5,6 +5,7 @@
 from google.appengine.ext import ndb
 from google.appengine.ext.webapp import template
 
+from issue_tracker import issue_tracker_api
 from model.flake import Flake
 
 import datetime
