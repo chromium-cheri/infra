@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4d0b7f61_af3fb9a3",
+        "filename": "appengine/chromium_try_flakes/status/cq_status.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1002740
+      },
+      "writtenOn": "2016-05-04T15:47:24Z",
+      "side": 1,
+      "message": "nit: More pythonic to just say occurrences_to_remove .",
+      "range": {
+        "startLine": 191,
+        "startChar": 39,
+        "endLine": 191,
+        "endChar": 69
+      },
+      "revId": "d43710e145fb4a394c505f9bc1745ac4112ccafe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
