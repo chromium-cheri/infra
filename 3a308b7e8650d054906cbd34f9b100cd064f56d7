@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4d561f47_57bccc78",
+        "filename": "appengine/chromium_try_flakes/status/cq_status.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 343,
+      "author": {
+        "id": 1002740
+      },
+      "writtenOn": "2016-05-04T11:08:19Z",
+      "side": 1,
+      "message": "nit: Put this on its own line, for consistency. Very easy to miss otherwise.",
+      "range": {
+        "startLine": 343,
+        "startChar": 63,
+        "endLine": 343,
+        "endChar": 69
+      },
+      "revId": "3a308b7e8650d054906cbd34f9b100cd064f56d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
