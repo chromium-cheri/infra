@@ -7,6 +7,7 @@
 See http://dev.chromium.org/developers/how-tos/depottools/presubmit-scripts for
 details on the presubmit API built into gcl.
 """
+assert False
 
 DISABLED_TESTS = [
     '.*appengine/chromium_status/tests/main_test.py',
