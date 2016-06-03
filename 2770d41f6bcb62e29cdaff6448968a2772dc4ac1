@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e6fd3aea_7063589a",
+        "filename": "crdx/feedback/README.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1002931
+      },
+      "writtenOn": "2016-06-03T23:38:30Z",
+      "side": 1,
+      "message": "No papaya whip? :)",
+      "range": {
+        "startLine": 15,
+        "startChar": 44,
+        "endLine": 15,
+        "endChar": 49
+      },
+      "revId": "2770d41f6bcb62e29cdaff6448968a2772dc4ac1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e6fd3aea_100db4de",
+        "filename": "crdx/feedback/feedback.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1002931
+      },
+      "writtenOn": "2016-06-03T23:38:30Z",
+      "side": 1,
+      "message": "What?",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 35
+      },
+      "revId": "2770d41f6bcb62e29cdaff6448968a2772dc4ac1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
