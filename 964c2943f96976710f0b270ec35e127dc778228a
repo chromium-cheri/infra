@@ -16,6 +16,24 @@
       "revId": "964c2943f96976710f0b270ec35e127dc778228a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2627529a_a62e662e",
+        "filename": "crdx/feedback/feedback.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1115495
+      },
+      "writtenOn": "2016-06-06T19:20:34Z",
+      "side": 1,
+      "message": "It’s a common idiom when using icon fonts to use the \u003ci\u003e tag since it’s concise and could be interpreted as “icon”.\n\nhttp://google.github.io/material-design-icons/#using-the-icons-in-html",
+      "parentUuid": "c3a3c87e_63526230",
+      "revId": "964c2943f96976710f0b270ec35e127dc778228a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
