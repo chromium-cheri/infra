@@ -25,6 +25,40 @@
     },
     {
       "key": {
+        "uuid": "e6fd3aea_63739103",
+        "filename": "crdx/feedback/feedback.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1136044
+      },
+      "writtenOn": "2016-06-06T04:07:55Z",
+      "side": 1,
+      "message": "nit:\n\u0027use strict\u0027; ?",
+      "revId": "2770d41f6bcb62e29cdaff6448968a2772dc4ac1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e6fd3aea_a37d99ce",
+        "filename": "crdx/feedback/feedback.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1136044
+      },
+      "writtenOn": "2016-06-06T04:07:55Z",
+      "side": 1,
+      "message": "you will want to be careful with es2015 features depending on what you want your safari + firefox support to be like since things are in a pretty interesting state as far as what you can use where sans pre-compilation.",
+      "revId": "2770d41f6bcb62e29cdaff6448968a2772dc4ac1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e6fd3aea_100db4de",
         "filename": "crdx/feedback/feedback.js",
         "patchSetId": 1
@@ -60,6 +94,47 @@
       "side": 1,
       "message": "I am ashamed for you.\n\nhttps://www.youtube.com/watch?v\u003d6WTdTwcmxyo",
       "parentUuid": "e6fd3aea_100db4de",
+      "revId": "2770d41f6bcb62e29cdaff6448968a2772dc4ac1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e6fd3aea_038e0d0a",
+        "filename": "crdx/feedback/feedback.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1136044
+      },
+      "writtenOn": "2016-06-06T04:07:55Z",
+      "side": 1,
+      "message": "omg 🙃",
+      "parentUuid": "a6598275_ddfd9fbd",
+      "revId": "2770d41f6bcb62e29cdaff6448968a2772dc4ac1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e6fd3aea_437015f5",
+        "filename": "crdx/feedback/feedback.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1136044
+      },
+      "writtenOn": "2016-06-06T04:07:55Z",
+      "side": 1,
+      "message": "nit no need for () when you have arguments \n\ne \u003d\u003e {}\n\nand no need for { } for a single line arrow fn",
+      "range": {
+        "startLine": 66,
+        "startChar": 32,
+        "endLine": 66,
+        "endChar": 33
+      },
       "revId": "2770d41f6bcb62e29cdaff6448968a2772dc4ac1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
