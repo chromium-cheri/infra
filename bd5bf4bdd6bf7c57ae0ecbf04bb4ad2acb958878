@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "23aca4b4_64f4fe91",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/elements/som-examine.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2016-06-07T20:07:23Z",
+      "side": 1,
+      "message": "This looks familiar :) is the other implementation in som-extension-build-failure identical?",
+      "range": {
+        "startLine": 153,
+        "startChar": 8,
+        "endLine": 153,
+        "endChar": 16
+      },
+      "revId": "bd5bf4bdd6bf7c57ae0ecbf04bb4ad2acb958878",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
