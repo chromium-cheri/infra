@@ -21,10 +21,17 @@
       right: 24px;
       z-index: 8675309; /* Jenny */
     }
+    .__crdxFeedbackContainer:hover .__crdxFeedbackClose {
+      transform: translateY(0);
+    }
+    .__crdxFeedbackContainer:hover .__crdxFeedbackClose,
+    .__crdxFeedbackContainer:hover .__crdxFeedbackAction {
+      opacity: 1;
+    }
     .__crdxFeedbackButton {
       border-radius: 50%;
       box-shadow: 0 1px 4px rgba(0, 0, 0, .3);
-      transition: box-shadow .2s;
+      transition: all .2s;
     }
     .__crdxFeedbackButton:hover {
       box-shadow: 0 2px 2px rgba(0, 0, 0, .2), 0 6px 10px rgba(0, 0, 0, .3);
@@ -42,6 +49,8 @@
       cursor: pointer;
       width: 24px;
       height: 24px;
+      transform: translateY(40px);
+      opacity: 0;
     }
     .__crdxFeedbackAction::before {
       color: #fff;
@@ -50,6 +59,7 @@
       content: 'bug_report';
     }
     .__crdxFeedbackAction {
+      opacity: .75;
       background-color: #e91e63;
       color: #fff;
       text-decoration: none;
