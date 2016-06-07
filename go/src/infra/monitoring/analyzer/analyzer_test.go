@@ -10,6 +10,7 @@ import (
 	"infra/monitoring/messages"
 	"net/url"
 	"reflect"
+	"sort"
 	"testing"
 	"time"
 )
@@ -367,9 +368,9 @@ func TestBuilderStepAlerts(t *testing.T) {
 			wantAlerts: []messages.Alert{
 				{
 					Key:      "fake.master.fake.builder.fake_step.",
-					Title:    "fake.builder step failure",
+					Title:    "fake_step failing on fake.master/fake.builder",
 					Type:     messages.AlertBuildFailure,
-					Body:     "fake_step failing on fake.master/fake.builder",
+					Body:     "",
 					Severity: newFailureSev,
 					Extension: messages.BuildFailure{
 						Builders: []messages.AlertedBuilder{
@@ -457,9 +458,9 @@ func TestBuilderStepAlerts(t *testing.T) {
 			wantAlerts: []messages.Alert{
 				{
 					Key:      "fake.master.fake.builder.fake_step.",
-					Title:    "fake.builder step failure",
+					Title:    "fake_step failing on fake.master/fake.builder",
 					Type:     messages.AlertBuildFailure,
-					Body:     "fake_step failing on fake.master/fake.builder",
+					Body:     "",
 					Severity: reliableFailureSev,
 					Extension: messages.BuildFailure{
 						Builders: []messages.AlertedBuilder{
@@ -499,6 +500,8 @@ func TestBuilderStepAlerts(t *testing.T) {
 			builds: test.builds,
 		}
 		gotAlerts, gotErrs := a.builderStepAlerts("tree", &messages.MasterLocation{URL: *urlParse("https://build.chromium.org/p/"+test.master, t)}, test.builder, test.recentBuilds)
+		sort.Sort(sortAlerts(gotAlerts))
+		sort.Sort(sortAlerts(test.wantAlerts))
 		if !reflect.DeepEqual(gotAlerts, test.wantAlerts) {
 			t.Errorf("%s failed. Got:\n\t%+v\nWant:\n\t%+v\n\tDiff:\n\t%+v", test.name, gotAlerts, test.wantAlerts, ansidiff.Diff(gotAlerts, test.wantAlerts))
 		}
@@ -507,6 +510,12 @@ func TestBuilderStepAlerts(t *testing.T) {
 		}
 	}
 }
+
+type sortAlerts []messages.Alert
+
+func (a sortAlerts) Len() int           { return len(a) }
+func (a sortAlerts) Swap(i, j int)      { a[i], a[j] = a[j], a[i] }
+func (a sortAlerts) Less(i, j int) bool { return a[i].Key > a[j].Key }
 
 func TestMergeAlertsByStep(t *testing.T) {
 	tests := []struct {
@@ -900,8 +909,8 @@ func TestStepFailureAlerts(t *testing.T) {
 			alerts: []messages.Alert{
 				{
 					Key:      "fake.master.fake.builder.fake_tests.",
-					Title:    "fake.builder step failure",
-					Body:     "fake_tests failing on fake.master/fake.builder",
+					Title:    "fake_tests failing on fake.master/fake.builder",
+					Body:     "",
 					Severity: newFailureSev,
 					Type:     messages.AlertBuildFailure,
 					Extension: messages.BuildFailure{
