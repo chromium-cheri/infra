@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a30974df_ba02f167",
+        "filename": "crdx/feedback/feedback.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1115495
+      },
+      "writtenOn": "2016-06-08T02:42:20Z",
+      "side": 1,
+      "message": "if this isn’t causing it to fade in, then remove this and the .__crdxFeedbackContainer:hover .__crdxFeedbackClose, line.",
+      "revId": "15eb63f8df1ba548a9b6c0aa29c9e195c7da638f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a30974df_5ad595f6",
+        "filename": "crdx/feedback/feedback.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1115495
+      },
+      "writtenOn": "2016-06-08T02:42:20Z",
+      "side": 1,
+      "message": "remove this.",
+      "revId": "15eb63f8df1ba548a9b6c0aa29c9e195c7da638f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
