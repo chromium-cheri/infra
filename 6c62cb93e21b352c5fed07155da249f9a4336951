@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a30974df_9d8c4744",
+        "filename": "crdx/feedback/feedback.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1115495
+      },
+      "writtenOn": "2016-06-08T19:11:07Z",
+      "side": 0,
+      "message": "without having a fixed width and height, this will cause jumping when the button is rendered since it will initially layout the text with a fallback font, then render the icon",
+      "revId": "6c62cb93e21b352c5fed07155da249f9a4336951",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a30974df_7da693bc",
+        "filename": "crdx/feedback/feedback.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1115495
+      },
+      "writtenOn": "2016-06-08T19:11:07Z",
+      "side": 0,
+      "message": "This will break current deployments. in the crdx function above, I would add a guard to check whether crdx[arguments[0]] is a function, and if not, just do nothing.",
+      "revId": "6c62cb93e21b352c5fed07155da249f9a4336951",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
