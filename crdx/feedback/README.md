@@ -17,3 +17,10 @@ Include the following script on your site and set the target URL like so:
 ```
 
 That’s it!
+
+## Development
+
+To make changes to the button, modify `feedback.js`. Once you have made
+local changes, preview those changes by loading `file:///path/to/test-page.html`
+in your local browser. After your change has landed, run `deploy.sh` to push
+it live to the world.
