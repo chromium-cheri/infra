@@ -77,15 +77,17 @@
       }
     </style>
     <iron-location id="url" path="{{_path}}"></iron-location>
-    <iron-ajax
-        auto
-        id="alertsAjax"
-        loading="{{_networkActive}}"
-        url="/api/v1/alerts/[[_alertsGroup]]"
-        handle-as="json"
-        last-error="{{_alertsJsonError}}"
-        last-response="{{_alertsJson}}"
-        debounce-duration="300"></iron-ajax>
+    <template is="dom-repeat" items="[[_alertsGroups]]" as="alertsGroup">
+      <iron-ajax
+          auto
+          id="alerts-[[alertsGroup]]"
+          loading="{{_networkActive}}"
+          url="/api/v1/alerts/[[alertsGroup]]"
+          handle-as="json"
+          last-error="{{_alertsJsonError}}"
+          on-response="_handleAlertsResponse"
+          debounce-duration="300"></iron-ajax>
+    </template>
     <iron-ajax
         auto
         id="annotations"
@@ -105,7 +107,7 @@
         <paper-toolbar>
           <span class="som-title">Sheriff-o-Matic</span>
         </paper-toolbar>
-        <som-drawer id="drawer" alerts-group="[[_alertsGroup]]" path="{{_path}}" show-infra-failures="{{showInfraFailures}}"></som-drawer>
+        <som-drawer id="drawer" alerts-group="[[_alertsGroup]]" path="{{_path}}" show-infra-failures="{{showInfraFailures}}" trees="{{_trees}}"></som-drawer>
       </paper-header-panel>
       <paper-header-panel main class="flex layout vertical">
         <paper-toolbar>
@@ -123,6 +125,9 @@
           <paper-spinner active="[[_networkActive]]"></paper-spinner>
         </paper-toolbar>
         <div class="flex layout vertical">
+          <template is="dom-repeat" items="[[_alertsGroups]]" as="alertsGroup">
+            Hi [[alertsGroup]]
+          </template>
           <iron-pages attr-for-selected='id' selected="[[_selectedPage]]" class="flex layout vertical">
             <div id="alertsList">
               <div hidden$="[[_haveAlerts]]">
@@ -182,9 +187,10 @@
         _alerts: {
           type: Array,
           value: function() { return []; },
-          computed: '_computeAlerts(_alertsJson, annotations, showInfraFailures)',
+          computed: '_computeAlerts(_alertsData.*, annotations, showInfraFailures)',
         },
-        _alertsJson: {
+        // Map of stream to data, timestamp of latest updated data.
+        _alertsData: {
           type: Object,
           value: function() { return {}; },
         },
@@ -192,9 +198,9 @@
           type: Object,
           value: function() { return {}; },
         },
-        _alertsGroup: {
-          type: String,
-          computed: '_computeAlertsGroup(_path)',
+        _alertsGroups: {
+          type: Array,
+          computed: '_computeAlertsGroup(_path, _trees)',
         },
         // We don't convert the array into an object because the polymer data
         // binding doesn't seem to like mutations to an object, but it's fine
@@ -206,7 +212,7 @@
         annotationsJson: Array,
         _lastUpdated: {
           type: Date,
-          computed: '_computeLastUpdated(_alertsJson.timestamp)',
+          computed: '_computeLastUpdated(_alertsData.timestamp)',
         },
         _annotationsJsonError: {
           type: Object,
@@ -241,6 +247,9 @@
           type: Boolean,
           value: true,
         },
+        _trees: {
+          type: Object
+        },
         _examinedAlert: {
           type: Object,
           computed: '_computeExaminedAlert(_alerts, _examinedAlertKey)',
@@ -269,12 +278,18 @@
 
       ////////////////////// Alerts and path ///////////////////////////
 
-      _computeAlertsGroup: function(path) {
+      _computeAlertsGroup: function(path, trees) {
         let pathParts = path.split('/');
         if (pathParts.length < 2 || pathParts[1] == "") {
           console.error('error: invalid pathParts', pathParts);
         }
-        return pathParts[1];
+
+        let tree = pathParts[1];
+        if (trees && trees[tree] && trees[tree].alert_streams) {
+          return trees[tree].alert_streams
+        }
+
+        return [tree];
       },
 
       _computeSelectedPage: function(path) {
@@ -327,19 +342,34 @@
         return ' Unknown';
       },
 
-      _computeAlerts: function(alertsJson, annotations, showInfraFailures) {
-        if (!alertsJson || !alertsJson.alerts) {
+      _handleAlertsResponse: function(evt) {
+        let group = evt.model.alertsGroup;
+
+        debugger;
+        this._alertsData[group] = evt.detail.response.alerts;
+        this.notifyPath('_alertsData.' + group, this._alertsData)
+        // TODO(timestamp)
+      },
+
+      _computeAlerts: function(alertsData, annotations, showInfraFailures) {
+        if (!alertsData || !alertsData.base) {
           return [];
         }
+        debugger;
+        alertsData = alertsData.base;
 
-        let alerts = alertsJson.alerts;
-        if (!showInfraFailures) {
-          alerts = alerts.filter(function(alert) {
-            return alert.type !== 'infra-failure';
-          });
-        }
+        let allAlerts = [];
+        Object.keys(alertsData).forEach( (tree) => {
+          let alerts = alertsData[tree];
+          if (!showInfraFailures) {
+            alerts = alerts.filter(function(alert) {
+              return alert.type !== 'infra-failure';
+            });
+          }
+          allAlerts = allAlerts.concat(alerts)
+        })
 
-        alerts.sort((a, b) => {
+        allAlerts.sort((a, b) => {
           let aAnn = this._computeAnnotation(annotations, a);
           let bAnn = this._computeAnnotation(annotations, b);
 
@@ -350,7 +380,7 @@
           return aAnn.snoozed ? 1 : -1;
         });
 
-        return alerts;
+        return allAlerts;
       },
 
       ////////////////////// Annotations ///////////////////////////

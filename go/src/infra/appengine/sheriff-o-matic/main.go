@@ -79,6 +79,12 @@ func (settingsUIPage) Fields(c context.Context) ([]settings.UIField, error) {
 			Type:  settings.UIFieldText,
 			Help:  `Trees listed in SOM. Comma separated values.`,
 		},
+		{
+			ID:    "AlertStreams",
+			Title: "Alert streams",
+			Type:  settings.UIFieldText,
+			Help:  `Alert streams per each tree. Write only field; tree:streamA,streamB`,
+		},
 	}, nil
 }
 
@@ -92,20 +98,21 @@ func (settingsUIPage) ReadSettings(c context.Context) (map[string]string, error)
 	}
 
 	return map[string]string{
-		"Trees": strings.Join(stringed, ","),
+		"Trees":        strings.Join(stringed, ","),
+		"AlertStreams": "",
 	}, nil
 }
 
 func (settingsUIPage) WriteSettings(c context.Context, values map[string]string, who, why string) error {
 	ds := datastore.Get(c)
 
-	q := datastore.NewQuery("Tree")
-	trees := []*Tree{}
-	datastore.Get(c).GetAll(q, &trees)
-
 	treeStr, ok := values["Trees"]
 
 	if ok {
+		q := datastore.NewQuery("Tree")
+		trees := []*Tree{}
+		datastore.Get(c).GetAll(q, &trees)
+
 		toMake := strings.Split(treeStr, ",")
 		for _, tree := range trees {
 			for i, it := range toMake {
@@ -127,6 +134,30 @@ func (settingsUIPage) WriteSettings(c context.Context, values map[string]string,
 					return err
 				}
 			}
+		}
+	}
+
+	alertStreams, ok := values["AlertStreams"]
+
+	if ok {
+		split := strings.Split(alertStreams, ":")
+		if len(split) != 2 {
+			return fmt.Errorf("invalid alertStreams: %s", alertStreams)
+		}
+
+		treeName := split[0]
+		streamsSplit := strings.Split(split[1], ",")
+
+		t := &Tree{
+			Name: treeName,
+		}
+		if err := ds.Get(t); err != nil {
+			return err
+		}
+
+		t.AlertStreams = streamsSplit
+		if err := ds.Put(t); err != nil {
+			return err
 		}
 	}
 

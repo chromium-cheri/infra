@@ -59,6 +59,19 @@
            type: Array,
            value: function() { return []; },
         },
+        trees: {
+          type: Object,
+          notify: true,
+          computed: '_computeTrees(_treeList)',
+        },
+      },
+
+      _computeTrees(treeList) {
+        let trees = {};
+        treeList.forEach(function(tree) {
+          trees[tree.name] = tree;
+        });
+        return trees;
       },
 
       _onSelected: function(evt) {
