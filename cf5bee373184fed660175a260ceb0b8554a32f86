@@ -1,0 +1,276 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "afca3837_cbb7b59b",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/elements/som-app.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1115495
+      },
+      "writtenOn": "2016-06-09T21:35:03Z",
+      "side": 1,
+      "message": "since this is computed, i think you want id$",
+      "revId": "cf5bee373184fed660175a260ceb0b8554a32f86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "afca3837_ebb4f198",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/elements/som-app.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 1115495
+      },
+      "writtenOn": "2016-06-09T21:35:03Z",
+      "side": 1,
+      "message": "_trees: Object,",
+      "revId": "cf5bee373184fed660175a260ceb0b8554a32f86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "afca3837_8bb1ada7",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/elements/som-app.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 294,
+      "author": {
+        "id": 1115495
+      },
+      "writtenOn": "2016-06-09T21:35:03Z",
+      "side": 1,
+      "message": "single quotes, and strict equality",
+      "revId": "cf5bee373184fed660175a260ceb0b8554a32f86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "afca3837_6b7001c7",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/elements/som-app.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 351,
+      "author": {
+        "id": 1115495
+      },
+      "writtenOn": "2016-06-09T21:35:03Z",
+      "side": 1,
+      "message": "Full sentence with period.",
+      "revId": "cf5bee373184fed660175a260ceb0b8554a32f86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "afca3837_0b75bdb5",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/elements/som-app.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 353,
+      "author": {
+        "id": 1115495
+      },
+      "writtenOn": "2016-06-09T21:35:03Z",
+      "side": 1,
+      "message": "I wouldn’t have a space before (tree)",
+      "revId": "cf5bee373184fed660175a260ceb0b8554a32f86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "afca3837_2b7af9a6",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/elements/som-app.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 368,
+      "author": {
+        "id": 1115495
+      },
+      "writtenOn": "2016-06-09T21:35:03Z",
+      "side": 1,
+      "message": "single quotes",
+      "revId": "cf5bee373184fed660175a260ceb0b8554a32f86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "afca3837_cb7ed599",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/elements/som-app.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 369,
+      "author": {
+        "id": 1115495
+      },
+      "writtenOn": "2016-06-09T21:35:03Z",
+      "side": 1,
+      "message": "what happens when the server returns an error? in this case the response.ok bool will be false.",
+      "revId": "cf5bee373184fed660175a260ceb0b8554a32f86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "afca3837_eb7b91a6",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/elements/som-app.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 373,
+      "author": {
+        "id": 1115495
+      },
+      "writtenOn": "2016-06-09T21:35:03Z",
+      "side": 1,
+      "message": "If there is no internet connection, fetch will throw. catch here if you need to deal with that.",
+      "revId": "cf5bee373184fed660175a260ceb0b8554a32f86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "afca3837_8b88cdcd",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/elements/som-app.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 384,
+      "author": {
+        "id": 1115495
+      },
+      "writtenOn": "2016-06-09T21:35:03Z",
+      "side": 1,
+      "message": "for (let tree in alertsData) {\n\n}",
+      "revId": "cf5bee373184fed660175a260ceb0b8554a32f86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "afca3837_ab8589b4",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/elements/som-app.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 392,
+      "author": {
+        "id": 1115495
+      },
+      "writtenOn": "2016-06-09T21:35:03Z",
+      "side": 1,
+      "message": "missing semicolon",
+      "revId": "cf5bee373184fed660175a260ceb0b8554a32f86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "afca3837_4b52e525",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/elements/som-app.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 394,
+      "author": {
+        "id": 1115495
+      },
+      "writtenOn": "2016-06-09T21:35:03Z",
+      "side": 1,
+      "message": "you’re inconsistent with spaces around your arrow function params. I would stick to this style (no spaces around them).",
+      "revId": "cf5bee373184fed660175a260ceb0b8554a32f86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "afca3837_6b57a114",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1115495
+      },
+      "writtenOn": "2016-06-09T21:35:03Z",
+      "side": 1,
+      "message": "Why are you using a raw string literal here and below?",
+      "revId": "cf5bee373184fed660175a260ceb0b8554a32f86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "afca3837_eb62b1f0",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1115495
+      },
+      "writtenOn": "2016-06-09T21:35:03Z",
+      "side": 1,
+      "message": "instead of having a large block inside the if ok { just bail if it’s not OK and get on with your life with less indentation :)\n\nhttps://github.com/golang/go/wiki/CodeReviewComments#indent-error-flow\n\nSame below.",
+      "revId": "cf5bee373184fed660175a260ceb0b8554a32f86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "afca3837_2b51991c",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1115495
+      },
+      "writtenOn": "2016-06-09T21:35:03Z",
+      "side": 1,
+      "message": "you don’t ever use this more than once. why not inline it:\n\nt :\u003d \u0026Tree{Name: split[0]}",
+      "revId": "cf5bee373184fed660175a260ceb0b8554a32f86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "afca3837_cb6575fb",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1115495
+      },
+      "writtenOn": "2016-06-09T21:35:03Z",
+      "side": 1,
+      "message": "same here. you don’t use this more than once so just do\n\nt.AlertStreams \u003d strings.Split(split[1], \",\")\n\nbelow",
+      "revId": "cf5bee373184fed660175a260ceb0b8554a32f86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "afca3837_8b5f6d27",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/test/som-app-test.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1115495
+      },
+      "writtenOn": "2016-06-09T21:35:03Z",
+      "side": 1,
+      "message": "no padding space within object literals.\n\n{\u0027Content-Type\u0027: \u0027application/json\u0027}",
+      "revId": "cf5bee373184fed660175a260ceb0b8554a32f86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

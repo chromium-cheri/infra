@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "afca3837_ab5ca932",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/bower.json",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115495
+      },
+      "writtenOn": "2016-06-09T21:35:03Z",
+      "side": 0,
+      "message": "Why are you deleting these in this change? Seems like it should be done in a follow-up?\n\nAt the very least you should mention in your commit message why these are being deleted.",
+      "revId": "f5e1f7dc58ca6fb826718291958ecc2958bf55c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
