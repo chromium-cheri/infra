@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "8f8494cd_6223360b",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/elements/som-app.html",
+        "patchSetId": 1
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1115495
+      },
+      "writtenOn": "2016-06-09T00:34:06Z",
+      "side": 1,
+      "message": "dom-repeat is designed for visual elements and has optimizations in place to re-use them if the underlying model changes. I could see this being a source of hard-to-track-down bugs.\n\nI would suggest observing _alertsGroups.splices for changes and using fetch (github has a good polyfill if you need to support safari, which is a good idea if people are looking at this on their iphones). This will provide you with a promise-based API for XHR calls that will be much more easy to reason about than iron-ajax.\n\nFWIW I removed iron-ajax from PolyGerrit in favor of a fetch-based API.",
+      "revId": "64f517db55f9e7eaa0a8c368f5da2dddc7576392",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0ffc242a_41ebb419",
         "filename": "go/src/infra/appengine/sheriff-o-matic/elements/som-app.html",
         "patchSetId": 1
@@ -13,6 +30,24 @@
       "writtenOn": "2016-06-09T00:24:31Z",
       "side": 1,
       "message": "This is needed in order to make the computed function below called. If you remove this, it doesn\u0027t get called, even though I think it should be (based on https://www.polymer-project.org/1.0/docs/devguide/properties#deep-observation)\n\nDocs on notifyPath: https://www.polymer-project.org/1.0/docs/devguide/data-binding#set-path",
+      "revId": "64f517db55f9e7eaa0a8c368f5da2dddc7576392",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8f8494cd_c2e6c2e3",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/elements/som-app.html",
+        "patchSetId": 1
+      },
+      "lineNbr": 350,
+      "author": {
+        "id": 1115495
+      },
+      "writtenOn": "2016-06-09T00:34:06Z",
+      "side": 1,
+      "message": "The above code this._alertsData[group] \u003d ... can be:\n\nthis.set([\u0027_alertsData\u0027, group], evt.detail.response.alerts);\n\nAnd this will notify on the path that you want.",
+      "parentUuid": "0ffc242a_41ebb419",
       "revId": "64f517db55f9e7eaa0a8c368f5da2dddc7576392",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
