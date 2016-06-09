@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "0ffc242a_be5cce32",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/elements/som-app.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1148599
+      },
+      "writtenOn": "2016-06-09T23:40:53Z",
+      "side": 1,
+      "message": "This was actually left over, and I should have deleted it. Deleted now.",
+      "parentUuid": "afca3837_cbb7b59b",
+      "revId": "cf5bee373184fed660175a260ceb0b8554a32f86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "afca3837_ebb4f198",
         "filename": "go/src/infra/appengine/sheriff-o-matic/elements/som-app.html",
         "patchSetId": 2
@@ -30,6 +48,24 @@
       "writtenOn": "2016-06-09T21:35:03Z",
       "side": 1,
       "message": "_trees: Object,",
+      "revId": "cf5bee373184fed660175a260ceb0b8554a32f86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0ffc242a_7bae58b4",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/elements/som-app.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 1148599
+      },
+      "writtenOn": "2016-06-09T23:40:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "afca3837_ebb4f198",
       "revId": "cf5bee373184fed660175a260ceb0b8554a32f86",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "0ffc242a_1b9d1481",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/elements/som-app.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 294,
+      "author": {
+        "id": 1148599
+      },
+      "writtenOn": "2016-06-09T23:40:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "afca3837_8bb1ada7",
+      "revId": "cf5bee373184fed660175a260ceb0b8554a32f86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "afca3837_6b7001c7",
         "filename": "go/src/infra/appengine/sheriff-o-matic/elements/som-app.html",
         "patchSetId": 2
@@ -64,6 +118,24 @@
       "writtenOn": "2016-06-09T21:35:03Z",
       "side": 1,
       "message": "Full sentence with period.",
+      "revId": "cf5bee373184fed660175a260ceb0b8554a32f86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0ffc242a_1b84f420",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/elements/som-app.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 351,
+      "author": {
+        "id": 1148599
+      },
+      "writtenOn": "2016-06-09T23:40:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "afca3837_6b7001c7",
       "revId": "cf5bee373184fed660175a260ceb0b8554a32f86",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -87,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "0ffc242a_fb80280e",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/elements/som-app.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 353,
+      "author": {
+        "id": 1148599
+      },
+      "writtenOn": "2016-06-09T23:40:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "afca3837_0b75bdb5",
+      "revId": "cf5bee373184fed660175a260ceb0b8554a32f86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "afca3837_2b7af9a6",
         "filename": "go/src/infra/appengine/sheriff-o-matic/elements/som-app.html",
         "patchSetId": 2
@@ -98,6 +188,24 @@
       "writtenOn": "2016-06-09T21:35:03Z",
       "side": 1,
       "message": "single quotes",
+      "revId": "cf5bee373184fed660175a260ceb0b8554a32f86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0ffc242a_db7d6c04",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/elements/som-app.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 368,
+      "author": {
+        "id": 1148599
+      },
+      "writtenOn": "2016-06-09T23:40:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "afca3837_2b7af9a6",
       "revId": "cf5bee373184fed660175a260ceb0b8554a32f86",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -121,6 +229,24 @@
     },
     {
       "key": {
+        "uuid": "0ffc242a_1e3982c8",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/elements/som-app.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 369,
+      "author": {
+        "id": 1148599
+      },
+      "writtenOn": "2016-06-09T23:40:53Z",
+      "side": 1,
+      "message": "Added TODO.",
+      "parentUuid": "afca3837_cb7ed599",
+      "revId": "cf5bee373184fed660175a260ceb0b8554a32f86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "afca3837_eb7b91a6",
         "filename": "go/src/infra/appengine/sheriff-o-matic/elements/som-app.html",
         "patchSetId": 2
@@ -132,6 +258,24 @@
       "writtenOn": "2016-06-09T21:35:03Z",
       "side": 1,
       "message": "If there is no internet connection, fetch will throw. catch here if you need to deal with that.",
+      "revId": "cf5bee373184fed660175a260ceb0b8554a32f86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0ffc242a_3e543ee4",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/elements/som-app.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 373,
+      "author": {
+        "id": 1148599
+      },
+      "writtenOn": "2016-06-09T23:40:53Z",
+      "side": 1,
+      "message": "Added TODO.",
+      "parentUuid": "afca3837_eb7b91a6",
       "revId": "cf5bee373184fed660175a260ceb0b8554a32f86",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -155,6 +299,24 @@
     },
     {
       "key": {
+        "uuid": "0ffc242a_fe97f64d",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/elements/som-app.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 384,
+      "author": {
+        "id": 1148599
+      },
+      "writtenOn": "2016-06-09T23:40:53Z",
+      "side": 1,
+      "message": "Fancy, done!",
+      "parentUuid": "afca3837_8b88cdcd",
+      "revId": "cf5bee373184fed660175a260ceb0b8554a32f86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "afca3837_ab8589b4",
         "filename": "go/src/infra/appengine/sheriff-o-matic/elements/som-app.html",
         "patchSetId": 2
@@ -166,6 +328,24 @@
       "writtenOn": "2016-06-09T21:35:03Z",
       "side": 1,
       "message": "missing semicolon",
+      "revId": "cf5bee373184fed660175a260ceb0b8554a32f86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0ffc242a_dea43abe",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/elements/som-app.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 392,
+      "author": {
+        "id": 1148599
+      },
+      "writtenOn": "2016-06-09T23:40:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "afca3837_ab8589b4",
       "revId": "cf5bee373184fed660175a260ceb0b8554a32f86",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -189,6 +369,24 @@
     },
     {
       "key": {
+        "uuid": "0ffc242a_9eaeb29a",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/elements/som-app.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 394,
+      "author": {
+        "id": 1148599
+      },
+      "writtenOn": "2016-06-09T23:40:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "afca3837_4b52e525",
+      "revId": "cf5bee373184fed660175a260ceb0b8554a32f86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "afca3837_6b57a114",
         "filename": "go/src/infra/appengine/sheriff-o-matic/main.go",
         "patchSetId": 2
@@ -200,6 +398,24 @@
       "writtenOn": "2016-06-09T21:35:03Z",
       "side": 1,
       "message": "Why are you using a raw string literal here and below?",
+      "revId": "cf5bee373184fed660175a260ceb0b8554a32f86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0ffc242a_de42fa23",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1148599
+      },
+      "writtenOn": "2016-06-09T23:40:53Z",
+      "side": 1,
+      "message": "It was in the thing I copy-pasted and modified. I\u0027ll switch to regular quotes though.",
+      "parentUuid": "afca3837_6b57a114",
       "revId": "cf5bee373184fed660175a260ceb0b8554a32f86",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -223,6 +439,24 @@
     },
     {
       "key": {
+        "uuid": "0ffc242a_fe8a567d",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1148599
+      },
+      "writtenOn": "2016-06-09T23:40:53Z",
+      "side": 1,
+      "message": "I normally do that, but this case is that if it\u0027s not present, it\u0027s fine, but i still want to check the other case, so I can\u0027t return.",
+      "parentUuid": "afca3837_eb62b1f0",
+      "revId": "cf5bee373184fed660175a260ceb0b8554a32f86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "afca3837_2b51991c",
         "filename": "go/src/infra/appengine/sheriff-o-matic/main.go",
         "patchSetId": 2
@@ -234,6 +468,24 @@
       "writtenOn": "2016-06-09T21:35:03Z",
       "side": 1,
       "message": "you don’t ever use this more than once. why not inline it:\n\nt :\u003d \u0026Tree{Name: split[0]}",
+      "revId": "cf5bee373184fed660175a260ceb0b8554a32f86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0ffc242a_be3f2eaa",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1148599
+      },
+      "writtenOn": "2016-06-09T23:40:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "afca3837_2b51991c",
       "revId": "cf5bee373184fed660175a260ceb0b8554a32f86",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -257,6 +509,24 @@
     },
     {
       "key": {
+        "uuid": "0ffc242a_7e71a691",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1148599
+      },
+      "writtenOn": "2016-06-09T23:40:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "afca3837_cb6575fb",
+      "revId": "cf5bee373184fed660175a260ceb0b8554a32f86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "afca3837_8b5f6d27",
         "filename": "go/src/infra/appengine/sheriff-o-matic/test/som-app-test.html",
         "patchSetId": 2
@@ -268,6 +538,24 @@
       "writtenOn": "2016-06-09T21:35:03Z",
       "side": 1,
       "message": "no padding space within object literals.\n\n{\u0027Content-Type\u0027: \u0027application/json\u0027}",
+      "revId": "cf5bee373184fed660175a260ceb0b8554a32f86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0ffc242a_be84ce6f",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/test/som-app-test.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1148599
+      },
+      "writtenOn": "2016-06-09T23:40:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "afca3837_8b5f6d27",
       "revId": "cf5bee373184fed660175a260ceb0b8554a32f86",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

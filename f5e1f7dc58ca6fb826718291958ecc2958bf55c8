@@ -16,6 +16,24 @@
       "revId": "f5e1f7dc58ca6fb826718291958ecc2958bf55c8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0ffc242a_fbd2682e",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/bower.json",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1148599
+      },
+      "writtenOn": "2016-06-09T23:40:53Z",
+      "side": 0,
+      "message": "Oh whoops, this was accidental. Did `rm -rf *.json` in the directory, cause i had some stray json files around.",
+      "parentUuid": "afca3837_ab5ca932",
+      "revId": "f5e1f7dc58ca6fb826718291958ecc2958bf55c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
