@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "0ffc242a_8812f801",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/elements/som-app.html",
+        "patchSetId": 1
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1148599
+      },
+      "writtenOn": "2016-06-09T21:03:11Z",
+      "side": 1,
+      "message": "Great, that worked. Thanks!",
+      "parentUuid": "8f8494cd_222d2ef5",
+      "revId": "64f517db55f9e7eaa0a8c368f5da2dddc7576392",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0ffc242a_41ebb419",
         "filename": "go/src/infra/appengine/sheriff-o-matic/elements/som-app.html",
         "patchSetId": 1
@@ -66,6 +84,24 @@
       "side": 1,
       "message": "The above code this._alertsData[group] \u003d ... can be:\n\nthis.set([\u0027_alertsData\u0027, group], evt.detail.response.alerts);\n\nAnd this will notify on the path that you want.",
       "parentUuid": "0ffc242a_41ebb419",
+      "revId": "64f517db55f9e7eaa0a8c368f5da2dddc7576392",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0ffc242a_6817acf3",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/elements/som-app.html",
+        "patchSetId": 1
+      },
+      "lineNbr": 350,
+      "author": {
+        "id": 1148599
+      },
+      "writtenOn": "2016-06-09T21:03:11Z",
+      "side": 1,
+      "message": "Great, that works as well, thanks.",
+      "parentUuid": "8f8494cd_c2e6c2e3",
       "revId": "64f517db55f9e7eaa0a8c368f5da2dddc7576392",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
