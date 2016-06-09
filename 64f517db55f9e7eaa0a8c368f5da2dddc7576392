@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "8f8494cd_222d2ef5",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/elements/som-app.html",
+        "patchSetId": 1
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1115495
+      },
+      "writtenOn": "2016-06-09T00:36:59Z",
+      "side": 1,
+      "message": "Actually since you’re using let, Safari isn’t supported there either so using fetch without a polyfill seems ok.",
+      "parentUuid": "8f8494cd_6223360b",
+      "revId": "64f517db55f9e7eaa0a8c368f5da2dddc7576392",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0ffc242a_41ebb419",
         "filename": "go/src/infra/appengine/sheriff-o-matic/elements/som-app.html",
         "patchSetId": 1
