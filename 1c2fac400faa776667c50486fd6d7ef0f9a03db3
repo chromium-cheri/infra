@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "efeef035_bd6bffa2",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/main.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1115495
+      },
+      "writtenOn": "2016-06-11T22:41:00Z",
+      "side": 1,
+      "message": "if len(it) \u003d\u003d 0 {\n  continue\n}\n\nLess indentation is best indentation.",
+      "revId": "1c2fac400faa776667c50486fd6d7ef0f9a03db3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "efeef035_9d70c390",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/main.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1115495
+      },
+      "writtenOn": "2016-06-11T22:41:00Z",
+      "side": 1,
+      "message": "Combine with the above statement?\n\n\tif err :\u003d ds.Put(\u0026Tree{\n\t\tName:        it,\n\t\tDisplayName: strings.Replace(strings.Title(it), \"_\", \" \", -1),\n\t}); err !\u003d nil {\n\t\treturn err\n\t}",
+      "revId": "1c2fac400faa776667c50486fd6d7ef0f9a03db3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "efeef035_dd6a4b9c",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/main.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1115495
+      },
+      "writtenOn": "2016-06-11T22:41:00Z",
+      "side": 1,
+      "message": "typically it’s best to surround the invalid string with quotes, so use %q here.\n\notherwise it can be hard to read this within a string of error messages if it’s an empty string",
+      "revId": "1c2fac400faa776667c50486fd6d7ef0f9a03db3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "efeef035_fd6587cc",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/main.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1115495
+      },
+      "writtenOn": "2016-06-11T22:41:00Z",
+      "side": 1,
+      "message": "this can be just one line",
+      "revId": "1c2fac400faa776667c50486fd6d7ef0f9a03db3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
