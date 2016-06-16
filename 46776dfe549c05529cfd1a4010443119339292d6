@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d4fd45ea_d634e48e",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/elements/som-app.html",
+        "patchSetId": 1
+      },
+      "lineNbr": 265,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2016-06-16T00:49:04Z",
+      "side": 1,
+      "message": "Not crazy about document.getElementById here.  Does the following work?\n\n1. Give the \u003cpaper-header-panel\u003e with the \"main\" attribute an id\u003d\"mainHeaderPanel\" attribute too.\n2. Change this to \nthis._refreshPosition  \u003d this.$.mainHeaderPanel.$.mainContainer.scrollTop",
+      "revId": "46776dfe549c05529cfd1a4010443119339292d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d4fd45ea_76723064",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/elements/som-app.html",
+        "patchSetId": 1
+      },
+      "lineNbr": 413,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2016-06-16T00:49:04Z",
+      "side": 1,
+      "message": "http://www.easyvegan.info/img/parks-gross-01.gif",
+      "revId": "46776dfe549c05529cfd1a4010443119339292d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
