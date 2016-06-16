@@ -16,6 +16,41 @@
       "revId": "f502ea23d42d90b24381b3cb38e1ce0d9e7b5dd7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "696200f0_696905e4",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/elements/som-app.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 526,
+      "author": {
+        "id": 1148599
+      },
+      "writtenOn": "2016-06-16T21:37:30Z",
+      "side": 1,
+      "message": "Good idea. Done.",
+      "parentUuid": "696200f0_09dcc9ea",
+      "revId": "f502ea23d42d90b24381b3cb38e1ce0d9e7b5dd7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "696200f0_496e41ee",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/elements/som-app.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 531,
+      "author": {
+        "id": 1148599
+      },
+      "writtenOn": "2016-06-16T21:37:30Z",
+      "side": 1,
+      "message": "Whoops, copy-pasta gone wrong. Fixed.",
+      "revId": "f502ea23d42d90b24381b3cb38e1ce0d9e7b5dd7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
