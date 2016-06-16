@@ -140,3 +140,15 @@ class TestUtils(testing.AppengineTestCase):
       return large_value
     self.assertEquals(get_large_value(), large_value)
     self.assertEquals(get_large_value(), large_value)
+
+  def test_is_gerrit_issue(self):
+    self.assertTrue(utils.is_gerrit_issue('123'))
+    self.assertTrue(utils.is_gerrit_issue('123123'))
+    self.assertFalse(utils.is_gerrit_issue('123123123'))
+    self.assertFalse(utils.is_gerrit_issue('werid stuff'))
+
+  def test_guess_legacy_codereview_hostname(self):
+    G = 'chromium-review.googlesource.com'
+    R = 'codereview.chromium.org'
+    self.assertEquals(utils.guess_legacy_codereview_hostname('123'), G)
+    self.assertEquals(utils.guess_legacy_codereview_hostname(1234567), R)
