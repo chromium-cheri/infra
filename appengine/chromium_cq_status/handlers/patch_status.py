@@ -5,9 +5,22 @@
 import webapp2
 import cgi
 
+from shared.utils import guess_legacy_codereview_hostname
+
 class PatchStatus(webapp2.RequestHandler): # pragma: no cover
   def get(self, issue, patchset): # pylint: disable=W0221
+    codereview_hostname = guess_legacy_codereview_hostname(issue)
     self.response.write(open('templates/patch_status.html').read() % {
+      'codereview_hostname': cgi.escape(codereview_hostname, quote=True),
+      'issue': cgi.escape(issue, quote=True),
+      'patchset': cgi.escape(patchset, quote=True),
+    })
+
+
+class PatchStatusV2(webapp2.RequestHandler): # pragma: no cover
+  def get(self, codereview_hostname, issue, patchset): # pylint: disable=W0221
+    self.response.write(open('templates/patch_status.html').read() % {
+      'codereview_hostname': cgi.escape(codereview_hostname, quote=True),
       'issue': cgi.escape(issue, quote=True),
       'patchset': cgi.escape(patchset, quote=True),
     })
