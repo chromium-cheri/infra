@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "d4fd45ea_3699c893",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/elements/som-app.html",
+        "patchSetId": 1
+      },
+      "lineNbr": 265,
+      "author": {
+        "id": 1148599
+      },
+      "writtenOn": "2016-06-16T00:58:49Z",
+      "side": 1,
+      "message": "Ah, makes sense. Done.",
+      "parentUuid": "d4fd45ea_d634e48e",
+      "revId": "46776dfe549c05529cfd1a4010443119339292d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d4fd45ea_76723064",
         "filename": "go/src/infra/appengine/sheriff-o-matic/elements/som-app.html",
         "patchSetId": 1
