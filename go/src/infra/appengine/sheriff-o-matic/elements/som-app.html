@@ -126,6 +126,7 @@
                         annotation="[[_computeAnnotation(annotations, alert)]]"
                         on-annotation-change="_handleAnnotation"
                         on-link-bug="_handleLinkBug"
+                        on-snooze="_handleSnooze"
                     ></som-alert-item>
                   </div>
                 </template>
@@ -153,6 +154,18 @@
         </paper-button>
         <paper-button dialog-confirm raised on-tap="_saveBug">
           Save Bug
+        </paper-button>
+      </div>
+    </paper-dialog>
+    <paper-dialog id="snoozeDialog" with-backdrop entry-animation="scale-up-animation" exit-animation="fade-out-animation">
+      <h2>Snooze</h2>
+      <paper-input autofocus label="Amount of time (minutes):" id="snoozeTime"></paper-input>
+      <div class="buttons">
+        <paper-button dialog-close raised on-tap="_closeSnooze">
+          Close
+        </paper-button>
+        <paper-button dialog-confirm raised on-tap="_snooze">
+          Snooze
         </paper-button>
       </div>
     </paper-dialog>
@@ -493,6 +506,27 @@
             bugs: [this.$.bug.value]
           });
       },
+
+      ////////////////////// Snooze ///////////////////////////
+
+      _handleSnooze: function(evt) {
+        this._snoozeModel = evt.model.alert;
+        this.$.snoozeTime.value = 60;
+        this.$.snoozeDialog.open();
+      },
+
+      _closeSnooze: function() {
+        this.$.bugDialog.close();
+      },
+
+      _snooze: function() {
+        let hourToMilli = 1000 * 60;
+        this._sendAnnotation(
+          this._keyForAlert(this._snoozeModel), 'add', {
+            snoozeTime: Date.now() + hourToMilli * this.$.snoozeTime.value
+          });
+      },
+
     });
   })();
   </script>

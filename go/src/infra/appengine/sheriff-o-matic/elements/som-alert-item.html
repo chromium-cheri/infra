@@ -226,12 +226,7 @@
             change: {'snoozeTime': true},
           });
         } else {
-          this.fire('annotation-change', {
-            type: 'add',
-            change: {
-              snoozeTime: Date.now() + 1000 * 60 * 60 * 60 * 60,
-            }
-          });
+          this.fire('snooze');
         }
       },
     });
