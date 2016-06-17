@@ -2,6 +2,23 @@
 
 [TOC]
 
+## Get the code
+
+The steps for getting the code are;
+
+ 1) [Install depot_tools](https://www.chromium.org/developers/how-tos/install-depot-tools)
+ 1) Run `fetch infra`
+ 1) Run `infra/go/env.py`
+
+### Quick Setup
+
+If you are on Linux you can run the [quicksetup script](quicksetup.sh) like so;
+
+```shell
+cd /where/you/want/source/code
+wget -O- "https://chromium.googlesource.com/infra/infra/+/master/go/quicksetup.sh?format=TEXT" | bash
+```
+
 ## Structure
 
 This directory contains a set of scripts to setup and manage a hermetic Go
