@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c9720c91_b496a05b",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/elements/som-alert-item.html",
+        "patchSetId": 1
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2016-06-21T19:00:48Z",
+      "side": 1,
+      "message": "fancy!",
+      "range": {
+        "startLine": 113,
+        "startChar": 18,
+        "endLine": 113,
+        "endChar": 33
+      },
+      "revId": "6dafe04f73d30c83fcd8559734bcab5dcd370ad2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
