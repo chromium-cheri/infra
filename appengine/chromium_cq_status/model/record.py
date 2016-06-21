@@ -4,7 +4,8 @@
 
 from google.appengine.ext import ndb
 
-from shared.utils import to_unix_timestamp
+from shared.utils import to_unix_timestamp, guess_legacy_codereview_hostname
+from shared.config import TAG_CODEREVIEW_HOSTNAME
 
 class Record(ndb.Model): # pragma: no cover
   timestamp = ndb.DateTimeProperty(auto_now=True)
@@ -18,3 +19,15 @@ class Record(ndb.Model): # pragma: no cover
       'tags': self.tags,
       'fields': self.fields,
     }
+
+  def matches_codereview_hostname(self, codereview_hostname):
+    """Returns true if this record matches given codereview_hostname."""
+    expected = TAG_CODEREVIEW_HOSTNAME % codereview_hostname
+    for tag in self.tags:
+      if tag == expected:
+        return True
+      if tag.split('=')[0] == TAG_CODEREVIEW_HOSTNAME[:-len('=%s')]:
+        return False
+    # There was no tag, so it was legacy. Guess the issue.
+    actual = guess_legacy_codereview_hostname(self.fields.get('issue', ''))
+    return codereview_hostname == actual

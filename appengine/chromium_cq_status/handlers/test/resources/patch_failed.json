@@ -316,6 +316,7 @@
 			"action": "patch_stop",
 			"patchset": 1,
 			"issue": 123456789,
+      "codereview_hostname": "codereview.chromium.org",
 			"message": "Try jobs failed."
 		},
 		"key": null,
@@ -324,7 +325,8 @@
 			"action=patch_stop",
 			"patchset=1",
 			"issue=123456789",
-			"project=skiabuildbot"
+			"project=skiabuildbot",
+      "codereview_hostname=codereview.chromium.org"
 		]
 	}
 ]
