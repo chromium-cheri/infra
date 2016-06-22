@@ -2,6 +2,74 @@
   "comments": [
     {
       "key": {
+        "uuid": "2eb80ea6_6aa3176d",
+        "filename": "appengine/chromium_cq_status/handlers/test/patch_summary_test.expected/PatchSummaryTest.test_patch_summary_flaky_v2.json",
+        "patchSetId": 8
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1116954
+      },
+      "writtenOn": "2016-06-22T14:20:59Z",
+      "side": 1,
+      "message": "since it\u0027s v2, shouldn\u0027t it contain codereview_hostname somewhere here?",
+      "revId": "2695e7225e6537dafe84d2cd3acea32578ef985c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2eb80ea6_ca4ec3ac",
+        "filename": "appengine/chromium_cq_status/handlers/test/patch_summary_test.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1116954
+      },
+      "writtenOn": "2016-06-22T14:20:59Z",
+      "side": 1,
+      "message": "nit: when there is significant difference in length between parameter lines, I prefer to write this as\n\n    return self._test_patch(\n        \u0027simple\u0027, codereview_hostname\u003d\u0027codereview.chromium.org\u0027)\n\nIMHO, this looks nicer, but this is very very very subjective, so please totally ignore this comment if you thing otherwise :-). However, if you do share my view, then please also apply it to the functions below.",
+      "revId": "2695e7225e6537dafe84d2cd3acea32578ef985c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2eb80ea6_4a9e5320",
+        "filename": "appengine/chromium_cq_status/handlers/test/patch_summary_test.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1116954
+      },
+      "writtenOn": "2016-06-22T14:20:59Z",
+      "side": 1,
+      "message": "maybe add tests using Gerrit hostname?",
+      "revId": "2695e7225e6537dafe84d2cd3acea32578ef985c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0e6d0a11_764bd06e",
+        "filename": "appengine/chromium_cq_status/handlers/test/patch_summary_test.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1116954
+      },
+      "writtenOn": "2016-06-22T14:20:59Z",
+      "side": 1,
+      "message": "Why False as a default value? We typically use None for this.",
+      "revId": "2695e7225e6537dafe84d2cd3acea32578ef985c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0ec6ea30_b49e4866",
         "filename": "appengine/chromium_cq_status/js/patch_status.js",
         "patchSetId": 8
@@ -53,6 +121,23 @@
     },
     {
       "key": {
+        "uuid": "2eb80ea6_ca08035a",
+        "filename": "appengine/chromium_cq_status/js/recent.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1116954
+      },
+      "writtenOn": "2016-06-22T14:20:59Z",
+      "side": 1,
+      "message": "What about old issues here?",
+      "revId": "2695e7225e6537dafe84d2cd3acea32578ef985c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0ec6ea30_54d60401",
         "filename": "appengine/chromium_cq_status/js/recent.js",
         "patchSetId": 8
@@ -81,6 +166,57 @@
       "writtenOn": "2016-06-22T02:13:20Z",
       "side": 1,
       "message": "\u003e80 chars",
+      "revId": "2695e7225e6537dafe84d2cd3acea32578ef985c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4eb542ab_88df776c",
+        "filename": "appengine/chromium_cq_status/model/record.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1116954
+      },
+      "writtenOn": "2016-06-22T14:20:59Z",
+      "side": 1,
+      "message": "This line is rather confusing. Please a comment explaining what we do here and why.",
+      "revId": "2695e7225e6537dafe84d2cd3acea32578ef985c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6e5cc664_39230fb7",
+        "filename": "appengine/chromium_cq_status/shared/test/utils_test.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1116954
+      },
+      "writtenOn": "2016-06-22T14:20:59Z",
+      "side": 1,
+      "message": "why are these variables/constants necessary? just put constant into assertEquals or make them global and reuse.",
+      "revId": "2695e7225e6537dafe84d2cd3acea32578ef985c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2eb80ea6_aaffcf36",
+        "filename": "appengine/chromium_cq_status/shared/utils.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1116954
+      },
+      "writtenOn": "2016-06-22T14:20:59Z",
+      "side": 1,
+      "message": "Mention that by the time we\u0027ll get to over 1M, it\u0027s not going to be a problem since we\u0027ll report codereview explicitly and guessing won\u0027t be necessary. Otherwise, it\u0027s not clear outside of context of this CL.",
       "revId": "2695e7225e6537dafe84d2cd3acea32578ef985c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
