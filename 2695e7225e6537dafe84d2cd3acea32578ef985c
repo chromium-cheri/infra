@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0ec6ea30_b49e4866",
+        "filename": "appengine/chromium_cq_status/js/patch_status.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1115495
+      },
+      "writtenOn": "2016-06-22T02:13:20Z",
+      "side": 1,
+      "message": "Do these need to be escaped? You can use encodeURIComponent if so.",
+      "revId": "2695e7225e6537dafe84d2cd3acea32578ef985c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0ec6ea30_54ada49e",
+        "filename": "appengine/chromium_cq_status/js/recent.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1115495
+      },
+      "writtenOn": "2016-06-22T02:13:20Z",
+      "side": 1,
+      "message": "single quotes.\n\nalso worth being a bit defensive with this input.",
+      "revId": "2695e7225e6537dafe84d2cd3acea32578ef985c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0ec6ea30_f4bdb0c9",
+        "filename": "appengine/chromium_cq_status/js/recent.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1115495
+      },
+      "writtenOn": "2016-06-22T02:13:20Z",
+      "side": 1,
+      "message": "\u003d\u003d\u003d",
+      "revId": "2695e7225e6537dafe84d2cd3acea32578ef985c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0ec6ea30_54d60401",
+        "filename": "appengine/chromium_cq_status/js/recent.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1115495
+      },
+      "writtenOn": "2016-06-22T02:13:20Z",
+      "side": 1,
+      "message": "Gerrit hosts support the /c/ path and will forward accordingly.",
+      "revId": "2695e7225e6537dafe84d2cd3acea32578ef985c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0ec6ea30_74db0026",
+        "filename": "appengine/chromium_cq_status/js/recent.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1115495
+      },
+      "writtenOn": "2016-06-22T02:13:20Z",
+      "side": 1,
+      "message": "\u003e80 chars",
+      "revId": "2695e7225e6537dafe84d2cd3acea32578ef985c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0ec6ea30_f4c6104c",
+        "filename": "appengine/chromium_cq_status/templates/patch_status.html",
+        "patchSetId": 8
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1115495
+      },
+      "writtenOn": "2016-06-22T02:13:20Z",
+      "side": 1,
+      "message": "use double quotes in HTML",
+      "revId": "2695e7225e6537dafe84d2cd3acea32578ef985c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
