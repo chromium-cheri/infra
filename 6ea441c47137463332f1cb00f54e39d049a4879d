@@ -16,6 +16,24 @@
       "revId": "6ea441c47137463332f1cb00f54e39d049a4879d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2e572eeb_32be2ec6",
+        "filename": "appengine/chromium_cq_status/handlers/test/resources/patch_failed.json",
+        "patchSetId": 5
+      },
+      "lineNbr": 319,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2016-06-23T19:49:33Z",
+      "side": 1,
+      "message": "fixed.",
+      "parentUuid": "c9720c91_7a59510f",
+      "revId": "6ea441c47137463332f1cb00f54e39d049a4879d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
