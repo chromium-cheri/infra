@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "ae94fec1_feab9d87",
+        "filename": "appengine/chromium_cq_status/handlers/test/patch_summary_test.expected/PatchSummaryTest.test_patch_summary_flaky_v2.json",
+        "patchSetId": 8
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2016-06-23T19:49:33Z",
+      "side": 1,
+      "message": "No. THere is no issue and patchset here either.\n\n(I\u0027ve lost all my comments somehow :( so, i\u0027ll be brief.)",
+      "parentUuid": "2eb80ea6_6aa3176d",
+      "revId": "2695e7225e6537dafe84d2cd3acea32578ef985c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2eb80ea6_ca4ec3ac",
         "filename": "appengine/chromium_cq_status/handlers/test/patch_summary_test.py",
         "patchSetId": 8
@@ -30,6 +48,24 @@
       "writtenOn": "2016-06-22T14:20:59Z",
       "side": 1,
       "message": "nit: when there is significant difference in length between parameter lines, I prefer to write this as\n\n    return self._test_patch(\n        \u0027simple\u0027, codereview_hostname\u003d\u0027codereview.chromium.org\u0027)\n\nIMHO, this looks nicer, but this is very very very subjective, so please totally ignore this comment if you thing otherwise :-). However, if you do share my view, then please also apply it to the functions below.",
+      "revId": "2695e7225e6537dafe84d2cd3acea32578ef985c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0e3eea9b_4e44f332",
+        "filename": "appengine/chromium_cq_status/handlers/test/patch_summary_test.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2016-06-23T19:49:33Z",
+      "side": 1,
+      "message": "50% share, but very lazy.",
+      "parentUuid": "2eb80ea6_ca4ec3ac",
       "revId": "2695e7225e6537dafe84d2cd3acea32578ef985c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "2e572eeb_f2abc687",
+        "filename": "appengine/chromium_cq_status/handlers/test/patch_summary_test.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2016-06-23T19:49:33Z",
+      "side": 1,
+      "message": "great idea. Added parallel set of events for gerrit into resource file as well.",
+      "parentUuid": "2eb80ea6_4a9e5320",
+      "revId": "2695e7225e6537dafe84d2cd3acea32578ef985c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0e6d0a11_764bd06e",
         "filename": "appengine/chromium_cq_status/handlers/test/patch_summary_test.py",
         "patchSetId": 8
@@ -64,6 +118,24 @@
       "writtenOn": "2016-06-22T14:20:59Z",
       "side": 1,
       "message": "Why False as a default value? We typically use None for this.",
+      "revId": "2695e7225e6537dafe84d2cd3acea32578ef985c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ce721291_1402f4b1",
+        "filename": "appengine/chromium_cq_status/handlers/test/patch_summary_test.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2016-06-23T19:49:33Z",
+      "side": 1,
+      "message": "no idea. Good catch!",
+      "parentUuid": "0e6d0a11_764bd06e",
       "revId": "2695e7225e6537dafe84d2cd3acea32578ef985c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -87,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "ae94fec1_fefd5d73",
+        "filename": "appengine/chromium_cq_status/js/patch_status.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2016-06-23T19:49:33Z",
+      "side": 1,
+      "message": "I don\u0027t think they need to be, given current values.\nALso, they are passed to here supposedly already escaped against something (see hanlder/patch_status.py file).\n\nThus, overall, I\u0027m *really* not sure: if I escape it again now, can it become completely wrong?",
+      "parentUuid": "0ec6ea30_b49e4866",
+      "revId": "2695e7225e6537dafe84d2cd3acea32578ef985c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0ec6ea30_54ada49e",
         "filename": "appengine/chromium_cq_status/js/recent.js",
         "patchSetId": 8
@@ -98,6 +188,24 @@
       "writtenOn": "2016-06-22T02:13:20Z",
       "side": 1,
       "message": "single quotes.\n\nalso worth being a bit defensive with this input.",
+      "revId": "2695e7225e6537dafe84d2cd3acea32578ef985c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ce205285_e763fc98",
+        "filename": "appengine/chromium_cq_status/js/recent.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2016-06-23T19:49:33Z",
+      "side": 1,
+      "message": "what would be more defensive? afaiu, this code has no failing path so long as hostname is  of string type. What did I miss?",
+      "parentUuid": "0ec6ea30_54ada49e",
       "revId": "2695e7225e6537dafe84d2cd3acea32578ef985c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -121,6 +229,24 @@
     },
     {
       "key": {
+        "uuid": "ce205285_0779f845",
+        "filename": "appengine/chromium_cq_status/js/recent.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2016-06-23T19:49:33Z",
+      "side": 1,
+      "message": "thanks!",
+      "parentUuid": "0ec6ea30_f4bdb0c9",
+      "revId": "2695e7225e6537dafe84d2cd3acea32578ef985c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2eb80ea6_ca08035a",
         "filename": "appengine/chromium_cq_status/js/recent.js",
         "patchSetId": 8
@@ -132,6 +258,24 @@
       "writtenOn": "2016-06-22T14:20:59Z",
       "side": 1,
       "message": "What about old issues here?",
+      "revId": "2695e7225e6537dafe84d2cd3acea32578ef985c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ce205285_2776f456",
+        "filename": "appengine/chromium_cq_status/js/recent.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2016-06-23T19:49:33Z",
+      "side": 1,
+      "message": "see AddRow func (line 93) - it ensures that codereview_hostname is set whenever issue is set. This code is just to be defensive.",
+      "parentUuid": "2eb80ea6_ca08035a",
       "revId": "2695e7225e6537dafe84d2cd3acea32578ef985c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -155,6 +299,24 @@
     },
     {
       "key": {
+        "uuid": "ae94fec1_1ef3e9a8",
+        "filename": "appengine/chromium_cq_status/js/recent.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2016-06-23T19:49:33Z",
+      "side": 1,
+      "message": "Good to know. Done,",
+      "parentUuid": "0ec6ea30_54d60401",
+      "revId": "2695e7225e6537dafe84d2cd3acea32578ef985c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0ec6ea30_74db0026",
         "filename": "appengine/chromium_cq_status/js/recent.js",
         "patchSetId": 8
@@ -166,6 +328,24 @@
       "writtenOn": "2016-06-22T02:13:20Z",
       "side": 1,
       "message": "\u003e80 chars",
+      "revId": "2695e7225e6537dafe84d2cd3acea32578ef985c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6e4da659_91451c37",
+        "filename": "appengine/chromium_cq_status/js/recent.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2016-06-23T19:49:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0ec6ea30_74db0026",
       "revId": "2695e7225e6537dafe84d2cd3acea32578ef985c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -189,6 +369,24 @@
     },
     {
       "key": {
+        "uuid": "ce205285_4773f065",
+        "filename": "appengine/chromium_cq_status/model/record.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2016-06-23T19:49:33Z",
+      "side": 1,
+      "message": "true. Refactored. How is it now?",
+      "parentUuid": "4eb542ab_88df776c",
+      "revId": "2695e7225e6537dafe84d2cd3acea32578ef985c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6e5cc664_39230fb7",
         "filename": "appengine/chromium_cq_status/shared/test/utils_test.py",
         "patchSetId": 8
@@ -200,6 +398,24 @@
       "writtenOn": "2016-06-22T14:20:59Z",
       "side": 1,
       "message": "why are these variables/constants necessary? just put constant into assertEquals or make them global and reuse.",
+      "revId": "2695e7225e6537dafe84d2cd3acea32578ef985c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6e4da659_b14a2042",
+        "filename": "appengine/chromium_cq_status/shared/test/utils_test.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2016-06-23T19:49:33Z",
+      "side": 1,
+      "message": "leftover from original version. Good point. Done.",
+      "parentUuid": "6e5cc664_39230fb7",
       "revId": "2695e7225e6537dafe84d2cd3acea32578ef985c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -223,6 +439,24 @@
     },
     {
       "key": {
+        "uuid": "ce721291_540c6ce1",
+        "filename": "appengine/chromium_cq_status/shared/utils.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2016-06-23T19:49:33Z",
+      "side": 1,
+      "message": "good idea. done",
+      "parentUuid": "2eb80ea6_aaffcf36",
+      "revId": "2695e7225e6537dafe84d2cd3acea32578ef985c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0ec6ea30_f4c6104c",
         "filename": "appengine/chromium_cq_status/templates/patch_status.html",
         "patchSetId": 8
@@ -234,6 +468,24 @@
       "writtenOn": "2016-06-22T02:13:20Z",
       "side": 1,
       "message": "use double quotes in HTML",
+      "revId": "2695e7225e6537dafe84d2cd3acea32578ef985c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0e798a73_76f330dd",
+        "filename": "appengine/chromium_cq_status/templates/patch_status.html",
+        "patchSetId": 8
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2016-06-23T19:49:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0ec6ea30_f4c6104c",
       "revId": "2695e7225e6537dafe84d2cd3acea32578ef985c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
