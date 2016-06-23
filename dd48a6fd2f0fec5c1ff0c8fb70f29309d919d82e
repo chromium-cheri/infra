@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "ce205285_a73bc478",
+        "filename": "appengine/chromium_cq_status/handlers/test/patch_summary_test.expected/PatchSummaryTest.test_no_verifier_start_v2.json",
+        "patchSetId": 9
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2016-06-23T20:51:38Z",
+      "side": 1,
+      "message": "this isn\u0027t specific to Gerrit in any way. So, it\u0027s already covered in other test.",
+      "parentUuid": "ce205285_c717e0ef",
+      "revId": "dd48a6fd2f0fec5c1ff0c8fb70f29309d919d82e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ce205285_27ffd4b2",
         "filename": "appengine/chromium_cq_status/model/record.py",
         "patchSetId": 9
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "ce205285_c730c097",
+        "filename": "appengine/chromium_cq_status/model/record.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2016-06-23T20:51:38Z",
+      "side": 1,
+      "message": "it\u0027s twice slower",
+      "parentUuid": "ce205285_27ffd4b2",
+      "revId": "dd48a6fd2f0fec5c1ff0c8fb70f29309d919d82e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ce205285_470cd0e1",
         "filename": "appengine/chromium_cq_status/model/record.py",
         "patchSetId": 9
@@ -47,6 +83,24 @@
       "writtenOn": "2016-06-23T20:26:05Z",
       "side": 1,
       "message": "s/no tag/no tag with expected key/",
+      "revId": "dd48a6fd2f0fec5c1ff0c8fb70f29309d919d82e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6e4da659_71419821",
+        "filename": "appengine/chromium_cq_status/model/record.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2016-06-23T20:51:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ce205285_470cd0e1",
       "revId": "dd48a6fd2f0fec5c1ff0c8fb70f29309d919d82e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
