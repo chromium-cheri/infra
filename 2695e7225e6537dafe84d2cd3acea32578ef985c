@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "ce205285_a712e400",
+        "filename": "appengine/chromium_cq_status/handlers/test/patch_summary_test.expected/PatchSummaryTest.test_no_verifier_start_v2.json",
+        "patchSetId": 8
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1116954
+      },
+      "writtenOn": "2016-06-23T20:26:05Z",
+      "side": 1,
+      "message": "Why end is missing here?",
+      "revId": "2695e7225e6537dafe84d2cd3acea32578ef985c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2eb80ea6_6aa3176d",
         "filename": "appengine/chromium_cq_status/handlers/test/patch_summary_test.expected/PatchSummaryTest.test_patch_summary_flaky_v2.json",
         "patchSetId": 8
@@ -318,6 +335,24 @@
     },
     {
       "key": {
+        "uuid": "ce205285_0702d8b1",
+        "filename": "appengine/chromium_cq_status/js/recent.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1116954
+      },
+      "writtenOn": "2016-06-23T20:26:05Z",
+      "side": 1,
+      "message": "Acknowledged.",
+      "parentUuid": "ce205285_2776f456",
+      "revId": "2695e7225e6537dafe84d2cd3acea32578ef985c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0ec6ea30_54d60401",
         "filename": "appengine/chromium_cq_status/js/recent.js",
         "patchSetId": 8
@@ -417,6 +452,24 @@
       "side": 1,
       "message": "true. Refactored. How is it now?",
       "parentUuid": "4eb542ab_88df776c",
+      "revId": "2695e7225e6537dafe84d2cd3acea32578ef985c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ce205285_6709ccd0",
+        "filename": "appengine/chromium_cq_status/model/record.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1116954
+      },
+      "writtenOn": "2016-06-23T20:26:05Z",
+      "side": 1,
+      "message": "Much better, thanks. See 2 more tiny comments in the patchset 9.",
+      "parentUuid": "ce205285_4773f065",
       "revId": "2695e7225e6537dafe84d2cd3acea32578ef985c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
