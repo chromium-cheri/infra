@@ -177,6 +177,24 @@
     },
     {
       "key": {
+        "uuid": "03f245a7_f106c2c3",
+        "filename": "appengine/chromium_cq_status/js/patch_status.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1115495
+      },
+      "writtenOn": "2016-06-23T20:19:28Z",
+      "side": 1,
+      "message": "Looks like you’re good if it already escapes it in the handler.",
+      "parentUuid": "ae94fec1_fefd5d73",
+      "revId": "2695e7225e6537dafe84d2cd3acea32578ef985c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0ec6ea30_54ada49e",
         "filename": "appengine/chromium_cq_status/js/recent.js",
         "patchSetId": 8
