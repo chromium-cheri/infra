@@ -1,0 +1,112 @@
+[
+  {
+    "cmd": [
+      "git",
+      "-c",
+      "user.email=commit-bot@chromium.org",
+      "-c",
+      "user.name=The Commit Bot",
+      "commit",
+      "-a",
+      "-m",
+      "Committed patch"
+    ],
+    "cwd": "None",
+    "name": "commit git patch"
+  },
+  {
+    "cmd": [
+      "python",
+      "-u",
+      "RECIPE_PACKAGE_REPO[depot_tools]/gclient.py",
+      "runhooks"
+    ],
+    "cwd": "None",
+    "env": {
+      "PATH": "%(PATH)s:RECIPE_PACKAGE_REPO[depot_tools]"
+    },
+    "name": "gclient runhooks"
+  },
+  {
+    "cmd": [
+      "git",
+      "diff",
+      "--name-only",
+      "HEAD",
+      "HEAD~"
+    ],
+    "cwd": "None",
+    "name": "get change list",
+    "stdout": "/path/to/tmp/",
+    "~followup_annotations": [
+      "@@@STEP_LOG_LINE@change list@appengine/chromium_rietveld/codereview/views.py@@@",
+      "@@@STEP_LOG_END@change list@@@"
+    ]
+  },
+  {
+    "cmd": [
+      "python",
+      "-u",
+      "test.py",
+      "test",
+      "--jobs",
+      "1"
+    ],
+    "cwd": "None",
+    "name": "python tests"
+  },
+  {
+    "cmd": [
+      "python",
+      "-u",
+      "None/recipes/recipes.py",
+      "simulation_test",
+      "test"
+    ],
+    "name": "recipe tests"
+  },
+  {
+    "cmd": [
+      "python",
+      "-u",
+      "None/recipes/recipes.py",
+      "lint"
+    ],
+    "name": "recipe lint"
+  },
+  {
+    "cmd": [
+      "python",
+      "-u",
+      "None/go/env.py"
+    ],
+    "name": "go bootstrap"
+  },
+  {
+    "cmd": [
+      "python",
+      "-u",
+      "None/go/env.py",
+      "python",
+      "None/go/test.py"
+    ],
+    "name": "go tests"
+  },
+  {
+    "cmd": [
+      "make",
+      "-C",
+      "appengine/chromium_rietveld",
+      "test"
+    ],
+    "cwd": "None",
+    "name": "rietveld tests"
+  },
+  {
+    "name": "$result",
+    "recipe_result": {
+      "success": true
+    },
+    "status_code": 0
+  }
+]
