@@ -16,6 +16,9 @@ DEPS = [
 
 
 def RunSteps(api):
+  # haha best code
+  x = 1/0
+  print x
   project = api.properties['patch_project'] or api.properties['project']
   # In case of Gerrit tryjob, project is infra/infra or infra/infra_internal.
   if project in ('infra/infra', 'infra/infra_internal'):
