@@ -18,6 +18,8 @@ import time
 from googleapiclient import discovery
 from oauth2client.client import OAuth2WebServerFlow
 
+from infra_libs.time_functions.zulu import to_zulu_string
+
 
 # https://chromium.googlesource.com/infra/infra/+/master/infra_libs/logs/README.md
 LOGGER = logging.getLogger(__name__)
@@ -33,34 +35,38 @@ CACHE_FILE = os.path.join(
     os.path.expanduser('~'), '.config', 'chrome_infra', 'auth',
     'cloud_logging.json')
 
+
+# Queries below require timestamp as a string. Several forms are apparently
+# supported by BigQuery, we'll use `to_zulu_string` function which produces
+# string such as '2016-06-28T12:30:37.310322Z'.
+
 CAT_QUERY = """
 SELECT metadata.timestamp, textPayload, metadata.labels.value
 FROM TABLE_DATE_RANGE(
     build_logs.%s_,
-    DATE_ADD(CURRENT_TIMESTAMP(), %d, 'DAY'),
-    DATE_ADD(CURRENT_TIMESTAMP(), %d, 'DAY')),
+    TIMESTAMP("%s"),
+    TIMESTAMP("%s")
+)
 WHERE metadata.labels.key = "compute.googleapis.com/resource_id"
-"""
+""".strip()
 
 LIST_QUERY = """
 SELECT metadata.labels.value
 FROM TABLE_DATE_RANGE(
     build_logs.%s_,
-    DATE_ADD(CURRENT_TIMESTAMP(), %d, 'DAY'),
-    DATE_ADD(CURRENT_TIMESTAMP(), %d, 'DAY')),
+    TIMESTAMP("%s"),
+    TIMESTAMP("%s")
+)
 WHERE metadata.labels.key = "compute.googleapis.com/resource_id"
 GROUP BY metadata.labels.value
-"""
+""".strip()
 
 
 class LogQuery(object):
-  def __init__(self, project, service, limit, days_from, days_until):
+  def __init__(self, project, service):
     self._api = None
     self.project = project
     self.service = service
-    self.limit = limit
-    self.days_from = days_from
-    self.days_until = days_until
 
     self._bq = None
     self._http = None
@@ -100,29 +106,39 @@ class LogQuery(object):
     self._http = self._creds.authorize(httplib2.Http())
     self._bq = discovery.build('bigquery', 'v2', http=self._http)
 
-  def cat(self, targets, limit=None):
-    assert len(targets) in (1, 2)
-    log_name = targets[0]
-    resource_id = None
-    if len(targets) == 2:
-      resource_id = targets[1]
+  def cat(self, log_name, resource_id, from_, until, limit,
+          time_filter_from=True, time_filter_until=True):
+    """Print to stdout all loglines between from_ and until.
+
+    Arguments:
+      log_name (string)
+      resource_id (string or None)
+      from_ (datetime.datetime)
+      until (datetime.datetime)
+      time_filter_from (bool) if False, ignores time component of from_
+      time_filter_until (bool) if False, ignores time component of until
+    """
+    q = CAT_QUERY % (log_name, to_zulu_string(from_), to_zulu_string(until))
+
+    if resource_id:
+      q += '\n AND metadata.labels.value = "%s"' % resource_id
     else:
       print >>sys.stderr, (
           'WARNING: Querying for all resources under a service, '
           'this may take a long time...')
-    if not limit:  # pragma: no branch
-      limit = self.limit
-    tzoffset = datetime.timedelta(seconds=time.altzone)
-    offset = time.altzone / 60 / 60
-    print >>sys.stderr, (
-        'NOTE: All times are in local system time (%g hour(s)).' % -offset)
-    q = CAT_QUERY % (log_name, self.days_from, self.days_until)
-    if resource_id:
-      q += '\n AND metadata.labels.value = "%s"' % resource_id
+
+    if time_filter_from:
+      q += ('\n AND metadata.timestamp >= TIMESTAMP("%s")' %
+            to_zulu_string(from_))
+    if time_filter_until:
+      q += ('\n AND metadata.timestamp <= TIMESTAMP("%s")' %
+            to_zulu_string(until))
+
     # ORDER BY always comes after WHERE
-    q += ' ORDER BY metadata.timestamp DESC'
+    q += '\nORDER BY metadata.timestamp DESC'
     # LIMIT has to be the last thing in the query.
-    q += ' LIMIT %d' % limit
+    q += '\nLIMIT %d' % (limit or self.limit)  # pragma: no branch
+
     LOGGER.debug(q)
     j = self._bq.jobs().query(
         projectId=PROJECT_ID,
@@ -146,6 +162,11 @@ class LogQuery(object):
           continue
         j = ij
         break
+
+    tzoffset = datetime.timedelta(seconds=time.altzone)
+    offset = time.altzone / 60 / 60
+    print >>sys.stderr, (
+        'NOTE: All times are in local system time (%g hour(s)).' % -offset)
 
     lines = []
     while True:
@@ -191,9 +212,9 @@ class LogQuery(object):
     for name in sorted(names):
       print name
 
-  def _list_resources(self, log_name):
+  def _list_resources(self, log_name, from_, until):
     """List all resources associated with a log name."""
-    q = LIST_QUERY % (log_name, self.days_from, self.days_until)
+    q = LIST_QUERY % (log_name, to_zulu_string(from_), to_zulu_string(until))
     LOGGER.debug(q)
     j = self._bq.jobs().query(
         projectId=PROJECT_ID, body={'query': q}).execute()
