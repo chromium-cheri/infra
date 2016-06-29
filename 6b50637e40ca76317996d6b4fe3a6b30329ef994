@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "600cd7ee_19c16b36",
+        "filename": "appengine/feedback_bot/.gitignore",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1144624
+      },
+      "writtenOn": "2016-06-29T23:46:53Z",
+      "side": 1,
+      "message": "Where do the contents of this file come from? Is it standard for infra?",
+      "revId": "6b50637e40ca76317996d6b4fe3a6b30329ef994",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "600cd7ee_79cea765",
+        "filename": "appengine/feedback_bot/app.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1144624
+      },
+      "writtenOn": "2016-06-29T23:46:53Z",
+      "side": 1,
+      "message": "crdx?",
+      "revId": "6b50637e40ca76317996d6b4fe3a6b30329ef994",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "600cd7ee_b9f83f85",
+        "filename": "appengine/feedback_bot/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1144624
+      },
+      "writtenOn": "2016-06-29T23:46:53Z",
+      "side": 1,
+      "message": "Not html/template?",
+      "revId": "6b50637e40ca76317996d6b4fe3a6b30329ef994",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "600cd7ee_f9f2b7a2",
+        "filename": "appengine/feedback_bot/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1144624
+      },
+      "writtenOn": "2016-06-29T23:46:53Z",
+      "side": 1,
+      "message": "Could use template.Must as well (panic)",
+      "revId": "6b50637e40ca76317996d6b4fe3a6b30329ef994",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "600cd7ee_d9f7f390",
+        "filename": "appengine/feedback_bot/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1144624
+      },
+      "writtenOn": "2016-06-29T23:46:53Z",
+      "side": 1,
+      "message": "Set an error code?",
+      "revId": "6b50637e40ca76317996d6b4fe3a6b30329ef994",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
