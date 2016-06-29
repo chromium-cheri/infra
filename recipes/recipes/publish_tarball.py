@@ -133,7 +133,7 @@ def export_lite_tarball(api, version):
 def export_nacl_tarball(api, version):
   # Make destructive file operations on the copy of the checkout.
   with copytree_checkout(api) as dest_dir:
-    # Based on instructions from https://sites.google.com/a/chromium.org/dev/nativeclient/pnacl/building-pnacl-components-for-distribution-packagers
+    # Based on instructions from https://goo.gl/8r8q3U
     api.python(
         'download pnacl toolchain dependencies',
         api.path.join(dest_dir, 'native_client', 'toolchain_build',
