@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "80ae2bf8_d567aece",
+        "filename": "recipes/recipe_modules/recipe_autoroller/api.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2016-07-01T18:02:57Z",
+      "side": 1,
+      "message": "run this only if rietveld.",
+      "revId": "d9e2c885861c92976f58d4fd5b5c64b81a2845cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fdaeb264_e9fb91c0",
+        "filename": "recipes/recipe_modules/recipe_autoroller/api.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 299,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2016-07-01T18:02:57Z",
+      "side": 1,
+      "message": "document return type, since it\u0027s not just a bool.",
+      "revId": "d9e2c885861c92976f58d4fd5b5c64b81a2845cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fdaeb264_c9fed5b3",
+        "filename": "recipes/recipe_modules/recipe_autoroller/api.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 317,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2016-07-01T18:02:57Z",
+      "side": 1,
+      "message": "i think you can just return  True, False, None\nand then no need for \"uploaded_cl\" variable at all.",
+      "revId": "d9e2c885861c92976f58d4fd5b5c64b81a2845cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
