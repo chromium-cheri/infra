@@ -2,6 +2,7 @@ DEPS = [
   'build/cipd',
   'build/luci_config',
   'build/gsutil',
+  'build/url',
 
   'depot_tools/gclient',
   'depot_tools/git',
