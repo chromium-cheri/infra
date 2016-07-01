@@ -263,7 +263,7 @@
       "RECIPE_PACKAGE_REPO[depot_tools]/gsutil.py",
       "----",
       "cat",
-      "gs://recipe-roller-cl-uploads/791ad91de804e9b08076c4db2081bfa6"
+      "gs://recipe-roller-cl-uploads/build"
     ],
     "name": "build.gsutil cat",
     "stderr": "/path/to/tmp/",
