@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "7db562d9_1dc9b734",
+        "filename": "recipes/recipe_modules/recipe_autoroller/api.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1148599
+      },
+      "writtenOn": "2016-07-01T22:30:34Z",
+      "side": 1,
+      "message": "How do i know what server to talk to if it\u0027s in gerrit, though?",
+      "parentUuid": "80ae2bf8_d567aece",
+      "revId": "d9e2c885861c92976f58d4fd5b5c64b81a2845cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fdaeb264_e9fb91c0",
         "filename": "recipes/recipe_modules/recipe_autoroller/api.py",
         "patchSetId": 2
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "7db562d9_dde65fba",
+        "filename": "recipes/recipe_modules/recipe_autoroller/api.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 299,
+      "author": {
+        "id": 1148599
+      },
+      "writtenOn": "2016-07-01T22:30:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fdaeb264_e9fb91c0",
+      "revId": "d9e2c885861c92976f58d4fd5b5c64b81a2845cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fdaeb264_c9fed5b3",
         "filename": "recipes/recipe_modules/recipe_autoroller/api.py",
         "patchSetId": 2
@@ -47,6 +83,24 @@
       "writtenOn": "2016-07-01T18:02:57Z",
       "side": 1,
       "message": "i think you can just return  True, False, None\nand then no need for \"uploaded_cl\" variable at all.",
+      "revId": "d9e2c885861c92976f58d4fd5b5c64b81a2845cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7db562d9_7dc1d3ef",
+        "filename": "recipes/recipe_modules/recipe_autoroller/api.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 317,
+      "author": {
+        "id": 1148599
+      },
+      "writtenOn": "2016-07-01T22:30:34Z",
+      "side": 1,
+      "message": "Yeah, you\u0027re right. Thanks!",
+      "parentUuid": "fdaeb264_c9fed5b3",
       "revId": "d9e2c885861c92976f58d4fd5b5c64b81a2845cb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
