@@ -183,6 +183,24 @@
     },
     {
       "key": {
+        "uuid": "7db562d9_5d588f74",
+        "filename": "recipes/recipe_modules/recipe_autoroller/api.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1148599
+      },
+      "writtenOn": "2016-07-01T22:30:34Z",
+      "side": 1,
+      "message": "Ah I see. I\u0027ll hash the name.",
+      "parentUuid": "20d49f7c_2a8cdff4",
+      "revId": "87aa31116e48d3810ce55cfeac79bc962dc17512",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c0abc3ee_4c6e9f78",
         "filename": "recipes/recipe_modules/recipe_autoroller/api.py",
         "patchSetId": 1
@@ -318,6 +336,24 @@
       "side": 1,
       "message": "tl;dr ask Vadim :)\n\nI don\u0027t know the answers, but I do remember it was really confusing when I was trying to fix commit position bot and commit queue. Essentially, I just made use of rietveld.py + auth.py from depot_tools, and Vadim is author of auth.py.",
       "parentUuid": "600cd7ee_6889abd2",
+      "revId": "87aa31116e48d3810ce55cfeac79bc962dc17512",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7db562d9_fd7163ef",
+        "filename": "recipes/recipe_modules/recipe_autoroller/api.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1148599
+      },
+      "writtenOn": "2016-07-01T22:30:34Z",
+      "side": 1,
+      "message": "I talked to vadim, and he said the best approach would be to just teach git cl command line to do the API stuff I want. So, teach `git cl set-commit` to display commit status, and use `git cl status` to see if the issue is closed. \n\nI tried looking into doing the set-commit change, but it looks fairly intimidating. Could you do that?",
+      "parentUuid": "fdaeb264_0915cdeb",
       "revId": "87aa31116e48d3810ce55cfeac79bc962dc17512",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
