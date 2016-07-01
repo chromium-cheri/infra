@@ -53,6 +53,24 @@
     },
     {
       "key": {
+        "uuid": "600cd7ee_680d2b2e",
+        "filename": "recipes/recipe_modules/recipe_autoroller/api.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1148599
+      },
+      "writtenOn": "2016-07-01T17:36:18Z",
+      "side": 1,
+      "message": "Moved to own function.\n\nHow would I scope it per project from Gerrit or Rietveld? It seems Rietveld has it, but I think Gerrit\u0027s search doesn\u0027t use luci-config project names.",
+      "parentUuid": "001ddb1a_59ac8746",
+      "revId": "87aa31116e48d3810ce55cfeac79bc962dc17512",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "001ddb1a_19b20fa9",
         "filename": "recipes/recipe_modules/recipe_autoroller/api.py",
         "patchSetId": 1
@@ -64,6 +82,24 @@
       "writtenOn": "2016-07-01T14:11:18Z",
       "side": 1,
       "message": "how about uploaded_cl, so that there is no double negation like line #241.",
+      "revId": "87aa31116e48d3810ce55cfeac79bc962dc17512",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "600cd7ee_a85bc342",
+        "filename": "recipes/recipe_modules/recipe_autoroller/api.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1148599
+      },
+      "writtenOn": "2016-07-01T17:36:18Z",
+      "side": 1,
+      "message": "Good idea. Done.",
+      "parentUuid": "001ddb1a_19b20fa9",
       "revId": "87aa31116e48d3810ce55cfeac79bc962dc17512",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -93,6 +129,24 @@
     },
     {
       "key": {
+        "uuid": "600cd7ee_c81a7768",
+        "filename": "recipes/recipe_modules/recipe_autoroller/api.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1148599
+      },
+      "writtenOn": "2016-07-01T17:36:18Z",
+      "side": 1,
+      "message": "\u003e this bucket name has to be a constant\nDone.\n \u003e \n \u003e also, shouldn\u0027t it be different depending on the level of secrecy the project needs?\n\nWhat do you mean? Oh, different buckets for different projects?",
+      "parentUuid": "fdaeb264_492665c2",
+      "revId": "87aa31116e48d3810ce55cfeac79bc962dc17512",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c0abc3ee_4c6e9f78",
         "filename": "recipes/recipe_modules/recipe_autoroller/api.py",
         "patchSetId": 1
@@ -104,6 +158,24 @@
       "writtenOn": "2016-07-01T14:11:18Z",
       "side": 1,
       "message": "not this CL, but want to make sure that you\u0027ve checked that there is no special error code indicating this error.",
+      "revId": "87aa31116e48d3810ce55cfeac79bc962dc17512",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "600cd7ee_c83f17ab",
+        "filename": "recipes/recipe_modules/recipe_autoroller/api.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1148599
+      },
+      "writtenOn": "2016-07-01T17:36:18Z",
+      "side": 1,
+      "message": "It looks like it just returns one when I cat something that doesn\u0027t exist, from manual testing. Google-ing around some doesn\u0027t show me any return code, and i didn\u0027t see anything in the gsutil help.",
+      "parentUuid": "c0abc3ee_4c6e9f78",
       "revId": "87aa31116e48d3810ce55cfeac79bc962dc17512",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -127,6 +199,24 @@
     },
     {
       "key": {
+        "uuid": "600cd7ee_68ac0b47",
+        "filename": "recipes/recipe_modules/recipe_autoroller/api.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1148599
+      },
+      "writtenOn": "2016-07-01T17:36:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "00a23b11_91cede37",
+      "revId": "87aa31116e48d3810ce55cfeac79bc962dc17512",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fdaeb264_696fa1ad",
         "filename": "recipes/recipe_modules/recipe_autoroller/api.py",
         "patchSetId": 1
@@ -144,6 +234,24 @@
     },
     {
       "key": {
+        "uuid": "600cd7ee_6889abd2",
+        "filename": "recipes/recipe_modules/recipe_autoroller/api.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1148599
+      },
+      "writtenOn": "2016-07-01T17:36:18Z",
+      "side": 1,
+      "message": "I\u0027ve added the bot prefix. How would I get the oauth refresh token to give me an authorization token I can pass to the codereview server in a curl statement? You mentioned running `git cl status` and then using the token; where is it? Is there a command to print it to a file?",
+      "parentUuid": "fdaeb264_696fa1ad",
+      "revId": "87aa31116e48d3810ce55cfeac79bc962dc17512",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a0f88ffb_9bcbab81",
         "filename": "recipes/recipe_modules/recipe_autoroller/api.py",
         "patchSetId": 1
@@ -155,6 +263,24 @@
       "writtenOn": "2016-07-01T14:11:18Z",
       "side": 1,
       "message": "same comment for Rietveld again: won\u0027t work for internal, and please abstract it out of here.",
+      "revId": "87aa31116e48d3810ce55cfeac79bc962dc17512",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "600cd7ee_c856f71c",
+        "filename": "recipes/recipe_modules/recipe_autoroller/api.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 260,
+      "author": {
+        "id": 1148599
+      },
+      "writtenOn": "2016-07-01T17:36:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a0f88ffb_9bcbab81",
       "revId": "87aa31116e48d3810ce55cfeac79bc962dc17512",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
