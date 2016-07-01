@@ -1,0 +1,163 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "80ae2bf8_757242f9",
+        "filename": "recipes/recipe_modules/recipe_autoroller/api.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2016-07-01T14:11:18Z",
+      "side": 1,
+      "message": "one line doc on return value would be great.",
+      "revId": "87aa31116e48d3810ce55cfeac79bc962dc17512",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a0f88ffb_7b069fc6",
+        "filename": "recipes/recipe_modules/recipe_autoroller/api.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2016-07-01T14:11:18Z",
+      "side": 1,
+      "message": "one line doc on return value would be great.",
+      "revId": "87aa31116e48d3810ce55cfeac79bc962dc17512",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "001ddb1a_59ac8746",
+        "filename": "recipes/recipe_modules/recipe_autoroller/api.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2016-07-01T14:11:18Z",
+      "side": 1,
+      "message": "IMO, this check deserves its own function. \nAnd instead of checking GS, check the actual source - Rietveld or Gerrit! Each allows to find issues belonging to one user.",
+      "revId": "87aa31116e48d3810ce55cfeac79bc962dc17512",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "001ddb1a_19b20fa9",
+        "filename": "recipes/recipe_modules/recipe_autoroller/api.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2016-07-01T14:11:18Z",
+      "side": 1,
+      "message": "how about uploaded_cl, so that there is no double negation like line #241.",
+      "revId": "87aa31116e48d3810ce55cfeac79bc962dc17512",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fdaeb264_492665c2",
+        "filename": "recipes/recipe_modules/recipe_autoroller/api.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2016-07-01T14:11:18Z",
+      "side": 1,
+      "message": "this bucket name has to be a constant\n\nalso, shouldn\u0027t it be different depending on the level of secrecy the project needs?",
+      "range": {
+        "startLine": 228,
+        "startChar": 28,
+        "endLine": 228,
+        "endChar": 30
+      },
+      "revId": "87aa31116e48d3810ce55cfeac79bc962dc17512",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c0abc3ee_4c6e9f78",
+        "filename": "recipes/recipe_modules/recipe_autoroller/api.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2016-07-01T14:11:18Z",
+      "side": 1,
+      "message": "not this CL, but want to make sure that you\u0027ve checked that there is no special error code indicating this error.",
+      "revId": "87aa31116e48d3810ce55cfeac79bc962dc17512",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "00a23b11_91cede37",
+        "filename": "recipes/recipe_modules/recipe_autoroller/api.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2016-07-01T14:11:18Z",
+      "side": 1,
+      "message": "can you abstract rietveld from this function, so that it\u0027s easier to patch it later for simultaneous rietveld/gerrit usage.",
+      "revId": "87aa31116e48d3810ce55cfeac79bc962dc17512",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fdaeb264_696fa1ad",
+        "filename": "recipes/recipe_modules/recipe_autoroller/api.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2016-07-01T14:11:18Z",
+      "side": 1,
+      "message": "this won\u0027t work on internal rietveld. First, you\u0027d need to use \u0027/bot/\u0027 prefix (see rietveld.py in depot_tools), second you\u0027d need oauth refresh token.",
+      "revId": "87aa31116e48d3810ce55cfeac79bc962dc17512",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a0f88ffb_9bcbab81",
+        "filename": "recipes/recipe_modules/recipe_autoroller/api.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 260,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2016-07-01T14:11:18Z",
+      "side": 1,
+      "message": "same comment for Rietveld again: won\u0027t work for internal, and please abstract it out of here.",
+      "revId": "87aa31116e48d3810ce55cfeac79bc962dc17512",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
