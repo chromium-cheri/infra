@@ -55,8 +55,8 @@ class RecipeAutorollerTestApi(recipe_test_api.RecipeTestApi):
   def new_upload(self, project):
     return self.step_data('%s.gsutil cat' % project,
           self.m.raw_io.stream_output('', stream='stdout'),
-          self.m.raw_io.stream_output('Error: No URLs matched ...',
-                                   stream='stderr'),
+          self.m.raw_io.stream_output(
+              'Error: No URLs matched ...', stream='stderr'),
           retcode=1)
 
   def previously_uploaded(self, project):
