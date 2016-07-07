@@ -16,6 +16,24 @@
       "revId": "1110b7e07802e741b1b7aa31121da36585a0acd6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9a005cf1_1bebdbe6",
+        "filename": "recipes/recipes/recipe_simulation.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1148599
+      },
+      "writtenOn": "2016-07-07T22:07:30Z",
+      "side": 1,
+      "message": "I changed this to \u0027auth_with_account\u0027; the caller should specify the service account it wants to authenticate with.",
+      "parentUuid": "9a005cf1_3b5b37e2",
+      "revId": "1110b7e07802e741b1b7aa31121da36585a0acd6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
