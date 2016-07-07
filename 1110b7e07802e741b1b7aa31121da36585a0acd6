@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9a005cf1_3b5b37e2",
+        "filename": "recipes/recipes/recipe_simulation.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1128941
+      },
+      "writtenOn": "2016-07-07T21:52:53Z",
+      "side": 1,
+      "message": "Could this have a more specific name like auth_for_internal_roll or something? Maybe the help text could say this, if not. Calling code should know what the code will do just from the parameters.",
+      "revId": "1110b7e07802e741b1b7aa31121da36585a0acd6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
