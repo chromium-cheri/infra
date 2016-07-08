@@ -34,6 +34,24 @@
       "revId": "df9e8900340ad7356195fb3f864ba1b97fd4766b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9a005cf1_aa700fec",
+        "filename": "go/src/infra/tools/swarming-transition/cmd/swarmbucketbuilders/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2016-07-08T18:21:18Z",
+      "side": 1,
+      "message": "ah. that was lame. Yes, it should have been +\u003d 2",
+      "parentUuid": "5a6264ef_a9b01d9d",
+      "revId": "df9e8900340ad7356195fb3f864ba1b97fd4766b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
