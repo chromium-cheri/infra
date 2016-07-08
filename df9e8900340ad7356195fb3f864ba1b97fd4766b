@@ -16,6 +16,24 @@
       "revId": "df9e8900340ad7356195fb3f864ba1b97fd4766b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5a6264ef_a9b01d9d",
+        "filename": "go/src/infra/tools/swarming-transition/cmd/swarmbucketbuilders/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2016-07-08T18:18:16Z",
+      "side": 1,
+      "message": "oops, I didn\u0027t mean to upload this bit. But the reason I changed it here is simple:\ni wanted two spaces indent. It easier to do \"s/^I/  /g\" than fix indented.level++ to +2 everywhere :) if you approve changing indented.level+\u003d2 everywhere, I\u0027d upload another CL.",
+      "parentUuid": "9a005cf1_6a1207b0",
+      "revId": "df9e8900340ad7356195fb3f864ba1b97fd4766b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
