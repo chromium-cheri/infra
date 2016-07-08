@@ -1,12 +1,13 @@
 <link rel="import" href="/bower_components/polymer/polymer.html">
 
 <link rel="import" href="/bower_components/iron-ajax/iron-ajax.html">
+<link rel="import" href="/bower_components/paper-spinner/paper-spinner.html">
 
 <dom-module id="som-bug-queue">
   <template>
     <style>
       #main {
-        padding: 1em;
+        padding-left: 1em;
         background: white;
       }
       #error {
@@ -56,6 +57,9 @@
       properties: {
         tree: {
           type: String,
+        },
+        loading: {
+          type: Boolean,
         },
         _bugQueueJson: {
           type: Object,
