@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9a005cf1_307c6e52",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/main.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2016-07-08T22:15:02Z",
+      "side": 1,
+      "message": "gaeurlfetch? gaeUrl looks like a local variable name rather than a package alias.",
+      "range": {
+        "startLine": 35,
+        "startChar": 1,
+        "endLine": 35,
+        "endChar": 7
+      },
+      "revId": "af829f2b5db4ef52155b7eaf9f3cf761a1a0d88c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
