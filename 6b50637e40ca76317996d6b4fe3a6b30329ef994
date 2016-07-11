@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "5abee491_cc201ff3",
+        "filename": "appengine/feedback_bot/.gitignore",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1115495
+      },
+      "writtenOn": "2016-07-11T15:34:07Z",
+      "side": 1,
+      "message": "It’s standard for GitHub Go projects but probably not relevant for this project. I’ll remove all but the .DS_Store line.",
+      "parentUuid": "600cd7ee_19c16b36",
+      "revId": "6b50637e40ca76317996d6b4fe3a6b30329ef994",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "600cd7ee_79cea765",
         "filename": "appengine/feedback_bot/app.yaml",
         "patchSetId": 1
@@ -30,6 +48,24 @@
       "writtenOn": "2016-06-29T23:46:53Z",
       "side": 1,
       "message": "crdx?",
+      "revId": "6b50637e40ca76317996d6b4fe3a6b30329ef994",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5abee491_ec1de3b9",
+        "filename": "appengine/feedback_bot/app.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1115495
+      },
+      "writtenOn": "2016-07-11T15:34:07Z",
+      "side": 1,
+      "message": "crdx is the canonical name for Chrome Developer eXperience\n\nThe app name field is actually not support by the gcloud command, so I removed it.",
+      "parentUuid": "600cd7ee_79cea765",
       "revId": "6b50637e40ca76317996d6b4fe3a6b30329ef994",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "5abee491_8c1a27bf",
+        "filename": "appengine/feedback_bot/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1115495
+      },
+      "writtenOn": "2016-07-11T15:34:07Z",
+      "side": 1,
+      "message": "TOUCHÉ",
+      "parentUuid": "600cd7ee_b9f83f85",
+      "revId": "6b50637e40ca76317996d6b4fe3a6b30329ef994",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "600cd7ee_f9f2b7a2",
         "filename": "appengine/feedback_bot/main.go",
         "patchSetId": 1
@@ -70,6 +124,24 @@
     },
     {
       "key": {
+        "uuid": "5abee491_ac17eb97",
+        "filename": "appengine/feedback_bot/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1115495
+      },
+      "writtenOn": "2016-07-11T15:34:07Z",
+      "side": 1,
+      "message": "True, but this way the error is shown in the browser and is a bit more graceful.",
+      "parentUuid": "600cd7ee_f9f2b7a2",
+      "revId": "6b50637e40ca76317996d6b4fe3a6b30329ef994",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "600cd7ee_d9f7f390",
         "filename": "appengine/feedback_bot/main.go",
         "patchSetId": 1
@@ -81,6 +153,24 @@
       "writtenOn": "2016-06-29T23:46:53Z",
       "side": 1,
       "message": "Set an error code?",
+      "revId": "6b50637e40ca76317996d6b4fe3a6b30329ef994",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5abee491_6c7b33d6",
+        "filename": "appengine/feedback_bot/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1115495
+      },
+      "writtenOn": "2016-07-11T15:34:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "600cd7ee_d9f7f390",
       "revId": "6b50637e40ca76317996d6b4fe3a6b30329ef994",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
