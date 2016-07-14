@@ -16,6 +16,24 @@
       "revId": "3b4fe1fdb3d377bfd4bc8bb106e27de07fc2a143",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "da59f4e9_25714ef0",
+        "filename": "recipes/recipes/recipe_roll_tryjob.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1148599
+      },
+      "writtenOn": "2016-07-14T21:19:31Z",
+      "side": 1,
+      "message": "I agree. It should be a number, but at the moment it\u0027s either a number or a string, for some reason :( see the attached bug, it might be an issue with buildbucket. This isn\u0027t ideal, but it does fix the problem I believe.",
+      "parentUuid": "da59f4e9_4521eaf3",
+      "revId": "3b4fe1fdb3d377bfd4bc8bb106e27de07fc2a143",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
