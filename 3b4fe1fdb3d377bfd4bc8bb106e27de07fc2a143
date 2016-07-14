@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "da59f4e9_4521eaf3",
+        "filename": "recipes/recipes/recipe_roll_tryjob.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2016-07-14T21:15:02Z",
+      "side": 1,
+      "message": "why allow mixed numbers and strings? There\u0027s not really a point to having a type system if we use it to allow \"whatever\", right?",
+      "revId": "3b4fe1fdb3d377bfd4bc8bb106e27de07fc2a143",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
