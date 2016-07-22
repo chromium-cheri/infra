@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6a1e77f5_e307c020",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/elements/som-app.html",
+        "patchSetId": 5
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2016-07-22T21:27:09Z",
+      "side": 1,
+      "message": "It looks like this style is unnecessary since it\u0027s duplicate with h3\u0027s style? Perhaps it could be changed to only have one line for font-size.",
+      "revId": "21ba6d4cf14ecf76ed179e763434461237a10097",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
