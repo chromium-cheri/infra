@@ -16,6 +16,24 @@
       "revId": "c1b095d1f0462e71ac1d10178d5c388a6bc2c9cc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2f05714a_798d9b7f",
+        "filename": "infra/services/builder_alerts/gatekeeper_extras.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1148599
+      },
+      "writtenOn": "2016-07-26T22:32:47Z",
+      "side": 1,
+      "message": "There was! I\u0027m not sure if it\u0027s run.... but I did fix it",
+      "parentUuid": "2f05714a_39683325",
+      "revId": "c1b095d1f0462e71ac1d10178d5c388a6bc2c9cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
