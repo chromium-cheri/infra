@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "efda7963_91761e09",
+        "filename": "go/src/infra/monitoring/analyzer/analyzer.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 600,
+      "author": {
+        "id": 1148599
+      },
+      "writtenOn": "2016-07-27T21:53:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0f7fcde7_a7b7cad3",
+      "revId": "94c1d7081f1e51d4d1d1628ebf91760fbecb99f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0f7fcde7_c7b4bed1",
         "filename": "go/src/infra/monitoring/client/client.go",
         "patchSetId": 1
@@ -30,6 +48,24 @@
       "writtenOn": "2016-07-27T17:17:15Z",
       "side": 1,
       "message": "\"for a failed build.\"?",
+      "revId": "94c1d7081f1e51d4d1d1628ebf91760fbecb99f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "efda7963_715cd283",
+        "filename": "go/src/infra/monitoring/client/client.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1148599
+      },
+      "writtenOn": "2016-07-27T21:53:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0f7fcde7_c7b4bed1",
       "revId": "94c1d7081f1e51d4d1d1628ebf91760fbecb99f2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "efda7963_5159d691",
+        "filename": "go/src/infra/monitoring/client/client.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 387,
+      "author": {
+        "id": 1148599
+      },
+      "writtenOn": "2016-07-27T21:53:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0f7fcde7_e7b1c2de",
+      "revId": "94c1d7081f1e51d4d1d1628ebf91760fbecb99f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0f7fcde7_27d11a00",
         "filename": "go/src/infra/monitoring/messages/findit.go",
         "patchSetId": 1
@@ -64,6 +118,24 @@
       "writtenOn": "2016-07-27T17:17:15Z",
       "side": 1,
       "message": "Needs godoc",
+      "revId": "94c1d7081f1e51d4d1d1628ebf91760fbecb99f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "efda7963_f150c266",
+        "filename": "go/src/infra/monitoring/messages/findit.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1148599
+      },
+      "writtenOn": "2016-07-27T21:53:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0f7fcde7_27d11a00",
       "revId": "94c1d7081f1e51d4d1d1628ebf91760fbecb99f2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
