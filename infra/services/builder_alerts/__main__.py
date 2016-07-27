@@ -158,7 +158,7 @@ def query_findit(findit_api_url, alerts):
     headers = {'Content-type': 'application/json'}
     data_json = {'builds': builds.values()}
 
-    logging.debug('Request to findit:\n%s', json.dumps(data_json, indent=2))
+    logging.debug('Querying findit with %d items', len(data_json['builds']))
 
     start_time = datetime.datetime.utcnow()
     response = requests.post(findit_api_url, data=json.dumps(data_json),
@@ -174,7 +174,7 @@ def query_findit(findit_api_url, alerts):
     response_json = response.json()
 
     logging.debug(
-        'Response from findit:\n%s', json.dumps(response_json, indent=2))
+        'Response from findit had size %d', len(json.dumps(response_json)))
 
     return response_json.get('results', [])
   except (requests.Timeout, ValueError, Exception):
