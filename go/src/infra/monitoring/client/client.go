@@ -269,15 +269,27 @@ type finditAPIResponse struct {
 }
 
 func (r *reader) Findit(master *messages.MasterLocation, builder string, buildNum int64, failedSteps []string) ([]*messages.FinditResult, error) {
+	s := []string{}
+	for _, step := range failedSteps {
+		if step != "steps" {
+			s = append(s, step)
+		}
+	}
+
 	data := map[string]interface{}{
-		"master_url":   master.String(),
-		"builder_name": builder,
-		"build_number": buildNum,
-		"failed_steps": failedSteps,
+		"builds": []map[string]interface{}{
+			{
+				"master_url":   master.String(),
+				"builder_name": builder,
+				"build_number": buildNum,
+				"failed_steps": s,
+			},
+		},
 	}
 
 	b := bytes.NewBuffer(nil)
 	err := json.NewEncoder(b).Encode(data)
+	errLog.Printf("QUERY %s", string(b.Bytes()))
 
 	if err != nil {
 		return nil, err
@@ -291,6 +303,8 @@ func (r *reader) Findit(master *messages.MasterLocation, builder string, buildNu
 		errLog.Printf("Error (%d) fetching %s: %v", code, URL, err)
 		return nil, err
 	}
+
+	errLog.Printf("GOT %s", res.Results)
 
 	return res.Results, nil
 }
@@ -389,6 +403,7 @@ func (hc *trackingHTTPClient) attemptReq(r *http.Request, v interface{}) (bool, 
 // Returns the status code and the error, if any.
 func (hc *trackingHTTPClient) postJSON(url string, data []byte, v interface{}) (status int, err error) {
 	req, err := http.NewRequest("POST", url, bytes.NewReader(data))
+	req.Header.Set("Content-Type", "application/json")
 	if err != nil {
 		return 0, err
 	}
