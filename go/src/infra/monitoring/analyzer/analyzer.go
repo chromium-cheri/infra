@@ -401,6 +401,7 @@ func (a *Analyzer) builderAlerts(tree string, master *messages.MasterLocation, b
 			mostRecentComplete = i
 		}
 	}
+	errLog.Printf("Getting builder step alerts %s", master)
 	as, es := a.builderStepAlerts(tree, master, builderName, recentBuildIDs[mostRecentComplete:])
 	alerts = append(alerts, as...)
 	errs = append(errs, es...)
@@ -595,6 +596,7 @@ func (a *Analyzer) builderStepAlerts(tree string, master *messages.MasterLocatio
 	for i, f := range importantFailures {
 		stepNames[i] = f.step.Name
 	}
+	errLog.Printf("GETTING FINDIT")
 	finditResults, err := a.Reader.Findit(master, builderName, latestBuild, stepNames)
 	if err != nil {
 		return nil, []error{fmt.Errorf("while getting findit results: %s", err)}
