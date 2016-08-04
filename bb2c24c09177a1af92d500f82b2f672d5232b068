@@ -207,6 +207,24 @@
     },
     {
       "key": {
+        "uuid": "f4cb32e0_463f92b8",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/test/som-extension-build-failure-test.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1115495
+      },
+      "writtenOn": "2016-08-04T17:13:21Z",
+      "side": 1,
+      "message": "Sigh. JavaScript.",
+      "parentUuid": "7483c255_a689be78",
+      "revId": "bb2c24c09177a1af92d500f82b2f672d5232b068",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f4cb32e0_2621b6a8",
         "filename": "go/src/infra/appengine/sheriff-o-matic/test/som-extension-build-failure-test.html",
         "patchSetId": 2
