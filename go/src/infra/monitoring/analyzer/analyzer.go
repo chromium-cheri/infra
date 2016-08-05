@@ -9,7 +9,6 @@ import (
 	"expvar"
 	"fmt"
 	"log"
-	"net/url"
 	"os"
 	"regexp"
 	"sort"
@@ -17,6 +16,7 @@ import (
 	"sync"
 	"time"
 
+	"infra/monitoring/analyzer/step"
 	"infra/monitoring/client"
 	"infra/monitoring/messages"
 
@@ -56,24 +56,6 @@ var (
 	errNoCompletedBuilds = errors.New("No completed builds")
 )
 
-// StepAnalyzer reasons about a stepFailure and produces a set of reasons for the
-// failure.  It also indicates whether or not it recognizes the stepFailure.
-type StepAnalyzer interface {
-	// Analyze returns a list of reasons for the step failure, and a boolean
-	// value indicating whether or not the step failure was recognized by
-	// the analyzer.
-	Analyze(f stepFailure) (*StepAnalyzerResult, error)
-}
-
-// StepAnalyzerResult is the result of running analysis on a stepFailure.
-type StepAnalyzerResult struct {
-	// Recognized is true if the StepFailureAnalyzer recognized the stepFailure.
-	Recognized bool
-
-	// Reasons lists the reasons for the stepFailure determined by the StepFailureAnalyzer.
-	Reasons []string
-}
-
 // Analyzer runs the process of checking masters, builders, test results and so on,
 // in order to produce alerts.
 type Analyzer struct {
@@ -82,10 +64,6 @@ type Analyzer struct {
 
 	// MinRecentBuilds is the minimum number of recent builds to check, per builder.
 	MinRecentBuilds int
-
-	// StepAnalzers are the set of build step failure analyzers to be checked on
-	// build step failures.
-	StepAnalyzers []StepAnalyzer
 
 	// Reader is the Reader implementation for fetching json from CBE, builds, etc.
 	Reader client.Reader
@@ -118,6 +96,8 @@ type Analyzer struct {
 	rslck             *sync.Mutex
 	revisionSummaries map[string]messages.RevisionSummary
 
+	reasonFinder step.ReasonFinder
+
 	// Now is useful for mocking the system clock in testing and simulating time
 	// during replay.
 	Now func() time.Time
@@ -138,13 +118,10 @@ func New(c client.Reader, minBuilds, maxBuilds int) *Analyzer {
 		OfflineBuilderThresh:   90 * time.Minute,
 		IdleBuilderCountThresh: 50,
 		StaleMasterThreshold:   10 * time.Minute,
-		StepAnalyzers: []StepAnalyzer{
-			&TestFailureAnalyzer{Reader: c},
-			&CompileFailureAnalyzer{Reader: c},
-		},
-		Gatekeeper:        &GatekeeperRules{},
-		rslck:             &sync.Mutex{},
-		revisionSummaries: map[string]messages.RevisionSummary{},
+		Gatekeeper:             &GatekeeperRules{},
+		rslck:                  &sync.Mutex{},
+		revisionSummaries:      map[string]messages.RevisionSummary{},
+		reasonFinder:           step.ReasonsForFailures,
 		Now: func() time.Time {
 			return time.Now()
 		},
@@ -421,12 +398,9 @@ func (a *Analyzer) mergeAlertsByReason(alerts []messages.Alert) []messages.Alert
 			mergedAlerts = append(mergedAlerts, alert)
 			continue
 		}
-		for _, r := range bf.Reasons {
-			testNames := r.TestNames
-			sort.Strings(testNames)
-			reason := strings.Join(append([]string{r.Step}, testNames...), ",")
-			byReason[reason] = append(byReason[reason], alert)
-		}
+		r := bf.Reason
+		k := r.Kind() + "|" + r.Signature()
+		byReason[k] = append(byReason[k], alert)
 	}
 
 	sortedReasons := []string{}
@@ -518,7 +492,6 @@ func (a *Analyzer) mergeAlertsByReason(alerts []messages.Alert) []messages.Alert
 		sort.Sort(byRepo(mergedBF.RegressionRanges))
 
 		if len(mergedBF.Builders) > 1 {
-			merged.Title = fmt.Sprintf("%s failing on %d builders", mergedBF.Reasons[0].Step, len(mergedBF.Builders))
 			builderNames := []string{}
 			for _, b := range mergedBF.Builders {
 				builderNames = append(builderNames, b.Name)
@@ -593,7 +566,7 @@ func (a *Analyzer) builderStepAlerts(tree string, master *messages.MasterLocatio
 	// Get findit results
 	stepNames := make([]string, len(importantFailures))
 	for i, f := range importantFailures {
-		stepNames[i] = f.step.Name
+		stepNames[i] = f.Step.Name
 	}
 	finditResults, err := a.Reader.Findit(master, builderName, latestBuild, stepNames)
 	if err != nil {
@@ -739,8 +712,7 @@ func (a byRepo) Swap(i, j int)      { a[i], a[j] = a[j], a[i] }
 func (a byRepo) Less(i, j int) bool { return a[i].Repo < a[j].Repo }
 
 // stepFailures returns the steps that have failed recently on builder builderName.
-func (a *Analyzer) stepFailures(master *messages.MasterLocation, builderName string, bID int64) ([]stepFailure, error) {
-
+func (a *Analyzer) stepFailures(master *messages.MasterLocation, builderName string, bID int64) ([]step.Failure, error) {
 	var err error // To avoid re-scoping b in the nested conditional below with a :=.
 	b, err := a.Reader.Build(master, builderName, bID)
 	if err != nil || b == nil {
@@ -748,7 +720,7 @@ func (a *Analyzer) stepFailures(master *messages.MasterLocation, builderName str
 		return nil, err
 	}
 
-	ret := []stepFailure{}
+	ret := []step.Failure{}
 
 	for _, s := range b.Steps {
 		if !s.IsFinished || len(s.Results) == 0 {
@@ -768,11 +740,10 @@ func (a *Analyzer) stepFailures(master *messages.MasterLocation, builderName str
 		}
 
 		// We have a failure of some kind, so queue it up to check later.
-		ret = append(ret, stepFailure{
-			master:      master,
-			builderName: builderName,
-			build:       *b,
-			step:        s,
+		ret = append(ret, step.Failure{
+			Master: master,
+			Build:  *b,
+			Step:   s,
 		})
 	}
 
@@ -781,10 +752,10 @@ func (a *Analyzer) stepFailures(master *messages.MasterLocation, builderName str
 
 // stepFailureAlerts returns alerts generated from step failures. It applies filtering
 // logic specified in the gatekeeper config to ignore some failures.
-func (a *Analyzer) stepFailureAlerts(tree string, failures []stepFailure) ([]messages.Alert, error) {
+func (a *Analyzer) stepFailureAlerts(tree string, failures []step.Failure) ([]messages.Alert, error) {
 	ret := []messages.Alert{}
 	type res struct {
-		f   stepFailure
+		f   step.Failure
 		a   *messages.Alert
 		err error
 	}
@@ -792,51 +763,61 @@ func (a *Analyzer) stepFailureAlerts(tree string, failures []stepFailure) ([]mes
 	// Might not need full capacity buffer, since some failures are ignored below.
 	rs := make(chan res, len(failures))
 
-	scannedFailures := []stepFailure{}
+	filteredFailures := []step.Failure{}
+
 	for _, failure := range failures {
-		// goroutine/channel because the reasonsForFailure call potentially
-		// blocks on IO.
-		if failure.step.Name == "steps" {
-			infoLog.Printf("steps results failed, skipping ahead to actual failure: %s %s", failure.master.Name(), failure.builderName)
+		if failure.Step.Name == "steps" {
 			continue
 			// The actual breaking step will appear later.
 		}
 
 		// Check the gatekeeper configs to see if this is ignorable.
-		if a.Gatekeeper.ExcludeFailure(tree, failure.master, failure.builderName, failure.step.Name) {
+		if a.Gatekeeper.ExcludeFailure(tree, failure.Master, failure.Build.BuilderName, failure.Step.Name) {
 			continue
 		}
 
-		if len(failure.step.Results) > 0 {
+		filteredFailures = append(filteredFailures, failure)
+	}
+
+	reasons, analyzers, err := a.reasonFinder(a.Reader, filteredFailures)
+	if err != nil {
+		return nil, err
+	}
+
+	scannedFailures := []step.Failure{}
+	for i, failure := range filteredFailures {
+		if len(failure.Step.Results) > 0 {
 			// Check results to see if it's an array of [4]
 			// That's a purple failure, which should go to infra/trooper.
-			if r, ok := failure.step.Results[0].(float64); ok && r == resInfraFailure {
-				infoLog.Printf("INFRA FAILURE: %s/%s/%s", failure.master.Name(), failure.builderName, failure.step.Name)
+			// TODO(martiniss): move this logic into package step
+			if r, ok := failure.Step.Results[0].(float64); ok && r == resInfraFailure {
+				infoLog.Printf("INFRA FAILURE: %s/%s/%s", failure.Master.Name(), failure.Build.BuilderName, failure.Step.Name)
+				bf := messages.BuildFailure{
+					Builders: []messages.AlertedBuilder{
+						{
+							Name:          failure.Build.BuilderName,
+							URL:           client.BuilderURL(failure.Master, failure.Build.BuilderName).String(),
+							StartTime:     failure.Build.Times[0],
+							FirstFailure:  failure.Build.Number,
+							LatestFailure: failure.Build.Number,
+						},
+					},
+					TreeCloser: a.Gatekeeper.WouldCloseTree(failure.Master, failure.Build.BuilderName, failure.Step.Name),
+					Reason:     &messages.Reason{reasons[i]},
+				}
+
 				alr := messages.Alert{
-					Title:     fmt.Sprintf("%s failing on %s/%s", failure.step.Name, failure.master.Name(), failure.builderName),
+					Title:     fmt.Sprintf("%s failing on %s/%s", failure.Step.Name, failure.Master.Name(), failure.Build.BuilderName),
 					Body:      "infrastructure failure",
 					Type:      messages.AlertInfraFailure,
-					StartTime: failure.build.Times[0],
-					Time:      failure.build.Times[0],
+					StartTime: failure.Build.Times[0],
+					Time:      failure.Build.Times[0],
 					Severity:  infraFailureSev,
-					Key:       alertKey(failure.master.Name(), failure.builderName, failure.step.Name, fmt.Sprintf("%v", failure.step.Results[1])),
-					Extension: messages.BuildFailure{
-						Reasons: []messages.Reason{{
-							Step: failure.step.Name,
-							URL:  failure.URL().String(),
-						}},
-						Builders: []messages.AlertedBuilder{
-							{
-								Name:          failure.builderName,
-								URL:           client.BuilderURL(failure.master, failure.builderName).String(),
-								StartTime:     failure.build.Times[0],
-								FirstFailure:  failure.build.Number,
-								LatestFailure: failure.build.Number,
-							},
-						},
-						TreeCloser: a.Gatekeeper.WouldCloseTree(failure.master, failure.builderName, failure.step.Name),
-					},
+					Key:       alertKey(failure.Master.Name(), failure.Build.BuilderName, failure.Step.Name, fmt.Sprintf("%v", failure.Step.Results[1])),
+					Extension: bf,
 				}
+				analyzers[i].ModifyAlert(&alr, failure)
+
 				scannedFailures = append(scannedFailures, failure)
 				rs <- res{
 					f:   failure,
@@ -859,15 +840,15 @@ func (a *Analyzer) stepFailureAlerts(tree string, failures []stepFailure) ([]mes
 		}
 
 		scannedFailures = append(scannedFailures, failure)
-		go func(f stepFailure) {
+		i := i
+		go func(f step.Failure) {
 			expvars.Add("StepFailures", 1)
 			defer expvars.Add("StepFailures", -1)
+
 			alr := messages.Alert{
-				Title:     fmt.Sprintf("%s failing on %s/%s", f.step.Name, f.master.Name(), f.builderName),
 				Body:      "",
-				Time:      f.build.Times[0],
-				StartTime: f.build.Times[0],
-				Type:      messages.AlertBuildFailure,
+				Time:      f.Build.Times[0],
+				StartTime: f.Build.Times[0],
 				Severity:  newFailureSev,
 			}
 
@@ -875,7 +856,7 @@ func (a *Analyzer) stepFailureAlerts(tree string, failures []stepFailure) ([]mes
 			revisionsByRepo := map[string][]string{}
 
 			// Get gnumbd sequence numbers for whatever this build pulled in.
-			chromiumPos, ok := getCommitPos(f.build, "got_revision_cp")
+			chromiumPos, ok := getCommitPos(f.Build, "got_revision_cp")
 			if ok {
 				regRanges = append(regRanges, messages.RegressionRange{
 					Repo:      "chromium",
@@ -883,7 +864,7 @@ func (a *Analyzer) stepFailureAlerts(tree string, failures []stepFailure) ([]mes
 				})
 			}
 
-			blinkPos, ok := getCommitPos(f.build, "got_webkit_revision_cp")
+			blinkPos, ok := getCommitPos(f.Build, "got_webkit_revision_cp")
 			if ok {
 				regRanges = append(regRanges, messages.RegressionRange{
 					Repo:      "blink",
@@ -891,7 +872,7 @@ func (a *Analyzer) stepFailureAlerts(tree string, failures []stepFailure) ([]mes
 				})
 			}
 
-			v8Pos, ok := getCommitPos(f.build, "got_v8_revision_cp")
+			v8Pos, ok := getCommitPos(f.Build, "got_v8_revision_cp")
 			if ok {
 				regRanges = append(regRanges, messages.RegressionRange{
 					Repo:      "v8",
@@ -899,7 +880,7 @@ func (a *Analyzer) stepFailureAlerts(tree string, failures []stepFailure) ([]mes
 				})
 			}
 
-			naclPos, ok := getCommitPos(f.build, "got_nacl_revision_cp")
+			naclPos, ok := getCommitPos(f.Build, "got_nacl_revision_cp")
 			if ok {
 				regRanges = append(regRanges, messages.RegressionRange{
 					Repo:      "nacl",
@@ -909,7 +890,7 @@ func (a *Analyzer) stepFailureAlerts(tree string, failures []stepFailure) ([]mes
 
 			// TODO(seanmccullough):  Nix this? It adds a lot to the alerts json size.
 			// Consider posting this information to a separate endpoint.
-			for _, change := range f.build.SourceStamp.Changes {
+			for _, change := range f.Build.SourceStamp.Changes {
 				revisionsByRepo[change.Repository] = append(revisionsByRepo[change.Repository], change.Revision)
 				// change.Revision is *not* always a git hash. Sometimes it is a position from gnumbd.
 				// change.Revision is git hash or gnumbd depending on what exactly? Not obvious at this time.
@@ -946,30 +927,24 @@ func (a *Analyzer) stepFailureAlerts(tree string, failures []stepFailure) ([]mes
 			bf := messages.BuildFailure{
 				Builders: []messages.AlertedBuilder{
 					{
-						Name:          f.builderName,
-						URL:           client.BuilderURL(f.master, f.builderName).String(),
-						StartTime:     f.build.Times[0],
-						FirstFailure:  f.build.Number,
-						LatestFailure: f.build.Number,
+						Name:          f.Build.BuilderName,
+						URL:           client.BuilderURL(f.Master, f.Build.BuilderName).String(),
+						StartTime:     f.Build.Times[0],
+						FirstFailure:  f.Build.Number,
+						LatestFailure: f.Build.Number,
 					},
 				},
-				TreeCloser:       a.Gatekeeper.WouldCloseTree(f.master, f.builderName, f.step.Name),
+				TreeCloser:       a.Gatekeeper.WouldCloseTree(f.Master, f.Build.BuilderName, f.Step.Name),
 				RegressionRanges: regRanges,
 			}
 
 			if bf.TreeCloser {
 				alr.Severity = treeCloserSev
 			}
+			bf.Reason = &messages.Reason{reasons[i]}
+			analyzers[i].ModifyAlert(&alr, f)
 
-			reasons := a.reasonsForFailure(f)
-
-			bf.Reasons = append(bf.Reasons, messages.Reason{
-				TestNames: reasons,
-				Step:      f.step.Name,
-				URL:       f.URL().String(),
-			})
-
-			alr.Key = alertKey(f.master.Name(), f.builderName, f.step.Name, "")
+			alr.Key = alertKey(f.Master.Name(), f.Build.BuilderName, f.Step.Name, "")
 			alr.Extension = bf
 
 			rs <- res{
@@ -995,70 +970,4 @@ func trunc(s string) string {
 		return s
 	}
 	return s[:100]
-}
-
-// reasonsForFailure examines the step failure and applies some heuristics to
-// to find the cause. It may make blocking IO calls in the process.
-func (a *Analyzer) reasonsForFailure(f stepFailure) []string {
-	ret := []string(nil)
-	recognized := false
-	infoLog.Printf("Checking for reasons for failure step: %v", f.step.Name)
-	for _, sfa := range a.StepAnalyzers {
-		res, err := sfa.Analyze(f)
-		if err != nil {
-			// TODO: return something that contains errors *and* reasons.
-			errLog.Printf("Error getting reasons from StepAnalyzer: %v", err)
-			continue
-		}
-		if res.Recognized {
-			recognized = true
-			ret = append(ret, res.Reasons...)
-		}
-	}
-
-	if !recognized {
-		// TODO: log and report frequently encountered unrecognized builder step
-		// failure names.
-		errLog.Printf("Unrecognized step step failure type, unable to find reasons: %s", f.step.Name)
-	}
-
-	return ret
-}
-
-// unexpected returns the set of expected xor actual.
-func unexpected(expected, actual []string) []string {
-	e, a := make(map[string]bool), make(map[string]bool)
-	for _, s := range expected {
-		e[s] = true
-	}
-	for _, s := range actual {
-		a[s] = true
-	}
-
-	ret := []string{}
-	for k := range e {
-		if !a[k] {
-			ret = append(ret, k)
-		}
-	}
-
-	for k := range a {
-		if !e[k] {
-			ret = append(ret, k)
-		}
-	}
-
-	return ret
-}
-
-type stepFailure struct {
-	master      *messages.MasterLocation
-	builderName string
-	build       messages.Build
-	step        messages.Step
-}
-
-// URL returns a url to builder step failure page.
-func (f stepFailure) URL() *url.URL {
-	return client.StepURL(f.master, f.builderName, f.step.Name, f.build.Number)
 }

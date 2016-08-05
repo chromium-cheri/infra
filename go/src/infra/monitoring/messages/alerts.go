@@ -8,6 +8,8 @@
 package messages
 
 import (
+	"bytes"
+	"encoding/json"
 	"log"
 	"os"
 	"time"
@@ -103,9 +105,41 @@ type Link struct {
 type BuildFailure struct {
 	TreeCloser       bool              `json:"tree_closer"`
 	Builders         []AlertedBuilder  `json:"builders"`
-	Reasons          []Reason          `json:"reasons"`
+	Reason           *Reason           `json:"reasons"`
 	RegressionRanges []RegressionRange `json:"regression_ranges"`
 	SuspectedCLs     []SuspectCL       `json:"suspected_cls"`
+}
+
+type Reason struct {
+	Raw ReasonRaw
+}
+
+func (r *Reason) Signature() string {
+	return r.Raw.Signature()
+}
+
+func (r *Reason) Kind() string {
+	return r.Raw.Kind()
+}
+
+type ReasonRaw interface {
+	Signature() string
+	Kind() string
+}
+
+func (rw *Reason) MarshalJSON() ([]byte, error) {
+	encoded, err := json.Marshal(rw.Raw)
+	if err != nil {
+		return nil, err
+	}
+	decoded := make(map[string]interface{})
+	err = json.NewDecoder(bytes.NewBuffer(encoded)).Decode(&decoded)
+	if err != nil {
+		return nil, err
+	}
+	decoded["signature"] = rw.Raw.Signature()
+	decoded["kind"] = rw.Raw.Kind()
+	return json.Marshal(decoded)
 }
 
 // AlertedBuilder represents an individual builder.
@@ -117,15 +151,6 @@ type AlertedBuilder struct {
 	FirstFailure int64 `json:"first_failure"`
 	// LatestFailure is the build number of latest failure.
 	LatestFailure int64 `json:"latest_failure"`
-}
-
-// Reason contains information about why the Alert was triggered.
-type Reason struct {
-	// Could be more detailed about test failures. For instance, we could
-	// indicate expected vs. actual result.
-	TestNames []string `json:"test_names"`
-	Step      string   `json:"step"`
-	URL       string   `json:"url"`
 }
 
 // RegressionRange identifies the bounds of the location of a regression.

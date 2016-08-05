@@ -6,13 +6,15 @@ package analyzer
 
 import (
 	"fmt"
-	"infra/libs/testing/ansidiff"
-	"infra/monitoring/messages"
 	"net/url"
 	"reflect"
 	"sort"
 	"testing"
 	"time"
+
+	"infra/libs/testing/ansidiff"
+	clientTest "infra/monitoring/client/test"
+	"infra/monitoring/messages"
 )
 
 func fakeNow(t time.Time) func() time.Time {
@@ -21,71 +23,22 @@ func fakeNow(t time.Time) func() time.Time {
 	}
 }
 
-type mockReader struct {
-	bCache        map[string]*messages.Build
-	build         *messages.Build
-	builds        map[string]*messages.Build
-	latestBuilds  map[messages.MasterLocation]map[string][]*messages.Build
-	testResults   *messages.TestResults
-	stdioForStep  []string
-	finditResults []*messages.FinditResult
-	buildFetchError,
-	stepFetchError,
-	stdioForStepError error
-	buildFetchErrs map[string]error
-}
-
-func (m mockReader) Build(master *messages.MasterLocation, builder string, buildNum int64) (*messages.Build, error) {
-	if m.build != nil {
-		return m.build, m.buildFetchError
-	}
-
-	key := fmt.Sprintf("%s/%s/%d", master.Name(), builder, buildNum)
-	if b, ok := m.bCache[key]; ok {
-		return b, nil
-	}
-	fmt.Printf("looking up %q: %+v\n", key, m.builds[key])
-	return m.builds[key], m.buildFetchErrs[key]
-}
-
-func (m mockReader) LatestBuilds(master *messages.MasterLocation, builder string) ([]*messages.Build, error) {
-	return m.latestBuilds[*master][builder], nil
-}
-
-func (m mockReader) TestResults(master *messages.MasterLocation, builderName, stepName string, buildNumber int64) (*messages.TestResults, error) {
-	return m.testResults, m.stepFetchError
-}
-
-func (m mockReader) BuildExtract(url *messages.MasterLocation) (*messages.BuildExtract, error) {
-	return nil, nil
-}
-
-func (m mockReader) StdioForStep(master *messages.MasterLocation, builder, step string, buildNum int64) ([]string, error) {
-	return m.stdioForStep, m.stdioForStepError
-}
-
-func (m mockReader) JSON(url string, v interface{}) (int, error) {
-	return 0, nil // Not actually used.
-}
-
-func (m mockReader) PostAlerts(alerts *messages.Alerts) error {
-	return nil
-}
-
-func (m mockReader) CrbugItems(tree string) ([]messages.CrbugItem, error) {
-	return nil, nil
-}
-
-func (m mockReader) Findit(master *messages.MasterLocation, builder string, buildNum int64, failedSteps []string) ([]*messages.FinditResult, error) {
-	return m.finditResults, nil
-}
-
 func urlParse(s string, t *testing.T) *url.URL {
 	p, err := url.Parse(s)
 	if err != nil {
 		t.Errorf("failed to parse %s: %s", s, err)
 	}
 	return p
+}
+
+func fakeFinder(Reader client.Reader, failures []Failure) ([]messages.ReasonRaw, []Analyzer, error) {
+	return nil, nil, nil
+}
+
+func newTestAnalyzer(c client.Reader, minBuilds, maxBuilds int) *Analyzer {
+	a := newTestAnalyzer(c, minBuilds, maxBuilds)
+	a.reasonFinder = fakeFinder
+	return a
 }
 
 func TestMasterAlerts(t *testing.T) {
@@ -141,7 +94,7 @@ func TestMasterAlerts(t *testing.T) {
 		},
 	}
 
-	a := New(&mockReader{}, 0, 10)
+	a := newTestAnalyzer(&clientTest.MockReader{}, 0, 10)
 
 	for _, test := range tests {
 		a.Now = fakeNow(test.t)
@@ -181,7 +134,7 @@ func TestBuilderAlerts(t *testing.T) {
 		},
 	}
 
-	a := New(&mockReader{}, 0, 10)
+	a := newTestAnalyzer(&clientTest.MockReader{}, 0, 10)
 
 	for _, test := range tests {
 		a.Now = fakeNow(test.t)
@@ -298,12 +251,12 @@ func TestLittleBBuilderAlerts(t *testing.T) {
 		},
 	}
 
-	a := New(nil, 0, 10)
+	a := newTestAnalyzer(nil, 0, 10)
 
 	for _, test := range tests {
 		a.Now = fakeNow(test.time)
-		a.Reader = mockReader{
-			builds: test.builds,
+		a.Reader = clientTest.MockReader{
+			Builds: test.builds,
 		}
 		fmt.Printf("test %s", test.name)
 		gotAlerts, gotErrs := a.builderAlerts("tree", &messages.MasterLocation{URL: *urlParse("https://build.chromium.org/p/"+test.master, t)}, test.builder, &test.b)
@@ -383,12 +336,6 @@ func TestBuilderStepAlerts(t *testing.T) {
 							{
 								Name: "fake.builder",
 								URL:  urlParse("https://build.chromium.org/p/fake.master/builders/fake.builder", t).String(),
-							},
-						},
-						Reasons: []messages.Reason{
-							{
-								Step: "fake_step",
-								URL:  urlParse("https://build.chromium.org/p/fake.master/builders/fake.builder/builds/0/steps/fake_step", t).String(),
 							},
 						},
 						RegressionRanges: []messages.RegressionRange{
@@ -776,11 +723,11 @@ func TestBuilderStepAlerts(t *testing.T) {
 		},
 	}
 
-	a := New(nil, 0, 10)
+	a := newTestAnalyzer(nil, 0, 10)
 
 	for _, test := range tests {
 		a.Now = fakeNow(time.Unix(0, 0))
-		a.Reader = mockReader{
+		a.Reader = clientTest.MockReader{
 			builds:        test.builds,
 			finditResults: test.finditData,
 		}
@@ -1040,7 +987,7 @@ func TestMergeAlertsByReason(t *testing.T) {
 		},
 	}
 
-	a := New(&mockReader{}, 0, 10)
+	a := newTestAnalyzer(&clientTest.MockReader{}, 0, 10)
 	for _, test := range tests {
 		got := a.mergeAlertsByReason(test.in)
 		if !reflect.DeepEqual(got, test.want) {
@@ -1116,8 +1063,8 @@ func TestReasonsForFailure(t *testing.T) {
 		},
 	}
 
-	mc := &mockReader{}
-	a := New(mc, 0, 10)
+	mc := &clientTest.MockReader{}
+	a := newTestAnalyzer(mc, 0, 10)
 
 	for _, test := range tests {
 		mc.testResults = test.testResults
@@ -1192,8 +1139,8 @@ func TestStepFailures(t *testing.T) {
 		},
 	}
 
-	mc := &mockReader{}
-	a := New(mc, 0, 10)
+	mc := &clientTest.MockReader{}
+	a := newTestAnalyzer(mc, 0, 10)
 
 	for _, test := range tests {
 		mc.build = test.b
@@ -1276,8 +1223,8 @@ func TestStepFailureAlerts(t *testing.T) {
 		},
 	}
 
-	mc := &mockReader{}
-	a := New(mc, 0, 10)
+	mc := &clientTest.MockReader{}
+	a := newTestAnalyzer(mc, 0, 10)
 	a.Now = fakeNow(time.Unix(0, 0))
 
 	for _, test := range tests {
@@ -1415,7 +1362,7 @@ func TestLatestBuildStep(t *testing.T) {
 		},
 	}
 
-	a := New(&mockReader{}, 0, 10)
+	a := newTestAnalyzer(&clientTest.MockReader{}, 0, 10)
 	a.Now = fakeNow(time.Unix(0, 0))
 	for _, test := range tests {
 		gotStep, gotUpdate, gotErr := a.latestBuildStep(&test.b)
@@ -1580,7 +1527,7 @@ func TestExcludeFailure(t *testing.T) {
 		},
 	}
 
-	a := New(&mockReader{}, 0, 10)
+	a := newTestAnalyzer(&clientTest.MockReader{}, 0, 10)
 	for _, test := range tests {
 		a.Gatekeeper = NewGatekeeperRules([]*messages.GatekeeperConfig{&test.gk}, test.gkt)
 		got := a.Gatekeeper.ExcludeFailure(test.tree, &messages.MasterLocation{URL: *urlParse("https://build.chromium.org/p/"+test.master, t)}, test.builder, test.step)
