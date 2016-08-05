@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "79857bc7_22868e10",
+        "filename": "codereview.settings",
+        "patchSetId": 1
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2016-08-05T08:35:07Z",
+      "side": 0,
+      "message": "these are still required for Rietveld to work. Thus, please just add GERRIT_HOST: True in this CL, and prepare another one which actually removes no longer needed lines to be landed once we disallow Rietveld for infra/infra.",
+      "revId": "1b07c32279c7143aa5e597a380807e9be6f60f97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
