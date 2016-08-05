@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1969dfe4_a6cb9849",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/bower.json",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1148599
+      },
+      "writtenOn": "2016-08-05T23:00:20Z",
+      "side": 1,
+      "message": "I think the order is determined by the `bower install` command. I\u0027m fine with letting it manage it; it shows the order things are added. And it won\u0027t alphabetize them in the future. But up to you.",
+      "revId": "80c0ca9b26cd4f92dc8ab04178854b3f56b09f51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
