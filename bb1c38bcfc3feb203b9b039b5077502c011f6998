@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "54507eef_25c98625",
+        "filename": "go/src/infra/monitoring/analyzer/step/step.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1148599
+      },
+      "writtenOn": "2016-08-05T06:56:53Z",
+      "side": 1,
+      "message": "Not sure what I think about this interface. Look at line 107 on this line for an example of what this is for. Maybe we should make alert generation be in here? Not sure.",
+      "revId": "bb1c38bcfc3feb203b9b039b5077502c011f6998",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
