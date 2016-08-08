@@ -11,3 +11,10 @@ from infra_libs.httplib2_utils import SERVICE_ACCOUNTS_CREDS_ROOT
 from infra_libs.utils import read_json_as_utf8
 from infra_libs.utils import rmtree
 from infra_libs.utils import temporary_directory
+
+import sys
+
+if sys.platform == 'win32':  # pragma: no cover
+  from . import _command_line_win32 as command_line
+else:  # pragma: no cover
+  from . import _command_line_posix as command_line
