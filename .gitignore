@@ -18,6 +18,7 @@ recipes-py
 *.recipe_deps
 !/cipd/README.md
 reasons.sqlite
+third_party/android_ndk
 
 # Used by "bootstrap/luci-deploy-init.py".
 .luci_deploy

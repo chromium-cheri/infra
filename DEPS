@@ -98,6 +98,10 @@ deps = {
   "infra/appengine/third_party/src/github.com/golang/oauth2":
   ("https://chromium.googlesource.com/external/github.com/golang/oauth2.git"
    "@cb029f4c1f58850787981eefaf9d9bf547c1a722"),
+
+  "infra/third_party/android_ndk":
+    ("https://chromium.googlesource.com/android_ndk.git@" +
+     "5022f40f12953c02b2614c5f7beb981ec5d0e833"),
 }
 
 

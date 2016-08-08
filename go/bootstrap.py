@@ -86,6 +86,22 @@ GAE_PKGS = frozenset(('appengine', 'appengine_internal', 'github.com'))
 # GAE SDK for running apps locally and doing app uploads, remove their hacks.
 GAE_HACK_PKGS = frozenset(('appengine_internal/init',))
 
+ANDROID_NDK_PATH = os.path.join(ROOT, 'third_party', 'android_ndk')
+
+# Used for mapping GOARCH values to NDK toolsets.
+ANDROID_TOOLSETS = {
+  'arm': 'arm-linux-androideabi-4.9',
+  'arm64': 'aarch64-linux-android-4.9',
+  'mips': 'mipsel-linux-android-4.9',
+  'mips64': 'mips64el-linux-android-4.9',
+  '386': 'x86-4.9',
+  'amd64': 'x86_64-4.9',
+}
+
+# What API level to build/link against.
+# TODO(bpastene) Maybe don't hard code this?
+ANDROID_API = 21
+
 
 class Failure(Exception):
   """Bootstrap failed."""
@@ -393,6 +409,10 @@ def get_go_environ(
   else:
     env.pop('APPENGINE_DEV_APPSERVER', None)
 
+  # Building for Android needs some special compile & linker flags.
+  if 'android' in env.get('GOOS', ''):
+    get_android_environment(env)
+
   # Add a tag to the prompt
   infra_prompt_tag = env.get('INFRA_PROMPT_TAG')
   if infra_prompt_tag is None:
@@ -403,6 +423,38 @@ def get_go_environ(
       env['PS1'] = infra_prompt_tag + prompt
 
   return env
+
+
+def get_android_environment(env):
+  """Adds GO* and C* environment variables needed for building for android."""
+  if platform.system() != 'Linux' or platform.machine() != 'x86_64':
+    raise Failure(
+        'Only Linux x86_64 hosts supported for android cross-compiling')
+
+  arch = env.get('GOARCH', 'arm')
+  if arch not in ANDROID_TOOLSETS:
+    raise Failure(
+        'Specified arch not currently supported on android: %s', arch)
+
+  toolset = ANDROID_TOOLSETS[arch]
+
+  # Needed when cross-compiling uses of cgo.
+  env['CGO_ENABLED'] = '1'
+  env['CC'] = os.path.join(
+      ANDROID_NDK_PATH, 'toolchains', toolset, 'prebuilt', 'linux-x86_64',
+      'bin', toolset.replace('4.9', 'gcc-4.9'))
+  env['CXX'] = os.path.join(
+      ANDROID_NDK_PATH, 'toolchains', toolset, 'prebuilt', 'linux-x86_64',
+      'bin', toolset.replace('4.9', 'g++'))
+
+  # Compiler/linker needs access to android system headers in the NDK.
+  sysroot_path = os.path.join(
+      ANDROID_NDK_PATH, 'platforms', 'android-%d' % ANDROID_API,
+      'arch-%s' % arch)
+  env['CGO_CFLAGS'] = '-I %s/usr/include --sysroot %s' % (
+      sysroot_path, sysroot_path)
+  env['CGO_LDFLAGS'] = '-L %s/usr/lib --sysroot %s' % (
+      sysroot_path, sysroot_path)
 
 
 def get_go_exe(toolset_root):
