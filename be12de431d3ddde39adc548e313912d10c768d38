@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1969dfe4_569a6568",
+        "filename": "recipes/recipe_modules/recipe_autoroller/api.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 1148599
+      },
+      "writtenOn": "2016-08-08T20:48:23Z",
+      "side": 1,
+      "message": "I\u0027m a bit nervous about this, because we\u0027re blindly setting the CQ bit, but this will at least deal with trivial flakes.",
+      "revId": "be12de431d3ddde39adc548e313912d10c768d38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1969dfe4_769be96e",
+        "filename": "recipes/recipe_modules/recipe_autoroller/api.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1148599
+      },
+      "writtenOn": "2016-08-08T20:48:23Z",
+      "side": 1,
+      "message": "You might need to move this line to before the git command; I think once you emit another step, you can\u0027t modify the previous step\u0027s presentation.",
+      "revId": "be12de431d3ddde39adc548e313912d10c768d38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
