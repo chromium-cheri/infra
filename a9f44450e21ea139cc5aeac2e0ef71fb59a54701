@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1969dfe4_0feb70a9",
+        "filename": "appengine/monorail/schema/tracker.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 700,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2016-08-08T23:45:38Z",
+      "side": 1,
+      "message": "The design doc mentions Hotlist roles but doesn\u0027t go into much detail. What do these values mean?",
+      "revId": "a9f44450e21ea139cc5aeac2e0ef71fb59a54701",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
