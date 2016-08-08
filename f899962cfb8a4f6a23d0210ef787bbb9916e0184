@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1969dfe4_ef32bc57",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/elements/som-app.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1148599
+      },
+      "writtenOn": "2016-08-08T23:33:51Z",
+      "side": 1,
+      "message": "Does this have to be outside the paper-dialog?",
+      "revId": "f899962cfb8a4f6a23d0210ef787bbb9916e0184",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1969dfe4_af584489",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/elements/som-app.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 296,
+      "author": {
+        "id": 1148599
+      },
+      "writtenOn": "2016-08-08T23:33:51Z",
+      "side": 1,
+      "message": "O_O is this legal? Does it get called repeatedly?",
+      "revId": "f899962cfb8a4f6a23d0210ef787bbb9916e0184",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
