@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "19a63fc4_4f338d19",
+        "filename": "appengine/monorail/schema/tracker.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 670,
+      "author": {
+        "id": 1107959
+      },
+      "writtenOn": "2016-08-09T19:12:44Z",
+      "side": 1,
+      "message": "The style that we have (mostly) been following is that the ID for a new business object table \"Foo\" is named \"id\" and then other tables that reference that business object have columns named \"foo_id\".  So, I think this should be just \"id\" and the hotlist name should be just \"name\".",
+      "revId": "d5e956e438d2d8fe7a28d89b7fec46a5457e738e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
