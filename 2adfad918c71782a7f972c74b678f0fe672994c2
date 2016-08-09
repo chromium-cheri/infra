@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "19a63fc4_d25ba226",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/elements/som-extension-build-failure.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2016-08-09T21:01:00Z",
+      "side": 1,
+      "message": "extra newline",
+      "revId": "2adfad918c71782a7f972c74b678f0fe672994c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "19a63fc4_d2c562a8",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/test/som-extension-build-failure-test.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2016-08-09T21:01:00Z",
+      "side": 1,
+      "message": "go/writing-rhythmic-java-classes :)",
+      "revId": "2adfad918c71782a7f972c74b678f0fe672994c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "19a63fc4_f29b46b5",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/test/som-extension-build-failure-test.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2016-08-09T21:01:00Z",
+      "side": 1,
+      "message": "will element.$.test_results work?",
+      "revId": "2adfad918c71782a7f972c74b678f0fe672994c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
