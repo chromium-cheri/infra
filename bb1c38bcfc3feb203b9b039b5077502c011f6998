@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "1969dfe4_aa27d2cf",
+        "filename": "go/src/infra/monitoring/analyzer/step/step.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1148599
+      },
+      "writtenOn": "2016-08-09T00:52:58Z",
+      "side": 1,
+      "message": "Fixed.",
+      "parentUuid": "1969dfe4_d7f0bc64",
+      "revId": "bb1c38bcfc3feb203b9b039b5077502c011f6998",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1969dfe4_d763dc17",
         "filename": "go/src/infra/monitoring/analyzer/step/step.go",
         "patchSetId": 1
@@ -30,6 +48,24 @@
       "writtenOn": "2016-08-05T16:58:23Z",
       "side": 1,
       "message": "just make it anaylze(reader client.Reader f []Failure) instead of having a separate analyzeAll function.",
+      "revId": "bb1c38bcfc3feb203b9b039b5077502c011f6998",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1969dfe4_8a220ec0",
+        "filename": "go/src/infra/monitoring/analyzer/step/step.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1148599
+      },
+      "writtenOn": "2016-08-09T00:52:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1969dfe4_d763dc17",
       "revId": "bb1c38bcfc3feb203b9b039b5077502c011f6998",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -71,6 +107,24 @@
     },
     {
       "key": {
+        "uuid": "1969dfe4_6a31ba06",
+        "filename": "go/src/infra/monitoring/analyzer/step/step.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1148599
+      },
+      "writtenOn": "2016-08-09T00:52:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1969dfe4_3786d877",
+      "revId": "bb1c38bcfc3feb203b9b039b5077502c011f6998",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1969dfe4_b743c869",
         "filename": "go/src/infra/monitoring/analyzer/step/step.go",
         "patchSetId": 1
@@ -82,6 +136,24 @@
       "writtenOn": "2016-08-05T16:58:23Z",
       "side": 1,
       "message": "gofmt",
+      "revId": "bb1c38bcfc3feb203b9b039b5077502c011f6998",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1969dfe4_0a16fe5b",
+        "filename": "go/src/infra/monitoring/analyzer/step/step.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1148599
+      },
+      "writtenOn": "2016-08-09T00:52:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1969dfe4_b743c869",
       "revId": "bb1c38bcfc3feb203b9b039b5077502c011f6998",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -105,6 +177,24 @@
     },
     {
       "key": {
+        "uuid": "1969dfe4_4a05d619",
+        "filename": "go/src/infra/monitoring/analyzer/step/test_step.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1148599
+      },
+      "writtenOn": "2016-08-09T00:52:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1969dfe4_370a582a",
+      "revId": "bb1c38bcfc3feb203b9b039b5077502c011f6998",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1969dfe4_97f80419",
         "filename": "go/src/infra/monitoring/analyzer/step/test_step.go",
         "patchSetId": 1
@@ -122,6 +212,24 @@
     },
     {
       "key": {
+        "uuid": "1969dfe4_6a0a1a2b",
+        "filename": "go/src/infra/monitoring/analyzer/step/test_step.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1148599
+      },
+      "writtenOn": "2016-08-09T00:52:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1969dfe4_97f80419",
+      "revId": "bb1c38bcfc3feb203b9b039b5077502c011f6998",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1969dfe4_b73f48b7",
         "filename": "go/src/infra/monitoring/client/replay.go",
         "patchSetId": 1
@@ -133,6 +241,24 @@
       "writtenOn": "2016-08-05T16:58:23Z",
       "side": 1,
       "message": "Why not just remove it from the parameter list then?",
+      "revId": "bb1c38bcfc3feb203b9b039b5077502c011f6998",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1969dfe4_0affde03",
+        "filename": "go/src/infra/monitoring/client/replay.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1148599
+      },
+      "writtenOn": "2016-08-09T00:52:58Z",
+      "side": 1,
+      "message": "It has to implement the interface.",
+      "parentUuid": "1969dfe4_b73f48b7",
       "revId": "bb1c38bcfc3feb203b9b039b5077502c011f6998",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
