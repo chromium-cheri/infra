@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "19a63fc4_72c83679",
+        "filename": "go/src/infra/monitoring/analyzer/step/step.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2016-08-09T21:17:12Z",
+      "side": 1,
+      "message": "so reasons may contain nils at the end of this func?",
+      "revId": "7567ae0f575a76ca31597d33b223c3d96b6a84d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "19a63fc4_f2850607",
+        "filename": "go/src/infra/monitoring/client/test/test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2016-08-09T21:17:12Z",
+      "side": 1,
+      "message": "godoc for exported identifiers, here and elsewhere",
+      "revId": "7567ae0f575a76ca31597d33b223c3d96b6a84d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "19a63fc4_958f4420",
+        "filename": "go/src/infra/monitoring/messages/alerts.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2016-08-09T21:17:12Z",
+      "side": 1,
+      "message": "It\u0027s really called \"-\" in the json?",
+      "revId": "7567ae0f575a76ca31597d33b223c3d96b6a84d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
