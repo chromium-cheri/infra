@@ -16,6 +16,24 @@
       "revId": "a9f44450e21ea139cc5aeac2e0ef71fb59a54701",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1969dfe4_8f6d40a2",
+        "filename": "appengine/monorail/schema/tracker.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 700,
+      "author": {
+        "id": 1163379
+      },
+      "writtenOn": "2016-08-09T00:08:47Z",
+      "side": 1,
+      "message": "A couple things about this:\nI\u0027ve actually removed \u0027admin\u0027. Now it more closely mirrors the roles on projects (owner, committer, contributor).\nThe roles just define the permissions people have. So\n- owners have permission to do anything with a hotlist. Add issues, remove issues, add and remove users of any roles, and edit any kind of hotlist metadata (name, description, privacy), and any other operations you might be able to perform, like archiving or deleting the hotlist\n- members (maybe we could rename it) have fewer permissions. They can move issues around on the list and add or remove issues, but they can\u0027t change the users or metadata.\n- followers don\u0027t really have any permission. Following a list is essentially starring it for ease of access. It makes the hotlist show up in your Hotlist page, but doesn\u0027t give you any permission to change anything about the list.",
+      "parentUuid": "1969dfe4_0feb70a9",
+      "revId": "a9f44450e21ea139cc5aeac2e0ef71fb59a54701",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
