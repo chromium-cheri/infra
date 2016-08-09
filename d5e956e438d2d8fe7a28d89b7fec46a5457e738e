@@ -16,6 +16,24 @@
       "revId": "d5e956e438d2d8fe7a28d89b7fec46a5457e738e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "19a63fc4_6fe21130",
+        "filename": "appengine/monorail/schema/tracker.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 670,
+      "author": {
+        "id": 1163379
+      },
+      "writtenOn": "2016-08-09T19:41:36Z",
+      "side": 1,
+      "message": "I went with this style following the example of User and Project. User has \u0027user_id\u0027, and Project has \u0027project_id\u0027 and \u0027project_name\u0027. I think you\u0027re right though, just \u0027id\u0027 and \u0027name\u0027 would be better. Changed.",
+      "parentUuid": "19a63fc4_4f338d19",
+      "revId": "d5e956e438d2d8fe7a28d89b7fec46a5457e738e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
