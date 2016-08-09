@@ -144,6 +144,20 @@ def _GetStepsAndTests(failed_steps):
   return sorted(failed_steps_and_tests)
 
 
+def _ChopOffPlatformFromStepName(step_name):
+  """Returns chopped off version of step name.
+
+  Args:
+    step_name: Raw step name. Example: "net_unittests on Windows-10"
+
+  Returns:
+    Step name without platform. Example: "net_unittests on "
+  """
+  if ' on ' in step_name:
+    return step_name[:step_name.find(' on ') + 4]
+  return step_name
+
+
 def GetSuspectedCLsWithFailures(heuristic_result):
   """Generates a list of suspected CLs with failures.
 
@@ -172,13 +186,13 @@ def GetSuspectedCLsWithFailures(heuristic_result):
       for test in failure['tests']:
         for suspected_cl in test.get('suspected_cls', []):
           suspected_cls_with_failures.append([
-              failure['step_name'],
+              _ChopOffPlatformFromStepName(failure['step_name']),
               suspected_cl['revision'],
               test['test_name']])
     else:
       for suspected_cl in failure['suspected_cls']:
         suspected_cls_with_failures.append([
-            failure['step_name'],
+            _ChopOffPlatformFromStepName(failure['step_name']),
             suspected_cl['revision'],
             None])
 
@@ -317,7 +331,6 @@ def _NeedANewTryJob(
         _CheckIfNeedNewTryJobForTestFailure(
             'step', master_name, builder_name, build_number, failure_result_map,
             failed_steps))
-
 
   need_new_try_job = (
       need_new_try_job and ReviveOrCreateTryJobEntity(

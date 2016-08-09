@@ -1193,6 +1193,17 @@ class TryJobUtilTest(wf_testcase.WaterfallTestCase):
             signals, 'master1', 'builder1'),
         ['b.o'])
 
+  def testChopOffPlatformFromStepName(self):
+    test_pairs = [
+        ('a_tests on Platform', 'a_tests on '),
+        ('a_tests on Other-Platform', 'a_tests on '),
+        ('b_tests', 'b_tests')]
+
+    for test_pair in test_pairs:
+      self.assertEqual(
+          try_job_util._ChopOffPlatformFromStepName(test_pair[0]),
+          test_pair[1])
+
   def testGetSuspectedCLsWithFailuresNoHeuristicResult(self):
     heuristic_result = None
     expected_suspected_revisions = []
