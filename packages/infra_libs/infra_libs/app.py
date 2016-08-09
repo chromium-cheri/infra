@@ -8,8 +8,6 @@ import logging
 import os
 import sys
 
-import psutil
-
 from infra_libs import logs
 from infra_libs import ts_mon
 
@@ -113,6 +111,11 @@ class BaseApplication(object):
     self.add_argparse_options(self.parser)
     self.opts = self.parser.parse_args(args[1:])
     self.process_argparse_options(self.opts)
+
+    # Python dependencies are hard, and infra_libs is used in places that might
+    # not have psutil installed.  Import it here when BaseApplication is used,
+    # so the rest of infra_libs can be used even if psutil is not installed.
+    import psutil
 
     # Print a startup log message.
     logging.info('Process started at %s', datetime.datetime.utcfromtimestamp(
