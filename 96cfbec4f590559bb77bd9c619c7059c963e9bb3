@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "19a63fc4_d2748297",
+        "filename": "recipes/recipes/recipe_autoroller.expected/previously_uploaded_match.json",
+        "patchSetId": 2
+      },
+      "lineNbr": 639,
+      "author": {
+        "id": 1148599
+      },
+      "writtenOn": "2016-08-09T20:54:43Z",
+      "side": 1,
+      "message": "Before the fix, this was [TMP_BASE]/roll_build_tmp_3 (roughly, maybe not a 3 but basically that)",
+      "revId": "96cfbec4f590559bb77bd9c619c7059c963e9bb3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
