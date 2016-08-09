@@ -34,6 +34,24 @@
       "revId": "d5e956e438d2d8fe7a28d89b7fec46a5457e738e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d92e6726_d57b5c21",
+        "filename": "appengine/monorail/schema/tracker.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 670,
+      "author": {
+        "id": 1107959
+      },
+      "writtenOn": "2016-08-09T21:45:08Z",
+      "side": 1,
+      "message": "Yeah, those are the counter examples that we really should correct somehow.",
+      "parentUuid": "19a63fc4_6fe21130",
+      "revId": "d5e956e438d2d8fe7a28d89b7fec46a5457e738e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
