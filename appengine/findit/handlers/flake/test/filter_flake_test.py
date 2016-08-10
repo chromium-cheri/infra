@@ -55,15 +55,15 @@ class FilterFlakeTest(wf_testcase.WaterfallTestCase):
 
   def testFilterBuilderName(self):
     master_flake_analysis_query = MasterFlakeAnalysis.query()
-    result = FilterMasterFlakeAnalysis(master_flake_analysis_query, None,
-                    self.builder_name1, None, None, None)
+    result = FilterMasterFlakeAnalysis(
+        master_flake_analysis_query, None, self.builder_name1, None, None, None)
     self.assertEqual(len(result), 1)
     self.assertTrue(result == [self.master_flake_analysis1])
 
   def testFilterBuildNumber(self):
     master_flake_analysis_query = MasterFlakeAnalysis.query()
-    result = FilterMasterFlakeAnalysis(master_flake_analysis_query, None, None,
-                    self.build_number1, None, None)
+    result = FilterMasterFlakeAnalysis(
+        master_flake_analysis_query, None, None, self.build_number1, None, None)
     self.assertEqual(len(result), 1)
     self.assertTrue(result == [self.master_flake_analysis1])
 
