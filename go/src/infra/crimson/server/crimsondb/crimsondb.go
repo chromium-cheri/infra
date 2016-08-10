@@ -23,7 +23,7 @@ import (
 // IPRange describes a row in the vlan table.
 type IPRange struct {
 	Site      string
-	VlanId    uint32
+	VlanID    uint32
 	VlanAlias string
 	StartIP   string
 	EndIP     string
@@ -466,6 +466,7 @@ func InsertHost(ctx context.Context, req *crimson.HostList) (err error) {
 	return
 }
 
+// SelectHost returns a list of hosts which matches a given host query.
 func SelectHost(ctx context.Context, req *crimson.HostQuery) (*crimson.HostList, error) {
 	var err error
 

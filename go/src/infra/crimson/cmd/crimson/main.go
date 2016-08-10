@@ -33,7 +33,7 @@ type commonFlags struct {
 type addVlanRun struct {
 	commonFlags
 	site          string
-	vlanId        uint
+	vlanID        uint
 	vlanAlias     string
 	inputFileDHCP string
 }
@@ -42,7 +42,7 @@ type queryVlanRun struct {
 	commonFlags
 	limit     int
 	site      string
-	vlanId    uint
+	vlanID    uint
 	vlanAlias string
 	ip        string
 }
