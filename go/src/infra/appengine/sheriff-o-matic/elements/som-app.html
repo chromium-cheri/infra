@@ -76,6 +76,9 @@
         color: #c00;
         margin-top: 0;
       }
+      .last-updated {
+        min-width: 180px;
+      }
       .last-updated, .user-name {
         text-align: right;
         padding-right: 1em;
@@ -145,7 +148,7 @@
             <div hidden$="[[_lastUpdate]]" class="flex last-updated">
               Last updated: [[_lastUpdated]]
             </div>
-            <div class="user-name">
+            <div class="user-name flex">
               [[user]] (<a href$="[[logoutUrl]]">Log Out </a>)
             </div>
             <paper-icon-button on-tap="_refresh" id="refresh" icon="refresh"></paper-icon-button>
