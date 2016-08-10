@@ -104,7 +104,7 @@ func (c *snapshot) CrbugItems(label string) ([]messages.CrbugItem, error) {
 	return items, err
 }
 
-func (s *snapshot) Findit(master *messages.MasterLocation, builder string, buildNum int64, failedSteps []string) ([]*messages.FinditResult, error) {
+func (c *snapshot) Findit(master *messages.MasterLocation, builder string, buildNum int64, failedSteps []string) ([]*messages.FinditResult, error) {
 	items, err := s.wrapped.Findit(master, builder, buildNum, failedSteps)
 	if err != nil {
 		return nil, err
