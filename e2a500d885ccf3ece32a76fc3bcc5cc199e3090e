@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "991a2f56_e3305206",
+        "filename": "go/src/infra/monitoring/client/snapshot.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2016-08-10T23:47:33Z",
+      "side": 1,
+      "message": "how does it compile?...",
+      "range": {
+        "startLine": 108,
+        "startChar": 15,
+        "endLine": 108,
+        "endChar": 16
+      },
+      "revId": "e2a500d885ccf3ece32a76fc3bcc5cc199e3090e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
