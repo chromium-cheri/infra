@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "becc3954_2f68c5be",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/elements/som-alert-item.html",
+        "patchSetId": 1
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2016-08-11T23:23:40Z",
+      "side": 1,
+      "message": "Having \u003csom-examine\u003e inside of \u003csom-alert-item\u003e feels a little strange. We now have the potential to see multiple \u003csom-examine\u003es active at the same time on the same page. \u003csom-examine\u003e is supposed to be a higher-level page element than som-alert-item, like a peer with the alerts list itself.\n\nWhat extra properties would you have to plumb through \u003csom-examine\u003e in order to do it the other way around, and make \u003csom-alert-item\u003e be a included inside \u003csom-examine\u003e?  (tree and annotation I assume, but any others?)",
+      "revId": "15376283fe83d10a35673b04272702ed8433e061",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
