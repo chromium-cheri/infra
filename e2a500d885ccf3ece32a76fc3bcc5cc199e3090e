@@ -22,6 +22,24 @@
       "revId": "e2a500d885ccf3ece32a76fc3bcc5cc199e3090e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "991a2f56_6359c22e",
+        "filename": "go/src/infra/monitoring/client/snapshot.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1148599
+      },
+      "writtenOn": "2016-08-11T00:03:29Z",
+      "side": 1,
+      "message": "It doesn\u0027t :( Fixed, but other stuff broke when compiling.... :/",
+      "parentUuid": "991a2f56_e3305206",
+      "revId": "e2a500d885ccf3ece32a76fc3bcc5cc199e3090e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
