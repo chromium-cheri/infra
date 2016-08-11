@@ -1,4 +1,4 @@
-# Copyright 2014 The Chromium Authors. All rights reserved.
+# Copyright 2016 The Chromium Authors. All rights reserved.
 # Use of this source code is governed by a BSD-style license that can be
 # found in the LICENSE file.
 
@@ -39,15 +39,19 @@ from components import decorators
 from components import net
 from components import utils
 from components.auth import tokens
+from components.config import validation
 from google.appengine.api import app_identity
 from google.appengine.ext import ndb
 import webapp2
 
 from proto import project_config_pb2
+from . import swarmingcfg as swarmingcfg_module
 import config
 import errors
 import model
 import notifications
+import protoutil
+
 
 PUBSUB_TOPIC = 'swarming'
 BUILDER_PARAMETER = 'builder_name'
@@ -136,22 +140,26 @@ def validate_build_parameters(builder_name, params):
 
   params.pop(BUILDER_PARAMETER)  # already validated
 
+
+  def assert_object(name, value):
+    if not isinstance(value, dict):
+      bad('%s parameter must be an object' % name)
+
   properties = params.pop(PARAM_PROPERTIES, None)
   if properties is not None:
-    if not isinstance(properties, dict):
-      bad('properties parameter must be an object')
+    assert_object('properties', properties)
     if properties.get('buildername', builder_name) != builder_name:
       bad('inconsistent builder name')
 
   swarming = params.pop(PARAM_SWARMING, None)
   if swarming is not None:
-    if not isinstance(swarming, dict):
-      bad('swarming parameter must be an object')
+    assert_object('swarming', swarming)
     swarming = copy.deepcopy(swarming)
     if 'recipe' in swarming:
+      logging.error(
+          'someone is still using deprecated swarming.recipe parameter')
       recipe = swarming.pop('recipe')
-      if not isinstance(recipe, dict):
-        bad('swarming.recipe parameter must be an object')
+      assert_object('swarming.recipe', recipe)
       if 'revision' in recipe:
         revision = recipe.pop('revision')
         if not isinstance(revision, basestring):
@@ -161,6 +169,24 @@ def validate_build_parameters(builder_name, params):
     canary_template = swarming.pop('canary_template', None)
     if canary_template not in (True, False, None):
       bad('swarming.canary_template parameter must true, false or null')
+
+    override_builder_cfg_data = swarming.pop('override_builder_cfg', None)
+    if override_builder_cfg_data is not None:
+      assert_object('swarming.override_builder_cfg', override_builder_cfg_data)
+      override_builder_cfg = project_config_pb2.Swarming.Builder()
+      try:
+        protoutil.merge_dict(
+            override_builder_cfg_data, override_builder_cfg)
+      except TypeError as ex:
+        bad('swarming.override_builder_cfg parameter: %s', ex)
+      if override_builder_cfg.name:
+        bad('swarming.override_builder_cfg cannot override builder name')
+      ctx = validation.Context.raise_on_error(
+          exc_type=errors.InvalidInputError,
+          prefix='swarming.override_builder_cfg parameter: ')
+      swarmingcfg_module.validate_builder_cfg(
+          override_builder_cfg, ctx, final=False)
+
     if swarming:
       bad('unrecognized keys in swarming param: %r', swarming.keys())
 
@@ -187,28 +213,6 @@ def validate_build_parameters(builder_name, params):
     bad('unrecognized params: %r', params.keys())
 
 
-def read_properties(recipe):
-  """Parses build properties from the recipe message."""
-  result = dict(p.split(':', 1) for p in recipe.properties)
-  for p in recipe.properties_j:
-    k, v = p.split(':', 1)
-    result[k] = json.loads(v)
-  return result
-
-
-def merge_recipe(r1, r2):
-  """Merges two Recipe messages. Values in r2 overwrite values in r1."""
-  if not r1:  # pragma: no branch
-    return r2  # pragma: no cover
-  props = read_properties(r1)
-  props.update(read_properties(r2))
-  recipe = project_config_pb2.Swarming.Recipe(
-    repository=r2.repository or r1.repository,
-    name=r2.name or r1.name,
-  )
-  return recipe, props
-
-
 def should_use_canary_template(build, percentage):  # pragma: no cover
   """Returns True if a canary template should be used for the |build|.
 
@@ -222,6 +226,28 @@ def should_use_canary_template(build, percentage):  # pragma: no cover
   }
   digest = hashlib.sha1(json.dumps(identity, sort_keys=True)).digest()
   return digest[0] < 256 * percentage / 100
+
+
+def _prepare_builder_config(swarming_cfg, builder_cfg, swarming_param):
+  """Returns final version of builder config to use for |build|.
+
+  Expects arguments to be valid.
+  """
+  # Apply defaults.
+  result = copy.deepcopy(swarming_cfg.builder_defaults)
+  swarmingcfg_module.merge_builder(result, builder_cfg)
+
+  # Apply overrides in the swarming parameter.
+  override_builder_cfg_data = swarming_param.get('override_builder_cfg', {})
+  if override_builder_cfg_data:
+    override_builder_cfg = project_config_pb2.Swarming.Builder()
+    protoutil.merge_dict(override_builder_cfg_data, result)
+    ctx = validation.Context.raise_on_error(
+        exc_type=errors.InvalidInputError,
+        prefix='swarming.override_buider_cfg parameter: ')
+    swarmingcfg_module.merge_builder(result, override_builder_cfg)
+    swarmingcfg_module.validate_builder_cfg(result, ctx)
+  return result
 
 
 @ndb.tasklet
@@ -246,6 +272,9 @@ def create_task_def_async(project_id, swarming_cfg, builder_cfg, build):
     canary = should_use_canary_template(
         build, swarming_cfg.task_template_canary_percentage)
 
+  builder_cfg = _prepare_builder_config(
+      swarming_cfg, builder_cfg, swarming_param)
+
   # Render task template.
   try:
     task_template, canary = yield get_task_template_async(
@@ -258,12 +287,10 @@ def create_task_def_async(project_id, swarming_cfg, builder_cfg, build):
     'project': project_id,
   }
 
-  is_recipe = (
-      builder_cfg.HasField('recipe') or swarming_cfg.HasField('common_recipe'))
+  is_recipe = builder_cfg.HasField('recipe')
   if is_recipe:  # pragma: no branch
-    recipe, build_properties = merge_recipe(
-        swarming_cfg.common_recipe, builder_cfg.recipe)
-    revision = swarming_param.get('recipe', {}).get('revision') or ''
+    build_properties = swarmingcfg_module.read_properties(builder_cfg.recipe)
+    recipe_revision = swarming_param.get('recipe', {}).get('revision') or ''
 
     build_properties['buildername'] = builder_cfg.name
 
@@ -290,9 +317,9 @@ def create_task_def_async(project_id, swarming_cfg, builder_cfg, build):
     build_properties.update(build.parameters.get(PARAM_PROPERTIES) or {})
 
     task_template_params.update({
-      'repository': recipe.repository,
-      'revision': revision,
-      'recipe': recipe.name,
+      'repository': builder_cfg.recipe.repository,
+      'revision': recipe_revision,
+      'recipe': builder_cfg.recipe.name,
       'properties_json': json.dumps(build_properties, sort_keys=True),
     })
 
@@ -315,25 +342,21 @@ def create_task_def_async(project_id, swarming_cfg, builder_cfg, build):
   ])
   if is_recipe:  # pragma: no branch
     _extend_unique(swarming_tags, [
-      'recipe_repository:%s' % recipe.repository,
-      'recipe_revision:%s' % revision,
-      'recipe_name:%s' % recipe.name,
+      'recipe_repository:%s' % builder_cfg.recipe.repository,
+      'recipe_revision:%s' % recipe_revision,
+      'recipe_name:%s' % builder_cfg.recipe.name,
     ])
-  _extend_unique(swarming_tags, swarming_cfg.common_swarming_tags)
   _extend_unique(swarming_tags, builder_cfg.swarming_tags)
   _extend_unique(swarming_tags, build.tags)
   swarming_tags.sort()
 
   task_properties = task.setdefault('properties', {})
-  task_properties['dimensions'] = _prepare_dimensions(
-    task_properties.get('dimensions', []),
-    swarming_cfg.common_dimensions,
-    builder_cfg.dimensions
-  )
+  task_properties['dimensions'] = _to_swarming_dimensions(
+    swarmingcfg_module.merge_dimensions(
+      builder_cfg.dimensions,
+      task_properties.get('dimensions', []),
+    ))
 
-  if swarming_cfg.common_execution_timeout_secs > 0:
-    task_properties['execution_timeout_secs'] = (
-        swarming_cfg.common_execution_timeout_secs)
   if builder_cfg.execution_timeout_secs > 0:
     task_properties['execution_timeout_secs'] = (
         builder_cfg.execution_timeout_secs)
@@ -349,24 +372,13 @@ def create_task_def_async(project_id, swarming_cfg, builder_cfg, build):
   raise ndb.Return(task)
 
 
-def _prepare_dimensions(global_dims, bucket_cfg_dims, builder_cfg_dims):
-  """Computes final task dimensions.
-
-  Configs must have valid format.
-  """
-  # Make them all lists of pairs.
-  global_dims = [(d['key'], d['value']) for d in global_dims]
-  parse_cfg_dim = lambda d: d.split(':', 1)
-  bucket_dims = map(parse_cfg_dim, bucket_cfg_dims)
-  builder_dims = map(parse_cfg_dim, builder_cfg_dims)
-
-  # Note: dimensions must be unique.
-  # Overwrite global dimensions by bucket-level dimensions,
-  # then by builder-level dimensions.
-  merged = {}
-  for ds in (global_dims, bucket_dims, builder_dims):
-    merged.update(ds)
-  return sorted({'key': k, 'value': v} for k, v in merged.iteritems() if v)
+def _to_swarming_dimensions(dims):
+  """Converts dimensions from buildbucket format to swarming format."""
+  return [
+    {'key': key, 'value': value}
+    for key, value in
+    (s.split(':', 1) for s in dims)
+  ]
 
 
 @ndb.tasklet

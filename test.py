@@ -46,13 +46,11 @@ WIN_ENABLED_PACKAGES = [
   'infra/services/service_manager',
   'infra/services/sysmon',
 
-  'infra_libs/event_mon',
-  'infra_libs/infra_types',
-  'infra_libs/logs',
-  'infra_libs/time_functions',
-  'infra_libs/ts_mon',
-
-  'infra_libs:infra_libs.test.*',
+  'packages/infra_libs/infra_libs/event_mon',
+  'packages/infra_libs/infra_libs/infra_types',
+  'packages/infra_libs/infra_libs/logs',
+  'packages/infra_libs/infra_libs/time_functions',
+  'packages/infra_libs/infra_libs/ts_mon',
 ]
 
 
@@ -89,9 +87,11 @@ for arg in args:
 # Set up default list of packages/directories if none have been provided.
 if not modules:
   if sys.platform == 'win32':
-    modules.extend(WIN_ENABLED_PACKAGES)
+    # Only add existing paths.
+    modules.extend(p for p in WIN_ENABLED_PACKAGES
+                   if os.path.isdir(os.path.join(INFRA_ROOT, p)))
   else:
-    modules.extend(['infra', 'infra_libs'])  # TODO(pgervais): add 'test/'
+    modules.extend(['infra'])  # TODO(pgervais): add 'test/'
   appengine_dir = os.path.join(INFRA_ROOT, 'appengine')
   if sys.platform != 'win32' and os.path.isdir(appengine_dir):
     modules.extend(['appengine_module'])
@@ -102,6 +102,17 @@ if not modules:
     # Use relative paths to shorten the command-line
     modules.extend(itertools.chain(
       [d for d in appengine_dirs if os.path.isfile(os.path.join(d,
+          '.coveragerc'))]
+    ))
+  packages_dir = os.path.join(INFRA_ROOT, 'packages')
+  if sys.platform != 'win32' and os.path.isdir(packages_dir):
+    packages_dirs = [
+      os.path.join('packages', d)
+      for d in os.listdir(packages_dir)
+    ]
+    # Use relative paths to shorten the command-line
+    modules.extend(itertools.chain(
+      [d for d in packages_dirs if os.path.isfile(os.path.join(d,
           '.coveragerc'))]
     ))
 

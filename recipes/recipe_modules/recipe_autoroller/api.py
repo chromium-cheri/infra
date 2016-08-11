@@ -16,18 +16,6 @@ def get_reviewers(commit_infos):
   for commits in commit_infos.values():
     for commit in commits:
       reviewers.add(commit['author'])
-      for field in ('R', 'TBR'):
-        for m in re.findall(
-            '^%s=(.*)' % field, commit['message'], re.MULTILINE):
-          for s in m.split(','):
-            # TODO(martiniss): infer domain for email address somehow?
-            parts = s.split('@')
-            if len(parts) != 2:
-              continue
-            # This mirrors a check in depot_tools/third_party/upload.py .
-            if '.' not in parts[1]:
-              continue
-            reviewers.add(s.strip())
   return reviewers
 
 
@@ -163,7 +151,8 @@ class RecipeAutorollerApi(recipe_api.RecipeApi):
   def _roll_project(self, project_data, recipes_dir):
     with self.m.tempfile.temp_dir('roll_%s' % project_data['id']) as workdir:
       self.m.git.checkout(
-          project_data['repo_url'], dir_path=workdir, submodules=False)
+          project_data['repo_url'], dir_path=workdir, submodules=False,
+          use_git_cache=True)
 
       # Introduce ourselves to git - also needed for git cl upload to work.
       self.m.git(
@@ -240,12 +229,13 @@ class RecipeAutorollerApi(recipe_api.RecipeApi):
       # We have uploaded before, now let's check the diff hash to see if we
       # have uploaded this patchset before.
       change_data = json.loads(cat_result.stdout)
-      if change_data['diff_digest'] != diff_digest:
-        self.m.git('cl', 'issue', change_data['issue'], cwd=workdir)
-        need_to_upload = True
-        rebase = True
       cat_result.presentation.links['Issue %s' % change_data['issue']] = (
           change_data['issue_url'])
+      # Pass --rietveld flag to match upload args below.
+      self.m.git('cl', 'issue', change_data['issue'], '--rietveld', cwd=workdir)
+      if change_data['diff_digest'] != diff_digest:
+        need_to_upload = True
+        rebase = True
 
     if need_to_upload:
       commit_message = (
@@ -258,6 +248,8 @@ class RecipeAutorollerApi(recipe_api.RecipeApi):
       else:
         upload_args = ['--send-mail', '--cq-dry-run']
       upload_args.extend(['--bypass-hooks', '-f'])
+      # git cl upload doesn't work yet with gerrit and git cache.
+      upload_args.extend(['--rietveld'])
       upload_args.extend([
           '--auth-refresh-token-json=/creds/refresh_tokens/recipe-roller'])
       self.m.git_cl.upload(

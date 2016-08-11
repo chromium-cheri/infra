@@ -1,0 +1,7 @@
+dispatch:
+  - url: "*/testfile"
+    module: go
+  - url: "*/testfile/"
+    module: go
+  - url: "*/testfile/uploadform"
+    module: go
