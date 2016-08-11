@@ -16,6 +16,24 @@
       "revId": "71259a85eb65b09ec2305e319f83f5f3117cde8a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "becc3954_4fdaf1ea",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/elements/som-alert-item.html",
+        "patchSetId": 1
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2016-08-11T22:59:13Z",
+      "side": 0,
+      "message": "Weird. did the other change that added this land already?",
+      "parentUuid": "becc3954_6fb80d8c",
+      "revId": "71259a85eb65b09ec2305e319f83f5f3117cde8a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
