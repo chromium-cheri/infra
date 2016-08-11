@@ -39,9 +39,9 @@ def normalize_project_name(project): # pragma: no cover
       }
   return mapping.get(project, project)
 
-FOOTER_PATTERN = re.compile(r'^\s*Bugdroid-Send-Email: (.*)$')
+FOOTER_PATTERN = re.compile(r'(?m)^\s*Bugdroid-Send-Email: (.*)$')
 
-def should_send_email(commit_message): # pragma: no cover
+def should_send_email(commit_message):
   """If bugdroid should send email for a given commit message.
   """
   if not commit_message:
