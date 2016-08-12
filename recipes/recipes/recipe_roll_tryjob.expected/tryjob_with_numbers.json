@@ -299,20 +299,6 @@
     "cmd": [
       "[SLAVE_BUILD]/infra/ENV/bin/python",
       "-u",
-      "[SLAVE_BUILD]/recipe_engine/recipe_engine/recipes.py",
-      "--package",
-      "[SLAVE_BUILD]/recipe_engine/recipe_engine/infra/config/recipes.cfg",
-      "simulation_test"
-    ],
-    "name": "recipe_engine tests",
-    "~followup_annotations": [
-      "@@@STEP_LINK@reference builder@https://build.chromium.org/p/chromium.infra/builders/recipe_engine-recipes-tests@@@"
-    ]
-  },
-  {
-    "cmd": [
-      "[SLAVE_BUILD]/infra/ENV/bin/python",
-      "-u",
       "[SLAVE_BUILD]/build/build/recipes.py",
       "-O",
       "recipe_engine=[SLAVE_BUILD]/recipe_engine/recipe_engine",
