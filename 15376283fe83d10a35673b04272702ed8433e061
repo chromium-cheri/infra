@@ -16,6 +16,24 @@
       "revId": "15376283fe83d10a35673b04272702ed8433e061",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "becc3954_8f89b926",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/elements/som-alert-item.html",
+        "patchSetId": 1
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2016-08-12T00:07:21Z",
+      "side": 1,
+      "message": "Pretty much this stuff that gets passed into and from alerts: \ntree\u003d\"[[_tree]]\"\nannotation\u003d\"[[_computeAnnotation(annotations, _examinedAlert)]]\"\non-annotation-change\u003d\"_handleAnnotation\"\non-link-bug\u003d\"_handleLinkBug\"\non-snooze\u003d\"_handleSnooze\"\n\nThe event handlers are probably a little bit more annoying than the data passing. \n\nBut I think I just got a better idea anyways. Just pushed another patch.",
+      "parentUuid": "becc3954_2f68c5be",
+      "revId": "15376283fe83d10a35673b04272702ed8433e061",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
