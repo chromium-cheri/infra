@@ -35,6 +35,19 @@
         cursor: pointer;
         background-color: #eee;
       }
+      paper-item.selected {
+        background: #cdcdcd;
+        font-weight: bold;
+      }
+      paper-item.selected:hover {
+        background: #aaa;
+      }
+      paper-menu {
+        --dark-divider-opacity: 0;
+        --paper-menu-focused-item-after: {
+          background: none;
+        };
+      }
     </style>
     <iron-ajax
         auto
@@ -43,7 +56,7 @@
         verbose
         last-response="{{_treeList}}"
     ></iron-ajax>
-    <paper-menu attr-for-selected="value" selected="[[tree]]" selectable="paper-item" id="menu">
+    <paper-menu attr-for-selected="value" selected="[[tree]]" selectable="paper-item" selected-class="selected" id="menu">
       <h2><iron-icon icon="folder"></iron-icon>Trees</h2>
       <template is="dom-repeat" items="[[_treeList]]" as="tree">
         <paper-item value="[[tree.name]]" on-tap="_onSelected">[[tree.display_name]]</paper-item>
