@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "fee071e2_e7db9045",
+        "filename": "appengine/monorail/proto/features_pb2.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1163379
+      },
+      "writtenOn": "2016-08-12T19:14:31Z",
+      "side": 1,
+      "message": "I really did it like this because it\u0027s how it was done in project_pb2.py.\n\nThe advantage, though, seems to be that we get more fine-grained control over how the different kwargs are used. The issues (iid_rank_pairs) kwarg wouldn\u0027t work in the Hotlist constructor because they need to be turned into HotlistIssue\u0027s.",
+      "parentUuid": "fee071e2_6764e0b4",
+      "revId": "f83fe4ce597995d47834cae685db1aee948bcf20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fee071e2_c77a1450",
         "filename": "appengine/monorail/proto/features_pb2.py",
         "patchSetId": 6
@@ -30,6 +48,24 @@
       "writtenOn": "2016-08-12T19:02:30Z",
       "side": 1,
       "message": "I see what you are doing here, but don\u0027t call that parameter \"issues\" because we normally use that name for a list of Issue PBs.  How about something like iid_rank_pairs?",
+      "revId": "f83fe4ce597995d47834cae685db1aee948bcf20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fee071e2_a72b482a",
+        "filename": "appengine/monorail/proto/features_pb2.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1163379
+      },
+      "writtenOn": "2016-08-12T19:14:31Z",
+      "side": 1,
+      "message": "You\u0027re right, that makes a lot more sense. Changed the kwarg name and the PB field. I didn\u0027t change the name of HotlistIssue because it seems specific enough. What do you think?",
+      "parentUuid": "fee071e2_c77a1450",
       "revId": "f83fe4ce597995d47834cae685db1aee948bcf20",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
