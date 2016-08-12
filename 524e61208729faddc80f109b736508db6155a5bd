@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9ef695e4_a38afac3",
+        "filename": "go/src/infra/monitoring/analyzer/step/step.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1148599
+      },
+      "writtenOn": "2016-08-12T21:35:25Z",
+      "side": 1,
+      "message": "Important bit; individual errors for a failure only prevent that failure\u0027s reason from being put into the final list of reasons. It no longer terminates the whole step reason search.",
+      "range": {
+        "startLine": 47,
+        "startChar": 24,
+        "endLine": 47,
+        "endChar": 55
+      },
+      "revId": "524e61208729faddc80f109b736508db6155a5bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
