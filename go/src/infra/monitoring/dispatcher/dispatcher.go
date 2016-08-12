@@ -294,9 +294,22 @@ func main() {
 
 	tsFlags := tsmon.NewFlags()
 	tsFlags.Target.TargetType = "task"
+	// TODO (seanmccullough): replace TasJobName/TaskServiceName with command line flags.
+	tsFlags.Target.TaskJobName = "alerts-dispatcher"
 	tsFlags.Target.TaskServiceName = "alerts-dispatcher"
 	tsFlags.Flush = "auto"
-	tsmon.InitializeFromFlags(ctx, &tsFlags)
+
+	var fs flag.FlagSet
+	tsFlags.Register(&fs)
+	if err := fs.Parse([]string{}); err != nil {
+		errLog.Printf("tsmon couldn't parese flags: %v", err)
+		os.Exit(1)
+	}
+
+	if err := tsmon.InitializeFromFlags(ctx, &tsFlags); err != nil {
+		errLog.Printf("tsmon couldn't initialize from flags: %v", err)
+		os.Exit(1)
+	}
 
 	// Start serving expvars.
 	go func() {
