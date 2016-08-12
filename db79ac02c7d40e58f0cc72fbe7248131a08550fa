@@ -16,6 +16,24 @@
       "revId": "db79ac02c7d40e58f0cc72fbe7248131a08550fa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "becc3954_f244e0a6",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/elements/som-examine.html",
+        "patchSetId": 7
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2016-08-12T00:30:45Z",
+      "side": 0,
+      "message": "I think it\u0027s a little bit redundant with the alert showing. But if we want to clarify that this is an examine page, we could add \"Examine [[alert.type]]:\" to the beginning of the alert title if examining\u003d\u003dtrue.",
+      "parentUuid": "becc3954_12008c5a",
+      "revId": "db79ac02c7d40e58f0cc72fbe7248131a08550fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
