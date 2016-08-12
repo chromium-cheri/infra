@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9ef695e4_43f8e6af",
+        "filename": "appengine/monorail/services/features_svc.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1163379
+      },
+      "writtenOn": "2016-08-12T22:19:48Z",
+      "side": 1,
+      "message": "I moved FILTERRULE_COLS to the same place as the other FOO_COLS for consistency.",
+      "revId": "85f929ee18e9c5476cac6494d9558957c9f6f85a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
