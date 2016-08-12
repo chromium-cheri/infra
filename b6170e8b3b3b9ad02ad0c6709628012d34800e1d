@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "fee071e2_27fd78d5",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/elements/pages/som-welcome.html",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2016-08-12T18:56:15Z",
+      "side": 1,
+      "message": "I imagine we\u0027ll be iterating on this copy :) Also, if we might want to store the users\u0027 preferred tree in user prefs. So if they\u0027re logged in we just take them to the right tree when they open /.",
+      "revId": "b6170e8b3b3b9ad02ad0c6709628012d34800e1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fee071e2_2757383a",
         "filename": "go/src/infra/appengine/sheriff-o-matic/elements/som-app.html",
         "patchSetId": 1
