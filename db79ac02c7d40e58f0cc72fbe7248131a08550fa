@@ -34,6 +34,24 @@
       "revId": "db79ac02c7d40e58f0cc72fbe7248131a08550fa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fee071e2_deaf4574",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/elements/som-examine.html",
+        "patchSetId": 7
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2016-08-12T00:46:00Z",
+      "side": 0,
+      "message": "Nah, you make a good point. Never mind :)",
+      "parentUuid": "becc3954_f244e0a6",
+      "revId": "db79ac02c7d40e58f0cc72fbe7248131a08550fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
