@@ -14,21 +14,26 @@ from waterfall.send_notification_for_culprit_pipeline import (
     SendNotificationForCulpritPipeline)
 from waterfall.test import wf_testcase
 
-
 _MOCKED_DATETIME_UTCNOW = datetime.datetime(2016, 06, 28, 12, 44, 00)
 _MOCKED_BUILD_END_TIME = datetime.datetime(2016, 06, 28, 12, 40, 00)
+
 
 class SendNotificationForCulpritPipelineTest(wf_testcase.WaterfallTestCase):
 
   def _MockRietveld(self, rietveld_requests):
+
     def Mocked_Rietveld_PostMessage(_, url, message):
       rietveld_requests.append((url, message))
       return True
+
     self.mock(Rietveld, 'PostMessage', Mocked_Rietveld_PostMessage)
 
   def _MockGitRepository(self, mocked_url):
+
     def Mocked_GetChangeLog(*_):
+
       class MockedChangeLog(object):
+
         @property
         def code_review_url(self):
           return mocked_url
@@ -38,19 +43,25 @@ class SendNotificationForCulpritPipelineTest(wf_testcase.WaterfallTestCase):
           return 123
 
       return MockedChangeLog()
+
     self.mock(GitRepository, 'GetChangeLog', Mocked_GetChangeLog)
 
   def _MockDatetimeUtcNow(self):
+
     class Mocked_Datetime(object):
+
       @staticmethod
       def utcnow():
         return _MOCKED_DATETIME_UTCNOW
-    self.mock(send_notification_for_culprit_pipeline,
-              'datetime', Mocked_Datetime)
+
+    self.mock(send_notification_for_culprit_pipeline, 'datetime',
+              Mocked_Datetime)
 
   def _MockBuildEndTime(self):
+
     def Mocked_GetBuildEndTime(*_):
       return _MOCKED_BUILD_END_TIME
+
     self.mock(build_util, 'GetBuildEndTime', Mocked_GetBuildEndTime)
 
   def testShouldNotSendNotificationForSingleFailedBuild(self):

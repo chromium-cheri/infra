@@ -13,8 +13,8 @@ from waterfall.trigger_swarming_task_pipeline import TriggerSwarmingTaskPipeline
 
 
 @ndb.transactional
-def _GetStepsThatNeedToTriggerSwarmingTasks(
-    master_name, builder_name, build_number, failure_info):
+def _GetStepsThatNeedToTriggerSwarmingTasks(master_name, builder_name,
+                                            build_number, failure_info):
   """Gets first time failed steps and tests which haven't triggered
      swarming tasks.
   """
@@ -37,8 +37,8 @@ def _GetStepsThatNeedToTriggerSwarmingTasks(
 
     failure_result_map[failed_step] = {}
     for failed_test, test_failure in step_failure['tests'].iteritems():
-      task_key = '%s/%s/%s' % (
-        master_name, builder_name, test_failure['first_failure'])
+      task_key = '%s/%s/%s' % (master_name, builder_name,
+                               test_failure['first_failure'])
       failure_result_map[failed_step][failed_test] = task_key
 
       if test_failure['first_failure'] == test_failure['current_failure']:
@@ -57,8 +57,8 @@ class TriggerSwarmingTasksPipeline(BasePipeline):
         not failure_info['failure_type'] == failure_type.TEST):
       return
 
-    steps = _GetStepsThatNeedToTriggerSwarmingTasks(
-        master_name, builder_name, build_number, failure_info)
+    steps = _GetStepsThatNeedToTriggerSwarmingTasks(master_name, builder_name,
+                                                    build_number, failure_info)
     for step_name, base_tests in steps.iteritems():
-      yield TriggerSwarmingTaskPipeline(
-          master_name, builder_name, build_number, step_name, base_tests)
+      yield TriggerSwarmingTaskPipeline(master_name, builder_name, build_number,
+                                        step_name, base_tests)

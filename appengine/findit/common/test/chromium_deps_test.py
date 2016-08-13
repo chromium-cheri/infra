@@ -94,8 +94,8 @@ class ChromiumDEPSTest(testing.AppengineTestCase):
 
     deps_downloader = chromium_deps.DEPSDownloader()
     self.assertRaisesRegexp(Exception, 'Failed to pull DEPS file.',
-                            deps_downloader.Load,
-                            'https://src.git', 'abc', 'DEPS')
+                            deps_downloader.Load, 'https://src.git', 'abc',
+                            'DEPS')
 
   def testDEPSDownloaderForChromeVersion(self):
 
@@ -108,15 +108,15 @@ class ChromiumDEPSTest(testing.AppengineTestCase):
 
     self.mock(http_client_appengine.HttpClientAppengine, '_Get', _MockGet)
 
-    content = chromium_deps.DEPSDownloader().Load(
-        'http://chrome-internal', '50.0.1234.0', 'DEPS')
+    content = chromium_deps.DEPSDownloader().Load('http://chrome-internal',
+                                                  '50.0.1234.0', 'DEPS')
     self.assertEqual(content, 'Dummy DEPS content')
 
     self.assertRaisesRegexp(
         Exception,
         'Failed to pull DEPS file from http://chrome, at revision 50.0.1234.1.',
-        chromium_deps.DEPSDownloader().Load,
-        'http://chrome', '50.0.1234.1', 'DEPS')
+        chromium_deps.DEPSDownloader().Load, 'http://chrome', '50.0.1234.1',
+        'DEPS')
 
   def testGetChromeDependency(self):
     src_path = 'src/'
@@ -147,8 +147,8 @@ class ChromiumDEPSTest(testing.AppengineTestCase):
 
     self.mock(deps_parser, 'UpdateDependencyTree', DummyUpdateDependencyTree)
 
-    dependency_dict = chromium_deps.GetChromeDependency(
-        src_revision, os_platform)
+    dependency_dict = chromium_deps.GetChromeDependency(src_revision,
+                                                        os_platform)
     self.assertEqual(expected_dependency_dict, dependency_dict)
 
   def testGetChromeDependencyForChromeVersion(self):
@@ -179,11 +179,12 @@ class ChromiumDEPSTest(testing.AppengineTestCase):
     self.mock(git_repository, 'GitRepository', DummyGitRepository)
     self.mock(deps_parser, 'UpdateDependencyTree', DummyUpdateDependencyTree)
 
-    dependency_dict = chromium_deps.GetChromeDependency(
-        '50.0.1234.0', os_platform)
+    dependency_dict = chromium_deps.GetChromeDependency('50.0.1234.0',
+                                                        os_platform)
     self.assertEqual(expected_dependency_dict, dependency_dict)
 
   def testGetChromiumDEPSRolls(self):
+
     def MockGetChromeDependency(revision, os_platform, _=False):
       self.assertEqual('unix', os_platform)
       if revision == 'rev2':
@@ -230,40 +231,41 @@ class ChromiumDEPSTest(testing.AppengineTestCase):
                      [roll.ToDict() for roll in deps_rolls])
 
   def testGetDEPSRollsDict(self):
+
     def _MockGetChromiumDEPSRolls(old_revision, new_revision, _, **kargs):
       dependency_rolls = [
           DependencyRoll('src/dep1', 'https://url_dep1', '7', '9'),
           DependencyRoll('src/dep2', 'https://url_dep2', '3', None)
       ]
       if not kargs['skip_chromium_roll']:
-        dependency_rolls.append(DependencyRoll(
-            'src/',
-            'https://chromium.googlesource.com/chromium/src.git',
-            old_revision, new_revision))
+        dependency_rolls.append(
+            DependencyRoll('src/',
+                           'https://chromium.googlesource.com/chromium/src.git',
+                           old_revision, new_revision))
 
       return dependency_rolls
 
-    self.mock(chromium_deps, 'GetChromiumDEPSRolls',
-              _MockGetChromiumDEPSRolls)
+    self.mock(chromium_deps, 'GetChromiumDEPSRolls', _MockGetChromiumDEPSRolls)
 
     expected_deps_rolls_skip_chromium = [
         DependencyRoll('src/dep1', 'https://url_dep1', '7', '9'),
         DependencyRoll('src/dep2', 'https://url_dep2', '3', None)
     ]
     self.assertEqual(
-        chromium_deps.GetChromiumDEPSRolls('4', '5', 'all',
-                                           skip_chromium_roll=True),
+        chromium_deps.GetChromiumDEPSRolls(
+            '4', '5', 'all', skip_chromium_roll=True),
         expected_deps_rolls_skip_chromium)
 
     expected_deps_rolls_dict = {
         'src/dep1': DependencyRoll('src/dep1', 'https://url_dep1', '7', '9'),
         'src/dep2': DependencyRoll('src/dep2', 'https://url_dep2', '3', None),
         'src/': DependencyRoll(
-            'src/',
-            'https://chromium.googlesource.com/chromium/src.git', '4', '5'),
+            'src/', 'https://chromium.googlesource.com/chromium/src.git', '4',
+            '5'),
     }
-    self.assertEqual(chromium_deps.GetDEPSRollsDict('4', '5', 'all'),
-                     expected_deps_rolls_dict)
+    self.assertEqual(
+        chromium_deps.GetDEPSRollsDict('4', '5', 'all'),
+        expected_deps_rolls_dict)
 
   def testIsChromeVersion(self):
     self.assertTrue(chromium_deps.IsChromeVersion('50.0.1234.1'))

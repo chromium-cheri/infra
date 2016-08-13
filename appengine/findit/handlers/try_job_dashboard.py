@@ -9,7 +9,6 @@ from common.base_handler import BaseHandler
 from common.base_handler import Permission
 from model.wf_try_job_data import WfTryJobData
 
-
 NOT_AVAILABLE = 'N/A'
 
 
@@ -63,8 +62,7 @@ class TryJobDashboard(BaseHandler):
     else:  # pragma: no cover
       # If no start date specified, then get everything up until end_date.
       start_date = None
-      try_job_query = WfTryJobData.query(
-          WfTryJobData.request_time < end_date)
+      try_job_query = WfTryJobData.query(WfTryJobData.request_time < end_date)
 
     try_job_data_list = try_job_query.fetch()
 
@@ -81,8 +79,8 @@ class TryJobDashboard(BaseHandler):
           'builder_name': try_job_data.builder_name,
           'build_number': try_job_data.build_number,
           'try_job_type': try_job_data.try_job_type,
-          'pending_time': _FormatDuration(
-              try_job_data.request_time, try_job_data.start_time),
+          'pending_time': _FormatDuration(try_job_data.request_time,
+                                          try_job_data.start_time),
           'request_time': _FormatDatetime(try_job_data.request_time),
           'try_job_url': try_job_data.try_job_url
       }
@@ -91,8 +89,8 @@ class TryJobDashboard(BaseHandler):
         try_job_display_data['elapsed_time'] = (
             _FormatDuration(try_job_data.request_time, datetime.utcnow()) if
             try_job_data.request_time else None)
-        try_job_display_data['status'] = (
-            'running' if try_job_data.start_time else 'pending')
+        try_job_display_data['status'] = ('running' if try_job_data.start_time
+                                          else 'pending')
         try_jobs_in_progress.append(try_job_display_data)
       elif try_job_data.error:
         try_job_display_data['error'] = try_job_data.error['message']
@@ -114,7 +112,4 @@ class TryJobDashboard(BaseHandler):
         'successfully_completed_try_jobs': successfully_completed_try_jobs
     }
 
-    return {
-        'template': 'try_job_dashboard.html',
-        'data': data
-    }
+    return {'template': 'try_job_dashboard.html', 'data': data}

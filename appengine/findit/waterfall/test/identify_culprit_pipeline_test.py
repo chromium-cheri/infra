@@ -35,8 +35,7 @@ class IdentifyCulpritPipelineTest(testing.AppengineTestCase):
                         },
                     }
                 ],
-            },
-            {
+            }, {
                 'step_name': 'b',
                 'first_failure': 98,
                 'last_pass': None,
@@ -63,8 +62,7 @@ class IdentifyCulpritPipelineTest(testing.AppengineTestCase):
             'revision': 'r99_1',
             'commit_position': None,
             'url': None
-        },
-        {
+        }, {
             'repo_name': 'chromium',
             'revision': 'r99_2',
             'commit_position': None,
@@ -95,8 +93,7 @@ class IdentifyCulpritPipelineTest(testing.AppengineTestCase):
                         },
                     }
                 ],
-            },
-            {
+            }, {
                 'step_name': 'b',
                 'first_failure': 98,
                 'last_pass': None,
@@ -149,8 +146,7 @@ class IdentifyCulpritPipelineTest(testing.AppengineTestCase):
                         },
                     }
                 ],
-            },
-            {
+            }, {
                 'step_name': 'b',
                 'first_failure': 98,
                 'last_pass': None,
@@ -171,9 +167,9 @@ class IdentifyCulpritPipelineTest(testing.AppengineTestCase):
         ]
     }
 
-    self.assertEqual(result_status.FOUND_UNTRIAGED,
-                     identify_culprit_pipeline._GetResultAnalysisStatus(
-                         dummy_result))
+    self.assertEqual(
+        result_status.FOUND_UNTRIAGED,
+        identify_culprit_pipeline._GetResultAnalysisStatus(dummy_result))
 
   def testGetResultAnalysisStatusNotFoundUntriaged(self):
     dummy_result = {
@@ -183,8 +179,7 @@ class IdentifyCulpritPipelineTest(testing.AppengineTestCase):
                 'first_failure': 98,
                 'last_pass': None,
                 'suspected_cls': [],
-            },
-            {
+            }, {
                 'step_name': 'b',
                 'first_failure': 98,
                 'last_pass': None,
@@ -193,9 +188,9 @@ class IdentifyCulpritPipelineTest(testing.AppengineTestCase):
         ]
     }
 
-    self.assertEqual(result_status.NOT_FOUND_UNTRIAGED,
-                     identify_culprit_pipeline._GetResultAnalysisStatus(
-                         dummy_result))
+    self.assertEqual(
+        result_status.NOT_FOUND_UNTRIAGED,
+        identify_culprit_pipeline._GetResultAnalysisStatus(dummy_result))
 
   def testIdentifyCulpritPipeline(self):
     master_name = 'm'
@@ -208,9 +203,9 @@ class IdentifyCulpritPipelineTest(testing.AppengineTestCase):
     analysis.put()
 
     failure_info = {
-      'master_name': master_name,
-      'builder_name': builder_name,
-      'build_number': build_number,
+        'master_name': master_name,
+        'builder_name': builder_name,
+        'build_number': build_number,
     }
     change_logs = {}
     deps_info = {}
@@ -221,11 +216,13 @@ class IdentifyCulpritPipelineTest(testing.AppengineTestCase):
     def MockAnalyzeBuildFailure(*_):
       return dummy_result
 
-    self.mock(build_failure_analysis,
-              'AnalyzeBuildFailure', MockAnalyzeBuildFailure)
+    self.mock(build_failure_analysis, 'AnalyzeBuildFailure',
+              MockAnalyzeBuildFailure)
 
-    pipeline = identify_culprit_pipeline.IdentifyCulpritPipeline(
-        failure_info, change_logs, deps_info, signals, True)
+    pipeline = identify_culprit_pipeline.IdentifyCulpritPipeline(failure_info,
+                                                                 change_logs,
+                                                                 deps_info,
+                                                                 signals, True)
     pipeline.start()
     self.execute_queued_tasks()
 

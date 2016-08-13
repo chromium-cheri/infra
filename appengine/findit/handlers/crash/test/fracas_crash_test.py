@@ -15,13 +15,17 @@ from handlers.crash import fracas_crash
 
 
 class FracasCrashTest(CrashTestCase):
-  app_module = webapp2.WSGIApplication([
-      ('/_ah/push-handlers/crash/fracas', fracas_crash.FracasCrash),
-  ], debug=True)
+  app_module = webapp2.WSGIApplication(
+      [
+          ('/_ah/push-handlers/crash/fracas', fracas_crash.FracasCrash),
+      ],
+      debug=True)
 
   def _MockScheduleNewAnalysisForCrash(self, requested_crashes):
+
     def Mocked_ScheduleNewAnalysisForCrash(*crash_data, **_):
       requested_crashes.append(crash_data)
+
     self.mock(fracas_crash.fracas_crash_pipeline, 'ScheduleNewAnalysisForCrash',
               Mocked_ScheduleNewAnalysisForCrash)
 
@@ -48,29 +52,30 @@ class FracasCrashTest(CrashTestCase):
 
     request_json_data = {
         'message': {
-            'data': base64.b64encode(json.dumps({
-                'customized_data': {
-                    'channel': 'supported_channel',
-                    'historical_metadata': [
-                        {
-                            'chrome_version': '50.2500.0.0',
-                            'cpm': 0.6
-                        },
-                    ]
-                },
-                'chrome_version': '50.2500.0.0',
-                'signature': 'signature/here',
-                'client_id': 'fracas',
-                'platform': 'supported_platform',
-                'crash_identifiers': {
+            'data': base64.b64encode(
+                json.dumps({
+                    'customized_data': {
+                        'channel': 'supported_channel',
+                        'historical_metadata': [
+                            {
+                                'chrome_version': '50.2500.0.0',
+                                'cpm': 0.6
+                            },
+                        ]
+                    },
                     'chrome_version': '50.2500.0.0',
                     'signature': 'signature/here',
-                    'channel': 'supported_channel',
+                    'client_id': 'fracas',
                     'platform': 'supported_platform',
-                    'process_type': 'renderer'
-                },
-                'stack_trace': 'frame1\nframe2\nframe3'
-            })),
+                    'crash_identifiers': {
+                        'chrome_version': '50.2500.0.0',
+                        'signature': 'signature/here',
+                        'channel': 'supported_channel',
+                        'platform': 'supported_platform',
+                        'process_type': 'renderer'
+                    },
+                    'stack_trace': 'frame1\nframe2\nframe3'
+                })),
             'message_id': 'id',
         },
         'subscription': 'subscription',
@@ -80,7 +85,6 @@ class FracasCrashTest(CrashTestCase):
                             request_json_data)
 
     self.assertEqual(1, len(requested_crashes))
-    self.assertEqual(
-        (crash_identifiers, chrome_version, signature, client_id,
-         platform, stack_trace, channel, historic_metadata),
-        requested_crashes[0])
+    self.assertEqual((crash_identifiers, chrome_version, signature, client_id,
+                      platform, stack_trace, channel, historic_metadata),
+                     requested_crashes[0])

@@ -14,7 +14,8 @@ from model import result_status
 class CheckDuplicateFailuresTest(testing.AppengineTestCase):
   app_module = webapp2.WSGIApplication(
       [('/check-duplicate-failures',
-      check_duplicate_failures.CheckDuplicateFailures), ], debug=True)
+        check_duplicate_failures.CheckDuplicateFailures),],
+      debug=True)
 
   def _CreateAnalyses(self, master_name, builder_name, count):
     analyses = []
@@ -36,8 +37,7 @@ class CheckDuplicateFailuresTest(testing.AppengineTestCase):
                           'added x/y/f99_1.cc (and it was in log)': 5,
                       }
                   }],
-              },
-              {
+              }, {
                   'step_name': 'b',
                   'first_failure': 2,
                   'last_pass': None,
@@ -80,8 +80,7 @@ class CheckDuplicateFailuresTest(testing.AppengineTestCase):
                         'added x/y/f99_1.cc (and it was in log)': 5,
                     }
                 }],
-            },
-            {
+            }, {
                 'step_name': 'b',
                 'first_failure': 2,
                 'last_pass': None,
@@ -90,17 +89,13 @@ class CheckDuplicateFailuresTest(testing.AppengineTestCase):
         ]
     }
 
-    expected_failed_steps = {
-        'chromium,r99_1': ['a']
-    }
+    expected_failed_steps = {'chromium,r99_1': ['a']}
     failed_steps = check_duplicate_failures._GetFailedStepsForEachCL(analysis)
     self.assertEqual(expected_failed_steps, failed_steps)
 
   def testGetFailedStepsForEachCLNoFailures(self):
     analysis = WfAnalysis.Create('m', 'b', 0)
-    analysis.result = {
-        'failures': []
-    }
+    analysis.result = {'failures': []}
     analysis.result_status = result_status.FOUND_UNTRIAGED
     analysis.put()
     failed_steps = check_duplicate_failures._GetFailedStepsForEachCL(analysis)
@@ -125,8 +120,7 @@ class CheckDuplicateFailuresTest(testing.AppengineTestCase):
                         'added x/y/f99_1.cc (and it was in log)': 5,
                     }
                 }],
-            },
-            {
+            }, {
                 'step_name': 'b',
                 'first_failure': 2,
                 'last_pass': None,
@@ -144,9 +138,7 @@ class CheckDuplicateFailuresTest(testing.AppengineTestCase):
         ]
     }
 
-    expected_failed_steps = {
-        'chromium,r99_1': ['a', 'b']
-    }
+    expected_failed_steps = {'chromium,r99_1': ['a', 'b']}
     failed_steps = check_duplicate_failures._GetFailedStepsForEachCL(analysis)
     self.assertEqual(expected_failed_steps, failed_steps)
 
@@ -170,8 +162,7 @@ class CheckDuplicateFailuresTest(testing.AppengineTestCase):
                           'added x/y/f99_1.cc (and it was in log)': 5,
                       }
                   }],
-              },
-              {
+              }, {
                   'step_name': 'b',
                   'first_failure': 2,
                   'last_pass': None,
@@ -187,8 +178,9 @@ class CheckDuplicateFailuresTest(testing.AppengineTestCase):
       }]
       analyses.append(analysis)
 
-    self.assertTrue(check_duplicate_failures._AnalysesForDuplicateFailures(
-        analyses[0], analyses[1]))
+    self.assertTrue(
+        check_duplicate_failures._AnalysesForDuplicateFailures(analyses[0],
+                                                               analyses[1]))
 
   def testAnalysesForDuplicateFailuresFalseDifferentSteps(self):
     analysis_one = WfAnalysis.Create('m', 'b', 0)
@@ -208,8 +200,7 @@ class CheckDuplicateFailuresTest(testing.AppengineTestCase):
                         'added x/y/f99_1.cc (and it was in log)': 5,
                     }
                 }],
-            },
-            {
+            }, {
                 'step_name': 'b',
                 'first_failure': 2,
                 'last_pass': None,
@@ -250,8 +241,7 @@ class CheckDuplicateFailuresTest(testing.AppengineTestCase):
                         'added x/y/f99_1.cc (and it was in log)': 5,
                     }
                 }],
-            },
-            {
+            }, {
                 'step_name': 'b',
                 'first_failure': 2,
                 'last_pass': None,
@@ -275,8 +265,9 @@ class CheckDuplicateFailuresTest(testing.AppengineTestCase):
         'url': None
     }]
 
-    self.assertFalse(check_duplicate_failures._AnalysesForDuplicateFailures(
-        analysis_one, analysis_two))
+    self.assertFalse(
+        check_duplicate_failures._AnalysesForDuplicateFailures(analysis_one,
+                                                               analysis_two))
 
   def testAnalysesForDuplicateFailuresFalseDifferentCLs(self):
     analysis_one = WfAnalysis.Create('m', 'b', 0)
@@ -296,8 +287,7 @@ class CheckDuplicateFailuresTest(testing.AppengineTestCase):
                         'added x/y/f99_1.cc (and it was in log)': 5,
                     }
                 }],
-            },
-            {
+            }, {
                 'step_name': 'b',
                 'first_failure': 2,
                 'last_pass': None,
@@ -329,8 +319,7 @@ class CheckDuplicateFailuresTest(testing.AppengineTestCase):
                         'added x/y/f99_1.cc (and it was in log)': 5,
                     }
                 }],
-            },
-            {
+            }, {
                 'step_name': 'b',
                 'first_failure': 2,
                 'last_pass': None,
@@ -345,8 +334,9 @@ class CheckDuplicateFailuresTest(testing.AppengineTestCase):
         'url': None
     }]
 
-    self.assertFalse(check_duplicate_failures._AnalysesForDuplicateFailures(
-        analysis_one, analysis_two))
+    self.assertFalse(
+        check_duplicate_failures._AnalysesForDuplicateFailures(analysis_one,
+                                                               analysis_two))
 
   def testModifyStatusIfDuplicateSuccess(self):
     analyses = self._CreateAnalyses('m', 'b', 3)
@@ -383,8 +373,7 @@ class CheckDuplicateFailuresTest(testing.AppengineTestCase):
     check_duplicate_failures._ModifyStatusIfDuplicate(analyses[0])
 
     analysis = WfAnalysis.Get('m', 'b', 0)
-    self.assertEqual(result_status.FOUND_UNTRIAGED,
-                     analysis.result_status)
+    self.assertEqual(result_status.FOUND_UNTRIAGED, analysis.result_status)
 
   def testModifyStatusIfDuplicateCheckForTriagedResult(self):
     analyses = self._CreateAnalyses('m', 'b', 1)
@@ -393,16 +382,14 @@ class CheckDuplicateFailuresTest(testing.AppengineTestCase):
     check_duplicate_failures._ModifyStatusIfDuplicate(analyses[0])
 
     analysis = WfAnalysis.Get('m', 'b', 0)
-    self.assertEqual(result_status.NOT_FOUND_UNTRIAGED,
-                     analysis.result_status)
+    self.assertEqual(result_status.NOT_FOUND_UNTRIAGED, analysis.result_status)
 
   def testModifyStatusIfDuplicateFirstResultUntriaged(self):
     analyses = self._CreateAnalyses('m', 'b', 3)
     check_duplicate_failures._ModifyStatusIfDuplicate(analyses[1])
 
     analysis_one = WfAnalysis.Get('m', 'b', 1)
-    self.assertEqual(result_status.FOUND_UNTRIAGED,
-                     analysis_one.result_status)
+    self.assertEqual(result_status.FOUND_UNTRIAGED, analysis_one.result_status)
 
   def testModifyStatusIfDuplicateDifferentStatuses(self):
     analyses = self._CreateAnalyses('m', 'b', 4)
@@ -416,8 +403,7 @@ class CheckDuplicateFailuresTest(testing.AppengineTestCase):
 
     for i in range(1, 3):
       analysis = WfAnalysis.Get('m', 'b', i)
-      self.assertEqual(result_status.FOUND_UNTRIAGED,
-                       analysis.result_status)
+      self.assertEqual(result_status.FOUND_UNTRIAGED, analysis.result_status)
 
   def testModifyStatusIfDuplicateOnlyOneTriagedEnd(self):
     analyses = self._CreateAnalyses('m', 'b', 4)
@@ -428,8 +414,7 @@ class CheckDuplicateFailuresTest(testing.AppengineTestCase):
     check_duplicate_failures._ModifyStatusIfDuplicate(analyses[1])
     for i in range(1, 3):
       analysis = WfAnalysis.Get('m', 'b', i)
-      self.assertEqual(result_status.FOUND_UNTRIAGED,
-                       analysis.result_status)
+      self.assertEqual(result_status.FOUND_UNTRIAGED, analysis.result_status)
 
   def testModifyStatusIfDuplicateExtraFlakyFailure(self):
     analyses = self._CreateAnalyses('m', 'b', 5)
@@ -469,8 +454,7 @@ class CheckDuplicateFailuresTest(testing.AppengineTestCase):
     check_duplicate_failures._ModifyStatusIfDuplicate(analyses[1])
 
     analysis_one = WfAnalysis.Get('m', 'b', 1)
-    self.assertEqual(result_status.FOUND_UNTRIAGED,
-                     analysis_one.result_status)
+    self.assertEqual(result_status.FOUND_UNTRIAGED, analysis_one.result_status)
 
   def testModifyStatusIfDuplicateDifferentStatusInBetween(self):
     analyses = self._CreateAnalyses('m', 'b', 5)
@@ -486,8 +470,7 @@ class CheckDuplicateFailuresTest(testing.AppengineTestCase):
     check_duplicate_failures._ModifyStatusIfDuplicate(analyses[1])
 
     analysis_one = WfAnalysis.Get('m', 'b', 1)
-    self.assertEqual(result_status.FOUND_UNTRIAGED,
-                     analysis_one.result_status)
+    self.assertEqual(result_status.FOUND_UNTRIAGED, analysis_one.result_status)
 
   def testModifyStatusIfDuplicateDuplicateStatusInBetween(self):
     analyses = self._CreateAnalyses('m', 'b', 5)
@@ -497,8 +480,7 @@ class CheckDuplicateFailuresTest(testing.AppengineTestCase):
     analyses[4].result_status = result_status.FOUND_CORRECT
     analyses[4].put()
 
-    analyses[2].result_status = (
-        result_status.FOUND_CORRECT_DUPLICATE)
+    analyses[2].result_status = (result_status.FOUND_CORRECT_DUPLICATE)
     analyses[2].put()
 
     check_duplicate_failures._ModifyStatusIfDuplicate(analyses[1])
@@ -526,29 +508,20 @@ class CheckDuplicateFailuresTest(testing.AppengineTestCase):
 
     for i in range(1, 4):
       analysis = WfAnalysis.Get('m', 'b', i)
-      self.assertEqual(result_status.FOUND_UNTRIAGED,
-                       analysis.result_status)
+      self.assertEqual(result_status.FOUND_UNTRIAGED, analysis.result_status)
 
   def testFetchAndSortUntriagedAnalyses(self):
     self._CreateAnalyses('m3', 'b3', 3)
     self._CreateAnalyses('m2', 'b1', 3)
     self._CreateAnalyses('m1', 'b2', 5)
     expected_results = [
-        ('m1', 'b2', 0),
-        ('m1', 'b2', 1),
-        ('m1', 'b2', 2),
-        ('m1', 'b2', 3),
-        ('m1', 'b2', 4),
-        ('m2', 'b1', 0),
-        ('m2', 'b1', 1),
-        ('m2', 'b1', 2),
-        ('m3', 'b3', 0),
-        ('m3', 'b3', 1),
-        ('m3', 'b3', 2)
+        ('m1', 'b2', 0), ('m1', 'b2', 1), ('m1', 'b2', 2), ('m1', 'b2', 3),
+        ('m1', 'b2', 4), ('m2', 'b1', 0), ('m2', 'b1', 1), ('m2', 'b1', 2),
+        ('m3', 'b3', 0), ('m3', 'b3', 1), ('m3', 'b3', 2)
     ]
 
-    analyses = (
-        check_duplicate_failures._FetchAndSortUntriagedAnalyses())
+    analyses = (check_duplicate_failures._FetchAndSortUntriagedAnalyses())
     for analysis, expected_result in zip(analyses, expected_results):
-      self.assertEqual(expected_result, (
-          analysis.master_name, analysis.builder_name, analysis.build_number))
+      self.assertEqual(expected_result, (analysis.master_name,
+                                         analysis.builder_name,
+                                         analysis.build_number))

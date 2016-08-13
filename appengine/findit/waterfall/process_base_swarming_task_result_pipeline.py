@@ -28,7 +28,7 @@ class ProcessBaseSwarmingTaskResultPipeline(BasePipeline):
     # Checks result status for each test run and saves the numbers accordingly.
     # Should be overridden by subclass.
     raise NotImplementedError(
-    '_CheckTestsRunStatuses should be implemented in the child class')
+        '_CheckTestsRunStatuses should be implemented in the child class')
 
   def _ConvertDateTime(self, time_string):
     """Convert UTC time string to datetime.datetime."""
@@ -47,7 +47,7 @@ class ProcessBaseSwarmingTaskResultPipeline(BasePipeline):
     # Get the appropriate kind of Swarming Task (Wf or Flake).
     # Should be overwritten by subclass.
     raise NotImplementedError(
-    '_GetSwarmingTask should be implemented in the child class')
+        '_GetSwarmingTask should be implemented in the child class')
 
   def _GetArgs(self):
     # Return list of arguments to call _CheckTestsRunStatuses with - output_json
@@ -56,10 +56,10 @@ class ProcessBaseSwarmingTaskResultPipeline(BasePipeline):
         '_GetArgs should be implemented in the child class')
 
   # Arguments number differs from overridden method - pylint: disable=W0221
-  def run(self, master_name, builder_name, build_number,
-          step_name, task_id, *args): #pragma: no cover.
-    """
-    Args:
+  def run(self, master_name, builder_name, build_number, step_name, task_id,
+          *args):  #pragma: no cover.
+    """Args:
+
       master_name (str): The master name.
       builder_name (str): The builder name.
       build_number (str): The build number.
@@ -84,8 +84,7 @@ class ProcessBaseSwarmingTaskResultPipeline(BasePipeline):
 
     while not task_completed:
       # Keeps monitoring the swarming task, waits for it to complete.
-      data = swarming_util.GetSwarmingTaskResultById(
-          task_id, self.HTTP_CLIENT)
+      data = swarming_util.GetSwarmingTaskResultById(task_id, self.HTTP_CLIENT)
       task_state = data['state']
       step_name_no_platform = swarming_util.GetTagValue(
           data.get('tags', {}), 'ref_name')
@@ -96,14 +95,12 @@ class ProcessBaseSwarmingTaskResultPipeline(BasePipeline):
           outputs_ref = data.get('outputs_ref')
           output_json = swarming_util.GetSwarmingTaskFailureLog(
               outputs_ref, self.HTTP_CLIENT)
-          tests_statuses = self._CheckTestsRunStatuses(
-              output_json, *call_args)
+          tests_statuses = self._CheckTestsRunStatuses(output_json, *call_args)
           task.status = analysis_status.COMPLETED
           task.tests_statuses = tests_statuses
         else:
           task.status = analysis_status.ERROR
-          logging.error('Swarming task stopped with status: %s' % (
-              task_state))
+          logging.error('Swarming task stopped with status: %s', (task_state))
         priority_str = swarming_util.GetTagValue(
             data.get('tags', {}), 'priority')
         if priority_str:
@@ -122,7 +119,7 @@ class ProcessBaseSwarmingTaskResultPipeline(BasePipeline):
         task = self._GetSwarmingTask(*call_args)
         task.status = analysis_status.ERROR
         task.put()
-        logging.error('Swarming task timed out after %d hours.' % timeout_hours)
+        logging.error('Swarming task timed out after %d hours.', timeout_hours)
         break  # Stops the loop and return.
     # Update swarming task metadate.
     task = self._GetSwarmingTask(*call_args)

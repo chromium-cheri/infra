@@ -15,16 +15,17 @@ from waterfall.try_job_type import TryJobType
 class ScheduleTryJobPipeline(BasePipeline):
   """A pipeline for scheduling a new try job for current build."""
 
-  def _GetBuildProperties(
-      self, master_name, builder_name, build_number, good_revision,
-      bad_revision, try_job_type, suspected_revisions):
+  def _GetBuildProperties(self, master_name, builder_name, build_number,
+                          good_revision, bad_revision, try_job_type,
+                          suspected_revisions):
     properties = {
         'recipe': 'findit/chromium/%s' % try_job_type,
         'good_revision': good_revision,
         'bad_revision': bad_revision,
         'target_mastername': master_name,
-        'referenced_build_url': buildbot.CreateBuildUrl(
-            master_name, builder_name, build_number)
+        'referenced_build_url': buildbot.CreateBuildUrl(master_name,
+                                                        builder_name,
+                                                        build_number)
     }
 
     if try_job_type == TryJobType.COMPILE:
@@ -38,31 +39,31 @@ class ScheduleTryJobPipeline(BasePipeline):
     return properties
 
   # Arguments number differs from overridden method - pylint: disable=W0221
-  def run(
-      self, master_name, builder_name, build_number, good_revision,
-      bad_revision, try_job_type, compile_targets, targeted_tests,
-      suspected_revisions):
+  def run(self, master_name, builder_name, build_number, good_revision,
+          bad_revision, try_job_type, compile_targets, targeted_tests,
+          suspected_revisions):
     tryserver_mastername, tryserver_buildername = (
-        waterfall_config.GetTrybotForWaterfallBuilder(
-            master_name, builder_name))
+        waterfall_config.GetTrybotForWaterfallBuilder(master_name,
+                                                      builder_name))
 
-    properties = self._GetBuildProperties(
-        master_name, builder_name, build_number, good_revision, bad_revision,
-        try_job_type, suspected_revisions)
+    properties = self._GetBuildProperties(master_name, builder_name,
+                                          build_number, good_revision,
+                                          bad_revision, try_job_type,
+                                          suspected_revisions)
 
     if try_job_type == TryJobType.COMPILE:
       additional_parameters = {'compile_targets': compile_targets}
     else:
       additional_parameters = {'tests': targeted_tests}
 
-    try_job = buildbucket_client.TryJob(
-        tryserver_mastername, tryserver_buildername, None, properties, [],
-        additional_parameters)
+    try_job = buildbucket_client.TryJob(tryserver_mastername,
+                                        tryserver_buildername, None, properties,
+                                        [], additional_parameters)
     error, build = buildbucket_client.TriggerTryJobs([try_job])[0]
 
     if error:  # pragma: no cover
-      raise pipeline.Retry(
-          'Error "%s" occurred. Reason: "%s"' % (error.message, error.reason))
+      raise pipeline.Retry('Error "%s" occurred. Reason: "%s"' %
+                           (error.message, error.reason))
 
     try_job_result = WfTryJob.Get(master_name, builder_name, build_number)
     build_id = build.id

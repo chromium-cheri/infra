@@ -11,7 +11,6 @@ from crash.stacktrace_parser import StacktraceParser
 from crash.type_enums import CallStackFormatType
 from crash.type_enums import CallStackLanguageType
 
-
 FRACAS_CALLSTACK_START_PATTERN = re.compile(r'CRASHED \[(.*) @ 0x(.*)\]')
 JAVA_CALLSTACK_START_PATTERN = re.compile(r'\(JAVA\) CRASHED \[(.*) @ 0x(.*)\]')
 

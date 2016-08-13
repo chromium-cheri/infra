@@ -6,7 +6,6 @@ import re
 
 from crash.callstack import CallStack
 
-
 _INLINE_FUNCTION_FILE_PATH_MARKERS = [
     'third_party/llvm-build/Release+Asserts/include/c++/v1/',
     'linux/debian_wheezy_amd64-sysroot/usr/include/c++/4.6/bits/',
@@ -20,6 +19,7 @@ def FilterInlineFunctionFrames(callstack):
   File paths for inline functions are not the oringinal file paths. They
   should be filtered out.
   """
+
   def _IsNonInlineFunctionFrame(frame):
     for path_marker in _INLINE_FUNCTION_FILE_PATH_MARKERS:
       if path_marker in frame.file_path:
@@ -27,7 +27,6 @@ def FilterInlineFunctionFrames(callstack):
 
     return True
 
-  return CallStack(callstack.priority,
-                   callstack.format_type,
+  return CallStack(callstack.priority, callstack.format_type,
                    callstack.language_type,
                    filter(_IsNonInlineFunctionFrame, callstack))

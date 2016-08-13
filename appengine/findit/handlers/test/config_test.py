@@ -68,7 +68,6 @@ _MOCK_SWARMING_SETTINGS = {
     'iterations_to_rerun': 10
 }
 
-
 _MOCK_DOWNLOAD_BUILD_DATA_SETTINGS = {
     'download_interval_seconds': 10,
     'memcache_master_download_expiration_seconds': 3600,
@@ -84,9 +83,10 @@ _MOCK_VERSION_NUMBER = 12
 
 
 class ConfigTest(testing.AppengineTestCase):
-  app_module = webapp2.WSGIApplication([
-      ('/config', config.Configuration),
-  ], debug=True)
+  app_module = webapp2.WSGIApplication(
+      [
+          ('/config', config.Configuration),
+      ], debug=True)
 
   def testGetConfigurationSettings(self):
     config_data = {
@@ -135,8 +135,9 @@ class ConfigTest(testing.AppengineTestCase):
     wf_config.FinditConfig.Get().Update(users.GetCurrentUser(), True,
                                         **config_data)
 
-    response = self.test_app.get(
-        '/config', params={'version': 1, 'format': 'json'})
+    response = self.test_app.get('/config',
+                                 params={'version': 1,
+                                         'format': 'json'})
     self.assertEquals(response.status_int, 200)
 
     expected_response = {
@@ -170,12 +171,18 @@ class ConfigTest(testing.AppengineTestCase):
         webtest.app.AppError,
         re.compile('The requested version is invalid or not found.',
                    re.MULTILINE | re.DOTALL),
-        self.test_app.get, '/config', params={'version': 0, 'format': 'json'})
+        self.test_app.get,
+        '/config',
+        params={'version': 0,
+                'format': 'json'})
     self.assertRaisesRegexp(
         webtest.app.AppError,
         re.compile('The requested version is invalid or not found.',
                    re.MULTILINE | re.DOTALL),
-        self.test_app.get, '/config', params={'version': 2, 'format': 'json'})
+        self.test_app.get,
+        '/config',
+        params={'version': 2,
+                'format': 'json'})
 
   def testIsListOfType(self):
     self.assertFalse(config._IsListOfType({}, basestring))
@@ -185,197 +192,221 @@ class ConfigTest(testing.AppengineTestCase):
     self.assertTrue(config._IsListOfType(['a', 'b'], basestring))
 
   def testValidateSupportedMastersDict(self):
-    self.assertFalse(config._ValidateMastersAndStepsRulesMapping(
-        _MOCK_STEPS_FOR_MASTERS_RULES_OLD_FORMAT))
+    self.assertFalse(
+        config._ValidateMastersAndStepsRulesMapping(
+            _MOCK_STEPS_FOR_MASTERS_RULES_OLD_FORMAT))
     self.assertFalse(config._ValidateMastersAndStepsRulesMapping(None))
     self.assertFalse(config._ValidateMastersAndStepsRulesMapping([]))
     self.assertFalse(config._ValidateMastersAndStepsRulesMapping({}))
-    self.assertFalse(config._ValidateMastersAndStepsRulesMapping({
-        'supported_masters': [],  # Should be a dict.
+    self.assertFalse(
+        config._ValidateMastersAndStepsRulesMapping({
+            'supported_masters': [],  # Should be a dict.
         }))
-    self.assertFalse(config._ValidateMastersAndStepsRulesMapping({
-        'supported_masters': {},
-        # 'global' is missing.
+    self.assertFalse(
+        config._ValidateMastersAndStepsRulesMapping({
+            'supported_masters': {},
+            # 'global' is missing.
         }))
-    self.assertFalse(config._ValidateMastersAndStepsRulesMapping({
-        'supported_masters': {},
-        'global': []  # Should be a dict.
-    }))
-    self.assertTrue(config._ValidateMastersAndStepsRulesMapping({
-        'supported_masters': {},
-        'global': {}
-    }))
-    self.assertFalse(config._ValidateMastersAndStepsRulesMapping({
-        'supported_masters': {
-            3: {},  # Key should be a string.
-        },
-        'global': {}
-    }))
-    self.assertFalse(config._ValidateMastersAndStepsRulesMapping({
-        'supported_masters': {
-            'master': [],  # Value should be a dict.
-        },
-        'global': {}
-    }))
-    self.assertFalse(config._ValidateMastersAndStepsRulesMapping({
-        'supported_masters': {
-            'master': {
-                'check_global': 1  # Should be a bool.
+    self.assertFalse(
+        config._ValidateMastersAndStepsRulesMapping({
+            'supported_masters': {},
+            'global': []  # Should be a dict.
+        }))
+    self.assertTrue(
+        config._ValidateMastersAndStepsRulesMapping({
+            'supported_masters': {},
+            'global': {}
+        }))
+    self.assertFalse(
+        config._ValidateMastersAndStepsRulesMapping({
+            'supported_masters': {
+                3: {},  # Key should be a string.
             },
-        },
-        'global': {}
-    }))
-    self.assertTrue(config._ValidateMastersAndStepsRulesMapping({
-        'supported_masters': {
-            'master': {},
-        },
-        'global': {}
-    }))
-    self.assertFalse(config._ValidateMastersAndStepsRulesMapping({
-        'supported_masters': {
-            'master': {
-                'supported_steps': {},  # Should be a list.
-            }
-        },
-        'global': {}
-    }))
-    self.assertFalse(config._ValidateMastersAndStepsRulesMapping({
-        'supported_masters': {
-            'master': {
-                'supported_steps': [],  # List should not be empty.
-            }
-        },
-        'global': {}
-    }))
-    self.assertFalse(config._ValidateMastersAndStepsRulesMapping({
-        'supported_masters': {
-            'master': {
-                'supported_steps': [1],  # List should be of strings.
-            }
-        },
-        'global': {}
-    }))
-    self.assertTrue(config._ValidateMastersAndStepsRulesMapping({
-        'supported_masters': {
-            'master': {
-                'supported_steps': ['step1'],
-            }
-        },
-        'global': {}
-    }))
-    self.assertFalse(config._ValidateMastersAndStepsRulesMapping({
-        'supported_masters': {
-            'master': {
-                'supported_steps': ['step1'],
-                'unsupported_steps': 'blabla',  # Should be a list.
-            }
-        },
-        'global': {}
-    }))
-    self.assertFalse(config._ValidateMastersAndStepsRulesMapping({
-        'supported_masters': {
-            'master': {
-                'supported_steps': ['step1'],
-                'unsupported_steps': [],  # List should not be empty.
-            }
-        },
-        'global': {}
-    }))
-    self.assertFalse(config._ValidateMastersAndStepsRulesMapping({
-        'supported_masters': {
-            'master': {
-                'supported_steps': ['step1'],
-                'unsupported_steps': [{}],  # List should be of strings.
-            }
-        },
-        'global': {}
-    }))
-    self.assertFalse(config._ValidateMastersAndStepsRulesMapping({
-        'supported_masters': {
-            'master': {
-                'supported_steps': ['step1'],
-                'unsupported_steps': ['step1'],  # Should not overlap.
-            }
-        },
-        'global': {}
-    }))
-    self.assertTrue(config._ValidateMastersAndStepsRulesMapping({
-        'supported_masters': {
-            'master': {
-                'supported_steps': ['step1'],
-                'unsupported_steps': ['step2'],
-            }
-        },
-        'global': {}
-    }))
-    self.assertFalse(config._ValidateMastersAndStepsRulesMapping({
-        'supported_masters': {
-            'master1': {
-                'supported_steps': ['step1'],
-                'unsupported_steps': ['step2'],
+            'global': {}
+        }))
+    self.assertFalse(
+        config._ValidateMastersAndStepsRulesMapping({
+            'supported_masters': {
+                'master': [],  # Value should be a dict.
             },
-        },
-        'global': {
-            'unsupported_steps': 1  # Should be a list.
-        }
-    }))
-    self.assertFalse(config._ValidateMastersAndStepsRulesMapping({
-        'supported_masters': {
-            'master1': {
-                'supported_steps': ['step1'],
-                'unsupported_steps': ['step2'],
+            'global': {}
+        }))
+    self.assertFalse(
+        config._ValidateMastersAndStepsRulesMapping({
+            'supported_masters': {
+                'master': {
+                    'check_global': 1  # Should be a bool.
+                },
             },
-        },
-        'global': {
-            'unsupported_steps': []  # Should not be empty.
-        }
-    }))
-    self.assertFalse(config._ValidateMastersAndStepsRulesMapping({
-        'supported_masters': {
-            'master1': {
-                'supported_steps': ['step1'],
-                'unsupported_steps': ['step2'],
+            'global': {}
+        }))
+    self.assertTrue(
+        config._ValidateMastersAndStepsRulesMapping({
+            'supported_masters': {
+                'master': {},
             },
-        },
-        'global': {
-            'unsupported_steps': [1]  # Should be a list of strings.
-        }
-    }))
-    self.assertTrue(config._ValidateMastersAndStepsRulesMapping({
-        'supported_masters': {
-            'master1': {
-                'supported_steps': ['step1'],
-                'unsupported_steps': ['step2'],
+            'global': {}
+        }))
+    self.assertFalse(
+        config._ValidateMastersAndStepsRulesMapping({
+            'supported_masters': {
+                'master': {
+                    'supported_steps': {},  # Should be a list.
+                }
             },
-        },
-        'global': {
-            'unsupported_steps': ['step3']
-        }
-    }))
-    self.assertTrue(config._ValidateMastersAndStepsRulesMapping({
-        'supported_masters': {
-            'master1': {
-                'supported_steps': ['step1'],
-                'unsupported_steps': ['step2'],
-                'check_global': True  # 'check_global' is optional.
+            'global': {}
+        }))
+    self.assertFalse(
+        config._ValidateMastersAndStepsRulesMapping({
+            'supported_masters': {
+                'master': {
+                    'supported_steps': [],  # List should not be empty.
+                }
             },
-        },
-        'global': {
-            'unsupported_steps': ['step3']
-        }
-    }))
-    self.assertFalse(config._ValidateMastersAndStepsRulesMapping({
-        'supported_masters': {
-            'master1': {
-                'supported_steps': ['step1'],
-                'unsupported_steps': ['step2'],  # Should not be specified.
-                'check_global': False
+            'global': {}
+        }))
+    self.assertFalse(
+        config._ValidateMastersAndStepsRulesMapping({
+            'supported_masters': {
+                'master': {
+                    'supported_steps': [1],  # List should be of strings.
+                }
             },
-        },
-        'global': {
-            'unsupported_steps': ['step3']
-        }
-    }))
+            'global': {}
+        }))
+    self.assertTrue(
+        config._ValidateMastersAndStepsRulesMapping({
+            'supported_masters': {
+                'master': {
+                    'supported_steps': ['step1'],
+                }
+            },
+            'global': {}
+        }))
+    self.assertFalse(
+        config._ValidateMastersAndStepsRulesMapping({
+            'supported_masters': {
+                'master': {
+                    'supported_steps': ['step1'],
+                    'unsupported_steps': 'blabla',  # Should be a list.
+                }
+            },
+            'global': {}
+        }))
+    self.assertFalse(
+        config._ValidateMastersAndStepsRulesMapping({
+            'supported_masters': {
+                'master': {
+                    'supported_steps': ['step1'],
+                    'unsupported_steps': [],  # List should not be empty.
+                }
+            },
+            'global': {}
+        }))
+    self.assertFalse(
+        config._ValidateMastersAndStepsRulesMapping({
+            'supported_masters': {
+                'master': {
+                    'supported_steps': ['step1'],
+                    'unsupported_steps': [{}],  # List should be of strings.
+                }
+            },
+            'global': {}
+        }))
+    self.assertFalse(
+        config._ValidateMastersAndStepsRulesMapping({
+            'supported_masters': {
+                'master': {
+                    'supported_steps': ['step1'],
+                    'unsupported_steps': ['step1'],  # Should not overlap.
+                }
+            },
+            'global': {}
+        }))
+    self.assertTrue(
+        config._ValidateMastersAndStepsRulesMapping({
+            'supported_masters': {
+                'master': {
+                    'supported_steps': ['step1'],
+                    'unsupported_steps': ['step2'],
+                }
+            },
+            'global': {}
+        }))
+    self.assertFalse(
+        config._ValidateMastersAndStepsRulesMapping({
+            'supported_masters': {
+                'master1': {
+                    'supported_steps': ['step1'],
+                    'unsupported_steps': ['step2'],
+                },
+            },
+            'global': {
+                'unsupported_steps': 1  # Should be a list.
+            }
+        }))
+    self.assertFalse(
+        config._ValidateMastersAndStepsRulesMapping({
+            'supported_masters': {
+                'master1': {
+                    'supported_steps': ['step1'],
+                    'unsupported_steps': ['step2'],
+                },
+            },
+            'global': {
+                'unsupported_steps': []  # Should not be empty.
+            }
+        }))
+    self.assertFalse(
+        config._ValidateMastersAndStepsRulesMapping({
+            'supported_masters': {
+                'master1': {
+                    'supported_steps': ['step1'],
+                    'unsupported_steps': ['step2'],
+                },
+            },
+            'global': {
+                'unsupported_steps': [1]  # Should be a list of strings.
+            }
+        }))
+    self.assertTrue(
+        config._ValidateMastersAndStepsRulesMapping({
+            'supported_masters': {
+                'master1': {
+                    'supported_steps': ['step1'],
+                    'unsupported_steps': ['step2'],
+                },
+            },
+            'global': {
+                'unsupported_steps': ['step3']
+            }
+        }))
+    self.assertTrue(
+        config._ValidateMastersAndStepsRulesMapping({
+            'supported_masters': {
+                'master1': {
+                    'supported_steps': ['step1'],
+                    'unsupported_steps': ['step2'],
+                    'check_global': True  # 'check_global' is optional.
+                },
+            },
+            'global': {
+                'unsupported_steps': ['step3']
+            }
+        }))
+    self.assertFalse(
+        config._ValidateMastersAndStepsRulesMapping({
+            'supported_masters': {
+                'master1': {
+                    'supported_steps': ['step1'],
+                    'unsupported_steps': ['step2'],  # Should not be specified.
+                    'check_global': False
+                },
+            },
+            'global': {
+                'unsupported_steps': ['step3']
+            }
+        }))
 
   def testValidatingMastersAndStepRulesRemovesDuplicates(self):
     valid_rules_with_duplicates = {
@@ -392,65 +423,68 @@ class ConfigTest(testing.AppengineTestCase):
     self.assertTrue(
         config._ValidateMastersAndStepsRulesMapping(
             valid_rules_with_duplicates))
-    self.assertEqual(
-        {
-            'supported_masters': {
-                'master1': {
-                    'supported_steps': ['step1', 'step1'],
-                    'unsupported_steps': ['step2', 'step2'],
-                },
+    self.assertEqual({
+        'supported_masters': {
+            'master1': {
+                'supported_steps': ['step1', 'step1'],
+                'unsupported_steps': ['step2', 'step2'],
             },
-            'global': {
-                'unsupported_steps': ['step3', 'step3']
-            }
         },
-        valid_rules_with_duplicates)
+        'global': {
+            'unsupported_steps': ['step3', 'step3']
+        }
+    }, valid_rules_with_duplicates)
 
   def testValidateTrybotMapping(self):
-    self.assertTrue(config._ValidateTrybotMapping({
-        'master1': {
-            'builder1': {
-                'mastername': 'tryserver1',
-                'buildername': 'trybot1',
+    self.assertTrue(
+        config._ValidateTrybotMapping({
+            'master1': {
+                'builder1': {
+                    'mastername': 'tryserver1',
+                    'buildername': 'trybot1',
+                }
             }
-        }
-    }))
-    self.assertTrue(config._ValidateTrybotMapping({
-        'master1': {
-            'builder1': {
-                'mastername': 'tryserver1',
-                'buildername': 'trybot1',
-                'strict_regex': True,
+        }))
+    self.assertTrue(
+        config._ValidateTrybotMapping({
+            'master1': {
+                'builder1': {
+                    'mastername': 'tryserver1',
+                    'buildername': 'trybot1',
+                    'strict_regex': True,
+                }
             }
-        }
-    }))
-    self.assertFalse(config._ValidateTrybotMapping({
-        'master1': {
-            'builder1': {
-                'mastername': 'tryserver1',
-                'buildername': 'trybot1',
-                'strict_regex': 'a',
+        }))
+    self.assertFalse(
+        config._ValidateTrybotMapping({
+            'master1': {
+                'builder1': {
+                    'mastername': 'tryserver1',
+                    'buildername': 'trybot1',
+                    'strict_regex': 'a',
+                }
             }
-        }
-    }))
-    self.assertTrue(config._ValidateTrybotMapping({
-        'master1': {
-            'builder1': {
-                'mastername': 'tryserver1',
-                'buildername': 'trybot1',
-                'not_run_tests': True,
+        }))
+    self.assertTrue(
+        config._ValidateTrybotMapping({
+            'master1': {
+                'builder1': {
+                    'mastername': 'tryserver1',
+                    'buildername': 'trybot1',
+                    'not_run_tests': True,
+                }
             }
-        }
-    }))
-    self.assertFalse(config._ValidateTrybotMapping({
-        'master1': {
-            'builder1': {
-                'mastername': 'tryserver1',
-                'buildername': 'trybot1',
-                'not_run_tests': 1,  # Should be a bool.
+        }))
+    self.assertFalse(
+        config._ValidateTrybotMapping({
+            'master1': {
+                'builder1': {
+                    'mastername': 'tryserver1',
+                    'buildername': 'trybot1',
+                    'not_run_tests': 1,  # Should be a bool.
+                }
             }
-        }
-    }))
+        }))
     self.assertFalse(config._ValidateTrybotMapping(['a']))
     self.assertFalse(config._ValidateTrybotMapping({'a': ['b']}))
     self.assertFalse(config._ValidateTrybotMapping({'a': {'b': ['1']}}))
@@ -459,172 +493,192 @@ class ConfigTest(testing.AppengineTestCase):
   def testValidateTryJobSettings(self):
     self.assertFalse(config._ValidateTryJobSettings([]))
     self.assertFalse(config._ValidateTryJobSettings({}))
-    self.assertFalse(config._ValidateTryJobSettings({
-        'server_query_interval_seconds': '1',  # Should be an int.
-        'job_timeout_hours': 1,
-        'allowed_response_error_times': 1
-    }))
-    self.assertFalse(config._ValidateTryJobSettings({
-        'server_query_interval_seconds': 1,
-        'job_timeout_hours': '1',  # Should be an int.
-        'allowed_response_error_times': 1
-    }))
-    self.assertFalse(config._ValidateTryJobSettings({
-        'server_query_interval_seconds': 1,
-        'job_timeout_hours': 1,
-        'allowed_response_error_times': '1',  # Should be an int.
-    }))
-    self.assertTrue(config._ValidateTryJobSettings({
-        'server_query_interval_seconds': 1,
-        'job_timeout_hours': 1,
-        'allowed_response_error_times': 1
-    }))
+    self.assertFalse(
+        config._ValidateTryJobSettings({
+            'server_query_interval_seconds': '1',  # Should be an int.
+            'job_timeout_hours': 1,
+            'allowed_response_error_times': 1
+        }))
+    self.assertFalse(
+        config._ValidateTryJobSettings({
+            'server_query_interval_seconds': 1,
+            'job_timeout_hours': '1',  # Should be an int.
+            'allowed_response_error_times': 1
+        }))
+    self.assertFalse(
+        config._ValidateTryJobSettings({
+            'server_query_interval_seconds': 1,
+            'job_timeout_hours': 1,
+            'allowed_response_error_times': '1',  # Should be an int.
+        }))
+    self.assertTrue(
+        config._ValidateTryJobSettings({
+            'server_query_interval_seconds': 1,
+            'job_timeout_hours': 1,
+            'allowed_response_error_times': 1
+        }))
     self.assertTrue(config._ValidateSwarmingSettings(_MOCK_SWARMING_SETTINGS))
 
   def testValidateSwarmingSettings(self):
     self.assertFalse(config._ValidateSwarmingSettings([]))
     self.assertFalse(config._ValidateSwarmingSettings({}))
-    self.assertFalse(config._ValidateSwarmingSettings({
-        'server_host': ['chromium-swarm.appspot.com'],  # Should be a string.
-        'default_request_priority': 150,
-        'request_expiration_hours': 20,
-        'server_query_interval_seconds': 60,
-        'task_timeout_hours': 23,
-        'isolated_server': 'https://isolateserver.appspot.com',
-        'isolated_storage_url': 'isolateserver.storage.googleapis.com',
-        'iterations_to_rerun': 10
-    }))
-    self.assertFalse(config._ValidateSwarmingSettings({
-        'server_host': 'chromium-swarm.appspot.com',
-        'default_request_priority': '150',  # Should be an int.
-        'request_expiration_hours': 20,
-        'server_query_interval_seconds': 60,
-        'task_timeout_hours': 23,
-        'isolated_server': 'https://isolateserver.appspot.com',
-        'isolated_storage_url': 'isolateserver.storage.googleapis.com',
-        'iterations_to_rerun': 10
-    }))
-    self.assertFalse(config._ValidateSwarmingSettings({
-        'server_host': 'chromium-swarm.appspot.com',
-        'default_request_priority': 150,
-        'request_expiration_hours': {},  # Should be an int.
-        'server_query_interval_seconds': 60,
-        'task_timeout_hours': 23,
-        'isolated_server': 'https://isolateserver.appspot.com',
-        'isolated_storage_url': 'isolateserver.storage.googleapis.com',
-        'iterations_to_rerun': 10
-    }))
-    self.assertFalse(config._ValidateSwarmingSettings({
-        'server_host': 'chromium-swarm.appspot.com',
-        'default_request_priority': 150,
-        'request_expiration_hours': 20,
-        'server_query_interval_seconds': [],  # Should be an int.
-        'task_timeout_hours': 23,
-        'isolated_server': 'https://isolateserver.appspot.com',
-        'isolated_storage_url': 'isolateserver.storage.googleapis.com',
-        'iterations_to_rerun': 10
-    }))
-    self.assertFalse(config._ValidateSwarmingSettings({
-        'server_host': 'chromium-swarm.appspot.com',
-        'default_request_priority': 150,
-        'request_expiration_hours': 20,
-        'server_query_interval_seconds': 60,
-        'task_timeout_hours': None,  # should be an int.
-        'isolated_server': 'https://isolateserver.appspot.com',
-        'isolated_storage_url': 'isolateserver.storage.googleapis.com',
-        'iterations_to_rerun': 10
-    }))
-    self.assertFalse(config._ValidateSwarmingSettings({
-        'server_host': 'chromium-swarm.appspot.com',
-        'default_request_priority': 150,
-        'request_expiration_hours': 20,
-        'server_query_interval_seconds': 60,
-        'task_timeout_hours': 23,
-        'isolated_server': 1,  # Should be a string.
-        'isolated_storage_url': 'isolateserver.storage.googleapis.com',
-        'iterations_to_rerun': 10
-    }))
-    self.assertFalse(config._ValidateSwarmingSettings({
-        'server_host': 'chromium-swarm.appspot.com',
-        'default_request_priority': 150,
-        'request_expiration_hours': 20,
-        'server_query_interval_seconds': 60,
-        'task_timeout_hours': 23,
-        'isolated_server': 'https://isolateserver.appspot.com',
-        'isolated_storage_url': 3.2,  # Should be a string.
-        'iterations_to_rerun': 10
-    }))
-    self.assertFalse(config._ValidateSwarmingSettings({
-        'server_host': 'chromium-swarm.appspot.com',
-        'default_request_priority': 150,
-        'request_expiration_hours': 20,
-        'server_query_interval_seconds': 60,
-        'task_timeout_hours': 23,
-        'isolated_server': 'https://isolateserver.appspot.com',
-        'isolated_storage_url': 'isolateserver.storage.googleapis.com',
-        'iterations_to_rerun': 1.0  # Should be an int.
-    }))
-    self.assertTrue(config._ValidateSwarmingSettings({
-        'server_host': 'chromium-swarm.appspot.com',
-        'default_request_priority': 150,
-        'request_expiration_hours': 20,
-        'server_query_interval_seconds': 60,
-        'task_timeout_hours': 23,
-        'isolated_server': 'https://isolateserver.appspot.com',
-        'isolated_storage_url': 'isolateserver.storage.googleapis.com',
-        'iterations_to_rerun': 10
-    }))
+    self.assertFalse(
+        config._ValidateSwarmingSettings({
+            'server_host': ['chromium-swarm.appspot.com'
+                           ],  # Should be a string.
+            'default_request_priority': 150,
+            'request_expiration_hours': 20,
+            'server_query_interval_seconds': 60,
+            'task_timeout_hours': 23,
+            'isolated_server': 'https://isolateserver.appspot.com',
+            'isolated_storage_url': 'isolateserver.storage.googleapis.com',
+            'iterations_to_rerun': 10
+        }))
+    self.assertFalse(
+        config._ValidateSwarmingSettings({
+            'server_host': 'chromium-swarm.appspot.com',
+            'default_request_priority': '150',  # Should be an int.
+            'request_expiration_hours': 20,
+            'server_query_interval_seconds': 60,
+            'task_timeout_hours': 23,
+            'isolated_server': 'https://isolateserver.appspot.com',
+            'isolated_storage_url': 'isolateserver.storage.googleapis.com',
+            'iterations_to_rerun': 10
+        }))
+    self.assertFalse(
+        config._ValidateSwarmingSettings({
+            'server_host': 'chromium-swarm.appspot.com',
+            'default_request_priority': 150,
+            'request_expiration_hours': {},  # Should be an int.
+            'server_query_interval_seconds': 60,
+            'task_timeout_hours': 23,
+            'isolated_server': 'https://isolateserver.appspot.com',
+            'isolated_storage_url': 'isolateserver.storage.googleapis.com',
+            'iterations_to_rerun': 10
+        }))
+    self.assertFalse(
+        config._ValidateSwarmingSettings({
+            'server_host': 'chromium-swarm.appspot.com',
+            'default_request_priority': 150,
+            'request_expiration_hours': 20,
+            'server_query_interval_seconds': [],  # Should be an int.
+            'task_timeout_hours': 23,
+            'isolated_server': 'https://isolateserver.appspot.com',
+            'isolated_storage_url': 'isolateserver.storage.googleapis.com',
+            'iterations_to_rerun': 10
+        }))
+    self.assertFalse(
+        config._ValidateSwarmingSettings({
+            'server_host': 'chromium-swarm.appspot.com',
+            'default_request_priority': 150,
+            'request_expiration_hours': 20,
+            'server_query_interval_seconds': 60,
+            'task_timeout_hours': None,  # should be an int.
+            'isolated_server': 'https://isolateserver.appspot.com',
+            'isolated_storage_url': 'isolateserver.storage.googleapis.com',
+            'iterations_to_rerun': 10
+        }))
+    self.assertFalse(
+        config._ValidateSwarmingSettings({
+            'server_host': 'chromium-swarm.appspot.com',
+            'default_request_priority': 150,
+            'request_expiration_hours': 20,
+            'server_query_interval_seconds': 60,
+            'task_timeout_hours': 23,
+            'isolated_server': 1,  # Should be a string.
+            'isolated_storage_url': 'isolateserver.storage.googleapis.com',
+            'iterations_to_rerun': 10
+        }))
+    self.assertFalse(
+        config._ValidateSwarmingSettings({
+            'server_host': 'chromium-swarm.appspot.com',
+            'default_request_priority': 150,
+            'request_expiration_hours': 20,
+            'server_query_interval_seconds': 60,
+            'task_timeout_hours': 23,
+            'isolated_server': 'https://isolateserver.appspot.com',
+            'isolated_storage_url': 3.2,  # Should be a string.
+            'iterations_to_rerun': 10
+        }))
+    self.assertFalse(
+        config._ValidateSwarmingSettings({
+            'server_host': 'chromium-swarm.appspot.com',
+            'default_request_priority': 150,
+            'request_expiration_hours': 20,
+            'server_query_interval_seconds': 60,
+            'task_timeout_hours': 23,
+            'isolated_server': 'https://isolateserver.appspot.com',
+            'isolated_storage_url': 'isolateserver.storage.googleapis.com',
+            'iterations_to_rerun': 1.0  # Should be an int.
+        }))
+    self.assertTrue(
+        config._ValidateSwarmingSettings({
+            'server_host': 'chromium-swarm.appspot.com',
+            'default_request_priority': 150,
+            'request_expiration_hours': 20,
+            'server_query_interval_seconds': 60,
+            'task_timeout_hours': 23,
+            'isolated_server': 'https://isolateserver.appspot.com',
+            'isolated_storage_url': 'isolateserver.storage.googleapis.com',
+            'iterations_to_rerun': 10
+        }))
 
   def testValidateDownloadBuildDataSettings(self):
     self.assertFalse(config._ValidateDownloadBuildDataSettings({}))
-    self.assertFalse(config._ValidateDownloadBuildDataSettings({
-        'download_interval_seconds': {},  # Should be an int.
-        'memcache_master_download_expiration_seconds': 10,
-        'use_chrome_build_extract': True
+    self.assertFalse(
+        config._ValidateDownloadBuildDataSettings({
+            'download_interval_seconds': {},  # Should be an int.
+            'memcache_master_download_expiration_seconds': 10,
+            'use_chrome_build_extract': True
         }))
-    self.assertFalse(config._ValidateDownloadBuildDataSettings({
-        'download_interval_seconds': 10,
-        'memcache_master_download_expiration_seconds': [],  # Should be an int.
-        'use_chrome_build_extract': True
+    self.assertFalse(
+        config._ValidateDownloadBuildDataSettings({
+            'download_interval_seconds': 10,
+            'memcache_master_download_expiration_seconds': [
+            ],  # Should be an int.
+            'use_chrome_build_extract': True
         }))
-    self.assertFalse(config._ValidateDownloadBuildDataSettings({
-        'download_interval_seconds': 10,
-        'memcache_master_download_expiration_seconds': 3600,
-        'use_chrome_build_extract': 'blabla'  # Should be a bool.
+    self.assertFalse(
+        config._ValidateDownloadBuildDataSettings({
+            'download_interval_seconds': 10,
+            'memcache_master_download_expiration_seconds': 3600,
+            'use_chrome_build_extract': 'blabla'  # Should be a bool.
         }))
-    self.assertTrue(config._ValidateDownloadBuildDataSettings({
-        'download_interval_seconds': 10,
-        'memcache_master_download_expiration_seconds': 3600,
-        'use_chrome_build_extract': False
+    self.assertTrue(
+        config._ValidateDownloadBuildDataSettings({
+            'download_interval_seconds': 10,
+            'memcache_master_download_expiration_seconds': 3600,
+            'use_chrome_build_extract': False
         }))
 
   def testConfigurationDictIsValid(self):
-    self.assertTrue(config._ConfigurationDictIsValid({
-        'steps_for_masters_rules': {
-            'supported_masters': {
-                'master1': {
-                    'unsupported_steps': ['step1', 'step2'],
+    self.assertTrue(
+        config._ConfigurationDictIsValid({
+            'steps_for_masters_rules': {
+                'supported_masters': {
+                    'master1': {
+                        'unsupported_steps': ['step1', 'step2'],
+                    },
+                    'master2': {
+                        'supported_steps': ['step3'],
+                        'check_global': False
+                    }
                 },
-                'master2': {
-                    'supported_steps': ['step3'],
-                    'check_global': False
+                'global': {
+                    'unsupported_steps': ['step5'],
                 }
-            },
-            'global': {
-                'unsupported_steps': ['step5'],
             }
-        }
-    }))
+        }))
     self.assertFalse(config._ConfigurationDictIsValid([]))
-    self.assertFalse(config._ConfigurationDictIsValid({
-        'this_is_not_a_valid_property': []
-    }))
+    self.assertFalse(
+        config._ConfigurationDictIsValid({
+            'this_is_not_a_valid_property': []
+        }))
 
   def testFormatTimestamp(self):
     self.assertIsNone(config._FormatTimestamp(None))
-    self.assertEqual('2016-02-25 01:02:03',
-                     config._FormatTimestamp(
-                         datetime.datetime(2016, 2, 25, 1, 2, 3, 123456)))
+    self.assertEqual('2016-02-25 01:02:03', config._FormatTimestamp(
+        datetime.datetime(2016, 2, 25, 1, 2, 3, 123456)))
 
   def testPostConfigurationSettings(self):
     self.mock_current_user(user_email='test@chromium.org', is_admin=True)
@@ -692,8 +746,8 @@ class ConfigTest(testing.AppengineTestCase):
 
   def testValidateActionSettings(self):
     self.assertFalse(config._ValidateActionSettings({}))
-    self.assertTrue(config._ValidateActionSettings(
-        {
+    self.assertTrue(
+        config._ValidateActionSettings({
             'cr_notification_build_threshold': 2,
             'cr_notification_latency_limit_minutes': 1000,
         }))

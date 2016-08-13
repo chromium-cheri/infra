@@ -12,13 +12,13 @@ class PullChangelogPipeline(BasePipeline):
   """A pipeline to pull change log of CLs."""
 
   # TODO: for files in dependencies(blink, v8, skia, etc), use blame first.
-  GIT_REPO = GitRepository(
-      'https://chromium.googlesource.com/chromium/src.git', HttpClient())
+  GIT_REPO = GitRepository('https://chromium.googlesource.com/chromium/src.git',
+                           HttpClient())
 
   # Arguments number differs from overridden method - pylint: disable=W0221
   def run(self, failure_info):
-    """
-    Args:
+    """Args:
+
       failure_info (dict): Output of pipeline DetectFirstFailurePipeline.run().
 
     Returns:

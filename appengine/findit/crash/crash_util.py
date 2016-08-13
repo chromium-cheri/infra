@@ -39,7 +39,7 @@ def IsSameFilePath(path_1, path_2):
 
   # Get number of same path parts between path_1 and path_2. For example:
   # a/b/b/b/f.cc and a/b/b/c/d/f.cc have 4 path parts the same in total.
-  total_same_parts = sum([min(parts_count_1[part], parts_count_2[part]) for
-                          part in parts_count_1 if part in path_parts_2])
+  total_same_parts = sum([min(parts_count_1[part], parts_count_2[part])
+                          for part in parts_count_1 if part in path_parts_2])
 
   return total_same_parts >= (min(3, min(len(path_parts_1), len(path_parts_2))))

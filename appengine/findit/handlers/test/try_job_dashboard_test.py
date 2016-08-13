@@ -13,9 +13,10 @@ from testing_utils import testing
 
 
 class TryJobDashboardTest(testing.AppengineTestCase):
-  app_module = webapp2.WSGIApplication([
-      ('/try-job-dashboard', try_job_dashboard.TryJobDashboard),
-  ], debug=True)
+  app_module = webapp2.WSGIApplication(
+      [
+          ('/try-job-dashboard', try_job_dashboard.TryJobDashboard),
+      ], debug=True)
 
   def validateTryJobDisplayData(self, expected_try_job_data_list,
                                 actual_try_job_data_list):
@@ -40,12 +41,12 @@ class TryJobDashboardTest(testing.AppengineTestCase):
     delta = date2 - date1
 
     self.assertEqual(
-        try_job_dashboard._RemoveMicrosecondsFromDelta(delta).microseconds,
-        0)
+        try_job_dashboard._RemoveMicrosecondsFromDelta(delta).microseconds, 0)
 
   def testFormatDuration(self):
-    self.assertEqual(try_job_dashboard._FormatDuration(None, None),
-                     try_job_dashboard.NOT_AVAILABLE)
+    self.assertEqual(
+        try_job_dashboard._FormatDuration(None, None),
+        try_job_dashboard.NOT_AVAILABLE)
     self.assertEqual(
         try_job_dashboard._FormatDuration(datetime(2016, 1, 2, 1, 2, 3), None),
         try_job_dashboard.NOT_AVAILABLE)
@@ -53,19 +54,19 @@ class TryJobDashboardTest(testing.AppengineTestCase):
         try_job_dashboard._FormatDuration(None, datetime(2016, 1, 2, 1, 2, 3)),
         try_job_dashboard.NOT_AVAILABLE)
     self.assertEqual(
-        try_job_dashboard._FormatDuration(datetime(2016, 1, 2, 1, 2, 3),
-                                          datetime(2016, 1, 2, 1, 2, 4)),
+        try_job_dashboard._FormatDuration(
+            datetime(2016, 1, 2, 1, 2, 3), datetime(2016, 1, 2, 1, 2, 4)),
         '00:00:01')
 
   def testFormatTimedelta(self):
-    self.assertEqual(try_job_dashboard._FormatTimedelta(timedelta(0, 1)),
-                     '00:00:01')
-    self.assertEqual(try_job_dashboard._FormatTimedelta(timedelta(0, 60)),
-                     '00:01:00')
-    self.assertEqual(try_job_dashboard._FormatTimedelta(timedelta(0, 3600)),
-                     '01:00:00')
-    self.assertEqual(try_job_dashboard._FormatTimedelta(timedelta(0, 0, 1)),
-                     '00:00:00')
+    self.assertEqual(
+        try_job_dashboard._FormatTimedelta(timedelta(0, 1)), '00:00:01')
+    self.assertEqual(
+        try_job_dashboard._FormatTimedelta(timedelta(0, 60)), '00:01:00')
+    self.assertEqual(
+        try_job_dashboard._FormatTimedelta(timedelta(0, 3600)), '01:00:00')
+    self.assertEqual(
+        try_job_dashboard._FormatTimedelta(timedelta(0, 0, 1)), '00:00:00')
 
   def testFormatDatetime(self):
     self.assertIsNone(try_job_dashboard._FormatDatetime(None))
@@ -108,11 +109,7 @@ class TryJobDashboardTest(testing.AppengineTestCase):
     try_job_completed.request_time = datetime(2016, 5, 4, 0, 0, 0)
     try_job_completed.end_time = datetime(2016, 5, 4, 0, 0, 2)
     try_job_completed.try_job_url = 'url3'
-    try_job_completed.culprits = {
-        'compile': {
-            '12345': 'failed'
-        }
-    }
+    try_job_completed.culprits = {'compile': {'12345': 'failed'}}
     try_job_completed.put()
 
     expected_try_job_in_progress_display_data = {
@@ -154,13 +151,9 @@ class TryJobDashboardTest(testing.AppengineTestCase):
         'successfully_completed_try_jobs')
 
     self.assertEqual(response.status_int, 200)
-    self.validateTryJobDisplayData(
-        [expected_try_job_in_progress_display_data],
-        try_jobs_in_progress)
-    self.validateTryJobDisplayData(
-        [expected_try_job_with_error_display_data],
-        try_jobs_with_error)
-    self.validateTryJobDisplayData(
-        [expected_try_job_completed_display_data],
-        successfully_completed_try_jobs)
-    
+    self.validateTryJobDisplayData([expected_try_job_in_progress_display_data],
+                                   try_jobs_in_progress)
+    self.validateTryJobDisplayData([expected_try_job_with_error_display_data],
+                                   try_jobs_with_error)
+    self.validateTryJobDisplayData([expected_try_job_completed_display_data],
+                                   successfully_completed_try_jobs)

@@ -1,7 +1,6 @@
 # Copyright 2016 The Chromium Authors. All rights reserved.
 # Use of this source code is governed by a BSD-style license that can be
 # found in the LICENSE file.
-
 """Pulls historical try job metadata from Findit and prints a report."""
 
 from collections import defaultdict
@@ -16,7 +15,6 @@ import remote_api
 
 from model.wf_config import FinditConfig
 from model.wf_try_job_data import WfTryJobData
-
 
 NOT_AVAILABLE = 'N/A'
 
@@ -128,8 +126,8 @@ def _GetReportInformation(try_job_data_list, start_date, end_date):
   number_of_try_jobs = len(try_job_data_list) if try_job_data_list else 0
 
   if try_job_data_list:
-    try_jobs_per_day = (
-        len(try_job_data_list) / float((end_date - start_date).days))
+    try_jobs_per_day = (len(try_job_data_list) /
+                        float((end_date - start_date).days))
     regression_range_sizes = []
     execution_times_seconds = []
     in_queue_times = []
@@ -144,13 +142,13 @@ def _GetReportInformation(try_job_data_list, start_date, end_date):
 
       # Execution time.
       if try_job_data.start_time and try_job_data.end_time:
-        execution_times_seconds.append(
-            (try_job_data.end_time - try_job_data.start_time).seconds)
+        execution_times_seconds.append((try_job_data.end_time -
+                                        try_job_data.start_time).seconds)
 
       # In-queue time.
       if try_job_data.start_time and try_job_data.request_time:
-        in_queue_times.append(
-            (try_job_data.start_time - try_job_data.request_time).seconds)
+        in_queue_times.append((try_job_data.start_time -
+                               try_job_data.request_time).seconds)
 
       # Number of commits analyzed.
       if try_job_data.number_of_commits_analyzed:
@@ -165,19 +163,18 @@ def _GetReportInformation(try_job_data_list, start_date, end_date):
 
     average_regression_range_size = _GetAverageOfNumbersInList(
         regression_range_sizes)
-    average_execution_time = (_GetAverageOfNumbersInList(
-        execution_times_seconds) if execution_times_seconds else NOT_AVAILABLE)
-    average_time_in_queue = (
-        _GetAverageOfNumbersInList(in_queue_times) if in_queue_times else
-        NOT_AVAILABLE)
-    average_commits_analyzed = _GetAverageOfNumbersInList(
-        commits_analyzed)
+    average_execution_time = (
+        _GetAverageOfNumbersInList(execution_times_seconds) if
+        execution_times_seconds else NOT_AVAILABLE)
+    average_time_in_queue = (_GetAverageOfNumbersInList(in_queue_times) if
+                             in_queue_times else NOT_AVAILABLE)
+    average_commits_analyzed = _GetAverageOfNumbersInList(commits_analyzed)
     longest_execution_time = (
-        str(datetime.timedelta(seconds=max(execution_times_seconds)))
-        if execution_times_seconds else NOT_AVAILABLE)
+        str(datetime.timedelta(seconds=max(execution_times_seconds))) if
+        execution_times_seconds else NOT_AVAILABLE)
     shortest_execution_time = (
-        str(datetime.timedelta(seconds=min(execution_times_seconds)))
-        if execution_times_seconds else NOT_AVAILABLE)
+        str(datetime.timedelta(seconds=min(execution_times_seconds))) if
+        execution_times_seconds else NOT_AVAILABLE)
     detection_rate = float(culprits_detected) / len(try_job_data_list)
     error_rate = float(errors_detected) / len(try_job_data_list)
 
@@ -196,8 +193,8 @@ def _GetReportInformation(try_job_data_list, start_date, end_date):
 
 
 def _GetReportListForMastersAndBuilders(supported_masters_to_builders,
-                                        categorized_data_dict,
-                                        start_date, end_date):
+                                        categorized_data_dict, start_date,
+                                        end_date):
   """Gets a full try job data report of each master and builder.
 
   Args:
@@ -343,20 +340,20 @@ def CreateHtmlPage(report_list, start_date, end_date):
           html += '<tr>'
           html += cell_template % master_name
           html += cell_template % builder_name
-          html += cell_template % _FormatDigits(
-              builder_report['try_jobs_per_day'])
-          html += cell_template % _FormatDigits(
-              builder_report['average_regression_range_size'])
-          html += cell_template % _FormatDigits(
-              builder_report['average_commits_analyzed'])
-          html += cell_template % _FormatSecondsAsHMS(_FormatDigits(
-              builder_report['average_time_in_queue']))
-          html += cell_template % _FormatSecondsAsHMS(_FormatDigits(
-              builder_report['average_execution_time']))
+          html += cell_template % _FormatDigits(builder_report[
+              'try_jobs_per_day'])
+          html += cell_template % _FormatDigits(builder_report[
+              'average_regression_range_size'])
+          html += cell_template % _FormatDigits(builder_report[
+              'average_commits_analyzed'])
+          html += cell_template % _FormatSecondsAsHMS(
+              _FormatDigits(builder_report['average_time_in_queue']))
+          html += cell_template % _FormatSecondsAsHMS(
+              _FormatDigits(builder_report['average_execution_time']))
           html += cell_template % builder_report['longest_execution_time']
           html += cell_template % builder_report['shortest_execution_time']
-          html += cell_template % _FormatDigits(
-              builder_report['detection_rate'])
+          html += cell_template % _FormatDigits(builder_report[
+              'detection_rate'])
           html += cell_template % builder_report['number_of_try_jobs']
           html += cell_template % _FormatDigits(builder_report['error_rate'])
           html += '</tr>'
@@ -380,8 +377,9 @@ if __name__ == '__main__':
 
   masters_to_builders = FinditConfig.Get().builders_to_trybots
   data = _CategorizeTryJobData(data_list)
-  full_report_list = _GetReportListForMastersAndBuilders(
-      masters_to_builders, data, START_DATE, END_DATE)
+  full_report_list = _GetReportListForMastersAndBuilders(masters_to_builders,
+                                                         data, START_DATE,
+                                                         END_DATE)
 
   findit_tmp_dir = os.environ.get('TMP_DIR')
   if not findit_tmp_dir:

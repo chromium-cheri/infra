@@ -9,7 +9,6 @@ import copy
 from common.findit_testcase import FinditTestCase
 from model.wf_config import FinditConfig
 
-
 _DEFAULT_STEPS_FOR_MASTERS_RULES = {
     'supported_masters': {
         'm': {
@@ -21,8 +20,7 @@ _DEFAULT_STEPS_FOR_MASTERS_RULES = {
         'master1': {
             # supported_steps override global.
             'supported_steps': ['unsupported_step6'],
-            'unsupported_steps': ['unsupported_step1',
-                                  'unsupported_step2',
+            'unsupported_steps': ['unsupported_step1', 'unsupported_step2',
                                   'unsupported_step3'],
             'check_global': True
         },
@@ -41,7 +39,6 @@ _DEFAULT_STEPS_FOR_MASTERS_RULES = {
         'unsupported_steps': ['unsupported_step6', 'unsupported_step7'],
     }
 }
-
 
 _DEFAULT_TRY_BOT_MAPPING = {
     'master1': {
@@ -71,13 +68,11 @@ _DEFAULT_TRY_BOT_MAPPING = {
     }
 }
 
-
 _DEFAULT_TRY_JOB_SETTINGS = {
     'server_query_interval_seconds': 60,
     'job_timeout_hours': 5,
     'allowed_response_error_times': 5
 }
-
 
 _DEFAULT_SWARMING_SETTINGS = {
     'server_host': 'chromium-swarm.appspot.com',
@@ -90,19 +85,16 @@ _DEFAULT_SWARMING_SETTINGS = {
     'iterations_to_rerun': 10
 }
 
-
 _DEFAULT_DOWNLOAD_BUILD_DATA_SETTINGS = {
     'download_interval_seconds': 10,
     'memcache_master_download_expiration_seconds': 3600,
     'use_chrome_build_extract': True
 }
 
-
 _DEFAULT_ACTION_SETTINGS = {
     'cr_notification_build_threshold': 2,
     'cr_notification_latency_limit_minutes': 30,
 }
-
 
 DEFAULT_CONFIG_DATA = {
     'steps_for_masters_rules': _DEFAULT_STEPS_FOR_MASTERS_RULES,
@@ -116,7 +108,8 @@ DEFAULT_CONFIG_DATA = {
 
 class WaterfallTestCase(FinditTestCase):  # pragma: no cover.
 
-  def UpdateUnitTestConfigSettings(self, config_property=None,
+  def UpdateUnitTestConfigSettings(self,
+                                   config_property=None,
                                    override_data=None):
     """Sets up Findit's config for unit tests.
 
@@ -130,8 +123,8 @@ class WaterfallTestCase(FinditTestCase):  # pragma: no cover.
       config_data = copy.deepcopy(DEFAULT_CONFIG_DATA)
       config_data[config_property].update(override_data)
 
-    FinditConfig.Get().Update(users.User(email='admin@chromium.org'), True,
-                              **config_data)
+    FinditConfig.Get().Update(
+        users.User(email='admin@chromium.org'), True, **config_data)
 
   def setUp(self):
     super(WaterfallTestCase, self).setUp()

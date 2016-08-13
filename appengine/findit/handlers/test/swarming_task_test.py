@@ -9,9 +9,12 @@ from testing_utils import testing
 from handlers import swarming_task
 from waterfall import buildbot
 
+
 class SwarmingTaskTest(testing.AppengineTestCase):
-  app_module = webapp2.WSGIApplication([
-      ('/swarming-task', swarming_task.SwarmingTask),], debug=True)
+  app_module = webapp2.WSGIApplication(
+      [
+          ('/swarming-task', swarming_task.SwarmingTask),
+      ], debug=True)
 
   def setUp(self):
     super(SwarmingTaskTest, self).setUp()
@@ -20,8 +23,8 @@ class SwarmingTaskTest(testing.AppengineTestCase):
     self.build_number = 121
 
   def testSwarmingTaskHandler(self):
-    build_url = buildbot.CreateBuildUrl(
-        self.master_name, self.builder_name, self.build_number)
+    build_url = buildbot.CreateBuildUrl(self.master_name, self.builder_name,
+                                        self.build_number)
     response = self.test_app.get('/swarming-task', params={'url': build_url})
     expected_results = {}
 

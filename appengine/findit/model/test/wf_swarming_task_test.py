@@ -8,8 +8,9 @@ from model.wf_swarming_task import WfSwarmingTask
 
 
 class WfSwarmingTaskTest(unittest.TestCase):
+
   def testClassifiedTests(self):
-    task =  WfSwarmingTask.Create('m', 'b', 121, 'browser_tests')
+    task = WfSwarmingTask.Create('m', 'b', 121, 'browser_tests')
     task.tests_statuses = {
         'TestSuite1.test1': {
             'total_run': 2,

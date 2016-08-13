@@ -17,13 +17,12 @@ from common.change_log import ChangeLog
 from common.change_log import FileChangeInfo
 from common.repository import Repository
 
-
 SVN_REVISION_PATTERN = re.compile(
     '^git\-svn\-id: svn://[^@]*@(\d+) [a-z0-9\-]*$', re.IGNORECASE)
 COMMIT_POSITION_PATTERN = re.compile(
     '^Cr-Commit-Position: refs/heads/master@{#(\d+)}$', re.IGNORECASE)
-CODE_REVIEW_URL_PATTERN = re.compile(
-    '^(?:Review URL|Review-Url): (.*\d+).*$', re.IGNORECASE)
+CODE_REVIEW_URL_PATTERN = re.compile('^(?:Review URL|Review-Url): (.*\d+).*$',
+                                     re.IGNORECASE)
 REVERTED_REVISION_PATTERN = re.compile(
     '^> Committed: https://.+/([0-9a-fA-F]{40})$', re.IGNORECASE)
 TIMEZONE_PATTERN = re.compile('[-+]\d{4}$')
@@ -44,8 +43,10 @@ class GitRepository(Repository):
   def identifier(self):
     return self.repo_url
 
-  @Cached(namespace='Gitiles-json-view', expire_time=CACHE_EXPIRE_TIME_SECONDS,
-          cacher=CompressedMemCacher())
+  @Cached(
+      namespace='Gitiles-json-view',
+      expire_time=CACHE_EXPIRE_TIME_SECONDS,
+      cacher=CompressedMemCacher())
   def _SendRequestForJsonResponse(self, url, params=None):
     if params is None:  # pragma: no cover
       params = {}
@@ -107,16 +108,16 @@ class GitRepository(Repository):
     parts = email.split('@')
     return '@'.join(parts[0:2])
 
-  def _GetDateTimeFromString(self, datetime_string,
+  def _GetDateTimeFromString(self,
+                             datetime_string,
                              date_format='%a %b %d %H:%M:%S %Y'):
     if TIMEZONE_PATTERN.findall(datetime_string):
       # Need to handle timezone conversion.
       naive_datetime_str, _, offset_str = datetime_string.rpartition(' ')
-      naive_datetime = datetime.strptime(naive_datetime_str,
-                                         date_format)
+      naive_datetime = datetime.strptime(naive_datetime_str, date_format)
       hour_offset = int(offset_str[-4:-2])
       minute_offset = int(offset_str[-2:])
-      if(offset_str[0]) == '-':
+      if (offset_str[0]) == '-':
         hour_offset = -hour_offset
         minute_offset = -minute_offset
 
@@ -153,22 +154,21 @@ class GitRepository(Repository):
       if not diff.IsKnownChangeType(change_type):
         raise Exception('Unknown change type "%s"' % change_type)
       touched_files.append(
-          FileChangeInfo(
-              change_type, file_diff['old_path'], file_diff['new_path']))
+          FileChangeInfo(change_type, file_diff['old_path'], file_diff[
+              'new_path']))
 
     author_time = self._GetDateTimeFromString(data['author']['time'])
     committer_time = self._GetDateTimeFromString(data['committer']['time'])
     reverted_revision = self.GetRevertedRevision(data['message'])
     url = '%s/+/%s' % (self.repo_url, data['commit'])
 
-    return ChangeLog(
-        data['author']['name'], self._NormalizeEmail(data['author']['email']),
-        author_time,
-        data['committer']['name'],
-        self._NormalizeEmail(data['committer']['email']),
-        committer_time, data['commit'], commit_position,
-        data['message'], touched_files, url, code_review_url,
-        reverted_revision)
+    return ChangeLog(data['author']['name'],
+                     self._NormalizeEmail(data['author']['email']), author_time,
+                     data['committer']['name'],
+                     self._NormalizeEmail(data['committer']['email']),
+                     committer_time, data['commit'], commit_position,
+                     data['message'], touched_files, url, code_review_url,
+                     reverted_revision)
 
   def GetChangeLog(self, revision):
     _, data = self._DownloadChangeLogData(revision)
@@ -195,8 +195,8 @@ class GitRepository(Repository):
     commits = []
 
     while next_end_revision:
-      url = '%s/+log/%s..%s' % (
-          self.repo_url, start_revision, next_end_revision)
+      url = '%s/+log/%s..%s' % (self.repo_url, start_revision,
+                                next_end_revision)
       data = self._SendRequestForJsonResponse(url, params)
 
       if not data:
@@ -226,13 +226,13 @@ class GitRepository(Repository):
 
     blame = Blame(revision, path)
     for region in data['regions']:
-      author_time = self._GetDateTimeFromString(
-          region['author']['time'], '%Y-%m-%d %H:%M:%S')
+      author_time = self._GetDateTimeFromString(region['author']['time'],
+                                                '%Y-%m-%d %H:%M:%S')
 
       blame.AddRegion(
-          Region(region['start'], region['count'], region['commit'],
-                 region['author']['name'],
-                 self._NormalizeEmail(region['author']['email']), author_time))
+          Region(region['start'], region['count'], region['commit'], region[
+              'author']['name'], self._NormalizeEmail(region['author'][
+                  'email']), author_time))
 
     return blame
 
@@ -257,10 +257,11 @@ class GitRepository(Repository):
     changelogs = []
 
     while next_end_revision:
-      url = '%s/+log/%s..%s' % (self.repo_url,
-                                start_revision, next_end_revision)
-      data = self._SendRequestForJsonResponse(url, params={'n': str(n),
-                                                           'name-status': '1'})
+      url = '%s/+log/%s..%s' % (self.repo_url, start_revision,
+                                next_end_revision)
+      data = self._SendRequestForJsonResponse(
+          url, params={'n': str(n),
+                       'name-status': '1'})
 
       for log in data['log']:
         changelogs.append(self._ParseChangeLogFromLogData(log))

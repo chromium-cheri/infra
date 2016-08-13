@@ -9,7 +9,6 @@ from testing_utils import testing
 from common.pipeline_wrapper import pipeline_handlers
 from waterfall.pull_changelog_pipeline import PullChangelogPipeline
 
-
 REV1_COMMIT_LOG = """)]}'
 {
   "commit": "rev1",
@@ -55,13 +54,13 @@ class PullChangelogPipelineTest(testing.AppengineTestCase):
       urlfetch.register_handler(REV1_COMMIT_JSON_URL, REV1_COMMIT_LOG)
 
     failure_info = {
-      'failed': True,
-      'chromium_revision': 'rev1',
-      'builds': {
-        '999': {
-          'blame_list': ['rev1']
+        'failed': True,
+        'chromium_revision': 'rev1',
+        'builds': {
+            '999': {
+                'blame_list': ['rev1']
+            }
         }
-      }
     }
 
     expected_change_logs = {
@@ -96,9 +95,7 @@ class PullChangelogPipelineTest(testing.AppengineTestCase):
     self.assertEqual(expected_change_logs, change_logs)
 
   def testBailOutIfNotAFailedBuild(self):
-    failure_info = {
-        'failed': False,
-    }
+    failure_info = {'failed': False,}
     expected_change_logs = {}
 
     pipeline = PullChangelogPipeline()

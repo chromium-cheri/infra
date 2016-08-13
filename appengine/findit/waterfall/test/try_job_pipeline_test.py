@@ -22,19 +22,22 @@ class TryJobPipelineTest(wf_testcase.WaterfallTestCase):
   app_module = pipeline_handlers._APP
 
   def _Mock_TriggerTryJobs(self, responses):
+
     def MockedTriggerTryJobs(*_):
       try_job_results = []
       for response in responses:
         if response.get('error'):  # pragma: no cover
-          try_job_results.append((
-              buildbucket_client.BuildbucketError(response['error']), None))
+          try_job_results.append(
+              (buildbucket_client.BuildbucketError(response['error']), None))
         else:
-          try_job_results.append((
-              None, buildbucket_client.BuildbucketBuild(response['build'])))
+          try_job_results.append(
+              (None, buildbucket_client.BuildbucketBuild(response['build'])))
       return try_job_results
+
     self.mock(buildbucket_client, 'TriggerTryJobs', MockedTriggerTryJobs)
 
   def _Mock_GetTryJobs(self, build_id):
+
     def MockedGetTryJobs(*_):
       data = {
           '1': {
@@ -67,16 +70,19 @@ class TryJobPipelineTest(wf_testcase.WaterfallTestCase):
       try_job_results = []
       build_error = data.get(build_id)
       if build_error.get('error'):  # pragma: no cover
-        try_job_results.append((
-            buildbucket_client.BuildbucketError(build_error['error']), None))
+        try_job_results.append(
+            (buildbucket_client.BuildbucketError(build_error['error']), None))
       else:
-        try_job_results.append((
-            None, buildbucket_client.BuildbucketBuild(build_error['build'])))
+        try_job_results.append(
+            (None, buildbucket_client.BuildbucketBuild(build_error['build'])))
       return try_job_results
+
     self.mock(buildbucket_client, 'GetTryJobs', MockedGetTryJobs)
 
   def _Mock_GetChangeLog(self, revision):
+
     def MockedGetChangeLog(*_):
+
       class MockedChangeLog(object):
 
         def __init__(self, commit_position, code_review_url):
@@ -86,12 +92,16 @@ class TryJobPipelineTest(wf_testcase.WaterfallTestCase):
       mock_change_logs = {}
       mock_change_logs['rev2'] = MockedChangeLog('2', 'url_2')
       return mock_change_logs.get(revision)
+
     self.mock(GitRepository, 'GetChangeLog', MockedGetChangeLog)
 
   def _Mock_SendNotificationForCulpritPipeline(self):
+
     class Mocked_Pipeline(BasePipeline):
+
       def run(self, *args, **kwargs):  # unused arg - pylint: disable=W0612
         pass
+
     self.mock(send_notification_for_culprit_pipeline,
               'SendNotificationForCulpritPipeline', Mocked_Pipeline)
 
@@ -119,9 +129,9 @@ class TryJobPipelineTest(wf_testcase.WaterfallTestCase):
     analysis = WfAnalysis.Create(master_name, builder_name, build_number)
     analysis.put()
 
-    root_pipeline = TryJobPipeline(
-        master_name, builder_name, build_number, 'rev1', 'rev2', ['rev2'],
-        TryJobType.COMPILE, [])
+    root_pipeline = TryJobPipeline(master_name, builder_name, build_number,
+                                   'rev1', 'rev2', ['rev2'], TryJobType.COMPILE,
+                                   [])
     root_pipeline.start()
     self.execute_queued_tasks()
 
@@ -153,10 +163,8 @@ class TryJobPipelineTest(wf_testcase.WaterfallTestCase):
         }
     ]
     self.assertEqual(expected_try_job_results, try_job.compile_results)
-    self.assertEqual(analysis.result_status,
-                     result_status.FOUND_UNTRIAGED)
-    self.assertEqual(analysis.suspected_cls,
-                     [expected_suspected_cl])
+    self.assertEqual(analysis.result_status, result_status.FOUND_UNTRIAGED)
+    self.assertEqual(analysis.suspected_cls, [expected_suspected_cl])
 
   def testPipelineAbortedWithTryJobResult(self):
     master_name = 'm'
@@ -165,9 +173,9 @@ class TryJobPipelineTest(wf_testcase.WaterfallTestCase):
 
     WfTryJob.Create(master_name, builder_name, build_number).put()
 
-    root_pipeline = TryJobPipeline(
-        master_name, builder_name, build_number, 'rev1', 'rev2', ['rev2'],
-        TryJobType.COMPILE, [])
+    root_pipeline = TryJobPipeline(master_name, builder_name, build_number,
+                                   'rev1', 'rev2', ['rev2'], TryJobType.COMPILE,
+                                   [])
     root_pipeline._LogUnexpectedAbort(True)
 
     try_job = WfTryJob.Get(master_name, builder_name, build_number)
@@ -178,9 +186,9 @@ class TryJobPipelineTest(wf_testcase.WaterfallTestCase):
     builder_name = 'b'
     build_number = 1
 
-    root_pipeline = TryJobPipeline(
-        master_name, builder_name, build_number, 'rev1', 'rev2', ['rev2'],
-        TryJobType.COMPILE, [])
+    root_pipeline = TryJobPipeline(master_name, builder_name, build_number,
+                                   'rev1', 'rev2', ['rev2'], TryJobType.COMPILE,
+                                   [])
     root_pipeline._LogUnexpectedAbort(True)
 
     try_job = WfTryJob.Get(master_name, builder_name, build_number)

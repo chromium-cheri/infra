@@ -21,62 +21,62 @@ class BuildFailureAnalysisTest(wf_testcase.WaterfallTestCase):
     class MockChangeLog(object):
 
       def __init__(self, date, touched_files):
-        self.author_time = datetime.strptime(
-            'Jun %s 04:35:32 2015' % date, '%b %d %H:%M:%S %Y')
+        self.author_time = datetime.strptime('Jun %s 04:35:32 2015' % date,
+                                             '%b %d %H:%M:%S %Y')
         self.touched_files = touched_files
 
     MOCK_CHANGE_LOGS = {}
     MOCK_CHANGE_LOGS['1'] = MockChangeLog('1', [])
     MOCK_CHANGE_LOGS['2'] = MockChangeLog('2', [
-        FileChangeInfo.FromDict(
-            {'change_type': ChangeType.ADD,
-             'old_path': 'dev/null',
-             'new_path': 'third_party/dep/f.cc'})])
+        FileChangeInfo.FromDict({'change_type': ChangeType.ADD,
+                                 'old_path': 'dev/null',
+                                 'new_path': 'third_party/dep/f.cc'})
+    ])
     MOCK_CHANGE_LOGS['3'] = MockChangeLog('3', [
-        FileChangeInfo.FromDict(
-            {'change_type': ChangeType.MODIFY,
-             'old_path': 'third_party/dep/f.cc',
-             'new_path': 'third_party/dep/f.cc'})])
+        FileChangeInfo.FromDict({'change_type': ChangeType.MODIFY,
+                                 'old_path': 'third_party/dep/f.cc',
+                                 'new_path': 'third_party/dep/f.cc'})
+    ])
     MOCK_CHANGE_LOGS['4'] = MockChangeLog('4', [
-        FileChangeInfo.FromDict(
-            {'change_type': ChangeType.MODIFY,
-             'old_path': 'third_party/dep/f2.cc',
-             'new_path': 'third_party/dep/f2.cc'})])
+        FileChangeInfo.FromDict({'change_type': ChangeType.MODIFY,
+                                 'old_path': 'third_party/dep/f2.cc',
+                                 'new_path': 'third_party/dep/f2.cc'})
+    ])
     MOCK_CHANGE_LOGS['5'] = MockChangeLog('5', [
-        FileChangeInfo.FromDict(
-            {'change_type': ChangeType.MODIFY,
-             'old_path': 'third_party/dep/f3.cc',
-             'new_path': 'third_party/dep/f3.cc'})])
+        FileChangeInfo.FromDict({'change_type': ChangeType.MODIFY,
+                                 'old_path': 'third_party/dep/f3.cc',
+                                 'new_path': 'third_party/dep/f3.cc'})
+    ])
     MOCK_CHANGE_LOGS['6'] = MockChangeLog('6', [
-        FileChangeInfo.FromDict(
-            {'change_type': ChangeType.MODIFY,
-             'old_path': 'third_party/dep/f.cc',
-             'new_path': 'third_party/dep/f.cc'})])
+        FileChangeInfo.FromDict({'change_type': ChangeType.MODIFY,
+                                 'old_path': 'third_party/dep/f.cc',
+                                 'new_path': 'third_party/dep/f.cc'})
+    ])
     MOCK_CHANGE_LOGS['7'] = MockChangeLog('7', [
-        FileChangeInfo.FromDict(
-            {'change_type': ChangeType.MODIFY,
-             'old_path': 'third_party/dep/f.cc',
-             'new_path': 'third_party/dep/f.cc'})])
+        FileChangeInfo.FromDict({'change_type': ChangeType.MODIFY,
+                                 'old_path': 'third_party/dep/f.cc',
+                                 'new_path': 'third_party/dep/f.cc'})
+    ])
     MOCK_CHANGE_LOGS['8'] = MockChangeLog('8', [
-        FileChangeInfo.FromDict(
-            {'change_type': ChangeType.MODIFY,
-             'old_path': 'third_party/dep/f.cc',
-             'new_path': 'third_party/dep/f.cc'})])
+        FileChangeInfo.FromDict({'change_type': ChangeType.MODIFY,
+                                 'old_path': 'third_party/dep/f.cc',
+                                 'new_path': 'third_party/dep/f.cc'})
+    ])
     MOCK_CHANGE_LOGS['9'] = MockChangeLog('9', [
-        FileChangeInfo.FromDict(
-            {'change_type': ChangeType.DELETE,
-             'old_path': 'third_party/dep/f.cc',
-             'new_path': 'dev/null'})])
+        FileChangeInfo.FromDict({'change_type': ChangeType.DELETE,
+                                 'old_path': 'third_party/dep/f.cc',
+                                 'new_path': 'dev/null'})
+    ])
     MOCK_CHANGE_LOGS['10'] = MockChangeLog('10', [
-        FileChangeInfo.FromDict(
-            {'change_type': ChangeType.MODIFY,
-             'old_path': 'third_party/dep/f2.cc',
-             'new_path': 'third_party/dep/f2.cc'})])
+        FileChangeInfo.FromDict({'change_type': ChangeType.MODIFY,
+                                 'old_path': 'third_party/dep/f2.cc',
+                                 'new_path': 'third_party/dep/f2.cc'})
+    ])
     MOCK_CHANGE_LOGS['11'] = MockChangeLog('11', [
-        FileChangeInfo.FromDict(
-            {'change_type': ChangeType.MODIFY,
-             'old_path': 'third_party/dep/f2.cc',
-             'new_path': 'third_party/dep/f2.cc'})])
+        FileChangeInfo.FromDict({'change_type': ChangeType.MODIFY,
+                                 'old_path': 'third_party/dep/f2.cc',
+                                 'new_path': 'third_party/dep/f2.cc'})
+    ])
 
     return MOCK_CHANGE_LOGS.get(revision, MockChangeLog('12', []))
 
@@ -88,21 +88,21 @@ class BuildFailureAnalysisTest(wf_testcase.WaterfallTestCase):
       return None
     blame = Blame(revision, path)
 
-    blame.AddRegion(Region(1, 2, '7',
-                           u'test3@chromium.org', u'test3@chromium.org',
-                           datetime(2015, 06, 07, 04, 35, 32)))
-    blame.AddRegion(Region(3, 3, '5',
-                           u'test3@chromium.org', u'test3@chromium.org',
-                           datetime(2015, 06, 05, 04, 35, 32)))
-    blame.AddRegion(Region(7, 1, '8',
-                           u'test2@chromium.org', u'test2@chromium.org',
-                           datetime(2015, 06, 8, 04, 35, 32)))
-    blame.AddRegion(Region(8, 1, '7',
-                           u'test3@chromium.org', u'test3@chromium.org',
-                           datetime(2015, 06, 07, 21, 35, 32)))
-    blame.AddRegion(Region(9, 10, '12',
-                           u'test3@chromium.org', u'test3@chromium.org',
-                           datetime(2015, 06, 12, 04, 35, 32)))
+    blame.AddRegion(
+        Region(1, 2, '7', u'test3@chromium.org', u'test3@chromium.org',
+               datetime(2015, 06, 07, 04, 35, 32)))
+    blame.AddRegion(
+        Region(3, 3, '5', u'test3@chromium.org', u'test3@chromium.org',
+               datetime(2015, 06, 05, 04, 35, 32)))
+    blame.AddRegion(
+        Region(7, 1, '8', u'test2@chromium.org', u'test2@chromium.org',
+               datetime(2015, 06, 8, 04, 35, 32)))
+    blame.AddRegion(
+        Region(8, 1, '7', u'test3@chromium.org', u'test3@chromium.org',
+               datetime(2015, 06, 07, 21, 35, 32)))
+    blame.AddRegion(
+        Region(9, 10, '12', u'test3@chromium.org', u'test3@chromium.org',
+               datetime(2015, 06, 12, 04, 35, 32)))
     return blame
 
   def testIsSameFile(self):
@@ -136,8 +136,8 @@ class BuildFailureAnalysisTest(wf_testcase.WaterfallTestCase):
 
   def testStripCommonSuffix(self):
     cases = {
-        'a_file':
-            'a_file_%s.cc' % '_'.join(build_failure_analysis._COMMON_SUFFIXES),
+        'a_file': 'a_file_%s.cc' %
+                  '_'.join(build_failure_analysis._COMMON_SUFFIXES),
         'src/b_file': 'src/b_file_impl_mac.h',
         'c_file': 'c_file_browsertest.cc',
         'xdtest': 'xdtest.cc',
@@ -149,23 +149,18 @@ class BuildFailureAnalysisTest(wf_testcase.WaterfallTestCase):
 
   def testIsRelated(self):
     self.assertTrue(build_failure_analysis._IsRelated('a.py', 'a_test.py'))
-    self.assertTrue(
-        build_failure_analysis._IsRelated('a.h', 'a_impl_test.o'))
+    self.assertTrue(build_failure_analysis._IsRelated('a.h', 'a_impl_test.o'))
     self.assertTrue(
         build_failure_analysis._IsRelated('a.h', 'target.a_impl_test.obj'))
 
-    self.assertFalse(
-        build_failure_analysis._IsRelated('a/x.cc', 'a/b/y.cc'))
-    self.assertFalse(
-        build_failure_analysis._IsRelated('a/x.cc', 'xdtest.cc'))
+    self.assertFalse(build_failure_analysis._IsRelated('a/x.cc', 'a/b/y.cc'))
+    self.assertFalse(build_failure_analysis._IsRelated('a/x.cc', 'xdtest.cc'))
     self.assertFalse(
         build_failure_analysis._IsRelated('a_tests.cc', 'a_browsertests.cc'))
     self.assertFalse(
         build_failure_analysis._IsRelated('cc_unittests.isolate', 'a.cc.obj'))
-    self.assertFalse(
-        build_failure_analysis._IsRelated('a.h', 'a.pyc'))
-    self.assertFalse(
-        build_failure_analysis._IsRelated('a', 'b'))
+    self.assertFalse(build_failure_analysis._IsRelated('a.h', 'a.pyc'))
+    self.assertFalse(build_failure_analysis._IsRelated('a', 'b'))
     self.assertFalse(build_failure_analysis._IsRelated('a', 'a'))
 
   def testCheckFilesAgainstSuspectedCL(self):
@@ -222,8 +217,7 @@ class BuildFailureAnalysisTest(wf_testcase.WaterfallTestCase):
     deps_info = {}
 
     justification = build_failure_analysis._CheckFiles(
-        FailureSignal.FromDict(failure_signal_json),
-        change_log_json, deps_info)
+        FailureSignal.FromDict(failure_signal_json), change_log_json, deps_info)
     self.assertIsNotNone(justification)
     # The score is 15 because:
     # +5 added a/b/f1.cc (same file src/a/b/f1.cc in failure_signal log)
@@ -236,11 +230,7 @@ class BuildFailureAnalysisTest(wf_testcase.WaterfallTestCase):
     self.assertEqual(15, justification['score'])
 
   def testCheckFilesAgainstUnrelatedCL(self):
-    failure_signal_json = {
-        'files': {
-            'src/a/b/f.cc': [],
-        }
-    }
+    failure_signal_json = {'files': {'src/a/b/f.cc': [],}}
     change_log_json = {
         'revision': 'rev',
         'touched_files': [
@@ -254,20 +244,23 @@ class BuildFailureAnalysisTest(wf_testcase.WaterfallTestCase):
     deps_info = {}
 
     justification = build_failure_analysis._CheckFiles(
-        FailureSignal.FromDict(failure_signal_json),
-        change_log_json, deps_info)
+        FailureSignal.FromDict(failure_signal_json), change_log_json, deps_info)
     self.assertIsNone(justification)
 
-  def _testCheckFileInDependencyRoll(
-      self, file_path_in_log, rolls, expected_score, line_numbers,
-      expected_hints=None):
+  def _testCheckFileInDependencyRoll(self,
+                                     file_path_in_log,
+                                     rolls,
+                                     expected_score,
+                                     line_numbers,
+                                     expected_hints=None):
     self.mock(GitRepository, 'GetChangeLog', self._MockGetChangeLog)
     self.mock(GitRepository, 'GetBlame', self._MockGetBlame)
     self.mock(GitRepository, 'GetCommitsBetweenRevisions',
               self._MockGetCommitsBetweenRevisions)
     justification = build_failure_analysis._Justification()
-    build_failure_analysis._CheckFileInDependencyRolls(
-        file_path_in_log, rolls, justification, line_numbers)
+    build_failure_analysis._CheckFileInDependencyRolls(file_path_in_log, rolls,
+                                                       justification,
+                                                       line_numbers)
     self.assertEqual(expected_score, justification.score)
     if expected_hints:
       self.assertEqual(expected_hints, justification._hints)
@@ -496,11 +489,7 @@ class BuildFailureAnalysisTest(wf_testcase.WaterfallTestCase):
                                         line_numbers)
 
   def testCheckFilesAgainstDEPSRollWithUnrelatedLinesChanged(self):
-    failure_signal_json = {
-        'files': {
-            'src/third_party/dep1/f.cc': [123],
-        }
-    }
+    failure_signal_json = {'files': {'src/third_party/dep1/f.cc': [123],}}
     change_log_json = {
         'revision': 'rev',
         'touched_files': [
@@ -528,17 +517,14 @@ class BuildFailureAnalysisTest(wf_testcase.WaterfallTestCase):
               self._MockGetCommitsBetweenRevisions)
     self.mock(GitRepository, 'GetBlame', self._MockGetBlame)
     justification = build_failure_analysis._CheckFiles(
-        FailureSignal.FromDict(failure_signal_json),
-        change_log_json, deps_info)
+        FailureSignal.FromDict(failure_signal_json), change_log_json, deps_info)
     self.assertIsNotNone(justification)
     # The score is 1 because:
     # +1 rolled third_party/dep1/ and src/third_party/dep1/f.cc was in log.
     self.assertEqual(1, justification['score'])
 
   def testAnalyzeSuccessfulBuild(self):
-    failure_info = {
-        'failed': False,
-    }
+    failure_info = {'failed': False,}
     result = build_failure_analysis.AnalyzeBuildFailure(
         failure_info, change_logs=None, deps_info=None, failure_signals=None)
     self.assertEqual(0, len(result['failures']))
@@ -673,8 +659,7 @@ class BuildFailureAnalysisTest(wf_testcase.WaterfallTestCase):
                         },
                     }
                 ],
-            },
-            {
+            }, {
                 'step_name': 'b',
                 'supported': True,
                 'first_failure': 98,
@@ -854,6 +839,7 @@ class BuildFailureAnalysisTest(wf_testcase.WaterfallTestCase):
       del repo_info, touched_file
       if line_numbers:
         return line_numbers
+
     self.mock(build_failure_analysis, '_GetChangedLinesForChromiumRepo',
               MockGetChangedLines)
 
@@ -877,8 +863,7 @@ class BuildFailureAnalysisTest(wf_testcase.WaterfallTestCase):
                         },
                     }
                 ],
-            },
-            {
+            }, {
                 'step_name': 'b',
                 'first_failure': 98,
                 'last_pass': 96,
@@ -894,8 +879,7 @@ class BuildFailureAnalysisTest(wf_testcase.WaterfallTestCase):
                         'hints': {
                             'added x/y/f99_1.cc (and it was in log)': 5,
                         },
-                    },
-                    {
+                    }, {
                         'build_number': 98,
                         'repo_name': 'chromium',
                         'revision': 'r98_1',
@@ -925,8 +909,7 @@ class BuildFailureAnalysisTest(wf_testcase.WaterfallTestCase):
                                 },
                             }
                         ]
-                    },
-                    {
+                    }, {
                         'test_name': 'Unittest2.Subtest1',
                         'first_failure': 98,
                         'last_pass': 97,
@@ -944,8 +927,7 @@ class BuildFailureAnalysisTest(wf_testcase.WaterfallTestCase):
                                 },
                             }
                         ]
-                    },
-                    {
+                    }, {
                         'test_name': 'Unittest3.Subtest2',
                         'first_failure': 98,
                         'last_pass': 96,
@@ -963,8 +945,7 @@ class BuildFailureAnalysisTest(wf_testcase.WaterfallTestCase):
                                 },
                             }
                         ]
-                    },
-                    {
+                    }, {
                         'test_name': 'Unittest3.Subtest3',
                         'first_failure': 98,
                         'last_pass': 96,
@@ -1056,8 +1037,10 @@ class BuildFailureAnalysisTest(wf_testcase.WaterfallTestCase):
     commit_revision = '7'
     self.mock(GitRepository, 'GetBlame', self._MockGetBlame)
     changed_line_numbers = (
-        build_failure_analysis._GetChangedLinesForChromiumRepo(
-            repo_info, touched_file, line_numbers, commit_revision))
+        build_failure_analysis._GetChangedLinesForChromiumRepo(repo_info,
+                                                               touched_file,
+                                                               line_numbers,
+                                                               commit_revision))
 
     self.assertEqual([2, 8], changed_line_numbers)
 
@@ -1075,8 +1058,10 @@ class BuildFailureAnalysisTest(wf_testcase.WaterfallTestCase):
     commit_revision = '9'
     self.mock(GitRepository, 'GetBlame', self._MockGetBlame)
     changed_line_numbers = (
-        build_failure_analysis._GetChangedLinesForChromiumRepo(
-            repo_info, touched_file, line_numbers, commit_revision))
+        build_failure_analysis._GetChangedLinesForChromiumRepo(repo_info,
+                                                               touched_file,
+                                                               line_numbers,
+                                                               commit_revision))
 
     self.assertEqual([], changed_line_numbers)
 
@@ -1094,8 +1079,10 @@ class BuildFailureAnalysisTest(wf_testcase.WaterfallTestCase):
     commit_revision = '7'
     self.mock(GitRepository, 'GetBlame', self._MockGetBlame)
     changed_line_numbers = (
-        build_failure_analysis._GetChangedLinesForChromiumRepo(
-            repo_info, touched_file, line_numbers, commit_revision))
+        build_failure_analysis._GetChangedLinesForChromiumRepo(repo_info,
+                                                               touched_file,
+                                                               line_numbers,
+                                                               commit_revision))
 
     self.assertEqual([], changed_line_numbers)
 
@@ -1113,14 +1100,18 @@ class BuildFailureAnalysisTest(wf_testcase.WaterfallTestCase):
     commit_revision = '7'
     self.mock(GitRepository, 'GetBlame', self._MockGetBlame)
     changed_line_numbers = (
-        build_failure_analysis._GetChangedLinesForChromiumRepo(
-            repo_info, touched_file, line_numbers, commit_revision))
+        build_failure_analysis._GetChangedLinesForChromiumRepo(repo_info,
+                                                               touched_file,
+                                                               line_numbers,
+                                                               commit_revision))
 
     self.assertEqual([], changed_line_numbers)
 
   def testCheckFileSameLineChanged(self):
+
     def MockGetChangedLines(*_):
       return [1, 3]
+
     self.mock(build_failure_analysis, '_GetChangedLinesForChromiumRepo',
               MockGetChangedLines)
     touched_file = {
@@ -1137,9 +1128,9 @@ class BuildFailureAnalysisTest(wf_testcase.WaterfallTestCase):
         'revision': 'dummy_abcd1234'
     }
     commit_revision = 'dummy_1'
-    build_failure_analysis._CheckFile(
-        touched_file, file_path_in_log, justification, file_name_occurrences,
-        line_numbers, repo_info, commit_revision)
+    build_failure_analysis._CheckFile(touched_file, file_path_in_log,
+                                      justification, file_name_occurrences,
+                                      line_numbers, repo_info, commit_revision)
 
     expected_justification = {
         'score': 4,

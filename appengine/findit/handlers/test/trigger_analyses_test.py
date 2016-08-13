@@ -20,25 +20,32 @@ from waterfall.build_info import BuildInfo
 
 
 class TriggerAnalyseseTest(testing.AppengineTestCase):
-  app_module = webapp2.WSGIApplication([
-      ('/trigger-analyses', trigger_analyses.TriggerAnalyses),
-  ], debug=True)
+  app_module = webapp2.WSGIApplication(
+      [
+          ('/trigger-analyses', trigger_analyses.TriggerAnalyses),
+      ], debug=True)
 
   def _MockDownloadBuildData(self, build):
+
     def Mocked_DownloadBuildData(*_):
       return build
+
     self.mock(build_util, 'DownloadBuildData', Mocked_DownloadBuildData)
 
   def _MockExtractBuildInfo(self, build_info):
+
     def Mocked_ExtractBuildInfo(*_):
       return build_info
+
     self.mock(buildbot, 'ExtractBuildInfo', Mocked_ExtractBuildInfo)
 
   def _MockScheduleAnalysisIfNeeded(self, requests):
+
     def Mocked_ScheduleAnalysisIfNeeded(*args, **kwargs):
       requests.append((args, kwargs))
-    self.mock(build_failure_analysis_pipelines,
-              'ScheduleAnalysisIfNeeded', Mocked_ScheduleAnalysisIfNeeded)
+
+    self.mock(build_failure_analysis_pipelines, 'ScheduleAnalysisIfNeeded',
+              Mocked_ScheduleAnalysisIfNeeded)
 
   def testWhenBuildIsNotAvailable(self):
     self._MockDownloadBuildData(None)
@@ -107,8 +114,8 @@ class TriggerAnalyseseTest(testing.AppengineTestCase):
     self.assertRaisesRegexp(
         webtest.app.AppError,
         re.compile('.*401 Unauthorized.*'
-                   'Error: Either not login or no permission.*',
-                   re.MULTILINE | re.DOTALL),
+                   'Error: Either not login or no permission.*', re.MULTILINE
+                   | re.DOTALL),
         self.test_app.post,
         '/trigger-analyses',
         params=json.dumps({'builds': []}))
@@ -137,8 +144,7 @@ class TriggerAnalyseseTest(testing.AppengineTestCase):
     ]
 
     response = self.test_app.post(
-        '/trigger-analyses',
-        params=json.dumps({'builds': builds}))
+        '/trigger-analyses', params=json.dumps({'builds': builds}))
     self.assertEquals(200, response.status_int)
     self.assertEqual(1, len(requests))
     self.assertTrue(requests[0][1]['build_completed'])

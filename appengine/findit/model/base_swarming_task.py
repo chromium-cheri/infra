@@ -6,6 +6,7 @@ from google.appengine.ext import ndb
 
 from model import analysis_status
 
+
 class BaseSwarmingTask(ndb.Model):
   """Represents the progress of a general swarming task."""
   # The id of the Swarming task scheduled or running on Swarming Server.
@@ -16,8 +17,7 @@ class BaseSwarmingTask(ndb.Model):
   tests_statuses = ndb.JsonProperty(indexed=False, compressed=True)
 
   # The status of the swarming task.
-  status = ndb.IntegerProperty(
-      default=analysis_status.PENDING, indexed=False)
+  status = ndb.IntegerProperty(default=analysis_status.PENDING, indexed=False)
 
   # The revision of the failed build.
   build_revision = ndb.StringProperty(indexed=False)

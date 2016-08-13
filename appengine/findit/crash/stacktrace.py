@@ -11,6 +11,7 @@ class Stacktrace(list):
 
   Contains a list of callstacks, because one stacktrace may have more than
   one callstacks."""
+
   def __init__(self, stack_list=None, signature=None):
     super(Stacktrace, self).__init__(stack_list or [])
 

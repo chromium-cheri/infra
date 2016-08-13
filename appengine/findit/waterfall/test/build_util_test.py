@@ -50,13 +50,17 @@ class BuildUtilTest(wf_testcase.WaterfallTestCase):
     build.last_crawled_time = self._TimeBeforeNowBySeconds(360)
     self.assertFalse(build_util._BuildDataNeedUpdating(build))
 
-  def _MockUrlfetchWithBuildData(
-      self, master_name, builder_name, build_number,
-      build_data=None, archive=False):
+  def _MockUrlfetchWithBuildData(self,
+                                 master_name,
+                                 builder_name,
+                                 build_number,
+                                 build_data=None,
+                                 archive=False):
     if archive and build_data == 'Test get build data':
       build_data += ' from archive'
-      archived_build_url = buildbot.CreateArchivedBuildUrl(
-          master_name, builder_name, build_number)
+      archived_build_url = buildbot.CreateArchivedBuildUrl(master_name,
+                                                           builder_name,
+                                                           build_number)
       self.mocked_urlfetch.register_handler(archived_build_url, build_data)
 
     if build_data == 'Test get build data':
@@ -76,8 +80,7 @@ class BuildUtilTest(wf_testcase.WaterfallTestCase):
     build.last_crawled_time = self._TimeBeforeNowBySeconds(60)
     build.put()
 
-    build_util.DownloadBuildData(
-        master_name, builder_name, build_number)
+    build_util.DownloadBuildData(master_name, builder_name, build_number)
 
     expected_build_data = 'dummy'
 
@@ -90,12 +93,14 @@ class BuildUtilTest(wf_testcase.WaterfallTestCase):
 
     build = WfBuild.Create(master_name, builder_name, build_number)
     build.put()
-    self._MockUrlfetchWithBuildData(master_name, builder_name, build_number,
-                                    build_data='Test get build data',
-                                    archive=True)
+    self._MockUrlfetchWithBuildData(
+        master_name,
+        builder_name,
+        build_number,
+        build_data='Test get build data',
+        archive=True)
 
-    build_util.DownloadBuildData(
-        master_name, builder_name, build_number)
+    build_util.DownloadBuildData(master_name, builder_name, build_number)
 
     expected_build_data = 'Test get build data from archive'
 
@@ -105,11 +110,11 @@ class BuildUtilTest(wf_testcase.WaterfallTestCase):
     master_name = 'm'
     builder_name = 'b'
     build_number = 123
-    self._MockUrlfetchWithBuildData(master_name, builder_name, 123,
-                                    build_data='Test get build data')
+    self._MockUrlfetchWithBuildData(
+        master_name, builder_name, 123, build_data='Test get build data')
 
-    build = build_util.DownloadBuildData(
-        master_name, builder_name, build_number)
+    build = build_util.DownloadBuildData(master_name, builder_name,
+                                         build_number)
 
     expected_build_data = 'Test get build data from build master'
 
@@ -122,11 +127,14 @@ class BuildUtilTest(wf_testcase.WaterfallTestCase):
     build = WfBuild.Create(master_name, builder_name, build_number)
     build.put()
 
-    self.UpdateUnitTestConfigSettings(
-        'download_build_data_settings', {'use_chrome_build_extract': True})
-    self._MockUrlfetchWithBuildData(master_name, builder_name, build_number,
-                                    build_data='Test get build data',
-                                    archive=True)
+    self.UpdateUnitTestConfigSettings('download_build_data_settings',
+                                      {'use_chrome_build_extract': True})
+    self._MockUrlfetchWithBuildData(
+        master_name,
+        builder_name,
+        build_number,
+        build_data='Test get build data',
+        archive=True)
 
     build_util.DownloadBuildData(master_name, builder_name, build_number)
 
@@ -139,10 +147,13 @@ class BuildUtilTest(wf_testcase.WaterfallTestCase):
     build = WfBuild.Create(master_name, builder_name, build_number)
     build.put()
 
-    self.UpdateUnitTestConfigSettings(
-        'download_build_data_settings', {'use_chrome_build_extract': False})
-    self._MockUrlfetchWithBuildData(master_name, builder_name, build_number,
-                                    build_data='Test get build data')
+    self.UpdateUnitTestConfigSettings('download_build_data_settings',
+                                      {'use_chrome_build_extract': False})
+    self._MockUrlfetchWithBuildData(
+        master_name,
+        builder_name,
+        build_number,
+        build_data='Test get build data')
 
     build_util.DownloadBuildData(master_name, builder_name, build_number)
 
@@ -157,10 +168,13 @@ class BuildUtilTest(wf_testcase.WaterfallTestCase):
     build.last_crawled_time = self._TimeBeforeNowBySeconds(360)
     build.put()
 
-    self.UpdateUnitTestConfigSettings(
-        'download_build_data_settings', {'use_chrome_build_extract': False})
-    self._MockUrlfetchWithBuildData(master_name, builder_name, build_number,
-                                    build_data='Test get build data')
+    self.UpdateUnitTestConfigSettings('download_build_data_settings',
+                                      {'use_chrome_build_extract': False})
+    self._MockUrlfetchWithBuildData(
+        master_name,
+        builder_name,
+        build_number,
+        build_data='Test get build data')
 
     build_util.DownloadBuildData(master_name, builder_name, build_number)
 
@@ -182,6 +196,6 @@ class BuildUtilTest(wf_testcase.WaterfallTestCase):
       build.last_crawled_time = self._TimeBeforeNowBySeconds(10)
       build.put()
 
-      self.assertEqual(expected_time,
-                       build_util.GetBuildEndTime(
-                           master_name, builder_name, build_number))
+      self.assertEqual(expected_time, build_util.GetBuildEndTime(master_name,
+                                                                 builder_name,
+                                                                 build_number))

@@ -9,6 +9,7 @@ from model.wf_try_job import WfTryJob
 
 
 class WfTryJobTest(unittest.TestCase):
+
   def testWfTryJobStatusIsCompleted(self):
     for status in (analysis_status.COMPLETED, analysis_status.ERROR):
       try_job = WfTryJob.Create('m', 'b', 123)

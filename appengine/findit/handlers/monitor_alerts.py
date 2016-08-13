@@ -29,8 +29,8 @@ def _GetLatestBuildFailures(http_client):
       ...
     ]
   """
-  status_code, content = http_client.Get(
-      constants.WATERFALL_ALERTS_URL, timeout_seconds=30)
+  status_code, content = http_client.Get(constants.WATERFALL_ALERTS_URL,
+                                         timeout_seconds=30)
   if status_code != 200:
     logging.error('Failed to pull alerts from Sheriff-o-Matic.')
     return []

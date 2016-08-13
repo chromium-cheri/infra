@@ -12,10 +12,5 @@ class FlakeDashboard(BaseHandler):
 
   def HandleGet(self):
     master_flake_analyses = MasterFlakeAnalysis.query().fetch()
-    data = {
-        'master_flake_analyses': master_flake_analyses
-    }
-    return {
-        'template': 'flake/dashboard.html',
-        'data': data
-    }
+    data = {'master_flake_analyses': master_flake_analyses}
+    return {'template': 'flake/dashboard.html', 'data': data}

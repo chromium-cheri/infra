@@ -15,7 +15,7 @@ from model.wf_culprit import WfCulprit
 
 class CulpritTest(testing.AppengineTestCase):
   app_module = webapp2.WSGIApplication(
-      [('/culprit', culprit.Culprit), ], debug=True)
+      [('/culprit', culprit.Culprit),], debug=True)
 
   def testGetCulpritSuccess(self):
     wf_culprit = WfCulprit.Create('chromium', 'r1', 123)
@@ -46,7 +46,7 @@ class CulpritTest(testing.AppengineTestCase):
         'key': wf_culprit.key.urlsafe(),
     }
 
-    response = self.test_app.get(
-        '/culprit?key=%s&format=json' % wf_culprit.key.urlsafe())
+    response = self.test_app.get('/culprit?key=%s&format=json' %
+                                 wf_culprit.key.urlsafe())
     self.assertEqual(200, response.status_int)
     self.assertEqual(expected_result, response.json_body)

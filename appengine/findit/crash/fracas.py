@@ -1,7 +1,6 @@
 # Copyright 2016 The Chromium Authors. All rights reserved.
 # Use of this source code is governed by a BSD-style license that can be
 # found in the LICENSE file.
-
 """Process crashes from Chrome crash server and find culprits for them."""
 
 import logging
@@ -14,8 +13,8 @@ from crash.project_classifier import ProjectClassifier
 from crash.component_classifier import ComponentClassifier
 
 
-def FindCulpritForChromeCrash(signature, platform,
-                              stack_trace, crashed_version, historic_metadata):
+def FindCulpritForChromeCrash(signature, platform, stack_trace, crashed_version,
+                              historic_metadata):
   """Finds culprits for a Chrome crash.
 
   Args:
@@ -85,32 +84,30 @@ def FindCulpritForChromeCrash(signature, platform,
                  first_bad_version)
 
     # Get regression deps and crash deps.
-    regression_deps_rolls = chromium_deps.GetDEPSRollsDict(
-        last_good_version, first_bad_version, platform)
+    regression_deps_rolls = chromium_deps.GetDEPSRollsDict(last_good_version,
+                                                           first_bad_version,
+                                                           platform)
 
-  culprit_results = findit_for_crash.FindItForCrash(
-      stacktrace, regression_deps_rolls, crash_deps)
+  culprit_results = findit_for_crash.FindItForCrash(stacktrace,
+                                                    regression_deps_rolls,
+                                                    crash_deps)
 
   crash_stack = stacktrace.crash_stack
-  suspected_project = ProjectClassifier().Classify(
-      culprit_results, crash_stack)
-  suspected_components = ComponentClassifier().Classify(
-      culprit_results, crash_stack)
+  suspected_project = ProjectClassifier().Classify(culprit_results, crash_stack)
+  suspected_components = ComponentClassifier().Classify(culprit_results,
+                                                        crash_stack)
 
   culprit_results_list = [result.ToDict() for result in culprit_results]
 
-  return (
-      {
-          'found': (bool(suspected_project) or bool(suspected_components) or
-                    bool(culprit_results_list)),
-          'regression_range': regression_versions,
-          'suspected_project': suspected_project,
-          'suspected_components': suspected_components,
-          'suspected_cls': culprit_results_list,
-      },
-      {
-          'found_suspects': bool(culprit_results_list),
-          'has_regression_range': bool(regression_versions),
-          'solution': 'core_algorithm',
-      }
-  )
+  return ({
+      'found': (bool(suspected_project) or bool(suspected_components) or
+                bool(culprit_results_list)),
+      'regression_range': regression_versions,
+      'suspected_project': suspected_project,
+      'suspected_components': suspected_components,
+      'suspected_cls': culprit_results_list,
+  }, {
+      'found_suspects': bool(culprit_results_list),
+      'has_regression_range': bool(regression_versions),
+      'solution': 'core_algorithm',
+  })

@@ -14,7 +14,8 @@ from waterfall import try_job_pipeline
 from waterfall.try_job_type import TryJobType
 
 
-def _GetReliableTargetedTests(targeted_tests, classified_tests_by_step,
+def _GetReliableTargetedTests(targeted_tests,
+                              classified_tests_by_step,
                               force_try_job=False):
   """Returns a dict containing a list of reliable tests for each failed step."""
   reliable_tests = defaultdict(list)
@@ -27,9 +28,9 @@ def _GetReliableTargetedTests(targeted_tests, classified_tests_by_step,
       classified_tests = classified_tests_by_step[step_name][1]
 
       for test in tests:
-      # If the step is swarming but there is no result for it, it's highly
-      # likely that there is some error with the task.
-      # Thus skip this step for no insights from task to avoid false positive.
+        # If the step is swarming but there is no result for it, it's highly
+        # likely that there is some error with the task.
+        # Thus skip this step for no insights from task to avoid false positive.
         if test in classified_tests.get('reliable_tests', []):
           reliable_tests[step_name_no_platform].append(test)
     elif force_try_job:
@@ -47,12 +48,12 @@ class RunTryJobForReliableFailurePipeline(BasePipeline):
   """
 
   # Arguments number differs from overridden method - pylint: disable=W0221
-  def run(
-      self, master_name, builder_name, build_number, good_revision,
-      bad_revision, blame_list, try_job_type, compile_targets, targeted_tests,
-      suspected_revisions, force_try_job, *classified_tests_by_step):
-    """
-    Args:
+  def run(self, master_name, builder_name, build_number, good_revision,
+          bad_revision, blame_list, try_job_type, compile_targets,
+          targeted_tests, suspected_revisions, force_try_job,
+          *classified_tests_by_step):
+    """Args:
+
       master_name (str): Name of the master.
       builder_name (str): Name of the builder.
       build_number (int): Number of the current failed build.
@@ -71,14 +72,15 @@ class RunTryJobForReliableFailurePipeline(BasePipeline):
           ..]
     """
     if try_job_type == TryJobType.TEST:
-      targeted_tests = _GetReliableTargetedTests(
-          targeted_tests, dict(classified_tests_by_step), force_try_job)
+      targeted_tests = _GetReliableTargetedTests(targeted_tests,
+                                                 dict(classified_tests_by_step),
+                                                 force_try_job)
 
     if targeted_tests or try_job_type == TryJobType.COMPILE:
       new_try_job_pipeline = try_job_pipeline.TryJobPipeline(
-          master_name, builder_name, build_number, good_revision,
-          bad_revision, blame_list, try_job_type, compile_targets,
-          targeted_tests, suspected_revisions)
+          master_name, builder_name, build_number, good_revision, bad_revision,
+          blame_list, try_job_type, compile_targets, targeted_tests,
+          suspected_revisions)
 
       new_try_job_pipeline.target = appengine_util.GetTargetNameForModule(
           constants.WATERFALL_BACKEND)
@@ -88,8 +90,7 @@ class RunTryJobForReliableFailurePipeline(BasePipeline):
                    new_try_job_pipeline.pipeline_status_path)
     else:  # pragma: no cover
       # No need to start try job, mark it as skipped.
-      try_job_result = WfTryJob.Get(
-          master_name, builder_name, build_number)
+      try_job_result = WfTryJob.Get(master_name, builder_name, build_number)
       if try_job_result:
         try_job_result.status = analysis_status.SKIPPED
         try_job_result.put()

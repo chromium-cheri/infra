@@ -26,9 +26,9 @@ def _GetSwarmingTaskName(ref_task_id):  # pragma: no cover.
       ref_task_id, datetime.utcnow().strftime('%Y-%m-%d %H:%M:%S %f'))
 
 
-def _CreateNewSwarmingTaskRequest(
-    ref_task_id, ref_request, master_name, builder_name, build_number,
-    step_name, tests, iterations):
+def _CreateNewSwarmingTaskRequest(ref_task_id, ref_request, master_name,
+                                  builder_name, build_number, step_name, tests,
+                                  iterations):
   """Returns a SwarmingTaskRequest instance to run the given tests only."""
   # Make a copy of the referred request and drop or overwrite some fields.
   new_request = copy.deepcopy(ref_request)
@@ -69,12 +69,12 @@ def _CreateNewSwarmingTaskRequest(
 
 @ndb.transactional
 def _NeedANewSwarmingTask(master_name, builder_name, build_number, step_name):
-  swarming_task = WfSwarmingTask.Get(
-      master_name, builder_name, build_number, step_name)
+  swarming_task = WfSwarmingTask.Get(master_name, builder_name, build_number,
+                                     step_name)
 
   if not swarming_task:
-    swarming_task = WfSwarmingTask.Create(
-        master_name, builder_name, build_number, step_name)
+    swarming_task = WfSwarmingTask.Create(master_name, builder_name,
+                                          build_number, step_name)
     swarming_task.status = analysis_status.PENDING
     swarming_task.put()
     return True
@@ -87,8 +87,8 @@ def _NeedANewSwarmingTask(master_name, builder_name, build_number, step_name):
 def _GetSwarmingTaskId(master_name, builder_name, build_number, step_name):
   deadline = time.time() + 5 * 60  # Wait for 5 minutes.
   while time.time() < deadline:
-    swarming_task = WfSwarmingTask.Get(
-        master_name, builder_name, build_number, step_name)
+    swarming_task = WfSwarmingTask.Get(master_name, builder_name, build_number,
+                                       step_name)
 
     if not swarming_task:  # pragma: no cover. Pipeline will retry.
       raise Exception('Swarming task was deleted unexpectedly!!!')
@@ -123,10 +123,10 @@ class TriggerSwarmingTaskPipeline(BasePipeline):
       task_id (str): The new Swarming task that re-run the given tests.
     """
     # Check if a new Swarming Task is really needed.
-    if not _NeedANewSwarmingTask(
-        master_name, builder_name, build_number, step_name):
-      return _GetSwarmingTaskId(
-          master_name, builder_name, build_number, step_name)
+    if not _NeedANewSwarmingTask(master_name, builder_name, build_number,
+                                 step_name):
+      return _GetSwarmingTaskId(master_name, builder_name, build_number,
+                                step_name)
 
     assert tests
 
@@ -139,22 +139,22 @@ class TriggerSwarmingTaskPipeline(BasePipeline):
     ref_task_id = swarming_task_items[0]['task_id']
 
     # 1. Retrieve Swarming task parameters from a given Swarming task id.
-    ref_request = swarming_util.GetSwarmingTaskRequest(
-        ref_task_id, http_client)
+    ref_request = swarming_util.GetSwarmingTaskRequest(ref_task_id, http_client)
 
     # 2. Update/Overwrite parameters for the re-run.
     iterations_to_rerun = waterfall_config.GetSwarmingSettings().get(
         'iterations_to_rerun')
-    new_request = _CreateNewSwarmingTaskRequest(
-        ref_task_id, ref_request, master_name, builder_name, build_number,
-        step_name, tests, iterations_to_rerun)
+    new_request = _CreateNewSwarmingTaskRequest(ref_task_id, ref_request,
+                                                master_name, builder_name,
+                                                build_number, step_name, tests,
+                                                iterations_to_rerun)
 
     # 3. Trigger a new Swarming task to re-run the failed tests.
     task_id = swarming_util.TriggerSwarmingTask(new_request, http_client)
 
     # Save the task id.
-    swarming_task = WfSwarmingTask.Get(
-        master_name, builder_name, build_number, step_name)
+    swarming_task = WfSwarmingTask.Get(master_name, builder_name, build_number,
+                                       step_name)
     swarming_task.task_id = task_id
     swarming_task.parameters['tests'] = tests
     swarming_task.parameters['iterations_to_rerun'] = iterations_to_rerun

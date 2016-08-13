@@ -4,7 +4,6 @@
 
 from google.appengine.api.app_identity import app_identity
 
-
 _EMAIL_SCOPE = 'https://www.googleapis.com/auth/userinfo.email'
 
 

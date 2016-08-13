@@ -61,10 +61,11 @@ class ProcessSwarmingTaskResultPipeline(BasePipeline):
   """
 
   HTTP_CLIENT = HttpClient()
+
   # Arguments number differs from overridden method - pylint: disable=W0221
   def run(self, master_name, builder_name, build_number, step_name):
-    """
-    Args:
+    """Args:
+
       master_name (str): The master name.
       builder_name (str): The builder name.
       build_number (str): The build number.
@@ -85,20 +86,19 @@ class ProcessSwarmingTaskResultPipeline(BasePipeline):
     tests_statuses = {}
     step_name_no_platform = None
 
-    task = WfSwarmingTask.Get(
-        master_name, builder_name, build_number, step_name)
+    task = WfSwarmingTask.Get(master_name, builder_name, build_number,
+                              step_name)
     task_id = task.task_id
     while not task_completed:
       # Keeps monitoring the swarming task, waits for it to complete.
-      data = swarming_util.GetSwarmingTaskResultById(
-          task_id, self.HTTP_CLIENT)
+      data = swarming_util.GetSwarmingTaskResultById(task_id, self.HTTP_CLIENT)
       task_state = data['state']
       step_name_no_platform = swarming_util.GetTagValue(
           data.get('tags', {}), 'ref_name')
       if task_state not in swarming_util.STATES_RUNNING:
         task_completed = True
-        task = WfSwarmingTask.Get(
-            master_name, builder_name, build_number, step_name)
+        task = WfSwarmingTask.Get(master_name, builder_name, build_number,
+                                  step_name)
         if task_state == swarming_util.STATE_COMPLETED:
           outputs_ref = data.get('outputs_ref')
           output_json = swarming_util.GetSwarmingTaskFailureLog(
@@ -109,8 +109,7 @@ class ProcessSwarmingTaskResultPipeline(BasePipeline):
           task.tests_statuses = tests_statuses
         else:
           task.status = analysis_status.ERROR
-          logging.error('Swarming task stopped with status: %s' % (
-              task_state))
+          logging.error('Swarming task stopped with status: %s', (task_state))
         priority_str = swarming_util.GetTagValue(
             data.get('tags', {}), 'priority')
         if priority_str:
@@ -120,8 +119,8 @@ class ProcessSwarmingTaskResultPipeline(BasePipeline):
         if task_state == 'RUNNING' and not task_started:
           # swarming task just starts, update status.
           task_started = True
-          task = WfSwarmingTask.Get(
-              master_name, builder_name, build_number, step_name)
+          task = WfSwarmingTask.Get(master_name, builder_name, build_number,
+                                    step_name)
           task.status = analysis_status.RUNNING
           task.put()
 
@@ -129,16 +128,16 @@ class ProcessSwarmingTaskResultPipeline(BasePipeline):
 
       if time.time() > deadline:
         # Updates status as ERROR.
-        task = WfSwarmingTask.Get(
-            master_name, builder_name, build_number, step_name)
+        task = WfSwarmingTask.Get(master_name, builder_name, build_number,
+                                  step_name)
         task.status = analysis_status.ERROR
         task.put()
-        logging.error('Swarming task timed out after %d hours.' % timeout_hours)
+        logging.error('Swarming task timed out after %d hours.', timeout_hours)
         break  # Stops the loop and return.
 
     # Update swarming task metadate.
-    task = WfSwarmingTask.Get(
-        master_name, builder_name, build_number, step_name)
+    task = WfSwarmingTask.Get(master_name, builder_name, build_number,
+                              step_name)
     task.created_time = _ConvertDateTime(data.get('created_ts'))
     task.started_time = _ConvertDateTime(data.get('started_ts'))
     task.completed_time = _ConvertDateTime(data.get('completed_ts'))

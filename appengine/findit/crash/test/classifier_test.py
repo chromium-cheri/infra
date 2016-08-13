@@ -33,13 +33,13 @@ class DummyClassifier(classifier.Classifier):
 class ClassifierTest(CrashTestCase):
 
   def testDefaultRankFunction(self):
-    self.assertEqual(classifier.DefaultRankFunction(
-        classifier.ClassOccurrenceInfo('c1', [0])),
-        (-1, 0))
+    self.assertEqual(
+        classifier.DefaultRankFunction(
+            classifier.ClassOccurrenceInfo('c1', [0])), (-1, 0))
 
-    self.assertEqual(classifier.DefaultRankFunction(
-        classifier.ClassOccurrenceInfo('c1', [0, 1])),
-        (-float('inf'), 0))
+    self.assertEqual(
+        classifier.DefaultRankFunction(
+            classifier.ClassOccurrenceInfo('c1', [0, 1])), (-float('inf'), 0))
 
   def testClassifyCrashStack(self):
     dummy_classifier = DummyClassifier()
@@ -67,11 +67,9 @@ class ClassifierTest(CrashTestCase):
 
     result = Result(self.GetDummyChangeLog(), 'src/')
     result.file_to_stack_infos = {
-        'f0.cc': [(StackFrame(
-            0, 'src/', 'a::c(p* &d)', 'f0.cc', 'src/f0.cc', [177]), 0)]
+        'f0.cc': [(StackFrame(0, 'src/', 'a::c(p* &d)', 'f0.cc', 'src/f0.cc',
+                              [177]), 0)]
     }
 
-    self.assertEqual(dummy_classifier.Classify([result], CallStack(0)),
-                     'class_3')
-
-
+    self.assertEqual(
+        dummy_classifier.Classify([result], CallStack(0)), 'class_3')

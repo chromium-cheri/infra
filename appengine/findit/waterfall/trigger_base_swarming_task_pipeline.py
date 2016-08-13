@@ -15,12 +15,11 @@ from model import analysis_status
 from waterfall import swarming_util
 from waterfall import waterfall_config
 
-
 SLEEP_TIME_SECONDS = 10
-DEADLINE_SECONDS = 5 * 60 # 5 minutes.
+DEADLINE_SECONDS = 5 * 60  # 5 minutes.
 
 
-class TriggerBaseSwarmingTaskPipeline(BasePipeline): #pragma: no cover.
+class TriggerBaseSwarmingTaskPipeline(BasePipeline):  #pragma: no cover.
   """A pipeline to trigger a Swarming task to re-run selected tests of a step.
 
   This pipeline only supports test steps that run on Swarming and support the
@@ -32,7 +31,7 @@ class TriggerBaseSwarmingTaskPipeline(BasePipeline): #pragma: no cover.
         ref_task_id, datetime.utcnow().strftime('%Y-%m-%d %H:%M:%S %f'))
 
   def _CreateNewSwarmingTaskRequest(self, ref_task_id, ref_request, master_name,
-                                    builder_name, build_number,step_name,
+                                    builder_name, build_number, step_name,
                                     tests, iterations):
     """Returns a SwarmingTaskRequest instance to run the given tests only."""
     # Make a copy of the referred request and drop or overwrite some fields.
@@ -75,8 +74,7 @@ class TriggerBaseSwarmingTaskPipeline(BasePipeline): #pragma: no cover.
     #returns an array you can pass into _GetSwarmingTask, _CreateSwarmingTask,
     #_NeedANewSwarmingTask as the arguments
     #Should be overwritten in child method
-    raise NotImplementedError(
-        '_GetArgs should be implemented in child class')
+    raise NotImplementedError('_GetArgs should be implemented in child class')
 
   def _GetSwarmingTask(self):
     # Get the appropriate kind of Swarming Task (Wf or Flake)
@@ -139,8 +137,8 @@ class TriggerBaseSwarmingTaskPipeline(BasePipeline): #pragma: no cover.
     Returns:
       task_id (str): The new Swarming task that re-run the given tests.
    """
-    call_args = self._GetArgs(master_name, builder_name,
-                              build_number, step_name, tests)
+    call_args = self._GetArgs(master_name, builder_name, build_number,
+                              step_name, tests)
     # Check if a new Swarming Task is really needed.
     if not self._NeedANewSwarmingTask(*call_args):
       return self._GetSwarmingTaskId(*call_args)
@@ -154,15 +152,15 @@ class TriggerBaseSwarmingTaskPipeline(BasePipeline): #pragma: no cover.
     ref_task_id = swarming_task_items[0]['task_id']
 
     # 1. Retrieve Swarming task parameters from a given Swarming task id.
-    ref_request = swarming_util.GetSwarmingTaskRequest(
-        ref_task_id, http_client)
+    ref_request = swarming_util.GetSwarmingTaskRequest(ref_task_id, http_client)
 
     # 2. Update/Overwrite parameters for the re-run.
     iterations_to_rerun = self._GetIterationsToRerun()
 
-    new_request = self._CreateNewSwarmingTaskRequest(
-        ref_task_id, ref_request, master_name, builder_name, build_number,
-        step_name, tests, iterations_to_rerun)
+    new_request = self._CreateNewSwarmingTaskRequest(ref_task_id, ref_request,
+                                                     master_name, builder_name,
+                                                     build_number, step_name,
+                                                     tests, iterations_to_rerun)
 
     # 3. Trigger a new Swarming task to re-run the failed tests.
     task_id = swarming_util.TriggerSwarmingTask(new_request, http_client)

@@ -70,8 +70,10 @@ class IdentifyCulpritPipeline(BasePipeline):
     builder_name = failure_info['builder_name']
     build_number = failure_info['build_number']
 
-    analysis_result = build_failure_analysis.AnalyzeBuildFailure(
-        failure_info, change_logs, deps_info, signals)
+    analysis_result = build_failure_analysis.AnalyzeBuildFailure(failure_info,
+                                                                 change_logs,
+                                                                 deps_info,
+                                                                 signals)
     analysis = WfAnalysis.Get(master_name, builder_name, build_number)
     analysis.build_completed = build_completed
     analysis.result = analysis_result

@@ -16,7 +16,7 @@ from waterfall import identify_culprit_pipeline
 
 class ListAnalysesTest(testing.AppengineTestCase):
   app_module = webapp2.WSGIApplication(
-      [('/list-analyses', list_analyses.ListAnalyses), ], debug=True)
+      [('/list-analyses', list_analyses.ListAnalyses),], debug=True)
 
   def setUp(self):
     super(ListAnalysesTest, self).setUp()
@@ -37,6 +37,7 @@ class ListAnalysesTest(testing.AppengineTestCase):
     """Create and store dummy data."""
     analyses = []
     stored_dates = {}
+
     def StoreTestBuildDate(analysis_number, start_time):
       if datetime:  # pragma: no cover
         stored_dates[analysis_number] = start_time.strftime(
@@ -58,197 +59,190 @@ class ListAnalysesTest(testing.AppengineTestCase):
 
     analyses[2].build_start_time = datetime.datetime.utcnow()
     StoreTestBuildDate(2, analyses[2].build_start_time)
-    analyses[7].build_start_time = (datetime.datetime.utcnow()
-        - datetime.timedelta(6))
+    analyses[7].build_start_time = (
+        datetime.datetime.utcnow() - datetime.timedelta(6))
     StoreTestBuildDate(7, analyses[7].build_start_time)
-    analyses[10].build_start_time = (datetime.datetime.utcnow()
-        - datetime.timedelta(4))
+    analyses[10].build_start_time = (
+        datetime.datetime.utcnow() - datetime.timedelta(4))
     StoreTestBuildDate(10, analyses[10].build_start_time)
 
     analyses[1].result = {
-       'failures': [
-           {
-               'step_name': 'b',
-               'first_failure': 1,
-               'last_pass': None,
-               'suspected_cls': [
-                   {
-                       'build_number': 1,
-                       'repo_name': 'chromium',
-                       'revision': 'r99_1',
-                       'commit_position': None,
-                       'url': None,
-                       'score': 5,
-                       'hints': {
-                           'added x/y/f99_1.cc (and it was in log)': 5,
-                       },
-                   }
-               ],
-           }
-       ]
+        'failures': [
+            {
+                'step_name': 'b',
+                'first_failure': 1,
+                'last_pass': None,
+                'suspected_cls': [
+                    {
+                        'build_number': 1,
+                        'repo_name': 'chromium',
+                        'revision': 'r99_1',
+                        'commit_position': None,
+                        'url': None,
+                        'score': 5,
+                        'hints': {
+                            'added x/y/f99_1.cc (and it was in log)': 5,
+                        },
+                    }
+                ],
+            }
+        ]
     }
 
     analyses[2].result = {
-       'failures': [
-           {
-               'step_name': 'a',
-               'first_failure': 2,
-               'last_pass': None,
-               'suspected_cls': [],
-           },
-           {
-               'step_name': 'b',
-               'first_failure': 1,
-               'last_pass': None,
-               'suspected_cls': [],
-           }
-       ]
+        'failures': [
+            {
+                'step_name': 'a',
+                'first_failure': 2,
+                'last_pass': None,
+                'suspected_cls': [],
+            }, {
+                'step_name': 'b',
+                'first_failure': 1,
+                'last_pass': None,
+                'suspected_cls': [],
+            }
+        ]
     }
 
     analyses[3].result = {
-       'failures': [
-           {
-               'step_name': 'a',
-               'first_failure': 3,
-               'last_pass': None,
-               'suspected_cls': [],
-           },
-           {
-               'step_name': 'b',
-               'first_failure': 2,
-               'last_pass': None,
-               'suspected_cls': [],
-           }
-       ]
+        'failures': [
+            {
+                'step_name': 'a',
+                'first_failure': 3,
+                'last_pass': None,
+                'suspected_cls': [],
+            }, {
+                'step_name': 'b',
+                'first_failure': 2,
+                'last_pass': None,
+                'suspected_cls': [],
+            }
+        ]
     }
 
     analyses[7].result = {
-       'failures': [
-           {
-               'step_name': 'a',
-               'first_failure': 7,
-               'last_pass': None,
-               'suspected_cls': [
-                   {
-                       'build_number': 7,
-                       'repo_name': 'chromium',
-                       'revision': 'r99_2',
-                       'commit_position': None,
-                       'url': None,
-                       'score': 1,
-                       'hints': {
-                           'modified f99_2.cc (and it was in log)': 1,
-                       },
-                   },
-                   {
-                       'build_number': 7,
-                       'repo_name': 'chromium',
-                       'revision': 'r99_6',
-                       'commit_position': None,
-                       'url': None,
-                       'score': 5,
-                       'hints': {
-                           'added x/y/f99_7.cc (and it was in log)': 5,
-                       },
-                   }
-               ],
-           },
-           {
-               'step_name': 'b',
-               'first_failure': 7,
-               'last_pass': None,
-               'suspected_cls': [
-                   {
-                       'build_number': 7,
-                       'repo_name': 'chromium',
-                       'revision': 'r99_1',
-                       'commit_position': None,
-                       'url': 'https://chromium.googlesource.com/chromium/'
-                              'src/r99_1',
-                       'score': 5,
-                       'hints': {
-                           'added x/y/f99_1.cc (and it was in log)': 5,
-                       },
-                   }
-               ],
-           }
-       ]
+        'failures': [
+            {
+                'step_name': 'a',
+                'first_failure': 7,
+                'last_pass': None,
+                'suspected_cls': [
+                    {
+                        'build_number': 7,
+                        'repo_name': 'chromium',
+                        'revision': 'r99_2',
+                        'commit_position': None,
+                        'url': None,
+                        'score': 1,
+                        'hints': {
+                            'modified f99_2.cc (and it was in log)': 1,
+                        },
+                    }, {
+                        'build_number': 7,
+                        'repo_name': 'chromium',
+                        'revision': 'r99_6',
+                        'commit_position': None,
+                        'url': None,
+                        'score': 5,
+                        'hints': {
+                            'added x/y/f99_7.cc (and it was in log)': 5,
+                        },
+                    }
+                ],
+            }, {
+                'step_name': 'b',
+                'first_failure': 7,
+                'last_pass': None,
+                'suspected_cls': [
+                    {
+                        'build_number': 7,
+                        'repo_name': 'chromium',
+                        'revision': 'r99_1',
+                        'commit_position': None,
+                        'url': 'https://chromium.googlesource.com/chromium/'
+                               'src/r99_1',
+                        'score': 5,
+                        'hints': {
+                            'added x/y/f99_1.cc (and it was in log)': 5,
+                        },
+                    }
+                ],
+            }
+        ]
     }
 
     analyses[9].result = {
-       'failures': [
-           {
-               'step_name': 'a',
-               'first_failure': 9,
-               'last_pass': None,
-               'suspected_cls': [],
-           },
-           {
-               'step_name': 'b',
-               'first_failure': 9,
-               'last_pass': None,
-               'suspected_cls': [
-                   {
-                       'build_number': 9,
-                       'repo_name': 'chromium',
-                       'revision': 'r99_9',
-                       'commit_position': None,
-                       'url': None,
-                       'score': 1,
-                       'hints': {
-                           'modified f99_9.cc (and it was in log)': 1,
-                       },
-                   }
-               ],
-           }
-       ]
+        'failures': [
+            {
+                'step_name': 'a',
+                'first_failure': 9,
+                'last_pass': None,
+                'suspected_cls': [],
+            }, {
+                'step_name': 'b',
+                'first_failure': 9,
+                'last_pass': None,
+                'suspected_cls': [
+                    {
+                        'build_number': 9,
+                        'repo_name': 'chromium',
+                        'revision': 'r99_9',
+                        'commit_position': None,
+                        'url': None,
+                        'score': 1,
+                        'hints': {
+                            'modified f99_9.cc (and it was in log)': 1,
+                        },
+                    }
+                ],
+            }
+        ]
     }
 
     analyses[10].result = {
-       'failures': [
-           {
-               'step_name': 'a',
-               'first_failure': 10,
-               'last_pass': None,
-               'suspected_cls': [
-                   {
-                       'build_number': 10,
-                       'repo_name': 'chromium',
-                       'revision': 'r99_10',
-                       'commit_position': None,
-                       'url': None,
-                       'score': 5,
-                       'hints': {
-                           'added x/f99_10.cc (and it was in log)': 5,
-                       },
-                   }
-               ],
-           },
-           {
-               'step_name': 'b',
-               'first_failure': 10,
-               'last_pass': None,
-               'suspected_cls': [{
-                       'build_number': 10,
-                       'repo_name': 'chromium',
-                       'revision': 'r99_10',
-                       'commit_position': None,
-                       'url': None,
-                       'score': 1,
-                       'hints': {
-                           'modified x/f99_9.cc (and it was in log)': 1,
-                       },
-                   }
-               ],
-           }
-       ]
+        'failures': [
+            {
+                'step_name': 'a',
+                'first_failure': 10,
+                'last_pass': None,
+                'suspected_cls': [
+                    {
+                        'build_number': 10,
+                        'repo_name': 'chromium',
+                        'revision': 'r99_10',
+                        'commit_position': None,
+                        'url': None,
+                        'score': 5,
+                        'hints': {
+                            'added x/f99_10.cc (and it was in log)': 5,
+                        },
+                    }
+                ],
+            }, {
+                'step_name': 'b',
+                'first_failure': 10,
+                'last_pass': None,
+                'suspected_cls': [{
+                    'build_number': 10,
+                    'repo_name': 'chromium',
+                    'revision': 'r99_10',
+                    'commit_position': None,
+                    'url': None,
+                    'score': 1,
+                    'hints': {
+                        'modified x/f99_9.cc (and it was in log)': 1,
+                    },
+                }],
+            }
+        ]
     }
 
     for analysis in analyses:
       analysis.suspected_cls = identify_culprit_pipeline._GetSuspectedCLs(
           analysis.result)
-      analysis.result_status = (identify_culprit_pipeline.
-          _GetResultAnalysisStatus(analysis.result))
+      analysis.result_status = (
+          identify_culprit_pipeline._GetResultAnalysisStatus(analysis.result))
       analysis.put()
 
     analyses[1].result_status = result_status.FOUND_INCORRECT
@@ -281,8 +275,7 @@ class ListAnalysesTest(testing.AppengineTestCase):
                     }
                 ],
                 'result_status': 'Correct - Found'
-            },
-            {
+            }, {
                 'master_name': 'm',
                 'builder_name': 'b',
                 'build_number': 1,
@@ -299,8 +292,7 @@ class ListAnalysesTest(testing.AppengineTestCase):
                     }
                 ],
                 'result_status': 'Incorrect - Found'
-            },
-            {
+            }, {
                 'master_name': 'm',
                 'builder_name': 'b',
                 'build_number': 3,
@@ -343,8 +335,7 @@ class ListAnalysesTest(testing.AppengineTestCase):
                     }
                 ],
                 'result_status': 'Incorrect - Found'
-            },
-            {
+            }, {
                 'master_name': 'm',
                 'builder_name': 'b',
                 'build_number': 3,
@@ -354,8 +345,7 @@ class ListAnalysesTest(testing.AppengineTestCase):
                 'status_description': 'Completed',
                 'suspected_cls': [],
                 'result_status': 'Incorrect - Not Found'
-            },
-            {
+            }, {
                 'master_name': 'm',
                 'builder_name': 'b',
                 'build_number': 7,
@@ -369,14 +359,12 @@ class ListAnalysesTest(testing.AppengineTestCase):
                         'revision': 'r99_2',
                         'commit_position': None,
                         'url': None
-                    },
-                    {
+                    }, {
                         'repo_name': 'chromium',
                         'revision': 'r99_6',
                         'commit_position': None,
                         'url': None
-                    },
-                    {
+                    }, {
                         'repo_name': 'chromium',
                         'revision': 'r99_1',
                         'commit_position': None,
@@ -385,8 +373,7 @@ class ListAnalysesTest(testing.AppengineTestCase):
                     }
                 ],
                 'result_status': 'Untriaged - Found'
-            },
-            {
+            }, {
                 'master_name': 'm',
                 'builder_name': 'b',
                 'build_number': 9,
@@ -403,8 +390,7 @@ class ListAnalysesTest(testing.AppengineTestCase):
                     }
                 ],
                 'result_status': 'Untriaged - Found'
-            },
-            {
+            }, {
                 'master_name': 'm',
                 'builder_name': 'b',
                 'build_number': 2,
@@ -447,8 +433,7 @@ class ListAnalysesTest(testing.AppengineTestCase):
                     }
                 ],
                 'result_status': 'Correct - Found'
-            },
-            {
+            }, {
                 'master_name': 'm',
                 'builder_name': 'b',
                 'build_number': 1,
@@ -528,8 +513,7 @@ class ListAnalysesTest(testing.AppengineTestCase):
                 'status_description': 'Completed',
                 'suspected_cls': [],
                 'result_status': 'Untriaged - Not Found'
-            },
-            {
+            }, {
                 'master_name': 'chromium.linux',
                 'builder_name': 'Linux GN',
                 'build_number': 26120,

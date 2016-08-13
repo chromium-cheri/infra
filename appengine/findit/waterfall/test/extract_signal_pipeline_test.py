@@ -16,8 +16,7 @@ from waterfall.test import wf_testcase
 class ExtractSignalPipelineTest(wf_testcase.WaterfallTestCase):
   app_module = pipeline_handlers._APP
 
-  def _CreateAndSaveWfAnanlysis(
-      self, master_name, builder_name, build_number):
+  def _CreateAndSaveWfAnanlysis(self, master_name, builder_name, build_number):
     analysis = WfAnalysis.Create(master_name, builder_name, build_number)
     analysis.put()
 
@@ -76,13 +75,12 @@ class ExtractSignalPipelineTest(wf_testcase.WaterfallTestCase):
     step.log_data = self.ABC_TEST_FAILURE_LOG
     step.put()
 
-    step_log_url = buildbot.CreateStdioLogUrl(
-        master_name, builder_name, build_number, step_name)
+    step_log_url = buildbot.CreateStdioLogUrl(master_name, builder_name,
+                                              build_number, step_name)
     with self.mock_urlfetch() as urlfetch:
       urlfetch.register_handler(step_log_url, 'If used, test should fail!')
 
-    self._CreateAndSaveWfAnanlysis(
-        master_name, builder_name, build_number)
+    self._CreateAndSaveWfAnanlysis(master_name, builder_name, build_number)
 
     pipeline = ExtractSignalPipeline(self.FAILURE_INFO)
     signals = pipeline.run(self.FAILURE_INFO)
@@ -90,8 +88,8 @@ class ExtractSignalPipelineTest(wf_testcase.WaterfallTestCase):
     self.assertEqual(self.FAILURE_SIGNALS, signals)
 
   def MockGetStdiolog(self, master_name, builder_name, build_number, step_name):
-    step_log_url = buildbot.CreateStdioLogUrl(
-        master_name, builder_name, build_number, step_name)
+    step_log_url = buildbot.CreateStdioLogUrl(master_name, builder_name,
+                                              build_number, step_name)
     with self.mock_urlfetch() as urlfetch:
       urlfetch.register_handler(step_log_url, self.ABC_TEST_FAILURE_LOG)
 
@@ -102,8 +100,7 @@ class ExtractSignalPipelineTest(wf_testcase.WaterfallTestCase):
     step_name = 'abc_test'
 
     self.MockGetStdiolog(master_name, builder_name, build_number, step_name)
-    self._CreateAndSaveWfAnanlysis(
-        master_name, builder_name, build_number)
+    self._CreateAndSaveWfAnanlysis(master_name, builder_name, build_number)
 
     pipeline = ExtractSignalPipeline(self.FAILURE_INFO)
     pipeline.start()
@@ -112,12 +109,12 @@ class ExtractSignalPipelineTest(wf_testcase.WaterfallTestCase):
     step = WfStep.Create(master_name, builder_name, build_number, step_name)
     self.assertIsNotNone(step)
 
-  def _GetGtestResultLog(self,
-                         master_name, builder_name, build_number, step_name):
+  def _GetGtestResultLog(self, master_name, builder_name, build_number,
+                         step_name):
     file_name = os.path.join(
         os.path.dirname(__file__), 'data',
-        '%s_%s_%d_%s.json' % (master_name,
-                              builder_name, build_number, step_name))
+        '%s_%s_%d_%s.json' % (master_name, builder_name, build_number,
+                              step_name))
     with open(file_name, 'r') as f:
       return f.read()
 
@@ -134,11 +131,10 @@ class ExtractSignalPipelineTest(wf_testcase.WaterfallTestCase):
                             'a/b/u3s2.cc:110: Failure\n'
                             'a/b/u3s2.cc:110: Failure\n'
                             'a/b/u3s2.cc:110: Failure\n'
-                            'a/b/u3s2.cc:110: Failure\n'
-                           )
+                            'a/b/u3s2.cc:110: Failure\n')
 
-    step_log = self._GetGtestResultLog(
-        master_name, builder_name, build_number, step_name)
+    step_log = self._GetGtestResultLog(master_name, builder_name, build_number,
+                                       step_name)
 
     failed_test_log = extract_signal_pipeline._GetReliableTestFailureLog(
         step_log)
@@ -152,8 +148,8 @@ class ExtractSignalPipelineTest(wf_testcase.WaterfallTestCase):
 
     expected_failure_log = 'flaky'
 
-    step_log = self._GetGtestResultLog(
-        master_name, builder_name, build_number, step_name)
+    step_log = self._GetGtestResultLog(master_name, builder_name, build_number,
+                                       step_name)
 
     failed_test_log = extract_signal_pipeline._GetReliableTestFailureLog(
         step_log)
@@ -167,8 +163,8 @@ class ExtractSignalPipelineTest(wf_testcase.WaterfallTestCase):
 
     expected_failure_log = 'invalid'
 
-    step_log = self._GetGtestResultLog(
-        master_name, builder_name, build_number, step_name)
+    step_log = self._GetGtestResultLog(master_name, builder_name, build_number,
+                                       step_name)
 
     failed_test_log = extract_signal_pipeline._GetReliableTestFailureLog(
         step_log)
@@ -187,18 +183,14 @@ class ExtractSignalPipelineTest(wf_testcase.WaterfallTestCase):
     # go to step log first when both logs exist.
     self.MockGetStdiolog(master_name, builder_name, build_number, step_name)
     self.MockGetGtestJsonResult()
-    self._CreateAndSaveWfAnanlysis(
-        master_name, builder_name, build_number)
+    self._CreateAndSaveWfAnanlysis(master_name, builder_name, build_number)
 
     pipeline = ExtractSignalPipeline(self.FAILURE_INFO)
     signals = pipeline.run(self.FAILURE_INFO)
 
     step = WfStep.Get(master_name, builder_name, build_number, step_name)
 
-    expected_files = {
-        'a/b/u2s1.cc': [567],
-        'a/b/u3s2.cc': [110]
-    }
+    expected_files = {'a/b/u2s1.cc': [567], 'a/b/u3s2.cc': [110]}
 
     self.assertIsNotNone(step)
     self.assertIsNotNone(step.log_data)
@@ -227,8 +219,7 @@ class ExtractSignalPipelineTest(wf_testcase.WaterfallTestCase):
 
     self.MockGetStdiolog(master_name, builder_name, build_number, step_name)
     self.MockGetGtestJsonResult()
-    self._CreateAndSaveWfAnanlysis(
-        master_name, builder_name, build_number)
+    self._CreateAndSaveWfAnanlysis(master_name, builder_name, build_number)
 
     pipeline = ExtractSignalPipeline()
     signals = pipeline.run(failure_info)
@@ -263,8 +254,7 @@ class ExtractSignalPipelineTest(wf_testcase.WaterfallTestCase):
 
     self.MockGetStdiolog(master_name, builder_name, build_number, step_name)
     self.MockGetGtestJsonResult()
-    self._CreateAndSaveWfAnanlysis(
-        master_name, builder_name, build_number)
+    self._CreateAndSaveWfAnanlysis(master_name, builder_name, build_number)
 
     pipeline = ExtractSignalPipeline()
     signals = pipeline.run(failure_info)
@@ -280,9 +270,7 @@ class ExtractSignalPipelineTest(wf_testcase.WaterfallTestCase):
     self.assertEqual(expected_files, signals['abc_test']['files'])
 
   def testBailOutIfNotAFailedBuild(self):
-    failure_info = {
-        'failed': False,
-    }
+    failure_info = {'failed': False,}
     expected_signals = {}
 
     pipeline = ExtractSignalPipeline()
@@ -367,8 +355,7 @@ class ExtractSignalPipelineTest(wf_testcase.WaterfallTestCase):
         }
     }
 
-    self._CreateAndSaveWfAnanlysis(
-        master_name, builder_name, build_number)
+    self._CreateAndSaveWfAnanlysis(master_name, builder_name, build_number)
 
     pipeline = ExtractSignalPipeline()
     signals = pipeline.run(failure_info)
@@ -419,8 +406,7 @@ class ExtractSignalPipelineTest(wf_testcase.WaterfallTestCase):
         }
     }
 
-    self._CreateAndSaveWfAnanlysis(
-        master_name, builder_name, build_number)
+    self._CreateAndSaveWfAnanlysis(master_name, builder_name, build_number)
 
     pipeline = ExtractSignalPipeline()
     signals = pipeline.run(failure_info)
@@ -455,8 +441,7 @@ class ExtractSignalPipelineTest(wf_testcase.WaterfallTestCase):
     self.MockGetStdiolog(master_name, builder_name, build_number,
                          supported_step_name)
     self.mock(buildbot, 'GetGtestResultLog', MockGetGtestResultLog)
-    self._CreateAndSaveWfAnanlysis(
-        master_name, builder_name, build_number)
+    self._CreateAndSaveWfAnanlysis(master_name, builder_name, build_number)
 
     pipeline = ExtractSignalPipeline()
     signals = pipeline.run(failure_info)

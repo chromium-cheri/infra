@@ -20,7 +20,6 @@ from model import analysis_status
 from model.crash.crash_config import CrashConfig
 from model.crash.fracas_crash_analysis import FracasCrashAnalysis
 
-
 # TODO(katesonia): Move these to config page.
 _SIGNATURE_BLACKLIST_MARKERS = ['[Android Java Exception]']
 _PLATFORM_RENAME = {'linux': 'unix'}
@@ -29,6 +28,7 @@ _FINDIT_FEEDBACK_URL_TEMPLATE = ('https://findit-for-me.googleplex.com/crash/'
 
 
 class FracasBasePipeline(BasePipeline):
+
   def __init__(self, crash_identifiers):
     super(FracasBasePipeline, self).__init__(crash_identifiers)
     self.crash_identifiers = crash_identifiers
@@ -38,6 +38,7 @@ class FracasBasePipeline(BasePipeline):
 
 
 class FracasAnalysisPipeline(FracasBasePipeline):
+
   def _SetErrorIfAborted(self, aborted):
     if not aborted:
       return
@@ -78,6 +79,7 @@ class FracasAnalysisPipeline(FracasBasePipeline):
 
 
 class PublishResultPipeline(FracasBasePipeline):
+
   def finalized(self):
     if self.was_aborted:  # pragma: no cover.
       logging.error('Failed to publish analysis result for %s',
@@ -91,6 +93,11 @@ class PublishResultPipeline(FracasBasePipeline):
       for cl in analysis_result['suspected_cls']:
         cl['confidence'] = round(cl['confidence'], 2)
         cl.pop('reason', None)
+
+    logging.info(
+        'Final result is: \n%s',
+        json.dumps(
+            analysis_result, indent=4, sort_keys=True))
 
     return {
         'crash_identifiers': crash_identifiers,
@@ -119,9 +126,8 @@ class FracasCrashWrapperPipeline(BasePipeline):
 
 
 @ndb.transactional
-def _NeedsNewAnalysis(
-    crash_identifiers, chrome_version, signature, client_id,
-    platform, stack_trace, channel, historical_metadata):
+def _NeedsNewAnalysis(crash_identifiers, chrome_version, signature, client_id,
+                      platform, stack_trace, channel, historical_metadata):
   analysis = FracasCrashAnalysis.Get(crash_identifiers)
   if analysis and not analysis.failed:
     # A new analysis is not needed if last one didn't complete or succeeded.
@@ -157,18 +163,23 @@ def _NeedsNewAnalysis(
   return True
 
 
-def ScheduleNewAnalysisForCrash(
-    crash_identifiers, chrome_version, signature, client_id,
-    platform, stack_trace, channel, historical_metadata,
-    queue_name=constants.DEFAULT_QUEUE):
+def ScheduleNewAnalysisForCrash(crash_identifiers,
+                                chrome_version,
+                                signature,
+                                client_id,
+                                platform,
+                                stack_trace,
+                                channel,
+                                historical_metadata,
+                                queue_name=constants.DEFAULT_QUEUE):
   """Schedules an analysis."""
   crash_config = CrashConfig.Get()
   if platform not in crash_config.fracas.get(
       'supported_platform_list_by_channel', {}).get(channel, []):
     # Bail out if either the channel or platform is not supported yet.
     logging.info('Ananlysis of channel %s, platform %s is not supported. '
-                 'No analysis is scheduled for %s',
-                 channel, platform, repr(crash_identifiers))
+                 'No analysis is scheduled for %s', channel, platform,
+                 repr(crash_identifiers))
     return False
 
   for blacklist_marker in _SIGNATURE_BLACKLIST_MARKERS:

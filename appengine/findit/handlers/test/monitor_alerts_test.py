@@ -30,9 +30,10 @@ class _MockedHttpClient(RetryHttpClient):
 
 
 class MonitorAlertsTest(wf_testcase.WaterfallTestCase):
-  app_module = webapp2.WSGIApplication([
-      ('/monitor-alerts', monitor_alerts.MonitorAlerts),
-  ], debug=True)
+  app_module = webapp2.WSGIApplication(
+      [
+          ('/monitor-alerts', monitor_alerts.MonitorAlerts),
+      ], debug=True)
 
   def setUp(self):
     super(MonitorAlertsTest, self).setUp()
@@ -157,20 +158,20 @@ class MonitorAlertsTest(wf_testcase.WaterfallTestCase):
 
     def MockGetLatestBuildFailures(*_):
       return build_failures
-    self.mock(
-        monitor_alerts, '_GetLatestBuildFailures', MockGetLatestBuildFailures)
+
+    self.mock(monitor_alerts, '_GetLatestBuildFailures',
+              MockGetLatestBuildFailures)
 
     expected_scheduled_analyses = [
-        ('m3', 'b3', 3, ['s3'], False,
-         constants.WATERFALL_ANALYSIS_QUEUE),
+        ('m3', 'b3', 3, ['s3'], False, constants.WATERFALL_ANALYSIS_QUEUE),
     ]
 
     scheduled_analyses = []
+
     def MockScheduleAnalysisIfNeeded(master_name, builder_name, build_number,
                                      failed_steps, force, queue_name):
-      scheduled_analyses.append(
-          (master_name, builder_name, build_number,
-           failed_steps, force, queue_name))
+      scheduled_analyses.append((master_name, builder_name, build_number,
+                                 failed_steps, force, queue_name))
 
     self.mock(build_failure_analysis_pipelines, 'ScheduleAnalysisIfNeeded',
               MockScheduleAnalysisIfNeeded)

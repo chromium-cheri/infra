@@ -2,8 +2,10 @@
 # Use of this source code is governed by a BSD-style license that can be
 # found in the LICENSE file.
 
+
 class FileChangeInfo(object):
   """Represents a file change (add/delete/modify/rename/copy/etc)."""
+
   def __init__(self, change_type, old_path, new_path):
     self.change_type = change_type
     self.old_path = old_path
@@ -18,16 +20,26 @@ class FileChangeInfo(object):
 
   @staticmethod
   def FromDict(info):
-    return FileChangeInfo(
-        info['change_type'], info['old_path'], info['new_path'])
+    return FileChangeInfo(info['change_type'], info['old_path'],
+                          info['new_path'])
 
 
 class ChangeLog(object):
   """Represents the change log of a revision."""
 
-  def __init__(self, author_name, author_email, author_time, committer_name,
-               committer_email, committer_time, revision, commit_position,
-               message, touched_files, commit_url, code_review_url=None,
+  def __init__(self,
+               author_name,
+               author_email,
+               author_time,
+               committer_name,
+               committer_email,
+               committer_time,
+               revision,
+               commit_position,
+               message,
+               touched_files,
+               commit_url,
+               code_review_url=None,
                reverted_revision=None):
     self.author_name = author_name
     self.author_email = author_email
@@ -46,19 +58,19 @@ class ChangeLog(object):
   def ToDict(self):
     """Returns the change log as a JSON object."""
     json_data = {
-      'author_name': self.author_name,
-      'author_email': self.author_email,
-      'author_time': self.author_time,
-      'committer_name': self.committer_name,
-      'committer_email': self.committer_email,
-      'committer_time': self.committer_time,
-      'revision': self.revision,
-      'commit_position': self.commit_position,
-      'touched_files': [],
-      'message': self.message,
-      'commit_url': self.commit_url,
-      'code_review_url': self.code_review_url,
-      'reverted_revision': self.reverted_revision,
+        'author_name': self.author_name,
+        'author_email': self.author_email,
+        'author_time': self.author_time,
+        'committer_name': self.committer_name,
+        'committer_email': self.committer_email,
+        'committer_time': self.committer_time,
+        'revision': self.revision,
+        'commit_position': self.commit_position,
+        'touched_files': [],
+        'message': self.message,
+        'commit_url': self.commit_url,
+        'code_review_url': self.code_review_url,
+        'reverted_revision': self.reverted_revision,
     }
     for touched_file in self.touched_files:
       json_data['touched_files'].append(touched_file.ToDict())
@@ -71,10 +83,9 @@ class ChangeLog(object):
     for touched_file_info in info['touched_files']:
       touched_files.append(FileChangeInfo.FromDict(touched_file_info))
 
-    return ChangeLog(
-        info['author_name'], info['author_email'], info['author_time'],
-        info['committer_name'], info['committer_email'], info['committer_time'],
-        info['revision'], info['commit_position'], info['message'],
-        touched_files, info['commit_url'], info['code_review_url'],
-        info['reverted_revision']
-    )
+    return ChangeLog(info['author_name'], info['author_email'],
+                     info['author_time'], info['committer_name'],
+                     info['committer_email'], info['committer_time'],
+                     info['revision'], info['commit_position'], info['message'],
+                     touched_files, info['commit_url'], info['code_review_url'],
+                     info['reverted_revision'])

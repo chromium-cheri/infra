@@ -9,43 +9,31 @@ from google.appengine.api import users
 from common.findit_testcase import FinditTestCase
 from model.crash.crash_config import CrashConfig
 
-
 DUMMY_COMPILED_COMPONENT_PATTERNS = {
-    "path_function_component": [
+    'path_function_component': [
         [
-          re.compile("src/comp1.*"),
-          None,
-          "Comp1>Dummy"
+            re.compile('src/comp1.*'), None, 'Comp1>Dummy'
         ],
         [
-          re.compile("src/comp2.*"),
-          re.compile("func2.*"),
-          "Comp2>Dummy"
+            re.compile('src/comp2.*'), re.compile('func2.*'), 'Comp2>Dummy'
         ],
     ],
-    "top_n": 4
+    'top_n': 4
 }
-
 
 DUMMY_COMPONENT_PATTERNS = {
-    "path_function_component": [
+    'path_function_component': [
         [
-          "src/comp1.*",
-          "",
-          "Comp1>Dummy"
+            'src/comp1.*', '', 'Comp1>Dummy'
         ],
         [
-          "src/comp2.*",
-          "func2.*",
-          "Comp2>Dummy"
+            'src/comp2.*', 'func2.*', 'Comp2>Dummy'
         ],
     ],
-    "top_n": 4
+    'top_n': 4
 }
 
-CONFIG_DATA = {
-    'component_classifier': DUMMY_COMPONENT_PATTERNS,
-}
+CONFIG_DATA = {'component_classifier': DUMMY_COMPONENT_PATTERNS,}
 
 
 class CrashAnalysisTest(FinditTestCase):
@@ -57,11 +45,12 @@ class CrashAnalysisTest(FinditTestCase):
 
   def _VerifyTwoCompiledComponentClassifierEqual(self, setting1, setting2):
     self.assertEqual(setting1['top_n'], setting2['top_n'])
-    self.assertEqual(len(setting1['path_function_component']),
-                     len(setting2['path_function_component']))
+    self.assertEqual(
+        len(setting1['path_function_component']),
+        len(setting2['path_function_component']))
 
-    for i, (path1, function1, component1) in enumerate(
-        setting1['path_function_component']):
+    for i, (path1, function1,
+            component1) in enumerate(setting1['path_function_component']):
       path2, function2, component2 = setting2['path_function_component'][i]
       self.assertEqual(path1.pattern, path2.pattern)
       if not function1:
@@ -95,4 +84,3 @@ class CrashAnalysisTest(FinditTestCase):
     self._VerifyTwoCompiledComponentClassifierEqual(
         crash_config.compiled_component_classifier,
         DUMMY_COMPILED_COMPONENT_PATTERNS)
-

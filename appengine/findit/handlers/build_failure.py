@@ -22,7 +22,6 @@ from waterfall import build_failure_analysis_pipelines
 from waterfall import buildbot
 from waterfall import waterfall_config
 
-
 NON_SWARMING = object()
 
 
@@ -34,8 +33,7 @@ def _FormatDatetime(dt):
 
 
 def _GetTriageHistory(analysis):
-  if (not users.is_current_user_admin() or
-      not analysis.completed or
+  if (not users.is_current_user_admin() or not analysis.completed or
       not analysis.triage_history):
     return None
 
@@ -45,8 +43,8 @@ def _GetTriageHistory(analysis):
         'triage_time': _FormatDatetime(
             datetime.utcfromtimestamp(triage_record['triage_timestamp'])),
         'user_name': triage_record['user_name'],
-        'result_status': RESULT_STATUS_TO_DESCRIPTION.get(
-            triage_record['result_status']),
+        'result_status':
+            RESULT_STATUS_TO_DESCRIPTION.get(triage_record['result_status']),
         'version': triage_record.get('version'),
     })
 
@@ -121,8 +119,8 @@ def _GetOrganizedAnalysisResultBySuspectedCL(analysis_result):
         # First test with that revision set, add a new group.
         group_suspected_cls = []
         for revision in revisions:
-          group_suspected_cls.append(
-              step_failure['suspected_cls'][step_revisions_index[revision]])
+          group_suspected_cls.append(step_failure['suspected_cls'][
+              step_revisions_index[revision]])
         tests_group[index] = {
             'tests': [test_name],
             'revisions': list(revisions),
@@ -201,8 +199,9 @@ def _GetAnalysisResultWithTryJobInfo(show_debug_info, organized_results,
   if not organized_results:
     return updated_results
 
-  try_job_info = handlers_util.GetAllTryJobResults(
-      master_name, builder_name, build_number, show_debug_info)
+  try_job_info = handlers_util.GetAllTryJobResults(master_name, builder_name,
+                                                   build_number,
+                                                   show_debug_info)
 
   if not try_job_info:
     return updated_results
@@ -232,9 +231,8 @@ def _GetAnalysisResultWithTryJobInfo(show_debug_info, organized_results,
     # Group tests based on indices.
     indices_test_map = defaultdict(list)
     for test_name, indices in test_result_map.iteritems():
-      indices_test_map[
-          (indices['try_job_index'], indices['heuristic_index'])].append(
-              test_name)
+      indices_test_map[(indices['try_job_index'],
+                        indices['heuristic_index'])].append(test_name)
 
     for (try_job_index, heuristic_index), tests in indices_test_map.iteritems():
       try_job_result = try_jobs[try_job_index]
@@ -255,8 +253,8 @@ def _GetAnalysisResultWithTryJobInfo(show_debug_info, organized_results,
            try_job_result['status'] in NO_TRY_JOB_REASON_MAP.values()) or
           try_job_result.get('can_force')):
         # There is no try job info but only heuristic result.
-        try_job_result['status'] = try_job_result.get(
-            'status', result_status.UNKNOWN)
+        try_job_result['status'] = try_job_result.get('status',
+                                                      result_status.UNKNOWN)
         step_updated_results['unclassified_failures'].append(final_result)
       elif try_job_result['status'] == result_status.FLAKY:
         step_updated_results['flaky_failures'].append(final_result)
@@ -284,8 +282,8 @@ def _PrepareTryJobDataForCompileFailure(analysis):
   try_job_data['url'] = result.get('url')
   try_job_data['completed'] = try_job.completed
   try_job_data['failed'] = try_job.failed
-  try_job_data['culprit'] = result.get(
-      'culprit', {}).get(constants.COMPILE_STEP_NAME)
+  try_job_data['culprit'] = result.get('culprit',
+                                       {}).get(constants.COMPILE_STEP_NAME)
 
   return try_job_data
 
@@ -350,15 +348,18 @@ class BuildFailure(BaseHandler):
 
     return data
 
-  def _PrepareDataForTestFailures(self, analysis, build_info,
+  def _PrepareDataForTestFailures(self,
+                                  analysis,
+                                  build_info,
                                   show_debug_info=False):
     data = self._PrepareCommonDataForFailure(analysis)
     data['status_message_map'] = result_status.STATUS_MESSAGE_MAP
 
     organized_results = _GetOrganizedAnalysisResultBySuspectedCL(
         analysis.result)
-    analysis_result = _GetAnalysisResultWithTryJobInfo(
-        show_debug_info, organized_results, *build_info)
+    analysis_result = _GetAnalysisResultWithTryJobInfo(show_debug_info,
+                                                       organized_results,
+                                                       *build_info)
 
     data['analysis_result'] = analysis_result
     return data
@@ -375,8 +376,8 @@ class BuildFailure(BaseHandler):
     url = self.request.get('url').strip()
     build_info = buildbot.ParseBuildUrl(url)
     if not build_info:
-      return BaseHandler.CreateError(
-          'Url "%s" is not pointing to a build.' % url, 501)
+      return BaseHandler.CreateError('Url "%s" is not pointing to a build.' %
+                                     url, 501)
     master_name, builder_name, build_number = build_info
 
     analysis = None
@@ -385,8 +386,8 @@ class BuildFailure(BaseHandler):
       # If the build failure was already analyzed, just show it to the user.
       analysis = WfAnalysis.Get(master_name, builder_name, build_number)
       if not analysis:
-        return BaseHandler.CreateError(
-            'Master "%s" is not supported yet.' % master_name, 501)
+        return BaseHandler.CreateError('Master "%s" is not supported yet.' %
+                                       master_name, 501)
 
     if not analysis:
       # Only allow admin to force a re-run and set the build_completed.
@@ -397,8 +398,11 @@ class BuildFailure(BaseHandler):
       force_try_job = (users.is_current_user_admin() and
                        self.request.get('force_try_job') == '1')
       analysis = build_failure_analysis_pipelines.ScheduleAnalysisIfNeeded(
-          master_name, builder_name, build_number,
-          build_completed=build_completed, force=force,
+          master_name,
+          builder_name,
+          build_number,
+          build_completed=build_completed,
+          force=force,
           force_try_job=force_try_job,
           queue_name=constants.WATERFALL_ANALYSIS_QUEUE)
 

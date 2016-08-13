@@ -1,7 +1,6 @@
 # Copyright 2014 The Chromium Authors. All rights reserved.
 # Use of this source code is governed by a BSD-style license that can be
 # found in the LICENSE file.
-
 """This module is to handle manual triage of analysis result.
 
 This handler will flag the analysis result as correct or incorrect.
@@ -53,8 +52,10 @@ def _DoAnalysesMatch(analysis_1, analysis_2):
           sorted(suspected_cls_with_failures_2))
 
 
-def _AppendTriageHistoryRecord(
-    analysis, is_correct, user_name, is_duplicate=False):
+def _AppendTriageHistoryRecord(analysis,
+                               is_correct,
+                               user_name,
+                               is_duplicate=False):
   """Appends a triage history record to the given analysis.
 
   Args:
@@ -112,23 +113,26 @@ def _AppendTriageHistoryRecord(
 
 
 @ndb.transactional
-def _UpdateAnalysisResultStatus(
-    master_name, builder_name, build_number, is_correct, user_name=None):
+def _UpdateAnalysisResultStatus(master_name,
+                                builder_name,
+                                build_number,
+                                is_correct,
+                                user_name=None):
   analysis = WfAnalysis.Get(master_name, builder_name, build_number)
   if not analysis or not analysis.completed:
     return False, None
 
-  _AppendTriageHistoryRecord(analysis, is_correct, user_name,
-                             is_duplicate=False)
+  _AppendTriageHistoryRecord(
+      analysis, is_correct, user_name, is_duplicate=False)
 
   return True, analysis
 
 
 def _GetDuplicateAnalyses(original_analysis):
-  start_time = (original_analysis.build_start_time -
-                timedelta(hours=MATCHING_ANALYSIS_HOURS_AGO_START))
-  end_time = (original_analysis.build_start_time +
-              timedelta(hours=MATCHING_ANALYSIS_HOURS_AGO_END))
+  start_time = (original_analysis.build_start_time - timedelta(
+      hours=MATCHING_ANALYSIS_HOURS_AGO_START))
+  end_time = (original_analysis.build_start_time + timedelta(
+      hours=MATCHING_ANALYSIS_HOURS_AGO_END))
 
   # Don't count any analyses from today (except for exactly at midnight local
   # time).
@@ -153,21 +157,20 @@ def _GetDuplicateAnalyses(original_analysis):
     end_time = local_midnight
 
   # Retrieve potential duplicate build analyses.
-  analysis_results = WfAnalysis.query(ndb.AND(
-      WfAnalysis.build_start_time >= start_time,
-      WfAnalysis.build_start_time <= end_time,
-      WfAnalysis.result_status == result_status.FOUND_UNTRIAGED
-      )).fetch()
+  analysis_results = WfAnalysis.query(
+      ndb.AND(WfAnalysis.build_start_time >= start_time,
+              WfAnalysis.build_start_time <= end_time, WfAnalysis.result_status
+              == result_status.FOUND_UNTRIAGED)).fetch()
 
   # Further filter potential duplicates and return them.
-  return [analysis for analysis in analysis_results if
-          analysis.completed and
-          analysis.result and
-          _DoAnalysesMatch(original_analysis, analysis) and
-          original_analysis.key is not analysis.key]
+  return [analysis for analysis in analysis_results
+          if analysis.completed and analysis.result and _DoAnalysesMatch(
+              original_analysis, analysis) and original_analysis.key is
+          not analysis.key]
 
 
-def _TriageAndCountDuplicateResults(original_analysis, is_correct,
+def _TriageAndCountDuplicateResults(original_analysis,
+                                    is_correct,
                                     user_name=None):
   matching_analyses = _GetDuplicateAnalyses(original_analysis)
 
@@ -178,8 +181,8 @@ def _TriageAndCountDuplicateResults(original_analysis, is_correct,
         original_analysis.builder_name)
     analysis.triage_reference_analysis_build_number = (
         original_analysis.build_number)
-    _AppendTriageHistoryRecord(analysis, is_correct, user_name,
-                               is_duplicate=True)
+    _AppendTriageHistoryRecord(
+        analysis, is_correct, user_name, is_duplicate=True)
 
   return len(matching_analyses)
 
@@ -206,8 +209,11 @@ class TriageAnalysis(BaseHandler):
     # As the permission level is CORP_USER, we could assume the current user
     # already logged in.
     user_name = users.get_current_user().email().split('@')[0]
-    success, original_analysis = _UpdateAnalysisResultStatus(
-        master_name, builder_name, build_number, is_correct, user_name)
+    success, original_analysis = _UpdateAnalysisResultStatus(master_name,
+                                                             builder_name,
+                                                             build_number,
+                                                             is_correct,
+                                                             user_name)
     num_duplicate_analyses = 0
     if success:
       num_duplicate_analyses = _TriageAndCountDuplicateResults(

@@ -14,8 +14,7 @@ from common.base_handler import Permission
 
 
 def _GetTriageHistory(analysis):
-  if (not users.is_current_user_admin() or
-      not analysis.completed or
+  if (not users.is_current_user_admin() or not analysis.completed or
       not analysis.triage_history):
     return None
 
@@ -44,8 +43,8 @@ class FracasResultFeedback(BaseHandler):
 
     analysis = ndb.Key(urlsafe=key).get()
     if not analysis:  # pragma: no cover.
-      return BaseHandler.CreateError(
-          'cannot find analysis for crash key %s' % key)
+      return BaseHandler.CreateError('cannot find analysis for crash key %s' %
+                                     key)
 
     data = {
         'signature': analysis.signature,

@@ -13,7 +13,8 @@ class MinDistanceTest(ScorerTestSuite):
     dummy_changelog = self._GetDummyChangeLog()
     match_result = MatchResult(dummy_changelog, 'src/', '')
     match_result.file_to_analysis_info = {
-        'file': {'min_distance': 0, 'min_distance_frame': None}
+        'file': {'min_distance': 0,
+                 'min_distance_frame': None}
     }
 
     self.assertEqual(MinDistance().GetMetric(match_result), 0)
@@ -29,19 +30,22 @@ class MinDistanceTest(ScorerTestSuite):
   def testReason(self):
     self.assertEqual(MinDistance().Reason(0, 1),
                      ('MinDistance', 1, 'Minimum distance is 0'))
-    self.assertEqual(MinDistance().Reason(60, 0),
-                     None)
+    self.assertEqual(MinDistance().Reason(60, 0), None)
 
   def testChangedFiles(self):
     dummy_changelog = self._GetDummyChangeLog()
     result = MatchResult(dummy_changelog, 'src/', '')
-    frame = StackFrame(0, 'src/', 'func', 'f.cc', 'a/b/src/f.cc', [2],
-                       repo_url='https://repo_url')
-    result.file_to_stack_infos = {
-        'src/f.cc': [(frame, 0)]
-    }
+    frame = StackFrame(
+        0,
+        'src/',
+        'func',
+        'f.cc',
+        'a/b/src/f.cc', [2],
+        repo_url='https://repo_url')
+    result.file_to_stack_infos = {'src/f.cc': [(frame, 0)]}
     result.file_to_analysis_info = {
-        'src/f.cc': {'min_distance': 0, 'min_distance_frame': frame}
+        'src/f.cc': {'min_distance': 0,
+                     'min_distance_frame': frame}
     }
 
     self.assertEqual(MinDistance().ChangedFiles(result),
@@ -49,4 +53,3 @@ class MinDistanceTest(ScorerTestSuite):
                        'blame_url': ('https://repo_url/+blame/%s/f.cc#2' %
                                      dummy_changelog.revision),
                        'info': 'Minimum distance (LOC) 0, frame #0'}])
-

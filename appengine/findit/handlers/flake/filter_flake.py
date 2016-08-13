@@ -55,7 +55,4 @@ class FilterFlake(BaseHandler):
           'test_name': master_flake_analysis.test_name
       })
 
-    return {
-        'template': 'flake/dashboard.html',
-        'data': data
-    }
+    return {'template': 'flake/dashboard.html', 'data': data}

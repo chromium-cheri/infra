@@ -22,7 +22,7 @@ from model.crash.fracas_crash_analysis import FracasCrashAnalysis
 
 class FracasDashBoardTest(testing.AppengineTestCase):
   app_module = webapp2.WSGIApplication(
-      [('/fracas-dashboard', fracas_dashboard.FracasDashBoard), ], debug=True)
+      [('/fracas-dashboard', fracas_dashboard.FracasDashBoard),], debug=True)
 
   def setUp(self):
     super(FracasDashBoardTest, self).setUp()
@@ -120,8 +120,8 @@ class FracasDashBoardTest(testing.AppengineTestCase):
     self._SetResultsTriageStatus(analyses[4], triage_status.TRIAGED_UNSURE)
 
     for i, analysis in enumerate(analyses):
-      analysis.requested_time = (datetime(2016, 7, 4, 12, 50, 17, 0) +
-                                 timedelta(seconds=10 * i))
+      analysis.requested_time = (
+          datetime(2016, 7, 4, 12, 50, 17, 0) + timedelta(seconds=10 * i))
       analysis.has_regression_range = not analysis.result[
           'regression_range'] is None
       analysis.put()
@@ -137,7 +137,7 @@ class FracasDashBoardTest(testing.AppengineTestCase):
         'platform': crash.platform,
         'regression_range': ('' if not crash.has_regression_range else
                              crash.result['regression_range']),
-        'suspected_cls':crash.result['suspected_cls'],
+        'suspected_cls': crash.result['suspected_cls'],
         'suspected_project': crash.result['suspected_project'],
         'suspected_components': crash.result['suspected_components'],
         'stack_trace': crash.stack_trace,
@@ -147,10 +147,8 @@ class FracasDashBoardTest(testing.AppengineTestCase):
 
   def testDisplayAllAnalysisResults(self):
     expected_result = {
-        'fracas_crashes': [self.fracas_crashes[4],
-                           self.fracas_crashes[3],
-                           self.fracas_crashes[2],
-                           self.fracas_crashes[1],
+        'fracas_crashes': [self.fracas_crashes[4], self.fracas_crashes[3],
+                           self.fracas_crashes[2], self.fracas_crashes[1],
                            self.fracas_crashes[0]],
         'end_date': time_util.FormatDatetime(self.default_end_date),
         'regression_range_triage_status': '-1',
@@ -168,8 +166,7 @@ class FracasDashBoardTest(testing.AppengineTestCase):
 
   def testFilterWithFoundSuspects(self):
     expected_result = {
-        'fracas_crashes': [self.fracas_crashes[3],
-                           self.fracas_crashes[0]],
+        'fracas_crashes': [self.fracas_crashes[3], self.fracas_crashes[0]],
         'end_date': time_util.FormatDatetime(self.default_end_date),
         'regression_range_triage_status': '-1',
         'suspected_cls_triage_status': '-1',
@@ -186,8 +183,7 @@ class FracasDashBoardTest(testing.AppengineTestCase):
 
   def testFilterWithHasRegression(self):
     expected_result = {
-        'fracas_crashes': [self.fracas_crashes[4],
-                           self.fracas_crashes[3],
+        'fracas_crashes': [self.fracas_crashes[4], self.fracas_crashes[3],
                            self.fracas_crashes[2]],
         'end_date': time_util.FormatDatetime(self.default_end_date),
         'regression_range_triage_status': '-1',
@@ -258,8 +254,7 @@ class FracasDashBoardTest(testing.AppengineTestCase):
 
   def testGetTopCountResults(self):
     expected_result = {
-        'fracas_crashes': [self.fracas_crashes[4],
-                           self.fracas_crashes[3]],
+        'fracas_crashes': [self.fracas_crashes[4], self.fracas_crashes[3]],
         'end_date': time_util.FormatDatetime(self.default_end_date),
         'regression_range_triage_status': '-1',
         'suspected_cls_triage_status': '-1',

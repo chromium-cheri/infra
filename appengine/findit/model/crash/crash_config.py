@@ -1,7 +1,6 @@
 # Copyright 2016 The Chromium Authors. All rights reserved.
 # Use of this source code is governed by a BSD-style license that can be
 # found in the LICENSE file.
-
 """Findit for crash (ClusterFuzz & Fracas/Chromecrash) configuration."""
 
 import re
@@ -80,8 +79,8 @@ class CrashConfig(VersionedConfig):
   #     ...
   #   ]
   # }
-  component_classifier = ndb.JsonProperty(indexed=False, default={},
-                                          compressed=True)
+  component_classifier = ndb.JsonProperty(
+      indexed=False, default={}, compressed=True)
 
   def ClearCache(self):
     self.cached_component_classifier = None
@@ -93,10 +92,9 @@ class CrashConfig(VersionedConfig):
       compiled_path_function_component = []
       for path, function, component in self.component_classifier[
           'path_function_component']:
-        compiled_path_function_component.append(
-            [re.compile(path),
-             re.compile(function) if function else None,
-             component])
+        compiled_path_function_component.append([re.compile(path),
+                                                 re.compile(function) if
+                                                 function else None, component])
 
       self.cached_component_classifier = {
           'top_n': self.component_classifier['top_n'],

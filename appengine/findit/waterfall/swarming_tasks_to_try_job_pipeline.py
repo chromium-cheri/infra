@@ -17,10 +17,18 @@ class SwarmingTasksToTryJobPipeline(BasePipeline):
   """Root Pipeline to start swarming tasks and possible try job on the build."""
 
   # Arguments number differs from overridden method - pylint: disable=W0221
-  def run(
-      self, master_name, builder_name, build_number, good_revision,
-      bad_revision, blame_list, try_job_type, compile_targets=None,
-      targeted_tests=None, suspected_cls=None, force_try_job=False):
+  def run(self,
+          master_name,
+          builder_name,
+          build_number,
+          good_revision,
+          bad_revision,
+          blame_list,
+          try_job_type,
+          compile_targets=None,
+          targeted_tests=None,
+          suspected_cls=None,
+          force_try_job=False):
 
     # A list contains tuples of step_names and classified_tests from
     # ProcessSwarmingTaskResultPipeline.
@@ -32,13 +40,17 @@ class SwarmingTasksToTryJobPipeline(BasePipeline):
         if not base_tests:  # Skip non-swarming tests.
           continue
         # Waits and gets the swarming tasks' results.
-        step_future = yield ProcessSwarmingTaskResultPipeline(
-            master_name, builder_name, build_number, step_name)
+        step_future = yield ProcessSwarmingTaskResultPipeline(master_name,
+                                                              builder_name,
+                                                              build_number,
+                                                              step_name)
         classified_tests_by_step.append(step_future)
 
     # Waits until classified_tests_by_step are ready.
-    yield RunTryJobForReliableFailurePipeline(
-        master_name, builder_name, build_number, good_revision,
-        bad_revision, blame_list, try_job_type, compile_targets,
-        targeted_tests, suspected_cls, force_try_job,
-        *classified_tests_by_step)
+    yield RunTryJobForReliableFailurePipeline(master_name, builder_name,
+                                              build_number, good_revision,
+                                              bad_revision, blame_list,
+                                              try_job_type, compile_targets,
+                                              targeted_tests, suspected_cls,
+                                              force_try_job,
+                                              *classified_tests_by_step)

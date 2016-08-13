@@ -12,7 +12,6 @@ from waterfall.process_swarming_task_result_pipeline import (
     ProcessSwarmingTaskResultPipeline)
 from waterfall.test import wf_testcase
 
-
 _ISOLATED_SERVER = 'https://isolateserver.appspot.com'
 _ISOLATED_STORAGE_URL = 'isolateserver.storage.googleapis.com'
 _SAMPLE_FAILURE_LOG = {
@@ -28,12 +27,10 @@ _SAMPLE_FAILURE_LOG = {
                 {
                     'status': 'FAILURE',
                     'other_info': 'N/A'
-                },
-                {
+                }, {
                     'status': 'FAILURE',
                     'other_info': 'N/A'
-                },
-                {
+                }, {
                     'status': 'SUCCESS',
                     'other_info': 'N/A'
                 }
@@ -42,18 +39,15 @@ _SAMPLE_FAILURE_LOG = {
                 {
                     'status': 'FAILURE',
                     'other_info': 'N/A'
-                },
-                {
+                }, {
                     'status': 'FAILURE',
                     'other_info': 'N/A'
-                },
-                {
+                }, {
                     'status': 'FAILURE',
                     'other_info': 'N/A'
                 }
             ]
-        },
-        {
+        }, {
             'TestSuite1.test1': [
                 {
                     'status': 'SUCCESS',
@@ -70,12 +64,10 @@ _SAMPLE_FAILURE_LOG = {
                 {
                     'status': 'FAILURE',
                     'other_info': 'N/A'
-                },
-                {
+                }, {
                     'status': 'FAILURE',
                     'other_info': 'N/A'
-                },
-                {
+                }, {
                     'status': 'FAILURE',
                     'other_info': 'N/A'
                 }
@@ -111,8 +103,7 @@ class ProcessSwarmingTaskResultPipelineTest(wf_testcase.WaterfallTestCase):
         'task_id1': {
             'state': 'COMPLETED',
             'tags': [
-                'priority:25',
-                'ref_name:abc_tests'
+                'priority:25', 'ref_name:abc_tests'
             ],
             'outputs_ref': {
                 'isolatedserver': _ISOLATED_SERVER,
@@ -160,53 +151,49 @@ class ProcessSwarmingTaskResultPipelineTest(wf_testcase.WaterfallTestCase):
     self.mock(swarming_util, 'GetSwarmingTaskFailureLog',
               self._MockedGetSwarmingTaskFailureLog)
 
-    task = WfSwarmingTask.Create(
-        self.master_name, self.builder_name,
-        self.build_number, self.step_name)
+    task = WfSwarmingTask.Create(self.master_name, self.builder_name,
+                                 self.build_number, self.step_name)
     task.task_id = 'task_id1'
     task.put()
 
     pipeline = ProcessSwarmingTaskResultPipeline()
-    step_name, task_info = pipeline.run(
-        self.master_name, self.builder_name,
-        self.build_number, self.step_name)
+    step_name, task_info = pipeline.run(self.master_name, self.builder_name,
+                                        self.build_number, self.step_name)
 
     self.assertEqual(self.step_name, step_name)
     self.assertEqual('abc_tests', task_info[0])
     self.assertEqual(_EXPECTED_CLASSIFIED_TESTS, task_info[1])
 
-    task = WfSwarmingTask.Get(
-        self.master_name, self.builder_name, self.build_number, self.step_name)
+    task = WfSwarmingTask.Get(self.master_name, self.builder_name,
+                              self.build_number, self.step_name)
 
     self.assertEqual(analysis_status.COMPLETED, task.status)
     self.assertEqual(_EXPECTED_TESTS_STATUESE, task.tests_statuses)
     self.assertEqual(_EXPECTED_CLASSIFIED_TESTS, task.classified_tests)
-    self.assertEqual(datetime.datetime(2016, 2, 10, 18, 32, 6, 538220),
-                     task.created_time)
-    self.assertEqual(datetime.datetime(2016, 2, 10, 18, 32, 9, 90550),
-                     task.started_time)
-    self.assertEqual(datetime.datetime(2016, 2, 10, 18, 33, 9),
-                     task.completed_time)
+    self.assertEqual(
+        datetime.datetime(2016, 2, 10, 18, 32, 6, 538220), task.created_time)
+    self.assertEqual(
+        datetime.datetime(2016, 2, 10, 18, 32, 9, 90550), task.started_time)
+    self.assertEqual(
+        datetime.datetime(2016, 2, 10, 18, 33, 9), task.completed_time)
 
   def testProcessSwarmingTaskResultPipelineTaskNotRunning(self):
 
-    task = WfSwarmingTask.Create(
-        self.master_name, self.builder_name,
-        self.build_number, self.step_name)
+    task = WfSwarmingTask.Create(self.master_name, self.builder_name,
+                                 self.build_number, self.step_name)
     task.task_id = 'task_id2'
     task.put()
 
     pipeline = ProcessSwarmingTaskResultPipeline()
-    step_name, task_info = pipeline.run(
-        self.master_name, self.builder_name,
-        self.build_number, self.step_name)
+    step_name, task_info = pipeline.run(self.master_name, self.builder_name,
+                                        self.build_number, self.step_name)
 
     self.assertEqual(self.step_name, step_name)
     self.assertIsNone(task_info[0])
     self.assertEqual({}, task_info[1])
 
-    task = WfSwarmingTask.Get(
-        self.master_name, self.builder_name, self.build_number, self.step_name)
+    task = WfSwarmingTask.Get(self.master_name, self.builder_name,
+                              self.build_number, self.step_name)
 
     self.assertEqual(analysis_status.ERROR, task.status)
     self.assertEqual({}, task.tests_statuses)
@@ -215,29 +202,25 @@ class ProcessSwarmingTaskResultPipelineTest(wf_testcase.WaterfallTestCase):
   def testProcessSwarmingTaskResultPipelineTaskTimeOut(self):
 
     # Override swarming config settings to force a timeout.
-    override_swarming_settings = {
-        'task_timeout_hours': -1
-    }
-    self.UpdateUnitTestConfigSettings(
-        'swarming_settings', override_swarming_settings)
+    override_swarming_settings = {'task_timeout_hours': -1}
+    self.UpdateUnitTestConfigSettings('swarming_settings',
+                                      override_swarming_settings)
 
-    task = WfSwarmingTask.Create(
-        self.master_name, self.builder_name,
-        self.build_number, self.step_name)
+    task = WfSwarmingTask.Create(self.master_name, self.builder_name,
+                                 self.build_number, self.step_name)
     task.task_id = 'task_id1'
     task.put()
 
     pipeline = ProcessSwarmingTaskResultPipeline()
-    step_name, task_info = pipeline.run(
-        self.master_name, self.builder_name,
-        self.build_number, self.step_name)
+    step_name, task_info = pipeline.run(self.master_name, self.builder_name,
+                                        self.build_number, self.step_name)
 
     self.assertEqual(self.step_name, step_name)
     self.assertEqual('abc_tests', task_info[0])
     self.assertEqual({}, task_info[1])
 
-    task = WfSwarmingTask.Get(
-        self.master_name, self.builder_name, self.build_number, self.step_name)
+    task = WfSwarmingTask.Get(self.master_name, self.builder_name,
+                              self.build_number, self.step_name)
 
     self.assertEqual(analysis_status.ERROR, task.status)
     self.assertEqual({}, task.tests_statuses)

@@ -28,21 +28,17 @@ from handlers.crash import crash_config
 from handlers.crash import fracas_crash
 from handlers.crash import fracas_dashboard
 from handlers.crash import fracas_result_feedback
-from handlers.crash import triage_fracas_analysis 
+from handlers.crash import triage_fracas_analysis
 from handlers.flake import check_flake
 from handlers.flake import flake_dashboard
 
 # Default module.
-default_web_pages_handler_mappings = [
-    ('/version', version.Version),
-]
+default_web_pages_handler_mappings = [('/version', version.Version),]
 default_web_application = webapp2.WSGIApplication(
     default_web_pages_handler_mappings, debug=False)
 
-
 # Cloud Endpoint apis in the default module.
 api_application = endpoints.api_server([FindItApi])
-
 
 # App Engine pipeline status pages in the default module.
 pipeline_status_handler_mappings = [
@@ -54,10 +50,8 @@ pipeline_status_handler_mappings = [
 pipeline_status_application = webapp2.WSGIApplication(
     pipeline_status_handler_mappings, debug=False)
 
-
 # For appengine pipeline running on backend modules.
 pipeline_backend_application = pipeline_handlers._APP
-
 
 # "waterfall-frontend" module.
 waterfall_frontend_web_pages_handler_mappings = [
@@ -84,14 +78,12 @@ waterfall_frontend_web_pages_handler_mappings = [
 waterfall_frontend_web_application = webapp2.WSGIApplication(
     waterfall_frontend_web_pages_handler_mappings, debug=False)
 
-
 # "waterfall-backend" module.
 waterfall_backend_web_pages_handler_mappings = [
     ('/waterfall/trigger-analyses', trigger_analyses.TriggerAnalyses),
 ]
 waterfall_backend_web_application = webapp2.WSGIApplication(
     waterfall_backend_web_pages_handler_mappings, debug=False)
-
 
 # "crash-frontend" module.
 crash_frontend_web_pages_handler_mappings = [

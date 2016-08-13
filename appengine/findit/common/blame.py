@@ -5,8 +5,9 @@
 
 class Region(object):
   """Represents a region in a file blame."""
-  def __init__(self, start, count, revision,
-               author_name, author_email, author_time):
+
+  def __init__(self, start, count, revision, author_name, author_email,
+               author_time):
     self.start = start
     self.count = count
     self.revision = revision
@@ -27,6 +28,7 @@ class Region(object):
 
 class Blame(list):
   """Represents a file blame."""
+
   def __init__(self, revision, path):
     super(Blame, self).__init__()
     self.revision = revision
@@ -39,8 +41,4 @@ class Blame(list):
     regions = []
     for region in self:
       regions.append(region.ToDict())
-    return {
-        'revision': self.revision,
-        'path': self.path,
-        'regions': regions
-    }
+    return {'revision': self.revision, 'path': self.path, 'regions': regions}

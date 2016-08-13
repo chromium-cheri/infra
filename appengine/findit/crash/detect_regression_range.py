@@ -17,7 +17,8 @@ _DEFAULT_ALPHA = 0.9
 _SPIKENESS_THRESHOLD = 20
 
 
-def GetSpikeIndexes(data_series, alpha=_DEFAULT_ALPHA,
+def GetSpikeIndexes(data_series,
+                    alpha=_DEFAULT_ALPHA,
                     threshold=_SPIKENESS_THRESHOLD):
   """Finds all the spikes in a data_series.
   Args:
@@ -43,10 +44,10 @@ def GetSpikeIndexes(data_series, alpha=_DEFAULT_ALPHA,
 
     # Spike score is basically relative increase. Add epsilon
     # to both numerator and denominator to avoid dividing by zero error.
-    spike_score = ((current_mean - previous_mean + _EPSILON) /
-                   (previous_mean + _EPSILON))
-    logging.info('The spike score for data %s is %s',
-                 repr(data_series[i]), spike_score)
+    spike_score = (
+        (current_mean - previous_mean + _EPSILON) / (previous_mean + _EPSILON))
+    logging.info('The spike score for data %s is %s', repr(data_series[i]),
+                 spike_score)
     if spike_score > threshold:
       spike_indexes.append(i + 1)
 
@@ -119,8 +120,8 @@ def DetectRegressionRange(historic_metadata, max_win_size=_MAXIMUM_WINDOW_SIZE):
   spike_indexes = GetSpikeIndexes(versions_to_cpm)
 
   if not spike_indexes:
-    logging.warning('Failed to find spikes in history data %s' % repr(
-        historic_metadata))
+    logging.warning('Failed to find spikes in history data %s',
+                    repr(historic_metadata))
     return None
 
   # Only return the latest regression range.

@@ -11,7 +11,6 @@ from common.base_handler import BaseHandler
 from common.base_handler import Permission
 from model.crash.fracas_crash_analysis import FracasCrashAnalysis
 
-
 _EQUAL_FILTER_TO_CONVERTER = {
     'found_suspects': lambda x: x == 'yes',
     'has_regression_range': lambda x: x == 'yes',
@@ -42,14 +41,12 @@ class FracasDashBoard(BaseHandler):
       # If a start date is specified, get everything since then.
       query = FracasCrashAnalysis.query(
           FracasCrashAnalysis.requested_time >= start_date,
-          FracasCrashAnalysis.requested_time < end_date
-      )
+          FracasCrashAnalysis.requested_time < end_date)
     else:  # pragma: no cover
       # If no start date specified, then get everything up until end_date.
       start_date = None
       query = FracasCrashAnalysis.query(
-          FracasCrashAnalysis.requested_time < end_date
-      )
+          FracasCrashAnalysis.requested_time < end_date)
 
     for equal_filter, converter in _EQUAL_FILTER_TO_CONVERTER.iteritems():
       if not self.request.get(equal_filter):
@@ -65,8 +62,8 @@ class FracasDashBoard(BaseHandler):
       count = _DEFAULT_DISPLAY_COUNT
 
     # TODO(katesonia): Add pagination here.
-    fracas_crash_list = query.order(
-        -FracasCrashAnalysis.requested_time).fetch(count)
+    fracas_crash_list = query.order(-FracasCrashAnalysis.requested_time).fetch(
+        count)
     fracas_crashes = []
 
     for crash in fracas_crash_list:
@@ -79,8 +76,7 @@ class FracasDashBoard(BaseHandler):
                                crash.result['regression_range']),
           'suspected_cls': crash.result.get('suspected_cls', []),
           'suspected_project': crash.result.get('suspected_project', ''),
-          'suspected_components': crash.result.get(
-              'suspected_components', []),
+          'suspected_components': crash.result.get('suspected_components', []),
           'stack_trace': crash.stack_trace,
           'historical_metadata': json.dumps(crash.historical_metadata),
           'key': crash.key.urlsafe()
@@ -99,7 +95,4 @@ class FracasDashBoard(BaseHandler):
         'fracas_crashes': fracas_crashes
     }
 
-    return {
-        'template': 'crash/fracas_dashboard.html',
-        'data': data
-    }
+    return {'template': 'crash/fracas_dashboard.html', 'data': data}

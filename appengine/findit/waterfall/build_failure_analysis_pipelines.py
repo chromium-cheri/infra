@@ -15,9 +15,8 @@ from waterfall.analyze_build_failure_pipeline import AnalyzeBuildFailurePipeline
 
 
 @ndb.transactional
-def NeedANewAnalysis(
-    master_name, builder_name, build_number, failed_steps,
-    build_completed, force):
+def NeedANewAnalysis(master_name, builder_name, build_number, failed_steps,
+                     build_completed, force):
   """Checks status of analysis for the build and decides if a new one is needed.
 
   A WfAnalysis entity for the given build will be created if none exists.
@@ -72,7 +71,9 @@ def NeedANewAnalysis(
   return False
 
 
-def ScheduleAnalysisIfNeeded(master_name, builder_name, build_number,
+def ScheduleAnalysisIfNeeded(master_name,
+                             builder_name,
+                             build_number,
                              failed_steps=None,
                              build_completed=False,
                              force=False,
@@ -98,12 +99,11 @@ def ScheduleAnalysisIfNeeded(master_name, builder_name, build_number,
   Returns:
     A WfAnalysis instance.
   """
-  if NeedANewAnalysis(
-      master_name, builder_name, build_number, failed_steps,
-      build_completed, force):
-    pipeline_job = AnalyzeBuildFailurePipeline(
-        master_name, builder_name, build_number, build_completed,
-        force_try_job)
+  if NeedANewAnalysis(master_name, builder_name, build_number, failed_steps,
+                      build_completed, force):
+    pipeline_job = AnalyzeBuildFailurePipeline(master_name, builder_name,
+                                               build_number, build_completed,
+                                               force_try_job)
     # Explicitly run analysis in the backend module "waterfall-backend".
     # Note: Just setting the target in queue.yaml does NOT work for pipeline
     # when deployed to App Engine, but it does work in dev-server locally.

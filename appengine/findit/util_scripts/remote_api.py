@@ -1,7 +1,6 @@
 # Copyright 2015 The Chromium Authors. All rights reserved.
 # Use of this source code is governed by a BSD-style license that can be
 # found in the LICENSE file.
-
 """This module is used to set up Remote API to use services on App Engine.
 
 After setup, available services include datastore, task queue, etc.
@@ -16,13 +15,11 @@ import os
 import socket
 import sys
 
-
 _FINDIT_ROOT_DIR = os.path.join(os.path.dirname(__file__), os.path.pardir)
 _THIRD_PARTY_DIR = os.path.join(_FINDIT_ROOT_DIR, 'third_party')
 _APPNGINE_SDK_DIR = os.path.join(_FINDIT_ROOT_DIR, os.path.pardir,
                                  os.path.pardir, os.path.pardir,
                                  'google_appengine')
-
 
 # Add App Engine SDK dir to sys.path.
 sys.path.insert(1, _APPNGINE_SDK_DIR)
@@ -30,10 +27,8 @@ sys.path.insert(1, _THIRD_PARTY_DIR)
 import dev_appserver
 dev_appserver.fix_sys_path()
 
-
 # Add Findit root dir to sys.path so that modules in Findit would be available.
 sys.path.insert(1, _FINDIT_ROOT_DIR)
-
 
 from google.appengine.api import urlfetch
 from google.appengine.ext import ndb

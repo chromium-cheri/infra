@@ -1,7 +1,6 @@
 # Copyright 2015 The Chromium Authors. All rights reserved.
 # Use of this source code is governed by a BSD-style license that can be
 # found in the LICENSE file.
-
 """"Serves as a client for selected APIs in Buildbucket."""
 
 import collections
@@ -10,7 +9,6 @@ import logging
 
 from common import auth_util
 from common.http_client_appengine import HttpClientAppengine as HttpClient
-
 
 # TODO: save these settings in datastore and create a role account.
 _ROLE_EMAIL = 'IF_BREAK_CONTACT_stgao@chromium.org'
@@ -32,11 +30,11 @@ def _GetBucketName(master_name):
   return '%s%s' % (prefix, master_name)
 
 
-class TryJob(collections.namedtuple(
-    'TryJobNamedTuple',
-    ('master_name', 'builder_name', 'revision', 'properties', 'tags',
-     'additional_build_parameters'))
-):
+class TryJob(
+    collections.namedtuple('TryJobNamedTuple',
+                           ('master_name', 'builder_name', 'revision',
+                            'properties', 'tags',
+                            'additional_build_parameters'))):
   """Represents a try-job to be triggered through Buildbucket.
 
   Tag for "user_agent" should not be set, as it will be added automatically.
@@ -149,16 +147,12 @@ def TriggerTryJobs(try_jobs):
   for try_job in try_jobs:
     status_code, content = HttpClient().Put(
         _BUILDBUCKET_PUT_GET_ENDPOINT,
-        json.dumps(try_job.ToBuildbucketRequest()), headers=headers)
+        json.dumps(try_job.ToBuildbucketRequest()),
+        headers=headers)
     if status_code == 200:  # pragma: no cover
       json_results.append(json.loads(content))
     else:
-      error_content = {
-          'error': {
-              'reason': status_code,
-              'message': content
-          }
-      }
+      error_content = {'error': {'reason': status_code, 'message': content}}
       json_results.append(error_content)
 
   return _ConvertFuturesToResults(json_results)
@@ -187,12 +181,7 @@ def GetTryJobs(build_ids):
     if status_code == 200:  # pragma: no cover
       json_results.append(json.loads(content))
     else:
-      error_content = {
-          'error': {
-              'reason': status_code,
-              'message': content
-          }
-      }
+      error_content = {'error': {'reason': status_code, 'message': content}}
       json_results.append(error_content)
 
   return _ConvertFuturesToResults(json_results)

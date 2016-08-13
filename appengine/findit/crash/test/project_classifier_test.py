@@ -14,42 +14,37 @@ class ProjectClassifierTest(CrashTestCase):
 
   def testGetProjectNameFromDepPath(self):
     classifier = ProjectClassifier()
-    self.assertEqual(classifier._GetProjectFromDepPath('src/'),
-                     'chromium')
+    self.assertEqual(classifier._GetProjectFromDepPath('src/'), 'chromium')
 
-    self.assertEqual(classifier._GetProjectFromDepPath('src/abc'),
-                     'chromium-abc')
+    self.assertEqual(
+        classifier._GetProjectFromDepPath('src/abc'), 'chromium-abc')
 
-    self.assertEqual(classifier._GetProjectFromDepPath('unknown/unknown'),
-                     'chromium-unknown_unknown')
+    self.assertEqual(
+        classifier._GetProjectFromDepPath('unknown/unknown'),
+        'chromium-unknown_unknown')
 
   def testGetClassFromStackFrame(self):
     classifier = ProjectClassifier()
 
     frame = StackFrame(0, 'src/', 'func', 'f.cc', 'src/f.cc', [2])
-    self.assertEqual(
-        classifier.GetClassFromStackFrame(frame), 'chromium')
+    self.assertEqual(classifier.GetClassFromStackFrame(frame), 'chromium')
 
     frame = StackFrame(0, '', 'android.a', 'comp1.cc', 'src/comp1.cc', [2])
-    self.assertEqual(
-        classifier.GetClassFromStackFrame(frame), 'android_os')
+    self.assertEqual(classifier.GetClassFromStackFrame(frame), 'android_os')
 
     frame = StackFrame(0, '', 'func', 'comp2.cc',
                        'googleplex-android/src/comp2.cc', [32])
-    self.assertEqual(
-        classifier.GetClassFromStackFrame(frame), 'android_os')
+    self.assertEqual(classifier.GetClassFromStackFrame(frame), 'android_os')
 
     frame = StackFrame(0, '', 'func', 'comp2.cc', 'unknown/comp2.cc', [32])
-    self.assertEqual(
-        classifier.GetClassFromStackFrame(frame), '')
+    self.assertEqual(classifier.GetClassFromStackFrame(frame), '')
 
   def testGetClassFromResult(self):
     classifier = ProjectClassifier()
 
     result = Result(self.GetDummyChangeLog(), 'src/')
     result.file_to_stack_infos = {'a.cc': [(
-        StackFrame(0, 'src/', 'func', 'a.cc', 'src/a.cc', [3]), 0
-    )]}
+        StackFrame(0, 'src/', 'func', 'a.cc', 'src/a.cc', [3]), 0)]}
     self.assertEqual(classifier.GetClassFromResult(result), 'chromium')
 
     result.file_to_stack_infos = {
@@ -75,8 +70,7 @@ class ProjectClassifierTest(CrashTestCase):
     classifier = ProjectClassifier()
 
     result = Result(self.GetDummyChangeLog(), '')
-    self.assertEqual(classifier.Classify([result], CallStack(0)),
-                     '')
+    self.assertEqual(classifier.Classify([result], CallStack(0)), '')
 
   def testClassifyRankFunction(self):
     classifier = ProjectClassifier()
@@ -97,11 +91,10 @@ class ProjectClassifierTest(CrashTestCase):
         ]
     }
 
-    self.assertEqual(classifier.Classify([result2], CallStack(0)),
-                     'android_os')
+    self.assertEqual(classifier.Classify([result2], CallStack(0)), 'android_os')
 
-    self.assertEqual(classifier.Classify([result1, result2], CallStack(0)),
-                     'chromium')
+    self.assertEqual(
+        classifier.Classify([result1, result2], CallStack(0)), 'chromium')
 
   def testClassifyForJavaRankFunction(self):
     classifier = ProjectClassifier()
@@ -110,16 +103,15 @@ class ProjectClassifierTest(CrashTestCase):
     crash_stack.language_type = CallStackLanguageType.JAVA
 
     crash_stack.extend([
-        StackFrame(0, '', 'android.a.f', 'android/a/cc',
-                   'android/a.java', [2]),
+        StackFrame(0, '', 'android.a.f', 'android/a/cc', 'android/a.java', [2]),
         StackFrame(1, '', 'org.chromium.c', 'org/chromium/c.java',
                    'org/chromium/c.java', [8])
     ])
 
-    self.assertEqual(classifier.Classify([], crash_stack),
-                     'chromium')
+    self.assertEqual(classifier.Classify([], crash_stack), 'chromium')
 
   def testClassifyReturnsNone(self):
+
     def _MockClassify(*_, **args):
       self.assertIsNotNone(args)
       return None
@@ -127,8 +119,7 @@ class ProjectClassifierTest(CrashTestCase):
     self.mock(ProjectClassifier, '_Classify', _MockClassify)
 
     classifier = ProjectClassifier()
-    self.assertEqual(classifier.Classify([], CallStack(0)),
-                     '')
+    self.assertEqual(classifier.Classify([], CallStack(0)), '')
 
   def testProjectClassifierDoNotHaveConfig(self):
     crash_config = CrashConfig.Get()
@@ -153,30 +144,18 @@ class ProjectClassifierTest(CrashTestCase):
 
   def testSortHosts(self):
     host_list = [
-        'src/',
-        'src/chrome/browser/resources/',
-        'src/media/',
-        'src/sdch/',
-        'src/testing/',
-        'src/third_party/WebKit/',
-        'src/third_party/',
-        'src/tools/',
-        'src/chrome/test/data/layout_tests/'
+        'src/', 'src/chrome/browser/resources/', 'src/media/', 'src/sdch/',
+        'src/testing/', 'src/third_party/WebKit/', 'src/third_party/',
+        'src/tools/', 'src/chrome/test/data/layout_tests/'
     ]
 
     crash_config = CrashConfig.Get()
     crash_config.project_classifier['host_directories'] = host_list
 
     expected_sorted_host_list = [
-        'src/chrome/test/data/layout_tests/',
-        'src/chrome/browser/resources/',
-        'src/third_party/WebKit/',
-        'src/media/',
-        'src/sdch/',
-        'src/testing/',
-        'src/third_party/',
-        'src/tools/',
-        'src/'
+        'src/chrome/test/data/layout_tests/', 'src/chrome/browser/resources/',
+        'src/third_party/WebKit/', 'src/media/', 'src/sdch/', 'src/testing/',
+        'src/third_party/', 'src/tools/', 'src/'
     ]
 
     self.assertEqual(

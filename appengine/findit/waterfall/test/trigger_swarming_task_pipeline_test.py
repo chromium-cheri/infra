@@ -25,17 +25,18 @@ class TriggerSwarmingTaskPipelineTest(wf_testcase.WaterfallTestCase):
 
     def MockedListSwarmingTasksDataByTags(*_):
       raise Exception('Fail.')  # pragma: no cover. Should never be reached.
+
     self.mock(swarming_util, 'ListSwarmingTasksDataByTags',
               MockedListSwarmingTasksDataByTags)
-    swarming_task = WfSwarmingTask.Create(
-        master_name, builder_name, build_number, step_name)
+    swarming_task = WfSwarmingTask.Create(master_name, builder_name,
+                                          build_number, step_name)
     swarming_task.status = analysis_status.RUNNING
     swarming_task.task_id = 'task_id'
     swarming_task.put()
 
     pipeline = TriggerSwarmingTaskPipeline()
-    task_id = pipeline.run(
-        master_name, builder_name, build_number, step_name, tests)
+    task_id = pipeline.run(master_name, builder_name, build_number, step_name,
+                           tests)
     self.assertEqual('task_id', task_id)
 
   def testWaitingForTheTaskId(self):
@@ -45,28 +46,31 @@ class TriggerSwarmingTaskPipelineTest(wf_testcase.WaterfallTestCase):
     step_name = 's'
     tests = ['a.b']
 
-    swarming_task = WfSwarmingTask.Create(
-        master_name, builder_name, build_number, step_name)
+    swarming_task = WfSwarmingTask.Create(master_name, builder_name,
+                                          build_number, step_name)
     swarming_task.status = analysis_status.PENDING
     swarming_task.put()
 
     def MockedSleep(*_):
-      swarming_task = WfSwarmingTask.Get(
-          master_name, builder_name, build_number, step_name)
+      swarming_task = WfSwarmingTask.Get(master_name, builder_name,
+                                         build_number, step_name)
       self.assertEqual(analysis_status.PENDING, swarming_task.status)
       swarming_task.status = analysis_status.RUNNING
       swarming_task.task_id = 'task_id'
       swarming_task.put()
+
     self.mock(time, 'sleep', MockedSleep)
 
     pipeline = TriggerSwarmingTaskPipeline()
-    task_id = pipeline.run(
-        master_name, builder_name, build_number, step_name, tests)
+    task_id = pipeline.run(master_name, builder_name, build_number, step_name,
+                           tests)
     self.assertEqual('task_id', task_id)
 
   def testTriggerANewSwarmingTask(self):
+
     def MockedDownloadSwarmingTaskData(*_):
       return [{'task_id': '1'}, {'task_id': '2'}]
+
     self.mock(swarming_util, 'ListSwarmingTasksDataByTags',
               MockedDownloadSwarmingTaskData)
 
@@ -79,11 +83,15 @@ class TriggerSwarmingTaskPipelineTest(wf_testcase.WaterfallTestCase):
           'priority': 25,
           'properties': {
               'command': 'cmd',
-              'dimensions': [{'key': 'k', 'value': 'v'}],
+              'dimensions': [{'key': 'k',
+                              'value': 'v'}],
               'env': [
-                  {'key': 'a', 'value': '1'},
-                  {'key': 'GTEST_SHARD_INDEX', 'value': '1'},
-                  {'key': 'GTEST_TOTAL_SHARDS', 'value': '5'},
+                  {'key': 'a',
+                   'value': '1'},
+                  {'key': 'GTEST_SHARD_INDEX',
+                   'value': '1'},
+                  {'key': 'GTEST_TOTAL_SHARDS',
+                   'value': '5'},
               ],
               'execution_timeout_secs': 3600,
               'extra_args': ['--flag=value', '--gtest_filter=d.f'],
@@ -95,17 +103,21 @@ class TriggerSwarmingTaskPipelineTest(wf_testcase.WaterfallTestCase):
           'tags': ['master:a', 'buildername:b', 'name:a_tests'],
           'user': 'user',
       })
+
     self.mock(swarming_util, 'GetSwarmingTaskRequest',
               MockedGetSwarmingTaskRequest)
 
     new_request_json = {}
+
     def MockedTriggerSwarmingTask(new_request, *_):
       new_request_json.update(new_request.Serialize())
       return 'new_task_id'
+
     self.mock(swarming_util, 'TriggerSwarmingTask', MockedTriggerSwarmingTask)
 
     def MockedGetSwarmingTaskName(*_):
       return 'new_task_name'
+
     self.mock(trigger_swarming_task_pipeline, '_GetSwarmingTaskName',
               MockedGetSwarmingTaskName)
 
@@ -122,15 +134,17 @@ class TriggerSwarmingTaskPipelineTest(wf_testcase.WaterfallTestCase):
         'priority': 25,
         'properties': {
             'command': 'cmd',
-            'dimensions': [{'key': 'k', 'value': 'v'}],
+            'dimensions': [{'key': 'k',
+                            'value': 'v'}],
             'env': [
-                {'key': 'a', 'value': '1'},
+                {'key': 'a',
+                 'value': '1'},
             ],
             'execution_timeout_secs': 3600,
             'extra_args': [
                 '--flag=value', '--gtest_repeat=10',
-                '--test-launcher-retry-limit=0',
-                '--gtest_filter=a.b:a.c'],
+                '--test-launcher-retry-limit=0', '--gtest_filter=a.b:a.c'
+            ],
             'grace_period_secs': 30,
             'idempotent': False,
             'inputs_ref': {'a': 1},
@@ -139,20 +153,19 @@ class TriggerSwarmingTaskPipelineTest(wf_testcase.WaterfallTestCase):
         'tags': ['purpose:deflake', 'ref_master:%s' % master_name,
                  'ref_buildername:%s' % builder_name,
                  'ref_buildnumber:%s' % build_number,
-                 'ref_stepname:%s' % step_name,
-                 'ref_task_id:1',
+                 'ref_stepname:%s' % step_name, 'ref_task_id:1',
                  'ref_name:a_tests'],
         'user': '',
     }
 
     pipeline = TriggerSwarmingTaskPipeline()
-    new_task_id = pipeline.run(
-        master_name, builder_name, build_number, step_name, tests)
+    new_task_id = pipeline.run(master_name, builder_name, build_number,
+                               step_name, tests)
     self.assertEqual('new_task_id', new_task_id)
     self.assertEqual(expected_new_request_json, new_request_json)
 
-    swarming_task = WfSwarmingTask.Get(
-        master_name, builder_name, build_number, step_name)
+    swarming_task = WfSwarmingTask.Get(master_name, builder_name, build_number,
+                                       step_name)
     self.assertIsNotNone(swarming_task)
     self.assertEqual('new_task_id', swarming_task.task_id)
     self.assertEqual(tests, swarming_task.parameters['tests'])

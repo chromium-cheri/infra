@@ -34,10 +34,9 @@ class FailureSignalTest(unittest.TestCase):
     signal.AddTarget({'target': 'a.exe'})
     signal.AddTarget({'target': 'b.o', 'source': 'b.cpp'})
     signal.AddTarget({'target': 'b.o', 'source': 'b.cpp'})
-    self.assertEqual(
-        [{'target': 'a.exe'},
-         {'target': 'b.o', 'source': 'b.cpp'}],
-        signal.failed_targets)
+    self.assertEqual([{'target': 'a.exe'}, {'target': 'b.o',
+                                            'source': 'b.cpp'}],
+                     signal.failed_targets)
 
   def testToFromDict(self):
     data = {
@@ -86,8 +85,7 @@ class FailureSignalTest(unittest.TestCase):
                 {
                     'target': 'a.o',
                     'source': 'a.cc'
-                },
-                {
+                }, {
                     'target': 'b.o',
                     'source': 'b.cc'
                 }
@@ -104,8 +102,7 @@ class FailureSignalTest(unittest.TestCase):
                 {
                     'target': 'a.o',
                     'source': 'a.cc'
-                },
-                {
+                }, {
                     'target': 'c.exe'
                 }
             ]
@@ -116,21 +113,15 @@ class FailureSignalTest(unittest.TestCase):
     for test_signal in test_signals:
       step_signal.MergeFrom(test_signal)
 
-    expected_step_signal_files = {
-        'a.cc': [2, 3, 4],
-        'd.cc': [1],
-        'b.cc': []
-    }
+    expected_step_signal_files = {'a.cc': [2, 3, 4], 'd.cc': [1], 'b.cc': []}
     expected_step_failed_targets = [
         {
             'target': 'a.o',
             'source': 'a.cc'
-        },
-        {
+        }, {
             'target': 'b.o',
             'source': 'b.cc'
-        },
-        {
+        }, {
             'target': 'c.exe'
         }
     ]

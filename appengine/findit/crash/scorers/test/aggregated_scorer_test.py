@@ -15,11 +15,9 @@ class AggregatedScorerTest(ScorerTestSuite):
 
   def testScore(self):
     result = MatchResult(self._GetDummyChangeLog(), 'src/', '')
-    frame = StackFrame(0, 'src/', 'func', 'a.cc', 'src/a.cc', [7],
-                       repo_url='https://repo_url')
-    result.file_to_stack_infos = {
-        'a.cc': [(frame, 0)]
-    }
+    frame = StackFrame(
+        0, 'src/', 'func', 'a.cc', 'src/a.cc', [7], repo_url='https://repo_url')
+    result.file_to_stack_infos = {'a.cc': [(frame, 0)]}
     result.file_to_analysis_info = {
         'a.cc': {
             'min_distance': 0,
@@ -41,11 +39,9 @@ class AggregatedScorerTest(ScorerTestSuite):
 
   def testScoreWithCustomizedAggregators(self):
     result = MatchResult(self._GetDummyChangeLog(), 'src/', '')
-    frame = StackFrame(0, 'src/', 'func', 'a.cc', 'src/a.cc', [7],
-                       repo_url='https://repo_url')
-    result.file_to_stack_infos = {
-        'a.cc': [(frame, 0)]
-    }
+    frame = StackFrame(
+        0, 'src/', 'func', 'a.cc', 'src/a.cc', [7], repo_url='https://repo_url')
+    result.file_to_stack_infos = {'a.cc': [(frame, 0)]}
     result.file_to_analysis_info = {
         'a.cc': {
             'min_distance': 0,
@@ -55,7 +51,8 @@ class AggregatedScorerTest(ScorerTestSuite):
 
     aggregator = AggregatedScorer([TopFrameIndex(), MinDistance()])
     aggregator.Score(
-        result, score_aggregator=aggregators.IdentityAggregator(),
+        result,
+        score_aggregator=aggregators.IdentityAggregator(),
         reasons_aggregator=aggregators.IdentityAggregator(),
         changed_files_aggregator=aggregators.ChangedFilesAggregator())
 

@@ -11,15 +11,15 @@ from model.flake.master_flake_analysis import MasterFlakeAnalysis
 
 
 class FilterFlakeTest(wf_testcase.WaterfallTestCase):
-  app_module = webapp2.WSGIApplication([
-      ('/waterfall/filter-flake', filter_flake.FilterFlake),
-  ], debug=True)
+  app_module = webapp2.WSGIApplication(
+      [
+          ('/waterfall/filter-flake', filter_flake.FilterFlake),
+      ], debug=True)
 
-  def _CreateAndSaveMasterFlakeAnalysis(
-      self, master_name, builder_name, build_number,
-      step_name, test_name):
-    analysis = MasterFlakeAnalysis.Create(
-        master_name, builder_name, build_number, step_name, test_name)
+  def _CreateAndSaveMasterFlakeAnalysis(self, master_name, builder_name,
+                                        build_number, step_name, test_name):
+    analysis = MasterFlakeAnalysis.Create(master_name, builder_name,
+                                          build_number, step_name, test_name)
     analysis.put()
     return analysis
 
@@ -48,78 +48,80 @@ class FilterFlakeTest(wf_testcase.WaterfallTestCase):
 
   def testFilterMasterName(self):
     master_flake_analysis_query = MasterFlakeAnalysis.query()
-    result = FilterMasterFlakeAnalysis(
-        master_flake_analysis_query, self.master_name1, None, None, None, None)
+    result = FilterMasterFlakeAnalysis(master_flake_analysis_query,
+                                       self.master_name1, None, None, None,
+                                       None)
     self.assertEqual(len(result), 1)
     self.assertTrue(result == [self.master_flake_analysis1])
 
   def testFilterBuilderName(self):
     master_flake_analysis_query = MasterFlakeAnalysis.query()
     result = FilterMasterFlakeAnalysis(master_flake_analysis_query, None,
-                    self.builder_name1, None, None, None)
+                                       self.builder_name1, None, None, None)
     self.assertEqual(len(result), 1)
     self.assertTrue(result == [self.master_flake_analysis1])
 
   def testFilterBuildNumber(self):
     master_flake_analysis_query = MasterFlakeAnalysis.query()
     result = FilterMasterFlakeAnalysis(master_flake_analysis_query, None, None,
-                    self.build_number1, None, None)
+                                       self.build_number1, None, None)
     self.assertEqual(len(result), 1)
     self.assertTrue(result == [self.master_flake_analysis1])
 
   def testFilterStepName(self):
     master_flake_analysis_query = MasterFlakeAnalysis.query()
-    result = FilterMasterFlakeAnalysis(
-        master_flake_analysis_query, None, None, None, self.step_name1, None)
+    result = FilterMasterFlakeAnalysis(master_flake_analysis_query, None, None,
+                                       None, self.step_name1, None)
     self.assertEqual(len(result), 1)
     self.assertTrue(result == [self.master_flake_analysis1])
 
   def testFilterTestName(self):
     master_flake_analysis_query = MasterFlakeAnalysis.query()
-    result = FilterMasterFlakeAnalysis(
-        master_flake_analysis_query, None, None, None, None, self.test_name2)
+    result = FilterMasterFlakeAnalysis(master_flake_analysis_query, None, None,
+                                       None, None, self.test_name2)
     self.assertEqual(len(result), 1)
     self.assertTrue(result == [self.master_flake_analysis2])
 
   def testFilterMultipleMasterName(self):
     master_flake_analysis_query = MasterFlakeAnalysis.query()
-    result = FilterMasterFlakeAnalysis(
-        master_flake_analysis_query, self.master_name2, None, None, None, None)
+    result = FilterMasterFlakeAnalysis(master_flake_analysis_query,
+                                       self.master_name2, None, None, None,
+                                       None)
     self.assertEqual(len(result), 2)
-    self.assertTrue(result == [self.master_flake_analysis3,
-                               self.master_flake_analysis2])
+    self.assertTrue(
+        result == [self.master_flake_analysis3, self.master_flake_analysis2])
 
   def testFilterMultipleBuilderName(self):
     master_flake_analysis_query = MasterFlakeAnalysis.query()
-    result = FilterMasterFlakeAnalysis(
-        master_flake_analysis_query, None, self.builder_name2, None, None, None)
+    result = FilterMasterFlakeAnalysis(master_flake_analysis_query, None,
+                                       self.builder_name2, None, None, None)
     self.assertEqual(len(result), 2)
-    self.assertTrue(result == [self.master_flake_analysis3,
-                               self.master_flake_analysis2])
+    self.assertTrue(
+        result == [self.master_flake_analysis3, self.master_flake_analysis2])
 
   def testFilterMultipleBuildNumber(self):
     master_flake_analysis_query = MasterFlakeAnalysis.query()
-    result = FilterMasterFlakeAnalysis(
-        master_flake_analysis_query, None, None, self.build_number2, None, None)
+    result = FilterMasterFlakeAnalysis(master_flake_analysis_query, None, None,
+                                       self.build_number2, None, None)
     self.assertEqual(len(result), 2)
-    self.assertTrue(result == [self.master_flake_analysis3,
-                               self.master_flake_analysis2])
+    self.assertTrue(
+        result == [self.master_flake_analysis3, self.master_flake_analysis2])
 
   def testFilterMultipleStepName(self):
     master_flake_analysis_query = MasterFlakeAnalysis.query()
-    result = FilterMasterFlakeAnalysis(
-        master_flake_analysis_query, None, None, None, self.step_name2, None)
+    result = FilterMasterFlakeAnalysis(master_flake_analysis_query, None, None,
+                                       None, self.step_name2, None)
     self.assertEqual(len(result), 2)
-    self.assertTrue(result == [self.master_flake_analysis3,
-                               self.master_flake_analysis2])
+    self.assertTrue(
+        result == [self.master_flake_analysis3, self.master_flake_analysis2])
 
   def testFilterMultipleTestName(self):
     master_flake_analysis_query = MasterFlakeAnalysis.query()
-    result = FilterMasterFlakeAnalysis(
-        master_flake_analysis_query, None, None, None, None, self.test_name1)
+    result = FilterMasterFlakeAnalysis(master_flake_analysis_query, None, None,
+                                       None, None, self.test_name1)
     self.assertEqual(len(result), 2)
-    self.assertTrue(result == [self.master_flake_analysis1,
-                               self.master_flake_analysis3])
+    self.assertTrue(
+        result == [self.master_flake_analysis1, self.master_flake_analysis3])
 
   def testNormalFlow(self):
     self.mock_current_user(user_email='test@chromium.org', is_admin=True)
@@ -128,19 +130,16 @@ class FilterFlakeTest(wf_testcase.WaterfallTestCase):
 
   def testNormalFlowWithFilter(self):
     self.mock_current_user(user_email='test@chromium.org', is_admin=True)
-    response = self.test_app.get(
-        '/waterfall/filter-flake',
-        params={'build_number': self.build_number1,
-                'format': 'json'}
-    )
+    response = self.test_app.get('/waterfall/filter-flake',
+                                 params={'build_number': self.build_number1,
+                                         'format': 'json'})
     expected_result = {
         'master_flake_analyses': [
             {'step_name': self.step_name1,
              'master_name': self.master_name1,
              'build_number': self.build_number1,
              'builder_name': self.builder_name1,
-             'test_name': self.test_name1
-            }
+             'test_name': self.test_name1}
         ]
     }
     self.assertEquals(response.json_body, expected_result)

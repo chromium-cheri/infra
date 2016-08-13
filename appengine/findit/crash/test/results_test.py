@@ -78,10 +78,14 @@ class ResultsTest(CrashTestSuite):
 
   def testResultToDict(self):
 
-    result = Result(DUMMY_CHANGELOG1, 'src/',
-                    confidence=1, reasons=['MinDistance', 0.5, 'some reason'],
-                    changed_files={'file': 'f', 'blame_url': 'http://b',
-                                   'info': 'min distance (LOC) 5'})
+    result = Result(
+        DUMMY_CHANGELOG1,
+        'src/',
+        confidence=1,
+        reasons=['MinDistance', 0.5, 'some reason'],
+        changed_files={'file': 'f',
+                       'blame_url': 'http://b',
+                       'info': 'min distance (LOC) 5'})
 
     expected_result_json = {
         'url': DUMMY_CHANGELOG1.commit_url,
@@ -91,7 +95,8 @@ class ResultsTest(CrashTestSuite):
         'author': DUMMY_CHANGELOG1.author_email,
         'time': str(DUMMY_CHANGELOG1.author_time),
         'reasons': ['MinDistance', 0.5, 'some reason'],
-        'changed_files': {'file': 'f', 'blame_url': 'http://b',
+        'changed_files': {'file': 'f',
+                          'blame_url': 'http://b',
                           'info': 'min distance (LOC) 5'},
         'confidence': 1,
     }
@@ -153,12 +158,14 @@ class ResultsTest(CrashTestSuite):
     result.Update('a.cc', stack_infos, DUMMY_BLAME)
     self.assertEqual(result.file_to_stack_infos['a.cc'], stack_infos)
     self.assertEqual(result.file_to_analysis_info, {'a.cc': {
-        'min_distance': 0, 'min_distance_frame': frame1}})
+        'min_distance': 0,
+        'min_distance_frame': frame1
+    }})
 
   def testMatchResultsGenerateMatchResults(self):
     match_results = MatchResults(ignore_cls=set(['2']))
-    frame1 = StackFrame(0, 'src/',  'func', 'a.cc', 'src/a.cc', [7])
-    frame2 = StackFrame(1, 'src/',  'func', 'b.cc', 'src/b.cc', [11])
+    frame1 = StackFrame(0, 'src/', 'func', 'a.cc', 'src/a.cc', [7])
+    frame2 = StackFrame(1, 'src/', 'func', 'b.cc', 'src/b.cc', [11])
     stack_infos1 = [(frame1, 0)]
     stack_infos2 = [(frame2, 0)]
     match_results.GenerateMatchResults('a.cc', 'src/', stack_infos1,
@@ -175,8 +182,10 @@ class ResultsTest(CrashTestSuite):
         'b.cc': stack_infos2,
     }
     expected_match_result.file_to_analysis_info = {
-        'a.cc': {'min_distance': 0, 'min_distance_frame': frame1},
-        'b.cc': {'min_distance': 3, 'min_distance_frame': frame2},
+        'a.cc': {'min_distance': 0,
+                 'min_distance_frame': frame1},
+        'b.cc': {'min_distance': 3,
+                 'min_distance_frame': frame2},
     }
 
     expected_match_results = MatchResults(ignore_cls=set(['2']))

@@ -10,7 +10,6 @@ from google.appengine.api import urlfetch
 from common import auth_util
 from common.retry_http_client import RetryHttpClient
 
-
 # TODO(katesonia): Move this to config.
 _INTERNAL_HOSTS_TO_SCOPES = {
     'https://chrome-internal.googlesource.com/': (
@@ -51,12 +50,20 @@ class HttpClientAppengine(RetryHttpClient):  # pragma: no cover
 
     if method in (urlfetch.POST, urlfetch.PUT):
       result = urlfetch.fetch(
-          url, payload=data, method=method, headers=headers, deadline=timeout,
-          follow_redirects=self.follow_redirects, validate_certificate=True)
+          url,
+          payload=data,
+          method=method,
+          headers=headers,
+          deadline=timeout,
+          follow_redirects=self.follow_redirects,
+          validate_certificate=True)
     else:
       result = urlfetch.fetch(
-          url, headers=headers, deadline=timeout,
-          follow_redirects=self.follow_redirects, validate_certificate=True)
+          url,
+          headers=headers,
+          deadline=timeout,
+          follow_redirects=self.follow_redirects,
+          validate_certificate=True)
 
     if (result.status_code != 200 and self._ShouldLogError(result.status_code)):
       logging.error('Request to %s resulted in %d, headers:%s', url,

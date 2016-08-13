@@ -19,9 +19,9 @@ from waterfall import waterfall_config
 
 
 @ndb.transactional
-def _ShouldSendNotification(
-    master_name, builder_name, build_number, repo_name, revision,
-    commit_position, build_num_threshold, time_limit_passed):
+def _ShouldSendNotification(master_name, builder_name, build_number, repo_name,
+                            revision, commit_position, build_num_threshold,
+                            time_limit_passed):
   """Returns True if a notification for the culprit should be sent."""
   culprit = (WfCulprit.Get(repo_name, revision) or
              WfCulprit.Create(repo_name, revision, commit_position))
@@ -54,8 +54,8 @@ def _UpdateNotificationStatus(repo_name, revision, new_status):
   culprit.put()
 
 
-def _SendNotificationForCulprit(
-    repo_name, revision, commit_position, code_review_url):
+def _SendNotificationForCulprit(repo_name, revision, commit_position,
+                                code_review_url):
   sent = False
   if code_review_url:
     # Occasionally, a commit was not uploaded for code-review.
@@ -70,8 +70,8 @@ def _SendNotificationForCulprit(
   else:
     logging.error('No code-review url for %s/%s', repo_name, revision)
 
-  _UpdateNotificationStatus(repo_name, revision,
-                            status.COMPLETED if sent else status.ERROR)
+  _UpdateNotificationStatus(repo_name, revision, status.COMPLETED if sent else
+                            status.ERROR)
   return sent
 
 
@@ -79,8 +79,8 @@ def _GetCulpritInfo(repo_name, revision):
   """Returns commit position/time and code-review url of the given revision."""
   # TODO(stgao): get repo url at runtime based on the given repo name.
   # unused arg - pylint: disable=W0612,W0613
-  repo = GitRepository(
-      'https://chromium.googlesource.com/chromium/src.git', HttpClient())
+  repo = GitRepository('https://chromium.googlesource.com/chromium/src.git',
+                       HttpClient())
   change_log = repo.GetChangeLog(revision)
   return change_log.commit_position, change_log.code_review_url
 
@@ -97,21 +97,20 @@ class SendNotificationForCulpritPipeline(BasePipeline):
   def run(self, master_name, builder_name, build_number, repo_name, revision):
     action_settings = waterfall_config.GetActionSettings()
     # Set some impossible default values to prevent notification by default.
-    build_threshold = action_settings.get(
-        'cr_notification_build_threshold', 100000)
+    build_threshold = action_settings.get('cr_notification_build_threshold',
+                                          100000)
     latency_limit_minutes = action_settings.get(
         'cr_notification_latency_limit_minutes', 1)
 
-    commit_position, code_review_url = _GetCulpritInfo(
-        repo_name, revision)
-    build_end_time = build_util.GetBuildEndTime(
-        master_name, builder_name, build_number)
-    time_limit_passed = _NotificationTimeLimitPassed(
-        build_end_time, latency_limit_minutes)
+    commit_position, code_review_url = _GetCulpritInfo(repo_name, revision)
+    build_end_time = build_util.GetBuildEndTime(master_name, builder_name,
+                                                build_number)
+    time_limit_passed = _NotificationTimeLimitPassed(build_end_time,
+                                                     latency_limit_minutes)
 
-    if not _ShouldSendNotification(
-      master_name, builder_name, build_number, repo_name,
-      revision, commit_position, build_threshold, time_limit_passed):
+    if not _ShouldSendNotification(master_name, builder_name, build_number,
+                                   repo_name, revision, commit_position,
+                                   build_threshold, time_limit_passed):
       return False
-    return _SendNotificationForCulprit(
-        repo_name, revision, commit_position, code_review_url)
+    return _SendNotificationForCulprit(repo_name, revision, commit_position,
+                                       code_review_url)

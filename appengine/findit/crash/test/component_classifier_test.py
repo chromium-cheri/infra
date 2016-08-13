@@ -14,29 +14,22 @@ class ComponentClassifierTest(CrashTestCase):
 
   def testGetClassFromStackFrame(self):
     frame = StackFrame(0, 'src/', 'func', 'comp1.cc', 'src/comp1.cc', [2])
-    self.assertEqual(
-        ComponentClassifier().GetClassFromStackFrame(frame),
-        'Comp1>Dummy')
+    self.assertEqual(ComponentClassifier().GetClassFromStackFrame(frame),
+                     'Comp1>Dummy')
 
     frame = StackFrame(0, 'src/', 'func2', 'comp2.cc', 'src/comp2.cc', [32])
-    self.assertEqual(
-        ComponentClassifier().GetClassFromStackFrame(frame),
-        'Comp2>Dummy')
+    self.assertEqual(ComponentClassifier().GetClassFromStackFrame(frame),
+                     'Comp2>Dummy')
 
     frame = StackFrame(0, 'src/', 'no_func', 'comp2.cc', 'src/comp2.cc', [32])
-    self.assertEqual(
-        ComponentClassifier().GetClassFromStackFrame(frame),
-        '')
+    self.assertEqual(ComponentClassifier().GetClassFromStackFrame(frame), '')
 
     frame = StackFrame(0, 'src/', 'func2', 'a.cc', 'src/a.cc', [6])
-    self.assertEqual(
-        ComponentClassifier().GetClassFromStackFrame(frame),
-        '')
+    self.assertEqual(ComponentClassifier().GetClassFromStackFrame(frame), '')
 
   def testGetClassFromResult(self):
     result = Result(self.GetDummyChangeLog(), 'src/')
-    self.assertEqual(ComponentClassifier().GetClassFromResult(result),
-                 '')
+    self.assertEqual(ComponentClassifier().GetClassFromResult(result), '')
 
     result.file_to_stack_infos = {
         'comp1.cc': [
@@ -86,5 +79,4 @@ class ComponentClassifierTest(CrashTestCase):
         ]
     }
 
-    self.assertEqual(ComponentClassifier().Classify([result], crash_stack),
-                     [])
+    self.assertEqual(ComponentClassifier().Classify([result], crash_stack), [])

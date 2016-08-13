@@ -6,8 +6,12 @@
 class Result(object):
   """Represents findit culprit result."""
 
-  def __init__(self, changelog, dep_path,
-               confidence=None, reasons=None, changed_files=None):
+  def __init__(self,
+               changelog,
+               dep_path,
+               confidence=None,
+               reasons=None,
+               changed_files=None):
     self.changelog = changelog
     self.dep_path = dep_path
     self.confidence = confidence
@@ -40,8 +44,8 @@ class Result(object):
       for frame, _ in stack_infos:
         line_parts.append('frame #%d' % frame.index)
 
-      lines.append('Changed file %s crashed in %s' % (
-          file_path, ', '.join(line_parts)))
+      lines.append('Changed file %s crashed in %s' % (file_path,
+                                                      ', '.join(line_parts)))
 
     return '\n'.join(lines)
 
@@ -111,8 +115,8 @@ class MatchResults(dict):
     super(MatchResults, self).__init__()
     self.ignore_cls = ignore_cls
 
-  def GenerateMatchResults(self, file_path, dep_path,
-                           stack_infos, changelogs, blame):
+  def GenerateMatchResults(self, file_path, dep_path, stack_infos, changelogs,
+                           blame):
     """Generates match results.
 
     Match results are generated based on newly found file path, its stack_infos,

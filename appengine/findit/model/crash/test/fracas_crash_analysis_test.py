@@ -14,11 +14,11 @@ class FracasCrashAnalysisTest(CrashTestCase):
 
   def testDoNotUseIdentifiersToSetProperties(self):
     crash_identifiers = {
-      'chrome_version': '1',
-      'signature': 'signature/here',
-      'channel': 'canary',
-      'platform': 'win',
-      'process_type': 'browser',
+        'chrome_version': '1',
+        'signature': 'signature/here',
+        'channel': 'canary',
+        'platform': 'win',
+        'process_type': 'browser',
     }
     FracasCrashAnalysis.Create(crash_identifiers).put()
     analysis = FracasCrashAnalysis.Get(crash_identifiers)

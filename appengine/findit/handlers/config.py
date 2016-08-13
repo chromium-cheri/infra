@@ -1,7 +1,6 @@
 # Copyright 2015 The Chromium Authors. All rights reserved.
 # Use of this source code is governed by a BSD-style license that can be
 # found in the LICENSE file.
-
 """Handles requests to the findit config page."""
 
 import json
@@ -169,17 +168,17 @@ def _ValidateSwarmingSettings(settings):
 def _ValidateDownloadBuildDataSettings(settings):
   return (isinstance(settings, dict) and
           isinstance(settings.get('download_interval_seconds'), int) and
-          isinstance(settings.get(
-              'memcache_master_download_expiration_seconds'), int) and
+          isinstance(
+              settings.get('memcache_master_download_expiration_seconds'),
+              int) and
           isinstance(settings.get('use_chrome_build_extract'), bool))
 
 
 def _ValidateActionSettings(settings):
   return (isinstance(settings, dict) and
           isinstance(settings.get('cr_notification_build_threshold'), int) and
-          isinstance(
-              settings.get('cr_notification_latency_limit_minutes'), int))
-
+          isinstance(settings.get('cr_notification_latency_limit_minutes'),
+                     int))
 
 # Maps config properties to their validation functions.
 _CONFIG_VALIDATION_FUNCTIONS = {
@@ -240,8 +239,8 @@ class Configuration(BaseHandler):
     settings = wf_config.FinditConfig.Get(version)
 
     if not settings:
-      return self.CreateError(
-          'The requested version is invalid or not found.', 400)
+      return self.CreateError('The requested version is invalid or not found.',
+                              400)
 
     latest_version = settings.GetLatestVersionNumber()
 

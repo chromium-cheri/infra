@@ -9,7 +9,6 @@ import urlparse
 from common.codereview import CodeReview
 from common.http_client_appengine import HttpClientAppengine
 
-
 _RIETVELD_ISSUE_NUMBER_RE = re.compile('^/(\d+)/?.*')
 
 

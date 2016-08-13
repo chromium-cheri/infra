@@ -21,8 +21,8 @@ from waterfall import buildbot
 from waterfall.test import wf_testcase
 
 # Root directory appengine/findit.
-ROOT_DIR = os.path.join(os.path.dirname(__file__),
-                        os.path.pardir, os.path.pardir)
+ROOT_DIR = os.path.join(
+    os.path.dirname(__file__), os.path.pardir, os.path.pardir)
 
 SAMPLE_TRY_JOB_INFO = {
     'm/b/119': {
@@ -40,8 +40,7 @@ SAMPLE_TRY_JOB_INFO = {
                     'try_job_build_number': 121,
                     'tests': ['test3'],
                     'culprit': {}
-                },
-                {
+                }, {
                     'ref_name': 'step1',
                     'try_job_key': 'm/b/119',
                     'task_id': 'task1',
@@ -57,25 +56,22 @@ SAMPLE_TRY_JOB_INFO = {
                         'review_url': 'url_2'
                     },
                     'tests': ['test2']
-                },
-                {
+                }, {
                     'ref_name': 'step1',
                     'try_job_key': 'm/b/119',
                     'status': result_status.FLAKY,
                     'task_id': 'task1',
                     'task_url': 'url/task1',
                     'tests': ['test4']
-                },
-                {
+                }, {
                     'ref_name': 'step1',
                     'try_job_key': 'm/b/120',
-                    'status': result_status.NO_TRY_JOB_REASON_MAP[
-                        analysis_status.PENDING],
+                    'status': result_status.
+                              NO_TRY_JOB_REASON_MAP[analysis_status.PENDING],
                     'task_id': 'task2',
                     'task_url': 'url/task2',
                     'tests': ['test1']
-                },
-                {
+                }, {
                     'ref_name': 'step1',
                     'try_job_key': 'm/b/120',
                     'task_id': 'task2',
@@ -108,9 +104,10 @@ SAMPLE_TRY_JOB_INFO = {
 
 
 class BuildFailureTest(wf_testcase.WaterfallTestCase):
-  app_module = webapp2.WSGIApplication([
-      ('/build-failure', build_failure.BuildFailure),
-  ], debug=True)
+  app_module = webapp2.WSGIApplication(
+      [
+          ('/build-failure', build_failure.BuildFailure),
+      ], debug=True)
 
   def setUp(self):
     super(BuildFailureTest, self).setUp()
@@ -124,6 +121,7 @@ class BuildFailureTest(wf_testcase.WaterfallTestCase):
     def MockedGetAllTryJobResults(master_name, builder_name, build_number, _):
       build_key = '%s/%s/%d' % (master_name, builder_name, build_number)
       return SAMPLE_TRY_JOB_INFO.get(build_key, None)
+
     self.mock(handlers_util, 'GetAllTryJobResults', MockedGetAllTryJobResults)
 
   def testGetTriageHistoryWhenUserIsNotAdmin(self):
@@ -158,23 +156,23 @@ class BuildFailureTest(wf_testcase.WaterfallTestCase):
     self.assertRaisesRegexp(
         webtest.app.AppError,
         re.compile('.*501 Not Implemented.*Url &#34;%s&#34; '
-                   'is not pointing to a build.*' % build_url,
-                   re.MULTILINE | re.DOTALL),
-        self.test_app.get, '/build-failure', params={'url': build_url})
+                   'is not pointing to a build.*' % build_url, re.MULTILINE
+                   | re.DOTALL),
+        self.test_app.get,
+        '/build-failure',
+        params={'url': build_url})
 
   def testNonAdminCanViewAnalysisOfFailureOnUnsupportedMaster(self):
     master_name = 'm2'
     builder_name = 'b 1'
     build_number = 123
-    build_url = buildbot.CreateBuildUrl(
-        master_name, builder_name, build_number)
+    build_url = buildbot.CreateBuildUrl(master_name, builder_name, build_number)
 
     analysis = WfAnalysis.Create(master_name, builder_name, build_number)
     analysis.status = analysis_status.COMPLETED
     analysis.put()
 
-    response = self.test_app.get('/build-failure',
-                                 params={'url': build_url})
+    response = self.test_app.get('/build-failure', params={'url': build_url})
     self.assertEquals(200, response.status_int)
     self.assertEqual(0, len(self.taskqueue_stub.get_filtered_tasks()))
 
@@ -182,22 +180,22 @@ class BuildFailureTest(wf_testcase.WaterfallTestCase):
     master_name = 'm2'
     builder_name = 'b 1'
     build_number = 123
-    build_url = buildbot.CreateBuildUrl(
-        master_name, builder_name, build_number)
+    build_url = buildbot.CreateBuildUrl(master_name, builder_name, build_number)
 
     self.assertRaisesRegexp(
         webtest.app.AppError,
         re.compile('.*501 Not Implemented.*Master &#34;%s&#34; '
-                   'is not supported yet.*' % master_name,
-                   re.MULTILINE | re.DOTALL),
-        self.test_app.get, '/build-failure', params={'url': build_url})
+                   'is not supported yet.*' % master_name, re.MULTILINE
+                   | re.DOTALL),
+        self.test_app.get,
+        '/build-failure',
+        params={'url': build_url})
 
   def testAdminCanRequestAnalysisOfFailureOnUnsupportedMaster(self):
     master_name = 'm2'
     builder_name = 'b'
     build_number = 123
-    build_url = buildbot.CreateBuildUrl(
-        master_name, builder_name, build_number)
+    build_url = buildbot.CreateBuildUrl(master_name, builder_name, build_number)
 
     self.mock_current_user(user_email='test@chromium.org', is_admin=True)
 
@@ -210,8 +208,7 @@ class BuildFailureTest(wf_testcase.WaterfallTestCase):
     master_name = 'm'
     builder_name = 'b 1'
     build_number = 123
-    build_url = buildbot.CreateBuildUrl(
-        master_name, builder_name, build_number)
+    build_url = buildbot.CreateBuildUrl(master_name, builder_name, build_number)
 
     response = self.test_app.get('/build-failure', params={'url': build_url})
     self.assertEquals(200, response.status_int)
@@ -311,8 +308,7 @@ class BuildFailureTest(wf_testcase.WaterfallTestCase):
                                 },
                             }
                         ]
-                    },
-                    {
+                    }, {
                         'test_name': 'Unittest3.Subtest2',
                         'first_failure': 98,
                         'last_pass': 96,
@@ -330,8 +326,7 @@ class BuildFailureTest(wf_testcase.WaterfallTestCase):
                                 },
                             }
                         ]
-                    },
-                    {
+                    }, {
                         'test_name': 'Unittest3.Subtest3',
                         'first_failure': 98,
                         'last_pass': 96,
@@ -365,8 +360,7 @@ class BuildFailureTest(wf_testcase.WaterfallTestCase):
                     }
                 ],
                 'tests': ['Unittest2.Subtest1', 'Unittest3.Subtest2']
-            },
-            {
+            }, {
                 'first_failure': 98,
                 'last_pass': 96,
                 'supported': True,
@@ -401,15 +395,13 @@ class BuildFailureTest(wf_testcase.WaterfallTestCase):
                     }
                 ],
                 'tests': ['test2', 'test3']
-            },
-            {
+            }, {
                 'first_failure': 119,
                 'last_pass': 118,
                 'supported': True,
                 'suspected_cls': [],
                 'tests': ['test4']
-            },
-            {
+            }, {
                 'first_failure': 120,
                 'last_pass': 119,
                 'supported': True,
@@ -460,8 +452,7 @@ class BuildFailureTest(wf_testcase.WaterfallTestCase):
                         'first_failure': 119,
                         'last_pass': 118,
                         'supported': True
-                    },
-                    {
+                    }, {
                         'try_job': {
                             'ref_name': 'step1',
                             'try_job_key': 'm/b/119',
@@ -537,13 +528,13 @@ class BuildFailureTest(wf_testcase.WaterfallTestCase):
                         'first_failure': 120,
                         'last_pass': 119,
                         'supported': True
-                    },
-                    {
+                    }, {
                         'try_job': {
                             'ref_name': 'step1',
                             'try_job_key': 'm/b/120',
-                            'status': result_status.NO_TRY_JOB_REASON_MAP[
-                                analysis_status.PENDING],
+                            'status':
+                                result_status.
+                                NO_TRY_JOB_REASON_MAP[analysis_status.PENDING],
                             'task_id': 'task2',
                             'task_url': 'url/task2',
                             'tests': ['test1']
@@ -564,11 +555,10 @@ class BuildFailureTest(wf_testcase.WaterfallTestCase):
     self.assertEqual(expected_result, updated_result)
 
   def testGetAnalysisResultWithTryJobInfoNoTryJobInfo(self):
-    organized_results = {
-        'step1 on platform': {}
-    }
-    result = build_failure._GetAnalysisResultWithTryJobInfo(
-        False, organized_results, 'n', 'b', 120)
+    organized_results = {'step1 on platform': {}}
+    result = build_failure._GetAnalysisResultWithTryJobInfo(False,
+                                                            organized_results,
+                                                            'n', 'b', 120)
     self.assertEqual({}, result)
 
   def testGetAnalysisResultWithTryJobInfoCompile(self):
@@ -595,8 +585,9 @@ class BuildFailureTest(wf_testcase.WaterfallTestCase):
             }
         ]
     }
-    result = build_failure._GetAnalysisResultWithTryJobInfo(
-        False, organized_results, 'm', 'b', 120)
+    result = build_failure._GetAnalysisResultWithTryJobInfo(False,
+                                                            organized_results,
+                                                            'm', 'b', 120)
 
     expected_result = {
         'compile': {
@@ -658,9 +649,7 @@ class BuildFailureTest(wf_testcase.WaterfallTestCase):
             },
         ]
     }
-    analysis.failure_result_map = {
-        'compile': 'm/b/122',
-    }
+    analysis.failure_result_map = {'compile': 'm/b/122',}
 
     try_job = WfTryJob.Create('m', 'b', 122)
     try_job.status = analysis_status.COMPLETED
@@ -686,9 +675,7 @@ class BuildFailureTest(wf_testcase.WaterfallTestCase):
         }
     }
 
-    try_job_data = (
-        build_failure._PrepareTryJobDataForCompileFailure(
-            analysis))
+    try_job_data = (build_failure._PrepareTryJobDataForCompileFailure(analysis))
 
     self.assertEqual(expected_try_job_data, try_job_data)
 
@@ -714,8 +701,7 @@ class BuildFailureTest(wf_testcase.WaterfallTestCase):
     }
 
     data = {}
-    build_failure._PopulateHeuristicDataForCompileFailure(
-        analysis, data)
+    build_failure._PopulateHeuristicDataForCompileFailure(analysis, data)
     self.assertEqual(expected_data, data)
 
   def testGetTryJobResultForCompileFailure(self):
@@ -733,9 +719,7 @@ class BuildFailureTest(wf_testcase.WaterfallTestCase):
             },
         ]
     }
-    analysis.failure_result_map = {
-        'compile': 'm/b/122',
-    }
+    analysis.failure_result_map = {'compile': 'm/b/122',}
     analysis.status = analysis_status.COMPLETED
     analysis.put()
 
@@ -765,7 +749,8 @@ class BuildFailureTest(wf_testcase.WaterfallTestCase):
 
     build_url = buildbot.CreateBuildUrl('m', 'b', 123)
     response = self.test_app.get('/build-failure',
-                                 params={'url': build_url, 'format': 'json'})
+                                 params={'url': build_url,
+                                         'format': 'json'})
 
     self.assertEquals(200, response.status_int)
     self.assertEqual(expected_try_job_result, response.json_body['try_job'])

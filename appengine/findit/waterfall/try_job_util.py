@@ -24,9 +24,8 @@ from waterfall.try_job_type import TryJobType
 MATCHING_GROUPS_SECONDS_AGO = 24 * 60 * 60  # 24 hours.
 
 
-def _CheckFailureForTryJobKey(
-    master_name, builder_name, build_number,
-    failure_result_map, failed_step_or_test, failure):
+def _CheckFailureForTryJobKey(master_name, builder_name, build_number,
+                              failure_result_map, failed_step_or_test, failure):
   """Compares the current_failure and first_failure for each failed_step/test.
 
   If equal, a new try_job needs to start;
@@ -42,8 +41,9 @@ def _CheckFailureForTryJobKey(
     return False, None
 
   if failure['current_failure'] == failure['first_failure']:
-    failure_result_map[failed_step_or_test] = '%s/%s/%s' % (
-        master_name, builder_name, build_number)
+    failure_result_map[failed_step_or_test] = '%s/%s/%s' % (master_name,
+                                                            builder_name,
+                                                            build_number)
     return True, failure['last_pass']  # A new try_job is needed.
   else:
     failure_result_map[failed_step_or_test] = '%s/%s/%s' % (
@@ -51,9 +51,9 @@ def _CheckFailureForTryJobKey(
     return False, None
 
 
-def _CheckIfNeedNewTryJobForTestFailure(
-    failure_level, master_name, builder_name, build_number,
-    failure_result_map, failures):
+def _CheckIfNeedNewTryJobForTestFailure(failure_level, master_name,
+                                        builder_name, build_number,
+                                        failure_result_map, failures):
   """Traverses failed steps or tests to check if a new try job is needed."""
   need_new_try_job = False
   last_pass = build_number
@@ -63,15 +63,16 @@ def _CheckIfNeedNewTryJobForTestFailure(
     if 'tests' in failure:
       failure_result_map[failure_name] = {}
       failure_targeted_tests, failure_need_try_job, failure_last_pass = (
-          _CheckIfNeedNewTryJobForTestFailure(
-              'test', master_name, builder_name, build_number,
-              failure_result_map[failure_name], failure['tests']))
+          _CheckIfNeedNewTryJobForTestFailure('test', master_name, builder_name,
+                                              build_number,
+                                              failure_result_map[failure_name],
+                                              failure['tests']))
       if failure_need_try_job:
         targeted_tests[failure_name] = failure_targeted_tests
     else:
       failure_need_try_job, failure_last_pass = _CheckFailureForTryJobKey(
-          master_name, builder_name, build_number,
-          failure_result_map, failure_name, failure)
+          master_name, builder_name, build_number, failure_result_map,
+          failure_name, failure)
       if failure_need_try_job:
         if failure_level == 'step':
           targeted_tests[failure_name] = []
@@ -176,29 +177,32 @@ def GetSuspectedCLsWithFailures(heuristic_result):
       for test in failure['tests']:
         for suspected_cl in test.get('suspected_cls', []):
           suspected_cls_with_failures.append([
-              failure['step_name'],
-              suspected_cl['revision'],
-              test['test_name']])
+              failure['step_name'], suspected_cl['revision'], test['test_name']
+          ])
     else:
       for suspected_cl in failure['suspected_cls']:
         suspected_cls_with_failures.append([
-            failure['step_name'],
-            suspected_cl['revision'],
-            None])
+            failure['step_name'], suspected_cl['revision'], None
+        ])
 
   return suspected_cls_with_failures
 
 
-def _LinkAnalysisToBuildFailureGroup(
-    master_name, builder_name, build_number, failure_group_key):
+def _LinkAnalysisToBuildFailureGroup(master_name, builder_name, build_number,
+                                     failure_group_key):
   analysis = WfAnalysis.Get(master_name, builder_name, build_number)
   analysis.failure_group_key = failure_group_key
   analysis.put()
 
 
-def _CreateBuildFailureGroup(
-    master_name, builder_name, build_number, build_failure_type, blame_list,
-    suspected_tuples, output_nodes=None, failed_steps_and_tests=None):
+def _CreateBuildFailureGroup(master_name,
+                             builder_name,
+                             build_number,
+                             build_failure_type,
+                             blame_list,
+                             suspected_tuples,
+                             output_nodes=None,
+                             failed_steps_and_tests=None):
   new_group = WfFailureGroup.Create(master_name, builder_name, build_number)
   new_group.created_time = datetime.utcnow()
   new_group.build_failure_type = build_failure_type
@@ -229,9 +233,9 @@ def _GetOutputNodes(signals):
 def _GetMatchingFailureGroups(build_failure_type):
   earliest_time = datetime.utcnow() - timedelta(
       seconds=MATCHING_GROUPS_SECONDS_AGO)
-  return WfFailureGroup.query(ndb.AND(
-      WfFailureGroup.created_time >= earliest_time,
-      WfFailureGroup.build_failure_type == build_failure_type)).fetch()
+  return WfFailureGroup.query(
+      ndb.AND(WfFailureGroup.created_time >= earliest_time,
+              WfFailureGroup.build_failure_type == build_failure_type)).fetch()
 
 
 def _GetMatchingCompileFailureGroups(output_nodes):
@@ -246,9 +250,10 @@ def _GetMatchingTestFailureGroups(failed_steps_and_tests):
           if group.failed_steps_and_tests == failed_steps_and_tests]
 
 
-def _IsBuildFailureUniqueAcrossPlatforms(
-    master_name, builder_name, build_number, build_failure_type, blame_list,
-    failed_steps, signals, heuristic_result):
+def _IsBuildFailureUniqueAcrossPlatforms(master_name, builder_name,
+                                         build_number, build_failure_type,
+                                         blame_list, failed_steps, signals,
+                                         heuristic_result):
   output_nodes = None
   failed_steps_and_tests = None
 
@@ -264,7 +269,7 @@ def _IsBuildFailureUniqueAcrossPlatforms(
     groups = _GetMatchingTestFailureGroups(failed_steps_and_tests)
   else:
     logging.info('Grouping %s failures is not supported. Only Compile and Test'
-                 'failures can be grouped.' %
+                 'failures can be grouped.',
                  failure_type.GetDescriptionForFailureType(build_failure_type))
     return True
 
@@ -274,15 +279,15 @@ def _IsBuildFailureUniqueAcrossPlatforms(
   # Create a new WfFailureGroup if we've encountered a unique build failure.
   if existing_group:
     logging.info('A group already exists, no need for a new try job.')
-    _LinkAnalysisToBuildFailureGroup(
-        master_name, builder_name, build_number,
-        [existing_group.master_name, existing_group.builder_name,
-         existing_group.build_number])
+    _LinkAnalysisToBuildFailureGroup(master_name, builder_name, build_number,
+                                     [existing_group.master_name,
+                                      existing_group.builder_name,
+                                      existing_group.build_number])
   else:
     logging.info('A new try job should be run for this unique build failure.')
-    _CreateBuildFailureGroup(
-        master_name, builder_name, build_number, build_failure_type, blame_list,
-        suspected_tuples, output_nodes, failed_steps_and_tests)
+    _CreateBuildFailureGroup(master_name, builder_name, build_number,
+                             build_failure_type, blame_list, suspected_tuples,
+                             output_nodes, failed_steps_and_tests)
     _LinkAnalysisToBuildFailureGroup(master_name, builder_name, build_number,
                                      [master_name, builder_name, build_number])
 
@@ -290,8 +295,8 @@ def _IsBuildFailureUniqueAcrossPlatforms(
 
 
 @ndb.transactional
-def ReviveOrCreateTryJobEntity(
-    master_name, builder_name, build_number, force_try_job):
+def ReviveOrCreateTryJobEntity(master_name, builder_name, build_number,
+                               force_try_job):
   try_job_entity_revived_or_created = True
   try_job = WfTryJob.Get(master_name, builder_name, build_number)
 
@@ -308,9 +313,16 @@ def ReviveOrCreateTryJobEntity(
   return try_job_entity_revived_or_created
 
 
-def _NeedANewTryJob(
-    master_name, builder_name, build_number, build_failure_type, failed_steps,
-    failure_result_map, builds, signals, heuristic_result, force_try_job=False):
+def _NeedANewTryJob(master_name,
+                    builder_name,
+                    build_number,
+                    build_failure_type,
+                    failed_steps,
+                    failure_result_map,
+                    builds,
+                    signals,
+                    heuristic_result,
+                    force_try_job=False):
   """Checks if a new try_job is needed."""
   need_new_try_job = False
   last_pass = build_number
@@ -319,19 +331,18 @@ def _NeedANewTryJob(
     try_job_type = TryJobType.COMPILE
     targeted_tests = None
     need_new_try_job, last_pass = _CheckFailureForTryJobKey(
-        master_name, builder_name, build_number,
-        failure_result_map, TryJobType.COMPILE, failed_steps['compile'])
+        master_name, builder_name, build_number, failure_result_map,
+        TryJobType.COMPILE, failed_steps['compile'])
   else:
     try_job_type = TryJobType.TEST
     targeted_tests, need_new_try_job, last_pass = (
-        _CheckIfNeedNewTryJobForTestFailure(
-            'step', master_name, builder_name, build_number, failure_result_map,
-            failed_steps))
+        _CheckIfNeedNewTryJobForTestFailure('step', master_name, builder_name,
+                                            build_number, failure_result_map,
+                                            failed_steps))
 
-  need_new_try_job = (
-      need_new_try_job and ReviveOrCreateTryJobEntity(
-          master_name, builder_name, build_number, force_try_job) and
-      _IsBuildFailureUniqueAcrossPlatforms(
+  need_new_try_job = (need_new_try_job and ReviveOrCreateTryJobEntity(
+      master_name, builder_name, build_number,
+      force_try_job) and _IsBuildFailureUniqueAcrossPlatforms(
           master_name, builder_name, build_number, build_failure_type,
           builds[str(build_number)]['blame_list'], failed_steps, signals,
           heuristic_result))
@@ -383,7 +394,9 @@ def _ShouldBailOutForOutdatedBuild(build):
   return (datetime.utcnow() - build.start_time).days > 0
 
 
-def ScheduleTryJobIfNeeded(failure_info, signals, heuristic_result,
+def ScheduleTryJobIfNeeded(failure_info,
+                           signals,
+                           heuristic_result,
                            force_try_job=False):
   master_name = failure_info['master_name']
   builder_name = failure_info['builder_name']
@@ -403,7 +416,7 @@ def ScheduleTryJobIfNeeded(failure_info, signals, heuristic_result,
 
     if _ShouldBailOutForOutdatedBuild(build):
       logging.error('Build time %s is more than 24 hours old. '
-                    'Try job will not be triggered.' % build.start_time)
+                    'Try job will not be triggered.', build.start_time)
       return {}
 
     if (failure_info['failure_type'] == failure_type.TEST and
@@ -413,16 +426,15 @@ def ScheduleTryJobIfNeeded(failure_info, signals, heuristic_result,
       return {}
 
   failure_result_map = {}
-  need_new_try_job, last_pass, try_job_type, targeted_tests = (
-      _NeedANewTryJob(master_name, builder_name, build_number,
-                      failure_info['failure_type'], failed_steps,
-                      failure_result_map, builds, signals, heuristic_result,
-                      force_try_job))
+  need_new_try_job, last_pass, try_job_type, targeted_tests = (_NeedANewTryJob(
+      master_name, builder_name, build_number, failure_info['failure_type'],
+      failed_steps, failure_result_map, builds, signals, heuristic_result,
+      force_try_job))
 
   if need_new_try_job:
-    compile_targets = (_GetFailedTargetsFromSignals(
-        signals, master_name, builder_name)
-                       if try_job_type == TryJobType.COMPILE else None)
+    compile_targets = (_GetFailedTargetsFromSignals(signals, master_name,
+                                                    builder_name) if
+                       try_job_type == TryJobType.COMPILE else None)
     suspected_revisions = _GetSuspectsFromHeuristicResult(heuristic_result)
 
     pipeline = (
@@ -430,8 +442,8 @@ def ScheduleTryJobIfNeeded(failure_info, signals, heuristic_result,
             master_name, builder_name, build_number,
             builds[str(last_pass)]['chromium_revision'],
             builds[str(build_number)]['chromium_revision'],
-            builds[str(build_number)]['blame_list'],
-            try_job_type, compile_targets, targeted_tests, suspected_revisions,
+            builds[str(build_number)]['blame_list'], try_job_type,
+            compile_targets, targeted_tests, suspected_revisions,
             force_try_job))
 
     pipeline.target = appengine_util.GetTargetNameForModule(
@@ -442,15 +454,15 @@ def ScheduleTryJobIfNeeded(failure_info, signals, heuristic_result,
       logging_str = (
           'Trying to schedule swarming task(s) for build %s, %s, %s: %s'
           ' because of %s failure. A try job may be triggered if some reliable'
-          ' failure is detected in task(s).') % (
-              master_name, builder_name, build_number,
-              pipeline.pipeline_status_path, try_job_type)
+          ' failure is detected in task(s).') % (master_name, builder_name,
+                                                 build_number,
+                                                 pipeline.pipeline_status_path,
+                                                 try_job_type)
     else:  # pragma: no cover
       logging_str = (
           'Try job was scheduled for build %s, %s, %s: %s because of %s '
-          'failure.') % (
-              master_name, builder_name, build_number,
-              pipeline.pipeline_status_path, try_job_type)
+          'failure.') % (master_name, builder_name, build_number,
+                         pipeline.pipeline_status_path, try_job_type)
     logging.info(logging_str)
 
   return failure_result_map

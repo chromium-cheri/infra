@@ -16,7 +16,6 @@ from waterfall import buildbot
 from waterfall.build_info import BuildInfo
 from waterfall import build_util
 
-
 EXPECTED_RESULTS_120 = {
     '598ed4fa15e6a1d0d92b2b7df04fc31ab5d6e829': {
         'fixed_cl_review_url': 'https://codereview.chromium.org/12578123',
@@ -129,24 +128,22 @@ EXPECTED_RESULTS_121 = {
 }
 
 
-
 class HelpTriageTest(testing.AppengineTestCase):
-  app_module = webapp2.WSGIApplication([
-      ('/help-triage', help_triage.HelpTriage),
-  ], debug=True)
+  app_module = webapp2.WSGIApplication(
+      [
+          ('/help-triage', help_triage.HelpTriage),
+      ], debug=True)
 
   def _GetBuildInfo(self, master_name, builder_name, build_number):
     file_name = os.path.join(
         os.path.dirname(__file__), 'data', 'help_triage_test_data',
-        'build_data_%s_%s_%s.json' % (
-            master_name, builder_name, build_number))
+        'build_data_%s_%s_%s.json' % (master_name, builder_name, build_number))
     if not os.path.isfile(file_name):
       return None
     with open(file_name, 'r') as f:
       return f.read()
 
-  def _MockDownloadBuildData(
-      self, master_name, builder_name, build_number):
+  def _MockDownloadBuildData(self, master_name, builder_name, build_number):
     build = WfBuild.Get(master_name, builder_name, build_number)
     if not build:  # pragma: no cover
       build = WfBuild.Create(master_name, builder_name, build_number)
@@ -167,23 +164,22 @@ class HelpTriageTest(testing.AppengineTestCase):
     self.master_name = 'm'
     self.builder_name = 'b'
     self.mock_current_user(user_email='test@chromium.org', is_admin=True)
-    self.mock(build_util, 'DownloadBuildData',
-              self._MockDownloadBuildData)
+    self.mock(build_util, 'DownloadBuildData', self._MockDownloadBuildData)
     self.mock(GitRepository, '_DownloadChangeLogData',
               self._MockDownloadChangeLogData)
 
   def _CreateAnalysis(self, build_number, first_failure, last_pass=None):
-    analysis = WfAnalysis.Create(
-        self.master_name, self.builder_name, build_number)
+    analysis = WfAnalysis.Create(self.master_name, self.builder_name,
+                                 build_number)
     analysis.result = {
-      'failures': [
-        {
-          'last_pass': last_pass,
-          'first_failure': first_failure,
-          'suspected_cls': [],
-          'step_name': 'gn_check'
-        }
-      ]
+        'failures': [
+            {
+                'last_pass': last_pass,
+                'first_failure': first_failure,
+                'suspected_cls': [],
+                'step_name': 'gn_check'
+            }
+        ]
     }
     analysis.put()
 
@@ -210,8 +206,8 @@ class HelpTriageTest(testing.AppengineTestCase):
   def testCheckReverts(self):
     self._CreateAnalysis(120, 120)
 
-    results = help_triage._CheckReverts(
-        self.master_name, self.builder_name, 120)
+    results = help_triage._CheckReverts(self.master_name, self.builder_name,
+                                        120)
 
     self.assertEqual(EXPECTED_RESULTS_120, results)
 
@@ -219,31 +215,31 @@ class HelpTriageTest(testing.AppengineTestCase):
     self._CreateAnalysis(124, 124)
 
     expected_results = {}
-    results = help_triage._CheckReverts(
-        self.master_name, self.builder_name, 124)
+    results = help_triage._CheckReverts(self.master_name, self.builder_name,
+                                        124)
     self.assertEqual(expected_results, results)
 
   def testCheckRevertsReturnNoneWhenNoReverts(self):
     self._CreateAnalysis(118, 118)
 
     expected_results = {}
-    results = help_triage._CheckReverts(
-        self.master_name, self.builder_name, 118)
+    results = help_triage._CheckReverts(self.master_name, self.builder_name,
+                                        118)
     self.assertEqual(expected_results, results)
 
   def testHelpTriageHandler(self):
-    build_url = buildbot.CreateBuildUrl(
-        self.master_name, self.builder_name, 121)
+    build_url = buildbot.CreateBuildUrl(self.master_name, self.builder_name,
+                                        121)
     analysis = WfAnalysis.Create(self.master_name, self.builder_name, 121)
     analysis.result = {
-      'failures': [
-        {
-          'last_pass': None,
-          'first_failure': 120,
-          'suspected_cls': [],
-          'step_name': 'gn_check'
-        }
-      ]
+        'failures': [
+            {
+                'last_pass': None,
+                'first_failure': 120,
+                'suspected_cls': [],
+                'step_name': 'gn_check'
+            }
+        ]
     }
     analysis.put()
 
@@ -253,8 +249,8 @@ class HelpTriageTest(testing.AppengineTestCase):
     self.assertEqual(EXPECTED_RESULTS_121, response.json_body)
 
   def testHelpTriageHandlerReturnNoneForGreenBuild(self):
-    build_url = buildbot.CreateBuildUrl(
-        self.master_name, self.builder_name, 123)
+    build_url = buildbot.CreateBuildUrl(self.master_name, self.builder_name,
+                                        123)
     build = WfBuild.Create(self.master_name, self.builder_name, 123)
     build.data = self._GetBuildInfo(self.master_name, self.builder_name, 123)
     build.put()

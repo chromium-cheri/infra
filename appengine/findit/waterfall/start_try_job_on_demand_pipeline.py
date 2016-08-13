@@ -17,7 +17,9 @@ class StartTryJobOnDemandPipeline(BasePipeline):
       return False
 
     failure_result_map = try_job_util.ScheduleTryJobIfNeeded(
-        failure_info, signals=signals, heuristic_result=heuristic_result,
+        failure_info,
+        signals=signals,
+        heuristic_result=heuristic_result,
         force_try_job=force_try_job)
 
     # Save reference to the try-jobs if any was scheduled.

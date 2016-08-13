@@ -9,28 +9,27 @@ from waterfall.test import wf_testcase
 class MastersTest(wf_testcase.WaterfallTestCase):
 
   def testConvertOldMastersFormatToNew(self):
-    self.assertEqual(
-        {
-            'supported_masters': {
-                'master1': {
-                    'unsupported_steps': ['1', '2']
-                },
-                'master2': {}
+    self.assertEqual({
+        'supported_masters': {
+            'master1': {
+                'unsupported_steps': ['1', '2']
             },
-            'global': {}
+            'master2': {}
         },
-        waterfall_config._ConvertOldMastersFormatToNew(
-            {
-                'master1': ['1', '2'],
-                'master2': {}
-            }))
+        'global': {}
+    }, waterfall_config._ConvertOldMastersFormatToNew({
+        'master1': ['1', '2'],
+        'master2': {}
+    }))
 
   def testGetStepsForMastersRulesWithSettingsProvided(self):
+
     class MockSettings():
       steps_for_masters_rules = {'blabla': 'blabla'}
 
-    self.assertEqual(waterfall_config.GetStepsForMastersRules(MockSettings()),
-                     MockSettings().steps_for_masters_rules)
+    self.assertEqual(
+        waterfall_config.GetStepsForMastersRules(MockSettings()),
+        MockSettings().steps_for_masters_rules)
 
   def testMasterIsSupported(self):
     self.assertTrue(waterfall_config.MasterIsSupported('master1'))
@@ -79,43 +78,37 @@ class MastersTest(wf_testcase.WaterfallTestCase):
         waterfall_config.GetTrybotForWaterfallBuilder('master3', 'builder3'))
 
   def testGetTryJobSettings(self):
-    self.assertEqual(
-        {
-            'server_query_interval_seconds': 60,
-            'job_timeout_hours': 5,
-            'allowed_response_error_times': 5
-        },
-        waterfall_config.GetTryJobSettings())
+    self.assertEqual({
+        'server_query_interval_seconds': 60,
+        'job_timeout_hours': 5,
+        'allowed_response_error_times': 5
+    }, waterfall_config.GetTryJobSettings())
 
   def testGetSwarmingSettings(self):
-    self.assertEqual(
-        {
-            'server_host': 'chromium-swarm.appspot.com',
-            'default_request_priority': 150,
-            'request_expiration_hours': 20,
-            'server_query_interval_seconds': 60,
-            'task_timeout_hours': 23,
-            'isolated_server': 'https://isolateserver.appspot.com',
-            'isolated_storage_url': 'isolateserver.storage.googleapis.com',
-            'iterations_to_rerun': 10
-        },
-        waterfall_config.GetSwarmingSettings())
+    self.assertEqual({
+        'server_host': 'chromium-swarm.appspot.com',
+        'default_request_priority': 150,
+        'request_expiration_hours': 20,
+        'server_query_interval_seconds': 60,
+        'task_timeout_hours': 23,
+        'isolated_server': 'https://isolateserver.appspot.com',
+        'isolated_storage_url': 'isolateserver.storage.googleapis.com',
+        'iterations_to_rerun': 10
+    }, waterfall_config.GetSwarmingSettings())
 
   def testGetDownloadBuildDataSettings(self):
-    self.assertEqual(
-        {
-            'download_interval_seconds': 10,
-            'memcache_master_download_expiration_seconds': 3600,
-            'use_chrome_build_extract': True
-        },
-        waterfall_config.GetDownloadBuildDataSettings())
+    self.assertEqual({
+        'download_interval_seconds': 10,
+        'memcache_master_download_expiration_seconds': 3600,
+        'use_chrome_build_extract': True
+    }, waterfall_config.GetDownloadBuildDataSettings())
 
   def testEnableStrictRegexForCompileLinkFailures(self):
     self.assertFalse(
         waterfall_config.EnableStrictRegexForCompileLinkFailures('m', 'b'))
     self.assertTrue(
-        waterfall_config.EnableStrictRegexForCompileLinkFailures(
-            'master1', 'builder1'))
+        waterfall_config.EnableStrictRegexForCompileLinkFailures('master1',
+                                                                 'builder1'))
 
   def testShouldSkipTestTryJobs(self):
     self.assertFalse(
@@ -126,9 +119,7 @@ class MastersTest(wf_testcase.WaterfallTestCase):
         waterfall_config.ShouldSkipTestTryJobs('master2', 'builder2'))
 
   def testGetActionSettings(self):
-    self.assertEqual(
-        {
-            'cr_notification_build_threshold': 2,
-            'cr_notification_latency_limit_minutes': 30,
-        },
-        waterfall_config.GetActionSettings())
+    self.assertEqual({
+        'cr_notification_build_threshold': 2,
+        'cr_notification_latency_limit_minutes': 30,
+    }, waterfall_config.GetActionSettings())

@@ -27,9 +27,8 @@ class ExtractorUtilTest(unittest.TestCase):
       self.assertEqual(expected_result, result, 'Failed case: "%s"' % case)
 
   def testPathSeparatorPattern(self):
-    self._VerifyPattern(
-        extractor_util.PATH_SEPARATOR_PATTERN,
-        ['\\', '\\\\', '/', '//'])
+    self._VerifyPattern(extractor_util.PATH_SEPARATOR_PATTERN,
+                        ['\\', '\\\\', '/', '//'])
 
   def testFileNamePattern(self):
     self._VerifyPattern(
@@ -37,14 +36,12 @@ class ExtractorUtilTest(unittest.TestCase):
         ['.', '..', 'abc123', 'third_party', 'libc++', 'abc-def', 'a.b'])
 
   def testFileExtensionPattern(self):
-    self._VerifyPattern(
-        extractor_util.FILE_EXTENSION_PATTERN,
-        extractor_util.SUPPORTED_FILE_EXTENSIONS)
+    self._VerifyPattern(extractor_util.FILE_EXTENSION_PATTERN,
+                        extractor_util.SUPPORTED_FILE_EXTENSIONS)
 
   def testRootDirPattern(self):
-    self._VerifyPattern(
-        extractor_util.ROOT_DIR_PATTERN,
-        ['/', 'c:\\\\', 'c:/', 'C://'])
+    self._VerifyPattern(extractor_util.ROOT_DIR_PATTERN,
+                        ['/', 'c:\\\\', 'c:/', 'C://'])
 
   def testFilePathLinePattern(self):
     cases = {
@@ -77,17 +74,13 @@ class ExtractorUtilTest(unittest.TestCase):
 
   def testPythonStackTraceFramePattern1(self):
     cases = {
-        '  File "a/b/c.py", line 109, in abc':
-            [('a/b/c.py', '109', 'abc')],
+        '  File "a/b/c.py", line 109, in abc': [('a/b/c.py', '109', 'abc')],
     }
     self._VerifyPattern(extractor_util.PYTHON_STACK_TRACE_FRAME_PATTERN_1,
                         cases)
 
   def testPythonStackTraceFramePattern2(self):
-    cases = {
-        '  abc at a/b/c.py:123':
-            [('abc', 'a/b/c.py', '123')],
-    }
+    cases = {'  abc at a/b/c.py:123': [('abc', 'a/b/c.py', '123')],}
     self._VerifyPattern(extractor_util.PYTHON_STACK_TRACE_FRAME_PATTERN_2,
                         cases)
 
@@ -95,9 +88,8 @@ class ExtractorUtilTest(unittest.TestCase):
     self.assertRegexpMatches(
         ' #1 0x110c7f21c in MaybeHandleDebugURL render_frame_impl.cc:341:5',
         extractor_util.CPP_STACK_TRACE_FRAME_PATTERN)
-    self.assertRegexpMatches(
-        '@@bla@ #1 0x110c7f21c in function file.cc:341:5',
-        extractor_util.CPP_STACK_TRACE_FRAME_PATTERN)
+    self.assertRegexpMatches('@@bla@ #1 0x110c7f21c in function file.cc:341:5',
+                             extractor_util.CPP_STACK_TRACE_FRAME_PATTERN)
     self.assertNotRegexpMatches(
         '../../chrome/test/ppapi/ppapi_test.cc:263: Failure',
         extractor_util.CPP_STACK_TRACE_FRAME_PATTERN)

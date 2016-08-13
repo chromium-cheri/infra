@@ -26,8 +26,7 @@ class TopFrameIndexTest(ScorerTestSuite):
   def testReason(self):
     self.assertEqual(TopFrameIndex().Reason(0, 1),
                      ('TopFrameIndex', 1, 'Top frame is #0'))
-    self.assertEqual(TopFrameIndex().Reason(30, 0),
-                     None)
+    self.assertEqual(TopFrameIndex().Reason(30, 0), None)
 
   def testChangedFiles(self):
     result = MatchResult(self._GetDummyChangeLog(), 'src/', '')

@@ -24,9 +24,10 @@ class AnalyzeBuildFailurePipeline(BasePipeline):
 
   def __init__(self, master_name, builder_name, build_number, build_completed,
                force_rerun_try_job):
-    super(AnalyzeBuildFailurePipeline, self).__init__(
-        master_name, builder_name, build_number, build_completed,
-        force_rerun_try_job)
+    super(AnalyzeBuildFailurePipeline, self).__init__(master_name, builder_name,
+                                                      build_number,
+                                                      build_completed,
+                                                      force_rerun_try_job)
     self.master_name = master_name
     self.builder_name = builder_name
     self.build_number = build_number
@@ -40,8 +41,8 @@ class AnalyzeBuildFailurePipeline(BasePipeline):
     if not was_aborted:
       return
 
-    analysis = WfAnalysis.Get(
-        self.master_name, self.builder_name, self.build_number)
+    analysis = WfAnalysis.Get(self.master_name, self.builder_name,
+                              self.build_number)
     # Heuristic analysis could have already completed, while triggering the
     # try job kept failing and lead to the abortion.
     if not analysis.completed:
@@ -70,19 +71,19 @@ class AnalyzeBuildFailurePipeline(BasePipeline):
     # The yield statements below return PipelineFutures, which allow subsequent
     # pipelines to refer to previous output values.
     # https://github.com/GoogleCloudPlatform/appengine-pipelines/wiki/Python
-    failure_info = yield DetectFirstFailurePipeline(
-        master_name, builder_name, build_number)
+    failure_info = yield DetectFirstFailurePipeline(master_name, builder_name,
+                                                    build_number)
     change_logs = yield PullChangelogPipeline(failure_info)
     deps_info = yield ExtractDEPSInfoPipeline(failure_info, change_logs)
     signals = yield ExtractSignalPipeline(failure_info)
-    heuristic_result = yield IdentifyCulpritPipeline(
-        failure_info, change_logs, deps_info, signals, build_completed)
+    heuristic_result = yield IdentifyCulpritPipeline(failure_info, change_logs,
+                                                     deps_info, signals,
+                                                     build_completed)
 
     with pipeline.InOrder():
       # Triggers swarming tasks when test failure happens.
-      yield TriggerSwarmingTasksPipeline(
-          master_name, builder_name, build_number, failure_info)
+      yield TriggerSwarmingTasksPipeline(master_name, builder_name,
+                                         build_number, failure_info)
       # Checks if need a try job and starts one if yes.
-      yield StartTryJobOnDemandPipeline(
-          failure_info, signals, build_completed, force_rerun_try_job,
-          heuristic_result)
+      yield StartTryJobOnDemandPipeline(failure_info, signals, build_completed,
+                                        force_rerun_try_job, heuristic_result)

@@ -69,8 +69,8 @@ class TryJob(BaseHandler):
 
       try_jobs = []
       for revision in revisions:
-        try_job = buildbucket_client.TryJob(
-            master_name, builder_name, revision, properties, tags)
+        try_job = buildbucket_client.TryJob(master_name, builder_name, revision,
+                                            properties, tags)
         try_jobs.append(try_job)
 
       builds = buildbucket_client.TriggerTryJobs(try_jobs)

@@ -19,82 +19,84 @@ class FracasCrashPipelineTest(CrashTestCase):
     signature = 'signature'
     platform = 'win'
     crash_identifiers = {
-      'chrome_version': chrome_version,
-      'signature': signature,
-      'channel': 'canary',
-      'platform': platform,
-      'process_type': 'browser',
+        'chrome_version': chrome_version,
+        'signature': signature,
+        'channel': 'canary',
+        'platform': platform,
+        'process_type': 'browser',
     }
     for status in (analysis_status.PENDING, analysis_status.RUNNING,
                    analysis_status.COMPLETED, analysis_status.SKIPPED):
       analysis = FracasCrashAnalysis.Create(crash_identifiers)
       analysis.status = status
       analysis.put()
-      self.assertFalse(fracas_crash_pipeline._NeedsNewAnalysis(
-          crash_identifiers, chrome_version, signature, 'fracas',
-          platform, None, None, None))
+      self.assertFalse(
+          fracas_crash_pipeline._NeedsNewAnalysis(
+              crash_identifiers, chrome_version, signature, 'fracas', platform,
+              None, None, None))
 
   def testAnalysisNeededIfLastOneFailed(self):
     chrome_version = '1'
     signature = 'signature'
     platform = 'win'
     crash_identifiers = {
-      'chrome_version': chrome_version,
-      'signature': signature,
-      'channel': 'canary',
-      'platform': platform,
-      'process_type': 'browser',
+        'chrome_version': chrome_version,
+        'signature': signature,
+        'channel': 'canary',
+        'platform': platform,
+        'process_type': 'browser',
     }
     analysis = FracasCrashAnalysis.Create(crash_identifiers)
     analysis.status = analysis_status.ERROR
     analysis.put()
-    self.assertTrue(fracas_crash_pipeline._NeedsNewAnalysis(
-          crash_identifiers, chrome_version, signature, 'fracas',
-          platform, None, None, None))
+    self.assertTrue(
+        fracas_crash_pipeline._NeedsNewAnalysis(
+            crash_identifiers, chrome_version, signature, 'fracas', platform,
+            None, None, None))
 
   def testAnalysisNeededIfNoAnalysisYet(self):
     chrome_version = '1'
     signature = 'signature'
     platform = 'win'
     crash_identifiers = {
-      'chrome_version': chrome_version,
-      'signature': signature,
-      'channel': 'canary',
-      'platform': platform,
-      'process_type': 'browser',
+        'chrome_version': chrome_version,
+        'signature': signature,
+        'channel': 'canary',
+        'platform': platform,
+        'process_type': 'browser',
     }
-    self.assertTrue(fracas_crash_pipeline._NeedsNewAnalysis(
-          crash_identifiers, chrome_version, signature, 'fracas',
-          platform, None, None, None))
+    self.assertTrue(
+        fracas_crash_pipeline._NeedsNewAnalysis(
+            crash_identifiers, chrome_version, signature, 'fracas', platform,
+            None, None, None))
 
   def testUnsupportedChannelOrPlatformSkipped(self):
     self.assertFalse(
         fracas_crash_pipeline.ScheduleNewAnalysisForCrash(
-            {}, None, None, 'fracas', 'win',
-            None, 'unsupported_channel',  None))
+            {}, None, None, 'fracas', 'win', None, 'unsupported_channel', None))
     self.assertFalse(
         fracas_crash_pipeline.ScheduleNewAnalysisForCrash(
-            {}, None, None, 'fracas', 'unsupported_platform',
-            None, 'unsupported_channel',  None))
+            {}, None, None, 'fracas', 'unsupported_platform', None,
+            'unsupported_channel', None))
 
   def testBlackListSignatureSipped(self):
     self.assertFalse(
         fracas_crash_pipeline.ScheduleNewAnalysisForCrash(
             {}, None, '[Android Java Exception] signature', 'fracas', 'win',
-            None, 'canary',  None))
+            None, 'canary', None))
 
   def testPlatformRename(self):
+
     def _MockNeedsNewAnalysis(*args):
-      self.assertEqual(args,
-                       ({}, None, 'signature', 'fracas', 'unix', None,
-                        'canary', None))
+      self.assertEqual(args, ({}, None, 'signature', 'fracas', 'unix', None,
+                              'canary', None))
       return False
 
     self.mock(fracas_crash_pipeline, '_NeedsNewAnalysis', _MockNeedsNewAnalysis)
 
-    fracas_crash_pipeline.ScheduleNewAnalysisForCrash(
-        {}, None, 'signature', 'fracas', 'linux',
-        None, 'canary',  None)
+    fracas_crash_pipeline.ScheduleNewAnalysisForCrash({}, None, 'signature',
+                                                      'fracas', 'linux', None,
+                                                      'canary', None)
 
   def testNoAnalysisNeeded(self):
     chrome_version = '1'
@@ -102,11 +104,11 @@ class FracasCrashPipelineTest(CrashTestCase):
     platform = 'win'
     channel = 'canary'
     crash_identifiers = {
-      'chrome_version': chrome_version,
-      'signature': signature,
-      'channel': channel,
-      'platform': platform,
-      'process_type': 'browser',
+        'chrome_version': chrome_version,
+        'signature': signature,
+        'channel': channel,
+        'platform': platform,
+        'process_type': 'browser',
     }
     analysis = FracasCrashAnalysis.Create(crash_identifiers)
     analysis.status = analysis_status.COMPLETED
@@ -114,20 +116,24 @@ class FracasCrashPipelineTest(CrashTestCase):
 
     self.assertFalse(
         fracas_crash_pipeline.ScheduleNewAnalysisForCrash(
-            crash_identifiers, chrome_version, signature, 'fracas',
-            platform, None, channel, None))
+            crash_identifiers, chrome_version, signature, 'fracas', platform,
+            None, channel, None))
 
   def _TestRunningAnalysisForResult(self, analysis_result, analysis_tags):
     pubsub_publish_requests = []
+
     def Mocked_PublishMessagesToTopic(messages_data, topic):
       pubsub_publish_requests.append((messages_data, topic))
+
     self.mock(fracas_crash_pipeline.pubsub_util, 'PublishMessagesToTopic',
               Mocked_PublishMessagesToTopic)
 
     analyzed_crashes = []
+
     def Mocked_FindCulpritForChromeCrash(*args):
       analyzed_crashes.append(args)
       return analysis_result, analysis_tags
+
     self.mock(fracas_crash_pipeline.fracas, 'FindCulpritForChromeCrash',
               Mocked_FindCulpritForChromeCrash)
     chrome_version = '1'
@@ -135,11 +141,11 @@ class FracasCrashPipelineTest(CrashTestCase):
     platform = 'win'
     channel = 'canary'
     crash_identifiers = {
-      'chrome_version': chrome_version,
-      'signature': signature,
-      'channel': channel,
-      'platform': platform,
-      'process_type': 'browser',
+        'chrome_version': chrome_version,
+        'signature': signature,
+        'channel': channel,
+        'platform': platform,
+        'process_type': 'browser',
     }
     stack_trace = 'frame1\nframe2\nframe3'
     chrome_version = '50.2500.0.0'
@@ -147,8 +153,8 @@ class FracasCrashPipelineTest(CrashTestCase):
 
     self.assertTrue(
         fracas_crash_pipeline.ScheduleNewAnalysisForCrash(
-            crash_identifiers, chrome_version, signature, 'fracas',
-            platform, stack_trace, channel, historic_metadata))
+            crash_identifiers, chrome_version, signature, 'fracas', platform,
+            stack_trace, channel, historic_metadata))
 
     self.execute_queued_tasks()
 
@@ -165,11 +171,13 @@ class FracasCrashPipelineTest(CrashTestCase):
         cl['confidence'] = round(cl['confidence'], 2)
         cl.pop('reason', None)
 
-    expected_messages_data = [json.dumps({
+    expected_messages_data = [json.dumps(
+        {
             'crash_identifiers': crash_identifiers,
             'client_id': 'fracas',
             'result': processed_analysis_result,
-        }, sort_keys=True)]
+        },
+        sort_keys=True)]
     self.assertEqual(expected_messages_data, pubsub_publish_requests[0][0])
 
     self.assertEqual(1, len(analyzed_crashes))
@@ -180,7 +188,6 @@ class FracasCrashPipelineTest(CrashTestCase):
     analysis = FracasCrashAnalysis.Get(crash_identifiers)
     self.assertEqual(analysis_result, analysis.result)
     return analysis
-
 
   def testRunningAnalysis(self):
     analysis_result = {
@@ -195,16 +202,14 @@ class FracasCrashPipelineTest(CrashTestCase):
         'unsupported_tag': '',
     }
 
-    analysis = self._TestRunningAnalysisForResult(
-        analysis_result, analysis_tags)
+    analysis = self._TestRunningAnalysisForResult(analysis_result,
+                                                  analysis_tags)
     self.assertTrue(analysis.has_regression_range)
     self.assertTrue(analysis.found_suspects)
     self.assertEqual('core', analysis.solution)
 
   def testRunningAnalysisNoSuspectsFound(self):
-    analysis_result = {
-        'found': False
-    }
+    analysis_result = {'found': False}
     analysis_tags = {
         'found_suspects': False,
         'has_regression_range': False,
@@ -212,8 +217,8 @@ class FracasCrashPipelineTest(CrashTestCase):
         'unsupported_tag': '',
     }
 
-    analysis = self._TestRunningAnalysisForResult(
-        analysis_result, analysis_tags)
+    analysis = self._TestRunningAnalysisForResult(analysis_result,
+                                                  analysis_tags)
     self.assertFalse(analysis.has_regression_range)
     self.assertFalse(analysis.found_suspects)
     self.assertEqual('core', analysis.solution)
@@ -235,8 +240,8 @@ class FracasCrashPipelineTest(CrashTestCase):
         'unsupported_tag': '',
     }
 
-    analysis = self._TestRunningAnalysisForResult(
-        analysis_result, analysis_tags)
+    analysis = self._TestRunningAnalysisForResult(analysis_result,
+                                                  analysis_tags)
     self.assertTrue(analysis.has_regression_range)
     self.assertTrue(analysis.found_suspects)
     self.assertEqual('core', analysis.solution)
@@ -246,11 +251,11 @@ class FracasCrashPipelineTest(CrashTestCase):
     signature = 'signature'
     platform = 'win'
     crash_identifiers = {
-      'chrome_version': chrome_version,
-      'signature': signature,
-      'channel': 'canary',
-      'platform': platform,
-      'process_type': 'browser',
+        'chrome_version': chrome_version,
+        'signature': signature,
+        'channel': 'canary',
+        'platform': platform,
+        'process_type': 'browser',
     }
     analysis = FracasCrashAnalysis.Create(crash_identifiers)
     analysis.status = analysis_status.RUNNING

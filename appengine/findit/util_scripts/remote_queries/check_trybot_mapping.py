@@ -1,7 +1,6 @@
 # Copyright 2016 The Chromium Authors. All rights reserved.
 # Use of this source code is governed by a BSD-style license that can be
 # found in the LICENSE file.
-
 """Identifies mismatches between main waterfall builders and Findit trybots."""
 from collections import defaultdict
 import json
@@ -16,10 +15,8 @@ sys.path.insert(1, _REMOTE_API_DIR)
 import remote_api
 from model.wf_config import FinditConfig
 
-
 BUILDER_URL_TEMPLATE = 'http://build.chromium.org/p/%s/json/builders'
 NOT_AVAILABLE = 'N/A'
-
 
 if __name__ == '__main__':
   remote_api.EnableRemoteApi(app_id='findit-for-me')
@@ -32,8 +29,8 @@ if __name__ == '__main__':
 
   print 'Determining missing support...'
 
-  supported_masters = steps_for_masters_rules.get(
-      'supported_masters', {}).keys()
+  supported_masters = steps_for_masters_rules.get('supported_masters',
+                                                  {}).keys()
   for master in supported_masters:
     print 'Master: %s' % master
 
@@ -67,11 +64,10 @@ if __name__ == '__main__':
       tryserver = trybots[master][builder]['mastername']
       tryservers.add(tryserver)
       variable_builder = trybots[master][builder]['buildername']
-      variable_builders_cache[variable_builder].append(
-          {
-              'master': master,
-              'builder': builder
-          })
+      variable_builders_cache[variable_builder].append({
+          'master': master,
+          'builder': builder
+      })
 
     if not any_missing:
       print 'OK'

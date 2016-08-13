@@ -19,18 +19,26 @@ from waterfall.process_flake_swarming_task_result_pipeline import (
 class RecursiveFlakePipeline(BasePipeline):
 
   # Arguments number differs from overridden method - pylint: disable=W0221
-  def run(self, master_name, builder_name, run_build_number, step_name,
-          test_name, master_build_number, queue_name=constants.DEFAULT_QUEUE):
+  def run(self,
+          master_name,
+          builder_name,
+          run_build_number,
+          step_name,
+          test_name,
+          master_build_number,
+          queue_name=constants.DEFAULT_QUEUE):
     # Call trigger pipeline (flake style).
     task_id = yield TriggerFlakeSwarmingTaskPipeline(master_name, builder_name,
-                          run_build_number, step_name, [test_name])
+                                                     run_build_number,
+                                                     step_name, [test_name])
     # Pass the trigger pipeline into a process pipeline.
     test_result_future = yield ProcessFlakeSwarmingTaskResultPipeline(
-        master_name, builder_name, run_build_number,
-        step_name, task_id, master_build_number, test_name)
-    yield NextBuildNumberPipeline(
-        master_name, builder_name, master_build_number,
-        step_name, test_name, test_result_future, queue_name)
+        master_name, builder_name, run_build_number, step_name, task_id,
+        master_build_number, test_name)
+    yield NextBuildNumberPipeline(master_name, builder_name,
+                                  master_build_number, step_name, test_name,
+                                  test_result_future, queue_name)
+
 
 class NextBuildNumberPipeline(BasePipeline):
   # Arguments number differs from overridden method - pylint: disable=W0221
@@ -47,9 +55,9 @@ class NextBuildNumberPipeline(BasePipeline):
       # TODO(caiw): Develop algorithm to optimize this.
       next_run = min(master.build_numbers) - 10
     if next_run:
-      pipeline_job = RecursiveFlakePipeline(
-          master_name, builder_name, next_run, step_name, test_name,
-          master_build_number)
+      pipeline_job = RecursiveFlakePipeline(master_name, builder_name, next_run,
+                                            step_name, test_name,
+                                            master_build_number)
       #pylint: disable=W0201
       pipeline_job.target = appengine_util.GetTargetNameForModule(
           constants.WATERFALL_BACKEND)

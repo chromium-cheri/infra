@@ -1,7 +1,6 @@
 # Copyright 2016 The Chromium Authors. All rights reserved.
 # Use of this source code is governed by a BSD-style license that can be
 # found in the LICENSE file.
-
 """MinDistance scorer applies to MatchResult objects.
 
 It represents a heuristic rule:
@@ -53,12 +52,12 @@ class MinDistance(Scorer):
       index_to_changed_files[frame.index] = {
           'file': file_name,
           'blame_url': frame.BlameUrl(result.changelog.revision),
-          'info': 'Minimum distance (LOC) %d, frame #%d' % (
-              analysis_info['min_distance'], frame.index)
+          'info': 'Minimum distance (LOC) %d, frame #%d' %
+                  (analysis_info['min_distance'], frame.index)
       }
 
     # Sort changed file by frame index.
-    _, changed_files = zip(*sorted(index_to_changed_files.items(),
-                                     key=lambda x: x[0]))
+    _, changed_files = zip(*sorted(
+        index_to_changed_files.items(), key=lambda x: x[0]))
 
     return list(changed_files)

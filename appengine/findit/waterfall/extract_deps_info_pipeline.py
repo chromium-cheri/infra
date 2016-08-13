@@ -82,8 +82,8 @@ def _DetectDEPSRolls(change_logs, os_platform):
       if touched_file['new_path'] == 'DEPS':
         # In git, r^ refers to the previous revision of r.
         old_revision = '%s^' % revision
-        rolls = chromium_deps.GetChromiumDEPSRolls(
-            old_revision, revision, os_platform)
+        rolls = chromium_deps.GetChromiumDEPSRolls(old_revision, revision,
+                                                   os_platform)
         deps_rolls[revision] = [roll.ToDict() for roll in rolls]
         break
 
@@ -95,8 +95,8 @@ class ExtractDEPSInfoPipeline(BasePipeline):
 
   # Arguments number differs from overridden method - pylint: disable=W0221
   def run(self, failure_info, change_logs):
-    """
-    Args:
+    """Args:
+
       failure_info (dict): Output of pipeline DetectFirstFailurePipeline.run().
       change_logs (dict): Output of pipeline PullChangelogPipeline.run().
 
@@ -129,8 +129,8 @@ class ExtractDEPSInfoPipeline(BasePipeline):
       return {'deps': {}, 'deps_rolls': {}}
 
     chromium_revision = failure_info['chromium_revision']
-    os_platform = _GetOSPlatformName(
-        failure_info['master_name'], failure_info['builder_name'])
+    os_platform = _GetOSPlatformName(failure_info['master_name'],
+                                     failure_info['builder_name'])
 
     return {
         'deps': _GetDependencies(chromium_revision, os_platform),

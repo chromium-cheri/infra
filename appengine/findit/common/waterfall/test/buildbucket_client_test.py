@@ -103,17 +103,18 @@ class BuildBucketClientTest(testing.AppengineTestCase):
   def _MockUrlFetch(self, build_id, try_job_request, content, status_code=200):
     base_url = (
         'https://cr-buildbucket.appspot.com/_ah/api/buildbucket/v1/builds')
-    headers = {
-        'Content-Type': 'application/json; charset=UTF-8'
-    }
+    headers = {'Content-Type': 'application/json; charset=UTF-8'}
     if build_id:
       url = base_url + '/' + build_id
       self.mocked_urlfetch.register_handler(
           url, content, status_code=status_code, headers=headers)
     else:
       self.mocked_urlfetch.register_handler(
-          base_url, content, status_code=status_code,
-          headers=headers, data=try_job_request)
+          base_url,
+          content,
+          status_code=status_code,
+          headers=headers,
+          data=try_job_request)
 
   def testTriggerTryJobsSuccess(self):
     response = {
@@ -124,8 +125,8 @@ class BuildBucketClientTest(testing.AppengineTestCase):
         }
     }
     try_job = buildbucket_client.TryJob('m', 'b', 'r', {'a': 'b'}, [], {})
-    self._MockUrlFetch(
-        None, json.dumps(try_job.ToBuildbucketRequest()), json.dumps(response))
+    self._MockUrlFetch(None, json.dumps(try_job.ToBuildbucketRequest()),
+                       json.dumps(response))
     results = buildbucket_client.TriggerTryJobs([try_job])
     self.assertEqual(1, len(results))
     error, build = results[0]
@@ -143,8 +144,8 @@ class BuildBucketClientTest(testing.AppengineTestCase):
         }
     }
     try_job = buildbucket_client.TryJob('m', 'b', 'r', {}, [], {})
-    self._MockUrlFetch(
-        None, json.dumps(try_job.ToBuildbucketRequest()), json.dumps(response))
+    self._MockUrlFetch(None, json.dumps(try_job.ToBuildbucketRequest()),
+                       json.dumps(response))
     results = buildbucket_client.TriggerTryJobs([try_job])
     self.assertEqual(1, len(results))
     error, build = results[0]
@@ -156,9 +157,8 @@ class BuildBucketClientTest(testing.AppengineTestCase):
   def testTriggerTryJobsRequestFailure(self):
     response = 'Not Found'
     try_job = buildbucket_client.TryJob('m', 'b', 'r', {}, [], {})
-    self._MockUrlFetch(
-        None, json.dumps(try_job.ToBuildbucketRequest()),
-        response, 404)
+    self._MockUrlFetch(None, json.dumps(try_job.ToBuildbucketRequest()),
+                       response, 404)
     results = buildbucket_client.TriggerTryJobs([try_job])
     self.assertEqual(1, len(results))
     error, build = results[0]
@@ -185,8 +185,7 @@ class BuildBucketClientTest(testing.AppengineTestCase):
             })
         }
     }
-    self._MockUrlFetch(
-        '1', None, json.dumps(response))
+    self._MockUrlFetch('1', None, json.dumps(response))
     results = buildbucket_client.GetTryJobs(['1'])
     self.assertEqual(1, len(results))
     error, build = results[0]
@@ -196,12 +195,7 @@ class BuildBucketClientTest(testing.AppengineTestCase):
     self.assertEqual('url', build.url)
     self.assertEqual('STARTED', build.status)
 
-    expected_report = {
-        'result': {
-            'rev1': 'passed',
-            'rev2': 'failed'
-        }
-    }
+    expected_report = {'result': {'rev1': 'passed', 'rev2': 'failed'}}
 
     self.assertEqual(expected_report, build.report)
 
@@ -212,8 +206,7 @@ class BuildBucketClientTest(testing.AppengineTestCase):
             'message': 'message',
         }
     }
-    self._MockUrlFetch(
-        '2', None, json.dumps(response))
+    self._MockUrlFetch('2', None, json.dumps(response))
     results = buildbucket_client.GetTryJobs(['2'])
     self.assertEqual(1, len(results))
     error, build = results[0]
@@ -224,8 +217,7 @@ class BuildBucketClientTest(testing.AppengineTestCase):
 
   def testGetTryJobsRequestFailure(self):
     response = 'Not Found'
-    self._MockUrlFetch(
-        '3', None, response, 404)
+    self._MockUrlFetch('3', None, response, 404)
     results = buildbucket_client.GetTryJobs(['3'])
     self.assertEqual(1, len(results))
     error, build = results[0]

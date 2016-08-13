@@ -7,7 +7,9 @@ import unittest
 from common import diff
 from common.diff import ChangeType
 
+
 class DiffTest(unittest.TestCase):
+
   def testKnownChangeTypes(self):
     for change_type in [ChangeType.ADD, ChangeType.DELETE, ChangeType.MODIFY,
                         ChangeType.COPY, ChangeType.RENAME]:

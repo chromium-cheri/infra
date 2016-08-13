@@ -27,22 +27,26 @@ class AggregatorsTest(ScorerTestSuite):
     aggregator = aggregators.ChangedFilesAggregator()
     file_info_list = [
         [
-            {'file': 'f1.cc', 'blame_url': 'https://repo_url',
+            {'file': 'f1.cc',
+             'blame_url': 'https://repo_url',
              'info': 'scorer 1'},
-            {'file': 'f2.cc', 'blame_url': 'https://repo_url',
+            {'file': 'f2.cc',
+             'blame_url': 'https://repo_url',
              'info': 'scorer 1'},
         ],
-         [
-            {'file': 'f1.cc', 'blame_url': 'https://repo_url',
+        [
+            {'file': 'f1.cc',
+             'blame_url': 'https://repo_url',
              'info': None},
-            {'file': 'f2.cc', 'blame_url': 'https://repo_url',
+            {'file': 'f2.cc',
+             'blame_url': 'https://repo_url',
              'info': 'scorer 2'},
         ],
     ]
-    self.assertEqual(aggregator(file_info_list),
-                     [{'file': 'f1.cc', 'blame_url': 'https://repo_url',
-                       'info': 'scorer 1'},
-                      {'file': 'f2.cc', 'blame_url': 'https://repo_url',
-                       'info': 'scorer 1\nscorer 2'}])
-
-
+    self.assertEqual(
+        aggregator(file_info_list), [{'file': 'f1.cc',
+                                      'blame_url': 'https://repo_url',
+                                      'info': 'scorer 1'},
+                                     {'file': 'f2.cc',
+                                      'blame_url': 'https://repo_url',
+                                      'info': 'scorer 1\nscorer 2'}])

@@ -15,8 +15,8 @@ from waterfall.flake.recursive_flake_pipeline import RecursiveFlakePipeline
 
 
 @ndb.transactional
-def NeedANewAnalysis(
-    master_name, builder_name, build_number, step_name, test_name):
+def NeedANewAnalysis(master_name, builder_name, build_number, step_name,
+                     test_name):
   """Checks status of analysis for the test and decides if a new one is needed.
 
   A MasterFlakeAnalysis entity for the given parameters will be created if none
@@ -26,12 +26,15 @@ def NeedANewAnalysis(
   Returns:
     True if an analysis is needed, otherwise False.
   """
-  master_flake_analysis = MasterFlakeAnalysis.Get(
-      master_name, builder_name, build_number,step_name, test_name)
+  master_flake_analysis = MasterFlakeAnalysis.Get(master_name, builder_name,
+                                                  build_number, step_name,
+                                                  test_name)
 
   if not master_flake_analysis:
-    master_flake_analysis = MasterFlakeAnalysis.Create(
-        master_name, builder_name, build_number, step_name, test_name)
+    master_flake_analysis = MasterFlakeAnalysis.Create(master_name,
+                                                       builder_name,
+                                                       build_number, step_name,
+                                                       test_name)
     master_flake_analysis.status = analysis_status.PENDING
     master_flake_analysis.put()
     return True
@@ -41,18 +44,24 @@ def NeedANewAnalysis(
     return False
   else:
     # TODO(caiw): Reset method.
-    MasterFlakeAnalysis.Get(
-        master_name, builder_name, build_number,
-        step_name, test_name).key.delete()
-    master_flake_analysis = MasterFlakeAnalysis.Create(
-        master_name, builder_name, build_number, step_name, test_name)
+    MasterFlakeAnalysis.Get(master_name, builder_name, build_number, step_name,
+                            test_name).key.delete()
+    master_flake_analysis = MasterFlakeAnalysis.Create(master_name,
+                                                       builder_name,
+                                                       build_number, step_name,
+                                                       test_name)
     master_flake_analysis.status = analysis_status.PENDING
     master_flake_analysis.put()
     return True
 
+
 # Unused arguments - pylint: disable=W0612, W0613
-def ScheduleAnalysisIfNeeded(master_name, builder_name, build_number, step_name,
-                             test_name, force=False,
+def ScheduleAnalysisIfNeeded(master_name,
+                             builder_name,
+                             build_number,
+                             step_name,
+                             test_name,
+                             force=False,
                              queue_name=constants.DEFAULT_QUEUE):
   """Schedules an analysis if needed and returns the MasterFlakeAnalysis.
 
@@ -69,13 +78,17 @@ def ScheduleAnalysisIfNeeded(master_name, builder_name, build_number, step_name,
   Returns:
     A MasterFlakeAnalysis instance.
   """
-  if NeedANewAnalysis(
-      master_name, builder_name, build_number, step_name, test_name):
+  if NeedANewAnalysis(master_name, builder_name, build_number, step_name,
+                      test_name):
     pipeline_job = RecursiveFlakePipeline(
-        master_name, builder_name, build_number, step_name, test_name,
+        master_name,
+        builder_name,
+        build_number,
+        step_name,
+        test_name,
         master_build_number=build_number)
     pipeline_job.target = appengine_util.GetTargetNameForModule(
         constants.WATERFALL_BACKEND)
     pipeline_job.start(queue_name=queue_name)
-  return MasterFlakeAnalysis.Get(
-      master_name, builder_name, build_number, step_name, test_name)
+  return MasterFlakeAnalysis.Get(master_name, builder_name, build_number,
+                                 step_name, test_name)

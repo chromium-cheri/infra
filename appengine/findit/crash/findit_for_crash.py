@@ -15,7 +15,6 @@ from crash.scorers.aggregated_scorer import AggregatedScorer
 from crash.scorers.min_distance import MinDistance
 from crash.scorers.top_frame_index import TopFrameIndex
 
-
 #TODO(katesonia): Move this to config page.
 _TOP_N_FRAMES = 7
 
@@ -147,8 +146,8 @@ def GetStackInfosForFilesGroupedByDeps(stacktrace, stack_deps):
       if frame.dep_path not in stack_deps:
         continue
 
-      dep_to_file_to_stack_infos[frame.dep_path][frame.file_path].append((
-          frame, callstack.priority))
+      dep_to_file_to_stack_infos[frame.dep_path][frame.file_path].append(
+          (frame, callstack.priority))
 
   return dep_to_file_to_stack_infos
 
@@ -188,13 +187,15 @@ def FindMatchResults(dep_to_file_to_changelogs,
 
         blame = git_repository.GetBlame(crashed_file_path,
                                         stack_deps[dep].revision)
-        match_results.GenerateMatchResults(
-            crashed_file_path, dep, stack_infos, changelogs, blame)
+        match_results.GenerateMatchResults(crashed_file_path, dep, stack_infos,
+                                           changelogs, blame)
 
   return match_results.values()
 
 
-def FindItForCrash(stacktrace, regression_deps_rolls, crashed_deps,
+def FindItForCrash(stacktrace,
+                   regression_deps_rolls,
+                   crashed_deps,
                    top_n=_TOP_N_FRAMES):
   """Finds culprit results for crash.
 
@@ -214,7 +215,8 @@ def FindItForCrash(stacktrace, regression_deps_rolls, crashed_deps,
   # Findit will only analyze the top n frames in each callstacks.
   stack_trace = Stacktrace([
       CallStack(stack.priority, stack.format_type, stack[:top_n])
-      for stack in stacktrace])
+      for stack in stacktrace
+  ])
 
   # We are only interested in the deps in crash stack (the callstack that
   # caused the crash).
@@ -223,12 +225,11 @@ def FindItForCrash(stacktrace, regression_deps_rolls, crashed_deps,
   # Get dep and file to changelogs, stack_info and blame dicts.
   dep_to_file_to_changelogs, ignore_cls = GetChangeLogsForFilesGroupedByDeps(
       regression_deps_rolls, stack_deps)
-  dep_to_file_to_stack_infos = GetStackInfosForFilesGroupedByDeps(
-      stack_trace, stack_deps)
+  dep_to_file_to_stack_infos = GetStackInfosForFilesGroupedByDeps(stack_trace,
+                                                                  stack_deps)
 
   results = FindMatchResults(dep_to_file_to_changelogs,
-                             dep_to_file_to_stack_infos,
-                             stack_deps, ignore_cls)
+                             dep_to_file_to_stack_infos, stack_deps, ignore_cls)
 
   if not results:
     return []

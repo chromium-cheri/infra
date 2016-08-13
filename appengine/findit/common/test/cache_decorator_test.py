@@ -13,6 +13,7 @@ from common import cache_decorator
 
 
 class _DummyCacher(cache_decorator.Cacher):
+
   def __init__(self, cached_data):
     self.cached_data = cached_data
 
@@ -28,14 +29,17 @@ def _DummyKeyGenerator(func, *_):
 
 
 class CacheDecoratorTest(testing.AppengineTestCase):
+
   def testPickledMemCacher(self):
     cacher = cache_decorator.PickledMemCacher()
     cacher.Set('a', 'd')
     self.assertEquals('d', cacher.Get('a'))
 
   def _MockPickleAndZlib(self):
+
     def Func(string, *_, **__):
       return string
+
     self.mock(pickle, 'dumps', Func)
     self.mock(pickle, 'loads', Func)
     self.mock(zlib, 'compress', Func)
@@ -44,7 +48,7 @@ class CacheDecoratorTest(testing.AppengineTestCase):
   def testCachingSmallDataInCompressedMemCacher(self):
     self._MockPickleAndZlib()
     cacher = cache_decorator.CompressedMemCacher()
-    data = 'A' * 1024 # A string of size 1KB.
+    data = 'A' * 1024  # A string of size 1KB.
     cacher.Set('a', data)
     self.assertEquals(data, cacher.Get('a'))
 
@@ -80,10 +84,12 @@ class CacheDecoratorTest(testing.AppengineTestCase):
       return 1  # pragma: no cover.
 
     class CallableIdentifier(object):
+
       def identifier(self):
         return 'fi'
 
     class PropertyIdentifier(object):
+
       @property
       def identifier(self):
         return 'pi'
@@ -139,7 +145,9 @@ class CacheDecoratorTest(testing.AppengineTestCase):
     self.assertEqual({}, cacher.cached_data)
 
   def testCachedDecoratorWithMethodInAClass(self):
+
     class A(object):
+
       def __init__(self, url, retries):
         self.url = url
         self.retries = retries

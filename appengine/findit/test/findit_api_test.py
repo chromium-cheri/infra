@@ -25,15 +25,18 @@ class FinditApiTest(testing.EndpointsTestCase):
   def setUp(self):
     super(FinditApiTest, self).setUp()
     self.taskqueue_requests = []
+
     def Mocked_taskqueue_add(**kwargs):
       self.taskqueue_requests.append(kwargs)
+
     self.mock(taskqueue, 'add', Mocked_taskqueue_add)
 
   def _MockMasterIsSupported(self, supported):
+
     def MockMasterIsSupported(*_):
       return supported
-    self.mock(waterfall_config, 'MasterIsSupported',
-              MockMasterIsSupported)
+
+    self.mock(waterfall_config, 'MasterIsSupported', MockMasterIsSupported)
 
   def testUnrecognizedMasterUrl(self):
     builds = {
@@ -305,8 +308,7 @@ class FinditApiTest(testing.EndpointsTestCase):
                             'delete a/b/y.cc': 5,
                             'modify e/f/z.cc': 1,
                         }
-                    },
-                    {
+                    }, {
                         'build_number': 3,
                         'repo_name': 'chromium',
                         'revision': 'git_hash2',
@@ -335,8 +337,7 @@ class FinditApiTest(testing.EndpointsTestCase):
                     'repo_name': 'chromium',
                     'revision': 'git_hash1',
                     'commit_position': 234,
-                },
-                {
+                }, {
                     'repo_name': 'chromium',
                     'revision': 'git_hash2',
                     'commit_position': 288,
@@ -374,10 +375,10 @@ class FinditApiTest(testing.EndpointsTestCase):
         {
             'culprit': {
                 'compile': {
-                      'repo_name': 'chromium',
-                      'revision': 'r3',
-                      'commit_position': 3,
-                      'url': None,
+                    'repo_name': 'chromium',
+                    'revision': 'r3',
+                    'commit_position': 3,
+                    'url': None,
                 },
             },
         }
@@ -464,10 +465,10 @@ class FinditApiTest(testing.EndpointsTestCase):
         {
             'culprit': {
                 'a': {
-                      'repo_name': 'chromium',
-                      'revision': 'r4_2',
-                      'commit_position': 42,
-                      'url': None,
+                    'repo_name': 'chromium',
+                    'revision': 'r4_2',
+                    'commit_position': 42,
+                    'url': None,
                 },
                 'b': {
                     'tests': {
@@ -512,8 +513,7 @@ class FinditApiTest(testing.EndpointsTestCase):
                         },
                     }
                 ],
-            },
-            {
+            }, {
                 'step_name': 'b on platform',
                 'first_failure': 3,
                 'last_pass': 2,
@@ -528,8 +528,7 @@ class FinditApiTest(testing.EndpointsTestCase):
                         'hints': {
                             'added x/y/f3_1.cc (and it was in log)': 5,
                         },
-                    },
-                    {
+                    }, {
                         'build_number': 4,
                         'repo_name': 'chromium',
                         'revision': 'r4_1',
@@ -559,8 +558,7 @@ class FinditApiTest(testing.EndpointsTestCase):
                                 },
                             }
                         ]
-                    },
-                    {
+                    }, {
                         'test_name': 'Unittest2.Subtest1',
                         'first_failure': 4,
                         'last_pass': 2,
@@ -577,8 +575,7 @@ class FinditApiTest(testing.EndpointsTestCase):
                                 },
                             }
                         ]
-                    },
-                    {
+                    }, {
                         'test_name': 'Unittest3.Subtest1',
                         'first_failure': 4,
                         'last_pass': 2,
@@ -606,8 +603,7 @@ class FinditApiTest(testing.EndpointsTestCase):
                 }
             ],
             'analysis_approach': 'TRY_JOB',
-        },
-        {
+        }, {
             'master_url': master_url,
             'builder_name': builder_name,
             'build_number': build_number,
@@ -622,8 +618,7 @@ class FinditApiTest(testing.EndpointsTestCase):
                 }
             ],
             'analysis_approach': 'HEURISTIC',
-        },
-        {
+        }, {
             'master_url': master_url,
             'builder_name': builder_name,
             'build_number': build_number,
@@ -638,8 +633,7 @@ class FinditApiTest(testing.EndpointsTestCase):
                 }
             ],
             'analysis_approach': 'HEURISTIC',
-        },
-        {
+        }, {
             'master_url': master_url,
             'builder_name': builder_name,
             'build_number': build_number,
@@ -699,6 +693,5 @@ class FinditApiTest(testing.EndpointsTestCase):
             },
         ]
     }
-    self.assertEqual(
-        expected_payload_json,
-        json.loads(self.taskqueue_requests[0].get('payload')))
+    self.assertEqual(expected_payload_json,
+                     json.loads(self.taskqueue_requests[0].get('payload')))

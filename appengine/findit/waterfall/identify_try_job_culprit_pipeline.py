@@ -19,9 +19,8 @@ from waterfall.try_job_type import TryJobType
 from waterfall.send_notification_for_culprit_pipeline import (
     SendNotificationForCulpritPipeline)
 
-
-GIT_REPO = GitRepository(
-    'https://chromium.googlesource.com/chromium/src.git', HttpClient())
+GIT_REPO = GitRepository('https://chromium.googlesource.com/chromium/src.git',
+                         HttpClient())
 
 
 def _GetResultAnalysisStatus(analysis, result):
@@ -165,9 +164,7 @@ def _GetCulpritsForTestsFromResultsDict(blame_list, test_results):
       failed_revisions.add(revision)
 
       if step not in culprit_map:
-        culprit_map[step] = {
-            'tests': {}
-        }
+        culprit_map[step] = {'tests': {}}
       if (not test_result['failures'] and
           not culprit_map[step].get('revision')):
         # Non swarming test failures, only have step level failure info.
@@ -175,9 +172,7 @@ def _GetCulpritsForTestsFromResultsDict(blame_list, test_results):
       for failed_test in test_result['failures']:
         # Swarming tests, gets first failed revision for each test.
         if failed_test not in culprit_map[step]['tests']:
-          culprit_map[step]['tests'][failed_test] = {
-              'revision': revision
-          }
+          culprit_map[step]['tests'][failed_test] = {'revision': revision}
 
   return culprit_map, list(failed_revisions)
 
@@ -186,9 +181,10 @@ def _NotifyCulprits(master_name, builder_name, build_number, culprits):
   """Sends notifications to the identified culprits."""
   try:
     for culprit in (culprits or {}).itervalues():
-      pipeline = SendNotificationForCulpritPipeline(
-          master_name, builder_name, build_number,
-          culprit['repo_name'], culprit['revision'])
+      pipeline = SendNotificationForCulpritPipeline(master_name, builder_name,
+                                                    build_number,
+                                                    culprit['repo_name'],
+                                                    culprit['revision'])
       pipeline.start()
   except Exception:  # pragma: no cover.
     logging.exception('Failed to notify culprits.')
@@ -211,8 +207,8 @@ class IdentifyTryJobCulpritPipeline(BasePipeline):
       if change_log:
         culprits[failed_revision]['commit_position'] = (
             change_log.commit_position)
-        culprits[failed_revision]['url'] = (
-            change_log.code_review_url or change_log.commit_url)
+        culprits[failed_revision]['url'] = (change_log.code_review_url or
+                                            change_log.commit_url)
 
     return culprits
 
@@ -236,14 +232,12 @@ class IdentifyTryJobCulpritPipeline(BasePipeline):
       for step_name, tests in result['report']['culprits'].iteritems():
         culprit_map[step_name]['tests'] = {}
         for test_name, revision in tests.iteritems():
-          culprit_map[step_name]['tests'][test_name] = {
-            'revision': revision
-          }
+          culprit_map[step_name]['tests'][test_name] = {'revision': revision}
           failed_revisions.add(revision)
       return culprit_map, list(failed_revisions)
 
-    return _GetCulpritsForTestsFromResultsDict(
-        blame_list, result['report'].get('result'))
+    return _GetCulpritsForTestsFromResultsDict(blame_list,
+                                               result['report'].get('result'))
 
   def _UpdateCulpritMapWithCulpritInfo(self, culprit_map, culprits):
     """Fills in commit_position and review url for each failed rev in map."""
@@ -270,9 +264,8 @@ class IdentifyTryJobCulpritPipeline(BasePipeline):
     return culprit_data
 
   # Arguments number differs from overridden method - pylint: disable=W0221
-  def run(
-      self, master_name, builder_name, build_number, blame_list, try_job_type,
-      try_job_id, result):
+  def run(self, master_name, builder_name, build_number, blame_list,
+          try_job_type, try_job_id, result):
     """Identifies the information for failed revisions.
 
     Please refer to try_job_result_format.md for format check.
@@ -287,9 +280,7 @@ class IdentifyTryJobCulpritPipeline(BasePipeline):
         failed_revisions = [failed_revision] if failed_revision else []
         culprits = self._GetCulpritInfo(failed_revisions)
         if culprits:
-          result['culprit'] = {
-              'compile': culprits[failed_revision]
-          }
+          result['culprit'] = {'compile': culprits[failed_revision]}
           try_job_data.culprits = {'compile': failed_revision}
       else:  # try_job_type is 'test'.
         culprit_map, failed_revisions = self._FindCulpritForEachTestFailure(
@@ -305,10 +296,9 @@ class IdentifyTryJobCulpritPipeline(BasePipeline):
     def UpdateTryJobResult():
       try_job_result = WfTryJob.Get(master_name, builder_name, build_number)
       if culprits:
-        result_to_update = (
-            try_job_result.compile_results if
-            try_job_type == TryJobType.COMPILE else
-            try_job_result.test_results)
+        result_to_update = (try_job_result.compile_results if
+                            try_job_type == TryJobType.COMPILE else
+                            try_job_result.test_results)
         if (result_to_update and
             result_to_update[-1]['try_job_id'] == try_job_id):
           result_to_update[-1].update(result)

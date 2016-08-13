@@ -1,7 +1,6 @@
 # Copyright 2016 The Chromium Authors. All rights reserved.
 # Use of this source code is governed by a BSD-style license that can be
 # found in the LICENSE file.
-
 """Aggregator that aggregates results from different scorers."""
 
 from crash.scorers import aggregators
@@ -12,7 +11,8 @@ class AggregatedScorer(object):
   def __init__(self, scorers):
     self.scorers = scorers
 
-  def Score(self, result,
+  def Score(self,
+            result,
             score_aggregator=aggregators.Multiplier(),
             reasons_aggregator=aggregators.IdentityAggregator(),
             changed_files_aggregator=aggregators.ChangedFilesAggregator()):
@@ -24,7 +24,8 @@ class AggregatedScorer(object):
     # changed_files2)] to [(score1, score2), (reason1, reason2),
     # (changed_files1, changed_files2)] for aggregators to aggregate.
     scores, reasons, changed_files = zip(*[
-        scorer(result) for scorer in self.scorers])
+        scorer(result) for scorer in self.scorers
+    ])
 
     result.confidence = score_aggregator(list(scores))
     result.reasons = reasons_aggregator(list(reasons))

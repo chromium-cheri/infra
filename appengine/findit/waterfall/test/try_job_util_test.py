@@ -68,13 +68,12 @@ class TryJobUtilTest(wf_testcase.WaterfallTestCase):
         }
     }
 
-    self.mock(
-        try_job_util.swarming_tasks_to_try_job_pipeline,
-        'SwarmingTasksToTryJobPipeline', _MockRootPipeline)
+    self.mock(try_job_util.swarming_tasks_to_try_job_pipeline,
+              'SwarmingTasksToTryJobPipeline', _MockRootPipeline)
     _MockRootPipeline.STARTED = False
 
-    failure_result_map = try_job_util.ScheduleTryJobIfNeeded(
-        failure_info, None, None)
+    failure_result_map = try_job_util.ScheduleTryJobIfNeeded(failure_info, None,
+                                                             None)
 
     self.assertFalse(_MockRootPipeline.STARTED)
     self.assertEqual({}, failure_result_map)
@@ -96,12 +95,12 @@ class TryJobUtilTest(wf_testcase.WaterfallTestCase):
 
     def _MockShouldBailOutForOutdatedBuild(*_):
       return False
-    self.mock(
-        try_job_util, '_ShouldBailOutForOutdatedBuild',
-        _MockShouldBailOutForOutdatedBuild)
 
-    failure_result_map = try_job_util.ScheduleTryJobIfNeeded(
-        failure_info, None, None)
+    self.mock(try_job_util, '_ShouldBailOutForOutdatedBuild',
+              _MockShouldBailOutForOutdatedBuild)
+
+    failure_result_map = try_job_util.ScheduleTryJobIfNeeded(failure_info, None,
+                                                             None)
 
     self.assertEqual({}, failure_result_map)
 
@@ -128,20 +127,18 @@ class TryJobUtilTest(wf_testcase.WaterfallTestCase):
     build.start_time = yesterday
     build.put()
 
-    self.mock(
-        try_job_util.swarming_tasks_to_try_job_pipeline,
-        'SwarmingTasksToTryJobPipeline', _MockRootPipeline)
+    self.mock(try_job_util.swarming_tasks_to_try_job_pipeline,
+              'SwarmingTasksToTryJobPipeline', _MockRootPipeline)
     _MockRootPipeline.STARTED = False
 
     def _MockShouldBailOutForOutdatedBuild(*_):
       return True
 
-    self.mock(
-        try_job_util, '_ShouldBailOutForOutdatedBuild',
-        _MockShouldBailOutForOutdatedBuild)
+    self.mock(try_job_util, '_ShouldBailOutForOutdatedBuild',
+              _MockShouldBailOutForOutdatedBuild)
 
-    failure_result_map = try_job_util.ScheduleTryJobIfNeeded(
-        failure_info, None, None, False)
+    failure_result_map = try_job_util.ScheduleTryJobIfNeeded(failure_info, None,
+                                                             None, False)
 
     self.assertFalse(_MockRootPipeline.STARTED)
     self.assertEqual({}, failure_result_map)
@@ -175,9 +172,8 @@ class TryJobUtilTest(wf_testcase.WaterfallTestCase):
         'failure_type': failure_type.COMPILE
     }
 
-    self.mock(
-        try_job_util.swarming_tasks_to_try_job_pipeline,
-        'SwarmingTasksToTryJobPipeline', _MockRootPipeline)
+    self.mock(try_job_util.swarming_tasks_to_try_job_pipeline,
+              'SwarmingTasksToTryJobPipeline', _MockRootPipeline)
     _MockRootPipeline.STARTED = False
 
     try_job_util.ScheduleTryJobIfNeeded(failure_info, None, None, True)
@@ -224,17 +220,15 @@ class TryJobUtilTest(wf_testcase.WaterfallTestCase):
         'failure_type': failure_type.COMPILE
     }
 
-    self.mock(
-        try_job_util.swarming_tasks_to_try_job_pipeline,
-        'SwarmingTasksToTryJobPipeline', _MockRootPipeline)
+    self.mock(try_job_util.swarming_tasks_to_try_job_pipeline,
+              'SwarmingTasksToTryJobPipeline', _MockRootPipeline)
     _MockRootPipeline.STARTED = False
 
     def _MockShouldBailOutForOutdatedBuild(*_):
       return False
 
-    self.mock(
-        try_job_util, '_ShouldBailOutForOutdatedBuild',
-        _MockShouldBailOutForOutdatedBuild)
+    self.mock(try_job_util, '_ShouldBailOutForOutdatedBuild',
+              _MockShouldBailOutForOutdatedBuild)
 
     try_job_util.ScheduleTryJobIfNeeded(failure_info, None, None)
 
@@ -245,8 +239,10 @@ class TryJobUtilTest(wf_testcase.WaterfallTestCase):
     self.assertFalse(try_job_util._BlameListsIntersection(['1'], []))
     self.assertFalse(try_job_util._BlameListsIntersection([], []))
     self.assertTrue(try_job_util._BlameListsIntersection(['1'], ['1']))
-    self.assertTrue(try_job_util._BlameListsIntersection([
-        '0', '1'], ['1', '2']))
+    self.assertTrue(
+        try_job_util._BlameListsIntersection([
+            '0', '1'
+        ], ['1', '2']))
     self.assertTrue(try_job_util._BlameListsIntersection(['1'], ['1', '2']))
 
   def testGetFailedStepsAndTests(self):
@@ -263,16 +259,12 @@ class TryJobUtilTest(wf_testcase.WaterfallTestCase):
     }
 
     expected_result = [
-        ['step_a', 'test_a'],
-        ['step_a', 'test_b'],
-        ['step_a', 'test_c'],
-        ['step_b', None],
-        ['step_c', None]
+        ['step_a', 'test_a'], ['step_a', 'test_b'], ['step_a', 'test_c'],
+        ['step_b', None], ['step_c', None]
     ]
 
-    self.assertEqual(
-        expected_result,
-        try_job_util._GetStepsAndTests(failed_steps))
+    self.assertEqual(expected_result,
+                     try_job_util._GetStepsAndTests(failed_steps))
 
   def testFailedStepsAbsent(self):
     self.assertEqual([], try_job_util._GetStepsAndTests(None))
@@ -287,12 +279,12 @@ class TryJobUtilTest(wf_testcase.WaterfallTestCase):
 
     failure_group_key = ['m2', 'b2', 2]
     WfAnalysis.Create(master_name, builder_name, build_number).put()
-    try_job_util._LinkAnalysisToBuildFailureGroup(
-        master_name, builder_name, build_number, failure_group_key)
-    self.assertEqual(
-        failure_group_key,
-        WfAnalysis.Get(
-            master_name, builder_name, build_number).failure_group_key)
+    try_job_util._LinkAnalysisToBuildFailureGroup(master_name, builder_name,
+                                                  build_number,
+                                                  failure_group_key)
+    self.assertEqual(failure_group_key,
+                     WfAnalysis.Get(master_name, builder_name,
+                                    build_number).failure_group_key)
 
   def testDoNotGroupUnknownBuildFailure(self):
     master_name = 'm1'
@@ -303,9 +295,10 @@ class TryJobUtilTest(wf_testcase.WaterfallTestCase):
     # Run pipeline with UNKNOWN failure.
     # Observe that the build failure is unique, but there is no new group
     # creation.
-    self.assertTrue(try_job_util._IsBuildFailureUniqueAcrossPlatforms(
-        master_name, builder_name, build_number, failure_type.UNKNOWN,
-        None, None, None, None))
+    self.assertTrue(
+        try_job_util._IsBuildFailureUniqueAcrossPlatforms(
+            master_name, builder_name, build_number, failure_type.UNKNOWN, None,
+            None, None, None))
     self.assertIsNone(
         WfFailureGroup.Get(master_name, builder_name, build_number))
 
@@ -318,9 +311,10 @@ class TryJobUtilTest(wf_testcase.WaterfallTestCase):
     # Run pipeline with INFRA failure.
     # Observe that the build failure is unique, but there is no new group
     # creation.
-    self.assertTrue(try_job_util._IsBuildFailureUniqueAcrossPlatforms(
-        master_name, builder_name, build_number, failure_type.INFRA,
-        None, None, None, None))
+    self.assertTrue(
+        try_job_util._IsBuildFailureUniqueAcrossPlatforms(
+            master_name, builder_name, build_number, failure_type.INFRA, None,
+            None, None, None))
     self.assertIsNone(
         WfFailureGroup.Get(master_name, builder_name, build_number))
 
@@ -331,21 +325,18 @@ class TryJobUtilTest(wf_testcase.WaterfallTestCase):
 
     blame_list = ['a']
 
-    signals = {
-        'compile': {
-            'failed_output_nodes': []
-        }
-    }
+    signals = {'compile': {'failed_output_nodes': []}}
 
     WfAnalysis.Create(master_name, builder_name, build_number).put()
     # Run pipeline with signals that have zero failed output nodes.
     # Observe that the build failure is unique, but there is no new group
     # creation.
-    self.assertTrue(try_job_util._IsBuildFailureUniqueAcrossPlatforms(
-        master_name, builder_name, build_number, failure_type.COMPILE,
-        blame_list, None, signals, None))
-    self.assertIsNone(WfFailureGroup.Get(
-        master_name, builder_name, build_number))
+    self.assertTrue(
+        try_job_util._IsBuildFailureUniqueAcrossPlatforms(
+            master_name, builder_name, build_number, failure_type.COMPILE,
+            blame_list, None, signals, None))
+    self.assertIsNone(
+        WfFailureGroup.Get(master_name, builder_name, build_number))
 
   def testAnalysisFailureGroupKeySet(self):
     master_name = 'm1'
@@ -354,24 +345,19 @@ class TryJobUtilTest(wf_testcase.WaterfallTestCase):
 
     blame_list = ['a']
 
-    signals = {
-        'compile': {
-            'failed_output_nodes': [
-                'abc.obj'
-            ]
-        }
-    }
+    signals = {'compile': {'failed_output_nodes': ['abc.obj']}}
 
     WfAnalysis.Create(master_name, builder_name, build_number).put()
     # Run pipeline with signals that have certain failed output nodes.
     # Observe new group creation.
-    self.assertTrue(try_job_util._IsBuildFailureUniqueAcrossPlatforms(
-        master_name, builder_name, build_number, failure_type.COMPILE,
-        blame_list, None, signals, None))
+    self.assertTrue(
+        try_job_util._IsBuildFailureUniqueAcrossPlatforms(
+            master_name, builder_name, build_number, failure_type.COMPILE,
+            blame_list, None, signals, None))
 
     analysis = WfAnalysis.Get(master_name, builder_name, build_number)
-    self.assertEqual(
-        [master_name, builder_name, build_number], analysis.failure_group_key)
+    self.assertEqual([master_name, builder_name, build_number],
+                     analysis.failure_group_key)
 
   def testSecondAnalysisFailureGroupKeySet(self):
     master_name = 'm1'
@@ -381,31 +367,27 @@ class TryJobUtilTest(wf_testcase.WaterfallTestCase):
 
     blame_list = ['a']
 
-    signals = {
-        'compile': {
-            'failed_output_nodes': [
-                'abc.obj'
-            ]
-        }
-    }
+    signals = {'compile': {'failed_output_nodes': ['abc.obj']}}
 
     WfAnalysis.Create(master_name, builder_name, build_number).put()
     # Run pipeline with signals that have certain failed output nodes.
     # Observe new group creation.
-    self.assertTrue(try_job_util._IsBuildFailureUniqueAcrossPlatforms(
-        master_name, builder_name, build_number, failure_type.COMPILE,
-        blame_list, None, signals, None))
+    self.assertTrue(
+        try_job_util._IsBuildFailureUniqueAcrossPlatforms(
+            master_name, builder_name, build_number, failure_type.COMPILE,
+            blame_list, None, signals, None))
 
     WfAnalysis.Create(master_name_2, builder_name, build_number).put()
     # Run pipeline with signals that have the same failed output nodes.
     # Observe no new group creation.
-    self.assertFalse(try_job_util._IsBuildFailureUniqueAcrossPlatforms(
-        master_name_2, builder_name, build_number, failure_type.COMPILE,
-        blame_list, None, signals, None))
+    self.assertFalse(
+        try_job_util._IsBuildFailureUniqueAcrossPlatforms(
+            master_name_2, builder_name, build_number, failure_type.COMPILE,
+            blame_list, None, signals, None))
 
     analysis_2 = WfAnalysis.Get(master_name_2, builder_name, build_number)
-    self.assertEqual(
-        [master_name, builder_name, build_number], analysis_2.failure_group_key)
+    self.assertEqual([master_name, builder_name, build_number],
+                     analysis_2.failure_group_key)
 
   def testGroupCompilesWithRelatedFailuresWithHeuristicResult(self):
     master_name = 'm1'
@@ -415,13 +397,7 @@ class TryJobUtilTest(wf_testcase.WaterfallTestCase):
 
     blame_list = ['a']
 
-    signals = {
-        'compile': {
-            'failed_output_nodes': [
-                'abc.obj'
-            ]
-        }
-    }
+    signals = {'compile': {'failed_output_nodes': ['abc.obj']}}
 
     heuristic_result = {
         'failures': [
@@ -439,18 +415,20 @@ class TryJobUtilTest(wf_testcase.WaterfallTestCase):
     WfAnalysis.Create(master_name, builder_name, build_number).put()
     # Run pipeline with signals that have certain failed output nodes.
     # Observe new group creation.
-    self.assertTrue(try_job_util._IsBuildFailureUniqueAcrossPlatforms(
-        master_name, builder_name, build_number, failure_type.COMPILE,
-        blame_list, None, signals, heuristic_result))
+    self.assertTrue(
+        try_job_util._IsBuildFailureUniqueAcrossPlatforms(
+            master_name, builder_name, build_number, failure_type.COMPILE,
+            blame_list, None, signals, heuristic_result))
     self.assertIsNotNone(
         WfFailureGroup.Get(master_name, builder_name, build_number))
 
     WfAnalysis.Create(master_name_2, builder_name, build_number).put()
     # Run pipeline with signals that have the same failed output nodes.
     # Observe no new group creation.
-    self.assertFalse(try_job_util._IsBuildFailureUniqueAcrossPlatforms(
-        master_name_2, builder_name, build_number, failure_type.COMPILE,
-        blame_list, None, signals, heuristic_result))
+    self.assertFalse(
+        try_job_util._IsBuildFailureUniqueAcrossPlatforms(
+            master_name_2, builder_name, build_number, failure_type.COMPILE,
+            blame_list, None, signals, heuristic_result))
     self.assertIsNone(
         WfFailureGroup.Get(master_name_2, builder_name, build_number))
 
@@ -462,29 +440,25 @@ class TryJobUtilTest(wf_testcase.WaterfallTestCase):
 
     blame_list = ['a']
 
-    signals = {
-        'compile': {
-            'failed_output_nodes': [
-                'abc.obj'
-            ]
-        }
-    }
+    signals = {'compile': {'failed_output_nodes': ['abc.obj']}}
 
     WfAnalysis.Create(master_name, builder_name, build_number).put()
     # Run pipeline with signals that have certain failed output nodes.
     # Observe new group creation.
-    self.assertTrue(try_job_util._IsBuildFailureUniqueAcrossPlatforms(
-        master_name, builder_name, build_number, failure_type.COMPILE,
-        blame_list, None, signals, None))
+    self.assertTrue(
+        try_job_util._IsBuildFailureUniqueAcrossPlatforms(
+            master_name, builder_name, build_number, failure_type.COMPILE,
+            blame_list, None, signals, None))
     self.assertIsNotNone(
         WfFailureGroup.Get(master_name, builder_name, build_number))
 
     WfAnalysis.Create(master_name_2, builder_name, build_number).put()
     # Run pipeline with signals that have the same failed output nodes.
     # Observe no new group creation.
-    self.assertFalse(try_job_util._IsBuildFailureUniqueAcrossPlatforms(
-        master_name_2, builder_name, build_number, failure_type.COMPILE,
-        blame_list, None, signals, None))
+    self.assertFalse(
+        try_job_util._IsBuildFailureUniqueAcrossPlatforms(
+            master_name_2, builder_name, build_number, failure_type.COMPILE,
+            blame_list, None, signals, None))
     self.assertIsNone(
         WfFailureGroup.Get(master_name_2, builder_name, build_number))
 
@@ -498,29 +472,25 @@ class TryJobUtilTest(wf_testcase.WaterfallTestCase):
 
     blame_list_2 = ['b']
 
-    signals = {
-        'compile': {
-            'failed_output_nodes': [
-                'abc.obj'
-            ]
-        }
-    }
+    signals = {'compile': {'failed_output_nodes': ['abc.obj']}}
 
     WfAnalysis.Create(master_name, builder_name, build_number).put()
     # Run pipeline with signals that have certain failed output nodes.
     # Observe new group creation.
-    self.assertTrue(try_job_util._IsBuildFailureUniqueAcrossPlatforms(
-        master_name, builder_name, build_number, failure_type.COMPILE,
-        blame_list_1, None, signals, None))
+    self.assertTrue(
+        try_job_util._IsBuildFailureUniqueAcrossPlatforms(
+            master_name, builder_name, build_number, failure_type.COMPILE,
+            blame_list_1, None, signals, None))
     self.assertIsNotNone(
         WfFailureGroup.Get(master_name, builder_name, build_number))
 
     WfAnalysis.Create(master_name_2, builder_name, build_number).put()
     # Run pipeline with signals that have different failed output nodes.
     # Observe new group creation.
-    self.assertTrue(try_job_util._IsBuildFailureUniqueAcrossPlatforms(
-        master_name_2, builder_name, build_number, failure_type.COMPILE,
-        blame_list_2, None, signals, None))
+    self.assertTrue(
+        try_job_util._IsBuildFailureUniqueAcrossPlatforms(
+            master_name_2, builder_name, build_number, failure_type.COMPILE,
+            blame_list_2, None, signals, None))
     self.assertTrue(
         WfFailureGroup.Get(master_name_2, builder_name, build_number))
 
@@ -532,13 +502,7 @@ class TryJobUtilTest(wf_testcase.WaterfallTestCase):
 
     blame_list = ['a']
 
-    signals = {
-        'compile': {
-            'failed_output_nodes': [
-                'abc.obj'
-            ]
-        }
-    }
+    signals = {'compile': {'failed_output_nodes': ['abc.obj']}}
 
     heuristic_result_1 = {
         'failures': [
@@ -569,19 +533,20 @@ class TryJobUtilTest(wf_testcase.WaterfallTestCase):
     WfAnalysis.Create(master_name, builder_name, build_number).put()
     # Run pipeline with signals that have certain failed output nodes.
     # Observe new group creation.
-    self.assertTrue(try_job_util._IsBuildFailureUniqueAcrossPlatforms(
-        master_name, builder_name, build_number, failure_type.COMPILE,
-        blame_list, None, signals,
-        heuristic_result_1))
+    self.assertTrue(
+        try_job_util._IsBuildFailureUniqueAcrossPlatforms(
+            master_name, builder_name, build_number, failure_type.COMPILE,
+            blame_list, None, signals, heuristic_result_1))
     self.assertIsNotNone(
         WfFailureGroup.Get(master_name, builder_name, build_number))
 
     WfAnalysis.Create(master_name_2, builder_name, build_number).put()
     # Run pipeline with signals that have different failed output nodes.
     # Observe new group creation.
-    self.assertTrue(try_job_util._IsBuildFailureUniqueAcrossPlatforms(
-        master_name_2, builder_name, build_number, failure_type.COMPILE,
-        blame_list, None, signals, heuristic_result_2))
+    self.assertTrue(
+        try_job_util._IsBuildFailureUniqueAcrossPlatforms(
+            master_name_2, builder_name, build_number, failure_type.COMPILE,
+            blame_list, None, signals, heuristic_result_2))
     self.assertTrue(
         WfFailureGroup.Get(master_name_2, builder_name, build_number))
 
@@ -593,37 +558,27 @@ class TryJobUtilTest(wf_testcase.WaterfallTestCase):
 
     blame_list = ['a']
 
-    signals_1 = {
-        'compile': {
-            'failed_output_nodes': [
-                'abc.obj'
-            ]
-        }
-    }
+    signals_1 = {'compile': {'failed_output_nodes': ['abc.obj']}}
 
-    signals_2 = {
-        'compile': {
-            'failed_output_nodes': [
-                'def.obj'
-            ]
-        }
-    }
+    signals_2 = {'compile': {'failed_output_nodes': ['def.obj']}}
 
     WfAnalysis.Create(master_name, builder_name, build_number).put()
     # Run pipeline with signals that have certain failed output nodes.
     # Observe new group creation.
-    self.assertTrue(try_job_util._IsBuildFailureUniqueAcrossPlatforms(
-        master_name, builder_name, build_number, failure_type.COMPILE,
-        blame_list, None, signals_1, None))
+    self.assertTrue(
+        try_job_util._IsBuildFailureUniqueAcrossPlatforms(
+            master_name, builder_name, build_number, failure_type.COMPILE,
+            blame_list, None, signals_1, None))
     self.assertIsNotNone(
         WfFailureGroup.Get(master_name, builder_name, build_number))
 
     WfAnalysis.Create(master_name_2, builder_name, build_number).put()
     # Run pipeline with signals that have different failed output nodes.
     # Observe new group creation.
-    self.assertTrue(try_job_util._IsBuildFailureUniqueAcrossPlatforms(
-        master_name_2, builder_name, build_number, failure_type.COMPILE,
-        blame_list, None, signals_2, None))
+    self.assertTrue(
+        try_job_util._IsBuildFailureUniqueAcrossPlatforms(
+            master_name_2, builder_name, build_number, failure_type.COMPILE,
+            blame_list, None, signals_2, None))
     self.assertTrue(
         WfFailureGroup.Get(master_name_2, builder_name, build_number))
 
@@ -640,9 +595,10 @@ class TryJobUtilTest(wf_testcase.WaterfallTestCase):
     # Run pipeline with signals that have zero failed steps.
     # Observe that the build failure is unique, but there is no new group
     # creation.
-    self.assertTrue(try_job_util._IsBuildFailureUniqueAcrossPlatforms(
-        master_name, builder_name, build_number, failure_type.TEST, blame_list,
-        failed_steps, None, None))
+    self.assertTrue(
+        try_job_util._IsBuildFailureUniqueAcrossPlatforms(
+            master_name, builder_name, build_number, failure_type.TEST,
+            blame_list, failed_steps, None, None))
     self.assertIsNone(
         WfFailureGroup.Get(master_name, builder_name, build_number))
 
@@ -678,18 +634,20 @@ class TryJobUtilTest(wf_testcase.WaterfallTestCase):
     WfAnalysis.Create(master_name, builder_name, build_number).put()
     # Run pipeline with signals that have certain failed steps.
     # Observe new group creation.
-    self.assertTrue(try_job_util._IsBuildFailureUniqueAcrossPlatforms(
-        master_name, builder_name, build_number, failure_type.TEST, blame_list,
-        failed_steps, None, heuristic_result))
+    self.assertTrue(
+        try_job_util._IsBuildFailureUniqueAcrossPlatforms(
+            master_name, builder_name, build_number, failure_type.TEST,
+            blame_list, failed_steps, None, heuristic_result))
     self.assertIsNotNone(
         WfFailureGroup.Get(master_name, builder_name, build_number))
 
     WfAnalysis.Create(master_name_2, builder_name, build_number).put()
     # Run pipeline with signals that have the same failed steps.
     # Observe no new group creation.
-    self.assertFalse(try_job_util._IsBuildFailureUniqueAcrossPlatforms(
-        master_name_2, builder_name, build_number, failure_type.TEST,
-        blame_list, failed_steps, None, heuristic_result))
+    self.assertFalse(
+        try_job_util._IsBuildFailureUniqueAcrossPlatforms(
+            master_name_2, builder_name, build_number, failure_type.TEST,
+            blame_list, failed_steps, None, heuristic_result))
     self.assertIsNone(
         WfFailureGroup.Get(master_name_2, builder_name, build_number))
 
@@ -712,18 +670,20 @@ class TryJobUtilTest(wf_testcase.WaterfallTestCase):
     WfAnalysis.Create(master_name, builder_name, build_number).put()
     # Run pipeline with signals that have certain failed steps.
     # Observe new group creation.
-    self.assertTrue(try_job_util._IsBuildFailureUniqueAcrossPlatforms(
-        master_name, builder_name, build_number, failure_type.TEST, blame_list,
-        failed_steps, None, None))
+    self.assertTrue(
+        try_job_util._IsBuildFailureUniqueAcrossPlatforms(
+            master_name, builder_name, build_number, failure_type.TEST,
+            blame_list, failed_steps, None, None))
     self.assertIsNotNone(
         WfFailureGroup.Get(master_name, builder_name, build_number))
 
     WfAnalysis.Create(master_name_2, builder_name, build_number).put()
     # Run pipeline with signals that have the same failed steps.
     # Observe no new group creation.
-    self.assertFalse(try_job_util._IsBuildFailureUniqueAcrossPlatforms(
-        master_name_2, builder_name, build_number, failure_type.TEST,
-        blame_list, failed_steps, None, None))
+    self.assertFalse(
+        try_job_util._IsBuildFailureUniqueAcrossPlatforms(
+            master_name_2, builder_name, build_number, failure_type.TEST,
+            blame_list, failed_steps, None, None))
     self.assertIsNone(
         WfFailureGroup.Get(master_name_2, builder_name, build_number))
 
@@ -746,19 +706,20 @@ class TryJobUtilTest(wf_testcase.WaterfallTestCase):
     WfAnalysis.Create(master_name, builder_name, build_number).put()
     # Run pipeline with signals that have certain failed steps.
     # Observe new group creation.
-    self.assertTrue(try_job_util._IsBuildFailureUniqueAcrossPlatforms(
-        master_name, builder_name, build_number, failure_type.TEST,
-        blame_list_1, failed_steps, None,
-        None))
+    self.assertTrue(
+        try_job_util._IsBuildFailureUniqueAcrossPlatforms(
+            master_name, builder_name, build_number, failure_type.TEST,
+            blame_list_1, failed_steps, None, None))
     self.assertIsNotNone(
         WfFailureGroup.Get(master_name, builder_name, build_number))
 
     WfAnalysis.Create(master_name_2, builder_name, build_number).put()
     # Run pipeline with signals that have different failed steps.
     # Observe new group creation.
-    self.assertTrue(try_job_util._IsBuildFailureUniqueAcrossPlatforms(
-        master_name_2, builder_name, build_number, failure_type.TEST,
-        blame_list_2, failed_steps, None, None))
+    self.assertTrue(
+        try_job_util._IsBuildFailureUniqueAcrossPlatforms(
+            master_name_2, builder_name, build_number, failure_type.TEST,
+            blame_list_2, failed_steps, None, None))
     self.assertTrue(
         WfFailureGroup.Get(master_name_2, builder_name, build_number))
 
@@ -806,18 +767,20 @@ class TryJobUtilTest(wf_testcase.WaterfallTestCase):
     WfAnalysis.Create(master_name, builder_name, build_number).put()
     # Run pipeline with signals that have certain failed steps.
     # Observe new group creation.
-    self.assertTrue(try_job_util._IsBuildFailureUniqueAcrossPlatforms(
-        master_name, builder_name, build_number, failure_type.TEST, blame_list,
-        failed_steps, None, heuristic_result_1))
+    self.assertTrue(
+        try_job_util._IsBuildFailureUniqueAcrossPlatforms(
+            master_name, builder_name, build_number, failure_type.TEST,
+            blame_list, failed_steps, None, heuristic_result_1))
     self.assertIsNotNone(
         WfFailureGroup.Get(master_name, builder_name, build_number))
 
     WfAnalysis.Create(master_name_2, builder_name, build_number).put()
     # Run pipeline with signals that have different failed steps.
     # Observe new group creation.
-    self.assertTrue(try_job_util._IsBuildFailureUniqueAcrossPlatforms(
-        master_name_2, builder_name, build_number, failure_type.TEST,
-        blame_list, failed_steps, None, heuristic_result_2))
+    self.assertTrue(
+        try_job_util._IsBuildFailureUniqueAcrossPlatforms(
+            master_name_2, builder_name, build_number, failure_type.TEST,
+            blame_list, failed_steps, None, heuristic_result_2))
     self.assertTrue(
         WfFailureGroup.Get(master_name_2, builder_name, build_number))
 
@@ -848,18 +811,20 @@ class TryJobUtilTest(wf_testcase.WaterfallTestCase):
     WfAnalysis.Create(master_name, builder_name, build_number).put()
     # Run pipeline with signals that have certain failed steps.
     # Observe new group creation.
-    self.assertTrue(try_job_util._IsBuildFailureUniqueAcrossPlatforms(
-        master_name, builder_name, build_number, failure_type.TEST, blame_list,
-        failed_steps_1, None, None))
+    self.assertTrue(
+        try_job_util._IsBuildFailureUniqueAcrossPlatforms(
+            master_name, builder_name, build_number, failure_type.TEST,
+            blame_list, failed_steps_1, None, None))
     self.assertIsNotNone(
         WfFailureGroup.Get(master_name, builder_name, build_number))
 
     WfAnalysis.Create(master_name_2, builder_name, build_number).put()
     # Run pipeline with signals that have different failed steps.
     # Observe new group creation.
-    self.assertTrue(try_job_util._IsBuildFailureUniqueAcrossPlatforms(
-        master_name_2, builder_name, build_number, failure_type.TEST,
-        blame_list, failed_steps_2, None, None))
+    self.assertTrue(
+        try_job_util._IsBuildFailureUniqueAcrossPlatforms(
+            master_name_2, builder_name, build_number, failure_type.TEST,
+            blame_list, failed_steps_2, None, None))
     self.assertTrue(
         WfFailureGroup.Get(master_name_2, builder_name, build_number))
 
@@ -867,11 +832,7 @@ class TryJobUtilTest(wf_testcase.WaterfallTestCase):
     master_name = 'm'
     builder_name = 'b'
     build_number = 223
-    builds = {
-        str(build_number): {
-            'blame_list': ['a']
-        }
-    }
+    builds = {str(build_number): {'blame_list': ['a']}}
     failed_steps = {
         'compile': {
             'current_failure': 223,
@@ -879,20 +840,17 @@ class TryJobUtilTest(wf_testcase.WaterfallTestCase):
             'last_pass': 220
         }
     }
-    signals = {
-        'compile': {
-            'failed_output_nodes': [
-                'abc.obj'
-            ]
-        }
-    }
+    signals = {'compile': {'failed_output_nodes': ['abc.obj']}}
 
     # Run _NeedANewTryJob with signals that have certain failed output nodes.
     # Observe a need for a new try job.
     WfAnalysis.Create(master_name, builder_name, build_number).put()
-    need_try_job, _, _, _ = try_job_util._NeedANewTryJob(
-        master_name, builder_name, build_number, failure_type.COMPILE,
-        failed_steps, {}, builds, signals, None)
+    need_try_job, _, _, _ = try_job_util._NeedANewTryJob(master_name,
+                                                         builder_name,
+                                                         build_number,
+                                                         failure_type.COMPILE,
+                                                         failed_steps, {},
+                                                         builds, signals, None)
     self.assertTrue(need_try_job)
 
   def testNotNeedANewTryJobForSecondFailureInGroup(self):
@@ -900,11 +858,7 @@ class TryJobUtilTest(wf_testcase.WaterfallTestCase):
     master_name_2 = 'm2'
     builder_name = 'b'
     build_number = 223
-    builds = {
-        str(build_number): {
-            'blame_list': ['a']
-        }
-    }
+    builds = {str(build_number): {'blame_list': ['a']}}
     failed_steps = {
         'compile': {
             'current_failure': 223,
@@ -913,29 +867,26 @@ class TryJobUtilTest(wf_testcase.WaterfallTestCase):
         }
     }
 
-    signals = {
-        'compile': {
-            'failed_output_nodes': [
-                'abc.obj'
-            ]
-        }
-    }
+    signals = {'compile': {'failed_output_nodes': ['abc.obj']}}
 
     # Run _NeedANewTryJob with signals that have certain failed output nodes.
     # This should create a new wf_failure_group.
     WfAnalysis.Create(master_name, builder_name, build_number).put()
-    try_job_util._NeedANewTryJob(
-        master_name, builder_name, build_number, failure_type.COMPILE,
-        failed_steps, {}, builds, signals, None)
+    try_job_util._NeedANewTryJob(master_name, builder_name, build_number,
+                                 failure_type.COMPILE, failed_steps, {}, builds,
+                                 signals, None)
     self.assertIsNotNone(
         WfFailureGroup.Get(master_name, builder_name, build_number))
 
     # Run _NeedANewTryJob with signals that have the same failed output nodes.
     # Observe no need for a new try job.
     WfAnalysis.Create(master_name_2, builder_name, build_number).put()
-    need_try_job, _, _, _ = try_job_util._NeedANewTryJob(
-        master_name_2, builder_name, build_number, failure_type.COMPILE,
-        failed_steps, {}, builds, signals, None)
+    need_try_job, _, _, _ = try_job_util._NeedANewTryJob(master_name_2,
+                                                         builder_name,
+                                                         build_number,
+                                                         failure_type.COMPILE,
+                                                         failed_steps, {},
+                                                         builds, signals, None)
     self.assertFalse(need_try_job)
 
   def testNotNeedANewTryJobIfOneWithResultExists(self):
@@ -943,11 +894,7 @@ class TryJobUtilTest(wf_testcase.WaterfallTestCase):
     builder_name = 'b'
     build_number = 223
     WfAnalysis.Create(master_name, builder_name, build_number).put()
-    builds = {
-        str(build_number): {
-            'blame_list': ['a']
-        }
-    }
+    builds = {str(build_number): {'blame_list': ['a']}}
     failed_steps = {
         'compile': {
             'current_failure': 223,
@@ -967,9 +914,7 @@ class TryJobUtilTest(wf_testcase.WaterfallTestCase):
                                      failure_type.COMPILE, failed_steps,
                                      failure_result_map, builds, None, None))
 
-    expected_failure_result_map = {
-        'compile': 'm/b/223'
-    }
+    expected_failure_result_map = {'compile': 'm/b/223'}
 
     self.assertFalse(need_try_job)
     self.assertEqual(expected_failure_result_map, failure_result_map)
@@ -982,11 +927,7 @@ class TryJobUtilTest(wf_testcase.WaterfallTestCase):
     builder_name = 'b'
     build_number = 223
     WfAnalysis.Create(master_name, builder_name, build_number).put()
-    builds = {
-        str(build_number): {
-            'blame_list': ['a']
-        }
-    }
+    builds = {str(build_number): {'blame_list': ['a']}}
     failed_steps = {
         'compile': {
             'current_failure': 223,
@@ -1005,9 +946,7 @@ class TryJobUtilTest(wf_testcase.WaterfallTestCase):
                                      failure_type.COMPILE, failed_steps,
                                      failure_result_map, builds, None, None))
 
-    expected_failure_result_map = {
-        'compile': 'm/b/223'
-    }
+    expected_failure_result_map = {'compile': 'm/b/223'}
     self.assertTrue(need_try_job)
     self.assertEqual(expected_failure_result_map, failure_result_map)
     self.assertEqual(220, last_pass)
@@ -1019,11 +958,7 @@ class TryJobUtilTest(wf_testcase.WaterfallTestCase):
     builder_name = 'b'
     build_number = 223
     WfAnalysis.Create(master_name, builder_name, build_number).put()
-    builds = {
-        str(build_number): {
-            'blame_list': ['a']
-        }
-    }
+    builds = {str(build_number): {'blame_list': ['a']}}
     failed_steps = {
         'compile': {
             'current_failure': 223,
@@ -1052,11 +987,7 @@ class TryJobUtilTest(wf_testcase.WaterfallTestCase):
     builder_name = 'b'
     build_number = 223
     WfAnalysis.Create(master_name, builder_name, build_number).put()
-    builds = {
-        str(build_number): {
-            'blame_list': ['a']
-        }
-    }
+    builds = {str(build_number): {'blame_list': ['a']}}
     failed_steps = {
         'a': {
             'current_failure': 223,
@@ -1076,14 +1007,9 @@ class TryJobUtilTest(wf_testcase.WaterfallTestCase):
                                      failure_type.TEST, failed_steps,
                                      failure_result_map, builds, None, None))
 
-    expected_failure_result_map = {
-        'a': 'm/b/223',
-        'b': 'm/b/222'
-    }
+    expected_failure_result_map = {'a': 'm/b/223', 'b': 'm/b/222'}
 
-    expected_targeted_tests = {
-        'a': []
-    }
+    expected_targeted_tests = {'a': []}
 
     self.assertTrue(need_try_job)
     self.assertEqual(expected_failure_result_map, failure_result_map)
@@ -1096,11 +1022,7 @@ class TryJobUtilTest(wf_testcase.WaterfallTestCase):
     builder_name = 'b'
     build_number = 223
     WfAnalysis.Create(master_name, builder_name, build_number).put()
-    builds = {
-        str(build_number): {
-            'blame_list': ['a']
-        }
-    }
+    builds = {str(build_number): {'blame_list': ['a']}}
     failed_steps = {
         'a': {
             'current_failure': 223,
@@ -1162,9 +1084,7 @@ class TryJobUtilTest(wf_testcase.WaterfallTestCase):
         },
     }
 
-    expected_targeted_tests = {
-        'a': ['a.t1', 'a.t3']
-    }
+    expected_targeted_tests = {'a': ['a.t1', 'a.t3']}
 
     self.assertTrue(need_try_job)
     self.assertEqual(expected_failure_result_map, failure_result_map)
@@ -1200,17 +1120,15 @@ class TryJobUtilTest(wf_testcase.WaterfallTestCase):
         'failure_type': failure_type.COMPILE
     }
 
-    self.mock(
-        try_job_util.swarming_tasks_to_try_job_pipeline,
-        'SwarmingTasksToTryJobPipeline', _MockRootPipeline)
+    self.mock(try_job_util.swarming_tasks_to_try_job_pipeline,
+              'SwarmingTasksToTryJobPipeline', _MockRootPipeline)
     _MockRootPipeline.STARTED = False
 
     def _MockShouldBailOutForOutdatedBuild(*_):
       return False
 
-    self.mock(
-        try_job_util, '_ShouldBailOutForOutdatedBuild',
-        _MockShouldBailOutForOutdatedBuild)
+    self.mock(try_job_util, '_ShouldBailOutForOutdatedBuild',
+              _MockShouldBailOutForOutdatedBuild)
 
     try_job_util.ScheduleTryJobIfNeeded(failure_info, None, None)
 
@@ -1224,7 +1142,8 @@ class TryJobUtilTest(wf_testcase.WaterfallTestCase):
         'compile': {
             'failed_targets': [
                 {'target': 'a.exe'},
-                {'source': 'b.cc', 'target': 'b.o'},
+                {'source': 'b.cc',
+                 'target': 'b.o'},
             ],
             'failed_output_nodes': ['a', 'b'],
         }
@@ -1245,9 +1164,9 @@ class TryJobUtilTest(wf_testcase.WaterfallTestCase):
     signals = {
         'compile': {
             'failed_targets': [
-                {'target': 'a.exe'},
-                {'source': 'b.cc',
-                 'target': 'b.o'}]
+                {'target': 'a.exe'}, {'source': 'b.cc',
+                                      'target': 'b.o'}
+            ]
         }
     }
 
@@ -1258,15 +1177,15 @@ class TryJobUtilTest(wf_testcase.WaterfallTestCase):
     signals = {
         'compile': {
             'failed_targets': [
-                {'source': 'b.cc', 'target': 'b.o'},
+                {'source': 'b.cc',
+                 'target': 'b.o'},
             ]
         }
     }
 
     self.assertEqual(
-        try_job_util._GetFailedTargetsFromSignals(
-            signals, 'master1', 'builder1'),
-        ['b.o'])
+        try_job_util._GetFailedTargetsFromSignals(signals, 'master1',
+                                                  'builder1'), ['b.o'])
 
   def testGetSuspectedCLsWithFailuresNoHeuristicResult(self):
     heuristic_result = None
@@ -1288,8 +1207,7 @@ class TryJobUtilTest(wf_testcase.WaterfallTestCase):
             {
                 'step_name': 'step1',
                 'suspected_cls': [],
-            },
-            {
+            }, {
                 'step_name': 'step2',
                 'suspected_cls': [
                     {
@@ -1299,8 +1217,7 @@ class TryJobUtilTest(wf_testcase.WaterfallTestCase):
                         'revision': 'r2',
                     },
                 ],
-            },
-            {
+            }, {
                 'step_name': 'step3',
                 'suspected_cls': [
                     {
@@ -1315,14 +1232,12 @@ class TryJobUtilTest(wf_testcase.WaterfallTestCase):
                                 'revision': 'abc'
                             }
                         ]
-                    },
-                    {
+                    }, {
                         'test_name': 'super_test_2',
                         'suspected_cls': [
                             {
                                 'revision': 'def'
-                            },
-                            {
+                            }, {
                                 'revision': 'ghi'
                             }
                         ]
@@ -1332,10 +1247,8 @@ class TryJobUtilTest(wf_testcase.WaterfallTestCase):
         ]
     }
     expected_suspected_revisions = [
-        ['step2', 'r1', None],
-        ['step2', 'r2', None],
-        ['step3', 'abc', 'super_test_1'],
-        ['step3', 'def', 'super_test_2'],
+        ['step2', 'r1', None], ['step2', 'r2', None],
+        ['step3', 'abc', 'super_test_1'], ['step3', 'def', 'super_test_2'],
         ['step3', 'ghi', 'super_test_2']
     ]
     self.assertEqual(

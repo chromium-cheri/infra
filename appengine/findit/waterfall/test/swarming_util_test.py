@@ -39,8 +39,11 @@ class SwarmingHttpClient(RetryHttpClient):
   def _SetResponseForGetRequestIsolated(self, url, file_hash):
     self.get_responses[url] = self._GetData('isolated', file_hash)
 
-  def _SetResponseForGetRequestSwarmingList(
-      self, master_name, builder_name, build_number, step_name=None):
+  def _SetResponseForGetRequestSwarmingList(self,
+                                            master_name,
+                                            builder_name,
+                                            build_number,
+                                            step_name=None):
     if builder_name == 'download_failed':
       return
 
@@ -138,8 +141,10 @@ class SwarmingUtilTest(wf_testcase.WaterfallTestCase):
         'priority': 1,
         'properties': {
             'command': 'cmd',
-            'dimensions': [{'key': 'd', 'value': 'dv'}],
-            'env': [{'key': 'e', 'value': 'ev'}],
+            'dimensions': [{'key': 'd',
+                            'value': 'dv'}],
+            'env': [{'key': 'e',
+                     'value': 'ev'}],
             'execution_timeout_secs': 4,
             'extra_args': ['--flag'],
             'grace_period_secs': 5,
@@ -157,11 +162,11 @@ class SwarmingUtilTest(wf_testcase.WaterfallTestCase):
     task_id = '1'
     url = ('https://chromium-swarm.appspot.com/'
            '_ah/api/swarming/v1/task/%s/request' % task_id)
-    self.logged_http_client.SetResponse(
-        'get', url, json.dumps(task_request_json), 200)
+    self.logged_http_client.SetResponse('get', url,
+                                        json.dumps(task_request_json), 200)
 
-    task_request = swarming_util.GetSwarmingTaskRequest(
-        task_id, self.logged_http_client)
+    task_request = swarming_util.GetSwarmingTaskRequest(task_id,
+                                                        self.logged_http_client)
 
     self.assertEqual(task_request_json, task_request.Serialize())
 
@@ -184,8 +189,8 @@ class SwarmingUtilTest(wf_testcase.WaterfallTestCase):
     request.io_timeout_secs = 3
 
     url = 'https://chromium-swarm.appspot.com/_ah/api/swarming/v1/tasks/new'
-    self.logged_http_client.SetResponse(
-        'post', url, json.dumps({'task_id': '1'}), 200)
+    self.logged_http_client.SetResponse('post', url,
+                                        json.dumps({'task_id': '1'}), 200)
 
     expected_task_request_json = {
         'expiration_secs': 72000,
@@ -194,8 +199,10 @@ class SwarmingUtilTest(wf_testcase.WaterfallTestCase):
         'priority': 150,
         'properties': {
             'command': 'cmd',
-            'dimensions': [{'key': 'd', 'value': 'dv'}],
-            'env': [{'key': 'e', 'value': 'ev'}],
+            'dimensions': [{'key': 'd',
+                            'value': 'dv'}],
+            'env': [{'key': 'e',
+                     'value': 'ev'}],
             'execution_timeout_secs': 4,
             'extra_args': ['--flag'],
             'grace_period_secs': 5,
@@ -207,8 +214,8 @@ class SwarmingUtilTest(wf_testcase.WaterfallTestCase):
         'user': 'user',
     }
 
-    task_id = swarming_util.TriggerSwarmingTask(
-        request, self.logged_http_client)
+    task_id = swarming_util.TriggerSwarmingTask(request,
+                                                self.logged_http_client)
     self.assertEqual('1', task_id)
 
     method, data, _ = self.logged_http_client.GetRequest(url)
@@ -234,11 +241,14 @@ class SwarmingUtilTest(wf_testcase.WaterfallTestCase):
         }
     }
 
-    self.http_client._SetResponseForGetRequestSwarmingList(
-        master_name, builder_name, build_number)
-    result = swarming_util.GetIsolatedDataForFailedBuild(
-        master_name, builder_name, build_number, failed_steps,
-        self.http_client)
+    self.http_client._SetResponseForGetRequestSwarmingList(master_name,
+                                                           builder_name,
+                                                           build_number)
+    result = swarming_util.GetIsolatedDataForFailedBuild(master_name,
+                                                         builder_name,
+                                                         build_number,
+                                                         failed_steps,
+                                                         self.http_client)
 
     expected_failed_steps = {
         'a_tests': {
@@ -248,9 +258,8 @@ class SwarmingUtilTest(wf_testcase.WaterfallTestCase):
                 {
                     'digest': 'isolatedhashatests',
                     'namespace': 'default-gzip',
-                    'isolatedserver': (
-                        waterfall_config.GetSwarmingSettings().get(
-                            'isolated_server'))
+                    'isolatedserver': (waterfall_config.GetSwarmingSettings(
+                    ).get('isolated_server'))
                 }
             ]
         },
@@ -261,16 +270,13 @@ class SwarmingUtilTest(wf_testcase.WaterfallTestCase):
                 {
                     'digest': 'isolatedhashunittests',
                     'namespace': 'default-gzip',
-                    'isolatedserver': (
-                        waterfall_config.GetSwarmingSettings().get(
-                            'isolated_server'))
-                },
-                {
+                    'isolatedserver': (waterfall_config.GetSwarmingSettings(
+                    ).get('isolated_server'))
+                }, {
                     'digest': 'isolatedhashunittests1',
                     'namespace': 'default-gzip',
-                    'isolatedserver': (
-                        waterfall_config.GetSwarmingSettings().get(
-                            'isolated_server'))
+                    'isolatedserver': (waterfall_config.GetSwarmingSettings(
+                    ).get('isolated_server'))
                 }
             ]
         },
@@ -305,12 +311,15 @@ class SwarmingUtilTest(wf_testcase.WaterfallTestCase):
         }
     }
 
-    self.http_client._SetResponseForGetRequestSwarmingList(
-        master_name, builder_name, build_number)
+    self.http_client._SetResponseForGetRequestSwarmingList(master_name,
+                                                           builder_name,
+                                                           build_number)
 
-    result = swarming_util.GetIsolatedDataForFailedBuild(
-        master_name, builder_name, build_number, failed_steps,
-        self.http_client)
+    result = swarming_util.GetIsolatedDataForFailedBuild(master_name,
+                                                         builder_name,
+                                                         build_number,
+                                                         failed_steps,
+                                                         self.http_client)
     expected_failed_steps = {
         'a_tests': {
             'current_failure': 2,
@@ -330,17 +339,19 @@ class SwarmingUtilTest(wf_testcase.WaterfallTestCase):
     build_number = 223
     step_name = 'unit_tests'
 
-    self.http_client._SetResponseForGetRequestSwarmingList(
-        master_name, builder_name, build_number, step_name)
-    data = swarming_util.GetIsolatedDataForStep(
-        master_name, builder_name, build_number, step_name,
-        self.http_client)
+    self.http_client._SetResponseForGetRequestSwarmingList(master_name,
+                                                           builder_name,
+                                                           build_number,
+                                                           step_name)
+    data = swarming_util.GetIsolatedDataForStep(master_name, builder_name,
+                                                build_number, step_name,
+                                                self.http_client)
     expected_data = [
         {
             'digest': 'isolatedhashunittests',
             'namespace': 'default-gzip',
-            'isolatedserver': waterfall_config.GetSwarmingSettings().get(
-                'isolated_server')
+            'isolatedserver': waterfall_config.GetSwarmingSettings()
+                              .get('isolated_server')
         }
     ]
     self.assertEqual(expected_data, data)
@@ -351,12 +362,14 @@ class SwarmingUtilTest(wf_testcase.WaterfallTestCase):
     build_number = 223
     step_name = 's1'
 
-    self.http_client._SetResponseForGetRequestSwarmingList(
-        master_name, builder_name, build_number, step_name)
+    self.http_client._SetResponseForGetRequestSwarmingList(master_name,
+                                                           builder_name,
+                                                           build_number,
+                                                           step_name)
 
-    task_ids = swarming_util.GetIsolatedDataForStep(
-        master_name, builder_name, build_number, step_name,
-        self.http_client)
+    task_ids = swarming_util.GetIsolatedDataForStep(master_name, builder_name,
+                                                    build_number, step_name,
+                                                    self.http_client)
     expected_task_ids = []
 
     self.assertEqual(expected_task_ids, task_ids)
@@ -365,8 +378,8 @@ class SwarmingUtilTest(wf_testcase.WaterfallTestCase):
     isolated_data = {
         'digest': 'shard1_isolated',
         'namespace': 'default-gzip',
-        'isolatedserver': waterfall_config.GetSwarmingSettings().get(
-            'isolated_server')
+        'isolatedserver': waterfall_config.GetSwarmingSettings()
+                          .get('isolated_server')
     }
     isolated_storage_url = waterfall_config.GetSwarmingSettings().get(
         'isolated_storage_url')
@@ -375,23 +388,21 @@ class SwarmingUtilTest(wf_testcase.WaterfallTestCase):
     self.http_client._SetResponseForGetRequestIsolated(
         'https://%s/default-gzip/shard1' % isolated_storage_url, 'shard1')
 
-    result = swarming_util._DownloadTestResults(
-        isolated_data, self.http_client)
+    result = swarming_util._DownloadTestResults(isolated_data, self.http_client)
 
-    expected_result = json.loads(zlib.decompress(
-        self.http_client._GetData('isolated', 'shard1')))
+    expected_result = json.loads(
+        zlib.decompress(self.http_client._GetData('isolated', 'shard1')))
     self.assertEqual(expected_result, result)
 
   def testDownloadTestResultsFailedForSecondHash(self):
     isolated_data = {
         'digest': 'not found',
         'namespace': 'default-gzip',
-        'isolatedserver': waterfall_config.GetSwarmingSettings().get(
-            'isolated_server')
+        'isolatedserver': waterfall_config.GetSwarmingSettings()
+                          .get('isolated_server')
     }
 
-    result = swarming_util._DownloadTestResults(
-        isolated_data, self.http_client)
+    result = swarming_util._DownloadTestResults(isolated_data, self.http_client)
 
     self.assertIsNone(result)
 
@@ -399,13 +410,12 @@ class SwarmingUtilTest(wf_testcase.WaterfallTestCase):
     isolated_data = {
         'digest': 'not found',
         'namespace': 'default-gzip',
-        'isolatedserver': waterfall_config.GetSwarmingSettings().get(
-            'isolated_server')
+        'isolatedserver': waterfall_config.GetSwarmingSettings()
+                          .get('isolated_server')
     }
 
     self.http_client._SetResponseForPostRequest('not found')
-    result = swarming_util._DownloadTestResults(
-        isolated_data, self.http_client)
+    result = swarming_util._DownloadTestResults(isolated_data, self.http_client)
 
     self.assertIsNone(result)
 
@@ -413,12 +423,11 @@ class SwarmingUtilTest(wf_testcase.WaterfallTestCase):
     isolated_data = {
         'digest': 'shard1_isolated',
         'namespace': 'default-gzip',
-        'isolatedserver': waterfall_config.GetSwarmingSettings().get(
-            'isolated_server')
+        'isolatedserver': waterfall_config.GetSwarmingSettings()
+                          .get('isolated_server')
     }
     self.http_client._SetResponseForPostRequest('shard1_isolated')
-    result = swarming_util._DownloadTestResults(
-        isolated_data, self.http_client)
+    result = swarming_util._DownloadTestResults(isolated_data, self.http_client)
 
     self.assertIsNone(result)
 
@@ -426,13 +435,12 @@ class SwarmingUtilTest(wf_testcase.WaterfallTestCase):
     isolated_data = {
         'digest': 'shard1_isolated',
         'namespace': 'default-gzip',
-        'isolatedserver': waterfall_config.GetSwarmingSettings().get(
-            'isolated_server')
+        'isolatedserver': waterfall_config.GetSwarmingSettings()
+                          .get('isolated_server')
     }
     self.http_client._SetResponseForPostRequest('shard1_isolated')
     self.http_client._SetResponseForPostRequest('shard1_url')
-    result = swarming_util._DownloadTestResults(
-        isolated_data, self.http_client)
+    result = swarming_util._DownloadTestResults(isolated_data, self.http_client)
 
     self.assertIsNone(result)
 
@@ -441,20 +449,18 @@ class SwarmingUtilTest(wf_testcase.WaterfallTestCase):
         {
             'digest': 'shard1_isolated',
             'namespace': 'default-gzip',
-            'isolatedserver': waterfall_config.GetSwarmingSettings().get(
-                'isolated_server')
-        },
-        {
+            'isolatedserver': waterfall_config.GetSwarmingSettings()
+                              .get('isolated_server')
+        }, {
             'digest': 'shard2_isolated',
             'namespace': 'default-gzip',
-            'isolatedserver': waterfall_config.GetSwarmingSettings().get(
-                'isolated_server')
-        },
-        {
+            'isolatedserver': waterfall_config.GetSwarmingSettings()
+                              .get('isolated_server')
+        }, {
             'digest': 'shard3_isolated',
             'namespace': 'default-gzip',
-            'isolatedserver': waterfall_config.GetSwarmingSettings().get(
-                'isolated_server')
+            'isolatedserver': waterfall_config.GetSwarmingSettings()
+                              .get('isolated_server')
         }
     ]
     isolated_storage_url = waterfall_config.GetSwarmingSettings().get(
@@ -486,8 +492,8 @@ class SwarmingUtilTest(wf_testcase.WaterfallTestCase):
         {
             'digest': 'shard1_isolated',
             'namespace': 'default-gzip',
-            'isolatedserver': waterfall_config.GetSwarmingSettings().get(
-                'isolated_server')
+            'isolatedserver': waterfall_config.GetSwarmingSettings()
+                              .get('isolated_server')
         }
     ]
     self.http_client._SetResponseForPostRequest('shard1_isolated')
@@ -500,8 +506,8 @@ class SwarmingUtilTest(wf_testcase.WaterfallTestCase):
     result = swarming_util.RetrieveShardedTestResultsFromIsolatedServer(
         isolated_data, self.http_client)
 
-    expected_result = json.loads(zlib.decompress(
-        self.http_client._GetData('isolated', 'shard1')))
+    expected_result = json.loads(
+        zlib.decompress(self.http_client._GetData('isolated', 'shard1')))
     self.assertEqual(expected_result, result)
 
   def testRetrieveShardedTestResultsFromIsolatedServerFailed(self):
@@ -509,8 +515,8 @@ class SwarmingUtilTest(wf_testcase.WaterfallTestCase):
         {
             'digest': 'shard1_isolated',
             'namespace': 'default-gzip',
-            'isolatedserver': waterfall_config.GetSwarmingSettings().get(
-                'isolated_server')
+            'isolatedserver': waterfall_config.GetSwarmingSettings()
+                              .get('isolated_server')
         }
     ]
 
@@ -524,12 +530,11 @@ class SwarmingUtilTest(wf_testcase.WaterfallTestCase):
 
     self.http_client._SetResponseForGetRequestSwarmingResult(task_id)
 
-    data = swarming_util.GetSwarmingTaskResultById(
-        task_id, self.http_client)
+    data = swarming_util.GetSwarmingTaskResultById(task_id, self.http_client)
 
     expected_outputs_ref = {
-        'isolatedserver': waterfall_config.GetSwarmingSettings().get(
-            'isolated_server'),
+        'isolatedserver': waterfall_config.GetSwarmingSettings()
+                          .get('isolated_server'),
         'namespace': 'default-gzip',
         'isolated': 'shard1_isolated'
     }
@@ -539,8 +544,8 @@ class SwarmingUtilTest(wf_testcase.WaterfallTestCase):
 
   def testGetSwarmingTaskFailureLog(self):
     outputs_ref = {
-        'isolatedserver': waterfall_config.GetSwarmingSettings().get(
-            'isolated_server'),
+        'isolatedserver': waterfall_config.GetSwarmingSettings()
+                          .get('isolated_server'),
         'namespace': 'default-gzip',
         'isolated': 'shard1_isolated'
     }
@@ -548,28 +553,25 @@ class SwarmingUtilTest(wf_testcase.WaterfallTestCase):
     self.http_client._SetResponseForPostRequest('shard1_isolated')
     self.http_client._SetResponseForPostRequest('shard1_url')
     self.http_client._SetResponseForGetRequestIsolated(
-        'https://%s/default-gzip/shard1' % (
-            waterfall_config.GetSwarmingSettings().get('isolated_storage_url')),
+        'https://%s/default-gzip/shard1' %
+        (waterfall_config.GetSwarmingSettings().get('isolated_storage_url')),
         'shard1')
 
-    result = swarming_util.GetSwarmingTaskFailureLog(
-        outputs_ref, self.http_client)
+    result = swarming_util.GetSwarmingTaskFailureLog(outputs_ref,
+                                                     self.http_client)
 
-    expected_result = json.loads(zlib.decompress(
-        self.http_client._GetData('isolated', 'shard1')))
+    expected_result = json.loads(
+        zlib.decompress(self.http_client._GetData('isolated', 'shard1')))
     self.assertEqual(expected_result, result)
 
   def testRetrieveOutputJsonFileGetDirectly(self):
     output_json_content = ('{"content": "eJyrVkpLzMwpLUotVrKKVgpJLS4xV'
                            'IrVUVAqS8zJTFGyUigpKk2tBQDr9wxZ"}')
 
-    failure_log = swarming_util._RetrieveOutputJsonFile(
-        output_json_content, self.http_client)
+    failure_log = swarming_util._RetrieveOutputJsonFile(output_json_content,
+                                                        self.http_client)
 
-    expected_failure_log = {
-        'failures': ['Test1'],
-        'valid': True
-    }
+    expected_failure_log = {'failures': ['Test1'], 'valid': True}
 
     self.assertEqual(expected_failure_log, failure_log)
 

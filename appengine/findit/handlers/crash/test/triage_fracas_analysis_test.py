@@ -26,7 +26,8 @@ from model.crash.fracas_crash_analysis import FracasCrashAnalysis
 class TriageFracasAnalysisTest(testing.AppengineTestCase):
   app_module = webapp2.WSGIApplication(
       [('/triage-fracas-analysis',
-        triage_fracas_analysis.TriageFracasAnalysis)], debug=True)
+        triage_fracas_analysis.TriageFracasAnalysis)],
+      debug=True)
 
   def setUp(self):
     super(TriageFracasAnalysisTest, self).setUp()
@@ -39,9 +40,10 @@ class TriageFracasAnalysisTest(testing.AppengineTestCase):
     analysis.client_id = 'fracas'
     analysis.status = analysis_status.COMPLETED
     analysis.historical_metadata = [
-        {'chrome_version': '53.0.2748.0', 'cpm': 0},
-        {'chrome_version': '53.0.2749.0', 'cpm': 0},
-        {'chrome_version': '53.0.2750.0', 'cpm': 0.8}
+        {'chrome_version': '53.0.2748.0',
+         'cpm': 0}, {'chrome_version': '53.0.2749.0',
+                     'cpm': 0}, {'chrome_version': '53.0.2750.0',
+                                 'cpm': 0.8}
     ]
 
     suspected_cl = {

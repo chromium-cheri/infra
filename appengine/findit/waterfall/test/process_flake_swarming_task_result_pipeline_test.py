@@ -12,7 +12,6 @@ from waterfall.process_flake_swarming_task_result_pipeline import (
     ProcessFlakeSwarmingTaskResultPipeline)
 from waterfall.test import wf_testcase
 
-
 _ISOLATED_SERVER = 'https://isolateserver.appspot.com'
 _ISOLATED_STORAGE_URL = 'isolateserver.storage.googleapis.com'
 _SAMPLE_FAILURE_LOG = {
@@ -28,12 +27,10 @@ _SAMPLE_FAILURE_LOG = {
                 {
                     'status': 'FAILURE',
                     'other_info': 'N/A'
-                },
-                {
+                }, {
                     'status': 'FAILURE',
                     'other_info': 'N/A'
-                },
-                {
+                }, {
                     'status': 'SUCCESS',
                     'other_info': 'N/A'
                 }
@@ -42,18 +39,15 @@ _SAMPLE_FAILURE_LOG = {
                 {
                     'status': 'FAILURE',
                     'other_info': 'N/A'
-                },
-                {
+                }, {
                     'status': 'FAILURE',
                     'other_info': 'N/A'
-                },
-                {
+                }, {
                     'status': 'FAILURE',
                     'other_info': 'N/A'
                 }
             ]
-        },
-        {
+        }, {
             'TestSuite1.test1': [
                 {
                     'status': 'SUCCESS',
@@ -70,12 +64,10 @@ _SAMPLE_FAILURE_LOG = {
                 {
                     'status': 'FAILURE',
                     'other_info': 'N/A'
-                },
-                {
+                }, {
                     'status': 'FAILURE',
                     'other_info': 'N/A'
-                },
-                {
+                }, {
                     'status': 'FAILURE',
                     'other_info': 'N/A'
                 }
@@ -107,8 +99,7 @@ class ProcessFlakeSwarmingTaskResultPipelineTest(wf_testcase.WaterfallTestCase):
         'task_id1': {
             'state': 'COMPLETED',
             'tags': [
-                'priority:25',
-                'ref_name:abc_tests'
+                'priority:25', 'ref_name:abc_tests'
             ],
             'outputs_ref': {
                 'isolatedserver': _ISOLATED_SERVER,
@@ -141,35 +132,31 @@ class ProcessFlakeSwarmingTaskResultPipelineTest(wf_testcase.WaterfallTestCase):
 
   def testCheckTestsRunStatusesNoOutPutJson(self):
     call_params = ProcessFlakeSwarmingTaskResultPipeline._GetArgs(
-        self.pipeline, self.master_name, self.builder_name,
-        self.build_number, self.step_name, self.build_number,
-        self.test_name)
+        self.pipeline, self.master_name, self.builder_name, self.build_number,
+        self.step_name, self.build_number, self.test_name)
     tests_statuses = (
         ProcessFlakeSwarmingTaskResultPipeline._CheckTestsRunStatuses(
-            self.pipeline, None, *call_params
-        ))
+            self.pipeline, None, *call_params))
     self.assertEqual({}, tests_statuses)
 
   def testCheckTestsRunStatuses(self):
-    analysis = MasterFlakeAnalysis.Create(
-        self.master_name, self.builder_name,
-        self.build_number, self.step_name, self.test_name)
+    analysis = MasterFlakeAnalysis.Create(self.master_name, self.builder_name,
+                                          self.build_number, self.step_name,
+                                          self.test_name)
     analysis.put()
 
-    task = FlakeSwarmingTask.Create(
-        self.master_name, self.builder_name,
-        self.build_number, self.step_name, self.test_name)
+    task = FlakeSwarmingTask.Create(self.master_name, self.builder_name,
+                                    self.build_number, self.step_name,
+                                    self.test_name)
     task.put()
 
     call_params = ProcessFlakeSwarmingTaskResultPipeline._GetArgs(
-        self.pipeline, self.master_name, self.builder_name,
-        self.build_number, self.step_name, self.build_number,
-        self.test_name)
+        self.pipeline, self.master_name, self.builder_name, self.build_number,
+        self.step_name, self.build_number, self.test_name)
 
     tests_statuses = (
         ProcessFlakeSwarmingTaskResultPipeline._CheckTestsRunStatuses(
-            self.pipeline,
-            _SAMPLE_FAILURE_LOG, *call_params))
+            self.pipeline, _SAMPLE_FAILURE_LOG, *call_params))
     self.assertEqual(_EXPECTED_TESTS_STATUESE, tests_statuses)
 
   def _MockedGetSwarmingTaskFailureLog(self, *_):
@@ -180,88 +167,87 @@ class ProcessFlakeSwarmingTaskResultPipelineTest(wf_testcase.WaterfallTestCase):
     self.mock(swarming_util, 'GetSwarmingTaskFailureLog',
               self._MockedGetSwarmingTaskFailureLog)
 
-    task = FlakeSwarmingTask.Create(
-        self.master_name, self.builder_name,
-        self.build_number, self.step_name, self.test_name)
+    task = FlakeSwarmingTask.Create(self.master_name, self.builder_name,
+                                    self.build_number, self.step_name,
+                                    self.test_name)
     task.task_id = 'task_id1'
     task.put()
 
-    analysis = MasterFlakeAnalysis.Create(
-        self.master_name, self.builder_name,
-        self.build_number, self.step_name, self.test_name)
+    analysis = MasterFlakeAnalysis.Create(self.master_name, self.builder_name,
+                                          self.build_number, self.step_name,
+                                          self.test_name)
     analysis.put()
 
     pipeline = ProcessFlakeSwarmingTaskResultPipeline()
-    step_name, task_info = pipeline.run(
-        self.master_name, self.builder_name,
-        self.build_number, self.step_name,
-        'task_id1', self.build_number, self.test_name)
+    step_name, task_info = pipeline.run(self.master_name, self.builder_name,
+                                        self.build_number, self.step_name,
+                                        'task_id1', self.build_number,
+                                        self.test_name)
     self.assertEqual('abc_tests', task_info)
     self.assertEqual(self.step_name, step_name)
 
-    task = FlakeSwarmingTask.Get(
-        self.master_name, self.builder_name, self.build_number,
-        self.step_name, self.test_name)
+    task = FlakeSwarmingTask.Get(self.master_name, self.builder_name,
+                                 self.build_number, self.step_name,
+                                 self.test_name)
 
     self.assertEqual(analysis_status.COMPLETED, task.status)
     self.assertEqual(_EXPECTED_TESTS_STATUESE, task.tests_statuses)
 
-    self.assertEqual(datetime.datetime(2016, 2, 10, 18, 32, 6, 538220),
-                     task.created_time)
-    self.assertEqual(datetime.datetime(2016, 2, 10, 18, 32, 9, 90550),
-                     task.started_time)
-    self.assertEqual(datetime.datetime(2016, 2, 10, 18, 33, 9),
-                     task.completed_time)
+    self.assertEqual(
+        datetime.datetime(2016, 2, 10, 18, 32, 6, 538220), task.created_time)
+    self.assertEqual(
+        datetime.datetime(2016, 2, 10, 18, 32, 9, 90550), task.started_time)
+    self.assertEqual(
+        datetime.datetime(2016, 2, 10, 18, 33, 9), task.completed_time)
+
   def testProcessFlakeSwarmingTaskResultPipelineTaskNotRunning(self):
-    task = FlakeSwarmingTask.Create(
-        self.master_name, self.builder_name,
-        self.build_number, self.step_name, self.test_name)
+    task = FlakeSwarmingTask.Create(self.master_name, self.builder_name,
+                                    self.build_number, self.step_name,
+                                    self.test_name)
     task.task_id = 'task_id2'
     task.put()
 
-    analysis = MasterFlakeAnalysis.Create(
-        self.master_name, self.builder_name,
-        self.build_number, self.step_name, self.test_name)
+    analysis = MasterFlakeAnalysis.Create(self.master_name, self.builder_name,
+                                          self.build_number, self.step_name,
+                                          self.test_name)
     analysis.put()
 
     pipeline = ProcessFlakeSwarmingTaskResultPipeline()
-    step_name, task_info = pipeline.run(
-        self.master_name, self.builder_name,
-        self.build_number, self.step_name,
-        'task_id2', self.build_number, self.test_name)
+    step_name, task_info = pipeline.run(self.master_name, self.builder_name,
+                                        self.build_number, self.step_name,
+                                        'task_id2', self.build_number,
+                                        self.test_name)
     self.assertEqual(None, task_info)
     self.assertEqual(self.step_name, step_name)
 
-    task = FlakeSwarmingTask.Get(
-        self.master_name, self.builder_name,
-        self.build_number, self.step_name, self.test_name)
+    task = FlakeSwarmingTask.Get(self.master_name, self.builder_name,
+                                 self.build_number, self.step_name,
+                                 self.test_name)
 
     self.assertEqual(analysis_status.ERROR, task.status)
 
   def testProcessFlakeSwarmingTaskResultPipelineTaskTimeOut(self):
     # Override swarming config settings to force a timeout.
-    override_swarming_settings = {
-        'task_timeout_hours': -1
-    }
-    self.UpdateUnitTestConfigSettings(
-        'swarming_settings', override_swarming_settings)
+    override_swarming_settings = {'task_timeout_hours': -1}
+    self.UpdateUnitTestConfigSettings('swarming_settings',
+                                      override_swarming_settings)
 
-    task = FlakeSwarmingTask.Create(
-        self.master_name, self.builder_name,
-        self.build_number, self.step_name, self.test_name)
+    task = FlakeSwarmingTask.Create(self.master_name, self.builder_name,
+                                    self.build_number, self.step_name,
+                                    self.test_name)
     task.task_id = 'task_id1'
     task.put()
 
     pipeline = ProcessFlakeSwarmingTaskResultPipeline()
-    step_name, task_info = pipeline.run(
-        self.master_name, self.builder_name,
-        self.build_number, self.step_name,
-        'task_id1', self.build_number, self.test_name)
+    step_name, task_info = pipeline.run(self.master_name, self.builder_name,
+                                        self.build_number, self.step_name,
+                                        'task_id1', self.build_number,
+                                        self.test_name)
     self.assertEqual('abc_tests', task_info)
     self.assertEqual(self.step_name, step_name)
 
-    task = FlakeSwarmingTask.Get(
-        self.master_name, self.builder_name, self.build_number,
-        self.step_name, self.test_name)
+    task = FlakeSwarmingTask.Get(self.master_name, self.builder_name,
+                                 self.build_number, self.step_name,
+                                 self.test_name)
     self.assertEqual(analysis_status.ERROR, task.status)
     self.assertEqual({}, task.tests_statuses)

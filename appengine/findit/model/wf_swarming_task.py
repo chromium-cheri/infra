@@ -23,8 +23,7 @@ class WfSwarmingTask(BaseBuildModel):
   tests_statuses = ndb.JsonProperty(indexed=False, compressed=True)
 
   # The status of the swarming task.
-  status = ndb.IntegerProperty(
-      default=analysis_status.PENDING, indexed=False)
+  status = ndb.IntegerProperty(default=analysis_status.PENDING, indexed=False)
 
   # The revision of the failed build.
   build_revision = ndb.StringProperty(indexed=False)
@@ -65,24 +64,25 @@ class WfSwarmingTask(BaseBuildModel):
     return classified_tests
 
   @staticmethod
-  def _CreateKey(
-      master_name, builder_name, build_number, step_name):  # pragma: no cover
-    build_id = BaseBuildModel.CreateBuildId(
-        master_name, builder_name, build_number)
+  def _CreateKey(master_name, builder_name, build_number,
+                 step_name):  # pragma: no cover
+    build_id = BaseBuildModel.CreateBuildId(master_name, builder_name,
+                                            build_number)
     return ndb.Key('WfBuild', build_id, 'WfSwarmingTask', step_name)
 
   @staticmethod
-  def Create(
-      master_name, builder_name, build_number, step_name):  # pragma: no cover
-    task = WfSwarmingTask(
-        key=WfSwarmingTask._CreateKey(
-            master_name, builder_name, build_number, step_name))
+  def Create(master_name, builder_name, build_number,
+             step_name):  # pragma: no cover
+    task = WfSwarmingTask(key=WfSwarmingTask._CreateKey(master_name,
+                                                        builder_name,
+                                                        build_number,
+                                                        step_name))
     task.parameters = task.parameters or {}
     task.tests_statuses = task.tests_statuses or {}
     return task
 
   @staticmethod
-  def Get(
-      master_name, builder_name, build_number, step_name):  # pragma: no cover
-    return WfSwarmingTask._CreateKey(
-        master_name, builder_name, build_number, step_name).get()
+  def Get(master_name, builder_name, build_number,
+          step_name):  # pragma: no cover
+    return WfSwarmingTask._CreateKey(master_name, builder_name, build_number,
+                                     step_name).get()

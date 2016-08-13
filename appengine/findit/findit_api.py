@@ -1,7 +1,6 @@
 # Copyright 2015 The Chromium Authors. All rights reserved.
 # Use of this source code is governed by a BSD-style license that can be
 # found in the LICENSE file.
-
 """This module is to provide Findit service APIs through Cloud Endpoints:
 
 Current APIs include:
@@ -26,7 +25,6 @@ from model.wf_try_job import WfTryJob
 from waterfall import buildbot
 from waterfall import waterfall_config
 
-
 # This is used by the underlying ProtoRpc when creating names for the ProtoRPC
 # messages below. This package name will show up as a prefix to the message
 # class names in the discovery doc and client libraries.
@@ -38,8 +36,8 @@ package = 'FindIt'
 class _BuildFailure(messages.Message):
   master_url = messages.StringField(1, required=True)
   builder_name = messages.StringField(2, required=True)
-  build_number = messages.IntegerField(3, variant=messages.Variant.INT32,
-                                       required=True)
+  build_number = messages.IntegerField(
+      3, variant=messages.Variant.INT32, required=True)
   # All failed steps of the build reported by the client.
   failed_steps = messages.StringField(4, repeated=True, required=False)
 
@@ -63,11 +61,11 @@ class _AnalysisApproach(messages.Enum):
 class _BuildFailureAnalysisResult(messages.Message):
   master_url = messages.StringField(1, required=True)
   builder_name = messages.StringField(2, required=True)
-  build_number = messages.IntegerField(3, variant=messages.Variant.INT32,
-                                       required=True)
+  build_number = messages.IntegerField(
+      3, variant=messages.Variant.INT32, required=True)
   step_name = messages.StringField(4, required=True)
-  is_sub_test = messages.BooleanField(5, variant=messages.Variant.BOOL,
-                                      required=True)
+  is_sub_test = messages.BooleanField(
+      5, variant=messages.Variant.BOOL, required=True)
   test_name = messages.StringField(6)
   first_known_failed_build_number = messages.IntegerField(
       7, variant=messages.Variant.INT32)
@@ -84,9 +82,10 @@ def _TriggerNewAnalysesOnDemand(builds):
   """Pushes a task to run on the backend to trigger new analyses on demand."""
   target = appengine_util.GetTargetNameForModule(constants.WATERFALL_BACKEND)
   payload = json.dumps({'builds': builds})
-  taskqueue.add(
-      url=constants.WATERFALL_TRIGGER_ANALYSIS_URL, payload=payload,
-      target=target, queue_name=constants.WATERFALL_SERIAL_QUEUE)
+  taskqueue.add(url=constants.WATERFALL_TRIGGER_ANALYSIS_URL,
+                payload=payload,
+                target=target,
+                queue_name=constants.WATERFALL_SERIAL_QUEUE)
 
 
 # Create a Cloud Endpoints API.
@@ -96,15 +95,20 @@ class FindItApi(remote.Service):
   """FindIt API v1."""
 
   def _GenerateBuildFailureAnalysisResult(
-      self, build, suspected_cls_in_result, step_name,
-      first_failure, test_name=None,
+      self,
+      build,
+      suspected_cls_in_result,
+      step_name,
+      first_failure,
+      test_name=None,
       analysis_approach=_AnalysisApproach.HEURISTIC):
     suspected_cls = []
     for suspected_cl in suspected_cls_in_result:
-      suspected_cls.append(_SuspectedCL(
-          repo_name=suspected_cl['repo_name'],
-          revision=suspected_cl['revision'],
-          commit_position=suspected_cl['commit_position']))
+      suspected_cls.append(
+          _SuspectedCL(
+              repo_name=suspected_cl['repo_name'],
+              revision=suspected_cl['revision'],
+              commit_position=suspected_cl['commit_position']))
 
     return _BuildFailureAnalysisResult(
         master_url=build.master_url,
@@ -117,8 +121,11 @@ class FindItApi(remote.Service):
         suspected_cls=suspected_cls,
         analysis_approach=analysis_approach)
 
-  def _GetCulpritFromTryJob(
-      self, try_job_map, build_failure_type, step_name, test_name=None):
+  def _GetCulpritFromTryJob(self,
+                            try_job_map,
+                            build_failure_type,
+                            step_name,
+                            test_name=None):
     """Returns the culprit found by try-job for the given step or test."""
     if not try_job_map:
       return None
@@ -147,14 +154,19 @@ class FindItApi(remote.Service):
       return step_info
 
     task = WfSwarmingTask.Get(*try_job_key.split('/'), step_name=step_name)
-    ref_name = (task.parameters.get('ref_name') if task and task.parameters
-                else None)
+    ref_name = (task.parameters.get('ref_name') if task and task.parameters else
+                None)
     return try_job.test_results[-1].get('culprit', {}).get(
         ref_name or step_name, {}).get('tests', {}).get(test_name)
 
-  def _PopulateResult(
-      self, results, build, try_job_map, build_failure_type,
-      heuristic_result, step_name, test_name=None):
+  def _PopulateResult(self,
+                      results,
+                      build,
+                      try_job_map,
+                      build_failure_type,
+                      heuristic_result,
+                      step_name,
+                      test_name=None):
     """Appends an analysis result for the given step or test.
 
     Try-job results are always given priority over heuristic results.
@@ -173,26 +185,38 @@ class FindItApi(remote.Service):
     if not suspected_cls:
       return
 
-    results.append(self._GenerateBuildFailureAnalysisResult(
-        build, suspected_cls, step_name, heuristic_result['first_failure'],
-        test_name=test_name, analysis_approach=analysis_approach))
+    results.append(
+        self._GenerateBuildFailureAnalysisResult(
+            build,
+            suspected_cls,
+            step_name,
+            heuristic_result['first_failure'],
+            test_name=test_name,
+            analysis_approach=analysis_approach))
 
   def _GenerateResultsForBuild(self, build, heuristic_analysis, results):
     for failure in heuristic_analysis.result['failures']:
       if failure.get('tests'):  # Test-level analysis.
         for test in failure['tests']:
           self._PopulateResult(
-              results, build, heuristic_analysis.failure_result_map,
-              heuristic_analysis.failure_type, test,
-              failure['step_name'], test_name=test['test_name'])
+              results,
+              build,
+              heuristic_analysis.failure_result_map,
+              heuristic_analysis.failure_type,
+              test,
+              failure['step_name'],
+              test_name=test['test_name'])
       else:
-        self._PopulateResult(
-            results, build, heuristic_analysis.failure_result_map,
-            heuristic_analysis.failure_type, failure, failure['step_name'])
+        self._PopulateResult(results, build,
+                             heuristic_analysis.failure_result_map,
+                             heuristic_analysis.failure_type, failure,
+                             failure['step_name'])
 
   @endpoints.method(
-      _BuildFailureCollection, _BuildFailureAnalysisResultCollection,
-      path='buildfailure', name='buildfailure')
+      _BuildFailureCollection,
+      _BuildFailureAnalysisResultCollection,
+      path='buildfailure',
+      name='buildfailure')
   def AnalyzeBuildFailures(self, request):
     """Returns analysis results for the given build failures in the request.
 
@@ -224,8 +248,8 @@ class FindItApi(remote.Service):
       # scheduled to analyze new failed steps, the returned WfAnalysis will
       # still have the result from last completed analysis.
       # If there is no analysis yet, no result is returned.
-      heuristic_analysis = WfAnalysis.Get(
-          master_name, build.builder_name, build.build_number)
+      heuristic_analysis = WfAnalysis.Get(master_name, build.builder_name,
+                                          build.build_number)
       if not heuristic_analysis:
         continue
 

@@ -1,7 +1,6 @@
 # Copyright 2015 The Chromium Authors. All rights reserved.
 # Use of this source code is governed by a BSD-style license that can be
 # found in the LICENSE file.
-
 """This module provides a decorator to cache the results of a function.
 
   Examples:
@@ -51,6 +50,7 @@ class Cacher(object):
   Subclasses should implement the Get/Set functions.
   TODO: Add a Delete function (default to no-op) if needed later.
   """
+
   def Get(self, key):
     """Returns the cached data for the given key if available.
 
@@ -76,6 +76,7 @@ class PickledMemCacher(Cacher):
   The data to be cached should be pickleable.
   Limitation: size of the pickled data and key should be <= 1MB.
   """
+
   def Get(self, key):
     return memcache.get(key)
 
@@ -84,6 +85,7 @@ class PickledMemCacher(Cacher):
 
 
 class _CachedItemMetaData(object):
+
   def __init__(self, number):
     self.number = number
 
@@ -122,7 +124,7 @@ class CompressedMemCacher(Cacher):
       num = 0
       for index in range(0, len(compressed_data), self.CHUNK_SIZE):
         sub_key = '%s-%s' % (key, num)
-        all_data[sub_key] = compressed_data[index : index + self.CHUNK_SIZE]
+        all_data[sub_key] = compressed_data[index:index + self.CHUNK_SIZE]
         num += 1
 
       all_data[key] = _CachedItemMetaData(num)
@@ -191,11 +193,13 @@ def Cached(namespace=None,
   Returns:
     The cached results or the results of a new run of the decorated function.
   """
+
   def GetPrefix(func, namespace):
     return namespace or '%s.%s' % (func.__module__, func.__name__)
 
   def Decorator(func):
     """Decorator to cache a function's results."""
+
     @functools.wraps(func)
     def Wrapped(*args, **kwargs):
       prefix = GetPrefix(func, namespace)

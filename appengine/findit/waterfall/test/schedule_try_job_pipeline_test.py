@@ -13,16 +13,18 @@ from waterfall.try_job_type import TryJobType
 class ScheduleTryjobPipelineTest(wf_testcase.WaterfallTestCase):
 
   def _Mock_TriggerTryJobs(self, responses):
+
     def MockedTriggerTryJobs(*_):
       results = []
       for response in responses:
         if response.get('error'):  # pragma: no cover
-          results.append((
-              buildbucket_client.BuildbucketError(response['error']), None))
+          results.append(
+              (buildbucket_client.BuildbucketError(response['error']), None))
         else:
-          results.append((
-              None, buildbucket_client.BuildbucketBuild(response['build'])))
+          results.append(
+              (None, buildbucket_client.BuildbucketBuild(response['build'])))
       return results
+
     self.mock(buildbucket_client, 'TriggerTryJobs', MockedTriggerTryJobs)
 
   def testGetBuildPropertiesWithCompileTargets(self):
@@ -37,12 +39,13 @@ class ScheduleTryjobPipelineTest(wf_testcase.WaterfallTestCase):
         'target_mastername': master_name,
         'target_buildername': 'b',
         'referenced_build_url': ('https://build.chromium.org/p/%s/builders'
-                                 '/%s/builds/%s') % (
-                                     master_name, builder_name, build_number)
+                                 '/%s/builds/%s') % (master_name, builder_name,
+                                                     build_number)
     }
     try_job_pipeline = ScheduleTryJobPipeline()
-    properties = try_job_pipeline._GetBuildProperties(
-        master_name, builder_name, build_number, 1, 2, TryJobType.COMPILE, None)
+    properties = try_job_pipeline._GetBuildProperties(master_name, builder_name,
+                                                      build_number, 1, 2,
+                                                      TryJobType.COMPILE, None)
 
     self.assertEqual(properties, expected_properties)
 
@@ -58,12 +61,13 @@ class ScheduleTryjobPipelineTest(wf_testcase.WaterfallTestCase):
         'target_mastername': master_name,
         'target_testername': 'b',
         'referenced_build_url': ('https://build.chromium.org/p/%s/builders'
-                                 '/%s/builds/%s') % (
-                                     master_name, builder_name, build_number)
+                                 '/%s/builds/%s') % (master_name, builder_name,
+                                                     build_number)
     }
     try_job_pipeline = ScheduleTryJobPipeline()
-    properties = try_job_pipeline._GetBuildProperties(
-        master_name, builder_name, build_number, 1, 2, TryJobType.TEST, None)
+    properties = try_job_pipeline._GetBuildProperties(master_name, builder_name,
+                                                      build_number, 1, 2,
+                                                      TryJobType.TEST, None)
 
     self.assertEqual(properties, expected_properties)
 
@@ -91,17 +95,17 @@ class ScheduleTryjobPipelineTest(wf_testcase.WaterfallTestCase):
     WfTryJob.Create(master_name, builder_name, build_number).put()
 
     try_job_pipeline = ScheduleTryJobPipeline()
-    try_job_id = try_job_pipeline.run(
-        master_name, builder_name, build_number, good_revision, bad_revision,
-        TryJobType.COMPILE, None, None, ['r5'])
+    try_job_id = try_job_pipeline.run(master_name, builder_name, build_number,
+                                      good_revision, bad_revision,
+                                      TryJobType.COMPILE, None, None, ['r5'])
 
     try_job = WfTryJob.Get(master_name, builder_name, build_number)
     try_job_data = WfTryJobData.Get(build_id)
 
     expected_try_job_id = '1'
     self.assertEqual(expected_try_job_id, try_job_id)
-    self.assertEqual(
-        expected_try_job_id, try_job.compile_results[-1]['try_job_id'])
+    self.assertEqual(expected_try_job_id,
+                     try_job.compile_results[-1]['try_job_id'])
     self.assertTrue(expected_try_job_id in try_job.try_job_ids)
     self.assertIsNotNone(try_job_data)
     self.assertEqual(try_job_data.master_name, master_name)
@@ -134,9 +138,10 @@ class ScheduleTryjobPipelineTest(wf_testcase.WaterfallTestCase):
     WfTryJob.Create(master_name, builder_name, build_number).put()
 
     try_job_pipeline = ScheduleTryJobPipeline()
-    try_job_id = try_job_pipeline.run(
-        master_name, builder_name, build_number, good_revision, bad_revision,
-        TryJobType.TEST, None, targeted_tests, None)
+    try_job_id = try_job_pipeline.run(master_name, builder_name, build_number,
+                                      good_revision, bad_revision,
+                                      TryJobType.TEST, None, targeted_tests,
+                                      None)
 
     try_job = WfTryJob.Get(master_name, builder_name, build_number)
     try_job_data = WfTryJobData.Get(try_job_id)

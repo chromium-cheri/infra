@@ -11,7 +11,7 @@ from model.wf_analysis import WfAnalysis
 from model.wf_try_job import WfTryJob
 from model.wf_try_job_data import WfTryJobData
 from waterfall import identify_try_job_culprit_pipeline
-from waterfall.identify_try_job_culprit_pipeline import(
+from waterfall.identify_try_job_culprit_pipeline import (
     IdentifyTryJobCulpritPipeline)
 from waterfall.try_job_type import TryJobType
 
@@ -19,6 +19,7 @@ from waterfall.try_job_type import TryJobType
 class IdentifyTryJobCulpritPipelineTest(testing.AppengineTestCase):
 
   def _MockGetChangeLog(self, revision):
+
     class MockedChangeLog(object):
 
       def __init__(self, commit_position, code_review_url):
@@ -49,7 +50,8 @@ class IdentifyTryJobCulpritPipelineTest(testing.AppengineTestCase):
     self.assertEqual(
         'rev2',
         identify_try_job_culprit_pipeline._GetFailedRevisionFromResultsDict(
-            {'rev1': 'passed', 'rev2': 'failed'}))
+            {'rev1': 'passed',
+             'rev2': 'failed'}))
 
   def testGetFailedRevisionFromCompileResult(self):
     self.assertIsNone(
@@ -59,37 +61,34 @@ class IdentifyTryJobCulpritPipelineTest(testing.AppengineTestCase):
         identify_try_job_culprit_pipeline._GetFailedRevisionFromCompileResult(
             {'report': {}}))
     self.assertIsNone(
-        identify_try_job_culprit_pipeline._GetFailedRevisionFromCompileResult(
-            {
-                'report': {
-                    'result': {
-                        'rev1': 'passed'
-                    }
+        identify_try_job_culprit_pipeline._GetFailedRevisionFromCompileResult({
+            'report': {
+                'result': {
+                    'rev1': 'passed'
                 }
-            }))
+            }
+        }))
     self.assertEqual(
         'rev2',
-        identify_try_job_culprit_pipeline._GetFailedRevisionFromCompileResult(
-            {
-                'report': {
-                    'result': {
-                        'rev1': 'passed',
-                        'rev2': 'failed'
-                    }
+        identify_try_job_culprit_pipeline._GetFailedRevisionFromCompileResult({
+            'report': {
+                'result': {
+                    'rev1': 'passed',
+                    'rev2': 'failed'
                 }
-            }))
+            }
+        }))
     self.assertEqual(
         'rev1',
-        identify_try_job_culprit_pipeline._GetFailedRevisionFromCompileResult(
-            {
-                'report': {
-                    'result': {
-                        'rev1': 'failed',
-                        'rev2': 'failed'
-                    },
-                    'culprit': 'rev1',
-                }
-            }))
+        identify_try_job_culprit_pipeline._GetFailedRevisionFromCompileResult({
+            'report': {
+                'result': {
+                    'rev1': 'failed',
+                    'rev2': 'failed'
+                },
+                'culprit': 'rev1',
+            }
+        }))
 
   def testGetResultAnalysisStatusWithTryJobCulpritNotFoundUntriaged(self):
     # Heuristic analysis provided no results, but the try job found a culprit.
@@ -264,11 +263,7 @@ class IdentifyTryJobCulpritPipelineTest(testing.AppengineTestCase):
     analysis.suspected_cls = [heuristic_suspected_cl]
     analysis.put()
 
-    result = {
-        'culprit': {
-            'compile': compile_suspected_cl
-        }
-    }
+    result = {'culprit': {'compile': compile_suspected_cl}}
 
     self.assertEqual(
         identify_try_job_culprit_pipeline._GetSuspectedCLs(analysis, result),
@@ -286,11 +281,7 @@ class IdentifyTryJobCulpritPipelineTest(testing.AppengineTestCase):
     analysis.suspected_cls = [suspected_cl]
     analysis.put()
 
-    result = {
-        'culprit': {
-            'compile': suspected_cl
-        }
-    }
+    result = {'culprit': {'compile': suspected_cl}}
 
     self.assertEqual(
         identify_try_job_culprit_pipeline._GetSuspectedCLs(analysis, result),
@@ -389,9 +380,8 @@ class IdentifyTryJobCulpritPipelineTest(testing.AppengineTestCase):
     analysis.put()
 
     pipeline = IdentifyTryJobCulpritPipeline()
-    culprit = pipeline.run(
-        master_name, builder_name, build_number, ['rev1'],
-        TryJobType.COMPILE, '1', None)
+    culprit = pipeline.run(master_name, builder_name, build_number, ['rev1'],
+                           TryJobType.COMPILE, '1', None)
     try_job = WfTryJob.Get(master_name, builder_name, build_number)
 
     self.assertEqual(analysis_status.COMPLETED, try_job.status)
@@ -435,9 +425,8 @@ class IdentifyTryJobCulpritPipelineTest(testing.AppengineTestCase):
     analysis.put()
 
     pipeline = IdentifyTryJobCulpritPipeline()
-    culprit = pipeline.run(
-        master_name, builder_name, build_number, ['rev1'],
-        TryJobType.COMPILE, '1', compile_result)
+    culprit = pipeline.run(master_name, builder_name, build_number, ['rev1'],
+                           TryJobType.COMPILE, '1', compile_result)
 
     expected_culprit = 'rev2'
     expected_suspected_cl = {
@@ -468,10 +457,8 @@ class IdentifyTryJobCulpritPipelineTest(testing.AppengineTestCase):
     try_job_data = WfTryJobData.Get(try_job_id)
     analysis = WfAnalysis.Get(master_name, builder_name, build_number)
     self.assertEqual({'compile': expected_culprit}, try_job_data.culprits)
-    self.assertEqual(analysis.result_status,
-                     result_status.FOUND_UNTRIAGED)
-    self.assertEqual(analysis.suspected_cls,
-                     [expected_suspected_cl])
+    self.assertEqual(analysis.result_status, result_status.FOUND_UNTRIAGED)
+    self.assertEqual(analysis.suspected_cls, [expected_suspected_cl])
 
   def testIdentifyCulpritForCompileReturnNoneIfAllPassed(self):
     master_name = 'm'
@@ -496,9 +483,8 @@ class IdentifyTryJobCulpritPipelineTest(testing.AppengineTestCase):
     analysis.put()
 
     pipeline = IdentifyTryJobCulpritPipeline()
-    culprit = pipeline.run(
-        master_name, builder_name, build_number, ['rev1'],
-        TryJobType.COMPILE, '1', compile_result)
+    culprit = pipeline.run(master_name, builder_name, build_number, ['rev1'],
+                           TryJobType.COMPILE, '1', compile_result)
     try_job = WfTryJob.Get(master_name, builder_name, build_number)
 
     self.assertIsNone(culprit)
@@ -524,9 +510,8 @@ class IdentifyTryJobCulpritPipelineTest(testing.AppengineTestCase):
     analysis.put()
 
     pipeline = IdentifyTryJobCulpritPipeline()
-    culprit = pipeline.run(
-        master_name, builder_name, build_number, ['rev1', 'rev2'],
-        TryJobType.TEST, '1', None)
+    culprit = pipeline.run(master_name, builder_name, build_number,
+                           ['rev1', 'rev2'], TryJobType.TEST, '1', None)
 
     self.assertIsNone(culprit)
 
@@ -560,9 +545,8 @@ class IdentifyTryJobCulpritPipelineTest(testing.AppengineTestCase):
     analysis.put()
 
     pipeline = IdentifyTryJobCulpritPipeline()
-    culprit = pipeline.run(
-        master_name, builder_name, build_number, ['rev1', 'rev2'],
-        TryJobType.TEST, '1', None)
+    culprit = pipeline.run(master_name, builder_name, build_number,
+                           ['rev1', 'rev2'], TryJobType.TEST, '1', None)
 
     self.assertIsNone(culprit)
 
@@ -603,9 +587,8 @@ class IdentifyTryJobCulpritPipelineTest(testing.AppengineTestCase):
     analysis.put()
 
     pipeline = IdentifyTryJobCulpritPipeline()
-    culprit = pipeline.run(
-        master_name, builder_name, build_number, [], TryJobType.TEST, '1',
-        test_result)
+    culprit = pipeline.run(master_name, builder_name, build_number, [],
+                           TryJobType.TEST, '1', test_result)
 
     self.assertIsNone(culprit)
 
@@ -645,14 +628,10 @@ class IdentifyTryJobCulpritPipelineTest(testing.AppengineTestCase):
     analysis.put()
 
     pipeline = IdentifyTryJobCulpritPipeline()
-    culprit = pipeline.run(
-        master_name, builder_name, build_number, ['rev3'], TryJobType.TEST,
-        '1', test_result)
+    culprit = pipeline.run(master_name, builder_name, build_number, ['rev3'],
+                           TryJobType.TEST, '1', test_result)
 
-    expected_suspected_cl = {
-        'revision': 'rev3',
-        'repo_name': 'chromium'
-    }
+    expected_suspected_cl = {'revision': 'rev3', 'repo_name': 'chromium'}
 
     expected_culprit = {
         'a_test': {
@@ -665,14 +644,9 @@ class IdentifyTryJobCulpritPipelineTest(testing.AppengineTestCase):
 
     try_job_data = WfTryJobData.Get(try_job_id)
     analysis = WfAnalysis.Get(master_name, builder_name, build_number)
-    expected_culprit_data = {
-        'a_test': {
-            'a_test1': 'rev3'
-        }
-    }
+    expected_culprit_data = {'a_test': {'a_test1': 'rev3'}}
     self.assertEqual(expected_culprit_data, try_job_data.culprits)
-    self.assertEqual(analysis.result_status,
-                     result_status.FOUND_UNTRIAGED)
+    self.assertEqual(analysis.result_status, result_status.FOUND_UNTRIAGED)
     self.assertEqual(analysis.suspected_cls, [expected_suspected_cl])
 
   def testIdentifyCulpritForTestTryJobSuccess(self):
@@ -731,9 +705,8 @@ class IdentifyTryJobCulpritPipelineTest(testing.AppengineTestCase):
     analysis.put()
 
     pipeline = IdentifyTryJobCulpritPipeline()
-    culprit = pipeline.run(
-        master_name, builder_name, build_number, ['rev1', 'rev2'],
-        TryJobType.TEST, '1', test_result)
+    culprit = pipeline.run(master_name, builder_name, build_number,
+                           ['rev1', 'rev2'], TryJobType.TEST, '1', test_result)
 
     a_test1_suspected_cl = {
         'revision': 'rev1',
@@ -828,10 +801,9 @@ class IdentifyTryJobCulpritPipelineTest(testing.AppengineTestCase):
             'b_test1': 'rev1',
         },
         'c_test': 'rev2'
-        }
+    }
     self.assertEqual(expected_culprit_data, try_job_data.culprits)
-    self.assertEqual(analysis.result_status,
-                     result_status.FOUND_UNTRIAGED)
+    self.assertEqual(analysis.result_status, result_status.FOUND_UNTRIAGED)
     self.assertEqual(analysis.suspected_cls,
                      [a_test2_suspected_cl, a_test1_suspected_cl])
 
@@ -853,13 +825,7 @@ class IdentifyTryJobCulpritPipelineTest(testing.AppengineTestCase):
     analysis.result_status = result_status.FOUND_UNTRIAGED
     analysis.put()
     version = analysis.version
-    compile_result = {
-        'report': {
-            'result': {
-                'rev1': 'failed',
-            },
-        },
-    }
+    compile_result = {'report': {'result': {'rev1': 'failed',},},}
 
     try_job_data = WfTryJobData.Create(try_job_id)
     try_job_data.put()
@@ -881,20 +847,13 @@ class IdentifyTryJobCulpritPipelineTest(testing.AppengineTestCase):
     pipeline.run(master_name, builder_name, build_number, ['rev1'],
                  TryJobType.COMPILE, '1', compile_result)
 
-    self.assertEqual(analysis.result_status,
-                     result_status.FOUND_UNTRIAGED)
+    self.assertEqual(analysis.result_status, result_status.FOUND_UNTRIAGED)
     self.assertEqual(analysis.suspected_cls, [suspected_cl])
     self.assertEqual(version, analysis.version)  # No update to analysis.
 
   def testFindCulpritForEachTestFailureRevisionNotRun(self):
     blame_list = ['rev1']
-    result = {
-        'report': {
-            'result': {
-                'rev2': 'passed'
-            }
-        }
-    }
+    result = {'report': {'result': {'rev2': 'passed'}}}
 
     pipeline = IdentifyTryJobCulpritPipeline()
     culprit_map, failed_revisions = pipeline._FindCulpritForEachTestFailure(
@@ -904,15 +863,7 @@ class IdentifyTryJobCulpritPipelineTest(testing.AppengineTestCase):
 
   def testFindCulpritForEachTestFailureCulpritsReturned(self):
     blame_list = ['rev1']
-    result = {
-        'report': {
-            'culprits': {
-                'a_tests': {
-                    'Test1': 'rev1'
-                }
-            }
-        }
-    }
+    result = {'report': {'culprits': {'a_tests': {'Test1': 'rev1'}}}}
 
     pipeline = IdentifyTryJobCulpritPipeline()
     culprit_map, failed_revisions = pipeline._FindCulpritForEachTestFailure(
@@ -933,7 +884,9 @@ class IdentifyTryJobCulpritPipelineTest(testing.AppengineTestCase):
 
   def testNotifyCulprits(self):
     instances = []
+
     class Mocked_SendNotificationForCulpritPipeline(object):
+
       def __init__(self, *args):
         self.args = args
         self.started = False
@@ -942,9 +895,9 @@ class IdentifyTryJobCulpritPipelineTest(testing.AppengineTestCase):
       def start(self):
         self.started = True
 
-    self.mock(
-        identify_try_job_culprit_pipeline, 'SendNotificationForCulpritPipeline',
-        Mocked_SendNotificationForCulpritPipeline)
+    self.mock(identify_try_job_culprit_pipeline,
+              'SendNotificationForCulpritPipeline',
+              Mocked_SendNotificationForCulpritPipeline)
 
     culprits = {
         'r1': {

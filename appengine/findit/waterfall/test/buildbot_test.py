@@ -57,8 +57,8 @@ class BuildBotTest(unittest.TestCase):
         'http://build.chromium.org/p/chromium/builders/Linux/builds/55833':
             ('chromium', 'Linux', 55833),
         ('http://build.chromium.org/p/chromium.win/builders/'
-         'Win7%20Tests%20%281%29/builds/33911'): (
-             'chromium.win', 'Win7 Tests (1)', 33911),
+         'Win7%20Tests%20%281%29/builds/33911'): ('chromium.win',
+                                                  'Win7 Tests (1)', 33911),
     }
 
     for url, expected_result in cases.iteritems():
@@ -73,11 +73,11 @@ class BuildBotTest(unittest.TestCase):
          '/steps/compile'): None,
         'http://build.chromium.org/p/chromium/builders/Linux': None,
         ('http://build.chromium.org/p/chromium/builders/Linux/builds/55833'
-         '/steps/compile'): (
-             'chromium', 'Linux', 55833, 'compile'),
+         '/steps/compile'): ('chromium', 'Linux', 55833, 'compile'),
         ('http://build.chromium.org/p/chromium.win/builders/Win7%20Tests%20'
-         '%281%29/builds/33911/steps/interactive_ui'): (
-             'chromium.win', 'Win7 Tests (1)', 33911, 'interactive_ui'),
+         '%281%29/builds/33911/steps/interactive_ui'): ('chromium.win',
+                                                        'Win7 Tests (1)', 33911,
+                                                        'interactive_ui'),
     }
 
     for url, expected_result in cases.iteritems():
@@ -91,11 +91,9 @@ class BuildBotTest(unittest.TestCase):
     expected_url = ('https://chrome-build-extract.appspot.com/p/a/builders/'
                     'Win7%20Tests%20%281%29/builds/123?json=1')
 
-    self.assertEqual(
-        expected_url,
-        buildbot.CreateArchivedBuildUrl(master_name,
-                                        builder_name,
-                                        build_number))
+    self.assertEqual(expected_url,
+                     buildbot.CreateArchivedBuildUrl(master_name, builder_name,
+                                                     build_number))
 
   def testCreateBuildUrl(self):
     master_name = 'a'
@@ -123,10 +121,9 @@ class BuildBotTest(unittest.TestCase):
                               'Win7%20Tests%20%281%29/builds/123/steps/'
                               '%5Btrigger%5D%20abc_tests/logs/stdio/text')
 
-    self.assertEqual(
-        expected_stdio_log_url,
-        buildbot.CreateStdioLogUrl(
-            master_name, builder_name, build_number, step_name))
+    self.assertEqual(expected_stdio_log_url,
+                     buildbot.CreateStdioLogUrl(master_name, builder_name,
+                                                build_number, step_name))
 
   def testCreateGtestResultPath(self):
     master_name = 'a'
@@ -136,10 +133,9 @@ class BuildBotTest(unittest.TestCase):
     expected_stdio_log_url = ('/chrome-gtest-results/buildbot/a/Win7 Tests '
                               '(1)/123/[trigger] abc_tests.json.gz')
 
-    self.assertEqual(
-        expected_stdio_log_url,
-        buildbot.CreateGtestResultPath(
-            master_name, builder_name, build_number, step_name))
+    self.assertEqual(expected_stdio_log_url,
+                     buildbot.CreateGtestResultPath(master_name, builder_name,
+                                                    build_number, step_name))
 
   def testGetBuildDataFromArchiveSuccess(self):
     master_name = 'a'
@@ -149,8 +145,8 @@ class BuildBotTest(unittest.TestCase):
                     'b%20c/builds/1?json=1')
     http_client = mock.create_autospec(RetryHttpClient)
     http_client.Get.return_value = (200, 'abc')
-    data = buildbot.GetBuildDataFromArchive(
-        master_name, builder_name, build_number, http_client)
+    data = buildbot.GetBuildDataFromArchive(master_name, builder_name,
+                                            build_number, http_client)
     self.assertEqual('abc', data)
     http_client.assert_has_calls([mock.call.Get(expected_url)])
 
@@ -161,8 +157,8 @@ class BuildBotTest(unittest.TestCase):
     expected_url = ('https://chrome-build-extract.appspot.com/p/a/builders/'
                     'b%20c/builds/1?json=1')
     http_client = DummyHttpClient(404, 'Not Found')
-    data = buildbot.GetBuildDataFromArchive(
-        master_name, builder_name, build_number, http_client)
+    data = buildbot.GetBuildDataFromArchive(master_name, builder_name,
+                                            build_number, http_client)
     self.assertIsNone(data)
     self.assertEqual(1, len(http_client.requests))
     self.assertEqual(expected_url, http_client.requests[0])
@@ -173,8 +169,8 @@ class BuildBotTest(unittest.TestCase):
     build_number = 1
     expected_url = 'https://build.chromium.org/p/a/json/builders/b%20c/builds/1'
     http_client = DummyHttpClient(200, 'abc')
-    data = buildbot.GetBuildDataFromBuildMaster(
-        master_name, builder_name, build_number, http_client)
+    data = buildbot.GetBuildDataFromBuildMaster(master_name, builder_name,
+                                                build_number, http_client)
     self.assertEqual(http_client.response_content, data)
     self.assertEqual(1, len(http_client.requests))
     self.assertEqual(expected_url, http_client.requests[0])
@@ -185,8 +181,8 @@ class BuildBotTest(unittest.TestCase):
     build_number = 1
     expected_url = 'https://build.chromium.org/p/a/json/builders/b%20c/builds/1'
     http_client = DummyHttpClient(404, 'Not Found')
-    data = buildbot.GetBuildDataFromBuildMaster(
-        master_name, builder_name, build_number, http_client)
+    data = buildbot.GetBuildDataFromBuildMaster(master_name, builder_name,
+                                                build_number, http_client)
     self.assertIsNone(data)
     self.assertEqual(1, len(http_client.requests))
     self.assertEqual(expected_url, http_client.requests[0])
@@ -199,8 +195,8 @@ class BuildBotTest(unittest.TestCase):
     expected_url = ('https://build.chromium.org/p/a/builders/b%20c/builds/1/'
                     'steps/d%20f/logs/stdio/text')
     http_client = DummyHttpClient(200, 'abc')
-    data = buildbot.GetStepStdio(
-        master_name, builder_name, build_number, step_name, http_client)
+    data = buildbot.GetStepStdio(master_name, builder_name, build_number,
+                                 step_name, http_client)
     self.assertEqual(http_client.response_content, data)
     self.assertEqual(1, len(http_client.requests))
     self.assertEqual(expected_url, http_client.requests[0])
@@ -213,8 +209,8 @@ class BuildBotTest(unittest.TestCase):
     expected_url = ('https://build.chromium.org/p/a/builders/b%20c/builds/1/'
                     'steps/d%20f/logs/stdio/text')
     http_client = DummyHttpClient(404, 'Not Found')
-    data = buildbot.GetStepStdio(
-        master_name, builder_name, build_number, step_name, http_client)
+    data = buildbot.GetStepStdio(master_name, builder_name, build_number,
+                                 step_name, http_client)
     self.assertIsNone(data)
     self.assertEqual(1, len(http_client.requests))
     self.assertEqual(expected_url, http_client.requests[0])
@@ -245,7 +241,8 @@ class BuildBotTest(unittest.TestCase):
     expected_build_start_time = datetime.utcfromtimestamp(start_time)
 
     build_start_time = buildbot.GetBuildStartTime({
-        'times': [start_time, stop_time]})
+        'times': [start_time, stop_time]
+    })
     self.assertEqual(expected_build_start_time, build_start_time)
 
   def testExtractBuildInfoOfRunningBuild(self):
@@ -277,9 +274,7 @@ class BuildBotTest(unittest.TestCase):
         '6157b49795f3dfb89220ed72861a114e24f6c0d8',
         '449cdbd05616de91fcf7e8b4282e300336d6d7c5'
     ]
-    expected_failed_steps = [
-        'interactive_ui_tests on Windows-XP-SP3'
-    ]
+    expected_failed_steps = ['interactive_ui_tests on Windows-XP-SP3']
     expected_passed_steps = [
         'update_scripts',
         'setup_build',
@@ -348,8 +343,8 @@ class BuildBotTest(unittest.TestCase):
         'net_unittests on Windows-XP-SP3',
     ]
 
-    build_info = buildbot.ExtractBuildInfo(
-        master_name, builder_name, build_number, build_data)
+    build_info = buildbot.ExtractBuildInfo(master_name, builder_name,
+                                           build_number, build_data)
 
     self.assertEqual(master_name, build_info.master_name)
     self.assertEqual(builder_name, build_info.builder_name)
@@ -376,22 +371,16 @@ class BuildBotTest(unittest.TestCase):
     expected_chromium_revision = '449cdbd05616de91fcf7e8b4282e300336d6d7c5'
     expected_completed = True
     expected_result = None
-    expected_blame_list = [
-        '449cdbd05616de91fcf7e8b4282e300336d6d7c5'
-    ]
-    expected_failed_steps = [
-        'net_unittests on Windows-XP-SP3'
-    ]
-    expected_passed_steps = [
-        'browser_tests on Windows-XP-SP3'
-    ]
+    expected_blame_list = ['449cdbd05616de91fcf7e8b4282e300336d6d7c5']
+    expected_failed_steps = ['net_unittests on Windows-XP-SP3']
+    expected_passed_steps = ['browser_tests on Windows-XP-SP3']
     expected_not_passed_steps = [
         'steps',
         'net_unittests on Windows-XP-SP3',
     ]
 
-    build_info = buildbot.ExtractBuildInfo(
-        master_name, builder_name, build_number, build_data)
+    build_info = buildbot.ExtractBuildInfo(master_name, builder_name,
+                                           build_number, build_data)
 
     self.assertEqual(master_name, build_info.master_name)
     self.assertEqual(builder_name, build_info.builder_name)
@@ -420,7 +409,7 @@ class BuildBotTest(unittest.TestCase):
         '6addffac2601ab1083a55d085847d9bf8e66da02'
     ]
 
-    build_info = buildbot.ExtractBuildInfo(
-        master_name, builder_name, build_number, build_data)
+    build_info = buildbot.ExtractBuildInfo(master_name, builder_name,
+                                           build_number, build_data)
 
     self.assertEqual(expected_blame_list, build_info.blame_list)

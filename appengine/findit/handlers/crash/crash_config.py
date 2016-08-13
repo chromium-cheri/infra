@@ -1,7 +1,6 @@
 # Copyright 2016 The Chromium Authors. All rights reserved.
 # Use of this source code is governed by a BSD-style license that can be
 # found in the LICENSE file.
-
 """Handles requests to the crash config page."""
 
 import json
@@ -34,6 +33,6 @@ class CrashConfig(BaseHandler):
     crash_config = CrashConfigModel.Get()
 
     crash_config.ClearCache()
-    crash_config.Update(
-        users.get_current_user(), users.IsCurrentUserAdmin(), **new_config_dict)
+    crash_config.Update(users.get_current_user(), users.IsCurrentUserAdmin(),
+                        **new_config_dict)
     return self.HandleGet()

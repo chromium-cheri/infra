@@ -12,7 +12,6 @@ import webapp2
 
 from common import constants
 
-
 JINJA_ENVIRONMENT = jinja2.Environment(
     loader=jinja2.FileSystemLoader(constants.HTML_TEMPLATE_DIR),
     extensions=['jinja2.ext.autoescape'],
@@ -54,7 +53,7 @@ class BaseHandler(webapp2.RequestHandler):
     elif self.PERMISSION_LEVEL == Permission.ADMIN:
       return users.is_current_user_admin()
     else:
-      logging.error('Unknown permission level: %s' % self.PERMISSION_LEVEL)
+      logging.error('Unknown permission level: %s', self.PERMISSION_LEVEL)
       return False
 
   @staticmethod
@@ -120,7 +119,8 @@ class BaseHandler(webapp2.RequestHandler):
 
       # Order the dictionary so that simple and small data comes first.
       ordered_data = collections.OrderedDict(
-          sorted(data.iteritems(), key=lambda (k, v): _Compare(k, v)))
+          sorted(
+              data.iteritems(), key=lambda (k, v): _Compare(k, v)))
       return json.dumps(ordered_data, indent=2)
 
     if response_format == 'html' and template is not None:
@@ -136,8 +136,8 @@ class BaseHandler(webapp2.RequestHandler):
       content_type = 'text/html'
 
     if cache_expiry is not None:
-      self.response.headers['cache-control'] = (
-          'max-age=%s, public' % cache_expiry)
+      self.response.headers['cache-control'] = ('max-age=%s, public' %
+                                                cache_expiry)
     self.response.headers['Content-Type'] = content_type
     self.response.write(data)
 
@@ -151,9 +151,8 @@ class BaseHandler(webapp2.RequestHandler):
 
         template = 'error.html'
         data = {
-            'error_message':
-                ('Either not login or no permission. '
-                 'Please login with your google.com account.'),
+            'error_message': ('Either not login or no permission. '
+                              'Please login with your google.com account.'),
             'login_url': login_url
         }
         return_code = 401
@@ -171,9 +170,7 @@ class BaseHandler(webapp2.RequestHandler):
       logging.exception(e)
 
       template = 'error.html'
-      data = {
-          'error_message': 'An internal error occurred.'
-      }
+      data = {'error_message': 'An internal error occurred.'}
       return_code = 500
       cache_expiry = None
 

@@ -78,10 +78,11 @@ class ProjectClassifier(classifier.Classifier):
 
     def _GetRankFunction(language_type):
       if language_type == CallStackLanguageType.JAVA:
+
         def _RankFunctionForJava(class_occurrences_info):
           project_name = class_occurrences_info.name
-          return (len(class_occurrences_info.occurrences),
-                  0 if 'chromium' in project_name else
+          return (len(class_occurrences_info.occurrences), 0 if
+                  'chromium' in project_name else
                   self.project_classifier_config[
                       'non_chromium_project_rank_priority'][project_name])
 
@@ -91,8 +92,10 @@ class ProjectClassifier(classifier.Classifier):
 
     # Set the max_classes to 1, so the returned projects only has one element.
     projects = self._Classify(
-        results, crash_stack,
-        self.project_classifier_config['top_n'], 1,
+        results,
+        crash_stack,
+        self.project_classifier_config['top_n'],
+        1,
         rank_function=_GetRankFunction(crash_stack.language_type))
 
     if projects:

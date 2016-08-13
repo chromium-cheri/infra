@@ -47,7 +47,11 @@ class Classifier(object):
   def GetClassFromResult(self, result):  # pragma: no cover.
     raise NotImplementedError()
 
-  def _Classify(self, results, crash_stack, top_n, max_classes,
+  def _Classify(self,
+                results,
+                crash_stack,
+                top_n,
+                max_classes,
                 rank_function=DefaultRankFunction):
     """Classifies a crash to a list of classes, ranked by rank_function.
 

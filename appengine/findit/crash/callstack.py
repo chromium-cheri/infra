@@ -10,14 +10,12 @@ from crash.type_enums import CallStackLanguageType
 
 # Used to parse a line into StackFrame of a Callstack.
 CALLSTACK_FORMAT_TO_PATTERN = {
-    CallStackFormatType.JAVA: re.compile(
-        r'at ([A-Za-z0-9$._<>]+)\(\w+(\.java)?:(\d+)\)'),
+    CallStackFormatType.JAVA:
+        re.compile(r'at ([A-Za-z0-9$._<>]+)\(\w+(\.java)?:(\d+)\)'),
     CallStackFormatType.SYZYASAN: re.compile(
         r'(CF: )?(.*?)( \(FPO: .*\) )?( \(CONV: .*\) )?\[(.*) @ (\d+)\]'),
-    CallStackFormatType.DEFAULT: re.compile(
-        r'([^:]*):(\d+)(:\d+)?$')
+    CallStackFormatType.DEFAULT: re.compile(r'([^:]*):(\d+)(:\d+)?$')
 }
-
 
 FRAME_INDEX_PATTERN = re.compile(r'\s*#(\d+)\s.*')
 
@@ -39,8 +37,14 @@ class StackFrame(object):
     crashed_line_numbers (list): Line numbers of the file that caused the crash.
     repo_url (str): Repo url of this frame.
   """
-  def __init__(self, index, dep_path, function,
-               file_path, raw_file_path, crashed_line_numbers,
+
+  def __init__(self,
+               index,
+               dep_path,
+               function,
+               file_path,
+               raw_file_path,
+               crashed_line_numbers,
                repo_url=None):
     self.index = index
     self.dep_path = dep_path
@@ -95,16 +99,19 @@ class CallStack(list):
       '#0 0x32b5982 in get third_party/WebKit/Source/wtf/RefPtr.h:61:43'
     language_type (CallStackLanguageType): Either CPP or JAVA language.
   """
-  def __init__(self, priority, format_type=CallStackFormatType.DEFAULT,
+
+  def __init__(self,
+               priority,
+               format_type=CallStackFormatType.DEFAULT,
                language_type=CallStackLanguageType.CPP,
                frame_list=None):
     super(CallStack, self).__init__(frame_list or [])
 
     self.priority = priority
     self.format_type = format_type
-    self.language_type = (
-        CallStackLanguageType.JAVA if format_type == CallStackFormatType.JAVA
-        else language_type)
+    self.language_type = (CallStackLanguageType.JAVA if
+                          format_type == CallStackFormatType.JAVA else
+                          language_type)
 
   def ParseLine(self, line, deps):
     """Parse line into StackFrame instance and append it if successfully
@@ -160,5 +167,6 @@ class CallStack(list):
     else:
       stack_frame_index = len(self)
 
-    self.append(StackFrame(stack_frame_index, dep_path, function, file_path,
-                           raw_file_path, crashed_line_numbers, repo_url))
+    self.append(
+        StackFrame(stack_frame_index, dep_path, function, file_path,
+                   raw_file_path, crashed_line_numbers, repo_url))

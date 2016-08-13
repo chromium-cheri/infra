@@ -1,16 +1,13 @@
 # Copyright 2016 The Chromium Authors. All rights reserved.
 # Use of this source code is governed by a BSD-style license that can be
 # found in the LICENSE file.
-
 """Includes all the constants of module names, queue names, url paths, etc."""
 
 import os
 
-
 # Names of all modules.
 WATERFALL_BACKEND = 'waterfall-backend'
 CRASH_BACKEND_FRACAS = 'crash-backend-fracas'
-
 
 # Names of all queues.
 DEFAULT_QUEUE = 'default'
@@ -19,12 +16,10 @@ WATERFALL_TRY_JOB_QUEUE = 'waterfall-try-job-queue'
 WATERFALL_SERIAL_QUEUE = 'waterfall-serial-queue'
 CRASH_ANALYSIS_FRACAS_QUEUE = 'crash-analysis-fracas-queue'
 
-
 # Waterfall-related.
 WATERFALL_TRIGGER_ANALYSIS_URL = '/waterfall/trigger-analyses'
 WATERFALL_ALERTS_URL = 'https://sheriff-o-matic.appspot.com/alerts'
 COMPILE_STEP_NAME = 'compile'
-
 
 # Directory of html templates.
 HTML_TEMPLATE_DIR = os.path.realpath(

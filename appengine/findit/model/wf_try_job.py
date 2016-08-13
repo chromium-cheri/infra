@@ -20,17 +20,16 @@ class WfTryJob(BaseBuildModel):
   test_results = ndb.JsonProperty(indexed=False, compressed=True)
 
   # The status of the try job.
-  status = ndb.IntegerProperty(
-      default=analysis_status.PENDING, indexed=False)
+  status = ndb.IntegerProperty(default=analysis_status.PENDING, indexed=False)
 
   # A list of try job IDs associated with each try job for collecting metadata.
   try_job_ids = ndb.JsonProperty(indexed=False, compressed=True)
 
   @staticmethod
   def _CreateKey(master_name, builder_name, build_number):  # pragma: no cover
-    return ndb.Key('WfTryJob',
-                   BaseBuildModel.CreateBuildId(
-                       master_name, builder_name, build_number))
+    return ndb.Key('WfTryJob', BaseBuildModel.CreateBuildId(master_name,
+                                                            builder_name,
+                                                            build_number))
 
   @staticmethod
   def Create(master_name, builder_name, build_number):  # pragma: no cover
@@ -43,13 +42,11 @@ class WfTryJob(BaseBuildModel):
 
   @staticmethod
   def Get(master_name, builder_name, build_number):  # pragma: no cover
-    return WfTryJob._CreateKey(
-        master_name, builder_name, build_number).get()
+    return WfTryJob._CreateKey(master_name, builder_name, build_number).get()
 
   @property
   def completed(self):
-    return self.status in (
-        analysis_status.COMPLETED, analysis_status.ERROR)
+    return self.status in (analysis_status.COMPLETED, analysis_status.ERROR)
 
   @property
   def failed(self):

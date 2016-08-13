@@ -23,20 +23,21 @@ class PermissionLevelHandler(BaseHandler):
 
 
 class PermissionTest(testing.AppengineTestCase):
-  app_module = webapp2.WSGIApplication([
-      ('/permission', PermissionLevelHandler),
-  ], debug=True)
+  app_module = webapp2.WSGIApplication(
+      [
+          ('/permission', PermissionLevelHandler),
+      ], debug=True)
 
   def _VerifyUnauthorizedAccess(self, mocked_user_email=None):
     if mocked_user_email:
       self.mock_current_user(user_email=mocked_user_email)
-    self.assertRaisesRegexp(
-        webtest.app.AppError,
-        re.compile('.*401 Unauthorized.*Either not login or no permission.*',
-                   re.MULTILINE | re.DOTALL),
-        self.test_app.get, '/permission')
+    self.assertRaisesRegexp(webtest.app.AppError, re.compile(
+        '.*401 Unauthorized.*Either not login or no permission.*', re.MULTILINE
+        | re.DOTALL), self.test_app.get, '/permission')
 
-  def _VerifyAuthorizedAccess(self, mocked_user_email=None, is_admin=False,
+  def _VerifyAuthorizedAccess(self,
+                              mocked_user_email=None,
+                              is_admin=False,
                               headers=None):
     if mocked_user_email:
       self.mock_current_user(user_email=mocked_user_email, is_admin=is_admin)
@@ -84,8 +85,8 @@ class PermissionTest(testing.AppengineTestCase):
       PermissionLevelHandler.PERMISSION_LEVEL = permission
       # Simulation of task queue request by setting the header requires admin
       # login.
-      self._VerifyAuthorizedAccess(
-          'test@chromium.org', True, {'X-AppEngine-QueueName': 'task_queue'})
+      self._VerifyAuthorizedAccess('test@chromium.org', True,
+                                   {'X-AppEngine-QueueName': 'task_queue'})
 
   def testUnknownPermissionLevel(self):
     PermissionLevelHandler.PERMISSION_LEVEL = 80000  # An unknown permission.
@@ -100,18 +101,18 @@ class PermissionTest(testing.AppengineTestCase):
         webtest.app.AppError,
         re.compile('.*401 Unauthorized.*%s.*' % re.escape(login_url),
                    re.MULTILINE | re.DOTALL),
-        self.test_app.get, '/permission', headers={'referer': referer_url})
+        self.test_app.get,
+        '/permission',
+        headers={'referer': referer_url})
 
   def testLoginLinkWithRequestedUrl(self):
     PermissionLevelHandler.PERMISSION_LEVEL = Permission.CORP_USER
     request_url = '/permission'
     login_url = ('https://www.google.com/accounts/Login?continue=%s' %
                  urllib.quote('http://localhost/permission'))
-    self.assertRaisesRegexp(
-        webtest.app.AppError,
-        re.compile('.*401 Unauthorized.*%s.*' % re.escape(login_url),
-                   re.MULTILINE | re.DOTALL),
-        self.test_app.get, request_url)
+    self.assertRaisesRegexp(webtest.app.AppError, re.compile(
+        '.*401 Unauthorized.*%s.*' % re.escape(login_url), re.MULTILINE
+        | re.DOTALL), self.test_app.get, request_url)
 
 
 class UnImplementedHandler(BaseHandler):
@@ -119,9 +120,10 @@ class UnImplementedHandler(BaseHandler):
 
 
 class UnimplementedGetAndPostTest(testing.AppengineTestCase):
-  app_module = webapp2.WSGIApplication([
-      ('/unimplemented', UnImplementedHandler),
-  ], debug=True)
+  app_module = webapp2.WSGIApplication(
+      [
+          ('/unimplemented', UnImplementedHandler),
+      ], debug=True)
 
   def testUnimplementedGet(self):
     self.assertRaisesRegexp(webtest.app.AppError, '.*501 Not Implemented.*',
@@ -142,9 +144,10 @@ class SetResultHandler(BaseHandler):
 
 
 class ResultTest(testing.AppengineTestCase):
-  app_module = webapp2.WSGIApplication([
-      ('/result', SetResultHandler),
-  ], debug=True)
+  app_module = webapp2.WSGIApplication(
+      [
+          ('/result', SetResultHandler),
+      ], debug=True)
 
   def testNoResult(self):
     SetResultHandler.RESULT = None
@@ -169,14 +172,13 @@ class ResultTest(testing.AppengineTestCase):
 
 
 class ResultFormatTest(testing.AppengineTestCase):
-  app_module = webapp2.WSGIApplication([
-      ('/format', SetResultHandler),
-  ], debug=True)
+  app_module = webapp2.WSGIApplication(
+      [
+          ('/format', SetResultHandler),
+      ], debug=True)
 
   def testDefaultFormatIsHtml(self):
-    SetResultHandler.RESULT = {
-        'data': 'error'
-    }
+    SetResultHandler.RESULT = {'data': 'error'}
     response = self.test_app.get('/format')
     self.assertEquals(200, response.status_int)
     self.assertEquals('text/html', response.content_type)
@@ -203,18 +205,23 @@ class ResultFormatTest(testing.AppengineTestCase):
     self.assertEquals(SetResultHandler.RESULT['data'], response.json_body)
 
   def testImplicitJsonFormat(self):
+
     def testResult(result):
       SetResultHandler.RESULT = result
       response = self.test_app.get('/format')
       self.assertEquals(200, response.status_int)
       self.assertEquals('application/json', response.content_type)
       self.assertEquals(result['data'], response.json_body)
+
     testResult({'data': {'a': 'b'}})
     testResult({'data': [1, 2]})
 
   def testPrettyJson(self):
     SetResultHandler.RESULT = {
-        'data': {'z': [1, 2, 3], 'a': 'b', 'b': '1' * 200}}
+        'data': {'z': [1, 2, 3],
+                 'a': 'b',
+                 'b': '1' * 200}
+    }
     response = self.test_app.get('/format?format=json&pretty=1')
     self.assertEquals(200, response.status_int)
     self.assertEquals('application/json', response.content_type)
@@ -225,6 +232,7 @@ class ResultFormatTest(testing.AppengineTestCase):
   def testToJson(self):
     self.assertEqual('{}', base_handler.ToJson({}))
 
+
 class InternalExceptionHandler(BaseHandler):
   PERMISSION_LEVEL = Permission.ANYONE
 
@@ -233,13 +241,12 @@ class InternalExceptionHandler(BaseHandler):
 
 
 class InternalExceptionTest(testing.AppengineTestCase):
-  app_module = webapp2.WSGIApplication([
-      ('/exception', InternalExceptionHandler),
-  ], debug=True)
+  app_module = webapp2.WSGIApplication(
+      [
+          ('/exception', InternalExceptionHandler),
+      ], debug=True)
 
   def testInternalException(self):
-    self.assertRaisesRegexp(
-        webtest.app.AppError,
-        re.compile('.*500 Internal Server Error.*An internal error occurred.*',
-                   re.MULTILINE | re.DOTALL),
-        self.test_app.get, '/exception')
+    self.assertRaisesRegexp(webtest.app.AppError, re.compile(
+        '.*500 Internal Server Error.*An internal error occurred.*',
+        re.MULTILINE | re.DOTALL), self.test_app.get, '/exception')

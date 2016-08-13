@@ -20,18 +20,14 @@ class HandlersUtilResultTest(wf_testcase.WaterfallTestCase):
     self.build_number = 121
 
   def testGetResultAndFailureResultMapForGroup(self):
-    first_analysis = WfAnalysis.Create(
-        self.master_name, self.builder_name, self.build_number)
-    first_analysis.result = {
-        'failures': []
-    }
-    first_analysis.failure_result_map = {
-        'compile': 'm/b/121'
-    }
+    first_analysis = WfAnalysis.Create(self.master_name, self.builder_name,
+                                       self.build_number)
+    first_analysis.result = {'failures': []}
+    first_analysis.failure_result_map = {'compile': 'm/b/121'}
     first_analysis.put()
 
-    second_analysis = WfAnalysis.Create(
-        'm2', self.builder_name, self.build_number)
+    second_analysis = WfAnalysis.Create('m2', self.builder_name,
+                                        self.build_number)
     second_analysis.failure_group_key = [self.master_name, self.builder_name,
                                          self.build_number]
     second_analysis.put()
@@ -43,22 +39,24 @@ class HandlersUtilResultTest(wf_testcase.WaterfallTestCase):
     self.assertEqual(failure_result_map, first_analysis.failure_result_map)
 
   def testGetSwarmingTaskInfoNoAnalysis(self):
-    data = handlers_util.GetSwarmingTaskInfo(
-        self.master_name, self.builder_name, self.build_number)
+    data = handlers_util.GetSwarmingTaskInfo(self.master_name,
+                                             self.builder_name,
+                                             self.build_number)
     self.assertEqual({}, data)
 
   def testGetSwarmingTaskInfoReturnEmptyIfNoFailureMap(self):
-    WfAnalysis.Create(
-        self.master_name, self.builder_name, self.build_number).put()
+    WfAnalysis.Create(self.master_name, self.builder_name,
+                      self.build_number).put()
 
-    data = handlers_util.GetSwarmingTaskInfo(
-        self.master_name, self.builder_name, self.build_number)
+    data = handlers_util.GetSwarmingTaskInfo(self.master_name,
+                                             self.builder_name,
+                                             self.build_number)
 
     self.assertEqual({}, data)
 
   def testGetSwarmingTaskInfoNoSwarmingTasks(self):
-    analysis = WfAnalysis.Create(
-        self.master_name, self.builder_name, self.build_number)
+    analysis = WfAnalysis.Create(self.master_name, self.builder_name,
+                                 self.build_number)
     analysis.failure_result_map = {
         'step1': {
             'test1': '%s/%s/%s' % (self.master_name, self.builder_name, 120),
@@ -68,8 +66,9 @@ class HandlersUtilResultTest(wf_testcase.WaterfallTestCase):
     }
     analysis.put()
 
-    data = handlers_util.GetSwarmingTaskInfo(
-        self.master_name, self.builder_name, self.build_number)
+    data = handlers_util.GetSwarmingTaskInfo(self.master_name,
+                                             self.builder_name,
+                                             self.build_number)
 
     expected_data = {
         'step1': {
@@ -93,15 +92,16 @@ class HandlersUtilResultTest(wf_testcase.WaterfallTestCase):
     self.assertEqual(expected_data, data)
 
   def testGetSwarmingTaskInfoReturnIfNonSwarming(self):
-    analysis = WfAnalysis.Create(
-        self.master_name, self.builder_name, self.build_number)
+    analysis = WfAnalysis.Create(self.master_name, self.builder_name,
+                                 self.build_number)
     analysis.failure_result_map = {
         'step1': '%s/%s/%s' % (self.master_name, self.builder_name, 120)
     }
     analysis.put()
 
-    data = handlers_util.GetSwarmingTaskInfo(
-        self.master_name, self.builder_name, self.build_number)
+    data = handlers_util.GetSwarmingTaskInfo(self.master_name,
+                                             self.builder_name,
+                                             self.build_number)
 
     expected_data = {
         'step1': {
@@ -118,8 +118,8 @@ class HandlersUtilResultTest(wf_testcase.WaterfallTestCase):
     self.assertEqual(expected_data, data)
 
   def testGetSwarmingTaskInfoIfNoSwarmingTask(self):
-    analysis = WfAnalysis.Create(
-        self.master_name, self.builder_name, self.build_number)
+    analysis = WfAnalysis.Create(self.master_name, self.builder_name,
+                                 self.build_number)
     analysis.failure_result_map = {
         'step1': {
             'test1': '%s/%s/%s' % (self.master_name, self.builder_name, 120),
@@ -129,8 +129,9 @@ class HandlersUtilResultTest(wf_testcase.WaterfallTestCase):
     }
     analysis.put()
 
-    data = handlers_util.GetSwarmingTaskInfo(
-        self.master_name, self.builder_name, self.build_number)
+    data = handlers_util.GetSwarmingTaskInfo(self.master_name,
+                                             self.builder_name,
+                                             self.build_number)
 
     expected_data = {
         'step1': {
@@ -153,33 +154,31 @@ class HandlersUtilResultTest(wf_testcase.WaterfallTestCase):
     self.assertEqual(expected_data, data)
 
   def testGetSwarmingTaskInfo(self):
-    analysis = WfAnalysis.Create(
-        self.master_name, self.builder_name, self.build_number)
+    analysis = WfAnalysis.Create(self.master_name, self.builder_name,
+                                 self.build_number)
     analysis.failure_result_map = {
         'step1 on platform': {
-            'PRE_test1': '%s/%s/%s' % (
-                self.master_name, self.builder_name, 120),
-            'PRE_PRE_test2': '%s/%s/%s' % (
-                self.master_name, self.builder_name, self.build_number),
-            'test3': '%s/%s/%s' % (
-                self.master_name, self.builder_name, self.build_number),
-            'test4': '%s/%s/%s' % (
-                self.master_name, self.builder_name, self.build_number)
+            'PRE_test1': '%s/%s/%s' % (self.master_name, self.builder_name,
+                                       120),
+            'PRE_PRE_test2': '%s/%s/%s' % (self.master_name, self.builder_name,
+                                           self.build_number),
+            'test3': '%s/%s/%s' % (self.master_name, self.builder_name,
+                                   self.build_number),
+            'test4': '%s/%s/%s' % (self.master_name, self.builder_name,
+                                   self.build_number)
         },
         'step2': {
-            'test1': '%s/%s/%s' % (
-                self.master_name, self.builder_name, self.build_number)
+            'test1': '%s/%s/%s' % (self.master_name, self.builder_name,
+                                   self.build_number)
         }
     }
     analysis.put()
 
-    task0 = WfSwarmingTask.Create(
-        self.master_name, self.builder_name, 120, 'step1 on platform')
+    task0 = WfSwarmingTask.Create(self.master_name, self.builder_name, 120,
+                                  'step1 on platform')
     task0.task_id = 'task0'
     task0.status = analysis_status.COMPLETED
-    task0.parameters = {
-        'tests': ['test1']
-    }
+    task0.parameters = {'tests': ['test1']}
     task0.tests_statuses = {
         'test1': {
             'total_run': 2,
@@ -192,14 +191,11 @@ class HandlersUtilResultTest(wf_testcase.WaterfallTestCase):
     }
     task0.put()
 
-    task1 = WfSwarmingTask.Create(
-        self.master_name, self.builder_name, self.build_number,
-        'step1 on platform')
+    task1 = WfSwarmingTask.Create(self.master_name, self.builder_name,
+                                  self.build_number, 'step1 on platform')
     task1.task_id = 'task1'
     task1.status = analysis_status.COMPLETED
-    task1.parameters = {
-        'tests': ['test2', 'test3', 'test4']
-    }
+    task1.parameters = {'tests': ['test2', 'test3', 'test4']}
     task1.tests_statuses = {
         'PRE_PRE_test2': {
             'total_run': 2,
@@ -225,12 +221,13 @@ class HandlersUtilResultTest(wf_testcase.WaterfallTestCase):
     }
     task1.put()
 
-    task2 = WfSwarmingTask.Create(
-        self.master_name, self.builder_name, self.build_number, 'step2')
+    task2 = WfSwarmingTask.Create(self.master_name, self.builder_name,
+                                  self.build_number, 'step2')
     task2.put()
 
-    data = handlers_util.GetSwarmingTaskInfo(
-        self.master_name, self.builder_name, self.build_number)
+    data = handlers_util.GetSwarmingTaskInfo(self.master_name,
+                                             self.builder_name,
+                                             self.build_number)
 
     expected_data = {
         'step1 on platform': {
@@ -276,24 +273,26 @@ class HandlersUtilResultTest(wf_testcase.WaterfallTestCase):
     self.assertEqual(sorted(expected_data), sorted(data))
 
   def testGetAllTryJobResultsNoAnalysis(self):
-    data = handlers_util.GetAllTryJobResults(
-        self.master_name, self.builder_name, self.build_number)
+    data = handlers_util.GetAllTryJobResults(self.master_name,
+                                             self.builder_name,
+                                             self.build_number)
 
     self.assertEqual({}, data)
 
   def testGetTryJobResultReturnNoneIfNoFailureResultMap(self):
-    analysis = WfAnalysis.Create(
-        self.master_name, self.builder_name, self.build_number)
+    analysis = WfAnalysis.Create(self.master_name, self.builder_name,
+                                 self.build_number)
     analysis.put()
 
-    result = handlers_util.GetAllTryJobResults(
-        self.master_name, self.builder_name, self.build_number)
+    result = handlers_util.GetAllTryJobResults(self.master_name,
+                                               self.builder_name,
+                                               self.build_number)
 
     self.assertEqual({}, result)
 
   def testGetTryJobResultReturnNoneIfNoFailureResultMapWithResult(self):
-    analysis = WfAnalysis.Create(
-        self.master_name, self.builder_name, self.build_number)
+    analysis = WfAnalysis.Create(self.master_name, self.builder_name,
+                                 self.build_number)
     analysis.result = {
         'failures': [
             {
@@ -315,8 +314,9 @@ class HandlersUtilResultTest(wf_testcase.WaterfallTestCase):
     }
     analysis.put()
 
-    result = handlers_util.GetAllTryJobResults(
-        self.master_name, self.builder_name, self.build_number)
+    result = handlers_util.GetAllTryJobResults(self.master_name,
+                                               self.builder_name,
+                                               self.build_number)
 
     expected_result = {
         'a': {
@@ -336,8 +336,8 @@ class HandlersUtilResultTest(wf_testcase.WaterfallTestCase):
     self.assertEqual({}, result)
 
   def testGetTryJobResultForCompileOnlyReturnStatusNoResult(self):
-    WfTryJob.Create(
-        self.master_name, self.builder_name, self.build_number).put()
+    WfTryJob.Create(self.master_name, self.builder_name,
+                    self.build_number).put()
 
     result = handlers_util._GetTryJobResultForCompile({'compile': 'm/b/121'})
 
@@ -355,8 +355,8 @@ class HandlersUtilResultTest(wf_testcase.WaterfallTestCase):
     self.assertEqual(expected_result, result)
 
   def testGetTryJobResultForCompileOnlyReturnUrlIfStarts(self):
-    try_job = WfTryJob.Create(
-        self.master_name, self.builder_name, self.build_number)
+    try_job = WfTryJob.Create(self.master_name, self.builder_name,
+                              self.build_number)
     try_job.status = analysis_status.RUNNING
     try_job.compile_results = [
         {
@@ -386,14 +386,10 @@ class HandlersUtilResultTest(wf_testcase.WaterfallTestCase):
     self.assertEqual(expected_result, result)
 
   def testGetTryJobResultForCompileOnlyReturnStatusIfError(self):
-    try_job = WfTryJob.Create(
-        self.master_name, self.builder_name, self.build_number)
+    try_job = WfTryJob.Create(self.master_name, self.builder_name,
+                              self.build_number)
     try_job.status = analysis_status.ERROR
-    try_job.compile_results = [
-        {
-            'try_job_id': '1'
-        }
-    ]
+    try_job.compile_results = [{'try_job_id': '1'}]
     try_job.put()
 
     result = handlers_util._GetTryJobResultForCompile({'compile': 'm/b/121'})
@@ -412,15 +408,13 @@ class HandlersUtilResultTest(wf_testcase.WaterfallTestCase):
     self.assertEqual(expected_result, result)
 
   def testGetTryJobResultWhenTryJobCompleted(self):
-    analysis = WfAnalysis.Create(
-        self.master_name, self.builder_name, self.build_number)
-    analysis.failure_result_map = {
-        'compile': 'm/b/121'
-    }
+    analysis = WfAnalysis.Create(self.master_name, self.builder_name,
+                                 self.build_number)
+    analysis.failure_result_map = {'compile': 'm/b/121'}
     analysis.put()
 
-    try_job = WfTryJob.Create(
-        self.master_name, self.builder_name, self.build_number)
+    try_job = WfTryJob.Create(self.master_name, self.builder_name,
+                              self.build_number)
     try_job.status = analysis_status.COMPLETED
     try_job.compile_results = [
         {
@@ -444,8 +438,9 @@ class HandlersUtilResultTest(wf_testcase.WaterfallTestCase):
     ]
     try_job.put()
 
-    result = handlers_util.GetAllTryJobResults(
-        self.master_name, self.builder_name, self.build_number)
+    result = handlers_util.GetAllTryJobResults(self.master_name,
+                                               self.builder_name,
+                                               self.build_number)
 
     expected_result = {
         'compile': {
@@ -470,15 +465,13 @@ class HandlersUtilResultTest(wf_testcase.WaterfallTestCase):
     self.assertEqual(expected_result, result)
 
   def testGetTryJobResultWhenTryJobCompletedAllPassed(self):
-    analysis = WfAnalysis.Create(
-        self.master_name, self.builder_name, self.build_number)
-    analysis.failure_result_map = {
-        'compile': 'm/b/121'
-    }
+    analysis = WfAnalysis.Create(self.master_name, self.builder_name,
+                                 self.build_number)
+    analysis.failure_result_map = {'compile': 'm/b/121'}
     analysis.put()
 
-    try_job = WfTryJob.Create(
-        self.master_name, self.builder_name, self.build_number)
+    try_job = WfTryJob.Create(self.master_name, self.builder_name,
+                              self.build_number)
     try_job.status = analysis_status.COMPLETED
     try_job.compile_results = [
         {
@@ -494,8 +487,9 @@ class HandlersUtilResultTest(wf_testcase.WaterfallTestCase):
     ]
     try_job.put()
 
-    result = handlers_util.GetAllTryJobResults(
-        self.master_name, self.builder_name, self.build_number)
+    result = handlers_util.GetAllTryJobResults(self.master_name,
+                                               self.builder_name,
+                                               self.build_number)
 
     expected_result = {
         'compile': {
@@ -515,26 +509,22 @@ class HandlersUtilResultTest(wf_testcase.WaterfallTestCase):
     self.assertEqual(expected_result, result)
 
   def testGetAllTryJobResultsTestFailureNoTaskInfo(self):
-    analysis = WfAnalysis.Create(
-        self.master_name, self.builder_name, self.build_number)
-    analysis.failure_result_map = {
-        'step1': {
-            'test1': 'm/b/118'
-        }
-    }
+    analysis = WfAnalysis.Create(self.master_name, self.builder_name,
+                                 self.build_number)
+    analysis.failure_result_map = {'step1': {'test1': 'm/b/118'}}
     analysis.put()
 
-    result = handlers_util.GetAllTryJobResults(
-        self.master_name, self.builder_name, self.build_number)
+    result = handlers_util.GetAllTryJobResults(self.master_name,
+                                               self.builder_name,
+                                               self.build_number)
 
     expected_result = {
         'step1': {
             'try_jobs': [
                 {
                     'try_job_key': 'm/b/118',
-                    'status': (
-                        result_status.NO_TRY_JOB_REASON_MAP.get(
-                            result_status.NO_SWARMING_TASK_FOUND)),
+                    'status': (result_status.NO_TRY_JOB_REASON_MAP.get(
+                        result_status.NO_SWARMING_TASK_FOUND)),
                     'tests': ['test1']
                 }
             ]
@@ -556,8 +546,8 @@ class HandlersUtilResultTest(wf_testcase.WaterfallTestCase):
             }
         }
     }
-    result = handlers_util._GetAllTryJobResultsForTest(
-        {'step1': 'm/b/119'}, tasks_info)
+    result = handlers_util._GetAllTryJobResultsForTest({'step1': 'm/b/119'},
+                                                       tasks_info)
 
     expected_result = {
         'step1': {
@@ -586,8 +576,8 @@ class HandlersUtilResultTest(wf_testcase.WaterfallTestCase):
             }
         }
     }
-    result = handlers_util._GetAllTryJobResultsForTest(
-        {'step1': 'm/b/119'}, tasks_info, True)
+    result = handlers_util._GetAllTryJobResultsForTest({'step1': 'm/b/119'},
+                                                       tasks_info, True)
 
     expected_result = {
         'step1': {
@@ -606,26 +596,17 @@ class HandlersUtilResultTest(wf_testcase.WaterfallTestCase):
     self.assertEqual(expected_result, result)
 
   def testGetAllTryJobResultsForTestNoSwarmingTaskInfo(self):
-    failure_result_map = {
-        'step1': {
-            'test3': 'm/b/119'
-        }
-    }
+    failure_result_map = {'step1': {'test3': 'm/b/119'}}
 
     tasks_info = {}
 
-    result = handlers_util._GetAllTryJobResultsForTest(
-        failure_result_map, tasks_info)
+    result = handlers_util._GetAllTryJobResultsForTest(failure_result_map,
+                                                       tasks_info)
 
     self.assertEqual({}, result)
 
   def testGetAllTryJobResultsForTestSwarmingTaskNotComplete(self):
-    failure_result_map = {
-        'step1': {
-            'test1': 'm/b/118',
-            'test3': 'm/b/119'
-        }
-    }
+    failure_result_map = {'step1': {'test1': 'm/b/118', 'test3': 'm/b/119'}}
 
     tasks_info = {
         'step1': {
@@ -648,22 +629,21 @@ class HandlersUtilResultTest(wf_testcase.WaterfallTestCase):
         }
     }
 
-    result = handlers_util._GetAllTryJobResultsForTest(
-        failure_result_map, tasks_info)
+    result = handlers_util._GetAllTryJobResultsForTest(failure_result_map,
+                                                       tasks_info)
 
     expected_result = {
         'step1': {
             'try_jobs': [
                 {
                     'try_job_key': 'm/b/118',
-                    'status': result_status.NO_TRY_JOB_REASON_MAP[
-                        analysis_status.PENDING],
+                    'status': result_status.
+                              NO_TRY_JOB_REASON_MAP[analysis_status.PENDING],
                     'tests': ['test1']
-                },
-                {
+                }, {
                     'try_job_key': 'm/b/119',
-                    'status': result_status.NO_TRY_JOB_REASON_MAP[
-                        analysis_status.RUNNING],
+                    'status': result_status.
+                              NO_TRY_JOB_REASON_MAP[analysis_status.RUNNING],
                     'task_id': 'task3',
                     'task_url': 'task3_url',
                     'tests': ['test3']
@@ -691,14 +671,9 @@ class HandlersUtilResultTest(wf_testcase.WaterfallTestCase):
         }
     }
 
-    try_jobs = [
-        {
-            'try_job_key': 'm/b/119'
-        }
-    ]
+    try_jobs = [{'try_job_key': 'm/b/119'}]
 
-    handlers_util._UpdateTryJobInfoBasedOnSwarming(
-        step_tasks_info, try_jobs)
+    handlers_util._UpdateTryJobInfoBasedOnSwarming(step_tasks_info, try_jobs)
 
     expected_try_jobs = [
         {
@@ -713,11 +688,7 @@ class HandlersUtilResultTest(wf_testcase.WaterfallTestCase):
     self.assertEqual(expected_try_jobs, try_jobs)
 
   def testGetAllTryJobResultsForTestHasCulprit(self):
-    failure_result_map = {
-        'step1 on platform': {
-            'test3': 'm/b/119'
-        }
-    }
+    failure_result_map = {'step1 on platform': {'test3': 'm/b/119'}}
 
     tasks_info = {
         'step1 on platform': {
@@ -777,8 +748,8 @@ class HandlersUtilResultTest(wf_testcase.WaterfallTestCase):
     ]
     try_job.put()
 
-    result = handlers_util._GetAllTryJobResultsForTest(
-        failure_result_map, tasks_info)
+    result = handlers_util._GetAllTryJobResultsForTest(failure_result_map,
+                                                       tasks_info)
 
     expected_result = {
         'step1 on platform': {
@@ -879,8 +850,8 @@ class HandlersUtilResultTest(wf_testcase.WaterfallTestCase):
     ]
     try_job.put()
 
-    result = handlers_util._GetAllTryJobResultsForTest(
-        failure_result_map, tasks_info)
+    result = handlers_util._GetAllTryJobResultsForTest(failure_result_map,
+                                                       tasks_info)
 
     expected_result = {
         'step1 on platform': {
@@ -890,8 +861,7 @@ class HandlersUtilResultTest(wf_testcase.WaterfallTestCase):
                     'status': result_status.NO_TRY_JOB_REASON_MAP.get(
                         result_status.NO_SWARMING_TASK_FOUND),
                     'tests': ['test1']
-                },
-                {
+                }, {
                     'ref_name': 'step1',
                     'try_job_key': 'm/b/119',
                     'task_id': 'task1',
@@ -903,8 +873,7 @@ class HandlersUtilResultTest(wf_testcase.WaterfallTestCase):
                     'try_job_build_number': 121,
                     'tests': ['test3'],
                     'culprit': {}
-                },
-                {
+                }, {
                     'ref_name': 'step1',
                     'try_job_key': 'm/b/119',
                     'task_id': 'task1',
@@ -920,8 +889,7 @@ class HandlersUtilResultTest(wf_testcase.WaterfallTestCase):
                         'review_url': 'url_2'
                     },
                     'tests': ['test2']
-                },
-                {
+                }, {
                     'ref_name': 'step1',
                     'try_job_key': 'm/b/119',
                     'status': result_status.FLAKY,
@@ -978,8 +946,8 @@ class HandlersUtilResultTest(wf_testcase.WaterfallTestCase):
         }
     }
     WfTryJob.Create('m', 'b', '119').put()
-    handlers_util._GetCulpritInfoForTryJobResultForTest(
-        try_job_key, culprits_info)
+    handlers_util._GetCulpritInfoForTryJobResultForTest(try_job_key,
+                                                        culprits_info)
 
     expected_culprits_info = {
         'step1 on platform': {
@@ -1018,8 +986,8 @@ class HandlersUtilResultTest(wf_testcase.WaterfallTestCase):
         }
     ]
     try_job.put()
-    handlers_util._GetCulpritInfoForTryJobResultForTest(
-        try_job_key, culprits_info)
+    handlers_util._GetCulpritInfoForTryJobResultForTest(try_job_key,
+                                                        culprits_info)
 
     expected_culprits_info = {
         'step1 on platform': {

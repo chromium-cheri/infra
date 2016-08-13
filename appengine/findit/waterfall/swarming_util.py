@@ -16,11 +16,10 @@ from model.wf_step import WfStep
 from waterfall import waterfall_config
 from waterfall.swarming_task_request import SwarmingTaskRequest
 
-
 STATES_RUNNING = ('RUNNING', 'PENDING')
 STATE_COMPLETED = 'COMPLETED'
-STATES_NOT_RUNNING = (
-    'EXPIRED', 'TIMED_OUT', 'BOT_DIED', 'CANCELED', 'COMPLETED')
+STATES_NOT_RUNNING = ('EXPIRED', 'TIMED_OUT', 'BOT_DIED', 'CANCELED',
+                      'COMPLETED')
 
 
 def _SendRequestToServer(url, http_client, post_data=None):
@@ -76,8 +75,11 @@ def TriggerSwarmingTask(request, http_client):
   return json.loads(response_data)['task_id']
 
 
-def ListSwarmingTasksDataByTags(
-    master_name, builder_name, build_number, http_client, step_name=None):
+def ListSwarmingTasksDataByTags(master_name,
+                                builder_name,
+                                build_number,
+                                http_client,
+                                step_name=None):
   """Downloads tasks data from swarming server."""
   base_url = ('https://%s/_ah/api/swarming/v1/tasks/'
               'list?tags=%s&tags=%s&tags=%s') % (
@@ -147,15 +149,15 @@ def GetTagValue(tags, tag_name):
   return content
 
 
-def GetIsolatedDataForFailedBuild(
-    master_name, builder_name, build_number, failed_steps, http_client):
+def GetIsolatedDataForFailedBuild(master_name, builder_name, build_number,
+                                  failed_steps, http_client):
   """Checks failed step_names in swarming log for the build.
 
   Searches each failed step_name to identify swarming/non-swarming tests
   and keeps track of isolated data for each failed swarming steps.
   """
-  data = ListSwarmingTasksDataByTags(
-      master_name, builder_name, build_number, http_client)
+  data = ListSwarmingTasksDataByTags(master_name, builder_name, build_number,
+                                     http_client)
   if not data:
     return False
 
@@ -184,9 +186,8 @@ def GetIsolatedDataForFailedBuild(
   return True
 
 
-def GetIsolatedDataForStep(
-    master_name, builder_name, build_number, step_name,
-    http_client):
+def GetIsolatedDataForStep(master_name, builder_name, build_number, step_name,
+                           http_client):
   """Returns the isolated data for a specific step."""
   step_isolated_data = []
   data = ListSwarmingTasksDataByTags(master_name, builder_name, build_number,
@@ -256,15 +257,14 @@ def _RetrieveOutputJsonFile(output_json_content, http_client):
   try:
     return json.loads(zlib.decompress(get_content)) if get_content else None
   except ValueError:  # pragma: no cover
-    logging.info(
-        'swarming result is invalid: %s' % zlib.decompress(get_content))
+    logging.info('swarming result is invalid: %s', zlib.decompress(get_content))
     return None
+
 
 def _DownloadTestResults(isolated_data, http_client):
   """Downloads the output.json file and returns the json object."""
   # First POST request to get hash for the output.json file.
-  content = _FetchOutputJsonInfoFromIsolatedServer(
-      isolated_data, http_client)
+  content = _FetchOutputJsonInfoFromIsolatedServer(isolated_data, http_client)
   if not content:
     return None
   output_json_hash = _GetOutputJsonHash(content)
@@ -283,8 +283,7 @@ def _DownloadTestResults(isolated_data, http_client):
     return None
 
   # GET Request to get output.json file.
-  return _RetrieveOutputJsonFile(
-      output_json_content, http_client)
+  return _RetrieveOutputJsonFile(output_json_content, http_client)
 
 
 def _MergeListsOfDicts(merged, shard):
@@ -329,10 +328,7 @@ def _MergeSwarmingTestShards(shard_results):
       ]
     }
   """
-  merged_results = {
-      'all_tests': set(),
-      'per_iteration_data': []
-  }
+  merged_results = {'all_tests': set(), 'per_iteration_data': []}
   for shard_result in shard_results:
     merged_results['all_tests'].update(shard_result.get('all_tests', []))
     merged_results['per_iteration_data'] = _MergeListsOfDicts(
@@ -342,8 +338,8 @@ def _MergeSwarmingTestShards(shard_results):
   return merged_results
 
 
-def RetrieveShardedTestResultsFromIsolatedServer(
-    list_isolated_data, http_client):
+def RetrieveShardedTestResultsFromIsolatedServer(list_isolated_data,
+                                                 http_client):
   """Gets test results from isolated server and merge the results."""
   shard_results = []
   for isolated_data in list_isolated_data:

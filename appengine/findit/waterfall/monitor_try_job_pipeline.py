@@ -42,74 +42,56 @@ def _GetError(buildbucket_response, buildbucket_error, timed_out):
   """
 
   if buildbucket_error:
-    return (
-        {
-            'message': buildbucket_error.message,
-            'reason': buildbucket_error.reason
-        },
-        try_job_error.BUILDBUCKET_REQUEST_ERROR)
+    return ({
+        'message': buildbucket_error.message,
+        'reason': buildbucket_error.reason
+    }, try_job_error.BUILDBUCKET_REQUEST_ERROR)
 
   if timed_out:
-    return (
-        {
-            'message': 'Try job monitoring was abandoned.',
-            'reason': 'Timeout after %s hours' % (
-                waterfall_config.GetTryJobSettings().get('job_timeout_hours'))
-        },
-        try_job_error.TIMEOUT)
+    return ({
+        'message': 'Try job monitoring was abandoned.',
+        'reason': 'Timeout after %s hours' % (
+            waterfall_config.GetTryJobSettings().get('job_timeout_hours'))
+    }, try_job_error.TIMEOUT)
 
   if buildbucket_response:
     # Check buildbucket_response.
     buildbucket_failure_reason = buildbucket_response.get('failure_reason')
     if buildbucket_failure_reason == 'BUILD_FAILURE':
       # Can occurr if an exception is thrown or the disk is full.
-      return (
-          {
-              'message': 'Compile failed unexpectedly.',
-              'reason': MonitorTryJobPipeline.UNKNOWN
-          },
-          try_job_error.INFRA_FAILURE
-      )
+      return ({
+          'message': 'Compile failed unexpectedly.',
+          'reason': MonitorTryJobPipeline.UNKNOWN
+      }, try_job_error.INFRA_FAILURE)
     elif buildbucket_failure_reason == 'INFRA_FAILURE':
-      return (
-          {
-              'message': ('Try job encountered an infra issue during '
-                          'execution.'),
-              'reason': MonitorTryJobPipeline.UNKNOWN
-          },
-          try_job_error.INFRA_FAILURE
-      )
+      return ({
+          'message': ('Try job encountered an infra issue during '
+                      'execution.'),
+          'reason': MonitorTryJobPipeline.UNKNOWN
+      }, try_job_error.INFRA_FAILURE)
     elif buildbucket_failure_reason:
-      return (
-          {
-              'message': buildbucket_failure_reason,
-              'reason': MonitorTryJobPipeline.UNKNOWN
-          },
-          try_job_error.UNKNOWN
-      )
+      return ({
+          'message': buildbucket_failure_reason,
+          'reason': MonitorTryJobPipeline.UNKNOWN
+      }, try_job_error.UNKNOWN)
 
     # Check result_details_json for errors.
     result_details_json = json.loads(
         buildbucket_response.get('result_details_json', '{}')) or {}
     error = result_details_json.get('error', {})
     if error:
-      return (
-          {
-              'message': 'Buildbucket reported an error.',
-              'reason': error.get('message', MonitorTryJobPipeline.UNKNOWN)
-          },
-          try_job_error.CI_REPORTED_ERROR)
+      return ({
+          'message': 'Buildbucket reported an error.',
+          'reason': error.get('message', MonitorTryJobPipeline.UNKNOWN)
+      }, try_job_error.CI_REPORTED_ERROR)
 
     if not result_details_json.get('properties', {}).get('report'):
       # A report should always be included as part of 'properties'. If it is
       # missing something else is wrong.
-      return (
-          {
-              'message': 'No result report was found.',
-              'reason': MonitorTryJobPipeline.UNKNOWN
-          },
-          try_job_error.UNKNOWN
-      )
+      return ({
+          'message': 'No result report was found.',
+          'reason': MonitorTryJobPipeline.UNKNOWN
+      }, try_job_error.UNKNOWN)
 
   return None, None
 
@@ -124,8 +106,7 @@ def _UpdateTryJobMetadata(try_job_data, start_time, buildbucket_build,
         _MicrosecondsToDatetime(buildbucket_build.request_time))
     # If start_time is unavailable, fallback to request_time.
     try_job_data.start_time = start_time or try_job_data.request_time
-    try_job_data.end_time = _MicrosecondsToDatetime(
-        buildbucket_build.end_time)
+    try_job_data.end_time = _MicrosecondsToDatetime(buildbucket_build.end_time)
     try_job_data.number_of_commits_analyzed = len(
         buildbucket_build.report.get('result', {}))
     try_job_data.regression_range_size = buildbucket_build.report.get(
@@ -134,8 +115,8 @@ def _UpdateTryJobMetadata(try_job_data, start_time, buildbucket_build,
     buildbucket_response = buildbucket_build.response
     try_job_data.last_buildbucket_response = buildbucket_response
 
-  error_dict, error_code = _GetError(
-      buildbucket_response, buildbucket_error, timed_out)
+  error_dict, error_code = _GetError(buildbucket_response, buildbucket_error,
+                                     timed_out)
 
   if error_dict:
     try_job_data.error = error_dict
@@ -154,9 +135,15 @@ class MonitorTryJobPipeline(BasePipeline):
   UNKNOWN = 'UNKNOWN'
 
   @ndb.transactional
-  def _UpdateTryJobResult(
-      self, status, master_name, builder_name, build_number, try_job_type,
-      try_job_id, try_job_url, result_content=None):
+  def _UpdateTryJobResult(self,
+                          status,
+                          master_name,
+                          builder_name,
+                          build_number,
+                          try_job_type,
+                          try_job_id,
+                          try_job_url,
+                          result_content=None):
     """Updates try job result based on response try job status and result."""
     result = {
         'report': result_content,
@@ -169,8 +156,7 @@ class MonitorTryJobPipeline(BasePipeline):
       result_to_update = try_job_result.compile_results
     else:
       result_to_update = try_job_result.test_results
-    if (result_to_update and
-        result_to_update[-1]['try_job_id'] == try_job_id):
+    if (result_to_update and result_to_update[-1]['try_job_id'] == try_job_id):
       result_to_update[-1].update(result)
     else:  # pragma: no cover
       # Normally result for current try job should've been saved in
@@ -184,8 +170,8 @@ class MonitorTryJobPipeline(BasePipeline):
 
   # Arguments number differs from overridden method - pylint: disable=W0221
   # TODO(chanli): Handle try job for test failures later.
-  def run(
-      self, master_name, builder_name, build_number, try_job_type, try_job_id):
+  def run(self, master_name, builder_name, build_number, try_job_type,
+          try_job_id):
     assert try_job_id
 
     timeout_hours = waterfall_config.GetTryJobSettings().get(
@@ -212,14 +198,15 @@ class MonitorTryJobPipeline(BasePipeline):
         else:  # pragma: no cover
           # Buildbucket has responded error more than 5 times, retry pipeline.
           _UpdateTryJobMetadata(try_job_data, start_time, build, error, False)
-          raise pipeline.Retry(
-              'Error "%s" occurred. Reason: "%s"' % (error.message,
-                                                     error.reason))
+          raise pipeline.Retry('Error "%s" occurred. Reason: "%s"' %
+                               (error.message, error.reason))
       elif build.status == BuildbucketBuild.COMPLETED:
         _UpdateTryJobMetadata(try_job_data, start_time, build, error, False)
-        result_to_update = self._UpdateTryJobResult(
-            BuildbucketBuild.COMPLETED, master_name, builder_name, build_number,
-            try_job_type, try_job_id, build.url, build.report)
+        result_to_update = self._UpdateTryJobResult(BuildbucketBuild.COMPLETED,
+                                                    master_name, builder_name,
+                                                    build_number, try_job_type,
+                                                    try_job_id, build.url,
+                                                    build.report)
         return result_to_update[-1]
       else:
         if allowed_response_error_times < max_error_times:
@@ -231,9 +218,9 @@ class MonitorTryJobPipeline(BasePipeline):
           # 'SCHEDULED' to 'COMPLETED' between queries, so start_time may be
           # unavailable.
           start_time = _MicrosecondsToDatetime(build.updated_time)
-          self._UpdateTryJobResult(
-              BuildbucketBuild.STARTED, master_name, builder_name, build_number,
-              try_job_type, try_job_id, build.url)
+          self._UpdateTryJobResult(BuildbucketBuild.STARTED, master_name,
+                                   builder_name, build_number, try_job_type,
+                                   try_job_id, build.url)
 
           # Update as much try job metadata as soon as possible to avoid data
           # loss in case of errors.
@@ -248,8 +235,7 @@ class MonitorTryJobPipeline(BasePipeline):
       if time.time() > deadline:  # pragma: no cover
         _UpdateTryJobMetadata(try_job_data, start_time, build, error, True)
         # Explicitly abort the whole pipeline.
-        raise pipeline.Abort(
-            'Try job %s timed out after %d hours.' % (
-                try_job_id, timeout_hours))
+        raise pipeline.Abort('Try job %s timed out after %d hours.' %
+                             (try_job_id, timeout_hours))
 
       time.sleep(pipeline_wait_seconds)  # pragma: no cover

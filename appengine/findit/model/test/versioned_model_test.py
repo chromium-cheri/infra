@@ -81,6 +81,7 @@ class VersionedModelTest(testing.AppengineTestCase):
       _Entity(key=ndb.Key('_EntityRoot', 1, '_Entity', 1), value=1).put()
       _Entity(key=ndb.Key('_EntityRoot', 1, '_Entity', 2), value=2).put()
       return original_ndb_transaction(func, **options)
+
     self.mock(ndb, 'transaction', MockNdbTransaction)
 
     entity = _Entity()
@@ -92,11 +93,13 @@ class VersionedModelTest(testing.AppengineTestCase):
     original_ndb_transaction = ndb.transaction
 
     calls = []
+
     def MockNdbTransaction(func, **options):
       if len(calls) < 1:
         calls.append(1)
         raise datastore_errors.Timeout()
       return original_ndb_transaction(func, **options)
+
     self.mock(ndb, 'transaction', MockNdbTransaction)
 
     entity = _Entity()
@@ -109,11 +112,13 @@ class VersionedModelTest(testing.AppengineTestCase):
     original_ndb_transaction = ndb.transaction
 
     calls = []
+
     def MockNdbTransaction(func, **options):
       if len(calls) < 1:
         calls.append(1)
         raise datastore_errors.BadRequestError()
       return original_ndb_transaction(func, **options)
+
     self.mock(ndb, 'transaction', MockNdbTransaction)
 
     entity = _Entity()

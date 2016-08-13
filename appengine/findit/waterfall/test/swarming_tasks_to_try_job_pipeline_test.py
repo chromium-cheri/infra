@@ -21,7 +21,6 @@ from waterfall.swarming_tasks_to_try_job_pipeline import (
 from waterfall.test import wf_testcase
 from waterfall.try_job_type import TryJobType
 
-
 _ISOLATED_SERVER = 'https://isolateserver.appspot.com'
 _ISOLATED_STORAGE_URL = 'isolateserver.storage.googleapis.com'
 _SAMPLE_FAILURE_LOG = {
@@ -37,12 +36,10 @@ _SAMPLE_FAILURE_LOG = {
                 {
                     'status': 'FAILURE',
                     'other_info': 'N/A'
-                },
-                {
+                }, {
                     'status': 'FAILURE',
                     'other_info': 'N/A'
-                },
-                {
+                }, {
                     'status': 'SUCCESS',
                     'other_info': 'N/A'
                 }
@@ -51,18 +48,15 @@ _SAMPLE_FAILURE_LOG = {
                 {
                     'status': 'FAILURE',
                     'other_info': 'N/A'
-                },
-                {
+                }, {
                     'status': 'FAILURE',
                     'other_info': 'N/A'
-                },
-                {
+                }, {
                     'status': 'FAILURE',
                     'other_info': 'N/A'
                 }
             ]
-        },
-        {
+        }, {
             'TestSuite1.test1': [
                 {
                     'status': 'SUCCESS',
@@ -90,19 +84,22 @@ class SwarmingTasksToTryJobPipelineTest(wf_testcase.WaterfallTestCase):
   app_module = pipeline_handlers._APP
 
   def _MockTriggerTryJobs(self, responses):
+
     def MockedTriggerTryJobs(*_):
       try_job_results = []
       for response in responses:
         if response.get('error'):  # pragma: no cover
-          try_job_results.append((
-              buildbucket_client.BuildbucketError(response['error']), None))
+          try_job_results.append(
+              (buildbucket_client.BuildbucketError(response['error']), None))
         else:
-          try_job_results.append((
-              None, buildbucket_client.BuildbucketBuild(response['build'])))
+          try_job_results.append(
+              (None, buildbucket_client.BuildbucketBuild(response['build'])))
       return try_job_results
+
     self.mock(buildbucket_client, 'TriggerTryJobs', MockedTriggerTryJobs)
 
   def _MockGetTryJobs(self, build_id):
+
     def MockedGetTryJobs(*_):
       data = {
           '1': {
@@ -165,16 +162,19 @@ class SwarmingTasksToTryJobPipelineTest(wf_testcase.WaterfallTestCase):
       try_job_results = []
       build_error = data.get(build_id)
       if build_error.get('error'):  # pragma: no cover
-        try_job_results.append((
-            buildbucket_client.BuildbucketError(build_error['error']), None))
+        try_job_results.append(
+            (buildbucket_client.BuildbucketError(build_error['error']), None))
       else:
-        try_job_results.append((
-            None, buildbucket_client.BuildbucketBuild(build_error['build'])))
+        try_job_results.append(
+            (None, buildbucket_client.BuildbucketBuild(build_error['build'])))
       return try_job_results
+
     self.mock(buildbucket_client, 'GetTryJobs', MockedGetTryJobs)
 
   def _MockGetChangeLog(self, revision):
+
     def MockedGetChangeLog(*_):
+
       class MockedChangeLog(object):
 
         def __init__(self, commit_position, code_review_url):
@@ -185,12 +185,16 @@ class SwarmingTasksToTryJobPipelineTest(wf_testcase.WaterfallTestCase):
       mock_change_logs['rev1'] = MockedChangeLog('1', 'url_1')
       mock_change_logs['rev2'] = MockedChangeLog('2', 'url_2')
       return mock_change_logs.get(revision)
+
     self.mock(GitRepository, 'GetChangeLog', MockedGetChangeLog)
 
   def _Mock_SendNotificationForCulpritPipeline(self):
+
     class Mocked_Pipeline(BasePipeline):
+
       def run(self, *args, **kwargs):  # unused arg - pylint: disable=W0612
         pass
+
     self.mock(send_notification_for_culprit_pipeline,
               'SendNotificationForCulpritPipeline', Mocked_Pipeline)
 
@@ -217,9 +221,9 @@ class SwarmingTasksToTryJobPipelineTest(wf_testcase.WaterfallTestCase):
     analysis = WfAnalysis.Create(master_name, builder_name, build_number)
     analysis.put()
 
-    root_pipeline = SwarmingTasksToTryJobPipeline(
-        master_name, builder_name, build_number, 'rev1', 'rev2', ['rev2'],
-        TryJobType.COMPILE)
+    root_pipeline = SwarmingTasksToTryJobPipeline(master_name, builder_name,
+                                                  build_number, 'rev1', 'rev2',
+                                                  ['rev2'], TryJobType.COMPILE)
     root_pipeline.start()
     self.execute_queued_tasks()
 
@@ -253,10 +257,8 @@ class SwarmingTasksToTryJobPipelineTest(wf_testcase.WaterfallTestCase):
     ]
 
     self.assertEqual(expected_try_job_results, try_job.compile_results)
-    self.assertEqual(analysis.result_status,
-                     result_status.FOUND_UNTRIAGED)
-    self.assertEqual(analysis.suspected_cls,
-                     [expected_suspected_cl])
+    self.assertEqual(analysis.result_status, result_status.FOUND_UNTRIAGED)
+    self.assertEqual(analysis.suspected_cls, [expected_suspected_cl])
 
   def testSuccessfullyScheduleNewTryJobForTest(self):
     master_name = 'm'
@@ -281,11 +283,13 @@ class SwarmingTasksToTryJobPipelineTest(wf_testcase.WaterfallTestCase):
       }
       mocked_result = swarming_task_results.get(task_id)
       return mocked_result
+
     self.mock(swarming_util, 'GetSwarmingTaskResultById',
               MockedGetSwarmingTaskResultById)
 
     def MockedGetSwarmingTaskFailureLog(*_):
       return _SAMPLE_FAILURE_LOG
+
     self.mock(swarming_util, 'GetSwarmingTaskFailureLog',
               MockedGetSwarmingTaskFailureLog)
 
@@ -304,17 +308,18 @@ class SwarmingTasksToTryJobPipelineTest(wf_testcase.WaterfallTestCase):
     self._MockGetChangeLog('rev1')
     self._Mock_SendNotificationForCulpritPipeline()
 
-    task = WfSwarmingTask.Create(
-        master_name, builder_name, build_number, 'a_test')
+    task = WfSwarmingTask.Create(master_name, builder_name, build_number,
+                                 'a_test')
     task.task_id = 'task_id1'
     task.put()
     WfTryJob.Create(master_name, builder_name, build_number).put()
     analysis = WfAnalysis.Create(master_name, builder_name, build_number)
     analysis.put()
 
-    root_pipeline = SwarmingTasksToTryJobPipeline(
-        master_name, builder_name, build_number, 'rev0', 'rev1', ['rev1'],
-        TryJobType.TEST, None, targeted_tests)
+    root_pipeline = SwarmingTasksToTryJobPipeline(master_name, builder_name,
+                                                  build_number, 'rev0', 'rev1',
+                                                  ['rev1'], TryJobType.TEST,
+                                                  None, targeted_tests)
     root_pipeline.start()
     self.execute_queued_tasks()
 
@@ -362,6 +367,5 @@ class SwarmingTasksToTryJobPipelineTest(wf_testcase.WaterfallTestCase):
     ]
 
     self.assertEqual(expected_try_job_results, try_job.test_results)
-    self.assertEqual(analysis.result_status,
-                     result_status.FOUND_UNTRIAGED)
+    self.assertEqual(analysis.result_status, result_status.FOUND_UNTRIAGED)
     self.assertEqual(analysis.suspected_cls, [expected_suspected_cl])

@@ -20,7 +20,8 @@ from model.crash.fracas_crash_analysis import FracasCrashAnalysis
 class FracasResultFeedbackTest(testing.AppengineTestCase):
   app_module = webapp2.WSGIApplication(
       [('/fracas-result-feedback',
-        fracas_result_feedback.FracasResultFeedback)], debug=True)
+        fracas_result_feedback.FracasResultFeedback)],
+      debug=True)
 
   def setUp(self):
     super(FracasResultFeedbackTest, self).setUp()
@@ -35,9 +36,10 @@ class FracasResultFeedbackTest(testing.AppengineTestCase):
     analysis.client_id = 'fracas'
     analysis.status = analysis_status.COMPLETED
     analysis.historical_metadata = [
-        {'chrome_version': '53.0.2748.0', 'cpm': 0},
-        {'chrome_version': '53.0.2749.0', 'cpm': 0},
-        {'chrome_version': '53.0.2750.0', 'cpm': 0.8}
+        {'chrome_version': '53.0.2748.0',
+         'cpm': 0}, {'chrome_version': '53.0.2749.0',
+                     'cpm': 0}, {'chrome_version': '53.0.2750.0',
+                                 'cpm': 0.8}
     ]
 
     suspected_cl = {

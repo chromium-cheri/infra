@@ -12,18 +12,17 @@ from testing_utils import testing
 class ParseUtilTest(testing.AppengineTestCase):
 
   def testGetFullPathForJavaFrame(self):
-    self.assertEqual(parse_util.GetFullPathForJavaFrame(
-        'classA.classB.function'), 'classA/classB.java')
+    self.assertEqual(
+        parse_util.GetFullPathForJavaFrame('classA.classB.function'),
+        'classA/classB.java')
     self.assertEqual(
         parse_util.GetFullPathForJavaFrame(
             'org.chromium.chrome.browser.file.function'),
         'src/chrome/android/java/src/org/chromium/chrome/browser/file.java')
 
   def testGetCrashedLineRange(self):
-    self.assertEqual(parse_util.GetCrashedLineRange('23'),
-                     [23])
-    self.assertEqual(parse_util.GetCrashedLineRange('23:2'),
-                     [23, 24, 25])
+    self.assertEqual(parse_util.GetCrashedLineRange('23'), [23])
+    self.assertEqual(parse_util.GetCrashedLineRange('23:2'), [23, 24, 25])
 
   def testGetDepPathAndNormalizedFilePath(self):
     deps = {'src/': Dependency('src/', 'https://repo', '1'),
@@ -54,6 +53,5 @@ class ParseUtilTest(testing.AppengineTestCase):
         ('src/', 'dummy/path/b.cc', parse_util.CHROMIUM_REPO_URL))
 
     self.assertEqual(
-        parse_util.GetDepPathAndNormalizedFilePath('a.java', deps,
-                                                   is_java=True),
-        ('', 'a.java', None))
+        parse_util.GetDepPathAndNormalizedFilePath(
+            'a.java', deps, is_java=True), ('', 'a.java', None))

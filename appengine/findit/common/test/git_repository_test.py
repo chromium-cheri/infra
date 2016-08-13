@@ -13,7 +13,6 @@ from common import git_repository
 from common import retry_http_client
 from common.change_log import ChangeLog
 
-
 COMMIT_MESSAGE = ('Add popover for snapshot canvas log.\n\n'
                   'Review URL: https://codereview.chromium.org/320423004\n\n'
                   'Review URL: https://codereview.chromium.org/328113005\n\n'
@@ -209,16 +208,14 @@ EXPECTED_FILE_BLAME_JSON = {
             'author_name': u'test2@chromium.org',
             'start': 1,
             'revision': u'584ae1f26b070150f65a03dba75fc8af6b6f6ece'
-        },
-        {
+        }, {
             'count': 1,
             'author_email': u'test3@chromium.org',
             'author_time': datetime(2014, 02, 06, 06, 02, 10),
             'author_name': u'test3@chromium.org',
             'start': 7,
             'revision': u'030b5d9bb7d6c9f673cd8f0c86d8f1e921de7076'
-        },
-        {
+        }, {
             'count': 1,
             'author_email': u'test2@chromium.org',
             'author_time': datetime(2013, 02, 11, 20, 18, 51),
@@ -386,17 +383,16 @@ class GitRepositoryTest(testing.AppengineTestCase):
     self.assertEqual(self.repo_url, git_repo2.repo_url)
 
   def testMalformattedJsonReponse(self):
-    self.http_client_for_git.SetResponseForUrl(
-        '%s/+/%s?format=json' % (self.repo_url, 'aaa'), 'abcde{"a": 1}')
-    self.assertRaisesRegexp(
-        Exception, re.escape('Response does not begin with )]}\'\n'),
-        self.git_repo.GetChangeLog, 'aaa')
+    self.http_client_for_git.SetResponseForUrl('%s/+/%s?format=json' %
+                                               (self.repo_url, 'aaa'),
+                                               'abcde{"a": 1}')
+    self.assertRaisesRegexp(Exception,
+                            re.escape('Response does not begin with )]}\'\n'),
+                            self.git_repo.GetChangeLog, 'aaa')
 
   def testGetChangeLog(self):
-    self.http_client_for_git.SetResponseForUrl(
-        '%s/+/%s?format=json' % (
-            self.repo_url, 'bcfd5a12eea05588aee98b7cf7e032d8cb5b58bb'),
-        COMMIT_LOG)
+    self.http_client_for_git.SetResponseForUrl('%s/+/%s?format=json' % (
+        self.repo_url, 'bcfd5a12eea05588aee98b7cf7e032d8cb5b58bb'), COMMIT_LOG)
 
     self.assertIsNone(self.git_repo.GetChangeLog('not_existing_revision'))
 
@@ -406,21 +402,22 @@ class GitRepositoryTest(testing.AppengineTestCase):
 
   def testUnknownChangeType(self):
     self.http_client_for_git.SetResponseForUrl(
-        '%s/+/%s?format=json' % (
-            self.repo_url, 'bcfd5a12eea05588aee98b7cf7e032d8cb5b58bb'),
+        '%s/+/%s?format=json' % (self.repo_url,
+                                 'bcfd5a12eea05588aee98b7cf7e032d8cb5b58bb'),
         COMMIT_LOG_WITH_UNKNOWN_FILE_CHANGE_TYPE)
-    self.assertRaisesRegexp(
-        Exception, 'Unknown change type "unknown_change_type"',
-        self.git_repo.GetChangeLog, 'bcfd5a12eea05588aee98b7cf7e032d8cb5b58bb')
+    self.assertRaisesRegexp(Exception,
+                            'Unknown change type "unknown_change_type"',
+                            self.git_repo.GetChangeLog,
+                            'bcfd5a12eea05588aee98b7cf7e032d8cb5b58bb')
 
   def testGetChangeDiff(self):
     self.assertIsNone(self.git_repo.GetChangeDiff('not_existing_revision'))
 
     git_revision = 'dummy_abcd1234'
     original_diff = 'dummy diff'
-    self.http_client_for_git.SetResponseForUrl(
-        '%s/+/%s%%5E%%21/?format=text' % (self.repo_url, git_revision),
-        base64.b64encode(original_diff))
+    self.http_client_for_git.SetResponseForUrl('%s/+/%s%%5E%%21/?format=text' %
+                                               (self.repo_url, git_revision),
+                                               base64.b64encode(original_diff))
     diff = self.git_repo.GetChangeDiff(git_revision)
     self.assertEqual(original_diff, diff)
 
@@ -456,18 +453,17 @@ class GitRepositoryTest(testing.AppengineTestCase):
     self.assertEqual(expected_datetime, utc_datetime)
 
   def testGetRevertedRevision(self):
-    message = (
-        'Revert of test1\n\nReason for revert:\nrevert test1\n\n'
-        'Original issue\'s description:\n> test 1\n>\n'
-        '> description of test 1.\n>\n> BUG=none\n> TEST=none\n'
-        '> R=test@chromium.org\n> TBR=test@chromium.org\n>\n'
-        '> Committed: https://chromium.googlesource.com/chromium/src/+/'
-        'c9cc182781484f9010f062859cda048afefefefe\n'
-        '> Cr-Commit-Position: refs/heads/master@{#341992}\n\n'
-        'TBR=test@chromium.org\nNOPRESUBMIT=true\nNOTREECHECKS=true\n'
-        'NOTRY=true\nBUG=none\n\n'
-        'Review URL: https://codereview.chromium.org/1278653002\n\n'
-        'Cr-Commit-Position: refs/heads/master@{#342013}\n')
+    message = ('Revert of test1\n\nReason for revert:\nrevert test1\n\n'
+               'Original issue\'s description:\n> test 1\n>\n'
+               '> description of test 1.\n>\n> BUG=none\n> TEST=none\n'
+               '> R=test@chromium.org\n> TBR=test@chromium.org\n>\n'
+               '> Committed: https://chromium.googlesource.com/chromium/src/+/'
+               'c9cc182781484f9010f062859cda048afefefefe\n'
+               '> Cr-Commit-Position: refs/heads/master@{#341992}\n\n'
+               'TBR=test@chromium.org\nNOPRESUBMIT=true\nNOTREECHECKS=true\n'
+               'NOTRY=true\nBUG=none\n\n'
+               'Review URL: https://codereview.chromium.org/1278653002\n\n'
+               'Cr-Commit-Position: refs/heads/master@{#342013}\n')
 
     reverted_revision = self.git_repo.GetRevertedRevision(message)
     self.assertEqual('c9cc182781484f9010f062859cda048afefefefe',
@@ -496,24 +492,20 @@ class GitRepositoryTest(testing.AppengineTestCase):
                      reverted_revision)
 
   def testGetRevertedRevisionNoRevertedCL(self):
-    message = (
-        'Test for not revert cl\n\n'
-        'TBR=test@chromium.org\nNOPRESUBMIT=true\n'
-        'NOTREECHECKS=true\nNOTRY=true\nBUG=424661\n\n'
-        'Review URL: https://codereview.chromium.org/1161773008\n\n'
-        'Cr-Commit-Position: refs/heads/master@{#332062}\n')
+    message = ('Test for not revert cl\n\n'
+               'TBR=test@chromium.org\nNOPRESUBMIT=true\n'
+               'NOTREECHECKS=true\nNOTRY=true\nBUG=424661\n\n'
+               'Review URL: https://codereview.chromium.org/1161773008\n\n'
+               'Cr-Commit-Position: refs/heads/master@{#332062}\n')
 
     reverted_revision = self.git_repo.GetRevertedRevision(message)
     self.assertIsNone(reverted_revision)
 
   def testGetCommitsBetweenRevisions(self):
+
     def _MockSendRequestForJsonResponse(*_):
-      return {
-          'log': [
-              {'commit': '3'},
-              {'commit': '2'},
-              {'commit': '1'}]
-      }
+      return {'log': [{'commit': '3'}, {'commit': '2'}, {'commit': '1'}]}
+
     self.mock(git_repository.GitRepository, '_SendRequestForJsonResponse',
               _MockSendRequestForJsonResponse)
     expected_commits = ['3', '2', '1']
@@ -521,8 +513,10 @@ class GitRepositoryTest(testing.AppengineTestCase):
     self.assertEqual(expected_commits, actual_commits)
 
   def testGetCommitsBetweenRevisionsWithEmptyData(self):
+
     def _MockSendRequestForJsonResponse(*_):
       return None
+
     self.mock(git_repository.GitRepository, '_SendRequestForJsonResponse',
               _MockSendRequestForJsonResponse)
     expected_commits = []
@@ -530,13 +524,10 @@ class GitRepositoryTest(testing.AppengineTestCase):
     self.assertEqual(expected_commits, actual_commits)
 
   def testGetCommitsBetweenRevisionsWithIncompleteData(self):
+
     def _MockSendRequestForJsonResponse(*_):
-      return {
-          'log': [
-              {'commit': '1'},
-              {'something_else': '2'}
-          ]
-      }
+      return {'log': [{'commit': '1'}, {'something_else': '2'}]}
+
     self.mock(git_repository.GitRepository, '_SendRequestForJsonResponse',
               _MockSendRequestForJsonResponse)
     expected_commits = ['1']
@@ -544,22 +535,13 @@ class GitRepositoryTest(testing.AppengineTestCase):
     self.assertEqual(expected_commits, actual_commits)
 
   def testGetCommitsBetweenRevisionsWithPaging(self):
+
     def _MockSendRequestForJsonResponse(*args, **_):
       url = args[1]
       if '0..3' in url:
-        return {
-            'log': [
-                {'commit': '3'},
-                {'commit': '2'}
-            ],
-            'next': '1'
-        }
+        return {'log': [{'commit': '3'}, {'commit': '2'}], 'next': '1'}
       else:
-        return {
-            'log': [
-                {'commit': '1'}
-            ]
-        }
+        return {'log': [{'commit': '1'}]}
 
     self.mock(git_repository.GitRepository, '_SendRequestForJsonResponse',
               _MockSendRequestForJsonResponse)
@@ -568,6 +550,7 @@ class GitRepositoryTest(testing.AppengineTestCase):
     self.assertEqual(expected_commits, actual_commits)
 
   def testGetChangeLogs(self):
+
     def _MockSendRequestForJsonResponse(*_, **kargs):
       self.assertTrue(bool(kargs))
       return {'log': [json.loads(COMMIT_LOG[5:])]}

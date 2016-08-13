@@ -9,7 +9,6 @@ from common import deps_parser
 from common import git_repository
 from common import http_client_appengine
 
-
 _CHROMIUM_ROOT_DIR = 'src/'
 _CHROMIUM_REPO_MASTER = 'https://chromium.googlesource.com/chromium/src.git'
 
@@ -31,8 +30,8 @@ class DEPSDownloader(deps_parser.DEPSLoader):
   """Downloads DEPS from remote Git repo."""
 
   def __init__(self, check_deps_git_first=False):
-    """
-    Args:
+    """Args:
+
       check_deps_git_first (bool): If True, use .DEPS.git instead of DEPS.
     """
     self.check_deps_git_first = check_deps_git_first
@@ -55,9 +54,8 @@ class DEPSDownloader(deps_parser.DEPSLoader):
       content = repo.GetSource(deps_file, revision)
 
     if content is None:
-      raise Exception(
-          'Failed to pull %s file from %s, at revision %s.' % (
-              deps_file, repo_url, revision))
+      raise Exception('Failed to pull %s file from %s, at revision %s.' %
+                      (deps_file, repo_url, revision))
 
     return content
 
@@ -84,11 +82,11 @@ def GetChromeDependency(revision, platform, check_deps_git_first=False):
     deps_repo_info['deps_repo_revision'] = 'master'
     deps_repo_info['deps_file'] = 'releases/%s/DEPS' % revision
 
-  root_dep = dependency.Dependency(
-      _CHROMIUM_ROOT_DIR, _CHROMIUM_REPO_MASTER, revision, **deps_repo_info)
+  root_dep = dependency.Dependency(_CHROMIUM_ROOT_DIR, _CHROMIUM_REPO_MASTER,
+                                   revision, **deps_repo_info)
 
-  deps_parser.UpdateDependencyTree(
-      root_dep, [platform], DEPSDownloader(check_deps_git_first))
+  deps_parser.UpdateDependencyTree(root_dep, [platform],
+                                   DEPSDownloader(check_deps_git_first))
 
   dependencies = {}
 
@@ -106,8 +104,11 @@ def GetChromeDependency(revision, platform, check_deps_git_first=False):
   return dependencies
 
 
-def GetChromiumDEPSRolls(old_cr_revision, new_cr_revision, platform,
-                         check_deps_git_first=False, skip_chromium_roll=True):
+def GetChromiumDEPSRolls(old_cr_revision,
+                         new_cr_revision,
+                         platform,
+                         check_deps_git_first=False,
+                         skip_chromium_roll=True):
   """Returns a list of dependency rolls between the given Chromium revisions.
 
   Args:
@@ -123,10 +124,10 @@ def GetChromiumDEPSRolls(old_cr_revision, new_cr_revision, platform,
   Returns:
     A list of DependencyRoll objects in the revision range.
   """
-  old_deps = GetChromeDependency(
-      old_cr_revision, platform, check_deps_git_first)
-  new_deps = GetChromeDependency(
-      new_cr_revision, platform, check_deps_git_first)
+  old_deps = GetChromeDependency(old_cr_revision, platform,
+                                 check_deps_git_first)
+  new_deps = GetChromeDependency(new_cr_revision, platform,
+                                 check_deps_git_first)
 
   rolls = []
 
@@ -140,14 +141,14 @@ def GetChromiumDEPSRolls(old_cr_revision, new_cr_revision, platform,
 
     if old_revision != new_dep.revision:
       rolls.append(
-          dependency.DependencyRoll(
-              path, new_dep.repo_url, old_revision, new_dep.revision))
+          dependency.DependencyRoll(path, new_dep.repo_url, old_revision,
+                                    new_dep.revision))
 
   for path, old_dep in old_deps.iteritems():
     if path not in new_deps:
       rolls.append(
-          dependency.DependencyRoll(
-              path, old_dep.repo_url, old_dep.revision, None))
+          dependency.DependencyRoll(path, old_dep.repo_url, old_dep.revision,
+                                    None))
 
   return rolls
 
@@ -165,8 +166,8 @@ def GetDEPSRollsDict(old_cr_revision, new_cr_revision, platform):
   Returns:
     A dict, mapping dep path to its DependencyRoll.
   """
-  deps_rolls = GetChromiumDEPSRolls(old_cr_revision, new_cr_revision, platform,
-                                    skip_chromium_roll=False)
+  deps_rolls = GetChromiumDEPSRolls(
+      old_cr_revision, new_cr_revision, platform, skip_chromium_roll=False)
 
   deps_rolls_dict = {}
 

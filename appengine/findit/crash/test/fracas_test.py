@@ -20,6 +20,7 @@ from crash.test.crash_testcase import CrashTestCase
 class FracasTest(CrashTestCase):
 
   def testFindCulpritForChromeCrashEmptyStacktrace(self):
+
     def _MockGetChromeDependency(*_):
       return {}
 
@@ -30,17 +31,18 @@ class FracasTest(CrashTestCase):
     self.mock(fracas_parser.FracasParser, 'Parse', _MockParse)
 
     expected_results = {'found': False}
-    expected_tag = {'found_suspects': False,
-                    'has_regression_range': False}
+    expected_tag = {'found_suspects': False, 'has_regression_range': False}
 
     results, tag = fracas.FindCulpritForChromeCrash(
         'signature', 'win', 'frame1\nframe2', '50.0.1234.0',
-        [{'chrome_version': '50.0.1234.0', 'cpm': 0.6}])
+        [{'chrome_version': '50.0.1234.0',
+          'cpm': 0.6}])
 
     self.assertEqual(expected_results, results)
     self.assertEqual(expected_tag, tag)
 
   def testFindCulpritForChromeCrash(self):
+
     def _MockGetChromeDependency(*_):
       return {}
 
@@ -59,6 +61,7 @@ class FracasTest(CrashTestCase):
       return {'src/': DependencyRoll('src/', 'https://repo', '1', '2')}
 
     dummy_match_result = MatchResult(self.GetDummyChangeLog(), 'src/')
+
     def _MockFindItForCrash(*args):
       regression_deps_rolls = args[1]
       if regression_deps_rolls:
@@ -87,39 +90,40 @@ class FracasTest(CrashTestCase):
 
     results, tag = fracas.FindCulpritForChromeCrash(
         'signature', 'win', 'frame1\nframe2', '50.0.1234.0',
-        [{'chrome_version': '50.0.1234.0', 'cpm': 0.6}])
+        [{'chrome_version': '50.0.1234.0',
+          'cpm': 0.6}])
 
     expected_results = {
-          'found': True,
-          'suspected_project': '',
-          'suspected_components': [],
-          'suspected_cls': [dummy_match_result.ToDict()],
-          'regression_range': ('50.0.1233.0', '50.0.1234.0'),
+        'found': True,
+        'suspected_project': '',
+        'suspected_components': [],
+        'suspected_cls': [dummy_match_result.ToDict()],
+        'regression_range': ('50.0.1233.0', '50.0.1234.0'),
     }
     expected_tag = {
-          'found_suspects': True,
-          'has_regression_range': True,
-          'solution': 'core_algorithm',
+        'found_suspects': True,
+        'has_regression_range': True,
+        'solution': 'core_algorithm',
     }
 
     self.assertEqual(expected_results, results)
     self.assertEqual(expected_tag, tag)
 
-    results, tag = fracas.FindCulpritForChromeCrash(
-        'signature', 'win', 'frame1\nframe2', '50.0.1234.0',
-        [])
+    results, tag = fracas.FindCulpritForChromeCrash('signature', 'win',
+                                                    'frame1\nframe2',
+                                                    '50.0.1234.0', [])
 
     expected_results = {
-          'found': False,
-          'suspected_project': '',
-          'suspected_components': [],
-          'suspected_cls': [],
-          'regression_range': None
+        'found': False,
+        'suspected_project': '',
+        'suspected_components': [],
+        'suspected_cls': [],
+        'regression_range': None
     }
     expected_tag = {
-          'found_suspects': False,
-          'has_regression_range': False,
-          'solution': 'core_algorithm',
+        'found_suspects': False,
+        'has_regression_range': False,
+        'solution': 'core_algorithm',
     }
 
     self.assertEqual(expected_results, results)

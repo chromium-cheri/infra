@@ -8,7 +8,6 @@ import re
 
 from crash.type_enums import CallStackFormatType, CallStackLanguageType
 
-
 GENERATED_CODE_FILE_PATH_PATTERN = re.compile(r'.*out/[^/]+/gen/')
 THIRD_PARTY_FILE_PATH_MARKER = 'third_party'
 CHROMIUM_REPO_URL = 'https://chromium.googlesource.com/chromium/src.git'

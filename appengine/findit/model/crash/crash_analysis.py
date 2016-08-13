@@ -35,8 +35,7 @@ class CrashAnalysis(ndb.Model):
   pipeline_status_path = ndb.StringProperty(indexed=False)
 
   # The status of the analysis.
-  status = ndb.IntegerProperty(
-      default=analysis_status.PENDING, indexed=False)
+  status = ndb.IntegerProperty(default=analysis_status.PENDING, indexed=False)
 
   # When the analysis was requested.
   requested_time = ndb.DateTimeProperty(indexed=True)
@@ -120,8 +119,7 @@ class CrashAnalysis(ndb.Model):
 
   @property
   def completed(self):
-    return self.status in (
-        analysis_status.COMPLETED, analysis_status.ERROR)
+    return self.status in (analysis_status.COMPLETED, analysis_status.ERROR)
 
   @property
   def failed(self):

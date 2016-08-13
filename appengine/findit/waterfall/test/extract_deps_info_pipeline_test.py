@@ -15,6 +15,7 @@ class ExtractDEPSInfoPipelineTest(testing.AppengineTestCase):
   app_module = pipeline_handlers._APP
 
   def testExtractDEPSInfo(self):
+
     def MockGetChromeDependency(revision, os_platform, _=False):
       self.assertEqual('unix', os_platform)
       if revision == 'rev2':
@@ -86,9 +87,7 @@ class ExtractDEPSInfoPipelineTest(testing.AppengineTestCase):
     self.assertEqual(expected_deps_info, deps_info)
 
   def testBailOutIfNotAFailedBuild(self):
-    failure_info = {
-        'failed': False,
-    }
+    failure_info = {'failed': False,}
     change_logs = {}
     expected_deps_info = {
         'deps': {},

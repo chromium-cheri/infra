@@ -23,8 +23,9 @@ class FracasCrashAnalysis(CrashAnalysis):
 
   @staticmethod
   def _CreateKey(crash_identifiers):
-    return ndb.Key('FracasCrashAnalysis', hashlib.sha1(
-        json.dumps(crash_identifiers, sort_keys=True)).hexdigest())
+    return ndb.Key('FracasCrashAnalysis',
+                   hashlib.sha1(json.dumps(
+                       crash_identifiers, sort_keys=True)).hexdigest())
 
   @classmethod
   def Get(cls, crash_identifiers):

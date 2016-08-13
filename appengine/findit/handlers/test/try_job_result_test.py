@@ -11,8 +11,10 @@ from waterfall import buildbot
 
 
 class TryJobResultTest(testing.AppengineTestCase):
-  app_module = webapp2.WSGIApplication([
-      ('/try-job-result', try_job_result.TryJobResult),], debug=True)
+  app_module = webapp2.WSGIApplication(
+      [
+          ('/try-job-result', try_job_result.TryJobResult),
+      ], debug=True)
 
   def setUp(self):
     super(TryJobResultTest, self).setUp()
@@ -21,10 +23,9 @@ class TryJobResultTest(testing.AppengineTestCase):
     self.build_number = 121
     self.mock_current_user(user_email='test@chromium.org', is_admin=True)
 
-
   def testTryJobResultHandler(self):
-    build_url = buildbot.CreateBuildUrl(
-        self.master_name, self.builder_name, self.build_number)
+    build_url = buildbot.CreateBuildUrl(self.master_name, self.builder_name,
+                                        self.build_number)
     response = self.test_app.get('/try-job-result', params={'url': build_url})
     expected_results = {}
 

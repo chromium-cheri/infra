@@ -22,18 +22,22 @@ def _TriggerNewAnalysesOnDemand(builds):
 
     # TODO(stgao): make builder_alerts send information of whether a build
     # is completed.
-    build = build_util.DownloadBuildData(
-        master_name, builder_name, build_number)
+    build = build_util.DownloadBuildData(master_name, builder_name,
+                                         build_number)
     if not build or not build.data:
       continue  # Skip the build, wait for next request to recheck.
 
-    build_info = buildbot.ExtractBuildInfo(
-        master_name, builder_name, build_number, build.data)
+    build_info = buildbot.ExtractBuildInfo(master_name, builder_name,
+                                           build_number, build.data)
 
     build_failure_analysis_pipelines.ScheduleAnalysisIfNeeded(
-        master_name, builder_name, build_number, failed_steps=failed_steps,
+        master_name,
+        builder_name,
+        build_number,
+        failed_steps=failed_steps,
         build_completed=build_info.completed,
-        force=False, queue_name=constants.WATERFALL_ANALYSIS_QUEUE)
+        force=False,
+        queue_name=constants.WATERFALL_ANALYSIS_QUEUE)
 
 
 class TriggerAnalyses(BaseHandler):

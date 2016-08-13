@@ -13,7 +13,6 @@ import cloudstorage as gcs
 
 from waterfall.build_info import BuildInfo
 
-
 _MASTER_URL_PATTERN = re.compile(r'^https?://build\.chromium\.org/p/([^/]+)'
                                  '(/.*)?$')
 
@@ -98,28 +97,31 @@ def CreateStdioLogUrl(master_name, builder_name, build_number, step_name):
   builder_name = urllib.quote(builder_name)
   step_name = urllib.quote(step_name)
   return ('https://build.chromium.org/p/%s/builders/%s/builds/%s/'
-          'steps/%s/logs/stdio/text') % (
-              master_name, builder_name, build_number, step_name)
+          'steps/%s/logs/stdio/text') % (master_name, builder_name,
+                                         build_number, step_name)
 
 
 def CreateGtestResultPath(master_name, builder_name, build_number, step_name):
-  return ('/chrome-gtest-results/buildbot/%s/%s/%s/%s.json.gz') % (
-      master_name, builder_name, build_number, step_name)
+  return ('/chrome-gtest-results/buildbot/%s/%s/%s/%s.json.gz') % (master_name,
+                                                                   builder_name,
+                                                                   build_number,
+                                                                   step_name)
 
 
-def GetBuildDataFromBuildMaster(master_name,
-                                builder_name, build_number, http_client):
+def GetBuildDataFromBuildMaster(master_name, builder_name, build_number,
+                                http_client):
   """Returns the json-format data of the build from buildbot json API."""
   status_code, data = http_client.Get(
-      CreateBuildUrl(master_name, builder_name, build_number, json_api=True))
+      CreateBuildUrl(
+          master_name, builder_name, build_number, json_api=True))
   if status_code != 200:
     return None
   else:
     return data
 
 
-def GetBuildDataFromArchive(master_name,
-                            builder_name, build_number, http_client):
+def GetBuildDataFromArchive(master_name, builder_name, build_number,
+                            http_client):
   """Returns the json-format data of the build from build archive."""
   status_code, data = http_client.Get(
       CreateArchivedBuildUrl(master_name, builder_name, build_number))
@@ -129,8 +131,8 @@ def GetBuildDataFromArchive(master_name,
     return data
 
 
-def GetStepStdio(master_name, builder_name, build_number,
-                 step_name, http_client):
+def GetStepStdio(master_name, builder_name, build_number, step_name,
+                 http_client):
   """Returns the raw string of stdio of the specified step."""
   status_code, data = http_client.Get(
       CreateStdioLogUrl(master_name, builder_name, build_number, step_name))
@@ -140,12 +142,12 @@ def GetStepStdio(master_name, builder_name, build_number,
     return data
 
 
-def GetGtestResultLog(
-    master_name, builder_name, build_number, step_name):  # pragma: no cover
+def GetGtestResultLog(master_name, builder_name, build_number,
+                      step_name):  # pragma: no cover
   """Returns the content of the gtest json results for the gtest-based step."""
   try:
-    archived_log_path = CreateGtestResultPath(
-        master_name, builder_name, build_number, step_name)
+    archived_log_path = CreateGtestResultPath(master_name, builder_name,
+                                              build_number, step_name)
     with contextlib.closing(gcs.open(archived_log_path)) as gtest_result_file:
       with gzip.GzipFile(fileobj=gtest_result_file) as unzipped_gtest_file:
         return unzipped_gtest_file.read()

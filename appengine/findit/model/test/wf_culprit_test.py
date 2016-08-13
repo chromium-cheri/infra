@@ -11,6 +11,7 @@ from model.wf_culprit import WfCulprit
 
 
 class WfCulpritTest(unittest.TestCase):
+
   def testProjectName(self):
     culprit = WfCulprit.Create('chromium', 'r1', 123)
     self.assertEqual('chromium', culprit.project_name)

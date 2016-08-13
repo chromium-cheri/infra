@@ -13,6 +13,7 @@ from model import triage_status
 
 
 class CrashAnalysisTest(unittest.TestCase):
+
   def testCrashAnalysisStatusIsCompleted(self):
     for status in (analysis_status.COMPLETED, analysis_status.ERROR):
       analysis = CrashAnalysis()

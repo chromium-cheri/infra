@@ -21,9 +21,9 @@ class ProcessFlakeSwarmingTaskResultPipeline(
   """
 
   # Arguments number differs from overridden method - pylint: disable=W0221
-  def _CheckTestsRunStatuses(self, output_json, master_name,
-                             builder_name, build_number, step_name,
-                             master_build_number, test_name):
+  def _CheckTestsRunStatuses(self, output_json, master_name, builder_name,
+                             build_number, step_name, master_build_number,
+                             test_name):
     """Checks result status for each test run and saves the numbers accordingly.
 
     Args:
@@ -50,8 +50,9 @@ class ProcessFlakeSwarmingTaskResultPipeline(
     master_flake_analysis = MasterFlakeAnalysis.Get(master_name, builder_name,
                                                     master_build_number,
                                                     step_name, test_name)
-    flake_swarming_task = FlakeSwarmingTask.Get(
-        master_name, builder_name, build_number, step_name, test_name)
+    flake_swarming_task = FlakeSwarmingTask.Get(master_name, builder_name,
+                                                build_number, step_name,
+                                                test_name)
 
     successes = 0
     tries = 0
@@ -72,16 +73,15 @@ class ProcessFlakeSwarmingTaskResultPipeline(
     master_flake_analysis.put()
     return tests_statuses
 
-  def _GetArgs(self, master_name, builder_name, build_number,
-               step_name, *args):
+  def _GetArgs(self, master_name, builder_name, build_number, step_name, *args):
     master_build_number = args[0]
     test_name = args[1]
     return (master_name, builder_name, build_number, step_name,
             master_build_number, test_name)
 
   # Unused Argument - pylint: disable=W0612,W0613
-  def _GetSwarmingTask(self, master_name, builder_name, build_number,
-                       step_name, master_build_number, test_name):
+  def _GetSwarmingTask(self, master_name, builder_name, build_number, step_name,
+                       master_build_number, test_name):
     # Get the appropriate kind of Swarming Task (Flake).
-    return FlakeSwarmingTask.Get(master_name, builder_name,
-                                 build_number, step_name, test_name)
+    return FlakeSwarmingTask.Get(master_name, builder_name, build_number,
+                                 step_name, test_name)

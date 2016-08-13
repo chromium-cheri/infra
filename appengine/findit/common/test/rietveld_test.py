@@ -69,7 +69,7 @@ class RietveldTest(testing.AppengineTestCase):
       self.assertEqual(expected_issue_number, issue_number)
 
   def testEncodeMultipartFormData(self):
-    content_type, body = self.rietveld._EncodeMultipartFormData({'a':'b'})
+    content_type, body = self.rietveld._EncodeMultipartFormData({'a': 'b'})
     expected_content_type = (
         'multipart/form-data; boundary=-F-I-N-D-I-T-M-E-S-S-A-G-E-')
     expected_body = textwrap.dedent("""

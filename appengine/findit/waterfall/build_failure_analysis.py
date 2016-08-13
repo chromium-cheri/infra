@@ -107,17 +107,42 @@ def _NormalizeObjectFilePath(file_path):
 
 _COMMON_SUFFIXES = [
     'impl',
-    'browser_tests', 'browser_test', 'browsertest', 'browsertests',
-    'unittests', 'unittest', 'tests', 'test',
-    'gcc', 'msvc',
-    'arm', 'arm64', 'mips', 'portable', 'x86',
-    'android', 'ios', 'linux', 'mac', 'ozone', 'posix', 'win',
-    'aura', 'x', 'x11',
+    'browser_tests',
+    'browser_test',
+    'browsertest',
+    'browsertests',
+    'unittests',
+    'unittest',
+    'tests',
+    'test',
+    'gcc',
+    'msvc',
+    'arm',
+    'arm64',
+    'mips',
+    'portable',
+    'x86',
+    'android',
+    'ios',
+    'linux',
+    'mac',
+    'ozone',
+    'posix',
+    'win',
+    'aura',
+    'x',
+    'x11',
 ]
 
 _COMMON_TEST_SUFFIXES = [
-    'browser_tests', 'browser_test', 'browsertest', 'browsertests',
-    'unittests', 'unittest', 'tests', 'test',
+    'browser_tests',
+    'browser_test',
+    'browsertest',
+    'browsertests',
+    'unittests',
+    'unittest',
+    'tests',
+    'test',
 ]
 
 _COMMON_SUFFIX_PATTERNS = [
@@ -129,16 +154,15 @@ _COMMON_TEST_SUFFIX_PATTERNS = [
 ]
 
 _RELATED_FILETYPES = [
-    ['h', 'hh' 'c', 'cc', 'cpp', 'm', 'mm', 'o', 'obj'],
-    ['py', 'pyc'],
-    ['gyp', 'gypi']
+    ['h', 'hh'
+     'c', 'cc', 'cpp', 'm', 'mm', 'o', 'obj'], ['py', 'pyc'], ['gyp', 'gypi']
 ]
 
 
 def _AreBothFilesTestRelated(changed_src_file_path, file_in_log_path):
   """Tests if both file names contain test-related suffixes."""
-  changed_file_name = os.path.splitext(
-      os.path.basename(changed_src_file_path))[0]
+  changed_file_name = os.path.splitext(os.path.basename(changed_src_file_path))[
+      0]
   file_in_log_name = os.path.splitext(os.path.basename(file_in_log_path))[0]
 
   is_changed_file_test_related = False
@@ -209,8 +233,9 @@ def _IsRelated(changed_src_file_path, file_path):
   if _AreBothFilesTestRelated(changed_src_file_path, file_path):
     return False
 
-  if _IsSameFile(_StripExtensionAndCommonSuffix(changed_src_file_path),
-                 _StripExtensionAndCommonSuffix(file_path)):
+  if _IsSameFile(
+      _StripExtensionAndCommonSuffix(changed_src_file_path),
+      _StripExtensionAndCommonSuffix(file_path)):
     return True
 
   return False
@@ -239,8 +264,12 @@ class _Justification(object):
   def score(self):
     return self._score
 
-  def AddFileChange(self, change_action, changed_src_file_path,
-                    file_path_in_log, score, num_file_name_occurrences,
+  def AddFileChange(self,
+                    change_action,
+                    changed_src_file_path,
+                    file_path_in_log,
+                    score,
+                    num_file_name_occurrences,
                     changed_line_numbers=None):
     """Adds a suspected file change.
 
@@ -259,16 +288,16 @@ class _Justification(object):
       file_path_in_log = os.path.basename(file_path_in_log)
 
     if changed_src_file_path != file_path_in_log:
-      hint = '%s %s (%s was in log)' % (
-          change_action, changed_src_file_path, file_path_in_log)
+      hint = '%s %s (%s was in log)' % (change_action, changed_src_file_path,
+                                        file_path_in_log)
     else:
       if changed_line_numbers:
         hint = '%s %s[%s] (and it was in log)' % (
             change_action, changed_src_file_path,
             ', '.join(map(str, changed_line_numbers)))
       else:
-        hint = '%s %s (and it was in log)' % (
-            change_action, changed_src_file_path)
+        hint = '%s %s (and it was in log)' % (change_action,
+                                              changed_src_file_path)
 
     self._hints[hint] += score
     self._score += score
@@ -286,21 +315,22 @@ class _Justification(object):
 
     if roll_file_change_type == ChangeType.ADD:
       hint = ('%s dependency %s with changes in %s '
-              '(and %s(added) was in log)' % (
-                  change_action, dep_path, url_to_changes_in_roll,
-                  file_path_in_log))
+              '(and %s(added) was in log)' % (change_action, dep_path,
+                                              url_to_changes_in_roll,
+                                              file_path_in_log))
     elif roll_file_change_type == ChangeType.DELETE:
       hint = ('%s dependency %s with changes in %s '
-              '(and %s(deleted) was in log)' % (
-                  change_action, dep_path, url_to_changes_in_roll,
-                  file_path_in_log))
+              '(and %s(deleted) was in log)' % (change_action, dep_path,
+                                                url_to_changes_in_roll,
+                                                file_path_in_log))
     elif changed_line_numbers:
-      hint = ('%s dependency %s with changes in %s (and %s[%s] was in log)' % (
-          change_action, dep_path, url_to_changes_in_roll, file_path_in_log,
-          ', '.join(map(str, changed_line_numbers))))
+      hint = ('%s dependency %s with changes in %s (and %s[%s] was in log)' %
+              (change_action, dep_path, url_to_changes_in_roll,
+               file_path_in_log, ', '.join(map(str, changed_line_numbers))))
     else:
-      hint = ('%s dependency %s with changes in %s (and %s was in log)' % (
-          change_action, dep_path, url_to_changes_in_roll, file_path_in_log))
+      hint = ('%s dependency %s with changes in %s (and %s was in log)' %
+              (change_action, dep_path, url_to_changes_in_roll,
+               file_path_in_log))
 
     self._hints[hint] = score
     self._score += score
@@ -312,12 +342,8 @@ class _Justification(object):
     }
 
 
-def _CheckFile(touched_file,
-               file_path_in_log,
-               justification,
-               file_name_occurrences,
-               line_numbers,
-               repo_info,
+def _CheckFile(touched_file, file_path_in_log, justification,
+               file_name_occurrences, line_numbers, repo_info,
                suspected_revision):
   """Checks if the given files are related and updates the justification.
 
@@ -341,8 +367,10 @@ def _CheckFile(touched_file,
     score = 0
     changed_line_numbers = None
     if _IsSameFile(changed_src_file_path, file_path_in_log):
-      changed_line_numbers = _GetChangedLinesForChromiumRepo(
-          repo_info, touched_file, line_numbers, suspected_revision)
+      changed_line_numbers = _GetChangedLinesForChromiumRepo(repo_info,
+                                                             touched_file,
+                                                             line_numbers,
+                                                             suspected_revision)
       if changed_line_numbers:
         score = 4
       else:
@@ -351,10 +379,8 @@ def _CheckFile(touched_file,
       score = 1
 
     if score:
-      justification.AddFileChange('modified',
-                                  changed_src_file_path,
-                                  file_path_in_log,
-                                  score,
+      justification.AddFileChange('modified', changed_src_file_path,
+                                  file_path_in_log, score,
                                   file_name_occurrences.get(file_name),
                                   changed_line_numbers)
 
@@ -369,10 +395,8 @@ def _CheckFile(touched_file,
       score = 1
 
     if score:
-      justification.AddFileChange('added',
-                                  changed_src_file_path,
-                                  file_path_in_log,
-                                  score,
+      justification.AddFileChange('added', changed_src_file_path,
+                                  file_path_in_log, score,
                                   file_name_occurrences.get(file_name))
 
   if change_type in (ChangeType.DELETE, ChangeType.RENAME):
@@ -386,10 +410,8 @@ def _CheckFile(touched_file,
       score = 1
 
     if score:
-      justification.AddFileChange('deleted',
-                                  changed_src_file_path,
-                                  file_path_in_log,
-                                  score,
+      justification.AddFileChange('deleted', changed_src_file_path,
+                                  file_path_in_log, score,
                                   file_name_occurrences.get(file_name))
 
 
@@ -457,8 +479,8 @@ def _GetChangedLinesForDependencyRepo(roll, file_path_in_log, line_numbers):
     # If the DEPS roll is downgrade, bail out.
     return file_change_type, changed_line_numbers
 
-  commits_in_roll = roll_repo.GetCommitsBetweenRevisions(
-      old_revision, new_revision)
+  commits_in_roll = roll_repo.GetCommitsBetweenRevisions(old_revision,
+                                                         new_revision)
 
   file_change_type, culprit_commit = _GetChangeTypeAndCulpritCommit(
       file_path_in_log, roll_repo, commits_in_roll)
@@ -488,7 +510,9 @@ def _GetChangedLinesForDependencyRepo(roll, file_path_in_log, line_numbers):
   return file_change_type, changed_line_numbers
 
 
-def _CheckFileInDependencyRolls(file_path_in_log, rolls, justification,
+def _CheckFileInDependencyRolls(file_path_in_log,
+                                rolls,
+                                justification,
                                 line_numbers=None):
   """Checks if the file is in a dependency roll and updates the justification.
 
@@ -545,10 +569,10 @@ def _CheckFileInDependencyRolls(file_path_in_log, rolls, justification,
       change_action = 'deleted'
       score = 5
 
-    justification.AddDEPSRoll(
-        change_action, dep_path, roll['repo_url'], roll['new_revision'],
-        roll['old_revision'], file_path_in_log[len(dep_path):], score,
-        changed_lines, roll_file_change_type)
+    justification.AddDEPSRoll(change_action, dep_path, roll['repo_url'],
+                              roll['new_revision'], roll['old_revision'],
+                              file_path_in_log[len(dep_path):], score,
+                              changed_lines, roll_file_change_type)
 
 
 def _CheckFiles(failure_signal, change_log, deps_info):
@@ -568,8 +592,8 @@ def _CheckFiles(failure_signal, change_log, deps_info):
   file_name_occurrences = collections.defaultdict(int)
   for touched_file in change_log['touched_files']:
     change_type = touched_file['change_type']
-    if (change_type in (ChangeType.ADD, ChangeType.COPY,
-                        ChangeType.RENAME, ChangeType.MODIFY)):
+    if (change_type in (ChangeType.ADD, ChangeType.COPY, ChangeType.RENAME,
+                        ChangeType.MODIFY)):
       file_name = os.path.basename(touched_file['new_path'])
       file_name_occurrences[file_name] += 1
 
@@ -586,10 +610,9 @@ def _CheckFiles(failure_signal, change_log, deps_info):
     file_path_in_log = _StripChromiumRootDirectory(file_path_in_log)
 
     for touched_file in change_log['touched_files']:
-      _CheckFile(
-          touched_file, file_path_in_log, justification,
-          file_name_occurrences, line_numbers, repo_info,
-          change_log['revision'])
+      _CheckFile(touched_file, file_path_in_log, justification,
+                 file_name_occurrences, line_numbers, repo_info,
+                 change_log['revision'])
 
     _CheckFileInDependencyRolls(file_path_in_log, rolls, justification,
                                 line_numbers)
@@ -600,8 +623,7 @@ def _CheckFiles(failure_signal, change_log, deps_info):
     return justification.ToDict()
 
 
-def AnalyzeBuildFailure(
-    failure_info, change_logs, deps_info, failure_signals):
+def AnalyzeBuildFailure(failure_info, change_logs, deps_info, failure_signals):
   """Analyze the given failure signals, and figure out culprit CLs.
 
   Args:
@@ -640,9 +662,7 @@ def AnalyzeBuildFailure(
       ]
     }
   """
-  analysis_result = {
-      'failures': []
-  }
+  analysis_result = {'failures': []}
 
   if not failure_info['failed'] or not failure_info['chromium_revision']:
     # Bail out if no failed step or no chromium revision.
@@ -656,8 +676,8 @@ def AnalyzeBuildFailure(
         'repo_name': 'chromium',
         'revision': change_log['revision'],
         'commit_position': change_log.get('commit_position'),
-        'url':
-            change_log.get('code_review_url') or change_log.get('commit_url'),
+        'url': change_log.get('code_review_url') or
+               change_log.get('commit_url'),
     }
 
     cl_info.update(justification_dict)
@@ -680,8 +700,8 @@ def AnalyzeBuildFailure(
         'first_failure': step_failure_info['first_failure'],
         'last_pass': step_failure_info.get('last_pass'),
         'suspected_cls': [],
-        'supported': waterfall_config.StepIsSupportedForMaster(
-            step_name, master_name)
+        'supported': waterfall_config.StepIsSupportedForMaster(step_name,
+                                                               master_name)
     }
 
     if is_test_level:
@@ -702,17 +722,18 @@ def AnalyzeBuildFailure(
             # Checks files at test level.
             for test_analysis_result in step_analysis_result['tests']:
               test_name = test_analysis_result['test_name']
-              test_signal = FailureSignal.FromDict(
-                  failure_signals[step_name]['tests'].get(test_name, {}))
+              test_signal = FailureSignal.FromDict(failure_signals[step_name][
+                  'tests'].get(test_name, {}))
 
-              justification_dict = _CheckFiles(
-                  test_signal, change_logs[revision], deps_info)
+              justification_dict = _CheckFiles(test_signal,
+                                               change_logs[revision], deps_info)
 
               if not justification_dict:
                 continue
 
-              new_suspected_cl_dict = CreateCLInfoDict(
-                  justification_dict, build_number, change_logs[revision])
+              new_suspected_cl_dict = CreateCLInfoDict(justification_dict,
+                                                       build_number,
+                                                       change_logs[revision])
               test_analysis_result['suspected_cls'].append(
                   new_suspected_cl_dict)
 
@@ -720,15 +741,15 @@ def AnalyzeBuildFailure(
           # regardless of test level signals so we can make sure
           # no duplicate justifications added to the step result.
           failure_signal = FailureSignal.FromDict(failure_signals[step_name])
-          justification_dict = _CheckFiles(
-              failure_signal, change_logs[revision], deps_info)
+          justification_dict = _CheckFiles(failure_signal,
+                                           change_logs[revision], deps_info)
 
           if not justification_dict:
             continue
 
           step_analysis_result['suspected_cls'].append(
-              CreateCLInfoDict(justification_dict, build_number,
-                               change_logs[revision]))
+              CreateCLInfoDict(justification_dict, build_number, change_logs[
+                  revision]))
 
     # TODO(stgao): sort CLs by score.
     analysis_result['failures'].append(step_analysis_result)

@@ -178,11 +178,11 @@ class FinditForCrashTest(CrashTestSuite):
     }
 
     dep_file_to_stack_infos = (
-        findit_for_crash.GetStackInfosForFilesGroupedByDeps(
-            stacktrace, crashed_deps))
+        findit_for_crash.GetStackInfosForFilesGroupedByDeps(stacktrace,
+                                                            crashed_deps))
 
-    self.assertEqual(len(dep_file_to_stack_infos),
-                     len(expected_dep_file_to_stack_infos))
+    self.assertEqual(
+        len(dep_file_to_stack_infos), len(expected_dep_file_to_stack_infos))
 
     for dep, file_to_stack_infos in dep_file_to_stack_infos.iteritems():
       self.assertTrue(dep in expected_dep_file_to_stack_infos)
@@ -195,13 +195,7 @@ class FinditForCrashTest(CrashTestSuite):
         self._VerifyTwoStackInfosEqual(stack_infos, expected_stack_infos)
 
   def testFindMatchResults(self):
-    dep_file_to_changelogs = {
-        'src/': {
-            'a.cc': [
-                DUMMY_CHANGELOG1,
-            ]
-        }
-    }
+    dep_file_to_changelogs = {'src/': {'a.cc': [DUMMY_CHANGELOG1,]}}
 
     dep_file_to_stack_infos = {
         'src/': {
@@ -242,15 +236,14 @@ class FinditForCrashTest(CrashTestSuite):
         'changed_files': None
     }]
 
-    match_results = findit_for_crash.FindMatchResults(
-            dep_file_to_changelogs, dep_file_to_stack_infos, stack_deps)
+    match_results = findit_for_crash.FindMatchResults(dep_file_to_changelogs,
+                                                      dep_file_to_stack_infos,
+                                                      stack_deps)
     self.assertEqual([result.ToDict() for result in match_results],
                      expected_match_results)
 
   def testFindItForCrashNoRegressionRange(self):
-    self.assertEqual(
-        findit_for_crash.FindItForCrash(Stacktrace(), {}, {}),
-        [])
+    self.assertEqual(findit_for_crash.FindItForCrash(Stacktrace(), {}, {}), [])
 
   def testFindItForCrashNoMatchFound(self):
 
@@ -259,10 +252,11 @@ class FinditForCrashTest(CrashTestSuite):
 
     self.mock(findit_for_crash, 'FindMatchResults', _MockFindMatchResults)
 
-    regression_deps_rolls = {'src/': DependencyRoll('src/', 'https://repo',
-                                                    '1', '2')}
-    self.assertEqual(findit_for_crash.FindItForCrash(
-        Stacktrace(), regression_deps_rolls, {}), [])
+    regression_deps_rolls = {'src/': DependencyRoll('src/', 'https://repo', '1',
+                                                    '2')}
+    self.assertEqual(
+        findit_for_crash.FindItForCrash(Stacktrace(), regression_deps_rolls,
+                                        {}), [])
 
   def testFindItForCrash(self):
 
@@ -270,20 +264,18 @@ class FinditForCrashTest(CrashTestSuite):
       match_result1 = MatchResult(DUMMY_CHANGELOG1, 'src/', '')
       frame1 = StackFrame(0, 'src/', 'func', 'a.cc', 'src/a.cc', [1])
       frame2 = StackFrame(1, 'src/', 'func', 'a.cc', 'src/a.cc', [7])
-      match_result1.file_to_stack_infos = {
-          'a.cc': [(frame1, 0), (frame2, 0)]
-      }
+      match_result1.file_to_stack_infos = {'a.cc': [(frame1, 0), (frame2, 0)]}
       match_result1.file_to_analysis_info = {
-          'a.cc': {'min_distance': 0, 'min_distance_frame': frame1}
+          'a.cc': {'min_distance': 0,
+                   'min_distance_frame': frame1}
       }
 
       match_result2 = MatchResult(DUMMY_CHANGELOG3, 'src/', '')
       frame3 = StackFrame(5, 'src/', 'func', 'f.cc', 'src/f.cc', [1])
-      match_result2.file_to_stack_infos = {
-          'f.cc': [(frame3, 0)]
-      }
+      match_result2.file_to_stack_infos = {'f.cc': [(frame3, 0)]}
       match_result2.file_to_analysis_info = {
-          'a.cc': {'min_distance': 20, 'min_distance_frame': frame3}
+          'a.cc': {'min_distance': 20,
+                   'min_distance_frame': frame3}
       }
 
       return [match_result1, match_result2]
@@ -295,18 +287,20 @@ class FinditForCrashTest(CrashTestSuite):
             'reasons': [('TopFrameIndex', 1.0, 'Top frame is #0'),
                         ('MinDistance', 1, 'Minimum distance is 0')],
             'changed_files': [{'info': 'Minimum distance (LOC) 0, frame #0',
-                               'blame_url': None, 'file': 'a.cc'}],
+                               'blame_url': None,
+                               'file': 'a.cc'}],
             'time': 'Thu Mar 31 21:24:43 2016',
             'author': 'r@chromium.org',
             'url': 'https://repo.test/+/1',
             'project_path': 'src/',
             'review_url': 'https://codereview.chromium.org/3281',
-            'confidence': 1.0, 'revision': '1'
+            'confidence': 1.0,
+            'revision': '1'
         },
     ]
 
-    regression_deps_rolls = {'src/': DependencyRoll('src/', 'https://repo',
-                                                    '1', '2')}
+    regression_deps_rolls = {'src/': DependencyRoll('src/', 'https://repo', '1',
+                                                    '2')}
 
     results = findit_for_crash.FindItForCrash(Stacktrace(),
                                               regression_deps_rolls, {})
@@ -314,33 +308,31 @@ class FinditForCrashTest(CrashTestSuite):
                      expected_match_results)
 
   def testFinditForCrashFilterZeroConfidentResults(self):
+
     def _MockFindMatchResults(*_):
       match_result1 = MatchResult(DUMMY_CHANGELOG1, 'src/', '')
       frame1 = StackFrame(0, 'src/', 'func', 'a.cc', 'src/a.cc', [1])
       frame2 = StackFrame(1, 'src/', 'func', 'a.cc', 'src/a.cc', [7])
-      match_result1.file_to_stack_infos = {
-          'a.cc': [(frame1, 0), (frame2, 0)]
-      }
+      match_result1.file_to_stack_infos = {'a.cc': [(frame1, 0), (frame2, 0)]}
       match_result1.file_to_analysis_info = {
-          'a.cc': {'min_distance': 1, 'min_distance_frame': frame1}
+          'a.cc': {'min_distance': 1,
+                   'min_distance_frame': frame1}
       }
 
       match_result2 = MatchResult(DUMMY_CHANGELOG3, 'src/', '')
       frame3 = StackFrame(15, 'src/', 'func', 'f.cc', 'src/f.cc', [1])
-      match_result2.file_to_stack_infos = {
-          'f.cc': [(frame3, 0)]
-      }
+      match_result2.file_to_stack_infos = {'f.cc': [(frame3, 0)]}
       match_result2.file_to_analysis_info = {
-          'f.cc': {'min_distance': 20, 'min_distance_frame': frame3}
+          'f.cc': {'min_distance': 20,
+                   'min_distance_frame': frame3}
       }
 
       match_result3 = MatchResult(DUMMY_CHANGELOG3, 'src/', '')
       frame4 = StackFrame(3, 'src/', 'func', 'ff.cc', 'src/ff.cc', [1])
-      match_result3.file_to_stack_infos = {
-          'f.cc': [(frame4, 0)]
-      }
+      match_result3.file_to_stack_infos = {'f.cc': [(frame4, 0)]}
       match_result3.file_to_analysis_info = {
-          'f.cc': {'min_distance': 60, 'min_distance_frame': frame4}
+          'f.cc': {'min_distance': 60,
+                   'min_distance_frame': frame4}
       }
 
       return [match_result1, match_result2, match_result3]
@@ -370,8 +362,8 @@ class FinditForCrashTest(CrashTestSuite):
         }
     ]
 
-    regression_deps_rolls = {'src/': DependencyRoll('src/', 'https://repo',
-                                                    '1', '2')}
+    regression_deps_rolls = {'src/': DependencyRoll('src/', 'https://repo', '1',
+                                                    '2')}
 
     results = findit_for_crash.FindItForCrash(Stacktrace(),
                                               regression_deps_rolls, {})
@@ -380,33 +372,33 @@ class FinditForCrashTest(CrashTestSuite):
                      expected_match_results)
 
   def testFinditForCrashAllMatchResultsWithZeroConfidences(self):
+
     def _MockFindMatchResults(*_):
       match_result1 = MatchResult(DUMMY_CHANGELOG1, 'src/', '')
       frame1 = StackFrame(20, 'src/', '', 'func', 'a.cc', [1])
       frame2 = StackFrame(21, 'src/', '', 'func', 'a.cc', [7])
-      match_result1.file_to_stack_infos = {
-          'a.cc': [(frame1, 0), (frame2, 0)]
-      }
+      match_result1.file_to_stack_infos = {'a.cc': [(frame1, 0), (frame2, 0)]}
       match_result1.file_to_analysis_info = {
-          'a.cc': {'min_distance': 1, 'min_distance_frame': frame1}
+          'a.cc': {'min_distance': 1,
+                   'min_distance_frame': frame1}
       }
 
       match_result2 = MatchResult(DUMMY_CHANGELOG3, 'src/', '')
       frame3 = StackFrame(15, 'src/', '', 'func', 'f.cc', [1])
-      match_result2.file_to_stack_infos = {
-          'f.cc': [(frame3, 0)]
-      }
+      match_result2.file_to_stack_infos = {'f.cc': [(frame3, 0)]}
       match_result2.min_distance = 20
       match_result2.file_to_analysis_info = {
-          'f.cc': {'min_distance': 20, 'min_distance_frame': frame3}
+          'f.cc': {'min_distance': 20,
+                   'min_distance_frame': frame3}
       }
 
       return [match_result1, match_result2]
 
     self.mock(findit_for_crash, 'FindMatchResults', _MockFindMatchResults)
 
-    regression_deps_rolls = {'src/': DependencyRoll('src/', 'https://repo',
-                                                    '1', '2')}
+    regression_deps_rolls = {'src/': DependencyRoll('src/', 'https://repo', '1',
+                                                    '2')}
 
-    self.assertEqual(findit_for_crash.FindItForCrash(
-        Stacktrace(), regression_deps_rolls, {}), [])
+    self.assertEqual(
+        findit_for_crash.FindItForCrash(Stacktrace(), regression_deps_rolls,
+                                        {}), [])

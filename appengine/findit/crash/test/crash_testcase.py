@@ -11,7 +11,6 @@ from common.change_log import ChangeLog
 from common.findit_testcase import FinditTestCase
 from model.crash.crash_config import CrashConfig
 
-
 DEFAULT_CONFIG_DATA = {
     'fracas': {
         'analysis_result_pubsub_topic': 'projects/project-name/topics/name',
@@ -21,36 +20,32 @@ DEFAULT_CONFIG_DATA = {
         },
     },
     'component_classifier': {
-        "path_function_component": [
+        'path_function_component': [
             [
-              "src/comp1.*",
-              "",
-              "Comp1>Dummy"
+                'src/comp1.*', '', 'Comp1>Dummy'
             ],
             [
-              "src/comp2.*",
-              "func2.*",
-              "Comp2>Dummy"
+                'src/comp2.*', 'func2.*', 'Comp2>Dummy'
             ],
         ],
-        "top_n": 4
+        'top_n': 4
     },
     'project_classifier': {
-        "file_path_marker_to_project_name": {
-            "googleplex-android/": "android_os",
+        'file_path_marker_to_project_name': {
+            'googleplex-android/': 'android_os',
         },
-        "function_marker_to_project_name": {
-            "org.chromium": "chromium",
-            "android.": "android_os",
+        'function_marker_to_project_name': {
+            'org.chromium': 'chromium',
+            'android.': 'android_os',
         },
-        "host_directories": [
-            "src/"
+        'host_directories': [
+            'src/'
         ],
-        "non_chromium_project_rank_priority": {
-            "android_os": "-1",
-            "others": "-2",
+        'non_chromium_project_rank_priority': {
+            'android_os': '-1',
+            'others': '-2',
         },
-        "top_n": 4
+        'top_n': 4
     }
 }
 

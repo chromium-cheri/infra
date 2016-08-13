@@ -15,11 +15,13 @@ class StartTryJobOnDemandPipelineTest(testing.AppengineTestCase):
   app_module = pipeline_handlers._APP
 
   def _MockTryJobScheduling(self, requests):
+
     def Mocked_ScheduleTryJobIfNeeded(*args, **kwargs):
       requests.append((args, kwargs))
       return {'compile': 'try-job-key'}
-    self.mock(
-        try_job_util, 'ScheduleTryJobIfNeeded', Mocked_ScheduleTryJobIfNeeded)
+
+    self.mock(try_job_util, 'ScheduleTryJobIfNeeded',
+              Mocked_ScheduleTryJobIfNeeded)
 
   def testNotScheduleTryJobIfBuildNotCompleted(self):
     requests = []
@@ -43,7 +45,6 @@ class StartTryJobOnDemandPipelineTest(testing.AppengineTestCase):
     pipeline = StartTryJobOnDemandPipeline()
     self.assertTrue(pipeline.run(failure_info, None, True, False, None))
     self.assertEqual(1, len(requests))
-    self.assertEqual(
-        {'compile': 'try-job-key'},
-        WfAnalysis.Get(
-            master_name, builder_name, build_number).failure_result_map)
+    self.assertEqual({'compile': 'try-job-key'},
+                     WfAnalysis.Get(master_name, builder_name,
+                                    build_number).failure_result_map)

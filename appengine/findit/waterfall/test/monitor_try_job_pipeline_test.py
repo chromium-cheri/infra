@@ -17,18 +17,14 @@ from waterfall.monitor_try_job_pipeline import MonitorTryJobPipeline
 from waterfall.test import wf_testcase
 from waterfall.try_job_type import TryJobType
 
-
 # A counter to enable different responses to requests in a loop.
-REQUEST_COUNTER = {
-    '1': 0,
-    '2': 0,
-    '3': 0
-}
+REQUEST_COUNTER = {'1': 0, '2': 0, '3': 0}
 
 
 class MonitorTryJobPipelineTest(wf_testcase.WaterfallTestCase):
 
   def _MockGetTryJobs(self, build_id):
+
     def Mocked_GetTryJobs(*_):
       data = {
           '1': [
@@ -60,27 +56,23 @@ class MonitorTryJobPipelineTest(wf_testcase.WaterfallTestCase):
                       'url': 'url',
                       'status': 'STARTED'
                   }
-              },
-              {
+              }, {
                   'error': {
                       'reason': 'BUILD_NOT_FOUND',
                       'message': 'message',
                   }
-              },
-              {
+              }, {
                   'build': {
                       'id': '3',
                       'url': 'url',
                       'status': 'STARTED'
                   }
-              },
-              {
+              }, {
                   'error': {
                       'reason': 'BUILD_NOT_FOUND',
                       'message': 'message',
                   }
-              },
-              {
+              }, {
                   'build': {
                       'id': '3',
                       'url': 'url',
@@ -113,11 +105,11 @@ class MonitorTryJobPipelineTest(wf_testcase.WaterfallTestCase):
       try_job_results = []
       build_error = data.get(build_id)[REQUEST_COUNTER[build_id]]
       if build_error.get('error'):
-        try_job_results.append((
-            buildbucket_client.BuildbucketError(build_error['error']), None))
+        try_job_results.append(
+            (buildbucket_client.BuildbucketError(build_error['error']), None))
       else:
-        try_job_results.append((
-            None, buildbucket_client.BuildbucketBuild(build_error['build'])))
+        try_job_results.append(
+            (None, buildbucket_client.BuildbucketBuild(build_error['build'])))
       REQUEST_COUNTER[build_id] += 1
       return try_job_results
 
@@ -134,15 +126,12 @@ class MonitorTryJobPipelineTest(wf_testcase.WaterfallTestCase):
     self.assertIsNone(monitor_try_job_pipeline._MicrosecondsToDatetime(None))
 
   def testUpdateTryJobMetadataForBuildError(self):
-    error_data = {
-        'reason': 'BUILD_NOT_FOUND',
-        'message': 'message'
-    }
+    error_data = {'reason': 'BUILD_NOT_FOUND', 'message': 'message'}
     error = buildbucket_client.BuildbucketError(error_data)
     try_job_data = WfTryJobData.Create('1')
 
-    monitor_try_job_pipeline._UpdateTryJobMetadata(
-        try_job_data, None, None, error, False)
+    monitor_try_job_pipeline._UpdateTryJobMetadata(try_job_data, None, None,
+                                                   error, False)
     self.assertEqual(try_job_data.error, error_data)
 
   def testUpdateTryJobMetadata(self):
@@ -171,14 +160,14 @@ class MonitorTryJobPipelineTest(wf_testcase.WaterfallTestCase):
     build = buildbucket_client.BuildbucketBuild(build_data)
     expected_error_dict = {
         'message': 'Try job monitoring was abandoned.',
-        'reason': ('Timeout after %s hours' %
-                   waterfall_config.GetTryJobSettings().get(
-                       'job_timeout_hours'))
+        'reason': (
+            'Timeout after %s hours' %
+            waterfall_config.GetTryJobSettings().get('job_timeout_hours'))
     }
     try_job_data = WfTryJobData.Create(try_job_id)
 
-    monitor_try_job_pipeline._UpdateTryJobMetadata(
-        try_job_data, None, build, None, False)
+    monitor_try_job_pipeline._UpdateTryJobMetadata(try_job_data, None, build,
+                                                   None, False)
     try_job_data = WfTryJobData.Get(try_job_id)
     self.assertIsNone(try_job_data.error)
     self.assertEqual(try_job_data.regression_range_size, 2)
@@ -188,8 +177,8 @@ class MonitorTryJobPipelineTest(wf_testcase.WaterfallTestCase):
                      datetime(2016, 2, 1, 22, 59, 30))
     self.assertEqual(try_job_data.try_job_url, url)
 
-    monitor_try_job_pipeline._UpdateTryJobMetadata(
-        try_job_data, None, build, None, True)
+    monitor_try_job_pipeline._UpdateTryJobMetadata(try_job_data, None, build,
+                                                   None, True)
     self.assertEqual(try_job_data.error, expected_error_dict)
     self.assertEqual(try_job_data.error_code, try_job_error.TIMEOUT)
 
@@ -215,9 +204,8 @@ class MonitorTryJobPipelineTest(wf_testcase.WaterfallTestCase):
     self._MockGetTryJobs(try_job_id)
 
     pipeline = MonitorTryJobPipeline()
-    compile_result = pipeline.run(
-        master_name, builder_name, build_number, TryJobType.COMPILE,
-        try_job_id)
+    compile_result = pipeline.run(master_name, builder_name, build_number,
+                                  TryJobType.COMPILE, try_job_id)
 
     expected_compile_result = {
         'report': {
@@ -265,9 +253,8 @@ class MonitorTryJobPipelineTest(wf_testcase.WaterfallTestCase):
     self._MockGetTryJobs(try_job_id)
 
     pipeline = MonitorTryJobPipeline()
-    test_result = pipeline.run(
-        master_name, builder_name, build_number, TryJobType.TEST,
-        try_job_id)
+    test_result = pipeline.run(master_name, builder_name, build_number,
+                               TryJobType.TEST, try_job_id)
 
     expected_test_result = {
         'report': {
@@ -305,9 +292,9 @@ class MonitorTryJobPipelineTest(wf_testcase.WaterfallTestCase):
     try_job = WfTryJob.Create(master_name, builder_name, build_number).put()
 
     pipeline = MonitorTryJobPipeline()
-    pipeline._UpdateTryJobResult(
-        buildbucket_client.BuildbucketBuild.STARTED, master_name, builder_name,
-        build_number, TryJobType.TEST, try_job_id, 'url')
+    pipeline._UpdateTryJobResult(buildbucket_client.BuildbucketBuild.STARTED,
+                                 master_name, builder_name, build_number,
+                                 TryJobType.TEST, try_job_id, 'url')
     try_job = WfTryJob.Get(master_name, builder_name, build_number)
     self.assertEqual(analysis_status.RUNNING, try_job.status)
 
@@ -335,15 +322,15 @@ class MonitorTryJobPipelineTest(wf_testcase.WaterfallTestCase):
     self.assertEqual(
         monitor_try_job_pipeline._GetError(build_response, None, False),
         (None, None))
-    self.assertEqual(monitor_try_job_pipeline._GetError({}, None, False),
-                     (None, None))
+    self.assertEqual(
+        monitor_try_job_pipeline._GetError({}, None, False), (None, None))
 
   def testGetErrorForTimeout(self):
     expected_error_dict = {
         'message': 'Try job monitoring was abandoned.',
-        'reason': ('Timeout after %s hours' %
-                   waterfall_config.GetTryJobSettings().get(
-                       'job_timeout_hours'))
+        'reason': (
+            'Timeout after %s hours' %
+            waterfall_config.GetTryJobSettings().get('job_timeout_hours'))
     }
 
     self.assertEqual(
@@ -455,11 +442,7 @@ class MonitorTryJobPipelineTest(wf_testcase.WaterfallTestCase):
         (expected_error_dict, try_job_error.UNKNOWN))
 
   def testGetErrorReportMissing(self):
-    build_response = {
-        'result_details_json': json.dumps({
-            'properties': {}
-        })
-    }
+    build_response = {'result_details_json': json.dumps({'properties': {}})}
 
     expected_error_dict = {
         'message': 'No result report was found.',

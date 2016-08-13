@@ -59,10 +59,10 @@ class CallStackTest(StacktraceTestSuite):
 
     deps = {'src/content/': Dependency('src/content/', 'https://repo', '1')}
     stack.ParseLine('c::p::n [src/content/e.cc @ 165]', deps)
-    self._VerifyTwoStackFramesEqual(
-        stack[0],
-        StackFrame(
-            0, 'src/content/', 'c::p::n', 'e.cc', 'src/content/e.cc', [165]))
+    self._VerifyTwoStackFramesEqual(stack[0], StackFrame(0, 'src/content/',
+                                                         'c::p::n', 'e.cc',
+                                                         'src/content/e.cc',
+                                                         [165]))
 
   def testParseLineForDefaultCallstackFormat(self):
     stack = CallStack(0, CallStackFormatType.DEFAULT)
@@ -75,18 +75,17 @@ class CallStackTest(StacktraceTestSuite):
 
     deps = {'tp/webrtc/': Dependency('tp/webrtc/', 'https://repo', '1')}
     stack.ParseLine('#0 0x52617a in func0 tp/webrtc/a.c:38:3', deps)
-    self._VerifyTwoStackFramesEqual(
-        stack[0],
-        StackFrame(
-            0, 'tp/webrtc/', 'func0', 'a.c', 'tp/webrtc/a.c', [38, 39, 40, 41]))
+    self._VerifyTwoStackFramesEqual(stack[0], StackFrame(0, 'tp/webrtc/',
+                                                         'func0', 'a.c',
+                                                         'tp/webrtc/a.c',
+                                                         [38, 39, 40, 41]))
 
   def testParseLineForFracasJavaStack(self):
     stack = CallStack(0, CallStackFormatType.DEFAULT,
                       CallStackLanguageType.JAVA)
 
     stack.ParseLine('#0 0xxx in android.app.func app.java:2450', {})
-    self._VerifyTwoStackFramesEqual(
-        stack[0],
-        StackFrame(
-            0, '', 'android.app.func', 'android/app.java',
-            'android/app.java', [2450]))
+    self._VerifyTwoStackFramesEqual(stack[0],
+                                    StackFrame(0, '', 'android.app.func',
+                                               'android/app.java',
+                                               'android/app.java', [2450]))
