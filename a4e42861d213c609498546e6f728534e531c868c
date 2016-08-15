@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "be6fd9aa_b7eb02de",
+        "filename": "appengine/monorail/services/features_svc.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1163379
+      },
+      "writtenOn": "2016-08-15T19:10:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5e233d3a_1c14999c",
+      "revId": "a4e42861d213c609498546e6f728534e531c868c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5e233d3a_5c61b138",
         "filename": "appengine/monorail/services/features_svc.py",
         "patchSetId": 2
@@ -30,6 +48,24 @@
       "writtenOn": "2016-08-13T00:03:24Z",
       "side": 1,
       "message": "Add commit\u003dFalse to this call to make it be in the same DB transaction as the next call.\n\nAlso, if you reuse this method when implementing an update method, you will need to invalidate the cache with a call to InvalidateKeys().",
+      "revId": "a4e42861d213c609498546e6f728534e531c868c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "be6fd9aa_3a17d9a4",
+        "filename": "appengine/monorail/services/features_svc.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 511,
+      "author": {
+        "id": 1163379
+      },
+      "writtenOn": "2016-08-15T19:10:56Z",
+      "side": 1,
+      "message": "\u003e Add commit\u003dFalse to this call to make it be in the same DB transaction as the next call.\n\nDone\n\n\u003e Also, if you reuse this method when implementing an update method, you will need to invalidate the cache with a call to InvalidateKeys().\n\nI\u0027ll keep that in mind.",
+      "parentUuid": "5e233d3a_5c61b138",
       "revId": "a4e42861d213c609498546e6f728534e531c868c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
