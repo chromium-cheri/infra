@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "fbe083e2_41d4341c",
+        "filename": "appengine/monorail/api/api_service.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2016-08-16T23:36:08Z",
+      "side": 1,
+      "message": "Can do. I\u0027ll do a little rundown of pRPC at the top of this file.\n\nFor future reference, all prpc api endpoints are in the /prpc/* pathspace. Each Servicer takes up a portion of that namespace like /prpc/monorail.Users/*, and each method is an endpoint in that namespace like /prpc/monorail.Users/GetUser. This is made explicit in the Server.get_routes() method which is called at the bottom of this file.",
+      "parentUuid": "fbe083e2_413ef470",
+      "revId": "b289c0577fd8b68780accbb6399cef15f9906d1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fbe083e2_0176ac6a",
         "filename": "appengine/monorail/api/prpc/grpc/__init__.py",
         "patchSetId": 3
@@ -30,6 +48,24 @@
       "writtenOn": "2016-08-16T23:21:45Z",
       "side": 1,
       "message": "Would this fit better under a luci directory?",
+      "revId": "b289c0577fd8b68780accbb6399cef15f9906d1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fbe083e2_c1f684c4",
+        "filename": "appengine/monorail/api/prpc/grpc/__init__.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2016-08-16T23:36:08Z",
+      "side": 1,
+      "message": "Potentially. But we\u0027re also not in the habit of writing new python services and python APIs. Rather than optimize now, I\u0027d rather keep it near the code that uses it and only move it to luci-py if someone else actually wants to depend on it.",
+      "parentUuid": "fbe083e2_0176ac6a",
       "revId": "b289c0577fd8b68780accbb6399cef15f9906d1d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
