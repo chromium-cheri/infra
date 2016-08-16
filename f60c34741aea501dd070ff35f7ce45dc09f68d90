@@ -69,6 +69,24 @@
       "revId": "f60c34741aea501dd070ff35f7ce45dc09f68d90",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fbe083e2_219d6868",
+        "filename": "appengine/monorail/features/hotlist_views.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2016-08-16T23:40:02Z",
+      "side": 1,
+      "message": "What I\u0027m hoping for is a human-readable URL that people can share and the recipient can understand what the link is by looking at it without always needing to click through.\n\nSo, we could go with the hotlist name in the URL, which would end up looking like:\n/u/23089123/hotlists/my-q3-okrs\n\nOr, better yet, go with linking to it by ID number, which looks like\n/u/23089123/hotlists/3249\nand then also add some kind of sharable link icon on the page which would take the user to\n/u/jrobbins@chromium.org/hotlists/my-q3-okrs\nthat makes a URL with readable user email and hotlist name that the user can share when they choose to.",
+      "parentUuid": "fbe083e2_61769009",
+      "revId": "f60c34741aea501dd070ff35f7ce45dc09f68d90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
