@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fbe083e2_beb8b9b7",
+        "filename": "appengine/monorail/services/features_svc.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2016-08-16T20:45:34Z",
+      "side": 1,
+      "message": "It is possible that there could be a race condition that lets you get a issue_row that references a hotlist that you did not get.  If so, log it and skip it.",
+      "revId": "9d29ff3ff671089b39be03311affbca54617fc38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fbe083e2_1ef1ad98",
+        "filename": "appengine/monorail/services/features_svc.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2016-08-16T20:45:34Z",
+      "side": 1,
+      "message": "Same with role_rows.  If you see a hotlist_id that is not in hotlist_dict, log and skip.",
+      "revId": "9d29ff3ff671089b39be03311affbca54617fc38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
