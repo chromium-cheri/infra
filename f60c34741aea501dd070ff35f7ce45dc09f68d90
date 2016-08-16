@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fbe083e2_5e01755f",
+        "filename": "appengine/monorail/features/hotlist_views.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2016-08-16T20:58:39Z",
+      "side": 1,
+      "message": "Please refactor this into a new function CanViewHotlist() in framework/permissions.py.\n\nIdeally it would take the effective IDs set rather than just the current user\u0027s own ID.  A site admin should also be able to see all hotlists.  You can leave those as a TODOs if you like.",
+      "revId": "f60c34741aea501dd070ff35f7ce45dc09f68d90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fbe083e2_7e06317a",
+        "filename": "appengine/monorail/features/hotlist_views.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2016-08-16T20:58:39Z",
+      "side": 1,
+      "message": "Can we use the hotlist name rather than ID?  You can leave this as a TODO if you like.",
+      "revId": "f60c34741aea501dd070ff35f7ce45dc09f68d90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
