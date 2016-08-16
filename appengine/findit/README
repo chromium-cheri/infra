@@ -16,6 +16,10 @@ From command line, run:
 
 Then open http://localhost:8080 for the home page.
 
+If this is your first time running Findit locally and you get an error
+about $SRC_ROOT/infra/appengine/findit/.tmp/findit not existing, first
+run the unit tests (see below) then try `run` again.
+
 # How to run unit tests for Findit?
 
 From command line, run:
