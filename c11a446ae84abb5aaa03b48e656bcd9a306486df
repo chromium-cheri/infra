@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7b2813c6_0ad4fb1a",
+        "filename": "recipes/recipe_modules/recipe_autoroller/api.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2016-08-16T19:10:43Z",
+      "side": 1,
+      "message": "1) never use md5 for the same reason you don\u0027t use crc32 . Use sha1 instead.\n\n2) Why hash at all? Why not use the url (or some trivial transformation of it like urlencode or base64) directly? It would be more readable/debuggable.",
+      "revId": "c11a446ae84abb5aaa03b48e656bcd9a306486df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
