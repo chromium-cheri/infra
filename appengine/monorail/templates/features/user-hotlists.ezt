@@ -1,0 +1,64 @@
+[define title][if-any viewing_self]My[else][viewed_username][end] hotlists[end]
+[define category_css]css/ph_detail.css[end]
+
+[include "../framework/master-header.ezt" "showusertabs" "t5"]
+
+
+<h3>Hotlists</h3>
+
+<div class="section">
+
+  <div class="closed">
+    <div>Hotlists allow you to group and rank issues independently of projects and with other users.</div>
+
+    <br>
+
+    <div class="list">
+      <table style="width: 100%;" cellspacing="0" cellpadding="0">
+        <tr>
+          <th style="text-align: left;">Hotlists</th>
+        </tr>
+      </table>
+    </div>
+    [if-any hotlists]
+      <table cellspacing="0" cellpadding="2" border="0" class="results striped" width="100%">
+        <tr id="headingrow">
+          <th style="white-space:nowrap; width:3%;">&nbsp;</th>
+          <th style="white-space:nowrap; width:15%;">Role</th>
+          <th style="white-space:nowrap; width:25%">Hotlist</th>
+          <th style="white-space:nowrap; width:10%;">Issues</th>
+          <th style="white-space:nowrap; width:47%;">Summary</th>
+        </tr>
+      [for hotlists]
+        [is hotlists.role_name "owner"]
+        <tr data-url="[hotlists.url]">
+          <td class="rowwidgets">&nbsp;</td>
+          <td>Owner</td>
+          <td class="id" name="owner">
+            <a href="[hotlists.url]">[hotlists.name]</a></td>
+          <td>[hotlists.num_issues]</td>
+          <td>[hotlists.summary]</td>
+        </tr>
+        [end]
+      [end]
+      [for hotlists]
+        [is hotlists.role_name "editor"]
+        <tr data-url="[hotlists.url]">
+          <td class="rowwidgets">&nbsp;</td>
+          <td>Editor</td>
+          <td class="id" name="editor">
+            <a href="[hotlists.url]">[hotlists.name]</a></td>
+          <td>[hotlists.num_issues]</td>
+          <td>[hotlists.summary]</td>
+        </tr>
+        [end]
+      [end]
+      </table>
+    [else]
+      [if-any viewing_self]You don't[else][viewed_username] doesn't[end] have any hotlists.
+    [end]
+
+  </div>
+</div>
+
+[include "../framework/master-footer.ezt"]
