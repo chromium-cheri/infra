@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fbe083e2_01886c1d",
+        "filename": "go/src/infra/crimson/server/crimsondb/crimsondb.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1116444
+      },
+      "writtenOn": "2016-08-16T23:45:56Z",
+      "side": 0,
+      "message": "Turns out, LOCK TABLES has an interesting interaction with transactions basically canceling each other. Besides being redundant, locked table stays locked even after the transaction, and prevents other (unlocked) tables from reading or writing. In particular, trying to query a host after modifying a vlan caused an obscure error:\n\n  ERROR 1100: Table \u0027host\u0027 was not locked with LOCK TABLES",
+      "range": {
+        "startLine": 184,
+        "startChar": 19,
+        "endLine": 184,
+        "endChar": 45
+      },
+      "revId": "fa4c5dde00bc5b30c2fbac9ab75bb25b3573bc61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
