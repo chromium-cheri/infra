@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "fbe083e2_4123540e",
+        "filename": "appengine/monorail/features/hotlist_views.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1163379
+      },
+      "writtenOn": "2016-08-16T22:48:24Z",
+      "side": 1,
+      "message": "Done. I left effective IDs and site admins as TODOs but moved the permission check to permissions.py.",
+      "parentUuid": "fbe083e2_5e01755f",
+      "revId": "f60c34741aea501dd070ff35f7ce45dc09f68d90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fbe083e2_7e06317a",
         "filename": "appengine/monorail/features/hotlist_views.py",
         "patchSetId": 2
@@ -30,6 +48,24 @@
       "writtenOn": "2016-08-16T20:58:39Z",
       "side": 1,
       "message": "Can we use the hotlist name rather than ID?  You can leave this as a TODO if you like.",
+      "revId": "f60c34741aea501dd070ff35f7ce45dc09f68d90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fbe083e2_61769009",
+        "filename": "appengine/monorail/features/hotlist_views.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1163379
+      },
+      "writtenOn": "2016-08-16T22:48:24Z",
+      "side": 1,
+      "message": "I was thinking along the same lines as user profiles right now: that is, all the links on the page use the user_id, but if you type the user\u0027s email it still works.\nself.url is just for a link on the page, so it uses the hotlist ID, but I was still planning on having the hotlist name as a valid url. I could also change this to use the hotlist name, but I figured I\u0027d be consistent with other links. Should I make it the name instead?",
+      "parentUuid": "fbe083e2_7e06317a",
       "revId": "f60c34741aea501dd070ff35f7ce45dc09f68d90",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
