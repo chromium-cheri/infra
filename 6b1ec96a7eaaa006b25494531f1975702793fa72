@@ -22,6 +22,24 @@
       "revId": "6b1ec96a7eaaa006b25494531f1975702793fa72",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9b794741_8b004d5e",
+        "filename": "go/src/infra/crimson/server/crimsondb/crimsondb.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1116444
+      },
+      "writtenOn": "2016-08-17T23:23:57Z",
+      "side": 1,
+      "message": "\u003e This is not very useful. GAE launches many instances of the process. Even if one of them is using a lock, some other still can execute a transaction (against the same SQL server). Locks are only useful to protect local data residing in the instance memory.\n\nYes, that\u0027s exactly what I was trying to do - lock parallel requests within the same instance. I wasn\u0027t sure if seq.DB would hand out the same session to different requests or not.\n\n \u003e \n \u003e Also sql.DB docs say:\n \u003e \n \u003e \"\"\"\n \u003e DB is a database handle representing a pool of zero or more underlying connections. It\u0027s safe for concurrent use by multiple goroutines.\n \u003e \"\"\"\n \u003e \n \u003e So I think requests shouldn\u0027t be reusing the same DB session. Each db.Exec from multiple requests is completely independent.\n\nIf that\u0027s true, we have a bigger problem: LOCK TABLES using one connection would prevent SELECT or UPDATE if they happen to use another connection, even in the same request. I need to dig deeper now... Thanks for bringing this up - SQL might be more subtle than I thought.\n\nI\u0027m reading http://go-database-sql.org/ - hopefully that\u0027ll give me definitive answers to all these problems.",
+      "parentUuid": "db749f0d_3a3845d2",
+      "revId": "6b1ec96a7eaaa006b25494531f1975702793fa72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
