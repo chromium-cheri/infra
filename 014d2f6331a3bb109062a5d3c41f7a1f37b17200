@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "fbe083e2_64d5beb6",
+        "filename": "recipes/recipes/depot_tools_builder.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2016-08-17T00:14:18Z",
+      "side": 1,
+      "message": "tag is not used (only in step title). Rename it to something else then. (Or use it as a tag).",
+      "range": {
+        "startLine": 71,
+        "startChar": 22,
+        "endLine": 71,
+        "endChar": 25
+      },
+      "revId": "014d2f6331a3bb109062a5d3c41f7a1f37b17200",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fbe083e2_c445b2a3",
         "filename": "recipes/recipes/depot_tools_builder.py",
         "patchSetId": 1
@@ -19,6 +42,24 @@
     },
     {
       "key": {
+        "uuid": "fbe083e2_a4c5060d",
+        "filename": "recipes/recipes/depot_tools_builder.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2016-08-17T00:14:18Z",
+      "side": 1,
+      "message": "looks ok to me",
+      "parentUuid": "fbe083e2_c445b2a3",
+      "revId": "014d2f6331a3bb109062a5d3c41f7a1f37b17200",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fbe083e2_04407a8e",
         "filename": "recipes/recipes/depot_tools_builder.py",
         "patchSetId": 1
@@ -30,6 +71,75 @@
       "writtenOn": "2016-08-17T00:06:47Z",
       "side": 1,
       "message": "note that the cipd package\u0027s contents should always be `git-installer.exe`",
+      "revId": "014d2f6331a3bb109062a5d3c41f7a1f37b17200",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fbe083e2_c4ebf26f",
+        "filename": "recipes/recipes/depot_tools_builder.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2016-08-17T00:14:18Z",
+      "side": 1,
+      "message": "remote extra space",
+      "range": {
+        "startLine": 102,
+        "startChar": 12,
+        "endLine": 102,
+        "endChar": 13
+      },
+      "revId": "014d2f6331a3bb109062a5d3c41f7a1f37b17200",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fbe083e2_e4e8ee75",
+        "filename": "recipes/recipes/depot_tools_builder.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2016-08-17T00:14:18Z",
+      "side": 1,
+      "message": "please use \u0027 consistently\n\n\" pops out in random places :-/",
+      "range": {
+        "startLine": 106,
+        "startChar": 25,
+        "endLine": 106,
+        "endChar": 26
+      },
+      "revId": "014d2f6331a3bb109062a5d3c41f7a1f37b17200",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fbe083e2_64a3fe45",
+        "filename": "recipes/recipes/depot_tools_builder.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2016-08-17T00:14:18Z",
+      "side": 1,
+      "message": "move this into separate function\n\nthen\n\nif version \u003d\u003d bleeding_edge:\n  upload(version, [\u0027latest\u0027, \u0027bleeding_edge\u0027, version], ...)\nelse:\n  upload(version, [\u0027latest\u0027, version], ...)\n  upload(bleeding_edge, [\u0027bleeding_edge\u0027, bleeding_edge, ...)\n\nit is clearer that way",
+      "range": {
+        "startLine": 109,
+        "startChar": 4,
+        "endLine": 114,
+        "endChar": 62
+      },
       "revId": "014d2f6331a3bb109062a5d3c41f7a1f37b17200",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
