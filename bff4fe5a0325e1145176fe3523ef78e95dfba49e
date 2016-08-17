@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fbe083e2_72df4067",
+        "filename": "appengine/monorail/framework/framework_bizobj.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2016-08-17T17:06:57Z",
+      "side": 1,
+      "message": "Let\u0027s try launching this feature without allowing spaces in the hotlist names.  Then, you can avoid the replace(\u0027 \u0027, \u0027-\u0027) calls.  If users insist on using spaces, we can revisit this decision at that time.",
+      "revId": "bff4fe5a0325e1145176fe3523ef78e95dfba49e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
