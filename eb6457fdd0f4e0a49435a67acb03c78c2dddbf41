@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "3bacdb9a_1897059b",
+        "filename": "recipes/recipe_modules/recipe_autoroller/api.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 319,
+      "author": {
+        "id": 1002740
+      },
+      "writtenOn": "2016-08-17T20:19:58Z",
+      "side": 1,
+      "message": "Discussed over IM. With changes like https://codereview.chromium.org/2250323003 we\u0027ll able to simplify the code.",
+      "parentUuid": "db749f0d_0be50133",
+      "revId": "eb6457fdd0f4e0a49435a67acb03c78c2dddbf41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "db749f0d_abf6adc2",
         "filename": "recipes/recipe_modules/recipe_autoroller/api.py",
         "patchSetId": 1
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "3bacdb9a_389cc9ba",
+        "filename": "recipes/recipe_modules/recipe_autoroller/api.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 333,
+      "author": {
+        "id": 1002740
+      },
+      "writtenOn": "2016-08-17T20:19:58Z",
+      "side": 1,
+      "message": "Agreed. This is just consistent with existing code in this area. I can add a TODO if you\u0027d like to.",
+      "parentUuid": "db749f0d_abf6adc2",
+      "revId": "eb6457fdd0f4e0a49435a67acb03c78c2dddbf41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "db749f0d_2e7f2b0d",
         "filename": "recipes/recipe_modules/recipe_autoroller/api.py",
         "patchSetId": 1
@@ -47,6 +83,24 @@
       "writtenOn": "2016-08-17T18:26:59Z",
       "side": 1,
       "message": "can we post a message to the old CL saying that it\u0027s been superseded (and maybe with a link to the new one)? I believe there\u0027s a way to do this without triggering an email too.",
+      "revId": "eb6457fdd0f4e0a49435a67acb03c78c2dddbf41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3bacdb9a_58917da1",
+        "filename": "recipes/recipe_modules/recipe_autoroller/api.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 363,
+      "author": {
+        "id": 1002740
+      },
+      "writtenOn": "2016-08-17T20:19:58Z",
+      "side": 1,
+      "message": "Discussed over IM, and resulting code complication would not be worth it.",
+      "parentUuid": "db749f0d_2e7f2b0d",
       "revId": "eb6457fdd0f4e0a49435a67acb03c78c2dddbf41",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
