@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "db749f0d_0be50133",
+        "filename": "recipes/recipe_modules/recipe_autoroller/api.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 319,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2016-08-17T18:24:09Z",
+      "side": 1,
+      "message": "could we rename this method? _check_repo_state implies that it returns a state enum of some sort, not a boolean. If it IS returning a state, can we compare it explicitly with the necessary enum value?\n\nor maybe I don\u0027t know what \"check\" means here?\n\nI\u0027m thinking something like \u0027_submit_new_cl\u0027? It\u0027s not actually clear from the code what all the responsibilities of this method are; splitting it up into 2-3 descriptive functions and/or adding a small amount of documentation would help.",
+      "revId": "eb6457fdd0f4e0a49435a67acb03c78c2dddbf41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
