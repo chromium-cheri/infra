@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "db749f0d_54f07aca",
+        "filename": "appengine_module/gae_ts_mon/protobuf/google",
+        "patchSetId": 4
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1116444
+      },
+      "writtenOn": "2016-08-17T20:38:23Z",
+      "side": 1,
+      "message": "The difference is, in ENV, \u0027google\u0027 is a module (has __init__.py), while in luci it is not. So \u0027google.*\u0027 space is overwritten by the protobuf package. You might want to try symlinking one level deeper to skip over __init__.py.",
+      "range": {
+        "startLine": 1,
+        "startChar": 41,
+        "endLine": 1,
+        "endChar": 47
+      },
+      "revId": "bb3db17d843c90aa5772e79a71f26c456605dea9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
