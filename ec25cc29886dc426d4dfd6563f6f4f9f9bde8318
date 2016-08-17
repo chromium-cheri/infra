@@ -22,6 +22,24 @@
       "revId": "ec25cc29886dc426d4dfd6563f6f4f9f9bde8318",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fbe083e2_84bd6a1b",
+        "filename": "appengine_module/gae_ts_mon/protobuf",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2016-08-17T00:38:20Z",
+      "side": 1,
+      "message": "Whoops yeah I forgot to rebase this on top of the new version of the update in luci-py when I sent this out.\n\nYeah I can make it point at the one in ENV instead.",
+      "parentUuid": "fbe083e2_a4eee680",
+      "revId": "ec25cc29886dc426d4dfd6563f6f4f9f9bde8318",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
