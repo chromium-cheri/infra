@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "fbe083e2_a41d066e",
+        "filename": "recipes/recipes/depot_tools_builder.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2016-08-17T00:30:49Z",
+      "side": 1,
+      "message": "Er... for fun? It used to make more sense, I promise.",
+      "parentUuid": "fbe083e2_a400a60b",
+      "revId": "40d6fa57c82c063cd784112c647fc70aebab0406",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fbe083e2_240ad626",
         "filename": "recipes/recipes/depot_tools_builder.py",
         "patchSetId": 2
@@ -30,6 +48,30 @@
       "writtenOn": "2016-08-17T00:26:51Z",
       "side": 1,
       "message": "maybe \u0027normal and bleeding_edge\u0027 ?",
+      "range": {
+        "startLine": 116,
+        "startChar": 29,
+        "endLine": 116,
+        "endChar": 37
+      },
+      "revId": "40d6fa57c82c063cd784112c647fc70aebab0406",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fbe083e2_c41a1273",
+        "filename": "recipes/recipes/depot_tools_builder.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2016-08-17T00:30:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fbe083e2_240ad626",
       "range": {
         "startLine": 116,
         "startChar": 29,
