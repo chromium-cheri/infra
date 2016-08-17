@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "db749f0d_3a3845d2",
+        "filename": "go/src/infra/crimson/server/crimsondb/crimsondb.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2016-08-17T22:56:34Z",
+      "side": 1,
+      "message": "This is not very useful. GAE launches many instances of the process. Even if one of them is using a lock, some other still can execute a transaction (against the same SQL server). Locks are only useful to protect local data residing in the instance memory.\n\nAlso sql.DB docs say:\n\n\"\"\"\nDB is a database handle representing a pool of zero or more underlying connections. It\u0027s safe for concurrent use by multiple goroutines.\n\"\"\"\n\nSo I think requests shouldn\u0027t be reusing the same DB session. Each db.Exec from multiple requests is completely independent.",
+      "range": {
+        "startLine": 170,
+        "startChar": 1,
+        "endLine": 170,
+        "endChar": 18
+      },
+      "revId": "6b1ec96a7eaaa006b25494531f1975702793fa72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
