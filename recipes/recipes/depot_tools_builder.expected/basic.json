@@ -207,6 +207,132 @@
     "name": "gsutil upload docs"
   },
   {
+    "cmd": [
+      "python",
+      "-u",
+      "RECIPE_MODULE[depot_tools::cipd]/resources/bootstrap.py",
+      "--platform",
+      "linux-amd64",
+      "--dest-directory",
+      "[SLAVE_BUILD]/cipd",
+      "--json-output",
+      "/path/to/tmp/json"
+    ],
+    "name": "install cipd",
+    "~followup_annotations": [
+      "@@@STEP_TEXT@cipd instance_id: 40-chars-fake-of-the-package-instance_id@@@",
+      "@@@STEP_LOG_LINE@json.output@{@@@",
+      "@@@STEP_LOG_LINE@json.output@  \"executable\": \"[SLAVE_BUILD]/cipd/cipd\", @@@",
+      "@@@STEP_LOG_LINE@json.output@  \"instance_id\": \"40-chars-fake-of-the-package-instance_id\"@@@",
+      "@@@STEP_LOG_LINE@json.output@}@@@",
+      "@@@STEP_LOG_END@json.output@@@"
+    ]
+  },
+  {
+    "cmd": [
+      "python",
+      "-u",
+      "\nimport shutil\nimport sys\nshutil.copy(sys.argv[1], sys.argv[2])\n",
+      "[SLAVE_BUILD]/depot_tools/bootstrap/win/git_version.txt",
+      "/path/to/tmp/"
+    ],
+    "name": "read git version",
+    "~followup_annotations": [
+      "@@@STEP_TEXT@got '1.2.3'@@@"
+    ]
+  },
+  {
+    "cmd": [
+      "python",
+      "-u",
+      "\nimport shutil\nimport sys\nshutil.copy(sys.argv[1], sys.argv[2])\n",
+      "[SLAVE_BUILD]/depot_tools/bootstrap/win/git_version_bleeding_edge.txt",
+      "/path/to/tmp/"
+    ],
+    "name": "read git version (bleeding_edge)",
+    "~followup_annotations": [
+      "@@@STEP_TEXT@got '2.2.3'@@@"
+    ]
+  },
+  {
+    "cmd": [
+      "python",
+      "-u",
+      "RECIPE_MODULE[build::gsutil]/resources/gsutil_wrapper.py",
+      "--",
+      "RECIPE_PACKAGE_REPO[depot_tools]/gsutil.py",
+      "----",
+      "cp",
+      "gs://chrome-infra/PortableGit-1.2.3-64-bit.7z.exe",
+      "[TMP_BASE]/git_installer_tmp_1/git-installer.exe"
+    ],
+    "name": "gsutil fetch git installer (v1.2.3)"
+  },
+  {
+    "cmd": [
+      "[SLAVE_BUILD]/cipd/cipd",
+      "create",
+      "-in",
+      "[TMP_BASE]/git_installer_tmp_1",
+      "-name",
+      "infra/depot_tools/git_installer/windows-amd64",
+      "-service-account-json",
+      "/creds/service_accounts/service-account-cipd-builder.json",
+      "-ref",
+      "latest",
+      "-ref",
+      "1.2.3"
+    ],
+    "name": "create installer package (normal)"
+  },
+  {
+    "cmd": [
+      "python",
+      "-u",
+      "RECIPE_MODULE[recipe_engine::shutil]/resources/rmtree.py",
+      "[TMP_BASE]/git_installer_tmp_1"
+    ],
+    "name": "rmtree [TMP_BASE]/git_installer_tmp_1"
+  },
+  {
+    "cmd": [
+      "python",
+      "-u",
+      "RECIPE_MODULE[build::gsutil]/resources/gsutil_wrapper.py",
+      "--",
+      "RECIPE_PACKAGE_REPO[depot_tools]/gsutil.py",
+      "----",
+      "cp",
+      "gs://chrome-infra/PortableGit-2.2.3-64-bit.7z.exe",
+      "[TMP_BASE]/git_installer_be_tmp_2/git-installer.exe"
+    ],
+    "name": "gsutil fetch git installer (v2.2.3)"
+  },
+  {
+    "cmd": [
+      "[SLAVE_BUILD]/cipd/cipd",
+      "create",
+      "-in",
+      "[TMP_BASE]/git_installer_be_tmp_2",
+      "-name",
+      "infra/depot_tools/git_installer/windows-amd64",
+      "-service-account-json",
+      "/creds/service_accounts/service-account-cipd-builder.json",
+      "-ref",
+      "bleeding_edge"
+    ],
+    "name": "create installer package (bleeding edge)"
+  },
+  {
+    "cmd": [
+      "python",
+      "-u",
+      "RECIPE_MODULE[recipe_engine::shutil]/resources/rmtree.py",
+      "[TMP_BASE]/git_installer_be_tmp_2"
+    ],
+    "name": "rmtree [TMP_BASE]/git_installer_be_tmp_2"
+  },
+  {
     "name": "$result",
     "recipe_result": null,
     "status_code": 0
