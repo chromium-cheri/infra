@@ -1,0 +1,123 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "db749f0d_f487a60e",
+        "filename": "recipes/recipe_modules/recipe_autoroller/api.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2016-08-17T20:57:37Z",
+      "side": 1,
+      "message": "I don\u0027t think it\u0027s necessary to pass workdir any more, is it?\n\nedit: it\u0027s still reading the review app URL from the local repo still... but at least it doesn\u0027t need to write into that directory any more. It would be good to fix this as well.",
+      "revId": "50001bab03ff09e32931ddd23c953e26093b3c63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "db749f0d_94a752b7",
+        "filename": "recipes/recipe_modules/recipe_autoroller/api.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2016-08-17T20:57:37Z",
+      "side": 1,
+      "message": "why not\n\nif repo_data:\n  # check for trivial+committing\n  # check for non-trivial\n  # close issue",
+      "revId": "50001bab03ff09e32931ddd23c953e26093b3c63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "db749f0d_f4c886c0",
+        "filename": "recipes/recipe_modules/recipe_autoroller/api.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2016-08-17T20:57:37Z",
+      "side": 1,
+      "message": "# We allow trivial patches in CQ to finish",
+      "revId": "50001bab03ff09e32931ddd23c953e26093b3c63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "db749f0d_94aaf2c4",
+        "filename": "recipes/recipe_modules/recipe_autoroller/api.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2016-08-17T20:57:37Z",
+      "side": 1,
+      "message": "# We allow non-trivial rolls to wait for review comments",
+      "revId": "50001bab03ff09e32931ddd23c953e26093b3c63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "db749f0d_d4a46afb",
+        "filename": "recipes/recipe_modules/recipe_autoroller/api.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2016-08-17T20:57:37Z",
+      "side": 1,
+      "message": "set-close now supports --issue too",
+      "revId": "50001bab03ff09e32931ddd23c953e26093b3c63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "db749f0d_1481a262",
+        "filename": "recipes/recipe_modules/recipe_autoroller/api.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 334,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2016-08-17T20:57:37Z",
+      "side": 1,
+      "message": "Returns (current_repo_data, git_cl_status_string) of the ...\n\nIf no such CL has been recorder, returns (None, None).",
+      "revId": "50001bab03ff09e32931ddd23c953e26093b3c63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "db749f0d_7f89cf1d",
+        "filename": "recipes/recipe_modules/recipe_autoroller/api.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 352,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2016-08-17T20:57:37Z",
+      "side": 1,
+      "message": "this should still be changed to an if statement. Even if you changed it to \n\nif not re.search(....):\n  raise AssertionError(...)\n\nit would still be better (though you should probably raise Exception instead)",
+      "revId": "50001bab03ff09e32931ddd23c953e26093b3c63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
