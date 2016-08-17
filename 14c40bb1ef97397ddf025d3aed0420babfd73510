@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "db749f0d_0eb26fad",
+        "filename": "appengine/monorail/sitewide/userprofile.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1163379
+      },
+      "writtenOn": "2016-08-17T18:57:33Z",
+      "side": 1,
+      "message": "I moved this logic to framework_views.py so I could reuse it in userhotlists.py.",
+      "revId": "14c40bb1ef97397ddf025d3aed0420babfd73510",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
