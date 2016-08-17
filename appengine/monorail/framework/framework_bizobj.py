@@ -157,7 +157,7 @@ def MergeLabels(labels_list, labels_add, labels_remove, excl_prefixes):
 
 
 # Pattern to match a valid hotlist name.
-_RE_HOTLIST_NAME_PATTERN = r"[a-zA-Z][-0-9a-zA-Z]*"
+_RE_HOTLIST_NAME_PATTERN = r"[a-zA-Z][- 0-9a-zA-Z]*"
 
 
 # Compiled regexp to match the hotlist name and nothing more before or after.
