@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "fbe083e2_64077e26",
+        "filename": "recipes/recipes/depot_tools_builder.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2016-08-17T00:23:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fbe083e2_64d5beb6",
+      "range": {
+        "startLine": 71,
+        "startChar": 22,
+        "endLine": 71,
+        "endChar": 25
+      },
+      "revId": "014d2f6331a3bb109062a5d3c41f7a1f37b17200",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fbe083e2_c445b2a3",
         "filename": "recipes/recipes/depot_tools_builder.py",
         "patchSetId": 1
