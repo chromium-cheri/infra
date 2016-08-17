@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fbe083e2_a4eee680",
+        "filename": "appengine_module/gae_ts_mon/protobuf",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1116444
+      },
+      "writtenOn": "2016-08-17T00:13:28Z",
+      "side": 1,
+      "message": "I believe you\u0027re upgrading it in place, no need to change anything.\nHowever, for our own sanity, since luci and ENV versions are now the same (and actually have been for a while), maybe point to inside infra.git\u0027s own ENV instead?",
+      "range": {
+        "startLine": 1,
+        "startChar": 55,
+        "endLine": 1,
+        "endChar": 69
+      },
+      "revId": "ec25cc29886dc426d4dfd6563f6f4f9f9bde8318",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
