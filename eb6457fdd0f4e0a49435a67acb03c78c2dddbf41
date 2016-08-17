@@ -16,6 +16,40 @@
       "revId": "eb6457fdd0f4e0a49435a67acb03c78c2dddbf41",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "db749f0d_abf6adc2",
+        "filename": "recipes/recipe_modules/recipe_autoroller/api.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 333,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2016-08-17T18:26:59Z",
+      "side": 1,
+      "message": "I generally recommend against using asserts for this sort of check; asserts do not always run (e.g. if python is invoked with -O). It would be clearer to use an if statement and throw an exception.",
+      "revId": "eb6457fdd0f4e0a49435a67acb03c78c2dddbf41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "db749f0d_2e7f2b0d",
+        "filename": "recipes/recipe_modules/recipe_autoroller/api.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 363,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2016-08-17T18:26:59Z",
+      "side": 1,
+      "message": "can we post a message to the old CL saying that it\u0027s been superseded (and maybe with a link to the new one)? I believe there\u0027s a way to do this without triggering an email too.",
+      "revId": "eb6457fdd0f4e0a49435a67acb03c78c2dddbf41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
