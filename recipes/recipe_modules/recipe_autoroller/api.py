@@ -177,6 +177,9 @@ class RecipeAutorollerApi(recipe_api.RecipeApi):
       # git cl upload cannot work with detached HEAD, it requires a branch.
       self.m.git('checkout', '-t', '-b', 'roll', 'origin/master', cwd=workdir)
 
+      if self._check_repo_state(project_data['repo_url'], workdir):
+        return ROLL_SUCCESS
+
       recipes_cfg_path = workdir.join('infra', 'config', 'recipes.cfg')
 
       # Use the recipes bootstrap to checkout coverage.
@@ -305,9 +308,61 @@ class RecipeAutorollerApi(recipe_api.RecipeApi):
 
     repo_data = {
       'issue': change_data['issue'],
+      'issue_url': change_data['issue_url'],
       'trivial': roll_result['trivial'],
     }
     self.m.gsutil.upload(
         self.m.json.input(repo_data),
         'recipe-roller-cl-uploads',
         'repo_metadata/%s' % base64.urlsafe_b64encode(repo_url))
+
+  def _check_repo_state(self, repo_url, workdir):
+    cat_result = self.m.gsutil.cat(
+        'gs://recipe-roller-cl-uploads/repo_metadata/%s' % (
+            base64.urlsafe_b64encode(repo_url)),
+        stdout=self.m.raw_io.output(),
+        stderr=self.m.raw_io.output(),
+        ok_ret=(0,1),
+        name='repo_state',
+        step_test_data=lambda: self.m.raw_io.test_api.stream_output(
+            'No URLs matched', stream='stderr', retcode=1))
+
+    if cat_result.retcode:
+      cat_result.presentation.logs['stderr'] = [
+          self.m.step.active_result.stderr]
+      assert re.search('No URLs matched', cat_result.stderr), (
+          'gsutil failed in an unexpected way; see stderr log')
+      return False
+
+    repo_data = json.loads(cat_result.stdout)
+    # TODO(phajdan.jr): remove when all repos have this key.
+    if 'issue_url' in repo_data:
+      cat_result.presentation.links['Issue %s' % repo_data['issue']] = (
+          repo_data['issue_url'])
+    if repo_data['trivial']:
+      cat_result.presentation.step_text += ' (trivial)'
+
+    # Pass --rietveld flag to match upload args.
+    self.m.git('cl', 'issue', repo_data['issue'], '--rietveld', cwd=workdir)
+
+    status_result = self.m.git(
+        'cl', 'status', '--field', 'status',
+        name='git cl status', stdout=self.m.raw_io.output(),
+        cwd=workdir,
+        step_test_data=lambda: self.m.raw_io.test_api.stream_output(
+            'foo')
+    ).stdout.strip()
+
+    if repo_data['trivial'] and status_result == 'commit':
+      return True
+
+    if not repo_data['trivial'] and status_result != 'closed':
+      return True
+
+    # We're about to upload a new CL, so close the old one.
+    self.m.git('cl', 'set-close', _AUTH_REFRESH_TOKEN_FLAG, cwd=workdir)
+
+    # Make sure to reset branch metadata to original state.
+    self.m.git('cl', 'issue', '0', cwd=workdir)
+
+    return False
