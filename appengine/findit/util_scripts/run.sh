@@ -61,7 +61,11 @@ run_unittests() {
 }
 
 run_findit_locally() {
-  local options="--storage_path ${TMP_DIR}/findit"
+  local storage_path="${TMP_DIR}/findit"
+  local options="--storage_path ${storage_path}"
+  if [ ! -d "${storage_path}" ]; then
+    mkdir -p "${storage_path}"
+  fi
   python ${GOOGLE_APP_ENGINE_DIR}/dev_appserver.py ${options} ${FINDIT_DIR}/dispatch.yaml ${FINDIT_MODULES}
 }
 
