@@ -57,7 +57,7 @@ run_unittests() {
     mkdir -p ${coverage_report_parent_dir}
   fi
   python ${INFRA_DIR}/test.py test ${findit} --html-report ${coverage_report_parent_dir}
-  echo "Code coverage report file://${coverage_report_parent_dir}/${findit}/index.html"
+  [ $? -ne 0 ] || echo "Code coverage report file://${coverage_report_parent_dir}/${findit}/index.html"
 }
 
 run_findit_locally() {
