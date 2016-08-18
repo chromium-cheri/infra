@@ -22,6 +22,24 @@
       "revId": "bb3db17d843c90aa5772e79a71f26c456605dea9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9b794741_c5cdde8b",
+        "filename": "appengine_module/gae_ts_mon/protobuf/google",
+        "patchSetId": 4
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2016-08-18T18:31:30Z",
+      "side": 1,
+      "message": "I thought you were a genius for pointing that out, so I fixed it, and now it is still failing... back to investigating, after lunch.",
+      "parentUuid": "db749f0d_54f07aca",
+      "revId": "bb3db17d843c90aa5772e79a71f26c456605dea9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
