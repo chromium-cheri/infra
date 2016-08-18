@@ -40,6 +40,24 @@
       "revId": "6b1ec96a7eaaa006b25494531f1975702793fa72",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9b794741_8e5ffb4d",
+        "filename": "go/src/infra/crimson/server/crimsondb/crimsondb.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1116444
+      },
+      "writtenOn": "2016-08-18T00:47:03Z",
+      "side": 1,
+      "message": "and indeed - I need both a transaction and LOCK TABLES - per http://go-database-sql.org/modifying.html (end of the page - working with transactions). What you said above is actually accurate: each db.Exec or db.Query may use a different connection, which is equivalent to a mySQL session.\n\nSo I\u0027m coming back the full circle, and simply adding UNLOCK TABLES at the end of the \"transaction\" (which happens to be not really a SQL transaction since LOCK TABLES commits the opened transaction right away). But that\u0027s OK, since all I need is the guarantee of the same connection.\n\nIncidentally, this is also thread-safe, since no other thread can reuse the same connection, so no need for a mutex lock.",
+      "parentUuid": "9b794741_8b004d5e",
+      "revId": "6b1ec96a7eaaa006b25494531f1975702793fa72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
