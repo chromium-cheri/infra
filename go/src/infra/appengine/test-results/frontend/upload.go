@@ -80,9 +80,9 @@ func SetUploadParams(c context.Context, p *UploadParams) context.Context {
 // to the response writer and stops execution of the request.
 func withParsedUploadForm(ctx *router.Context, next router.Handler) {
 	c, w, r := ctx.Context, ctx.Writer, ctx.Request
-	const _1M = 1 << 20
+	const _10M = 10 * (1 << 20)
 
-	if err := r.ParseMultipartForm(_1M); err != nil {
+	if err := r.ParseMultipartForm(_10M); err != nil {
 		logging.WithError(err).Errorf(c, "withParsedUploadForm: error parsing form")
 		http.Error(w, err.Error(), http.StatusInternalServerError)
 		return
