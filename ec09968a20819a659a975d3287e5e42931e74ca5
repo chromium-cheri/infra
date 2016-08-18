@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1b2f1772_078e5626",
+        "filename": "appengine/monorail/templates/features/hotlist-create-page.ezt",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2016-08-18T23:07:23Z",
+      "side": 1,
+      "message": "Can you include master-header and master-footer.  Doing that now will avoid an extra step to do it later.",
+      "revId": "ec09968a20819a659a975d3287e5e42931e74ca5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1b2f1772_278b5a17",
+        "filename": "appengine/monorail/templates/features/hotlist-create-page.ezt",
+        "patchSetId": 1
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2016-08-18T23:07:23Z",
+      "side": 1,
+      "message": "You should display any error message below the input field.",
+      "revId": "ec09968a20819a659a975d3287e5e42931e74ca5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1b2f1772_67955231",
+        "filename": "appengine/monorail/templates/features/user-hotlists.ezt",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2016-08-18T23:07:23Z",
+      "side": 1,
+      "message": "Add A TODO to display an helpful message when the user has no hotlists.",
+      "revId": "ec09968a20819a659a975d3287e5e42931e74ca5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1b2f1772_e788621d",
+        "filename": "appengine/monorail/templates/sitewide/usertabs.ezt",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2016-08-18T23:07:23Z",
+      "side": 1,
+      "message": "Let\u0027s leave this part for a future CL.  Once users see a \"Hotlists\" tab, they will expect all functionality to work.",
+      "revId": "ec09968a20819a659a975d3287e5e42931e74ca5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
