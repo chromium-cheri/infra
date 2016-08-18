@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9b794741_b17a58e8",
+        "filename": "appengine/findit/README",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2016-08-18T01:09:48Z",
+      "side": 1,
+      "message": "How about using command \"mkdir -p\" in run.sh to create the TMP_DIR if it doesn\u0027t exist?",
+      "range": {
+        "startLine": 20,
+        "startChar": 6,
+        "endLine": 20,
+        "endChar": 50
+      },
+      "revId": "12bd1980d16852f80143aed21b674ff11f5a313c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
