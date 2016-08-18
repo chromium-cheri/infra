@@ -1,0 +1,35 @@
+<h1>Create a hotlist</h1>
+<form action="createHotlist.do" method="POST">
+  <input type="hidden" name="token" value="[form_token]">
+
+  <label for="hotlistname">Name</label><br>
+  <input type="text" id="hotlistname" name="hotlistname" size="30" placeholder="Hotlist name">
+  <br><br>
+
+  <label for="summary">Summary</label><br>
+  <input type="text" id="summary" name="summary" size="75" placeholder="Hotlist summary">
+  <br><br>
+
+  <label for="description">Description</label><br>
+  <textarea id="description" name="description" rows="20" cols="90" wrap="soft"></textarea>
+  <br><br>
+
+  <label for="issues">Issues</label><br>
+  <input type="text" id="issues" name="issues" size="75" placeholder="eg: monorail:50, chromium:12345">
+  <br><br>
+
+  <label for="editors">Editors</label><br>
+  <input type="text" id="editors" name="editors" size="75"
+         placeholder="eg: lukasperaza@google.com, seanmccullough@chromium.org">
+  <br><br>
+
+  <label for="privacy">Viewable by:</label>
+  <select name="is_private" id="privacy">
+    <option disabled="disabled">Select an access level...</option>
+    <option value="no">Anyone on the internet</option>
+    <option value="yes">Hotlist members</option>
+  </select>
+  <br><br>
+
+  <input type="submit" value="Create hotlist">
+</form>
