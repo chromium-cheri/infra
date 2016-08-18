@@ -40,6 +40,24 @@
       "revId": "bb3db17d843c90aa5772e79a71f26c456605dea9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9b794741_40aebc78",
+        "filename": "appengine_module/gae_ts_mon/protobuf/google",
+        "patchSetId": 4
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1116444
+      },
+      "writtenOn": "2016-08-18T18:38:30Z",
+      "side": 1,
+      "message": "Uh... I tried :-) But now I\u0027m out of ideas. If you figure it out, consider adding it to the \"less magic\" doc. Though it might belong with the \"Python dependencies are magic\" category...",
+      "parentUuid": "9b794741_c5cdde8b",
+      "revId": "bb3db17d843c90aa5772e79a71f26c456605dea9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
