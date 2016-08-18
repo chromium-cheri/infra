@@ -11,10 +11,17 @@ Mac. Note:
 
 # How to run Findit locally?
 
-From command line, run:
+If this is your first time, you need to create a directory or else
+`run.sh run` will crash with an error about it not existing. (N.B.,
+calling `run.sh test` first will automatically create this directory;
+that `run.sh run` doesn't is a bug.) To make the directory, run the
+following from the commandline:
+  mkdir $SRC_ROOT/infra/appengine/findit/.tmp
+
+Then, to actually run Findit, run:
   $SRC_ROOT/infra/appengine/findit/util_scripts/run.sh run
 
-Then open http://localhost:8080 for the home page.
+And open http://localhost:8080 for the home page.
 
 # How to run unit tests for Findit?
 
