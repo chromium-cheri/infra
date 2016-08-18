@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "5bdd0f9f_291b4dd2",
+        "filename": "recipes/recipe_modules/recipe_autoroller/api.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1002740
+      },
+      "writtenOn": "2016-08-18T10:37:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "db749f0d_f487a60e",
+      "revId": "50001bab03ff09e32931ddd23c953e26093b3c63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "db749f0d_94a752b7",
         "filename": "recipes/recipe_modules/recipe_autoroller/api.py",
         "patchSetId": 2
@@ -30,6 +48,24 @@
       "writtenOn": "2016-08-17T20:57:37Z",
       "side": 1,
       "message": "why not\n\nif repo_data:\n  # check for trivial+committing\n  # check for non-trivial\n  # close issue",
+      "revId": "50001bab03ff09e32931ddd23c953e26093b3c63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5bdd0f9f_a9061d79",
+        "filename": "recipes/recipe_modules/recipe_autoroller/api.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1002740
+      },
+      "writtenOn": "2016-08-18T10:37:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "db749f0d_94a752b7",
       "revId": "50001bab03ff09e32931ddd23c953e26093b3c63",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "5bdd0f9f_890b5981",
+        "filename": "recipes/recipe_modules/recipe_autoroller/api.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1002740
+      },
+      "writtenOn": "2016-08-18T10:37:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "db749f0d_f4c886c0",
+      "revId": "50001bab03ff09e32931ddd23c953e26093b3c63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "db749f0d_94aaf2c4",
         "filename": "recipes/recipe_modules/recipe_autoroller/api.py",
         "patchSetId": 2
@@ -64,6 +118,24 @@
       "writtenOn": "2016-08-17T20:57:37Z",
       "side": 1,
       "message": "# We allow non-trivial rolls to wait for review comments",
+      "revId": "50001bab03ff09e32931ddd23c953e26093b3c63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5bdd0f9f_e900155f",
+        "filename": "recipes/recipe_modules/recipe_autoroller/api.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1002740
+      },
+      "writtenOn": "2016-08-18T10:37:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "db749f0d_94aaf2c4",
       "revId": "50001bab03ff09e32931ddd23c953e26093b3c63",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -87,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "5bdd0f9f_c905516d",
+        "filename": "recipes/recipe_modules/recipe_autoroller/api.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1002740
+      },
+      "writtenOn": "2016-08-18T10:37:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "db749f0d_d4a46afb",
+      "revId": "50001bab03ff09e32931ddd23c953e26093b3c63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "db749f0d_1481a262",
         "filename": "recipes/recipe_modules/recipe_autoroller/api.py",
         "patchSetId": 2
@@ -104,6 +194,24 @@
     },
     {
       "key": {
+        "uuid": "5bdd0f9f_091809d2",
+        "filename": "recipes/recipe_modules/recipe_autoroller/api.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 334,
+      "author": {
+        "id": 1002740
+      },
+      "writtenOn": "2016-08-18T10:37:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "db749f0d_1481a262",
+      "revId": "50001bab03ff09e32931ddd23c953e26093b3c63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "db749f0d_7f89cf1d",
         "filename": "recipes/recipe_modules/recipe_autoroller/api.py",
         "patchSetId": 2
@@ -115,6 +223,24 @@
       "writtenOn": "2016-08-17T20:57:37Z",
       "side": 1,
       "message": "this should still be changed to an if statement. Even if you changed it to \n\nif not re.search(....):\n  raise AssertionError(...)\n\nit would still be better (though you should probably raise Exception instead)",
+      "revId": "50001bab03ff09e32931ddd23c953e26093b3c63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5bdd0f9f_6915459a",
+        "filename": "recipes/recipe_modules/recipe_autoroller/api.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 352,
+      "author": {
+        "id": 1002740
+      },
+      "writtenOn": "2016-08-18T10:37:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "db749f0d_7f89cf1d",
       "revId": "50001bab03ff09e32931ddd23c953e26093b3c63",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
