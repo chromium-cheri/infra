@@ -16,6 +16,24 @@
       "revId": "3ab32651052fa03c0e08a8294d4d594ca1c3f2ac",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "08fd0b27_08794859",
+        "filename": "recipes/recipe_modules/recipe_autoroller/api.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 278,
+      "author": {
+        "id": 1002740
+      },
+      "writtenOn": "2016-08-19T19:49:40Z",
+      "side": 1,
+      "message": "This code was already there. Added a TODO though as discussed over IM.",
+      "parentUuid": "08fd0b27_28dac473",
+      "revId": "3ab32651052fa03c0e08a8294d4d594ca1c3f2ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
