@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "08fd0b27_28dac473",
+        "filename": "recipes/recipe_modules/recipe_autoroller/api.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 278,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2016-08-19T19:44:17Z",
+      "side": 1,
+      "message": "please add an explicit json output for this tool. don\u0027t parse human readable stdout with regexes.",
+      "revId": "3ab32651052fa03c0e08a8294d4d594ca1c3f2ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
