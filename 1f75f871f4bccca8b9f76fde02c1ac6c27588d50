@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "08fd0b27_a50efd43",
+        "filename": "appengine/monorail/api/api_service.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2016-08-19T23:37:19Z",
+      "side": 1,
+      "message": "Ah so if I split this into multiple users.proto, projects.proto, etc, with an underlying base_types.proto they all import, then the descriptor wouldn\u0027t include the base types? That\u0027s... unfortunate. I\u0027ll think about this more, but it\u0027s not a problem immediately.",
+      "parentUuid": "08fd0b27_1355fec9",
+      "revId": "1f75f871f4bccca8b9f76fde02c1ac6c27588d50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "08fd0b27_4dec05bf",
         "filename": "appengine/monorail/api/prpc/grpc/__init__.py",
         "patchSetId": 4
@@ -36,6 +54,24 @@
         "endLine": 131,
         "endChar": 71
       },
+      "revId": "1f75f871f4bccca8b9f76fde02c1ac6c27588d50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "08fd0b27_c5f8e915",
+        "filename": "appengine/monorail/api/prpc/grpc/__init__.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2016-08-19T23:37:19Z",
+      "side": 1,
+      "message": "Copying the reference implementation: https://github.com/luci/luci-go/blob/1ffa42be805af79502350a1a518aa2d86ba43176/grpc/prpc/server.go#L212",
+      "parentUuid": "08fd0b27_4dec05bf",
       "revId": "1f75f871f4bccca8b9f76fde02c1ac6c27588d50",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -65,6 +101,24 @@
     },
     {
       "key": {
+        "uuid": "08fd0b27_a55b9d32",
+        "filename": "appengine/monorail/api/prpc/grpc/__init__.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2016-08-19T23:37:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "08fd0b27_0de6fddc",
+      "revId": "1f75f871f4bccca8b9f76fde02c1ac6c27588d50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "08fd0b27_cddff500",
         "filename": "appengine/monorail/api/prpc/grpc/__init__.py",
         "patchSetId": 4
@@ -88,6 +142,24 @@
     },
     {
       "key": {
+        "uuid": "08fd0b27_a5adddee",
+        "filename": "appengine/monorail/api/prpc/grpc/__init__.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2016-08-19T23:37:19Z",
+      "side": 1,
+      "message": "It works. webapp2 takes the returned response object (including headers and whatever was written to .out) and packages it up for you. Write order doesn\u0027t matter. But fair enough, I can set the headers first.",
+      "parentUuid": "08fd0b27_cddff500",
+      "revId": "1f75f871f4bccca8b9f76fde02c1ac6c27588d50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "08fd0b27_588e0585",
         "filename": "appengine/monorail/api/prpc/grpc/__init__.py",
         "patchSetId": 4
@@ -99,6 +171,24 @@
       "writtenOn": "2016-08-19T18:35:44Z",
       "side": 1,
       "message": "catch ValueError, respond with HTTP 400",
+      "revId": "1f75f871f4bccca8b9f76fde02c1ac6c27588d50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "08fd0b27_856d419e",
+        "filename": "appengine/monorail/api/prpc/grpc/__init__.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2016-08-19T23:37:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "08fd0b27_588e0585",
       "revId": "1f75f871f4bccca8b9f76fde02c1ac6c27588d50",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -122,6 +212,24 @@
     },
     {
       "key": {
+        "uuid": "08fd0b27_25078dce",
+        "filename": "appengine/monorail/api/prpc/grpc/__init__.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2016-08-19T23:37:19Z",
+      "side": 1,
+      "message": "Feels weird to do a thing which can return gRPC status codes (UNIMPLEMENTED) before doing a thing which can only return HTTP status codes (parsing headers). Seems like all the HTTP wrapping should be done first, even though it is slightly slower in a specific (generally rare) case.",
+      "parentUuid": "08fd0b27_98412d16",
+      "revId": "1f75f871f4bccca8b9f76fde02c1ac6c27588d50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "08fd0b27_53eca6be",
         "filename": "appengine/monorail/api/prpc/grpc/__init__.py",
         "patchSetId": 4
@@ -133,6 +241,24 @@
       "writtenOn": "2016-08-19T18:35:44Z",
       "side": 1,
       "message": "if a request contains invalid JSON/text/binary, this will return an INTERNAL error. this is not correct",
+      "revId": "1f75f871f4bccca8b9f76fde02c1ac6c27588d50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "08fd0b27_45f4d9ba",
+        "filename": "appengine/monorail/api/prpc/grpc/__init__.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2016-08-19T23:37:19Z",
+      "side": 1,
+      "message": "According to the gRPC docs (https://github.com/grpc/grpc/blob/master/doc/statuscodes.md), \"Error parsing request proto\" is supposed to return INTERNAL. But also note that INTERNAL isn\u0027t supposed to be a 500, that\u0027s UNKNOWN.",
+      "parentUuid": "08fd0b27_53eca6be",
       "revId": "1f75f871f4bccca8b9f76fde02c1ac6c27588d50",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -156,6 +282,24 @@
     },
     {
       "key": {
+        "uuid": "08fd0b27_a8b134a7",
+        "filename": "appengine/monorail/api/prpc/grpc/__init__.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2016-08-19T23:37:19Z",
+      "side": 1,
+      "message": "Good point, done for both None and not the right class.",
+      "parentUuid": "08fd0b27_b36f6af6",
+      "revId": "1f75f871f4bccca8b9f76fde02c1ac6c27588d50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "08fd0b27_13f3be03",
         "filename": "appengine/monorail/api/prpc/grpc/__init__.py",
         "patchSetId": 4
@@ -173,6 +317,24 @@
     },
     {
       "key": {
+        "uuid": "08fd0b27_c588e923",
+        "filename": "appengine/monorail/api/prpc/grpc/__init__.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2016-08-19T23:37:19Z",
+      "side": 1,
+      "message": "Good point. I\u0027ll just let this be inferred in finalize instead.",
+      "parentUuid": "08fd0b27_13f3be03",
+      "revId": "1f75f871f4bccca8b9f76fde02c1ac6c27588d50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "08fd0b27_98092d37",
         "filename": "appengine/monorail/api/prpc/grpc/helpers.py",
         "patchSetId": 4
@@ -184,6 +346,24 @@
       "writtenOn": "2016-08-19T18:35:44Z",
       "side": 1,
       "message": "it should be ValueError",
+      "revId": "1f75f871f4bccca8b9f76fde02c1ac6c27588d50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "08fd0b27_48c070fc",
+        "filename": "appengine/monorail/api/prpc/grpc/helpers.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2016-08-19T23:37:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "08fd0b27_98092d37",
       "revId": "1f75f871f4bccca8b9f76fde02c1ac6c27588d50",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -213,6 +393,24 @@
     },
     {
       "key": {
+        "uuid": "08fd0b27_bbc5003b",
+        "filename": "appengine/monorail/api/prpc/grpc/helpers.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2016-08-19T23:37:19Z",
+      "side": 1,
+      "message": "Done, and for 1e-6 as well, since those are the native representations python uses (it turns 1e-3 into 0.001).",
+      "parentUuid": "08fd0b27_1844fd56",
+      "revId": "1f75f871f4bccca8b9f76fde02c1ac6c27588d50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "08fd0b27_2d7e59dd",
         "filename": "appengine/monorail/api/prpc/grpc/helpers.py",
         "patchSetId": 4
@@ -236,6 +434,24 @@
     },
     {
       "key": {
+        "uuid": "08fd0b27_9bf24499",
+        "filename": "appengine/monorail/api/prpc/grpc/helpers.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2016-08-19T23:37:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "08fd0b27_2d7e59dd",
+      "revId": "1f75f871f4bccca8b9f76fde02c1ac6c27588d50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "08fd0b27_ad402991",
         "filename": "appengine/monorail/api/prpc/grpc/helpers.py",
         "patchSetId": 4
@@ -253,6 +469,24 @@
     },
     {
       "key": {
+        "uuid": "08fd0b27_7bf7788a",
+        "filename": "appengine/monorail/api/prpc/grpc/helpers.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2016-08-19T23:37:19Z",
+      "side": 1,
+      "message": "Good point. Fixed.",
+      "parentUuid": "08fd0b27_ad402991",
+      "revId": "1f75f871f4bccca8b9f76fde02c1ac6c27588d50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "08fd0b27_8dad6def",
         "filename": "appengine/monorail/api/prpc/grpc/helpers.py",
         "patchSetId": 4
@@ -264,6 +498,24 @@
       "writtenOn": "2016-08-19T18:35:44Z",
       "side": 1,
       "message": "\"Accept\" header format !\u003d media type format\nhttps://github.com/luci/luci-go/blob/master/grpc/prpc/accept.go#L28\n\nat least add a TODO",
+      "revId": "1f75f871f4bccca8b9f76fde02c1ac6c27588d50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "08fd0b27_bbdce00c",
+        "filename": "appengine/monorail/api/prpc/grpc/helpers.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2016-08-19T23:37:19Z",
+      "side": 1,
+      "message": "Right, good call. Just adding a TODO because no known clients will actually use the full power of accept headers.",
+      "parentUuid": "08fd0b27_8dad6def",
       "revId": "1f75f871f4bccca8b9f76fde02c1ac6c27588d50",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -310,6 +562,42 @@
     },
     {
       "key": {
+        "uuid": "08fd0b27_7b09b88a",
+        "filename": "appengine/monorail/api/prpc/grpc/helpers.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2016-08-19T23:37:19Z",
+      "side": 1,
+      "message": "Haha this is the worst. Technically multiple headers with the same name is allowed by the HTTP spec. But yeah there are basically no legitimate use cases so I don\u0027t care.",
+      "parentUuid": "08fd0b27_b86ce9ca",
+      "revId": "1f75f871f4bccca8b9f76fde02c1ac6c27588d50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "08fd0b27_bb698023",
+        "filename": "appengine/monorail/api/prpc/grpc/helpers.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2016-08-19T23:37:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "08fd0b27_f8bdd116",
+      "revId": "1f75f871f4bccca8b9f76fde02c1ac6c27588d50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "08fd0b27_f88ef12f",
         "filename": "appengine/monorail/api/prpc/grpc/helpers.py",
         "patchSetId": 4
@@ -333,6 +621,24 @@
     },
     {
       "key": {
+        "uuid": "08fd0b27_9b56c461",
+        "filename": "appengine/monorail/api/prpc/grpc/helpers.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2016-08-19T23:37:19Z",
+      "side": 1,
+      "message": "Doneish",
+      "parentUuid": "08fd0b27_f88ef12f",
+      "revId": "1f75f871f4bccca8b9f76fde02c1ac6c27588d50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "08fd0b27_73d0c2fc",
         "filename": "appengine/monorail/api/prpc/grpc/helpers.py",
         "patchSetId": 4
@@ -344,6 +650,24 @@
       "writtenOn": "2016-08-19T18:35:44Z",
       "side": 1,
       "message": "protobuf_to_dict does not implement JSONPB, e.g. in JSONPB a map\u003cK,V\u003e is encoded as a JSON object where property names are keys, whereas protobuf_to_dict translate a map to a list of {\"key\": K, \"value\": V} dicts",
+      "revId": "1f75f871f4bccca8b9f76fde02c1ac6c27588d50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "08fd0b27_3b6a10bb",
+        "filename": "appengine/monorail/api/prpc/grpc/helpers.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2016-08-19T23:37:19Z",
+      "side": 1,
+      "message": "Ah damn, this is probably because protobuf_to_dict is older than map\u003ck,v\u003e being a native type in protobuf. It turns out there\u0027s a completely undocumented google.protobuf.json_format, so using that instead.",
+      "parentUuid": "08fd0b27_73d0c2fc",
       "revId": "1f75f871f4bccca8b9f76fde02c1ac6c27588d50",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -367,6 +691,24 @@
         "endLine": 127,
         "endChar": 50
       },
+      "revId": "1f75f871f4bccca8b9f76fde02c1ac6c27588d50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "08fd0b27_7bb6589f",
+        "filename": "appengine/monorail/api/prpc/grpc/helpers.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2016-08-19T23:37:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "08fd0b27_b37d2abe",
       "revId": "1f75f871f4bccca8b9f76fde02c1ac6c27588d50",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -413,6 +755,24 @@
     },
     {
       "key": {
+        "uuid": "08fd0b27_3b81f060",
+        "filename": "appengine/monorail/api/prpc/grpc/types.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2016-08-19T23:37:19Z",
+      "side": 1,
+      "message": "I actually can\u0027t do it anywhere -- the symbol db only allows lookups of Messages, and you have to know the message name to do it. The only way to get access to the message name based on just the serializer and deserializer is what I do right here.",
+      "parentUuid": "08fd0b27_a5795d28",
+      "revId": "1f75f871f4bccca8b9f76fde02c1ac6c27588d50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "08fd0b27_d810d501",
         "filename": "appengine/monorail/api/prpc/grpc/types.py",
         "patchSetId": 4
@@ -424,6 +784,24 @@
       "writtenOn": "2016-08-19T18:35:44Z",
       "side": 1,
       "message": "it does not service a request, but returns a handler.\n\nAlso it has same name as grpc\u0027s Generic.RpcHandler, but has a different semantics.\nconsider renaming it to something",
+      "revId": "1f75f871f4bccca8b9f76fde02c1ac6c27588d50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c83053eb_cf46c1af",
+        "filename": "appengine/monorail/api/prpc/grpc/types.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2016-08-19T23:37:19Z",
+      "side": 1,
+      "message": "This is exactly what the python GenericRpcHandler.service does in the real gRPC: it returns an RpcMethodHandler which may be used to service the rpc, it doesn\u0027t do the servicing itself.\n\nhttps://github.com/grpc/grpc/blob/master/src/python/grpcio/grpc/__init__.py#L819\nhttps://github.com/grpc/grpc/blob/b383c68ccbdac69cc3a4416dcdd3b9fa8bb0818d/src/python/grpcio/grpc/_utilities.py#L64",
+      "parentUuid": "08fd0b27_d810d501",
       "revId": "1f75f871f4bccca8b9f76fde02c1ac6c27588d50",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -447,6 +825,24 @@
         "endLine": 61,
         "endChar": 69
       },
+      "revId": "1f75f871f4bccca8b9f76fde02c1ac6c27588d50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c83053eb_8f40b991",
+        "filename": "appengine/monorail/api/prpc/grpc/types.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2016-08-19T23:37:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "08fd0b27_98136d12",
       "revId": "1f75f871f4bccca8b9f76fde02c1ac6c27588d50",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -493,6 +889,24 @@
     },
     {
       "key": {
+        "uuid": "c83053eb_efc4dd11",
+        "filename": "appengine/monorail/api/prpc/grpc/types.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2016-08-19T23:37:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "08fd0b27_2518add1",
+      "revId": "1f75f871f4bccca8b9f76fde02c1ac6c27588d50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "08fd0b27_65d235ce",
         "filename": "appengine/monorail/api/prpc/grpc/types.py",
         "patchSetId": 4
@@ -504,6 +918,24 @@
       "writtenOn": "2016-08-19T18:35:44Z",
       "side": 1,
       "message": "please add a comment that this is different from grpc implementation. They never return None (which is odd to me, but maybe I misunderstand something)\n\nhttps://github.com/grpc/grpc/blob/6cfc80edaf8ec1e46c9cbbc1f402a0a8a8259f16/src/python/grpcio/grpc/_server.py#L229",
+      "revId": "1f75f871f4bccca8b9f76fde02c1ac6c27588d50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c83053eb_afced52d",
+        "filename": "appengine/monorail/api/prpc/grpc/types.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2016-08-19T23:37:19Z",
+      "side": 1,
+      "message": "Wat. The docs in __init__.py definitely say it should return None. Thanks for pointing that out.",
+      "parentUuid": "08fd0b27_65d235ce",
       "revId": "1f75f871f4bccca8b9f76fde02c1ac6c27588d50",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
