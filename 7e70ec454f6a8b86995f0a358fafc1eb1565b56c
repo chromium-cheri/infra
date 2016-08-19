@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "08fd0b27_25b42dc9",
+        "filename": "bootstrap/bootstrap.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2016-08-19T18:25:35Z",
+      "side": 1,
+      "message": "for posterity, the delay values will be:\n0.25 -\u003e 1 -\u003e 4 -\u003e 16",
+      "revId": "7e70ec454f6a8b86995f0a358fafc1eb1565b56c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
