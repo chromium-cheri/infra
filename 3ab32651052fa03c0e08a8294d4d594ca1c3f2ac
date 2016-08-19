@@ -34,6 +34,24 @@
       "revId": "3ab32651052fa03c0e08a8294d4d594ca1c3f2ac",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "08fd0b27_a868148d",
+        "filename": "recipes/recipe_modules/recipe_autoroller/api.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 278,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2016-08-19T19:51:18Z",
+      "side": 1,
+      "message": "discussed offline: phajdan will implement this change for git-cl on the next work day for him.",
+      "parentUuid": "08fd0b27_28dac473",
+      "revId": "3ab32651052fa03c0e08a8294d4d594ca1c3f2ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
