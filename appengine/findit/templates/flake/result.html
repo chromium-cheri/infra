@@ -29,8 +29,30 @@
         labelBoxBorderColor: "none",
         position: "right"
       }
-    }
-    )});
+    })
+    $("<div id='tooltip'></div>").css({
+      position: "absolute",
+      display: "none",
+      border: "1px solid #fdd",
+      padding: "2px",
+      "background-color": "#fee",
+      opacity: 0.80
+    }).appendTo("body");
+
+
+    $("#placeholder").bind("plothover", function (event, pos, item) {
+      if (item) {
+        var x = Math.round(item.datapoint[0].toFixed(2)),
+        y = item.datapoint[1].toFixed(2);
+
+        $("#tooltip").html("Build Number " + x + " has a pass rate of " + y)
+        .css({top: item.pageY+5, left: item.pageX+5})
+        .fadeIn(200);
+      }
+      else {
+        $("#tooltip").hide();
+      }
+    })});
   </script>
 </head>
 
@@ -40,6 +62,11 @@
       <td></td>
       <td>
         <h1>Regression range of Test</h1>
+        Status of Analysis:  {{analysis_status}}
+        {% if suspected_flake_build_number %}
+        <br>
+        Suspected Build Number of Culprit: {{suspected_flake_build_number}}
+        {% endif %}
       </td>
       <td></td>
     </tr>
