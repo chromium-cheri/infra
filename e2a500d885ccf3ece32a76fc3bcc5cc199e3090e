@@ -25,6 +25,24 @@
     },
     {
       "key": {
+        "uuid": "08fd0b27_7899c1c8",
+        "filename": "go/src/infra/crimson/server/crimsondb/crimsondb.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1148599
+      },
+      "writtenOn": "2016-08-19T18:00:46Z",
+      "side": 1,
+      "message": "\u003e I\u0027m fixing this in https://chromium-review.googlesource.com/c/370863/ - it requires more changes than that.\nYeah, I realized when I tried to compile with this. Go ahead and land your fixes and i\u0027ll rebase.\n \u003e \n \u003e I didn\u0027t notice the failure in main.go though - my golint passed (??). I can incorporate that fix in my CL too if you\u0027d like.\nYes, that would be great.",
+      "parentUuid": "7bbc9397_4de50d32",
+      "revId": "e2a500d885ccf3ece32a76fc3bcc5cc199e3090e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "991a2f56_e3305206",
         "filename": "go/src/infra/monitoring/client/snapshot.go",
         "patchSetId": 3
