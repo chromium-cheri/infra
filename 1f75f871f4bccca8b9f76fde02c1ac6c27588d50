@@ -1,0 +1,512 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "08fd0b27_1355fec9",
+        "filename": "appengine/monorail/api/api_service.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2016-08-19T18:35:44Z",
+      "side": 1,
+      "message": "module.DESCRIPTOR does not includes its transitive deps\nit works because monorail.proto does not have them",
+      "revId": "1f75f871f4bccca8b9f76fde02c1ac6c27588d50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "08fd0b27_4dec05bf",
+        "filename": "appengine/monorail/api/prpc/grpc/__init__.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2016-08-19T18:35:44Z",
+      "side": 1,
+      "message": "why not \"*\"?",
+      "range": {
+        "startLine": 131,
+        "startChar": 65,
+        "endLine": 131,
+        "endChar": 71
+      },
+      "revId": "1f75f871f4bccca8b9f76fde02c1ac6c27588d50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "08fd0b27_0de6fddc",
+        "filename": "appengine/monorail/api/prpc/grpc/__init__.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2016-08-19T18:35:44Z",
+      "side": 1,
+      "message": "unreachable code",
+      "range": {
+        "startLine": 140,
+        "startChar": 35,
+        "endLine": 140,
+        "endChar": 41
+      },
+      "revId": "1f75f871f4bccca8b9f76fde02c1ac6c27588d50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "08fd0b27_cddff500",
+        "filename": "appengine/monorail/api/prpc/grpc/__init__.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2016-08-19T18:35:44Z",
+      "side": 1,
+      "message": "why headers are written after body? i am not sure this works",
+      "range": {
+        "startLine": 143,
+        "startChar": 8,
+        "endLine": 145,
+        "endChar": 31
+      },
+      "revId": "1f75f871f4bccca8b9f76fde02c1ac6c27588d50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "08fd0b27_588e0585",
+        "filename": "appengine/monorail/api/prpc/grpc/__init__.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2016-08-19T18:35:44Z",
+      "side": 1,
+      "message": "catch ValueError, respond with HTTP 400",
+      "revId": "1f75f871f4bccca8b9f76fde02c1ac6c27588d50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "08fd0b27_98412d16",
+        "filename": "appengine/monorail/api/prpc/grpc/__init__.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2016-08-19T18:35:44Z",
+      "side": 1,
+      "message": "do this check right after context creation",
+      "revId": "1f75f871f4bccca8b9f76fde02c1ac6c27588d50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "08fd0b27_53eca6be",
+        "filename": "appengine/monorail/api/prpc/grpc/__init__.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2016-08-19T18:35:44Z",
+      "side": 1,
+      "message": "if a request contains invalid JSON/text/binary, this will return an INTERNAL error. this is not correct",
+      "revId": "1f75f871f4bccca8b9f76fde02c1ac6c27588d50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "08fd0b27_b36f6af6",
+        "filename": "appengine/monorail/api/prpc/grpc/__init__.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2016-08-19T18:35:44Z",
+      "side": 1,
+      "message": "what if response is None?\n\nconsider checking `isinstance(response, protobuf.Message)` (assuming it implements it, i am not sure). Response can be None if code!\u003dOK though",
+      "revId": "1f75f871f4bccca8b9f76fde02c1ac6c27588d50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "08fd0b27_13f3be03",
+        "filename": "appengine/monorail/api/prpc/grpc/__init__.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2016-08-19T18:35:44Z",
+      "side": 1,
+      "message": "why? this seems to overwrite the code set by the service implementation",
+      "revId": "1f75f871f4bccca8b9f76fde02c1ac6c27588d50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "08fd0b27_98092d37",
+        "filename": "appengine/monorail/api/prpc/grpc/helpers.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2016-08-19T18:35:44Z",
+      "side": 1,
+      "message": "it should be ValueError",
+      "revId": "1f75f871f4bccca8b9f76fde02c1ac6c27588d50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "08fd0b27_1844fd56",
+        "filename": "appengine/monorail/api/prpc/grpc/helpers.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2016-08-19T18:35:44Z",
+      "side": 1,
+      "message": "`1e-9` would be more readable",
+      "range": {
+        "startLine": 52,
+        "startChar": 17,
+        "endLine": 52,
+        "endChar": 28
+      },
+      "revId": "1f75f871f4bccca8b9f76fde02c1ac6c27588d50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "08fd0b27_2d7e59dd",
+        "filename": "appengine/monorail/api/prpc/grpc/helpers.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2016-08-19T18:35:44Z",
+      "side": 1,
+      "message": "Parses",
+      "range": {
+        "startLine": 60,
+        "startChar": 5,
+        "endLine": 60,
+        "endChar": 10
+      },
+      "revId": "1f75f871f4bccca8b9f76fde02c1ac6c27588d50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "08fd0b27_ad402991",
+        "filename": "appengine/monorail/api/prpc/grpc/helpers.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2016-08-19T18:35:44Z",
+      "side": 1,
+      "message": "if request contains header \"Content-Type: foo\" and no \"Content_Type\" on an actual server, this will reply with `Invalid media type \"\"`",
+      "revId": "1f75f871f4bccca8b9f76fde02c1ac6c27588d50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "08fd0b27_8dad6def",
+        "filename": "appengine/monorail/api/prpc/grpc/helpers.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2016-08-19T18:35:44Z",
+      "side": 1,
+      "message": "\"Accept\" header format !\u003d media type format\nhttps://github.com/luci/luci-go/blob/master/grpc/prpc/accept.go#L28\n\nat least add a TODO",
+      "revId": "1f75f871f4bccca8b9f76fde02c1ac6c27588d50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "08fd0b27_b86ce9ca",
+        "filename": "appengine/monorail/api/prpc/grpc/helpers.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2016-08-19T18:35:44Z",
+      "side": 1,
+      "message": "raise ValueError if `header in headers`",
+      "revId": "1f75f871f4bccca8b9f76fde02c1ac6c27588d50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "08fd0b27_f8bdd116",
+        "filename": "appengine/monorail/api/prpc/grpc/helpers.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2016-08-19T18:35:44Z",
+      "side": 1,
+      "message": "catch TypeError",
+      "range": {
+        "startLine": 91,
+        "startChar": 14,
+        "endLine": 91,
+        "endChar": 30
+      },
+      "revId": "1f75f871f4bccca8b9f76fde02c1ac6c27588d50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "08fd0b27_f88ef12f",
+        "filename": "appengine/monorail/api/prpc/grpc/helpers.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2016-08-19T18:35:44Z",
+      "side": 1,
+      "message": "nit: message?",
+      "range": {
+        "startLine": 105,
+        "startChar": 58,
+        "endLine": 105,
+        "endChar": 66
+      },
+      "revId": "1f75f871f4bccca8b9f76fde02c1ac6c27588d50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "08fd0b27_73d0c2fc",
+        "filename": "appengine/monorail/api/prpc/grpc/helpers.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2016-08-19T18:35:44Z",
+      "side": 1,
+      "message": "protobuf_to_dict does not implement JSONPB, e.g. in JSONPB a map\u003cK,V\u003e is encoded as a JSON object where property names are keys, whereas protobuf_to_dict translate a map to a list of {\"key\": K, \"value\": V} dicts",
+      "revId": "1f75f871f4bccca8b9f76fde02c1ac6c27588d50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "08fd0b27_b37d2abe",
+        "filename": "appengine/monorail/api/prpc/grpc/helpers.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2016-08-19T18:35:44Z",
+      "side": 1,
+      "message": "nit: message?",
+      "range": {
+        "startLine": 127,
+        "startChar": 42,
+        "endLine": 127,
+        "endChar": 50
+      },
+      "revId": "1f75f871f4bccca8b9f76fde02c1ac6c27588d50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "08fd0b27_139e1e00",
+        "filename": "appengine/monorail/api/prpc/grpc/helpers.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2016-08-19T18:35:44Z",
+      "side": 1,
+      "message": "same here",
+      "range": {
+        "startLine": 134,
+        "startChar": 8,
+        "endLine": 134,
+        "endChar": 48
+      },
+      "revId": "1f75f871f4bccca8b9f76fde02c1ac6c27588d50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "08fd0b27_a5795d28",
+        "filename": "appengine/monorail/api/prpc/grpc/types.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2016-08-19T18:35:44Z",
+      "side": 1,
+      "message": "you can get request/response message types using \n\nhttps://github.com/google/protobuf/blob/master/python/google/protobuf/symbol_database.py#L53\n\n(but not here since you don\u0027t have full method name here)",
+      "revId": "1f75f871f4bccca8b9f76fde02c1ac6c27588d50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "08fd0b27_d810d501",
+        "filename": "appengine/monorail/api/prpc/grpc/types.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2016-08-19T18:35:44Z",
+      "side": 1,
+      "message": "it does not service a request, but returns a handler.\n\nAlso it has same name as grpc\u0027s Generic.RpcHandler, but has a different semantics.\nconsider renaming it to something",
+      "revId": "1f75f871f4bccca8b9f76fde02c1ac6c27588d50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "08fd0b27_98136d12",
+        "filename": "appengine/monorail/api/prpc/grpc/types.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2016-08-19T18:35:44Z",
+      "side": 1,
+      "message": "unnecessary",
+      "range": {
+        "startLine": 61,
+        "startChar": 63,
+        "endLine": 61,
+        "endChar": 69
+      },
+      "revId": "1f75f871f4bccca8b9f76fde02c1ac6c27588d50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "08fd0b27_a5a03d8c",
+        "filename": "appengine/monorail/api/prpc/grpc/types.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2016-08-19T18:35:44Z",
+      "side": 1,
+      "message": "fwiw this is not mockable",
+      "revId": "1f75f871f4bccca8b9f76fde02c1ac6c27588d50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "08fd0b27_2518add1",
+        "filename": "appengine/monorail/api/prpc/grpc/types.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2016-08-19T18:35:44Z",
+      "side": 1,
+      "message": "i think it should be `self._timeout is None`",
+      "range": {
+        "startLine": 96,
+        "startChar": 7,
+        "endLine": 96,
+        "endChar": 24
+      },
+      "revId": "1f75f871f4bccca8b9f76fde02c1ac6c27588d50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "08fd0b27_65d235ce",
+        "filename": "appengine/monorail/api/prpc/grpc/types.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2016-08-19T18:35:44Z",
+      "side": 1,
+      "message": "please add a comment that this is different from grpc implementation. They never return None (which is odd to me, but maybe I misunderstand something)\n\nhttps://github.com/grpc/grpc/blob/6cfc80edaf8ec1e46c9cbbc1f402a0a8a8259f16/src/python/grpcio/grpc/_server.py#L229",
+      "revId": "1f75f871f4bccca8b9f76fde02c1ac6c27588d50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
