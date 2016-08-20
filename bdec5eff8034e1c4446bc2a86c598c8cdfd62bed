@@ -1,0 +1,123 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c83053eb_528834cf",
+        "filename": "appengine/monorail/api/prpc/discovery/discovery_service.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2016-08-20T03:09:35Z",
+      "side": 1,
+      "message": "add a TODO about files without services\nyou will hit the issue rather soon, e.g. when you start using standard google protos\n\nit could be just\n\ndef add_file(self, file)",
+      "revId": "bdec5eff8034e1c4446bc2a86c598c8cdfd62bed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c83053eb_1555f652",
+        "filename": "appengine/monorail/api/prpc/grpc/__init__.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2016-08-20T03:09:35Z",
+      "side": 1,
+      "message": "this won\u0027t work with proto files that do not contain services. i think you will hit the issue rather soon, e.g. as soon as you start using std google messages or number of messages in a single file will grow too large. See how DM structures its proto files\nhttps://github.com/luci/luci-go/tree/master/dm/api/service/v1\nthere is only one file with service, the rest contain only messages\n\nanother problem is that server is now coupled with the discovery service\n\nyou could solve both problems by reverting back to decoupling between server and discovery service and adding add_file func to discovery service impl",
+      "revId": "bdec5eff8034e1c4446bc2a86c598c8cdfd62bed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c83053eb_d5140e9f",
+        "filename": "appengine/monorail/api/prpc/grpc/__init__.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2016-08-20T03:09:35Z",
+      "side": 1,
+      "message": "maybe pass a response status code here as an optional finalize parameter? it seems wrong to me to respond with HTTP 200 if request was bad",
+      "revId": "bdec5eff8034e1c4446bc2a86c598c8cdfd62bed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c83053eb_950e868d",
+        "filename": "appengine/monorail/api/prpc/grpc/__init__.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2016-08-20T03:09:35Z",
+      "side": 1,
+      "message": "this is a bit rough\nhow about `logging.exception(\u0027handler raised an exception\u0027)` ?",
+      "revId": "bdec5eff8034e1c4446bc2a86c598c8cdfd62bed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c83053eb_157e16dd",
+        "filename": "appengine/monorail/api/prpc/grpc/__init__.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2016-08-20T03:09:35Z",
+      "side": 1,
+      "message": "i think we know that this is INTERNAL",
+      "revId": "bdec5eff8034e1c4446bc2a86c598c8cdfd62bed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c83053eb_15c056fb",
+        "filename": "appengine/monorail/api/prpc/grpc/helpers.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2016-08-20T03:09:35Z",
+      "side": 1,
+      "message": "interesting. looks like there is a discrepancy between Python and Go implementations. Go impl allows multiple metadata values per key https://godoc.org/google.golang.org/grpc/metadata#MD\n:/",
+      "revId": "bdec5eff8034e1c4446bc2a86c598c8cdfd62bed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c83053eb_f5c4aa11",
+        "filename": "appengine/monorail/api/prpc/grpc/helpers.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2016-08-20T03:09:35Z",
+      "side": 1,
+      "message": "nice, i didn\u0027t know it exists!",
+      "revId": "bdec5eff8034e1c4446bc2a86c598c8cdfd62bed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
