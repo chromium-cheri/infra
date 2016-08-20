@@ -773,6 +773,24 @@
     },
     {
       "key": {
+        "uuid": "c83053eb_95cb261e",
+        "filename": "appengine/monorail/api/prpc/grpc/types.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2016-08-20T03:09:35Z",
+      "side": 1,
+      "message": "yeah, that\u0027s why I said \"not here\". In the code path where you handle a request you have access to service impl \u003d\u003e its descriptor \u003d\u003e method descriptor by method name \u003d\u003e request/response message names \u003d\u003e request/response message type by names. Also you can cache it so you don\u0027t have to do that in each request",
+      "parentUuid": "08fd0b27_3b81f060",
+      "revId": "1f75f871f4bccca8b9f76fde02c1ac6c27588d50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "08fd0b27_d810d501",
         "filename": "appengine/monorail/api/prpc/grpc/types.py",
         "patchSetId": 4
@@ -802,6 +820,24 @@
       "side": 1,
       "message": "This is exactly what the python GenericRpcHandler.service does in the real gRPC: it returns an RpcMethodHandler which may be used to service the rpc, it doesn\u0027t do the servicing itself.\n\nhttps://github.com/grpc/grpc/blob/master/src/python/grpcio/grpc/__init__.py#L819\nhttps://github.com/grpc/grpc/blob/b383c68ccbdac69cc3a4416dcdd3b9fa8bb0818d/src/python/grpcio/grpc/_utilities.py#L64",
       "parentUuid": "08fd0b27_d810d501",
+      "revId": "1f75f871f4bccca8b9f76fde02c1ac6c27588d50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c83053eb_55ddbedc",
+        "filename": "appengine/monorail/api/prpc/grpc/types.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2016-08-20T03:09:35Z",
+      "side": 1,
+      "message": "i see",
+      "parentUuid": "c83053eb_cf46c1af",
       "revId": "1f75f871f4bccca8b9f76fde02c1ac6c27588d50",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
