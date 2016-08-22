@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "c83053eb_61eb5c09",
+        "filename": "appengine/monorail/api/prpc/discovery/discovery_service.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2016-08-22T17:13:51Z",
+      "side": 1,
+      "message": "It can\u0027t be just add_file, at least not with any modicum of simplicity. Keep in mind that the *only* information the server has access to is:\n* The actual handler method, which is user-defined so doesn\u0027t provide access to any descriptors\n* A deserializer closure\n* A serializer unbound instance method\nThat makes it very hard to get access to a file; it really only directly lends itself to gaining access to Message objects. Yes, using message.DESCRIPTOR.file is a hack, but it\u0027s the best hack we have. The pRPC server which owns this discovery service doesn\u0027t have any more access to files than this does, so making the interface add_file is just putting the onus on other people.\n\nWhen I had the discovery service and prpc server decoupled, I made this easier by requring the user to explicitly pass all of the _pb2 module objects in to the discovery service. This made its job easy (each module is a file, and contains exactly one file descriptor), but is a terrible interface for the consumer of this module.\n\nI don\u0027t think that standard google protos are going to make this any harder -- the file descriptor is part of the google.protobuf section on the file, not the gRPC section of the file, so it exists for all _pb2.py files whether or not they\u0027re part of gRPC. Some of the descriptors won\u0027t describe services, but they\u0027ll still exist and be valid file descriptors. For example: https://developers.google.com/protocol-buffers/docs/reference/python/google.protobuf.descriptor_pb2-pysrc",
+      "parentUuid": "c83053eb_528834cf",
+      "revId": "bdec5eff8034e1c4446bc2a86c598c8cdfd62bed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c83053eb_1555f652",
         "filename": "appengine/monorail/api/prpc/grpc/__init__.py",
         "patchSetId": 5
@@ -30,6 +48,24 @@
       "writtenOn": "2016-08-20T03:09:35Z",
       "side": 1,
       "message": "this won\u0027t work with proto files that do not contain services. i think you will hit the issue rather soon, e.g. as soon as you start using std google messages or number of messages in a single file will grow too large. See how DM structures its proto files\nhttps://github.com/luci/luci-go/tree/master/dm/api/service/v1\nthere is only one file with service, the rest contain only messages\n\nanother problem is that server is now coupled with the discovery service\n\nyou could solve both problems by reverting back to decoupling between server and discovery service and adding add_file func to discovery service impl",
+      "revId": "bdec5eff8034e1c4446bc2a86c598c8cdfd62bed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c83053eb_616d9c9b",
+        "filename": "appengine/monorail/api/prpc/grpc/__init__.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2016-08-22T17:13:51Z",
+      "side": 1,
+      "message": "See comment response on discovery service file.\n\na) This still works for files which don\u0027t contain services. The potential problem is for files which *only* contain services, and don\u0027t contain any of their underlying request/response types.\nb) Yes, the server is now coupled with the discovery service, because providing the discovery service is the only way for the server to be reasonably usable, and because it shouldn\u0027t require extra effort on the part of the consumer to set the discovery service up.",
+      "parentUuid": "c83053eb_1555f652",
       "revId": "bdec5eff8034e1c4446bc2a86c598c8cdfd62bed",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "c83053eb_e1786c57",
+        "filename": "appengine/monorail/api/prpc/grpc/__init__.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2016-08-22T17:13:51Z",
+      "side": 1,
+      "message": "I haven\u0027t done the grpc -\u003e http response code mapping yet (since it is marked as optional in the pRPC spec) but I do plan to do it.",
+      "parentUuid": "c83053eb_d5140e9f",
+      "revId": "bdec5eff8034e1c4446bc2a86c598c8cdfd62bed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c83053eb_950e868d",
         "filename": "appengine/monorail/api/prpc/grpc/__init__.py",
         "patchSetId": 5
@@ -64,6 +118,24 @@
       "writtenOn": "2016-08-20T03:09:35Z",
       "side": 1,
       "message": "this is a bit rough\nhow about `logging.exception(\u0027handler raised an exception\u0027)` ?",
+      "revId": "bdec5eff8034e1c4446bc2a86c598c8cdfd62bed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c83053eb_a1726471",
+        "filename": "appengine/monorail/api/prpc/grpc/__init__.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2016-08-22T17:13:51Z",
+      "side": 1,
+      "message": "Yeah this was just for my own debugging, forgot to remove it before uploading this. The TODO still stands.",
+      "parentUuid": "c83053eb_950e868d",
       "revId": "bdec5eff8034e1c4446bc2a86c598c8cdfd62bed",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -87,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "c83053eb_0107f8cd",
+        "filename": "appengine/monorail/api/prpc/grpc/__init__.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2016-08-22T17:13:51Z",
+      "side": 1,
+      "message": "UNKNOWN is supposed to be returned \"if the server-side application does something other than returning a status code\". Well, we\u0027re not returning status codes, but if the underlying implementation returns something other than what it is supposed to, that sounds unknown to me.",
+      "parentUuid": "c83053eb_157e16dd",
+      "revId": "bdec5eff8034e1c4446bc2a86c598c8cdfd62bed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c83053eb_15c056fb",
         "filename": "appengine/monorail/api/prpc/grpc/helpers.py",
         "patchSetId": 5
@@ -104,6 +194,24 @@
     },
     {
       "key": {
+        "uuid": "c83053eb_21f434ba",
+        "filename": "appengine/monorail/api/prpc/grpc/helpers.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2016-08-22T17:13:51Z",
+      "side": 1,
+      "message": "The official spec says that multiple values per key should *only* be allowed if the key *also* is specced to support comma-separated values in a single key. I.e. if \"Foo\u003dx,y\" is a valid header, then \"Foo\u003dx;Foo\u003dy\" should be as well. In all other cases, supporting multiple header values is not in spec.\n\nThe problem is that it\u0027s dumb for all the server implementation code to have to check for whether or not a header value is a list, and it\u0027s also dumb to make single-value headers lists just for the sake of consistency. So... happy to change this if you want me to, but I don\u0027t like the tradeoffs it leads to.",
+      "parentUuid": "c83053eb_15c056fb",
+      "revId": "bdec5eff8034e1c4446bc2a86c598c8cdfd62bed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c83053eb_f5c4aa11",
         "filename": "appengine/monorail/api/prpc/grpc/helpers.py",
         "patchSetId": 5
@@ -115,6 +223,24 @@
       "writtenOn": "2016-08-20T03:09:35Z",
       "side": 1,
       "message": "nice, i didn\u0027t know it exists!",
+      "revId": "bdec5eff8034e1c4446bc2a86c598c8cdfd62bed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c83053eb_81e5280e",
+        "filename": "appengine/monorail/api/prpc/grpc/helpers.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2016-08-22T17:13:51Z",
+      "side": 1,
+      "message": "Neither did I! Completely undocumented and in fact the proto3 documentation still tries to link to external libraries instead of this :(",
+      "parentUuid": "c83053eb_f5c4aa11",
       "revId": "bdec5eff8034e1c4446bc2a86c598c8cdfd62bed",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
