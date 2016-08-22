@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "086eeb0d_b9755b90",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/cron.yaml",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1148599
+      },
+      "writtenOn": "2016-08-22T20:38:49Z",
+      "side": 1,
+      "message": "I think this should be shorter? But not really sure? Maybe gather some statistics about how often sheriff issues change.",
+      "range": {
+        "startLine": 9,
+        "startChar": 18,
+        "endLine": 9,
+        "endChar": 27
+      },
+      "revId": "edc321feef4a3f38469e3b47c6c124402e856a35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "086eeb0d_9917bf59",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1148599
+      },
+      "writtenOn": "2016-08-22T20:38:49Z",
+      "side": 1,
+      "message": "Use https://godoc.org/github.com/luci/gae/service/memcache instead.",
+      "revId": "edc321feef4a3f38469e3b47c6c124402e856a35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "086eeb0d_596a47bb",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 464,
+      "author": {
+        "id": 1148599
+      },
+      "writtenOn": "2016-08-22T20:38:49Z",
+      "side": 1,
+      "message": "This function is confusing; i think the logic should be\n\nif value is not cached\n  cached value\nget cached value\nwrite to writer and return\n\ninstead, you try to get the item, and if it\u0027s a miss, you call another function. if it isn\u0027t a miss, you write directly in here. I think you should separate the writing the value from the getting the value from the datastore, so there\u0027s always one place you\u0027re writing to the http response.",
+      "revId": "edc321feef4a3f38469e3b47c6c124402e856a35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "086eeb0d_797c637d",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 483,
+      "author": {
+        "id": 1148599
+      },
+      "writtenOn": "2016-08-22T20:38:49Z",
+      "side": 1,
+      "message": "This function signature can basically be (tree string), and then you can construct the memcache key here, see if it exists, and if not put the value in the backend.",
+      "revId": "edc321feef4a3f38469e3b47c6c124402e856a35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
