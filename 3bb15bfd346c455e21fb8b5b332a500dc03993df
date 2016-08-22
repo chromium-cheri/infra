@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e8dd172d_e3a1c6ea",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/main.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 480,
+      "author": {
+        "id": 1148599
+      },
+      "writtenOn": "2016-08-22T23:37:02Z",
+      "side": 1,
+      "message": "Don\u0027t know if there\u0027s a need for this separate function; I think you can inline this into getBugQueueHandler.",
+      "revId": "3bb15bfd346c455e21fb8b5b332a500dc03993df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e8dd172d_638e9685",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/main.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 483,
+      "author": {
+        "id": 1148599
+      },
+      "writtenOn": "2016-08-22T23:37:02Z",
+      "side": 1,
+      "message": "might want to make a small function which does this transformation, so we don\u0027t have duplicated code. But might not be needed. Sean WDYT?",
+      "range": {
+        "startLine": 483,
+        "startChar": 8,
+        "endLine": 483,
+        "endChar": 40
+      },
+      "revId": "3bb15bfd346c455e21fb8b5b332a500dc03993df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e8dd172d_c3bdaa17",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/main.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 496,
+      "author": {
+        "id": 1148599
+      },
+      "writtenOn": "2016-08-22T23:37:02Z",
+      "side": 1,
+      "message": "don\u0027t need this whole argument, just the context.Context",
+      "range": {
+        "startLine": 496,
+        "startChar": 21,
+        "endLine": 496,
+        "endChar": 40
+      },
+      "revId": "3bb15bfd346c455e21fb8b5b332a500dc03993df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e8dd172d_63b77639",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/main.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 526,
+      "author": {
+        "id": 1148599
+      },
+      "writtenOn": "2016-08-22T23:37:02Z",
+      "side": 1,
+      "message": "nit: cache -\u003e mc",
+      "range": {
+        "startLine": 526,
+        "startChar": 1,
+        "endLine": 526,
+        "endChar": 6
+      },
+      "revId": "3bb15bfd346c455e21fb8b5b332a500dc03993df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e8dd172d_23948e91",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/main.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 529,
+      "author": {
+        "id": 1148599
+      },
+      "writtenOn": "2016-08-22T23:37:02Z",
+      "side": 1,
+      "message": "why is this cast here?",
+      "range": {
+        "startLine": 529,
+        "startChar": 37,
+        "endLine": 529,
+        "endChar": 43
+      },
+      "revId": "3bb15bfd346c455e21fb8b5b332a500dc03993df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
