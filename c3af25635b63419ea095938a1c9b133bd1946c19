@@ -25,6 +25,24 @@
     },
     {
       "key": {
+        "uuid": "086eeb0d_16bc1ccd",
+        "filename": "go/bootstrap.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 382,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2016-08-22T22:20:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "086eeb0d_761d901c",
+      "revId": "c3af25635b63419ea095938a1c9b133bd1946c19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "086eeb0d_f627e05c",
         "filename": "go/bootstrap.py",
         "patchSetId": 1
@@ -42,6 +60,24 @@
         "endLine": 392,
         "endChar": 42
       },
+      "revId": "c3af25635b63419ea095938a1c9b133bd1946c19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "086eeb0d_56c6946a",
+        "filename": "go/bootstrap.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 392,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2016-08-22T22:20:49Z",
+      "side": 1,
+      "message": "Yeah I was reluctant to use exit code because I didn\u0027t want to depart from the zero/non-zero binary world, so that leaves file signalling. Done.",
+      "parentUuid": "086eeb0d_f627e05c",
       "revId": "c3af25635b63419ea095938a1c9b133bd1946c19",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
