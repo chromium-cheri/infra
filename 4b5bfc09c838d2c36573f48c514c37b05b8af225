@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c83053eb_132e2b3e",
+        "filename": "appengine/monorail/api/prpc/discovery/discovery_service.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2016-08-22T18:24:20Z",
+      "side": 1,
+      "message": "For these, please document argument types.",
+      "range": {
+        "startLine": 30,
+        "startChar": 6,
+        "endLine": 30,
+        "endChar": 14
+      },
+      "revId": "4b5bfc09c838d2c36573f48c514c37b05b8af225",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c83053eb_733faf6b",
+        "filename": "appengine/monorail/api/prpc/discovery/discovery_service.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2016-08-22T18:24:20Z",
+      "side": 1,
+      "message": "Will this work? Are DESCRIPTORS sortable?",
+      "range": {
+        "startLine": 39,
+        "startChar": 27,
+        "endLine": 39,
+        "endChar": 33
+      },
+      "revId": "4b5bfc09c838d2c36573f48c514c37b05b8af225",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
