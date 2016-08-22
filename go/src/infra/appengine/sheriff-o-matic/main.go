@@ -18,6 +18,7 @@ import (
 
 	"golang.org/x/net/context"
 	"google.golang.org/appengine"
+	"google.golang.org/appengine/memcache"
 
 	"github.com/luci/gae/service/datastore"
 	"github.com/luci/luci-go/appengine/gaeauth/server"
@@ -461,7 +462,26 @@ func postAnnotationsHandler(ctx *router.Context) {
 }
 
 func getBugQueueHandler(ctx *router.Context) {
-	c, w, p := ctx.Context, ctx.Writer, ctx.Params
+	c, w, r, p := ctx.Context, ctx.Writer, ctx.Request, ctx.Params
+
+	tree := p.ByName("tree")
+	key := fmt.Sprintf("bugqueue-%s", tree)
+	item, err := memcache.Get(appengine.WithContext(c, r), key)
+
+	if err == memcache.ErrCacheMiss {
+		cacheBugQueueHandler(ctx)
+		return
+	} else if err != nil {
+		errStatus(w, http.StatusInternalServerError, err.Error())
+		return
+	}
+
+	w.Header().Set("Content-Type", "application/json")
+	w.Write(item.Value)
+}
+
+func cacheBugQueueHandler(ctx *router.Context) {
+	c, w, r, p := ctx.Context, ctx.Writer, ctx.Request, ctx.Params
 
 	// Get authenticated monorail client.
 	client, err := getOAuthClient(ctx.Context)
@@ -470,6 +490,7 @@ func getBugQueueHandler(ctx *router.Context) {
 		return
 	}
 	mr := monorail.NewEndpointsClient(client, monorailEndpoint)
+
 	tree := p.ByName("tree")
 
 	// TODO(martiniss): make this look up request info based on Tree datastore
@@ -487,6 +508,17 @@ func getBugQueueHandler(ctx *router.Context) {
 	}
 
 	bytes, err := json.Marshal(res)
+	if err != nil {
+		errStatus(w, http.StatusInternalServerError, err.Error())
+		return
+	}
+
+	item := &memcache.Item{
+		Key:   fmt.Sprintf("bugqueue-%s", tree),
+		Value: []byte(bytes),
+	}
+
+	err = memcache.Set(appengine.WithContext(c, r), item)
 	if err != nil {
 		errStatus(w, http.StatusInternalServerError, err.Error())
 		return
@@ -593,6 +625,7 @@ func init() {
 	r.GET("/api/v1/annotations/", authmw, getAnnotationsHandler)
 	r.POST("/api/v1/annotations/:annKey/:action", authmw, postAnnotationsHandler)
 	r.GET("/api/v1/bugqueue/:tree", authmw, getBugQueueHandler)
+	r.GET("/api/v1/cache/bugqueue/:tree", authmw, cacheBugQueueHandler)
 	r.GET("/api/v1/revrange/:start/:end", basemw, getRevRangeHandler)
 
 	rootRouter := router.New()
