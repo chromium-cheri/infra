@@ -42,6 +42,30 @@
     },
     {
       "key": {
+        "uuid": "e8dd172d_23e56e0c",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/main.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 483,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2016-08-22T23:56:53Z",
+      "side": 1,
+      "message": "I\u0027d just change the \"bugqueue-%s\" string literals be a const (e.g. BUGQUEUE_CACHE_PRE or something like that). No need to add one-line functions in this case.",
+      "parentUuid": "e8dd172d_638e9685",
+      "range": {
+        "startLine": 483,
+        "startChar": 8,
+        "endLine": 483,
+        "endChar": 40
+      },
+      "revId": "3bb15bfd346c455e21fb8b5b332a500dc03993df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e8dd172d_c3bdaa17",
         "filename": "go/src/infra/appengine/sheriff-o-matic/main.go",
         "patchSetId": 4
@@ -53,6 +77,30 @@
       "writtenOn": "2016-08-22T23:37:02Z",
       "side": 1,
       "message": "don\u0027t need this whole argument, just the context.Context",
+      "range": {
+        "startLine": 496,
+        "startChar": 21,
+        "endLine": 496,
+        "endChar": 40
+      },
+      "revId": "3bb15bfd346c455e21fb8b5b332a500dc03993df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e8dd172d_63ef76ec",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/main.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 496,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2016-08-22T23:56:53Z",
+      "side": 1,
+      "message": "https://en.wikipedia.org/wiki/Law_of_Demeter :)",
+      "parentUuid": "e8dd172d_c3bdaa17",
       "range": {
         "startLine": 496,
         "startChar": 21,
