@@ -44,6 +44,9 @@ GO_APPENGINE = os.path.join(os.path.dirname(ROOT), 'go_appengine')
 # Default workspace with infra go code.
 WORKSPACE = os.path.join(ROOT, 'go')
 
+# Path where the latest installed Go repository versions are recorded.
+GO_REPO_VERSIONS = os.path.join(WORKSPACE, '.deps_repo_versions.json')
+
 # Platform depended suffix for executable files.
 EXE_SFX = '.exe' if sys.platform == 'win32' else ''
 
@@ -85,6 +88,20 @@ GAE_PKGS = frozenset(('appengine', 'appengine_internal', 'github.com'))
 # http.DefaultTransport to prevent usage. Since we're still using the real
 # GAE SDK for running apps locally and doing app uploads, remove their hacks.
 GAE_HACK_PKGS = frozenset(('appengine_internal/init',))
+
+# List of DEPS-managed Go repository WORKSPACE-relative paths.
+INFRA_GO_REPOS = [
+    'src/github.com/luci/gae',
+    'src/github.com/luci/luci-go',
+]
+
+# List of Go tools to install when DEPS or vendored paths change.
+INFRA_GO_TOOLS = [
+    'github.com/luci/gae/tools/proto-gae',
+    'github.com/luci/luci-go/tools/cmd/...',
+    'github.com/luci/luci-go/grpc/cmd/...',
+    'github.com/luci/luci-go/deploytool/cmd/luci_deploy',
+]
 
 
 class Failure(Exception):
@@ -145,7 +162,7 @@ def remove_directory(path):
   p = os.path.join(*path)
   if not os.path.exists(p):
     return
-  LOGGER.info('Removing %s', p)
+  LOGGER.debug('Removing %s', p)
   # Crutch to remove read-only file (.git/* in particular) on Windows.
   def onerror(func, path, _exc_info):
     if not os.access(path, os.W_OK):
@@ -311,17 +328,68 @@ def fetch_glide_code(workspace, spec):
     git(['checkout', repo['rev']], cwd=path)
 
 
+def get_git_repository_head(path):
+  head = subprocess.check_output([GIT_EXE, '-C', path, 'rev-parse', 'HEAD'])
+  return head.strip()
+
+
+def get_deps_repo_versions():
+  """Loads the repository version object stored at GO_REPO_VERSIONS.
+
+  If no version object exists, an empty dictionary will be returned.
+  """
+  if not os.path.isfile(GO_REPO_VERSIONS):
+    return {}
+  with open(GO_REPO_VERSIONS, 'r') as fd:
+    return json.load(fd)
+
+
+def save_deps_repo_versions(v):
+  """Records the repository version object, "v", as JSON at GO_REPO_VERSIONS."""
+  with open(GO_REPO_VERSIONS, 'w') as fd:
+    json.dump(v, fd, indent=2, sort_keys=True)
+
+
+def install_deps_tools(toolset_root, workspace, force):
+  # Load the current HEAD for our Go dependency paths.
+  current_versions = {}
+  for path in INFRA_GO_REPOS:
+    current_versions[path] = get_git_repository_head(
+        os.path.join(WORKSPACE, path))
+
+  # Only install the tools if our checkout versions have changed.
+  if not force and get_deps_repo_versions() == current_versions:
+    return False
+
+  # (Re)install all of our Go packages.
+  LOGGER.info('Installing Go tools: %s', INFRA_GO_TOOLS)
+  env = get_go_environ(
+      toolset_root=toolset_root,
+      workspace=workspace,
+      vendor_paths=[workspace])
+  subprocess.check_call([get_go_exe(toolset_root), 'install'] + INFRA_GO_TOOLS,
+                        stdout=sys.stderr, stderr=sys.stderr,
+                        env=env)
+  save_deps_repo_versions(current_versions)
+  return True
+
+
 def update_vendor_packages(workspace, force=False):
   """Runs deps.py to fetch and install pinned packages."""
   if not os.path.isfile(os.path.join(workspace, 'deps.lock')):
-    return
-  cmd = [
-    sys.executable, '-u', os.path.join(ROOT, 'go', 'deps.py'),
-    '--workspace', workspace, 'install',
-  ]
-  if force:
-    cmd.append('--force')
-  subprocess.check_call(cmd, stdout=sys.stderr)
+    return False
+
+  with temp_dir(None) as tdir:
+    update_out_path = os.path.join(tdir, 'deps_updated.json')
+    cmd = [
+      sys.executable, '-u', os.path.join(ROOT, 'go', 'deps.py'),
+      '--workspace', workspace, 'install',
+      '--update-out', update_out_path,
+    ]
+    if force:
+      cmd.append('--force')
+    subprocess.check_call(cmd, stdout=sys.stderr)
+    return os.path.isfile(update_out_path)
 
 
 def get_go_environ(
@@ -431,16 +499,18 @@ def bootstrap(go_paths, logging_level):
     prev_environ[k] = os.environ.pop(k, None)
 
   try:
-    updated = ensure_toolset_installed(TOOLSET_ROOT)
+    toolset_updated = ensure_toolset_installed(TOOLSET_ROOT)
     ensure_glide_installed(TOOLSET_ROOT)
+    vendor_updated = toolset_updated
     for p in go_paths:
-      update_vendor_packages(p, force=updated)
-    if updated:
+      vendor_updated |= update_vendor_packages(p, force=toolset_updated)
+    if toolset_updated:
       # GOPATH/pkg may have binaries generated with previous version of toolset,
       # they may not be compatible and "go build" isn't smart enough to rebuild
       # them.
       for p in go_paths:
         remove_directory([p, 'pkg'])
+    install_deps_tools(TOOLSET_ROOT, WORKSPACE, vendor_updated)
   finally:
     # Restore os.environ back. Have to do it key-by-key to actually modify the
     # process environment (replacing os.environ object as a whole does nothing).
