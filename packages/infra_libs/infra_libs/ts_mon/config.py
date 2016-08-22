@@ -190,12 +190,14 @@ def process_argparse_options(args):
 
   if args.ts_mon_target_type == 'device':
     hostname = args.ts_mon_device_hostname
+    network = args.ts_mon_device_network
     if args.ts_mon_autogen_hostname or autogen_hostname:
       hostname = 'autogen:' + hostname
+      network = ''
     interface.state.target = targets.DeviceTarget(
         args.ts_mon_device_region,
         args.ts_mon_device_role,
-        args.ts_mon_device_network,
+        network,
         hostname)
   if args.ts_mon_target_type == 'task':
     # Reimplement ArgumentParser.error, since we don't have access to the parser
