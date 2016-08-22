@@ -20,6 +20,7 @@ import (
 	"google.golang.org/appengine"
 
 	"github.com/luci/gae/service/datastore"
+	"github.com/luci/gae/service/memcache"
 	"github.com/luci/luci-go/appengine/gaeauth/server"
 	"github.com/luci/luci-go/appengine/gaemiddleware"
 	"github.com/luci/luci-go/common/clock"
@@ -461,16 +462,48 @@ func postAnnotationsHandler(ctx *router.Context) {
 }
 
 func getBugQueueHandler(ctx *router.Context) {
-	c, w, p := ctx.Context, ctx.Writer, ctx.Params
+	w, p := ctx.Writer, ctx.Params
 
-	// Get authenticated monorail client.
-	client, err := getOAuthClient(ctx.Context)
+	tree := p.ByName("tree")
+
+	bytes, err := getBugQueue(ctx, tree)
+
 	if err != nil {
 		errStatus(w, http.StatusInternalServerError, err.Error())
 		return
 	}
+
+	w.Header().Set("Content-Type", "application/json")
+	w.Write(bytes)
+}
+
+func getBugQueue(ctx *router.Context, tree string) ([]byte, error) {
+	c := ctx.Context
+	cache := memcache.Get(c)
+	key := fmt.Sprintf("bugqueue-%s", tree)
+
+	item, err := cache.Get(key)
+
+	if err == memcache.ErrCacheMiss {
+		return refreshBugQueue(ctx, tree)
+	} else if err != nil {
+		return nil, err
+	}
+
+	return item.Value(), nil
+}
+
+func refreshBugQueue(ctx *router.Context, tree string) ([]byte, error) {
+	c := ctx.Context
+
+	// Get authenticated monorail client.
+	client, err := getOAuthClient(c)
+
+	if err != nil {
+		return nil, err
+	}
+
 	mr := monorail.NewEndpointsClient(client, monorailEndpoint)
-	tree := p.ByName("tree")
 
 	// TODO(martiniss): make this look up request info based on Tree datastore
 	// object
@@ -482,11 +515,33 @@ func getBugQueueHandler(ctx *router.Context) {
 
 	res, err := mr.IssuesList(c, req)
 	if err != nil {
-		errStatus(w, http.StatusInternalServerError, err.Error())
-		return
+		return nil, err
 	}
 
 	bytes, err := json.Marshal(res)
+	if err != nil {
+		return nil, err
+	}
+
+	cache := memcache.Get(c)
+	key := fmt.Sprintf("bugqueue-%s", tree)
+
+	item := cache.NewItem(key).SetValue([]byte(bytes))
+
+	err = cache.Set(item)
+
+	if err != nil {
+		return nil, err
+	}
+
+	return bytes, nil
+}
+
+func refreshBugQueueHandler(ctx *router.Context) {
+	w, p := ctx.Writer, ctx.Params
+	tree := p.ByName("tree")
+	bytes, err := refreshBugQueue(ctx, tree)
+
 	if err != nil {
 		errStatus(w, http.StatusInternalServerError, err.Error())
 		return
@@ -594,10 +649,12 @@ func init() {
 	r.POST("/api/v1/annotations/:annKey/:action", authmw, postAnnotationsHandler)
 	r.GET("/api/v1/bugqueue/:tree", authmw, getBugQueueHandler)
 	r.GET("/api/v1/revrange/:start/:end", basemw, getRevRangeHandler)
+	r.GET("/_cron/refresh/bugqueue/:tree", authmw, refreshBugQueueHandler)
 
 	rootRouter := router.New()
 	rootRouter.GET("/*path", authmw, indexPage)
 
+	http.DefaultServeMux.Handle("/_cron/", r)
 	http.DefaultServeMux.Handle("/api/", r)
 	http.DefaultServeMux.Handle("/admin/", r)
 	http.DefaultServeMux.Handle("/auth/", r)
