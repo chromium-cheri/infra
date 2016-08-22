@@ -3,3 +3,7 @@ cron:
   url: /internal/cron/ts_mon/housekeeping
   schedule: every 1 minutes
 
+cron:
+- description: Update bug queue
+  url: /api/v1/cache/bugqueue/chromium
+  schedule: every 2 minutes
