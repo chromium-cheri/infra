@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c83053eb_6146bc2d",
+        "filename": "appengine/chrome_infra_packages/cron.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2016-08-22T17:00:48Z",
+      "side": 1,
+      "message": "please add \"target: backend\", as in other crons here. No need to block frontend modules.",
+      "revId": "597a67d55c0c3d5a7dac12eff6a25633729924ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c83053eb_2150b4d9",
+        "filename": "appengine/chrome_infra_packages/cron.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2016-08-22T17:00:48Z",
+      "side": 1,
+      "message": "I forgot, where exactly this route is added to WSGI apps?",
+      "range": {
+        "startLine": 16,
+        "startChar": 7,
+        "endLine": 16,
+        "endChar": 33
+      },
+      "revId": "597a67d55c0c3d5a7dac12eff6a25633729924ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
