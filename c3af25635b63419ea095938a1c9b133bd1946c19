@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "086eeb0d_761d901c",
+        "filename": "go/bootstrap.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 382,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2016-08-22T20:02:46Z",
+      "side": 1,
+      "message": "I prefer all temporary garbage be rooted under workspace, so it is discoverable.",
+      "range": {
+        "startLine": 382,
+        "startChar": 16,
+        "endLine": 382,
+        "endChar": 20
+      },
+      "revId": "c3af25635b63419ea095938a1c9b133bd1946c19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "086eeb0d_f627e05c",
+        "filename": "go/bootstrap.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 392,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2016-08-22T20:02:46Z",
+      "side": 1,
+      "message": "what is the point of this check? The file is deleted right away anyhow.\n\ncheck_call fails if exit code is non-zero, better use the exit code for success/failure signal.\n\nAhh... It\u0027s to check whether deps.py did something. Please leave a comment describing this intention.",
+      "range": {
+        "startLine": 392,
+        "startChar": 11,
+        "endLine": 392,
+        "endChar": 42
+      },
+      "revId": "c3af25635b63419ea095938a1c9b133bd1946c19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
