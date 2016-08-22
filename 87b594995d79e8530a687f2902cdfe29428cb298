@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c83053eb_b3c5173b",
+        "filename": "appengine/monorail/api/prpc/discovery/discovery_service.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2016-08-22T17:32:00Z",
+      "side": 1,
+      "message": "Some comments would be useful :)",
+      "range": {
+        "startLine": 18,
+        "startChar": 6,
+        "endLine": 18,
+        "endChar": 23
+      },
+      "revId": "87b594995d79e8530a687f2902cdfe29428cb298",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c83053eb_b3dcf70c",
+        "filename": "appengine/monorail/api/prpc/discovery/discovery_service.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2016-08-22T17:32:00Z",
+      "side": 1,
+      "message": "I think it would be useful to offer some determinism here by iterating over sorted versions of these sets. Minimally this could help with debugging, and (haven\u0027t burrowed too deep) it might actually affect the order of the services as they are listed in the UI.",
+      "revId": "87b594995d79e8530a687f2902cdfe29428cb298",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c83053eb_931d7bd1",
+        "filename": "appengine/monorail/api/prpc/discovery/discovery_service.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2016-08-22T17:32:00Z",
+      "side": 1,
+      "message": "(Same here)",
+      "revId": "87b594995d79e8530a687f2902cdfe29428cb298",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c83053eb_f32ddff8",
+        "filename": "appengine/monorail/api/prpc/grpc/__init__.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2016-08-22T17:32:00Z",
+      "side": 1,
+      "message": "Do we actually want this?",
+      "range": {
+        "startLine": 202,
+        "startChar": 10,
+        "endLine": 202,
+        "endChar": 17
+      },
+      "revId": "87b594995d79e8530a687f2902cdfe29428cb298",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
