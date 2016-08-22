@@ -78,6 +78,24 @@
     },
     {
       "key": {
+        "uuid": "e8dd172d_3d990fca",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1148599
+      },
+      "writtenOn": "2016-08-22T21:39:43Z",
+      "side": 1,
+      "message": "Yes, and you don\u0027t have to do the\n\nappengine.WithContext() call below on line 469.\n\nWe\u0027re already using gae for the store.",
+      "parentUuid": "e8dd172d_bd40bf43",
+      "revId": "edc321feef4a3f38469e3b47c6c124402e856a35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "086eeb0d_596a47bb",
         "filename": "go/src/infra/appengine/sheriff-o-matic/main.go",
         "patchSetId": 3
@@ -123,6 +141,24 @@
       "writtenOn": "2016-08-22T21:35:48Z",
       "side": 1,
       "message": "just /api/v1/bugqueue/:tree handler do the caching, instead of making a separate handler and a new path. (maybe that\u0027s what martiniss is saying?)",
+      "revId": "edc321feef4a3f38469e3b47c6c124402e856a35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e8dd172d_bda43ffc",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 628,
+      "author": {
+        "id": 1148599
+      },
+      "writtenOn": "2016-08-22T21:39:43Z",
+      "side": 1,
+      "message": "Yes, that is what I\u0027m saying.",
+      "parentUuid": "e8dd172d_ddfbcb0f",
       "revId": "edc321feef4a3f38469e3b47c6c124402e856a35",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
