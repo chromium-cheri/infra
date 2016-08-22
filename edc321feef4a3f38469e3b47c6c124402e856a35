@@ -198,6 +198,24 @@
       "revId": "edc321feef4a3f38469e3b47c6c124402e856a35",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e8dd172d_60fe8c57",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 628,
+      "author": {
+        "id": 1148599
+      },
+      "writtenOn": "2016-08-22T22:06:26Z",
+      "side": 1,
+      "message": "I agree with sean. Make it obvious it\u0027s not a public api.",
+      "parentUuid": "e8dd172d_e0c8dc54",
+      "revId": "edc321feef4a3f38469e3b47c6c124402e856a35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
