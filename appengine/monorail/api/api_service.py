@@ -30,6 +30,8 @@ from api import monorail_pb2
 
 import grpc
 
+from discovery import service_pb2
+
 
 class UsersServicer(monorail_pb2.UsersServicer):
 

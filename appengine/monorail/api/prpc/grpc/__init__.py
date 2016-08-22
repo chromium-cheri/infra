@@ -86,6 +86,10 @@ class Server(object):
   def __init__(self):
     self._generic_handlers = {}
 
+    from discovery import discovery_service, service_pb2
+    self._discovery_servicer = discovery_service.DiscoveryServicer()
+    service_pb2.add_DiscoveryServicer_to_server(self._discovery_servicer, self)
+
   def add_generic_rpc_handlers(self, generic_handler_tuple):
     """Registers grpc handlers, wrapping them in the pRPC protocol.
 
@@ -101,6 +105,8 @@ class Server(object):
         raise ValueError(
             'Tried to double-register handlers for service %s' % service)
       self._generic_handlers[service] = generic_handler
+
+      self._discovery_servicer.add_service(generic_handler)
 
   def get_routes(self):
     """Returns a list of webapp2.Route for all the routes the API handles."""
