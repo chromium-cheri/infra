@@ -14,25 +14,48 @@ is removed, and will be restarted when the config is changed.
 The config file contains a JSON object with the following fields:
 
 * __name__       - A short friendly name for the service.
-* __root_directory__  - The directory that contains `run.py`.
-* __tool__      - The python module containing `__main__.py`, such as
-                   'infra.services.sysmon'.  You can run `./run.py` by itself
-                   with 
-                   no arguments to see a list of these.
+* __working_directory__ - (optional) The working directory where a given
+                          service starts.
+* __cmd__       - Command to run for a given service.
 * __args__       - (optional, default []) A list of commandline arguments to
                    pass to the tool.
 * __stop\_time__  - (optional, default 10 seconds) Number of seconds to give the
                    service to shut itself down after receiving a SIGTERM.
                    `service_manager` will send a SIGKILL after this time if the
                    service is still running.
+* __environment__ - (optional) a dict with a list of environment varialbes to
+                    override: {name: value}. Note that name and value must be a
+                    string.
+* __resources__ - (optional) a dict with a list of resource limits in the
+                  following format. This field is ignored in windows.
+                  {
+                    resource: [softlimit, hardlimit],
+                    resource1: [softlimit, hardlimit],
+                    resource2: None,
+                    ...
+                  }
+                  Note that None in __value__ represents the limit for
+                  an unlimited resource, and the resource listed below are
+                  supported in this field.
+                  : "cpu", "max_open_files", "memory", "stack"
+* __root_directory__  - This field has been DEPRECATED.
+                        The directory that contains run.py when __tool__ is
+                        used.
+* __tool__      - This field has been DEPRECATED and replaced by cmd. Please
+                  use 'cmd' instead.
+                  The python module containing `__main__.py`, such as
+                  'infra.services.sysmon'.  You can run `./run.py` by itself
+                  with
+                  no arguments to see a list of these.
 
 Example:
 
     {
       "name": "mastermon",
-      "root_directory": "/opt/infra-python",
-      "tool": "infra.services.mastermon",
+      "working_directory": "/opt/infra-python",
+      "cmd": "/opt/infra-python/run.py"
       "args": [
+        "infra.services.mastermon"
         "--url", "http://build.chromium.org/p/chromium",
         "--ts-mon-endpoint", "file:///tmp/metrics"
       ],
@@ -44,10 +67,9 @@ Example of a cron task:
 
     {
       "name": "cleanup_logs",
-      "root_directory": "/opt/infra-python",
-      "tool": "infra.tools.cleanup_logs",
-      // alternative: "cmd": "./run.py infra.tools.cleanup_logs",
-      "args": []
+      "working_directory": "/opt/infra-python",
+      "cmd": "/opt/infra-python/run.py"
+      "args": ["infra.tools.cleanup_logs"],
       // All times are UTC
       "scheduling": [
           "every month offset 2d8h30m",
@@ -62,41 +84,41 @@ Example of a cron task:
 
     */30 * * * * chrome-bot
     every 30m
-    
+
     * * * * * chrome-bot
     every 1m   # implicitly: @ 0m
-    
+
     0-59/10 0,10-23 * * * chrome-bot
     every 10m every 1d @ 10:00-01:00
-    
+
     0-59/10 1-9 * * * chrome-bot
     every 10m every 1d @ 01:00-10:00
-    
+
     1-59/10 * * * * chrome-bot
     every 10m @ 1m
-    
+
     2-59/10 * * * * chrome-bot
     every 10m @ 2m
-    
+
     15 4 * * * chrome-bot
     every 1d @ 04:15    # shorten to "@ 04:15" ?
-    
+
     0 1 * * *  chrome-bot
     every 1d @ 01:00
-    
+
     00,10,20,30,40,50 * * * * chrome-bot
     every 10m
     every 1h @ 0m, 10m, 20m, 40m, 50m  # alternative
-    
+
     06,16,26,36,46,56 * * * * chrome-bot
     every 10m @ 6m
-    
+
     50 * * * * chrome-bot
     every 1h @ 50m
-    
+
     */5 * * * * chrome-bot
     every 5m
-    
+
     * 1 * * * chrome-bot
     every 1m every 1d @ 01:00-02:00
 
