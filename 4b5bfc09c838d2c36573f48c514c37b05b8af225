@@ -25,6 +25,24 @@
     },
     {
       "key": {
+        "uuid": "086eeb0d_3604b873",
+        "filename": "appengine/monorail/api/prpc/discovery/discovery_service.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2016-08-22T19:06:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c83053eb_132e2b3e",
+      "revId": "4b5bfc09c838d2c36573f48c514c37b05b8af225",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c83053eb_733faf6b",
         "filename": "appengine/monorail/api/prpc/discovery/discovery_service.py",
         "patchSetId": 3
@@ -42,6 +60,24 @@
         "endLine": 39,
         "endChar": 33
       },
+      "revId": "4b5bfc09c838d2c36573f48c514c37b05b8af225",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "086eeb0d_f6c88054",
+        "filename": "appengine/monorail/api/prpc/discovery/discovery_service.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2016-08-22T19:06:50Z",
+      "side": 1,
+      "message": "Yep they\u0027re sortable, but for the sake of clarity I\u0027ve added an explicit key function.",
+      "parentUuid": "c83053eb_733faf6b",
       "revId": "4b5bfc09c838d2c36573f48c514c37b05b8af225",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
