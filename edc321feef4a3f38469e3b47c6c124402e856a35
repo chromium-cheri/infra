@@ -162,6 +162,24 @@
       "revId": "edc321feef4a3f38469e3b47c6c124402e856a35",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e8dd172d_ddfcabd3",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 628,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2016-08-22T21:44:00Z",
+      "side": 1,
+      "message": "If we had /api/v1/bugqueue/:tree do the caching, would we end up updating the cache every time a user made a request then?\n\nI thought the point of the cron was to force the cache to update every x minutes regardless of whether there was a miss or not, but I think I might be misunderstanding something.",
+      "parentUuid": "e8dd172d_ddfbcb0f",
+      "revId": "edc321feef4a3f38469e3b47c6c124402e856a35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
