@@ -70,6 +70,7 @@ def FindCulpritForChromeCrash(signature, platform,
   """
   crash_deps = chromium_deps.GetChromeDependency(crashed_version, platform)
   stacktrace = FracasParser().Parse(stack_trace, crash_deps, signature)
+
   if not stacktrace:
     logging.warning('Failed to parse the stacktrace %s', stack_trace)
     return {'found': False}, {'found_suspects': False,

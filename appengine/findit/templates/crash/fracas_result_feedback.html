@@ -275,14 +275,14 @@
           <tr>
             <th>Suspected cls</th>
             <th>Score</th>
-            <th>Reason</th>
+            <th>Reasons</th>
           </tr>
           <tbody>
             {% for suspected_cl in suspected_cls %}
               <tr>
                 <td align="center"> <a href={{suspected_cl.url}}>{{suspected_cl.revision}}</a> </td>
                 <td align="center"> {{suspected_cl.confidence}} </td>
-                <td align="left"><pre>{{suspected_cl.reason}}</pre></td>
+                <td align="left"><pre>{{suspected_cl.reasons}}</pre></td>
               </tr>
             {% endfor %}
           </tbody>

@@ -104,6 +104,7 @@ class PublishResultPipeline(FracasBasePipeline):
     result = self.PostProcessResults(analysis, crash_identifiers)
     messages_data = [json.dumps(result, sort_keys=True)]
 
+    logging.info('Results is %s', json.dumps(result, indent=4, sort_keys=True))
     crash_config = CrashConfig.Get()
     topic = crash_config.fracas['analysis_result_pubsub_topic']
     pubsub_util.PublishMessagesToTopic(messages_data, topic)
@@ -181,8 +182,11 @@ def ScheduleNewAnalysisForCrash(
   if platform in _PLATFORM_RENAME:
     platform = _PLATFORM_RENAME[platform]
 
-  if _NeedsNewAnalysis(crash_identifiers, chrome_version, signature, client_id,
-                       platform, stack_trace, channel, historical_metadata):
+  need_new_analysis = crash_config.fracas.get('rerun') or _NeedsNewAnalysis(
+      crash_identifiers, chrome_version, signature, client_id,
+      platform, stack_trace, channel, historical_metadata)
+
+  if need_new_analysis:
     analysis_pipeline = FracasCrashWrapperPipeline(crash_identifiers)
     # Attribute defined outside __init__ - pylint: disable=W0201
     analysis_pipeline.target = appengine_util.GetTargetNameForModule(

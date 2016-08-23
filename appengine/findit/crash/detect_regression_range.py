@@ -11,7 +11,7 @@ _MAXIMUM_WINDOW_SIZE = 30
 _EPSILON = 0.00000001
 
 # Default value to control weight of current data when computing spike score.
-_DEFAULT_ALPHA = 0.9
+_DEFAULT_ALPHA = 0.88
 
 # Threshold of spike score.
 _SPIKENESS_THRESHOLD = 20

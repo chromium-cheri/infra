@@ -46,8 +46,16 @@ class MinDistance(Scorer):
     return self.name, score, 'Minimum distance is %d' % min_distance
 
   def ChangedFiles(self, result):
+    """Returns a list of changed file infos related to this scorer."""
     index_to_changed_files = {}
+
     for file_path, analysis_info in result.file_to_analysis_info.iteritems():
+      # It is possible that the result changelog is not shown on the blame of
+      # this file, in this case, the changelog cannot be the culprit of the
+      # crash of the file, assume thie file is not touched by the changelog.
+      if analysis_info['min_distance'] == float('inf'):
+        continue
+
       file_name = file_path.split('/')[-1]
       frame = analysis_info['min_distance_frame']
       index_to_changed_files[frame.index] = {
@@ -57,8 +65,11 @@ class MinDistance(Scorer):
               analysis_info['min_distance'], frame.index)
       }
 
+    if not index_to_changed_files:
+      return []
+
     # Sort changed file by frame index.
     _, changed_files = zip(*sorted(index_to_changed_files.items(),
-                                     key=lambda x: x[0]))
+                                   key=lambda x: x[0]))
 
     return list(changed_files)
