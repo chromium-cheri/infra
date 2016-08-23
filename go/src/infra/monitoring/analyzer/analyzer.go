@@ -408,6 +408,8 @@ func (a *Analyzer) builderAlerts(tree string, master *messages.MasterLocation, b
 	return alerts, errs
 }
 
+type alertList []messages.Alert
+
 // mergeAlertsByReason merges alerts for step failures occurring across multiple builders into
 // one alert with multiple builders indicated.
 func (a *Analyzer) mergeAlertsByReason(alerts []messages.Alert) []messages.Alert {
@@ -445,6 +447,7 @@ func (a *Analyzer) mergeAlertsByReason(alerts []messages.Alert) []messages.Alert
 			continue
 		}
 
+		sort.Sort(messages.Alerts(stepAlerts))
 		merged := stepAlerts[0]
 
 		mergedBF := merged.Extension.(messages.BuildFailure)
