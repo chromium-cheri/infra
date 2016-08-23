@@ -195,7 +195,8 @@ func mainLoop(ctx context.Context, a *analyzer.Analyzer, trees map[string]bool, 
 				alerts.Alerts = append(alerts.Alerts, analyzeBuildExtract(ctx, a, tree, &master, be)...)
 			}
 
-			sort.Sort(bySeverity(alerts.Alerts))
+			sort.Sort(messages.Alerts(alerts.Alerts))
+			sort.Stable(bySeverity(alerts.Alerts))
 
 			// Make sure we have summaries for each revision implicated in a builder failure.
 			for _, alert := range alerts.Alerts {
