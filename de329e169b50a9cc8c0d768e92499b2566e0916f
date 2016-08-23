@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e8dd172d_8603b068",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/main.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1148599
+      },
+      "writtenOn": "2016-08-23T00:12:09Z",
+      "side": 1,
+      "message": "nit: you can do\n\nconst (\n  authGroup \u003d \"a\"\n  bugQueue \u003d \"b\"\n)",
+      "range": {
+        "startLine": 34,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 5
+      },
+      "revId": "de329e169b50a9cc8c0d768e92499b2566e0916f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e8dd172d_66fea457",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/main.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1148599
+      },
+      "writtenOn": "2016-08-23T00:12:09Z",
+      "side": 1,
+      "message": "This isn\u0027t self explanatory to me. Maybe template? Or a comment is fine",
+      "range": {
+        "startLine": 35,
+        "startChar": 19,
+        "endLine": 35,
+        "endChar": 22
+      },
+      "revId": "de329e169b50a9cc8c0d768e92499b2566e0916f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
