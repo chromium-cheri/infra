@@ -24,6 +24,8 @@ from infra_libs import infra_types
 LOGGER = logging.getLogger(__name__)
 
 
+NEW_CONSTANT = 'teset'
+
 FOOTER_PREFIX = 'Cr-'
 COMMIT_POSITION = FOOTER_PREFIX + 'Commit-Position'
 
