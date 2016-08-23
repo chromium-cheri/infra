@@ -58,7 +58,8 @@ def parse_config(content, filename='<unknown>'):
                  "File: %s", filename)
     error_occurred = True
 
-  # 'args', 'stop_time' are optional
+  # 'args', 'environment', 'resources', 'stop_time', 'working_directory' are
+  # optional
 
   # We gathered enough errors, bail out.
   if error_occurred:
