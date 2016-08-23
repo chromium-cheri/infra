@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e8dd172d_b7dff832",
+        "filename": "appengine/chrome_infra_packages/app.yaml",
+        "patchSetId": 3
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2016-08-23T07:10:15Z",
+      "side": 1,
+      "message": "this should be added to https://chromium.googlesource.com/infra/infra/+/master/appengine/chrome_infra_packages/module-backend.yaml too then\n\nsorry, I should have said this earlier",
+      "range": {
+        "startLine": 49,
+        "startChar": 2,
+        "endLine": 49,
+        "endChar": 12
+      },
+      "revId": "01a706d5a431461af911838cf276c33d4b1d9750",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e8dd172d_d7dc8440",
+        "filename": "appengine/chrome_infra_packages/cron.yaml",
+        "patchSetId": 3
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2016-08-23T07:10:15Z",
+      "side": 1,
+      "message": "also sorry to nitpick, but \n\n- description: ...\n  target: ...\n  url: ...\n  schedule: ...\n\n(or put \u0027target\u0027 at the end in other two entries. I don\u0027t care where it is, as long as it is consistently placed).",
+      "range": {
+        "startLine": 18,
+        "startChar": 2,
+        "endLine": 18,
+        "endChar": 8
+      },
+      "revId": "01a706d5a431461af911838cf276c33d4b1d9750",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
