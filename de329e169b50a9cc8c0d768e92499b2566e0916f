@@ -62,6 +62,24 @@
       "revId": "de329e169b50a9cc8c0d768e92499b2566e0916f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e8dd172d_863bb0eb",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/main.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2016-08-23T00:20:37Z",
+      "side": 1,
+      "message": "Renamed to bugQueueCacheFormat. \n\nAlso I found another constant (settingsKey) buried below the variables so all the more reasons to group them. :)",
+      "parentUuid": "e8dd172d_e611d4ac",
+      "revId": "de329e169b50a9cc8c0d768e92499b2566e0916f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
