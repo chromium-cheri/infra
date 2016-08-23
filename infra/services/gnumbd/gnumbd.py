@@ -547,3 +547,7 @@ def inner_loop(repo, cref, clock=time):
   repo.fetch()
   cref.evaluate()
   return process_repo(repo, cref, clock)
+
+
+
+TEST_SHOULD_NOT_FAIL = NEW_CONSTANT
