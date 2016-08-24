@@ -16,6 +16,24 @@
       "revId": "d71f4b6194761827f9ac03e93d5abb1d05c24ffb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c8fa13f2_259b5410",
+        "filename": "appengine/monorail/search/ast2select.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 500,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2016-08-24T21:10:02Z",
+      "side": 1,
+      "message": "same w/ NOT_TEXT_MATCHES and NOT_TEXT_HAS",
+      "parentUuid": "e8f19714_716d20c5",
+      "revId": "d71f4b6194761827f9ac03e93d5abb1d05c24ffb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
