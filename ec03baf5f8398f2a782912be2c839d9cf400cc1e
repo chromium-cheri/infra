@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "68884773_b180205e",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/elements/som-extension-build-failure.html",
+        "patchSetId": 1
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1148599
+      },
+      "writtenOn": "2016-08-24T01:05:17Z",
+      "side": 0,
+      "message": "Changed this to extension.reason.",
+      "range": {
+        "startLine": 78,
+        "startChar": 53,
+        "endLine": 78,
+        "endChar": 60
+      },
+      "revId": "ec03baf5f8398f2a782912be2c839d9cf400cc1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
