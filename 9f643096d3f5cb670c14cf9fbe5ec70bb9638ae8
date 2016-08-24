@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "68884773_94338aa4",
+        "filename": "infra/services/service_manager/README.md",
+        "patchSetId": 5
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2016-08-24T08:11:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e8dd172d_17898c25",
+      "range": {
+        "startLine": 33,
+        "startChar": 33,
+        "endLine": 33,
+        "endChar": 37
+      },
+      "revId": "9f643096d3f5cb670c14cf9fbe5ec70bb9638ae8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e8dd172d_32793627",
         "filename": "infra/services/service_manager/README.md",
         "patchSetId": 5
@@ -36,6 +60,30 @@
       "writtenOn": "2016-08-23T08:16:39Z",
       "side": 1,
       "message": "Can you say what values are allowed here, or refer to a manpage?",
+      "range": {
+        "startLine": 39,
+        "startChar": 18,
+        "endLine": 39,
+        "endChar": 74
+      },
+      "revId": "9f643096d3f5cb670c14cf9fbe5ec70bb9638ae8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "68884773_b4380e81",
+        "filename": "infra/services/service_manager/README.md",
+        "patchSetId": 5
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2016-08-24T08:11:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e8dd172d_32793627",
       "range": {
         "startLine": 39,
         "startChar": 18,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "68884773_542e823e",
+        "filename": "infra/services/service_manager/README.md",
+        "patchSetId": 5
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2016-08-24T08:11:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e8dd172d_527ec20f",
+      "range": {
+        "startLine": 43,
+        "startChar": 49,
+        "endLine": 43,
+        "endChar": 51
+      },
+      "revId": "9f643096d3f5cb670c14cf9fbe5ec70bb9638ae8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e8dd172d_7283be02",
         "filename": "infra/services/service_manager/service.py",
         "patchSetId": 5
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "68884773_742b862d",
+        "filename": "infra/services/service_manager/service.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 403,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2016-08-24T08:11:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e8dd172d_7283be02",
+      "range": {
+        "startLine": 403,
+        "startChar": 26,
+        "endLine": 403,
+        "endChar": 40
+      },
+      "revId": "9f643096d3f5cb670c14cf9fbe5ec70bb9638ae8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e8dd172d_d289f220",
         "filename": "infra/services/service_manager/service.py",
         "patchSetId": 5
@@ -105,6 +201,30 @@
       "writtenOn": "2016-08-23T08:16:39Z",
       "side": 1,
       "message": "Ah here it is - include this in the README!",
+      "range": {
+        "startLine": 518,
+        "startChar": 24,
+        "endLine": 518,
+        "endChar": 71
+      },
+      "revId": "9f643096d3f5cb670c14cf9fbe5ec70bb9638ae8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "68884773_1428fa2d",
+        "filename": "infra/services/service_manager/service.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 518,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2016-08-24T08:11:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e8dd172d_d289f220",
       "range": {
         "startLine": 518,
         "startChar": 24,
