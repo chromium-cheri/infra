@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "45d9ae0c_f3506adb",
+        "filename": "go/src/infra/monitoring/messages/alerts.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2016-08-25T18:28:18Z",
+      "side": 1,
+      "message": "Only realized this just now, but this change broke a lot of stuff on the frontend. We need to update the example test alerts in sheriff-o-matic/test/alerts-data.js every time we change this file.",
+      "revId": "5b6237aa65b3d013f88c11f81804019bc707db74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
