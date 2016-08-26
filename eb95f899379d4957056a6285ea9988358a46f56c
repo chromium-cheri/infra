@@ -25,6 +25,24 @@
     },
     {
       "key": {
+        "uuid": "45b8cef5_c18178fc",
+        "filename": "appengine/monorail/framework/timestr.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2016-08-26T22:19:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "45b8cef5_7e5489ce",
+      "revId": "eb95f899379d4957056a6285ea9988358a46f56c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "45b8cef5_de6dd59b",
         "filename": "appengine/monorail/framework/timestr.py",
         "patchSetId": 1
@@ -42,6 +60,24 @@
         "endLine": 115,
         "endChar": 38
       },
+      "revId": "eb95f899379d4957056a6285ea9988358a46f56c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "45b8cef5_818ca030",
+        "filename": "appengine/monorail/framework/timestr.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2016-08-26T22:19:05Z",
+      "side": 1,
+      "message": "Maybe they did at one time.  Now, I changed them to just be two spaces after the end of the code.",
+      "parentUuid": "45b8cef5_de6dd59b",
       "revId": "eb95f899379d4957056a6285ea9988358a46f56c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
