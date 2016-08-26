@@ -48,6 +48,24 @@
     },
     {
       "key": {
+        "uuid": "45b8cef5_9e675dba",
+        "filename": "appengine/cr-buildbucket/proto/project_config.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2016-08-26T22:04:16Z",
+      "side": 1,
+      "message": "please mention this line https://cs.chromium.org/chromium/infra/luci/appengine/swarming/swarming_rpcs.py?q\u003dswarming_rpcs\u0026sq\u003dpackage:chromium\u0026l\u003d109\nand that it cannot start with slash",
+      "parentUuid": "45b8cef5_7e76c9e4",
+      "revId": "de5269327fbc8ec686b25af3f77d34dca6e60830",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "45b8cef5_1e7d8dba",
         "filename": "appengine/cr-buildbucket/proto/project_config.proto",
         "patchSetId": 1
