@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "45b8cef5_41db2845",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/elements/som-tree-status.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1148599
+      },
+      "writtenOn": "2016-08-26T23:19:55Z",
+      "side": 1,
+      "message": "This makes me sad :( But I don\u0027t think we have a list anywhere else so.... ¯\\_(ツ)_/¯",
+      "range": {
+        "startLine": 63,
+        "startChar": 8,
+        "endLine": 63,
+        "endChar": 19
+      },
+      "revId": "afd8a9c07f166409798cc3c3e324b3893b39ae52",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "45b8cef5_8106e0cf",
         "filename": "go/src/infra/appengine/sheriff-o-matic/elements/som-tree-status.html",
         "patchSetId": 2
@@ -13,6 +36,52 @@
       "writtenOn": "2016-08-26T23:16:14Z",
       "side": 1,
       "message": "indentation change?",
+      "revId": "afd8a9c07f166409798cc3c3e324b3893b39ae52",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "45b8cef5_21ff1495",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/elements/som-tree-status.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1148599
+      },
+      "writtenOn": "2016-08-26T23:19:55Z",
+      "side": 1,
+      "message": "Indentation",
+      "range": {
+        "startLine": 106,
+        "startChar": 0,
+        "endLine": 114,
+        "endChar": 0
+      },
+      "revId": "afd8a9c07f166409798cc3c3e324b3893b39ae52",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "45b8cef5_81aa607f",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/elements/som-tree-status.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1148599
+      },
+      "writtenOn": "2016-08-26T23:19:55Z",
+      "side": 1,
+      "message": "Are you sure it\u0027s PDT?",
+      "range": {
+        "startLine": 152,
+        "startChar": 28,
+        "endLine": 152,
+        "endChar": 31
+      },
       "revId": "afd8a9c07f166409798cc3c3e324b3893b39ae52",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
