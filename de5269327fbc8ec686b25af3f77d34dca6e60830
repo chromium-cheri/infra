@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "45b8cef5_be8b41ca",
+        "filename": "appengine/cr-buildbucket/proto/project_config.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2016-08-26T21:38:56Z",
+      "side": 1,
+      "message": "template? What does this mean? Describe the format of this template and what possible variables can be used here (we treat *.proto as primary documentation for configs).",
+      "range": {
+        "startLine": 64,
+        "startChar": 11,
+        "endLine": 64,
+        "endChar": 19
+      },
+      "revId": "de5269327fbc8ec686b25af3f77d34dca6e60830",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "45b8cef5_7e76c9e4",
+        "filename": "appengine/cr-buildbucket/proto/project_config.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2016-08-26T21:38:56Z",
+      "side": 1,
+      "message": "mention that it is relative to the task working directory",
+      "range": {
+        "startLine": 66,
+        "startChar": 22,
+        "endLine": 66,
+        "endChar": 31
+      },
+      "revId": "de5269327fbc8ec686b25af3f77d34dca6e60830",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "45b8cef5_1e7d8dba",
+        "filename": "appengine/cr-buildbucket/proto/project_config.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2016-08-26T21:38:56Z",
+      "side": 1,
+      "message": "\"package version\"? \"version string\"?",
+      "range": {
+        "startLine": 68,
+        "startChar": 15,
+        "endLine": 68,
+        "endChar": 29
+      },
+      "revId": "de5269327fbc8ec686b25af3f77d34dca6e60830",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
