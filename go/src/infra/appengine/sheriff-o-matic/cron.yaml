@@ -6,3 +6,7 @@ cron:
 - description: Update bug queue
   url: /_cron/refresh/bugqueue/chromium
   schedule: every 1 minutes
+
+- description: Delete old annotations
+  url: /internal/cron/ts_mon/housekeeping
+  schedule: every 1 hour

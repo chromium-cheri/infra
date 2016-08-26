@@ -13,6 +13,7 @@ import (
 	"io/ioutil"
 	"net/http"
 	"strings"
+	"time"
 
 	"infra/monorail"
 
@@ -463,6 +464,40 @@ func postAnnotationsHandler(ctx *router.Context) {
 	w.Write(data)
 }
 
+func flushOldAnnotationsHandler(ctx *router.Context) {
+	c, w := ctx.Context, ctx.Writer
+
+	numDeleted, err := flushOldAnnotations(c)
+	if err != nil {
+		errStatus(w, http.StatusInternalServerError, err.Error())
+		return
+	}
+
+	w.WriteHeader(http.StatusOK)
+	w.Write([]byte(fmt.Sprintf("deleted %d annotations", numDeleted)))
+}
+
+func flushOldAnnotations(c context.Context) (int, error) {
+	ds := datastore.Get(c)
+
+	q := datastore.NewQuery("Annotation")
+	q = q.Lt("ModificationTime", clock.Get(c).Now().Add(-time.Hour*48))
+	q = q.KeysOnly(true)
+
+	results := []*Annotation{}
+	err := ds.GetAll(q, &results)
+	if err != nil {
+		return 0, fmt.Errorf("while fetching annotations to delete: %s", err)
+	}
+
+	err = ds.Delete(results)
+	if err != nil {
+		return 0, fmt.Errorf("while deleting annotations: %s", err)
+	}
+
+	return len(results), nil
+}
+
 func getBugQueueHandler(ctx *router.Context) {
 	c, w, p := ctx.Context, ctx.Writer, ctx.Params
 
@@ -641,6 +676,7 @@ func init() {
 	r.GET("/api/v1/bugqueue/:tree", authmw, getBugQueueHandler)
 	r.GET("/api/v1/revrange/:start/:end", basemw, getRevRangeHandler)
 	r.GET("/_cron/refresh/bugqueue/:tree", authmw, refreshBugQueueHandler)
+	r.GET("/_cron/annotations/flush_old/", basemw, flushOldAnnotationsHandler)
 
 	rootRouter := router.New()
 	rootRouter.GET("/*path", authmw, indexPage)
