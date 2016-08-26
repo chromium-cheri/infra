@@ -32,6 +32,7 @@ def futuristic(result):
 
 
 class SwarmingTest(testing.AppengineTestCase):
+  maxDiff = None
   def setUp(self):
     super(SwarmingTest, self).setUp()
     self.mock(utils, 'utcnow', lambda: datetime.datetime(2015, 11, 30))
@@ -57,6 +58,18 @@ class SwarmingTest(testing.AppengineTestCase):
             repository='https://example.com/repo',
             name='recipe',
           ),
+          cipd_packages=[
+            project_config_pb2.Swarming.Builder.CipdPackage(
+              package_name='infra/test/foo',
+              path='third_party',
+              version='stable',
+            ),
+            project_config_pb2.Swarming.Builder.CipdPackage(
+              package_name='infra/test/baz',
+              path='.',
+              version='lkgr',
+            )
+          ],
         ),
         builders=[
           project_config_pb2.Swarming.Builder(
@@ -95,6 +108,20 @@ class SwarmingTest(testing.AppengineTestCase):
           '-properties', '$properties_json',
           '-logdog-project', '$project',
         ],
+        'cipd_input': {
+          'packages': [
+            {
+              'package_name': 'infra/test/foo',
+              'path': 'third_party',
+              'version': 'stable',
+            },
+            {
+              'package_name': 'infra/test/bar',
+              'path': '.',
+              'version': 'latest',
+            },
+          ],
+        },
       },
       'numerical_value_for_coverage_in_format_obj': 42,
     }
@@ -283,6 +310,25 @@ class SwarmingTest(testing.AppengineTestCase):
           {'key': 'os', 'value': 'Linux'},
           {'key': 'pool', 'value': 'Chrome'},
         ]),
+        'cipd_input': {
+          'packages': [
+            {
+              'package_name': 'infra/test/foo',
+              'path': 'third_party',
+              'version': 'stable',
+            },
+            {
+              'package_name': 'infra/test/bar',
+              'path': '.',
+              'version': 'latest',
+            },
+            {
+              'package_name': 'infra/test/baz',
+              'path': '.',
+              'version': 'lkgr',
+            },
+          ],
+        },
       },
       'pubsub_topic': 'projects/testbed-test/topics/swarming',
       'pubsub_userdata': json.dumps({
@@ -391,6 +437,25 @@ class SwarmingTest(testing.AppengineTestCase):
           {'key': 'os', 'value': 'Linux'},
           {'key': 'pool', 'value': 'Chrome'},
         ]),
+        'cipd_input': {
+          'packages': [
+            {
+              'package_name': 'infra/test/foo',
+              'path': 'third_party',
+              'version': 'stable',
+            },
+            {
+              'package_name': 'infra/test/bar',
+              'path': '.',
+              'version': 'latest',
+            },
+            {
+              'package_name': 'infra/test/baz',
+              'path': '.',
+              'version': 'lkgr',
+            },
+          ],
+        }
       },
       'pubsub_topic': 'projects/testbed-test/topics/swarming',
       'pubsub_userdata': json.dumps({
