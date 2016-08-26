@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "45b8cef5_7e5489ce",
+        "filename": "appengine/monorail/framework/timestr.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2016-08-26T22:04:29Z",
+      "side": 1,
+      "message": "extra .",
+      "range": {
+        "startLine": 84,
+        "startChar": 65,
+        "endLine": 84,
+        "endChar": 66
+      },
+      "revId": "eb95f899379d4957056a6285ea9988358a46f56c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "45b8cef5_de6dd59b",
+        "filename": "appengine/monorail/framework/timestr.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2016-08-26T22:04:29Z",
+      "side": 1,
+      "message": "are these comments supposed to line up at the same starting column?",
+      "range": {
+        "startLine": 115,
+        "startChar": 37,
+        "endLine": 115,
+        "endChar": 38
+      },
+      "revId": "eb95f899379d4957056a6285ea9988358a46f56c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
