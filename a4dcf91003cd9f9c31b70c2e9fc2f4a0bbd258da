@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "45b8cef5_accb1b79",
+        "filename": "go/deps.lock",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2016-08-27T00:22:46Z",
+      "side": 1,
+      "message": "I did, only b/c I deployed with it. If CQ passses with it, this should be a fine thing, and if it doesn\u0027t I\u0027ll roll back this file and try again.",
+      "parentUuid": "45b8cef5_ac90bbf4",
+      "revId": "a4dcf91003cd9f9c31b70c2e9fc2f4a0bbd258da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "45b8cef5_6c74e391",
         "filename": "go/src/infra/appengine/test-results/frontend/upload.go",
         "patchSetId": 1
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "45b8cef5_6cde2337",
+        "filename": "go/src/infra/appengine/test-results/frontend/upload.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 293,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2016-08-27T00:22:46Z",
+      "side": 1,
+      "message": "Perhaps this is a matter of taste, but if this is a total fail-open and not indicative of any problem, I prefer to leave more severe levels of GAE logging for more severe things just so basic filtering is impactful. If every slightly-noteworthy thing were warning+ level, the warning filter is less useful. WDYT?",
+      "parentUuid": "45b8cef5_6c74e391",
+      "revId": "a4dcf91003cd9f9c31b70c2e9fc2f4a0bbd258da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "45b8cef5_8c7df747",
         "filename": "go/src/infra/appengine/test-results/model/test_file.go",
         "patchSetId": 1
@@ -47,6 +83,24 @@
       "writtenOn": "2016-08-27T00:13:44Z",
       "side": 1,
       "message": "how did you write this so quickly?",
+      "revId": "a4dcf91003cd9f9c31b70c2e9fc2f4a0bbd258da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "45b8cef5_8ce177f7",
+        "filename": "go/src/infra/appengine/test-results/model/test_file.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 388,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2016-08-27T00:22:46Z",
+      "side": 1,
+      "message": "Jittery John\u0027s cold brew coffee in the CrOS coffee kegerator.",
+      "parentUuid": "45b8cef5_8c7df747",
       "revId": "a4dcf91003cd9f9c31b70c2e9fc2f4a0bbd258da",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
