@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "45b8cef5_cced2ff3",
+        "filename": "appengine/cr-buildbucket/swarming/swarmingcfg.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2016-08-27T00:18:18Z",
+      "side": 1,
+      "message": "please add tests for this (here https://chromium.googlesource.com/infra/infra/+/master/appengine/cr-buildbucket/swarming/test/swarmingcfg_test.py)",
+      "range": {
+        "startLine": 138,
+        "startChar": 4,
+        "endLine": 138,
+        "endChar": 29
+      },
+      "revId": "0dfe80ff3bb2bc8b482a439b70962ef48b4d45c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "45b8cef5_8c2f3738",
+        "filename": "appengine/cr-buildbucket/swarming/swarmingcfg.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2016-08-27T00:18:18Z",
+      "side": 1,
+      "message": "I think \u0027final\u0027 doesn\u0027t apply to this (it is always ~\u003d True).\n\n\u0027final\u003dFalse\u0027 is used to validate default_builder struct, that may be partially specified and later merged with Builder message.\n\nCipdPackage messages always live in an array, and the merge will just append two arrays together, not merge individual dicts.",
+      "range": {
+        "startLine": 138,
+        "startChar": 44,
+        "endLine": 138,
+        "endChar": 54
+      },
+      "revId": "0dfe80ff3bb2bc8b482a439b70962ef48b4d45c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "45b8cef5_4c77df65",
+        "filename": "appengine/cr-buildbucket/swarming/swarmingcfg.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2016-08-27T00:18:18Z",
+      "side": 1,
+      "message": "this is sloppy (it will produce weird error message if using ${unknown_template_arg}), but I see it is used in validation code in Swarming already, so whatever...",
+      "range": {
+        "startLine": 147,
+        "startChar": 4,
+        "endLine": 147,
+        "endChar": 39
+      },
+      "revId": "0dfe80ff3bb2bc8b482a439b70962ef48b4d45c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
