@@ -72,6 +72,24 @@
     },
     {
       "key": {
+        "uuid": "45b8cef5_47fc58cf",
+        "filename": "go/src/infra/appengine/test-results/frontend/upload.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 293,
+      "author": {
+        "id": 1128941
+      },
+      "writtenOn": "2016-08-27T02:27:48Z",
+      "side": 1,
+      "message": "If the builder state starts getting really stale it will be harder to find these failures in the logs as info, right? This failure is the sign of a low priority problem, that\u0027s my thinking.\n\nThere\u0027s enough other stuff to do that I probably won\u0027t get to that though so it\u0027s fine (and I suppose I can search the logs since I remember this will be here).",
+      "parentUuid": "45b8cef5_6cde2337",
+      "revId": "a4dcf91003cd9f9c31b70c2e9fc2f4a0bbd258da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "45b8cef5_8c7df747",
         "filename": "go/src/infra/appengine/test-results/model/test_file.go",
         "patchSetId": 1
