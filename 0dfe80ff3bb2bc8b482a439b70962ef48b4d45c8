@@ -48,6 +48,42 @@
     },
     {
       "key": {
+        "uuid": "45b8cef5_672d1cf6",
+        "filename": "appengine/cr-buildbucket/swarming/swarmingcfg.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1002225
+      },
+      "writtenOn": "2016-08-27T01:03:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "45b8cef5_8c2f3738",
+      "revId": "0dfe80ff3bb2bc8b482a439b70962ef48b4d45c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "45b8cef5_87303050",
+        "filename": "appengine/cr-buildbucket/swarming/swarmingcfg.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1002225
+      },
+      "writtenOn": "2016-08-27T01:03:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "45b8cef5_cced2ff3",
+      "revId": "0dfe80ff3bb2bc8b482a439b70962ef48b4d45c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "45b8cef5_4c77df65",
         "filename": "appengine/cr-buildbucket/swarming/swarmingcfg.py",
         "patchSetId": 2
@@ -65,6 +101,24 @@
         "endLine": 147,
         "endChar": 39
       },
+      "revId": "0dfe80ff3bb2bc8b482a439b70962ef48b4d45c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "45b8cef5_47afb876",
+        "filename": "appengine/cr-buildbucket/swarming/swarmingcfg.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1002225
+      },
+      "writtenOn": "2016-08-27T01:03:33Z",
+      "side": 1,
+      "message": "This was copied \u0026 pasted from luci-py/appengine/swarming/cipd.py.",
+      "parentUuid": "45b8cef5_4c77df65",
       "revId": "0dfe80ff3bb2bc8b482a439b70962ef48b4d45c8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
