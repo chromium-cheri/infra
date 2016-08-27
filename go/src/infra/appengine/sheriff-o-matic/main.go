@@ -600,6 +600,23 @@ func getRevRangeHandler(ctx *router.Context) {
 	http.Redirect(w, r, gitilesURL, 301)
 }
 
+func postECatcherHandler(ctx *router.Context) {
+	c, w, r := ctx.Context, ctx.Writer, ctx.Request
+
+	data, err := ioutil.ReadAll(r.Body)
+	if err != nil {
+		errStatus(w, http.StatusBadRequest, err.Error())
+		return
+	}
+
+	if err := r.Body.Close(); err != nil {
+		errStatus(w, http.StatusBadRequest, err.Error())
+		return
+	}
+
+	logging.Errorf(c, "ecatcher report: %s", string(data))
+}
+
 // getOAuthClient returns a client capable of making HTTP requests authenticated
 // with OAuth access token for userinfo.email scope.
 func getOAuthClient(c context.Context) (*http.Client, error) {
@@ -643,6 +660,7 @@ func init() {
 	r.GET("/api/v1/bugqueue/:tree", authmw, getBugQueueHandler)
 	r.GET("/api/v1/revrange/:start/:end", basemw, getRevRangeHandler)
 	r.GET("/_cron/refresh/bugqueue/:tree", authmw, refreshBugQueueHandler)
+	r.POST("/_/ecatcher", authmw, postECatcherHandler)
 
 	rootRouter := router.New()
 	rootRouter.GET("/*path", authmw, indexPage)
@@ -653,6 +671,7 @@ func init() {
 	http.DefaultServeMux.Handle("/auth/", r)
 	http.DefaultServeMux.Handle("/_ah/", r)
 	http.DefaultServeMux.Handle("/internal/", r)
+	http.DefaultServeMux.Handle("/_/", r)
 
 	http.DefaultServeMux.Handle("/", rootRouter)
 }
