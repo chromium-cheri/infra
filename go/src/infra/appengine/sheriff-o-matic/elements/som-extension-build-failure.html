@@ -105,10 +105,10 @@
             <strong class="suspect-cl-results">
               Findit found results:
             </strong>
-            <template is="dom-repeat" items="[[extension.suspected_cls]]" as="cl">
+            <template is="dom-repeat" items="[[_suspectedCls]]" as="cl">
               <a target="_blank" href$=[[_linkForCL(cl)]]>
                 [[_textForCL(cl)]]
-              </a>
+              </a> &nbsp;
             </template>
           </div>
         </template>
@@ -135,6 +135,10 @@
           type: String,
           value: ''
         },
+        _suspectedCls: {
+          type: Array,
+          computed: '_computeSuspectedCls(extension)',
+        },
       },
 
       _haveBuilders: function(extension) {
@@ -158,6 +162,21 @@
           classes.push('infra-failure');
         }
         return classes.join(' ');
+      },
+
+      // This is necessary because FindIt sometimes returns duplicate results
+      _computeSuspectedCls: function(extension) {
+        if (!this._haveSuspectCLs(extension)) {
+          return [];
+        }
+        let suspectedCls = extension.suspected_cls;
+        let revisionSet = {};
+        suspectedCls = suspectedCls.filter(function(cl) {
+          let result = !revisionSet.hasOwnProperty(cl.revision);
+          revisionSet[cl.revision] = true;
+          return result;
+        });
+        return suspectedCls;
       },
 
       _haveSuspectCLs: function(extension) {
@@ -202,7 +221,7 @@
       },
 
       _textForCL: function(cl) {
-        return '(details)';
+        return '(' + cl.revision.substring(0, 8) + ')';
       },
     });
   })();
