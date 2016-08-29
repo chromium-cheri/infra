@@ -59,6 +59,29 @@
     },
     {
       "key": {
+        "uuid": "45b8cef5_4d991913",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 617,
+      "author": {
+        "id": 1131920
+      },
+      "writtenOn": "2016-08-29T00:45:18Z",
+      "side": 1,
+      "message": "Increment a tsmon counter as well so you can monitor and alert on error rates?",
+      "range": {
+        "startLine": 617,
+        "startChar": 9,
+        "endLine": 617,
+        "endChar": 15
+      },
+      "revId": "7ed30cb2c1ddf5ef0f7f9bd3f85710ac0e8ea51d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e5d7023a_0dfa110c",
         "filename": "go/src/infra/appengine/sheriff-o-matic/scripts/ecatcher.js",
         "patchSetId": 1
