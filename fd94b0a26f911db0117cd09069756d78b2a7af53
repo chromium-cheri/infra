@@ -22,6 +22,24 @@
       "revId": "fd94b0a26f911db0117cd09069756d78b2a7af53",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e58d42b7_409cb004",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2016-08-29T23:51:32Z",
+      "side": 1,
+      "message": "do you have any data on how long these bugs tend to last in the wild?",
+      "parentUuid": "e58d42b7_a01bb4d9",
+      "revId": "fd94b0a26f911db0117cd09069756d78b2a7af53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
