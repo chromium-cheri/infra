@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "e58d42b7_3d734ff4",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/README.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2016-08-29T22:42:47Z",
+      "side": 1,
+      "message": "Navigate to Cloud console -\u003e IAM \u0026 Admin -\u003e Service accounts. e.g. https://pantheon.corp.google.com/iam-admin/serviceaccounts/project?project\u003dsheriff-o-matic-staging\u0026organizationId\u003d433637338589\n\nThen select the three-dot menu on the \"Appengine default service account\" item and \"Create Key\". Select the \"JSON\" option from the radio buttons and then click the \"Create\" button. The key will then download.",
+      "revId": "ce01f5e0700d65f071d35435e37c6656fe148efa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e58d42b7_fd7c87e4",
         "filename": "go/src/infra/appengine/sheriff-o-matic/elements/som-extension-build-failure.html",
         "patchSetId": 1
@@ -19,6 +36,23 @@
         "endLine": 224,
         "endChar": 47
       },
+      "revId": "ce01f5e0700d65f071d35435e37c6656fe148efa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e58d42b7_7d7dd7b9",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/test/som-extension-build-failure-test.html",
+        "patchSetId": 1
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2016-08-29T22:42:47Z",
+      "side": 1,
+      "message": "extra newline?",
       "revId": "ce01f5e0700d65f071d35435e37c6656fe148efa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
