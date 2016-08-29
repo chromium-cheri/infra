@@ -18,7 +18,7 @@ npm install -g web-component-tester-istanbul
 
 ## Getting up and running
 
-After inital checkout, make sure you have all of the bower dependencies
+After initial checkout, make sure you have all of the bower dependencies
 installed. Also run this whenever bower.json is updated:
 
 ```sh
@@ -71,6 +71,15 @@ go build infra/monitoring/dispatcher
 ```
 
 See [alerts-dispatcher's README](https://chromium.googlesource.com/infra/infra/+/master/go/src/infra/monitoring/dispatcher/) for more information about using this tool.
+
+## Testing the bug queue locally
+TODO(zhangtiff): Add more to this section. (I forgot how I actually got this file?)
+
+Testing the bug queue locally requires access to Monorail production. To do this, you will need to get credentials for a service account.
+
+```sh
+export GOOGLE_APPLICATION_CREDENTIALS=/path/to/credentials/file.json
+```
 
 ## Contributors
 
