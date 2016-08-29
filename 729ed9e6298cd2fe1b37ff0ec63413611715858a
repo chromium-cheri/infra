@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e5d7023a_d05b8288",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/scripts/ecatcher.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1115495
+      },
+      "writtenOn": "2016-08-29T16:12:59Z",
+      "side": 1,
+      "message": "There’s also no real reason for you to declare this as a variable as opposed to an inline function.",
+      "revId": "729ed9e6298cd2fe1b37ff0ec63413611715858a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
