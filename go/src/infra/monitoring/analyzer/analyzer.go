@@ -564,7 +564,7 @@ func (a *Analyzer) builderStepAlerts(tree string, master *messages.MasterLocatio
 	sort.Sort(buildNums(recentBuildIDs))
 	// Check for alertable step failures.  We group them by key to de-duplicate and merge values
 	// once we've scanned everything.
-	stepAlertsByKey := map[string][]messages.Alert{}
+	stepAlertsByKey := map[string][]*messages.Alert{}
 
 	latestBuild := recentBuildIDs[0]
 	importantFailures, err := a.stepFailures(master, builderName, latestBuild)
@@ -594,26 +594,60 @@ func (a *Analyzer) builderStepAlerts(tree string, master *messages.MasterLocatio
 		importantKeys.Add(alr.Key)
 	}
 
+	type r struct {
+		alr      *messages.Alert
+		buildNum int64
+	}
+	alertsChan := make(chan *r, len(recentBuildIDs))
+	goodBuilds := make(chan int64, len(recentBuildIDs))
+	errChan := make(chan error, len(recentBuildIDs))
+	wg := sync.WaitGroup{}
 	for _, buildNum := range recentBuildIDs {
-		failures, err := a.stepFailures(master, builderName, buildNum)
-		if err != nil {
-			errs = append(errs, err)
-		}
-		if len(failures) == 0 {
-			// Bail as soon as we find a successful build.
-			break
-		}
-
-		as, err := a.stepFailureAlerts(tree, failures)
-		if err != nil {
-			errs = append(errs, err)
-		}
-
-		// Group alerts by key so they can be merged across builds/regression ranges.
-		for _, alr := range as {
-			if importantKeys.Has(alr.Key) {
-				stepAlertsByKey[alr.Key] = append(stepAlertsByKey[alr.Key], alr)
+		buildNum := buildNum
+		go func() {
+			wg.Add(1)
+			failures, err := a.stepFailures(master, builderName, buildNum)
+			if err != nil {
+				errChan <- err
+				wg.Done()
+				return
 			}
+
+			if len(failures) == 0 {
+				// Bail as soon as we find a successful build.
+				goodBuilds <- buildNum
+				wg.Done()
+				return
+			}
+
+			as, err := a.stepFailureAlerts(tree, failures)
+			if err != nil {
+				errChan <- err
+			}
+			for _, alr := range as {
+				alertsChan <- &r{&alr, buildNum}
+			}
+			wg.Done()
+		}()
+	}
+
+	wg.Wait()
+	firstSuccessfulBuild := int64(0)
+	for num := range goodBuilds {
+		if firstSuccessfulBuild == 0 || num < firstSuccessfulBuild {
+			firstSuccessfulBuild = num
+		}
+	}
+
+	for r := range alertsChan {
+		// Group alerts by key so they can be merged across builds/regression ranges.
+		if r.buildNum >= firstSuccessfulBuild {
+			continue
+		}
+
+		alr := r.alr
+		if importantKeys.Has(alr.Key) {
+			stepAlertsByKey[alr.Key] = append(stepAlertsByKey[alr.Key], alr)
 		}
 	}
 
