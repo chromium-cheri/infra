@@ -969,7 +969,7 @@ func (a *Analyzer) stepFailureAlerts(tree string, failures []*messages.BuildStep
 		}(failure)
 	}
 
-	for range scannedFailures {
+	for range filteredFailures {
 		r := <-rs
 		if r.a != nil {
 			ret = append(ret, *r.a)
