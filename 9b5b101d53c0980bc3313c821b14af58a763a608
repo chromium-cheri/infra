@@ -122,6 +122,24 @@
       "revId": "9b5b101d53c0980bc3313c821b14af58a763a608",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d149e57c_e7e51cfb",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 690,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2016-08-30T21:50:23Z",
+      "side": 1,
+      "message": "gaemiddleware.InstallHandlers(r, gaemiddleware.BaseProd())\n\nwhat you have now is fine too",
+      "parentUuid": "d149e57c_27f574b6",
+      "revId": "9b5b101d53c0980bc3313c821b14af58a763a608",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
