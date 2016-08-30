@@ -22,6 +22,24 @@
       "revId": "5d1917dc6ae5959593693fd3949d0cc338d31ac1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e58d42b7_71db4045",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/main.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2016-08-30T15:50:40Z",
+      "side": 1,
+      "message": "Of course. What would be a better name? Something like frontend/js_errors or web_client/js_errors?",
+      "parentUuid": "e58d42b7_117d9cde",
+      "revId": "5d1917dc6ae5959593693fd3949d0cc338d31ac1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
