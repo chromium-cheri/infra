@@ -171,7 +171,11 @@
                 Start at the top and try to clear all the alerts. Help links are provided for additional guidance.
               </div>
             </div>
-            <som-bug-queue id="bugQueue" bug-queue-label="[[_bugQueueLabel]]"></som-bug-queue>
+            <som-bug-queue
+                   id="bugQueue"
+                   bug-queue-label="[[_bugQueueLabel]]"
+                   alerts-with-bugs="{{_computeAlertsWithBugs(_allAlerts, annotations)}}"
+                   ></som-bug-queue>
             <div id="alertsListInner">
               <h2>Failure Alerts (<a href="/help-som">Help?</a>)</h2>
               <div id="fetchAlertsError" hidden=[[!_fetchAlertsError]]>[[_fetchAlertsError]]</div>
@@ -182,9 +186,9 @@
                   <img src="/images/jparent-jump.gif" alt="Julie Jumping" title="Julie Jumping">
                 </div>
               </template>
-              <template is="dom-repeat" items="[[_computeSeverities(_alerts)]]" as="sev">
+              <template is="dom-repeat" items="[[_computeSeverities(_newAlerts)]]" as="sev">
                 <h3 class="severity-title">[[_getSeverityTitle(sev)]]:</h3>
-                <template is="dom-repeat" items="[[_alertsWithSeverity(_alerts, sev)]]" as="alert">
+                <template is="dom-repeat" items="[[_alertsWithSeverity(_newAlerts, sev)]]" as="alert">
                   <div class="list-item" tabindex$="[[tabIndex]]">
                     <som-alert-item
                         alert="{{alert}}"
@@ -273,10 +277,15 @@
           type: Number,
           value: function() { return 0; },
         },
-        _alerts: {
+        _allAlerts: {
           type: Array,
           value: function() { return []; },
-          computed: '_computeAlerts(_alertsData.*, annotations, showInfraFailures)',
+          computed: '_computeAllAlerts(_alertsData.*, annotations, showInfraFailures)',
+        },
+        _newAlerts: {
+          type: Array,
+          value: function() { return []; },
+          computed: '_computeNewAlerts(_allAlerts, annotations)',
         },
         // Map of stream to data, timestamp of latest updated data.
         _alertsData: {
@@ -340,7 +349,7 @@
         },
         _hideJulie: {
           type: Boolean,
-          computed: '_computeHideJulie(_alerts, _fetchedAlerts, _fetchingAlerts, _fetchAlertsError, _tree)',
+          computed: '_computeHideJulie(_newAlerts, _fetchedAlerts, _fetchingAlerts, _fetchAlertsError, _tree)',
           value: function() { return true; },
         },
         logoutUrl: String,
@@ -392,7 +401,7 @@
         },
         _examinedAlert: {
           type: Object,
-          computed: '_computeExaminedAlert(_alerts, _examinedAlertKey)',
+          computed: '_computeExaminedAlert(_newAlerts, _examinedAlertKey)',
         },
         _examinedAlertKey: {
           type: String,
@@ -573,7 +582,7 @@
         return activeRequests !== 0;
       },
 
-      _computeAlerts: function(alertsData, annotations, showInfraFailures) {
+      _computeAllAlerts: function(alertsData, annotations, showInfraFailures) {
         if (!alertsData || !alertsData.base) {
           return [];
         }
@@ -612,6 +621,47 @@
         setTimeout(() => {
           this._fetchedAlerts = true;
         }, 200);
+        return allAlerts;
+      },
+
+      _computeAlertsWithBugs: function(allAlerts, annotations) {
+        let bugToAlert = {};
+        allAlerts = allAlerts.forEach((alr) => {
+          let ann = this._computeAnnotation(annotations, alr);
+          if (!ann.bugs) {
+            return;
+          }
+
+          ann.bugs.forEach((bug) => {
+            let num = new RegExp(/https:\/\/crbug.com\/([0-9]+)/, 'i').exec(bug);
+            num = parseInt(num[1], 10);
+            if (!bugToAlert.hasOwnProperty(num)) {
+              bugToAlert[num] = [];
+            }
+
+            bugToAlert[num].push(alr);
+          });
+        });
+
+        return bugToAlert;
+      },
+
+      _computeNewAlerts: function(allAlerts, annotations) {
+        allAlerts = allAlerts.filter((alr) => {
+          let ann = this._computeAnnotation(annotations, alr);
+          return !ann.bugs;
+        });
+
+        allAlerts.sort((a, b) => {
+          let aAnn = this._computeAnnotation(annotations, a);
+          let bAnn = this._computeAnnotation(annotations, b);
+
+          if (aAnn.snoozed == bAnn.snoozed) {
+            return a.severity - b.severity;
+          }
+
+          return aAnn.snoozed ? 1 : -1;
+        });
         return allAlerts;
       },
 
