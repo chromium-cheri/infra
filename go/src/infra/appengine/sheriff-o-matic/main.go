@@ -6,6 +6,7 @@
 package som
 
 import (
+	"bytes"
 	"crypto/sha1"
 	"encoding/json"
 	"fmt"
@@ -29,6 +30,7 @@ import (
 	"github.com/luci/luci-go/common/tsmon/types"
 	"github.com/luci/luci-go/server/auth"
 	"github.com/luci/luci-go/server/auth/identity"
+	"github.com/luci/luci-go/server/auth/xsrf"
 	"github.com/luci/luci-go/server/router"
 	"github.com/luci/luci-go/server/settings"
 )
@@ -269,10 +271,16 @@ func indexPage(ctx *router.Context) {
 		return
 	}
 
+	tok, err := xsrf.Token(c)
+	if err != nil {
+		logging.Errorf(c, "while getting xrsf token: %s", err)
+	}
+
 	data := map[string]interface{}{
 		"User":           user.Email(),
 		"LogoutUrl":      logoutURL,
 		"IsDevAppServer": appengine.IsDevAppServer(),
+		"XsrfToken":      tok,
 	}
 
 	err = mainPage.Execute(w, data)
@@ -339,7 +347,7 @@ func getAlertsHandler(ctx *router.Context) {
 	w.Write(alertsJSON.Contents)
 }
 
-// TODO(martiniss): Fix CSRF weakness here.
+// TODO(martiniss): Tighten group permissions on this endpoint
 func postAlertsHandler(ctx *router.Context) {
 	c, w, r, p := ctx.Context, ctx.Writer, ctx.Request, ctx.Params
 
@@ -410,7 +418,11 @@ func getAnnotationsHandler(ctx *router.Context) {
 	w.Write(data)
 }
 
-// TODO(martiniss): Fix CSRF weakness here.
+type postRequest struct {
+	XSRFToken string           `json:"xsrf_token"`
+	Data      *json.RawMessage `json:"data"`
+}
+
 func postAnnotationsHandler(ctx *router.Context) {
 	c, w, r, p := ctx.Context, ctx.Writer, ctx.Request, ctx.Params
 
@@ -427,22 +439,36 @@ func postAnnotationsHandler(ctx *router.Context) {
 		return
 	}
 
+	req := &postRequest{}
+	err := json.NewDecoder(r.Body).Decode(req)
+	if err != nil {
+		errStatus(w, http.StatusBadRequest, fmt.Sprintf("while decoding request: %s", err))
+		return
+	}
+
+	if err := xsrf.Check(c, req.XSRFToken); err != nil {
+		errStatus(w, http.StatusForbidden, err.Error())
+		return
+	}
+
 	annotation := &Annotation{
 		KeyDigest: fmt.Sprintf("%x", sha1.Sum([]byte(annKey))),
 		Key:       annKey,
 	}
 
-	err := ds.Get(annotation)
+	err = ds.Get(annotation)
 	if action == "remove" && err != nil {
+		logging.Errorf(c, "while getting %s: %s", annKey, err)
 		errStatus(w, http.StatusNotFound, fmt.Sprintf("Annotation %s not found", annKey))
 		return
 	}
 	// The annotation probably doesn't exist if we're adding something
 
+	data := bytes.NewReader([]byte(*req.Data))
 	if action == "add" {
-		err = annotation.add(c, r.Body)
+		err = annotation.add(c, data)
 	} else if action == "remove" {
-		err = annotation.remove(c, r.Body)
+		err = annotation.remove(c, data)
 	}
 
 	if err != nil {
@@ -462,14 +488,14 @@ func postAnnotationsHandler(ctx *router.Context) {
 		return
 	}
 
-	data, err := json.Marshal(annotation)
+	resp, err := json.Marshal(annotation)
 	if err != nil {
 		errStatus(w, http.StatusInternalServerError, err.Error())
 		return
 	}
 
 	w.Header().Set("Content-Type", "application/json")
-	w.Write(data)
+	w.Write(resp)
 }
 
 func getBugQueueHandler(ctx *router.Context) {
@@ -666,7 +692,7 @@ func init() {
 	r.GET("/api/v1/annotations/", authmw, getAnnotationsHandler)
 	r.POST("/api/v1/annotations/:annKey/:action", authmw, postAnnotationsHandler)
 	r.GET("/api/v1/bugqueue/:tree", authmw, getBugQueueHandler)
-	r.GET("/api/v1/revrange/:start/:end", basemw, getRevRangeHandler)
+	r.GET("/api/v1/revrange/:start/:end", authmw, getRevRangeHandler)
 	r.GET("/_cron/refresh/bugqueue/:tree", authmw, refreshBugQueueHandler)
 	r.POST("/_/ecatcher", authmw, postECatcherHandler)
 
