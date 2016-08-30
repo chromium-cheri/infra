@@ -40,6 +40,24 @@
       "revId": "fd94b0a26f911db0117cd09069756d78b2a7af53",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d149e57c_07d71843",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1148599
+      },
+      "writtenOn": "2016-08-30T21:38:01Z",
+      "side": 1,
+      "message": "Not that much data. I glanced through the datastore, and saw some from the end of may. It\u0027d be fairly hard to gather good data, I think :/",
+      "parentUuid": "e58d42b7_409cb004",
+      "revId": "fd94b0a26f911db0117cd09069756d78b2a7af53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
