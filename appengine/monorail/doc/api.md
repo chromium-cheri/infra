@@ -199,9 +199,10 @@ This API provides the following methods to read/write user/issue/comment objects
 	* body(dict):
 		* blockedOn(list of dict): The issues on which the current issue is blocked.
 		* blocking(list of dict): The issues which the current issue is blocking.
-		* cc(list of string): The list of emails to cc.
+		* cc(list of dict): The list of emails to cc.
 		* description(string): Content of the issue.
-		* labels(list of string): Labels of this issue.
+		* labels(list of string): Labels of this issue. Also sets priority, type
+          and OS fields.
 		* owner(dict): The owner of this issue.
 		* status(string): Status of this issue.
 		* summary(string): Summary of this issue.
@@ -228,6 +229,7 @@ This API provides the following methods to read/write user/issue/comment objects
 	* components(list of string): Components of this issue.
 * Error code:
 	* 403: The requester has no permission to create a issue.
+	* 503: The supplied body data was malformed.
 
 ## monorail.issues.list
 
