@@ -25,6 +25,24 @@
     },
     {
       "key": {
+        "uuid": "d149e57c_e7375c9b",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 673,
+      "author": {
+        "id": 1148599
+      },
+      "writtenOn": "2016-08-30T21:44:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d149e57c_2711f45d",
+      "revId": "9b5b101d53c0980bc3313c821b14af58a763a608",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d149e57c_672ecc9d",
         "filename": "go/src/infra/appengine/sheriff-o-matic/main.go",
         "patchSetId": 3
@@ -48,6 +66,24 @@
     },
     {
       "key": {
+        "uuid": "d149e57c_c7346099",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 679,
+      "author": {
+        "id": 1148599
+      },
+      "writtenOn": "2016-08-30T21:44:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d149e57c_672ecc9d",
+      "revId": "9b5b101d53c0980bc3313c821b14af58a763a608",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d149e57c_072dd89b",
         "filename": "go/src/infra/appengine/sheriff-o-matic/main.go",
         "patchSetId": 3
@@ -65,6 +101,24 @@
         "endLine": 690,
         "endChar": 40
       },
+      "revId": "9b5b101d53c0980bc3313c821b14af58a763a608",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d149e57c_27f574b6",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 690,
+      "author": {
+        "id": 1148599
+      },
+      "writtenOn": "2016-08-30T21:44:18Z",
+      "side": 1,
+      "message": "\u003e what is authmw? \nOld code; fixed.\n\n\u003e Also I think you can just use gaemiddleware.BaseProd() here. I should make it the default... Custom middlewares here are needed only for advanced stuff.\n\nI don\u0027t know what you mean.... how could I use BaseProd here?",
+      "parentUuid": "d149e57c_072dd89b",
       "revId": "9b5b101d53c0980bc3313c821b14af58a763a608",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
