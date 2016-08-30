@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d149e57c_2711f45d",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 673,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2016-08-30T21:23:34Z",
+      "side": 1,
+      "message": "nit: this looks backwards :) Why not:\n\nif includeCookies {\n  method \u003d append(methods, server.CookieAuth)\n}\n\n?",
+      "range": {
+        "startLine": 673,
+        "startChar": 1,
+        "endLine": 673,
+        "endChar": 18
+      },
+      "revId": "9b5b101d53c0980bc3313c821b14af58a763a608",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d149e57c_672ecc9d",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 679,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2016-08-30T21:23:34Z",
+      "side": 1,
+      "message": "Extend is multiarg, you can just write\n\nreturn gaemiddleware.BaseProd().Extend(\n    auth.Use(methods), \n    auth.Authenticate)",
+      "range": {
+        "startLine": 679,
+        "startChar": 3,
+        "endLine": 679,
+        "endChar": 28
+      },
+      "revId": "9b5b101d53c0980bc3313c821b14af58a763a608",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d149e57c_072dd89b",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 690,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2016-08-30T21:23:34Z",
+      "side": 1,
+      "message": "what is authmw? Also I think you can just use gaemiddleware.BaseProd() here. I should make it the default... Custom middlewares here are needed only for advanced stuff.",
+      "range": {
+        "startLine": 690,
+        "startChar": 34,
+        "endLine": 690,
+        "endChar": 40
+      },
+      "revId": "9b5b101d53c0980bc3313c821b14af58a763a608",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
