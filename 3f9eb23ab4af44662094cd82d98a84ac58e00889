@@ -16,6 +16,24 @@
       "revId": "3f9eb23ab4af44662094cd82d98a84ac58e00889",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d149e57c_24f572b6",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 350,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2016-08-30T20:52:38Z",
+      "side": 1,
+      "message": "The way it is written now, any googler can push alerts. Including via POST, authenticated by cookies. This is subject to CSRF and must be protected.\n\nIf it supposed to be used only by a service, use separate auth middleware chain that includes only server.OAuth2Method (and doesn\u0027t include server.CookieAuth). That way only requests that have \"Authorization\" header can possibly be authenticated. A requirement to have such header protects from CSRF (because browsers don\u0027t blindly attach them to all requests like they do with cookies).",
+      "parentUuid": "d149e57c_04b27655",
+      "revId": "3f9eb23ab4af44662094cd82d98a84ac58e00889",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
