@@ -38,11 +38,21 @@
     </style>
     <iron-ajax
         id="bugQueueAjax"
-        url="/api/v1/bugqueue/[[bugQueueLabel]]"
+        url="/api/v1/bugqueue/list/[[bugQueueLabel]]"
         handle-as="json"
         last-error="{{_bugQueueJsonError}}"
         last-response="{{_bugQueueJson}}"
         debounce-duration="300"></iron-ajax>
+    <iron-ajax
+        id="issueListAjax"
+        url="/api/v1/bugqueue/issue/bulk_issue"
+        body="[[_bugsToFetch]]"
+        content-type="application/json"
+        method="POST"
+        handle-as="json"
+        last-error="{{_issueListError}}"
+        last-response="{{_issueListResponse}}"
+        debounce-duration="1000"></iron-ajax>
     <div id="main" hidden$="[[_hideBugQueue]]">
       <h2>Bug Queue (<a href="https://sites.google.com/a/chromium.org/dev/developers/tree-sheriffs/sheriffing-bug-queues" target="_blank">Help?</a>)</h2>
       <div id="error" hidden$="[[_haveNoErrors(_bugQueueJsonError)]]">
@@ -50,10 +60,20 @@
       </div>
       <div id="loadingBugs" hidden$="[[!_showBugsLoading(_bugsLoaded, _bugQueueJsonError)]]"><paper-spinner active="[[!_bugsLoaded]]"></paper-spinner> Loading Bug Queue... </div>
       <div id="noBugs" hidden$="[[!_showNoBugs]]">No bugs in the queue!</div>
-      <template is="dom-repeat" items="[[_bugQueueJson.items]]" as="item">
+      <template is="dom-repeat" items="[[_bugs]]" as="item">
         <div class="bug">
-          <div class="summary">[[item.summary]]</div>
-          <a href="http://crbug.com/[[item.id]]" target="_blank">Bug [[item.id]]</a> ([[item.status]])
+          <div class="summary">[[item.bug.summary]]</div>
+          <a href="http://crbug.com/[[item.bug.id]]" target="_blank">Bug [[item.bug.id]]</a> ([[item.bug.status]])
+          <template is="dom-if" if="[[item.alerts]]">
+            Alerts tied to this bug:
+            <ul>
+              <template is="dom-repeat" items="[[item.alerts]]" as="alert">
+                <li>
+                  [[alert.title]]
+                </li>
+              </template>
+            </ul>
+          </template>
         </div>
       </template>
     </div>
@@ -66,9 +86,19 @@
       is: 'som-bug-queue',
 
       properties: {
+        alertsWithBugs: {
+          type: Object,
+          value: function() { return {}; },
+          notify: true,
+          observer: '_alertsWithBugsChange',
+        },
         bugQueueLabel: {
           type: String,
           observer: '_changeBugQueueLabel',
+        },
+        _bugsToFetch: {
+          type: Array,
+          computed: '_computeBugsToFetch(alertsWithBugs)',
         },
         _bugQueueJson: {
           type: Object,
@@ -82,16 +112,27 @@
           type: Boolean,
           value: function () { return false; },
         },
+        _bugs: {
+          type: Array,
+          computed: '_computeBugs(_bugQueueJson.*, alertsWithBugs, _issueListResponse)',
+        },
         _hideBugQueue: {
           type:Boolean,
           value: function () { return true; },
           computed: '_computeHideBugQueue(bugQueueLabel)',
+        },
+        _issueListResponse: {
+          type: Array,
         },
         _showNoBugs: {
           type: Boolean,
           value: function () { return false; },
           computed: '_computeShowNoBugs(_bugQueueJson, _bugsLoaded, _bugQueueJsonError)',
         },
+      },
+
+      _alertsWithBugsChange: function(alertsWithBugs) {
+        this.$.issueListAjax.generateRequest();
       },
 
       refresh: function() {
@@ -101,6 +142,52 @@
         this.$.bugQueueAjax.generateRequest().completes.then((reponse) => {
           this._bugsLoaded = true;
         });
+      },
+
+      _computeBugsToFetch: function(alertsWithBugs) {
+        return Object.keys(alertsWithBugs).map((bug) => {
+          return parseInt(bug, 10);
+        });
+      },
+
+      _computeBugs: function(bugQueueJson, alertsWithBugs, issueListResponse) {
+        bugQueueJson = bugQueueJson.base;
+        if (!bugQueueJson) {
+          return [];
+        }
+        if (alertsWithBugs && !issueListResponse) {
+          return [];
+        }
+
+        let bugs = {};
+        bugQueueJson.items.forEach((bug) => {
+          bugs[bug.id] = {
+            bug: bug
+          };
+        });
+
+        if (!!alertsWithBugs && !!issueListResponse && issueListResponse.length > 0) {
+          issueListResponse.forEach((bug) => {
+            if (!bug) {
+              return;
+            }
+
+            bugs[bug.id] = {
+              bug: bug
+            }
+          });
+
+          Object.keys(alertsWithBugs).forEach((bug) => {
+            bug = parseInt(bug, 10);
+            if (!bugs[bug]) {
+              return;
+            }
+
+            bugs[bug].alerts = alertsWithBugs[bug];
+          });
+        }
+
+        return Object.values(bugs);
       },
 
       _computeHideBugQueue: function(bugQueueLabel) {
