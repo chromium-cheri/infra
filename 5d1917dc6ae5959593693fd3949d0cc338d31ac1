@@ -40,6 +40,24 @@
       "revId": "5d1917dc6ae5959593693fd3949d0cc338d31ac1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "11453d84_247c7613",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/main.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1131920
+      },
+      "writtenOn": "2016-08-31T01:51:47Z",
+      "side": 1,
+      "message": "Thanks!  Yeah frontend/js_errors SGTM.",
+      "parentUuid": "e58d42b7_71db4045",
+      "revId": "5d1917dc6ae5959593693fd3949d0cc338d31ac1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
