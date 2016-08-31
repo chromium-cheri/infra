@@ -395,9 +395,8 @@ td.rowwidgets { padding: 2px 2px 0 7px; }
   transform: translate(-50%, -50%);
   background: #fff;
   border: 3px solid #333;
-  padding: 1em;
+  padding: 1.5em;
   max-height: 75%;
-  width: 75%;
   overflow-y: auto;
 }
 
@@ -422,7 +421,7 @@ td.rowwidgets { padding: 2px 2px 0 7px; }
   opacity: 0;
 }
 
-.drag_item[draggable=true]:hover .gripper {
+.drag_item:hover .gripper {
   cursor: -moz-grab;
   cursor: -webkit-grab;
   cursor: grab;
@@ -453,4 +452,12 @@ td.rowwidgets { padding: 2px 2px 0 7px; }
 
 .drag_item.bottom td {
   border-bottom: 2px solid #888;
+}
+
+.component-suggestion {
+  display: inline-block;
+  margin: 0.5em;
+  text-decoration: underline;
+  color: blue;
+  cursor: pointer;
 }
