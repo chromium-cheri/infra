@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "91c20d70_3aace18b",
+        "filename": "go/src/infra/tools/cloudtail/cmd/cloudtail/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2016-08-31T22:10:06Z",
+      "side": 1,
+      "message": "so.. 10K or 100K? :) CL description says 10K.",
+      "range": {
+        "startLine": 280,
+        "startChar": 56,
+        "endLine": 280,
+        "endChar": 62
+      },
+      "revId": "156736d998277205234569d0dce30c7acbac0e59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "91c20d70_7ab259ee",
+        "filename": "go/src/infra/tools/cloudtail/cmd/cloudtail/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 309,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2016-08-31T22:10:06Z",
+      "side": 1,
+      "message": "I need refactor cloudtail code to pass contexts properly everywhere and use the cancelation :( Cloudtail was written before we settled on correct usage of contexts.",
+      "range": {
+        "startLine": 309,
+        "startChar": 49,
+        "endLine": 309,
+        "endChar": 52
+      },
+      "revId": "156736d998277205234569d0dce30c7acbac0e59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
