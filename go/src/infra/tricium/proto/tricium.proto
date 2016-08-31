@@ -1,0 +1,236 @@
+// Copyright 2016 The Chromium Authors. All rights reserved.
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+
+syntax = "proto2";
+
+package tricium;
+
+// == Tricium task configuration ==
+
+// The global configuration lists available task definitions, of
+// which some may miss project-specific implementations.
+message TriciumConfig {
+  repeated TaskDef task_def = 1;
+}
+
+// A project-specific configuration lists tasks to be used for a project,
+// these tasks are either defined in the global configuration or in the
+// project configuration.
+//
+// NB! A selection of a globally defined task may require that a
+// project-specific implementation be provided.
+message TriciumProjectConfig {
+  repeated TaskDef task_def = 1;
+  repeated Task task = 2;
+}
+
+message TaskDef {
+  // The name of the task.
+  //
+  // This name will be used to connect this task definition to task uses (Task).
+  string name = 1; // Required.
+
+  // The data dependency of this task and what it provides.
+  Tricium.DataType needs = 2; // Required.
+  Tricium.DataType provides = 3; // Required.
+
+  // Regular expression filtering on file paths in a change.
+  repeated string filter = 4; // Default: "*"
+
+  // The implementation of this task.
+  //
+  // If left blank, task uses must provide an implementation.
+  TaskImpl impl = 5;
+
+  // The state of this task (enabled, disabled). The default is enabled.
+  Tricium.State state = 6; // Default: Tricium.State.Enabled
+}
+
+message Task {
+  // The name of the task to use.
+  //
+  // This name must corresond to a defined task to be valid.
+  string name = 1; // Required.
+
+  repeated Config config = 2;
+
+  repeated Platform platform = 3; // Default: Linux/Intel64
+
+  // Optional if the corresponding task definition has an implementation
+  // (impl field). If there is an implementation present in
+  // the definition, then this field can still be included to override it.
+  TaskImpl impl = 4;
+}
+
+message TaskImpl {
+  // Email to the owner of this task implementation.
+  string owner = 1; // Required.
+
+  // Address to the bug component for this implementation.
+  string component = 2; // Required.
+
+  // Definition of configurtions that task uses should be able to use.
+  ConfigDef config_def = 3;
+
+  // Address to the recipe with the implementation.
+  Recipe recipe = 4; // Required.
+
+  // Platforms supported by the recipe with the implementation.
+  repeated Platform platform = 5; // Default: Linux/Intel64
+}
+
+message Tricium {
+  // Possible states of Tricium tasks.
+  enum State {
+    Enabled, // default
+    Disabled
+  }
+
+  // == Tricium data types
+
+  // All available data types should be listed in this enum
+  // and have a corresponding message in Tricium.Data.
+  //
+  // Any data type that needs to be included in inter-task/worker
+  // communication should be mapped to a build property.
+  enum DataType {
+    None,
+    RepoDetails,
+    ChangeDetails,
+    Files,
+    ClangDetails,
+    Results
+  }
+
+  message Data {
+    // For a code search integration, the whole code base of a project
+    // will be analyzed in one go, hence there is a need to capture repo
+    // information rather than change information.
+    //
+    // BUILD PROPERTY: tricium.data.repo_details
+    message RepoDetails {
+    // Leaving this empty for now, code search integration is further
+    // down the road, after code review.
+    }
+
+    // For code review integration, part of the code base included in
+    // a change is analyzed, hence there is a need to capture change
+    // information in the context of the repo being changed. 
+    //
+    // In addition, there may be more than one code review exposing change
+    // information slightly differently. To preserve tool information,
+    // there is a change context oneof field allowing for one kind of change
+    // context entry per change.
+    //
+    // BUILD PROPERTY: tricium.data.change_details
+    message ChangeDetails {
+      oneof context {
+        GerritChange gerrit_change
+        // POSSIBLE EXTENSION: More change contexts.
+      }
+    }
+    message GerritChange {
+      // Data corresponding to that provided by a Patchset Created
+      // event in Gerrit.  
+    }
+
+    // BUILD PROPERTY: tricium.data.files
+    message Files {
+      // Pointer to an isolate containing the files to analyze. 
+      // Files in the isolate should be laid out with the same file
+      // system structure as in the repository, with the root of the
+      // isolate mapped to the root of the repository.
+      string isolate
+      repeated File file
+    }
+    message File {
+       // Path from the root of the project repository.
+       string path
+       // For files in a change, include information of the modification.
+       optional Modification mod
+       enum Modification {
+         Add
+         Edit
+         Delete
+       }
+    }
+
+    // BUILD PROPERTY: tricium.data.clang_details
+    message ClangDetails {
+      // Pointer to an isolate containing the clang compilation database
+      // and files needed to compile cpp files in the change.
+      string isolate
+      // Path to the compilation database in the isolate. Typically
+      // this should be in the build root.
+      string compilation_db
+      // List of file paths to files needed to compile cpp files in the
+      // change.
+      repeated File comp_dep_file
+    }
+
+    // The results from running a Tricium task. Results are streamed
+    // out of a task and propagated via LogDog, and are not used for
+    // inter-task communication, hence no need for a build property mapping.
+    message Results {
+      // Zero or more results found as comments, either inline comments
+      // or change comments (comments without line positions). 
+      repeated Comment comment
+      // POSSIBLE EXTENSION: More kinds of results here, for instance,
+      // coverage.
+    }
+    message Comment {
+     // Similar content as that needed to provide robot comments in Gerrit,
+     // go/robot-comments-in-gerrit.
+    }
+}
+
+// == Tricium workflow configuration ==
+
+// Workflow configurations are generated by Tricium based on a merged
+// configuration, of the global Tricium configuration and the project-specific
+// configuration, and the file paths to be analyzed.
+message Workflow {
+  repeated Worker worker = 1;
+}
+
+// Workers correspond to nodes in a Tricium workflow.
+message Worker {
+  string name = 1;
+  repeated Task next = 2;
+  repeated Config config = 3;
+  Recipe recipe = 4;
+  repeated Platform platform = 5;
+}
+
+// == Tricium utilitise ==
+
+message ConfigDef {
+  string name = 1; // Required.
+  string default = 2;
+}
+
+message Config {
+  string name = 1; // Required.
+  string value = 2; // Required.
+}
+
+message Recipe {
+  string path = 1; // Required.
+  string repo = 2; // Required.
+}
+
+message Platform {
+  enum OS {
+    Linux,
+    Win, // Synonym: cygwin
+    Mac // Synonym: darwin
+  }
+  enum Arch {
+    Intel32,
+    Intel64
+  }
+  OS os = 1; // Required.
+  Arch arch = 2; // Required.
+}
+
