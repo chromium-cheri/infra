@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "11f37dac_0e924b03",
+        "filename": "go/src/infra/tricium/proto/tricium.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1002740
+      },
+      "writtenOn": "2016-08-31T11:31:17Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this still specify optional? Applies to all CL.\n\nThe idea is that this makes protos more future-proof.",
+      "revId": "804c5ec8e2e0d8f8257e957b9660f78e11d0e614",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
