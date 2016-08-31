@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "11453d84_d83bf527",
+        "filename": "appengine/monorail/static/js/tracker/predict.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2016-08-31T17:39:24Z",
+      "side": 1,
+      "message": "heh oh yeah.",
+      "parentUuid": "11453d84_eddc3134",
+      "revId": "20703d9592774f90ba9383c588d6045f5c932dfc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "11453d84_ada98997",
         "filename": "appengine/monorail/static/js/tracker/predict.js",
         "patchSetId": 1
@@ -42,6 +60,24 @@
     },
     {
       "key": {
+        "uuid": "11453d84_58bfe581",
+        "filename": "appengine/monorail/static/js/tracker/predict.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2016-08-31T17:39:24Z",
+      "side": 1,
+      "message": "switching to GET.",
+      "parentUuid": "11453d84_ada98997",
+      "revId": "20703d9592774f90ba9383c588d6045f5c932dfc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "11453d84_ad90694f",
         "filename": "appengine/monorail/static/js/tracker/predict.js",
         "patchSetId": 1
@@ -59,6 +95,24 @@
     },
     {
       "key": {
+        "uuid": "11453d84_d8d2d5c7",
+        "filename": "appengine/monorail/static/js/tracker/predict.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2016-08-31T17:39:24Z",
+      "side": 1,
+      "message": "We want to grab the edit field. That the thing we want to place the suggestions *under*. Maybe I should do a quick demo since it sounds like one might expect the suggestions to appear next to the metadata field label, not underneath the text box.",
+      "parentUuid": "11453d84_ad90694f",
+      "revId": "20703d9592774f90ba9383c588d6045f5c932dfc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "11453d84_ed8a711b",
         "filename": "appengine/monorail/static/js/tracker/predict.js",
         "patchSetId": 1
@@ -70,6 +124,24 @@
       "writtenOn": "2016-08-31T17:04:31Z",
       "side": 1,
       "message": "Same here -- this seems like it would be grabbing all the comments, not the text entry field. Even if this is correct, it looks confusing and could be made better maybe?",
+      "revId": "20703d9592774f90ba9383c588d6045f5c932dfc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "11453d84_f8d991ea",
+        "filename": "appengine/monorail/static/js/tracker/predict.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2016-08-31T17:39:24Z",
+      "side": 1,
+      "message": "It\u0027s confusing because our data model calls the issue description a \"comment\" and that\u0027s the actual ID of the description text box. I can add a comment here about that, but it\u0027s applicable all over the application.",
+      "parentUuid": "11453d84_ed8a711b",
       "revId": "20703d9592774f90ba9383c588d6045f5c932dfc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
