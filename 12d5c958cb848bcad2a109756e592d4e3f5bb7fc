@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "11ad3db1_fe9d415d",
+        "filename": "appengine/monorail/static/css/ph_detail.css",
+        "patchSetId": 3
+      },
+      "lineNbr": 424,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2016-08-31T21:50:24Z",
+      "side": 1,
+      "message": "Are you intentionally removing this?  I thought that draggable was set in tracker-dd.js.",
+      "revId": "12d5c958cb848bcad2a109756e592d4e3f5bb7fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b1bc71cf_b96b77e5",
+        "filename": "appengine/monorail/static/js/tracker/predict.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2016-08-31T21:50:24Z",
+      "side": 1,
+      "message": "let is not supported in safari 9.1, which is the current version.  See: \nhttp://caniuse.com/#feat\u003dlet",
+      "revId": "12d5c958cb848bcad2a109756e592d4e3f5bb7fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "51a175a9_3f7cb313",
+        "filename": "appengine/monorail/static/js/tracker/predict.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2016-08-31T21:50:24Z",
+      "side": 1,
+      "message": "Safari 9.1 also cannot handle arrow functions.  http://caniuse.com/#feat\u003darrow-functions",
+      "revId": "12d5c958cb848bcad2a109756e592d4e3f5bb7fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
