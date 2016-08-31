@@ -2,6 +2,75 @@
   "comments": [
     {
       "key": {
+        "uuid": "b160f11c_73e0008c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2016-08-31T11:49:55Z",
+      "side": 1,
+      "message": "nit: converter",
+      "range": {
+        "startLine": 10,
+        "startChar": 18,
+        "endLine": 10,
+        "endChar": 26
+      },
+      "revId": "804c5ec8e2e0d8f8257e957b9660f78e11d0e614",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5105f548_10926403",
+        "filename": "config/tricium.cfg",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2016-08-31T11:49:55Z",
+      "side": 1,
+      "message": "Please do not inline multiple fields on the same line:\n\nconfig {\n  name: \"enable\"\n  value: \"all\"\n}",
+      "range": {
+        "startLine": 9,
+        "startChar": 12,
+        "endLine": 9,
+        "endChar": 41
+      },
+      "revId": "804c5ec8e2e0d8f8257e957b9660f78e11d0e614",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "111c5dae_06ffda51",
+        "filename": "go/src/infra/tricium/proto/generate.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2016-08-31T11:49:55Z",
+      "side": 1,
+      "message": "Why does this empty file exist?",
+      "range": {
+        "startLine": 5,
+        "startChar": 0,
+        "endLine": 5,
+        "endChar": 15
+      },
+      "revId": "804c5ec8e2e0d8f8257e957b9660f78e11d0e614",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "11f37dac_0e924b03",
         "filename": "go/src/infra/tricium/proto/tricium.proto",
         "patchSetId": 1
@@ -13,6 +82,379 @@
       "writtenOn": "2016-08-31T11:31:17Z",
       "side": 1,
       "message": "Shouldn\u0027t this still specify optional? Applies to all CL.\n\nThe idea is that this makes protos more future-proof.",
+      "revId": "804c5ec8e2e0d8f8257e957b9660f78e11d0e614",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "11f37dac_4e9c5316",
+        "filename": "go/src/infra/tricium/proto/tricium.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2016-08-31T11:49:55Z",
+      "side": 1,
+      "message": "Maybe path_filter is better?",
+      "range": {
+        "startLine": 39,
+        "startChar": 18,
+        "endLine": 39,
+        "endChar": 24
+      },
+      "revId": "804c5ec8e2e0d8f8257e957b9660f78e11d0e614",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7104b94d_910adc7c",
+        "filename": "go/src/infra/tricium/proto/tricium.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2016-08-31T11:49:55Z",
+      "side": 1,
+      "message": "URL?",
+      "range": {
+        "startLine": 70,
+        "startChar": 5,
+        "endLine": 70,
+        "endChar": 12
+      },
+      "revId": "804c5ec8e2e0d8f8257e957b9660f78e11d0e614",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f1efc9c0_8d38012d",
+        "filename": "go/src/infra/tricium/proto/tricium.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2016-08-31T11:49:55Z",
+      "side": 1,
+      "message": "Is it URL or some other kind of address?",
+      "range": {
+        "startLine": 76,
+        "startChar": 5,
+        "endLine": 76,
+        "endChar": 12
+      },
+      "revId": "804c5ec8e2e0d8f8257e957b9660f78e11d0e614",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b160f11c_53cea425",
+        "filename": "go/src/infra/tricium/proto/tricium.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2016-08-31T11:49:55Z",
+      "side": 1,
+      "message": "nit: 2-space indent",
+      "revId": "804c5ec8e2e0d8f8257e957b9660f78e11d0e614",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d163a525_947dc4be",
+        "filename": "go/src/infra/tricium/proto/tricium.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2016-08-31T11:49:55Z",
+      "side": 1,
+      "message": "Is this isolate hash?",
+      "range": {
+        "startLine": 140,
+        "startChar": 9,
+        "endLine": 140,
+        "endChar": 16
+      },
+      "revId": "804c5ec8e2e0d8f8257e957b9660f78e11d0e614",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "91ff6d6b_1281cc64",
+        "filename": "go/src/infra/tricium/proto/tricium.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2016-08-31T11:49:55Z",
+      "side": 1,
+      "message": "Hash?",
+      "range": {
+        "startLine": 161,
+        "startChar": 9,
+        "endLine": 161,
+        "endChar": 16
+      },
+      "revId": "804c5ec8e2e0d8f8257e957b9660f78e11d0e614",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "312321ee_6733321b",
+        "filename": "go/src/infra/tricium/proto/tricium.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2016-08-31T11:49:55Z",
+      "side": 1,
+      "message": "I find it nicer when fields with comments have an empty line before than - easier to see individual fields between comments. Compare:\n\n// Foo Bar very long comment about some very important \n// field foo that is hard to notice between this and \n// next block of comments.\nstring foo\n// Another comment about another quite important field\n// bar, which is used for making the world better.\nstring bar\n\n\nAND\n\n\n// Foo Bar very long comment about some very important \n// field foo that is hard to notice between this and \n// next block of comments.\nstring foo\n\n// Another comment about another quite important field\n// bar, which is used for making the world better.\nstring bar",
+      "revId": "804c5ec8e2e0d8f8257e957b9660f78e11d0e614",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b160f11c_d3d914eb",
+        "filename": "go/src/infra/tricium/proto/tricium.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2016-08-31T11:49:55Z",
+      "side": 1,
+      "message": "Same here - please add an empty line between messages.",
+      "revId": "804c5ec8e2e0d8f8257e957b9660f78e11d0e614",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "11f37dac_8e7d9bbe",
+        "filename": "go/src/infra/tricium/proto/tricium.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2016-08-31T11:49:55Z",
+      "side": 1,
+      "message": "Shouldn\u0027t there be a type here as well?",
+      "range": {
+        "startLine": 208,
+        "startChar": 8,
+        "endLine": 208,
+        "endChar": 17
+      },
+      "revId": "804c5ec8e2e0d8f8257e957b9660f78e11d0e614",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "11f37dac_ee8a5fc4",
+        "filename": "go/src/infra/tricium/proto/tricium.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2016-08-31T11:49:55Z",
+      "side": 1,
+      "message": "Why Intel32 and not something more general like Bits32? AFAIK, AMD processors are following the same standard as Intel.",
+      "range": {
+        "startLine": 230,
+        "startChar": 4,
+        "endLine": 230,
+        "endChar": 11
+      },
+      "revId": "804c5ec8e2e0d8f8257e957b9660f78e11d0e614",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "11f37dac_4eb3b3a1",
+        "filename": "go/src/infra/tricium/tricium.cfg",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2016-08-31T11:49:55Z",
+      "side": 1,
+      "message": "This is not a valid regexp.",
+      "range": {
+        "startLine": 11,
+        "startChar": 12,
+        "endLine": 11,
+        "endChar": 18
+      },
+      "revId": "804c5ec8e2e0d8f8257e957b9660f78e11d0e614",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f1efc9c0_4d4739a0",
+        "filename": "go/src/infra/tricium/tricium.cfg",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2016-08-31T11:49:55Z",
+      "side": 1,
+      "message": "nit: mixed tabs and spaces in indents... please use 2-space indents for cfg files.",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 1
+      },
+      "revId": "804c5ec8e2e0d8f8257e957b9660f78e11d0e614",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "11f37dac_0eb9ab83",
+        "filename": "go/src/infra/tricium/tricium.cfg",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2016-08-31T11:49:55Z",
+      "side": 1,
+      "message": "This is not a valid regexp.",
+      "range": {
+        "startLine": 27,
+        "startChar": 12,
+        "endLine": 27,
+        "endChar": 18
+      },
+      "revId": "804c5ec8e2e0d8f8257e957b9660f78e11d0e614",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "111c5dae_46f9d268",
+        "filename": "go/src/infra/tricium/tricium.cfg",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2016-08-31T11:49:55Z",
+      "side": 1,
+      "message": "Same as above: do not inline multiple values.\nAlso what does \u0027all\u0027 mean in the context of property \u0027enable\u0027? Would be nice to have a comment here.",
+      "range": {
+        "startLine": 37,
+        "startChar": 18,
+        "endLine": 37,
+        "endChar": 48
+      },
+      "revId": "804c5ec8e2e0d8f8257e957b9660f78e11d0e614",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "111c5dae_860aaa7c",
+        "filename": "go/src/infra/tricium/tricium.cfg",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2016-08-31T11:49:55Z",
+      "side": 1,
+      "message": "That\u0027s not a valid regexp.",
+      "range": {
+        "startLine": 47,
+        "startChar": 12,
+        "endLine": 47,
+        "endChar": 18
+      },
+      "revId": "804c5ec8e2e0d8f8257e957b9660f78e11d0e614",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b160f11c_d332b448",
+        "filename": "go/src/infra/tricium/tricium.cfg",
+        "patchSetId": 1
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2016-08-31T11:49:55Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 58,
+        "startChar": 19,
+        "endLine": 58,
+        "endChar": 48
+      },
+      "revId": "804c5ec8e2e0d8f8257e957b9660f78e11d0e614",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "11f37dac_6eae6f3b",
+        "filename": "go/src/infra/tricium/tricium.cfg",
+        "patchSetId": 1
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2016-08-31T11:49:55Z",
+      "side": 1,
+      "message": "This is not a valid regexp. And below.",
+      "range": {
+        "startLine": 80,
+        "startChar": 13,
+        "endLine": 80,
+        "endChar": 19
+      },
       "revId": "804c5ec8e2e0d8f8257e957b9660f78e11d0e614",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
