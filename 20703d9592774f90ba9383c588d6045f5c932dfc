@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "11453d84_eddc3134",
+        "filename": "appengine/monorail/static/js/tracker/predict.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2016-08-31T17:04:31Z",
+      "side": 1,
+      "message": "nit: it is a post",
+      "revId": "20703d9592774f90ba9383c588d6045f5c932dfc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "11453d84_ada98997",
+        "filename": "appengine/monorail/static/js/tracker/predict.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2016-08-31T17:04:31Z",
+      "side": 1,
+      "message": "It doesn\u0027t :(",
+      "range": {
+        "startLine": 52,
+        "startChar": 23,
+        "endLine": 52,
+        "endChar": 59
+      },
+      "revId": "20703d9592774f90ba9383c588d6045f5c932dfc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "11453d84_ad90694f",
+        "filename": "appengine/monorail/static/js/tracker/predict.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2016-08-31T17:04:31Z",
+      "side": 1,
+      "message": "This really grabs the edit field, not the metadata field on the left? What\u0027s that element called?",
+      "revId": "20703d9592774f90ba9383c588d6045f5c932dfc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "11453d84_ed8a711b",
+        "filename": "appengine/monorail/static/js/tracker/predict.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2016-08-31T17:04:31Z",
+      "side": 1,
+      "message": "Same here -- this seems like it would be grabbing all the comments, not the text entry field. Even if this is correct, it looks confusing and could be made better maybe?",
+      "revId": "20703d9592774f90ba9383c588d6045f5c932dfc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
