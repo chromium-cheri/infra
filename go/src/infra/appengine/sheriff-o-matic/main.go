@@ -8,11 +8,13 @@ package som
 import (
 	"bytes"
 	"crypto/sha1"
+	"encoding/base64"
 	"encoding/json"
 	"fmt"
 	"html/template"
 	"io/ioutil"
 	"net/http"
+	"net/url"
 	"strings"
 	"time"
 
@@ -22,8 +24,10 @@ import (
 	"google.golang.org/appengine"
 
 	"github.com/luci/gae/service/datastore"
+	"github.com/luci/gae/service/info"
 	"github.com/luci/gae/service/memcache"
 	"github.com/luci/luci-go/appengine/gaeauth/server"
+	"github.com/luci/luci-go/appengine/gaeauth/server/gaesigner"
 	"github.com/luci/luci-go/appengine/gaemiddleware"
 	"github.com/luci/luci-go/common/clock"
 	"github.com/luci/luci-go/common/logging"
@@ -693,6 +697,54 @@ func postECatcherHandler(ctx *router.Context) {
 	logging.Errorf(c, "ecatcher report: %v", req.Errors)
 }
 
+func getTreeLogoHandler(ctx *router.Context) {
+	c, w, r, p := ctx.Context, ctx.Writer, ctx.Request, ctx.Params
+
+	isGoogler, err := auth.IsMember(c, authGroup)
+	if err != nil {
+		errStatus(w, http.StatusInternalServerError, err.Error())
+		return
+	}
+
+	if !isGoogler {
+		errStatus(w, http.StatusForbidden, "Forbidden")
+		return
+	}
+
+	i := info.Get(c)
+	sa, err := i.ServiceAccount()
+	if err != nil {
+		logging.Errorf(c, "failed to get service account: %v", err)
+		return
+	}
+
+	tree := p.ByName("tree")
+	resource := fmt.Sprintf("/%s.appspot.com/logos/%s.png", i.AppID(), tree)
+	expStr := fmt.Sprintf("%d", time.Now().Add(10*time.Minute).Unix())
+	sl := []string{
+		"GET",
+		"", // Optional MD5, which we don't have.
+		"", // Content type, ommitted because it breaks the signature.
+		expStr,
+		resource,
+	}
+	unsigned := strings.Join(sl, "\n")
+	signer := gaesigner.Signer{}
+	_, b, err := signer.SignBytes(c, []byte(unsigned))
+	if err != nil {
+		logging.Errorf(c, "failed to sign bytes: %v", err)
+	}
+	sig := base64.StdEncoding.EncodeToString(b)
+	params := url.Values{
+		"GoogleAccessId": {sa},
+		"Expires":        {expStr},
+		"Signature":      {sig},
+	}
+
+	signedURL := fmt.Sprintf("https://storage.googleapis.com%s?%s", resource, params.Encode())
+	http.Redirect(w, r, signedURL, http.StatusFound)
+}
+
 // getOAuthClient returns a client capable of making HTTP requests authenticated
 // with OAuth access token for userinfo.email scope.
 func getOAuthClient(c context.Context) (*http.Client, error) {
@@ -741,10 +793,9 @@ func init() {
 	r.POST("/api/v1/annotations/:annKey/:action", basemw, postAnnotationsHandler)
 	r.GET("/api/v1/bugqueue/:tree", basemw, getBugQueueHandler)
 	r.GET("/api/v1/revrange/:start/:end", basemw, getRevRangeHandler)
-
+	r.GET("/logos/:tree", basemw, getTreeLogoHandler)
 	r.GET("/_cron/refresh/bugqueue/:tree", basemw, refreshBugQueueHandler)
 	r.GET("/_cron/annotations/flush_old/", basemw, flushOldAnnotationsHandler)
-
 	r.POST("/_/ecatcher", basemw, postECatcherHandler)
 
 	rootRouter := router.New()
@@ -757,6 +808,7 @@ func init() {
 	http.DefaultServeMux.Handle("/_ah/", r)
 	http.DefaultServeMux.Handle("/internal/", r)
 	http.DefaultServeMux.Handle("/_/", r)
+	http.DefaultServeMux.Handle("/logos/", r)
 
 	http.DefaultServeMux.Handle("/", rootRouter)
 }
