@@ -39,7 +39,7 @@ const (
 	// Linking is other compilation mode.
 	Linking
 
-	// Number of CompilerMode.
+	// NumCompileMode is the number of CompileMode.
 	NumCompileMode int = iota
 )
 
@@ -108,6 +108,8 @@ func (tl TaskLogs) Less(i, j int) bool { return tl[i].ID < tl[j].ID }
 // ByDuration sorts a list of TaskLogs by duration.
 type ByDuration struct{ TaskLogs }
 
+// Less compares TaskLogs by Duration. Returns true if lhs is smaller.
+// If same, compares ID.
 func (tl ByDuration) Less(i, j int) bool {
 	if id, jd := tl.TaskLogs[i].Duration(), tl.TaskLogs[j].Duration(); id != jd {
 		return id < jd
@@ -118,6 +120,8 @@ func (tl ByDuration) Less(i, j int) bool {
 // ByRunDuration sorts a list of TaskLogs by run duration.
 type ByRunDuration struct{ TaskLogs }
 
+// Less compares TaskLogs by RunDuration.  Returns true if lhs is smaller.
+// If same, compares ID.
 func (tl ByRunDuration) Less(i, j int) bool {
 	if ir, jr := tl.TaskLogs[i].RunDuration(), tl.TaskLogs[j].RunDuration(); ir != jr {
 		return ir < jr
@@ -128,6 +132,8 @@ func (tl ByRunDuration) Less(i, j int) bool {
 // ByPending sorts a list of TaskLogs by pending.
 type ByPending struct{ TaskLogs }
 
+// Less compares TaskLogs by Pending.  Returns true if lhs is smaller.
+// If same, compares ID.
 func (tl ByPending) Less(i, j int) bool {
 	if ip, jp := tl.TaskLogs[i].Pending(), tl.TaskLogs[j].Pending(); ip != jp {
 		return ip < jp
@@ -344,6 +350,7 @@ func (cpl *CompilerProxyLog) taskLog(id string, tm time.Time, logLine Logline) *
 	return t
 }
 
+// Duration returns compiler proxy's duration.
 func (cpl *CompilerProxyLog) Duration() time.Duration {
 	return cpl.Closed.Sub(cpl.Created)
 }
