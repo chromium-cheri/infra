@@ -78,6 +78,24 @@
     },
     {
       "key": {
+        "uuid": "11db7d69_d5992b80",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 712,
+      "author": {
+        "id": 1148599
+      },
+      "writtenOn": "2016-09-01T16:41:43Z",
+      "side": 1,
+      "message": "Sorry, I meant inline the expUnix variable. Up to you.",
+      "parentUuid": "11db7d69_f5bd47d8",
+      "revId": "71597d200acbc29f2a0135a8bbccfda07d107e6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "11db7d69_95ff2395",
         "filename": "go/src/infra/appengine/sheriff-o-matic/main.go",
         "patchSetId": 1
