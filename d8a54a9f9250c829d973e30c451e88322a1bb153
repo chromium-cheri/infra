@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "d1fac5f1_bcbe6183",
+        "filename": "go/deps.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 403,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2016-09-01T20:11:04Z",
+      "side": 1,
+      "message": "\u003e maybe this should be `overwrite_file` then?\n \u003e \nI believe it is expected for a function called \"write_file\" to silently overwrite existing files.\n\n \u003e is it desirable that the final resulting file is still read/write?\n \u003e \nIt doesn\u0027t matter.\n\n \u003e is there a way we can avoid setting precedence for writing over files that come from CIPD packages?\nI think it\u0027s ok in this case, since CIPD used as primarily fancy zip storage (e.g. we don\u0027t update installed packages in place, only unzip then in empty directories).",
+      "parentUuid": "916ccd82_eda7a113",
+      "revId": "d8a54a9f9250c829d973e30c451e88322a1bb153",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "916ccd82_0def9512",
         "filename": "go/deps.py",
         "patchSetId": 9
@@ -30,6 +48,24 @@
       "writtenOn": "2016-09-01T19:29:45Z",
       "side": 1,
       "message": "wdyt about adding an argument \u0027-single\u0027 to avoid the tempfile? or allowing a value of \u0027-\u0027 to -list and then sending it on stdin? making a tempfile for this seems silly.",
+      "revId": "d8a54a9f9250c829d973e30c451e88322a1bb153",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b1f71109_fb6aaf14",
+        "filename": "go/deps.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 537,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2016-09-01T20:11:04Z",
+      "side": 1,
+      "message": "yes, I\u0027ve considered it too. Will add later.",
+      "parentUuid": "916ccd82_0def9512",
       "revId": "d8a54a9f9250c829d973e30c451e88322a1bb153",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "71b4b947_b1768032",
+        "filename": "go/deps.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 538,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2016-09-01T20:11:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "916ccd82_cdd73d43",
+      "revId": "d8a54a9f9250c829d973e30c451e88322a1bb153",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "916ccd82_2dc37981",
         "filename": "go/deps.py",
         "patchSetId": 9
@@ -70,6 +124,24 @@
     },
     {
       "key": {
+        "uuid": "71b4b947_d1850408",
+        "filename": "go/deps.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 552,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2016-09-01T20:11:04Z",
+      "side": 1,
+      "message": "Vendor folder is removed entirely on line 514.\n\nI\u0027ve verified all switches back and forth work as expected.",
+      "parentUuid": "916ccd82_2dc37981",
+      "revId": "d8a54a9f9250c829d973e30c451e88322a1bb153",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "916ccd82_cd75fd60",
         "filename": "go/deps.py",
         "patchSetId": 9
@@ -81,6 +153,24 @@
       "writtenOn": "2016-09-01T19:29:45Z",
       "side": 1,
       "message": "can this be guaranteed to clear out the workspace to avoid any \u0027extra\u0027 dependencies sneaking in (e.g. if someone did \u0027go get\u0027)",
+      "revId": "d8a54a9f9250c829d973e30c451e88322a1bb153",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "71b4b947_318bb01d",
+        "filename": "go/deps.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 659,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2016-09-01T20:11:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "916ccd82_cd75fd60",
       "revId": "d8a54a9f9250c829d973e30c451e88322a1bb153",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
