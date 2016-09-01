@@ -22,6 +22,24 @@
       "revId": "52e067497e5720a3fda6fd65fb0c9c04462a3c4e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "916ccd82_0a8e9b31",
+        "filename": "go/deps.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 480,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2016-09-01T18:24:47Z",
+      "side": 0,
+      "message": "New glide does it by default and --delete was deprecated.",
+      "parentUuid": "11db7d69_83b7ec43",
+      "revId": "52e067497e5720a3fda6fd65fb0c9c04462a3c4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

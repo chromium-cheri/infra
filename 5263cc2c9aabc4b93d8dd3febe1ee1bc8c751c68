@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "916ccd82_aa9e6f64",
+        "filename": "bootstrap/install_cipd_packages.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2016-09-01T18:24:47Z",
+      "side": 1,
+      "message": "Read the comment above. It lists a command and a git tag used to get these instance IDs. I don\u0027t like unnecessary round trips to the server if they can be trivially avoided.",
+      "parentUuid": "11db7d69_4350e425",
+      "revId": "5263cc2c9aabc4b93d8dd3febe1ee1bc8c751c68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "11db7d69_a32c28a0",
         "filename": "go/deps.py",
         "patchSetId": 5
@@ -30,6 +48,24 @@
       "writtenOn": "2016-09-01T08:14:25Z",
       "side": 1,
       "message": "If I had a dollar for every time we\u0027ve written this function....",
+      "revId": "5263cc2c9aabc4b93d8dd3febe1ee1bc8c751c68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "916ccd82_2a8b5f22",
+        "filename": "go/deps.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 440,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2016-09-01T18:24:47Z",
+      "side": 1,
+      "message": "I prefer money given for wrapper functions around subprocess.Popen. I think it\u0027s mode steady income :)",
+      "parentUuid": "11db7d69_a32c28a0",
       "revId": "5263cc2c9aabc4b93d8dd3febe1ee1bc8c751c68",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
