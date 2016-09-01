@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d1c1e5c3_271b747f",
+        "filename": "go/src/infra/monitoring/client/client.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2016-09-01T22:52:14Z",
+      "side": 1,
+      "message": "can we filter this so to be sure we only do it for internal masters?",
+      "revId": "754ed28eb0826b4e149779eca9ff310e5c00ac17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
