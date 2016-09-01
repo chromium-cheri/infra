@@ -25,6 +25,24 @@
     },
     {
       "key": {
+        "uuid": "916ccd82_4dccadb2",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/main.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 703,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2016-09-01T19:27:08Z",
+      "side": 1,
+      "message": "Nice. I just added that to basemw in init() and removed a bunch of now redundant checks in various handlers.",
+      "parentUuid": "916ccd82_6dd091bf",
+      "revId": "c9546327deaa1449460501f923cc25973f27916a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "916ccd82_6d0bb183",
         "filename": "go/src/infra/appengine/sheriff-o-matic/main.go",
         "patchSetId": 4
@@ -42,6 +60,24 @@
         "endLine": 718,
         "endChar": 8
       },
+      "revId": "c9546327deaa1449460501f923cc25973f27916a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "916ccd82_ad2c49a0",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/main.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 718,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2016-09-01T19:27:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "916ccd82_6d0bb183",
       "revId": "c9546327deaa1449460501f923cc25973f27916a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -71,6 +107,24 @@
     },
     {
       "key": {
+        "uuid": "916ccd82_0d3c75cd",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/main.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 734,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2016-09-01T19:27:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "916ccd82_cd609d38",
+      "revId": "c9546327deaa1449460501f923cc25973f27916a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "916ccd82_ad6f6923",
         "filename": "go/src/infra/appengine/sheriff-o-matic/main.go",
         "patchSetId": 4
@@ -94,6 +148,24 @@
     },
     {
       "key": {
+        "uuid": "916ccd82_0d53150c",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/main.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 737,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2016-09-01T19:27:08Z",
+      "side": 1,
+      "message": "signature is apparently not URLEncoded, but of obviously the redirect URL params are.",
+      "parentUuid": "916ccd82_ad6f6923",
+      "revId": "c9546327deaa1449460501f923cc25973f27916a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "916ccd82_0d5f9570",
         "filename": "go/src/infra/appengine/sheriff-o-matic/main.go",
         "patchSetId": 4
@@ -111,6 +183,24 @@
         "endLine": 744,
         "endChar": 10
       },
+      "revId": "c9546327deaa1449460501f923cc25973f27916a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "916ccd82_ed800163",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/main.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 744,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2016-09-01T19:27:08Z",
+      "side": 1,
+      "message": "Will add caching if it turns out to be a problem in practice, but we don\u0027t load this image frequently during a user session.",
+      "parentUuid": "916ccd82_0d5f9570",
       "revId": "c9546327deaa1449460501f923cc25973f27916a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
