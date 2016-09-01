@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "11db7d69_02109a62",
+        "filename": "go/deps.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2016-09-01T04:14:09Z",
+      "side": 1,
+      "message": "strictly speaking this has nothing to do with a workspace, but it was so convenient just to put it here instead of passing it as argument everywhere...\n\nIt will be used when \u0027deps.py bundle\u0027 runs on a waterfall.",
+      "range": {
+        "startLine": 87,
+        "startChar": 4,
+        "endLine": 87,
+        "endChar": 26
+      },
+      "revId": "53041ca6d2a8d3b2743a00017a948241b02f127f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "11db7d69_c209723e",
+        "filename": "go/deps.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2016-09-01T04:14:09Z",
+      "side": 1,
+      "message": "can be changed to \"-dev\" locally when tinkering to avoid polluting real package namespace",
+      "range": {
+        "startLine": 96,
+        "startChar": 22,
+        "endLine": 96,
+        "endChar": 63
+      },
+      "revId": "53041ca6d2a8d3b2743a00017a948241b02f127f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "11db7d69_222276b0",
+        "filename": "go/deps.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 583,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2016-09-01T04:14:09Z",
+      "side": 1,
+      "message": "yeah... so this happened\n\n\"deps.py update\" and friends need \u0027.git\u0027 directories.",
+      "range": {
+        "startLine": 583,
+        "startChar": 4,
+        "endLine": 583,
+        "endChar": 20
+      },
+      "revId": "53041ca6d2a8d3b2743a00017a948241b02f127f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "11db7d69_223956de",
+        "filename": "go/deps.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 656,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2016-09-01T04:14:09Z",
+      "side": 1,
+      "message": "oops, no longer true, will fix comment in the next patchset",
+      "range": {
+        "startLine": 655,
+        "startChar": 16,
+        "endLine": 656,
+        "endChar": 10
+      },
+      "revId": "53041ca6d2a8d3b2743a00017a948241b02f127f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "11db7d69_e2a7ce13",
+        "filename": "go/deps.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 687,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2016-09-01T04:14:09Z",
+      "side": 1,
+      "message": "there\u0027s bug in CIPD, it doesn\u0027t understand absolute paths here :( Will fix it later.",
+      "range": {
+        "startLine": 687,
+        "startChar": 12,
+        "endLine": 687,
+        "endChar": 15
+      },
+      "revId": "53041ca6d2a8d3b2743a00017a948241b02f127f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "11db7d69_4253420b",
+        "filename": "go/deps.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 692,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2016-09-01T04:14:09Z",
+      "side": 1,
+      "message": "I decided not to complicate life for now and upload only sources.\n\nIn theory it is possible to build per-platform CIPD packages with prebuilt binaries (pkg/ and bin/ directories). But I\u0027m afraid it\u0027s a can of worms. Can open it later.",
+      "range": {
+        "startLine": 691,
+        "startChar": 8,
+        "endLine": 692,
+        "endChar": 31
+      },
+      "revId": "53041ca6d2a8d3b2743a00017a948241b02f127f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
