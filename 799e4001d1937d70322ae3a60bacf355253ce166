@@ -22,6 +22,24 @@
       "revId": "799e4001d1937d70322ae3a60bacf355253ce166",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "916ccd82_6d24111d",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 711,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2016-09-01T18:42:18Z",
+      "side": 1,
+      "message": "Aha. The whole point was to do auth checks. Added. For some reason I thought all the middleware wrapper stuff took care of this but I was mistaken.",
+      "parentUuid": "916ccd82_2d92994e",
+      "revId": "799e4001d1937d70322ae3a60bacf355253ce166",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
