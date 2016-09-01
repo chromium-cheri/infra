@@ -511,6 +511,24 @@
     },
     {
       "key": {
+        "uuid": "312321ee_8a00eb0d",
+        "filename": "go/src/infra/tricium/proto/tricium.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2016-09-01T13:36:29Z",
+      "side": 1,
+      "message": "I am not really sure. From this CL it is not quite clear to me what are those configs and whether they need to be typed. I was just asking if you think type should be included (perhaps I could have phrased it better). But in the end of the day, it\u0027s your call.",
+      "parentUuid": "310a415e_af93395b",
+      "revId": "804c5ec8e2e0d8f8257e957b9660f78e11d0e614",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "11f37dac_ee8a5fc4",
         "filename": "go/src/infra/tricium/proto/tricium.proto",
         "patchSetId": 1
@@ -546,6 +564,24 @@
       "side": 1,
       "message": "Looking at https://cs.chromium.org/chromium/infra/recipes-py/recipe_modules/platform/api.py?q\u003dplatform+api\u0026sq\u003dpackage:chromium\u0026l\u003d1, there is an architecture property and a bits property. Given that there is only one architecture listed (intel), I merged them into Intel32 and Intel64 here. Is AMD also in used?",
       "parentUuid": "11f37dac_ee8a5fc4",
+      "revId": "804c5ec8e2e0d8f8257e957b9660f78e11d0e614",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "11f37dac_315b2a5b",
+        "filename": "go/src/infra/tricium/proto/tricium.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2016-09-01T13:36:29Z",
+      "side": 1,
+      "message": "Ack. It makes sense. Leave it as is.",
+      "parentUuid": "5105f548_d02e1c44",
       "revId": "804c5ec8e2e0d8f8257e957b9660f78e11d0e614",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
