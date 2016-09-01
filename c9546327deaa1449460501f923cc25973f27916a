@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "916ccd82_6dd091bf",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/main.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 703,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2016-09-01T18:52:57Z",
+      "side": 1,
+      "message": "if this check happens often, it can be made into a middleware\n\nfunc requireGoogler(c *router.Context, next router.Handler) {\n  isGoogler, err :\u003d auth.IsMember(c.Context, authGroup)\n  switch {\n    case err !\u003d nil:\n      errStatus(HTTP 500)\n    case !isGoogler:\n      errStatus(HTTP 403)\n    default:\n      next(c)\n  }\n}\n\nthen in init():\n\nprotected \u003d basemw.Extend(requireGoogler)\n\n...\nr.GET(\"/logos/:tree\", protected, getTreeLogoHandler)\n...",
+      "range": {
+        "startLine": 703,
+        "startChar": 1,
+        "endLine": 703,
+        "endChar": 46
+      },
+      "revId": "c9546327deaa1449460501f923cc25973f27916a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "916ccd82_6d0bb183",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/main.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 718,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2016-09-01T18:52:57Z",
+      "side": 1,
+      "message": "return HTTP 500 here",
+      "range": {
+        "startLine": 718,
+        "startChar": 2,
+        "endLine": 718,
+        "endChar": 8
+      },
+      "revId": "c9546327deaa1449460501f923cc25973f27916a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "916ccd82_cd609d38",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/main.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 734,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2016-09-01T18:52:57Z",
+      "side": 1,
+      "message": "and here",
+      "range": {
+        "startLine": 734,
+        "startChar": 4,
+        "endLine": 734,
+        "endChar": 7
+      },
+      "revId": "c9546327deaa1449460501f923cc25973f27916a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "916ccd82_ad6f6923",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/main.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 737,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2016-09-01T18:52:57Z",
+      "side": 1,
+      "message": "I\u0027m not sure, maybe it should be base64.URLEncoding?",
+      "range": {
+        "startLine": 737,
+        "startChar": 15,
+        "endLine": 737,
+        "endChar": 26
+      },
+      "revId": "c9546327deaa1449460501f923cc25973f27916a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "916ccd82_0d5f9570",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/main.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 744,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2016-09-01T18:52:57Z",
+      "side": 1,
+      "message": "prefer to memcache this, SignBytes is relatively expensive call.\n\n(Though with SoM QPS it probably doesn\u0027t matter)",
+      "range": {
+        "startLine": 744,
+        "startChar": 1,
+        "endLine": 744,
+        "endChar": 10
+      },
+      "revId": "c9546327deaa1449460501f923cc25973f27916a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
