@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "11db7d69_4350e425",
+        "filename": "bootstrap/install_cipd_packages.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2016-09-01T08:14:25Z",
+      "side": 1,
+      "message": "hm... hard coded? could this at least be a git_revision tag (so it\u0027s the same for all of them?)",
+      "revId": "5263cc2c9aabc4b93d8dd3febe1ee1bc8c751c68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "11db7d69_a32c28a0",
+        "filename": "go/deps.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 440,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2016-09-01T08:14:25Z",
+      "side": 1,
+      "message": "If I had a dollar for every time we\u0027ve written this function....",
+      "revId": "5263cc2c9aabc4b93d8dd3febe1ee1bc8c751c68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
