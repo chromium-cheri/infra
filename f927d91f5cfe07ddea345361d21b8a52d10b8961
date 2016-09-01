@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "11db7d69_bde56bcd",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/elements/som-drawer.html",
+        "patchSetId": 1
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2016-09-01T04:33:01Z",
+      "side": 1,
+      "message": "Will they ever see the welcome page again once they click on a tree?",
+      "revId": "f927d91f5cfe07ddea345361d21b8a52d10b8961",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "11db7d69_1dda3fdf",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/elements/som-drawer.html",
+        "patchSetId": 1
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2016-09-01T04:33:01Z",
+      "side": 1,
+      "message": "If you want to put more complex things than strings in localStorage you could JSON.stringify() and JSON.parse() a userPrefs Object that contains a defaultTree and a showInfraFailures property.  Since it\u0027s only two properties that might be overengineering it a bit though. Just a thought.",
+      "revId": "f927d91f5cfe07ddea345361d21b8a52d10b8961",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
