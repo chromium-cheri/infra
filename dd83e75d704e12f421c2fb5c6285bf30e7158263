@@ -1,0 +1,176 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5105f548_b33ba228",
+        "filename": "config/tricium.cfg",
+        "patchSetId": 5
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2016-09-01T13:36:29Z",
+      "side": 1,
+      "message": "nit: tab",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 1
+      },
+      "revId": "dd83e75d704e12f421c2fb5c6285bf30e7158263",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "91ff6d6b_d5944e93",
+        "filename": "go/src/infra/tricium/proto/tricium.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2016-09-01T13:36:29Z",
+      "side": 1,
+      "message": "nit: remove line in the beginning of the message, only add lines to separate fields from each other and only then if they have comments before them, e.g.\n\nmessage FooBar {\n  string foo;\n  string bar;\n\n  // Comment comment comment.\n  repeated string baz;\n  \n  int32 zee;\n  int64 zoo;\n\n  // Comment comment.\n  bool tee;\n}\n\nIn other words, my suggestion was to add spaces around fields that have comments to separate them from other fields, but not in the beginning or in the end of the message.",
+      "revId": "dd83e75d704e12f421c2fb5c6285bf30e7158263",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "11f37dac_1160ae03",
+        "filename": "go/src/infra/tricium/proto/tricium.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2016-09-01T13:36:29Z",
+      "side": 1,
+      "message": "ditto",
+      "revId": "dd83e75d704e12f421c2fb5c6285bf30e7158263",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7104b94d_512cf457",
+        "filename": "go/src/infra/tricium/proto/tricium.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2016-09-01T13:36:29Z",
+      "side": 1,
+      "message": "I recommend adding prefix to the ENUM names since they are exposed globally in the containing message and use ALLCAPS for enum values, e.g. I would write:\n\nenum State {\n  STATE_ENABLED \u003d 0;\n  STATE_DISABLED \u003d 0;\n}\n\nIn Python:\n\ntricium.Tricium.STATE_ENABLED;\n\nLooking at the generated Go code, however, makes me think that maybe it\u0027s more common to use CamelCase like you do rather than ALLCAPS. But I\u0027d still recommend adding State prefix, so that\n\ntricium.Tricium_Enabled becomes tricium.Tricium_StatusEnabled\n\nin generated Go code. IMHO, the latter is easier to read.",
+      "range": {
+        "startLine": 92,
+        "startChar": 4,
+        "endLine": 92,
+        "endChar": 11
+      },
+      "revId": "dd83e75d704e12f421c2fb5c6285bf30e7158263",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "111c5dae_c62e6244",
+        "filename": "go/src/infra/tricium/tricium.cfg",
+        "patchSetId": 5
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2016-09-01T13:36:29Z",
+      "side": 1,
+      "message": "nit: tab",
+      "range": {
+        "startLine": 34,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 1
+      },
+      "revId": "dd83e75d704e12f421c2fb5c6285bf30e7158263",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "111c5dae_26ebf6dc",
+        "filename": "go/src/infra/tricium/tricium.cfg",
+        "patchSetId": 5
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2016-09-01T13:36:29Z",
+      "side": 1,
+      "message": "If it\u0027s a global, then please remove \u0027.\u0027 in the beginning",
+      "range": {
+        "startLine": 59,
+        "startChar": 12,
+        "endLine": 59,
+        "endChar": 18
+      },
+      "revId": "dd83e75d704e12f421c2fb5c6285bf30e7158263",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5105f548_d332a648",
+        "filename": "go/src/infra/tricium/tricium.cfg",
+        "patchSetId": 5
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2016-09-01T13:36:29Z",
+      "side": 1,
+      "message": "nit: tab",
+      "range": {
+        "startLine": 75,
+        "startChar": 0,
+        "endLine": 75,
+        "endChar": 1
+      },
+      "revId": "dd83e75d704e12f421c2fb5c6285bf30e7158263",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d163a525_d7329e48",
+        "filename": "go/src/infra/tricium/tricium.cfg",
+        "patchSetId": 5
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2016-09-01T13:36:29Z",
+      "side": 1,
+      "message": "nit: tab",
+      "range": {
+        "startLine": 79,
+        "startChar": 0,
+        "endLine": 79,
+        "endChar": 1
+      },
+      "revId": "dd83e75d704e12f421c2fb5c6285bf30e7158263",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
