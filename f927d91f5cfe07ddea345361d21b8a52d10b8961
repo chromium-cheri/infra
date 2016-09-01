@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "916ccd82_ea21c761",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/elements/som-drawer.html",
+        "patchSetId": 1
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2016-09-01T18:03:46Z",
+      "side": 1,
+      "message": "Sounds good.",
+      "parentUuid": "916ccd82_2a391fde",
+      "revId": "f927d91f5cfe07ddea345361d21b8a52d10b8961",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "11db7d69_1dda3fdf",
         "filename": "go/src/infra/appengine/sheriff-o-matic/elements/som-drawer.html",
         "patchSetId": 1
