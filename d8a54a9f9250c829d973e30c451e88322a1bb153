@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "916ccd82_eda7a113",
+        "filename": "go/deps.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 403,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2016-09-01T19:29:45Z",
+      "side": 1,
+      "message": "maybe this should be `overwrite_file` then?\n\nis it desirable that the final resulting file is still read/write?\n\nis there a way we can avoid setting precedence for writing over files that come from CIPD packages?",
+      "revId": "d8a54a9f9250c829d973e30c451e88322a1bb153",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "916ccd82_0def9512",
+        "filename": "go/deps.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 537,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2016-09-01T19:29:45Z",
+      "side": 1,
+      "message": "wdyt about adding an argument \u0027-single\u0027 to avoid the tempfile? or allowing a value of \u0027-\u0027 to -list and then sending it on stdin? making a tempfile for this seems silly.",
+      "revId": "d8a54a9f9250c829d973e30c451e88322a1bb153",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "916ccd82_cdd73d43",
+        "filename": "go/deps.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 538,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2016-09-01T19:29:45Z",
+      "side": 1,
+      "message": "can we pull this out of the `with` at least?",
+      "revId": "d8a54a9f9250c829d973e30c451e88322a1bb153",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "916ccd82_2dc37981",
+        "filename": "go/deps.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 552,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2016-09-01T19:29:45Z",
+      "side": 1,
+      "message": "is it OK to switch from bundled -\u003e not-bundled? Or does something previous to this function clear out the vendor folder entirely?",
+      "revId": "d8a54a9f9250c829d973e30c451e88322a1bb153",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "916ccd82_cd75fd60",
+        "filename": "go/deps.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 659,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2016-09-01T19:29:45Z",
+      "side": 1,
+      "message": "can this be guaranteed to clear out the workspace to avoid any \u0027extra\u0027 dependencies sneaking in (e.g. if someone did \u0027go get\u0027)",
+      "revId": "d8a54a9f9250c829d973e30c451e88322a1bb153",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
