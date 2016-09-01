@@ -55,6 +55,24 @@
     },
     {
       "key": {
+        "uuid": "916ccd82_8d3dc580",
+        "filename": "bootstrap/install_cipd_packages.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2016-09-01T20:11:04Z",
+      "side": 1,
+      "message": "\u003e questions: \n \u003e   * when does this get bumped?\nManually if we wish to update cipd client used here. It happens not very often.\n\n \u003e   * why not have a simple python script to regenerate this mapping (and the script has a single git tag in it)? It could even hit the cipd API lessen the circular dependency.\n \u003e \n \u003e (not for this CL though, it was just a question in passing)\nBecause writing this script is more hassle than updating pins manually, considering the frequency of how often this happens.",
+      "parentUuid": "916ccd82_4d702d9c",
+      "revId": "5263cc2c9aabc4b93d8dd3febe1ee1bc8c751c68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "11db7d69_a32c28a0",
         "filename": "go/deps.py",
         "patchSetId": 5
