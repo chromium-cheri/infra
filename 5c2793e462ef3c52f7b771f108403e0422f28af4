@@ -16,6 +16,24 @@
       "revId": "5c2793e462ef3c52f7b771f108403e0422f28af4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "11db7d69_97216e11",
+        "filename": "appengine/chromium_build_stats/gopath/src/compilerproxylog/compiler_proxy_log.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 353,
+      "author": {
+        "id": 1116017
+      },
+      "writtenOn": "2016-09-01T03:05:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "11db7d69_9785ee08",
+      "revId": "5c2793e462ef3c52f7b771f108403e0422f28af4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
