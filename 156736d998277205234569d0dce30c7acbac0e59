@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "11db7d69_94ea8c9b",
+        "filename": "go/src/infra/tools/cloudtail/cmd/cloudtail/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 1131920
+      },
+      "writtenOn": "2016-09-01T02:15:00Z",
+      "side": 1,
+      "message": "Oops well spotted.  I think I meant 100k, to get around 15MB",
+      "parentUuid": "91c20d70_3aace18b",
+      "range": {
+        "startLine": 280,
+        "startChar": 56,
+        "endLine": 280,
+        "endChar": 62
+      },
+      "revId": "156736d998277205234569d0dce30c7acbac0e59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "91c20d70_7ab259ee",
         "filename": "go/src/infra/tools/cloudtail/cmd/cloudtail/main.go",
         "patchSetId": 2
