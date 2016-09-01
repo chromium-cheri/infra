@@ -6,36 +6,55 @@
 package som
 
 import (
+	"bytes"
 	"crypto/sha1"
+	"encoding/base64"
 	"encoding/json"
 	"fmt"
 	"html/template"
 	"io/ioutil"
 	"net/http"
+	"net/url"
 	"strings"
+	"time"
 
 	"infra/monorail"
 
 	"golang.org/x/net/context"
 	"google.golang.org/appengine"
+	//"google.golang.org/appengine/file"
 
 	"github.com/luci/gae/service/datastore"
+	"github.com/luci/gae/service/info"
+	"github.com/luci/gae/service/memcache"
 	"github.com/luci/luci-go/appengine/gaeauth/server"
+	"github.com/luci/luci-go/appengine/gaeauth/server/gaesigner"
 	"github.com/luci/luci-go/appengine/gaemiddleware"
 	"github.com/luci/luci-go/common/clock"
 	"github.com/luci/luci-go/common/logging"
+	"github.com/luci/luci-go/common/tsmon/metric"
+	"github.com/luci/luci-go/common/tsmon/types"
 	"github.com/luci/luci-go/server/auth"
 	"github.com/luci/luci-go/server/auth/identity"
+	"github.com/luci/luci-go/server/auth/xsrf"
 	"github.com/luci/luci-go/server/router"
 	"github.com/luci/luci-go/server/settings"
 )
 
-const authGroup = "sheriff-o-matic-access"
+const (
+	authGroup           = "sheriff-o-matic-access"
+	bugQueueCacheFormat = "bugqueue-%s"
+	settingsKey         = "tree"
+	// annotations will expire after this amount of time
+	annotationExpiration = time.Hour * 24 * 5
+)
 
 var (
 	mainPage         = template.Must(template.ParseFiles("./index.html"))
 	accessDeniedPage = template.Must(template.ParseFiles("./access-denied.html"))
 	monorailEndpoint = "https://monorail-prod.appspot.com/_ah/api/monorail/v1/"
+	jsErrors         = metric.NewCounter("frontend/js_errors",
+		"Number of uncaught javascript errors.", types.MetricMetadata{})
 )
 
 var errStatus = func(w http.ResponseWriter, status int, msg string) {
@@ -63,8 +82,6 @@ var requireGoogler = func(w http.ResponseWriter, c context.Context) bool {
 	return true
 }
 
-const settingsKey = "tree"
-
 type settingsUIPage struct {
 	settings.BaseUIPage
 }
@@ -79,7 +96,7 @@ func (settingsUIPage) Fields(c context.Context) ([]settings.UIField, error) {
 			ID:    "Trees",
 			Title: "Trees in SOM",
 			Type:  settings.UIFieldText,
-			Help:  "Trees listed in SOM. Comma separated values.",
+			Help:  "Trees listed in SOM. Comma separated values. treeA:DisplayNameA,treeB:DisplayNameB",
 		},
 		{
 			ID:    "AlertStreams",
@@ -91,7 +108,7 @@ func (settingsUIPage) Fields(c context.Context) ([]settings.UIField, error) {
 			ID:    "BugQueueLabels",
 			Title: "Bug queue labels",
 			Type:  settings.UIFieldText,
-			Help:  "Bug queue label for each tree. Write only field; treeA:queueA,treeB:queueB",
+			Help:  "Bug queue label for each tree. treeA:queueA,treeB:queueB",
 		},
 	}, nil
 }
@@ -100,14 +117,17 @@ func (settingsUIPage) ReadSettings(c context.Context) (map[string]string, error)
 	q := datastore.NewQuery("Tree")
 	results := []*Tree{}
 	datastore.Get(c).GetAll(q, &results)
-	stringed := make([]string, len(results))
+	trees := make([]string, len(results))
+	queues := make([]string, len(results))
 	for i, tree := range results {
-		stringed[i] = tree.Name
+		trees[i] = fmt.Sprintf("%s:%s", tree.Name, tree.DisplayName)
+		queues[i] = fmt.Sprintf("%s:%s", tree.Name, tree.BugQueueLabel)
 	}
 
 	return map[string]string{
-		"Trees":        strings.Join(stringed, ","),
-		"AlertStreams": "",
+		"Trees":          strings.Join(trees, ","),
+		"AlertStreams":   "",
+		"BugQueueLabels": strings.Join(queues, ","),
 	}, nil
 }
 
@@ -116,25 +136,27 @@ func writeTrees(c context.Context, treeStr string) error {
 	q := datastore.NewQuery("Tree")
 	trees := []*Tree{}
 	datastore.Get(c).GetAll(q, &trees)
+	// Always replace the existing list of trees. Otherwise there's no "delete"
+	// capability.
+	datastore.Get(c).Delete(trees)
 
 	toMake := strings.Split(treeStr, ",")
-	for _, tree := range trees {
-		for i, it := range toMake {
-			if it == tree.Name {
-				toMake[i] = ""
-			}
-		}
-	}
-
 	for _, it := range toMake {
 		it = strings.TrimSpace(it)
 		if len(it) == 0 {
 			continue
 		}
 
+		nameParts := strings.Split(it, ":")
+		name := nameParts[0]
+		displayName := strings.Replace(strings.Title(name), "_", " ", -1)
+		if len(nameParts) == 2 {
+			displayName = nameParts[1]
+		}
+
 		if err := ds.Put(&Tree{
-			Name:        it,
-			DisplayName: strings.Replace(strings.Title(it), "_", " ", -1),
+			Name:        name,
+			DisplayName: displayName,
 		}); err != nil {
 			return err
 		}
@@ -257,10 +279,16 @@ func indexPage(ctx *router.Context) {
 		return
 	}
 
+	tok, err := xsrf.Token(c)
+	if err != nil {
+		logging.Errorf(c, "while getting xrsf token: %s", err)
+	}
+
 	data := map[string]interface{}{
 		"User":           user.Email(),
 		"LogoutUrl":      logoutURL,
 		"IsDevAppServer": appengine.IsDevAppServer(),
+		"XsrfToken":      tok,
 	}
 
 	err = mainPage.Execute(w, data)
@@ -327,7 +355,6 @@ func getAlertsHandler(ctx *router.Context) {
 	w.Write(alertsJSON.Contents)
 }
 
-// TODO(martiniss): Fix CSRF weakness here.
 func postAlertsHandler(ctx *router.Context) {
 	c, w, r, p := ctx.Context, ctx.Writer, ctx.Request, ctx.Params
 
@@ -398,7 +425,11 @@ func getAnnotationsHandler(ctx *router.Context) {
 	w.Write(data)
 }
 
-// TODO(martiniss): Fix CSRF weakness here.
+type postRequest struct {
+	XSRFToken string           `json:"xsrf_token"`
+	Data      *json.RawMessage `json:"data"`
+}
+
 func postAnnotationsHandler(ctx *router.Context) {
 	c, w, r, p := ctx.Context, ctx.Writer, ctx.Request, ctx.Params
 
@@ -415,22 +446,36 @@ func postAnnotationsHandler(ctx *router.Context) {
 		return
 	}
 
+	req := &postRequest{}
+	err := json.NewDecoder(r.Body).Decode(req)
+	if err != nil {
+		errStatus(w, http.StatusBadRequest, fmt.Sprintf("while decoding request: %s", err))
+		return
+	}
+
+	if err := xsrf.Check(c, req.XSRFToken); err != nil {
+		errStatus(w, http.StatusForbidden, err.Error())
+		return
+	}
+
 	annotation := &Annotation{
 		KeyDigest: fmt.Sprintf("%x", sha1.Sum([]byte(annKey))),
 		Key:       annKey,
 	}
 
-	err := ds.Get(annotation)
+	err = ds.Get(annotation)
 	if action == "remove" && err != nil {
+		logging.Errorf(c, "while getting %s: %s", annKey, err)
 		errStatus(w, http.StatusNotFound, fmt.Sprintf("Annotation %s not found", annKey))
 		return
 	}
 	// The annotation probably doesn't exist if we're adding something
 
+	data := bytes.NewReader([]byte(*req.Data))
 	if action == "add" {
-		err = annotation.add(c, r.Body)
+		err = annotation.add(c, data)
 	} else if action == "remove" {
-		err = annotation.remove(c, r.Body)
+		err = annotation.remove(c, data)
 	}
 
 	if err != nil {
@@ -450,27 +495,82 @@ func postAnnotationsHandler(ctx *router.Context) {
 		return
 	}
 
-	data, err := json.Marshal(annotation)
+	resp, err := json.Marshal(annotation)
 	if err != nil {
 		errStatus(w, http.StatusInternalServerError, err.Error())
 		return
 	}
 
 	w.Header().Set("Content-Type", "application/json")
-	w.Write(data)
+	w.Write(resp)
+}
+
+func flushOldAnnotationsHandler(ctx *router.Context) {
+	c, w := ctx.Context, ctx.Writer
+
+	numDeleted, err := flushOldAnnotations(c)
+	if err != nil {
+		errStatus(w, http.StatusInternalServerError, err.Error())
+		return
+	}
+
+	w.WriteHeader(http.StatusOK)
+	w.Write([]byte(fmt.Sprintf("deleted %d annotations", numDeleted)))
+}
+
+func flushOldAnnotations(c context.Context) (int, error) {
+	ds := datastore.Get(c)
+
+	q := datastore.NewQuery("Annotation")
+	q = q.Lt("ModificationTime", clock.Get(c).Now().Add(-annotationExpiration))
+	q = q.KeysOnly(true)
+
+	results := []*Annotation{}
+	err := ds.GetAll(q, &results)
+	if err != nil {
+		return 0, fmt.Errorf("while fetching annotations to delete: %s", err)
+	}
+
+	err = ds.Delete(results)
+	if err != nil {
+		return 0, fmt.Errorf("while deleting annotations: %s", err)
+	}
+
+	return len(results), nil
 }
 
 func getBugQueueHandler(ctx *router.Context) {
 	c, w, p := ctx.Context, ctx.Writer, ctx.Params
 
-	// Get authenticated monorail client.
-	client, err := getOAuthClient(ctx.Context)
+	tree := p.ByName("tree")
+
+	mc := memcache.Get(c)
+	key := fmt.Sprintf(bugQueueCacheFormat, tree)
+
+	item, err := mc.Get(key)
+
+	if err == memcache.ErrCacheMiss {
+		item, err = refreshBugQueue(c, tree)
+	}
+
 	if err != nil {
 		errStatus(w, http.StatusInternalServerError, err.Error())
 		return
 	}
+
+	w.Header().Set("Content-Type", "application/json")
+	w.Write(item.Value())
+}
+
+func refreshBugQueue(c context.Context, tree string) (memcache.Item, error) {
+	// Get authenticated monorail client.
+	client, err := getOAuthClient(c)
+
+	if err != nil {
+		return nil, err
+	}
+
 	mr := monorail.NewEndpointsClient(client, monorailEndpoint)
-	tree := p.ByName("tree")
 
 	// TODO(martiniss): make this look up request info based on Tree datastore
 	// object
@@ -482,18 +582,40 @@ func getBugQueueHandler(ctx *router.Context) {
 
 	res, err := mr.IssuesList(c, req)
 	if err != nil {
-		errStatus(w, http.StatusInternalServerError, err.Error())
-		return
+		return nil, err
 	}
 
 	bytes, err := json.Marshal(res)
+	if err != nil {
+		return nil, err
+	}
+
+	mc := memcache.Get(c)
+	key := fmt.Sprintf(bugQueueCacheFormat, tree)
+
+	item := mc.NewItem(key).SetValue(bytes)
+
+	err = mc.Set(item)
+
+	if err != nil {
+		return nil, err
+	}
+
+	return item, nil
+}
+
+func refreshBugQueueHandler(ctx *router.Context) {
+	c, w, p := ctx.Context, ctx.Writer, ctx.Params
+	tree := p.ByName("tree")
+	item, err := refreshBugQueue(c, tree)
+
 	if err != nil {
 		errStatus(w, http.StatusInternalServerError, err.Error())
 		return
 	}
 
 	w.Header().Set("Content-Type", "application/json")
-	w.Write(bytes)
+	w.Write(item.Value())
 }
 
 func getCrRevJSON(c context.Context, pos string) (map[string]string, error) {
@@ -552,6 +674,67 @@ func getRevRangeHandler(ctx *router.Context) {
 	http.Redirect(w, r, gitilesURL, 301)
 }
 
+type eCatcherReq struct {
+	Errors    map[string]int `json:"errors"`
+	XSRFToken string         `json:"xsrf_token"`
+}
+
+func postECatcherHandler(ctx *router.Context) {
+	c, w, r := ctx.Context, ctx.Writer, ctx.Request
+
+	req := &eCatcherReq{}
+	if err := json.NewDecoder(r.Body).Decode(req); err != nil {
+		errStatus(w, http.StatusBadRequest, err.Error())
+		return
+	}
+
+	logging.Errorf(c, "token: %q", req.XSRFToken)
+	if err := xsrf.Check(c, req.XSRFToken); err != nil {
+		errStatus(w, http.StatusForbidden, err.Error())
+		return
+	}
+
+	jsErrors.Add(c, 1)
+	logging.Errorf(c, "ecatcher report: %v", req.Errors)
+}
+
+func getTreeLogoHandler(ctx *router.Context) {
+	c, w, r, p := ctx.Context, ctx.Writer, ctx.Request, ctx.Params
+
+	i := info.Get(c)
+	sa, err := i.ServiceAccount()
+	if err != nil {
+		logging.Errorf(c, "failed to get service account: %v", err)
+	}
+
+	tree := p.ByName("tree")
+	resource := fmt.Sprintf("/%s.appspot.com/logos/%s.png", i.AppID(), tree)
+	expUnix := time.Now().Add(10 * time.Minute).Unix()
+	expStr := fmt.Sprintf("%d", expUnix)
+	sl := []string{
+		"GET",
+		"", // Optional MD5, which we don't have.
+		"", // Content type, ommitted because it breaks the signature.
+		expStr,
+		resource,
+	}
+	unsigned := strings.Join(sl, "\n")
+	signer := gaesigner.Signer{}
+	_, b, err := signer.SignBytes(c, []byte(unsigned))
+	if err != nil {
+		logging.Errorf(c, "failed to sign bytes: %v", err)
+	}
+	sig := base64.StdEncoding.EncodeToString(b)
+	params := url.Values{
+		"GoogleAccessId": {sa},
+		"Expires":        {expStr},
+		"Signature":      {sig},
+	}
+
+	signedURL := fmt.Sprintf("https://storage.googleapis.com%s?%s", resource, params.Encode())
+	http.Redirect(w, r, signedURL, http.StatusFound)
+}
+
 // getOAuthClient returns a client capable of making HTTP requests authenticated
 // with OAuth access token for userinfo.email scope.
 func getOAuthClient(c context.Context) (*http.Client, error) {
@@ -566,14 +749,18 @@ func getOAuthClient(c context.Context) (*http.Client, error) {
 }
 
 // base is the root of the middleware chain.
-func base() router.MiddlewareChain {
-	methods := auth.Authenticator{
+func base(includeCookie bool) router.MiddlewareChain {
+	methods := []auth.Method{
 		&server.OAuth2Method{Scopes: []string{server.EmailScope}},
-		server.CookieAuth,
 		&server.InboundAppIDAuthMethod{},
 	}
+	if includeCookie {
+		methods = append(methods, server.CookieAuth)
+	}
+
 	return gaemiddleware.BaseProd().Extend(
 		auth.Use(methods),
+		auth.Authenticate,
 	)
 }
 
@@ -583,26 +770,35 @@ func init() {
 	settings.RegisterUIPage(settingsKey, settingsUIPage{})
 
 	r := router.New()
-	basemw := base()
-	authmw := basemw.Extend(auth.Authenticate)
+	basemw := base(true)
 
 	gaemiddleware.InstallHandlers(r, basemw)
-	r.GET("/api/v1/trees/", authmw, getTreesHandler)
-	r.GET("/api/v1/alerts/:tree", authmw, getAlertsHandler)
-	r.POST("/api/v1/alerts/:tree", authmw, postAlertsHandler)
-	r.GET("/api/v1/annotations/", authmw, getAnnotationsHandler)
-	r.POST("/api/v1/annotations/:annKey/:action", authmw, postAnnotationsHandler)
-	r.GET("/api/v1/bugqueue/:tree", authmw, getBugQueueHandler)
+	r.GET("/api/v1/trees/", basemw, getTreesHandler)
+	r.GET("/api/v1/alerts/:tree", basemw, getAlertsHandler)
+
+	// Disallow cookies because this handler should not be accessible by regular
+	// users.
+	r.POST("/api/v1/alerts/:tree", base(false), postAlertsHandler)
+	r.GET("/api/v1/annotations/", basemw, getAnnotationsHandler)
+	r.POST("/api/v1/annotations/:annKey/:action", basemw, postAnnotationsHandler)
+	r.GET("/api/v1/bugqueue/:tree", basemw, getBugQueueHandler)
 	r.GET("/api/v1/revrange/:start/:end", basemw, getRevRangeHandler)
+	r.GET("/logos/:tree", basemw, getTreeLogoHandler)
+	r.GET("/_cron/refresh/bugqueue/:tree", basemw, refreshBugQueueHandler)
+	r.GET("/_cron/annotations/flush_old/", basemw, flushOldAnnotationsHandler)
+	r.POST("/_/ecatcher", basemw, postECatcherHandler)
 
 	rootRouter := router.New()
-	rootRouter.GET("/*path", authmw, indexPage)
+	rootRouter.GET("/*path", basemw, indexPage)
 
+	http.DefaultServeMux.Handle("/_cron/", r)
 	http.DefaultServeMux.Handle("/api/", r)
 	http.DefaultServeMux.Handle("/admin/", r)
 	http.DefaultServeMux.Handle("/auth/", r)
 	http.DefaultServeMux.Handle("/_ah/", r)
 	http.DefaultServeMux.Handle("/internal/", r)
+	http.DefaultServeMux.Handle("/_/", r)
+	http.DefaultServeMux.Handle("/logos/", r)
 
 	http.DefaultServeMux.Handle("/", rootRouter)
 }
