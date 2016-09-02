@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d1c1e5c3_4bb2f6ed",
+        "filename": "go/src/infra/crimson/cmd/dhcp2csv/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2016-09-02T20:24:34Z",
+      "side": 1,
+      "message": "strings.HasPrefix(text, \"#\")",
+      "range": {
+        "startLine": 30,
+        "startChar": 7,
+        "endLine": 30,
+        "endChar": 23
+      },
+      "revId": "b57ebdbbd4425cc45827461c34115a60e0722a03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d1c1e5c3_6ba9b27b",
+        "filename": "go/src/infra/crimson/cmd/dhcp2csv/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2016-09-02T20:24:34Z",
+      "side": 1,
+      "message": "!strings.HasPrefix(text, \"host\")",
+      "range": {
+        "startLine": 32,
+        "startChar": 7,
+        "endLine": 32,
+        "endChar": 42
+      },
+      "revId": "b57ebdbbd4425cc45827461c34115a60e0722a03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d1c1e5c3_8bc34e28",
+        "filename": "go/src/infra/crimson/cmd/dhcp2csv/testdata/dhcp-good.conf",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2016-09-02T20:24:34Z",
+      "side": 1,
+      "message": "what about \n\nhost testhost-2 { .... } # comment here\n\n?\n\nIf golo dhcp configs do have it, don\u0027t bother then :)",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 16
+      },
+      "revId": "b57ebdbbd4425cc45827461c34115a60e0722a03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
