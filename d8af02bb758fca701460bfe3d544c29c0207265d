@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "d1c1e5c3_8e6d1c9b",
+        "filename": "go/src/infra/monitoring/analyzer/step/perf_device.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1148599
+      },
+      "writtenOn": "2016-09-02T22:50:26Z",
+      "side": 1,
+      "message": "Added tests.",
+      "parentUuid": "d1c1e5c3_7309aad0",
+      "revId": "d8af02bb758fca701460bfe3d544c29c0207265d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d1c1e5c3_33e57232",
         "filename": "go/src/infra/monitoring/analyzer/step/perf_device.go",
         "patchSetId": 4
@@ -30,6 +48,24 @@
       "writtenOn": "2016-09-02T17:22:49Z",
       "side": 1,
       "message": "Does this do what you intend? TrimRight doesn\u0027t care about the order of the runes in cutset, or even check if they\u0027re all present.\nhttps://play.golang.org/p/37LW72mmRf",
+      "revId": "d8af02bb758fca701460bfe3d544c29c0207265d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d1c1e5c3_4e6324af",
+        "filename": "go/src/infra/monitoring/analyzer/step/perf_device.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1148599
+      },
+      "writtenOn": "2016-09-02T22:50:26Z",
+      "side": 1,
+      "message": "Ooops. Done.",
+      "parentUuid": "d1c1e5c3_33e57232",
       "revId": "d8af02bb758fca701460bfe3d544c29c0207265d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -59,6 +95,24 @@
     },
     {
       "key": {
+        "uuid": "d1c1e5c3_0e700c6d",
+        "filename": "go/src/infra/monitoring/analyzer/step/perf_device.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1148599
+      },
+      "writtenOn": "2016-09-02T22:50:26Z",
+      "side": 1,
+      "message": "Nope, it\u0027s a byte, because it\u0027s one character.",
+      "parentUuid": "d1c1e5c3_93dc2669",
+      "revId": "d8af02bb758fca701460bfe3d544c29c0207265d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d1c1e5c3_1e883d1d",
         "filename": "go/src/infra/monitoring/analyzer/step/perf_device.go",
         "patchSetId": 4
@@ -70,6 +124,24 @@
       "writtenOn": "2016-09-02T17:22:49Z",
       "side": 1,
       "message": "if Devices was map[int]bool{} you wouldn\u0027t need contains(), no? Or is the order important?",
+      "revId": "d8af02bb758fca701460bfe3d544c29c0207265d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d1c1e5c3_eef930b3",
+        "filename": "go/src/infra/monitoring/analyzer/step/perf_device.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1148599
+      },
+      "writtenOn": "2016-09-02T22:50:26Z",
+      "side": 1,
+      "message": "Nope. Didn\u0027t exactly do this, but good idea! Done.",
+      "parentUuid": "d1c1e5c3_1e883d1d",
       "revId": "d8af02bb758fca701460bfe3d544c29c0207265d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
