@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d1c1e5c3_ced1d421",
+        "filename": "bootstrap/cipd/cipd_linux_amd64.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2016-09-02T22:51:38Z",
+      "side": 1,
+      "message": "actually, maybe\n\ninfra/nodejs/nodejs\n\nassuming we may have more nodejs stuff in the future (and it\u0027s not really a tool)",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 11
+      },
+      "revId": "33ebc360839d87011d1a521a0af300d77595d4b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
