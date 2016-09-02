@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d1c1e5c3_ab7baa1b",
+        "filename": "appengine/monorail/static/js/tracker/predict.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2016-09-02T20:19:13Z",
+      "side": 1,
+      "message": "http://caniuse.com/#search\u003dconst says that safari only handles const when not in strict mode.",
+      "revId": "1b2fc84929827e7b08e7211dcd997f19ac0de0e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
