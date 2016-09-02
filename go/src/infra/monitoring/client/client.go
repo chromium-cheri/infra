@@ -156,9 +156,6 @@ func (r *reader) Build(master *messages.MasterLocation, builder string, buildNum
 	}
 
 	if code == 404 {
-		if !master.Internal() {
-			return nil, fmt.Errorf("Error (%d) fetching %s. Not retrying", code, URL)
-		}
 
 		expvars.Add("DirectPoll", 1)
 		defer expvars.Add("DirectPoll", -1)
@@ -237,10 +234,6 @@ func (r *reader) BuildExtract(masterURL *messages.MasterLocation) (*messages.Bui
 	}
 
 	if code == 404 {
-		if !masterURL.Internal() {
-			return nil, fmt.Errorf("Error (%d) fetching %s. Not retrying", code, URL)
-		}
-
 		URL = fmt.Sprintf("%s/json", masterURL.String())
 		expvars.Add("DirectPoll", 1)
 		defer expvars.Add("DirectPoll", -1)
