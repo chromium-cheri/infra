@@ -25,6 +25,24 @@
     },
     {
       "key": {
+        "uuid": "312fa172_e785c207",
+        "filename": "config/tricium.cfg",
+        "patchSetId": 5
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1159394
+      },
+      "writtenOn": "2016-09-02T05:55:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5105f548_b33ba228",
+      "revId": "dd83e75d704e12f421c2fb5c6285bf30e7158263",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "91ff6d6b_d5944e93",
         "filename": "go/src/infra/tricium/proto/tricium.proto",
         "patchSetId": 5
@@ -42,6 +60,24 @@
     },
     {
       "key": {
+        "uuid": "91668dcf_5a957534",
+        "filename": "go/src/infra/tricium/proto/tricium.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1159394
+      },
+      "writtenOn": "2016-09-02T05:55:15Z",
+      "side": 1,
+      "message": "I fully understood your suggestion, but decided to add more spacing than requested. However, after more consideration/investigation, I think I agree with you. Removed some spacing.",
+      "parentUuid": "91ff6d6b_d5944e93",
+      "revId": "dd83e75d704e12f421c2fb5c6285bf30e7158263",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "11f37dac_1160ae03",
         "filename": "go/src/infra/tricium/proto/tricium.proto",
         "patchSetId": 5
@@ -53,6 +89,24 @@
       "writtenOn": "2016-09-01T13:36:29Z",
       "side": 1,
       "message": "ditto",
+      "revId": "dd83e75d704e12f421c2fb5c6285bf30e7158263",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "91668dcf_3a88c11d",
+        "filename": "go/src/infra/tricium/proto/tricium.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1159394
+      },
+      "writtenOn": "2016-09-02T05:55:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "11f37dac_1160ae03",
       "revId": "dd83e75d704e12f421c2fb5c6285bf30e7158263",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -82,6 +136,24 @@
     },
     {
       "key": {
+        "uuid": "b11ab155_a37bba1b",
+        "filename": "go/src/infra/tricium/proto/tricium.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1159394
+      },
+      "writtenOn": "2016-09-02T05:55:15Z",
+      "side": 1,
+      "message": "I think you are right that ALLCAPS should be used here. Updated.\n\nFor the generated names, I would prefer not to add wordy prefixes and I think there is another option. I reorganized the definitions to move enum names to messages. This also makes better use of the package name. The earlier tricium.Tricium.ENABLED is now tricium.TaskDef.State.ENABLED, and tricium.Tricium.None is tricium.Data.None.",
+      "parentUuid": "7104b94d_512cf457",
+      "revId": "dd83e75d704e12f421c2fb5c6285bf30e7158263",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "111c5dae_c62e6244",
         "filename": "go/src/infra/tricium/tricium.cfg",
         "patchSetId": 5
@@ -99,6 +171,24 @@
         "endLine": 34,
         "endChar": 1
       },
+      "revId": "dd83e75d704e12f421c2fb5c6285bf30e7158263",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7182f983_e18066fa",
+        "filename": "go/src/infra/tricium/tricium.cfg",
+        "patchSetId": 5
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1159394
+      },
+      "writtenOn": "2016-09-02T05:55:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "111c5dae_c62e6244",
       "revId": "dd83e75d704e12f421c2fb5c6285bf30e7158263",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -146,6 +236,42 @@
     },
     {
       "key": {
+        "uuid": "91668dcf_7a92394f",
+        "filename": "go/src/infra/tricium/tricium.cfg",
+        "patchSetId": 5
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1159394
+      },
+      "writtenOn": "2016-09-02T05:55:15Z",
+      "side": 1,
+      "message": "That slipped in there by mistake. Thanks.",
+      "parentUuid": "d163a525_37bf9283",
+      "revId": "dd83e75d704e12f421c2fb5c6285bf30e7158263",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "16fd3327_7e765137",
+        "filename": "go/src/infra/tricium/tricium.cfg",
+        "patchSetId": 5
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1159394
+      },
+      "writtenOn": "2016-09-02T05:55:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "111c5dae_26ebf6dc",
+      "revId": "dd83e75d704e12f421c2fb5c6285bf30e7158263",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5105f548_d332a648",
         "filename": "go/src/infra/tricium/tricium.cfg",
         "patchSetId": 5
@@ -169,6 +295,24 @@
     },
     {
       "key": {
+        "uuid": "1191bdce_fe9c815f",
+        "filename": "go/src/infra/tricium/tricium.cfg",
+        "patchSetId": 5
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1159394
+      },
+      "writtenOn": "2016-09-02T05:55:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5105f548_d332a648",
+      "revId": "dd83e75d704e12f421c2fb5c6285bf30e7158263",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d163a525_d7329e48",
         "filename": "go/src/infra/tricium/tricium.cfg",
         "patchSetId": 5
@@ -186,6 +330,24 @@
         "endLine": 79,
         "endChar": 1
       },
+      "revId": "dd83e75d704e12f421c2fb5c6285bf30e7158263",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "318881a4_ff9c7f5f",
+        "filename": "go/src/infra/tricium/tricium.cfg",
+        "patchSetId": 5
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1159394
+      },
+      "writtenOn": "2016-09-02T05:55:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d163a525_d7329e48",
       "revId": "dd83e75d704e12f421c2fb5c6285bf30e7158263",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
