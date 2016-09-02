@@ -1,0 +1,95 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d1c1e5c3_7309aad0",
+        "filename": "go/src/infra/monitoring/analyzer/step/perf_device.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2016-09-02T17:22:49Z",
+      "side": 1,
+      "message": "What are some example strings that match the pattern this is looking for?",
+      "revId": "d8af02bb758fca701460bfe3d544c29c0207265d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d1c1e5c3_33e57232",
+        "filename": "go/src/infra/monitoring/analyzer/step/perf_device.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2016-09-02T17:22:49Z",
+      "side": 1,
+      "message": "Does this do what you intend? TrimRight doesn\u0027t care about the order of the runes in cutset, or even check if they\u0027re all present.\nhttps://play.golang.org/p/37LW72mmRf",
+      "revId": "d8af02bb758fca701460bfe3d544c29c0207265d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d1c1e5c3_93dc2669",
+        "filename": "go/src/infra/monitoring/analyzer/step/perf_device.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2016-09-02T17:22:49Z",
+      "side": 1,
+      "message": "is affinity not a string already?",
+      "range": {
+        "startLine": 28,
+        "startChar": 34,
+        "endLine": 28,
+        "endChar": 42
+      },
+      "revId": "d8af02bb758fca701460bfe3d544c29c0207265d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d1c1e5c3_1e883d1d",
+        "filename": "go/src/infra/monitoring/analyzer/step/perf_device.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2016-09-02T17:22:49Z",
+      "side": 1,
+      "message": "if Devices was map[int]bool{} you wouldn\u0027t need contains(), no? Or is the order important?",
+      "revId": "d8af02bb758fca701460bfe3d544c29c0207265d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d1c1e5c3_33e61207",
+        "filename": "go/src/infra/monitoring/analyzer/step/perf_device.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2016-09-02T17:22:49Z",
+      "side": 1,
+      "message": "It seems like finding a needle in a haystack could be really easy if you\u0027re willing to use fire and/or a magnet.",
+      "revId": "d8af02bb758fca701460bfe3d544c29c0207265d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
