@@ -154,6 +154,24 @@
     },
     {
       "key": {
+        "uuid": "91668dcf_9a5aad54",
+        "filename": "go/src/infra/tricium/proto/tricium.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2016-09-02T14:00:28Z",
+      "side": 1,
+      "message": "Hm. I haven\u0027t see it used like this before, but I like your suggestion.",
+      "parentUuid": "b11ab155_a37bba1b",
+      "revId": "dd83e75d704e12f421c2fb5c6285bf30e7158263",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "111c5dae_c62e6244",
         "filename": "go/src/infra/tricium/tricium.cfg",
         "patchSetId": 5
