@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d1c1e5c3_73c1aa8f",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/elements/som-app.html",
+        "patchSetId": 1
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2016-09-02T16:41:14Z",
+      "side": 1,
+      "message": "space btw : and middle",
+      "revId": "7c2512cfe7732b055801d3710deaf89defc07ce1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d1c1e5c3_13b4b63d",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/elements/som-app.html",
+        "patchSetId": 1
+      },
+      "lineNbr": 471,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2016-09-02T16:41:14Z",
+      "side": 1,
+      "message": "extra newline",
+      "revId": "7c2512cfe7732b055801d3710deaf89defc07ce1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
