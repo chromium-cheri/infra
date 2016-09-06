@@ -47,6 +47,7 @@ from services import cachemanager_svc
 from services import client_config_svc
 
 from sitewide import custom_404
+from sitewide import ecatcher
 from sitewide import groupadmin
 from sitewide import groupcreate
 from sitewide import groupdetail
@@ -292,6 +293,7 @@ class ServletRegistry(object):
         urls.GROUP_LIST: grouplist.GroupList,
         urls.GROUP_DELETE: grouplist.GroupList,
         urls.HOTLIST_CREATE: hotlistcreate.HotlistCreate,
+        urls.ECATCHER: ecatcher.ECatcher,
         })
 
     self._SetupUserServlets({
