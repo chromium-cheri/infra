@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d6f8fb8b_35edd2b6",
+        "filename": "appengine/monorail/sitewide/ecatcher.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2016-09-06T23:44:59Z",
+      "side": 1,
+      "message": "Isn\u0027t there already another system called ecatcher? Is this potentially confusing?",
+      "revId": "6b9b6df93f3f63292cdecc18e6052bc93cae7cd8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d6f8fb8b_55217e0e",
+        "filename": "appengine/monorail/sitewide/ecatcher.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2016-09-06T23:44:59Z",
+      "side": 1,
+      "message": "the POSTs can contain multiple errors, due to the throttling. This should probably increment by the sum of all values across all signatures in the POST.",
+      "revId": "6b9b6df93f3f63292cdecc18e6052bc93cae7cd8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d6f8fb8b_d5be0ead",
+        "filename": "appengine/monorail/sitewide/ecatcher.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2016-09-06T23:44:59Z",
+      "side": 1,
+      "message": "nit: here and elsewhere, no blank lines at end of file",
+      "revId": "6b9b6df93f3f63292cdecc18e6052bc93cae7cd8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d6f8fb8b_95392631",
+        "filename": "appengine/monorail/static/js/ecatcher.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2016-09-06T23:44:59Z",
+      "side": 1,
+      "message": "The way I\u0027m reading this block, the following sequence is possible:\n0ms: catch an error, flush it\n10ms: catch an error, setTimeout for 2010ms\n1990ms: catch an error, clear timeout, setTimeout for 3990ms\n2000ms: no more errors thrown my some miracle\n2010ms: nothing happens because timer cleared\n3990ms: error from 10ms finally flushed after nearly 4s instead of 2s (error from 1990ms also flushed, but who cares).\n\nSeems like better would be to not clear the timeout, and only set a new timeout if one isn\u0027t currently set. That way, errors would be flushed at most 2s after they are caught, or possibly sooner if another error is caught and the system realizes it has been more than 2s since the last flush. Not that I have any idea how to actually do that. And my understanding might be totally wrong anyway.\n\nOr maybe setTimeout for (THRESHOLD_MS - (now - last))?",
+      "revId": "6b9b6df93f3f63292cdecc18e6052bc93cae7cd8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
