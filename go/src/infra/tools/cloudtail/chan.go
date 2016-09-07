@@ -11,14 +11,19 @@ import (
 	"fmt"
 	"strings"
 
+	"golang.org/x/net/context"
+
 	"github.com/luci/luci-go/common/logging"
 )
 
-// drainChannel reads non-empty log lines from a channel (until it is closed),
-// extracts logging metadata from them (severity, timestamp, etc) via given
-// parser and pushes log entries to the push buffer. Doesn't return errors: use
-// buf.Stop() to check for any errors during sending.
-func drainChannel(src chan string, parser LogParser, buf PushBuffer, logger logging.Logger) {
+// drainChannel reads log lines from the channel and pushes them to the buffer.
+//
+// If reads non-empty log lines from a channel (until it is closed), extracts
+// logging metadata from them (severity, timestamp, etc) via the given parser
+// and pushes log entries to the push buffer.
+//
+// Doesn't return errors: use buf.Stop() to check for any errors during sending.
+func drainChannel(ctx context.Context, src chan string, parser LogParser, buf PushBuffer) {
 	batch := []Entry(nil)
 
 	// Helper function to parse log line into an Entry and add it to 'batch'.
@@ -29,17 +34,13 @@ func drainChannel(src chan string, parser LogParser, buf PushBuffer, logger logg
 		}
 		entry := parser.ParseLogLine(line)
 		if entry == nil {
-			if logger != nil {
-				logger.Errorf("skipping line, unrecognized format: %s", line)
-			}
+			logging.Errorf(ctx, "skipping line, unrecognized format: %s", line)
 			return
 		}
 		if entry.InsertID == "" {
 			insertID, err := computeInsertID(entry)
 			if err != nil {
-				if logger != nil {
-					logger.Errorf("skipping line, can't compute insertId: %s", err)
-				}
+				logging.Errorf(ctx, "skipping line, can't compute insertId: %s", err)
 				return
 			}
 			entry.InsertID = insertID
@@ -50,6 +51,10 @@ func drainChannel(src chan string, parser LogParser, buf PushBuffer, logger logg
 	line := ""
 	alive := true
 
+	// Note: ignore ctx.Done() here, since we don't want to block the pipeline
+	// when context is canceled. Instead we'll run the loop as usual, but
+	// buf.Send() would just drop the entries (since the context is canceled).
+	// That way we don't block the producer and let it finish what it's doing.
 	for alive {
 		// Wait for the first entry.
 		line, alive = <-src
@@ -58,7 +63,7 @@ func drainChannel(src chan string, parser LogParser, buf PushBuffer, logger logg
 		}
 		addEntry(line)
 
-		// Fetch the rest of them in non blocking way.
+		// Fetch the rest of them in a non blocking way.
 		blocks := false
 		for alive && !blocks {
 			select {
@@ -73,8 +78,8 @@ func drainChannel(src chan string, parser LogParser, buf PushBuffer, logger logg
 
 		// Send them all.
 		if len(batch) != 0 {
-			buf.Add(batch)
-			batch = nil
+			buf.Send(ctx, batch)
+			batch = batch[:0] // clear it, but reuse the capacity
 		}
 	}
 }

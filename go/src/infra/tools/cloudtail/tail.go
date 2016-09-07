@@ -11,8 +11,10 @@ import (
 	"path/filepath"
 	"time"
 
-	"github.com/luci/luci-go/common/logging"
+	"golang.org/x/net/context"
 	"gopkg.in/fsnotify.v1"
+
+	"github.com/luci/luci-go/common/logging"
 
 	"infra/tools/cloudtail/internal"
 )
@@ -34,9 +36,6 @@ type TailerOptions struct {
 
 	// Parser converts text lines into log entries, default is StdParser().
 	Parser LogParser
-
-	// Logger is used for local tailer own log messages.
-	Logger logging.Logger
 
 	// SeekToEnd is true to seek to file's end before tailing.
 	SeekToEnd bool
@@ -68,7 +67,12 @@ type Tailer struct {
 
 // NewTailer spawn a goroutine that watches a file for changes and pushes
 // new lines to the buffer.
-func NewTailer(opts TailerOptions) (*Tailer, error) {
+//
+// Context cancellation disables the pipeline (all read logs are dropped), but
+// Stop() must be called anyway. Use context cancellation (followed by Stop
+// and Wait) as a hard abort, and Stop() + Wait() with still active context as
+// a graceful shutdown that flushes the entries.
+func NewTailer(ctx context.Context, opts TailerOptions) (*Tailer, error) {
 	var err error
 	opts.Path, err = filepath.Abs(opts.Path)
 	if err != nil {
@@ -76,9 +80,6 @@ func NewTailer(opts TailerOptions) (*Tailer, error) {
 	}
 	if opts.Parser == nil {
 		opts.Parser = StdParser()
-	}
-	if opts.Logger == nil {
-		opts.Logger = logging.Null
 	}
 	if opts.RotationCheckPeriod == 0 {
 		opts.RotationCheckPeriod = DefaultRotationCheckPeriod
@@ -100,9 +101,9 @@ func NewTailer(opts TailerOptions) (*Tailer, error) {
 	var changeSignal chan checkType
 	if !opts.UsePolling {
 		var err error
-		changeSignal, err = signalOnChanges(opts.Path, opts.Logger, opts.PollingPeriod, tailer.stopping)
+		changeSignal, err = signalOnChanges(ctx, opts.Path, opts.PollingPeriod, tailer.stopping)
 		if err != nil {
-			opts.Logger.Warningf("Failed to initialize fsnotify, polling instead: %s", err)
+			logging.Warningf(ctx, "Failed to initialize fsnotify, polling instead: %s", err)
 		}
 	}
 	if changeSignal == nil {
@@ -138,7 +139,7 @@ func NewTailer(opts TailerOptions) (*Tailer, error) {
 			// Read new lines, push them downstream (via 'source' channel).
 			err := poller.Poll(checkExistence, source, tailer.stopping)
 			if err != nil && !os.IsNotExist(err) {
-				opts.Logger.Errorf("tail error: %s", err)
+				logging.Errorf(ctx, "tail error: %s", err)
 			}
 
 			// Wake up periodically to make os.Stat check to detect file truncation.
@@ -178,23 +179,27 @@ func NewTailer(opts TailerOptions) (*Tailer, error) {
 			}
 		}
 	}()
-	go drainChannel(source, opts.Parser, opts.PushBuffer, opts.Logger)
+
+	// Note: canceled context here would cause all logs from 'source' to be simply
+	// dropped.
+	go drainChannel(ctx, source, opts.Parser, opts.PushBuffer)
 
 	return tailer, nil
 }
 
 // Stop asynchronously notifies tailer to stop. Panics if called twice.
-func (t *Tailer) Stop() error {
+func (t *Tailer) Stop() {
 	close(t.stopping)
-	return nil
 }
 
 // Wait waits for the tailer to be in stopped state (i.e. no more messages
-// will be pushed to the buffer). There still can be unsent messages in-flight
-// in PushBuffer though.
-func (t *Tailer) Wait() error {
-	<-t.stopped
-	return nil
+// will be pushed to the buffer) or until the context cancellation. There still
+// can be unsent messages in-flight in PushBuffer though.
+func (t *Tailer) Wait(ctx context.Context) {
+	select {
+	case <-t.stopped:
+	case <-ctx.Done():
+	}
 }
 
 /// File state poller.
@@ -229,6 +234,8 @@ func (p *filePoller) Init(seekToEnd bool, readBufferLen int) {
 }
 
 // Poll reads all new lines since last call to Poll and pushes them to 'sink'.
+//
+// Exits ASAP if 'stop' channel is closed.
 func (p *filePoller) Poll(checkExistence bool, sink chan string, stop chan struct{}) error {
 	// Slow code path (doing extra os.Stat) if there's suspicion the file has
 	// been moved.
@@ -254,11 +261,21 @@ func (p *filePoller) Poll(checkExistence bool, sink chan string, stop chan struc
 			if !exists || !os.SameFile(p.stat, stat) || stat.Size() < p.offset {
 				p.readLines(sink, stop)
 				if len(p.incompleteLine) != 0 {
-					sink <- string(p.incompleteLine)
+					select {
+					case sink <- string(p.incompleteLine):
+					case <-stop:
+					}
 				}
 				p.reset()
 			}
 		}
+	}
+
+	// Stopped already? Don't bother reopening the file.
+	select {
+	case <-stop:
+		return nil
+	default:
 	}
 
 	if p.file == nil {
@@ -305,10 +322,6 @@ func (p *filePoller) reset() {
 }
 
 func (p *filePoller) readLines(sink chan string, stop chan struct{}) {
-	// Read as much as possible. Check 'stop' signal only before reading next
-	// block: that way we don't have to deal with read but unparsed data later.
-	// It assumes len(p.buf) is relatively small (so outer 'for' loop spins
-	// relatively fast).
 loop:
 	for {
 		select {
@@ -333,10 +346,16 @@ loop:
 			buf = buf[idx+1:] // skip '\n' itself
 			// Avoid uselessly copying newLine into new buffer.
 			if p.incompleteLine == nil {
-				sink <- string(newLine)
+				select {
+				case sink <- string(newLine):
+				case <-stop:
+				}
 			} else {
 				p.incompleteLine = append(p.incompleteLine, newLine...)
-				sink <- string(p.incompleteLine)
+				select {
+				case sink <- string(p.incompleteLine):
+				case <-stop:
+				}
 				p.incompleteLine = nil
 			}
 		}
@@ -362,7 +381,10 @@ const (
 )
 
 // signalPeriodically returns a channel that receives normalCheck value each
-// 'interval' milliseconds. Can be used for dumb polling of the file state.
+// 'interval' milliseconds.
+//
+// Can be used for dumb polling of the file state.
+//
 // Returned channel closes when 'done' channel is closed.
 func signalPeriodically(interval time.Duration, done chan struct{}) chan checkType {
 	out := make(chan checkType)
@@ -381,11 +403,15 @@ func signalPeriodically(interval time.Duration, done chan struct{}) chan checkTy
 }
 
 // signalOnChanges returns a channel that receives some checkType whenever
-// file specified by 'path' changes. Caller must be prepared for false events,
-// for the file being unexpectedly missing and all other conditions.
-// Consider 'signalOnChanges' to be a smart version of 'signalPeriodically' that
-// Returned channel closes when 'done' channel is closed.
-func signalOnChanges(path string, logger logging.Logger, interval time.Duration, done chan struct{}) (chan checkType, error) {
+// file specified by 'path' changes.
+//
+// Caller must be prepared for false events, for the file being unexpectedly
+// missing and all other conditions. Consider 'signalOnChanges' to be a smart
+// version of 'signalPeriodically'.
+//
+// The returned channel closes when 'done' channel is closed. The context's
+// cancellation is ignored.
+func signalOnChanges(ctx context.Context, path string, interval time.Duration, done chan struct{}) (chan checkType, error) {
 	watcher, err := fsnotify.NewWatcher()
 	if err != nil {
 		return nil, err
@@ -401,7 +427,7 @@ func signalOnChanges(path string, logger logging.Logger, interval time.Duration,
 		spamLog := func(f string, args ...interface{}) {
 			msg := fmt.Sprintf(f, args...)
 			if lastLogMsg != msg {
-				logger.Debugf(msg)
+				logging.Debugf(ctx, msg)
 				lastLogMsg = msg
 			}
 		}

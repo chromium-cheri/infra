@@ -8,11 +8,11 @@ import (
 	"bufio"
 	"io"
 
-	"github.com/luci/luci-go/common/logging"
+	"golang.org/x/net/context"
+
 	"github.com/luci/luci-go/common/tsmon/field"
 	"github.com/luci/luci-go/common/tsmon/metric"
 	"github.com/luci/luci-go/common/tsmon/types"
-	"golang.org/x/net/context"
 )
 
 var (
@@ -24,26 +24,65 @@ var (
 		field.String("resource_id"))
 )
 
-// PipeFromReader reads log lines from io.Reader, parses them and pushes to
-// the buffer.
-func PipeFromReader(id ClientID, src io.Reader, parser LogParser, buf PushBuffer, ctx context.Context, lineBufferSize int) error {
-	scanner := bufio.NewScanner(src)
-	source := make(chan string, lineBufferSize)
+// PipeReader reads lines from io.Reader, parses and pushes them to the buffer.
+type PipeReader struct {
+	// ClientID identifies the log stream for monitoring.
+	ClientID ClientID
+
+	// Source is a reader to read logs from.
+	Source io.Reader
+
+	// PushBuffer knows how to forward log entries to the client.
+	PushBuffer PushBuffer
+
+	// Parser converts text lines into log entries, default is StdParser().
+	Parser LogParser
+
+	// LineBufferSize defines how many log lines to accumulate (if the flush is
+	// blocked) before starting to drop them.
+	//
+	// Default is 0, which means to never drop lines (stop reading from the
+	// source instead).
+	LineBufferSize int
+}
+
+// Run reads from the reader until EOF or until the context is closed.
+//
+// Returns error only if reading from io.Reader fails. On EOF or on context
+// cancellation returns nil.
+func (r *PipeReader) Run(ctx context.Context) error {
+	source := make(chan string, r.LineBufferSize)
+	result := make(chan error, 1)
+
 	go func() {
 		defer close(source)
+
+		scanner := bufio.NewScanner(r.Source)
+		defer func() {
+			result <- scanner.Err()
+			close(result)
+		}()
+
 		for scanner.Scan() {
-			if lineBufferSize == 0 {
-				source <- scanner.Text() // Blocking.
+			if r.LineBufferSize == 0 {
+				select {
+				case <-ctx.Done():
+					return
+				case source <- scanner.Text(): // Blocking.
+				}
 			} else {
 				select {
+				case <-ctx.Done():
+					return
 				case source <- scanner.Text():
 				default:
 					// The buffer is full - drop this log line rather than blocking the pipe.
-					droppedCounter.Add(ctx, 1, id.LogID, id.ResourceType, id.ResourceID)
+					droppedCounter.Add(ctx, 1, r.ClientID.LogID, r.ClientID.ResourceType, r.ClientID.ResourceID)
 				}
 			}
 		}
 	}()
-	drainChannel(source, parser, buf, logging.Get(ctx))
-	return scanner.Err()
+
+	drainChannel(ctx, source, r.Parser, r.PushBuffer)
+	return <-result
 }

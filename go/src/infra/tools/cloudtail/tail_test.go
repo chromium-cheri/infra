@@ -13,6 +13,8 @@ import (
 	"testing"
 	"time"
 
+	"golang.org/x/net/context"
+
 	. "github.com/smartystreets/goconvey/convey"
 )
 
@@ -43,9 +45,14 @@ func TestTailer(t *testing.T) {
 }
 
 func runTest(c C, opts TailerOptions) {
+	// This test is more like a smoke test (it uses real file system), do not
+	// mock the clock.
+	ctx := context.Background()
+
 	// Use buffered channel to avoid deadlocking if something goes wrong.
 	client := &fakeClient{ch: make(chan pushEntriesCall, 100)}
 	buf := NewPushBuffer(PushBufferOptions{Client: client, FlushTimeout: 1 * time.Millisecond})
+	buf.Start(ctx)
 
 	dir, err := ioutil.TempDir("", "cloudtail_test")
 	So(err, ShouldBeNil)
@@ -115,7 +122,7 @@ func runTest(c C, opts TailerOptions) {
 	opts.SeekToEnd = true
 	opts.RotationCheckPeriod = 50 * time.Millisecond
 	opts.initializedSignal = initializedSignal
-	tailer, err := NewTailer(opts)
+	tailer, err := NewTailer(ctx, opts)
 	So(err, ShouldBeNil)
 	<-initializedSignal
 
@@ -137,9 +144,9 @@ func runTest(c C, opts TailerOptions) {
 	putData(1000, manyLines)
 	putData(1, bigLine+"\n")
 
-	So(tailer.Stop(), ShouldBeNil)
-	So(tailer.Wait(), ShouldBeNil)
-	So(buf.Stop(nil), ShouldBeNil)
+	tailer.Stop()
+	tailer.Wait(ctx)
+	So(buf.Stop(ctx), ShouldBeNil)
 
 	text := []string{}
 	for _, e := range client.getEntries() {
