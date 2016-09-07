@@ -5,6 +5,7 @@
 import collections
 import hashlib
 import json
+import os
 import re
 
 from recipe_engine import recipe_api
@@ -133,7 +134,7 @@ class RecipeTryjobApi(recipe_api.RecipeApi):
     parsed = self.m.luci_config.parse_textproto(result['content'].split('\n'))
     return parsed
 
-  def _checkout_projects(self, root_dir, url_mapping, deps,
+  def _checkout_projects(self, root_dir, url_mapping, recipe_configs, deps,
                         downstream_projects, patches):
     """Checks out projects listed in projects into root_dir.
 
@@ -155,11 +156,15 @@ class RecipeTryjobApi(recipe_api.RecipeApi):
     # luci config project name to file system path of the checkout
     locations = {}
 
+    print 'PATCHES %s' % queue
     while queue:
       proj = queue.pop()
       if proj not in locations:
         locations[proj] = self._checkout_project(
             proj, url_mapping[proj], root_dir, patches.get(proj))
+
+        if not self._need_to_run_tests(recipe_configs[proj], locations[proj]):
+          continue
         projs_to_test.add(proj)
 
         for downstream in downstream_projects[proj]:
@@ -215,6 +220,25 @@ class RecipeTryjobApi(recipe_api.RecipeApi):
 
     self.m.bot_update.ensure_checkout(**kwargs)
     return repo_path
+
+  def _need_to_run_tests(self, proj_config, location):
+    EXPECTATION_RE = re.compile(r'.*\.expected/.*\.json')
+    result = self.m.git(
+        'diff', '--cached', '--name-only', stdout=self.m.raw_io.output(),
+        cwd=location)
+    files = result.stdout.splitlines()
+
+    if any(os.path.basename(name) == 'recipes.cfg' for name in files):
+      return True
+
+    recipes_dir = os.path.join(*get_recipes_path(proj_config))
+    recipes_files = filter(lambda name: name.startswith(recipes_dir), files)
+    if not recipes_files:
+      return False
+
+    expectation_files = filter(
+        lambda name: bool(EXPECTATION_RE.match(name)), recipes_files)
+    return any(expectation_files)
 
   def get_fail_build_info(self, downstream_projects, patches):
     fail_build = collections.defaultdict(lambda: True)
@@ -290,7 +314,7 @@ class RecipeTryjobApi(recipe_api.RecipeApi):
         downstream_projects, patches)
 
     projs_to_test, locations = self._checkout_projects(
-        root_dir, url_mapping, deps, downstream_projects, patches)
+        root_dir, url_mapping, recipe_configs, deps, downstream_projects, patches)
 
     bad_projects = []
     for proj in projs_to_test:
