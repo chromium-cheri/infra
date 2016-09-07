@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "56cecbf0_28b86bc3",
+        "filename": "recipes/recipe_modules/recipe_tryjob/api.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2016-09-07T23:14:11Z",
+      "side": 1,
+      "message": "probably don\u0027t really want print? it\u0027ll show up during training.\n\n(we probably need a recipe logging API that can do this sort of thing properly)",
+      "revId": "6236acc5856fd877a30b2aa0c501f994a4cd36ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "56cecbf0_68c26327",
+        "filename": "recipes/recipe_modules/recipe_tryjob/api.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2016-09-07T23:14:11Z",
+      "side": 1,
+      "message": "self.m.path.basename?",
+      "revId": "6236acc5856fd877a30b2aa0c501f994a4cd36ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "56cecbf0_08de47fb",
+        "filename": "recipes/recipe_modules/recipe_tryjob/api.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2016-09-07T23:14:11Z",
+      "side": 1,
+      "message": "self.m.path.join?\n\nshould get_recipes_path return a Path?",
+      "revId": "6236acc5856fd877a30b2aa0c501f994a4cd36ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "56cecbf0_a811fbc2",
+        "filename": "recipes/recipe_modules/recipe_tryjob/api.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2016-09-07T23:14:11Z",
+      "side": 1,
+      "message": "A bit clearer/shorter:\n\n  [name for name in files if name.startswith(recipes_dir)]",
+      "revId": "6236acc5856fd877a30b2aa0c501f994a4cd36ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
