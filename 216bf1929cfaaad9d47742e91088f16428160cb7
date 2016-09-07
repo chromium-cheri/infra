@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "96e76324_b27fe005",
+        "filename": "appengine/monorail/sitewide/ecatcher.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2016-09-07T16:49:06Z",
+      "side": 1,
+      "message": "ecatcher has another meaning inside google. Could we go with something like ClientMonitor instead?\n\nAlso, I would consider this a framework servlet, not sitewide.  Framework is for things that make the app work and help us operate it, whereas sitewide is for parts of the application that the users see that is not part of a project.",
+      "revId": "216bf1929cfaaad9d47742e91088f16428160cb7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "96e76324_9284dc0c",
+        "filename": "appengine/monorail/sitewide/ecatcher.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2016-09-07T16:49:06Z",
+      "side": 1,
+      "message": "print still needed?",
+      "revId": "216bf1929cfaaad9d47742e91088f16428160cb7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "96e76324_929dfc5a",
+        "filename": "appengine/monorail/static/js/ecatcher.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2016-09-07T16:49:06Z",
+      "side": 1,
+      "message": "This file could be under static/js/framework.\n\nMaybe this function could be defined in a file where it could be reused.  I thought that there was a similar debounce function in your component prediction UI.",
+      "revId": "216bf1929cfaaad9d47742e91088f16428160cb7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "96e76324_32c2d026",
+        "filename": "appengine/monorail/static/js/ecatcher.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2016-09-07T16:49:06Z",
+      "side": 1,
+      "message": "You should use CS_doPost() because it handles token refresh.",
+      "revId": "216bf1929cfaaad9d47742e91088f16428160cb7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
