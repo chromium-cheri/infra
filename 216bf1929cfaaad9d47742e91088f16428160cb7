@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "f645ffe5_c3b3aaa1",
+        "filename": "appengine/monorail/sitewide/ecatcher.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2016-09-07T22:50:22Z",
+      "side": 1,
+      "message": "changed name to clientmon.ClientMonitor and put it in framework.",
+      "parentUuid": "96e76324_b27fe005",
+      "revId": "216bf1929cfaaad9d47742e91088f16428160cb7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "96e76324_9284dc0c",
         "filename": "appengine/monorail/sitewide/ecatcher.py",
         "patchSetId": 3
@@ -30,6 +48,24 @@
       "writtenOn": "2016-09-07T16:49:06Z",
       "side": 1,
       "message": "print still needed?",
+      "revId": "216bf1929cfaaad9d47742e91088f16428160cb7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f645ffe5_63a9762d",
+        "filename": "appengine/monorail/sitewide/ecatcher.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2016-09-07T22:50:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "96e76324_9284dc0c",
       "revId": "216bf1929cfaaad9d47742e91088f16428160cb7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "96e76324_72a9782d",
+        "filename": "appengine/monorail/static/js/ecatcher.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2016-09-07T22:50:22Z",
+      "side": 1,
+      "message": "Moved it to static/js/framework.\n\nAgree they look similar but debouncing is different from throttling. Debouncing is for \"wait until this flurry of events is over before taking action\", and throttling is \"call this function at most n times a second\"\n\nThey do use a similar technique of wrapping another function though.",
+      "parentUuid": "96e76324_929dfc5a",
+      "revId": "216bf1929cfaaad9d47742e91088f16428160cb7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "96e76324_32c2d026",
         "filename": "appengine/monorail/static/js/ecatcher.js",
         "patchSetId": 3
@@ -64,6 +118,24 @@
       "writtenOn": "2016-09-07T16:49:06Z",
       "side": 1,
       "message": "You should use CS_doPost() because it handles token refresh.",
+      "revId": "216bf1929cfaaad9d47742e91088f16428160cb7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f645ffe5_63573622",
+        "filename": "appengine/monorail/static/js/ecatcher.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2016-09-07T22:50:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "96e76324_32c2d026",
       "revId": "216bf1929cfaaad9d47742e91088f16428160cb7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
