@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "d6f8fb8b_c0b76ed4",
+        "filename": "appengine/chrome_infra_packages/cipd/acl.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1131920
+      },
+      "writtenOn": "2016-09-07T01:04:37Z",
+      "side": 1,
+      "message": "I\u0027ll come back to this in another CL.",
+      "parentUuid": "d6f8fb8b_6fc82d18",
+      "range": {
+        "startLine": 75,
+        "startChar": 0,
+        "endLine": 75,
+        "endChar": 30
+      },
+      "revId": "39d4671627a3355958c84663e014f1bc39fc0036",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d6f8fb8b_8ff75954",
         "filename": "appengine/chrome_infra_packages/cipd/impl.py",
         "patchSetId": 2
@@ -36,6 +60,30 @@
       "writtenOn": "2016-09-06T21:02:34Z",
       "side": 1,
       "message": "nit: make it {1,300} or something, just to avoid possible abuse (datastore key ID length is limited by 1500 bytes).",
+      "range": {
+        "startLine": 136,
+        "startChar": 45,
+        "endLine": 136,
+        "endChar": 46
+      },
+      "revId": "39d4671627a3355958c84663e014f1bc39fc0036",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d6f8fb8b_40ed3eb5",
+        "filename": "appengine/chrome_infra_packages/cipd/impl.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1131920
+      },
+      "writtenOn": "2016-09-07T01:04:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d6f8fb8b_8ff75954",
       "range": {
         "startLine": 136,
         "startChar": 45,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "d6f8fb8b_60ecbab7",
+        "filename": "appengine/chrome_infra_packages/cipd/impl.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 1121,
+      "author": {
+        "id": 1131920
+      },
+      "writtenOn": "2016-09-07T01:04:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d6f8fb8b_2f8c65e5",
+      "range": {
+        "startLine": 1119,
+        "startChar": 0,
+        "endLine": 1121,
+        "endChar": 0
+      },
+      "revId": "39d4671627a3355958c84663e014f1bc39fc0036",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d6f8fb8b_6faf8d35",
         "filename": "appengine/chrome_infra_packages/cipd/impl.py",
         "patchSetId": 2
@@ -82,6 +154,30 @@
       "writtenOn": "2016-09-06T21:02:34Z",
       "side": 1,
       "message": "nit: add doc string comment documenting format of the key\n\nalso \n_use_cache \u003d False\n_use_memcache \u003d False\n\nto speed up writes in exchange for slightly slower reads",
+      "range": {
+        "startLine": 1123,
+        "startChar": 0,
+        "endLine": 1123,
+        "endChar": 30
+      },
+      "revId": "39d4671627a3355958c84663e014f1bc39fc0036",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d6f8fb8b_c025ae1c",
+        "filename": "appengine/chrome_infra_packages/cipd/impl.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 1123,
+      "author": {
+        "id": 1131920
+      },
+      "writtenOn": "2016-09-07T01:04:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d6f8fb8b_6faf8d35",
       "range": {
         "startLine": 1123,
         "startChar": 0,
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "d6f8fb8b_a0222210",
+        "filename": "appengine/chrome_infra_packages/cipd/impl.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 1132,
+      "author": {
+        "id": 1131920
+      },
+      "writtenOn": "2016-09-07T01:04:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d6f8fb8b_4fb4518a",
+      "range": {
+        "startLine": 1132,
+        "startChar": 4,
+        "endLine": 1132,
+        "endChar": 21
+      },
+      "revId": "39d4671627a3355958c84663e014f1bc39fc0036",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d6f8fb8b_8f53d933",
         "filename": "appengine/chrome_infra_packages/cipd/impl.py",
         "patchSetId": 2
@@ -128,6 +248,30 @@
       "writtenOn": "2016-09-06T21:02:34Z",
       "side": 1,
       "message": "I was proposing to make it \u0027...:\u003cindex\u003e:\u003cMAX_COUNTER_SHARDS\u003e\u0027\n\nThat way we can reshard (change MAX_COUNTER_SHARDS) in a cleaner way. Though I now see that it\u0027s harmless in this case to just increase MAX_COUNTER_SHARDS at any time without changing entities (not decrease though).\n\nIn some other cases (in other apps I used datstore sharding) increasing number of shards requires some special handling, and so adding number of total shards to the key makes life easier.\n\n100 is probably good enough for the foreseeable future, so whatever.",
+      "range": {
+        "startLine": 1138,
+        "startChar": 31,
+        "endLine": 1138,
+        "endChar": 44
+      },
+      "revId": "39d4671627a3355958c84663e014f1bc39fc0036",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d6f8fb8b_2000f260",
+        "filename": "appengine/chrome_infra_packages/cipd/impl.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 1138,
+      "author": {
+        "id": 1131920
+      },
+      "writtenOn": "2016-09-07T01:04:37Z",
+      "side": 1,
+      "message": "I\u0027ll add the MAX_COUNTER_SHARDS in anyway just so we have the possibility of resharding later.",
+      "parentUuid": "d6f8fb8b_8f53d933",
       "range": {
         "startLine": 1138,
         "startChar": 31,
