@@ -103,6 +103,7 @@ import webapp2
 
 from google.appengine import runtime
 from google.appengine.api import datastore_errors
+from google.appengine.api import memcache
 from google.appengine.ext import ndb
 
 from components import auth
@@ -140,6 +141,9 @@ DIGEST_ALGO = 'SHA1'
 
 # Total number of counter shards per counter.
 MAX_COUNTER_SHARDS = 100
+
+# Time in seconds to cache counter values.
+COUNTER_CACHE_TIME_SECS = 120  # 2 minutes.
 
 
 # Information about extract CIPD client binary, see get_client_binary_info.
@@ -823,7 +827,13 @@ class RepoService(object):
       entity.update_ts = now
     entity.put()
 
-  def read_counter(self, package_name, instance_id, counter_name):
+  def read_counter(self, package_name, instance_id, counter_name, use_cache):
+    memcache_key = counter_memcache_key(package_name, instance_id, counter_name)
+    if use_cache:
+      value = memcache.get(memcache_key)
+      if value is not None:
+        return value
+
     shards = ndb.get_multi(
         counter_shard_key(package_name, instance_id, counter_name, index)
         for index in xrange(0, MAX_COUNTER_SHARDS))
@@ -842,6 +852,7 @@ class RepoService(object):
         merged.updated_ts = merge_ts(
             merged.updated_ts, shard.updated_ts, operator.gt)
 
+    memcache.set(memcache_key, merged, time=COUNTER_CACHE_TIME_SECS)
     return merged
 
 
@@ -1126,6 +1137,11 @@ def counter_shard_key(package_name, instance_id, counter_name, shard_index):
   return ndb.Key(CounterShard, '%s:%s:%s:%d:%d' % (
       package_name, instance_id, counter_name, shard_index,
       MAX_COUNTER_SHARDS), parent=None)
+
+
+def counter_memcache_key(package_name, instance_id, counter_name):
+  """Returns memcache key for the counter."""
+  return 'counter:%s:%s:%s' % (package_name, instance_id, counter_name)
 
 
 ################################################################################

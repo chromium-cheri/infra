@@ -9,6 +9,7 @@ import StringIO
 import unittest
 import zipfile
 
+from google.appengine.api import memcache
 from google.appengine.ext import ndb
 from testing_utils import testing
 
@@ -746,7 +747,7 @@ class TestRepoService(testing.AppengineTestCase):
     self.assertTrue(set(['a'*40, 'b'*40, 'c'*40]).issuperset(res))
 
   def test_read_missing_counter(self):
-    counter = self.service.read_counter('a/b', 'a'*40, 'test.counter')
+    counter = self.service.read_counter('a/b', 'a'*40, 'test.counter', False)
     self.assertEqual(0, counter.value)
     self.assertIsNone(counter.created_ts)
     self.assertIsNone(counter.updated_ts)
@@ -755,7 +756,7 @@ class TestRepoService(testing.AppengineTestCase):
     self.mock(utils, 'utcnow', lambda: datetime.datetime(2014, 1, 1))
 
     self.service.increment_counter('a/b', 'a'*40, 'test.counter', 0)
-    counter = self.service.read_counter('a/b', 'a'*40, 'test.counter')
+    counter = self.service.read_counter('a/b', 'a'*40, 'test.counter', False)
     self.assertEqual(0, counter.value)
     self.assertEqual(datetime.datetime(2014, 1, 1), counter.created_ts)
     self.assertEqual(datetime.datetime(2014, 1, 1), counter.updated_ts)
@@ -770,7 +771,7 @@ class TestRepoService(testing.AppengineTestCase):
     self.mock(utils, 'utcnow', lambda: datetime.datetime(2014, 1, 3))
     self.service.increment_counter('a/b', 'a'*40, 'test.counter', 1)
 
-    counter = self.service.read_counter('a/b', 'a'*40, 'test.counter')
+    counter = self.service.read_counter('a/b', 'a'*40, 'test.counter', False)
     self.assertEqual(3, counter.value)
     self.assertEqual(datetime.datetime(2014, 1, 1), counter.created_ts)
     self.assertEqual(datetime.datetime(2014, 1, 3), counter.updated_ts)
@@ -781,10 +782,37 @@ class TestRepoService(testing.AppengineTestCase):
     self.service.increment_counter('a/b', 'a'*40, 'test.counter', 1)
     self.service.increment_counter('a/b', 'a'*40, 'test.counter', 1)
 
-    counter = self.service.read_counter('a/b', 'a'*40, 'test.counter')
+    counter = self.service.read_counter('a/b', 'a'*40, 'test.counter', False)
     self.assertEqual(2, counter.value)
     self.assertEqual(datetime.datetime(2014, 1, 1), counter.created_ts)
     self.assertEqual(datetime.datetime(2014, 1, 1), counter.updated_ts)
+
+  def test_increment_counter_with_cache(self):
+    self.mock(utils, 'utcnow', lambda: datetime.datetime(2014, 1, 1))
+    self.service.increment_counter('a/b', 'a'*40, 'test.counter', 1)
+
+    # First read sets the value in the cache, even when use_cache=False.
+    counter = self.service.read_counter('a/b', 'a'*40, 'test.counter', False)
+    self.assertEqual(1, counter.value)
+    self.assertEqual(datetime.datetime(2014, 1, 1), counter.created_ts)
+    self.assertEqual(datetime.datetime(2014, 1, 1), counter.updated_ts)
+
+    self.mock(utils, 'utcnow', lambda: datetime.datetime(2014, 1, 2))
+    self.service.increment_counter('a/b', 'a'*40, 'test.counter', 1)
+
+    # Second read gets the cached value again.
+    counter = self.service.read_counter('a/b', 'a'*40, 'test.counter', True)
+    self.assertEqual(1, counter.value)
+    self.assertEqual(datetime.datetime(2014, 1, 1), counter.created_ts)
+    self.assertEqual(datetime.datetime(2014, 1, 1), counter.updated_ts)
+
+    memcache.flush_all()
+
+    # Flushing the cache gives us the latest value.
+    counter = self.service.read_counter('a/b', 'a'*40, 'test.counter', True)
+    self.assertEqual(2, counter.value)
+    self.assertEqual(datetime.datetime(2014, 1, 1), counter.created_ts)
+    self.assertEqual(datetime.datetime(2014, 1, 2), counter.updated_ts)
 
 
 class MockedCASService(object):

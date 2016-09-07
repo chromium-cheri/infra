@@ -443,6 +443,15 @@ class IncrementCounterResponse(messages.Message):
   error_message = messages.StringField(2, required=False)
 
 
+class ReadCounterConsistency(messages.Enum):
+  # Read the latest value of the counter.
+  CONSISTENT = 1
+
+  # Read some value of the counter that's no staler than 2 minutes.
+  # This is the default.  Much faster than CONSISTENT.
+  BOUNDED_STALENESS = 2
+
+
 class ReadCounterResponse(messages.Message):
   """Results of readCounter call."""
   status = messages.EnumField(Status, 1, required=True)
@@ -1218,7 +1227,9 @@ class PackageRepositoryApi(remote.Service):
           message_types.VoidMessage,
           package_name=messages.StringField(1, required=True),
           instance_id=messages.StringField(2, required=True),
-          counter_name=messages.StringField(3, required=True)),
+          counter_name=messages.StringField(3, required=True),
+          consistency=messages.EnumField(ReadCounterConsistency, 4,
+              default=ReadCounterConsistency.BOUNDED_STALENESS)),
       ReadCounterResponse,
       path='counter',
       http_method='GET',
@@ -1229,6 +1240,7 @@ class PackageRepositoryApi(remote.Service):
     package_name = validate_package_name(request.package_name)
     instance_id = validate_instance_id(request.instance_id)
     counter_name = validate_counter_name(request.counter_name)
+    use_cache = request.consistency == ReadCounterConsistency.BOUNDED_STALENESS
 
     caller = auth.get_current_identity()
     if not acl.can_read_counter(package_name, caller):
@@ -1238,7 +1250,8 @@ class PackageRepositoryApi(remote.Service):
     counter = self.service.read_counter(
         package_name=package_name,
         instance_id=instance_id,
-        counter_name=counter_name)
+        counter_name=counter_name,
+        use_cache=use_cache)
 
     response = ReadCounterResponse(value=counter.value)
     if counter.created_ts is not None:
