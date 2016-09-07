@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d6f8fb8b_e09f0afc",
+        "filename": "go/src/infra/tools/cloudtail/buffer.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1131920
+      },
+      "writtenOn": "2016-09-07T01:40:05Z",
+      "side": 1,
+      "message": "wasn\u0027t *flushed* successfully",
+      "range": {
+        "startLine": 74,
+        "startChar": 23,
+        "endLine": 74,
+        "endChar": 24
+      },
+      "revId": "6294f7e105fc9594ac9f8a95f9301773e0f9e7ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d6f8fb8b_60695aee",
+        "filename": "go/src/infra/tools/cloudtail/buffer.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1131920
+      },
+      "writtenOn": "2016-09-07T01:40:05Z",
+      "side": 1,
+      "message": "logging.WithError(err).Errorf(ctx, \"dropping %d log entries\", len(e))",
+      "range": {
+        "startLine": 156,
+        "startChar": 2,
+        "endLine": 156,
+        "endChar": 66
+      },
+      "revId": "6294f7e105fc9594ac9f8a95f9301773e0f9e7ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
