@@ -19,6 +19,52 @@
     },
     {
       "key": {
+        "uuid": "d6f8fb8b_3577926b",
+        "filename": "appengine/monorail/sitewide/ecatcher.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1131920
+      },
+      "writtenOn": "2016-09-07T00:26:49Z",
+      "side": 1,
+      "message": "Add a description kwarg too.",
+      "range": {
+        "startLine": 20,
+        "startChar": 21,
+        "endLine": 20,
+        "endChar": 34
+      },
+      "revId": "6b9b6df93f3f63292cdecc18e6052bc93cae7cd8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d6f8fb8b_95876646",
+        "filename": "appengine/monorail/sitewide/ecatcher.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1131920
+      },
+      "writtenOn": "2016-09-07T00:26:49Z",
+      "side": 1,
+      "message": "What type is it?\n(it might be obvious but this kind of thing really bugs me when grokking new Python code, and grepping for \"mr\" probably won\u0027t help me)",
+      "range": {
+        "startLine": 26,
+        "startChar": 6,
+        "endLine": 26,
+        "endChar": 8
+      },
+      "revId": "6b9b6df93f3f63292cdecc18e6052bc93cae7cd8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d6f8fb8b_55217e0e",
         "filename": "appengine/monorail/sitewide/ecatcher.py",
         "patchSetId": 2
@@ -47,6 +93,52 @@
       "writtenOn": "2016-09-06T23:44:59Z",
       "side": 1,
       "message": "nit: here and elsewhere, no blank lines at end of file",
+      "revId": "6b9b6df93f3f63292cdecc18e6052bc93cae7cd8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d6f8fb8b_d5160e02",
+        "filename": "appengine/monorail/static/js/ecatcher.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1131920
+      },
+      "writtenOn": "2016-09-07T00:26:49Z",
+      "side": 1,
+      "message": "Also add a comment briefly saying what this does.",
+      "range": {
+        "startLine": 1,
+        "startChar": 1,
+        "endLine": 1,
+        "endChar": 9
+      },
+      "revId": "6b9b6df93f3f63292cdecc18e6052bc93cae7cd8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d6f8fb8b_552b3e3f",
+        "filename": "appengine/monorail/static/js/ecatcher.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1131920
+      },
+      "writtenOn": "2016-09-07T00:26:49Z",
+      "side": 1,
+      "message": "This needs a copyright header right?",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 1
+      },
       "revId": "6b9b6df93f3f63292cdecc18e6052bc93cae7cd8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
