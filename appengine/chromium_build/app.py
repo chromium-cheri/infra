@@ -44,6 +44,7 @@ DEFAULT_MASTERS_TO_MERGE = [
   'chromium.chrome',
   'chromium.memory',
   'chromium.webkit',
+  'chromium.android',
 ]
 
 
@@ -992,6 +993,13 @@ URLS = [
     'postsave': console_merger,
     'maxage': 30,  # 30 secs
   },
+  {
+    'remoteurl': 'http://build.chromium.org/p/chromium.android/console',
+    'localpath': 'chromium.android/console',
+    'postfetch': [console_handler, parse_master],
+    'postsave': console_merger,
+    'maxage': 30,  # 30 secs
+  },
 
   # Tree status URL.
   {
@@ -1064,6 +1072,11 @@ URLS = [
   {
     'remoteurl': 'http://build.chromium.org/p/chromium.win/default.css',
     'localpath': 'chromium.win/default.css',
+    'maxage': 15*60,  # 15 mins
+  },
+  {
+    'remoteurl': 'http://build.chromium.org/p/chromium.android/default.css',
+    'localpath': 'chromium.android/default.css',
     'maxage': 15*60,  # 15 mins
   },
 
@@ -1262,6 +1275,14 @@ URLS = [
         ('http://build.chromium.org/p/chromium.win/'
          'horizontal_one_box_per_builder'),
     'localpath': 'chromium.win/horizontal_one_box_per_builder',
+    'postfetch': one_box_handler,
+    'maxage': 30,  # 30 secs
+  },
+  {
+    'remoteurl':
+        ('http://build.chromium.org/p/chromium.android/'
+         'horizontal_one_box_per_builder'),
+    'localpath': 'chromium.android/horizontal_one_box_per_builder',
     'postfetch': one_box_handler,
     'maxage': 30,  # 30 secs
   },
