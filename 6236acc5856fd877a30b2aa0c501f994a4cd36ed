@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "966683cf_032b9440",
+        "filename": "recipes/recipe_modules/recipe_tryjob/api.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1148599
+      },
+      "writtenOn": "2016-09-08T19:27:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "56cecbf0_28b86bc3",
+      "revId": "6236acc5856fd877a30b2aa0c501f994a4cd36ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "56cecbf0_68c26327",
         "filename": "recipes/recipe_modules/recipe_tryjob/api.py",
         "patchSetId": 1
@@ -30,6 +48,24 @@
       "writtenOn": "2016-09-07T23:14:11Z",
       "side": 1,
       "message": "self.m.path.basename?",
+      "revId": "6236acc5856fd877a30b2aa0c501f994a4cd36ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "966683cf_23109808",
+        "filename": "recipes/recipe_modules/recipe_tryjob/api.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1148599
+      },
+      "writtenOn": "2016-09-08T19:27:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "56cecbf0_68c26327",
       "revId": "6236acc5856fd877a30b2aa0c501f994a4cd36ed",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "966683cf_430d8ceb",
+        "filename": "recipes/recipe_modules/recipe_tryjob/api.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1148599
+      },
+      "writtenOn": "2016-09-08T19:27:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "56cecbf0_08de47fb",
+      "revId": "6236acc5856fd877a30b2aa0c501f994a4cd36ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "56cecbf0_a811fbc2",
         "filename": "recipes/recipe_modules/recipe_tryjob/api.py",
         "patchSetId": 1
@@ -64,6 +118,24 @@
       "writtenOn": "2016-09-07T23:14:11Z",
       "side": 1,
       "message": "A bit clearer/shorter:\n\n  [name for name in files if name.startswith(recipes_dir)]",
+      "revId": "6236acc5856fd877a30b2aa0c501f994a4cd36ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "966683cf_631a9028",
+        "filename": "recipes/recipe_modules/recipe_tryjob/api.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1148599
+      },
+      "writtenOn": "2016-09-08T19:27:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "56cecbf0_a811fbc2",
       "revId": "6236acc5856fd877a30b2aa0c501f994a4cd36ed",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
