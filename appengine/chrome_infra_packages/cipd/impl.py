@@ -96,13 +96,16 @@ import collections
 import hashlib
 import json
 import logging
+import math
 import operator
 import random
 import re
+import time
 import webapp2
 
 from google.appengine import runtime
 from google.appengine.api import datastore_errors
+from google.appengine.api import memcache
 from google.appengine.ext import ndb
 
 from components import auth
@@ -140,6 +143,9 @@ DIGEST_ALGO = 'SHA1'
 
 # Total number of counter shards per counter.
 MAX_COUNTER_SHARDS = 100
+
+# Time in seconds to cache counter values.
+COUNTER_CACHE_TIME_SECS = 30
 
 
 # Information about extract CIPD client binary, see get_client_binary_info.
@@ -820,10 +826,39 @@ class RepoService(object):
           updated_ts=now)
     else:
       entity.value += delta
-      entity.update_ts = now
+      entity.updated_ts = now
     entity.put()
 
-  def read_counter(self, package_name, instance_id, counter_name):
+  def should_expire_early(self, ttl, expiry_ts,
+                          time_fn=time.time, random_fn=random.random):
+    """Decides whether to expire a cache entry early to avoid cache stampedes.
+
+    As described in:
+    https://en.wikipedia.org/wiki/Cache_stampede#Probabilistic_early_expiration
+
+    Args:
+      ttl: Expiry time of the cache entry in seconds.
+      expiry_ts: The unix timestamp that the cache entry will expire.
+      time_fn: Function that returns the current unix timestamp now.
+      random_fn: Function that returns a random number in [0.0, 1.0).
+    """
+    r = random_fn()
+    if r == 0:  # Don't call math.log(0.0).
+      return True
+
+    return time_fn() - math.log(r) * ttl > expiry_ts
+
+  def read_counter(self, package_name, instance_id, counter_name, use_cache,
+                   time_fn=time.time, random_fn=random.random):
+    memcache_key = counter_memcache_key(package_name, instance_id, counter_name)
+    if use_cache:
+      cache_entry = memcache.get(memcache_key)
+      if cache_entry is not None:
+        value, expiry = cache_entry
+        if not self.should_expire_early(COUNTER_CACHE_TIME_SECS, expiry,
+                                        time_fn=time_fn, random_fn=random_fn):
+          return value
+
     shards = ndb.get_multi(
         counter_shard_key(package_name, instance_id, counter_name, index)
         for index in xrange(0, MAX_COUNTER_SHARDS))
@@ -842,6 +877,8 @@ class RepoService(object):
         merged.updated_ts = merge_ts(
             merged.updated_ts, shard.updated_ts, operator.gt)
 
+    expiry = time_fn() + COUNTER_CACHE_TIME_SECS
+    memcache.set(memcache_key, (merged, expiry), time=COUNTER_CACHE_TIME_SECS)
     return merged
 
 
@@ -1126,6 +1163,11 @@ def counter_shard_key(package_name, instance_id, counter_name, shard_index):
   return ndb.Key(CounterShard, '%s:%s:%s:%d:%d' % (
       package_name, instance_id, counter_name, shard_index,
       MAX_COUNTER_SHARDS), parent=None)
+
+
+def counter_memcache_key(package_name, instance_id, counter_name):
+  """Returns memcache key for the counter."""
+  return 'counter:%s:%s:%s' % (package_name, instance_id, counter_name)
 
 
 ################################################################################
