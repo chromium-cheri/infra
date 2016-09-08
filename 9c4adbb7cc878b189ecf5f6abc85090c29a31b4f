@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "966683cf_49512d63",
+        "filename": "appengine/monorail/predict/Dockerfile",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2016-09-08T18:30:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "966683cf_490ccd98",
+      "revId": "9c4adbb7cc878b189ecf5f6abc85090c29a31b4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "966683cf_a9ec89ba",
         "filename": "appengine/monorail/predict/README.md",
         "patchSetId": 1
@@ -30,6 +48,24 @@
       "writtenOn": "2016-09-08T18:21:11Z",
       "side": 1,
       "message": "nit: 80 character lines",
+      "revId": "9c4adbb7cc878b189ecf5f6abc85090c29a31b4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "966683cf_c9c29dfa",
+        "filename": "appengine/monorail/predict/README.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2016-09-08T18:30:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "966683cf_a9ec89ba",
       "revId": "9c4adbb7cc878b189ecf5f6abc85090c29a31b4f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "966683cf_e9c76107",
+        "filename": "appengine/monorail/predict/README.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2016-09-08T18:30:09Z",
+      "side": 1,
+      "message": "ITYM TODO: write documentation for those batch jobs, then link to it. :)",
+      "parentUuid": "966683cf_c9f1bd95",
+      "revId": "9c4adbb7cc878b189ecf5f6abc85090c29a31b4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "966683cf_4923ed16",
         "filename": "appengine/monorail/predict/README.md",
         "patchSetId": 1
@@ -70,6 +124,24 @@
     },
     {
       "key": {
+        "uuid": "966683cf_49cf6d1d",
+        "filename": "appengine/monorail/predict/README.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2016-09-08T18:30:09Z",
+      "side": 1,
+      "message": "The latter, though we could probably map it into the monorail.appspot.com space with dispatch.yaml if that\u0027s preferable.",
+      "parentUuid": "966683cf_4923ed16",
+      "revId": "9c4adbb7cc878b189ecf5f6abc85090c29a31b4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "966683cf_09fad55d",
         "filename": "appengine/monorail/predict/README.md",
         "patchSetId": 1
@@ -81,6 +153,24 @@
       "writtenOn": "2016-09-08T18:21:11Z",
       "side": 1,
       "message": "gunicorn?",
+      "revId": "9c4adbb7cc878b189ecf5f6abc85090c29a31b4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "966683cf_69f5114a",
+        "filename": "appengine/monorail/predict/README.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2016-09-08T18:30:09Z",
+      "side": 1,
+      "message": "IDK it\u0027s what they Flexible Runtime docs recommend. Just running it with python means you only get one instance of the server process.  Gunicorn is a \"pre-fork worker model\" that can manage multiple server processes: http://docs.gunicorn.org/en/stable/index.html",
+      "parentUuid": "966683cf_09fad55d",
       "revId": "9c4adbb7cc878b189ecf5f6abc85090c29a31b4f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
