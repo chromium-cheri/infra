@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "966683cf_49404d36",
+        "filename": "appengine/chrome_infra_packages/cipd/impl.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 832,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2016-09-08T18:59:20Z",
+      "side": 1,
+      "message": "nit: move it outside the class",
+      "range": {
+        "startLine": 832,
+        "startChar": 6,
+        "endLine": 832,
+        "endChar": 25
+      },
+      "revId": "a8deb7e61e10da640b15c969a7e4fea023cf74bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "966683cf_297159a1",
+        "filename": "appengine/chrome_infra_packages/cipd/impl.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 849,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2016-09-08T18:59:20Z",
+      "side": 1,
+      "message": "I usually use simpler linear rule, so I have no intuition for exponential rule, but I have a feeling that it\u0027s better to set beta\u003d0.5 or even less there.\n\nThe wiki article doesn\u0027t specify the base of the logarithm (is it e or 2?), so their claim about beta\u003d1 working best is somewhat moot :)\n\nI mean, the average of math.log(r) for r in uniform[0, 1] is \"-1\". I think it favors early expiration too much.",
+      "range": {
+        "startLine": 849,
+        "startChar": 21,
+        "endLine": 849,
+        "endChar": 40
+      },
+      "revId": "a8deb7e61e10da640b15c969a7e4fea023cf74bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "966683cf_098ad56f",
+        "filename": "appengine/chrome_infra_packages/cipd/impl.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 1170,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2016-09-08T18:59:20Z",
+      "side": 1,
+      "message": "nit: \u0027counter:v1:%s:%s:%s\u0027\n\nso we can bump \u0027v1\u0027 if we change the format of the memcache entry",
+      "range": {
+        "startLine": 1170,
+        "startChar": 10,
+        "endLine": 1170,
+        "endChar": 26
+      },
+      "revId": "a8deb7e61e10da640b15c969a7e4fea023cf74bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
