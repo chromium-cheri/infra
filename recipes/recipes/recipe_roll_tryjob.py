@@ -194,6 +194,7 @@ def GenTests(api):
       api.override_step_data("build tests", retcode=1)
   )
 
+  # Failing is allowed, because of the tryjob bypass reason
   yield (
       api.test('three_patches_fail_ok') +
       api.luci_config.get_projects(('recipe_engine', 'build', 'depot_tools')) +
@@ -223,7 +224,8 @@ def GenTests(api):
       api.override_step_data(
           'parse description (2)', api.json.output(
               {'Recipe-Tryjob-Bypass-Reason': []})) +
-      api.override_step_data("build tests", retcode=1)
+      api.override_step_data("build tests", retcode=1) +
+      api.whitelist('$result')
   )
 
   yield (
@@ -247,7 +249,8 @@ def GenTests(api):
           'parse description', api.json.output({})) +
       api.override_step_data(
           'git_cl description (recipe_engine)', stdout=api.raw_io.output(
-              "foo"))
+              "foo")) +
+      api.whitelist('build tests')
   )
 
   yield (
