@@ -129,7 +129,54 @@ def GenTests(api):
               "")) +
       api.override_step_data(
           'parse description', api.json.output(
-              {}))
+              {})) +
+      api.override_step_data(
+          'git diff', stdout=api.raw_io.output(
+              "scripts/slave/foo.expected/a.json"))
+  )
+
+  yield (
+      api.test('one_patch_no_test') +
+      api.luci_config.get_projects(('recipe_engine', 'build')) +
+      api.luci_config.get_project_config(
+          'build', 'recipes.cfg',
+          api.recipe_tryjob.make_recipe_config('build')) +
+      api.luci_config.get_project_config(
+          'recipe_engine', 'recipes.cfg',
+          api.recipe_tryjob.make_recipe_config('recipe_engine')) +
+      api.properties(patches="build:https://fake.code.review/123456#ps1") +
+      api.override_step_data(
+          'git_cl description (build)', stdout=api.raw_io.output(
+              "")) +
+      api.override_step_data(
+          'parse description', api.json.output(
+              {})) +
+      api.override_step_data(
+          'git diff', stdout=api.raw_io.output(
+              "other_thing.py")) +
+      api.whitelist('no build tests')
+  )
+
+  yield (
+      api.test('one_patch_test_recipes_cfg') +
+      api.luci_config.get_projects(('recipe_engine', 'build')) +
+      api.luci_config.get_project_config(
+          'build', 'recipes.cfg',
+          api.recipe_tryjob.make_recipe_config('build')) +
+      api.luci_config.get_project_config(
+          'recipe_engine', 'recipes.cfg',
+          api.recipe_tryjob.make_recipe_config('recipe_engine')) +
+      api.properties(patches="build:https://fake.code.review/123456#ps1") +
+      api.override_step_data(
+          'git_cl description (build)', stdout=api.raw_io.output(
+              "")) +
+      api.override_step_data(
+          'parse description', api.json.output(
+              {})) +
+      api.override_step_data(
+          'git diff', stdout=api.raw_io.output(
+              "infra/config/recipes.cfg")) +
+      api.whitelist('build tests')
   )
 
   yield (
@@ -160,7 +207,13 @@ def GenTests(api):
               {})) +
       api.override_step_data(
           'parse description (2)', api.json.output(
-              {}))
+              {})) +
+      api.override_step_data(
+          'git diff', stdout=api.raw_io.output(
+              "scripts/slave/foo.expected/a.json")) +
+      api.override_step_data(
+          'git diff (2)', stdout=api.raw_io.output(
+              "scripts/slave/foo.expected/a.json"))
   )
 
   # Failing a test is not allowed, because no bypass reason is given.
@@ -194,6 +247,12 @@ def GenTests(api):
           'parse description (2)', api.json.output(
               {})) +
       api.override_step_data("build tests", retcode=1) +
+      api.override_step_data(
+          'git diff', stdout=api.raw_io.output(
+              "scripts/slave/foo.expected/a.json")) +
+      api.override_step_data(
+          'git diff (2)', stdout=api.raw_io.output(
+              "scripts/slave/foo.expected/a.json")) +
       api.whitelist('$result')
   )
 
@@ -228,6 +287,12 @@ def GenTests(api):
           'parse description (2)', api.json.output(
               {'Recipe-Tryjob-Bypass-Reason': []})) +
       api.override_step_data("build tests", retcode=1) +
+      api.override_step_data(
+          'git diff', stdout=api.raw_io.output(
+              "scripts/slave/foo.expected/a.json")) +
+      api.override_step_data(
+          'git diff (2)', stdout=api.raw_io.output(
+              "scripts/slave/foo.expected/a.json")) +
       api.whitelist('$result')
   )
 
@@ -253,6 +318,9 @@ def GenTests(api):
       api.override_step_data(
           'git_cl description (recipe_engine)', stdout=api.raw_io.output(
               "foo")) +
+      api.override_step_data(
+          'git diff', stdout=api.raw_io.output(
+              "scripts/slave/foo.expected/a.json")) +
       api.whitelist('build tests')
   )
 
@@ -276,7 +344,10 @@ def GenTests(api):
               "")) +
       api.override_step_data(
           'parse description', api.json.output(
-              {}))
+              {})) +
+      api.override_step_data(
+          'git diff', stdout=api.raw_io.output(
+              "scripts/slave/foo.expected/a.json"))
   )
 
   yield (
@@ -300,6 +371,9 @@ def GenTests(api):
       api.override_step_data(
           'parse description', api.json.output(
               {})) +
+      api.override_step_data(
+          'git diff', stdout=api.raw_io.output(
+              "scripts/slave/foo.expected/a.json")) +
       api.whitelist('build tests')
   )
 
@@ -324,6 +398,9 @@ def GenTests(api):
       api.override_step_data(
           'parse description', api.json.output(
               {})) +
+      api.override_step_data(
+          'git diff', stdout=api.raw_io.output(
+              "scripts/slave/foo.expected/a.json")) +
       api.whitelist('build tests')
   )
 
@@ -349,6 +426,9 @@ def GenTests(api):
       api.override_step_data(
           'parse description', api.json.output(
               {})) +
+      api.override_step_data(
+          'git diff', stdout=api.raw_io.output(
+              "scripts/slave/foo.expected/a.json")) +
       api.whitelist('build tests')
   )
 
@@ -367,7 +447,7 @@ def GenTests(api):
       api.luci_config.get_project_config(
           'build', 'recipes.cfg',
           api.recipe_tryjob.make_recipe_config('build', [
-              'depot_tools', 'recipe_engine'])) +
+              'depot_tools', 'recipe_engine'], recipes_path='scripts/slave')) +
       api.luci_config.get_project_config(
           'build_limited_scripts_slave', 'recipes.cfg',
           api.recipe_tryjob.make_recipe_config('build_limited_scripts_slave', [
@@ -384,8 +464,10 @@ def GenTests(api):
       api.override_step_data(
           'parse description', api.json.output(
               {})) +
+      api.override_step_data(
+          'git diff', stdout=api.raw_io.output(
+              "scripts/slave/foo.expected/a.json")) +
       api.whitelist('build tests') +
       api.whitelist('build_limited_scripts_slave tests')
-
   )
 
