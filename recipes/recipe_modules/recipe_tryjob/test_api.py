@@ -6,15 +6,17 @@ from recipe_engine import recipe_test_api
 
 
 class RecipeTryjobTestApi(recipe_test_api.RecipeTestApi):
-  def make_recipe_config(self, name, deps=None):
+  def make_recipe_config(self, name, deps=None, recipes_path=None):
     if not deps:
       deps = []
+    if recipes_path == None:
+      recipes_path = 'infra/config'
 
     # Deps should be a list of project ids
     config = [
         'api_version: 1',
         'project_id: "%s"' % name,
-        'recipes_path: ""',
+        'recipes_path: "%s"' % recipes_path,
         '',
     ]
     for dep in deps:

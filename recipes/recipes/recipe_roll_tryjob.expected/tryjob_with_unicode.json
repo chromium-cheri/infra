@@ -3,7 +3,7 @@
     "cmd": [
       "python",
       "-u",
-      "[SLAVE_BUILD]/build/build/recipes.py",
+      "[SLAVE_BUILD]/build/build/infra/config/recipes.py",
       "--use-bootstrap",
       "-O",
       "recipe_engine=[SLAVE_BUILD]/recipe_engine/recipe_engine",

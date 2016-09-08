@@ -3,7 +3,7 @@
     "cmd": [
       "python",
       "-u",
-      "[SLAVE_BUILD]/build_limited_scripts_slave/build_limited_scripts_slave/recipes.py",
+      "[SLAVE_BUILD]/build_limited_scripts_slave/build_limited_scripts_slave/infra/config/recipes.py",
       "--use-bootstrap",
       "-O",
       "depot_tools=[SLAVE_BUILD]/depot_tools/depot_tools",
@@ -24,7 +24,7 @@
     "cmd": [
       "python",
       "-u",
-      "[SLAVE_BUILD]/build/build/recipes.py",
+      "[SLAVE_BUILD]/build/build/scripts/slave/recipes.py",
       "--use-bootstrap",
       "-O",
       "depot_tools=[SLAVE_BUILD]/depot_tools/depot_tools",
