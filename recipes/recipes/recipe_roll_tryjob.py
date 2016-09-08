@@ -247,7 +247,8 @@ def GenTests(api):
           'parse description', api.json.output({})) +
       api.override_step_data(
           'git_cl description (recipe_engine)', stdout=api.raw_io.output(
-              "foo"))
+              "foo")) +
+      api.whitelist('build tests')
   )
 
   yield (
