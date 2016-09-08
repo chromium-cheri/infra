@@ -1,0 +1,9 @@
+[
+  {
+    "cmd": [],
+    "name": "no build tests",
+    "~followup_annotations": [
+      "@@@STEP_TEXT@Skipped build tests, due to not having recipe changes.@@@"
+    ]
+  }
+]
