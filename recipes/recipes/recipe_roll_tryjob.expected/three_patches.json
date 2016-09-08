@@ -175,6 +175,17 @@
   },
   {
     "cmd": [
+      "git",
+      "diff",
+      "--cached",
+      "--name-only"
+    ],
+    "cwd": "[SLAVE_BUILD]/depot_tools/depot_tools",
+    "name": "git diff",
+    "stdout": "/path/to/tmp/"
+  },
+  {
+    "cmd": [
       "python",
       "-u",
       "\nimport sys, os\npath = sys.argv[1]\nmode = int(sys.argv[2])\nif not os.path.isdir(path):\n  if os.path.exists(path):\n    print \"%s exists but is not a dir\" % path\n    sys.exit(1)\n  os.makedirs(path, mode)\n",
@@ -245,6 +256,17 @@
   },
   {
     "cmd": [
+      "git",
+      "diff",
+      "--cached",
+      "--name-only"
+    ],
+    "cwd": "[SLAVE_BUILD]/build/build",
+    "name": "git diff (2)",
+    "stdout": "/path/to/tmp/"
+  },
+  {
+    "cmd": [
       "python",
       "-u",
       "\nimport sys, os\npath = sys.argv[1]\nmode = int(sys.argv[2])\nif not os.path.isdir(path):\n  if os.path.exists(path):\n    print \"%s exists but is not a dir\" % path\n    sys.exit(1)\n  os.makedirs(path, mode)\n",
@@ -311,7 +333,7 @@
     "cmd": [
       "python",
       "-u",
-      "[SLAVE_BUILD]/depot_tools/depot_tools/recipes.py",
+      "[SLAVE_BUILD]/depot_tools/depot_tools/infra/config/recipes.py",
       "--use-bootstrap",
       "-O",
       "recipe_engine=[SLAVE_BUILD]/recipe_engine/recipe_engine",
@@ -328,7 +350,7 @@
     "cmd": [
       "python",
       "-u",
-      "[SLAVE_BUILD]/build/build/recipes.py",
+      "[SLAVE_BUILD]/build/build/infra/config/recipes.py",
       "--use-bootstrap",
       "-O",
       "depot_tools=[SLAVE_BUILD]/depot_tools/depot_tools",

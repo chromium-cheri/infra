@@ -15,6 +15,9 @@ RECIPE_DEV_WORKFLOW_DOC_LINK = (
     'https://chromium.googlesource.com/external/github.com/luci/recipes-py/+/'
     'master/doc/workflow.md')
 
+# Matches changes to expectation files
+EXPECTATION_RE = re.compile(r'.*\.expected/.*\.json')
+
 def get_recipes_path(project_config):
   # Returns a tuple of the path components to traverse from the root of the repo
   # to get to the directory containing recipes.
@@ -133,7 +136,7 @@ class RecipeTryjobApi(recipe_api.RecipeApi):
     parsed = self.m.luci_config.parse_textproto(result['content'].split('\n'))
     return parsed
 
-  def _checkout_projects(self, root_dir, url_mapping, deps,
+  def _checkout_projects(self, root_dir, url_mapping, recipe_configs, deps,
                         downstream_projects, patches):
     """Checks out projects listed in projects into root_dir.
 
@@ -160,12 +163,18 @@ class RecipeTryjobApi(recipe_api.RecipeApi):
       if proj not in locations:
         locations[proj] = self._checkout_project(
             proj, url_mapping[proj], root_dir, patches.get(proj))
+
+        for upstream in deps.get(proj, set()):
+          to_checkout.add(upstream)
+
+        if patches.get(proj) and not self._should_run_tests(
+            recipe_configs[proj], locations[proj]):
+          continue
+
         projs_to_test.add(proj)
 
         for downstream in downstream_projects[proj]:
           queue.add(downstream)
-        for upstream in deps.get(proj, set()):
-          to_checkout.add(upstream)
 
     while to_checkout:
       proj = to_checkout.pop()
@@ -192,9 +201,6 @@ class RecipeTryjobApi(recipe_api.RecipeApi):
     repo_path = checkout_path.join(proj)
     self.m.file.makedirs('%s directory' % proj, repo_path)
 
-    # Not working yet, but maybe??
-    #api.file.rmtree('clean old %s repo' % proj, checkout_path)
-
     config = self.m.gclient.make_config(CACHE_DIR=root_dir.join("__cache_dir"))
     soln = config.solutions.add()
     soln.name = proj
@@ -215,6 +221,30 @@ class RecipeTryjobApi(recipe_api.RecipeApi):
 
     self.m.bot_update.ensure_checkout(**kwargs)
     return repo_path
+
+  def _should_run_tests(self, proj_config, location):
+    """Determines if we need to test a project.
+
+    Looks at the cached git changes (if we have a patch, there will be cached
+    git changes), and analyzes the list of files present. If there are any
+    recipes.cfg changes, or any expectation changes, we run tests.
+    """
+    result = self.m.git(
+        'diff', '--cached', '--name-only', stdout=self.m.raw_io.output(),
+        cwd=location)
+    files = result.stdout.splitlines()
+
+    if any(self.m.path.basename(name) == 'recipes.cfg' for name in files):
+      return True
+
+    recipes_dir = self.m.path.join(*get_recipes_path(proj_config))
+    recipes_files = filter(lambda name: name.startswith(recipes_dir), files)
+    if not recipes_files:
+      return False
+
+    expectation_files = filter(
+        lambda name: bool(EXPECTATION_RE.match(name)), recipes_files)
+    return any(expectation_files)
 
   def get_fail_build_info(self, downstream_projects, patches):
     fail_build = collections.defaultdict(lambda: True)
@@ -290,7 +320,8 @@ class RecipeTryjobApi(recipe_api.RecipeApi):
         downstream_projects, patches)
 
     projs_to_test, locations = self._checkout_projects(
-        root_dir, url_mapping, deps, downstream_projects, patches)
+        root_dir, url_mapping, recipe_configs, deps, downstream_projects,
+        patches)
 
     bad_projects = []
     for proj in projs_to_test:
