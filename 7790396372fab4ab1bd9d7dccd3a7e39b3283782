@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "966683cf_e098566c",
+        "filename": "appengine/chrome_infra_packages/cipd/api.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 450,
+      "author": {
+        "id": 1131920
+      },
+      "writtenOn": "2016-09-08T07:03:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "96e76324_b5cd8a59",
+      "range": {
+        "startLine": 450,
+        "startChar": 57,
+        "endLine": 450,
+        "endChar": 67
+      },
+      "revId": "7790396372fab4ab1bd9d7dccd3a7e39b3283782",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "96e76324_b5e0ea8d",
         "filename": "appengine/chrome_infra_packages/cipd/impl.py",
         "patchSetId": 1
@@ -36,6 +60,30 @@
       "writtenOn": "2016-09-07T17:57:59Z",
       "side": 1,
       "message": "This will behave badly under the load. Multiple parallel requests would see the cached expired all at once and will all try to refresh it simultaneously. It will introduce sharp spikes in datastore calls each COUNTER_CACHE_TIME_SECS sec.\n\nOne way to deal with it is to probabilistically expire the cache slightly earlier, e.g. \n\nval, exp_ts \u003d get_from_cache(...)\nif not val or now() + random(...) \u003e exp_ts:\n  expired \u003d True\n\nif expired:\n  ...\n  put_to_cache((val, now() + EXP_TS), expiry\u003dEXP_TS)\n\n(You\u0027d have to store the expiration time in the memcache slot too. memcache.get() doesn\u0027t return it).\n\nThat way each request has a chance to initiate cache refresh earlier. Only the most unluckiest one will actually do it.\n\n(https://en.wikipedia.org/wiki/Cache_stampede#Probabilistic_early_expiration)",
+      "range": {
+        "startLine": 833,
+        "startChar": 6,
+        "endLine": 833,
+        "endChar": 40
+      },
+      "revId": "7790396372fab4ab1bd9d7dccd3a7e39b3283782",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "abff9e21_fb3f0fc2",
+        "filename": "appengine/chrome_infra_packages/cipd/impl.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 833,
+      "author": {
+        "id": 1131920
+      },
+      "writtenOn": "2016-09-08T07:03:21Z",
+      "side": 1,
+      "message": "Good thinking, done.",
+      "parentUuid": "96e76324_b5e0ea8d",
       "range": {
         "startLine": 833,
         "startChar": 6,
