@@ -951,3 +951,17 @@ ALTER TABLE Hotlist2User CHANGE role_name
 
 ALTER TABLE Invalidate CHANGE kind
   kind ENUM('user', 'project', 'issue', 'issue_id', 'hotlist');
+
+================================================================
+2016-09-07: First steps toward splitting Comment table
+
+CREATE TABLE CommentContent (
+  id INT NOT NULL AUTO_INCREMENT,
+  -- TODO(jrobbins) drop comment_id after Comment.commentcontent_id is added.
+  comment_id INT NOT NULL,  -- Note: no forign key reference.
+  content TEXT,
+  inbound_message TEXT,
+
+  PRIMARY KEY (id),
+  UNIQUE KEY (comment_id)  -- TODO: drop this too.
+) ENGINE=INNODB;
