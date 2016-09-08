@@ -4,6 +4,7 @@ DEPS = [
 
   'depot_tools/gclient',
   'depot_tools/git_cl',
+  'depot_tools/git',
   'depot_tools/bot_update',
   'depot_tools/tryserver',
 

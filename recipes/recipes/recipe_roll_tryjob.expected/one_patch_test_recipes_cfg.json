@@ -1,0 +1,17 @@
+[
+  {
+    "cmd": [
+      "python",
+      "-u",
+      "[SLAVE_BUILD]/build/build/recipes.py",
+      "--use-bootstrap",
+      "--package",
+      "[SLAVE_BUILD]/build/build/infra/config/recipes.cfg",
+      "simulation_test"
+    ],
+    "name": "build tests",
+    "~followup_annotations": [
+      "@@@STEP_LINK@reference builder@https://build.chromium.org/p/chromium.tools.build/builders/recipe-simulation_trusty64@@@"
+    ]
+  }
+]
