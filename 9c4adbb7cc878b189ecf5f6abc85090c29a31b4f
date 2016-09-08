@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "966683cf_490ccd98",
+        "filename": "appengine/monorail/predict/Dockerfile",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2016-09-08T18:21:11Z",
+      "side": 1,
+      "message": "nit: empty lines at ends of files",
+      "revId": "9c4adbb7cc878b189ecf5f6abc85090c29a31b4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "966683cf_a9ec89ba",
+        "filename": "appengine/monorail/predict/README.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2016-09-08T18:21:11Z",
+      "side": 1,
+      "message": "nit: 80 character lines",
+      "revId": "9c4adbb7cc878b189ecf5f6abc85090c29a31b4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "966683cf_c9f1bd95",
+        "filename": "appengine/monorail/predict/README.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2016-09-08T18:21:11Z",
+      "side": 1,
+      "message": "TODO: link to documentation for those batch jobs",
+      "revId": "9c4adbb7cc878b189ecf5f6abc85090c29a31b4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "966683cf_4923ed16",
+        "filename": "appengine/monorail/predict/README.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2016-09-08T18:21:11Z",
+      "side": 1,
+      "message": "Probably should have asked this before: would we rather have it be /_/predict instead, so that we can lock down access to everything in the /_/ pathspace? Or is that just overly complicated and not actually desired?\n\nOr wait -- because this is a separate module, is it only addressable as predict-dot-monorail.appspot.com? So we\u0027re not actually exposing monorail.appspot.com/_predict, we\u0027re only exposing that path on the specific predict-dot-monorail host?\n\nJust trying to make sure we\u0027re aware of our whole url pathspace and aware of what we\u0027re putting in it.",
+      "revId": "9c4adbb7cc878b189ecf5f6abc85090c29a31b4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "966683cf_09fad55d",
+        "filename": "appengine/monorail/predict/README.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2016-09-08T18:21:11Z",
+      "side": 1,
+      "message": "gunicorn?",
+      "revId": "9c4adbb7cc878b189ecf5f6abc85090c29a31b4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
