@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "abbcfece_36e9367c",
+        "filename": "infra/services/gnumbd/gnumbd.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 480,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2016-09-09T21:58:47Z",
+      "side": 0,
+      "message": "can we make sure that no repos currently processed by gnumbd have this set to true?",
+      "revId": "835a345668c7e50f1e1ab98d8840a42a34191cf5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
