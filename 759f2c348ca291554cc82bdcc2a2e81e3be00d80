@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "abbcfece_b6854609",
+        "filename": "recipes/recipe_modules/recipe_tryjob/api.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2016-09-09T21:34:56Z",
+      "side": 1,
+      "message": "what happens if the uploader forgets to re-train?\n\nwhat if there are no expectation changes in the upstream repo, but there are some in the downstream repos?",
+      "revId": "759f2c348ca291554cc82bdcc2a2e81e3be00d80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
