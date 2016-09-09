@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "966683cf_b78bffcd",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2016-09-09T00:45:29Z",
+      "side": 1,
+      "message": "also this is no longer valid",
+      "range": {
+        "startLine": 7,
+        "startChar": 38,
+        "endLine": 7,
+        "endChar": 47
+      },
+      "revId": "a8deb7e61e10da640b15c969a7e4fea023cf74bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "966683cf_49404d36",
         "filename": "appengine/chrome_infra_packages/cipd/impl.py",
         "patchSetId": 4
