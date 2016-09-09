@@ -65,6 +65,24 @@
     },
     {
       "key": {
+        "uuid": "abbcfece_79847f0d",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/elements/som-tree-status.html",
+        "patchSetId": 1
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2016-09-09T23:14:32Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "abbcfece_b6caa696",
+      "revId": "37426a389aafa55a842d1ceb5c22f47805a42b47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "abbcfece_565792c8",
         "filename": "go/src/infra/appengine/sheriff-o-matic/elements/som-tree-status.html",
         "patchSetId": 1
@@ -82,6 +100,24 @@
         "endLine": 182,
         "endChar": 36
       },
+      "revId": "37426a389aafa55a842d1ceb5c22f47805a42b47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "abbcfece_597fc305",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/elements/som-tree-status.html",
+        "patchSetId": 1
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2016-09-09T23:14:32Z",
+      "side": 1,
+      "message": "Added some comments.",
+      "parentUuid": "abbcfece_565792c8",
       "revId": "37426a389aafa55a842d1ceb5c22f47805a42b47",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -128,6 +164,24 @@
         "endLine": 172,
         "endChar": 50
       },
+      "revId": "37426a389aafa55a842d1ceb5c22f47805a42b47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "abbcfece_b6e0e6eb",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/test/som-tree-status-test.html",
+        "patchSetId": 1
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2016-09-09T23:14:32Z",
+      "side": 1,
+      "message": "Half of the fragments are commas, and the commas are between each of the email fragments.",
+      "parentUuid": "abbcfece_56d4f23b",
       "revId": "37426a389aafa55a842d1ceb5c22f47805a42b47",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
