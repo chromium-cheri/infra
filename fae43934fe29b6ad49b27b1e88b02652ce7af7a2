@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "966683cf_b7485fb3",
+        "filename": "appengine/monorail/search/frontendsearchpipeline.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 683,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2016-09-09T00:34:02Z",
+      "side": 1,
+      "message": "Could generate 90% of this string outside the loop, instead of doing the full format every iteration.",
+      "revId": "fae43934fe29b6ad49b27b1e88b02652ce7af7a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "966683cf_d74dd3c1",
+        "filename": "appengine/monorail/search/frontendsearchpipeline.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 685,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2016-09-09T00:34:02Z",
+      "side": 1,
+      "message": "Same here",
+      "revId": "fae43934fe29b6ad49b27b1e88b02652ce7af7a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
