@@ -16,6 +16,24 @@
       "revId": "835a345668c7e50f1e1ab98d8840a42a34191cf5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "abbcfece_d6dd622e",
+        "filename": "infra/services/gnumbd/gnumbd.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 480,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2016-09-09T22:44:36Z",
+      "side": 0,
+      "message": "Yep, we\u0027re safe.\nhttps://chromium.googlesource.com/chromium/src/+/refs/gnumbd-config/main/config.json\nhttps://chromium.googlesource.com/v8/v8/+/refs/gnumbd-config/main/config.json\nhttps://chromium.googlesource.com/external/webrtc/+/refs/gnumbd-config/main/config.json",
+      "parentUuid": "abbcfece_36e9367c",
+      "revId": "835a345668c7e50f1e1ab98d8840a42a34191cf5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
