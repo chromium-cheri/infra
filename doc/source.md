@@ -68,6 +68,12 @@ See [Contributing](contributing.md).
 
 ## Troubleshooting
 
+If you're a Googler and get authentication errors when running
+`fetch infra_internal` you may need to generate and populate a .gitcookies
+file. Visit chromium.googlesource.com/new-password and
+chrome-internal.googlesource.com/new-password, choose to authenticate only
+chromium.googlesource.com, and follow the provided directions.
+
 If you're not running a supported distribution, `fetch infra` will
 probably fail complaining that it cannot find some packages on Cloud
 Storage. This happens with architecture-dependent packages like numpy,
