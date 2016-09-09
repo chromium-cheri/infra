@@ -16,6 +16,24 @@
       "revId": "4a252bff08f59be0720002db6372d05091446788",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "abbcfece_334b0812",
+        "filename": "appengine/monorail/tracker/tracker_views.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 309,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2016-09-09T21:08:33Z",
+      "side": 1,
+      "message": "Dang you\u0027re right; I removed SVN autolinking at first and then decided not to, but didn\u0027t undo this bit of the diff. Whoops.",
+      "parentUuid": "8bff3a6b_72fdb8cc",
+      "revId": "4a252bff08f59be0720002db6372d05091446788",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
