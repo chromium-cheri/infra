@@ -492,7 +492,7 @@ func TestBuilderStepAlerts(t *testing.T) {
 				},
 				"fake.master/fake.builder/1": {
 					Number: 1,
-					Times:  []messages.EpochTime{0, 1},
+					Times:  []messages.EpochTime{2, 3},
 					Steps: []messages.Step{
 						{
 							Name:       "fake_step",
@@ -506,7 +506,7 @@ func TestBuilderStepAlerts(t *testing.T) {
 				},
 				"fake.master/fake.builder/2": {
 					Number: 2,
-					Times:  []messages.EpochTime{0, 1},
+					Times:  []messages.EpochTime{4, 5},
 					Steps: []messages.Step{
 						{
 							Name:       "fake_step",
@@ -520,7 +520,7 @@ func TestBuilderStepAlerts(t *testing.T) {
 				},
 				"fake.master/fake.builder/3": {
 					Number: 3,
-					Times:  []messages.EpochTime{0, 1},
+					Times:  []messages.EpochTime{5, 6},
 					Steps: []messages.Step{
 						{
 							Name:       "fake_step",
@@ -537,6 +537,7 @@ func TestBuilderStepAlerts(t *testing.T) {
 					Type:     messages.AlertBuildFailure,
 					Body:     "",
 					Severity: reliableFailureSev,
+					Time:     5,
 					Extension: messages.BuildFailure{
 						Builders: []messages.AlertedBuilder{
 							{
@@ -557,7 +558,6 @@ func TestBuilderStepAlerts(t *testing.T) {
 								Repo: "chromium",
 								Positions: []string{
 									"refs/heads/master@{#291569}",
-									"refs/heads/master@{#291570}",
 								},
 							},
 						},
@@ -587,7 +587,7 @@ func TestBuilderStepAlerts(t *testing.T) {
 				},
 				"fake.master/fake.builder/1": {
 					Number: 1,
-					Times:  []messages.EpochTime{0, 1},
+					Times:  []messages.EpochTime{1, 2},
 					Steps: []messages.Step{
 						{
 							Name:       "fake_step",
@@ -601,7 +601,7 @@ func TestBuilderStepAlerts(t *testing.T) {
 				},
 				"fake.master/fake.builder/2": {
 					Number: 2,
-					Times:  []messages.EpochTime{0, 1},
+					Times:  []messages.EpochTime{3, 4},
 					Steps: []messages.Step{
 						{
 							Name:       "fake_step",
@@ -621,11 +621,13 @@ func TestBuilderStepAlerts(t *testing.T) {
 			},
 			wantAlerts: []messages.Alert{
 				{
-					Key:      "fake.master.fake.builder.other_step.",
-					Title:    "other_step failing on fake.master/fake.builder",
-					Type:     messages.AlertBuildFailure,
-					Body:     "",
-					Severity: newFailureSev,
+					Key:       "fake.master.fake.builder.other_step.",
+					Title:     "other_step failing on fake.master/fake.builder",
+					Type:      messages.AlertBuildFailure,
+					Body:      "",
+					Time:      3,
+					StartTime: 3,
+					Severity:  newFailureSev,
 					Extension: messages.BuildFailure{
 						Builders: []messages.AlertedBuilder{
 							{
@@ -633,6 +635,7 @@ func TestBuilderStepAlerts(t *testing.T) {
 								URL:           urlParse("https://build.chromium.org/p/fake.master/builders/fake.builder", t).String(),
 								FirstFailure:  2,
 								LatestFailure: 2,
+								StartTime:     3,
 							},
 						},
 						Reasons: []messages.Reason{
@@ -652,11 +655,13 @@ func TestBuilderStepAlerts(t *testing.T) {
 					},
 				},
 				{
-					Key:      "fake.master.fake.builder.fake_step.",
-					Title:    "fake_step failing on fake.master/fake.builder",
-					Type:     messages.AlertBuildFailure,
-					Body:     "",
-					Severity: reliableFailureSev,
+					Key:       "fake.master.fake.builder.fake_step.",
+					Title:     "fake_step failing on fake.master/fake.builder",
+					Type:      messages.AlertBuildFailure,
+					Body:      "",
+					Time:      3,
+					StartTime: 0,
+					Severity:  reliableFailureSev,
 					Extension: messages.BuildFailure{
 						Builders: []messages.AlertedBuilder{
 							{
@@ -664,6 +669,7 @@ func TestBuilderStepAlerts(t *testing.T) {
 								URL:           urlParse("https://build.chromium.org/p/fake.master/builders/fake.builder", t).String(),
 								FirstFailure:  0,
 								LatestFailure: 2,
+								StartTime:     0,
 							},
 						},
 						Reasons: []messages.Reason{
@@ -677,7 +683,6 @@ func TestBuilderStepAlerts(t *testing.T) {
 								Repo: "chromium",
 								Positions: []string{
 									"refs/heads/master@{#291569}",
-									"refs/heads/master@{#291570}",
 								},
 							},
 						},
@@ -712,7 +717,7 @@ func TestBuilderStepAlerts(t *testing.T) {
 				},
 				"fake.master/fake.builder/1": {
 					Number: 1,
-					Times:  []messages.EpochTime{0, 1},
+					Times:  []messages.EpochTime{2, 3},
 					Steps: []messages.Step{
 						{
 							Name:       "fake_step",
@@ -726,7 +731,7 @@ func TestBuilderStepAlerts(t *testing.T) {
 				},
 				"fake.master/fake.builder/2": {
 					Number: 2,
-					Times:  []messages.EpochTime{0, 1},
+					Times:  []messages.EpochTime{4, 5},
 					Steps: []messages.Step{
 						{
 							Name:       "fake_step",
@@ -735,7 +740,7 @@ func TestBuilderStepAlerts(t *testing.T) {
 						},
 					},
 					Properties: [][]interface{}{
-						{"got_revision_cp", "refs/heads/master@{#291570}"},
+						{"got_revision_cp", "refs/heads/master@{#291571}"},
 					},
 				},
 			},
@@ -745,6 +750,7 @@ func TestBuilderStepAlerts(t *testing.T) {
 					Title:    "fake_step failing on fake.master/fake.builder",
 					Type:     messages.AlertBuildFailure,
 					Body:     "",
+					Time:     4,
 					Severity: reliableFailureSev,
 					Extension: messages.BuildFailure{
 						Builders: []messages.AlertedBuilder{
@@ -766,7 +772,6 @@ func TestBuilderStepAlerts(t *testing.T) {
 								Repo: "chromium",
 								Positions: []string{
 									"refs/heads/master@{#291569}",
-									"refs/heads/master@{#291570}",
 								},
 							},
 						},
