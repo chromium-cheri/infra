@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "abbcfece_3630560c",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/elements/som-tree-status.html",
+        "patchSetId": 1
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1148599
+      },
+      "writtenOn": "2016-09-09T22:10:40Z",
+      "side": 1,
+      "message": "http://emailregex.com/",
+      "range": {
+        "startLine": 158,
+        "startChar": 12,
+        "endLine": 158,
+        "endChar": 22
+      },
+      "revId": "37426a389aafa55a842d1ceb5c22f47805a42b47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "abbcfece_16127a6a",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/elements/som-tree-status.html",
+        "patchSetId": 1
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1148599
+      },
+      "writtenOn": "2016-09-09T22:10:40Z",
+      "side": 1,
+      "message": "https://mathiasbynens.be/demo/url-regex",
+      "range": {
+        "startLine": 159,
+        "startChar": 12,
+        "endLine": 159,
+        "endChar": 20
+      },
+      "revId": "37426a389aafa55a842d1ceb5c22f47805a42b47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
