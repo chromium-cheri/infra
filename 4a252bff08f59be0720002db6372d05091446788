@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8bff3a6b_72fdb8cc",
+        "filename": "appengine/monorail/tracker/tracker_views.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 309,
+      "author": {
+        "id": 1104195
+      },
+      "writtenOn": "2016-09-09T20:36:04Z",
+      "side": 1,
+      "message": "The commit title is \"Remove svn support (except autolinking)\", however, you removed \"svn\" from this description of autolink. Intentional?",
+      "revId": "4a252bff08f59be0720002db6372d05091446788",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
