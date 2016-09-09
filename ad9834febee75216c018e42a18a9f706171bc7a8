@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0b6eea0d_d62584ca",
+        "filename": "appengine/monorail/static/js/tracker/predict.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1104195
+      },
+      "writtenOn": "2016-09-09T20:30:19Z",
+      "side": 1,
+      "message": "Those URLs are seen in production right now... They are not requested (probably due to the exception noted below), but they are in the code.",
+      "revId": "ad9834febee75216c018e42a18a9f706171bc7a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6b04c64d_71b01894",
+        "filename": "appengine/monorail/static/js/tracker/predict.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1104195
+      },
+      "writtenOn": "2016-09-09T20:30:19Z",
+      "side": 1,
+      "message": "This currently throws an exception since textArea is null. Did you mean \"addCommentTextArea\" as the ID above instead of \"comment\"?\nFor example, go to https://bugs.chromium.org/p/chromium/issues/detail?id\u003d607439 and open the console of the Developer Tools.\nThis happens when I am logged in and when I am not logged in.",
+      "revId": "ad9834febee75216c018e42a18a9f706171bc7a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
