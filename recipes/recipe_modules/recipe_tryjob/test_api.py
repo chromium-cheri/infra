@@ -6,7 +6,7 @@ from recipe_engine import recipe_test_api
 
 
 class RecipeTryjobTestApi(recipe_test_api.RecipeTestApi):
-  def make_recipe_config(self, name, deps=None):
+  def make_recipe_config(self, name, deps=None, recipes_path=''):
     if not deps:
       deps = []
 
@@ -14,7 +14,7 @@ class RecipeTryjobTestApi(recipe_test_api.RecipeTestApi):
     config = [
         'api_version: 1',
         'project_id: "%s"' % name,
-        'recipes_path: ""',
+        'recipes_path: "%s"' % recipes_path,
         '',
     ]
     for dep in deps:
