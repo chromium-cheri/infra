@@ -5,7 +5,12 @@
 import errno
 import json
 import os
-import resource
+try:
+  import resource
+except ImportError:
+  # resource module is only available in *nix platforms.
+  resource = None
+
 import signal
 import sys
 import tempfile
