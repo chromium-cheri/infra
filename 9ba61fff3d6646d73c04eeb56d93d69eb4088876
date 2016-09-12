@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ebd7d639_2d96ed98",
+        "filename": "infra/services/service_manager/test/service_test.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1131920
+      },
+      "writtenOn": "2016-09-12T06:08:53Z",
+      "side": 1,
+      "message": "You\u0027ll need to also do something about this one?  See the self.mock_fork above.  Maybe move this mock into that if block",
+      "range": {
+        "startLine": 154,
+        "startChar": 20,
+        "endLine": 154,
+        "endChar": 28
+      },
+      "revId": "9ba61fff3d6646d73c04eeb56d93d69eb4088876",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
