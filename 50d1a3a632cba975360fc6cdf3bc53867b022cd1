@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "abbcfece_1c8d3436",
+        "filename": "appengine/monorail/search/frontendsearchpipeline.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 363,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2016-09-12T21:07:49Z",
+      "side": 1,
+      "message": "this assignment could be done on line 361, though that may be more confusing than it is worth",
+      "revId": "50d1a3a632cba975360fc6cdf3bc53867b022cd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "abbcfece_1cb614f4",
+        "filename": "appengine/monorail/search/frontendsearchpipeline.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 382,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2016-09-12T21:07:49Z",
+      "side": 1,
+      "message": "nit: all in the same shard.\n\nAlso, it feels like the word \"shard\" is now overloaded. There are now \"shards\" of the database (1 through 10) which are identified by shard_id; there are also \"shards\" of the query (1..10 × query disjunctions) which are identified by shard_key. Places like this need to clearly identify which kind of shard they\u0027re talking about.",
+      "revId": "50d1a3a632cba975360fc6cdf3bc53867b022cd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "abbcfece_b5953340",
+        "filename": "appengine/monorail/search/frontendsearchpipeline.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 499,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2016-09-12T21:07:49Z",
+      "side": 1,
+      "message": "what about \u0027 or \u0027, or \u0027||\u0027?",
+      "revId": "50d1a3a632cba975360fc6cdf3bc53867b022cd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
