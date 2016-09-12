@@ -22,6 +22,30 @@
       "revId": "2d9f87672353f3a7321d6fb94dbe7dd4598848d3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ebd7d639_ed1ea51e",
+        "filename": "infra/services/service_manager/service.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 568,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2016-09-12T06:26:54Z",
+      "side": 1,
+      "message": "\u003e Add a trailing comma\n\nDone in https://chromium-review.googlesource.com/#/c/384275/",
+      "parentUuid": "ebd7d639_cda52910",
+      "range": {
+        "startLine": 568,
+        "startChar": 14,
+        "endLine": 568,
+        "endChar": 25
+      },
+      "revId": "2d9f87672353f3a7321d6fb94dbe7dd4598848d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
