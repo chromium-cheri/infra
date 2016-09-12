@@ -135,10 +135,11 @@ class ServiceTest(TestBase):
 
     if sys.platform == 'win32':  # pragma: no cover
       self.mock_fork = mock.Mock()
-      self.mock_setrlimit = (
-          mock.patch('resource.setrlimit', autospec=True).start())
+      self.mock_setrlimit = mock.Mock()
     else:
       self.mock_fork = mock.patch('os.fork', autospec=True).start()
+      self.mock_setrlimit = (
+          mock.patch('resource.setrlimit', autospec=True).start())
 
     self.mock_pipe = mock.patch('os.pipe', autospec=True).start()
     self.mock_close = mock.patch('os.close', autospec=True).start()
