@@ -48,6 +48,30 @@
     },
     {
       "key": {
+        "uuid": "ebd7d639_13d8f4e2",
+        "filename": "appengine/chrome_infra_packages/cipd/impl.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 832,
+      "author": {
+        "id": 1131920
+      },
+      "writtenOn": "2016-09-13T06:32:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "966683cf_49404d36",
+      "range": {
+        "startLine": 832,
+        "startChar": 6,
+        "endLine": 832,
+        "endChar": 25
+      },
+      "revId": "a8deb7e61e10da640b15c969a7e4fea023cf74bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "966683cf_297159a1",
         "filename": "appengine/chrome_infra_packages/cipd/impl.py",
         "patchSetId": 4
@@ -71,6 +95,30 @@
     },
     {
       "key": {
+        "uuid": "abbcfece_05e154ee",
+        "filename": "appengine/chrome_infra_packages/cipd/impl.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 849,
+      "author": {
+        "id": 1131920
+      },
+      "writtenOn": "2016-09-13T06:32:58Z",
+      "side": 1,
+      "message": "Yeah you\u0027re right.  I\u0027ve used beta\u003d0.2 which looks more sensible.",
+      "parentUuid": "966683cf_297159a1",
+      "range": {
+        "startLine": 849,
+        "startChar": 21,
+        "endLine": 849,
+        "endChar": 40
+      },
+      "revId": "a8deb7e61e10da640b15c969a7e4fea023cf74bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "966683cf_098ad56f",
         "filename": "appengine/chrome_infra_packages/cipd/impl.py",
         "patchSetId": 4
@@ -82,6 +130,30 @@
       "writtenOn": "2016-09-08T18:59:20Z",
       "side": 1,
       "message": "nit: \u0027counter:v1:%s:%s:%s\u0027\n\nso we can bump \u0027v1\u0027 if we change the format of the memcache entry",
+      "range": {
+        "startLine": 1170,
+        "startChar": 10,
+        "endLine": 1170,
+        "endChar": 26
+      },
+      "revId": "a8deb7e61e10da640b15c969a7e4fea023cf74bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ebd7d639_b3afe036",
+        "filename": "appengine/chrome_infra_packages/cipd/impl.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 1170,
+      "author": {
+        "id": 1131920
+      },
+      "writtenOn": "2016-09-13T06:32:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "966683cf_098ad56f",
       "range": {
         "startLine": 1170,
         "startChar": 10,
