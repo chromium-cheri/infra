@@ -16,6 +16,24 @@
       "revId": "a8ae67888036d206f3cfaf3b463fb8b04a8d3aab",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2b61eebb_c01514aa",
+        "filename": "go/src/infra/monitoring/analyzer/test_helpers.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2016-09-14T18:34:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2b61eebb_bdba0775",
+      "revId": "a8ae67888036d206f3cfaf3b463fb8b04a8d3aab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
