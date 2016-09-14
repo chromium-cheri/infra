@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2b61eebb_bdba0775",
+        "filename": "go/src/infra/monitoring/analyzer/test_helpers.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1148599
+      },
+      "writtenOn": "2016-09-14T17:47:45Z",
+      "side": 1,
+      "message": "I think, according to good go style, this should be in package test. So, in infra/monitoring/analyzer/test",
+      "revId": "a8ae67888036d206f3cfaf3b463fb8b04a8d3aab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
