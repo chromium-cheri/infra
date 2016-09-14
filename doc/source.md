@@ -44,6 +44,10 @@ project already. If this is not the case, you might want to read
 to get some background information. In particular,
 [_depot_tools_ needs to be installed](http://dev.chromium.org/developers/how-tos/install-depot-tools).
 
+First, generate and populate a .gitcookies file to provide authentication for
+accessing the repos. Visit chromium.googlesource.com/new-password, choose to
+authenticate only chromium.googlesource.com, and follow the provided directions.
+
 The proper way to check out the non-GitHub repositories is to run:
 
     mkdir chrome_infra   # or whatever name you please
@@ -67,6 +71,11 @@ or:
 See [Contributing](contributing.md).
 
 ## Troubleshooting
+
+If you're a Googler and get authentication errors when running
+`fetch infra_internal` you may need to add authentication for the internal repos
+to your .gitcookies file. Visit chrome-internal.googlesource.com/new-password,
+choose to authenticate only chromium.googlesource.com, and follow the provided directions.
 
 If you're not running a supported distribution, `fetch infra` will
 probably fail complaining that it cannot find some packages on Cloud
