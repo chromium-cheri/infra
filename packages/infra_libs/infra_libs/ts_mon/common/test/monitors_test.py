@@ -76,7 +76,8 @@ class HttpsMonitorTest(unittest.TestCase):
     mon._http.request = mock.MagicMock(return_value=[resp, ""])
 
     metric1 = metrics_pb2.MetricsData(name='m1')
-    mon.send(metric1)
+    with self.assertRaises(Exception):
+      mon.send(metric1)
 
     mon._http.request.assert_called_once_with('endpoint', method='POST',
                                               body=self.message(metric1))
@@ -88,7 +89,8 @@ class HttpsMonitorTest(unittest.TestCase):
     mon._http.request = mock.MagicMock(side_effect=ValueError())
 
     metric1 = metrics_pb2.MetricsData(name='m1')
-    mon.send(metric1)
+    with self.assertRaises(ValueError):
+      mon.send(metric1)
 
     mon._http.request.assert_called_once_with('endpoint', method='POST',
                                               body=self.message(metric1))

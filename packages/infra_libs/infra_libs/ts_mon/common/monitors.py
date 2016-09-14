@@ -110,17 +110,11 @@ class HttpsMonitor(Monitor):
     else:
       body = self.encodeToJson(self._wrap_proto(metric_pb))
 
-    try:
-      resp, content = self._http.request(self._endpoint, method='POST',
-                                         body=body)
-      if resp.status != 200:
-        logging.warning('HttpsMonitor.send received status %d: %s', resp.status,
-                        content)
-    except (ValueError, errors.Error,
-            socket.timeout, socket.error, socket.herror, socket.gaierror,
-            httplib2.HttpLib2Error):
-      logging.warning('HttpsMonitor.send failed: %s\n',
-                      traceback.format_exc())
+    resp, content = self._http.request(self._endpoint, method='POST',
+                                       body=body)
+    if resp.status != 200:
+      raise Exception('HttpsMonitor.send received status %d: %s', resp.status,
+                      content)
 
 
 class PubSubMonitor(Monitor):
