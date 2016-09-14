@@ -650,7 +650,7 @@ type eCatcherReq struct {
 	XSRFToken string         `json:"xsrf_token"`
 }
 
-func postECatcherHandler(ctx *router.Context) {
+func postClientMonHandler(ctx *router.Context) {
 	c, w, r := ctx.Context, ctx.Writer, ctx.Request
 
 	req := &eCatcherReq{}
@@ -774,7 +774,7 @@ func init() {
 	r.GET("/logos/:tree", protected, getTreeLogoHandler)
 	r.GET("/_cron/refresh/bugqueue/:tree", basemw, refreshBugQueueHandler)
 	r.GET("/_cron/annotations/flush_old/", basemw, flushOldAnnotationsHandler)
-	r.POST("/_/ecatcher", basemw, postECatcherHandler)
+	r.POST("/_/clientmon", basemw, postClientMonHandler)
 
 	rootRouter := router.New()
 	rootRouter.GET("/*path", basemw, indexPage)
