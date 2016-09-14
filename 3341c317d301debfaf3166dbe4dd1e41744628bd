@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2b61eebb_9ae8e9e2",
+        "filename": "doc/source.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1148599
+      },
+      "writtenOn": "2016-09-14T17:20:10Z",
+      "side": 1,
+      "message": "Is this required if you\u0027re fetching just \u0027infra\u0027? I don\u0027t think so..... Maybe move this below the directions on line 55?",
+      "revId": "3341c317d301debfaf3166dbe4dd1e41744628bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2b61eebb_1afdb99a",
+        "filename": "doc/source.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1148599
+      },
+      "writtenOn": "2016-09-14T17:20:10Z",
+      "side": 1,
+      "message": "This can be removed; I believe there aren\u0027t any SVN repos anymore!",
+      "revId": "3341c317d301debfaf3166dbe4dd1e41744628bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
