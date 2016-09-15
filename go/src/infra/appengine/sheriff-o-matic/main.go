@@ -16,6 +16,7 @@ import (
 	"net/http"
 	"net/url"
 	"strings"
+	"sync"
 	"time"
 
 	"infra/monorail"
@@ -529,6 +530,62 @@ func getBugQueueHandler(ctx *router.Context) {
 	w.Write(item.Value())
 }
 
+// /chromium/issues/548302
+const urlPrefix = "https://monorail-prod.appspot.com/_ah/api/monorail/v1/projects"
+
+func getBugsHandler(ctx *router.Context) {
+	c, w, r := ctx.Context, ctx.Writer, ctx.Request
+
+	bugs := []int32{}
+	err := json.NewDecoder(r.Body).Decode(&bugs)
+	if err != nil {
+		errStatus(w, http.StatusInternalServerError, "while decoding %s "+err.Error())
+		return
+	}
+
+	client, err := getOAuthClient(c)
+
+	if err != nil {
+		errStatus(w, http.StatusInternalServerError, "while making client: "+err.Error())
+		return
+	}
+
+	mr := monorail.NewEndpointsClient(client, monorailEndpoint)
+
+	bugsData := make([]*monorail.Issue, len(bugs))
+	wg := sync.WaitGroup{}
+	for i, bug := range bugs {
+		i := i
+		bug := bug
+		wg.Add(1)
+		go func() {
+			req := &monorail.GetIssueRequest{
+				ProjectId: "chromium",
+				IssueId:   bug,
+			}
+
+			res, err := mr.GetIssue(c, req)
+			/*if err != nil {
+				errStatus(w, http.StatusInternalServerError, "while getting bug: "+err.Error())
+			}*/
+
+			if err == nil {
+				bugsData[i] = res
+			}
+			wg.Done()
+		}()
+	}
+
+	wg.Wait()
+	bytes, err := json.Marshal(bugsData)
+	if err != nil {
+		errStatus(w, http.StatusInternalServerError, "while marshalling issues: "+err.Error())
+	}
+
+	w.Header().Set("Content-Type", "application/json")
+	w.Write(bytes)
+}
+
 func refreshBugQueue(c context.Context, tree string) (memcache.Item, error) {
 	// Get authenticated monorail client.
 	client, err := getOAuthClient(c)
@@ -771,8 +828,13 @@ func init() {
 	r.GET("/api/v1/annotations/", protected, getAnnotationsHandler)
 	r.POST("/api/v1/annotations/:annKey/:action", protected, postAnnotationsHandler)
 	r.GET("/api/v1/bugqueue/:tree", protected, getBugQueueHandler)
+	r.GET("/api/v1/annotations/", protected, getAnnotationsHandler)
+	r.POST("/api/v1/annotations/:annKey/:action", protected, postAnnotationsHandler)
+	r.GET("/api/v1/bugqueue/list/:tree", protected, getBugQueueHandler)
+	r.POST("/api/v1/bugqueue/issue/bulk_issue", protected, getBugsHandler)
 	r.GET("/api/v1/revrange/:start/:end", basemw, getRevRangeHandler)
 	r.GET("/logos/:tree", protected, getTreeLogoHandler)
+
 	r.GET("/_cron/refresh/bugqueue/:tree", basemw, refreshBugQueueHandler)
 	r.GET("/_cron/annotations/flush_old/", basemw, flushOldAnnotationsHandler)
 	r.POST("/_/clientmon", basemw, postClientMonHandler)
