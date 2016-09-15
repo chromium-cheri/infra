@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0b28aa68_fa139161",
+        "filename": "appengine/monorail-predict/service.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2016-09-15T22:32:19Z",
+      "side": 1,
+      "message": "You need two blank lines between top-level functions.",
+      "revId": "6731166edc01c8b76a5ff0a62368a9d3856dd095",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0b28aa68_9a4c5d42",
+        "filename": "appengine/monorail-predict/service.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2016-09-15T22:32:19Z",
+      "side": 1,
+      "message": "I think that you meant:\ntext \u003d text.lower().strip()",
+      "revId": "6731166edc01c8b76a5ff0a62368a9d3856dd095",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0b28aa68_da3fb573",
+        "filename": "appengine/monorail-predict/service.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2016-09-15T22:32:19Z",
+      "side": 1,
+      "message": "What is this for?",
+      "revId": "6731166edc01c8b76a5ff0a62368a9d3856dd095",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
