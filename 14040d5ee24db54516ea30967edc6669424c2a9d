@@ -43,6 +43,24 @@
     },
     {
       "key": {
+        "uuid": "0b28aa68_a6a58610",
+        "filename": "appengine/monorail/tools/copy-comment-to-commentcontent.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2016-09-15T17:23:16Z",
+      "side": 1,
+      "message": "Don\u0027t feel strongly about it. LGTM!",
+      "parentUuid": "0b28aa68_c60b6236",
+      "revId": "14040d5ee24db54516ea30967edc6669424c2a9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0b28aa68_a61586aa",
         "filename": "appengine/monorail/tools/copy-comment-to-commentcontent.sql",
         "patchSetId": 1
