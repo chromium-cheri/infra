@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0b28aa68_d5814657",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/README.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1148599
+      },
+      "writtenOn": "2016-09-15T23:37:26Z",
+      "side": 1,
+      "message": "Maybe say that you can pull the current data with\n\ncurl -H \"Authorization: Bearer $(authutil token)\" https://sheriff-o-matic-staging.appspot.com/api/v1/alerts/android\n\nAlthough authutil has to be in your PATH.",
+      "revId": "22e97c8ccea639f8a83d60be5f895d40d54b47b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
