@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0b28aa68_06b01ae1",
+        "filename": "appengine/monorail/tools/copy-comment-to-commentcontent.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2016-09-15T16:32:59Z",
+      "side": 1,
+      "message": "Seems like in_stop could be calculated using in_start and an in_len parameter that wouldn\u0027t change between invocations of CopyCommentToCommentContent. Not a huge difference (and I see why you do it this way since the first invocation is a larger range than the rest), but it might be less prone to typos if you\u0027re running this interactively (say you run line 47, then hit up, change in_start to the next value, but forget to change in_stop before hitting enter again)",
+      "range": {
+        "startLine": 13,
+        "startChar": 24,
+        "endLine": 13,
+        "endChar": 31
+      },
+      "revId": "14040d5ee24db54516ea30967edc6669424c2a9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0b28aa68_a61586aa",
+        "filename": "appengine/monorail/tools/copy-comment-to-commentcontent.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2016-09-15T16:32:59Z",
+      "side": 1,
+      "message": "How long does the first one take to run?",
+      "revId": "14040d5ee24db54516ea30967edc6669424c2a9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
