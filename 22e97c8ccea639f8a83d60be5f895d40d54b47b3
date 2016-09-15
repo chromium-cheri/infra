@@ -16,6 +16,24 @@
       "revId": "22e97c8ccea639f8a83d60be5f895d40d54b47b3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0b28aa68_d556a6cb",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/README.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2016-09-15T23:42:54Z",
+      "side": 1,
+      "message": "I just browse to it and retrieve it from ~/Downloads :)",
+      "parentUuid": "0b28aa68_d5814657",
+      "revId": "22e97c8ccea639f8a83d60be5f895d40d54b47b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
