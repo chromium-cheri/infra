@@ -25,6 +25,24 @@
     },
     {
       "key": {
+        "uuid": "0b28aa68_c60b6236",
+        "filename": "appengine/monorail/tools/copy-comment-to-commentcontent.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2016-09-15T17:21:51Z",
+      "side": 1,
+      "message": "Yeah, I tried it that way, but hit a bug in the SQL and I just settled on this.   I can change it if you feel strongly about it, but it only needs to be run once and I have all the calls spelled out below.",
+      "parentUuid": "0b28aa68_06b01ae1",
+      "revId": "14040d5ee24db54516ea30967edc6669424c2a9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0b28aa68_a61586aa",
         "filename": "appengine/monorail/tools/copy-comment-to-commentcontent.sql",
         "patchSetId": 1
@@ -36,6 +54,24 @@
       "writtenOn": "2016-09-15T16:32:59Z",
       "side": 1,
       "message": "How long does the first one take to run?",
+      "revId": "14040d5ee24db54516ea30967edc6669424c2a9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0b28aa68_e6105e61",
+        "filename": "appengine/monorail/tools/copy-comment-to-commentcontent.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2016-09-15T17:21:51Z",
+      "side": 1,
+      "message": "First one is about 30 seconds.  The remaining ones are actually a lot faster than I thought.  This morning they were all 4-7 minutes.  I update the comment.",
+      "parentUuid": "0b28aa68_a61586aa",
       "revId": "14040d5ee24db54516ea30967edc6669424c2a9d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
