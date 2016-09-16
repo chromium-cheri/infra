@@ -48,7 +48,7 @@ func TestBuilders(t *testing.T) {
 						"chromium.webkit": []byte(`{
 								"builders": {
 									"WebKit Win": null,
-									"WebKit Linux": null,
+									"WebKit Linux Precise": null,
 									"WebKit Mac": null,
 									"WebKit Empty": null
 								}
@@ -56,7 +56,7 @@ func TestBuilders(t *testing.T) {
 					},
 					B: map[string]map[string][]byte{
 						"chromium.webkit": {
-							"WebKit Linux": []byte(`{
+							"WebKit Linux Precise": []byte(`{
 								"builds": [
 									{
 										"steps": [
@@ -109,11 +109,11 @@ func TestBuilders(t *testing.T) {
 				expected := BuilderData{
 					Masters: []Master{{
 						Tests: map[string]Test{
-							"browser_tests":           {Builders: []string{"WebKit Linux", "WebKit Mac"}},
-							"mini_installer_test":     {Builders: []string{"WebKit Linux", "WebKit Mac", "WebKit Win"}},
-							"webkit_tests":            {Builders: []string{"WebKit Linux", "WebKit Win"}},
-							"swarming_gtest_tests":    {Builders: []string{"WebKit Linux"}},
-							"duplicate_builders_test": {Builders: []string{"WebKit Linux"}},
+							"browser_tests":           {Builders: []string{"WebKit Linux Precise", "WebKit Mac"}},
+							"mini_installer_test":     {Builders: []string{"WebKit Linux Precise", "WebKit Mac", "WebKit Win"}},
+							"webkit_tests":            {Builders: []string{"WebKit Linux Precise", "WebKit Win"}},
+							"swarming_gtest_tests":    {Builders: []string{"WebKit Linux Precise"}},
+							"duplicate_builders_test": {Builders: []string{"WebKit Linux Precise"}},
 						},
 						Identifier: "chromium.webkit",
 						Name:       "ChromiumWebKit",

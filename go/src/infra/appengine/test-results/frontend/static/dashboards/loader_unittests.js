@@ -53,7 +53,7 @@ test('loading steps', 1, function() {
 test('results files loading', 13, function() {
     resetGlobals();
 
-    var expectedLoadedBuilderKeys =  ['chromium.webkit:WebKit Linux', 'chromium.webkit:WebKit Linux (dbg)', 'chromium.webkit:WebKit Linux (deps)', 'chromium.webkit:WebKit Mac10.7', 'chromium.webkit:WebKit Win', 'chromium.webkit:WebKit Win (dbg)'];
+    var expectedLoadedBuilderKeys =  ['chromium.webkit:WebKit Linux Precise', 'chromium.webkit:WebKit Linux Precise (dbg)', 'chromium.webkit:WebKit Linux Precise (deps)', 'chromium.webkit:WebKit Mac10.7', 'chromium.webkit:WebKit Win', 'chromium.webkit:WebKit Win (dbg)'];
     var loadedBuilderKeys = [];
     var resourceLoader = new loader.Loader();
     resourceLoader._loadNext = function() {

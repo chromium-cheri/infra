@@ -91,7 +91,7 @@ LOAD_BUILDBOT_DATA({
                 "webkit_tests": {
                     "builders": [
                         "WebKit Android (Nexus4)",
-                        "WebKit Linux",
+                        "WebKit Linux Precise",
                         "WebKit Mac10.6",
                         "WebKit Mac10.7 (dbg)",
                         "WebKit Mac10.8",
@@ -103,7 +103,7 @@ LOAD_BUILDBOT_DATA({
                 "webkit_unit_tests": {
                     "builders": [
                         "Android Tests (dbg)",
-                        "WebKit Linux",
+                        "WebKit Linux Precise",
                         "WebKit XP",
                         "WebKit XP (deps)"
                     ]

@@ -62,7 +62,7 @@
     test('builder tab click selection', function(done) {
       element.alert = WEBKIT_TEST_FAILURE;
       flush(function() {
-        assert.equal('WebKit Linux', element.selectedBuilder);
+        assert.equal('WebKit Linux Precise', element.selectedBuilder);
         let tabs = element.$$('#builder-tabs');
         let secondTab = tabs.items[1];
 
@@ -84,7 +84,7 @@
     test('builder tab property bound selection', function(done) {
       element.alert = WEBKIT_TEST_FAILURE;
       flush(function() {
-        assert.equal('WebKit Linux', element.selectedBuilder);
+        assert.equal('WebKit Linux Precise', element.selectedBuilder);
 
         // Set the data bound property.
         element.selectedBuilder = 'WebKit Linux Trusty';
@@ -103,10 +103,10 @@
     test('webkit_test details', function(done) {
       element.alert = WEBKIT_TEST_FAILURE;
       flush(function() {
-        assert.equal('WebKit Linux', element.selectedBuilder);
+        assert.equal('WebKit Linux Precise', element.selectedBuilder);
         let tests = element.$$('som-webkit-tests');
         assert(!tests.hidden);
-        assert.equal('WebKit Linux', tests.builder.name);
+        assert.equal('WebKit Linux Precise', tests.builder.name);
         assert.equal(
             'virtual/scalefactor150/fast/hidpi/static/data-suggestion-picker-appearance.html',
             tests.testName);

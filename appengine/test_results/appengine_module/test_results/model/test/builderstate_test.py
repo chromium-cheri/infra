@@ -14,7 +14,7 @@ from google.appengine.api import memcache
 from google.appengine.ext import testbed
 
 TEST_MASTER = 'chromium.webkit'
-TEST_BUILDER = 'WebKit Linux'
+TEST_BUILDER = 'WebKit Linux Precise'
 TEST_TEST_TYPE = 'browser_tests'
 
 # Allow lines to exceed 80c and access to private _foo members.
@@ -23,9 +23,9 @@ TEST_TEST_TYPE = 'browser_tests'
 TEST_BUILDERS = {
     'masters': [{
         'tests': {
-            'browser_tests': {'builders': ['WebKit Linux', 'WebKit Mac']},
-            'mini_installer_test': {'builders': ['WebKit Linux', 'WebKit Mac', 'WebKit Win']},
-            'webkit_tests': {'builders': ['WebKit Linux', 'WebKit Win']}},
+            'browser_tests': {'builders': ['WebKit Linux Precise', 'WebKit Mac']},
+            'mini_installer_test': {'builders': ['WebKit Linux Precise', 'WebKit Mac', 'WebKit Win']},
+            'webkit_tests': {'builders': ['WebKit Linux Precise', 'WebKit Win']}},
         'name': 'ChromiumWebkit',
         'url_name': 'chromium.webkit',
         'groups': ['@ToT Chromium', '@ToT Blink'],
@@ -36,11 +36,11 @@ TEST_BUILDERS_DATA = json.dumps(TEST_BUILDERS, separators=(',', ':'))
 TEST_BUILDER_STATE = {
     'masters': [{
         'tests': {
-            'browser_tests': {'builders': {'WebKit Linux': None, 'WebKit Mac': None}},
-            'mini_installer_test': {'builders': {'WebKit Linux': None,
+            'browser_tests': {'builders': {'WebKit Linux Precise': None, 'WebKit Mac': None}},
+            'mini_installer_test': {'builders': {'WebKit Linux Precise': None,
                                                  'WebKit Mac': None,
                                                  'WebKit Win': None}},
-            'webkit_tests': {'builders': {'WebKit Linux': None, 'WebKit Win': None}}},
+            'webkit_tests': {'builders': {'WebKit Linux Precise': None, 'WebKit Win': None}}},
         'name': 'ChromiumWebkit',
         'url_name': 'chromium.webkit',
         'groups': ['@ToT Chromium', '@ToT Blink'],

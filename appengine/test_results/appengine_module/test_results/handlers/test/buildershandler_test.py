@@ -46,7 +46,7 @@ class BuildersHandlerTest(unittest.TestCase):
         if url == 'http://chrome-build-extract.appspot.com/get_master/chromium.webkit':
           return {
               'builders': {
-                  'WebKit Win': None, 'WebKit Linux': None, 'WebKit Mac': None,
+                  'WebKit Win': None, 'WebKit Linux Precise': None, 'WebKit Mac': None,
                   'WebKit Empty': None,
               }
           }
@@ -111,11 +111,11 @@ class BuildersHandlerTest(unittest.TestCase):
       expected_masters = {
           'masters': [{
               'tests': {
-                  'browser_tests': {'builders': ['WebKit Linux', 'WebKit Mac']},
-                  'mini_installer_test': {'builders': ['WebKit Linux', 'WebKit Mac', 'WebKit Win']},
-                  'webkit_tests': {'builders': ['WebKit Linux', 'WebKit Win']},
-                  'swarming_gtest_tests': {'builders': ['WebKit Linux']},
-                  'duplicate_builders_test': {'builders': ['WebKit Linux']}},
+                  'browser_tests': {'builders': ['WebKit Linux Precise', 'WebKit Mac']},
+                  'mini_installer_test': {'builders': ['WebKit Linux Precise', 'WebKit Mac', 'WebKit Win']},
+                  'webkit_tests': {'builders': ['WebKit Linux Precise', 'WebKit Win']},
+                  'swarming_gtest_tests': {'builders': ['WebKit Linux Precise']},
+                  'duplicate_builders_test': {'builders': ['WebKit Linux Precise']}},
               'name': 'ChromiumWebkit',
               'url_name': 'chromium.webkit',
               'groups': ['@ToT Chromium', '@ToT Blink'],

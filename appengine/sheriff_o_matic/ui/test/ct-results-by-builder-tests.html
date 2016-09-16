@@ -17,7 +17,7 @@ var kExampleFailure = {
     "WebKit Mac10.6 (dbg)": {
       "actual": "IMAGE",
     },
-    "WebKit Linux (dbg)": {
+    "WebKit Linux Precise (dbg)": {
       "actual": "TEXT",
     },
   },
@@ -49,13 +49,13 @@ describe('ct-results-by-builder', function() {
     it('should show details in each tab', function(done) {
       var tabs = resultsByBuilder.shadowRoot.querySelectorAll('paper-tab');
       assert.lengthOf(tabs, 2);
-      assert.equal(tabs[0].textContent, 'WebKit Linux (dbg)');
+      assert.equal(tabs[0].textContent, 'WebKit Linux Precise (dbg)');
       assert.equal(tabs[1].textContent, 'WebKit Mac10.6 (dbg)');
 
       var detail = resultsByBuilder.shadowRoot.querySelectorAll('ct-results-detail');
       assert.lengthOf(detail, 1);
       assert.equal(detail[0].failure.testName, 'inspector/console/console-viewport-selection.html');
-      assert.equal(detail[0].builder, 'WebKit Linux (dbg)');
+      assert.equal(detail[0].builder, 'WebKit Linux Precise (dbg)');
 
       resultsByBuilder.shadowRoot.querySelector('paper-tabs').selected = 1;
 

@@ -50,7 +50,7 @@ function resetGlobals()
             name: 'ChromiumWebkit',
             url_name: "chromium.webkit",
             tests: {
-                'webkit_tests': {'builders': ['WebKit Linux', 'WebKit Linux (dbg)', 'WebKit Linux (deps)', 'WebKit Mac10.7', 'WebKit Win', 'WebKit Win (dbg)']},
+                'webkit_tests': {'builders': ['WebKit Linux Precise', 'WebKit Linux Precise (dbg)', 'WebKit Linux Precise (deps)', 'WebKit Mac10.7', 'WebKit Win', 'WebKit Win (dbg)']},
                 'unit_tests': {'builders': ['Linux Tests']},
             },
             groups: ['@ToT Chromium', '@ToT Blink'],
@@ -111,7 +111,7 @@ test('htmlForIndividualTestOnAllBuildersWithResultsLinks', 1, function() {
     resetGlobals();
     g_history.dashboardSpecificState.showChrome = true;
 
-    var builder = new builders.Builder('DummyMaster', 'WebKit Linux');
+    var builder = new builders.Builder('DummyMaster', 'WebKit Linux Precise');
     g_resultsByBuilder[builder.key()] = {buildNumbers: [2, 1], chromeRevision: [1234, 1233], failure_map: FAILURE_MAP};
 
     var test = 'dummytest.html';
@@ -131,8 +131,8 @@ test('htmlForIndividualTestOnAllBuildersWithResultsLinks', 1, function() {
             '</tr></thead>' +
             '<tbody>' +
                 '<tr><td class="master-name" colspan=5>DummyMaster</td></tr>' +
-                '<tr builder="DummyMaster:WebKit Linux" test="dummytest.html">' +
-                '<td class="test-link builder-name">WebKit Linux' +
+                '<tr builder="DummyMaster:WebKit Linux Precise" test="dummytest.html">' +
+                '<td class="test-link builder-name">WebKit Linux Precise' +
                 '<td class=options-container>' +
                     '<div><a href="http://crbug.com/1234">crbug.com/1234</a></div>' +
                     '<div><a href="http://webkit.org/5678">webkit.org/5678</a></div>' +
@@ -145,7 +145,7 @@ test('htmlForIndividualTestOnAllBuildersWithResultsLinks', 1, function() {
         '</table>' +
         '<div>The following builders either don\'t run this test (e.g. it\'s skipped) or all recorded runs passed:</div>' +
         '<div class=skipped-builder-list>' +
-            '<div class=skipped-builder>chromium.webkit:WebKit Linux</div><div class=skipped-builder>chromium.webkit:WebKit Linux (dbg)</div><div class=skipped-builder>chromium.webkit:WebKit Linux (deps)</div><div class=skipped-builder>chromium.webkit:WebKit Mac10.7</div><div class=skipped-builder>chromium.webkit:WebKit Win</div><div class=skipped-builder>chromium.webkit:WebKit Win (dbg)</div>' +
+            '<div class=skipped-builder>chromium.webkit:WebKit Linux Precise</div><div class=skipped-builder>chromium.webkit:WebKit Linux Precise (dbg)</div><div class=skipped-builder>chromium.webkit:WebKit Linux Precise (deps)</div><div class=skipped-builder>chromium.webkit:WebKit Mac10.7</div><div class=skipped-builder>chromium.webkit:WebKit Win</div><div class=skipped-builder>chromium.webkit:WebKit Win (dbg)</div>' +
         '</div>' +
         '<div class=expectations test=dummytest.html>' +
             '<div><span class=link onclick="g_history.setQueryParameter(\'showExpectations\', true)">Show results</span> | ' +
@@ -158,7 +158,7 @@ test('htmlForIndividualTestOnAllBuildersWithResultsLinks', 1, function() {
 test('individualTestsForSubstringList', 2, function() {
     resetGlobals();
 
-    var builder = new builders.Builder('chromium.webkit', 'WebKit Linux');
+    var builder = new builders.Builder('chromium.webkit', 'WebKit Linux Precise');
     g_resultsByBuilder[builder.key()] = {
         buildNumbers: [2, 1],
         chromeRevision: [1234, 1233],
@@ -404,11 +404,11 @@ test('collapsedRevisionListChromium', 1, function() {
     resetGlobals();
     var test = 'dummytest.html';
 
-    var builder1 = new builders.Builder('Master1', 'WebKit Linux 1');
+    var builder1 = new builders.Builder('Master1', 'WebKit Linux Precise 1');
     // Note: r1235 results were generated twice by two separate builds.
     g_resultsByBuilder[builder1.key()] = {builder: builder1, buildNumbers: [2, 1, 3, 4], chromeRevision: [1235, 1235, 1234, 1232], failure_map: FAILURE_MAP};
 
-    var builder2 = new builders.Builder('Master1', 'WebKit Linux 2');
+    var builder2 = new builders.Builder('Master1', 'WebKit Linux Precise 2');
     g_resultsByBuilder[builder2.key()] = {builder: builder2, buildNumbers: [4, 5], chromeRevision: [1236, 1234], failure_map: FAILURE_MAP};
 
     var resultsObject1 = createResultsObjectForTest(test, builder1);
@@ -423,11 +423,11 @@ test('collapsedRevisionListChromiumGitHashes', 1, function() {
     resetGlobals();
     var test = 'dummytest.html';
 
-    var builder1 = new builders.Builder('Master1', 'WebKit Linux 1');
+    var builder1 = new builders.Builder('Master1', 'WebKit Linux Precise 1');
     // Note: r1235 results were generated twice by two separate builds.
     g_resultsByBuilder[builder1.key()] = {builder: builder1, buildNumbers: [2, 1, 3, 4], chromeRevision: ['1234', 'asdf', '1111', '2222'], failure_map: FAILURE_MAP};
 
-    var builder2 = new builders.Builder('Master1', 'WebKit Linux 2');
+    var builder2 = new builders.Builder('Master1', 'WebKit Linux Precise 2');
     g_resultsByBuilder[builder2.key()] = {builder: builder2, buildNumbers: [4, 5], chromeRevision: ['asdf', '2345'], failure_map: FAILURE_MAP};
 
     var resultsObject1 = createResultsObjectForTest(test, builder1);
@@ -443,7 +443,7 @@ test('htmlForTestsWithMultipleRunsAtTheSameRevision', 6, function() {
     g_history.dashboardSpecificState.showChrome = true;
     var test = 'dummytest.html';
 
-    var builder1 = new builders.Builder('Master1', 'WebKit Linux (dbg)');
+    var builder1 = new builders.Builder('Master1', 'WebKit Linux Precise (dbg)');
     // Note: r1235 results were generated thrice by three separate builds.
     g_resultsByBuilder[builder1.key()] = {buildNumbers: [4, 3, 2, 1, 0], chromeRevision: [1235, 1235, 1235, 1234, 1233], failure_map: FAILURE_MAP};
 
@@ -472,8 +472,8 @@ test('htmlForTestsWithMultipleRunsAtTheSameRevision', 6, function() {
             '</tr></thead>' +
             '<tbody>' +
                 '<tr><td class="master-name" colspan=5>Master1</td></tr>' +
-                '<tr builder="Master1:WebKit Linux (dbg)" test="dummytest.html">' +
-                    '<td class="test-link builder-name">WebKit Linux (dbg)' +
+                '<tr builder="Master1:WebKit Linux Precise (dbg)" test="dummytest.html">' +
+                    '<td class="test-link builder-name">WebKit Linux Precise (dbg)' +
                     '<td class=options-container>' +
                         '<div><a href="http://crbug.com/1234">crbug.com/1234</a></div>' +
                         '<div><a href="http://crbug.com/5678">crbug.com/5678</a></div>' +
@@ -503,7 +503,7 @@ test('htmlForTestsWithMultipleRunsAtTheSameRevision', 6, function() {
         '</table>' +
         '<div>The following builders either don\'t run this test (e.g. it\'s skipped) or all recorded runs passed:</div>' +
         '<div class=skipped-builder-list>' +
-            '<div class=skipped-builder>chromium.webkit:WebKit Linux</div><div class=skipped-builder>chromium.webkit:WebKit Linux (dbg)</div><div class=skipped-builder>chromium.webkit:WebKit Linux (deps)</div><div class=skipped-builder>chromium.webkit:WebKit Mac10.7</div><div class=skipped-builder>chromium.webkit:WebKit Win</div><div class=skipped-builder>chromium.webkit:WebKit Win (dbg)</div>' +
+            '<div class=skipped-builder>chromium.webkit:WebKit Linux Precise</div><div class=skipped-builder>chromium.webkit:WebKit Linux Precise (dbg)</div><div class=skipped-builder>chromium.webkit:WebKit Linux Precise (deps)</div><div class=skipped-builder>chromium.webkit:WebKit Mac10.7</div><div class=skipped-builder>chromium.webkit:WebKit Win</div><div class=skipped-builder>chromium.webkit:WebKit Win (dbg)</div>' +
         '</div>' +
         '<div class=expectations test=dummytest.html>' +
             '<div><span class=link onclick="g_history.setQueryParameter(\'showExpectations\', true)">Show results</span> | ' +
@@ -545,11 +545,11 @@ test('htmlForTestsWithMultipleRunsAtTheSameRevision', 6, function() {
     }
     equal(showPopupCalls.join(),
         "showPopupForInterpolatedResult('1236')," +
-        "showPopupForBuild('Master1:WebKit Linux (dbg)', 0, 'dummytest.html')," +
-        "showPopupForBuild('Master1:WebKit Linux (dbg)', 1, 'dummytest.html')," +
-        "showPopupForBuild('Master1:WebKit Linux (dbg)', 2, 'dummytest.html')," +
-        "showPopupForBuild('Master1:WebKit Linux (dbg)', 3, 'dummytest.html')," +
-        "showPopupForBuild('Master1:WebKit Linux (dbg)', 4, 'dummytest.html')," +
+        "showPopupForBuild('Master1:WebKit Linux Precise (dbg)', 0, 'dummytest.html')," +
+        "showPopupForBuild('Master1:WebKit Linux Precise (dbg)', 1, 'dummytest.html')," +
+        "showPopupForBuild('Master1:WebKit Linux Precise (dbg)', 2, 'dummytest.html')," +
+        "showPopupForBuild('Master1:WebKit Linux Precise (dbg)', 3, 'dummytest.html')," +
+        "showPopupForBuild('Master1:WebKit Linux Precise (dbg)', 4, 'dummytest.html')," +
         "showPopupForBuild('Master1:WebKit Win (dbg)', 0, 'dummytest.html')," +
         "showPopupForInterpolatedResult('1235')," +
         "showPopupForInterpolatedResult('1235')," +
@@ -567,7 +567,7 @@ test('htmlForTestsWithMultipleRunsWithGitHash', 1, function() {
     g_history.dashboardSpecificState.showChrome = true;
     var test = 'dummytest.html';
 
-    var builder = new builders.Builder('Master1', 'WebKit Linux (dbg)');
+    var builder = new builders.Builder('Master1', 'WebKit Linux Precise (dbg)');
     g_resultsByBuilder[builder.key()] = {buildNumbers: [0], chromeRevision: ['b7228ffd469f5d3f4a10952fb8e9a34acb2f0d4b'], failure_map: FAILURE_MAP};
 
     var resultsObject = createResultsObjectForTest(test, builder);
@@ -587,8 +587,8 @@ test('htmlForTestsWithMultipleRunsWithGitHash', 1, function() {
             '</tr></thead>' +
             '<tbody>' +
                 '<tr><td class="master-name" colspan=5>Master1</td></tr>' +
-                '<tr builder="Master1:WebKit Linux (dbg)" test="dummytest.html">' +
-                    '<td class="test-link builder-name">WebKit Linux (dbg)<td class=options-container><div><a href="http://crbug.com/1234">crbug.com/1234</a></div>' +
+                '<tr builder="Master1:WebKit Linux Precise (dbg)" test="dummytest.html">' +
+                    '<td class="test-link builder-name">WebKit Linux Precise (dbg)<td class=options-container><div><a href="http://crbug.com/1234">crbug.com/1234</a></div>' +
                     '<td class=options-container><td><td class="results-container">' +
                         '<div title="PASS. Click for more info." class="results PASS"></div>' +
                     '</td>' +
@@ -596,9 +596,9 @@ test('htmlForTestsWithMultipleRunsWithGitHash', 1, function() {
         '</table>' +
         '<div>The following builders either don\'t run this test (e.g. it\'s skipped) or all recorded runs passed:</div>' +
         '<div class=skipped-builder-list>' +
-            '<div class=skipped-builder>chromium.webkit:WebKit Linux</div>' +
-            '<div class=skipped-builder>chromium.webkit:WebKit Linux (dbg)</div>' +
-            '<div class=skipped-builder>chromium.webkit:WebKit Linux (deps)</div>' +
+            '<div class=skipped-builder>chromium.webkit:WebKit Linux Precise</div>' +
+            '<div class=skipped-builder>chromium.webkit:WebKit Linux Precise (dbg)</div>' +
+            '<div class=skipped-builder>chromium.webkit:WebKit Linux Precise (deps)</div>' +
             '<div class=skipped-builder>chromium.webkit:WebKit Mac10.7</div>' +
             '<div class=skipped-builder>chromium.webkit:WebKit Win</div>' +
             '<div class=skipped-builder>chromium.webkit:WebKit Win (dbg)</div>' +
@@ -616,7 +616,7 @@ test('htmlForTestsWithMultipleRunsWithGitHash', 1, function() {
 test('htmlForPopupForBuild', 2, function() {
     resetGlobals();
 
-    var builder = new builders.Builder('Master1', 'WebKit Linux (dbg)');
+    var builder = new builders.Builder('Master1', 'WebKit Linux Precise (dbg)');
     g_resultsByBuilder[builder.key()] = {
         buildNumbers: [4, 3],
         chromeRevision: [1235, 1233],
@@ -634,7 +634,7 @@ test('htmlForPopupForBuild', 2, function() {
         new Date(1234000).toLocaleTimeString(undefined, {timeZoneName: 'short'}) +
         '<ul>' +
             '<li>' +
-                '<a href="http://build.chromium.org/p/Master1/builders/WebKit Linux (dbg)/builds/4" target="_blank">' +
+                '<a href="http://build.chromium.org/p/Master1/builders/WebKit Linux Precise (dbg)/builds/4" target="_blank">' +
                     'Build log' +
                 '</a>' +
             '</li>' +
@@ -651,7 +651,7 @@ test('htmlForPopupForBuild', 2, function() {
         new Date(1234000).toLocaleTimeString(undefined, {timeZoneName: 'short'}) +
         '<ul>' +
             '<li>' +
-                '<a href="http://build.chromium.org/p/Master1/builders/WebKit Linux (dbg)/builds/3" target="_blank">' +
+                '<a href="http://build.chromium.org/p/Master1/builders/WebKit Linux Precise (dbg)/builds/3" target="_blank">' +
                     'Build log' +
                 '</a>' +
             '</li>' +
@@ -666,7 +666,7 @@ test('htmlForPopupForBuild', 2, function() {
 test('htmlForPopupForBuildWithGitHashes', 1, function() {
     resetGlobals();
 
-    var builder = new builders.Builder('Master1', 'WebKit Linux (dbg)');
+    var builder = new builders.Builder('Master1', 'WebKit Linux Precise (dbg)');
     g_resultsByBuilder[builder.key()] = {
         buildNumbers: [4, 3],
         chromeRevision: ['asdf', 'qwer'],
@@ -683,7 +683,7 @@ test('htmlForPopupForBuildWithGitHashes', 1, function() {
         new Date(1234000).toLocaleTimeString(undefined, {timeZoneName: 'short'}) +
         '<ul>' +
             '<li>' +
-                '<a href="http://build.chromium.org/p/Master1/builders/WebKit Linux (dbg)/builds/4" target="_blank">' +
+                '<a href="http://build.chromium.org/p/Master1/builders/WebKit Linux Precise (dbg)/builds/4" target="_blank">' +
                     'Build log' +
                 '</a>' +
             '</li>' +

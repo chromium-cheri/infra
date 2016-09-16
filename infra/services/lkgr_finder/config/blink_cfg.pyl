@@ -30,7 +30,7 @@
       'builders': [
         'WebKit Win Builder (deps)',
         'WebKit Mac Builder (deps)',
-        'WebKit Linux (deps)',
+        'WebKit Linux Precise (deps)',
       ],
     },  # chromium.webkit
   },

@@ -54,7 +54,7 @@ test('builders.getBuilders', 4, function() {
     var expectedBuilderKey = new builders.Builder('chromium.webkit', 'WebKit Win').key();
     equal(builderKeys.indexOf(expectedBuilderKey) != -1, true, expectedBuilderKey + ' should be among the current builders');
 
-    expectedBuilderKey = new builders.Builder('chromium.webkit', 'WebKit Linux').key();
+    expectedBuilderKey = new builders.Builder('chromium.webkit', 'WebKit Linux Precise').key();
     equal(builderKeys.indexOf(expectedBuilderKey) != -1, true, expectedBuilderKey + ' should be among the current builders');
     expectedBuilderKey = new builders.Builder('chromium.win', 'XP Tests (1)').key();
     equal(builderKeys.indexOf(expectedBuilderKey) != -1, false, expectedBuilderKey + ' should not be among the current builders');

@@ -249,13 +249,13 @@ const TEST_ALERTS = {
       "type": "build-failure"
     },
     {
-      "body": "WebKit Linux, WebKit Linux Trusty",
+      "body": "WebKit Linux Precise, WebKit Linux Trusty",
       "extension": {
         "builders": [
           {
             "first_failure": 64888,
             "latest_failure": 64889,
-            "name": "WebKit Linux",
+            "name": "WebKit Linux Precise",
             "start_time": 1463700341.603623,
             "url": "https://build.chromium.org/p/chromium.webkit/builders/WebKit%20Linux"
           },
