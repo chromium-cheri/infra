@@ -34,8 +34,10 @@ Library usage:
 import datetime
 import logging
 import random
+import sys
 import threading
 import time
+import traceback
 
 from infra_libs.ts_mon.common import errors
 from infra_libs.ts_mon.common import metric_store
@@ -214,7 +216,8 @@ class _FlushThread(threading.Thread):
     try:
       flush()
     except Exception:
-      logging.exception('Automatic monitoring flush failed.')
+      logging.exception('Automatic monitoring flush failed: %s.\n %s' %
+                        (sys.exc_info()[1], traceback.format_exc()))
 
   def run(self):
     # Jitter the first interval so tasks started at the same time (say, by cron)
