@@ -48,6 +48,30 @@
     },
     {
       "key": {
+        "uuid": "0b28aa68_80a14a47",
+        "filename": "packages/infra_libs/infra_libs/ts_mon/common/monitors.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1160021
+      },
+      "writtenOn": "2016-09-16T00:36:52Z",
+      "side": 1,
+      "message": "_flush_and_log_exceptions() already does try-catch around flush() that contains this part of code.\n\n(It\u0027s also a bit better if the one who calls flush() can decide whether to catch an exception.)",
+      "parentUuid": "0b28aa68_6061ae35",
+      "range": {
+        "startLine": 113,
+        "startChar": 4,
+        "endLine": 114,
+        "endChar": 49
+      },
+      "revId": "cbe697bb11573c92f74a1ab1d4f775d7cddf4266",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0b28aa68_c0934204",
         "filename": "packages/infra_libs/infra_libs/ts_mon/test/integration_test.py",
         "patchSetId": 3
