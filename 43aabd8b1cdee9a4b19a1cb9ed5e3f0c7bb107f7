@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0b28aa68_1c4942b6",
+        "filename": "go/src/infra/appengine/test-results/frontend/builders_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2016-09-16T22:13:30Z",
+      "side": 0,
+      "message": "For test files, we can leave it as-is. Here, \"WebKit Linux\" is just an arbitrary string used in the test, and doesn\u0027t refer to the real builder.",
+      "revId": "43aabd8b1cdee9a4b19a1cb9ed5e3f0c7bb107f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
