@@ -72,6 +72,47 @@
     },
     {
       "key": {
+        "uuid": "0b28aa68_5cce5a25",
+        "filename": "packages/infra_libs/infra_libs/ts_mon/common/monitors.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1116444
+      },
+      "writtenOn": "2016-09-16T22:31:41Z",
+      "side": 1,
+      "message": "flush() is also called here: https://chromium.googlesource.com/infra/infra/+/master/appengine_module/gae_ts_mon/config.py#100\n\nI think it\u0027s OK to move the original try: except block inside flush(). In which case, you likely want to wrap individual send, so at least some metrics would be sent on a single batch failure. You also want to update the timestamp of last flush, since it\u0027s used by gae_ts_mon to gate the rate of flush() calls.",
+      "parentUuid": "0b28aa68_80a14a47",
+      "revId": "cbe697bb11573c92f74a1ab1d4f775d7cddf4266",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0b28aa68_5c51fa27",
+        "filename": "packages/infra_libs/infra_libs/ts_mon/common/monitors.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1116444
+      },
+      "writtenOn": "2016-09-16T22:31:41Z",
+      "side": 1,
+      "message": "Probably not relevant anymore, but in general you don\u0027t want to raise \"Exception\" object; raise a specialized subclass instead. Part of the reason is, NameError and SyntaxError are subclasses of Exception, so anything catching Exception also obscures syntax errors and undefined names. Gotta love Python :-)",
+      "range": {
+        "startLine": 116,
+        "startChar": 6,
+        "endLine": 116,
+        "endChar": 21
+      },
+      "revId": "cbe697bb11573c92f74a1ab1d4f775d7cddf4266",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0b28aa68_c0934204",
         "filename": "packages/infra_libs/infra_libs/ts_mon/test/integration_test.py",
         "patchSetId": 3
