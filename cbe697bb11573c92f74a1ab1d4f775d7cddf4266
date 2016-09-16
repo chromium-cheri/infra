@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0b28aa68_4009128b",
+        "filename": "packages/infra_libs/infra_libs/ts_mon/common/interface.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1116444
+      },
+      "writtenOn": "2016-09-16T00:30:27Z",
+      "side": 1,
+      "message": "Unnecessary; logging.exception prints this info by default:\n\n$ python\nPython 2.7.6 (default, Jun 22 2015, 17:58:13) \n\u003e\u003e\u003e import logging\n\u003e\u003e\u003e try:\n...   raise Exception(\"blah\")\n... except:\n...   logging.exception(\u0027Gotcha!\u0027)\n... \nERROR:root:Gotcha!\nTraceback (most recent call last):\n  File \"\u003cstdin\u003e\", line 2, in \u003cmodule\u003e\nException: blah",
+      "range": {
+        "startLine": 220,
+        "startChar": 24,
+        "endLine": 220,
+        "endChar": 67
+      },
+      "revId": "cbe697bb11573c92f74a1ab1d4f775d7cddf4266",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0b28aa68_6061ae35",
+        "filename": "packages/infra_libs/infra_libs/ts_mon/common/monitors.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1116444
+      },
+      "writtenOn": "2016-09-16T00:30:27Z",
+      "side": 1,
+      "message": "Why did you remove try: except? We had it specifically because of previous outages caused by exceptions and ts_mon crashes. We don\u0027t want monitoring to crash the host app.",
+      "range": {
+        "startLine": 113,
+        "startChar": 4,
+        "endLine": 114,
+        "endChar": 49
+      },
+      "revId": "cbe697bb11573c92f74a1ab1d4f775d7cddf4266",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0b28aa68_c0934204",
+        "filename": "packages/infra_libs/infra_libs/ts_mon/test/integration_test.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1116444
+      },
+      "writtenOn": "2016-09-16T00:30:27Z",
+      "side": 1,
+      "message": "Will you be running this test anywhere automatically, or is it designed to be run only manually?\nIn the latter case, I\u0027d rather write it as a stand-alone tool, and not create tests that never run in our CQ / waterfall (it\u0027s confusing and may break things if someone accidentally enables it). For tools, use infra.git/infra/tools/ folder, and run it as \"run.py infra.tools.\u003cyour-tool\u003e\".",
+      "range": {
+        "startLine": 7,
+        "startChar": 1,
+        "endLine": 8,
+        "endChar": 52
+      },
+      "revId": "cbe697bb11573c92f74a1ab1d4f775d7cddf4266",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0b28aa68_6038ce29",
+        "filename": "packages/infra_libs/infra_libs/ts_mon/test/integration_test.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1116444
+      },
+      "writtenOn": "2016-09-16T00:30:27Z",
+      "side": 1,
+      "message": "Wow, you can actually create a random top-level metric like that? That scares me :-)",
+      "range": {
+        "startLine": 27,
+        "startChar": 35,
+        "endLine": 27,
+        "endChar": 48
+      },
+      "revId": "cbe697bb11573c92f74a1ab1d4f775d7cddf4266",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
