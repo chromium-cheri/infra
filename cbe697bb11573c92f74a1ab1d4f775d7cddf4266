@@ -95,6 +95,30 @@
     },
     {
       "key": {
+        "uuid": "0b28aa68_90a7d9a8",
+        "filename": "packages/infra_libs/infra_libs/ts_mon/test/integration_test.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1160021
+      },
+      "writtenOn": "2016-09-16T15:47:25Z",
+      "side": 1,
+      "message": "That\u0027s a good point, and no it\u0027ll not be run automatically. And we have to run it everytime manually.",
+      "parentUuid": "0b28aa68_c0934204",
+      "range": {
+        "startLine": 7,
+        "startChar": 1,
+        "endLine": 8,
+        "endChar": 52
+      },
+      "revId": "cbe697bb11573c92f74a1ab1d4f775d7cddf4266",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0b28aa68_6038ce29",
         "filename": "packages/infra_libs/infra_libs/ts_mon/test/integration_test.py",
         "patchSetId": 3
@@ -106,6 +130,30 @@
       "writtenOn": "2016-09-16T00:30:27Z",
       "side": 1,
       "message": "Wow, you can actually create a random top-level metric like that? That scares me :-)",
+      "range": {
+        "startLine": 27,
+        "startChar": 35,
+        "endLine": 27,
+        "endChar": 48
+      },
+      "revId": "cbe697bb11573c92f74a1ab1d4f775d7cddf4266",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0b28aa68_b0c6953e",
+        "filename": "packages/infra_libs/infra_libs/ts_mon/test/integration_test.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1160021
+      },
+      "writtenOn": "2016-09-16T15:47:25Z",
+      "side": 1,
+      "message": "Yes...",
+      "parentUuid": "0b28aa68_6038ce29",
       "range": {
         "startLine": 27,
         "startChar": 35,
