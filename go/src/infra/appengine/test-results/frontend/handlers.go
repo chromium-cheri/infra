@@ -14,7 +14,7 @@ import (
 
 	"google.golang.org/appengine"
 
-	"github.com/luci/gae/service/datastore"
+	ds "github.com/luci/gae/service/datastore"
 	"github.com/luci/luci-go/appengine/gaemiddleware"
 	"github.com/luci/luci-go/common/logging"
 	"github.com/luci/luci-go/server/router"
@@ -89,9 +89,9 @@ func deleteKeysHandler(ctx *router.Context) {
 		return
 	}
 
-	dkeys := make([]*datastore.Key, 0, len(keys.Keys))
+	dkeys := make([]*ds.Key, 0, len(keys.Keys))
 	for _, k := range keys.Keys {
-		dk, err := datastore.NewKeyEncoded(k)
+		dk, err := ds.NewKeyEncoded(k)
 		if err != nil {
 			logging.WithError(err).Errorf(c, "deleteKeysHandler")
 			w.WriteHeader(http.StatusInternalServerError)
@@ -100,7 +100,7 @@ func deleteKeysHandler(ctx *router.Context) {
 		dkeys = append(dkeys, dk)
 	}
 
-	if err := datastore.Get(c).Delete(dkeys); err != nil {
+	if err := ds.Delete(c, dkeys); err != nil {
 		logging.WithError(err).Errorf(c, "deleteKeysHandler")
 		w.WriteHeader(http.StatusInternalServerError)
 		return

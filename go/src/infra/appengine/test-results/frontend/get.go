@@ -15,7 +15,7 @@ import (
 	"regexp"
 	"time"
 
-	"github.com/luci/gae/service/datastore"
+	ds "github.com/luci/gae/service/datastore"
 	"github.com/luci/luci-go/common/logging"
 	"github.com/luci/luci-go/server/router"
 	"github.com/luci/luci-go/server/templates"
@@ -71,7 +71,7 @@ func respondTestFileData(ctx *router.Context, params URLParams) {
 	c, w, r := ctx.Context, ctx.Writer, ctx.Request
 	w.Header().Set("Access-Control-Allow-Origin", "*")
 
-	key, err := datastore.NewKeyEncoded(params.Key)
+	key, err := ds.NewKeyEncoded(params.Key)
 	if err != nil {
 		logging.Fields{logging.ErrorKey: err, "key": key}.Errorf(c, "encode key")
 		http.Error(w, err.Error(), http.StatusBadRequest)
@@ -80,8 +80,8 @@ func respondTestFileData(ctx *router.Context, params URLParams) {
 
 	tf := model.TestFile{ID: key.IntID()}
 
-	if err := datastore.Get(c).Get(&tf); err != nil {
-		if err == datastore.ErrNoSuchEntity {
+	if err := ds.Get(c, &tf); err != nil {
+		if err == ds.ErrNoSuchEntity {
 			http.Error(w, err.Error(), http.StatusNotFound)
 			logging.Errorf(c, "TestFile with ID %v not found: %v", key.IntID(), err)
 			return
@@ -111,7 +111,7 @@ func respondTestFileList(ctx *router.Context, params URLParams) {
 
 	q := params.Query()
 	var testFiles []*model.TestFile
-	if err := datastore.Get(c).GetAll(q, &testFiles); err != nil {
+	if err := ds.GetAll(c, q, &testFiles); err != nil {
 		http.Error(w, err.Error(), http.StatusInternalServerError)
 		logging.Errorf(c, "GetAll failed for query: %+v: %v", q, err)
 		return
@@ -150,7 +150,7 @@ func keysJSON(c context.Context, tfiles []*model.TestFile) ([]byte, error) {
 	}
 	keys := make([]K, len(tfiles))
 	for i, tf := range tfiles {
-		keys[i] = K{datastore.Get(c).KeyForObj(tf).Encode()}
+		keys[i] = K{ds.KeyForObj(c, tf).Encode()}
 	}
 	return json.Marshal(keys)
 }
@@ -250,10 +250,10 @@ func (e ErrNoMatches) Error() string {
 
 // getFirstTestFile returns the first TestFile for the supplied query. The limit
 // on the query is set to 1 before running the query.
-func getFirstTestFile(c context.Context, q *datastore.Query) (*model.TestFile, error) {
+func getFirstTestFile(c context.Context, q *ds.Query) (*model.TestFile, error) {
 	q = q.Limit(1)
 	var tfs []*model.TestFile
-	if err := datastore.Get(c).GetAll(q, &tfs); err != nil {
+	if err := ds.GetAll(c, q, &tfs); err != nil {
 		logging.Errorf(c, "GetAll failed for query: %+v: %v", q, err)
 		return nil, err
 	}

@@ -18,7 +18,7 @@ import (
 
 	"github.com/julienschmidt/httprouter"
 
-	"github.com/luci/gae/service/datastore"
+	ds "github.com/luci/gae/service/datastore"
 	"github.com/luci/luci-go/appengine/gaetesting"
 	"github.com/luci/luci-go/common/clock"
 	"github.com/luci/luci-go/common/clock/testclock"
@@ -40,7 +40,6 @@ func TestMain(t *testing.T) {
 		cl := testclock.New(testclock.TestRecentTimeUTC)
 		c = clock.Set(c, cl)
 
-		ds := datastore.Get(c)
 		w := httptest.NewRecorder()
 
 		tok, err := xsrf.Token(c)
@@ -108,17 +107,17 @@ func TestMain(t *testing.T) {
 		})
 
 		Convey("/api/v1", func() {
-			alertsIdx := datastore.IndexDefinition{
+			alertsIdx := ds.IndexDefinition{
 				Kind:     "AlertsJSON",
 				Ancestor: true,
-				SortBy: []datastore.IndexColumn{
+				SortBy: []ds.IndexColumn{
 					{
 						Property:   "Date",
 						Descending: true,
 					},
 				},
 			}
-			ds.Testable().AddIndexes(&alertsIdx)
+			ds.GetTestable(c).AddIndexes(&alertsIdx)
 
 			Convey("/trees", func() {
 				Convey("no trees yet", func() {
@@ -139,8 +138,8 @@ func TestMain(t *testing.T) {
 					Name:        "oak",
 					DisplayName: "Oak",
 				}
-				So(ds.Put(tree), ShouldBeNil)
-				ds.Testable().CatchupIndexes()
+				So(ds.Put(c, tree), ShouldBeNil)
+				ds.GetTestable(c).CatchupIndexes()
 
 				Convey("basic tree", func() {
 					getTreesHandler(&router.Context{
@@ -159,7 +158,7 @@ func TestMain(t *testing.T) {
 
 			Convey("/alerts", func() {
 				alerts := &AlertsJSON{
-					Tree:     ds.MakeKey("Tree", "oak"),
+					Tree:     ds.MakeKey(c, "Tree", "oak"),
 					Contents: []byte("hithere"),
 				}
 				Convey("GET", func() {
@@ -178,7 +177,7 @@ func TestMain(t *testing.T) {
 						So(body, ShouldContainSubstring, "Tree")
 					})
 
-					So(ds.Put(alerts), ShouldBeNil)
+					So(ds.Put(c, alerts), ShouldBeNil)
 
 					Convey("basic alerts", func() {
 						getAlertsHandler(&router.Context{
@@ -197,9 +196,9 @@ func TestMain(t *testing.T) {
 				})
 
 				Convey("POST", func() {
-					q := datastore.NewQuery("AlertsJSON")
+					q := ds.NewQuery("AlertsJSON")
 					results := []*AlertsJSON{}
-					So(ds.GetAll(q, &results), ShouldBeNil)
+					So(ds.GetAll(c, q, &results), ShouldBeNil)
 					So(results, ShouldBeEmpty)
 
 					postAlertsHandler(&router.Context{
@@ -215,9 +214,9 @@ func TestMain(t *testing.T) {
 					So(w.Code, ShouldEqual, 200)
 					So(body, ShouldEqual, "")
 
-					ds.Testable().CatchupIndexes()
+					ds.GetTestable(c).CatchupIndexes()
 					results = []*AlertsJSON{}
-					So(ds.GetAll(q, &results), ShouldBeNil)
+					So(ds.GetAll(c, q, &results), ShouldBeNil)
 					So(results, ShouldHaveLength, 1)
 					itm := results[0]
 					So(itm.Tree, ShouldResemble, alerts.Tree)
@@ -251,10 +250,10 @@ func TestMain(t *testing.T) {
 						Key:              "foobar",
 						Bugs:             []string{"hi", "bugz"},
 						SnoozeTime:       123123,
-						ModificationTime: datastore.RoundTime(clock.Now(c).Add(4 * time.Hour)),
+						ModificationTime: ds.RoundTime(clock.Now(c).Add(4 * time.Hour)),
 					}
-					So(ds.Put(ann), ShouldBeNil)
-					ds.Testable().CatchupIndexes()
+					So(ds.Put(c, ann), ShouldBeNil)
+					ds.GetTestable(c).CatchupIndexes()
 
 					Convey("basic annotation", func() {
 						getAnnotationsHandler(&router.Context{
@@ -287,7 +286,7 @@ func TestMain(t *testing.T) {
 					ann := &Annotation{
 						Key:              "foobar",
 						KeyDigest:        fmt.Sprintf("%x", sha1.Sum([]byte("foobar"))),
-						ModificationTime: datastore.RoundTime(clock.Now(c)),
+						ModificationTime: ds.RoundTime(clock.Now(c)),
 					}
 					cl.Add(time.Hour)
 
@@ -311,7 +310,7 @@ func TestMain(t *testing.T) {
 
 						So(w.Code, ShouldEqual, 200)
 
-						So(ds.Get(ann), ShouldBeNil)
+						So(ds.Get(c, ann), ShouldBeNil)
 						So(ann.SnoozeTime, ShouldEqual, 123123)
 
 						Convey("bad change", func() {
@@ -327,7 +326,7 @@ func TestMain(t *testing.T) {
 
 							So(w.Code, ShouldEqual, 400)
 
-							So(ds.Get(ann), ShouldBeNil)
+							So(ds.Get(c, ann), ShouldBeNil)
 							So(ann.SnoozeTime, ShouldEqual, 123123)
 							So(ann.Bugs, ShouldBeNil)
 						})
@@ -346,7 +345,7 @@ func TestMain(t *testing.T) {
 						})
 
 						ann.SnoozeTime = 123
-						So(ds.Put(ann), ShouldBeNil)
+						So(ds.Put(c, ann), ShouldBeNil)
 
 						Convey("basic", func() {
 							So(ann.SnoozeTime, ShouldEqual, 123)
@@ -361,7 +360,7 @@ func TestMain(t *testing.T) {
 							})
 
 							So(w.Code, ShouldEqual, 200)
-							So(ds.Get(ann), ShouldBeNil)
+							So(ds.Get(c, ann), ShouldBeNil)
 							So(ann.SnoozeTime, ShouldEqual, 0)
 						})
 
@@ -405,17 +404,17 @@ func TestMain(t *testing.T) {
 			Convey("flushOldAnnotations", func() {
 				getAllAnns := func() []*Annotation {
 					anns := []*Annotation{}
-					So(ds.GetAll(datastore.NewQuery("Annotation"), &anns), ShouldBeNil)
+					So(ds.GetAll(c, ds.NewQuery("Annotation"), &anns), ShouldBeNil)
 					return anns
 				}
 
 				ann := &Annotation{
 					KeyDigest:        fmt.Sprintf("%x", sha1.Sum([]byte("foobar"))),
 					Key:              "foobar",
-					ModificationTime: datastore.RoundTime(cl.Now()),
+					ModificationTime: ds.RoundTime(cl.Now()),
 				}
-				So(ds.Put(ann), ShouldBeNil)
-				ds.Testable().CatchupIndexes()
+				So(ds.Put(c, ann), ShouldBeNil)
+				ds.GetTestable(c).CatchupIndexes()
 
 				Convey("current not deleted", func() {
 					num, err := flushOldAnnotations(c)
@@ -425,8 +424,8 @@ func TestMain(t *testing.T) {
 				})
 
 				ann.ModificationTime = cl.Now().Add(-(annotationExpiration + time.Hour))
-				So(ds.Put(ann), ShouldBeNil)
-				ds.Testable().CatchupIndexes()
+				So(ds.Put(c, ann), ShouldBeNil)
+				ds.GetTestable(c).CatchupIndexes()
 
 				Convey("old deleted", func() {
 					num, err := flushOldAnnotations(c)
@@ -435,26 +434,26 @@ func TestMain(t *testing.T) {
 					So(getAllAnns(), ShouldResemble, []*Annotation{})
 				})
 
-				ds.Testable().CatchupIndexes()
-				q := datastore.NewQuery("Annotation")
+				ds.GetTestable(c).CatchupIndexes()
+				q := ds.NewQuery("Annotation")
 				anns := []*Annotation{}
-				ds.Testable().CatchupIndexes()
-				ds.GetAll(q, &anns)
-				ds.Delete(anns)
+				ds.GetTestable(c).CatchupIndexes()
+				ds.GetAll(c, q, &anns)
+				ds.Delete(c, anns)
 				anns = []*Annotation{
 					{
 						KeyDigest:        fmt.Sprintf("%x", sha1.Sum([]byte("foobar2"))),
 						Key:              "foobar2",
-						ModificationTime: datastore.RoundTime(cl.Now()),
+						ModificationTime: ds.RoundTime(cl.Now()),
 					},
 					{
 						KeyDigest:        fmt.Sprintf("%x", sha1.Sum([]byte("foobar"))),
 						Key:              "foobar",
-						ModificationTime: datastore.RoundTime(cl.Now().Add(-(annotationExpiration + time.Hour))),
+						ModificationTime: ds.RoundTime(cl.Now().Add(-(annotationExpiration + time.Hour))),
 					},
 				}
-				So(ds.Put(anns), ShouldBeNil)
-				ds.Testable().CatchupIndexes()
+				So(ds.Put(c, anns), ShouldBeNil)
+				ds.GetTestable(c).CatchupIndexes()
 
 				Convey("only delete old", func() {
 					num, err := flushOldAnnotations(c)
@@ -498,7 +497,6 @@ func TestWriteSettings(t *testing.T) {
 
 	Convey("write settings", t, func() {
 		c := gaetesting.TestingContext()
-		ds := datastore.Get(c)
 
 		Convey("writeTrees", func() {
 			Convey("basic", func() {
@@ -508,7 +506,7 @@ func TestWriteSettings(t *testing.T) {
 				t := &Tree{
 					Name: "foo",
 				}
-				So(ds.Get(t), ShouldBeNil)
+				So(ds.Get(c, t), ShouldBeNil)
 				So(t.DisplayName, ShouldEqual, "Foo")
 			})
 
@@ -517,14 +515,14 @@ func TestWriteSettings(t *testing.T) {
 				DisplayName: "Oaakk",
 			}
 
-			So(ds.Put(tree), ShouldBeNil)
-			ds.Testable().CatchupIndexes()
+			So(ds.Put(c, tree), ShouldBeNil)
+			ds.GetTestable(c).CatchupIndexes()
 
 			Convey("overwrite tree", func() {
 				err := writeTrees(c, "oak")
 				So(err, ShouldBeNil)
 
-				So(ds.Get(tree), ShouldBeNil)
+				So(ds.Get(c, tree), ShouldBeNil)
 				So(tree.DisplayName, ShouldEqual, "Oak")
 			})
 
@@ -532,7 +530,7 @@ func TestWriteSettings(t *testing.T) {
 				err := writeTrees(c, "oak:Oaakk")
 				So(err, ShouldBeNil)
 
-				So(ds.Get(tree), ShouldBeNil)
+				So(ds.Get(c, tree), ShouldBeNil)
 				So(tree.DisplayName, ShouldEqual, "Oaakk")
 			})
 		})
@@ -543,14 +541,14 @@ func TestWriteSettings(t *testing.T) {
 				DisplayName: "Oak",
 			}
 
-			So(ds.Put(tree), ShouldBeNil)
-			ds.Testable().CatchupIndexes()
+			So(ds.Put(c, tree), ShouldBeNil)
+			ds.GetTestable(c).CatchupIndexes()
 
 			Convey("basic", func() {
 				err := writeAlertStreams(c, "oak:thing")
 				So(err, ShouldBeNil)
 
-				So(ds.Get(tree), ShouldBeNil)
+				So(ds.Get(c, tree), ShouldBeNil)
 				So(tree.DisplayName, ShouldEqual, "Oak")
 				So(tree.AlertStreams, ShouldResemble, []string{"thing"})
 			})
@@ -564,14 +562,14 @@ func TestWriteSettings(t *testing.T) {
 				BugQueueLabel: "test",
 			}
 
-			So(ds.Put(tree), ShouldBeNil)
-			ds.Testable().CatchupIndexes()
+			So(ds.Put(c, tree), ShouldBeNil)
+			ds.GetTestable(c).CatchupIndexes()
 
 			Convey("basic", func() {
 				err := writeBugQueueLabels(c, "oak:thing")
 				So(err, ShouldBeNil)
 
-				So(ds.Get(tree), ShouldBeNil)
+				So(ds.Get(c, tree), ShouldBeNil)
 				So(tree.Name, ShouldEqual, "oak")
 				So(tree.DisplayName, ShouldEqual, "Oak")
 				So(tree.BugQueueLabel, ShouldEqual, "thing")
@@ -581,7 +579,7 @@ func TestWriteSettings(t *testing.T) {
 				err := writeBugQueueLabels(c, "oak:")
 				So(err, ShouldBeNil)
 
-				So(ds.Get(tree), ShouldBeNil)
+				So(ds.Get(c, tree), ShouldBeNil)
 				So(tree.Name, ShouldEqual, "oak")
 				So(tree.DisplayName, ShouldEqual, "Oak")
 				So(tree.BugQueueLabel, ShouldEqual, "")

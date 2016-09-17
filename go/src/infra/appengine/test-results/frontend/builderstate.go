@@ -9,7 +9,7 @@ import (
 	"io"
 	"net/http"
 
-	"github.com/luci/gae/service/memcache"
+	mc "github.com/luci/gae/service/memcache"
 	"github.com/luci/luci-go/common/logging"
 	"github.com/luci/luci-go/server/router"
 
@@ -26,12 +26,12 @@ var refreshFunc = builderstate.RefreshCache
 func getBuilderStateHandler(ctx *router.Context) {
 	c, w := ctx.Context, ctx.Writer
 
-	item, err := memcache.Get(c).Get(builderstate.MemcacheKey)
+	item, err := mc.GetKey(c, builderstate.MemcacheKey)
 
 	if err != nil {
 		item, err = refreshFunc(c)
 		if err != nil {
-			if err == memcache.ErrCacheMiss {
+			if err == mc.ErrCacheMiss {
 				err = fmt.Errorf("builderstate: builder data not generated: %v", err)
 			}
 			logging.WithError(err).Errorf(c, "getBuilderStateHandler")
