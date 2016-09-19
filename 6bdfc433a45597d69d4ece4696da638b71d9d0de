@@ -16,6 +16,24 @@
       "revId": "6bdfc433a45597d69d4ece4696da638b71d9d0de",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "10545b0d_062cba9f",
+        "filename": "doc/users/services/code_search/index.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1159394
+      },
+      "writtenOn": "2016-09-19T09:29:46Z",
+      "side": 1,
+      "message": "This is from https://cs.chromium.org/chromium/build/scripts/slave/recipes/chromium_codesearch.py. Update the text to link to this file instead.",
+      "parentUuid": "0b28aa68_bb511bd7",
+      "revId": "6bdfc433a45597d69d4ece4696da638b71d9d0de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
