@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0b28aa68_294953b6",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/elements/som-webkit-tests.html",
+        "patchSetId": 1
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1148599
+      },
+      "writtenOn": "2016-09-19T19:30:41Z",
+      "side": 1,
+      "message": "I\u0027m not sure if this is good \"polymer\"; I feel like we might be supposed to be using iron-request and stuff. So you\u0027d have a node at the top, and you would set its url to the given URL, etc..\n\nNot a huge issue though.",
+      "range": {
+        "startLine": 125,
+        "startChar": 26,
+        "endLine": 125,
+        "endChar": 40
+      },
+      "revId": "950745906ec3fa5f8fe191f2886b7d7cd959ff6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
