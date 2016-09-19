@@ -75,6 +75,24 @@
       "revId": "950745906ec3fa5f8fe191f2886b7d7cd959ff6b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0b28aa68_dbefa678",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/elements/som-webkit-tests.html",
+        "patchSetId": 1
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2016-09-19T21:04:23Z",
+      "side": 1,
+      "message": "HEAD doesn\u0027t return the actual resource contents, just the response headers. So if you just want to see if a resource exists you can use HEAD. \n\nI suppose you could just take the list of Status: 200 responses for HEAD requests and just insert iframes to them rather than doing extra fetches. Yeah, good point. You wouldn\u0027t need to do that second batch of GET fetch()s with Promise.all(goodRequests). Just make iframes for them.",
+      "parentUuid": "0b28aa68_9b228e12",
+      "revId": "950745906ec3fa5f8fe191f2886b7d7cd959ff6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
