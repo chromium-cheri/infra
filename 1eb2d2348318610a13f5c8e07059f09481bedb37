@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0b28aa68_a9a1c346",
+        "filename": "bootstrap/get_appengine.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2016-09-19T19:45:39Z",
+      "side": 1,
+      "message": "bump year?",
+      "revId": "1eb2d2348318610a13f5c8e07059f09481bedb37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0b28aa68_69518b28",
+        "filename": "bootstrap/get_appengine.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2016-09-19T19:45:39Z",
+      "side": 1,
+      "message": "does ENV actually exist at this point?",
+      "revId": "1eb2d2348318610a13f5c8e07059f09481bedb37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0b28aa68_a94b8379",
+        "filename": "bootstrap/get_appengine.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2016-09-19T19:45:39Z",
+      "side": 1,
+      "message": "and False?",
+      "revId": "1eb2d2348318610a13f5c8e07059f09481bedb37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0b28aa68_093577fb",
+        "filename": "bootstrap/get_appengine.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2016-09-19T19:45:39Z",
+      "side": 1,
+      "message": "What if VERSION points to a file that we can\u0027t cp (because they have racy permission updates?)",
+      "revId": "1eb2d2348318610a13f5c8e07059f09481bedb37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
