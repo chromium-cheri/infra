@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "30b79fb7_2740fa58",
+        "filename": "luci-milo.cfg",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2016-09-19T23:15:36Z",
+      "side": 1,
+      "message": "why are these capitalized? these need to match the proto field names (which are supposed to be snake_case, unless milo does something different?)",
+      "revId": "13f39a8ce89e90da1f43746f762361424fbd9209",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "30b79fb7_c7547e1d",
+        "filename": "luci-milo.cfg",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2016-09-19T23:15:36Z",
+      "side": 1,
+      "message": "what is this short name thing?",
+      "revId": "13f39a8ce89e90da1f43746f762361424fbd9209",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
