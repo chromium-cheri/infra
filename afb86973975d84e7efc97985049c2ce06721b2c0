@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "0b28aa68_aeb629f1",
+        "filename": "go/src/infra/monitoring/analyzer/analyzer.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 654,
+      "author": {
+        "id": 1148599
+      },
+      "writtenOn": "2016-09-19T19:31:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0b28aa68_bc582e5c",
+      "revId": "afb86973975d84e7efc97985049c2ce06721b2c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0b28aa68_7c55d6ea",
         "filename": "go/src/infra/monitoring/analyzer/test/test_helpers.go",
         "patchSetId": 3
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "0b28aa68_a9354330",
+        "filename": "go/src/infra/monitoring/analyzer/test/test_helpers.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1148599
+      },
+      "writtenOn": "2016-09-19T19:31:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0b28aa68_7c55d6ea",
+      "revId": "afb86973975d84e7efc97985049c2ce06721b2c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0b28aa68_bca02e01",
         "filename": "go/src/infra/monitoring/messages/buildextract.go",
         "patchSetId": 3
@@ -47,6 +83,24 @@
       "writtenOn": "2016-09-16T22:42:27Z",
       "side": 1,
       "message": "return it? Okay to have three return values.",
+      "revId": "afb86973975d84e7efc97985049c2ce06721b2c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0b28aa68_2ea159a9",
+        "filename": "go/src/infra/monitoring/messages/buildextract.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1148599
+      },
+      "writtenOn": "2016-09-19T19:31:39Z",
+      "side": 1,
+      "message": "I didn\u0027t want to deal with handling the error in the caller :/ but yeah, this is the right approach I think.",
+      "parentUuid": "0b28aa68_bca02e01",
       "revId": "afb86973975d84e7efc97985049c2ce06721b2c0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
