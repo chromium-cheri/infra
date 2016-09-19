@@ -25,6 +25,24 @@
     },
     {
       "key": {
+        "uuid": "0b28aa68_fb62a23f",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/elements/som-webkit-tests.html",
+        "patchSetId": 1
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2016-09-19T20:56:14Z",
+      "side": 1,
+      "message": "Good point. I think you are right that that would be a more Polymer way to do things.",
+      "parentUuid": "0b28aa68_294953b6",
+      "revId": "950745906ec3fa5f8fe191f2886b7d7cd959ff6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0b28aa68_494bef55",
         "filename": "go/src/infra/appengine/sheriff-o-matic/elements/som-webkit-tests.html",
         "patchSetId": 1
@@ -36,6 +54,24 @@
       "writtenOn": "2016-09-19T20:00:17Z",
       "side": 1,
       "message": "Doing this with async\u003dfalse is going to make the page load take much longer than it should.\n\nThe original SoM would issue a bunch of HEAD requests for all of the resource patterns, and resource that got a 200 response for HEAD would get a full GET request in a subsequent set of fetches.\n\nSee https://cs.chromium.org/chromium/infra/appengine/sheriff_o_matic/scripts/results.js - though I don\u0027t remember where net.probe is actually implemented, I believe it issues a HEAD request.\n\nInstead of using XMLHttpRequest you could do this with the html5 fetch() API and Promise chaining: https://developers.google.com/web/updates/2015/03/introduction-to-fetch?hl\u003den\n\nRough sketch: issue a bunch of HEAD fetch()s for all possible test result resources and add the results of each to an allRequests array. Promise.all(allRequests).then(/* issue a second set of GET requests into goodRequests for the 200s */) and then Promise.all(goodRequests).then(/* render results */);  Something like that?",
+      "revId": "950745906ec3fa5f8fe191f2886b7d7cd959ff6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0b28aa68_9b228e12",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/elements/som-webkit-tests.html",
+        "patchSetId": 1
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2016-09-19T20:56:14Z",
+      "side": 1,
+      "message": "That makes sense. Thanks for the explanation! I can change this to async HEAD requests using the fetch API (or iron-request?). \n\nWhat would be the advantage of doing a set of HEAD requests then GET requests before rendering the content vs just doing HEAD requests and rendering all content that returns 200s?",
+      "parentUuid": "0b28aa68_494bef55",
       "revId": "950745906ec3fa5f8fe191f2886b7d7cd959ff6b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
