@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "30b79fb7_8791a64a",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/elements/som-webkit-tests.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2016-09-19T22:39:27Z",
+      "side": 1,
+      "message": "Thanks for adding this back in! It\u0027s super slow to iframe in here, but users should still have easy access to it.",
+      "revId": "f7c56cb226c56904a1d9e9037a82a7f3df80e8a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
