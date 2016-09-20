@@ -193,18 +193,23 @@ class BizobjTest(unittest.TestCase):
 
   def testMakeFieldValue(self):
     # Only the first value counts.
-    fv = tracker_bizobj.MakeFieldValue(1, 42, 'yay', 111L, True)
+    fv = tracker_bizobj.MakeFieldValue(1, 42, 'yay', 111L, None, True)
     self.assertEqual(1, fv.field_id)
     self.assertEqual(42, fv.int_value)
     self.assertIsNone(fv.str_value)
-    self.assertEqual(0, fv.user_id)
+    self.assertIsNone(fv.user_id)
+    self.assertIsNone(fv.date_value)
 
-    fv = tracker_bizobj.MakeFieldValue(1, None, 'yay', 111L, True)
+    fv = tracker_bizobj.MakeFieldValue(1, None, 'yay', 111L, None, True)
     self.assertEqual('yay', fv.str_value)
-    self.assertEqual(0, fv.user_id)
+    self.assertIsNone(fv.user_id)
 
-    fv = tracker_bizobj.MakeFieldValue(1, None, None, 111L, True)
+    fv = tracker_bizobj.MakeFieldValue(1, None, None, 111L, None, True)
     self.assertEqual(111L, fv.user_id)
+    self.assertEqual(True, fv.derived)
+
+    fv = tracker_bizobj.MakeFieldValue(1, None, None, None, 1234567890, True)
+    self.assertEqual(1234567890, fv.date_value)
     self.assertEqual(True, fv.derived)
 
   def testConvertDictToTemplate(self):
@@ -601,10 +606,12 @@ class BizobjTest(unittest.TestCase):
     users_by_id = {111: MockUser()}
 
     class MockFieldValue(object):
-      def __init__(self, int_value=None, str_value=None, user_id=None):
+      def __init__(
+          self, int_value=None, str_value=None, user_id=None, date_value=None):
         self.int_value = int_value
         self.str_value = str_value
         self.user_id = user_id
+        self.date_value = date_value
 
     # Test user types.
     # Use user_id from the field_value and get user from users_by_id.
