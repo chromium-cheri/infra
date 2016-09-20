@@ -21,8 +21,9 @@ import (
 	"golang.org/x/net/context"
 
 	"github.com/luci/gae/impl/memory"
-	"github.com/luci/gae/service/datastore"
+	ds "github.com/luci/gae/service/datastore"
 	"github.com/luci/luci-go/server/router"
+
 	. "github.com/smartystreets/goconvey/convey"
 )
 
@@ -30,16 +31,15 @@ func TestUploadAndGetHandlers(t *testing.T) {
 	t.Parallel()
 
 	ctx := memory.Use(context.Background())
-	testFileIdx, err := datastore.FindAndParseIndexYAML(filepath.Join("testdata"))
+	testFileIdx, err := ds.FindAndParseIndexYAML(filepath.Join("testdata"))
 	if err != nil {
 		panic(err)
 	}
-	ds := datastore.Get(ctx)
-	ds.Testable().AddIndexes(testFileIdx...)
+	ds.GetTestable(ctx).AddIndexes(testFileIdx...)
 
 	withTestingContext := func(c *router.Context, next router.Handler) {
 		c.Context = ctx
-		ds.Testable().CatchupIndexes()
+		ds.GetTestable(ctx).CatchupIndexes()
 		next(c)
 	}
 
@@ -180,8 +180,8 @@ func TestUploadTestFile(t *testing.T) {
 			So(uploadTestFile(ctx, bytes.NewReader(data), "full_results.json"), ShouldBeNil)
 
 			Convey("get uploaded data", func() {
-				datastore.Get(ctx).Testable().CatchupIndexes()
-				q := datastore.NewQuery("TestFile")
+				ds.GetTestable(ctx).CatchupIndexes()
+				q := ds.NewQuery("TestFile")
 				q = q.Eq("master", "foo")
 				q = q.Eq("builder", "bar")
 				q = q.Eq("test_type", "baz")
@@ -205,11 +205,10 @@ func TestUpdateIncremental(t *testing.T) {
 	Convey("updateIncremental", t, func() {
 		Convey("simple: updates corresponding aggregate files", func() {
 			ctx := memory.Use(context.Background())
-			idx, err := datastore.FindAndParseIndexYAML(filepath.Join("testdata"))
+			idx, err := ds.FindAndParseIndexYAML(filepath.Join("testdata"))
 			So(err, ShouldBeNil)
-			ds := datastore.Get(ctx)
-			ds.Testable().AddIndexes(idx...)
-			ds.Testable().CatchupIndexes()
+			ds.GetTestable(ctx).AddIndexes(idx...)
+			ds.GetTestable(ctx).CatchupIndexes()
 
 			data, err := ioutil.ReadFile(filepath.Join("testdata", "results_0.json"))
 			So(err, ShouldBeNil)
@@ -226,8 +225,8 @@ func TestUpdateIncremental(t *testing.T) {
 				_, err := w.Write(data)
 				return err
 			}), ShouldBeNil)
-			So(ds.Put(&resultsTf), ShouldBeNil)
-			ds.Testable().CatchupIndexes()
+			So(ds.Put(ctx, &resultsTf), ShouldBeNil)
+			ds.GetTestable(ctx).CatchupIndexes()
 
 			incr := model.AggregateResult{
 				Builder: "Linux Swarm",
@@ -242,8 +241,8 @@ func TestUpdateIncremental(t *testing.T) {
 			}), &incr), ShouldBeNil)
 
 			Convey("updates without error", func() {
-				ds.Testable().CatchupIndexes()
-				q := datastore.NewQuery("TestFile")
+				ds.GetTestable(ctx).CatchupIndexes()
+				q := ds.NewQuery("TestFile")
 				q = q.Eq("master", "chromium.swarm")
 				q = q.Eq("test_type", "content_unittests")
 				q = q.Eq("builder", "Linux Swarm")

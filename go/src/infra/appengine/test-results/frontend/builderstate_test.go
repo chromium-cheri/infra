@@ -14,8 +14,9 @@ import (
 	"golang.org/x/net/context"
 
 	"github.com/luci/gae/impl/memory"
-	"github.com/luci/gae/service/memcache"
+	mc "github.com/luci/gae/service/memcache"
 	"github.com/luci/luci-go/server/router"
+
 	. "github.com/smartystreets/goconvey/convey"
 
 	"infra/appengine/test-results/builderstate"
@@ -43,7 +44,7 @@ func TestBuilderState(t *testing.T) {
 
 		Convey("GET /builderstate", func() {
 			Convey("cache miss, refresh fails: returns HTTP status 500", func() {
-				refreshFunc = func(c context.Context) (memcache.Item, error) {
+				refreshFunc = func(c context.Context) (mc.Item, error) {
 					refreshed = true
 					return nil, errors.New("mock refreshFunc: refresh fail")
 				}
@@ -55,9 +56,9 @@ func TestBuilderState(t *testing.T) {
 			})
 
 			Convey("cache miss, refresh success: HTTP status 200", func() {
-				refreshFunc = func(c context.Context) (memcache.Item, error) {
+				refreshFunc = func(c context.Context) (mc.Item, error) {
 					refreshed = true
-					n := memcache.Get(c).NewItem(builderstate.MemcacheKey)
+					n := mc.NewItem(c, builderstate.MemcacheKey)
 					n.SetValue(bsJSON)
 					return n, nil
 				}
@@ -73,11 +74,11 @@ func TestBuilderState(t *testing.T) {
 			})
 
 			Convey("cache hit: HTTP status 200 and does not call refreshFunc", func() {
-				item := memcache.Get(testCtx).NewItem(builderstate.MemcacheKey)
+				item := mc.NewItem(testCtx, builderstate.MemcacheKey)
 				item.SetValue(bsJSON)
-				memcache.Get(testCtx).Set(item)
+				mc.Set(testCtx, item)
 
-				refreshFunc = func(c context.Context) (memcache.Item, error) {
+				refreshFunc = func(c context.Context) (mc.Item, error) {
 					refreshed = true
 					return nil, errors.New("mock refreshFunc: generic error")
 				}
@@ -95,7 +96,7 @@ func TestBuilderState(t *testing.T) {
 
 		Convey("GET /updatebuilderstate", func() {
 			Convey("refresh fails", func() {
-				refreshFunc = func(c context.Context) (memcache.Item, error) {
+				refreshFunc = func(c context.Context) (mc.Item, error) {
 					refreshed = true
 					return nil, errors.New("mock refreshFunc: refresh fail")
 				}
@@ -107,9 +108,9 @@ func TestBuilderState(t *testing.T) {
 			})
 
 			Convey("refresh success", func() {
-				refreshFunc = func(c context.Context) (memcache.Item, error) {
+				refreshFunc = func(c context.Context) (mc.Item, error) {
 					refreshed = true
-					return memcache.Get(c).NewItem(builderstate.MemcacheKey), nil
+					return mc.NewItem(c, builderstate.MemcacheKey), nil
 				}
 
 				resp, err := client.Get(srv.URL + "/updatebuilderstate")

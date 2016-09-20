@@ -24,11 +24,11 @@ deps = {
 
   "infra/go/src/github.com/luci/luci-go":
     ("https://chromium.googlesource.com/external/github.com/luci/luci-go"
-     "@ee7b181c8d08b2b518be4659421a03f7a2afacce"),
+     "@fa6f67917f657b339926828ac352e26e4d4dfb1e"),
 
   "infra/go/src/github.com/luci/gae":
     ("https://chromium.googlesource.com/external/github.com/luci/gae"
-     "@c4fab9e7d5a1b17dc32257a21fde91696d6cb217"),
+     "@272b5f2351009dfef30f2a0f4a4681df4a8725ab"),
 
   # Appengine third_party DEPS
   "infra/appengine/third_party/bootstrap":

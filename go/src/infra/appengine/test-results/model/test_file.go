@@ -11,7 +11,7 @@ import (
 
 	"golang.org/x/net/context"
 
-	"github.com/luci/gae/service/datastore"
+	ds "github.com/luci/gae/service/datastore"
 	"github.com/luci/luci-go/common/clock"
 	"github.com/luci/luci-go/common/errors"
 	"github.com/luci/luci-go/common/logging"
@@ -33,26 +33,26 @@ func IsAggregateTestFile(filename string) bool {
 // was not null. The value is -1 for null datastore value.
 type BuildNum int64
 
-var _ datastore.PropertyConverter = (*BuildNum)(nil)
+var _ ds.PropertyConverter = (*BuildNum)(nil)
 
 // IsNil returns whether b had null value in datastore.
 func (b *BuildNum) IsNil() bool { return *b == -1 }
 
 // ToProperty is for implementing datastore.PropertyConverter.
-func (b *BuildNum) ToProperty() (p datastore.Property, err error) {
+func (b *BuildNum) ToProperty() (p ds.Property, err error) {
 	if b.IsNil() {
 		return
 	}
-	p = datastore.MkProperty(*b)
+	p = ds.MkProperty(*b)
 	return
 }
 
 // FromProperty is for implementing datastore.PropertyConverter.
-func (b *BuildNum) FromProperty(p datastore.Property) error {
+func (b *BuildNum) FromProperty(p ds.Property) error {
 	switch p.Type() {
-	case datastore.PTNull:
+	case ds.PTNull:
 		*b = -1
-	case datastore.PTInt:
+	case ds.PTInt:
 		*b = BuildNum(p.Value().(int64))
 	default:
 		return fmt.Errorf("wrong type for property: %s", p.Type())
@@ -77,7 +77,7 @@ type TestFile struct {
 
 	// DataKeys is the keys to the DataEntry(s) that contain
 	// the data for this TestFile.
-	DataKeys []*datastore.Key `gae:"data_keys,noindex"`
+	DataKeys []*ds.Key `gae:"data_keys,noindex"`
 
 	// LastMod is the last modified time.
 	LastMod time.Time `gae:"date"`
@@ -88,11 +88,11 @@ type TestFile struct {
 	//
 	// Users are responsible for deleting the DataEntry(s)
 	// pointed to by these keys if they are no longer needed.
-	OldDataKeys []*datastore.Key `gae:"-,noindex"`
+	OldDataKeys []*ds.Key `gae:"-,noindex"`
 
 	// NewDataKeys is UNUSED in this implementation. It is
 	// a remnant of the old Python implementation.
-	NewDataKeys []*datastore.Key `gae:"new_data_keys,noindex"`
+	NewDataKeys []*ds.Key `gae:"new_data_keys,noindex"`
 }
 
 // DataReader fetches data from the DataEntry(s) pointed to by tf.DataKeys
@@ -107,11 +107,10 @@ func (tf *TestFile) DataReader(c context.Context) (io.Reader, error) {
 		return nil, err
 	}
 
-	keys := make([]*datastore.Key, len(ids))
-	ds := datastore.Get(c)
+	keys := make([]*ds.Key, len(ids))
 	for i, id := range ids {
 		de := &DataEntry{ID: id}
-		keys[i] = ds.KeyForObj(de)
+		keys[i] = ds.KeyForObj(c, de)
 	}
 
 	return &dataEntryReader{
@@ -133,7 +132,7 @@ func (tf *TestFile) DataReader(c context.Context) (io.Reader, error) {
 // point to the DataEntry(s) created in the successful attempt, and
 // tf.LastMod will equal the time of the successful attempt.
 func (tf *TestFile) PutData(c context.Context, dataFunc func(io.Writer) error) error {
-	dataKeysCopy := make([]*datastore.Key, len(tf.DataKeys))
+	dataKeysCopy := make([]*ds.Key, len(tf.DataKeys))
 	copy(dataKeysCopy, tf.DataKeys)
 
 	if err := tf.putDataEntries(c, dataFunc); err != nil {
@@ -149,7 +148,7 @@ func (tf *TestFile) PutData(c context.Context, dataFunc func(io.Writer) error) e
 // If the returned error is non-nil, tf will be unmodified,
 // except that tf.Data may have been consumed.
 func (tf *TestFile) putDataEntries(c context.Context, dataFunc func(io.Writer) error) error {
-	var keys []*datastore.Key
+	var keys []*ds.Key
 	r, w := io.Pipe()
 	err := parallel.RunMulti(c, 0, func(mr parallel.MultiRunner) error {
 		return mr.RunMulti(func(workC chan<- func() error) {
@@ -182,7 +181,7 @@ func (tf *TestFile) putDataEntries(c context.Context, dataFunc func(io.Writer) e
 
 		// Best effort: delete any keys that were created.
 		if len(keys) > 0 {
-			if derr := datastore.Get(c).Delete(keys); derr != nil {
+			if derr := ds.Delete(c, keys); derr != nil {
 				logging.Fields{
 					logging.ErrorKey: derr,
 					"count":          len(keys),
@@ -202,7 +201,7 @@ func (tf *TestFile) putDataEntries(c context.Context, dataFunc func(io.Writer) e
 	return nil
 }
 
-func writeDataEntries(c context.Context, r io.Reader) ([]*datastore.Key, error) {
+func writeDataEntries(c context.Context, r io.Reader) ([]*ds.Key, error) {
 	// 1 megabyte is the maximum allowed length for a datastore
 	// entity. But use a smaller value because App Engine errors
 	// when we get close to the limit.
@@ -212,11 +211,11 @@ func writeDataEntries(c context.Context, r io.Reader) ([]*datastore.Key, error) 
 	// This may write a lot of entries, and so we do NOT want a transactional
 	// datastore handle here. This is fine, since each DataEntry will be a new
 	// auto-generated ID, so there will not be any conflicts.
-	ds := datastore.GetNoTxn(c)
+	c = ds.WithoutTransaction(c)
 
 	// Read data from "r" one blob at a time.
 	buf := make([]byte, maxBlobLen)
-	var keys []*datastore.Key
+	var keys []*ds.Key
 	finished := false
 	for !finished {
 		// Read as much as possible into "buf". If we read any data, add another
@@ -239,7 +238,7 @@ func writeDataEntries(c context.Context, r io.Reader) ([]*datastore.Key, error) 
 			dataEntry := &DataEntry{
 				Data: buf[:count],
 			}
-			if err := ds.Put(dataEntry); err != nil {
+			if err := ds.Put(c, dataEntry); err != nil {
 				logging.WithError(err).Errorf(c, "Failed to put DataEntry #%d.", len(keys))
 				return keys, err
 			}
@@ -249,7 +248,7 @@ func writeDataEntries(c context.Context, r io.Reader) ([]*datastore.Key, error) 
 				"size":  len(dataEntry.Data),
 				"id":    dataEntry.ID,
 			}.Debugf(c, "Added data entry.")
-			keys = append(keys, ds.KeyForObj(dataEntry))
+			keys = append(keys, ds.KeyForObj(c, dataEntry))
 		}
 	}
 
@@ -262,7 +261,6 @@ func writeDataEntries(c context.Context, r io.Reader) ([]*datastore.Key, error) 
 // error in retrieving the updated blob key for the key at index i in old. A
 // nil error indicates that all values returned in n are valid.
 func updatedBlobKeys(c context.Context, old ...int64) (n []int64, err error) {
-	ds := datastore.Get(c)
 	type record struct {
 		ID         int64  `gae:"$id"`
 		Kind       string `gae:"$kind,__MigrationRecord__"`
@@ -274,7 +272,7 @@ func updatedBlobKeys(c context.Context, old ...int64) (n []int64, err error) {
 		records[i] = &record{ID: old[i]}
 	}
 
-	err = ds.Get(records)
+	err = ds.Get(c, records)
 	errs, isMultiError := err.(errors.MultiError)
 
 	switch {
@@ -286,7 +284,7 @@ func updatedBlobKeys(c context.Context, old ...int64) (n []int64, err error) {
 		}
 		return ret, nil
 
-	case err == datastore.ErrNoSuchEntity:
+	case err == ds.ErrNoSuchEntity:
 		// len(old)==1 and no new blob key.
 		return []int64{old[0]}, nil
 
@@ -296,7 +294,7 @@ func updatedBlobKeys(c context.Context, old ...int64) (n []int64, err error) {
 			switch errs[i] {
 			case nil:
 				ret[i] = r.NewBlobKey
-			case datastore.ErrNoSuchEntity:
+			case ds.ErrNoSuchEntity:
 				// No new blob key.
 				ret[i] = old[i]
 				errs[i] = nil
@@ -338,17 +336,17 @@ type TestFileParams struct {
 // Query generates a datastore query for the parameters.
 // If a field in p is the zero value, a default value is used in the query
 // or the constraint is omitted from the query.
-func (p *TestFileParams) Query() *datastore.Query {
+func (p *TestFileParams) Query() *ds.Query {
 	const defaultLimit int32 = 100
 
-	setNonEmpty := func(q *datastore.Query, prop, value string) *datastore.Query {
+	setNonEmpty := func(q *ds.Query, prop, value string) *ds.Query {
 		if value != "" {
 			return q.Eq(prop, value)
 		}
 		return q
 	}
 
-	q := datastore.NewQuery("TestFile")
+	q := ds.NewQuery("TestFile")
 	q = setNonEmpty(q, "master", p.Master)
 	q = setNonEmpty(q, "builder", p.Builder)
 	q = setNonEmpty(q, "name", p.Name)
@@ -381,7 +379,7 @@ func (p *TestFileParams) Query() *datastore.Query {
 type dataEntryReader struct {
 	context.Context
 
-	keys    []*datastore.Key
+	keys    []*ds.Key
 	current []byte
 }
 
@@ -403,14 +401,13 @@ func (r *dataEntryReader) Read(buf []byte) (int, error) {
 			return count, io.EOF
 		}
 
-		ds := datastore.Get(r)
 		de := &DataEntry{}
-		if !datastore.PopulateKey(de, r.keys[0]) {
+		if !ds.PopulateKey(de, r.keys[0]) {
 			return count, errors.Reason("failed to populate object key").Err()
 		}
 
 		logging.Debugf(r, "Read loading DataEntry ID: %v", de.ID)
-		if err := ds.Get(de); err != nil {
+		if err := ds.Get(r, de); err != nil {
 			return count, errors.Annotate(err).Reason("failed to load DataEntry object").Err()
 		}
 

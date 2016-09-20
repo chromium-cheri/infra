@@ -17,8 +17,8 @@ import (
 
 	"golang.org/x/net/context"
 
-	"github.com/luci/gae/service/datastore"
-	"github.com/luci/gae/service/taskqueue"
+	ds "github.com/luci/gae/service/datastore"
+	tq "github.com/luci/gae/service/taskqueue"
 	"github.com/luci/luci-go/common/logging"
 	"github.com/luci/luci-go/server/router"
 
@@ -247,7 +247,7 @@ func uploadTestFile(c context.Context, data io.Reader, filename string) error {
 		return statusError{err, http.StatusInternalServerError}
 	}
 
-	return datastore.Get(c).Put(&tf)
+	return ds.Put(c, &tf)
 }
 
 // updateFullResults puts the supplied data as "full_results.json"
@@ -331,12 +331,12 @@ func updateFullResults(c context.Context, data io.Reader) error {
 		h.Set("Content-Type", "application/json")
 
 		logging.Debugf(c, "adding taskqueue task for [%s], with payload size %d", monitoringPath, len(payload))
-		if err := taskqueue.Get(c).Add(&taskqueue.Task{
+		if err := tq.Add(c, monitoringQueueName, &tq.Task{
 			Path:    monitoringPath,
 			Payload: payload,
 			Header:  h,
 			Method:  "POST",
-		}, monitoringQueueName); err != nil {
+		}); err != nil {
 			logging.WithError(err).Errorf(c, "Failed to add task queue task.")
 		}
 	}()
@@ -417,7 +417,7 @@ func updateIncremental(c context.Context, incr *model.AggregateResult) error {
 		}
 	}
 
-	return datastore.Get(c).RunInTransaction(func(c context.Context) error {
+	return ds.RunInTransaction(c, func(c context.Context) error {
 		wg = sync.WaitGroup{}
 		errs := make([]error, len(files))
 
@@ -445,7 +445,7 @@ func updateIncremental(c context.Context, incr *model.AggregateResult) error {
 			}
 		}
 		return e
-	}, &datastore.TransactionOptions{XG: true})
+	}, &ds.TransactionOptions{XG: true})
 }
 
 // getTestFileAlt returns the the first TestFile in the datastore for
@@ -520,7 +520,7 @@ func updateAggregate(c context.Context, tf *model.TestFile, aggr, incr *model.Ag
 		return statusError{err, http.StatusInternalServerError}
 	}
 
-	if err := datastore.Get(c).Put(tf); err != nil {
+	if err := ds.Put(c, tf); err != nil {
 		logging.WithError(err).Errorf(c, "updateAggregate: datastore.Put")
 		return statusError{err, http.StatusInternalServerError}
 	}
@@ -534,7 +534,7 @@ func updateAggregate(c context.Context, tf *model.TestFile, aggr, incr *model.Ag
 }
 
 // deleteKeys posts the supplied keys to the delete keys task queue.
-func deleteKeys(c context.Context, k []*datastore.Key) error {
+func deleteKeys(c context.Context, k []*ds.Key) error {
 	if len(k) == 0 {
 		return nil
 	}
@@ -560,11 +560,11 @@ func deleteKeys(c context.Context, k []*datastore.Key) error {
 		"keys": keys,
 	}.Infof(c, "deleteKeys: enqueing")
 
-	return taskqueue.Get(c).Add(&taskqueue.Task{
+	return tq.Add(c, deleteKeysQueueName, &tq.Task{
 		Path:    deleteKeysPath,
 		Payload: payload,
 		Header:  h,
 		Method:  "POST",
 		Delay:   time.Duration(30) * time.Minute,
-	}, deleteKeysQueueName)
+	})
 }
