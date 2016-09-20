@@ -113,7 +113,7 @@ extern const DECLSPEC_SELECTANY CD3D11_VIDEO_DEFAULT D3D11_VIDEO_DEFAULT;
 			for _, test := range tests {
 				test := test
 				Convey(test.name, func() {
-					mc.StdioForStepValue = strings.Split(test.stdio, "\n")
+					memcache.StdioForStepValue = strings.Split(test.stdio, "\n")
 					gotResult, gotErr := compileFailureAnalyzer(mc, test.failures)
 					So(gotErr, ShouldEqual, test.wantErr)
 					So(gotResult, ShouldResemble, test.wantResult)

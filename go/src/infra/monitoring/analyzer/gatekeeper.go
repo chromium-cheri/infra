@@ -52,9 +52,9 @@ func (r *GatekeeperRules) WouldCloseTree(master *messages.MasterLocation, builde
 		return false
 	}
 	mc := mcs[0]
-	bc, ok := mc.Builders[builder]
+	bc, ok := memcache.Builders[builder]
 	if !ok {
-		bc, ok = mc.Builders["*"]
+		bc, ok = memcache.Builders["*"]
 		if !ok {
 			return false
 		}
@@ -104,7 +104,7 @@ func (r *GatekeeperRules) ExcludeBuilder(tree string, master *messages.MasterLoc
 		return true
 	}
 
-	for _, ebName := range mc.ExcludedBuilders {
+	for _, ebName := range memcache.ExcludedBuilders {
 		if ebName == "*" || ebName == builder {
 			return true
 		}
@@ -126,7 +126,7 @@ func (r *GatekeeperRules) ExcludeFailure(tree string, master *messages.MasterLoc
 	}
 	mc := mcs[0]
 
-	for _, ebName := range mc.ExcludedBuilders {
+	for _, ebName := range memcache.ExcludedBuilders {
 		if ebName == "*" || ebName == builder {
 			return true
 		}
@@ -134,15 +134,15 @@ func (r *GatekeeperRules) ExcludeFailure(tree string, master *messages.MasterLoc
 
 	// Not clear that builder_alerts even looks at the rest of these conditions
 	// even though they're specified in gatekeeper.json
-	for _, s := range mc.ExcludedSteps {
+	for _, s := range memcache.ExcludedSteps {
 		if step == s {
 			return true
 		}
 	}
 
-	bc, ok := mc.Builders[builder]
+	bc, ok := memcache.Builders[builder]
 	if !ok {
-		if bc, ok = mc.Builders["*"]; !ok {
+		if bc, ok = memcache.Builders["*"]; !ok {
 			errLog.Printf("Unknown %s builder %s", master, builder)
 			return true
 		}

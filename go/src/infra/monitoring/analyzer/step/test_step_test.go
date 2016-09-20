@@ -122,7 +122,7 @@ func TestTestStepFailureAlerts(t *testing.T) {
 			for _, test := range tests {
 				test := test
 				Convey(test.name, func() {
-					mc.TestResultsValue = test.testResults
+					memcache.TestResultsValue = test.testResults
 					gotResult, gotErr := testFailureAnalyzer(mc, test.failures)
 					So(gotErr, ShouldEqual, test.wantErr)
 					So(gotResult, ShouldResemble, test.wantResult)

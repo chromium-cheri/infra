@@ -919,8 +919,8 @@ func TestStepFailures(t *testing.T) {
 		for _, test := range tests {
 			test := test
 			Convey(test.name, func() {
-				mc.BuildValue = test.b
-				mc.BCache = test.bCache
+				memcache.BuildValue = test.b
+				memcache.BCache = test.bCache
 				got, err := a.stepFailures(&messages.MasterLocation{URL: *urlParse("https://build.chromium.org/p/"+test.master, t)}, test.builder, test.buildNum)
 				So(got, ShouldResemble, test.want)
 				So(err, ShouldResemble, test.wantErr)
@@ -1014,7 +1014,7 @@ func TestStepFailureAlerts(t *testing.T) {
 		for _, test := range tests {
 			test := test
 			Convey(test.name, func() {
-				mc.TestResultsValue = &test.testResults
+				memcache.TestResultsValue = &test.testResults
 				alerts, err := a.stepFailureAlerts("tree", test.failures)
 				So(alerts, ShouldResemble, test.alerts)
 				So(err, ShouldResemble, test.err)
