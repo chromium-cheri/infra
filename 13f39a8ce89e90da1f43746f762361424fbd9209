@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "30b79fb7_27f79abe",
+        "filename": "luci-milo.cfg",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1002080
+      },
+      "writtenOn": "2016-09-20T00:15:11Z",
+      "side": 1,
+      "message": "The protos are CamelCase, I guess they\u0027re not supposed to be?\n\nhttps://github.com/luci/luci-go/commits/master/milo/common/config/project.proto",
+      "parentUuid": "30b79fb7_2740fa58",
+      "revId": "13f39a8ce89e90da1f43746f762361424fbd9209",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "30b79fb7_c7547e1d",
         "filename": "luci-milo.cfg",
         "patchSetId": 1
@@ -30,6 +48,24 @@
       "writtenOn": "2016-09-19T23:15:36Z",
       "side": 1,
       "message": "what is this short name thing?",
+      "revId": "13f39a8ce89e90da1f43746f762361424fbd9209",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "30b79fb7_a702aaac",
+        "filename": "luci-milo.cfg",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1002080
+      },
+      "writtenOn": "2016-09-20T00:15:11Z",
+      "side": 1,
+      "message": "Just a way to identify a column, so they don\u0027t all look like homogeneous boxes",
+      "parentUuid": "30b79fb7_c7547e1d",
       "revId": "13f39a8ce89e90da1f43746f762361424fbd9209",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
