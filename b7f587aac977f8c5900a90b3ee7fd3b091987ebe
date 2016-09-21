@@ -42,6 +42,42 @@
     },
     {
       "key": {
+        "uuid": "30a4ffca_087f8b6f",
+        "filename": "appengine/monorail/static/js/tracker/predict.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2016-09-21T21:52:06Z",
+      "side": 1,
+      "message": "because we re-insert the return value of this function later in the \"accept\" action, we don\u0027t want to change case here. I\u0027ll make a containsCaseInsensitive() function for this purpose.",
+      "parentUuid": "30a4ffca_886cbb00",
+      "revId": "b7f587aac977f8c5900a90b3ee7fd3b091987ebe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "30a4ffca_6870579a",
+        "filename": "appengine/monorail/static/js/tracker/predict.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2016-09-21T21:52:06Z",
+      "side": 1,
+      "message": "Safari doesn\u0027t support es6 lambdas, and we don\u0027t transpile :( believe me I\u0027d rather!",
+      "parentUuid": "30a4ffca_484fd386",
+      "revId": "b7f587aac977f8c5900a90b3ee7fd3b091987ebe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "30a4ffca_a8389ff3",
         "filename": "appengine/monorail/static/js/tracker/predict.js",
         "patchSetId": 2
@@ -59,6 +95,24 @@
         "endLine": 30,
         "endChar": 21
       },
+      "revId": "b7f587aac977f8c5900a90b3ee7fd3b091987ebe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "30a4ffca_e850e7d3",
+        "filename": "appengine/monorail/static/js/tracker/predict.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2016-09-21T21:52:06Z",
+      "side": 1,
+      "message": "ehhh... Done",
+      "parentUuid": "30a4ffca_a8389ff3",
       "revId": "b7f587aac977f8c5900a90b3ee7fd3b091987ebe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -88,6 +142,24 @@
     },
     {
       "key": {
+        "uuid": "30a4ffca_a85adfed",
+        "filename": "appengine/monorail/static/js/tracker/predict.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2016-09-21T21:52:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "30a4ffca_4828f3a1",
+      "revId": "b7f587aac977f8c5900a90b3ee7fd3b091987ebe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "30a4ffca_a811bf65",
         "filename": "appengine/monorail/static/js/tracker/predict.js",
         "patchSetId": 2
@@ -105,6 +177,24 @@
         "endLine": 85,
         "endChar": 47
       },
+      "revId": "b7f587aac977f8c5900a90b3ee7fd3b091987ebe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "30a4ffca_081e6b1e",
+        "filename": "appengine/monorail/static/js/tracker/predict.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2016-09-21T21:52:06Z",
+      "side": 1,
+      "message": "see above",
+      "parentUuid": "30a4ffca_a811bf65",
       "revId": "b7f587aac977f8c5900a90b3ee7fd3b091987ebe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -134,6 +224,24 @@
     },
     {
       "key": {
+        "uuid": "30a4ffca_6886174e",
+        "filename": "appengine/monorail/static/js/tracker/predict.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2016-09-21T21:52:06Z",
+      "side": 1,
+      "message": "why coerce to boolean if we really do want to compare ints?  If suggested doesn\u0027t have a length property or it isn\u0027t an int, then our assumptions here and elsewhere about its type are wrong and we should be getting (and reporting!) errors.",
+      "parentUuid": "30a4ffca_88071b29",
+      "revId": "b7f587aac977f8c5900a90b3ee7fd3b091987ebe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "30a4ffca_6804d723",
         "filename": "appengine/monorail/static/js/tracker/predict.js",
         "patchSetId": 2
@@ -157,6 +265,24 @@
     },
     {
       "key": {
+        "uuid": "30a4ffca_2867efbb",
+        "filename": "appengine/monorail/static/js/tracker/predict.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2016-09-21T21:52:06Z",
+      "side": 1,
+      "message": "\\meme{Willie hears ya, he didn\u0027t change this line in this CL}",
+      "parentUuid": "30a4ffca_6804d723",
+      "revId": "b7f587aac977f8c5900a90b3ee7fd3b091987ebe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "30a4ffca_68529730",
         "filename": "appengine/monorail/static/js/tracker/predict.js",
         "patchSetId": 2
@@ -168,6 +294,24 @@
       "writtenOn": "2016-09-21T21:24:28Z",
       "side": 1,
       "message": "Why do you need this if you already filter suggested on line 85?",
+      "revId": "b7f587aac977f8c5900a90b3ee7fd3b091987ebe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "30a4ffca_e83107fb",
+        "filename": "appengine/monorail/static/js/tracker/predict.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2016-09-21T21:52:06Z",
+      "side": 1,
+      "message": "oops. redundant.",
+      "parentUuid": "30a4ffca_68529730",
       "revId": "b7f587aac977f8c5900a90b3ee7fd3b091987ebe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
