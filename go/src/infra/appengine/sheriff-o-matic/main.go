@@ -739,6 +739,10 @@ func requireGoogler(c *router.Context, next router.Handler) {
 	}
 }
 
+func noopHandler(ctx *router.Context) {
+	return
+}
+
 //// Routes.
 func init() {
 
@@ -764,6 +768,10 @@ func init() {
 	r.GET("/_cron/refresh/bugqueue/:tree", basemw, refreshBugQueueHandler)
 	r.GET("/_cron/annotations/flush_old/", basemw, flushOldAnnotationsHandler)
 	r.POST("/_/clientmon", basemw, postClientMonHandler)
+
+	// Ingore reqeuests from builder-alerts rather than 404.
+	r.GET("/alerts", basemw, noopHandler)
+	r.POST("/alerts", basemw, noopHandler)
 
 	rootRouter := router.New()
 	rootRouter.GET("/*path", basemw, indexPage)
