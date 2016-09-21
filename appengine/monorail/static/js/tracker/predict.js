@@ -23,6 +23,15 @@
   var componentsEl, commentEl, suggestionsEl, newIssueTextArea,
       addCommentTextArea, issueSummaryInput, existingComments, componentEdit;
 
+  function currentComponents() {
+    var current = componentsEl.value.split(',').map(function(el) {
+      return el.trim();
+    }).filter(function(el) {
+      return el != '';
+    });
+    return current;
+  }
+
   // The user has clicked on a suggestion, which we assume means they accept
   // it. Add it to the list of components in the input and remvoe the
   // suggestion from the UI. Also remove the whole suggestions element if
@@ -30,12 +39,10 @@
   // or not.
   function acceptSuggestion(evt) {
     var suggestion = evt.target.textContent;
-    var current = componentsEl.value.split(',').map(function(el) {
-      return el.trim();
-    }).filter(function(el) {
-      return el != '';
-    });
-    current.push(suggestion);
+    var current = currentComponents();
+    if (current.indexOf(suggestion) == -1) {
+      current.push(suggestion);
+    }
     componentsEl.value = current.join(', ');
     suggestionsEl.removeChild(evt.target);
     if (suggestionsEl.childElementCount == 1) { // 1 being the label div.
@@ -73,7 +80,13 @@
       }
     }
 
-    if (!resp.components || resp.components.length == 0) {
+    var suggested = resp.components || [];
+    var current = currentComponents();
+    suggested = suggested.filter(function(comp) {
+      return current.indexOf(comp) == -1;
+    });
+
+    if (suggested.length == 0) {
       return;
     }
 
@@ -83,7 +96,10 @@
     labelEl.style.padding = '0.25em';
     suggestionsEl.appendChild(labelEl);
 
-    resp.components.forEach(function(component) {
+    suggested.forEach(function(component) {
+      if (current.indexOf(component) != -1) {
+        return;
+      }
       var comp = document.createElement('div');
       comp.textContent = component;
       comp.className = 'component-suggestion';
