@@ -19,6 +19,144 @@
     },
     {
       "key": {
+        "uuid": "30a4ffca_484fd386",
+        "filename": "appengine/monorail/static/js/tracker/predict.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2016-09-21T21:29:36Z",
+      "side": 1,
+      "message": "nit: you could use ES6 lambdas like \"map(el \u003d\u003e el.trim()).filter(el \u003d\u003e el !\u003d \u0027\u0027)\". All the cool browsers support it.",
+      "range": {
+        "startLine": 27,
+        "startChar": 52,
+        "endLine": 27,
+        "endChar": 64
+      },
+      "revId": "b7f587aac977f8c5900a90b3ee7fd3b091987ebe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "30a4ffca_a8389ff3",
+        "filename": "appengine/monorail/static/js/tracker/predict.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2016-09-21T21:29:36Z",
+      "side": 1,
+      "message": "nit: Could do (!!el)",
+      "range": {
+        "startLine": 30,
+        "startChar": 12,
+        "endLine": 30,
+        "endChar": 21
+      },
+      "revId": "b7f587aac977f8c5900a90b3ee7fd3b091987ebe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "30a4ffca_4828f3a1",
+        "filename": "appengine/monorail/static/js/tracker/predict.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2016-09-21T21:29:36Z",
+      "side": 1,
+      "message": "\"remove\" :)",
+      "range": {
+        "startLine": 36,
+        "startChar": 59,
+        "endLine": 36,
+        "endChar": 65
+      },
+      "revId": "b7f587aac977f8c5900a90b3ee7fd3b091987ebe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "30a4ffca_a811bf65",
+        "filename": "appengine/monorail/static/js/tracker/predict.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2016-09-21T21:29:36Z",
+      "side": 1,
+      "message": "nit: lambda?",
+      "range": {
+        "startLine": 85,
+        "startChar": 33,
+        "endLine": 85,
+        "endChar": 47
+      },
+      "revId": "b7f587aac977f8c5900a90b3ee7fd3b091987ebe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "30a4ffca_88071b29",
+        "filename": "appengine/monorail/static/js/tracker/predict.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2016-09-21T21:29:36Z",
+      "side": 1,
+      "message": "nit: !suggested.length",
+      "range": {
+        "startLine": 89,
+        "startChar": 8,
+        "endLine": 89,
+        "endChar": 29
+      },
+      "revId": "b7f587aac977f8c5900a90b3ee7fd3b091987ebe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "30a4ffca_6804d723",
+        "filename": "appengine/monorail/static/js/tracker/predict.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2016-09-21T21:29:36Z",
+      "side": 1,
+      "message": "Aside: yikes, this should probably be a CSS rule with an applied class here.",
+      "range": {
+        "startLine": 95,
+        "startChar": 5,
+        "endLine": 95,
+        "endChar": 24
+      },
+      "revId": "b7f587aac977f8c5900a90b3ee7fd3b091987ebe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "30a4ffca_68529730",
         "filename": "appengine/monorail/static/js/tracker/predict.js",
         "patchSetId": 2
