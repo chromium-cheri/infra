@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "30a4ffca_886cbb00",
+        "filename": "appengine/monorail/static/js/tracker/predict.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2016-09-21T21:24:28Z",
+      "side": 1,
+      "message": "It would be better to make the check case-insensitive.",
+      "revId": "b7f587aac977f8c5900a90b3ee7fd3b091987ebe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "30a4ffca_68529730",
+        "filename": "appengine/monorail/static/js/tracker/predict.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2016-09-21T21:24:28Z",
+      "side": 1,
+      "message": "Why do you need this if you already filter suggested on line 85?",
+      "revId": "b7f587aac977f8c5900a90b3ee7fd3b091987ebe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
