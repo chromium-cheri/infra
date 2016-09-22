@@ -249,6 +249,9 @@ class GitRepository(Repository):
     Returns:
       A list of changelogs in (start_revision, end_revision].
     """
+    if not (start_revision and end_revision):
+      return []
+
     next_end_revision = end_revision
     changelogs = []
 

@@ -566,3 +566,7 @@ class GitRepositoryTest(testing.AppengineTestCase):
     changelogs = self.git_repo.GetChangeLogs('0', '2')
 
     self.assertEqual(len(changelogs), 2)
+
+  def testGetChangelogNoneRevision(self):
+    self.assertEqual(self.git_repo.GetChangeLogs(None, '2'), [])
+    self.assertEqual(self.git_repo.GetChangeLogs('1', None), [])
