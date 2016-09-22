@@ -27,8 +27,8 @@ def RunSteps(api):
             name='set git config user.name')
     api.git('config', 'user.email', 'blink-w3c-test-autoroller@chromium.org',
             name='set git config user.email')
-    api.git('checkout', '-B', 'update_w3c_tests',
-            name='move to new branch update_w3c_tests')
+    api.git('checkout', '-B', 'update_wpt', 'origin/master',
+            name='checkout new branch update_wpt')
 
     cwd = api.path['checkout'].join('third_party', 'WebKit')
 
@@ -37,6 +37,9 @@ def RunSteps(api):
                ['--auto-update', 'wpt',
                 '--auth-refresh-token-json', RIETVELD_REFRESH_TOKEN],
                cwd=cwd)
+
+    api.git('checkout', '-B', 'update_css', 'origin/master',
+            name='checkout new branch update_css')
 
     api.python('update css',
                cwd.join('Tools', 'Scripts', 'update-w3c-deps'),
