@@ -48,7 +48,7 @@
           [end][end]
           <td>Owner</td>
           <td class="id" name="owner">
-            <a href="[owner_of_hotlists.url]">[owner_of_hotlists.name]</a></td>
+            <a href="[owner_of_hotlists.url]/issues">[owner_of_hotlists.name]</a></td>
           <td>[owner_of_hotlists.num_issues]</td>
           <td>[owner_of_hotlists.summary]</td>
         </tr>
