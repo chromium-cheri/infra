@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d09643c8_1762e30f",
+        "filename": "appengine/monorail/features/hotlistissues.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2016-09-23T22:23:28Z",
+      "side": 1,
+      "message": "You have four quotation marks at the start of this docstring.",
+      "revId": "68731ffa9e13611e5eb24c13caf83344a787a2c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d09643c8_3740bf59",
+        "filename": "appengine/monorail/features/hotlistissues.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2016-09-23T22:23:28Z",
+      "side": 1,
+      "message": "This statement can all fit on one line, or wrap it with all arguments and the closing paren on the second line.",
+      "revId": "68731ffa9e13611e5eb24c13caf83344a787a2c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d09643c8_771b278a",
+        "filename": "appengine/monorail/features/hotlistissues.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2016-09-23T22:23:28Z",
+      "side": 1,
+      "message": "The servlets should load business objects from the DB, wrap them with a View object, and then pass that View object to EZT.  Here you are passing a Hotlist business object to EZT without making a HotlistView for it.",
+      "revId": "68731ffa9e13611e5eb24c13caf83344a787a2c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d09643c8_9728b3a3",
+        "filename": "appengine/monorail/features/hotlistissues.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2016-09-23T22:23:28Z",
+      "side": 1,
+      "message": "I think you already finished this TODO.",
+      "revId": "68731ffa9e13611e5eb24c13caf83344a787a2c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d09643c8_97a51355",
+        "filename": "appengine/monorail/templates/features/hotlist-issues-page.ezt",
+        "patchSetId": 5
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2016-09-23T22:23:28Z",
+      "side": 1,
+      "message": "You probably want to include cs/ph_list.css instead of ph_detail.css.  It doesn\u0027t matter yet since there is no content on the page, but ph_list.css probably has more relevant styles.  If you need both, you can include both.",
+      "revId": "68731ffa9e13611e5eb24c13caf83344a787a2c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d09643c8_d7123b6b",
+        "filename": "appengine/monorail/templates/features/hotlist-issues-page.ezt",
+        "patchSetId": 5
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2016-09-23T22:23:28Z",
+      "side": 1,
+      "message": "Even though this is just placeholder text, you might want to display the hotlist name.",
+      "revId": "68731ffa9e13611e5eb24c13caf83344a787a2c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
