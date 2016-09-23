@@ -5,14 +5,15 @@
 """Includes all the constants of module names, queue names, url paths, etc."""
 
 import os
+from crash.type_enums import CrashClient
 
 
 # Names of all modules.
 WATERFALL_BACKEND = 'waterfall-backend'
 CRASH_BACKEND = {
-    'fracas': 'crash-backend-fracas',
-    'cracas': 'crash-backend-cracas',
-    'clusterfuzz': 'crash-backend-clusterfuzz'
+    CrashClient.FRACAS: 'crash-backend-fracas',
+    CrashClient.CRACAS: 'crash-backend-cracas',
+    CrashClient.CLUSTERFUZZ: 'crash-backend-clusterfuzz'
 }
 
 
@@ -22,9 +23,9 @@ WATERFALL_ANALYSIS_QUEUE = 'waterfall-analysis-queue'
 WATERFALL_TRY_JOB_QUEUE = 'waterfall-try-job-queue'
 WATERFALL_SERIAL_QUEUE = 'waterfall-serial-queue'
 CRASH_ANALYSIS_QUEUE = {
-    'fracas': 'crash-analysis-fracas-queue',
-    'cracas': 'crash-analysis-cracas-queue',
-    'clusterfuzz': 'crash-analysis-clusterfuzz-queue'
+    CrashClient.FRACAS: 'crash-analysis-fracas-queue',
+    CrashClient.CRACAS: 'crash-analysis-cracas-queue',
+    CrashClient.CLUSTERFUZZ: 'crash-analysis-clusterfuzz-queue'
 }
 
 
