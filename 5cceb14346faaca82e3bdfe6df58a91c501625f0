@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "d09643c8_06e9dba9",
+        "filename": "appengine/monorail/features/hotlist_views.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1167775
+      },
+      "writtenOn": "2016-09-23T19:26:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d09643c8_3141b23d",
+      "revId": "5cceb14346faaca82e3bdfe6df58a91c501625f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d09643c8_5170fe99",
         "filename": "appengine/monorail/framework/monorailrequest.py",
         "patchSetId": 3
@@ -30,6 +48,24 @@
       "writtenOn": "2016-09-23T16:14:49Z",
       "side": 1,
       "message": "Let\u0027s not have MonorailRequest get a hotlist from the DB.  My thinking about the responsibility of MonorailRequest is that it just parses strings and numbers from the HTTP request object without hitting the database too much.  It does get the user, project, and permissions, but those are needed for handling almost any request.\n\nSo instead of calling GetHotlists() here, call it in the handler code where it is needed.  You can skip API support for hotlists for now.  Hotlists might not ever need to be added to the v1 API if we can make progress on the v2 API and include hotlists in v2 only.",
+      "revId": "5cceb14346faaca82e3bdfe6df58a91c501625f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d09643c8_e6f30f99",
+        "filename": "appengine/monorail/framework/monorailrequest.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1167775
+      },
+      "writtenOn": "2016-09-23T19:26:05Z",
+      "side": 1,
+      "message": "By \u0027handler code\u0027, does that mean a servlet?",
+      "parentUuid": "d09643c8_5170fe99",
       "revId": "5cceb14346faaca82e3bdfe6df58a91c501625f0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "d09643c8_466cc3ff",
+        "filename": "appengine/monorail/framework/monorailrequest.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 327,
+      "author": {
+        "id": 1167775
+      },
+      "writtenOn": "2016-09-23T19:26:05Z",
+      "side": 1,
+      "message": "No, I want hotlist_ID to be the id number but when I used hotlist_id it kept coming back as Nonetype and I just figured out by looking at the diffs that it\u0027s because I added self.hotlist_id \u003d self.GetParam(\u0027hotlist_id\u0027) when I didn\u0027t understand things yet and then I forgot I ever added it. So changing hotlist_ID to hotlist_id",
+      "parentUuid": "d09643c8_916a86a8",
+      "revId": "5cceb14346faaca82e3bdfe6df58a91c501625f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d09643c8_11af56ee",
         "filename": "appengine/monorail/framework/monorailrequest.py",
         "patchSetId": 3
@@ -64,6 +118,24 @@
       "writtenOn": "2016-09-23T16:14:49Z",
       "side": 1,
       "message": "Don\u0027t remove spaces after commas.  Instead, format it like:\n(viewed_user_val, self.project_name,\n self.hotlist_name) \u003d _ParsePathIdentifiers(self.request.path)",
+      "revId": "5cceb14346faaca82e3bdfe6df58a91c501625f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d09643c8_a673c7db",
+        "filename": "appengine/monorail/framework/monorailrequest.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 360,
+      "author": {
+        "id": 1167775
+      },
+      "writtenOn": "2016-09-23T19:26:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d09643c8_11af56ee",
       "revId": "5cceb14346faaca82e3bdfe6df58a91c501625f0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -104,6 +176,24 @@
     },
     {
       "key": {
+        "uuid": "d09643c8_868c0be3",
+        "filename": "appengine/monorail/registerpages.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1167775
+      },
+      "writtenOn": "2016-09-23T19:26:05Z",
+      "side": 1,
+      "message": "I want to leave implementing friendly hotlist URL support for later when I am more familiar with things. I have also not used REGEX before so I want to make sure I understand where your comments are coming from. It seems to me that friendly URL support for usernames has already been implemented. /u/jojwang@google.com/hotlists/2 and /u/1234435/hotlists/2 take me to the same page. Are you bringing it up as an example or is there some part of the username url support that is not actually complete? Is the _HOTLIST_ID_REGEX not correct? at all? or incorrect for friendly URL support?\n\n\" In such a case, use the hotlist name in the URL of the first hotlist with that name and use hotlist ID numbers in any hotlists that would be unreachable because of the name conflict.\" is this referring to when self.url is set in features/hotlist_views.py?",
+      "parentUuid": "d09643c8_b146a207",
+      "revId": "5cceb14346faaca82e3bdfe6df58a91c501625f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d09643c8_f1402aed",
         "filename": "appengine/monorail/templates/features/user-hotlists.ezt",
         "patchSetId": 3
@@ -115,6 +205,24 @@
       "writtenOn": "2016-09-23T16:36:01Z",
       "side": 1,
       "message": "It would be cleaner if we can leave off the \"/issues\" part of the URL and just show the list of issues when the user visits URL \"/u/jrobbins@chromium.org/hotlists/2014-Q4\".  I think you can make that work by defining HOTLIST_ISSUES \u003d \u0027\u0027  in urls.py.",
+      "revId": "5cceb14346faaca82e3bdfe6df58a91c501625f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d09643c8_26d5f7df",
+        "filename": "appengine/monorail/templates/features/user-hotlists.ezt",
+        "patchSetId": 3
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1167775
+      },
+      "writtenOn": "2016-09-23T19:26:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d09643c8_f1402aed",
       "revId": "5cceb14346faaca82e3bdfe6df58a91c501625f0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
