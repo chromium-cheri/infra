@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d09643c8_3141b23d",
+        "filename": "appengine/monorail/features/hotlist_views.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2016-09-23T16:14:49Z",
+      "side": 1,
+      "message": "True, this line is not needed.  self.url is set on line 28.  I think this may have been an attempt to shorten a relative URL in a certain context, but that is not needed.",
+      "revId": "5cceb14346faaca82e3bdfe6df58a91c501625f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d09643c8_5170fe99",
+        "filename": "appengine/monorail/framework/monorailrequest.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2016-09-23T16:14:49Z",
+      "side": 1,
+      "message": "Let\u0027s not have MonorailRequest get a hotlist from the DB.  My thinking about the responsibility of MonorailRequest is that it just parses strings and numbers from the HTTP request object without hitting the database too much.  It does get the user, project, and permissions, but those are needed for handling almost any request.\n\nSo instead of calling GetHotlists() here, call it in the handler code where it is needed.  You can skip API support for hotlists for now.  Hotlists might not ever need to be added to the v1 API if we can make progress on the v2 API and include hotlists in v2 only.",
+      "revId": "5cceb14346faaca82e3bdfe6df58a91c501625f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d09643c8_916a86a8",
+        "filename": "appengine/monorail/framework/monorailrequest.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 327,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2016-09-23T16:14:49Z",
+      "side": 1,
+      "message": "If you are thinking that hotlist_id is a number and that hotlist_ID is a string name, then instead please use hotlist_name for the name.",
+      "revId": "5cceb14346faaca82e3bdfe6df58a91c501625f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d09643c8_11af56ee",
+        "filename": "appengine/monorail/framework/monorailrequest.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 360,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2016-09-23T16:14:49Z",
+      "side": 1,
+      "message": "Don\u0027t remove spaces after commas.  Instead, format it like:\n(viewed_user_val, self.project_name,\n self.hotlist_name) \u003d _ParsePathIdentifiers(self.request.path)",
+      "revId": "5cceb14346faaca82e3bdfe6df58a91c501625f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d09643c8_b1da2269",
+        "filename": "appengine/monorail/framework/monorailrequest.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 670,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2016-09-23T16:14:49Z",
+      "side": 1,
+      "message": "hotlist_ID -\u003e hotlist_name here too.",
+      "revId": "5cceb14346faaca82e3bdfe6df58a91c501625f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
