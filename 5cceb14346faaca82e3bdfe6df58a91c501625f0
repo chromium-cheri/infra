@@ -72,6 +72,24 @@
     },
     {
       "key": {
+        "uuid": "d09643c8_469da3b4",
+        "filename": "appengine/monorail/framework/monorailrequest.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2016-09-23T20:17:23Z",
+      "side": 1,
+      "message": "Yes, for the UI code, each request handler is a Servlet subclass with a few methods.  For the API v1 code in services/api_svc_v1.py, each request handler is just a method in one huge class.",
+      "parentUuid": "d09643c8_e6f30f99",
+      "revId": "5cceb14346faaca82e3bdfe6df58a91c501625f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d09643c8_916a86a8",
         "filename": "appengine/monorail/framework/monorailrequest.py",
         "patchSetId": 3
@@ -101,6 +119,24 @@
       "side": 1,
       "message": "No, I want hotlist_ID to be the id number but when I used hotlist_id it kept coming back as Nonetype and I just figured out by looking at the diffs that it\u0027s because I added self.hotlist_id \u003d self.GetParam(\u0027hotlist_id\u0027) when I didn\u0027t understand things yet and then I forgot I ever added it. So changing hotlist_ID to hotlist_id",
       "parentUuid": "d09643c8_916a86a8",
+      "revId": "5cceb14346faaca82e3bdfe6df58a91c501625f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d09643c8_66cc5fb3",
+        "filename": "appengine/monorail/framework/monorailrequest.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 327,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2016-09-23T20:17:23Z",
+      "side": 1,
+      "message": "OK, if it is always a string of digits, you could probably convert it to an actual integer in _ParsePathIdentifiers() with code like:\ntry:\n  hotlist_id \u003d int(urllib.unquote(split_path[3]))\nexcept ValueError:\n  raise InputException(\u0027Could not parse hotlist id\u0027)",
+      "parentUuid": "d09643c8_466cc3ff",
       "revId": "5cceb14346faaca82e3bdfe6df58a91c501625f0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -188,6 +224,24 @@
       "side": 1,
       "message": "I want to leave implementing friendly hotlist URL support for later when I am more familiar with things. I have also not used REGEX before so I want to make sure I understand where your comments are coming from. It seems to me that friendly URL support for usernames has already been implemented. /u/jojwang@google.com/hotlists/2 and /u/1234435/hotlists/2 take me to the same page. Are you bringing it up as an example or is there some part of the username url support that is not actually complete? Is the _HOTLIST_ID_REGEX not correct? at all? or incorrect for friendly URL support?\n\n\" In such a case, use the hotlist name in the URL of the first hotlist with that name and use hotlist ID numbers in any hotlists that would be unreachable because of the name conflict.\" is this referring to when self.url is set in features/hotlist_views.py?",
       "parentUuid": "d09643c8_b146a207",
+      "revId": "5cceb14346faaca82e3bdfe6df58a91c501625f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d09643c8_8606cbc1",
+        "filename": "appengine/monorail/registerpages.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2016-09-23T20:17:23Z",
+      "side": 1,
+      "message": "\u003e I want to leave implementing friendly hotlist URL support for later\nOK, please add a TODO comment to support friendly hotlist URLs.  And, you are correct that the username-or-user-id part of it is already done for all pages under /u/ URLs.\n\nThe _HOTLIST_ID_REGEX is fine for hotlist ID integers.  You will need to change it when we support hotlist names in URLs.  You can leave it as-is for now.  Or, you could write it a little more cleanly as r\u0027[0-9]+\u0027 or as r\u0027\\d+\u0027.    Or, you could skip ahead and make this regex accept either IDs or names now, the limitation of accepting only integers will still be applied in _ParsePathIdentifiers().  If you choose to do that, you could reference the framework/framework_bizobj.py constant _RE_HOTLIST_NAME_PATTERN here (just rename it to remove the leading underscore since it would no longer be private to that file).\n\n\u003e is this referring to when self.url is set in features/hotlist_views.py\nYes.  Although our View objects typically only look at one business object, so it can\u0027t make a decision about how one hotlist might conflict with another hotlist.  Instead, you could have the HotlistView keep both self.url and self.friendly_url and then have the servlet loop over them to decide which ones should be made friendly (with a statement like view.url \u003d view.friendly_url) or left using the ID number.",
+      "parentUuid": "d09643c8_868c0be3",
       "revId": "5cceb14346faaca82e3bdfe6df58a91c501625f0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
