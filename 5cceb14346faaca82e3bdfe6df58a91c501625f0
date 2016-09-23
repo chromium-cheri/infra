@@ -84,6 +84,40 @@
       "revId": "5cceb14346faaca82e3bdfe6df58a91c501625f0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d09643c8_b146a207",
+        "filename": "appengine/monorail/registerpages.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2016-09-23T16:36:01Z",
+      "side": 1,
+      "message": "I would like to use URLs of the form:\n/u/USER_NAME_OR_ID/hotlists/HOTLIST_NAME_OR_ID\n\nSo, if I am browsing my own hotlist for \"2016 Q4\" issues, the URL might be:\n/u/jrobbins@chromium.org/hostlists/2016-Q4\n\nHowever, if I set a preference to not show my email address to all other users,\nthen other users who view my profile page and click through to one of my hotlists\nwould hit a URL like:\n/u/904770043/hotlists/2016-Q4\n\nIt will be possible for the hotlist names to be ambiguous.  E.g., I create one named \"2016 Q4\" and then someone else creates one named \"2016 Q4\" and makes me a member of the hotlist.  In such a case, use the hotlist name in the URL of the first hotlist with that name and use hotlist ID numbers in any hotlists that would be unreachable because of the name conflict.",
+      "revId": "5cceb14346faaca82e3bdfe6df58a91c501625f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d09643c8_f1402aed",
+        "filename": "appengine/monorail/templates/features/user-hotlists.ezt",
+        "patchSetId": 3
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2016-09-23T16:36:01Z",
+      "side": 1,
+      "message": "It would be cleaner if we can leave off the \"/issues\" part of the URL and just show the list of issues when the user visits URL \"/u/jrobbins@chromium.org/hotlists/2014-Q4\".  I think you can make that work by defining HOTLIST_ISSUES \u003d \u0027\u0027  in urls.py.",
+      "revId": "5cceb14346faaca82e3bdfe6df58a91c501625f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
