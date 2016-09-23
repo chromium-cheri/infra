@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d09643c8_a5466407",
+        "filename": "recipes/recipes/w3c_test_autoroller.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2016-09-23T00:10:49Z",
+      "side": 1,
+      "message": "you are checking out new branch, but you aren\u0027t deleting it afterwards. Better first delete existing branch, ignoring return code. Also, it\u0027s good idea to add a try:... finally:deleting branch after \"update wpd\" and \"update css\".",
+      "revId": "440d80e30774780571e6f90ddccb2023b369783a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
