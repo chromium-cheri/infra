@@ -1,0 +1,7 @@
+[define title]Hotlist[hotlist.name][end]
+[define category_css]css/ph_detail.css[end]
+[include "../framework/master-header.ezt" "showtabs"]
+
+
+
+[include "../framework/master-footer.ezt"]

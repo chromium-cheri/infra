@@ -175,7 +175,8 @@ class MonorailApiRequest(object):
       'q': '',
       'sort': '',
       'groupby': '',
-      'projects': []}
+      'projects': [],
+      'hotlists':[]}
     self.use_cached_searches = True
     self.warnings = []
     self.errors = template_helpers.EZTError()
@@ -211,6 +212,11 @@ class MonorailApiRequest(object):
         self.viewed_user_auth = None
     self.perms = permissions.GetPermissions(
         self.auth.user_pb, self.auth.effective_ids, self.project)
+
+    if hasattr(request, 'hostlist_id'):
+      self.hotlist_id = request.hotlist_id
+      self.hotlist = services.features.GetHotlists(self.cnxn, self.hotlist_id)
+      self.params['hotlists'].append(self.hostlist_id)
 
     # Build q.
     if hasattr(request, 'q') and request.q:
@@ -318,6 +324,8 @@ class MonorailRequest(object):
     self.viewed_username = None
     self.viewed_user_auth = AuthData()
 
+    self.hotlist_ID = None
+
   @property
   def project_id(self):
     return self.project.project_id if self.project else None
@@ -349,8 +357,8 @@ class MonorailRequest(object):
       logging.info('Request: %s', self.current_page_url)
 
     with prof.Phase('path parsing'):
-      viewed_user_val, self.project_name = _ParsePathIdentifiers(
-          self.request.path)
+      (viewed_user_val, self.project_name,
+       self.hotlist_ID) =_ParsePathIdentifiers(self.request.path)
       self.viewed_username = _GetViewedEmail(
           viewed_user_val, self.cnxn, services)
     with prof.Phase('qs parsing'):
@@ -448,6 +456,7 @@ class MonorailRequest(object):
     self.shard_id = self.GetIntParam('shard_id')
 
     # For specifying which objects to operate on
+    self.hotlist_id = self.GetParam('hotlist_id')
     self.local_id = self.GetIntParam('id')
     self.local_id_list = self.GetIntListParam('ids')
     self.seq = self.GetIntParam('seq')
@@ -658,6 +667,7 @@ def _ParsePathIdentifiers(path):
   """
   viewed_user_val = None
   project_name = None
+  hotlist_ID = None
 
   # Strip off any query params
   split_path = path.lstrip('/').split('?')[0].split('/')
@@ -667,10 +677,12 @@ def _ParsePathIdentifiers(path):
       project_name = split_path[1]
     if split_path[0] == 'u':
       viewed_user_val = urllib.unquote(split_path[1])
+      if len(split_path) >= 4:
+        hotlist_ID = urllib.unquote(split_path[3])
     if split_path[0] == 'g':
       viewed_user_val = urllib.unquote(split_path[1])
 
-  return viewed_user_val, project_name
+  return viewed_user_val, project_name, hotlist_ID
 
 
 def _GetViewedEmail(viewed_user_val, cnxn, services):
