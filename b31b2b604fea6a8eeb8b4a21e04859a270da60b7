@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "d09643c8_d2a249b1",
+        "filename": "appengine/monorail/features/hotlistissues.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1167775
+      },
+      "writtenOn": "2016-09-24T01:12:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d09643c8_f2eca5f4",
+      "revId": "b31b2b604fea6a8eeb8b4a21e04859a270da60b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d09643c8_32f7edbd",
         "filename": "appengine/monorail/features/hotlistissues.py",
         "patchSetId": 6
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "d09643c8_f2a745be",
+        "filename": "appengine/monorail/features/hotlistissues.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1167775
+      },
+      "writtenOn": "2016-09-24T01:12:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d09643c8_32f7edbd",
+      "revId": "b31b2b604fea6a8eeb8b4a21e04859a270da60b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d09643c8_12cbd16f",
         "filename": "appengine/monorail/templates/sitewide/usertabs.ezt",
         "patchSetId": 6
@@ -47,6 +83,24 @@
       "writtenOn": "2016-09-23T23:48:01Z",
       "side": 1,
       "message": "sp btw d and #?",
+      "revId": "b31b2b604fea6a8eeb8b4a21e04859a270da60b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d09643c8_b2b5bde9",
+        "filename": "appengine/monorail/templates/sitewide/usertabs.ezt",
+        "patchSetId": 6
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1167775
+      },
+      "writtenOn": "2016-09-24T01:12:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d09643c8_12cbd16f",
       "revId": "b31b2b604fea6a8eeb8b4a21e04859a270da60b7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
