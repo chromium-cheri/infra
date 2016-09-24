@@ -660,7 +660,15 @@
       _alertsWithSeverity: function(alerts, severity) {
         return alerts.filter(function(alert) {
           return alert.severity == severity;
-        })
+        }).sort(function(a1, a2) {
+          if (a1.title < a2.title) {
+            return -1;
+          }
+          if (a1.title > a2.title) {
+            return 1;
+          }
+          return 0;
+        });
       },
 
 

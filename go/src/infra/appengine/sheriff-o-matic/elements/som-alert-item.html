@@ -3,7 +3,9 @@
 <link rel="import" href="../bower_components/iron-flex-layout/iron-flex-layout-classes.html">
 <link rel="import" href="../bower_components/iron-icon/iron-icon.html">
 <link rel="import" href="../bower_components/iron-icons/iron-icons.html">
+<link rel="import" href="../bower_components/iron-collapse/iron-collapse.html">
 <link rel="import" href="../bower_components/paper-button/paper-button.html">
+<link rel="import" href="../bower_components/paper-ripple/paper-ripple.html">
 <link rel="import" href="../bower_components/paper-icon-button/paper-icon-button.html">
 <link rel="import" href="../elements/som-extension-build-failure.html">
 <link rel="import" href="../elements/som-uberify-behavior.html">
@@ -52,6 +54,10 @@
        align-items: center;
        padding-bottom: 0.25em;
        border-bottom: 1px dotted #ddd;
+       position: relative;
+     }
+     .alert-title-bar:hover {
+       cursor: pointer;
      }
      .examine-link {
        padding: 0 10px;
@@ -65,6 +71,12 @@
      }
      .snoozed {
        opacity: 0.5;
+     }
+
+     #expand-tip {
+       color: #A9A9A9;
+       font-size: 13.3333px;
+       padding-right: 1em;
      }
      #bugsList .bug {
        font-size: 0.9em;
@@ -110,7 +122,9 @@
     <div id="root" class$="[[_cssClass]]">
       <div class$="[[_classForAlert(alert, selected)]]">
         <div class="list-item">
-          <div class="alert-title-bar horizontal layout justified">
+          <div class="alert-title-bar horizontal layout justified" on-tap="toggle">
+            <paper-ripple>
+            </paper-ripple>
             <div class="horizontal layout wrap">
               <div class="layout horizontal flex-child">
                 <div class="alert-title self-center">[[alert.title]]</div>
@@ -127,11 +141,16 @@
                 </template>
               </div>
             </div>
-            <div class="alert-times">
-              [[_duration]]
+            <div class="horizontal layout end">
+              <span id="expand-tip" class="layout end">
+                Click to expand
+              </span>
+              <div class="alert-times">
+                [[_duration]]
+              </div>
             </div>
           </div>
-          <div class="alert-expanded layout horizontal wrap">
+          <iron-collapse id="collapse" no-animation class="alert-expanded layout horizontal wrap">
             <div class="alert-controls layout horizontal center flex-child">
               <a href$="[[tree]]/examine/[[alert.key]]" class="examine-link" hidden$="[[examining]]">Examine</a>
               <a href$="[[tree]]" class="examine-link" hidden$="[[!examining]]">[[tree]]</a>
@@ -156,7 +175,7 @@
               </template>
               <som-extension-build-failure type="[[alert.type]]" extension="[[alert.extension]]" use-uberify="[[useUberify]]"></som-extension-build-failure>
             </div>
-          </div>
+          </iron-collapse>
         </div>
       </div>
     </div>
@@ -313,6 +332,10 @@
         } else {
           this.fire('snooze');
         }
+      },
+
+      toggle: function() {
+        this.$.collapse.toggle();
       },
     });
   })();
