@@ -121,11 +121,30 @@
     "cmd": [
       "git",
       "checkout",
-      "-B",
-      "update_w3c_tests"
+      "origin/master"
     ],
     "cwd": "[SLAVE_BUILD]/src",
-    "name": "move to new branch update_w3c_tests"
+    "name": "git checkout"
+  },
+  {
+    "cmd": [
+      "git",
+      "branch",
+      "-D",
+      "update_wpt"
+    ],
+    "cwd": "[SLAVE_BUILD]/src",
+    "name": "git branch"
+  },
+  {
+    "cmd": [
+      "git",
+      "checkout",
+      "-B",
+      "update_wpt"
+    ],
+    "cwd": "[SLAVE_BUILD]/src",
+    "name": "git checkout (2)"
   },
   {
     "cmd": [
@@ -133,25 +152,92 @@
       "-u",
       "[SLAVE_BUILD]/src/third_party/WebKit/Tools/Scripts/update-w3c-deps",
       "--auto-update",
-      "wpt",
       "--auth-refresh-token-json",
-      "/creds/refresh_tokens/blink-w3c-test-autoroller"
+      "/creds/refresh_tokens/blink-w3c-test-autoroller",
+      "wpt"
     ],
     "cwd": "[SLAVE_BUILD]/src/third_party/WebKit",
     "name": "update wpt"
   },
   {
     "cmd": [
+      "git",
+      "checkout",
+      "origin/master"
+    ],
+    "cwd": "[SLAVE_BUILD]/src",
+    "name": "git checkout (3)"
+  },
+  {
+    "cmd": [
+      "git",
+      "branch",
+      "-D",
+      "update_wpt"
+    ],
+    "cwd": "[SLAVE_BUILD]/src",
+    "name": "git branch (2)"
+  },
+  {
+    "cmd": [
+      "git",
+      "checkout",
+      "origin/master"
+    ],
+    "cwd": "[SLAVE_BUILD]/src",
+    "name": "git checkout (4)"
+  },
+  {
+    "cmd": [
+      "git",
+      "branch",
+      "-D",
+      "update_css"
+    ],
+    "cwd": "[SLAVE_BUILD]/src",
+    "name": "git branch (3)"
+  },
+  {
+    "cmd": [
+      "git",
+      "checkout",
+      "-B",
+      "update_css"
+    ],
+    "cwd": "[SLAVE_BUILD]/src",
+    "name": "git checkout (5)"
+  },
+  {
+    "cmd": [
       "python",
       "-u",
       "[SLAVE_BUILD]/src/third_party/WebKit/Tools/Scripts/update-w3c-deps",
       "--auto-update",
-      "css",
       "--auth-refresh-token-json",
-      "/creds/refresh_tokens/blink-w3c-test-autoroller"
+      "/creds/refresh_tokens/blink-w3c-test-autoroller",
+      "css"
     ],
     "cwd": "[SLAVE_BUILD]/src/third_party/WebKit",
     "name": "update css"
+  },
+  {
+    "cmd": [
+      "git",
+      "checkout",
+      "origin/master"
+    ],
+    "cwd": "[SLAVE_BUILD]/src",
+    "name": "git checkout (6)"
+  },
+  {
+    "cmd": [
+      "git",
+      "branch",
+      "-D",
+      "update_css"
+    ],
+    "cwd": "[SLAVE_BUILD]/src",
+    "name": "git branch (4)"
   },
   {
     "name": "$result",
