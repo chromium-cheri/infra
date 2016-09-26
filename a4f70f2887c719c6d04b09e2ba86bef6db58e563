@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "25dbdf69_0e320b5e",
+        "filename": "appengine/cr-buildbucket/notifications.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2016-09-26T23:01:59Z",
+      "side": 0,
+      "message": "keep this function around for now\notherwise all pending deferred tasks will break when you deploy new version",
+      "range": {
+        "startLine": 30,
+        "startChar": 4,
+        "endLine": 30,
+        "endChar": 27
+      },
+      "revId": "a4f70f2887c719c6d04b09e2ba86bef6db58e563",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
