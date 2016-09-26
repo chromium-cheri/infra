@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "25dbdf69_91817e01",
+        "filename": "appengine/monorail/features/notify_helpers.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 302,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2016-09-26T23:36:06Z",
+      "side": 1,
+      "message": "Doesn\u0027t that need to be k, v in task.items()?",
+      "revId": "e1f8ae0d1098f66c114d46a124a84c84b5fb9813",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
