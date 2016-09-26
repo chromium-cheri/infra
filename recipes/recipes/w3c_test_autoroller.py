@@ -27,22 +27,32 @@ def RunSteps(api):
             name='set git config user.name')
     api.git('config', 'user.email', 'blink-w3c-test-autoroller@chromium.org',
             name='set git config user.email')
-    api.git('checkout', '-B', 'update_w3c_tests',
-            name='move to new branch update_w3c_tests')
 
     cwd = api.path['checkout'].join('third_party', 'WebKit')
 
-    api.python('update wpt',
-               cwd.join('Tools', 'Scripts', 'update-w3c-deps'),
-               ['--auto-update', 'wpt',
-                '--auth-refresh-token-json', RIETVELD_REFRESH_TOKEN],
-               cwd=cwd)
+    try:
+        api.git('checkout', '-B', 'update_wpt', 'origin/master',
+                name='checkout new branch update_wpt')
+        api.python('update wpt',
+                   cwd.join('Tools', 'Scripts', 'update-w3c-deps'),
+                   ['--auto-update', 'wpt',
+                    '--auth-refresh-token-json', RIETVELD_REFRESH_TOKEN],
+                   cwd=cwd)
 
-    api.python('update css',
-               cwd.join('Tools', 'Scripts', 'update-w3c-deps'),
-               ['--auto-update', 'css',
-                '--auth-refresh-token-json', RIETVELD_REFRESH_TOKEN],
-               cwd=cwd)
+        api.git('checkout', '-B', 'update_css', 'origin/master',
+                name='checkout new branch update_css')
+        api.python('update css',
+                   cwd.join('Tools', 'Scripts', 'update-w3c-deps'),
+                   ['--auto-update', 'css',
+                    '--auth-refresh-token-json', RIETVELD_REFRESH_TOKEN],
+                   cwd=cwd)
+    finally:
+        api.git('branch', '--delete', '--force', 'update_wpt',
+                name='delete branch update_wpt',
+                ok_ret=any)
+        api.git('branch', '--delete', '--force', 'update_css',
+                name='delete branch update_css',
+                ok_ret=any)
 
 
 def GenTests(api):

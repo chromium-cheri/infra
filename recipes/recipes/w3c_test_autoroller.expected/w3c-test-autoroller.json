@@ -122,10 +122,11 @@
       "git",
       "checkout",
       "-B",
-      "update_w3c_tests"
+      "update_wpt",
+      "origin/master"
     ],
     "cwd": "[SLAVE_BUILD]/src",
-    "name": "move to new branch update_w3c_tests"
+    "name": "checkout new branch update_wpt"
   },
   {
     "cmd": [
@@ -139,6 +140,17 @@
     ],
     "cwd": "[SLAVE_BUILD]/src/third_party/WebKit",
     "name": "update wpt"
+  },
+  {
+    "cmd": [
+      "git",
+      "checkout",
+      "-B",
+      "update_css",
+      "origin/master"
+    ],
+    "cwd": "[SLAVE_BUILD]/src",
+    "name": "checkout new branch update_css"
   },
   {
     "cmd": [
