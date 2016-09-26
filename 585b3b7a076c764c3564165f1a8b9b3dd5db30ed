@@ -25,6 +25,41 @@
     },
     {
       "key": {
+        "uuid": "256e7f0e_56d054f4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2016-09-26T19:29:03Z",
+      "side": 1,
+      "message": "Do I need to review this CL or is it just another test?",
+      "parentUuid": "858acbd9_6189f6d9",
+      "revId": "585b3b7a076c764c3564165f1a8b9b3dd5db30ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6336a1c9_6fd1a52c",
+        "filename": "infra/tools/log/__main__.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2016-09-26T19:29:03Z",
+      "side": 1,
+      "message": "Why do you rstrip U, T and C characters and the re-add UTC with a space? Please add a comment.",
+      "revId": "585b3b7a076c764c3564165f1a8b9b3dd5db30ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e0c0c717_8d6461fa",
         "filename": "infra/tools/log/__main__.py",
         "patchSetId": 2
@@ -42,6 +77,24 @@
         "endLine": 55,
         "endChar": 48
       },
+      "revId": "585b3b7a076c764c3564165f1a8b9b3dd5db30ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "256e7f0e_16ed3cb2",
+        "filename": "infra/tools/log/__main__.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2016-09-26T19:29:03Z",
+      "side": 1,
+      "message": "Please do not do this! This is the only format that we seem to be using consistently as YYYY-MM-DD and I\u0027d hate to waste my time every time looking at the date like 2016-01-10 trying to understand whether this is January 10th 2016 or October 1st 2016.",
+      "parentUuid": "e0c0c717_8d6461fa",
       "revId": "585b3b7a076c764c3564165f1a8b9b3dd5db30ed",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
