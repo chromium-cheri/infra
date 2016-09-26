@@ -2,10 +2,11 @@
 # Use of this source code is governed by a BSD-style license that can be
 # found in the LICENSE file.
 
-"""Updates w3c tests automatically.
+"""Updates w3c tests.
 
-This recipe imports the latest changes to the w3c test repo and attempts
-to upload and commit them if they pass on all commit queue try jobs
+This recipe imports the latest changes to the w3c test repos
+(web-platform-tests and csswg-test) and and attempts to upload
+and commit them if they pass all try jobs.
 """
 
 DEPS = [
@@ -19,30 +20,33 @@ DEPS = [
 
 
 def RunSteps(api):
-    RIETVELD_REFRESH_TOKEN = '/creds/refresh_tokens/blink-w3c-test-autoroller'
-    api.gclient.set_config('chromium')
-    api.bot_update.ensure_checkout()
+  api.gclient.set_config('chromium')
+  api.bot_update.ensure_checkout()
 
-    api.git('config', 'user.name', 'Blink W3C Test Autoroller',
-            name='set git config user.name')
-    api.git('config', 'user.email', 'blink-w3c-test-autoroller@chromium.org',
-            name='set git config user.email')
-    api.git('checkout', '-B', 'update_w3c_tests',
-            name='move to new branch update_w3c_tests')
+  api.git('config', 'user.name', 'Blink W3C Test Autoroller',
+          name='set git config user.name')
+  api.git('config', 'user.email', 'blink-w3c-test-autoroller@chromium.org',
+          name='set git config user.email')
 
-    cwd = api.path['checkout'].join('third_party', 'WebKit')
+  blink_dir = api.path['checkout'].join('third_party', 'WebKit')
 
-    api.python('update wpt',
-               cwd.join('Tools', 'Scripts', 'update-w3c-deps'),
-               ['--auto-update', 'wpt',
-                '--auth-refresh-token-json', RIETVELD_REFRESH_TOKEN],
-               cwd=cwd)
+  def UpdateW3CRepo(repo_name):
+    branch = 'update_' + repo_name
+    script = blink_dir.join('Tools', 'Scripts', 'update-w3c-deps')
+    args = [
+      '--auto-update',
+      '--auth-refresh-token-json',
+      '/creds/refresh_tokens/blink-w3c-test-autoroller',
+      repo_name,
+    ]
+    try:
+      api.git('checkout', '-B', branch, name='checkout ' + branch)
+      api.python('update ' + repo_name, script, args, cwd=blink_dir)
+    finally:
+      api.git('branch', '-D', branch, name='delete ' + branch, ok_ret='any')
 
-    api.python('update css',
-               cwd.join('Tools', 'Scripts', 'update-w3c-deps'),
-               ['--auto-update', 'css',
-                '--auth-refresh-token-json', RIETVELD_REFRESH_TOKEN],
-               cwd=cwd)
+  UpdateW3CRepo('wpt')
+  UpdateW3CRepo('css')
 
 
 def GenTests(api):

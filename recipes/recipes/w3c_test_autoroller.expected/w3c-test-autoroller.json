@@ -122,10 +122,10 @@
       "git",
       "checkout",
       "-B",
-      "update_w3c_tests"
+      "update_wpt"
     ],
     "cwd": "[SLAVE_BUILD]/src",
-    "name": "move to new branch update_w3c_tests"
+    "name": "checkout update_wpt"
   },
   {
     "cmd": [
@@ -133,25 +133,55 @@
       "-u",
       "[SLAVE_BUILD]/src/third_party/WebKit/Tools/Scripts/update-w3c-deps",
       "--auto-update",
-      "wpt",
       "--auth-refresh-token-json",
-      "/creds/refresh_tokens/blink-w3c-test-autoroller"
+      "/creds/refresh_tokens/blink-w3c-test-autoroller",
+      "wpt"
     ],
     "cwd": "[SLAVE_BUILD]/src/third_party/WebKit",
     "name": "update wpt"
   },
   {
     "cmd": [
+      "git",
+      "branch",
+      "-D",
+      "update_wpt"
+    ],
+    "cwd": "[SLAVE_BUILD]/src",
+    "name": "delete update_wpt"
+  },
+  {
+    "cmd": [
+      "git",
+      "checkout",
+      "-B",
+      "update_css"
+    ],
+    "cwd": "[SLAVE_BUILD]/src",
+    "name": "checkout update_css"
+  },
+  {
+    "cmd": [
       "python",
       "-u",
       "[SLAVE_BUILD]/src/third_party/WebKit/Tools/Scripts/update-w3c-deps",
       "--auto-update",
-      "css",
       "--auth-refresh-token-json",
-      "/creds/refresh_tokens/blink-w3c-test-autoroller"
+      "/creds/refresh_tokens/blink-w3c-test-autoroller",
+      "css"
     ],
     "cwd": "[SLAVE_BUILD]/src/third_party/WebKit",
     "name": "update css"
+  },
+  {
+    "cmd": [
+      "git",
+      "branch",
+      "-D",
+      "update_css"
+    ],
+    "cwd": "[SLAVE_BUILD]/src",
+    "name": "delete update_css"
   },
   {
     "name": "$result",
