@@ -9,6 +9,7 @@ import webapp2
 
 import api
 import config
+import notifications
 import service
 import swarming
 
@@ -68,4 +69,7 @@ def get_backend_routes():
     webapp2.Route(
       r'/internal/cron/buildbucket/update_buckets',
       CronUpdateBuckets),
+    webapp2.Route(
+      notifications.TaskPublishNotification.URL,
+      notifications.TaskPublishNotification),
   ]
