@@ -16,6 +16,24 @@
       "revId": "a4f70f2887c719c6d04b09e2ba86bef6db58e563",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "25dbdf69_f14b22b2",
+        "filename": "appengine/monorail/services/service_manager.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2016-09-26T23:42:39Z",
+      "side": 0,
+      "message": "Yep, it\u0027s really not. Instead of being a service, it has its own handler (see registerpages).",
+      "parentUuid": "25dbdf69_eea33fad",
+      "revId": "a4f70f2887c719c6d04b09e2ba86bef6db58e563",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
