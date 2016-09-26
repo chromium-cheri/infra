@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "858acbd9_e1bae628",
+        "filename": "recipes/recipes/w3c_test_autoroller.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2016-09-26T16:29:05Z",
+      "side": 1,
+      "message": "this would still fail if branch exists though, which could easily happen if a slave run is interrupted while it\u0027s doing update-w3c-deps.\nAlso, for correct behavior of git cl upload, which I believe you might be calling from inside update-w3c-deps, I recommend you call \"git new-branch\" instead. So, i made this for you:\nhttps://codereview.chromium.org/2369073002",
+      "range": {
+        "startLine": 34,
+        "startChar": 35,
+        "endLine": 34,
+        "endChar": 45
+      },
+      "revId": "5c1d8dee22a784b9188fb0c6d8b1975541c8fd97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4569b3e3_d7075c29",
+        "filename": "recipes/recipes/w3c_test_autoroller.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2016-09-26T16:29:05Z",
+      "side": 1,
+      "message": "IMO, there should two try-finally blocks here, and you can make these with contextlib:\n\n@contextlib.contextmanager\ndef new_branch(name):\n  def delete_branch(name):\n    git(\u0027checkout\u0027, \u0027origin/master\u0027)  # Get off branch, if any, otherwise delete fails.\n    git(\u0027branch\u0027, \u0027-D\u0027, name, ok_ret\u003d\u0027any\u0027)\n  delete_branch(name)\n  git.new_branch(name)\n  try:\n    yield\n  finally:\n    delete_branch(name)\n\n# Then use it as:\n\nwith new_branch(\u0027update_wpt\u0027):\n  # run update_wpt\nwith new_branch(\u0027update_css\u0027):\n  # run update_css",
+      "range": {
+        "startLine": 49,
+        "startChar": 11,
+        "endLine": 49,
+        "endChar": 12
+      },
+      "revId": "5c1d8dee22a784b9188fb0c6d8b1975541c8fd97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
