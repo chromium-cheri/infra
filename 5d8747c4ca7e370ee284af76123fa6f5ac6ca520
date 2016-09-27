@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "25dbdf69_43634439",
+        "filename": "build/packages/logdog_cat.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2016-09-27T18:46:16Z",
+      "side": 0,
+      "message": "You may also want to \"hide\" this package on CIPD backend:\nhttps://apis-explorer.appspot.com/apis-explorer/?base\u003dhttps://chrome-infra-packages.appspot.com/_ah/api#p/repo/v1/repo.hidePackage\n\nIt will make it disappear from \"cipd ls infra/tools/luci/logdog\" listing (but it would still be accessible otherwise, like when installing).",
+      "range": {
+        "startLine": 1,
+        "startChar": 9,
+        "endLine": 1,
+        "endChar": 37
+      },
+      "revId": "5d8747c4ca7e370ee284af76123fa6f5ac6ca520",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
