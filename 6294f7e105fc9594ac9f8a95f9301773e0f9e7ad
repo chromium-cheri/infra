@@ -25,6 +25,24 @@
     },
     {
       "key": {
+        "uuid": "d09643c8_c5a45016",
+        "filename": "go/src/infra/tools/cloudtail/buffer.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2016-09-27T04:35:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d6f8fb8b_e09f0afc",
+      "revId": "6294f7e105fc9594ac9f8a95f9301773e0f9e7ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d6f8fb8b_60695aee",
         "filename": "go/src/infra/tools/cloudtail/buffer.go",
         "patchSetId": 1
@@ -42,6 +60,24 @@
         "endLine": 156,
         "endChar": 66
       },
+      "revId": "6294f7e105fc9594ac9f8a95f9301773e0f9e7ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "25dbdf69_b420e808",
+        "filename": "go/src/infra/tools/cloudtail/buffer.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2016-09-27T04:35:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d6f8fb8b_60695aee",
       "revId": "6294f7e105fc9594ac9f8a95f9301773e0f9e7ad",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
