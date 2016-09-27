@@ -34,7 +34,14 @@
       </th>
     [end]
 
-    [# TODO(jojwang): add if-any hotlistname]
+    [if-any hotlistid]
+      <th class="toptabs padded">
+      <a href="[viewed_user.profile_url]hotlists/[hotlistid]" title="[hotlistid]"
+        	 id = "hotlists-dropdown">Hotlist: [hotlist.name] <small>&#9660;</small></a>
+      <a href="[viewed_user.profile_url]hotlists/[hotlistid]" class="[is main_tab_mode "t2"]active[end]">Issues</a>
+      </th>
+    [end]
+    [#TODO(jojwang): urls here wouldn't work for friendly url. consider creating hotlist_url variabl later]
 
     [if-any viewed_user]
       <th class="padded">
@@ -55,8 +62,13 @@ runOnLoad(function() {
     $("projects-dropdown").addEventListener("click", function(event) {
         event.preventDefault();
     });
+  if ($("hotlists-dropdown"))
+    $("hotlists-dropdown").addEventListener("click", function(event) {
+        event.preventDefault();
+	});
 });
 </script>
+[#TODO(jojwang): write js code, figure out what js stuff to write]
 
 [is arg0 "showtabs"]
   <div class="subt">

@@ -591,6 +591,8 @@ class Servlet(webapp2.RequestHandler):
         'project_home_page': project_home_page,
         'project_thumbnail_url': project_thumbnail_url,
 
+        'hotlistid': mr.hotlist_id,
+
         'hostport': mr.request.host,
         'absolute_base_url': '%s://%s' % (mr.request.scheme, mr.request.host),
         'project_home_url': None,
@@ -681,6 +683,9 @@ class Servlet(webapp2.RequestHandler):
 
     if mr.project:
       base_data['project_home_url'] = '/p/%s' % mr.project_name
+
+#    if mr.hotlist:
+#      base_data['hotlist_home_url'] =
 
     # Always add an anti-xsrf token when the user is logged in.
     if mr.auth.user_id:
