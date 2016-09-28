@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "25ccbff8_300a85db",
+        "filename": "go/src/infra/monitoring/pubsubalerts/pubsub.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2016-09-28T21:40:23Z",
+      "side": 1,
+      "message": "It will eventually contain an instance of messages.Alert.  It needs to maintain some other information about the history of the alert so that\u0027s why it\u0027s a separate struct.",
+      "parentUuid": "25ccbff8_70c7dd8f",
+      "revId": "73610746f0c112f6e861c34a4d3e49b5d01e23fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "25ccbff8_f070ed6a",
         "filename": "go/src/infra/monitoring/pubsubalerts/pubsub.go",
         "patchSetId": 7
@@ -36,6 +54,24 @@
         "endLine": 178,
         "endChar": 44
       },
+      "revId": "73610746f0c112f6e861c34a4d3e49b5d01e23fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "25ccbff8_103ae983",
+        "filename": "go/src/infra/monitoring/pubsubalerts/pubsub.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2016-09-28T21:40:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "25ccbff8_f070ed6a",
       "revId": "73610746f0c112f6e861c34a4d3e49b5d01e23fe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
