@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "25ccbff8_3586fa4e",
+        "filename": "appengine/monorail/features/hotlist_views.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2016-09-28T16:07:36Z",
+      "side": 1,
+      "message": "Do you still need user_ids_to_names?  I think you could just pass users_by_id and then change line 30 to use users_by_id[hotlist_pb.owner_ids[0]].email.",
+      "revId": "7a496479c7956ae0343e72490c2b35186faaefda",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "25ccbff8_35d0ba4b",
+        "filename": "appengine/monorail/features/hotlistissues.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2016-09-28T16:07:36Z",
+      "side": 1,
+      "message": "This will raise an exception if the URL is missing the hotlist_id.  It might be best to move the 404 case above this with-statement.  E.g.,\n\nwith self.profiler.Phase(\u0027getting hotlist\u0027):\n  if mr.hotlist_id is None:\n    self.abort(404, \u0027no hotlist specified\u0027)\n  hotlist \u003d self._GetHotlist(mr)\n  if hotlist is None:  # Would it be None or be NoSuchHotlistException?\n    self.abort(404, \u0027hotlist not found\u0027)\n\nwith self.profiler.Phase(\u0027making views\u0027):\n  users_by_id \u003d framework_views.MakeAllUserViews(\n      mr.cnxn, self.services.user,\n      features_bizobj.UsersInvolvedInHotlists([hotlist]))\n  hotlist_view \u003d self._GetHotlistView(mr, users_by_id)\n\nreturn {\n    \u0027hotlist\u0027: hotlist_view,\n    }",
+      "revId": "7a496479c7956ae0343e72490c2b35186faaefda",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "25ccbff8_75ca329b",
+        "filename": "appengine/monorail/features/hotlistissues.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2016-09-28T16:07:36Z",
+      "side": 1,
+      "message": "Typically I use the word \"finishing\" when we have a Promise object that started to do some work in a separate thread and then there is code that waits for the Promise to complete its work.  Here, it would be better as Phase(\u0027making views\u0027).",
+      "revId": "7a496479c7956ae0343e72490c2b35186faaefda",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "25ccbff8_95f36ecf",
+        "filename": "appengine/monorail/features/hotlistpeople.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2016-09-28T16:07:36Z",
+      "side": 1,
+      "message": "Please add a space after # and :, here and for other TODO comments.\n# TODO(jojwang): create a hotlist-people-page template",
+      "revId": "7a496479c7956ae0343e72490c2b35186faaefda",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "25ccbff8_35039ab8",
+        "filename": "appengine/monorail/framework/servlet.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 594,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2016-09-28T16:07:36Z",
+      "side": 1,
+      "message": "Let\u0027s name it \u0027hotlist_id\u0027 with an underscore.",
+      "revId": "7a496479c7956ae0343e72490c2b35186faaefda",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "25ccbff8_55e1f6e5",
+        "filename": "appengine/monorail/templates/features/hotlist-issues-page.ezt",
+        "patchSetId": 5
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2016-09-28T16:07:36Z",
+      "side": 1,
+      "message": "This overwrites the previous value of category_css, so only css/ph_detail.css will be loaded, not ph_list.css.  If you want both, you can use a different variable that is also defined in master-header.ezt:\n[define page_css]css/ph_detail.css[end]",
+      "revId": "7a496479c7956ae0343e72490c2b35186faaefda",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
