@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "25ccbff8_70c7dd8f",
+        "filename": "go/src/infra/monitoring/pubsubalerts/pubsub.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1148599
+      },
+      "writtenOn": "2016-09-28T21:35:46Z",
+      "side": 1,
+      "message": "How is this intended to combine with the current Alert json in https://cs.chromium.org/chromium/infra/go/src/infra/monitoring/messages/alerts.go?l\u003d83\n? Is it intended to replace that?",
+      "revId": "73610746f0c112f6e861c34a4d3e49b5d01e23fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "25ccbff8_f070ed6a",
+        "filename": "go/src/infra/monitoring/pubsubalerts/pubsub.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1148599
+      },
+      "writtenOn": "2016-09-28T21:35:46Z",
+      "side": 1,
+      "message": "typo",
+      "range": {
+        "startLine": 178,
+        "startChar": 38,
+        "endLine": 178,
+        "endChar": 44
+      },
+      "revId": "73610746f0c112f6e861c34a4d3e49b5d01e23fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
