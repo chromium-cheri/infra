@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "25ccbff8_e3b5c539",
+        "filename": "appengine/monorail/features/features_bizobj.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1167775
+      },
+      "writtenOn": "2016-09-28T22:27:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "25ccbff8_8d9c02c0",
+      "revId": "0acd42410b0e20f04ccc85b7d6bf31846ee031cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "25ccbff8_adf9fee1",
         "filename": "appengine/monorail/features/hotlist_views.py",
         "patchSetId": 6
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "25ccbff8_c3136973",
+        "filename": "appengine/monorail/features/hotlist_views.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1167775
+      },
+      "writtenOn": "2016-09-28T22:27:29Z",
+      "side": 1,
+      "message": "Done. confusion caused by user-hotlists.py. updated it to accommodate HotlistView no longer taking user_emails argument.",
+      "parentUuid": "25ccbff8_adf9fee1",
+      "revId": "0acd42410b0e20f04ccc85b7d6bf31846ee031cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "25ccbff8_ade0de19",
         "filename": "appengine/monorail/features/hotlistissues.py",
         "patchSetId": 6
@@ -47,6 +83,24 @@
       "writtenOn": "2016-09-28T20:21:03Z",
       "side": 1,
       "message": "This is the line that would raise the exception, so it needs to be inside the try block.",
+      "revId": "0acd42410b0e20f04ccc85b7d6bf31846ee031cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "25ccbff8_3070c5ce",
+        "filename": "appengine/monorail/features/hotlistissues.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1167775
+      },
+      "writtenOn": "2016-09-28T22:27:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "25ccbff8_ade0de19",
       "revId": "0acd42410b0e20f04ccc85b7d6bf31846ee031cb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
