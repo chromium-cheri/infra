@@ -2,8 +2,10 @@
 """Classes that implement the hotlistissues page and related forms."""
 
 from features import hotlist_views
+from features import features_bizobj
 from framework import servlet
 from framework import permissions
+from framework import framework_views
 from services import features_svc
 
 class HotlistIssues(servlet.Servlet):
@@ -32,25 +34,33 @@ class HotlistIssues(servlet.Servlet):
     Returns:
       Dict of values used by EZT for rendering the page.
     """
+    with self.profiler.Phase('making user views'):
+      users_by_id = framework_views.MakeAllUserViews(
+          mr.cnxn, self.services.user,
+          features_bizobj.UsersInvolvedInHotlists([self._GetHotlist(mr)]))
     if mr.hotlist_id is None:
       self.abort(404, 'no hotlist specified')
-    with self.profiler.Phase('finishing getting hostlist'):
-      hotlist_view = self._GetHotlistView(mr)
+    with self.profiler.Phase('finishing getting hotlist'):
+      hotlist_view = self._GetHotlistView(mr, users_by_id)
+      #TODO(jojwang): find some better design rather than passing
+      #users_by_id into _GetHotlistView
       if hotlist_view is None:
         self.abort(404, 'hostlist not found')
+
     return {
         'hotlist': hotlist_view,
         }
 
-  def _GetHotlistView(self, mr):
+  def _GetHotlistView(self, mr, users_by_id):
     """Retrieve the current hostlist_view."""
     hotlist = self._GetHotlist(mr)
     if hotlist is None:
       return None
     user_emails = self.services.user.LookupUserEmails(
-        mr.cnxn, [hotlist.owner_ids[0]])
+        mr.cnxn, hotlist.owner_ids)
     hotlist_view = hotlist_views.HotlistView(
-        hotlist, mr.auth.user_id, mr.viewed_user_auth.user_id, user_emails)
+        hotlist, mr.auth.user_id, mr.viewed_user_auth.user_id,
+        user_emails, users_by_id)
     return hotlist_view
   #TODO(jojwang): when friendly url is added, loop through hotlist_view's
   #friendly_url and url and decide if hotlist should have

@@ -591,6 +591,8 @@ class Servlet(webapp2.RequestHandler):
         'project_home_page': project_home_page,
         'project_thumbnail_url': project_thumbnail_url,
 
+        'hotlistid': mr.hotlist_id,
+
         'hostport': mr.request.host,
         'absolute_base_url': '%s://%s' % (mr.request.scheme, mr.request.host),
         'project_home_url': None,
