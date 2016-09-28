@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "25ccbff8_8d9c02c0",
+        "filename": "appengine/monorail/features/features_bizobj.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2016-09-28T20:21:03Z",
+      "side": 1,
+      "message": "Each python source file should have a copyright header.  You can copy it from one of the other files.",
+      "revId": "0acd42410b0e20f04ccc85b7d6bf31846ee031cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "25ccbff8_adf9fee1",
+        "filename": "appengine/monorail/features/hotlist_views.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2016-09-28T20:21:03Z",
+      "side": 1,
+      "message": "I think this would result in a UserView object, you need to add .email to the end to get the email address string of that user.",
+      "revId": "0acd42410b0e20f04ccc85b7d6bf31846ee031cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "25ccbff8_ade0de19",
+        "filename": "appengine/monorail/features/hotlistissues.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2016-09-28T20:21:03Z",
+      "side": 1,
+      "message": "This is the line that would raise the exception, so it needs to be inside the try block.",
+      "revId": "0acd42410b0e20f04ccc85b7d6bf31846ee031cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
