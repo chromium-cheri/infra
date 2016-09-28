@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "25ccbff8_e0dade6d",
+        "filename": "appengine/monorail/features/hotlist_views.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1167775
+      },
+      "writtenOn": "2016-09-28T18:50:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "25ccbff8_3586fa4e",
+      "revId": "7a496479c7956ae0343e72490c2b35186faaefda",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "25ccbff8_35d0ba4b",
         "filename": "appengine/monorail/features/hotlistissues.py",
         "patchSetId": 5
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "25ccbff8_5bff67f6",
+        "filename": "appengine/monorail/features/hotlistissues.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1167775
+      },
+      "writtenOn": "2016-09-28T18:50:39Z",
+      "side": 1,
+      "message": "Done, used NoSuchHotlistExcpetion. edited GetHotlist() in features_svc to accommodate this. Actually, re-structured, moved (\u0027hotlist not found\u0027) part to _GetHotlist, and removed hotlist variable since it\u0027s unused for now. What do you think?",
+      "parentUuid": "25ccbff8_35d0ba4b",
+      "revId": "7a496479c7956ae0343e72490c2b35186faaefda",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "25ccbff8_75ca329b",
         "filename": "appengine/monorail/features/hotlistissues.py",
         "patchSetId": 5
@@ -47,6 +83,24 @@
       "writtenOn": "2016-09-28T16:07:36Z",
       "side": 1,
       "message": "Typically I use the word \"finishing\" when we have a Promise object that started to do some work in a separate thread and then there is code that waits for the Promise to complete its work.  Here, it would be better as Phase(\u0027making views\u0027).",
+      "revId": "7a496479c7956ae0343e72490c2b35186faaefda",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "25ccbff8_6066eeb8",
+        "filename": "appengine/monorail/features/hotlistissues.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1167775
+      },
+      "writtenOn": "2016-09-28T18:50:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "25ccbff8_75ca329b",
       "revId": "7a496479c7956ae0343e72490c2b35186faaefda",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -87,6 +141,24 @@
     },
     {
       "key": {
+        "uuid": "25ccbff8_5b9927cd",
+        "filename": "appengine/monorail/framework/servlet.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 594,
+      "author": {
+        "id": 1167775
+      },
+      "writtenOn": "2016-09-28T18:50:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "25ccbff8_35039ab8",
+      "revId": "7a496479c7956ae0343e72490c2b35186faaefda",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "25ccbff8_55e1f6e5",
         "filename": "appengine/monorail/templates/features/hotlist-issues-page.ezt",
         "patchSetId": 5
@@ -98,6 +170,42 @@
       "writtenOn": "2016-09-28T16:07:36Z",
       "side": 1,
       "message": "This overwrites the previous value of category_css, so only css/ph_detail.css will be loaded, not ph_list.css.  If you want both, you can use a different variable that is also defined in master-header.ezt:\n[define page_css]css/ph_detail.css[end]",
+      "revId": "7a496479c7956ae0343e72490c2b35186faaefda",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "25ccbff8_fb5453cb",
+        "filename": "appengine/monorail/templates/features/hotlist-issues-page.ezt",
+        "patchSetId": 5
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1167775
+      },
+      "writtenOn": "2016-09-28T18:50:39Z",
+      "side": 1,
+      "message": "I added a category2_css variable in servlet instead. let me know if that\u0027s bad design or something, and i\u0027ll just use page_css",
+      "parentUuid": "25ccbff8_55e1f6e5",
+      "revId": "7a496479c7956ae0343e72490c2b35186faaefda",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "25ccbff8_db599703",
+        "filename": "appengine/monorail/templates/features/hotlist-issues-page.ezt",
+        "patchSetId": 5
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1167775
+      },
+      "writtenOn": "2016-09-28T18:50:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "25ccbff8_55e1f6e5",
       "revId": "7a496479c7956ae0343e72490c2b35186faaefda",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
