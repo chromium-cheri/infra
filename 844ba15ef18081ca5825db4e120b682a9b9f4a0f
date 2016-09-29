@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "25ccbff8_54844e0c",
+        "filename": "appengine/monorail/features/notify.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2016-09-29T17:18:23Z",
+      "side": 1,
+      "message": "I always use %r in logging statements just in case size is None somehow.",
+      "revId": "844ba15ef18081ca5825db4e120b682a9b9f4a0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
