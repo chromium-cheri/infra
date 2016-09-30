@@ -9,6 +9,7 @@ import (
 	"net/http"
 
 	"google.golang.org/appengine"
+	"google.golang.org/appengine/log"
 	"google.golang.org/appengine/taskqueue"
 
 	"infra/tricium/service/common"
@@ -24,7 +25,7 @@ func statusPageHandler(w http.ResponseWriter, r *http.Request) {
 	d := map[string]interface{}{
 		"Msg": "Status of the Gerrit Poller ...",
 	}
-	common.ShowBasePage(w, d)
+	common.ShowBasePage(appengine.NewContext(r), w, d)
 }
 
 func pollHandler(w http.ResponseWriter, r *http.Request) {
@@ -34,8 +35,9 @@ func pollHandler(w http.ResponseWriter, r *http.Request) {
 
 	// Enqueue service task.
 	t := taskqueue.NewPOSTTask("/queue-handler", map[string][]string{"name": {"Gerrit Analysis Request"}})
-	if _, e := taskqueue.Add(ctx, t, "service-queue"); e != nil {
-		http.Error(w, e.Error(), http.StatusInternalServerError)
+	if _, err := taskqueue.Add(ctx, t, "service-queue"); err != nil {
+		log.Errorf(ctx, "Failed to enqueue service task: %v", err)
+		common.ReportServerError(w)
 		return
 	}
 }

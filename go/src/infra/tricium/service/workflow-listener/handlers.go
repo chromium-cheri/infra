@@ -7,8 +7,11 @@ package handlers
 
 import (
 	"net/http"
+	"strconv"
 
 	"google.golang.org/appengine"
+	"google.golang.org/appengine/datastore"
+	"google.golang.org/appengine/log"
 	"google.golang.org/appengine/taskqueue"
 
 	"infra/tricium/service/common"
@@ -24,18 +27,39 @@ func statusPageHandler(w http.ResponseWriter, r *http.Request) {
 	d := map[string]interface{}{
 		"Msg": "Status of the Workflow Listener ...",
 	}
-	common.ShowBasePage(w, d)
+	common.ShowBasePage(appengine.NewContext(r), w, d)
 }
 
 func queueHandler(w http.ResponseWriter, r *http.Request) {
 	ctx := appengine.NewContext(r)
 
+	// Get the Run entry from the key in the queue
+	strID := r.FormValue("ID")
+	id, err := strconv.ParseInt(strID, 10, 64)
+	if err != nil {
+		log.Errorf(ctx, "Failed to parse id: %v", err)
+		common.ReportServerError(w)
+		return
+	}
+	key := datastore.NewKey(ctx, "Run", "", id, nil)
+	var run common.Run
+	if err := datastore.Get(ctx, key, &run); err != nil {
+		log.Errorf(ctx, "Failed to get run entry from datastore: %v", err)
+		common.ReportServerError(w)
+		return
+	}
+
 	// TODO(emso): Process task (find LogDog streams to listen to) and listen to events.
 
 	// Enqueue reporter task.
-	t := taskqueue.NewPOSTTask("/reporter/queue-handler", map[string][]string{"name": {"Workflow Event"}})
-	if _, e := taskqueue.Add(ctx, t, "reporter-queue"); e != nil {
-		http.Error(w, e.Error(), http.StatusInternalServerError)
+	e := map[string][]string{
+		"Name": {"Reporter Event"},
+		"ID":   {strID},
+	}
+	t := taskqueue.NewPOSTTask("/reporter/queue-handler", e)
+	if _, err := taskqueue.Add(ctx, t, "reporter-queue"); err != nil {
+		log.Errorf(ctx, "Failed to enqueue reporter task: %v", err)
+		common.ReportServerError(w)
 		return
 	}
 }
