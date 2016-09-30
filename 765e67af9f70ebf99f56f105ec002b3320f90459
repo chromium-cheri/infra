@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e29e1d21_e61c2f77",
+        "filename": "go/deps.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2016-09-30T19:24:38Z",
+      "side": 1,
+      "message": "flatten_deps is wrong place to do it. It is not only used when building, but also when detecting changes to deps.lock. The latter application doesn\u0027t need skipping.",
+      "range": {
+        "startLine": 161,
+        "startChar": 2,
+        "endLine": 161,
+        "endChar": 66
+      },
+      "revId": "765e67af9f70ebf99f56f105ec002b3320f90459",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e29e1d21_c63813d8",
+        "filename": "go/deps.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2016-09-30T19:24:38Z",
+      "side": 1,
+      "message": "flatten_deps assumed it operates on YAML files, not on an existing packages in a file system. In particular, call to flatten_deps(workspace, before) can fail now, because packages in \u0027before\u0027 no longer exist in the file system.",
+      "range": {
+        "startLine": 180,
+        "startChar": 40,
+        "endLine": 180,
+        "endChar": 60
+      },
+      "revId": "765e67af9f70ebf99f56f105ec002b3320f90459",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e29e1d21_a655c7f9",
+        "filename": "go/deps.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 599,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2016-09-30T19:24:38Z",
+      "side": 1,
+      "message": "I think we need to do filtering only here as a separate step and leave flatten_deps as is.",
+      "range": {
+        "startLine": 599,
+        "startChar": 2,
+        "endLine": 599,
+        "endChar": 6
+      },
+      "revId": "765e67af9f70ebf99f56f105ec002b3320f90459",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
