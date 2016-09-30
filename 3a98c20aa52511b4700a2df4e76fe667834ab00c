@@ -1,0 +1,268 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "02adf169_056852e6",
+        "filename": "go/src/infra/tricium/service/common/common.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2016-09-30T13:52:16Z",
+      "side": 1,
+      "message": "What\u0027s the point to use iota on one field only?",
+      "range": {
+        "startLine": 25,
+        "startChar": 20,
+        "endLine": 25,
+        "endChar": 24
+      },
+      "revId": "3a98c20aa52511b4700a2df4e76fe667834ab00c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "82c1e11f_a9d35df5",
+        "filename": "go/src/infra/tricium/service/common/common.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2016-09-30T13:52:16Z",
+      "side": 1,
+      "message": "Why does this type need to be public?",
+      "range": {
+        "startLine": 93,
+        "startChar": 5,
+        "endLine": 93,
+        "endChar": 12
+      },
+      "revId": "3a98c20aa52511b4700a2df4e76fe667834ab00c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "02adf169_c55a3a4c",
+        "filename": "go/src/infra/tricium/service/common/common.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2016-09-30T13:52:16Z",
+      "side": 1,
+      "message": "You can just check err !\u003d datastore.ErrNoSuchEntity, that will implicitly check that the error is not nil. Also, AFAIK, Go style of writing this would be\n\nif err :\u003d datastore.Get(ctx, key, counter); err !\u003d datastore.ErrNoSuchEntity {\n    return err\n}",
+      "revId": "3a98c20aa52511b4700a2df4e76fe667834ab00c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a2bc2598_8a3a0b1d",
+        "filename": "go/src/infra/tricium/service/common/common.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2016-09-30T13:52:16Z",
+      "side": 1,
+      "message": "Should we also log something here like we do on failure to add taskqueue task below?",
+      "revId": "3a98c20aa52511b4700a2df4e76fe667834ab00c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "02adf169_e5573623",
+        "filename": "go/src/infra/tricium/service/default/handlers.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2016-09-30T13:52:16Z",
+      "side": 1,
+      "message": "Cake is a lie. We just logged the results, we are not working on it and haven\u0027t even sent any alerts. Maybe add a wink in the end ;-).",
+      "range": {
+        "startLine": 40,
+        "startChar": 35,
+        "endLine": 40,
+        "endChar": 56
+      },
+      "revId": "3a98c20aa52511b4700a2df4e76fe667834ab00c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "22b035be_46b17297",
+        "filename": "go/src/infra/tricium/service/default/handlers.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2016-09-30T13:52:16Z",
+      "side": 1,
+      "message": "I\u0027d wrap this logic into common.NewRun() method. Maybe even include the counter logic from above into it. That will make it easier to create new Runs correctly and hide all that datastore/counter logic from the user.",
+      "range": {
+        "startLine": 60,
+        "startChar": 0,
+        "endLine": 72,
+        "endChar": 2
+      },
+      "revId": "3a98c20aa52511b4700a2df4e76fe667834ab00c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "82c1e11f_491661bf",
+        "filename": "go/src/infra/tricium/service/gerrit-poller/handlers.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2016-09-30T13:52:16Z",
+      "side": 1,
+      "message": "As suggested above, move logging to ReportServerError to have uniform logging of all server errors everywhere. Same for other calls to ReportServerError.",
+      "range": {
+        "startLine": 39,
+        "startChar": 2,
+        "endLine": 39,
+        "endChar": 60
+      },
+      "revId": "3a98c20aa52511b4700a2df4e76fe667834ab00c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e2a53d83_e46e5af1",
+        "filename": "go/src/infra/tricium/service/reporter/handlers.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2016-09-30T13:52:16Z",
+      "side": 1,
+      "message": "This can be encapsulated into common.GetRun(id uint64)",
+      "range": {
+        "startLine": 55,
+        "startChar": 0,
+        "endLine": 60,
+        "endChar": 2
+      },
+      "revId": "3a98c20aa52511b4700a2df4e76fe667834ab00c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "02adf169_6531060f",
+        "filename": "go/src/infra/tricium/service/reporter/handlers.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2016-09-30T13:52:16Z",
+      "side": 1,
+      "message": "IMHO, this should be done via a method like run.SetDone()",
+      "range": {
+        "startLine": 64,
+        "startChar": 0,
+        "endLine": 70,
+        "endChar": 2
+      },
+      "revId": "3a98c20aa52511b4700a2df4e76fe667834ab00c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "02adf169_8529a2a1",
+        "filename": "go/src/infra/tricium/service/workflow-launcher/handlers.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2016-09-30T13:52:16Z",
+      "side": 1,
+      "message": "This code is duplicated, perhaps it can become a function common.ParseFormInt(r *http.Request, valueName string)",
+      "range": {
+        "startLine": 37,
+        "startChar": 0,
+        "endLine": 43,
+        "endChar": 2
+      },
+      "revId": "3a98c20aa52511b4700a2df4e76fe667834ab00c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "62b22dc7_c829eff2",
+        "filename": "go/src/infra/tricium/service/workflow-launcher/handlers.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2016-09-30T13:52:16Z",
+      "side": 1,
+      "message": "Same as above, I think this should be achieved using common.GetRun(id uint64).",
+      "range": {
+        "startLine": 44,
+        "startChar": 0,
+        "endLine": 51,
+        "endChar": 1
+      },
+      "revId": "3a98c20aa52511b4700a2df4e76fe667834ab00c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c2a2f97b_83d75ebb",
+        "filename": "go/src/infra/tricium/service/workflow-launcher/handlers.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2016-09-30T13:52:16Z",
+      "side": 1,
+      "message": "IMHO this would be better encapsulated as a method run.SetLaunched()",
+      "range": {
+        "startLine": 54,
+        "startChar": 0,
+        "endLine": 60,
+        "endChar": 2
+      },
+      "revId": "3a98c20aa52511b4700a2df4e76fe667834ab00c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
