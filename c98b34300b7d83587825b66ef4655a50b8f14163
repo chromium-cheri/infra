@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "62b22dc7_08e387c6",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/index.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1115004
+      },
+      "writtenOn": "2016-09-30T10:50:51Z",
+      "side": 1,
+      "message": "Thanks for fixing this! A more standard viewport would be:\n\u003cmeta name\u003d\"viewport\" content\u003d\"width\u003ddevice-width, minimum-scale\u003d1.0\"\u003e\n\nSee https://developer.mozilla.org/en/docs/Mozilla/Mobile/Viewport_meta_tag.\n\nThat way you get whatever the width of the device is so users never have to zoom.",
+      "revId": "c98b34300b7d83587825b66ef4655a50b8f14163",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
