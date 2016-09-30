@@ -155,8 +155,11 @@ def parse_glide_lock(content):
   return json.loads(proc.communicate(content)[0])
 
 
-def flatten_deps(deps):
-  """Converts deps.lock dict into a list of go packages specified there."""
+def flatten_deps(workspace, deps):
+  """Converts deps.lock dict into a list of go packages specified there.
+
+  Excludes any packages that don't contain buildable source files.
+  """
   out = []
   for p in deps['imports']:
     # Each 'p' here have a form similar to:
@@ -174,10 +177,15 @@ def flatten_deps(deps):
       out.append(p['name'])
     else:
       out.extend(p['name'] + '/' + subpkg for subpkg in sub)
-  return sorted(out)
+  return sorted(path for path in out if contains_subpackages(workspace, path))
 
 
-def compare_deps(before, after):
+def contains_subpackages(workspace, path):
+  stdout, _ = call(workspace, 'go', ['list', path + '...'], capture_output=True)
+  return stdout != ''
+
+
+def compare_deps(workspace, before, after):
   """Analyzes a difference in old and new deps, and prints some helpful stuff.
 
   Returns True if deps changed, False if not.
@@ -187,8 +195,8 @@ def compare_deps(before, after):
     after: dict with deps.lock content after the update.
   """
   # Print a list of what has been added or removed.
-  flatten_before = set(flatten_deps(before))
-  flatten_after = set(flatten_deps(after))
+  flatten_before = set(flatten_deps(workspace, before))
+  flatten_after = set(flatten_deps(workspace, after))
 
   new_deps = flatten_after - flatten_before
   if new_deps:
@@ -313,7 +321,7 @@ def unhack_vendor(workspace):
     lock_after = read_file(os.path.join(workspace.vendor_root, 'glide.lock'))
     deps_after = parse_glide_lock(lock_after)
 
-    if compare_deps(deps_before, deps_after):
+    if compare_deps(workspace, deps_before, deps_after):
       print 'Run "deps.py install" to reinstall dependencies when ready.'
     else:
       # No changes? Just put glide.lock back as it was, since new glide.lock
@@ -353,7 +361,7 @@ def unhack_vendor(workspace):
     os.rename(vendor_path, src_path)
 
 
-def call(workspace, tool, args):
+def call(workspace, tool, args, capture_output=False):
   """Invokes a tool from GOROOT/bin, setting GOPATH to <workspace>/.vendor.
 
   Note that 'glide' is installed by bootstrap.py into GOROOT/bin too. Raises
@@ -363,6 +371,11 @@ def call(workspace, tool, args):
     workspace: an initialized _Workspace object.
     tool: name of an executable to call, e.g. "go" or "glide".
     args: additional command line arguments to pass to it.
+    capture_output: whether to capture return the child process' stdout and
+      stderr.
+
+  Returns:
+    A string containing the child process' stdout if capture_output was True.
   """
   sfx = '.exe' if sys.platform == 'win32' else ''
   cmd = [os.path.join(workspace.goroot, 'bin', tool + sfx)] + args
@@ -382,10 +395,21 @@ def call(workspace, tool, args):
   env['GLIDE_HOME'] = os.path.join(workspace.gobase, '.glide')
   env['GLIDE_TMP'] = os.path.join(workspace.gobase, '.glide')
 
-  ret_code = subprocess.call(cmd, env=env, cwd=env['GOPATH'])
-  if ret_code:
+  kwargs = {
+      'env': env,
+      'cwd': env['GOPATH'],
+  }
+  if capture_output:
+    kwargs['stdout'] = subprocess.PIPE
+    kwargs['stderr'] = subprocess.PIPE
+
+  proc = subprocess.Popen(cmd, **kwargs)
+  stdout, stderr = proc.communicate()
+
+  if proc.returncode:
     raise CallFailed(
         '"%s %s" FAILED, see the log' % (tool, ' '.join(args)))
+  return stdout, stderr
 
 
 def read_file(path):
@@ -572,7 +596,7 @@ def install(workspace, force=False, update_out=None, skip_bundle=False):
   print 'Rebuilding libraries...'
   assert read_file(os.path.join(workspace.gobase, 'deps.lock')) == required
   deps = parse_glide_lock(required)
-  call(workspace, 'go', ['install', '-v'] + flatten_deps(deps))
+  call(workspace, 'go', ['install', '-v'] + flatten_deps(workspace, deps))
 
   # We will install only interesting subset of executables below. Nuke
   # everything else to avoid polluting PATH with unimportant stuff.
