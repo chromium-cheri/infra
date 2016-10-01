@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "e29e1d21_8ee21d8f",
+        "filename": "appengine/test_results/appengine_module/test_results/main.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1128941
+      },
+      "writtenOn": "2016-10-01T23:20:09Z",
+      "side": 0,
+      "message": "Sounds good but let\u0027s do it in a separate CL, this one is pretty big.",
+      "parentUuid": "45b1b3f0_7d60efce",
+      "revId": "d3cba1efc65dab6f5846e1471e04c0531b558d03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "45b1b3f0_bd41a736",
         "filename": "go/src/infra/appengine/test-results/frontend/app.yaml",
         "patchSetId": 2
@@ -30,6 +48,24 @@
       "writtenOn": "2016-09-26T22:48:46Z",
       "side": 0,
       "message": "why was this removed?",
+      "revId": "d3cba1efc65dab6f5846e1471e04c0531b558d03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e29e1d21_68cb0868",
+        "filename": "go/src/infra/appengine/test-results/frontend/app.yaml",
+        "patchSetId": 2
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1128941
+      },
+      "writtenOn": "2016-10-01T23:20:09Z",
+      "side": 0,
+      "message": "This will be the default module now, python will be named python. Since most of the paths are handled by Go it makes sense to have the default be Go and use dispatch.yaml to redirect the few python ones.\n\nI uploaded a new patchset to make this explicitly default.",
+      "parentUuid": "45b1b3f0_bd41a736",
       "revId": "d3cba1efc65dab6f5846e1471e04c0531b558d03",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
