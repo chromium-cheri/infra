@@ -69,6 +69,24 @@
       "revId": "d3cba1efc65dab6f5846e1471e04c0531b558d03",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "62b22dc7_c8cd6f2b",
+        "filename": "go/src/infra/appengine/test-results/frontend/app.yaml",
+        "patchSetId": 2
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2016-10-02T08:00:14Z",
+      "side": 0,
+      "message": "Ack. I\u0027ll also update my playbook CL with the change of the module name.",
+      "parentUuid": "e29e1d21_68cb0868",
+      "revId": "d3cba1efc65dab6f5846e1471e04c0531b558d03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
