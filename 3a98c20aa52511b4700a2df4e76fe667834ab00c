@@ -25,6 +25,24 @@
     },
     {
       "key": {
+        "uuid": "621eada7_083087f2",
+        "filename": "go/src/infra/tricium/service/common/common.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1159394
+      },
+      "writtenOn": "2016-10-03T10:07:33Z",
+      "side": 1,
+      "message": "This is part of the idomatic way of specifying enums in golang. Within a cost, iota is incremented by one for each step and the updated value is assigned row by row (https://golang.org/ref/spec).",
+      "parentUuid": "02adf169_056852e6",
+      "revId": "3a98c20aa52511b4700a2df4e76fe667834ab00c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "82c1e11f_a9d35df5",
         "filename": "go/src/infra/tricium/service/common/common.go",
         "patchSetId": 1
@@ -48,6 +66,24 @@
     },
     {
       "key": {
+        "uuid": "22b035be_a6ee260e",
+        "filename": "go/src/infra/tricium/service/common/common.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1159394
+      },
+      "writtenOn": "2016-10-03T10:07:33Z",
+      "side": 1,
+      "message": "No need. Made private.",
+      "parentUuid": "82c1e11f_a9d35df5",
+      "revId": "3a98c20aa52511b4700a2df4e76fe667834ab00c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "02adf169_c55a3a4c",
         "filename": "go/src/infra/tricium/service/common/common.go",
         "patchSetId": 1
@@ -65,6 +101,24 @@
     },
     {
       "key": {
+        "uuid": "621eada7_6825c3b0",
+        "filename": "go/src/infra/tricium/service/common/common.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1159394
+      },
+      "writtenOn": "2016-10-03T10:07:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "02adf169_c55a3a4c",
+      "revId": "3a98c20aa52511b4700a2df4e76fe667834ab00c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a2bc2598_8a3a0b1d",
         "filename": "go/src/infra/tricium/service/common/common.go",
         "patchSetId": 1
@@ -76,6 +130,24 @@
       "writtenOn": "2016-09-30T13:52:16Z",
       "side": 1,
       "message": "Should we also log something here like we do on failure to add taskqueue task below?",
+      "revId": "3a98c20aa52511b4700a2df4e76fe667834ab00c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "42d8c93a_3fa02791",
+        "filename": "go/src/infra/tricium/service/common/common.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1159394
+      },
+      "writtenOn": "2016-10-03T10:07:33Z",
+      "side": 1,
+      "message": "Moving in the internal logging.",
+      "parentUuid": "a2bc2598_8a3a0b1d",
       "revId": "3a98c20aa52511b4700a2df4e76fe667834ab00c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -105,6 +177,24 @@
     },
     {
       "key": {
+        "uuid": "02ded128_9d85c30d",
+        "filename": "go/src/infra/tricium/service/default/handlers.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1159394
+      },
+      "writtenOn": "2016-10-03T10:07:33Z",
+      "side": 1,
+      "message": "Wink added in the common internal server error logging which is now used here.",
+      "parentUuid": "02adf169_e5573623",
+      "revId": "3a98c20aa52511b4700a2df4e76fe667834ab00c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "22b035be_46b17297",
         "filename": "go/src/infra/tricium/service/default/handlers.go",
         "patchSetId": 1
@@ -122,6 +212,24 @@
         "endLine": 72,
         "endChar": 2
       },
+      "revId": "3a98c20aa52511b4700a2df4e76fe667834ab00c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "42d8c93a_7f9aaf66",
+        "filename": "go/src/infra/tricium/service/default/handlers.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1159394
+      },
+      "writtenOn": "2016-10-03T10:07:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "22b035be_46b17297",
       "revId": "3a98c20aa52511b4700a2df4e76fe667834ab00c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -151,6 +259,24 @@
     },
     {
       "key": {
+        "uuid": "82c1e11f_49e3c197",
+        "filename": "go/src/infra/tricium/service/gerrit-poller/handlers.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1159394
+      },
+      "writtenOn": "2016-10-03T10:07:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "82c1e11f_491661bf",
+      "revId": "3a98c20aa52511b4700a2df4e76fe667834ab00c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e2a53d83_e46e5af1",
         "filename": "go/src/infra/tricium/service/reporter/handlers.go",
         "patchSetId": 1
@@ -168,6 +294,24 @@
         "endLine": 60,
         "endChar": 2
       },
+      "revId": "3a98c20aa52511b4700a2df4e76fe667834ab00c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "82c1e11f_69e80571",
+        "filename": "go/src/infra/tricium/service/reporter/handlers.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1159394
+      },
+      "writtenOn": "2016-10-03T10:07:33Z",
+      "side": 1,
+      "message": "Encapsulation added. From id-to-key and then key-to-run entry in order to have the key object for the update.",
+      "parentUuid": "e2a53d83_e46e5af1",
       "revId": "3a98c20aa52511b4700a2df4e76fe667834ab00c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -197,6 +341,24 @@
     },
     {
       "key": {
+        "uuid": "02adf169_c586ba4f",
+        "filename": "go/src/infra/tricium/service/reporter/handlers.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1159394
+      },
+      "writtenOn": "2016-10-03T10:07:33Z",
+      "side": 1,
+      "message": "Extracted some parts to common, but there will be more updates to this object later (results and progress). So I think it makes more sense then to have a final update method to store all those changes in one go.",
+      "parentUuid": "02adf169_6531060f",
+      "revId": "3a98c20aa52511b4700a2df4e76fe667834ab00c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "02adf169_8529a2a1",
         "filename": "go/src/infra/tricium/service/workflow-launcher/handlers.go",
         "patchSetId": 1
@@ -214,6 +376,24 @@
         "endLine": 43,
         "endChar": 2
       },
+      "revId": "3a98c20aa52511b4700a2df4e76fe667834ab00c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "02ded128_fd8c0735",
+        "filename": "go/src/infra/tricium/service/workflow-launcher/handlers.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1159394
+      },
+      "writtenOn": "2016-10-03T10:07:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "02adf169_8529a2a1",
       "revId": "3a98c20aa52511b4700a2df4e76fe667834ab00c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -243,6 +423,24 @@
     },
     {
       "key": {
+        "uuid": "82c1e11f_e9f39562",
+        "filename": "go/src/infra/tricium/service/workflow-launcher/handlers.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1159394
+      },
+      "writtenOn": "2016-10-03T10:07:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "62b22dc7_c829eff2",
+      "revId": "3a98c20aa52511b4700a2df4e76fe667834ab00c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c2a2f97b_83d75ebb",
         "filename": "go/src/infra/tricium/service/workflow-launcher/handlers.go",
         "patchSetId": 1
@@ -260,6 +458,24 @@
         "endLine": 60,
         "endChar": 2
       },
+      "revId": "3a98c20aa52511b4700a2df4e76fe667834ab00c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "42b7e9b5_87c3e69c",
+        "filename": "go/src/infra/tricium/service/workflow-launcher/handlers.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1159394
+      },
+      "writtenOn": "2016-10-03T10:07:33Z",
+      "side": 1,
+      "message": "Previous comment about SetDone.",
+      "parentUuid": "c2a2f97b_83d75ebb",
       "revId": "3a98c20aa52511b4700a2df4e76fe667834ab00c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
