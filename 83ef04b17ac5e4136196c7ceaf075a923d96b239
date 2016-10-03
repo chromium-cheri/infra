@@ -25,6 +25,24 @@
     },
     {
       "key": {
+        "uuid": "e29e1d21_425b84f7",
+        "filename": "go/src/infra/monitoring/pubsubalerts/inmemstore.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2016-10-03T20:21:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e29e1d21_f7a85075",
+      "revId": "83ef04b17ac5e4136196c7ceaf075a923d96b239",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e29e1d21_37b478cc",
         "filename": "go/src/infra/monitoring/pubsubalerts/pubsub.go",
         "patchSetId": 9
@@ -42,6 +60,24 @@
         "endLine": 20,
         "endChar": 29
       },
+      "revId": "83ef04b17ac5e4136196c7ceaf075a923d96b239",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e29e1d21_c278f454",
+        "filename": "go/src/infra/monitoring/pubsubalerts/pubsub.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2016-10-03T20:21:05Z",
+      "side": 1,
+      "message": "Milo PubSub as of now just publishes the same old buildbot json records, so yes that\u0027s where these values come from.",
+      "parentUuid": "e29e1d21_37b478cc",
       "revId": "83ef04b17ac5e4136196c7ceaf075a923d96b239",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -71,6 +107,24 @@
     },
     {
       "key": {
+        "uuid": "e29e1d21_8272ec70",
+        "filename": "go/src/infra/monitoring/pubsubalerts/pubsub.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2016-10-03T20:21:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e29e1d21_b71648bc",
+      "revId": "83ef04b17ac5e4136196c7ceaf075a923d96b239",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e29e1d21_d71bd4e1",
         "filename": "go/src/infra/monitoring/pubsubalerts/pubsub.go",
         "patchSetId": 9
@@ -82,6 +136,24 @@
       "writtenOn": "2016-10-03T17:00:14Z",
       "side": 1,
       "message": "analyzeSteps",
+      "revId": "83ef04b17ac5e4136196c7ceaf075a923d96b239",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e29e1d21_2287584d",
+        "filename": "go/src/infra/monitoring/pubsubalerts/pubsub.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2016-10-03T20:21:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e29e1d21_d71bd4e1",
       "revId": "83ef04b17ac5e4136196c7ceaf075a923d96b239",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -105,6 +177,24 @@
     },
     {
       "key": {
+        "uuid": "e29e1d21_82274c70",
+        "filename": "go/src/infra/monitoring/pubsubalerts/pubsub.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2016-10-03T20:21:05Z",
+      "side": 1,
+      "message": "updated comment to clarify.",
+      "parentUuid": "e29e1d21_372a38e7",
+      "revId": "83ef04b17ac5e4136196c7ceaf075a923d96b239",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e29e1d21_97730c0e",
         "filename": "go/src/infra/monitoring/pubsubalerts/pubsub.go",
         "patchSetId": 9
@@ -122,6 +212,24 @@
     },
     {
       "key": {
+        "uuid": "e29e1d21_220c38f5",
+        "filename": "go/src/infra/monitoring/pubsubalerts/pubsub.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2016-10-03T20:21:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e29e1d21_97730c0e",
+      "revId": "83ef04b17ac5e4136196c7ceaf075a923d96b239",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e29e1d21_9781cc01",
         "filename": "go/src/infra/monitoring/pubsubalerts/pull/main.go",
         "patchSetId": 9
@@ -133,6 +241,24 @@
       "writtenOn": "2016-10-03T17:00:14Z",
       "side": 1,
       "message": "I assume this works correctly for both no flag being passed, and for the flag being passed without an argument.",
+      "revId": "83ef04b17ac5e4136196c7ceaf075a923d96b239",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e29e1d21_02133c17",
+        "filename": "go/src/infra/monitoring/pubsubalerts/pull/main.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2016-10-03T20:21:05Z",
+      "side": 1,
+      "message": "Correct.",
+      "parentUuid": "e29e1d21_9781cc01",
       "revId": "83ef04b17ac5e4136196c7ceaf075a923d96b239",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -173,6 +299,24 @@
         "endLine": 67,
         "endChar": 4
       },
+      "revId": "83ef04b17ac5e4136196c7ceaf075a923d96b239",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e29e1d21_e2e410fb",
+        "filename": "go/src/infra/monitoring/pubsubalerts/pull/main.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2016-10-03T20:21:05Z",
+      "side": 1,
+      "message": "Added a comment.",
+      "parentUuid": "e29e1d21_77952036",
       "revId": "83ef04b17ac5e4136196c7ceaf075a923d96b239",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
