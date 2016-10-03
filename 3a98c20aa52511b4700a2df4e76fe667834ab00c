@@ -43,6 +43,24 @@
     },
     {
       "key": {
+        "uuid": "62b22dc7_6863230f",
+        "filename": "go/src/infra/tricium/service/common/common.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2016-10-03T11:01:18Z",
+      "side": 1,
+      "message": "Sorry for that, I\u0027m still Go-programmer in-training. But then shouldn\u0027t iota be added to each value of the const, i.e.\n\nTEST RunKind \u003d 1 + iota  # results in 1\nLIVE RunKind \u003d 1 + iota  # results in 2",
+      "parentUuid": "621eada7_083087f2",
+      "revId": "3a98c20aa52511b4700a2df4e76fe667834ab00c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "82c1e11f_a9d35df5",
         "filename": "go/src/infra/tricium/service/common/common.go",
         "patchSetId": 1
@@ -78,6 +96,24 @@
       "side": 1,
       "message": "No need. Made private.",
       "parentUuid": "82c1e11f_a9d35df5",
+      "revId": "3a98c20aa52511b4700a2df4e76fe667834ab00c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "62b22dc7_086867e6",
+        "filename": "go/src/infra/tricium/service/common/common.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2016-10-03T11:01:18Z",
+      "side": 1,
+      "message": "Ack.",
+      "parentUuid": "22b035be_a6ee260e",
       "revId": "3a98c20aa52511b4700a2df4e76fe667834ab00c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -189,6 +225,24 @@
       "side": 1,
       "message": "Wink added in the common internal server error logging which is now used here.",
       "parentUuid": "02adf169_e5573623",
+      "revId": "3a98c20aa52511b4700a2df4e76fe667834ab00c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "62b22dc7_286d2bf7",
+        "filename": "go/src/infra/tricium/service/default/handlers.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2016-10-03T11:01:18Z",
+      "side": 1,
+      "message": "Thanks. :-)",
+      "parentUuid": "02ded128_9d85c30d",
       "revId": "3a98c20aa52511b4700a2df4e76fe667834ab00c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -353,6 +407,24 @@
       "side": 1,
       "message": "Extracted some parts to common, but there will be more updates to this object later (results and progress). So I think it makes more sense then to have a final update method to store all those changes in one go.",
       "parentUuid": "02adf169_6531060f",
+      "revId": "3a98c20aa52511b4700a2df4e76fe667834ab00c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "62b22dc7_c871efd5",
+        "filename": "go/src/infra/tricium/service/reporter/handlers.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2016-10-03T11:01:18Z",
+      "side": 1,
+      "message": "Ack.",
+      "parentUuid": "02adf169_c586ba4f",
       "revId": "3a98c20aa52511b4700a2df4e76fe667834ab00c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
