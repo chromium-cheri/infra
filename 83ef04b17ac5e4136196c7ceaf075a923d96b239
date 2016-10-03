@@ -1,0 +1,181 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e29e1d21_f7a85075",
+        "filename": "go/src/infra/monitoring/pubsubalerts/inmemstore.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2016-10-03T17:00:14Z",
+      "side": 1,
+      "message": "With this behavior, lastID is actually holding the *next* ID to be issued. Either rename it, or change the postincrement to come before the creation of ret.",
+      "range": {
+        "startLine": 28,
+        "startChar": 1,
+        "endLine": 30,
+        "endChar": 11
+      },
+      "revId": "83ef04b17ac5e4136196c7ceaf075a923d96b239",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e29e1d21_37b478cc",
+        "filename": "go/src/infra/monitoring/pubsubalerts/pubsub.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2016-10-03T17:00:14Z",
+      "side": 1,
+      "message": "Where do these values come from? Are these still inherited from the buildbot 1\u003dgood/green, 2\u003dwarn/orange, 3\u003dfail/red, 4\u003derror/purple? Holy hell when will we get away from that.",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 29
+      },
+      "revId": "83ef04b17ac5e4136196c7ceaf075a923d96b239",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e29e1d21_b71648bc",
+        "filename": "go/src/infra/monitoring/pubsubalerts/pubsub.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2016-10-03T17:00:14Z",
+      "side": 1,
+      "message": "nit: close your parentheses!",
+      "range": {
+        "startLine": 63,
+        "startChar": 37,
+        "endLine": 64,
+        "endChar": 30
+      },
+      "revId": "83ef04b17ac5e4136196c7ceaf075a923d96b239",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e29e1d21_d71bd4e1",
+        "filename": "go/src/infra/monitoring/pubsubalerts/pubsub.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2016-10-03T17:00:14Z",
+      "side": 1,
+      "message": "analyzeSteps",
+      "revId": "83ef04b17ac5e4136196c7ceaf075a923d96b239",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e29e1d21_372a38e7",
+        "filename": "go/src/infra/monitoring/pubsubalerts/pubsub.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2016-10-03T17:00:14Z",
+      "side": 1,
+      "message": "Oh, this is because some of the returned objects inside failures/passes will contain references to s, right? Ew. I\u0027d replace \"below\" with \"inside failures/passes\", because I spent a while thinking you meant \"in case code gets added below the end of the for-loop\".",
+      "revId": "83ef04b17ac5e4136196c7ceaf075a923d96b239",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e29e1d21_97730c0e",
+        "filename": "go/src/infra/monitoring/pubsubalerts/pubsub.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2016-10-03T17:00:14Z",
+      "side": 1,
+      "message": "nit: this is the only spot you have two spaces after a period.",
+      "revId": "83ef04b17ac5e4136196c7ceaf075a923d96b239",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e29e1d21_9781cc01",
+        "filename": "go/src/infra/monitoring/pubsubalerts/pull/main.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2016-10-03T17:00:14Z",
+      "side": 1,
+      "message": "I assume this works correctly for both no flag being passed, and for the flag being passed without an argument.",
+      "revId": "83ef04b17ac5e4136196c7ceaf075a923d96b239",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e29e1d21_d7a0b493",
+        "filename": "go/src/infra/monitoring/pubsubalerts/pull/main.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2016-10-03T17:00:14Z",
+      "side": 1,
+      "message": "\"Notify\" is a terrible name for a function regarding signal handlers. Curse you, Go core package authors.",
+      "revId": "83ef04b17ac5e4136196c7ceaf075a923d96b239",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e29e1d21_77952036",
+        "filename": "go/src/infra/monitoring/pubsubalerts/pull/main.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2016-10-03T17:00:14Z",
+      "side": 1,
+      "message": "This is a really cool pattern that took me waaaay too long to understand. I assume it is idiomatic. If not, please comment it.",
+      "range": {
+        "startLine": 62,
+        "startChar": 1,
+        "endLine": 67,
+        "endChar": 4
+      },
+      "revId": "83ef04b17ac5e4136196c7ceaf075a923d96b239",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
