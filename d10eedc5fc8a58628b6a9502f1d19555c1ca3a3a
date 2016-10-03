@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "e29e1d21_3db1b9db",
+        "filename": "appengine/monorail/features/hotlistcreate.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1167775
+      },
+      "writtenOn": "2016-10-03T19:56:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e29e1d21_99310c12",
+      "revId": "d10eedc5fc8a58628b6a9502f1d19555c1ca3a3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e29e1d21_191dfc82",
         "filename": "appengine/monorail/features/hotlistcreate.py",
         "patchSetId": 1
@@ -30,6 +48,24 @@
       "writtenOn": "2016-09-30T20:19:02Z",
       "side": 1,
       "message": "What does it do now, if this string is not formatted like the code expects?",
+      "revId": "d10eedc5fc8a58628b6a9502f1d19555c1ca3a3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e29e1d21_7dcf4154",
+        "filename": "appengine/monorail/features/hotlistcreate.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1167775
+      },
+      "writtenOn": "2016-10-03T19:56:57Z",
+      "side": 1,
+      "message": "Before if input was incorrect, there would be a parsing error. I added a regex to match with the user input, if the input is invalid the user will get a message.",
+      "parentUuid": "e29e1d21_191dfc82",
       "revId": "d10eedc5fc8a58628b6a9502f1d19555c1ca3a3a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
