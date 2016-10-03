@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e29e1d21_974c6cc8",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/RELNOTES.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2016-10-03T17:02:37Z",
+      "side": 1,
+      "message": "Some nits:\n1) This is formatted as a one-shot which will be fully replaced every time, rather than having the latest relnotes prepended to the top of the file. (e.g. it doesn\u0027t have the date in the header.) Is that the intended mode of operation?\n2) Gitiles markdown makes email addresses mailto: links automatically, which means you get ugly blue headers. Maybe remove the @domail.tld part in headings?",
+      "revId": "5e3ba2400dfa780525ccda58ba220b2ab14aceaf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
