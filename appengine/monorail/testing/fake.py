@@ -1530,7 +1530,6 @@ class FeaturesService(object):
   def GetSavedQuery(self, cnxn, query_id):
     return tracker_pb2.SavedQuery()
 
-
 class PostData(object):
   """A dictionary-like object that also implements getall()."""
 
