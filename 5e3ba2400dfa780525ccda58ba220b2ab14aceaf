@@ -16,6 +16,24 @@
       "revId": "5e3ba2400dfa780525ccda58ba220b2ab14aceaf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e29e1d21_97e22c8f",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/RELNOTES.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2016-10-03T17:09:07Z",
+      "side": 1,
+      "message": "1) Added app name and date to the top level heading. \n2) Made ### headings into - li\u0027s.",
+      "parentUuid": "e29e1d21_974c6cc8",
+      "revId": "5e3ba2400dfa780525ccda58ba220b2ab14aceaf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
