@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "028c1149_0d73517a",
+        "filename": "appengine/monorail/features/hotlistcreate.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1167775
+      },
+      "writtenOn": "2016-10-03T20:56:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "028c1149_0d47d178",
+      "revId": "bb08be129536f6d9f4700984cec240cc1d6a96fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "028c1149_4d363909",
         "filename": "appengine/monorail/features/hotlistcreate.py",
         "patchSetId": 3
@@ -30,6 +48,24 @@
       "writtenOn": "2016-10-03T20:41:40Z",
       "side": 1,
       "message": "extra ws",
+      "revId": "bb08be129536f6d9f4700984cec240cc1d6a96fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "028c1149_2d4f2d37",
+        "filename": "appengine/monorail/features/hotlistcreate.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1167775
+      },
+      "writtenOn": "2016-10-03T20:56:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "028c1149_4d363909",
       "revId": "bb08be129536f6d9f4700984cec240cc1d6a96fc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "028c1149_4dd71948",
+        "filename": "appengine/monorail/features/hotlistcreate.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1167775
+      },
+      "writtenOn": "2016-10-03T20:56:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "028c1149_4d0f1945",
+      "revId": "bb08be129536f6d9f4700984cec240cc1d6a96fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "028c1149_4d7399a7",
         "filename": "appengine/monorail/framework/permissions.py",
         "patchSetId": 3
@@ -64,6 +118,24 @@
       "writtenOn": "2016-10-03T20:41:40Z",
       "side": 1,
       "message": "So hotlist creation would be limited to only users who can create projects? This sounds more restricted than I\u0027ve heard in the past (anyone who can create issues can create hotlists, or something like that).",
+      "revId": "bb08be129536f6d9f4700984cec240cc1d6a96fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "028c1149_6d03f5e8",
+        "filename": "appengine/monorail/framework/permissions.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 971,
+      "author": {
+        "id": 1167775
+      },
+      "writtenOn": "2016-10-03T20:56:03Z",
+      "side": 1,
+      "message": "my bad, that was a typo. changed to CREATE_HOTLIST",
+      "parentUuid": "028c1149_4d7399a7",
       "revId": "bb08be129536f6d9f4700984cec240cc1d6a96fc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
