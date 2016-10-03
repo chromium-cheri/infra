@@ -13,6 +13,7 @@ set.
 """
 
 import collections
+import json
 import logging
 import os
 
@@ -115,9 +116,15 @@ def _EnqueueOutboundEmail(message_dict):
     message_dict: dict with all needed info for the task.
   """
   size = _ComputeTaskSize(urls.OUTBOUND_EMAIL_TASK + '.do', message_dict)
-  logging.info('Queuing an email task with size %r.' % size)
+  logging.info('Queuing an email task with params of size %r.' % size)
   if size >= 102400:
     logging.warning('Email task is going to be too large.\n%r' % message_dict)
+    payload = json.dumps(message_dict)
+    logging.warning('Using JSON payload instead: %r' % len(payload))
+    taskqueue.add(
+      url=urls.OUTBOUND_EMAIL_TASK + '.do', payload=payload,
+      queue_name='outboundemail')
+    return
   taskqueue.add(
       url=urls.OUTBOUND_EMAIL_TASK + '.do', params=message_dict,
       queue_name='outboundemail')
@@ -174,7 +181,7 @@ def _ComputeTaskSize(url, params):
   for k, v in sorted(params.items()):
     params_sizes_list.append('%r: %r' % (k, len(v)))
   params_sizes = ', '.join(params_sizes_list)
-  logging.info('Within payload:\n%r' % params_sizes)
+  logging.info('Within payload:\n%s' % params_sizes)
 
   return (len(method) + len(payload) + len(relative_url) + header_size)
 
@@ -224,6 +231,8 @@ class NotifyIssueChangeTask(NotifyTaskBase):
       Results dictionary in JSON format which is useful just for debugging.
       The main goal is the side-effect of sending emails.
     """
+    if self.request.data:
+      mr.request.params = json.loads(self.request.data)
     issue_id = mr.GetPositiveIntParam('issue_id')
     if not issue_id:
       return {
@@ -459,6 +468,8 @@ class NotifyBlockingChangeTask(NotifyTaskBase):
       Results dictionary in JSON format which is useful just for debugging.
       The main goal is the side-effect of sending emails.
     """
+    if self.request.data:
+      mr.request.params = json.loads(self.request.data)
     issue_id = mr.GetPositiveIntParam('issue_id')
     if not issue_id:
       return {
@@ -634,6 +645,8 @@ class NotifyBulkChangeTask(NotifyTaskBase):
       Results dictionary in JSON format which is useful just for debugging.
       The main goal is the side-effect of sending emails.
     """
+    if self.request.data:
+      mr.request.params = json.loads(self.request.data)
     issue_ids = mr.GetIntListParam('issue_ids')
     hostport = mr.GetParam('hostport')
     if not issue_ids:
@@ -969,6 +982,8 @@ class OutboundEmailTask(jsonfeed.InternalTask):
       Results dictionary in JSON format which is useful just for debugging.
       The main goal is the side-effect of sending emails.
     """
+    if self.request.data:
+      mr.request.params = json.loads(self.request.data)
     # If running on a GAFYD domain, you must define an app alias on the
     # Application Settings admin web page.
     sender = mr.GetParam('from_addr')
