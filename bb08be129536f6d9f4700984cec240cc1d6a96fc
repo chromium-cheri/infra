@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "028c1149_0d47d178",
+        "filename": "appengine/monorail/features/hotlistcreate.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2016-10-03T20:41:40Z",
+      "side": 1,
+      "message": "Call it _ISSUE_INPUT_REGEX. Python style is to err on the side of overly verbose names.",
+      "revId": "bb08be129536f6d9f4700984cec240cc1d6a96fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "028c1149_4d363909",
+        "filename": "appengine/monorail/features/hotlistcreate.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2016-10-03T20:41:40Z",
+      "side": 1,
+      "message": "extra ws",
+      "revId": "bb08be129536f6d9f4700984cec240cc1d6a96fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "028c1149_4d0f1945",
+        "filename": "appengine/monorail/features/hotlistcreate.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2016-10-03T20:41:40Z",
+      "side": 1,
+      "message": "One line",
+      "revId": "bb08be129536f6d9f4700984cec240cc1d6a96fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "028c1149_4d7399a7",
+        "filename": "appengine/monorail/framework/permissions.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 971,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2016-10-03T20:41:40Z",
+      "side": 1,
+      "message": "So hotlist creation would be limited to only users who can create projects? This sounds more restricted than I\u0027ve heard in the past (anyone who can create issues can create hotlists, or something like that).",
+      "revId": "bb08be129536f6d9f4700984cec240cc1d6a96fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
