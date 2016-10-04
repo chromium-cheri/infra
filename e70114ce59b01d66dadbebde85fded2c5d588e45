@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "42ba8938_b5a5c80c",
+        "filename": "bootstrap/get_appengine.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2016-10-04T23:36:07Z",
+      "side": 1,
+      "message": "why not pass lang\u003d\u0027python\u0027 and then check that `lang in (\u0027python\u0027, \u0027go\u0027)`?",
+      "revId": "e70114ce59b01d66dadbebde85fded2c5d588e45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
