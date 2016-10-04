@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4267e99f_0739b6d9",
+        "filename": "go/src/infra/tools/relnotes/relnotes.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2016-10-04T18:35:00Z",
+      "side": 1,
+      "message": "return the error?",
+      "revId": "9894ed7a945e6ed8e3e327f9150eee01d7aaaad7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4267e99f_27363aeb",
+        "filename": "go/src/infra/tools/relnotes/relnotes.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2016-10-04T18:35:00Z",
+      "side": 1,
+      "message": "return the error?",
+      "revId": "9894ed7a945e6ed8e3e327f9150eee01d7aaaad7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4267e99f_274b9a55",
+        "filename": "go/src/infra/tools/relnotes/relnotes.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2016-10-04T18:35:00Z",
+      "side": 1,
+      "message": "This TODO looks fulfilled",
+      "revId": "9894ed7a945e6ed8e3e327f9150eee01d7aaaad7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
