@@ -304,6 +304,7 @@ class MonorailRequest(object):
     self.form_overrides = {}
     if params:
       self.form_overrides.update(params)
+    self.params = None
     self.warnings = []
     self.errors = template_helpers.EZTError()
     self.debug_enabled = False
@@ -342,6 +343,7 @@ class MonorailRequest(object):
     """
     with prof.Phase('basic parsing'):
       self.request = request
+      self.params = request.params
       self.current_page_url = request.url
       self.current_page_url_encoded = urllib.quote_plus(self.current_page_url)
 
@@ -586,7 +588,7 @@ class MonorailRequest(object):
   def GetParam(self, query_param_name, default_value=None,
                antitamper_re=None):
     """Get a query parameter from the URL as a utf8 string."""
-    value = self.request.params.get(query_param_name)
+    value = self.params.get(query_param_name)
     assert value is None or isinstance(value, unicode)
     using_default = value is None
     if using_default:
@@ -605,7 +607,7 @@ class MonorailRequest(object):
 
   def GetIntParam(self, query_param_name, default_value=None):
     """Get an integer param from the URL or default."""
-    value = self.request.params.get(query_param_name)
+    value = self.params.get(query_param_name)
     if value is None:
       return default_value
 
@@ -621,7 +623,7 @@ class MonorailRequest(object):
 
   def GetListParam(self, query_param_name, default_value=None):
     """Get a list of strings from the URL or default."""
-    params = self.request.params.get(query_param_name)
+    params = self.params.get(query_param_name)
     if params is None:
       return default_value
     if not params:
@@ -641,7 +643,7 @@ class MonorailRequest(object):
 
   def GetBoolParam(self, query_param_name, default_value=None):
     """Get a boolean param from the URL or default."""
-    value = self.request.params.get(query_param_name)
+    value = self.params.get(query_param_name)
     if value is None:
       return default_value
 
