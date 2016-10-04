@@ -16,6 +16,24 @@
       "revId": "e70114ce59b01d66dadbebde85fded2c5d588e45",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "42ba8938_75cb609d",
+        "filename": "bootstrap/get_appengine.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2016-10-04T23:40:45Z",
+      "side": 1,
+      "message": "I\u0027m keeping the outer contract, which has a \"-g\" option for Go. I can do the lang thing here and move this to main though.",
+      "parentUuid": "42ba8938_b5a5c80c",
+      "revId": "e70114ce59b01d66dadbebde85fded2c5d588e45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
