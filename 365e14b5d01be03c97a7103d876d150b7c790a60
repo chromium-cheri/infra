@@ -22,6 +22,24 @@
       "revId": "365e14b5d01be03c97a7103d876d150b7c790a60",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "42ba8938_d2106260",
+        "filename": "appengine/cr_rev/appengine_module/cr_rev/controller.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 615,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2016-10-04T22:03:02Z",
+      "side": 1,
+      "message": "Whoops, removed.",
+      "parentUuid": "42ba8938_12a2ea46",
+      "revId": "365e14b5d01be03c97a7103d876d150b7c790a60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
