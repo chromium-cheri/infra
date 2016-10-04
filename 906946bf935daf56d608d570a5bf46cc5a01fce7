@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "42ba8938_d2b4e23f",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/elements/pages/som-help.html",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2016-10-04T22:08:19Z",
+      "side": 1,
+      "message": "test or build failures",
+      "range": {
+        "startLine": 26,
+        "startChar": 16,
+        "endLine": 26,
+        "endChar": 20
+      },
+      "revId": "906946bf935daf56d608d570a5bf46cc5a01fce7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
