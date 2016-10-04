@@ -148,6 +148,7 @@
       server.respond();
 
       flush(function() {
+        data.collapsed = true;
         assert.deepEqual(element.annotations, {annKey: data});
         done();
       });

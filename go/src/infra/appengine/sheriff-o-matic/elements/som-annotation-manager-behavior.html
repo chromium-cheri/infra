@@ -1,0 +1,130 @@
+<script>
+    AnnotationManagerBehavior = {
+      properties: {
+        // We don't convert the array into an object because the polymer data
+        // binding doesn't seem to like mutations to an object, but it's fine
+        // watching and notifying about changes to an array :/
+        annotations: {
+          type: Array,
+          value: function() { return {}; },
+          computed: '_computeAnnotations(_annotationsResp, localState)'
+        },
+        _annotationsResp: Array,
+        _annotationsJsonError: {
+          type: Object,
+          value: function() { return {}; },
+        },
+        _annotationPostError: {
+          type: Object,
+          value: function() { return {}; },
+        },
+        localState: {
+          type: Object,
+          value: function() { return {}; },
+        },
+        xsrfToken: String,
+      },
+
+      _computeAnnotations: function(annotationsJson, localState) {
+        let annotations = {};
+        if (!annotationsJson) {
+          annotationsJson = [];
+        }
+
+        Object.keys(localState).forEach((key) => {
+          annotations[key] = localState[key];
+        });
+        annotationsJson.forEach((annotation) => {
+          if (annotations[annotation.key]) {
+            Object.assign(annotation, annotations[annotation.key]);
+          }
+          annotations[annotation.key] = annotation;
+        });
+        return annotations;
+      },
+
+      // Compute the annotation for a given alert.
+      computeAnnotation: function(annotations, alert) {
+        let key = alert.key;
+
+        let ann = annotations[key];
+        let collapsed = true;
+        if (ann && ann.collapsed != undefined) {
+          collapsed = ann.collapsed;
+        }
+        return {
+          key: key,
+          snoozed: ann && ann.snoozeTime ? Date.now() < ann.snoozeTime : false,
+          bugs: ann && ann.bugs,
+          collapsed: collapsed,
+        };
+      },
+
+      // Handle the result of the response of a post to the server.
+      _postResponse: function(req) {
+        let response = req.response;
+        let annotations = this.annotations;
+        annotations[response.key] = response;
+        let newArray = [];
+        Object.keys(annotations).forEach((k) => {
+          newArray.push(annotations[k]);
+        });
+        this._annotationsResp = newArray;
+
+        return req;
+      },
+
+      // Send a new post request to the server. Response is handled in
+      // _postResponse
+      _newPostRequest: function(options, callback) {
+        let request = document.createElement('iron-request');
+        return request.send(options).then(this._postResponse.bind(this));
+      },
+
+      // Fetches new annotations from the server.
+      fetchAnnotations: function() {
+        let req = document.createElement('iron-request');
+        req.send({
+          url: '/api/v1/annotations',
+          handleAs: 'json',
+        }).then((req) => {
+          this._annotationsResp = [];
+          this._annotationsResp = req.response;
+        });
+      },
+
+      // Mutating local state
+      mutateLocalState: function(callback){
+        let old = this.localState;
+        callback(old);
+        this.localState = {};
+        this.localState = old;
+      },
+
+      ready: function() {
+        this.fetchAnnotations();
+      },
+
+      sendAnnotation: function(key, type, change) {
+        let data = {
+          xsrf_token: this.xsrfToken,
+          data: change,
+        }
+        let options = {
+          url: '/api/v1/annotations/' + key + '/' + type,
+          body: JSON.stringify(data),
+          handleAs: 'json',
+          method: 'POST',
+        };
+
+        return this._newPostRequest(options);
+      },
+
+      // Set a key in local state.
+      setLocalStateKey: function(key, newValues){
+        this.mutateLocalState((newState) => {
+          newState[key] = Object.assign(newState[key] || {}, newValues)
+        });
+      },
+    };
+</script>
