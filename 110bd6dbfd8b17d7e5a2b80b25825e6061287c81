@@ -22,6 +22,24 @@
       "revId": "110bd6dbfd8b17d7e5a2b80b25825e6061287c81",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ff7eb89b_d5843c12",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/elements/som-annotation-manager-behavior.html",
+        "patchSetId": 10
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2016-10-05T23:12:45Z",
+      "side": 1,
+      "message": "[attempts to pull out remaining hair] ok. So which of these is least bad?\n- changing the key format to not use periods\n- changing the client databinding code to translate btw .-including and .-escaping keys \n- this mutateLocalState complexity",
+      "parentUuid": "bf46006a_265338e2",
+      "revId": "110bd6dbfd8b17d7e5a2b80b25825e6061287c81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
