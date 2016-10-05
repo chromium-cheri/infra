@@ -1,0 +1,300 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bf18c06f_399587ec",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/elements/som-alert-item.html",
+        "patchSetId": 6
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2016-10-05T21:50:16Z",
+      "side": 1,
+      "message": "other hex colors here are lowercase.",
+      "range": {
+        "startLine": 76,
+        "startChar": 15,
+        "endLine": 76,
+        "endChar": 21
+      },
+      "revId": "4991afa9a2dba0b5571252e1a8f777fb819e8c17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bf46006a_43c8664f",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/elements/som-alert-item.html",
+        "patchSetId": 6
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2016-10-05T21:50:16Z",
+      "side": 1,
+      "message": "Is this really necessary? At some point I\u0027d like to see if we can get rid of all the paper-* elements since they\u0027re kinda slow and heavy.",
+      "revId": "4991afa9a2dba0b5571252e1a8f777fb819e8c17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bf46006a_436ce62f",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/elements/som-alert-item.html",
+        "patchSetId": 6
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2016-10-05T21:50:16Z",
+      "side": 1,
+      "message": "hidden$\u003d\"...\" instead of style$\u003d\"display: ...\"",
+      "revId": "4991afa9a2dba0b5571252e1a8f777fb819e8c17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bf46006a_c357b658",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/elements/som-alert-item.html",
+        "patchSetId": 6
+      },
+      "lineNbr": 359,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2016-10-05T21:50:16Z",
+      "side": 1,
+      "message": "_openedDisplay?",
+      "revId": "4991afa9a2dba0b5571252e1a8f777fb819e8c17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bf46006a_8361be32",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/elements/som-alert-item.html",
+        "patchSetId": 6
+      },
+      "lineNbr": 364,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2016-10-05T21:50:16Z",
+      "side": 1,
+      "message": "just have this return a bool to make it work with hidden$\u003d\"...\" on #158",
+      "revId": "4991afa9a2dba0b5571252e1a8f777fb819e8c17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bf46006a_634ec2c7",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/elements/som-annotation-manager-behavior.html",
+        "patchSetId": 6
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2016-10-05T21:50:16Z",
+      "side": 1,
+      "message": "excessive indent is excessive",
+      "revId": "4991afa9a2dba0b5571252e1a8f777fb819e8c17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bf46006a_e37e32b3",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/elements/som-annotation-manager-behavior.html",
+        "patchSetId": 6
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2016-10-05T21:50:16Z",
+      "side": 1,
+      "message": "using * doesn\u0027t work? https://www.polymer-project.org/1.0/docs/devguide/observers#deep-observation",
+      "revId": "4991afa9a2dba0b5571252e1a8f777fb819e8c17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bf46006a_632fe2ae",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/elements/som-annotation-manager-behavior.html",
+        "patchSetId": 6
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2016-10-05T21:50:16Z",
+      "side": 1,
+      "message": "Not for this CL, but it just occurred to me that annotations are not scoped to trees. Is that a potential problem (crosstalk, if alerts in two different trees have the same key)?",
+      "revId": "4991afa9a2dba0b5571252e1a8f777fb819e8c17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bf46006a_a37a7aab",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/elements/som-annotation-manager-behavior.html",
+        "patchSetId": 6
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2016-10-05T21:50:16Z",
+      "side": 1,
+      "message": ".catch(...) here and below",
+      "revId": "4991afa9a2dba0b5571252e1a8f777fb819e8c17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bf46006a_a3671ade",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/elements/som-annotation-manager-behavior.html",
+        "patchSetId": 6
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2016-10-05T21:50:16Z",
+      "side": 1,
+      "message": "What is this method for? Does it tickle the data binding in order to propagate changes into the templates or something? There should be a more straightforward way to make that happen.",
+      "revId": "4991afa9a2dba0b5571252e1a8f777fb819e8c17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bf46006a_2310ca62",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/elements/som-annotation-manager-behavior.html",
+        "patchSetId": 6
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2016-10-05T21:50:16Z",
+      "side": 1,
+      "message": "updates what? And what does this return?",
+      "range": {
+        "startLine": 111,
+        "startChar": 41,
+        "endLine": 111,
+        "endChar": 48
+      },
+      "revId": "4991afa9a2dba0b5571252e1a8f777fb819e8c17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bf46006a_a3995ace",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/elements/som-annotation-manager-behavior.html",
+        "patchSetId": 6
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2016-10-05T21:50:16Z",
+      "side": 1,
+      "message": "window.fetch?",
+      "range": {
+        "startLine": 118,
+        "startChar": 15,
+        "endLine": 118,
+        "endChar": 20
+      },
+      "revId": "4991afa9a2dba0b5571252e1a8f777fb819e8c17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bf46006a_03b4ae39",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/elements/som-app.html",
+        "patchSetId": 6
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2016-10-05T21:50:16Z",
+      "side": 1,
+      "message": "rm, or add actual style properties.",
+      "revId": "4991afa9a2dba0b5571252e1a8f777fb819e8c17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bf46006a_63f7e2eb",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/elements/som-app.html",
+        "patchSetId": 6
+      },
+      "lineNbr": 728,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2016-10-05T21:50:16Z",
+      "side": 1,
+      "message": "does sendAnnotation return a promise? It appears to do all the then() stuff itself.",
+      "range": {
+        "startLine": 728,
+        "startChar": 27,
+        "endLine": 728,
+        "endChar": 41
+      },
+      "revId": "4991afa9a2dba0b5571252e1a8f777fb819e8c17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bf46006a_63dec265",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/test/som-annotation-manager-behavior-test.html",
+        "patchSetId": 6
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2016-10-05T21:50:16Z",
+      "side": 1,
+      "message": "extra ws",
+      "revId": "4991afa9a2dba0b5571252e1a8f777fb819e8c17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bf46006a_63492234",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/test/som-annotation-manager-behavior-test.html",
+        "patchSetId": 6
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2016-10-05T21:50:16Z",
+      "side": 1,
+      "message": "is this necessary?",
+      "revId": "4991afa9a2dba0b5571252e1a8f777fb819e8c17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
