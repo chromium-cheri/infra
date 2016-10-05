@@ -16,6 +16,24 @@
       "revId": "c15059eed21dc3e1a8b3c9882224a8efbe7c77dd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "42ba8938_89622d34",
+        "filename": "appengine/monorail/templates/tracker/field-value-multi-enum.ezt",
+        "patchSetId": 1
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2016-10-05T16:31:30Z",
+      "side": 1,
+      "message": "Gone.",
+      "parentUuid": "42ba8938_d88081fe",
+      "revId": "c15059eed21dc3e1a8b3c9882224a8efbe7c77dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
