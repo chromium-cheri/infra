@@ -76,6 +76,24 @@
       "revId": "110bd6dbfd8b17d7e5a2b80b25825e6061287c81",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ff7eb89b_f511385d",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/elements/som-annotation-manager-behavior.html",
+        "patchSetId": 10
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1148599
+      },
+      "writtenOn": "2016-10-05T23:49:09Z",
+      "side": 1,
+      "message": "Yeah, it is convoluted :/\n\nYeah double escaping worries me.",
+      "parentUuid": "ff7eb89b_95d6c4bb",
+      "revId": "110bd6dbfd8b17d7e5a2b80b25825e6061287c81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
