@@ -1,3 +1,4 @@
+
 # Copyright 2016 The Chromium Authors. All rights reserved.
 # Use of this source code is govered by a BSD-style
 # license that can be found in the LICENSE file or at
@@ -10,7 +11,13 @@ from features import features_bizobj
 from framework import servlet
 from framework import permissions
 from framework import framework_views
+from framework import table_view_helpers
+from framework import urls
 from services import features_svc
+from tracker import tablecell
+from tracker import tracker_bizobj
+from tracker import tracker_helpers
+
 
 class HotlistIssues(servlet.Servlet):
   """HotlistIssues is a page that shows the issues of one hotlist."""
@@ -50,9 +57,50 @@ class HotlistIssues(servlet.Servlet):
       # TODO(jojwang): find some better design rather than passing
       # users_by_id into _GetHotlistView
 
-    return {
-        'hotlist': hotlist_view,
-        }
+    hotlist_issues = hotlist_view.iid_rank_pairs
+    # list of HotlistIssues, not Issues
+    if hotlist_issues:  # if hotlist has issues
+      issues = self.services.issue.GetIssues(
+          mr.cnxn,
+          [hotlist_issue.issue_id for hotlist_issue in hotlist_issues])
+      with self.profile.Phase('Getting config'):
+        hotlist_issues_project_ids = self.GetAllProjectsOfIssues(
+            [hotlist_issue.issue_id for hotlist_issue in hotlist_issues])
+        config_list = self.GetAllConfigsOfProjects(
+            mr.cnxn, hotlist_issues_project_ids)
+        harmonized_config = tracker_bizobj.HarmonizeConfigs(config_list)
+        # TODO(jojwang): decide what should be done in 'else' case
+
+      issues_users_by_id = framework_views.MakeAllUserViews(
+          mr.cnxn, self.services.user,
+          tracker_bizobj.UsersInvolvedInIssues(issues or []))
+      # TODO(jojwang): add UsersInvolvedInProjects?
+
+    with self.profiler.Phase('getting stars'):
+      starred_iid_set = _GetStarredIssues(
+          mr.cnxn, mr.auth.user_id, self.services)
+
+    with self.profiler.Phase('computing col_spec'):
+      mr.ComputeColSpec(hotlist_view)
+      # ComputeColSpec takes config but only calls config.default_col_spec
+      # hotlists are not configs but have a default_col_spec
+      # TODO(jojwang): set hotlist's default_col_spec somewhere
+
+    related_issues = []
+    # TODO(jojwang): Do I need this? Would related_issues be relevant when
+    # I'm only displaying a list of issues?
+
+    with self.profiler.Phase('getting related issues'):
+      pass
+    # TODO(jojwang): get related issues
+
+    with self.profiler.Phase('building table'):
+      page_data = self.GetTableViewData(
+          mr, issues or [], harmonized_config,
+          issues_users_by_id, starred_iid_set, related_issues)
+
+    page_data.update({'hotlist': hotlist_view},)
+    return page_data
 
   def _GetHotlistView(self, mr, users_by_id):
     """Retrieve the current hostlist_view."""
@@ -73,6 +121,68 @@ class HotlistIssues(servlet.Servlet):
       return None
     try:
       hotlist = self.services.features.GetHotlist( mr.cnxn, mr.hotlist_id)
-      return hotlist
     except features_svc.NoSuchHotlistException:
       self.abort(404, 'hotlist not found')
+    return hotlist
+
+  def GetAllProjectsOfIssues(self, issues):
+    project_ids = set()
+    for issue in issues:
+      project_ids.add(issue.project_id)
+    return project_ids
+
+  def GetAllConfigsOfProjects(self, cnxcn, project_ids):
+    config_dict = self.services.config.GetProjectConfigs(cnxcn, project_ids)
+    config_list = [config_dict[project_id] for project_id in project_ids]
+    return config_list
+
+  def GetCellFactories(self):
+    return tablecell.CELL_FACTORIES
+
+  def GetTableViewData(
+      self, mr, issues, config, users_by_id,
+      starred_iid_set, related_issues):
+    """EZT template values to render a Table View of issues.
+
+    Args:
+
+    Returns:
+    """
+    # columns = mr.col_spec.split()
+    # ordered_columns
+    # unshown_columns
+    lower_columns = mr.col_spec.lower().split()
+    lower_group_by = mr.group_by_spec.lower().split()
+    table_data = _MakeTableData(
+        issues, starred_iid_set, lower_columns, lower_group_by, users_by_id,
+        self.GetCellFactories(), related_issues, config)
+
+    table_view_data = {
+        'table_data': table_data,
+        }
+    # TODO(jojwang): fill this in, follow example in issuelist.py
+
+    return table_view_data
+
+def _GetStarredIssues(cnxn, logged_in_user_id, services):
+    """Get the set of issues that the logged in user has starred."""
+    starred_iids = services.issue_star.LookupStarredItemIDs(
+        cnxn, logged_in_user_id)
+    return set(starred_iids)
+
+def _MakeTableData(issues, starred_iid_set, lower_columns,
+                   lower_group_by, users_by_id, cell_factories,
+                   related_issues, config):
+  table_data = table_view_helpers.MakeTableData(
+      issues, starred_iid_set, lower_columns, lower_group_by,
+      users_by_id, cell_factories, lambda issue: issue.issue_id,
+      related_issues, config)
+
+  for row, art in zip(table_data, issues):
+    row.local_id = art.local_id
+    row.project_name = art.project_name
+    row.issue_ref = '%s:%d' % (art.project_name, art.local_id)
+    row.issue_url = tracker_helpers.FormatRelativeIssueURL(
+        art.project_name, urls.ISSUE_DETAIL, id=art.local_id)
+
+  return table_data
