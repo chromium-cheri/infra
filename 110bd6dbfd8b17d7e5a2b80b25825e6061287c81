@@ -40,6 +40,24 @@
       "revId": "110bd6dbfd8b17d7e5a2b80b25825e6061287c81",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ff7eb89b_b52f40f6",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/elements/som-annotation-manager-behavior.html",
+        "patchSetId": 10
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1148599
+      },
+      "writtenOn": "2016-10-05T23:22:18Z",
+      "side": 1,
+      "message": "\u003e [attempts to pull out remaining hair] ok. So which of these is least bad?\n \u003e - changing the key format to not use periods\nThis would require a change in alerts dispatcher, which sounds kinda painful.\n \u003e - changing the client databinding code to translate btw .-including and .-escaping keys \nWe could do this i guess. I\u0027d be worried about the name of a builder having a dot. Or something weird like that.\n \u003e - this mutateLocalState complexity\nWhy don\u0027t you like this complexity? I don\u0027t like it either, but it does work.",
+      "parentUuid": "ff7eb89b_d5843c12",
+      "revId": "110bd6dbfd8b17d7e5a2b80b25825e6061287c81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
