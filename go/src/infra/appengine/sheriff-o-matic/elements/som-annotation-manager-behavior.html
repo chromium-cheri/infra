@@ -1,0 +1,134 @@
+<link rel="import" href="../bower_components/iron-ajax/iron-request.html">
+
+<script>
+    // Manages annotation state. Includes a localState object, which holds local
+    // annotations to alerts.
+    //
+    // Note: Must have a xrsf token property on object which has this behavior.
+    AnnotationManagerBehavior = {
+      properties: {
+        // We don't convert the array into an object because the polymer data
+        // binding doesn't seem to like mutations to an object, but it's fine
+        // watching and notifying about changes to an array :/
+        annotations: {
+          type: Array,
+          value: function() { return {}; },
+          computed: '_computeAnnotations(_annotationsResp, localState)'
+        },
+        _annotationsResp: Array,
+        _annotationsJsonError: {
+          type: Object,
+          value: function() { return {}; },
+        },
+        _annotationPostError: {
+          type: Object,
+          value: function() { return {}; },
+        },
+        localState: {
+          type: Object,
+          value: function() { return {}; },
+        },
+      },
+
+      _computeAnnotations: function(annotationsJson, localState) {
+        let annotations = {};
+        if (!annotationsJson) {
+          annotationsJson = [];
+        }
+
+        Object.keys(localState).forEach((key) => {
+          annotations[key] = localState[key];
+        });
+        annotationsJson.forEach((annotation) => {
+          if (annotations[annotation.key]) {
+            Object.assign(annotation, annotations[annotation.key]);
+          }
+          annotations[annotation.key] = annotation;
+        });
+        return annotations;
+      },
+
+      // Compute the annotation for a given alert.
+      computeAnnotation: function(annotations, alert) {
+        let key = alert.key;
+
+        let ann = annotations[key];
+        let returnVal = {
+          key: key,
+        };
+
+        if( ann && ann.snoozeTime != undefined) {
+          returnVal.snoozed = Date.now() < ann.snoozeTime;
+        }
+
+        if (ann && ann.bugs != undefined)  {
+          returnVal.bugs = ann.bugs
+        }
+
+        returnVal.opened = (ann && ann.opened ) || false;
+        return returnVal;
+      },
+
+      // Handle the result of the response of a post to the server.
+      _postResponse: function(response) {
+        let annotations = this.annotations;
+        annotations[response.key] = response;
+        let newArray = [];
+        Object.keys(annotations).forEach((k) => {
+          newArray.push(annotations[k]);
+        });
+        this._annotationsResp = newArray;
+
+        return response;
+      },
+
+      // Fetches new annotations from the server.
+      fetchAnnotations: function() {
+        window.fetch('/api/v1/annotations', {
+          credentials: 'include'
+        }).then((resp) => {
+          return resp.json();
+        }).then((req) => {
+          this._annotationsResp = [];
+          this._annotationsResp = req;
+        });
+      },
+
+      // Mutating local state
+      mutateLocalState: function(callback){
+        let old = this.localState;
+        callback(old);
+        this.localState = {};
+        this.localState = old;
+      },
+
+      ready: function() {
+        if (!this.disableAuto) {
+          this.fetchAnnotations();
+        }
+      },
+
+      // Send an annotation change. Also updates 
+      sendAnnotation: function(key, type, change) {
+        let data = {
+          xsrf_token: this.xsrfToken,
+          data: change,
+        }
+
+        return fetch('/api/v1/annotations/' + key + '/' + type, {
+          body: JSON.stringify(data),
+          method: 'POST',
+          credentials: 'include',
+        }).then((resp) => {
+          return resp.json();
+        }).then(this._postResponse.bind(this));
+      },
+
+      // Set a key in local state.
+      setLocalStateKey: function(key, newValues){
+        this.mutateLocalState((newState) => {
+          newState[key] = Object.assign(newState[key] || {}, newValues)
+        });
+      },
+    };
+</script>
