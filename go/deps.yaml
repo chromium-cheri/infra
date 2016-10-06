@@ -201,5 +201,8 @@ import:
   subpackages:
   - cmd/gomobile
 - package: github.com/VividCortex/godaemon
+  version: master
   repo: https://chromium.googlesource.com/external/github.com/VividCortex/godaemon.git
+- package: github.com/andygrunwald/go-gerrit
+  repo: https://chromium.googlesource.com/external/github.com/andygrunwald/go-gerrit.git
   version: master

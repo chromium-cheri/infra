@@ -1,5 +1,5 @@
-hash: 521d68365c5e0d3368ff0a325c79816e5f580163c4119460e4b73a48aefaa273
-updated: 2016-09-26T17:58:59.344260751+10:00
+hash: 9b2ac7b7003162bb86807a6bafa40832e6c0240fa225896e017e3012d6ab633a
+updated: 2016-10-06T08:55:05.972988955+02:00
 imports:
 - name: cloud.google.com/go
   version: 9409d3d8cd1df211d448094ae1e4ca95b0e17130
@@ -9,6 +9,9 @@ imports:
   - compute/metadata
   - pubsub
   - storage
+- name: github.com/andygrunwald/go-gerrit
+  version: bbeff443c0f04ad01e9c71391237764c25a9173e
+  repo: https://chromium.googlesource.com/external/github.com/andygrunwald/go-gerrit.git
 - name: github.com/dustin/go-humanize
   version: bd88f87ad3a420f7bcf05e90566fd1ceb351fa7f
   repo: https://chromium.googlesource.com/external/github.com/dustin/go-humanize.git
@@ -16,19 +19,19 @@ imports:
   version: 0b58b37b664c21f3010e836f1b931e1d0b0b0685
   repo: https://chromium.googlesource.com/external/github.com/go-sql-driver/mysql.git
 - name: github.com/golang/lint
-  version: c7bacac2b21ca01afa1dee0acf64df3ce047c28f
+  version: 55ae771cfa82f3846897c972e262ed5d54d47d48
   repo: https://chromium.googlesource.com/external/github.com/golang/lint.git
   subpackages:
   - golint
 - name: github.com/golang/protobuf
-  version: 1f49d83d9aa00e6ce4fc8258c71cc7786aec968a
+  version: df1d3ca07d2d07bba352d5b73c4313b4e2a6203e
   repo: https://chromium.googlesource.com/external/github.com/golang/protobuf.git
   subpackages:
   - jsonpb
   - proto
   - protoc-gen-go
 - name: github.com/gopherjs/gopherjs
-  version: 50101461d59f26b13c876f57aab314ce55387671
+  version: 59875158f8d2a03a3020d62afe84745286acd908
   repo: https://chromium.googlesource.com/external/github.com/gopherjs/gopherjs.git
   subpackages:
   - js
@@ -101,7 +104,7 @@ imports:
   subpackages:
   - difflib
 - name: github.com/sergi/go-diff
-  version: ec7fdbb58eb3e300c8595ad5ac74a5aa50019cc7
+  version: ce4a6e0e61d6908298eed511fc0683062d4c7f3b
   repo: https://chromium.googlesource.com/external/github.com/sergi/go-diff.git
   subpackages:
   - diffmatchpatch
@@ -109,7 +112,7 @@ imports:
   version: 2063fd1cc7c975db70502811a34b06ad034ccdf2
   repo: https://chromium.googlesource.com/external/github.com/smartystreets/assertions.git
 - name: github.com/smartystreets/goconvey
-  version: 5db88ed452e937f2fd557de6f4f1af7f2eabed0b
+  version: 7befa7fd6e2e8ca28d2b94f2d39111929904b08d
   repo: https://chromium.googlesource.com/external/github.com/smartystreets/goconvey.git
   subpackages:
   - convey
@@ -130,12 +133,12 @@ imports:
   subpackages:
   - encoding/json5
 - name: golang.org/x/mobile
-  version: 8b28d19931a076562c21c1db79486127a7464e17
+  version: 6ea0bb537040ee2926a37608791a60803db71171
   repo: https://go.googlesource.com/mobile.git
   subpackages:
   - cmd/gomobile
 - name: golang.org/x/net
-  version: f09c4662a0bd6bd8943ac7b4931e185df9471da4
+  version: 2a824cf9226006580a06d9fa8f10901c17b49ed5
   repo: https://go.googlesource.com/net.git
   subpackages:
   - context
@@ -147,7 +150,7 @@ imports:
   - google
   - jwt
 - name: golang.org/x/tools
-  version: c2ef61f450233d3c629ade8eb2083e43fa75c97a
+  version: 03663480faa767e684bf17d7c45c65f79d7f5ef3
   repo: https://go.googlesource.com/tools.git
   subpackages:
   - cmd/callgraph
@@ -160,7 +163,7 @@ imports:
   - cmd/oracle
   - cmd/stringer
 - name: google.golang.org/api
-  version: 80a862db7ac7755c3d6584e3791d1916363acbfc
+  version: 74c274bf66fc9ff1193915913a3370bcc79dba51
   repo: https://code.googlesource.com/google-api-go-client.git
   subpackages:
   - gensupport
@@ -171,7 +174,7 @@ imports:
   - pubsub/v1
   - taskqueue/v1beta2
 - name: google.golang.org/appengine
-  version: 45688856612892bdabe348fff413e5075ac72f46
+  version: 4a8ba85959aea40fe8cba705cd004948e46a2c1d
   repo: https://chromium.googlesource.com/external/github.com/golang/appengine.git
   subpackages:
   - cmd/aedeploy
@@ -190,7 +193,7 @@ imports:
   subpackages:
   - protobuf
 - name: google.golang.org/grpc
-  version: 71d2ea4f75286a63b606aca2422cd17ff37fd5b8
+  version: b1a2821ca5a4fd6b6e48ddfbb7d6d7584d839d21
   repo: https://chromium.googlesource.com/external/github.com/grpc/grpc-go.git
   subpackages:
   - codes
@@ -202,6 +205,6 @@ imports:
   version: c1b8fa8bdccecb0b8db834ee0b92fdbcfa606dd6
   repo: https://chromium.googlesource.com/external/github.com/natefinch/npipe.git
 - name: gopkg.in/yaml.v2
-  version: 31c299268d302dd0aa9a0dcf765a3d58971ac83f
+  version: a5b47d31c556af34a302ce5d659e6fea44d90de0
   repo: https://chromium.googlesource.com/external/github.com/go-yaml/yaml.git
 testImports: []
