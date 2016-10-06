@@ -52,6 +52,16 @@ To deploy:
 make deploy
 ```
 
+To generate release notes:
+```sh
+go run ../../tools/relnotes/relnotes.go -app sheriff-o-matic
+```
+
+Copy and paste the output into the top of README.md and make any manual edits
+if necessary. You can also use the optional falgs `-since-date YYYY-MM-DD` or
+`-since-hash=<git short hash>` if you need to manually specify the range
+of commits to include.
+
 ## Configuring and populating devserver SoM with alerts
 
 Once you have a server running locally, you'll want to add at least one
