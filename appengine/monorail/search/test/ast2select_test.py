@@ -5,6 +5,8 @@
 
 """Tests for the ast2select module."""
 
+import datetime
+import time
 import unittest
 
 from proto import ast_pb2
@@ -504,8 +506,32 @@ class AST2SelectTest(unittest.TestCase):
         [('Cond1.component_id IS NOT NULL', [])],
         where)
 
-  def testProcessCustomFieldCond(self):
+  def testProcessCustomFieldCond_IntType(self):
     pass  # TODO(jrobbins): fill in this test case.
+
+  def testProcessCustomFieldCond_StrType(self):
+    pass  # TODO(jrobbins): fill in this test case.
+
+  def testProcessCustomFieldCond_UserType(self):
+    pass  # TODO(jrobbins): fill in this test case.
+
+  def testProcessCustomFieldCond_DateType(self):
+    fd = tracker_pb2.FieldDef(
+      field_id=1, project_id=789, field_name='Deadline',
+      field_type=tracker_pb2.FieldTypes.DATE_TYPE)
+    ts1 = int(time.mktime(datetime.datetime(2016, 10, 5).timetuple()))
+    cond = ast_pb2.MakeCond(ast_pb2.QueryOp.EQ, [fd], [], [ts1])
+    left_joins, where = ast2select._ProcessCustomFieldCond(
+        cond, 'Cond1', 'User1')
+    self.assertEqual(
+        [('Issue2FieldValue AS Cond1 ON Issue.id = Cond1.issue_id AND '
+          'Issue.shard = Cond1.issue_shard AND '
+          'Cond1.field_id = %s AND '
+          'Cond1.date_value = %s', [1, ts1])],
+        left_joins)
+    self.assertEqual(
+        [('Cond1.field_id IS NOT NULL', [])],
+        where)
 
   def testProcessAttachmentCond_HasAttachment(self):
     fd = BUILTIN_ISSUE_FIELDS['attachment']
