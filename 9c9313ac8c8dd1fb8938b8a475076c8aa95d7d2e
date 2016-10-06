@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7f9e487e_4151f202",
+        "filename": "infra/services/lkgr_finder/lkgr_lib.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 664,
+      "author": {
+        "id": 1132818
+      },
+      "writtenOn": "2016-10-06T23:08:34Z",
+      "side": 0,
+      "message": "Anything in those files that could do with some changing/pruning too?",
+      "range": {
+        "startLine": 664,
+        "startChar": 42,
+        "endLine": 664,
+        "endChar": 52
+      },
+      "revId": "9c9313ac8c8dd1fb8938b8a475076c8aa95d7d2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
