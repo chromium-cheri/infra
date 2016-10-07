@@ -18,15 +18,17 @@ package buildextract
 import (
 	"fmt"
 	"io"
-	"io/ioutil"
 	"net/http"
 	"net/url"
 	"path"
 	"strconv"
+
+	"github.com/luci/luci-go/grpc/prpc"
+	milo "github.com/luci/luci-go/milo/api/proto"
 )
 
-// BaseURL is the base URL of the Chrome build extract API.
-const BaseURL = "https://chrome-build-extract.appspot.com"
+// BaseURL is the base URL of the Milo API.
+const BaseURL = "https://luci-milo.appspot.com"
 
 // StatusError is returned when the HTTP roundtrip succeeds,
 // but the response's status code is not http.StatusOK.
@@ -52,39 +54,19 @@ type Interface interface {
 
 var _ Interface = (*Client)(nil)
 
-// Client is the HTTP client and configuration used to make requests.
+// Client is the PRPC client and configuration used to make requests.
 // Safe for concurrent use.
 type Client struct {
-	HTTPClient *http.Client
-	BaseURL    string
+	*prpc.Client
 }
 
 // NewClient returns a Client initialized with the supplied
 // http.Client. The returned client is ready to make requests to the API.
 func NewClient(c *http.Client) *Client {
 	return &Client{
-		HTTPClient: c,
-		BaseURL:    BaseURL,
+		C:    c,
+		Host: Host,
 	}
-}
-
-func (c *Client) doRequest(req *http.Request) (io.ReadCloser, error) {
-	resp, err := c.HTTPClient.Do(req)
-	if err != nil {
-		return nil, err
-	}
-
-	if resp.StatusCode != http.StatusOK {
-		defer resp.Body.Close()
-		b, _ := ioutil.ReadAll(resp.Body) // Ignore error.
-		return nil, &StatusError{
-			StatusCode: resp.StatusCode,
-			Status:     resp.Status,
-			Body:       b,
-		}
-	}
-
-	return resp.Body, nil
 }
 
 // GetMasterJSON returns the masters data as JSON for the supplied arguments.
@@ -92,16 +74,13 @@ func (c *Client) doRequest(req *http.Request) (io.ReadCloser, error) {
 // If the returned error is non-nil, the caller is responsible for
 // closing the retured io.ReadCloser.
 func (c *Client) GetMasterJSON(master string) (io.ReadCloser, error) {
-	u, err := url.Parse(c.BaseURL)
+	ctx := context.Background()
+	req := &milo.MasterRequest{Name: master}
+	rsp := &milo.CompressedMasterJSON{}
+	err := c.Call(ctx, "milo.Buildbot", "GetCompressedMasterJSON", req, rsp)
 	if err != nil {
 		return nil, err
 	}
-	u.Path = path.Join(u.Path, "/get_master", master)
-
-	return c.doRequest(&http.Request{
-		Method: "GET",
-		URL:    u,
-	})
 }
 
 // GetBuildsJSON returns the builds data as JSON for the supplied
