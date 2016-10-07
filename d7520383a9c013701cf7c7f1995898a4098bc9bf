@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "9f105cd0_6d3cf1ca",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/admin.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2016-10-07T17:56:36Z",
+      "side": 1,
+      "message": "Done!",
+      "parentUuid": "9fe77c24_d29ca463",
+      "revId": "d7520383a9c013701cf7c7f1995898a4098bc9bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9fe77c24_b291204a",
         "filename": "go/src/infra/appengine/sheriff-o-matic/admin.go",
         "patchSetId": 2
@@ -42,6 +60,24 @@
     },
     {
       "key": {
+        "uuid": "9f105cd0_8d0f253e",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/admin.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2016-10-07T17:56:36Z",
+      "side": 1,
+      "message": "It just seemed a little silly to assign a result to a local variable just so that we could later set a variable in an outside scope it its value. Originally I tried to do: \n\ntrees, err :\u003d initializeTrees(c, treeStr)\n\nbut it doesn\u0027t work because it ends up creating a new trees variable in the if statement\u0027s scope. I wasn\u0027t sure if there was a way to tell go that I wanted err to be a new variable, but trees to just be assigned to the trees variable I already had.",
+      "parentUuid": "9fe77c24_b291204a",
+      "revId": "d7520383a9c013701cf7c7f1995898a4098bc9bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9fe77c24_92961c3e",
         "filename": "go/src/infra/appengine/sheriff-o-matic/admin.go",
         "patchSetId": 2
@@ -53,6 +89,24 @@
       "writtenOn": "2016-10-07T02:29:52Z",
       "side": 1,
       "message": "This will always return an empty list. You should move the delete call to the above if branch",
+      "revId": "d7520383a9c013701cf7c7f1995898a4098bc9bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9f105cd0_8d2605bc",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/admin.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2016-10-07T17:56:36Z",
+      "side": 1,
+      "message": "Ahh, great catch! Thank you.",
+      "parentUuid": "9fe77c24_92961c3e",
       "revId": "d7520383a9c013701cf7c7f1995898a4098bc9bf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -76,6 +130,24 @@
         "endLine": 28,
         "endChar": 13
       },
+      "revId": "d7520383a9c013701cf7c7f1995898a4098bc9bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9f105cd0_4d392dd9",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/model.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2016-10-07T17:56:36Z",
+      "side": 1,
+      "message": "Good call. Changed to HelpLink",
+      "parentUuid": "9fe77c24_5282f404",
       "revId": "d7520383a9c013701cf7c7f1995898a4098bc9bf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
