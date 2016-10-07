@@ -32,6 +32,7 @@ def futuristic(result):
 
 
 class SwarmingTest(testing.AppengineTestCase):
+  maxDiff = None
   def setUp(self):
     super(SwarmingTest, self).setUp()
     self.mock(utils, 'utcnow', lambda: datetime.datetime(2015, 11, 30))
@@ -303,6 +304,23 @@ class SwarmingTest(testing.AppengineTestCase):
             'predefined-property': 'x',
             'predefined-property-bool': True,
             'repository': 'https://chromium.googlesource.com/chromium/src',
+            'cipd_packages': [
+              {
+                'package_name': 'infra/test/foo/${platform}',
+                'path': 'third_party',
+                'version': 'stable',
+              },
+              {
+                'package_name': 'infra/test/bar/${os_ver}',
+                'path': '.',
+                'version': 'latest',
+              },
+              {
+                'package_name': 'infra/test/baz',
+                'path': '.',
+                'version': 'lkgr',
+              },
+            ]
           }, sort_keys=True),
           '-logdog-project', 'chromium',
         ],
@@ -430,6 +448,23 @@ class SwarmingTest(testing.AppengineTestCase):
             'buildername': 'builder',
             'predefined-property': 'x',
             'predefined-property-bool': True,
+            'cipd_packages': [
+              {
+                'package_name': 'infra/test/foo/${platform}',
+                'path': 'third_party',
+                'version': 'stable',
+              },
+              {
+                'package_name': 'infra/test/bar/${os_ver}',
+                'path': '.',
+                'version': 'latest',
+              },
+              {
+                'package_name': 'infra/test/baz',
+                'path': '.',
+                'version': 'lkgr',
+              },
+            ],
           }, sort_keys=True),
           '-logdog-project', 'chromium',
         ],

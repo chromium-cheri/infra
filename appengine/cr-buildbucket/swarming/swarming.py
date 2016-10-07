@@ -287,12 +287,22 @@ def create_task_def_async(project_id, swarming_cfg, builder_cfg, build):
     'project': project_id,
   }
 
+  task_properties = task_template.setdefault('properties', {})
+  cipd_input = task_properties.setdefault('cipd_input', {})
+  packages = cipd_input.get('packages', [])
+  if builder_cfg.cipd_packages:  # pragma: no branch
+    for p in _to_swarming_cipd_packages(builder_cfg.cipd_packages):
+      if p not in packages:
+        packages.append(p)
+    cipd_input['packages'] = packages
+
   is_recipe = builder_cfg.HasField('recipe')
   if is_recipe:  # pragma: no branch
     build_properties = swarmingcfg_module.read_properties(builder_cfg.recipe)
     recipe_revision = swarming_param.get('recipe', {}).get('revision') or ''
 
     build_properties['buildername'] = builder_cfg.name
+    build_properties['cipd_packages'] = packages
 
     changes = params.get(PARAM_CHANGES)
     if changes:  # pragma: no branch
@@ -356,14 +366,6 @@ def create_task_def_async(project_id, swarming_cfg, builder_cfg, build):
       builder_cfg.dimensions,
       task_properties.get('dimensions', []),
     ))
-
-  if builder_cfg.cipd_packages:  # pragma: no branch
-    cipd_input = task_properties.setdefault('cipd_input', {})
-    packages = cipd_input.get('packages', [])
-    for p in _to_swarming_cipd_packages(builder_cfg.cipd_packages):
-      if p not in packages:
-        packages.append(p)
-    cipd_input['packages'] = packages
 
   if builder_cfg.execution_timeout_secs > 0:
     task_properties['execution_timeout_secs'] = (
