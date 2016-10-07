@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3fa690c4_92eafaff",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/admin.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1148599
+      },
+      "writtenOn": "2016-10-07T18:10:01Z",
+      "side": 1,
+      "message": "Does golint not complain about these not having doc strings?",
+      "revId": "ad6b005c40893eab02109b309bd296662dc4a9b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
