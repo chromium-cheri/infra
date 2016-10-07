@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9fe77c24_d29ca463",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/admin.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1148599
+      },
+      "writtenOn": "2016-10-07T02:29:52Z",
+      "side": 1,
+      "message": "Return some errors from here",
+      "revId": "d7520383a9c013701cf7c7f1995898a4098bc9bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9fe77c24_b291204a",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/admin.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1148599
+      },
+      "writtenOn": "2016-10-07T02:29:52Z",
+      "side": 1,
+      "message": "What do you mean? This seems fine to me..",
+      "range": {
+        "startLine": 144,
+        "startChar": 18,
+        "endLine": 144,
+        "endChar": 81
+      },
+      "revId": "d7520383a9c013701cf7c7f1995898a4098bc9bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9fe77c24_92961c3e",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/admin.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1148599
+      },
+      "writtenOn": "2016-10-07T02:29:52Z",
+      "side": 1,
+      "message": "This will always return an empty list. You should move the delete call to the above if branch",
+      "revId": "d7520383a9c013701cf7c7f1995898a4098bc9bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9fe77c24_5282f404",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/model.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1148599
+      },
+      "writtenOn": "2016-10-07T02:29:52Z",
+      "side": 1,
+      "message": "I would name this in a more general way; maybe something like \"helpLink\" or something. Some teams don\u0027t use the term playbook I think",
+      "range": {
+        "startLine": 28,
+        "startChar": 1,
+        "endLine": 28,
+        "endChar": 13
+      },
+      "revId": "d7520383a9c013701cf7c7f1995898a4098bc9bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
