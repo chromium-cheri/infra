@@ -78,6 +78,24 @@
     },
     {
       "key": {
+        "uuid": "9f9bfc7b_15b2769a",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/admin.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1148599
+      },
+      "writtenOn": "2016-10-07T18:10:01Z",
+      "side": 1,
+      "message": "Ah ok. I believe that\u0027s fine go.",
+      "parentUuid": "9f105cd0_8d0f253e",
+      "revId": "d7520383a9c013701cf7c7f1995898a4098bc9bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9fe77c24_92961c3e",
         "filename": "go/src/infra/appengine/sheriff-o-matic/admin.go",
         "patchSetId": 2
