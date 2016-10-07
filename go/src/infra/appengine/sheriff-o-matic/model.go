@@ -25,6 +25,7 @@ type Tree struct {
 	DisplayName   string   `json:"display_name"`
 	AlertStreams  []string `json:"alert_streams,omitempty"`
 	BugQueueLabel string   `json:"bug_queue_label,omitempty"`
+	PlaybookLink  string   `json:"playbook_link,omitempty"`
 }
 
 // AlertsJSON is the a JSON blob of alerts for a tree.
