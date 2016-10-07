@@ -5,6 +5,7 @@
 package buildextract
 
 import (
+	"encoding/json"
 	"io"
 	"io/ioutil"
 	"net/http"
@@ -23,6 +24,11 @@ func TestTestClient(t *testing.T) {
 			So(err, ShouldBeNil)
 			return b
 		}
+		decodeData := func(data *BuildsData) []byte {
+			b, err := json.Marshal(data)
+			So(err, ShouldBeNil)
+			return b
+		}
 
 		Convey("exists", func() {
 			tc := &TestingClient{
@@ -32,10 +38,10 @@ func TestTestClient(t *testing.T) {
 				},
 				B: map[string]map[string][]byte{
 					"chromium.foo": {
-						"Ubuntu Linux": []byte(`{"canonical":"unity"}`),
+						"Ubuntu Linux": []byte(`{"builds":[{"steps":[{"name":"foo"}]}]}`),
 					},
 					"chromium.hello": {
-						"Windows 10": []byte(`{"qux":"baaz"}`),
+						"Windows 10": []byte(`{"builds":[{"steps":[{"name":"baz"}]}]}`),
 					},
 				},
 			}
@@ -53,11 +59,11 @@ func TestTestClient(t *testing.T) {
 			Convey("GetBuildsJSON", func() {
 				data, err := tc.GetBuildsJSON("Ubuntu Linux", "chromium.foo", 10)
 				So(err, ShouldBeNil)
-				So(string(readAll(data)), ShouldEqual, `{"canonical":"unity"}`)
+				So(string(decodeData(data)), ShouldEqual, `{"builds":[{"steps":[{"name":"foo"}]}]}`)
 
 				data, err = tc.GetBuildsJSON("Windows 10", "chromium.hello", 10)
 				So(err, ShouldBeNil)
-				So(string(readAll(data)), ShouldEqual, `{"qux":"baaz"}`)
+				So(string(decodeData(data)), ShouldEqual, `{"builds":[{"steps":[{"name":"baz"}]}]}`)
 			})
 		})
 

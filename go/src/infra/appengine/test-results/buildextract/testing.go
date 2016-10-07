@@ -6,6 +6,7 @@ package buildextract
 
 import (
 	"bytes"
+	"encoding/json"
 	"io"
 	"io/ioutil"
 	"net/http"
@@ -46,7 +47,7 @@ func (c *TestingClient) GetMasterJSON(master string) (io.ReadCloser, error) {
 // http.StatusNotFound.
 //
 // WARNING: The last argument is currently unsupported and is ignored.
-func (c *TestingClient) GetBuildsJSON(builder, master string, _ int) (io.ReadCloser, error) {
+func (c *TestingClient) GetBuildsJSON(builder, master string, _ int) (*BuildsData, error) {
 	m, ok := c.B[master]
 	if !ok {
 		return nil, &StatusError{
@@ -61,5 +62,6 @@ func (c *TestingClient) GetBuildsJSON(builder, master string, _ int) (io.ReadClo
 			Body:       []byte("not found"),
 		}
 	}
-	return ioutil.NopCloser(bytes.NewReader(b)), nil
+	result := &BuildsData{}
+	return result, json.Unmarshal(b, result)
 }
