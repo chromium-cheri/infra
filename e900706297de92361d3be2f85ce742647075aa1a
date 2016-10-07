@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1f1c6cae_697b0116",
+        "filename": "go/src/infra/appengine/test-results/buildextract/buildextract.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1128941
+      },
+      "writtenOn": "2016-10-07T09:24:23Z",
+      "side": 1,
+      "message": "This method should take a context instead of using the background one so users can set timeouts.",
+      "revId": "e900706297de92361d3be2f85ce742647075aa1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1f1c6cae_0976cd2d",
+        "filename": "go/src/infra/appengine/test-results/buildextract/buildextract.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1128941
+      },
+      "writtenOn": "2016-10-07T09:24:23Z",
+      "side": 1,
+      "message": "Are these structs already defined on the milo side? Can we reuse them if so?",
+      "revId": "e900706297de92361d3be2f85ce742647075aa1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ff1878be_85fd8298",
+        "filename": "go/src/infra/appengine/test-results/buildextract/buildextract.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1128941
+      },
+      "writtenOn": "2016-10-07T09:24:23Z",
+      "side": 1,
+      "message": "same here",
+      "revId": "e900706297de92361d3be2f85ce742647075aa1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
