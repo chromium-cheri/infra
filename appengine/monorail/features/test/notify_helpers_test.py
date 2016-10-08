@@ -47,7 +47,7 @@ class ComputeIssueChangeAddressPermListTest(unittest.TestCase):
     cnxn = 'fake cnxn'
     addr_perm_list = notify_helpers.ComputeIssueChangeAddressPermList(
         cnxn, [], self.project, self.issue, self.services, [], {},
-        pref_check_function=lambda *args: True)
+        pref_check_function='func that is never called')
     self.assertEqual([], addr_perm_list)
 
   def testRecipientIsMember(self):
