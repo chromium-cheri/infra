@@ -7,9 +7,32 @@
 
 import ezt
 
+from framework import framework_helpers
 from framework import permissions
 from framework import template_helpers
 
+class MemberView(object):
+  """EZT-view of details of how a person is participating in a project."""
+
+  def __init__(self, logged_in_user_id, member_id, user_view, hotlist,
+               effective_ids=None):
+    """Initialize a MemberView with the given information.
+
+    Args:
+      logg
+    #TODO(jojwang): finish this documentation
+    """
+
+    self.viewing_self = ezt.boolean(logged_in_user_id == member_id)
+
+    self.user = user_view
+    member_qs_param = user_view.user_id
+    self.detail_url = '/u/%s/' % member_qs_param
+    # TODO(jojwang): current url is user profile, do we want a
+    # member detail page just for a hotlist?
+    self.role = framework_helpers.GetRoleName(
+        effective_ids or {member_id}, hotlist, True)
+    self.extra_perms = permissions.GetExtraPerms(hotlist, member_id)
 
 class HotlistView(template_helpers.PBProxy):
   """Wrapper class that makes it easier to display a hotlist via EZT."""

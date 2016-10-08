@@ -102,6 +102,7 @@ class HotlistCreate(servlet.Servlet):
         issue_ids = self.ParseIssueRefs(mr, issue_refs_string)
       else:
         mr.errors.invalidinput = _MSG_INVALID_ISSUES_INPUT
+        # TODO(jojwang): this isn't working, register invalidinput
 
     editors = post_data.get('editors', '')
     editor_ids = []
