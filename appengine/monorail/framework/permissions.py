@@ -25,6 +25,7 @@ import time
 from third_party import ezt
 
 import settings
+from features import features_bizobj
 from framework import framework_bizobj
 from framework import framework_constants
 from proto import project_pb2
@@ -71,10 +72,20 @@ EDIT_ISSUE_CC = 'EditIssueCc'
 DELETE_ISSUE = 'DeleteIssue'
 ADD_ISSUE_COMMENT = 'AddIssueComment'
 VIEW_INBOUND_MESSAGES = 'ViewInboundMessages'
-CREATE_HOTLIST = 'CreateHotlist'
 # Note, there is no separate DELETE_ATTACHMENT perm.  We
 # allow a user to delete an attachment iff they could soft-delete
 # the comment that holds the attachment.
+
+CREATE_HOTLIST = 'CreateHotlist'
+EDIT_HOTLIST_PEOPLE = 'EditHotlistPeople'
+EDIT_HOTLIST_ISSUES = 'EditHotlistIssues'
+EDIT_HOTLIST_SUMMARY = 'EditHotlistSummary'
+EDIT_HOTLIST_DESCRIPTION = 'EditHotlistDescription'
+EDIT_HOTLIST_DEFAULTCOLUMNS = 'EditHotlistDefaultColumns'
+EDIT_HOTLIST_ISSUESPERPAGE ='EditHotlistIssuesPerPage'
+EDIT_HOTLIST_ACCESS = 'EditHotlistAccess'
+EDIT_HOTLIST_CC = 'EditHotlistCc'
+VIEW_HOTLIST_PEOPLE = 'ViewHotlistPeople'
 
 # Note: the "_" in the perm name makes it impossible for a
 # project owner to grant it to anyone as an extra perm.
@@ -122,6 +133,8 @@ SITE_ADMIN_ROLE = 'admin'
 OWNER_ROLE = 'owner'
 COMMITTER_ROLE = 'committer'
 CONTRIBUTOR_ROLE = 'contributor'
+EDITOR_ROLE = 'editor'
+FOLLOWER_ROLE = 'follower'
 USER_ROLE = 'user'
 ANON_ROLE = 'anon'
 
@@ -129,6 +142,10 @@ ANON_ROLE = 'anon'
 UNDEFINED_STATUS = 'undefined_status'
 UNDEFINED_ACCESS = 'undefined_access'
 WILDCARD_ACCESS = 'wildcard_access'
+
+# Hotlist access
+PUBLIC = 'public'
+PRIVATE = 'private'
 
 
 class PermissionSet(object):
@@ -285,12 +302,35 @@ ADMIN_PERMISSIONSET = PermissionSet(
      VIEW_INBOUND_MESSAGES,
      DELETE_ANY, EDIT_ANY_MEMBER_NOTES,
      CREATE_GROUP, EDIT_GROUP, DELETE_GROUP, VIEW_GROUP,
-     MODERATE_SPAM, CREATE_HOTLIST],
+     MODERATE_SPAM, CREATE_HOTLIST, EDIT_HOTLIST_PEOPLE, EDIT_HOTLIST_ISSUES,
+     EDIT_HOTLIST_SUMMARY, EDIT_HOTLIST_DESCRIPTION,
+     EDIT_HOTLIST_DEFAULTCOLUMNS, EDIT_HOTLIST_ISSUESPERPAGE,
+     EDIT_HOTLIST_ACCESS, EDIT_HOTLIST_CC, VIEW_HOTLIST_PEOPLE],
     consider_restrictions=False)
 
 GROUP_IMPORT_BORG_PERMISSIONSET = PermissionSet(
     [CREATE_GROUP, VIEW_GROUP, EDIT_GROUP])
 
+# TODO(jojwang): Check with jrobbins+seanmccullough
+OWNER_HOTLIST_PERMISSIONSET = PermissionSet(
+    [VIEW, FLAG_SPAM, SET_STAR,
+    CREATE_ISSUE, ADD_ISSUE_COMMENT,
+     DELETE_OWN, EDIT_HOTLIST_PEOPLE, EDIT_HOTLIST_ISSUES,
+     EDIT_HOTLIST_SUMMARY, EDIT_HOTLIST_DESCRIPTION,
+     EDIT_HOTLIST_DEFAULTCOLUMNS, EDIT_HOTLIST_ISSUESPERPAGE,
+     EDIT_HOTLIST_ACCESS, EDIT_HOTLIST_CC, VIEW_HOTLIST_PEOPLE])
+
+EDITOR_HOTLIST_PERMISSIONSET = PermissionSet(
+    [ VIEW, FLAG_SPAM, SET_STAR, CREATE_ISSUE, ADD_ISSUE_COMMENT,
+      DELETE_OWN, EDIT_HOTLIST_PEOPLE, EDIT_HOTLIST_ISSUES,
+      EDIT_HOTLIST_SUMMARY, EDIT_HOTLIST_DEFAULTCOLUMNS,
+      EDIT_HOTLIST_ISSUESPERPAGE, EDIT_HOTLIST_ACCESS,
+      EDIT_HOTLIST_CC, VIEW_HOTLIST_PEOPLE])
+
+FOLLOWER_HOTLIST_PERMISSIONSET = PermissionSet(
+    [ VIEW, FLAG_SPAM, SET_STAR,
+      CREATE_ISSUE, ADD_ISSUE_COMMENT,
+      DELETE_OWN, VIEW_HOTLIST_PEOPLE])
 
 # Permissions for project pages, e.g., the project summary page
 _PERMISSIONS_TABLE = {
@@ -327,13 +367,29 @@ _PERMISSIONS_TABLE = {
      project_pb2.ProjectAccess.ANYONE):
       READ_ONLY_PERMISSIONSET,
 
+    (OWNER_ROLE, UNDEFINED_STATUS, WILDCARD_ACCESS):
+    OWNER_HOTLIST_PERMISSIONSET,
+
+    (EDITOR_ROLE, UNDEFINED_STATUS, WILDCARD_ACCESS):
+    EDITOR_HOTLIST_PERMISSIONSET,
+
+    # TODO(jojwang): how should followers be allowed to access PRIVATE hotlists?
+    (FOLLOWER_ROLE, UNDEFINED_STATUS, WILDCARD_ACCESS):
+    FOLLOWER_HOTLIST_PERMISSIONSET,
+
+    (USER_ROLE, UNDEFINED_STATUS, PUBLIC):
+    USER_PERMISSIONSET,
+
+    (ANON_ROLE, UNDEFINED_STATUS, PUBLIC):
+    READ_ONLY_PERMISSIONSET,
+
     # Permissions for site pages, e.g., creating a new project
     (USER_ROLE, UNDEFINED_STATUS, UNDEFINED_ACCESS):
       PermissionSet([CREATE_PROJECT, CREATE_GROUP, CREATE_HOTLIST]),
     }
 
 
-def GetPermissions(user, effective_ids, project):
+def GetPermissions(user, effective_ids, project, is_hotlist=False):
   """Return a permission set appropriate for the user and project.
 
   Args:
@@ -341,8 +397,9 @@ def GetPermissions(user, effective_ids, project):
     effective_ids: set of int user IDs for the current user and all user
         groups that s/he is a member of.  This will be an empty set for
         anonymous users.
-    project: either a Project protobuf, or None for a page whose scope is
-        wider than a single project.
+    project: either a Project/Hotlist protobuf, or None for a page whose
+        scope is wider than a single project.
+    is_hotlist: False by default if project is not a Hotlist protobuf
 
   Returns:
     a PermissionSet object for the current user and project (or for
@@ -370,6 +427,11 @@ def GetPermissions(user, effective_ids, project):
   effective_perms = set()
   consider_restrictions = True
 
+  # Check for signed-in user with no roles in the current hotlist.
+  if is_hotlist and not features_bizobj.UserIsInHotlist(project, effective_ids):
+    role, status, access = _GetHotlistPermissionKey(None, project)
+    return _LookupPermset(USER_ROLE, status, access)
+
   # Check for signed-in user with no roles in the current project.
   if not project or not framework_bizobj.UserIsInProject(
       project, effective_ids):
@@ -378,7 +440,10 @@ def GetPermissions(user, effective_ids, project):
 
   # Signed-in user gets the union of all his/her PermissionSets from the table.
   for user_id in effective_ids:
-    role, status, access = _GetPermissionKey(user_id, project)
+    if is_hotlist:
+      role, status, access = _GetHotlistPermissionKey(user_id, project)
+    else:
+      role, status, access = _GetPermissionKey(user_id, project)
     role_perms = _LookupPermset(role, status, access)
     # Accumulate a union of all the user's permissions.
     effective_perms.update(role_perms.perm_names)
@@ -440,20 +505,42 @@ def _GetPermissionKey(user_id, project, expired_before=None):
 
   return role, status, access
 
+def _GetHotlistPermissionKey(user_id, hotlist):
+  """Return a permission lookup key appropriate for the user and hotlist."""
+  if user_id is None:
+    role = ANON_ROLE
+  elif user_id in hotlist.owner_ids:
+    role = OWNER_ROLE
+  elif user_id in hotlist.editor_ids:
+    role = EDITOR_ROLE
+  elif user_id in hotlist.follower_ids:
+    role = FOLLOWER_ROLE
+  else:
+    role = USER_ROLE
 
-def GetExtraPerms(project, member_id):
+  status = UNDEFINED_STATUS
+
+  if hotlist.is_private:
+    access = PRIVATE
+  else:
+    access = PUBLIC
+
+  return role, status, access
+
+def GetExtraPerms(project, member_id, is_hotlist=False):
   """Return a list of extra perms for the user in the project.
 
   Args:
     project: Project PB for the current project.
     member_id: user id of a project owner, member, or contributor.
+    is_hotlist: True if project is a Hotlist PB
 
   Returns:
     A list of strings for the extra perms granted to the
     specified user in this project.  The list will often be empty.
   """
 
-  extra_perms = FindExtraPerms(project, member_id)
+  extra_perms = FindExtraPerms(project, member_id, is_hotlist=is_hotlist)
 
   if extra_perms:
     return list(extra_perms.perms)
@@ -461,7 +548,7 @@ def GetExtraPerms(project, member_id):
     return []
 
 
-def FindExtraPerms(project, member_id):
+def FindExtraPerms(project, member_id, is_hotlist=False):
   """Return a ExtraPerms PB for the given user in the project.
 
   Args:
@@ -478,8 +565,12 @@ def FindExtraPerms(project, member_id):
 
   # Users who have no current role cannot have any extra perms.  Don't
   # consider effective_ids (which includes user groups) for this check.
-  if not framework_bizobj.UserIsInProject(project, {member_id}):
-    return None
+  if is_hotlist:
+    if not features_bizobj.UserIsInHotlist(project, {member_id}):
+      return None
+  else:
+    if not framework_bizobj.UserIsInProject(project, {member_id}):
+      return None
 
   for extra_perms in project.extra_perms:
     if extra_perms.member_id == member_id:
@@ -973,6 +1064,30 @@ def CanCreateHotlist(perms):
   if (settings.hotlist_creation_restriction ==
       site_pb2.UserTypeRestriction.ADMIN_ONLY):
     return perms.HasPerm(ADMINISTER_SITE, None, None)
+
+def CanViewHotlistPeople(mr):
+  """Return True if the given user may view the people in the hotlist.
+
+  This is used on the hotlist people page, when deciding to show the
+  list of people in the hotlist.
+
+  Args:
+    mr: commonly used info parsed from the request.
+
+  Returns:
+    True if we should display the list of people involved in the hotlist.
+  """
+  if not mr.hotlist:
+    return False
+
+  # not private, anyone can see members.
+  # TODO(jojwang): May add hotlist.only_members_see_members
+  # ? since is_private is for the entire hotlist, not hotlist people list
+  if not mr.hotlist.is_private:
+    return True
+
+  return mr.perms.HasPerm(
+      VIEW_HOTLIST_PEOPLE, mr.auth.user_id, mr.hotlist)
 
 class Error(Exception):
   """Base class for errors from this module."""

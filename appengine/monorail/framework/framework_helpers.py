@@ -322,22 +322,30 @@ def ComputeListDeltas(old_list, new_list):
   return list(added), list(removed)
 
 
-def GetRoleName(effective_ids, project):
-  """Determines the name of the role a member has for a given project.
+def GetRoleName(effective_ids, faction, is_hotlist=False):
+  """Determines the name of the role a member has for a given project/hotlist.
 
   Args:
     effective_ids: set of user IDs to get the role name for.
-    project: Project PB containing the different the different member lists.
+    faction: Project/Hotlist PB containing the different the different member
+    lists.
 
   Returns:
     The name of the role.
   """
-  if not effective_ids.isdisjoint(project.owner_ids):
+  if not effective_ids.isdisjoint(faction.owner_ids):
     return 'Owner'
-  if not effective_ids.isdisjoint(project.committer_ids):
-    return 'Committer'
-  if not effective_ids.isdisjoint(project.contributor_ids):
-    return 'Contributor'
+
+  if is_hotlist:
+    if not effective_ids.isdisjoint(faction.editor_ids):
+      return 'Editor'
+    if not effective_ids.isdisjoint(faction.follower_ids):
+      return 'Follower'
+  else:
+    if not effective_ids.isdisjoint(faction.committer_ids):
+      return 'Committer'
+    if not effective_ids.isdisjoint(faction.contributor_ids):
+      return 'Contributor'
   return None
 
 
