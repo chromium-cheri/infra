@@ -353,8 +353,7 @@ func mainImpl(args []string) int {
 
 	// Configure tsmon.
 	if err := tsmon.InitializeFromFlags(ctx, &tsmonConfig); err != nil {
-		log.Errorf(log.SetError(ctx, err), "Failed to initialize tsmon.")
-		return 1
+		log.WithError(err).Warningf(ctx, "Failed to initialize tsmon (non-fatal)")
 	}
 
 	// Set up interrupt handler.
