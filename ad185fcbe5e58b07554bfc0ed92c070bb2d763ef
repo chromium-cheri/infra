@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bff600e4_db738ea3",
+        "filename": "appengine/cr-buildbucket/swarming/swarming.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 305,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2016-10-10T18:15:38Z",
+      "side": 1,
+      "message": "`packages` is derived from task_template[\u0027cipd_input\u0027][\u0027packages\u0027], therefore this CL assumes the latter does not use template parameters. Note that in the prev version of code task_properties are taken _after_ template rendering. Now if e.g. $bucket parameter is used in a cipd package in task_template, $bucket will be resolved in the rendered task in L338, but not in build_properties.\n\nLet\u0027s do what I\u0027ve suggested last timed we chatted, see below",
+      "range": {
+        "startLine": 305,
+        "startChar": 40,
+        "endLine": 305,
+        "endChar": 48
+      },
+      "revId": "ad185fcbe5e58b07554bfc0ed92c070bb2d763ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bff600e4_fbfbead4",
+        "filename": "appengine/cr-buildbucket/swarming/swarming.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 333,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2016-10-10T18:15:38Z",
+      "side": 1,
+      "message": "exclude properties_json",
+      "range": {
+        "startLine": 333,
+        "startChar": 7,
+        "endLine": 333,
+        "endChar": 22
+      },
+      "revId": "ad185fcbe5e58b07554bfc0ed92c070bb2d763ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bff600e4_7be81a08",
+        "filename": "appengine/cr-buildbucket/swarming/swarming.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 369,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2016-10-10T18:15:38Z",
+      "side": 1,
+      "message": "move the removed code to L339 (right after format_obj call) and append\n\nif build_properties is not None:\n  build_properties[\u0027cipd_packages\u0027] \u003d packages\n  task \u003d format_obj(task, {\n    \u0027properties_json\u0027: json.dumps(build_properties, sort_keys\u003dTrue),\n  })",
+      "revId": "ad185fcbe5e58b07554bfc0ed92c070bb2d763ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
