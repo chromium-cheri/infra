@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bff600e4_20d4b310",
+        "filename": "appengine/monorail/features/test/notify_helpers_test.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2016-10-10T16:16:08Z",
+      "side": 1,
+      "message": "Why is this a thing? If it\u0027s a kwarg, why not let it be the default value?",
+      "revId": "1bac87d066c348a88f352fd2608fd2763c2cb713",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
