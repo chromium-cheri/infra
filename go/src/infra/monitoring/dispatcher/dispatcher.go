@@ -281,8 +281,7 @@ func main() {
 	flag.Parse()
 
 	if err := tsmon.InitializeFromFlags(ctx, &tsFlags); err != nil {
-		errLog.Printf("tsmon couldn't initialize from flags: %v", err)
-		os.Exit(1)
+		logging.WithError(err).Warningf(ctx, "Failed to initialize tsmon (non-fatal)")
 	}
 
 	authOptions := auth.Options{

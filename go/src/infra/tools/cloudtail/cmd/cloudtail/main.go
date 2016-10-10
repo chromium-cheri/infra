@@ -117,7 +117,7 @@ func (opts *commonOptions) processFlags(ctx context.Context) (context.Context, s
 			"%s-%s-%s", opts.logID, opts.resourceType, opts.resourceID)
 	}
 	if err := tsmon.InitializeFromFlags(ctx, &opts.tsmonFlags); err != nil {
-		return ctx, state{}, err
+		logging.WithError(err).Warningf(ctx, "Failed to initialize tsmon (non-fatal)")
 	}
 
 	// Client.
