@@ -22,6 +22,24 @@
       "revId": "9c9313ac8c8dd1fb8938b8a475076c8aa95d7d2e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3f6130bc_20432b6b",
+        "filename": "infra/services/lkgr_finder/lkgr_lib.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 664,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2016-10-11T23:00:37Z",
+      "side": 0,
+      "message": "Good catch, I removed the source_vcs key.",
+      "parentUuid": "7f9e487e_4151f202",
+      "revId": "9c9313ac8c8dd1fb8938b8a475076c8aa95d7d2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
