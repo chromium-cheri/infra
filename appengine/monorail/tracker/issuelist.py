@@ -158,7 +158,7 @@ class IssueList(servlet.Servlet):
                 mr.project_name, urls.ISSUE_SETSTAR_JSON)),
         'is_missing_shards': ezt.boolean(len(pipeline.error_responses)),
         'missing_shard_count': len(pipeline.error_responses),
-        })
+    })
 
     return page_data
 

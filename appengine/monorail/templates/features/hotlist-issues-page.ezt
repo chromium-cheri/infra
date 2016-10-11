@@ -30,6 +30,10 @@
 </tbody>
 </table>
 
+<div id="colcontrol">
+  [include "../tracker/issue-list-body.ezt" "hotlist"]
+</div>
+
 [#TODO(jojwang):make pretty]
 
 [include "../framework/master-footer.ezt"]

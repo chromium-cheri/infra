@@ -27,7 +27,7 @@
    [if-any grid_mode]
     [include "issue-grid-body.ezt"]
    [else]
-    [include "issue-list-body.ezt"]
+    [include "issue-list-body.ezt" "project"]
    [end]
   </table>
   </div>

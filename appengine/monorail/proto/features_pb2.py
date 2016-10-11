@@ -38,7 +38,10 @@ class Hotlist(messages.Message):
   iid_rank_pairs = messages.MessageField(HotlistIssue, 10, repeated=True)
 
   # The default columns to show on hotlist issues page
-  default_col_spec = messages.StringField(11, default='')
+  default_col_spec = messages.StringField(
+      11, default='Project ID Stars Owner Summary Modified')
+  # TODO(jojwang): I don't think default should be set here. But I don't
+  # any better right now
 
 
 def MakeHotlist(name, iid_rank_pairs=None, **kwargs):
