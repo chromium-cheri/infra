@@ -241,6 +241,24 @@
     },
     {
       "key": {
+        "uuid": "3f6130bc_a0ebbb69",
+        "filename": "appengine/monorail/features/hotlistpeople.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2016-10-11T22:58:19Z",
+      "side": 1,
+      "message": "An untrusted user group is a user group with managers who are not owners of the project (or in this case, hotlist).  It is \"untrusted\" in that one of the user group managers could add more people to the user group, and thus grant them access to the project or hotlist without the owners even knowing.  We show a warning on the project people page for this.  It would be nice to do it for hotlists too, but it is OK with me if this is left as a TODO for now.",
+      "parentUuid": "3f6130bc_663620ea",
+      "revId": "5042c28e67117767f45f34bb43a8ebfb030dfbad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3f6130bc_466bdcac",
         "filename": "appengine/monorail/framework/framework_helpers.py",
         "patchSetId": 2
@@ -346,6 +364,24 @@
       "side": 1,
       "message": "So opt_hotlist is either None or a hotlist PB and when calling GetPermissions for a hotlist the project would be None?",
       "parentUuid": "bff600e4_f11f8b1c",
+      "revId": "5042c28e67117767f45f34bb43a8ebfb030dfbad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3f6130bc_607c43ba",
+        "filename": "appengine/monorail/framework/permissions.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 393,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2016-10-11T22:58:19Z",
+      "side": 1,
+      "message": "Actually, how about leaving the existing GetPermissions() function as-is and adding a completely separate function GetHotlistPermissions()?   The two cases seem to not overlap too much, and keeping them separate seems like it would be easier to test, and safer to make changes to things related to hotlists in the future without risking a defect that might expose some sensitive info in a project.",
+      "parentUuid": "3f6130bc_310aa036",
       "revId": "5042c28e67117767f45f34bb43a8ebfb030dfbad",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -521,6 +557,24 @@
       "side": 1,
       "message": "tested is-not and if-not-any. they\u0027re not things in ezt.",
       "parentUuid": "3f6130bc_66c1c025",
+      "revId": "5042c28e67117767f45f34bb43a8ebfb030dfbad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3f6130bc_e0b6938c",
+        "filename": "appengine/monorail/templates/project/people-list-page.ezt",
+        "patchSetId": 2
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2016-10-11T22:58:19Z",
+      "side": 1,
+      "message": "Correct.  EZT is lame in that it has no \"not\" keyword.  So, you need to use [else] just like you have it here.  Someday we\u0027ll phase out EZT, but we are a long way from being able to do that yet.",
+      "parentUuid": "3f6130bc_4c9dbbb8",
       "revId": "5042c28e67117767f45f34bb43a8ebfb030dfbad",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
