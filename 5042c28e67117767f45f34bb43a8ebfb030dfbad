@@ -1,0 +1,277 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3f6130bc_c68fecde",
+        "filename": "appengine/monorail/features/hotlist_helpers.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2016-10-11T18:35:08Z",
+      "side": 1,
+      "message": "MembersWithout what? The name is kind of ambiguous.",
+      "range": {
+        "startLine": 8,
+        "startChar": 4,
+        "endLine": 8,
+        "endChar": 18
+      },
+      "revId": "5042c28e67117767f45f34bb43a8ebfb030dfbad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3f6130bc_06df24cd",
+        "filename": "appengine/monorail/features/hotlist_helpers.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2016-10-11T18:35:08Z",
+      "side": 1,
+      "message": "exclude_ids?",
+      "range": {
+        "startLine": 9,
+        "startChar": 49,
+        "endLine": 9,
+        "endChar": 59
+      },
+      "revId": "5042c28e67117767f45f34bb43a8ebfb030dfbad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3f6130bc_260a6836",
+        "filename": "appengine/monorail/features/hotlist_views.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2016-10-11T18:35:08Z",
+      "side": 1,
+      "message": "yes, please :)",
+      "revId": "5042c28e67117767f45f34bb43a8ebfb030dfbad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3f6130bc_0610045a",
+        "filename": "appengine/monorail/features/hotlist_views.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2016-10-11T18:35:08Z",
+      "side": 1,
+      "message": "Only fetch the data you need to render the hotlist. If you don\u0027t need a complete user profile you can skip it.",
+      "revId": "5042c28e67117767f45f34bb43a8ebfb030dfbad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3f6130bc_861c1475",
+        "filename": "appengine/monorail/features/hotlistcreate.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2016-10-11T18:35:08Z",
+      "side": 1,
+      "message": "Do you have a test for this case?",
+      "revId": "5042c28e67117767f45f34bb43a8ebfb030dfbad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3f6130bc_e62150a7",
+        "filename": "appengine/monorail/features/hotlistissues.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2016-10-11T18:35:08Z",
+      "side": 1,
+      "message": "Sounds like you can?",
+      "revId": "5042c28e67117767f45f34bb43a8ebfb030dfbad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3f6130bc_663620ea",
+        "filename": "appengine/monorail/features/hotlistpeople.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2016-10-11T18:35:08Z",
+      "side": 1,
+      "message": "jrobbins? I don\u0027t think I\u0027ve seen untrusted_user_group_proxies before.",
+      "revId": "5042c28e67117767f45f34bb43a8ebfb030dfbad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3f6130bc_466bdcac",
+        "filename": "appengine/monorail/framework/framework_helpers.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 325,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2016-10-11T18:35:08Z",
+      "side": 1,
+      "message": "same comment as the other instance: rename faction to project and use hotlist or opt_hotlist instead of is_hotlist",
+      "range": {
+        "startLine": 325,
+        "startChar": 40,
+        "endLine": 325,
+        "endChar": 50
+      },
+      "revId": "5042c28e67117767f45f34bb43a8ebfb030dfbad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3f6130bc_c69c4c64",
+        "filename": "appengine/monorail/framework/permissions.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 376,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2016-10-11T18:35:08Z",
+      "side": 1,
+      "message": "At first glance, I\u0027d say no. Should a user gain access to a private hotlist simply by following it?",
+      "revId": "5042c28e67117767f45f34bb43a8ebfb030dfbad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bff600e4_f11f8b1c",
+        "filename": "appengine/monorail/framework/permissions.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 393,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2016-10-11T18:35:08Z",
+      "side": 1,
+      "message": "It\u0027s probably cleaner to make a separate named parameter for the actual hotlist: (user, effective_ids, project, opt_hotlist) and instead of switching on is_hotlist switch on opt_hotlist is not None. jrobbins@ might have a different opinion though.",
+      "revId": "5042c28e67117767f45f34bb43a8ebfb030dfbad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3f6130bc_0bce4d7a",
+        "filename": "appengine/monorail/framework/permissions.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 1068,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2016-10-11T18:35:08Z",
+      "side": 1,
+      "message": "style nit: two newlines between static functions",
+      "revId": "5042c28e67117767f45f34bb43a8ebfb030dfbad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3f6130bc_cbc37552",
+        "filename": "appengine/monorail/framework/permissions.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 1092,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2016-10-11T18:35:08Z",
+      "side": 1,
+      "message": "style nit: two newlines between classes in Python",
+      "revId": "5042c28e67117767f45f34bb43a8ebfb030dfbad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3f6130bc_66a620ac",
+        "filename": "appengine/monorail/framework/servlet.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 548,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2016-10-11T18:35:08Z",
+      "side": 1,
+      "message": "excess newlines?",
+      "revId": "5042c28e67117767f45f34bb43a8ebfb030dfbad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3f6130bc_06d2c4fb",
+        "filename": "appengine/monorail/proto/features_pb2.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2016-10-11T18:35:08Z",
+      "side": 1,
+      "message": "newline between 45 and 46?",
+      "revId": "5042c28e67117767f45f34bb43a8ebfb030dfbad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3f6130bc_66c1c025",
+        "filename": "appengine/monorail/templates/project/people-list-page.ezt",
+        "patchSetId": 2
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2016-10-11T18:35:08Z",
+      "side": 1,
+      "message": "I don\u0027t think it is :/ jrobbins@?",
+      "revId": "5042c28e67117767f45f34bb43a8ebfb030dfbad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
