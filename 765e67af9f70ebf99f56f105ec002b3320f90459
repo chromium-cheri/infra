@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "3f6130bc_7a65d5d3",
+        "filename": "go/deps.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1131920
+      },
+      "writtenOn": "2016-10-11T03:48:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e29e1d21_e61c2f77",
+      "range": {
+        "startLine": 161,
+        "startChar": 2,
+        "endLine": 161,
+        "endChar": 66
+      },
+      "revId": "765e67af9f70ebf99f56f105ec002b3320f90459",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e29e1d21_c63813d8",
         "filename": "go/deps.py",
         "patchSetId": 1
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "3f6130bc_5a6811af",
+        "filename": "go/deps.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1131920
+      },
+      "writtenOn": "2016-10-11T03:48:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e29e1d21_c63813d8",
+      "range": {
+        "startLine": 180,
+        "startChar": 40,
+        "endLine": 180,
+        "endChar": 60
+      },
+      "revId": "765e67af9f70ebf99f56f105ec002b3320f90459",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e29e1d21_a655c7f9",
         "filename": "go/deps.py",
         "patchSetId": 1
@@ -59,6 +107,30 @@
       "writtenOn": "2016-09-30T19:24:38Z",
       "side": 1,
       "message": "I think we need to do filtering only here as a separate step and leave flatten_deps as is.",
+      "range": {
+        "startLine": 599,
+        "startChar": 2,
+        "endLine": 599,
+        "endChar": 6
+      },
+      "revId": "765e67af9f70ebf99f56f105ec002b3320f90459",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3f6130bc_9aa46911",
+        "filename": "go/deps.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 599,
+      "author": {
+        "id": 1131920
+      },
+      "writtenOn": "2016-10-11T03:48:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e29e1d21_a655c7f9",
       "range": {
         "startLine": 599,
         "startChar": 2,
