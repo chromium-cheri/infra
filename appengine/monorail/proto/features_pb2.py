@@ -30,12 +30,21 @@ class Hotlist(messages.Message):
   editor_ids = messages.IntegerField(8, repeated=True)
   follower_ids = messages.IntegerField(9, repeated=True)
 
+
   class HotlistIssue(messages.Message):
     """Nested message for a hotlist to issue relation."""
     issue_id = messages.IntegerField(1, required=True)
     rank = messages.IntegerField(2, required=True)
 
   iid_rank_pairs = messages.MessageField(HotlistIssue, 10, repeated=True)
+
+
+  class ExtraPerms(messages.Message):
+    member_id = messages.IntegerField(1, required=True)
+    # Each custom perm is a single work [a-zA-Z0-9]
+    perms = messages.StringField(2, repeated=True)
+
+  extra_perms = messages.MessageField(ExtraPerms, 16, repeated=True)
 
   # The default columns to show on hotlist issues page
   default_col_spec = messages.StringField(11, default='')
