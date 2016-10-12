@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "5cd9920c_505ccc51",
+        "filename": "go/src/infra/appengine/test-results/buildextract/buildextract.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1002080
+      },
+      "writtenOn": "2016-10-12T04:25:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1f1c6cae_697b0116",
+      "revId": "e900706297de92361d3be2f85ce742647075aa1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1f1c6cae_0976cd2d",
         "filename": "go/src/infra/appengine/test-results/buildextract/buildextract.go",
         "patchSetId": 4
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "5cd9920c_b09df808",
+        "filename": "go/src/infra/appengine/test-results/buildextract/buildextract.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1002080
+      },
+      "writtenOn": "2016-10-12T04:25:25Z",
+      "side": 1,
+      "message": "They are, but they\u0027re internal and they\u0027ll take some major refactoring to pull out (I have a WIP CL for it).  But given how little of the struct test-results uses, I think it\u0027s fine for it to just be inlined.",
+      "parentUuid": "1f1c6cae_0976cd2d",
+      "revId": "e900706297de92361d3be2f85ce742647075aa1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ff1878be_85fd8298",
         "filename": "go/src/infra/appengine/test-results/buildextract/buildextract.go",
         "patchSetId": 4
@@ -47,6 +83,24 @@
       "writtenOn": "2016-10-07T09:24:23Z",
       "side": 1,
       "message": "same here",
+      "revId": "e900706297de92361d3be2f85ce742647075aa1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5cd9920c_7061d006",
+        "filename": "go/src/infra/appengine/test-results/buildextract/buildextract.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1002080
+      },
+      "writtenOn": "2016-10-12T04:25:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ff1878be_85fd8298",
       "revId": "e900706297de92361d3be2f85ce742647075aa1a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
