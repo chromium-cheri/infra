@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3f6130bc_236255da",
+        "filename": "go/src/infra/monitoring/analyzer/analyzer_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1148599
+      },
+      "writtenOn": "2016-10-12T00:44:21Z",
+      "side": 1,
+      "message": "I don\u0027t understand this name.?",
+      "revId": "eb4a95c5334fb446a1724d5e6b3a82979cba8c2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3f6130bc_4347494c",
+        "filename": "go/src/infra/monitoring/dispatcher/dispatcher.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 311,
+      "author": {
+        "id": 1148599
+      },
+      "writtenOn": "2016-10-12T00:44:21Z",
+      "side": 1,
+      "message": "annotate this error a bit?",
+      "revId": "eb4a95c5334fb446a1724d5e6b3a82979cba8c2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
