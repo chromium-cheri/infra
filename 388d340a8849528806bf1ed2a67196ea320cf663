@@ -1,0 +1,208 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3c23feed_0af19bc5",
+        "filename": "appengine/monorail/features/hotlist_helpers.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2016-10-12T18:23:18Z",
+      "side": 1,
+      "message": "This function name should be written as MembersWithoutGivenIDs().",
+      "revId": "388d340a8849528806bf1ed2a67196ea320cf663",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3c23feed_8afc6b9a",
+        "filename": "appengine/monorail/features/hotlist_helpers.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2016-10-12T18:23:18Z",
+      "side": 1,
+      "message": "This one should be MembersWithGivenIDs().",
+      "revId": "388d340a8849528806bf1ed2a67196ea320cf663",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3c23feed_ca0663c6",
+        "filename": "appengine/monorail/features/hotlist_views.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2016-10-12T18:23:18Z",
+      "side": 1,
+      "message": "Nope.  I don\u0027t think that we need a hotlist member detail page.  I think you can delete this TODO.  Although a hotlist is in some ways like a project, let\u0027s not have details of membership: no notes and no extra perms.  \n\nThat leaves open the question of how the hotlist owner could edit the role of a user.  For now, let\u0027s say that the hotlist owner would remove that user and then re-add them with the desired role.  Or, we might add role editing to the people list page somehow.",
+      "revId": "388d340a8849528806bf1ed2a67196ea320cf663",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3c23feed_4aa6f3bf",
+        "filename": "appengine/monorail/features/hotlist_views.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2016-10-12T18:23:18Z",
+      "side": 1,
+      "message": "Let\u0027s not have the concept of extra perms for hotlists.  People can add/remove issues or configure the hotlist based only on their role in the hotlist.  When displaying a list of issues, we need to show issues based no permissions that the current user has in the project that contains the issue, regardless of the hotlist.",
+      "revId": "388d340a8849528806bf1ed2a67196ea320cf663",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3c23feed_ea940747",
+        "filename": "appengine/monorail/features/hotlistcreate.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2016-10-12T18:23:18Z",
+      "side": 1,
+      "message": "I don\u0027t think that print statements show up in the GAE logs.  Use logging.error() instead.  Also, use single quotes.",
+      "revId": "388d340a8849528806bf1ed2a67196ea320cf663",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3c23feed_cdbcbdb1",
+        "filename": "appengine/monorail/features/hotlistissues.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2016-10-12T18:23:18Z",
+      "side": 1,
+      "message": "Yes, you are doing it in servlet, so this next block of code could be deleted.  You might leave a comment like:\n# Note: The HotlistView is created in servlet.py.",
+      "revId": "388d340a8849528806bf1ed2a67196ea320cf663",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3c23feed_6de5d1ca",
+        "filename": "appengine/monorail/features/hotlistpeople.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2016-10-12T18:23:18Z",
+      "side": 1,
+      "message": "Usually each servlet has its own EZT template file.  If it really works to reuse the existing one, that\u0027s great, but add a comment to explain that that is intentional.",
+      "revId": "388d340a8849528806bf1ed2a67196ea320cf663",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3c23feed_4dfc4d53",
+        "filename": "appengine/monorail/features/hotlistpeople.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2016-10-12T18:23:18Z",
+      "side": 1,
+      "message": "Use logging.info() instead of print.",
+      "revId": "388d340a8849528806bf1ed2a67196ea320cf663",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3c23feed_8d6c85fc",
+        "filename": "appengine/monorail/framework/permissions.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2016-10-12T18:23:18Z",
+      "side": 1,
+      "message": "This is a comment about all the changes in this file.   Let\u0027s take a simpler approach because I don\u0027t think that we will have a lot of different kinds of permissions to check for hotlists and because permissions.py is already pretty complicated.  \n\nAs a new approach, let\u0027s just implement a few new functions without changing any of the existing permissions.py code.  I am proposing that the functions would be:\n1. CanViewHotlist() for viewing any of the pages.  It just checks that the hotlist is public or that the user is involved in the hotlist.\n2. CanEditHotlist() adding and removing issues and changing ranking.  It just checks that the user is a member or owner.\n3. CanAdministerHotlist() for adding and removing members, editing the summary or description, or deleting the hotlist.  It just checks if the user is an owner.\n\nNone of those functions would need to use PermissionSets, they would just take the hotlist and the current user\u0027s effective user IDs.",
+      "revId": "388d340a8849528806bf1ed2a67196ea320cf663",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3c23feed_2d459971",
+        "filename": "appengine/monorail/proto/features_pb2.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2016-10-12T18:23:18Z",
+      "side": 1,
+      "message": "Let\u0027s not have extraperms in hotlists.",
+      "revId": "388d340a8849528806bf1ed2a67196ea320cf663",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3c23feed_2d00f90f",
+        "filename": "appengine/monorail/templates/project/people-add-members-form.ezt",
+        "patchSetId": 4
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2016-10-12T18:23:18Z",
+      "side": 1,
+      "message": "Let\u0027s not add followers like this.  In fact, let\u0027s launch without having anything in the UI about followers yet.   We would likely treat them like stars or favorites rather than like project contributors.  But, I want to wait and see what our users ask for.",
+      "revId": "388d340a8849528806bf1ed2a67196ea320cf663",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3c23feed_0d053520",
+        "filename": "appengine/monorail/templates/project/people-add-members-form.ezt",
+        "patchSetId": 4
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2016-10-12T18:23:18Z",
+      "side": 1,
+      "message": "The owner and member roles are correct.",
+      "revId": "388d340a8849528806bf1ed2a67196ea320cf663",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
