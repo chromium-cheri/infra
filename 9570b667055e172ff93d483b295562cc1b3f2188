@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bc744ebe_fc7a7dbc",
+        "filename": "appengine/monorail/framework/permissions.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 958,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2016-10-12T20:56:58Z",
+      "side": 1,
+      "message": "Please use two blank lines between top-level class and function definitions in python.",
+      "revId": "9570b667055e172ff93d483b295562cc1b3f2188",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
