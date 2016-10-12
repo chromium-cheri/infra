@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7ca016a6_71167862",
+        "filename": "appengine/monorail/search/query2ast.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2016-10-12T22:14:07Z",
+      "side": 1,
+      "message": "The dash needs to come immediately after the opening bracket, otherwise it indicates a range of character values.  So, I am thinking it should be:\n[-\\*,./:\u003c\u003d\u003e@_\\w]*\n\nRequiring a leading word-like characters would prevent a user searching for a negative integer value.  E.g., cost\u003d-4.  So, maybe allow dash at the start too.",
+      "revId": "304ee5e433ce4d4d2ef68aa6328eba8e844c427e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
