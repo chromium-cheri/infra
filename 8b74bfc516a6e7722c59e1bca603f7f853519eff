@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3c23feed_cdf03dee",
+        "filename": "appengine/monorail/tracker/issuelist.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2016-10-12T18:31:23Z",
+      "side": 1,
+      "message": "You could just have error_message and treat it like a boolean in if-statements.",
+      "revId": "8b74bfc516a6e7722c59e1bca603f7f853519eff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3c23feed_8de6453b",
+        "filename": "appengine/monorail/tracker/issuelist.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2016-10-12T18:31:23Z",
+      "side": 1,
+      "message": "How about calling it search_error_message? There could be completely different kinds of errors.",
+      "revId": "8b74bfc516a6e7722c59e1bca603f7f853519eff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
