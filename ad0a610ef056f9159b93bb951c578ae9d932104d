@@ -1,0 +1,164 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dc63c225_d4d57cd9",
+        "filename": "go/src/infra/tricium/service/gerrit-poller/handlers.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2016-10-12T11:39:00Z",
+      "side": 1,
+      "message": "how does task execution know which Gerrit host it is?",
+      "revId": "ad0a610ef056f9159b93bb951c578ae9d932104d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3cb77eb7_a7eb8a68",
+        "filename": "go/src/infra/tricium/service/gerrit-poller/handlers.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2016-10-12T11:39:00Z",
+      "side": 1,
+      "message": "nit: i think redundant ()",
+      "range": {
+        "startLine": 142,
+        "startChar": 15,
+        "endLine": 142,
+        "endChar": 16
+      },
+      "revId": "ad0a610ef056f9159b93bb951c578ae9d932104d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bcc9ae46_cb59f58e",
+        "filename": "go/src/infra/tricium/service/gerrit-poller/handlers.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2016-10-12T11:39:00Z",
+      "side": 1,
+      "message": "Gerrit may return results with pages, so you have to issue more calls to fetch all issues. this is particularly true if your app was broken/offline and you want to fetch all changes after that.",
+      "revId": "ad0a610ef056f9159b93bb951c578ae9d932104d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bca28e7a_c3cb1617",
+        "filename": "go/src/infra/tricium/service/gerrit-poller/handlers.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2016-10-12T11:39:00Z",
+      "side": 1,
+      "message": "of",
+      "range": {
+        "startLine": 151,
+        "startChar": 23,
+        "endLine": 151,
+        "endChar": 24
+      },
+      "revId": "ad0a610ef056f9159b93bb951c578ae9d932104d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bcc9ae46_2b7519f0",
+        "filename": "go/src/infra/tricium/service/gerrit-poller/handlers.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2016-10-12T11:39:00Z",
+      "side": 1,
+      "message": "of",
+      "range": {
+        "startLine": 153,
+        "startChar": 23,
+        "endLine": 153,
+        "endChar": 24
+      },
+      "revId": "ad0a610ef056f9159b93bb951c578ae9d932104d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fcac0670_2528ee87",
+        "filename": "go/src/infra/tricium/service/gerrit-poller/handlers.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2016-10-12T11:39:00Z",
+      "side": 1,
+      "message": "in theory, yes. In practice, I found that sometimes something weird happens (maybe stale indexes?), so I am not sure that this code won\u0027t ever miss changes.",
+      "revId": "ad0a610ef056f9159b93bb951c578ae9d932104d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3cb77eb7_678fd2e0",
+        "filename": "go/src/infra/tricium/service/gerrit-poller/handlers.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2016-10-12T11:39:00Z",
+      "side": 1,
+      "message": "IMO, sort them to be sure, or at least verify that timestamps are in decreasing order.",
+      "revId": "ad0a610ef056f9159b93bb951c578ae9d932104d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fcac0670_a5337ef7",
+        "filename": "go/src/infra/tricium/service/gerrit-poller/handlers.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2016-10-12T11:39:00Z",
+      "side": 1,
+      "message": "what happens if lastTimeStamp is not known?\nalso, it\u0027s better to have some overlap, in case Gerrit has internal eventual consistency issues, which would cause some indexes to be stale. In CQ, I actually query for last 7 days regardless of last poll. Of course, this won\u0027t work beyond ~500 (or 2k issues that Gerrit has internal *silent* limit for REST queries).",
+      "range": {
+        "startLine": 203,
+        "startChar": 46,
+        "endLine": 203,
+        "endChar": 54
+      },
+      "revId": "ad0a610ef056f9159b93bb951c578ae9d932104d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
