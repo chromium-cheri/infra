@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "3c23feed_cabca3b1",
+        "filename": "go/src/infra/tricium/service/gerrit-poller/handlers.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2016-10-12T17:54:44Z",
+      "side": 1,
+      "message": "why not make it time.Time{} ? it would be more type-safe",
+      "range": {
+        "startLine": 44,
+        "startChar": 15,
+        "endLine": 44,
+        "endChar": 21
+      },
+      "revId": "ad0a610ef056f9159b93bb951c578ae9d932104d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5cb272c6_48fdff50",
         "filename": "go/src/infra/tricium/service/gerrit-poller/handlers.go",
         "patchSetId": 4
@@ -13,6 +36,57 @@
       "writtenOn": "2016-10-12T11:57:20Z",
       "side": 1,
       "message": "AFAIU, semantics of AE cron doesn\u0027t guarantee *at most 1* concurrent execution. Furthermore, someone may just call this end point at will (you know, to kick \"slow\" poller).\nThat would mean that queryChanges could be called concurrently.\n\nIt seems to be me that queryChanges actually work anyway, but a comment saying that would be great. Specifically:\na) this method could be run concurrently, so beware future code tweakers/reviewers\nb) state semantics of queryChanges func \u003d i think it\u0027s \"notices new changes/patchsets and returns them with \"at least once\" semantics.\"\nc) why it\u0027s correct \u003d once you tweak after:xxx parameter, perhaps because there is overlap of say X minutes for Gerrit queries to get consistent.",
+      "revId": "ad0a610ef056f9159b93bb951c578ae9d932104d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3c23feed_6df79172",
+        "filename": "go/src/infra/tricium/service/gerrit-poller/handlers.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2016-10-12T17:54:44Z",
+      "side": 1,
+      "message": "if a task fails to be queued here, that change and all changes after it will be lost. Next time the handler is called, it won\u0027t see those change. Updating last seen change and creating tasks must happen in one transaction. Consider inlining queryChanges here, it would simplify semantics of queryChanges too (tandrii\u0027s concern)",
+      "revId": "ad0a610ef056f9159b93bb951c578ae9d932104d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3c23feed_cd079d79",
+        "filename": "go/src/infra/tricium/service/gerrit-poller/handlers.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2016-10-12T17:54:44Z",
+      "side": 1,
+      "message": "log this info?",
+      "revId": "ad0a610ef056f9159b93bb951c578ae9d932104d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3c23feed_ed0a6181",
+        "filename": "go/src/infra/tricium/service/gerrit-poller/handlers.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2016-10-12T17:54:44Z",
+      "side": 1,
+      "message": "why does this return html? this kind of handlers are typically used in a cron job.",
       "revId": "ad0a610ef056f9159b93bb951c578ae9d932104d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -42,6 +116,23 @@
     },
     {
       "key": {
+        "uuid": "3c23feed_8ddbe50c",
+        "filename": "go/src/infra/tricium/service/gerrit-poller/handlers.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2016-10-12T17:54:44Z",
+      "side": 1,
+      "message": "you will need to parse it out in the queue-handler when you implement it. Consider defining a struct for this data",
+      "revId": "ad0a610ef056f9159b93bb951c578ae9d932104d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dc63c225_d4d57cd9",
         "filename": "go/src/infra/tricium/service/gerrit-poller/handlers.go",
         "patchSetId": 4
@@ -53,6 +144,121 @@
       "writtenOn": "2016-10-12T11:39:00Z",
       "side": 1,
       "message": "how does task execution know which Gerrit host it is?",
+      "revId": "ad0a610ef056f9159b93bb951c578ae9d932104d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3c23feed_ad27c920",
+        "filename": "go/src/infra/tricium/service/gerrit-poller/handlers.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2016-10-12T17:54:44Z",
+      "side": 1,
+      "message": "+1. Project wouldn\u0027t hurt too",
+      "parentUuid": "dc63c225_d4d57cd9",
+      "revId": "ad0a610ef056f9159b93bb951c578ae9d932104d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3c23feed_0d753522",
+        "filename": "go/src/infra/tricium/service/gerrit-poller/handlers.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2016-10-12T17:54:44Z",
+      "side": 1,
+      "message": "please mention that it will return new changes since last call",
+      "revId": "ad0a610ef056f9159b93bb951c578ae9d932104d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3c23feed_aaaccf8c",
+        "filename": "go/src/infra/tricium/service/gerrit-poller/handlers.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2016-10-12T17:54:44Z",
+      "side": 1,
+      "message": "nit: unnecessary",
+      "range": {
+        "startLine": 103,
+        "startChar": 47,
+        "endLine": 103,
+        "endChar": 54
+      },
+      "revId": "ad0a610ef056f9159b93bb951c578ae9d932104d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3c23feed_6a1e57d2",
+        "filename": "go/src/infra/tricium/service/gerrit-poller/handlers.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2016-10-12T17:54:44Z",
+      "side": 1,
+      "message": "lastPoll already logs this info",
+      "range": {
+        "startLine": 109,
+        "startChar": 1,
+        "endLine": 109,
+        "endChar": 36
+      },
+      "revId": "ad0a610ef056f9159b93bb951c578ae9d932104d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3c23feed_6a4937b9",
+        "filename": "go/src/infra/tricium/service/gerrit-poller/handlers.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2016-10-12T17:54:44Z",
+      "side": 1,
+      "message": "check resp.StatusCode",
+      "revId": "ad0a610ef056f9159b93bb951c578ae9d932104d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3c23feed_4a4ef3c2",
+        "filename": "go/src/infra/tricium/service/gerrit-poller/handlers.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2016-10-12T17:54:44Z",
+      "side": 1,
+      "message": "just\n\nbody \u003d bytes.TrimPrefix(body, []byte(\")]}\u0027\"))",
       "revId": "ad0a610ef056f9159b93bb951c578ae9d932104d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -93,6 +299,24 @@
       "writtenOn": "2016-10-12T11:39:00Z",
       "side": 1,
       "message": "Gerrit may return results with pages, so you have to issue more calls to fetch all issues. this is particularly true if your app was broken/offline and you want to fetch all changes after that.",
+      "revId": "ad0a610ef056f9159b93bb951c578ae9d932104d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3c23feed_ead527b2",
+        "filename": "go/src/infra/tricium/service/gerrit-poller/handlers.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2016-10-12T17:54:44Z",
+      "side": 1,
+      "message": "+1\n\nbeware that if you don\u0027t specify \"after:\", it will return all changes stored on the server",
+      "parentUuid": "bcc9ae46_cb59f58e",
       "revId": "ad0a610ef056f9159b93bb951c578ae9d932104d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -145,6 +369,23 @@
     },
     {
       "key": {
+        "uuid": "3c23feed_8da9257d",
+        "filename": "go/src/infra/tricium/service/gerrit-poller/handlers.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2016-10-12T17:54:44Z",
+      "side": 1,
+      "message": "this is racy. Consider starting a transaction, calling lastPoll again, filter out seen changes in the transaction and then store newest change",
+      "revId": "ad0a610ef056f9159b93bb951c578ae9d932104d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fcac0670_2528ee87",
         "filename": "go/src/infra/tricium/service/gerrit-poller/handlers.go",
         "patchSetId": 4
@@ -179,6 +420,132 @@
     },
     {
       "key": {
+        "uuid": "3c23feed_8a390bdb",
+        "filename": "go/src/infra/tricium/service/gerrit-poller/handlers.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2016-10-12T17:54:44Z",
+      "side": 1,
+      "message": "will panic if changes is empty",
+      "revId": "ad0a610ef056f9159b93bb951c578ae9d932104d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3c23feed_cab823dd",
+        "filename": "go/src/infra/tricium/service/gerrit-poller/handlers.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2016-10-12T17:54:44Z",
+      "side": 1,
+      "message": "Are you sure gerrit is not able to land two commits in the same millisecond? It does not sound impossible to me. There may be two commits [B, A] with same timestamp (truncated to microseconds), and the last one you saw is B.",
+      "revId": "ad0a610ef056f9159b93bb951c578ae9d932104d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3c23feed_2aa73fbf",
+        "filename": "go/src/infra/tricium/service/gerrit-poller/handlers.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2016-10-12T17:54:44Z",
+      "side": 1,
+      "message": "nit: unnecessary",
+      "range": {
+        "startLine": 176,
+        "startChar": 17,
+        "endLine": 176,
+        "endChar": 19
+      },
+      "revId": "ad0a610ef056f9159b93bb951c578ae9d932104d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3c23feed_8aa90b7d",
+        "filename": "go/src/infra/tricium/service/gerrit-poller/handlers.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2016-10-12T17:54:44Z",
+      "side": 1,
+      "message": "lastPoll",
+      "range": {
+        "startLine": 181,
+        "startChar": 3,
+        "endLine": 181,
+        "endChar": 23
+      },
+      "revId": "ad0a610ef056f9159b93bb951c578ae9d932104d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3c23feed_2a661f52",
+        "filename": "go/src/infra/tricium/service/gerrit-poller/handlers.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2016-10-12T17:54:44Z",
+      "side": 1,
+      "message": "why do you quote it? Quotes are not mentioned in the docs https://gerrit-review.googlesource.com/Documentation/user-search.html#_search_operators",
+      "range": {
+        "startLine": 202,
+        "startChar": 35,
+        "endLine": 202,
+        "endChar": 37
+      },
+      "revId": "ad0a610ef056f9159b93bb951c578ae9d932104d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3c23feed_8a0d8b9d",
+        "filename": "go/src/infra/tricium/service/gerrit-poller/handlers.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2016-10-12T17:54:44Z",
+      "side": 1,
+      "message": "this code implicitly assumes that poll.LastTimestamp is in the format that Gerrit accepts: format of poll.LastTimestamp is not documented.\n\nYou can avoid this by changing poll.LastTimestamp to time.Time and formatting with the correct time layout here",
+      "range": {
+        "startLine": 202,
+        "startChar": 44,
+        "endLine": 202,
+        "endChar": 61
+      },
+      "revId": "ad0a610ef056f9159b93bb951c578ae9d932104d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fcac0670_a5337ef7",
         "filename": "go/src/infra/tricium/service/gerrit-poller/handlers.go",
         "patchSetId": 4
@@ -195,6 +562,92 @@
         "startChar": 46,
         "endLine": 203,
         "endChar": 54
+      },
+      "revId": "ad0a610ef056f9159b93bb951c578ae9d932104d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3c23feed_2afd7f52",
+        "filename": "go/src/infra/tricium/service/gerrit-poller/handlers.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2016-10-12T17:54:44Z",
+      "side": 1,
+      "message": "project also may have to be escaped. Consider using url.Values.String()",
+      "range": {
+        "startLine": 203,
+        "startChar": 86,
+        "endLine": 203,
+        "endChar": 93
+      },
+      "revId": "ad0a610ef056f9159b93bb951c578ae9d932104d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3c23feed_edbf01a3",
+        "filename": "go/src/infra/tricium/service/gerrit-poller/handlers.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2016-10-12T17:54:44Z",
+      "side": 1,
+      "message": "you could decrease complexity of this func and remove this knowledge by passing only one change to this func",
+      "revId": "ad0a610ef056f9159b93bb951c578ae9d932104d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3c23feed_eaa6c7aa",
+        "filename": "go/src/infra/tricium/service/gerrit-poller/handlers.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2016-10-12T17:54:44Z",
+      "side": 1,
+      "message": "nit: unnecessary, here and everywhere",
+      "range": {
+        "startLine": 229,
+        "startChar": 27,
+        "endLine": 229,
+        "endChar": 34
+      },
+      "revId": "ad0a610ef056f9159b93bb951c578ae9d932104d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3c23feed_2ac29f31",
+        "filename": "go/src/infra/tricium/service/gerrit-poller/handlers.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2016-10-12T17:54:44Z",
+      "side": 1,
+      "message": "it is called gerritPollKey but returns an id, not a key",
+      "range": {
+        "startLine": 229,
+        "startChar": 15,
+        "endLine": 229,
+        "endChar": 18
       },
       "revId": "ad0a610ef056f9159b93bb951c578ae9d932104d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
