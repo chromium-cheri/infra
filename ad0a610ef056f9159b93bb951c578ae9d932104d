@@ -2,6 +2,46 @@
   "comments": [
     {
       "key": {
+        "uuid": "5cb272c6_48fdff50",
+        "filename": "go/src/infra/tricium/service/gerrit-poller/handlers.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2016-10-12T11:57:20Z",
+      "side": 1,
+      "message": "AFAIU, semantics of AE cron doesn\u0027t guarantee *at most 1* concurrent execution. Furthermore, someone may just call this end point at will (you know, to kick \"slow\" poller).\nThat would mean that queryChanges could be called concurrently.\n\nIt seems to be me that queryChanges actually work anyway, but a comment saying that would be great. Specifically:\na) this method could be run concurrently, so beware future code tweakers/reviewers\nb) state semantics of queryChanges func \u003d i think it\u0027s \"notices new changes/patchsets and returns them with \"at least once\" semantics.\"\nc) why it\u0027s correct \u003d once you tweak after:xxx parameter, perhaps because there is overlap of say X minutes for Gerrit queries to get consistent.",
+      "revId": "ad0a610ef056f9159b93bb951c578ae9d932104d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5c37d20c_c0cbfe16",
+        "filename": "go/src/infra/tricium/service/gerrit-poller/handlers.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2016-10-12T11:57:20Z",
+      "side": 1,
+      "message": "Which part of code will dedup (changes,revision(which is logically patchset)) from the queue?\nConsider two changes within a minute of each other:\n  * I upload a new CL \u003d\u003e your poller notices\n  * You LGTM my CL \u003d\u003e your poller again notices, because last modified timestamp will change.\n  * I trigger CQ Dry run \u003d\u003e ditto\n\noverall, you\u0027d get 3 items in queue for the same (change, patchset).",
+      "range": {
+        "startLine": 85,
+        "startChar": 5,
+        "endLine": 85,
+        "endChar": 33
+      },
+      "revId": "ad0a610ef056f9159b93bb951c578ae9d932104d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dc63c225_d4d57cd9",
         "filename": "go/src/infra/tricium/service/gerrit-poller/handlers.go",
         "patchSetId": 4
