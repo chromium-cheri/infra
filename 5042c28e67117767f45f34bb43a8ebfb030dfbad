@@ -259,6 +259,24 @@
     },
     {
       "key": {
+        "uuid": "3f6130bc_003c677b",
+        "filename": "appengine/monorail/features/hotlistpeople.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1167775
+      },
+      "writtenOn": "2016-10-12T00:09:59Z",
+      "side": 1,
+      "message": "Added TODO",
+      "parentUuid": "3f6130bc_a0ebbb69",
+      "revId": "5042c28e67117767f45f34bb43a8ebfb030dfbad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3f6130bc_466bdcac",
         "filename": "appengine/monorail/framework/framework_helpers.py",
         "patchSetId": 2
@@ -382,6 +400,24 @@
       "side": 1,
       "message": "Actually, how about leaving the existing GetPermissions() function as-is and adding a completely separate function GetHotlistPermissions()?   The two cases seem to not overlap too much, and keeping them separate seems like it would be easier to test, and safer to make changes to things related to hotlists in the future without risking a defect that might expose some sensitive info in a project.",
       "parentUuid": "3f6130bc_310aa036",
+      "revId": "5042c28e67117767f45f34bb43a8ebfb030dfbad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3f6130bc_e01f731c",
+        "filename": "appengine/monorail/framework/permissions.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 393,
+      "author": {
+        "id": 1167775
+      },
+      "writtenOn": "2016-10-12T00:09:59Z",
+      "side": 1,
+      "message": "Done. However, FindExtraPerms() and GetExtraPerms() also have the is_hotlist added. Do you feel the same way about those two functions?",
+      "parentUuid": "3f6130bc_607c43ba",
       "revId": "5042c28e67117767f45f34bb43a8ebfb030dfbad",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
