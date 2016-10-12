@@ -6,6 +6,7 @@ package som
 
 import (
 	"encoding/json"
+	"errors"
 	"fmt"
 	"io"
 	"net/url"
@@ -42,18 +43,21 @@ type Annotation struct {
 	KeyDigest        string   `gae:"$id"`
 	Key              string   `gae:",noindex" json:"key"`
 	Bugs             []string `gae:",noindex" json:"bugs"`
+	Comments         []string `gae:",noindex" json:"comments"`
 	SnoozeTime       int      `json:"snoozeTime"`
 	ModificationTime time.Time
 }
 
 type annotationAdd struct {
-	Time int      `json:"snoozeTime"`
-	Bugs []string `json:"bugs"`
+	Time     int      `json:"snoozeTime"`
+	Bugs     []string `json:"bugs"`
+	Comments []string `json:"comments"`
 }
 
 type annotationRemove struct {
-	Time bool     `json:"snoozeTime"`
-	Bugs []string `json:"bugs"`
+	Time     bool     `json:"snoozeTime"`
+	Bugs     []string `json:"bugs"`
+	Comments []int    `json:"comments"`
 }
 
 func validBug(bug string) (string, error) {
@@ -107,6 +111,11 @@ func (a *Annotation) add(c context.Context, r io.Reader) error {
 		modified = true
 	}
 
+	if change.Comments != nil {
+		a.Comments = append(a.Comments, change.Comments...)
+		modified = true
+	}
+
 	if modified {
 		a.ModificationTime = clock.Now(c)
 	}
@@ -143,6 +152,17 @@ func (a *Annotation) remove(c context.Context, r io.Reader) error {
 			set.Del(bug)
 		}
 		a.Bugs = set.ToSlice()
+		modified = true
+	}
+
+	if change.Comments != nil {
+		// Client passes in a list of comment indices to delete
+		for _, i := range change.Comments {
+			if i < 0 || i >= len(a.Comments) {
+				return errors.New("Invalid comment index!")
+			}
+			a.Comments = append(a.Comments[:i], a.Comments[i+1:]...)
+		}
 		modified = true
 	}
 
