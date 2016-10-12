@@ -16,6 +16,24 @@
       "revId": "304ee5e433ce4d4d2ef68aa6328eba8e844c427e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7ca016a6_716118d5",
+        "filename": "appengine/monorail/search/query2ast.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2016-10-12T22:22:52Z",
+      "side": 1,
+      "message": "Good points, fixed both. (I\u0027d moved the hyphen to the middle because I put all the characters in ascii order, for easy modification later, forgetting that it needed to be at the front.) I added a test for \"key:-int\" as well.\n\nI also removed _ from both clauses, because it is included in \\w.",
+      "parentUuid": "7ca016a6_71167862",
+      "revId": "304ee5e433ce4d4d2ef68aa6328eba8e844c427e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
