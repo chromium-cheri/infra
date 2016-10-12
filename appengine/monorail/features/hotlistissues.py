@@ -42,6 +42,8 @@ class HotlistIssues(servlet.Servlet):
       if mr.hotlist_id is None:
         self.abort(404, 'no hotlist specified')
 
+# TODO(jojwang): making hotlist views is now done in monorailrequest
+# so delete this?
     with self.profiler.Phase('making views'):
       users_by_id = framework_views.MakeAllUserViews(
           mr.cnxn, self.services.user,

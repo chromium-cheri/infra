@@ -97,7 +97,8 @@ class PeopleList(servlet.Servlet):
         'untrusted_user_groups': untrusted_user_group_proxies,
         'check_abandonment': ezt.boolean(check_abandonment),
         'total_num_owners': len(mr.project.owner_ids),
-        'newly_added_views': newly_added_views
+        'newly_added_views': newly_added_views,
+        'is_hotlist': ezt.boolean(False),
         }
 
   def GatherHelpData(self, mr, _page_data):
