@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "3c23feed_6d52f1de",
+        "filename": "appengine/monorail/features/hotlist_helpers.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1167775
+      },
+      "writtenOn": "2016-10-12T20:47:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3c23feed_0af19bc5",
+      "revId": "388d340a8849528806bf1ed2a67196ea320cf663",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3c23feed_8afc6b9a",
         "filename": "appengine/monorail/features/hotlist_helpers.py",
         "patchSetId": 4
@@ -30,6 +48,24 @@
       "writtenOn": "2016-10-12T18:23:18Z",
       "side": 1,
       "message": "This one should be MembersWithGivenIDs().",
+      "revId": "388d340a8849528806bf1ed2a67196ea320cf663",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3c23feed_4d572dcd",
+        "filename": "appengine/monorail/features/hotlist_helpers.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1167775
+      },
+      "writtenOn": "2016-10-12T20:47:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3c23feed_8afc6b9a",
       "revId": "388d340a8849528806bf1ed2a67196ea320cf663",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "3c23feed_ed7ee137",
+        "filename": "appengine/monorail/features/hotlist_views.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1167775
+      },
+      "writtenOn": "2016-10-12T20:47:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3c23feed_ca0663c6",
+      "revId": "388d340a8849528806bf1ed2a67196ea320cf663",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3c23feed_4aa6f3bf",
         "filename": "appengine/monorail/features/hotlist_views.py",
         "patchSetId": 4
@@ -64,6 +118,24 @@
       "writtenOn": "2016-10-12T18:23:18Z",
       "side": 1,
       "message": "Let\u0027s not have the concept of extra perms for hotlists.  People can add/remove issues or configure the hotlist based only on their role in the hotlist.  When displaying a list of issues, we need to show issues based no permissions that the current user has in the project that contains the issue, regardless of the hotlist.",
+      "revId": "388d340a8849528806bf1ed2a67196ea320cf663",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3c23feed_4d29ed43",
+        "filename": "appengine/monorail/features/hotlist_views.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1167775
+      },
+      "writtenOn": "2016-10-12T20:47:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3c23feed_4aa6f3bf",
       "revId": "388d340a8849528806bf1ed2a67196ea320cf663",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -87,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "3c23feed_cd2ddd46",
+        "filename": "appengine/monorail/features/hotlistcreate.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1167775
+      },
+      "writtenOn": "2016-10-12T20:47:28Z",
+      "side": 1,
+      "message": "This was a print statement i forgot to delete while I was trying to debug something. I\u0027m deleting it altogether here unless you think a logging.error() is necessary.",
+      "parentUuid": "3c23feed_ea940747",
+      "revId": "388d340a8849528806bf1ed2a67196ea320cf663",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3c23feed_cdbcbdb1",
         "filename": "appengine/monorail/features/hotlistissues.py",
         "patchSetId": 4
@@ -98,6 +188,24 @@
       "writtenOn": "2016-10-12T18:23:18Z",
       "side": 1,
       "message": "Yes, you are doing it in servlet, so this next block of code could be deleted.  You might leave a comment like:\n# Note: The HotlistView is created in servlet.py.",
+      "revId": "388d340a8849528806bf1ed2a67196ea320cf663",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3c23feed_4dd44d10",
+        "filename": "appengine/monorail/features/hotlistissues.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1167775
+      },
+      "writtenOn": "2016-10-12T20:47:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3c23feed_cdbcbdb1",
       "revId": "388d340a8849528806bf1ed2a67196ea320cf663",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -121,6 +229,24 @@
     },
     {
       "key": {
+        "uuid": "9cb6aae5_7aeab99a",
+        "filename": "appengine/monorail/features/hotlistpeople.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1167775
+      },
+      "writtenOn": "2016-10-12T20:47:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3c23feed_6de5d1ca",
+      "revId": "388d340a8849528806bf1ed2a67196ea320cf663",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3c23feed_4dfc4d53",
         "filename": "appengine/monorail/features/hotlistpeople.py",
         "patchSetId": 4
@@ -132,6 +258,24 @@
       "writtenOn": "2016-10-12T18:23:18Z",
       "side": 1,
       "message": "Use logging.info() instead of print.",
+      "revId": "388d340a8849528806bf1ed2a67196ea320cf663",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3c23feed_b0839e08",
+        "filename": "appengine/monorail/features/hotlistpeople.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1167775
+      },
+      "writtenOn": "2016-10-12T20:47:28Z",
+      "side": 1,
+      "message": "was only printing to debug. Deleting altogether unless you think logging.info() is necessary here.",
+      "parentUuid": "3c23feed_4dfc4d53",
       "revId": "388d340a8849528806bf1ed2a67196ea320cf663",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -155,6 +299,24 @@
     },
     {
       "key": {
+        "uuid": "9cb6aae5_7a7f1900",
+        "filename": "appengine/monorail/framework/permissions.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1167775
+      },
+      "writtenOn": "2016-10-12T20:47:28Z",
+      "side": 1,
+      "message": "Done. Edited _LookupLoggedInUser monorailrequest.py and AssertBasePermission of HotlistPeopleList to accommodate changes.",
+      "parentUuid": "3c23feed_8d6c85fc",
+      "revId": "388d340a8849528806bf1ed2a67196ea320cf663",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3c23feed_2d459971",
         "filename": "appengine/monorail/proto/features_pb2.py",
         "patchSetId": 4
@@ -172,6 +334,24 @@
     },
     {
       "key": {
+        "uuid": "9cb6aae5_7a98f96a",
+        "filename": "appengine/monorail/proto/features_pb2.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1167775
+      },
+      "writtenOn": "2016-10-12T20:47:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3c23feed_2d459971",
+      "revId": "388d340a8849528806bf1ed2a67196ea320cf663",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3c23feed_2d00f90f",
         "filename": "appengine/monorail/templates/project/people-add-members-form.ezt",
         "patchSetId": 4
@@ -183,6 +363,24 @@
       "writtenOn": "2016-10-12T18:23:18Z",
       "side": 1,
       "message": "Let\u0027s not add followers like this.  In fact, let\u0027s launch without having anything in the UI about followers yet.   We would likely treat them like stars or favorites rather than like project contributors.  But, I want to wait and see what our users ask for.",
+      "revId": "388d340a8849528806bf1ed2a67196ea320cf663",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9cb6aae5_bab291dc",
+        "filename": "appengine/monorail/templates/project/people-add-members-form.ezt",
+        "patchSetId": 4
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1167775
+      },
+      "writtenOn": "2016-10-12T20:47:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3c23feed_2d00f90f",
       "revId": "388d340a8849528806bf1ed2a67196ea320cf663",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
