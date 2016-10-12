@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "3c23feed_2d1ab92e",
+        "filename": "appengine/monorail/tracker/issuelist.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2016-10-12T18:39:43Z",
+      "side": 1,
+      "message": "I couldn\u0027t remember if [if-any \u003cstring\u003e] would work, or if it had to be an ezt.boolean. And even if it did work, I wasn\u0027t sure whether None would be a valid value, or if \u0027\u0027 would be True or False. Ezt booleans scare me, so I decided to play it safe.\n\nBut if you say it\u0027ll work, I\u0027m happy to collapse this into a single search_error_message.",
+      "parentUuid": "3c23feed_cdf03dee",
+      "revId": "8b74bfc516a6e7722c59e1bca603f7f853519eff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3c23feed_8de6453b",
         "filename": "appengine/monorail/tracker/issuelist.py",
         "patchSetId": 1
@@ -30,6 +48,24 @@
       "writtenOn": "2016-10-12T18:31:23Z",
       "side": 1,
       "message": "How about calling it search_error_message? There could be completely different kinds of errors.",
+      "revId": "8b74bfc516a6e7722c59e1bca603f7f853519eff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3c23feed_8d0ac5d9",
+        "filename": "appengine/monorail/tracker/issuelist.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2016-10-12T18:39:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3c23feed_8de6453b",
       "revId": "8b74bfc516a6e7722c59e1bca603f7f853519eff",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
