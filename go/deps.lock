@@ -56,6 +56,11 @@ imports:
 - name: github.com/kisielk/gotool
   version: 5e136deb9b893bbe6c8f23236ff4378b7a8a0dbb
   repo: https://chromium.googlesource.com/external/github.com/kisielk/gotool.git
+- name: github.com/klauspost/compress
+  version: d0763f13d86e630f5d3ea9fa848a6ecc68255297
+  repo: https://chromium.googlesource.com/external/github.com/klauspost/compress.git
+  subpackages:
+  - zlib
 - name: github.com/kr/pretty
   version: cfb55aafdaf3ec08f0db22699ab822c50091b1c4
   repo: https://chromium.googlesource.com/external/github.com/kr/pretty.git

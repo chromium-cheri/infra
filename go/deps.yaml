@@ -227,3 +227,8 @@ import:
 - package: github.com/go-ole/go-ole
   version: master
   repo: https://chromium.googlesource.com/external/github.com/go-ole/go-ole.git
+- package: github.com/klauspost/compress
+  version: master
+  repo: https://chromium.googlesource.com/external/github.com/klauspost/compress.git
+  subpackages:
+  - zlib
