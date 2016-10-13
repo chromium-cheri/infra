@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a2126545_ba3871d6",
+        "filename": "WHITESPACE",
+        "patchSetId": 2
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1115495
+      },
+      "writtenOn": "2016-10-13T21:20:57Z",
+      "side": 1,
+      "message": "don\u0027t use we",
+      "range": {
+        "startLine": 3,
+        "startChar": 12,
+        "endLine": 3,
+        "endChar": 14
+      },
+      "revId": "65dc6b555ce1846d2f47081a9e9b9771267023e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
