@@ -78,6 +78,24 @@
     },
     {
       "key": {
+        "uuid": "dc63c225_9481443a",
+        "filename": "recipes/recipes/isolate_go_perf.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2016-10-13T20:53:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5c37d20c_63295c44",
+      "revId": "1389875821f846df4d050bae64775e7bd5bc0161",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5c7a72f7_4811bf67",
         "filename": "recipes/recipes/isolate_go_perf.py",
         "patchSetId": 6
@@ -113,6 +131,24 @@
       "side": 1,
       "message": "OK, \u0027platform category\u0027 \u003d\u003e win/linux or smth completely different?",
       "parentUuid": "5c7a72f7_4811bf67",
+      "revId": "1389875821f846df4d050bae64775e7bd5bc0161",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5c7a72f7_a8079b2b",
+        "filename": "recipes/recipes/isolate_go_perf.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2016-10-13T20:53:40Z",
+      "side": 1,
+      "message": "I thought about platform. I had a look in the json output and as you named the bots you could also just keep it. We overwrote it mainly because we have many different bots working on the same platform and we\u0027re not interested in different bot names.",
+      "parentUuid": "5c37d20c_c30dc8f5",
       "revId": "1389875821f846df4d050bae64775e7bd5bc0161",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -200,6 +236,24 @@
       "side": 1,
       "message": "for 100+ seconds, anything \u003c0.1 is irrelevant.",
       "parentUuid": "dc63c225_1476d466",
+      "revId": "1389875821f846df4d050bae64775e7bd5bc0161",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dc63c225_f47eb837",
+        "filename": "recipes/recipes/isolate_go_perf.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2016-10-13T20:53:40Z",
+      "side": 1,
+      "message": "sg",
+      "parentUuid": "5cb272c6_a82d9b46",
       "revId": "1389875821f846df4d050bae64775e7bd5bc0161",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
