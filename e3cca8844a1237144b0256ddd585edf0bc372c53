@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5cd9920c_f3586afa",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/pubsub.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1002080
+      },
+      "writtenOn": "2016-10-13T06:45:36Z",
+      "side": 1,
+      "message": "Rule of thumb for pubsub handlers - permanent errors should log errors, then return 200, otherwise if they return 500 then pubsub will retry them forever.\n\nTransient errors should return 500.",
+      "range": {
+        "startLine": 44,
+        "startChar": 17,
+        "endLine": 44,
+        "endChar": 18
+      },
+      "revId": "e3cca8844a1237144b0256ddd585edf0bc372c53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
