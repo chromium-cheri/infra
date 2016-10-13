@@ -1,0 +1,159 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dc63c225_f46518b0",
+        "filename": "recipes/recipes/isolate_go_perf.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2016-10-13T20:09:15Z",
+      "side": 1,
+      "message": "This is built-in in the executables? Interesting...",
+      "revId": "1389875821f846df4d050bae64775e7bd5bc0161",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3c0bfeaa_278e1a2f",
+        "filename": "recipes/recipes/isolate_go_perf.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2016-10-13T20:09:15Z",
+      "side": 1,
+      "message": "Wonder if this method of measuring time is accurate enough. You might measure a little recipe boilerplate. Also you might wanna do the thing you measure in a loop to also make small regressions visible. Unless you only care for really large regressions.",
+      "range": {
+        "startLine": 70,
+        "startChar": 2,
+        "endLine": 70,
+        "endChar": 15
+      },
+      "revId": "1389875821f846df4d050bae64775e7bd5bc0161",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5c7a72f7_4811bf67",
+        "filename": "recipes/recipes/isolate_go_perf.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2016-10-13T20:09:15Z",
+      "side": 1,
+      "message": "The point data will also include the builder name, unless you tell it to use something else. In V8 we e.g. use the field to pass a platform category.",
+      "range": {
+        "startLine": 116,
+        "startChar": 29,
+        "endLine": 116,
+        "endChar": 47
+      },
+      "revId": "1389875821f846df4d050bae64775e7bd5bc0161",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dc63c225_d4629ca5",
+        "filename": "recipes/recipes/isolate_go_perf.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2016-10-13T20:09:15Z",
+      "side": 1,
+      "message": "nit: every increasing?",
+      "range": {
+        "startLine": 118,
+        "startChar": 58,
+        "endLine": 118,
+        "endChar": 68
+      },
+      "revId": "1389875821f846df4d050bae64775e7bd5bc0161",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dc63c225_3471506f",
+        "filename": "recipes/recipes/isolate_go_perf.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2016-10-13T20:09:15Z",
+      "side": 1,
+      "message": "nit: a used",
+      "range": {
+        "startLine": 119,
+        "startChar": 65,
+        "endLine": 119,
+        "endChar": 66
+      },
+      "revId": "1389875821f846df4d050bae64775e7bd5bc0161",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dc63c225_1476d466",
+        "filename": "recipes/recipes/isolate_go_perf.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2016-10-13T20:09:15Z",
+      "side": 1,
+      "message": "why round?",
+      "range": {
+        "startLine": 121,
+        "startChar": 18,
+        "endLine": 121,
+        "endChar": 31
+      },
+      "revId": "1389875821f846df4d050bae64775e7bd5bc0161",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dc63c225_54704c67",
+        "filename": "recipes/recipes/isolate_go_perf.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2016-10-13T20:09:15Z",
+      "side": 1,
+      "message": "I think this requires some magic keys to actually get revision ranges displayed later. Will look it up.",
+      "range": {
+        "startLine": 126,
+        "startChar": 16,
+        "endLine": 126,
+        "endChar": 24
+      },
+      "revId": "1389875821f846df4d050bae64775e7bd5bc0161",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
