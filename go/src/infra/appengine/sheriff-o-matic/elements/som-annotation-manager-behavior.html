@@ -69,6 +69,10 @@
         returnVal.bugs = ann.bugs
       }
 
+      if (ann && ann.comments != undefined)  {
+        returnVal.comments = ann.comments
+      }
+
       returnVal.opened = (ann && ann.opened ) || false;
       return returnVal;
     },
