@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "3c0bfeaa_47aa2e71",
+        "filename": "recipes/recipes/isolate_go_perf.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2016-10-13T20:37:06Z",
+      "side": 1,
+      "message": "yep. https://godoc.org/github.com/luci/luci-go/common/isolatedclient/isolatedfake",
+      "parentUuid": "dc63c225_f46518b0",
+      "revId": "1389875821f846df4d050bae64775e7bd5bc0161",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3c0bfeaa_278e1a2f",
         "filename": "recipes/recipes/isolate_go_perf.py",
         "patchSetId": 6
@@ -42,6 +60,24 @@
     },
     {
       "key": {
+        "uuid": "5c37d20c_63295c44",
+        "filename": "recipes/recipes/isolate_go_perf.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2016-10-13T20:37:06Z",
+      "side": 1,
+      "message": "Currently, numbers are 200+ seconds. I think this is capturing 1-2 second of recipe engine isn\u0027t too bad atm, as I don\u0027t know how noisy it really will be on a real bot, and I intend to see once it runs for a 20+ revision.",
+      "parentUuid": "3c0bfeaa_278e1a2f",
+      "revId": "1389875821f846df4d050bae64775e7bd5bc0161",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5c7a72f7_4811bf67",
         "filename": "recipes/recipes/isolate_go_perf.py",
         "patchSetId": 6
@@ -59,6 +95,24 @@
         "endLine": 116,
         "endChar": 47
       },
+      "revId": "1389875821f846df4d050bae64775e7bd5bc0161",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5c37d20c_c30dc8f5",
+        "filename": "recipes/recipes/isolate_go_perf.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2016-10-13T20:37:06Z",
+      "side": 1,
+      "message": "OK, \u0027platform category\u0027 \u003d\u003e win/linux or smth completely different?",
+      "parentUuid": "5c7a72f7_4811bf67",
       "revId": "1389875821f846df4d050bae64775e7bd5bc0161",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -128,6 +182,24 @@
         "endLine": 121,
         "endChar": 31
       },
+      "revId": "1389875821f846df4d050bae64775e7bd5bc0161",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5cb272c6_a82d9b46",
+        "filename": "recipes/recipes/isolate_go_perf.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2016-10-13T20:37:06Z",
+      "side": 1,
+      "message": "for 100+ seconds, anything \u003c0.1 is irrelevant.",
+      "parentUuid": "dc63c225_1476d466",
       "revId": "1389875821f846df4d050bae64775e7bd5bc0161",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
