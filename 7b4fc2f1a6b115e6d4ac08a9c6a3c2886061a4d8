@@ -16,6 +16,24 @@
       "revId": "7b4fc2f1a6b115e6d4ac08a9c6a3c2886061a4d8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3cf21ee7_b2511edb",
+        "filename": "appengine/monorail/tools/backfill-commentcontent-id.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2016-10-13T20:22:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3cf21ee7_b25b5e28",
+      "revId": "7b4fc2f1a6b115e6d4ac08a9c6a3c2886061a4d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
