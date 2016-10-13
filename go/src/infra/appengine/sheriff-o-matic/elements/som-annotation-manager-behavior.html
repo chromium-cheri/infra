@@ -63,12 +63,20 @@
         key: key,
       };
 
-      if( ann && ann.snoozeTime != undefined) {
+      if( ann && ann.snoozeTime) {
         returnVal.snoozed = Date.now() < ann.snoozeTime;
+      } else {
+        // This is necessary to make sure snoozed is always either true or
+        // false, not undfined. 
+        returnVal.snoozed = false;
       }
 
       if (ann && ann.bugs != undefined)  {
         returnVal.bugs = ann.bugs
+      }
+
+      if (ann && ann.comments != undefined)  {
+        returnVal.comments = ann.comments
       }
 
       returnVal.opened = (ann && ann.opened ) || false;
