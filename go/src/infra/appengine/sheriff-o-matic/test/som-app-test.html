@@ -278,6 +278,61 @@
     });
   });
 
+  suite('comments', function() {
+
+    test('no comments list when no bugs', function() {
+      // The template counts as an element
+      assert.equal(1, element.$.commentsList.childElementCount);
+    })
+
+    test('renders comment list when comments exist', function() {
+      element._annotationsResp =  [{
+        key: 'commentkey',
+        comments: ['foo', 'bar']
+      }];
+      element._commentsModel = {key: 'commentkey'};
+
+      flush(function () {
+        let comments = element.$.commentsList.querySelectorAll("li");
+        assert.lengthOf(comments, 2);
+        assert.equal('foo', comments[0].textContent);
+        assert.equal('bar', comments[1].textContent);
+        done();
+      });
+    });
+
+    test('removing comment sends an annotations', function() {
+      let sendStub = sinon.stub(element, 'sendAnnotation');
+
+      element._commentsModel = {key: 'commentkey'};
+
+      element._removeComment({model: {index: 1}});
+
+      sinon.assert.calledOnce(sendStub);
+      sendStub.calledWith('commentkey', [{
+        remove: {
+          comments: [1]
+        }
+      }]);
+    });
+
+    test('add comment saves an annotation', function() {
+      let sendStub = sinon.stub(element, 'sendAnnotation');
+
+      element.$.commentText.value = 'fake comment';
+      element._commentsModel = {key: 'commentkey'};
+
+      element._addComment();
+
+      sinon.assert.calledOnce(sendStub);
+      sendStub.calledWith('commentkey', [{
+        add: {
+          comments: ['fake comment']
+        }
+      }]);
+    });
+  });
+
   suite('navigation', function() {
     setup(function() {
       element.$.url.path = '/chromium';
