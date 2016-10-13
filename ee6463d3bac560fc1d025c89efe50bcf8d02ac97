@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "5c899276_b343426a",
+        "filename": "go/bootstrap.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 489,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2016-10-13T23:00:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5c899276_d3b2869b",
+      "revId": "ee6463d3bac560fc1d025c89efe50bcf8d02ac97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5c899276_138ece2e",
         "filename": "go/bootstrap.py",
         "patchSetId": 1
