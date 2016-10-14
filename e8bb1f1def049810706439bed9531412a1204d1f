@@ -1,0 +1,186 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5c2a7261_085ae782",
+        "filename": "go/src/infra/tricium/service/default/handlers.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2016-10-14T19:41:01Z",
+      "side": 1,
+      "message": "you can reuse taskqueue\u0027s dedup logic, it dedups by task name.\nso you can name a task after a CL, so only one task is scheduled for a CL.",
+      "revId": "e8bb1f1def049810706439bed9531412a1204d1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5c2a7261_c8228fab",
+        "filename": "go/src/infra/tricium/service/gerrit-poller/handlers.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2016-10-14T19:41:01Z",
+      "side": 1,
+      "message": "imagine that there are 100 changes since last check and gerrit returns pages of 10 changes.\n\nfirst iteration fetches changes 0..9 because gerrit returns newest changes first. p.LastTimestamp is timestamp of change #0\n\non next iteration it fetches changes since p.LastTimestamp which does not include changes 10..99\n\n--\n\nfurther, imagine you fixed this loop and it fetches all changes since p.LastTimestamp.\n\nfirst time this code executes, it will attempt to fetch all changes of a project since it was started. This is thousands of changes. This is unnecessary. If this loop exceeds cron job time limit, it will never commit anything to the datastore and next time it runs, same will happen again.",
+      "range": {
+        "startLine": 112,
+        "startChar": 0,
+        "endLine": 112,
+        "endChar": 1
+      },
+      "revId": "e8bb1f1def049810706439bed9531412a1204d1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5c2a7261_8847b720",
+        "filename": "go/src/infra/tricium/service/gerrit-poller/handlers.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2016-10-14T19:41:01Z",
+      "side": 1,
+      "message": "with current implementation, by the time this transaction starts, the last seen revision may already change and it may result that duplicate changes will be processed in the transaction because filtering (L125) was done based on data receieved outside the transaction (p)\n\nyou can avoid this problem if you use taskqueue\u0027s deduping",
+      "revId": "e8bb1f1def049810706439bed9531412a1204d1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5c2a7261_48669fbc",
+        "filename": "go/src/infra/tricium/service/gerrit-poller/handlers.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2016-10-14T19:41:01Z",
+      "side": 1,
+      "message": "did you mean return nil?\n\nyou can do just\n\nreturn enqueue...",
+      "revId": "e8bb1f1def049810706439bed9531412a1204d1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5c2a7261_a88e3be1",
+        "filename": "go/src/infra/tricium/service/gerrit-poller/handlers.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2016-10-14T19:41:01Z",
+      "side": 1,
+      "message": "this is noop, e.LastTimestamp is already zero\nif you doubt that datastore.Get may mutate some fields and return error, better to do *e \u003d GerritPoll{Instance: instance, Project:project} to ensure other fields are zero",
+      "revId": "e8bb1f1def049810706439bed9531412a1204d1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5c2a7261_88ded760",
+        "filename": "go/src/infra/tricium/service/gerrit-poller/handlers.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 274,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2016-10-14T19:41:01Z",
+      "side": 1,
+      "message": "this is complex and I am not confident this is correct\n\nthis assumes that changes and poll.LastRevisions are both aligned the same way, but I am not sure about that. poll.LastRevisions is aligned by seconds and changes is aligned by microseconds because \"after\" operator can accepts microseconds [1]. This means that last entries in changes and poll.LastRevisions will be probably different.\n\nNote that even if you start bucketing by microsecond, this algorithm has to know this microsecond-bucketing in gerrit which is gerrit impl detail (to me).\n\nEssentially, you are just trying to make sure that you won\u0027t process the same revision twice. I think it might be simpler to do\n\nfor i :\u003d len(changes) - 1; i \u003e\u003d 0; i-- {\n  if changes[i].CurrentRevision \u003d\u003d poll.LastRevision {\n    // we have seen everything after this one, inclusive\n    changes \u003d changes[:i]\n    break\n  }\n}\n\nthis also avoid bucketing / storing multiple \"LastRevisions\"\n\neven if you don\u0027t filter changes at all, but use revision in task name, taskqueue will dedup changes\n\n[1]: https://gerrit-review.googlesource.com/Documentation/user-search.html#_search_operators",
+      "revId": "e8bb1f1def049810706439bed9531412a1204d1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5c2a7261_a860fb04",
+        "filename": "go/src/infra/tricium/service/gerrit-poller/handlers.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 312,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2016-10-14T19:41:01Z",
+      "side": 1,
+      "message": "remove",
+      "range": {
+        "startLine": 312,
+        "startChar": 27,
+        "endLine": 312,
+        "endChar": 40
+      },
+      "revId": "e8bb1f1def049810706439bed9531412a1204d1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5c2a7261_487a1fae",
+        "filename": "go/src/infra/tricium/service/gerrit-poller/handlers.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 315,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2016-10-14T19:41:01Z",
+      "side": 1,
+      "message": "this allocation is unnecessary\n\nvar r []string\nhas same effect and does not allocate memory",
+      "revId": "e8bb1f1def049810706439bed9531412a1204d1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5c2a7261_0822e7c1",
+        "filename": "go/src/infra/tricium/service/gerrit-poller/handlers.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 329,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2016-10-14T19:41:01Z",
+      "side": 1,
+      "message": "I believe it would be more straightforward and more performant to do\n\nreturn t1.Truncate(time.Second).Equals(t2.Truncate(time.Second))",
+      "revId": "e8bb1f1def049810706439bed9531412a1204d1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5c2a7261_28f24b5f",
+        "filename": "go/src/infra/tricium/service/gerrit-poller/handlers.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 336,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2016-10-14T19:41:01Z",
+      "side": 1,
+      "message": "nit: it is not creating it. Consider renaming to \"gerritPollID\"",
+      "revId": "e8bb1f1def049810706439bed9531412a1204d1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
