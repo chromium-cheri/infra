@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dc6f42aa_94b2849a",
+        "filename": "appengine/monorail/services/features_svc.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 568,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2016-10-14T17:11:47Z",
+      "side": 1,
+      "message": "go/python-style says: \"A docstring should be organized as a summary line (one physical line) terminated by a period, ..., followed by a blank line, followed by the rest of the docstring.\"\n\nAs you did below, you could use a little code in the text to make it short.  E.g.,\n\"\"\"Return {user_id: [hotlist_id, ...]} for all given user_ids.\"\"\"",
+      "revId": "196f419d5778e2edba9976ff356a5dc80b61f184",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dc6f42aa_749ec804",
+        "filename": "appengine/monorail/services/features_svc.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 589,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2016-10-14T17:11:47Z",
+      "side": 1,
+      "message": "No need to update the cache here, the call to GetAll() should already retrieve objects from memcache and/or the database and store them in the RAM cache.",
+      "revId": "196f419d5778e2edba9976ff356a5dc80b61f184",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dc6f42aa_d465dc13",
+        "filename": "appengine/monorail/services/features_svc.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 608,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2016-10-14T17:11:47Z",
+      "side": 1,
+      "message": "Because you are only raising the same exception here, you could just delete this try-except block and let the NoSuchHotlistException propagate to the caller automatically.",
+      "revId": "196f419d5778e2edba9976ff356a5dc80b61f184",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dc6f42aa_f443b868",
+        "filename": "appengine/monorail/testing/fake.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 1564,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2016-10-14T17:11:47Z",
+      "side": 1,
+      "message": "I would put these comments above the pass statement and indent at the same level as the pass.",
+      "revId": "196f419d5778e2edba9976ff356a5dc80b61f184",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
