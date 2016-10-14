@@ -1,0 +1,191 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5c899276_6ab87b2e",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/elements/som-annotation-manager-behavior.html",
+        "patchSetId": 5
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2016-10-14T15:32:04Z",
+      "side": 1,
+      "message": "style nit: \"if (ann\"...",
+      "revId": "97db20eb2143d48c246e094472017e7cffbee41e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5c899276_ea8c6b95",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/elements/som-app.html",
+        "patchSetId": 5
+      },
+      "lineNbr": 360,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2016-10-14T15:32:04Z",
+      "side": 1,
+      "message": "\u003csom-app\u003e is getting huge. What do you think about breaking the comments dialog (or its contents and logic at least) out into its own Polymer element?",
+      "revId": "97db20eb2143d48c246e094472017e7cffbee41e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5c899276_ca0407f4",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/elements/som-app.html",
+        "patchSetId": 5
+      },
+      "lineNbr": 1007,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2016-10-14T15:32:04Z",
+      "side": 1,
+      "message": "how can request be undefined here? Can you just use this.sendAnnotation(...).then(...)?",
+      "revId": "97db20eb2143d48c246e094472017e7cffbee41e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5c899276_6aeabb02",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/elements/som-app.html",
+        "patchSetId": 5
+      },
+      "lineNbr": 1025,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2016-10-14T15:32:04Z",
+      "side": 1,
+      "message": "changed.",
+      "revId": "97db20eb2143d48c246e094472017e7cffbee41e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5c899276_8ae7df37",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/elements/som-app.html",
+        "patchSetId": 5
+      },
+      "lineNbr": 1046,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2016-10-14T15:32:04Z",
+      "side": 1,
+      "message": "Does this all fit on one line?",
+      "revId": "97db20eb2143d48c246e094472017e7cffbee41e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5c899276_eadeab61",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/elements/som-app.html",
+        "patchSetId": 5
+      },
+      "lineNbr": 1064,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2016-10-14T15:32:04Z",
+      "side": 1,
+      "message": "same comment as line 1007",
+      "revId": "97db20eb2143d48c246e094472017e7cffbee41e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5c899276_6ad39b58",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/model.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2016-10-14T15:32:04Z",
+      "side": 1,
+      "message": "You can safely range over a nil slice. You can simplify this a bit by removing this nil check, and just move the modified \u003d true statement inside the range body.",
+      "revId": "97db20eb2143d48c246e094472017e7cffbee41e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5c899276_aad8a374",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/model.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2016-10-14T15:32:04Z",
+      "side": 1,
+      "message": "\"delete.\"",
+      "revId": "97db20eb2143d48c246e094472017e7cffbee41e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5c899276_cadde763",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/model.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2016-10-14T15:32:04Z",
+      "side": 1,
+      "message": "No need to yell! Actually, no need to punctuate the end of error messages at all in Go: https://github.com/golang/go/wiki/CodeReviewComments#error-strings",
+      "revId": "97db20eb2143d48c246e094472017e7cffbee41e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5c899276_0a4d2f3e",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/test/som-alert-item-test.html",
+        "patchSetId": 5
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2016-10-14T15:32:04Z",
+      "side": 1,
+      "message": "These doen\u0027t specify username or timestamp. By design?",
+      "revId": "97db20eb2143d48c246e094472017e7cffbee41e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5c899276_aa5183da",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/test/som-app-test.html",
+        "patchSetId": 5
+      },
+      "lineNbr": 291,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2016-10-14T15:32:04Z",
+      "side": 1,
+      "message": "same question re: usernames and timestamps",
+      "revId": "97db20eb2143d48c246e094472017e7cffbee41e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
