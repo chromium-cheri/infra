@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "9c7dca55_628e1630",
+        "filename": "recipes/recipes/isolate_go_perf.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2016-10-14T07:01:46Z",
+      "side": 1,
+      "message": "Are there any unused deps here? E.g. cipd?",
+      "range": {
+        "startLine": 10,
+        "startChar": 15,
+        "endLine": 10,
+        "endChar": 19
+      },
+      "revId": "1389875821f846df4d050bae64775e7bd5bc0161",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dc63c225_f46518b0",
         "filename": "recipes/recipes/isolate_go_perf.py",
         "patchSetId": 6
@@ -334,6 +357,24 @@
     },
     {
       "key": {
+        "uuid": "9cd86ab1_2a84df0f",
+        "filename": "recipes/recipes/isolate_go_perf.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2016-10-14T07:01:46Z",
+      "side": 1,
+      "message": "yea - I clicked wrong. I\u0027m used to rietveld where you can click anywhere in the line. Here it suddenly means something where you click.",
+      "parentUuid": "5c37d20c_e3144cfe",
+      "revId": "1389875821f846df4d050bae64775e7bd5bc0161",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dc63c225_1476d466",
         "filename": "recipes/recipes/isolate_go_perf.py",
         "patchSetId": 6
@@ -422,6 +463,30 @@
       "writtenOn": "2016-10-13T20:09:15Z",
       "side": 1,
       "message": "I think this requires some magic keys to actually get revision ranges displayed later. Will look it up.",
+      "range": {
+        "startLine": 126,
+        "startChar": 16,
+        "endLine": 126,
+        "endChar": 24
+      },
+      "revId": "1389875821f846df4d050bae64775e7bd5bc0161",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9c7dca55_428112ff",
+        "filename": "recipes/recipes/isolate_go_perf.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2016-10-14T07:01:46Z",
+      "side": 1,
+      "message": "You need to set:\n\n\u0027a_default_rev\u0027: \u0027r_foo_git\u0027,\n\u0027r_foo_git\u0027: revision,\n\nSubstitute foo with a name of your choice, e.g. infra. The an admin can add a config here:\nhttps://chromeperf.appspot.com/edit_site_config?key\u003drevision_info\n\nYou can also add additional MD links like:\n\u0027a_foo_uri\u0027: \u0027[Overview](link/to/foo.html)\u0027",
+      "parentUuid": "dc63c225_54704c67",
       "range": {
         "startLine": 126,
         "startChar": 16,
