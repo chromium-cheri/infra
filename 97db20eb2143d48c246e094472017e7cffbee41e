@@ -36,6 +36,24 @@
     },
     {
       "key": {
+        "uuid": "dc6f42aa_54954c3f",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/elements/som-app.html",
+        "patchSetId": 5
+      },
+      "lineNbr": 360,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2016-10-14T18:23:42Z",
+      "side": 1,
+      "message": "I think that would be a good idea. What do you think about moving linking bugs and snoozing as well? Maybe they could be merged with annotation-manager-behavior?",
+      "parentUuid": "5c899276_ea8c6b95",
+      "revId": "97db20eb2143d48c246e094472017e7cffbee41e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5c899276_ca0407f4",
         "filename": "go/src/infra/appengine/sheriff-o-matic/elements/som-app.html",
         "patchSetId": 5
@@ -47,6 +65,24 @@
       "writtenOn": "2016-10-14T15:32:04Z",
       "side": 1,
       "message": "how can request be undefined here? Can you just use this.sendAnnotation(...).then(...)?",
+      "revId": "97db20eb2143d48c246e094472017e7cffbee41e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dc6f42aa_d7e4fed0",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/elements/som-app.html",
+        "patchSetId": 5
+      },
+      "lineNbr": 1007,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2016-10-14T18:23:42Z",
+      "side": 1,
+      "message": "For some reason sendAnnotation returns null when running the tests. I haven\u0027t been able to figure out why yet.",
+      "parentUuid": "5c899276_ca0407f4",
       "revId": "97db20eb2143d48c246e094472017e7cffbee41e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -87,6 +123,24 @@
     },
     {
       "key": {
+        "uuid": "dc6f42aa_5732ae5e",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/elements/som-app.html",
+        "patchSetId": 5
+      },
+      "lineNbr": 1046,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2016-10-14T18:23:42Z",
+      "side": 1,
+      "message": "It barely missed the mark. I moved some stuff around to make it fit in one line. :D",
+      "parentUuid": "5c899276_8ae7df37",
+      "revId": "97db20eb2143d48c246e094472017e7cffbee41e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5c899276_eadeab61",
         "filename": "go/src/infra/appengine/sheriff-o-matic/elements/som-app.html",
         "patchSetId": 5
@@ -121,6 +175,24 @@
     },
     {
       "key": {
+        "uuid": "dc6f42aa_f479f883",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/model.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2016-10-14T18:23:42Z",
+      "side": 1,
+      "message": "Ahh, neat! Thanks for the tip!",
+      "parentUuid": "5c899276_6ad39b58",
+      "revId": "97db20eb2143d48c246e094472017e7cffbee41e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5c899276_aad8a374",
         "filename": "go/src/infra/appengine/sheriff-o-matic/model.go",
         "patchSetId": 5
@@ -132,6 +204,24 @@
       "writtenOn": "2016-10-14T15:32:04Z",
       "side": 1,
       "message": "\"delete.\"",
+      "revId": "97db20eb2143d48c246e094472017e7cffbee41e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dc6f42aa_54c2ac9c",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/model.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2016-10-14T18:23:42Z",
+      "side": 1,
+      "message": "I\u0027m not sure what change you desired here. I went ahead and deleted this comment.",
+      "parentUuid": "5c899276_aad8a374",
       "revId": "97db20eb2143d48c246e094472017e7cffbee41e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -155,6 +245,24 @@
     },
     {
       "key": {
+        "uuid": "dc6f42aa_d474fc8e",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/model.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2016-10-14T18:23:42Z",
+      "side": 1,
+      "message": "Thanks! Haha, I have a bad habit of putting exclamation marks at the end of error messages.",
+      "parentUuid": "5c899276_cadde763",
+      "revId": "97db20eb2143d48c246e094472017e7cffbee41e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5c899276_0a4d2f3e",
         "filename": "go/src/infra/appengine/sheriff-o-matic/test/som-alert-item-test.html",
         "patchSetId": 5
@@ -172,6 +280,24 @@
     },
     {
       "key": {
+        "uuid": "dc6f42aa_54f46ce0",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/test/som-alert-item-test.html",
+        "patchSetId": 5
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2016-10-14T18:23:42Z",
+      "side": 1,
+      "message": "Nope! This was leftover from before I added username and timestamps. Went ahead and changed the format but left out username and time for brevity here.",
+      "parentUuid": "5c899276_0a4d2f3e",
+      "revId": "97db20eb2143d48c246e094472017e7cffbee41e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5c899276_aa5183da",
         "filename": "go/src/infra/appengine/sheriff-o-matic/test/som-app-test.html",
         "patchSetId": 5
@@ -183,6 +309,24 @@
       "writtenOn": "2016-10-14T15:32:04Z",
       "side": 1,
       "message": "same question re: usernames and timestamps",
+      "revId": "97db20eb2143d48c246e094472017e7cffbee41e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dc6f42aa_b4e30028",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/test/som-app-test.html",
+        "patchSetId": 5
+      },
+      "lineNbr": 291,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2016-10-14T18:23:42Z",
+      "side": 1,
+      "message": "Same as other place, but here I added the username and timestamp so that we can check if it renders properly. I avoided testing the timestamp rendering though because it renders with the user\u0027s local timezone and I think that could cause problems in test results.",
+      "parentUuid": "5c899276_aa5183da",
       "revId": "97db20eb2143d48c246e094472017e7cffbee41e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
