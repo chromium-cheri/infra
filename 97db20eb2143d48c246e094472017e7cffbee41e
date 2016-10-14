@@ -54,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "3c269fad_f6a96067",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/elements/som-app.html",
+        "patchSetId": 5
+      },
+      "lineNbr": 360,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2016-10-14T19:59:18Z",
+      "side": 1,
+      "message": "That sounds reasonable, though there\u0027s enough HTML in here that it might be better as its own element (behaviors seem to be more for sharing JS code rather than markup). And moving Link Bug  and Snooze could be done in a separate CL.",
+      "parentUuid": "dc6f42aa_54954c3f",
+      "revId": "97db20eb2143d48c246e094472017e7cffbee41e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5c899276_ca0407f4",
         "filename": "go/src/infra/appengine/sheriff-o-matic/elements/som-app.html",
         "patchSetId": 5
@@ -89,6 +107,24 @@
     },
     {
       "key": {
+        "uuid": "dc182371_539b8450",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/elements/som-app.html",
+        "patchSetId": 5
+      },
+      "lineNbr": 1007,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2016-10-14T19:59:18Z",
+      "side": 1,
+      "message": "Does the test stub out window.fetch (and have it return a Promise) with sinon like this test? https://cs.chromium.org/chromium/infra/go/src/infra/appengine/sheriff-o-matic/test/som-annotation-manager-behavior-test.html",
+      "parentUuid": "dc6f42aa_d7e4fed0",
+      "revId": "97db20eb2143d48c246e094472017e7cffbee41e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5c899276_6aeabb02",
         "filename": "go/src/infra/appengine/sheriff-o-matic/elements/som-app.html",
         "patchSetId": 5
@@ -100,6 +136,24 @@
       "writtenOn": "2016-10-14T15:32:04Z",
       "side": 1,
       "message": "changed.",
+      "revId": "97db20eb2143d48c246e094472017e7cffbee41e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dc182371_13950c19",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/elements/som-app.html",
+        "patchSetId": 5
+      },
+      "lineNbr": 1025,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2016-10-14T19:59:18Z",
+      "side": 1,
+      "message": "Sorry, I meant the comment should end with a period.",
+      "parentUuid": "5c899276_6aeabb02",
       "revId": "97db20eb2143d48c246e094472017e7cffbee41e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -222,6 +276,24 @@
       "side": 1,
       "message": "I\u0027m not sure what change you desired here. I went ahead and deleted this comment.",
       "parentUuid": "5c899276_aad8a374",
+      "revId": "97db20eb2143d48c246e094472017e7cffbee41e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dc182371_73bd60a0",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/model.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2016-10-14T19:59:18Z",
+      "side": 1,
+      "message": "Like the other comment, sorry I was vague: comment should end in punctuation (unlike error messages! :)",
+      "parentUuid": "dc6f42aa_54c2ac9c",
       "revId": "97db20eb2143d48c246e094472017e7cffbee41e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
