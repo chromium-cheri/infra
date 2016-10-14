@@ -184,6 +184,7 @@
 
       assert.deepEqual(element.computeAnnotation(annotations, {key: 'baz'}), {
           key: 'baz',
+          snoozed: false,
           opened: true,
         });
 
@@ -197,6 +198,7 @@
       assert.deepEqual(element.computeAnnotation(annotations, {key: 'bar'}), {
           key: 'bar',
           bugs:['bar'],
+          snoozed: false,
           opened: false,
         });
     });
