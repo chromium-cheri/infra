@@ -30,6 +30,52 @@
 </tbody>
 </table>
 
+
+<div id="colcontrol">
+  [include "issue-list-controls-top.ezt"]
+  [include "issue-hovercard.ezt"]
+
+  <div id="cursorarea">
+  <table cellspacing="0" cellpadding="2" border="0" class="results [if-any grid_mode][else]striped[end]" id="resultstable" width="100%">
+    [include "hotlist-issues-body.ezt"]
+</div>
+
+<script type="text/javascript" nonce="[nonce]">
+runOnLoad(function() {
+  _onload();
+});
+</script>
+
+[if-any hotlist]
+ <script type="text/javascript" nonce="[nonce]">
+runOnLoad(function() {
+   _fetchOptions(
+     '[hotlist]', 'issueOptions',
+     CS_env.token, [hotlist.cached_content_timestamp]);
+
+   var stars = document.getElementsByClassName("star");
+   for (var i = 0; i < stars.length; ++i) {
+     var star = stars[[]i];
+     star.addEventListener("click", function (event) {
+         var projectName = event.target.getAttribute("data-project-name");
+         var localID = event.target.getAttribute("data-local-id");
+         _TKR_toggleStar(event.target, projectName, localID, null, "[set_star_token]");
+         [# TODO: _TKR_syncStarIcons() when issue peek is re-implemented.]
+     });
+   }
+
+   var issueCheckboxes = document.getElementsByClassName("checkRangeSelect");
+   for (var i = 0; i < issueCheckboxes.length; ++i) {
+     var el = issueCheckboxes[[]i];
+     el.addEventListener("click", function (event) {
+         _checkRangeSelect(event, event.target);
+         _highlightRow(event.target);
+     });
+   }
+});
+</script>
+[end]
+
 [#TODO(jojwang):make pretty]
 
 [include "../framework/master-footer.ezt"]
