@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5c899276_592237c3",
+        "filename": "go/src/infra/crimson/server/crimsondb/crimsondb.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 698,
+      "author": {
+        "id": 1116444
+      },
+      "writtenOn": "2016-10-14T01:34:06Z",
+      "side": 1,
+      "message": "This is to match the existing DHCP configs - they are (mostly) ordered by IP.",
+      "range": {
+        "startLine": 698,
+        "startChar": 26,
+        "endLine": 698,
+        "endChar": 37
+      },
+      "revId": "e272cc8b16d6228fe6c10afea5b0368c403ee69e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
