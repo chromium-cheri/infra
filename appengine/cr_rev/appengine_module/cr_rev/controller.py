@@ -178,6 +178,10 @@ def parse_commit_message(msg, project, repo):
   return numberings
 
 
+def parse_gitiles_timestamp(timestamp_str):
+  return datetime.strptime(timestamp_str, "%a %b %d %H:%M:%S %Y")
+
+
 def convert_commit_json_to_commit(project, repo, commit_json):
   """Take a commit from the gitiles log and return a commit object.
 
@@ -203,6 +207,8 @@ def convert_commit_json_to_commit(project, repo, commit_json):
     numbering.project = project
     numbering.repo = repo
     numbering.git_sha = commit_json['commit']
+    numbering.timestamp = parse_gitiles_timestamp(
+        commit_json['committer']['time'])
     numbering.redirect_url = redirect_url
   map_futures = []
   if full_model_numberings:
