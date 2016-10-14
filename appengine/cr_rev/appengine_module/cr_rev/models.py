@@ -27,6 +27,7 @@ class NumberingMap(EndpointsModel):
   repo = ndb.StringProperty()
   git_sha = ndb.StringProperty()
   redirect_url = ndb.StringProperty()
+  timestamp = ndb.DateTimeProperty()
 
   @staticmethod
   def svn_unique_id(repo, revision):
