@@ -25,6 +25,24 @@
     },
     {
       "key": {
+        "uuid": "9cd86ab1_6aa7f7a7",
+        "filename": "recipes/recipes/isolate_go_perf.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2016-10-14T10:01:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9c7dca55_628e1630",
+      "revId": "1389875821f846df4d050bae64775e7bd5bc0161",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dc63c225_f46518b0",
         "filename": "recipes/recipes/isolate_go_perf.py",
         "patchSetId": 6
@@ -77,6 +95,24 @@
         "endLine": 62,
         "endChar": 18
       },
+      "revId": "1389875821f846df4d050bae64775e7bd5bc0161",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7cdd769f_29b6add3",
+        "filename": "recipes/recipes/isolate_go_perf.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2016-10-14T10:01:53Z",
+      "side": 1,
+      "message": "disagree: typical word in CS OS textbooks || unique enough that Google immediately gives good answer.",
+      "parentUuid": "9ccdca7b_42ac329f",
       "revId": "1389875821f846df4d050bae64775e7bd5bc0161",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -142,6 +178,24 @@
     },
     {
       "key": {
+        "uuid": "3cd3fe97_07b3d6e3",
+        "filename": "recipes/recipes/isolate_go_perf.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2016-10-14T10:01:53Z",
+      "side": 1,
+      "message": "i also miss ACK button...",
+      "parentUuid": "dc63c225_9481443a",
+      "revId": "1389875821f846df4d050bae64775e7bd5bc0161",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5c7a72f7_68168362",
         "filename": "recipes/recipes/isolate_go_perf.py",
         "patchSetId": 6
@@ -159,6 +213,24 @@
         "endLine": 84,
         "endChar": 57
       },
+      "revId": "1389875821f846df4d050bae64775e7bd5bc0161",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5ccef2f0_c8e9cfa6",
+        "filename": "recipes/recipes/isolate_go_perf.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2016-10-14T10:01:53Z",
+      "side": 1,
+      "message": "Just running go_env is doing that.",
+      "parentUuid": "5c7a72f7_68168362",
       "revId": "1389875821f846df4d050bae64775e7bd5bc0161",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -188,6 +260,24 @@
     },
     {
       "key": {
+        "uuid": "3cd3fe97_67c0d223",
+        "filename": "recipes/recipes/isolate_go_perf.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2016-10-14T10:01:53Z",
+      "side": 1,
+      "message": "copy-pasta \u0026\u0026 works \u0026\u0026 will work even if tool is moved inside cmd folder, so long as name stays the same.",
+      "parentUuid": "1cb0fabd_09006ddd",
+      "revId": "1389875821f846df4d050bae64775e7bd5bc0161",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3c0bfeaa_27c05a22",
         "filename": "recipes/recipes/isolate_go_perf.py",
         "patchSetId": 6
@@ -211,6 +301,24 @@
     },
     {
       "key": {
+        "uuid": "5ccef2f0_28dfcbfb",
+        "filename": "recipes/recipes/isolate_go_perf.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2016-10-14T10:01:53Z",
+      "side": 1,
+      "message": "gsutil does that, apparently.",
+      "parentUuid": "3c0bfeaa_27c05a22",
+      "revId": "1389875821f846df4d050bae64775e7bd5bc0161",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9ccdca7b_22a72ebf",
         "filename": "recipes/recipes/isolate_go_perf.py",
         "patchSetId": 6
@@ -228,6 +336,24 @@
         "endLine": 104,
         "endChar": 11
       },
+      "revId": "1389875821f846df4d050bae64775e7bd5bc0161",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5ccef2f0_08dc8703",
+        "filename": "recipes/recipes/isolate_go_perf.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2016-10-14T10:01:53Z",
+      "side": 1,
+      "message": "you are correct, Done.",
+      "parentUuid": "9ccdca7b_22a72ebf",
       "revId": "1389875821f846df4d050bae64775e7bd5bc0161",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -293,6 +419,24 @@
     },
     {
       "key": {
+        "uuid": "7cdd769f_09b3e9e3",
+        "filename": "recipes/recipes/isolate_go_perf.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2016-10-14T10:01:53Z",
+      "side": 1,
+      "message": "ACK.",
+      "parentUuid": "5c7a72f7_a8079b2b",
+      "revId": "1389875821f846df4d050bae64775e7bd5bc0161",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dc63c225_d4629ca5",
         "filename": "recipes/recipes/isolate_go_perf.py",
         "patchSetId": 6
@@ -310,6 +454,24 @@
         "endLine": 118,
         "endChar": 68
       },
+      "revId": "1389875821f846df4d050bae64775e7bd5bc0161",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bcbe0e35_e31dd2d4",
+        "filename": "recipes/recipes/isolate_go_perf.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2016-10-14T10:01:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dc63c225_d4629ca5",
       "revId": "1389875821f846df4d050bae64775e7bd5bc0161",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -452,6 +614,24 @@
     },
     {
       "key": {
+        "uuid": "bca52e1d_ebcbf148",
+        "filename": "recipes/recipes/isolate_go_perf.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2016-10-14T10:01:53Z",
+      "side": 1,
+      "message": "I\u0027m not a fan or giving extra digits as people unconsciously associated extra digits (precision) with accuracy, but this benchmark\u0027s error is easily \u003e1 second. So, I will round to seconds.",
+      "parentUuid": "1cb0fabd_c9e9f50c",
+      "revId": "1389875821f846df4d050bae64775e7bd5bc0161",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dc63c225_54704c67",
         "filename": "recipes/recipes/isolate_go_perf.py",
         "patchSetId": 6
@@ -499,6 +679,24 @@
     },
     {
       "key": {
+        "uuid": "fcc886e8_85efc2aa",
+        "filename": "recipes/recipes/isolate_go_perf.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2016-10-14T10:01:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9c7dca55_428112ff",
+      "revId": "1389875821f846df4d050bae64775e7bd5bc0161",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9c314a19_c5d2ec52",
         "filename": "recipes/recipes/isolate_go_perf.py",
         "patchSetId": 6
@@ -516,6 +714,24 @@
         "endLine": 136,
         "endChar": 17
       },
+      "revId": "1389875821f846df4d050bae64775e7bd5bc0161",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fcc886e8_e5e4b6d0",
+        "filename": "recipes/recipes/isolate_go_perf.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2016-10-14T10:01:53Z",
+      "side": 1,
+      "message": "i wonder too",
+      "parentUuid": "9c314a19_c5d2ec52",
       "revId": "1389875821f846df4d050bae64775e7bd5bc0161",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
