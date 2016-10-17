@@ -2,6 +2,167 @@
   "comments": [
     {
       "key": {
+        "uuid": "9c730bd0_f318703a",
+        "filename": "go/src/infra/crimson/server/crimsondb/crimsondb.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2016-10-17T20:07:18Z",
+      "side": 1,
+      "message": "nit: group third party imports together\n\ne.g\n\nimport (\n  \u003cstdlib\u003e\n  \n  \u003cthird party\u003e\n\n  \u003cfirst party\u003e\n\n  \u003capplication\u003e\n)",
+      "range": {
+        "startLine": 16,
+        "startChar": 1,
+        "endLine": 18,
+        "endChar": 33
+      },
+      "revId": "e272cc8b16d6228fe6c10afea5b0368c403ee69e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9c730bd0_3346e81d",
+        "filename": "go/src/infra/crimson/server/crimsondb/crimsondb.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2016-10-17T20:07:18Z",
+      "side": 1,
+      "message": "it\u0027s more customary to make it a wrapping function, e.g. something like\n\nfunc transaction(ctx context.Context, ..., inner func() error) (err error) {\n  tx, err :\u003d \u003cbegin\u003e\n  defer func() {\n    if err \u003d\u003d nil {\n      err \u003d tx.Commit()\n    } else {\n      tx.Rollback()\n    }\n  }\n\n  inner()\n}",
+      "range": {
+        "startLine": 51,
+        "startChar": 5,
+        "endLine": 51,
+        "endChar": 16
+      },
+      "revId": "e272cc8b16d6228fe6c10afea5b0368c403ee69e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9c730bd0_93f814a9",
+        "filename": "go/src/infra/crimson/server/crimsondb/crimsondb.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2016-10-17T20:07:18Z",
+      "side": 1,
+      "message": "does every transaction need this? perhaps better to name the method \"withLockedTable\" or something like that.",
+      "range": {
+        "startLine": 61,
+        "startChar": 19,
+        "endLine": 61,
+        "endChar": 30
+      },
+      "revId": "e272cc8b16d6228fe6c10afea5b0368c403ee69e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9c730bd0_53027cb8",
+        "filename": "go/src/infra/crimson/server/crimsondb/crimsondb.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2016-10-17T20:07:18Z",
+      "side": 1,
+      "message": "is this necessary when rolling back?\n\nWhat if \"UNLOCK TABLES\" fails, but we call tx.Commit later anyway (as is possible now since errExec is basically ignored)?",
+      "range": {
+        "startLine": 69,
+        "startChar": 16,
+        "endLine": 69,
+        "endChar": 40
+      },
+      "revId": "e272cc8b16d6228fe6c10afea5b0368c403ee69e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9c730bd0_f30630ca",
+        "filename": "go/src/infra/crimson/server/crimsondb/crimsondb.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2016-10-17T20:07:18Z",
+      "side": 1,
+      "message": "errExec",
+      "range": {
+        "startLine": 71,
+        "startChar": 65,
+        "endLine": 71,
+        "endChar": 68
+      },
+      "revId": "e272cc8b16d6228fe6c10afea5b0368c403ee69e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9c730bd0_4ef72f1e",
+        "filename": "go/src/infra/crimson/server/crimsondb/crimsondb.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 443,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2016-10-17T20:07:18Z",
+      "side": 1,
+      "message": "this is almost a copy-paste of the same code from checkDuplicateIPs. Maybe extract into a function?\n\ne.g. findDuplicates(ctx, sites, \"ip\") and findDuplicated(ctx, sites, \"mac_addr\") that return rows (whatever scanHosts return).",
+      "range": {
+        "startLine": 419,
+        "startChar": 1,
+        "endLine": 443,
+        "endChar": 22
+      },
+      "revId": "e272cc8b16d6228fe6c10afea5b0368c403ee69e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9c730bd0_02834beb",
+        "filename": "go/src/infra/crimson/server/crimsondb/crimsondb.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 466,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2016-10-17T20:07:18Z",
+      "side": 1,
+      "message": "these 3 for loops can also be extracted into a single function, e.g.\n\nfunc groupBySite(hosts []Host, value func(h Host) error) ...\n\nsites, hostnames, err :\u003d groupBySite(req.Hosts, func(h Host) error {\n  return h.Hostname, nil\n})",
+      "range": {
+        "startLine": 458,
+        "startChar": 1,
+        "endLine": 466,
+        "endChar": 2
+      },
+      "revId": "e272cc8b16d6228fe6c10afea5b0368c403ee69e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5c899276_592237c3",
         "filename": "go/src/infra/crimson/server/crimsondb/crimsondb.go",
         "patchSetId": 2
@@ -18,6 +179,29 @@
         "startChar": 26,
         "endLine": 698,
         "endChar": 37
+      },
+      "revId": "e272cc8b16d6228fe6c10afea5b0368c403ee69e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9c730bd0_82e43bcb",
+        "filename": "go/src/infra/crimson/sql/schema.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2016-10-17T20:07:18Z",
+      "side": 1,
+      "message": "why? mac_addr is supposed to be unique...",
+      "range": {
+        "startLine": 28,
+        "startChar": 15,
+        "endLine": 28,
+        "endChar": 21
       },
       "revId": "e272cc8b16d6228fe6c10afea5b0368c403ee69e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
