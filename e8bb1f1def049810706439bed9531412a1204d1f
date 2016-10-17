@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "7cdd769f_2cb6bbd3",
+        "filename": "go/src/infra/tricium/service/default/handlers.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1159394
+      },
+      "writtenOn": "2016-10-17T11:28:59Z",
+      "side": 1,
+      "message": "What if I wanted to rerun analysis on a revision of a change? According to https://cloud.google.com/appengine/docs/go/taskqueue/push/creating-tasks names need to be unique  (the deduping you are referring to) and after a task has been removed a task with the same name cannot be added for 10 days. I think this is a bit restrictive.",
+      "parentUuid": "5c2a7261_085ae782",
+      "revId": "e8bb1f1def049810706439bed9531412a1204d1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5c2a7261_c8228fab",
         "filename": "go/src/infra/tricium/service/gerrit-poller/handlers.go",
         "patchSetId": 5
@@ -42,6 +60,24 @@
     },
     {
       "key": {
+        "uuid": "9c7dca55_8508848a",
+        "filename": "go/src/infra/tricium/service/gerrit-poller/handlers.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1159394
+      },
+      "writtenOn": "2016-10-17T11:28:59Z",
+      "side": 1,
+      "message": "Two very good points! \n\nI assumed the wrong behavior for Gerrit paging. In your example, I mindlessly assumed that I would process 90-99 and then move up the poll pointer. With the reverse direction, I think a before pointer could be used in combination with an after pointer (from experimenting these seem to combine fine, again down to second and not further). \n\nSo I think this faulty behavior could be replaced with a scheme where \u0027before\u0027 starts out from now(), and \u0027after\u0027 from timestamp of last seen change, then \u0027before\u0027 is moved down to the timestamp of the last seen change in the previous page (for the case where there are more pages).\n\nAny time pointer has the problem of the second bucketing, so changes can be seen more than once.  Maybe some of this overlap can be allowed to fall through here and then handled later. Not sure the task queue deduping is the way. See my comment on default/handlers.go.",
+      "parentUuid": "5c2a7261_c8228fab",
+      "revId": "e8bb1f1def049810706439bed9531412a1204d1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5c2a7261_8847b720",
         "filename": "go/src/infra/tricium/service/gerrit-poller/handlers.go",
         "patchSetId": 5
@@ -53,6 +89,24 @@
       "writtenOn": "2016-10-14T19:41:01Z",
       "side": 1,
       "message": "with current implementation, by the time this transaction starts, the last seen revision may already change and it may result that duplicate changes will be processed in the transaction because filtering (L125) was done based on data receieved outside the transaction (p)\n\nyou can avoid this problem if you use taskqueue\u0027s deduping",
+      "revId": "e8bb1f1def049810706439bed9531412a1204d1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9c7dca55_e56f9020",
+        "filename": "go/src/infra/tricium/service/gerrit-poller/handlers.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1159394
+      },
+      "writtenOn": "2016-10-17T11:28:59Z",
+      "side": 1,
+      "message": "Yes, I guess so, but I\u0027m concerned about the 10 days when tasks with the same name cannot be rerun (e.g., may want to rerun directly via the service UI and not via Gerrit). Using the internal run tracking would reduce the delay for a rerun to the time it takes to run a workflow.",
+      "parentUuid": "5c2a7261_8847b720",
       "revId": "e8bb1f1def049810706439bed9531412a1204d1f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -76,6 +130,24 @@
     },
     {
       "key": {
+        "uuid": "7cdd769f_2cdfdbfb",
+        "filename": "go/src/infra/tricium/service/gerrit-poller/handlers.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1159394
+      },
+      "writtenOn": "2016-10-17T11:28:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5c2a7261_48669fbc",
+      "revId": "e8bb1f1def049810706439bed9531412a1204d1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5c2a7261_a88e3be1",
         "filename": "go/src/infra/tricium/service/gerrit-poller/handlers.go",
         "patchSetId": 5
@@ -93,6 +165,24 @@
     },
     {
       "key": {
+        "uuid": "3c45bf84_be1ed9d3",
+        "filename": "go/src/infra/tricium/service/gerrit-poller/handlers.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 1159394
+      },
+      "writtenOn": "2016-10-17T11:28:59Z",
+      "side": 1,
+      "message": "OK.\n\nDo you think datastore.Get would mutate other fields? I was assuming not (despite the code which was left from the previous use of string).\n\nBecause zero is a poor choice of timestamp for the first poll, for any non-toy project there may be a lot of changes flooding the system and there is no reason to process old changes, I\u0027m changing it to now.",
+      "parentUuid": "5c2a7261_a88e3be1",
+      "revId": "e8bb1f1def049810706439bed9531412a1204d1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5c2a7261_88ded760",
         "filename": "go/src/infra/tricium/service/gerrit-poller/handlers.go",
         "patchSetId": 5
@@ -104,6 +194,24 @@
       "writtenOn": "2016-10-14T19:41:01Z",
       "side": 1,
       "message": "this is complex and I am not confident this is correct\n\nthis assumes that changes and poll.LastRevisions are both aligned the same way, but I am not sure about that. poll.LastRevisions is aligned by seconds and changes is aligned by microseconds because \"after\" operator can accepts microseconds [1]. This means that last entries in changes and poll.LastRevisions will be probably different.\n\nNote that even if you start bucketing by microsecond, this algorithm has to know this microsecond-bucketing in gerrit which is gerrit impl detail (to me).\n\nEssentially, you are just trying to make sure that you won\u0027t process the same revision twice. I think it might be simpler to do\n\nfor i :\u003d len(changes) - 1; i \u003e\u003d 0; i-- {\n  if changes[i].CurrentRevision \u003d\u003d poll.LastRevision {\n    // we have seen everything after this one, inclusive\n    changes \u003d changes[:i]\n    break\n  }\n}\n\nthis also avoid bucketing / storing multiple \"LastRevisions\"\n\neven if you don\u0027t filter changes at all, but use revision in task name, taskqueue will dedup changes\n\n[1]: https://gerrit-review.googlesource.com/Documentation/user-search.html#_search_operators",
+      "revId": "e8bb1f1def049810706439bed9531412a1204d1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7c82d683_c41b7088",
+        "filename": "go/src/infra/tricium/service/gerrit-poller/handlers.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 274,
+      "author": {
+        "id": 1159394
+      },
+      "writtenOn": "2016-10-17T11:28:59Z",
+      "side": 1,
+      "message": "I think you are right and this code is simpler which is always better.\n\nTo handle the paging correctly I think I\u0027ll switch to a scheme with a \u0027before\u0027 and \u0027after\u0027 pointer, storing a seen revision for each and using both of those to filter out seen changes here. The added pointer will double the code here but it will be simple as it\u0027s two pointers and a list, rather than two pointers with two lists and then an additional list (that is this scheme doubled to handle the \u0027before\u0027 pointer).",
+      "parentUuid": "5c2a7261_88ded760",
       "revId": "e8bb1f1def049810706439bed9531412a1204d1f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -133,6 +241,24 @@
     },
     {
       "key": {
+        "uuid": "bc5a8f66_1ae9dda1",
+        "filename": "go/src/infra/tricium/service/gerrit-poller/handlers.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 312,
+      "author": {
+        "id": 1159394
+      },
+      "writtenOn": "2016-10-17T11:28:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5c2a7261_a860fb04",
+      "revId": "e8bb1f1def049810706439bed9531412a1204d1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5c2a7261_487a1fae",
         "filename": "go/src/infra/tricium/service/gerrit-poller/handlers.go",
         "patchSetId": 5
@@ -144,6 +270,24 @@
       "writtenOn": "2016-10-14T19:41:01Z",
       "side": 1,
       "message": "this allocation is unnecessary\n\nvar r []string\nhas same effect and does not allocate memory",
+      "revId": "e8bb1f1def049810706439bed9531412a1204d1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bca52e1d_4b1b257c",
+        "filename": "go/src/infra/tricium/service/gerrit-poller/handlers.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 315,
+      "author": {
+        "id": 1159394
+      },
+      "writtenOn": "2016-10-17T11:28:59Z",
+      "side": 1,
+      "message": "Thanks, still stumbling around in golang a little.",
+      "parentUuid": "5c2a7261_487a1fae",
       "revId": "e8bb1f1def049810706439bed9531412a1204d1f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -167,6 +311,24 @@
     },
     {
       "key": {
+        "uuid": "bc5a8f66_7ade19f9",
+        "filename": "go/src/infra/tricium/service/gerrit-poller/handlers.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 329,
+      "author": {
+        "id": 1159394
+      },
+      "writtenOn": "2016-10-17T11:28:59Z",
+      "side": 1,
+      "message": "Yes, that seems right. \n\nNot sure this function will be needed if the change overlap checking logic is updated. Will update if still needed.",
+      "parentUuid": "5c2a7261_0822e7c1",
+      "revId": "e8bb1f1def049810706439bed9531412a1204d1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5c2a7261_28f24b5f",
         "filename": "go/src/infra/tricium/service/gerrit-poller/handlers.go",
         "patchSetId": 5
@@ -178,6 +340,24 @@
       "writtenOn": "2016-10-14T19:41:01Z",
       "side": 1,
       "message": "nit: it is not creating it. Consider renaming to \"gerritPollID\"",
+      "revId": "e8bb1f1def049810706439bed9531412a1204d1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3cd3fe97_a77aca78",
+        "filename": "go/src/infra/tricium/service/gerrit-poller/handlers.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 336,
+      "author": {
+        "id": 1159394
+      },
+      "writtenOn": "2016-10-17T11:28:59Z",
+      "side": 1,
+      "message": "Renamed, but isn\u0027t a string created?",
+      "parentUuid": "5c2a7261_28f24b5f",
       "revId": "e8bb1f1def049810706439bed9531412a1204d1f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
