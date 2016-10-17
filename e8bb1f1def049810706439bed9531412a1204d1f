@@ -55,6 +55,24 @@
     },
     {
       "key": {
+        "uuid": "3c45bf84_1ea1cd30",
+        "filename": "go/src/infra/tricium/service/default/handlers.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1159394
+      },
+      "writtenOn": "2016-10-17T18:56:25Z",
+      "side": 1,
+      "message": "OK.",
+      "parentUuid": "9c730bd0_68e46bca",
+      "revId": "e8bb1f1def049810706439bed9531412a1204d1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5c2a7261_c8228fab",
         "filename": "go/src/infra/tricium/service/gerrit-poller/handlers.go",
         "patchSetId": 5
@@ -108,6 +126,24 @@
       "side": 1,
       "message": "\u003e Two very good points! \n \u003e \n \u003e I assumed the wrong behavior for Gerrit paging. In your example, I mindlessly assumed that I would process 90-99 and then move up the poll pointer. With the reverse direction, I think a before pointer could be used in combination with an after pointer (from experimenting these seem to combine fine, again down to second and not further). \n \u003e \n \u003e So I think this faulty behavior could be replaced with a scheme where \u0027before\u0027 starts out from now(), and \u0027after\u0027 from timestamp of last seen change, then \u0027before\u0027 is moved down to the timestamp of the last seen change in the previous page (for the case where there are more pages).\n\nIn your algorithm you seem to read pages newest-to-oldest. The same can be achieved by using \"S\" query string parameter, but it would be simpler https://gerrit-review.googlesource.com/Documentation/rest-api-changes.html#list-changes\n\n \u003e \n \u003e Any time pointer has the problem of the second bucketing, so changes can be seen more than once.  Maybe some of this overlap can be allowed to fall through here and then handled later. Not sure the task queue deduping is the way. See my comment on default/handlers.go.\n\nyeah, it is not a big deal. This is a distributed system and duplicate messages are considered a norm",
       "parentUuid": "9c7dca55_8508848a",
+      "revId": "e8bb1f1def049810706439bed9531412a1204d1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3c45bf84_3e9c89f8",
+        "filename": "go/src/infra/tricium/service/gerrit-poller/handlers.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1159394
+      },
+      "writtenOn": "2016-10-17T18:56:25Z",
+      "side": 1,
+      "message": "OK. Looks like I should use the S option rather than implement the begin pointer logic I was trying to explain. I assume the use of S will skip entries from the start and allow callers to move down the list (wouldn\u0027t make sense otherwise I think).",
+      "parentUuid": "9c730bd0_88d3ffbe",
       "revId": "e8bb1f1def049810706439bed9531412a1204d1f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -290,6 +326,24 @@
     },
     {
       "key": {
+        "uuid": "bca52e1d_6b18a130",
+        "filename": "go/src/infra/tricium/service/gerrit-poller/handlers.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 274,
+      "author": {
+        "id": 1159394
+      },
+      "writtenOn": "2016-10-17T18:56:25Z",
+      "side": 1,
+      "message": "Sorry, haven\u0027t changed the code yet. The S option probably removes the need for a before pointer.",
+      "parentUuid": "9c730bd0_689c6bf9",
+      "revId": "e8bb1f1def049810706439bed9531412a1204d1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5c2a7261_a860fb04",
         "filename": "go/src/infra/tricium/service/gerrit-poller/handlers.go",
         "patchSetId": 5
@@ -448,6 +502,24 @@
       "side": 1,
       "message": "dunno, to me creating is about creating something in the data store, or a complex object in memory, but it is subjective (that\u0027s why nit). Feel free to just ack my nits without changing code",
       "parentUuid": "3cd3fe97_a77aca78",
+      "revId": "e8bb1f1def049810706439bed9531412a1204d1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bca52e1d_4b15e5f6",
+        "filename": "go/src/infra/tricium/service/gerrit-poller/handlers.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 336,
+      "author": {
+        "id": 1159394
+      },
+      "writtenOn": "2016-10-17T18:56:25Z",
+      "side": 1,
+      "message": "OK. Keeping this shorter name, because it\u0027s shorter.",
+      "parentUuid": "9c730bd0_882f7fbe",
       "revId": "e8bb1f1def049810706439bed9531412a1204d1f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
