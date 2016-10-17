@@ -24,7 +24,7 @@
     "cmd": [
       "python",
       "-u",
-      "[SLAVE_BUILD]/build/build/recipes.py",
+      "[SLAVE_BUILD]/build/build/scripts/slave/recipes.py",
       "--use-bootstrap",
       "-O",
       "depot_tools=[SLAVE_BUILD]/depot_tools/depot_tools",
