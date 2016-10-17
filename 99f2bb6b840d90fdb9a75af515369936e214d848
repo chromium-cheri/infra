@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "9c730bd0_686d4be6",
+        "filename": "appengine/monorail/framework/servlet.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 409,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2016-10-17T17:15:06Z",
+      "side": 1,
+      "message": "If someone views one page and gets a 500 and does not try again or try any other URLs or anything, then I think that should not count as a visit because the user did not see any content that is key to how they participate in the project.",
+      "parentUuid": "9c730bd0_a88cc319",
+      "revId": "99f2bb6b840d90fdb9a75af515369936e214d848",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9c730bd0_28c75332",
         "filename": "appengine/monorail/proto/user_pb2.py",
         "patchSetId": 1
@@ -30,6 +48,24 @@
       "writtenOn": "2016-10-17T16:43:53Z",
       "side": 1,
       "message": "Have you confirmed that AppEngine actually does receive bounces and can process them? If not, I wouldn\u0027t add this until we\u0027ve confirmed that doing so will be possible.",
+      "revId": "99f2bb6b840d90fdb9a75af515369936e214d848",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9c730bd0_c867b7fe",
+        "filename": "appengine/monorail/proto/user_pb2.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2016-10-17T17:15:06Z",
+      "side": 1,
+      "message": "It looks possible.  I recently landed a CL to start logging bounces.  There are docs that say it is possible:\nhttps://cloud.google.com/appengine/docs/python/mail/bounce",
+      "parentUuid": "9c730bd0_28c75332",
       "revId": "99f2bb6b840d90fdb9a75af515369936e214d848",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
