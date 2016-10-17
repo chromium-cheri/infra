@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "9c730bd0_68e46bca",
+        "filename": "go/src/infra/tricium/service/default/handlers.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2016-10-17T17:06:52Z",
+      "side": 1,
+      "message": "You can always not specify the name if you explicitly want to avoid deduplication. Alternatively you can add a random string so you can still can tell what  CL this task is about by looking at task name",
+      "parentUuid": "7cdd769f_2cb6bbd3",
+      "revId": "e8bb1f1def049810706439bed9531412a1204d1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5c2a7261_c8228fab",
         "filename": "go/src/infra/tricium/service/gerrit-poller/handlers.go",
         "patchSetId": 5
@@ -72,6 +90,24 @@
       "side": 1,
       "message": "Two very good points! \n\nI assumed the wrong behavior for Gerrit paging. In your example, I mindlessly assumed that I would process 90-99 and then move up the poll pointer. With the reverse direction, I think a before pointer could be used in combination with an after pointer (from experimenting these seem to combine fine, again down to second and not further). \n\nSo I think this faulty behavior could be replaced with a scheme where \u0027before\u0027 starts out from now(), and \u0027after\u0027 from timestamp of last seen change, then \u0027before\u0027 is moved down to the timestamp of the last seen change in the previous page (for the case where there are more pages).\n\nAny time pointer has the problem of the second bucketing, so changes can be seen more than once.  Maybe some of this overlap can be allowed to fall through here and then handled later. Not sure the task queue deduping is the way. See my comment on default/handlers.go.",
       "parentUuid": "5c2a7261_c8228fab",
+      "revId": "e8bb1f1def049810706439bed9531412a1204d1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9c730bd0_88d3ffbe",
+        "filename": "go/src/infra/tricium/service/gerrit-poller/handlers.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2016-10-17T17:06:52Z",
+      "side": 1,
+      "message": "\u003e Two very good points! \n \u003e \n \u003e I assumed the wrong behavior for Gerrit paging. In your example, I mindlessly assumed that I would process 90-99 and then move up the poll pointer. With the reverse direction, I think a before pointer could be used in combination with an after pointer (from experimenting these seem to combine fine, again down to second and not further). \n \u003e \n \u003e So I think this faulty behavior could be replaced with a scheme where \u0027before\u0027 starts out from now(), and \u0027after\u0027 from timestamp of last seen change, then \u0027before\u0027 is moved down to the timestamp of the last seen change in the previous page (for the case where there are more pages).\n\nIn your algorithm you seem to read pages newest-to-oldest. The same can be achieved by using \"S\" query string parameter, but it would be simpler https://gerrit-review.googlesource.com/Documentation/rest-api-changes.html#list-changes\n\n \u003e \n \u003e Any time pointer has the problem of the second bucketing, so changes can be seen more than once.  Maybe some of this overlap can be allowed to fall through here and then handled later. Not sure the task queue deduping is the way. See my comment on default/handlers.go.\n\nyeah, it is not a big deal. This is a distributed system and duplicate messages are considered a norm",
+      "parentUuid": "9c7dca55_8508848a",
       "revId": "e8bb1f1def049810706439bed9531412a1204d1f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -183,6 +219,24 @@
     },
     {
       "key": {
+        "uuid": "9c730bd0_887a1fdf",
+        "filename": "go/src/infra/tricium/service/gerrit-poller/handlers.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2016-10-17T17:06:52Z",
+      "side": 1,
+      "message": "LG",
+      "parentUuid": "3c45bf84_be1ed9d3",
+      "revId": "e8bb1f1def049810706439bed9531412a1204d1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5c2a7261_88ded760",
         "filename": "go/src/infra/tricium/service/gerrit-poller/handlers.go",
         "patchSetId": 5
@@ -212,6 +266,24 @@
       "side": 1,
       "message": "I think you are right and this code is simpler which is always better.\n\nTo handle the paging correctly I think I\u0027ll switch to a scheme with a \u0027before\u0027 and \u0027after\u0027 pointer, storing a seen revision for each and using both of those to filter out seen changes here. The added pointer will double the code here but it will be simple as it\u0027s two pointers and a list, rather than two pointers with two lists and then an additional list (that is this scheme doubled to handle the \u0027before\u0027 pointer).",
       "parentUuid": "5c2a7261_88ded760",
+      "revId": "e8bb1f1def049810706439bed9531412a1204d1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9c730bd0_689c6bf9",
+        "filename": "go/src/infra/tricium/service/gerrit-poller/handlers.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 274,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2016-10-17T17:06:52Z",
+      "side": 1,
+      "message": "to be honest, this looks even more complicated. Also I am not sure what will you store as \"before\" pointer. In your algorithm description earlier you said that you will use now() initially every time you query.",
+      "parentUuid": "7c82d683_c41b7088",
       "revId": "e8bb1f1def049810706439bed9531412a1204d1f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -358,6 +430,24 @@
       "side": 1,
       "message": "Renamed, but isn\u0027t a string created?",
       "parentUuid": "5c2a7261_28f24b5f",
+      "revId": "e8bb1f1def049810706439bed9531412a1204d1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9c730bd0_882f7fbe",
+        "filename": "go/src/infra/tricium/service/gerrit-poller/handlers.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 336,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2016-10-17T17:06:52Z",
+      "side": 1,
+      "message": "dunno, to me creating is about creating something in the data store, or a complex object in memory, but it is subjective (that\u0027s why nit). Feel free to just ack my nits without changing code",
+      "parentUuid": "3cd3fe97_a77aca78",
       "revId": "e8bb1f1def049810706439bed9531412a1204d1f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
