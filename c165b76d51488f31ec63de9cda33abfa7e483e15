@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9c730bd0_88c0df89",
+        "filename": "go/src/infra/tricium/service/gerrit-poller/handlers.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2016-10-17T17:17:13Z",
+      "side": 1,
+      "message": "since you switched to now() as timestamp of the most recently polled revision, this loop will find nothing initially and will save nothing to the datastore, so next time it checks from now() again and may not find anything again, even though there may be changes between the first and second nows\n\nI think we need to change \"timestamp of most recently discovered revision\" to \"timestamp of last poll\" and save the latter here. In this case you won\u0027t have this problem",
+      "revId": "c165b76d51488f31ec63de9cda33abfa7e483e15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
