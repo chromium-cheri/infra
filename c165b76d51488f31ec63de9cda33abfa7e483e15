@@ -16,6 +16,24 @@
       "revId": "c165b76d51488f31ec63de9cda33abfa7e483e15",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bca52e1d_8b47cd07",
+        "filename": "go/src/infra/tricium/service/gerrit-poller/handlers.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1159394
+      },
+      "writtenOn": "2016-10-17T19:03:42Z",
+      "side": 1,
+      "message": "Agreed. I\u0027ll add this with other changes in the next patch set.",
+      "parentUuid": "9c730bd0_88c0df89",
+      "revId": "c165b76d51488f31ec63de9cda33abfa7e483e15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
