@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9c730bd0_a88cc319",
+        "filename": "appengine/monorail/framework/servlet.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 409,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2016-10-17T16:43:53Z",
+      "side": 1,
+      "message": "So we won\u0027t record the visit time if the user gets a 500? Seems like this could be the first line in this stanza if we want. But also it probably doesn\u0027t matter much.",
+      "revId": "99f2bb6b840d90fdb9a75af515369936e214d848",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9c730bd0_28c75332",
+        "filename": "appengine/monorail/proto/user_pb2.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2016-10-17T16:43:53Z",
+      "side": 1,
+      "message": "Have you confirmed that AppEngine actually does receive bounces and can process them? If not, I wouldn\u0027t add this until we\u0027ve confirmed that doing so will be possible.",
+      "revId": "99f2bb6b840d90fdb9a75af515369936e214d848",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
