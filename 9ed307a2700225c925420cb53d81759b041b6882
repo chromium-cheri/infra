@@ -57,6 +57,24 @@
       "revId": "9ed307a2700225c925420cb53d81759b041b6882",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fcf8878b_00b05628",
+        "filename": "go/src/infra/monitoring/dispatcher/dispatcher.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 282,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2016-10-18T03:45:08Z",
+      "side": 1,
+      "message": "our appengine apps (both sheriff-o-matic and monorail at least) configure their tsmon metrics to distinguish between prod and staging based on service_name, rather than job_name. That\u0027s how chrome infra\u0027s appengine viceroy templates work, anyways.\n\nI can see the logic behind doing it the way you suggest, but it doesn\u0027t seem consistent with how we\u0027ve done it elsewhere already.",
+      "parentUuid": "fcf8878b_a08ce2c2",
+      "revId": "9ed307a2700225c925420cb53d81759b041b6882",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
