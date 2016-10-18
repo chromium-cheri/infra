@@ -75,6 +75,24 @@
       "revId": "9ed307a2700225c925420cb53d81759b041b6882",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fcf8878b_53f073e7",
+        "filename": "go/src/infra/monitoring/dispatcher/dispatcher.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 282,
+      "author": {
+        "id": 1148599
+      },
+      "writtenOn": "2016-10-18T18:29:19Z",
+      "side": 1,
+      "message": "I would agree with dave in general, but if this is what we\u0027re doing with our other apps, i\u0027ll follow that convention I guess?\n\nUploaded https://chromereviews.googleplex.com/523527016 for the recipe change. This change will just remove the defaults.",
+      "parentUuid": "fcf8878b_00b05628",
+      "revId": "9ed307a2700225c925420cb53d81759b041b6882",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
