@@ -273,12 +273,17 @@ func main() {
 
 	tsFlags := tsmon.NewFlags()
 	tsFlags.Target.TargetType = "task"
-	tsFlags.Target.TaskJobName = "alerts-dispatcher"
-	tsFlags.Target.TaskServiceName = "alerts-dispatcher"
 	tsFlags.Flush = "auto"
 
 	tsFlags.Register(flag.CommandLine)
 	flag.Parse()
+
+	if tsFlags.Target.TaskJobName == "" {
+		tsFlags.Target.TaskJobName = "alerts-dispatcher-staging"
+	}
+	if tsFlags.Target.TaskServiceName == "" {
+		tsFlags.Target.TaskServiceName = "alerts-dispatcher-staging"
+	}
 
 	if *snapshot != "" && *replay != "" {
 		errLog.Printf("Cannot use snapshot and replay flags at the same time.")
