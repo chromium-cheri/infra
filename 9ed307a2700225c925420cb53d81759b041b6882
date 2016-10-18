@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "fcf8878b_008a16a5",
+        "filename": "go/src/infra/monitoring/dispatcher/dispatcher.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 281,
+      "author": {
+        "id": 1131920
+      },
+      "writtenOn": "2016-10-18T01:55:11Z",
+      "side": 1,
+      "message": "How about just leaving TaskJobName unset with no default, and requiring it to be set via a flag.",
+      "range": {
+        "startLine": 281,
+        "startChar": 19,
+        "endLine": 281,
+        "endChar": 30
+      },
+      "revId": "9ed307a2700225c925420cb53d81759b041b6882",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fcf8878b_80de06f6",
         "filename": "go/src/infra/monitoring/dispatcher/dispatcher.go",
         "patchSetId": 1
@@ -13,6 +36,24 @@
       "writtenOn": "2016-10-18T01:02:35Z",
       "side": 1,
       "message": "You can leave this alone since we\u0027ll filter on the task service name instead.",
+      "revId": "9ed307a2700225c925420cb53d81759b041b6882",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fcf8878b_a08ce2c2",
+        "filename": "go/src/infra/monitoring/dispatcher/dispatcher.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 282,
+      "author": {
+        "id": 1131920
+      },
+      "writtenOn": "2016-10-18T01:55:11Z",
+      "side": 1,
+      "message": "Actually I\u0027d do this the other way around - set the service name to \"alerts-dispatcher\" and then make job name either \"prod\" or \"staging\"",
+      "parentUuid": "fcf8878b_80de06f6",
       "revId": "9ed307a2700225c925420cb53d81759b041b6882",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
