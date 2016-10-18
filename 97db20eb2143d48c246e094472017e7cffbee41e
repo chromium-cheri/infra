@@ -72,6 +72,24 @@
     },
     {
       "key": {
+        "uuid": "9c730bd0_d968f314",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/elements/som-app.html",
+        "patchSetId": 5
+      },
+      "lineNbr": 360,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2016-10-18T00:44:36Z",
+      "side": 1,
+      "message": "I ended up just moving all of them together at once since they share a lot of code that would feel silly to duplicate (some functions and CSS styles). I ended up stripping down som-annotation-manager-behavior to stuff that was used in som-app as well, mostly to make sure annotations were only fetched and computed in one element (som-annotations) and shared between.",
+      "parentUuid": "3c269fad_f6a96067",
+      "revId": "97db20eb2143d48c246e094472017e7cffbee41e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5c899276_ca0407f4",
         "filename": "go/src/infra/appengine/sheriff-o-matic/elements/som-app.html",
         "patchSetId": 5
@@ -125,6 +143,24 @@
     },
     {
       "key": {
+        "uuid": "9c730bd0_f9b7f789",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/elements/som-app.html",
+        "patchSetId": 5
+      },
+      "lineNbr": 1007,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2016-10-18T00:44:36Z",
+      "side": 1,
+      "message": "You\u0027re right that this was missing! But even after I added this, it\u0027s still getting a null in the tests, so I left this for now. :|",
+      "parentUuid": "dc182371_539b8450",
+      "revId": "97db20eb2143d48c246e094472017e7cffbee41e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5c899276_6aeabb02",
         "filename": "go/src/infra/appengine/sheriff-o-matic/elements/som-app.html",
         "patchSetId": 5
@@ -153,6 +189,24 @@
       "writtenOn": "2016-10-14T19:59:18Z",
       "side": 1,
       "message": "Sorry, I meant the comment should end with a period.",
+      "parentUuid": "5c899276_6aeabb02",
+      "revId": "97db20eb2143d48c246e094472017e7cffbee41e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fcf8878b_95980661",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/elements/som-app.html",
+        "patchSetId": 5
+      },
+      "lineNbr": 1025,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2016-10-18T00:44:36Z",
+      "side": 1,
+      "message": "Thanks for clarifying! Added a period. Also, I thought I responded to this earlier haha.",
       "parentUuid": "5c899276_6aeabb02",
       "revId": "97db20eb2143d48c246e094472017e7cffbee41e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
@@ -294,6 +348,24 @@
       "side": 1,
       "message": "Like the other comment, sorry I was vague: comment should end in punctuation (unlike error messages! :)",
       "parentUuid": "dc6f42aa_54c2ac9c",
+      "revId": "97db20eb2143d48c246e094472017e7cffbee41e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9c730bd0_393faf20",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/model.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2016-10-18T00:44:36Z",
+      "side": 1,
+      "message": "Ahh, I see! Thanks for clarifying. I will add the comment back then. :)",
+      "parentUuid": "dc182371_73bd60a0",
       "revId": "97db20eb2143d48c246e094472017e7cffbee41e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
