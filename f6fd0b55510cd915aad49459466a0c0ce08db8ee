@@ -1,0 +1,157 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fcf8878b_c7b13de8",
+        "filename": "appengine/monorail/features/hotlistissues.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2016-10-18T23:58:13Z",
+      "side": 1,
+      "message": "You will need related_issues if the user is displaying a column for BlockedOn or Blocking or MergedInto.  Issues reference related issues by global issue_id, however in the UI we show issues by their local_id or project_name:local_id.  This dict allows for that mapping.  It\u0027s OK to leave it as a TODO, but it should be a dict rather than a list.",
+      "revId": "f6fd0b55510cd915aad49459466a0c0ce08db8ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fcf8878b_67a84977",
+        "filename": "appengine/monorail/features/hotlistissues.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2016-10-18T23:58:13Z",
+      "side": 1,
+      "message": "You might be able to avoid this if-statement and the else clause if all the functions that you are calling do the right thing when given an empty list.",
+      "revId": "f6fd0b55510cd915aad49459466a0c0ce08db8ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fcf8878b_620b1798",
+        "filename": "appengine/monorail/features/hotlistissues.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2016-10-18T23:58:13Z",
+      "side": 1,
+      "message": "Is hotlist_has_any_issues used in any template?  I think you could always do [if-any table_data] instead.",
+      "revId": "f6fd0b55510cd915aad49459466a0c0ce08db8ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fcf8878b_a2c7bf2f",
+        "filename": "appengine/monorail/features/hotlistissues.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2016-10-18T23:58:13Z",
+      "side": 1,
+      "message": "Please use \"cnxn\" for the DB connection.",
+      "revId": "f6fd0b55510cd915aad49459466a0c0ce08db8ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fcf8878b_82cc4355",
+        "filename": "appengine/monorail/features/hotlistissues.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2016-10-18T23:58:13Z",
+      "side": 1,
+      "message": "Use two blank lines between top-level classes and functions.",
+      "revId": "f6fd0b55510cd915aad49459466a0c0ce08db8ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fcf8878b_22290ffd",
+        "filename": "appengine/monorail/templates/features/hotlist-issues-page.ezt",
+        "patchSetId": 12
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2016-10-18T23:58:13Z",
+      "side": 1,
+      "message": "I think these need relative paths to reference the file in a different directory.  E.g., [include \"../tracker/issue-list-controls-top.ezt\"]",
+      "revId": "f6fd0b55510cd915aad49459466a0c0ce08db8ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fcf8878b_c21bebe2",
+        "filename": "appengine/monorail/templates/features/hotlist-issues-page.ezt",
+        "patchSetId": 12
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2016-10-18T23:58:13Z",
+      "side": 1,
+      "message": "This needs to reference your new file: hotlist-issues-body.ezt.",
+      "revId": "f6fd0b55510cd915aad49459466a0c0ce08db8ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fcf8878b_c2300b4d",
+        "filename": "appengine/monorail/templates/features/issue-hovercard.ezt",
+        "patchSetId": 12
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2016-10-18T23:58:13Z",
+      "side": 1,
+      "message": "Can we avoid creating this file and just reference the one in ../tracker/issue-hovercard.ezt?  Also, the same for all the top-controls, bottom-controls, list JS, menus, etc.",
+      "revId": "f6fd0b55510cd915aad49459466a0c0ce08db8ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fcf8878b_e2ba6774",
+        "filename": "appengine/monorail/templates/features/issue-list-body.ezt",
+        "patchSetId": 12
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2016-10-18T23:58:13Z",
+      "side": 1,
+      "message": "It looks like you have issue-list-body.ezt and hotlist-issues-body.ezt that do the same thing.  I would go with just hotlist-issues-body.",
+      "revId": "f6fd0b55510cd915aad49459466a0c0ce08db8ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
