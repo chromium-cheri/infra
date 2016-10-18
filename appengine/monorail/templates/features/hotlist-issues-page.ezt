@@ -30,6 +30,33 @@
 </tbody>
 </table>
 
+<div id="colcontrol">
+
+  [include "issue-list-controls-top.ezt"]
+
+  [include "issue-hovercard.ezt"] [# TODO(jojwang): no hovercard appears right now]
+
+  <div id="cursorarea">
+  <table cellspacing="0" cellpadding="2" border="0" class="results striped" id="resultstable" width="100%">
+    [include "issue-list-body.ezt"]
+  </table>
+  </div>
+
+  [include "issue-list-controls-bottom.ezt"]
+  [for panels]
+    [include "issue-list-menus.ezt"]
+  [end]
+</div>
+
+[include "../framework/footer-script.ezt"]
+[include "issue-list-js.ezt"]
+
+<script type="text/javascript" nonce="[nonce]">
+runOnLoad(function() {
+  _onload();
+});
+</script>
+
 [#TODO(jojwang):make pretty]
 
 [include "../framework/master-footer.ezt"]
