@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fcf8878b_80de06f6",
+        "filename": "go/src/infra/monitoring/dispatcher/dispatcher.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 282,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2016-10-18T01:02:35Z",
+      "side": 1,
+      "message": "You can leave this alone since we\u0027ll filter on the task service name instead.",
+      "revId": "9ed307a2700225c925420cb53d81759b041b6882",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
