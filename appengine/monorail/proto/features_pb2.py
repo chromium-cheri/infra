@@ -40,6 +40,8 @@ class Hotlist(messages.Message):
 
   # The default columns to show on hotlist issues page
   default_col_spec = messages.StringField(11, default='')
+  # TODO(jojwang): I don't think default should be set here. But I don't
+  # any better right now
 
 
 def MakeHotlist(name, iid_rank_pairs=None, **kwargs):
