@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9c714b5a_893ff9ce",
+        "filename": "appengine/monorail/tools/backfill-last-visit-timestamp.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2016-10-19T23:26:25Z",
+      "side": 1,
+      "message": "Does MySQL do the GROUP BY before doing MAX()? I\u0027ve been bitten by that before (either MySQL or dremel did the opposite of what I expected in a similar situation, but that may have involved a join). I guess if it was wrong here you\u0027d end up giving everybody the same last_visit_timestamp and I assume that\u0027s not the case.",
+      "revId": "db033afe1262e95241f821562d86b6d1db017565",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
