@@ -16,6 +16,24 @@
       "revId": "db033afe1262e95241f821562d86b6d1db017565",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9c714b5a_89e93903",
+        "filename": "appengine/monorail/tools/backfill-last-visit-timestamp.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2016-10-19T23:33:03Z",
+      "side": 1,
+      "message": "The MAX() function gives the maximum value within each group.  Yep, I tested it locally and it seems to work.  Here\u0027s an example I found that also agrees with that understanding:\nhttps://www.tutorialspoint.com/mysql/mysql-max-function.htm",
+      "parentUuid": "9c714b5a_893ff9ce",
+      "revId": "db033afe1262e95241f821562d86b6d1db017565",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
