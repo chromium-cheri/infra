@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fcf8878b_3d4bf077",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/elements/som-annotations.html",
+        "patchSetId": 1
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2016-10-19T01:28:13Z",
+      "side": 1,
+      "message": "_computeHideDeleteComment?",
+      "range": {
+        "startLine": 120,
+        "startChar": 25,
+        "endLine": 120,
+        "endChar": 52
+      },
+      "revId": "7cfc1880b3c1d4eb900a6a6855183eeedf98e129",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
