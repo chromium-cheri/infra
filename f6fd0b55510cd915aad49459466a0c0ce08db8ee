@@ -36,6 +36,29 @@
     },
     {
       "key": {
+        "uuid": "fcf8878b_22d2afe6",
+        "filename": "appengine/monorail/features/hotlistissues.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2016-10-19T16:10:00Z",
+      "side": 1,
+      "message": "done?",
+      "range": {
+        "startLine": 92,
+        "startChar": 6,
+        "endLine": 92,
+        "endChar": 51
+      },
+      "revId": "f6fd0b55510cd915aad49459466a0c0ce08db8ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fcf8878b_620b1798",
         "filename": "appengine/monorail/features/hotlistissues.py",
         "patchSetId": 12
@@ -64,6 +87,23 @@
       "writtenOn": "2016-10-18T23:58:13Z",
       "side": 1,
       "message": "Please use \"cnxn\" for the DB connection.",
+      "revId": "f6fd0b55510cd915aad49459466a0c0ce08db8ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fcf8878b_5efd13ff",
+        "filename": "appengine/monorail/features/hotlistissues.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2016-10-19T16:10:00Z",
+      "side": 1,
+      "message": "doc?",
       "revId": "f6fd0b55510cd915aad49459466a0c0ce08db8ee",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -149,6 +189,40 @@
       "writtenOn": "2016-10-18T23:58:13Z",
       "side": 1,
       "message": "It looks like you have issue-list-body.ezt and hotlist-issues-body.ezt that do the same thing.  I would go with just hotlist-issues-body.",
+      "revId": "f6fd0b55510cd915aad49459466a0c0ce08db8ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fcf8878b_be407750",
+        "filename": "appengine/monorail/templates/features/issue-list-menus.ezt",
+        "patchSetId": 12
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2016-10-19T16:10:00Z",
+      "side": 1,
+      "message": "indentation looks off. HTML style is two spaces per indent.",
+      "revId": "f6fd0b55510cd915aad49459466a0c0ce08db8ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fcf8878b_de56231b",
+        "filename": "appengine/monorail/templates/features/issue-list-menus.ezt",
+        "patchSetId": 12
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2016-10-19T16:10:00Z",
+      "side": 1,
+      "message": "use css padding instead of leading \u0026nbsp;s?",
       "revId": "f6fd0b55510cd915aad49459466a0c0ce08db8ee",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
