@@ -376,6 +376,24 @@
     },
     {
       "key": {
+        "uuid": "9c894b41_5d96dbd7",
+        "filename": "appengine/monorail/templates/features/issue-hovercard.ezt",
+        "patchSetId": 12
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2016-10-19T23:00:32Z",
+      "side": 1,
+      "message": "If you want to pass though an \"empty\" page_perms value, you could use:\npage_perms \u003d template_helpers.EZTItem(EditIssue\u003dNone)\nand other keyword args \u003dNone for all the permissions that top-controls.ezt looks for.\n\nYou could pass True for is_cross_project to make the list always show project_name:local_id in the issue ID column.\n\nOr, to visually streamline the ID column in the case where all issues come from \nthe same project, you could set is_cross_project like:\nis_cross_project \u003d len(hotlist_issues_project_ids) \u003e 1\nand then in the page_data return result include an item like:\n  \u0027is_cross_project\u0027: ezt.Boolean(is_cross_project)",
+      "parentUuid": "fcf8878b_987cab9b",
+      "revId": "f6fd0b55510cd915aad49459466a0c0ce08db8ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fcf8878b_e2ba6774",
         "filename": "appengine/monorail/templates/features/issue-list-body.ezt",
         "patchSetId": 12
