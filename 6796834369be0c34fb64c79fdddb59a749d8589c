@@ -1,0 +1,421 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9c714b5a_ddf7eb1e",
+        "filename": "go/src/infra/tricium/service/gerrit-poller/handlers.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2016-10-20T18:00:15Z",
+      "side": 1,
+      "message": "why two things instead of one \"time of last successful poll\"",
+      "revId": "6796834369be0c34fb64c79fdddb59a749d8589c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9c714b5a_1d54a310",
+        "filename": "go/src/infra/tricium/service/gerrit-poller/handlers.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2016-10-20T18:00:15Z",
+      "side": 1,
+      "message": "I wonder if we can define a new struct that contains a map and implement IPropertyLoadSaver and then use the struct as type of TrackedChanges. In this case you don\u0027t have to implement IPropertyLoadSaver in GerritProject where we have to copy all property values manually",
+      "revId": "6796834369be0c34fb64c79fdddb59a749d8589c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9c714b5a_dd6ccbec",
+        "filename": "go/src/infra/tricium/service/gerrit-poller/handlers.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2016-10-20T18:00:15Z",
+      "side": 1,
+      "message": "i think this needs gofmt",
+      "revId": "6796834369be0c34fb64c79fdddb59a749d8589c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9c714b5a_5d61bbec",
+        "filename": "go/src/infra/tricium/service/gerrit-poller/handlers.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2016-10-20T18:00:15Z",
+      "side": 1,
+      "message": "if p.LastPoll.IsZero() {",
+      "revId": "6796834369be0c34fb64c79fdddb59a749d8589c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9c714b5a_588309eb",
+        "filename": "go/src/infra/tricium/service/gerrit-poller/handlers.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2016-10-20T18:00:15Z",
+      "side": 1,
+      "message": "typo",
+      "range": {
+        "startLine": 175,
+        "startChar": 18,
+        "endLine": 175,
+        "endChar": 27
+      },
+      "revId": "6796834369be0c34fb64c79fdddb59a749d8589c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9c714b5a_182ef1ed",
+        "filename": "go/src/infra/tricium/service/gerrit-poller/handlers.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2016-10-20T18:00:15Z",
+      "side": 1,
+      "message": "also it is assumed to be non-empty",
+      "range": {
+        "startLine": 229,
+        "startChar": 40,
+        "endLine": 229,
+        "endChar": 53
+      },
+      "revId": "6796834369be0c34fb64c79fdddb59a749d8589c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9c714b5a_584d49dd",
+        "filename": "go/src/infra/tricium/service/gerrit-poller/handlers.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2016-10-20T18:00:15Z",
+      "side": 1,
+      "message": "i think it is better to use []*common.AnalysisTask\nit would avoid copying all tasks when returning and when appending (when buffer is not enough)",
+      "range": {
+        "startLine": 232,
+        "startChar": 83,
+        "endLine": 232,
+        "endChar": 104
+      },
+      "revId": "6796834369be0c34fb64c79fdddb59a749d8589c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9c714b5a_d874d9f5",
+        "filename": "go/src/infra/tricium/service/gerrit-poller/handlers.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2016-10-20T18:00:15Z",
+      "side": 1,
+      "message": "majority of what this function does it create analysis task and in addition to that it makes these two mutations to p\n\ni think this function would have a clearer purpose if it only created tasks and the caller can do these two mutations.\n\nalso in this case it would not have to assume that changes is not empty",
+      "revId": "6796834369be0c34fb64c79fdddb59a749d8589c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9c714b5a_1d3a638c",
+        "filename": "go/src/infra/tricium/service/gerrit-poller/handlers.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 291,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2016-10-20T18:00:15Z",
+      "side": 1,
+      "message": "here too",
+      "range": {
+        "startLine": 291,
+        "startChar": 57,
+        "endLine": 291,
+        "endChar": 58
+      },
+      "revId": "6796834369be0c34fb64c79fdddb59a749d8589c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9c714b5a_7d991f63",
+        "filename": "go/src/infra/tricium/service/gerrit-poller/handlers.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 327,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2016-10-20T18:00:15Z",
+      "side": 1,
+      "message": "nit: more \u003d len(changes) \u003e 0 \u0026\u0026 ....",
+      "revId": "6796834369be0c34fb64c79fdddb59a749d8589c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9c714b5a_f8a0bd2e",
+        "filename": "go/src/infra/tricium/service/gerrit-poller/handlers.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 339,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2016-10-20T18:00:15Z",
+      "side": 1,
+      "message": "nit: inconsistent use of Set and Add",
+      "range": {
+        "startLine": 339,
+        "startChar": 4,
+        "endLine": 339,
+        "endChar": 7
+      },
+      "revId": "6796834369be0c34fb64c79fdddb59a749d8589c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9c714b5a_989501cc",
+        "filename": "go/src/infra/tricium/service/gerrit-poller/handlers.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 340,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2016-10-20T18:00:15Z",
+      "side": 1,
+      "message": "take a pointer so you don\u0027t copy it",
+      "range": {
+        "startLine": 340,
+        "startChar": 7,
+        "endLine": 340,
+        "endChar": 8
+      },
+      "revId": "6796834369be0c34fb64c79fdddb59a749d8589c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9c714b5a_fd98afc5",
+        "filename": "go/src/infra/tricium/service/gerrit-poller/handlers.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 370,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2016-10-20T18:00:15Z",
+      "side": 1,
+      "message": "you have three `return e, nil-or-err` here. it might be simpler to do `err \u003d nil` if it is ErrNoSuchEntity",
+      "revId": "6796834369be0c34fb64c79fdddb59a749d8589c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9c714b5a_fda66ff8",
+        "filename": "go/src/infra/tricium/service/gerrit-poller/handlers.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 375,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2016-10-20T18:00:15Z",
+      "side": 1,
+      "message": "please give a more meaningful name to \"s\" parameter. The query string parameter you send has a more meaningful name \"start\"",
+      "revId": "6796834369be0c34fb64c79fdddb59a749d8589c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9c714b5a_ddf28bc8",
+        "filename": "go/src/infra/tricium/service/gerrit-poller/handlers.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 378,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2016-10-20T18:00:15Z",
+      "side": 1,
+      "message": "sorry what is added manually? the last sentence may have a problem",
+      "range": {
+        "startLine": 377,
+        "startChar": 74,
+        "endLine": 378,
+        "endChar": 6
+      },
+      "revId": "6796834369be0c34fb64c79fdddb59a749d8589c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9c714b5a_9dfc139c",
+        "filename": "go/src/infra/tricium/service/gerrit-poller/handlers.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 383,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2016-10-20T18:00:15Z",
+      "side": 1,
+      "message": "you seem to claim that order of query string parameters is important? That sounds like a terrible oversight on Gerrit part. Is that so?\n\nIf not, I don\u0027t see why you can\u0027t do\nv[\"q\"] \u003d fmt.Sprintf(\"project:%s after:\\\"%s\\\"\", p.Project, p.LastPoll.Format(timeStampLayout)\nwhich is a more consistent use of url.Values",
+      "revId": "6796834369be0c34fb64c79fdddb59a749d8589c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9c714b5a_58b1c9c6",
+        "filename": "go/src/infra/tricium/service/gerrit-poller/handlers.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 391,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2016-10-20T18:00:15Z",
+      "side": 1,
+      "message": "comment does not say sorted how anymore",
+      "range": {
+        "startLine": 391,
+        "startChar": 17,
+        "endLine": 391,
+        "endChar": 23
+      },
+      "revId": "6796834369be0c34fb64c79fdddb59a749d8589c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9c714b5a_388ad5fd",
+        "filename": "go/src/infra/tricium/service/gerrit-poller/handlers.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 391,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2016-10-20T18:00:15Z",
+      "side": 1,
+      "message": "remove",
+      "range": {
+        "startLine": 391,
+        "startChar": 51,
+        "endLine": 391,
+        "endChar": 54
+      },
+      "revId": "6796834369be0c34fb64c79fdddb59a749d8589c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9c714b5a_d895b91c",
+        "filename": "go/src/infra/tricium/service/gerrit-poller/handlers.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 394,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2016-10-20T18:00:15Z",
+      "side": 1,
+      "message": "nit: poll.LastChangeID \u003d\u003d \"\"",
+      "range": {
+        "startLine": 394,
+        "startChar": 4,
+        "endLine": 394,
+        "endChar": 31
+      },
+      "revId": "6796834369be0c34fb64c79fdddb59a749d8589c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9c714b5a_38a1757b",
+        "filename": "go/src/infra/tricium/service/gerrit-poller/handlers.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 397,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2016-10-20T18:00:15Z",
+      "side": 1,
+      "message": "in my original code I went from the end because if there is a revision we already saw, it would be somewhere in the end\n\nif you want to go from the beginning, for-range loop would be a bit simpler",
+      "revId": "6796834369be0c34fb64c79fdddb59a749d8589c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9c714b5a_5d88db6e",
+        "filename": "go/src/infra/tricium/service/gerrit-poller/handlers.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 409,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2016-10-20T18:00:15Z",
+      "side": 1,
+      "message": "just return the returned error",
+      "revId": "6796834369be0c34fb64c79fdddb59a749d8589c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
