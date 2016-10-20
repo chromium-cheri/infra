@@ -19,6 +19,42 @@
     },
     {
       "key": {
+        "uuid": "9c714b5a_3d2ba7de",
+        "filename": "go/src/infra/monitoring/pubsubalerts/persistentstore.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2016-10-20T17:41:47Z",
+      "side": 1,
+      "message": "Removed",
+      "parentUuid": "fcf8878b_672a09b1",
+      "revId": "2c9673920da1bf5dd52589cbb6be153d0ad11d4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9c714b5a_1d2ee3ed",
+        "filename": "go/src/infra/monitoring/pubsubalerts/persistentstore.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2016-10-20T17:41:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fcf8878b_672a09b1",
+      "revId": "2c9673920da1bf5dd52589cbb6be153d0ad11d4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fcf8878b_8cb11c9c",
         "filename": "go/src/infra/monitoring/pubsubalerts/persistentstore.go",
         "patchSetId": 1
@@ -30,6 +66,24 @@
       "writtenOn": "2016-10-20T16:09:22Z",
       "side": 1,
       "message": "That\u0027s weird...... really? :/",
+      "revId": "2c9673920da1bf5dd52589cbb6be153d0ad11d4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9c714b5a_9db09397",
+        "filename": "go/src/infra/monitoring/pubsubalerts/persistentstore.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2016-10-20T17:41:47Z",
+      "side": 1,
+      "message": "no longer true. removed.",
+      "parentUuid": "fcf8878b_8cb11c9c",
       "revId": "2c9673920da1bf5dd52589cbb6be153d0ad11d4e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -53,6 +107,24 @@
     },
     {
       "key": {
+        "uuid": "9c714b5a_5dbbfb79",
+        "filename": "go/src/infra/monitoring/pubsubalerts/persistentstore.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2016-10-20T17:41:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fcf8878b_4ca7345f",
+      "revId": "2c9673920da1bf5dd52589cbb6be153d0ad11d4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fcf8878b_e9253220",
         "filename": "go/src/infra/monitoring/pubsubalerts/pubsub.go",
         "patchSetId": 1
@@ -64,6 +136,24 @@
       "writtenOn": "2016-10-20T16:09:22Z",
       "side": 1,
       "message": "https://godoc.org/github.com/luci/luci-go/common/data/stringset",
+      "revId": "2c9673920da1bf5dd52589cbb6be153d0ad11d4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9c714b5a_78d5adcd",
+        "filename": "go/src/infra/monitoring/pubsubalerts/pubsub.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2016-10-20T17:41:47Z",
+      "side": 1,
+      "message": "uhg. It\u0027s 10 lines of code. It does what it needs to do and doesn\u0027t add yet more luci dependencies.",
+      "parentUuid": "fcf8878b_e9253220",
       "revId": "2c9673920da1bf5dd52589cbb6be153d0ad11d4e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
