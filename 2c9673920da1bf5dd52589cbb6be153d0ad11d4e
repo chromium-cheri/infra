@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fcf8878b_672a09b1",
+        "filename": "go/src/infra/monitoring/pubsubalerts/persistentstore.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1148599
+      },
+      "writtenOn": "2016-10-20T16:09:22Z",
+      "side": 1,
+      "message": "Add a todo to use it? Or actually use it?",
+      "revId": "2c9673920da1bf5dd52589cbb6be153d0ad11d4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fcf8878b_8cb11c9c",
+        "filename": "go/src/infra/monitoring/pubsubalerts/persistentstore.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1148599
+      },
+      "writtenOn": "2016-10-20T16:09:22Z",
+      "side": 1,
+      "message": "That\u0027s weird...... really? :/",
+      "revId": "2c9673920da1bf5dd52589cbb6be153d0ad11d4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fcf8878b_4ca7345f",
+        "filename": "go/src/infra/monitoring/pubsubalerts/persistentstore.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1148599
+      },
+      "writtenOn": "2016-10-20T16:09:22Z",
+      "side": 1,
+      "message": "why run vs get all and assert there\u0027s only one?",
+      "revId": "2c9673920da1bf5dd52589cbb6be153d0ad11d4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fcf8878b_e9253220",
+        "filename": "go/src/infra/monitoring/pubsubalerts/pubsub.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1148599
+      },
+      "writtenOn": "2016-10-20T16:09:22Z",
+      "side": 1,
+      "message": "https://godoc.org/github.com/luci/luci-go/common/data/stringset",
+      "revId": "2c9673920da1bf5dd52589cbb6be153d0ad11d4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
