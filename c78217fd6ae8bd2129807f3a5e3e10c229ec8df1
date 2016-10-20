@@ -25,6 +25,24 @@
     },
     {
       "key": {
+        "uuid": "1c8e3bb3_9d7463f5",
+        "filename": "go/src/infra/tools/kitchen/cook.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2016-10-20T23:28:53Z",
+      "side": 1,
+      "message": "Done here and in flag help",
+      "parentUuid": "1c8e3bb3_9d6e2372",
+      "revId": "c78217fd6ae8bd2129807f3a5e3e10c229ec8df1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9c822b81_81fdda4b",
         "filename": "go/src/infra/tools/kitchen/cook.go",
         "patchSetId": 1
@@ -36,6 +54,24 @@
       "writtenOn": "2016-10-20T22:53:39Z",
       "side": 1,
       "message": "do you need to fmt.Errorf here?",
+      "revId": "c78217fd6ae8bd2129807f3a5e3e10c229ec8df1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1c8e3bb3_dd7eebd2",
+        "filename": "go/src/infra/tools/kitchen/cook.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2016-10-20T23:28:53Z",
+      "side": 1,
+      "message": "removed",
+      "parentUuid": "9c822b81_81fdda4b",
       "revId": "c78217fd6ae8bd2129807f3a5e3e10c229ec8df1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
