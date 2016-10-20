@@ -25,6 +25,24 @@
     },
     {
       "key": {
+        "uuid": "9c714b5a_49eee1d8",
+        "filename": "go/src/infra/crimson/server/crimsondb/crimsondb.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1116444
+      },
+      "writtenOn": "2016-10-20T01:59:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9c730bd0_f318703a",
+      "revId": "e272cc8b16d6228fe6c10afea5b0368c403ee69e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9c730bd0_3346e81d",
         "filename": "go/src/infra/crimson/server/crimsondb/crimsondb.go",
         "patchSetId": 2
@@ -42,6 +60,24 @@
         "endLine": 51,
         "endChar": 16
       },
+      "revId": "e272cc8b16d6228fe6c10afea5b0368c403ee69e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9c714b5a_acf0cb75",
+        "filename": "go/src/infra/crimson/server/crimsondb/crimsondb.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1116444
+      },
+      "writtenOn": "2016-10-20T01:59:07Z",
+      "side": 1,
+      "message": "Great suggestion, thanks! This is much cleaner. Done.",
+      "parentUuid": "9c730bd0_3346e81d",
       "revId": "e272cc8b16d6228fe6c10afea5b0368c403ee69e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -71,6 +107,24 @@
     },
     {
       "key": {
+        "uuid": "9c714b5a_6c03b372",
+        "filename": "go/src/infra/crimson/server/crimsondb/crimsondb.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1116444
+      },
+      "writtenOn": "2016-10-20T01:59:07Z",
+      "side": 1,
+      "message": "Indeed, renamed to withLockedTable.",
+      "parentUuid": "9c730bd0_93f814a9",
+      "revId": "e272cc8b16d6228fe6c10afea5b0368c403ee69e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9c730bd0_53027cb8",
         "filename": "go/src/infra/crimson/server/crimsondb/crimsondb.go",
         "patchSetId": 2
@@ -88,6 +142,24 @@
         "endLine": 69,
         "endChar": 40
       },
+      "revId": "e272cc8b16d6228fe6c10afea5b0368c403ee69e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9c714b5a_0996a932",
+        "filename": "go/src/infra/crimson/server/crimsondb/crimsondb.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1116444
+      },
+      "writtenOn": "2016-10-20T01:59:07Z",
+      "side": 1,
+      "message": "The transaction per se is actually inactive at this point, because LOCK TABLES implicitly commits any outstanding transaction. So both Commit() and Rollback() are no-ops; but I\u0027m calling them anyway just to be sure, in case LOCK TABLES failed and transaction is still active.\n\nUNLOCK TABLES, on the other hand, is absolutely necessary because otherwise this would lock *all* tables for all connections, until this connection is reset. It is a no-op in case LOCK TABLES didn\u0027t actually lock anything.\n\nThe only reason I\u0027m using a \"transaction\" is because that\u0027s the only way in database/sql to get a stateful connection. I have this in comments above LOCK TABLES - LMK if they are not sufficient.",
+      "parentUuid": "9c730bd0_53027cb8",
       "revId": "e272cc8b16d6228fe6c10afea5b0368c403ee69e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -117,6 +189,24 @@
     },
     {
       "key": {
+        "uuid": "9c714b5a_e9c55549",
+        "filename": "go/src/infra/crimson/server/crimsondb/crimsondb.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1116444
+      },
+      "writtenOn": "2016-10-20T01:59:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9c730bd0_f30630ca",
+      "revId": "e272cc8b16d6228fe6c10afea5b0368c403ee69e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9c730bd0_4ef72f1e",
         "filename": "go/src/infra/crimson/server/crimsondb/crimsondb.go",
         "patchSetId": 2
@@ -140,6 +230,24 @@
     },
     {
       "key": {
+        "uuid": "9c714b5a_8ccaa758",
+        "filename": "go/src/infra/crimson/server/crimsondb/crimsondb.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 443,
+      "author": {
+        "id": 1116444
+      },
+      "writtenOn": "2016-10-20T01:59:07Z",
+      "side": 1,
+      "message": "Refactored, thanks for the suggestion.",
+      "parentUuid": "9c730bd0_4ef72f1e",
+      "revId": "e272cc8b16d6228fe6c10afea5b0368c403ee69e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9c730bd0_02834beb",
         "filename": "go/src/infra/crimson/server/crimsondb/crimsondb.go",
         "patchSetId": 2
@@ -157,6 +265,24 @@
         "endLine": 466,
         "endChar": 2
       },
+      "revId": "e272cc8b16d6228fe6c10afea5b0368c403ee69e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9c714b5a_4c9caf54",
+        "filename": "go/src/infra/crimson/server/crimsondb/crimsondb.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 466,
+      "author": {
+        "id": 1116444
+      },
+      "writtenOn": "2016-10-20T01:59:07Z",
+      "side": 1,
+      "message": "I refactored some of this logic as a constructor / method of a new struct.",
+      "parentUuid": "9c730bd0_02834beb",
       "revId": "e272cc8b16d6228fe6c10afea5b0368c403ee69e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -203,6 +329,24 @@
         "endLine": 28,
         "endChar": 21
       },
+      "revId": "e272cc8b16d6228fe6c10afea5b0368c403ee69e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fcf8878b_ac334357",
+        "filename": "go/src/infra/crimson/sql/schema.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1116444
+      },
+      "writtenOn": "2016-10-20T01:59:07Z",
+      "side": 1,
+      "message": "Apparently we have duplicate MAC addresses in different sites - I tried to import the existing DHCP configs and got hit by this. The really important property is that MACs don\u0027t clash within each site.",
+      "parentUuid": "9c730bd0_82e43bcb",
       "revId": "e272cc8b16d6228fe6c10afea5b0368c403ee69e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
