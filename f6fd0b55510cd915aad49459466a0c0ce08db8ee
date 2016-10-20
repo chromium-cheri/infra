@@ -394,6 +394,24 @@
     },
     {
       "key": {
+        "uuid": "9c714b5a_8c8f0709",
+        "filename": "appengine/monorail/templates/features/issue-hovercard.ezt",
+        "patchSetId": 12
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1167775
+      },
+      "writtenOn": "2016-10-20T00:01:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9c894b41_5d96dbd7",
+      "revId": "f6fd0b55510cd915aad49459466a0c0ce08db8ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fcf8878b_e2ba6774",
         "filename": "appengine/monorail/templates/features/issue-list-body.ezt",
         "patchSetId": 12
