@@ -47,7 +47,7 @@ To view test coverage report after running tests:
 google-chrome ./coverage/lcov-report/index.html
 ```
 
-To deploy:
+## Deploying a new release
 
 First create a new CL for the RELNOTES.md update. Then run:
 ```sh
