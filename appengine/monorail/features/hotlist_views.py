@@ -50,7 +50,6 @@ class HotlistView(template_helpers.PBProxy):
     self.visible = permissions.CanViewHotlist({logged_in_user_id}, hotlist_pb)
     if not self.visible:
       return
-
     self.url = (
         '/u/%d/hotlists/%d' % (hotlist_pb.owner_ids[0], hotlist_pb.hotlist_id))
     owner_name = users_by_id[hotlist_pb.owner_ids[0]].email
