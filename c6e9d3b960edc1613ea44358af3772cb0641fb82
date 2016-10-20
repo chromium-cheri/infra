@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9c714b5a_1857d16f",
+        "filename": "appengine/monorail/framework/timestr.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2016-10-20T17:54:06Z",
+      "side": 1,
+      "message": "nit: only calculate now_year and then_year if we get to this point; fromtimestamp is slow :(",
+      "revId": "c6e9d3b960edc1613ea44358af3772cb0641fb82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9c714b5a_387095f8",
+        "filename": "appengine/monorail/framework/timestr.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2016-10-20T17:54:06Z",
+      "side": 1,
+      "message": "nit: it makes me sad that time strings related to \"this year\" are actually related to the calendar year, but time strings related to \"today\" are calculated as \"within the past 24 hours\". (When I get to work at 9am and see that a bug was updated \"Today, 21 hours ago\", that\u0027s just... wrong.)\n\nAlso it makes me kinda sad that \"Earlier this year\" is basically meaningless for all of January.\n\nCan we either standardize on \"today\" and \"this year\" both being actual calendar events, or standardize on them both being relative durations and change them to \"within the last day\" and \"within the last year\"?",
+      "revId": "c6e9d3b960edc1613ea44358af3772cb0641fb82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9c714b5a_98b0a197",
+        "filename": "appengine/monorail/sitewide/userprofile.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2016-10-20T17:54:06Z",
+      "side": 1,
+      "message": "How would a user account end up in this state?",
+      "revId": "c6e9d3b960edc1613ea44358af3772cb0641fb82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9c714b5a_38d975da",
+        "filename": "appengine/monorail/templates/sitewide/user-profile-page.ezt",
+        "patchSetId": 4
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2016-10-20T17:54:06Z",
+      "side": 1,
+      "message": "Fundamental design question: is it really important how recently an email bounced? That\u0027s both a function of whether or not their email works, *and* of how often they get emailed. Seems like the more relevant information is just the binary \"did the most recent email bounce?\". Is that a path that we\u0027d like to go down instead?",
+      "revId": "c6e9d3b960edc1613ea44358af3772cb0641fb82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
