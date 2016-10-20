@@ -385,7 +385,7 @@ func (hc *trackingHTTPClient) attemptReq(r *http.Request, v interface{}) (bool, 
 	defer resp.Body.Close()
 	status := resp.StatusCode
 	if err = json.NewDecoder(resp.Body).Decode(v); err != nil {
-		errLog.Printf("Error decoding response: %v", err)
+		errLog.Printf("Error decoding response: %v status %v", err, status)
 		return false, status, 0, err
 	}
 	ct := strings.ToLower(resp.Header.Get("Content-Type"))
