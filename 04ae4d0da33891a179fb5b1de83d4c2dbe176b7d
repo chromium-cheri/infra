@@ -1,0 +1,208 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9c714b5a_f2a69961",
+        "filename": "go/src/infra/monitoring/pubsubalerts/inmemstore.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2016-10-20T22:24:24Z",
+      "side": 1,
+      "message": "I would probably use `map[string]struct{}` as the underlying type here; this type of map is optimized in the go runtime (struct{} takes 0 bytes).",
+      "revId": "04ae4d0da33891a179fb5b1de83d4c2dbe176b7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9c714b5a_f2421982",
+        "filename": "go/src/infra/monitoring/pubsubalerts/persistentstore.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2016-10-20T22:24:24Z",
+      "side": 1,
+      "message": "I would actually recommend pulling these out of the map first, and then calling Load on the rest. Then the keys in the struct would be e.g. FailingBuilders (map[string]bool), and the representation in the datastore would be a repeated string with the key FailingBuilders. That is: I would remove the FailingBuilderSlice from the struct in go-land, to avoid temptation to use it anywhere, since it\u0027s only used during Load/Save.",
+      "revId": "04ae4d0da33891a179fb5b1de83d4c2dbe176b7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9c714b5a_12480da1",
+        "filename": "go/src/infra/monitoring/pubsubalerts/persistentstore.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2016-10-20T22:24:24Z",
+      "side": 1,
+      "message": "not stringSet?",
+      "revId": "04ae4d0da33891a179fb5b1de83d4c2dbe176b7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9c714b5a_72570941",
+        "filename": "go/src/infra/monitoring/pubsubalerts/persistentstore.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2016-10-20T22:24:24Z",
+      "side": 1,
+      "message": "Hm... why? datastore.Put will do this automatically (and with fewer RPCs).",
+      "revId": "04ae4d0da33891a179fb5b1de83d4c2dbe176b7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9c714b5a_52352507",
+        "filename": "go/src/infra/monitoring/pubsubalerts/persistentstore.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2016-10-20T22:24:24Z",
+      "side": 1,
+      "message": "there\u0027s no need to finalize this explicitly, GetAll will do so and return the error (if any)",
+      "revId": "04ae4d0da33891a179fb5b1de83d4c2dbe176b7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9c714b5a_3261911c",
+        "filename": "go/src/infra/monitoring/pubsubalerts/persistentstore.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2016-10-20T22:24:24Z",
+      "side": 1,
+      "message": "this could be bad without a Limit clause on the query (or if you know that the result set will always be small)",
+      "revId": "04ae4d0da33891a179fb5b1de83d4c2dbe176b7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9c714b5a_f229b9bb",
+        "filename": "go/src/infra/monitoring/pubsubalerts/persistentstore.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2016-10-20T22:24:24Z",
+      "side": 1,
+      "message": "if it\u0027s an error to have more than one, then I would add a Limit(2) to the query above.",
+      "revId": "04ae4d0da33891a179fb5b1de83d4c2dbe176b7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9c714b5a_f210d975",
+        "filename": "go/src/infra/monitoring/pubsubalerts/persistentstore.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2016-10-20T22:24:24Z",
+      "side": 1,
+      "message": "same here",
+      "revId": "04ae4d0da33891a179fb5b1de83d4c2dbe176b7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9c714b5a_f2f7791e",
+        "filename": "go/src/infra/monitoring/pubsubalerts/pubsub.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2016-10-20T22:24:24Z",
+      "side": 1,
+      "message": "if you give this a pointer reciever, you can do the allocation of the stringSet as well (and set a target size of len(s))",
+      "revId": "04ae4d0da33891a179fb5b1de83d4c2dbe176b7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9c714b5a_32543111",
+        "filename": "go/src/infra/monitoring/pubsubalerts/pubsub_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2016-10-20T22:24:24Z",
+      "side": 1,
+      "message": "you probably don\u0027t want this one; if this is true and it actually generates an index for you, that index will need to be in your index.yaml file for the app to work. I would recommend using https://godoc.org/github.com/luci/gae/service/datastore#FindAndParseIndexYAML and then adding those indices. If you get an error in the tests, it should print the missing index and you can add it to your index.yaml file.",
+      "revId": "04ae4d0da33891a179fb5b1de83d4c2dbe176b7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9c714b5a_b276e1b8",
+        "filename": "go/src/infra/monitoring/pubsubalerts/pubsub_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2016-10-20T22:24:24Z",
+      "side": 1,
+      "message": "why? If a nonzero value is causing failures, then it means that you have bugs in your transaction handler (it\u0027s not idempotent).",
+      "revId": "04ae4d0da33891a179fb5b1de83d4c2dbe176b7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9c714b5a_b2c4a19c",
+        "filename": "go/src/infra/monitoring/pubsubalerts/pubsub_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2016-10-20T22:24:24Z",
+      "side": 1,
+      "message": "If you\u0027ve dot-imported goconvey, you probably want the various print statements there: https://github.com/smartystreets/goconvey/blob/master/convey/doc.go#L177 . You can just do Printf(\u003cstuff\u003e).",
+      "revId": "04ae4d0da33891a179fb5b1de83d4c2dbe176b7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
