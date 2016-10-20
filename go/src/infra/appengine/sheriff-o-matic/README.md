@@ -16,6 +16,9 @@ npm install -g web-component-tester
 npm install -g web-component-tester-istanbul
 ```
 
+If you run into EACCESS errors while running any of the above, you might want
+to check out npm's "[Fixing npm permissions](https://docs.npmjs.com/getting-started/fixing-npm-permissions)" page.
+
 ## Getting up and running
 
 After initial checkout, make sure you have all of the bower dependencies
@@ -47,7 +50,7 @@ To view test coverage report after running tests:
 google-chrome ./coverage/lcov-report/index.html
 ```
 
-To deploy:
+## Deploying a new release
 
 First create a new CL for the RELNOTES.md update. Then run:
 ```sh
