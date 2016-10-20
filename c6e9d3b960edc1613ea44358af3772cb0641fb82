@@ -36,6 +36,24 @@
     },
     {
       "key": {
+        "uuid": "9c714b5a_38897540",
+        "filename": "appengine/monorail/framework/timestr.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2016-10-20T18:23:37Z",
+      "side": 1,
+      "message": "I\u0027m open to a complete redo of how we calculate time buckets.\nhttps://bugs.chromium.org/p/monorail/issues/detail?id\u003d1865",
+      "parentUuid": "9c714b5a_387095f8",
+      "revId": "c6e9d3b960edc1613ea44358af3772cb0641fb82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9c714b5a_98b0a197",
         "filename": "appengine/monorail/sitewide/userprofile.py",
         "patchSetId": 4
@@ -53,6 +71,24 @@
     },
     {
       "key": {
+        "uuid": "9c714b5a_383ad5e3",
+        "filename": "appengine/monorail/sitewide/userprofile.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2016-10-20T18:23:37Z",
+      "side": 1,
+      "message": "Most pre-existing accounts have last_visit_timestamp \u003d\u003d None right now.  I\u0027ll backfill that data for people who have posted comments, but there will still be some not-so-active users who have None for a while.  Also, you could CC a never-before-seen address foo@example.com and that User would be created with None.",
+      "parentUuid": "9c714b5a_98b0a197",
+      "revId": "c6e9d3b960edc1613ea44358af3772cb0641fb82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9c714b5a_38d975da",
         "filename": "appengine/monorail/templates/sitewide/user-profile-page.ezt",
         "patchSetId": 4
@@ -64,6 +100,24 @@
       "writtenOn": "2016-10-20T17:54:06Z",
       "side": 1,
       "message": "Fundamental design question: is it really important how recently an email bounced? That\u0027s both a function of whether or not their email works, *and* of how often they get emailed. Seems like the more relevant information is just the binary \"did the most recent email bounce?\". Is that a path that we\u0027d like to go down instead?",
+      "revId": "c6e9d3b960edc1613ea44358af3772cb0641fb82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9c714b5a_988d0183",
+        "filename": "appengine/monorail/templates/sitewide/user-profile-page.ezt",
+        "patchSetId": 4
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2016-10-20T18:23:37Z",
+      "side": 1,
+      "message": "At this point, this info is more for debugging.  I don\u0027t expect many users to see this info, and if they did, they would just look at whether this \u003cp\u003e is displayed at all.\n\nThe date of bouncing can be important because people can have temporary problems with email service, e.g., if they run their own server and it is offline for a day.  I\u0027ll need to add some logic to clear the bounce time if they stop bouncing.",
+      "parentUuid": "9c714b5a_38d975da",
       "revId": "c6e9d3b960edc1613ea44358af3772cb0641fb82",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
