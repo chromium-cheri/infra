@@ -22,6 +22,24 @@
       "revId": "2d5c04320bdf24f46cd8d48ee68b43b43d3bb6ac",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fcfa47f1_dfa07fdd",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/README.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2016-10-20T22:47:32Z",
+      "side": 1,
+      "message": "single dash doesn\u0027t work? when I try it with either it still works.",
+      "parentUuid": "9c714b5a_32bf51b5",
+      "revId": "2d5c04320bdf24f46cd8d48ee68b43b43d3bb6ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
