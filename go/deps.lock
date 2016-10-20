@@ -37,7 +37,7 @@ imports:
   version: ed6ab759ab548d1e6e070f53f9d1105d2d8128b0
   repo: https://chromium.googlesource.com/external/github.com/googleapis/gax-go.git
 - name: github.com/gopherjs/gopherjs
-  version: 59875158f8d2a03a3020d62afe84745286acd908
+  version: be543c9733215e9146ce12ee932d0a52ee9b82e5
   repo: https://chromium.googlesource.com/external/github.com/gopherjs/gopherjs.git
   subpackages:
   - js
@@ -86,6 +86,11 @@ imports:
   repo: https://chromium.googlesource.com/external/github.com/luci/go-render.git
   subpackages:
   - render
+- name: github.com/luci/luci-go
+  version: 14ac2e2b1844dada4337c300b9d68896bda9668a
+  repo: https://chromium.googlesource.com/external/github.com/luci/luci-go.git
+  subpackages:
+  - milo/api/proto
 - name: github.com/maruel/panicparse
   version: ad661195ed0e88491e0f14be6613304e3b1141d6
   repo: https://chromium.googlesource.com/external/github.com/maruel/panicparse.git
@@ -118,7 +123,7 @@ imports:
   subpackages:
   - difflib
 - name: github.com/sergi/go-diff
-  version: ce4a6e0e61d6908298eed511fc0683062d4c7f3b
+  version: e99546f7e59c6986f3d896432c10ab94f01a6bfa
   repo: https://chromium.googlesource.com/external/github.com/sergi/go-diff.git
   subpackages:
   - diffmatchpatch
