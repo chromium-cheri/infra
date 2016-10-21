@@ -54,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "fcfa47f1_b615d864",
+        "filename": "go/src/infra/monitoring/pubsubalerts/persistentstore.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2016-10-21T23:27:46Z",
+      "side": 1,
+      "message": "I\u0027m suggesting something simpler:\n\nfor _, p in :\u003d m[\"FailingBuilders\"].Slice() {\n  sVal, err :\u003d p.Project(PTString)\n  if err !\u003d nil { return err }\n  sa.FailingBuilders[sVal] \u003d struct{}{}\n}\ndelete(m, \"FailingBuilders\")\n// same for PassingBuilders\n\n// Now load all of the rest of m into sa\nreturn datastore.GetPLS(sa).Load(m)\n\nor some similar refactoring (maybe stringSet can load from a PropertySlice). The goal here is to not have to have 2 sets of seemingly-redundant-but-not-actually fields in the struct. The struct should only contain fields that are safe to manipulate in go-land.",
+      "parentUuid": "1c8e3bb3_a6d90c43",
+      "revId": "04ae4d0da33891a179fb5b1de83d4c2dbe176b7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9c714b5a_12480da1",
         "filename": "go/src/infra/monitoring/pubsubalerts/persistentstore.go",
         "patchSetId": 2
