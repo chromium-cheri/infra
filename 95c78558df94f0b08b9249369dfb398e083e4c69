@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "fcfa47f1_d6450463",
+        "filename": "go/src/infra/monitoring/pubsubalerts/pubsub.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2016-10-21T23:37:20Z",
+      "side": 1,
+      "message": "do\n\n  type stringSet map[string]struct{}\n\nThen you can populate it like\n\n  foo :\u003d stringSet{\"foo\": {}, \"bar\": {}}\n  foo[\"zop\"] \u003d struct{}{}  // a bit awkward, but *shrug*\n\ninterface{} still has a memory footprint of 16 bytes or so.",
+      "revId": "95c78558df94f0b08b9249369dfb398e083e4c69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fcfa47f1_f69ac0f9",
         "filename": "go/src/infra/monitoring/pubsubalerts/pubsub.go",
         "patchSetId": 3
