@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3ca3ff16_a223c6c0",
+        "filename": "appengine/monorail/services/features_svc.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2016-10-21T21:31:26Z",
+      "side": 1,
+      "message": "unused?",
+      "revId": "49bf47c75cacf1323382c99011fd56277dd2eabe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fcfa47f1_a2ac7a8a",
+        "filename": "appengine/monorail/services/test/features_svc_test.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2016-10-21T21:31:26Z",
+      "side": 1,
+      "message": "I\u0027d move these down into the testFoo methods that use them. Does self.hotlist2 get used anywhere?",
+      "revId": "49bf47c75cacf1323382c99011fd56277dd2eabe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9c0f8be2_c8a1d7e3",
+        "filename": "appengine/monorail/services/test/features_svc_test.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 465,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2016-10-21T21:31:26Z",
+      "side": 1,
+      "message": "rm",
+      "revId": "49bf47c75cacf1323382c99011fd56277dd2eabe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
