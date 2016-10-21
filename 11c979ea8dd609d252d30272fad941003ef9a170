@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fcfa47f1_e22de2ac",
+        "filename": "infra/services/sysmon/android_device_metrics.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1002637
+      },
+      "writtenOn": "2016-10-21T04:35:34Z",
+      "side": 1,
+      "message": "nit: align d with \u0027",
+      "range": {
+        "startLine": 46,
+        "startChar": 33,
+        "endLine": 46,
+        "endChar": 44
+      },
+      "revId": "11c979ea8dd609d252d30272fad941003ef9a170",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fcfa47f1_22306a02",
+        "filename": "infra/services/sysmon/test/android_device_metrics_test.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1002637
+      },
+      "writtenOn": "2016-10-21T04:35:34Z",
+      "side": 1,
+      "message": "add a test for the current here",
+      "range": {
+        "startLine": 100,
+        "startChar": 31,
+        "endLine": 100,
+        "endChar": 40
+      },
+      "revId": "11c979ea8dd609d252d30272fad941003ef9a170",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fcfa47f1_4233f610",
+        "filename": "infra/services/sysmon/test/data/valid_files/android_device_status.json",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1002637
+      },
+      "writtenOn": "2016-10-21T04:35:34Z",
+      "side": 1,
+      "message": "this all looks like whitespace cleanup or something?",
+      "range": {
+        "startLine": 15,
+        "startChar": 12,
+        "endLine": 15,
+        "endChar": 13
+      },
+      "revId": "11c979ea8dd609d252d30272fad941003ef9a170",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
