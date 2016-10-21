@@ -96,11 +96,9 @@ func TestMetrics(t *testing.T) {
 
 		v, err := netUp.Get(c, iface)
 		So(err, ShouldBeNil)
-		So(v, ShouldBeGreaterThan, 0)
 
 		v, err = netDown.Get(c, iface)
 		So(err, ShouldBeNil)
-		So(v, ShouldBeGreaterThan, 0)
 	})
 
 	Convey("Process", t, func() {
