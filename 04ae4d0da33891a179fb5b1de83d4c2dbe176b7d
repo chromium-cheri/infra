@@ -36,6 +36,24 @@
     },
     {
       "key": {
+        "uuid": "1c8e3bb3_a6d90c43",
+        "filename": "go/src/infra/monitoring/pubsubalerts/persistentstore.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2016-10-21T16:34:48Z",
+      "side": 1,
+      "message": "From https://godoc.org/github.com/luci/gae/service/datastore#Property\n\"A Property Value cannot be a slice (apart from []byte); use multiple Properties instead.\" Huh? Like, a call SetValue multiple times? Or use a PropertySlice and fill it with MKProperty(someStrings) for FailingBuilds?  Should I be able to use a PropertySlice anywhere I can use a Property?\n\nhttps://godoc.org/github.com/luci/gae/service/datastore#Property says \"Property is a value plus an indicator of whether the value should be indexed. Name and Multiple are stored in the PropertyMap object.\" If it\u0027s a multi-valued property should I use Property*Map* instead?\n\nI\u0027ll poke around with this some more but in the mean time is there a tutorial or some examples of how to do this with the luci datastore api wrapper? The docs I\u0027m able to find don\u0027t make it very clear.",
+      "parentUuid": "9c714b5a_f2421982",
+      "revId": "04ae4d0da33891a179fb5b1de83d4c2dbe176b7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9c714b5a_12480da1",
         "filename": "go/src/infra/monitoring/pubsubalerts/persistentstore.go",
         "patchSetId": 2
