@@ -16,6 +16,24 @@
       "revId": "3cf18add5c22cde0c029f705fc61c54fe59bc389",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9c714b5a_b2b02197",
+        "filename": "appengine/monorail/features/hotlistpeople.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1167775
+      },
+      "writtenOn": "2016-10-21T02:13:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fcfa47f1_7f384b03",
+      "revId": "3cf18add5c22cde0c029f705fc61c54fe59bc389",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
