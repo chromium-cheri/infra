@@ -42,6 +42,7 @@ class AndroidDeviceMetricTest(unittest.TestCase):
     fields = {'device_id': device_id}
 
     self.assertIsNone(android_device_metrics.batt_charge.get(fields=fields))
+    self.assertIsNone(android_device_metrics.batt_current.get(fields=fields))
     self.assertIsNone(android_device_metrics.batt_temp.get(fields=fields))
     self.assertIsNone(android_device_metrics.cpu_temp.get(fields=fields))
     self.assertIsNone(android_device_metrics.dev_os.get(fields=fields))
