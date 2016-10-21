@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "7c0017b3_41ee48d8",
+        "filename": "appengine/monorail/services/api_pb2_v1_helpers.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2016-10-21T21:16:14Z",
+      "side": 1,
+      "message": "Whoops.  Fixed.  Now it is 0 for visits in the last 24 hours, a positive int for older visits, and None for users who never visited.",
+      "parentUuid": "dc41032d_eb2831b6",
+      "revId": "21e488517d7ed97bcef2232ebf9affbaccf0eba3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dc41032d_2b54f939",
         "filename": "appengine/monorail/sitewide/userprofile.py",
         "patchSetId": 1
@@ -30,6 +48,24 @@
       "writtenOn": "2016-10-21T20:53:47Z",
       "side": 1,
       "message": "s/Under/Less than/",
+      "revId": "21e488517d7ed97bcef2232ebf9affbaccf0eba3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3ca3ff16_e2678e61",
+        "filename": "appengine/monorail/sitewide/userprofile.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2016-10-21T21:16:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dc41032d_2b54f939",
       "revId": "21e488517d7ed97bcef2232ebf9affbaccf0eba3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
