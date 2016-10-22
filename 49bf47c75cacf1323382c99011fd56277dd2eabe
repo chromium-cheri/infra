@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "fcfa47f1_3166f245",
+        "filename": "appengine/monorail/services/features_svc.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1167775
+      },
+      "writtenOn": "2016-10-22T00:47:12Z",
+      "side": 1,
+      "message": "deleted",
+      "parentUuid": "3ca3ff16_a223c6c0",
+      "revId": "49bf47c75cacf1323382c99011fd56277dd2eabe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fcfa47f1_a2ac7a8a",
         "filename": "appengine/monorail/services/test/features_svc_test.py",
         "patchSetId": 7
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "fcfa47f1_b12e82c0",
+        "filename": "appengine/monorail/services/test/features_svc_test.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1167775
+      },
+      "writtenOn": "2016-10-22T00:47:12Z",
+      "side": 1,
+      "message": "Moved self.hotlist1 and deleted self.hotlist2. setting self.hotlist1\u003dNone here, otherwise I get presubmit error: Attribute \u0027hotlist1\u0027 defined outside __init__ (attribute-defined-outside-init)",
+      "parentUuid": "fcfa47f1_a2ac7a8a",
+      "revId": "49bf47c75cacf1323382c99011fd56277dd2eabe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9c0f8be2_c8a1d7e3",
         "filename": "appengine/monorail/services/test/features_svc_test.py",
         "patchSetId": 7
@@ -47,6 +83,24 @@
       "writtenOn": "2016-10-21T21:31:26Z",
       "side": 1,
       "message": "rm",
+      "revId": "49bf47c75cacf1323382c99011fd56277dd2eabe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fcfa47f1_5190ded7",
+        "filename": "appengine/monorail/services/test/features_svc_test.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 465,
+      "author": {
+        "id": 1167775
+      },
+      "writtenOn": "2016-10-22T00:47:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9c0f8be2_c8a1d7e3",
       "revId": "49bf47c75cacf1323382c99011fd56277dd2eabe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
