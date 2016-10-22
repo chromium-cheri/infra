@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fcfa47f1_66b1dfc7",
+        "filename": "go/src/infra/tools/kitchen/cook.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 442,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2016-10-22T07:59:40Z",
+      "side": 1,
+      "message": "nit: capital letters",
+      "range": {
+        "startLine": 442,
+        "startChar": 13,
+        "endLine": 442,
+        "endChar": 14
+      },
+      "revId": "944d667221afcea7e89b98fba6b1626eeb0ecb40",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fcfa47f1_86b86bab",
+        "filename": "go/src/infra/tools/kitchen/cook.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 450,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2016-10-22T07:59:40Z",
+      "side": 1,
+      "message": "I don\u0027t think panic b/c a \"printCommand\" fails is reasonable. Either print the error or abort the call, but panic?",
+      "revId": "944d667221afcea7e89b98fba6b1626eeb0ecb40",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fcfa47f1_c6e8b3a0",
+        "filename": "go/src/infra/tools/kitchen/cook.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 453,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2016-10-22T07:59:40Z",
+      "side": 1,
+      "message": "Just call filepath.Abs here. It checks IsAbs internally and still cleans the path.",
+      "range": {
+        "startLine": 453,
+        "startChar": 5,
+        "endLine": 453,
+        "endChar": 19
+      },
+      "revId": "944d667221afcea7e89b98fba6b1626eeb0ecb40",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fcfa47f1_26deb7f7",
+        "filename": "go/src/infra/tools/kitchen/cook.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 464,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2016-10-22T07:59:40Z",
+      "side": 1,
+      "message": "Consider using \\t here for consistent intentional indentation.",
+      "range": {
+        "startLine": 464,
+        "startChar": 14,
+        "endLine": 464,
+        "endChar": 16
+      },
+      "revId": "944d667221afcea7e89b98fba6b1626eeb0ecb40",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
