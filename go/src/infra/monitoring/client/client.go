@@ -297,7 +297,7 @@ func (r *reader) Findit(master *messages.MasterLocation, builder string, buildNu
 		return nil, err
 	}
 
-	URL := "https://findit-for-me.appspot.com/_ah/api/findit/v1/buildfailure"
+	URL := "http://localhost:9001/_ah/api/findit/v1/buildfailure"
 	expvars.Add("Findit", 1)
 	defer expvars.Add("Findit", -1)
 	res := &finditAPIResponse{}

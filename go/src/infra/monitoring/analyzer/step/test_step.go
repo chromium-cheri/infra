@@ -18,7 +18,16 @@ type testFailure struct {
 	// indicate expected vs. actual result.
 	TestNames []string `json:"test_names"`
 	//FIXME: Rename to TestSuite (needs to be synchronized with SOM)
-	StepName string `json:"step"`
+	StepName    string                 `json:"step"`
+	FailedTests []TestWithFinditResult `json:"failed_tests"`
+}
+
+// TestWithFinditResult stores the information provided by Findit for a specific test,
+// for example if the test is flaky or is there a culprit for the test failure.
+type TestWithFinditResult struct {
+	TestName     string               `json:"test_name"`
+	IsFlaky      bool                 `json:"is_flaky"`
+	SuspectedCLs []messages.SuspectCL `json:"suspected_cls"`
 }
 
 func (t *testFailure) Signature() string {
@@ -59,8 +68,28 @@ func testFailureAnalyzer(reader client.Reader, fs []*messages.BuildStep) ([]mess
 	return results, nil
 }
 
+// Tests is a slice of tests with Findit results.
+type Tests []TestWithFinditResult
+
+func (slice Tests) Len() int {
+	return len(slice)
+}
+
+func (slice Tests) Less(i, j int) bool {
+	return (len(slice[i].SuspectedCLs) > 0 && len(slice[j].SuspectedCLs) == 0) || (slice[i].IsFlaky && !slice[j].IsFlaky)
+}
+
+func (slice Tests) Swap(i, j int) {
+	slice[i], slice[j] = slice[j], slice[i]
+}
+
 func testAnalyzeFailure(reader client.Reader, f *messages.BuildStep) (messages.ReasonRaw, error) {
 	failedTests, err := getTestNames(reader, f)
+	if err != nil {
+		return nil, err
+	}
+
+	testsWithFinditResults, err := getFinditResultsForTests(reader, f, failedTests)
 	if err != nil {
 		return nil, err
 	}
@@ -68,30 +97,43 @@ func testAnalyzeFailure(reader client.Reader, f *messages.BuildStep) (messages.R
 	if failedTests != nil {
 		sortedNames := failedTests
 		sort.Strings(sortedNames)
+		sortedTests := Tests(testsWithFinditResults)
+		sort.Sort(sortedTests)
 		return &testFailure{
-			TestNames: sortedNames,
-			StepName:  f.Step.Name,
+			TestNames:   sortedNames,
+			StepName:    f.Step.Name,
+			FailedTests: testsWithFinditResults,
 		}, nil
 	}
 
 	return nil, nil
 }
 
-func getTestNames(reader client.Reader, f *messages.BuildStep) ([]string, error) {
-	name := f.Step.Name
+func getStepName(name string) string {
+	stepName := name
 	s := strings.Split(name, " ")
-	failedTests := []string{}
 
 	// Android tests add Instrumentation test as a prefix to the step name :/
 	if len(s) > 2 && s[0] == "Instrumentation" && s[1] == "test" {
-		name = s[2]
+		stepName = s[2]
 		s = []string{name}
 	}
 	// Some test steps have names like "webkit_tests iOS(dbug)" so we look at the first
 	// term before the space, if there is one.
 	if !(strings.HasSuffix(s[0], "tests") || strings.HasSuffix(s[0], "test_apk")) {
+		return ""
+	}
+
+	return stepName
+}
+
+func getTestNames(reader client.Reader, f *messages.BuildStep) ([]string, error) {
+	name := getStepName(f.Step.Name)
+	if name == "" {
 		return nil, nil
 	}
+
+	failedTests := []string{}
 
 	testResults, err := reader.TestResults(f.Master, f.Build.BuilderName, name, f.Build.Number)
 	if err != nil {
@@ -133,6 +175,48 @@ func getTestNames(reader client.Reader, f *messages.BuildStep) ([]string, error)
 		failedTests = append(failedTests, ue...)
 	}
 	return failedTests, nil
+}
+
+// Read Findit results and get suspected cls or check if flaky for each test.
+func getFinditResultsForTests(reader client.Reader, f *messages.BuildStep, failedTests []string) ([]TestWithFinditResult, error) {
+	TestsWithFinditResults := []TestWithFinditResult{}
+
+	if failedTests == nil || len(failedTests) == 0 {
+		return nil, nil
+	}
+
+	name := getStepName(f.Step.Name)
+	if name == "" {
+		return nil, nil
+	}
+
+	finditResults, err := reader.Findit(f.Master, f.Build.BuilderName, f.Build.Number, []string{name})
+	if err != nil {
+		return nil, fmt.Errorf("while getting findit results: %s", err)
+	}
+	finditResultsMap := map[string]*messages.FinditResult{}
+	for _, result := range finditResults {
+		finditResultsMap[result.TestName] = result
+	}
+	for _, test := range failedTests {
+		result, ok := finditResultsMap[test]
+		if ok {
+			testResult := TestWithFinditResult{
+				TestName:     test,
+				IsFlaky:      result.IsFlakyTest,
+				SuspectedCLs: result.SuspectedCLs,
+			}
+			TestsWithFinditResults = append(TestsWithFinditResults, testResult)
+		} else {
+			testResult := TestWithFinditResult{
+				TestName:     test,
+				IsFlaky:      false,
+				SuspectedCLs: nil,
+			}
+			TestsWithFinditResults = append(TestsWithFinditResults, testResult)
+		}
+	}
+	return TestsWithFinditResults, nil
 }
 
 // unexpected returns the set of expected xor actual.
