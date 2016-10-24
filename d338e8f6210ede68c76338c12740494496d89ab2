@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3c7a1f69_5682b44d",
+        "filename": "recipes/recipes/gerrit_cq_test.expected/try.json",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2016-10-24T09:31:52Z",
+      "side": 0,
+      "message": "Why are these removed? How would bot_update.py know which patch to apply?",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 33
+      },
+      "revId": "d338e8f6210ede68c76338c12740494496d89ab2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
