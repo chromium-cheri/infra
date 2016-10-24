@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "a1d8a809_f48db6bd",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/elements/som-extension-build-failure.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1126390
+      },
+      "writtenOn": "2016-10-24T22:54:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "818ba4df_a08b7aff",
+      "revId": "9bb61b273710ab87193a2f821c2c286ddfe51dc7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "818ba4df_60bc92a4",
         "filename": "go/src/infra/appengine/sheriff-o-matic/elements/som-extension-build-failure.html",
         "patchSetId": 2
@@ -30,6 +48,24 @@
       "writtenOn": "2016-10-24T18:26:57Z",
       "side": 1,
       "message": "strings in JS use single quotes. Here and below",
+      "revId": "9bb61b273710ab87193a2f821c2c286ddfe51dc7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a1d8a809_948a2aa3",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/elements/som-extension-build-failure.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1126390
+      },
+      "writtenOn": "2016-10-24T22:54:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "818ba4df_60bc92a4",
       "revId": "9bb61b273710ab87193a2f821c2c286ddfe51dc7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
