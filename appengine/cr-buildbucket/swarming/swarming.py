@@ -222,10 +222,10 @@ def should_use_canary_template(build, percentage):  # pragma: no cover
     return False
   identity = {
     'bucket': build.bucket,
-    'parametres': build.parameters,
+    'parameters': build.parameters,
   }
   digest = hashlib.sha1(json.dumps(identity, sort_keys=True)).digest()
-  return digest[0] < 256 * percentage / 100
+  return ord(digest[0]) < 256 * percentage / 100
 
 
 def _prepare_builder_config(swarming_cfg, builder_cfg, swarming_param):
