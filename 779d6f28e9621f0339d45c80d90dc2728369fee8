@@ -25,6 +25,40 @@
     },
     {
       "key": {
+        "uuid": "8105644c_f0d240e6",
+        "filename": "infra/tools/bot_setup/start/chrome.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2016-10-24T23:47:31Z",
+      "side": 1,
+      "message": "Have you verified the performance difference of this change on actual GCE instances?",
+      "revId": "779d6f28e9621f0339d45c80d90dc2728369fee8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8105644c_d0cf3c3a",
+        "filename": "infra/tools/bot_setup/start/chrome.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2016-10-24T23:47:31Z",
+      "side": 1,
+      "message": "and for windows?",
+      "revId": "779d6f28e9621f0339d45c80d90dc2728369fee8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8105644c_b0d8b808",
         "filename": "infra/tools/bot_setup/start/chrome.py",
         "patchSetId": 1
