@@ -15,11 +15,15 @@ type FinditResult struct {
 	FirstKnownFailedBuildNumber int64       `json:"first_known_failed_build_number"`
 	SuspectedCLs                []SuspectCL `json:"suspected_cls"`
 	AnalysisApproach            string      `json:"analysis_approach"`
+	TryJobStatus                string      `json:"try_job_status"`
+	IsFlakyTest                 bool        `json:"is_flaky_test"`
 }
 
 // SuspectCL is a CL which is suspected to have caused a failure.
 type SuspectCL struct {
-	RepoName       string `json:"repo_name"`
-	Revision       string `json:"revision"`
-	CommitPosition int64  `json:"commit_position,omitempty"`
+	RepoName         string `json:"repo_name"`
+	Revision         string `json:"revision"`
+	CommitPosition   int64  `json:"commit_position,omitempty"`
+	Confidence       int64  `json:"confidence"`
+	AnalysisApproach string `json:"analysis_approach"`
 }

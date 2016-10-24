@@ -446,6 +446,12 @@ func TestBuilderStepAlerts(t *testing.T) {
 									URL:       "http://test",
 									Revisions: []string{"291569"},
 									Positions: []string{"refs/heads/master@{#291569}"},
+									RevisionsWithResults: []messages.RevisionWithFinditResult{
+										{
+											Revision:  "291569",
+											IsSuspect: false,
+										},
+									},
 								},
 							},
 							Reason: &messages.Reason{
@@ -468,9 +474,10 @@ func TestBuilderStepAlerts(t *testing.T) {
 						StepName: "fake_step",
 						SuspectedCLs: []messages.SuspectCL{
 							{
-								RepoName:       "repo",
-								Revision:       "deadbeef",
-								CommitPosition: 1234,
+								RepoName:         "test",
+								Revision:         "291569",
+								Confidence:       90,
+								AnalysisApproach: "HEURISTIC",
 							},
 						},
 					},
@@ -500,13 +507,22 @@ func TestBuilderStepAlerts(t *testing.T) {
 									URL:       "http://test",
 									Revisions: []string{"291569"},
 									Positions: []string{"refs/heads/master@{#291569}"},
+									RevisionsWithResults: []messages.RevisionWithFinditResult{
+										{
+											Revision:         "291569",
+											IsSuspect:        true,
+											Confidence:       90,
+											AnalysisApproach: "HEURISTIC",
+										},
+									},
 								},
 							},
 							SuspectedCLs: []messages.SuspectCL{
 								{
-									RepoName:       "repo",
-									Revision:       "deadbeef",
-									CommitPosition: 1234,
+									RepoName:         "test",
+									Revision:         "291569",
+									Confidence:       90,
+									AnalysisApproach: "HEURISTIC",
 								},
 							},
 						},
@@ -527,9 +543,10 @@ func TestBuilderStepAlerts(t *testing.T) {
 						StepName: "fake_step",
 						SuspectedCLs: []messages.SuspectCL{
 							{
-								RepoName:       "repo",
-								Revision:       "deadbeef",
-								CommitPosition: 1234,
+								RepoName:         "test",
+								Revision:         "291569",
+								Confidence:       90,
+								AnalysisApproach: "HEURISTIC",
 							},
 						},
 					},
@@ -559,13 +576,22 @@ func TestBuilderStepAlerts(t *testing.T) {
 									URL:       "http://test",
 									Revisions: []string{"291569"},
 									Positions: []string{"refs/heads/master@{#291569}"},
+									RevisionsWithResults: []messages.RevisionWithFinditResult{
+										{
+											Revision:         "291569",
+											IsSuspect:        true,
+											Confidence:       90,
+											AnalysisApproach: "HEURISTIC",
+										},
+									},
 								},
 							},
 							SuspectedCLs: []messages.SuspectCL{
 								{
-									RepoName:       "repo",
-									Revision:       "deadbeef",
-									CommitPosition: 1234,
+									RepoName:         "test",
+									Revision:         "291569",
+									Confidence:       90,
+									AnalysisApproach: "HEURISTIC",
 								},
 							},
 						},
@@ -592,6 +618,12 @@ func TestBuilderStepAlerts(t *testing.T) {
 									URL:       "http://test",
 									Revisions: []string{"291569"},
 									Positions: []string{"refs/heads/master@{#291569}"},
+									RevisionsWithResults: []messages.RevisionWithFinditResult{
+										{
+											Revision:  "291569",
+											IsSuspect: false,
+										},
+									},
 								},
 							},
 						},
@@ -644,6 +676,12 @@ func TestBuilderStepAlerts(t *testing.T) {
 									Positions: []string{
 										"refs/heads/master@{#291569}",
 									},
+									RevisionsWithResults: []messages.RevisionWithFinditResult{
+										{
+											Revision:  "291569",
+											IsSuspect: false,
+										},
+									},
 								},
 							},
 						},
@@ -693,6 +731,12 @@ func TestBuilderStepAlerts(t *testing.T) {
 									URL:       "http://test",
 									Revisions: []string{"291570"},
 									Positions: []string{"refs/heads/master@{#291570}"},
+									RevisionsWithResults: []messages.RevisionWithFinditResult{
+										{
+											Revision:  "291570",
+											IsSuspect: false,
+										},
+									},
 								},
 							},
 						},
@@ -725,6 +769,12 @@ func TestBuilderStepAlerts(t *testing.T) {
 									},
 									Positions: []string{
 										"refs/heads/master@{#291569}",
+									},
+									RevisionsWithResults: []messages.RevisionWithFinditResult{
+										{
+											Revision:  "291569",
+											IsSuspect: false,
+										},
 									},
 								},
 							},
@@ -776,6 +826,12 @@ func TestBuilderStepAlerts(t *testing.T) {
 									},
 									Positions: []string{
 										"refs/heads/master@{#291569}",
+									},
+									RevisionsWithResults: []messages.RevisionWithFinditResult{
+										{
+											Revision:  "291569",
+											IsSuspect: false,
+										},
 									},
 								},
 							},

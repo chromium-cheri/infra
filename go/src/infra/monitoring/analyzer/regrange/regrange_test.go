@@ -40,8 +40,10 @@ func Test(t *testing.T) {
 					Repository: "http://foo",
 				},
 			}
+			f := []*messages.FinditResult{}
+			s := "fake_step"
 			Convey("empty", func() {
-				So(Default(b), ShouldResemble, []*messages.RegressionRange(nil))
+				So(Default(b, f, s), ShouldResemble, []*messages.RegressionRange(nil))
 			})
 
 			b.SourceStamp.Changes = []messages.Change{
@@ -51,23 +53,47 @@ func Test(t *testing.T) {
 				},
 			}
 			Convey("change with no CommitPosition", func() {
-				So(Default(b), ShouldResemble, []*messages.RegressionRange{
+				So(Default(b, f, s), ShouldResemble, []*messages.RegressionRange{
 					{
 						Repo:      "bar",
 						URL:       "http://foo",
 						Revisions: []string{"deadbeef"},
+						RevisionsWithResults: []messages.RevisionWithFinditResult{
+							{
+								Revision:  "deadbeef",
+								IsSuspect: false,
+							},
+						},
 					},
 				})
 			})
 
 			b.SourceStamp.Changes[0].Comments = "Cr-Commit-Position: branch/thing@{#1234}"
+			finditResult := messages.FinditResult{
+				StepName: "fake_step",
+				SuspectedCLs: []messages.SuspectCL{
+					{
+						RepoName:         "bar",
+						Revision:         "deadbee7",
+						Confidence:       100,
+						AnalysisApproach: "TRY_JOB",
+					},
+				},
+			}
+			f = append(f, &finditResult)
 			Convey("change", func() {
-				So(Default(b), ShouldResemble, []*messages.RegressionRange{
+				So(Default(b, f, s), ShouldResemble, []*messages.RegressionRange{
 					{
 						Repo:      "bar",
 						URL:       "http://foo",
 						Revisions: []string{"deadbeef"},
 						Positions: []string{"branch/thing@{#1234}"},
+						RevisionsWithResults: []messages.RevisionWithFinditResult{
+							{
+								Revision:  "deadbeef",
+								IsSuspect: false,
+							},
+						},
 					},
 				})
 			})
@@ -90,7 +116,7 @@ func Test(t *testing.T) {
 
 			// We only report the first and last commit position
 			Convey("multiple changes", func() {
-				So(Default(b), ShouldResemble, []*messages.RegressionRange{
+				So(Default(b, f, s), ShouldResemble, []*messages.RegressionRange{
 					{
 						Repo: "bar",
 						URL:  "http://foo",
@@ -101,6 +127,18 @@ func Test(t *testing.T) {
 						Positions: []string{
 							"branch/thing@{#1234}",
 							"branch/thing@{#1237}",
+						},
+						RevisionsWithResults: []messages.RevisionWithFinditResult{
+							{
+								Revision:         "deadbee7",
+								IsSuspect:        true,
+								Confidence:       100,
+								AnalysisApproach: "TRY_JOB",
+							},
+							{
+								Revision:  "deadbeef",
+								IsSuspect: false,
+							},
 						},
 					},
 				})
@@ -114,7 +152,7 @@ func Test(t *testing.T) {
 				Comments:   "Cr-Commit-Position: branch/other_thing@{#2222}",
 			})
 			Convey("with other repo", func() {
-				So(Default(b), ShouldResemble, []*messages.RegressionRange{
+				So(Default(b, f, s), ShouldResemble, []*messages.RegressionRange{
 					{
 						Repo: "bar",
 						URL:  "http://foo",
@@ -126,6 +164,18 @@ func Test(t *testing.T) {
 							"branch/thing@{#1234}",
 							"branch/thing@{#1237}",
 						},
+						RevisionsWithResults: []messages.RevisionWithFinditResult{
+							{
+								Revision:         "deadbee7",
+								IsSuspect:        true,
+								Confidence:       100,
+								AnalysisApproach: "TRY_JOB",
+							},
+							{
+								Revision:  "deadbeef",
+								IsSuspect: false,
+							},
+						},
 					},
 					{
 						Repo: "bestrepo",
@@ -135,6 +185,12 @@ func Test(t *testing.T) {
 						},
 						Positions: []string{
 							"branch/other_thing@{#2222}",
+						},
+						RevisionsWithResults: []messages.RevisionWithFinditResult{
+							{
+								Revision:  "deadbeef",
+								IsSuspect: false,
+							},
 						},
 					},
 				})

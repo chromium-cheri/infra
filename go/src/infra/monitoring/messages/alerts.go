@@ -147,6 +147,7 @@ type BuildFailure struct {
 	Reason           *Reason            `json:"reason"`
 	RegressionRanges []*RegressionRange `json:"regression_ranges"`
 	SuspectedCLs     []SuspectCL        `json:"suspected_cls"`
+	FinditStatus     string             `json:"findit_status"`
 }
 
 // BuildStep is a step which was run in a particular build. Useful for analyzing
@@ -206,10 +207,19 @@ type AlertedBuilder struct {
 
 // RegressionRange identifies the bounds of the location of a regression.
 type RegressionRange struct {
-	Repo      string   `json:"repo"`
-	URL       string   `json:"url"`
-	Revisions []string `json:"revisions"`
-	Positions []string `json:"positions"`
+	Repo                 string                     `json:"repo"`
+	URL                  string                     `json:"url"`
+	Revisions            []string                   `json:"revisions"`
+	Positions            []string                   `json:"positions"`
+	RevisionsWithResults []RevisionWithFinditResult `json:"revisions_with_results"`
+}
+
+// RevisionWithFinditResult saves information from Findit about a specific revision.
+type RevisionWithFinditResult struct {
+	Revision         string `json:"revision"`
+	IsSuspect        bool   `json:"is_suspect"`
+	Confidence       int64  `json:"confidence"`
+	AnalysisApproach string `json:"analysis_approach"`
 }
 
 // RevisionSummary summarizes some information about a revision.
