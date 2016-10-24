@@ -666,6 +666,8 @@ func (a *Analyzer) builderStepAlerts(tree string, master *messages.MasterLocatio
 			}
 
 			mergedBF.SuspectedCLs = append(mergedBF.SuspectedCLs, result.SuspectedCLs...)
+			mergedBF.FinditStatus = result.TryJobStatus
+			mergedBF.FinditURL = fmt.Sprintf("https://findit-for-me.appspot.com/waterfall/build-failure?url=%s/builders/%s/builds/%d", result.MasterURL, result.BuilderName, result.FirstKnownFailedBuildNumber)
 		}
 
 		mergedAlert.Extension = mergedBF
@@ -759,7 +761,6 @@ func (a *Analyzer) stepFailureAlerts(tree string, failures []*messages.BuildStep
 
 		filteredFailures = append(filteredFailures, failure)
 	}
-
 	ret := []messages.Alert{}
 	type res struct {
 		f   *messages.BuildStep
@@ -814,7 +815,6 @@ func (a *Analyzer) stepFailureAlerts(tree string, failures []*messages.BuildStep
 				continue
 			}
 		}
-
 		scannedFailures = append(scannedFailures, failure)
 		i := i
 		go func(f *messages.BuildStep) {
@@ -828,7 +828,9 @@ func (a *Analyzer) stepFailureAlerts(tree string, failures []*messages.BuildStep
 				Severity:  messages.NewFailure,
 			}
 
-			regRanges := a.regrangeFinder(f.Build)
+			// Read Findit results and add information to the revisions that Findit suspects.
+			finditResults, _ := a.Reader.Findit(f.Master, f.Build.BuilderName, f.Build.Number, []string{})
+			regRanges := a.regrangeFinder(f.Build, finditResults, f.Step.Name)
 
 			for _, change := range f.Build.SourceStamp.Changes {
 				branch, pos, err := change.CommitPosition()

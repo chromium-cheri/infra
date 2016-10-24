@@ -77,16 +77,30 @@
       <div id="reasons">
         <div class="build-failures">
           <ul>
-            <template is="dom-repeat" items="[[extension.reason.test_names]]" as="testName">
+            <template is="dom-repeat" items="[[extension.reason.failed_tests]]" as="failedTest">
               <li id="test_results">
-                <a target="_blank" href$=[[_linkForTest(extension.reason,testName)]]>
-                  [[testName]]
+                <a target="_blank" href$=[[_linkForTest(extension.reason,failedTest.test_name)]]>
+                  [[failedTest.test_name]]
                 </a>
                 (
-                <a target="_blank" href$=[[_linkToCSForTest(testName)]]>
+                <a target="_blank" href$=[[_linkToCSForTest(failedTest.test_name)]]>
                   Code Search
                 </a>
                 )
+                <template is="dom-if" if="[[_hasSuspect(failedTest)]]">
+                    <template is="dom-repeat" items="[[failedTest.suspected_cls]]" as="test_cl">
+                      <a href$="https://chromium.googlesource.com/chromium/src/+/[[test_cl.revision]]" target="_blank">
+                        <strong class="suspect-cl-results">
+                          [[_textForCL(test_cl.revision)]]
+                        </strong>
+                      </a>
+                    </template>
+                </template>
+                <template is="dom-if" if="[[_isFlaky(failedTest)]]">
+                  <strong class="suspect-cl-results">
+                    Flaky
+                  </strong>
+                </template>
               </li>
             </template>
           </ul>
@@ -100,18 +114,29 @@
         </template>
       </div>
       <div id="suspected-cls">
-        <template is="dom-if" if="[[_haveSuspectCLs(extension)]]">
-          <div id="findit-results">
+        <div id="findit-results">
+          <template is="dom-if" if="[[_finditIsRunning(extension)]]">
             <strong class="suspect-cl-results">
-              Findit found results:
+              Findit is Analyzing...
             </strong>
-            <template is="dom-repeat" items="[[_suspectedCls]]" as="cl">
+          </template>
+          <template is="dom-if" if="[[_haveSuspectCLs(extension)]]">
+            <template is="dom-repeat" items="[[extension.suspected_cls]]" as="cl">
+              <strong class="suspect-cl-results">
+                [[_finditApproach(cl)]]
+              </strong>
               <a target="_blank" href$=[[_linkForCL(cl)]]>
-                [[_textForCL(cl)]]
-              </a> &nbsp;
+                [[_textForCL(cl.revision)]]
+              </a>
+              <strong class="suspect-cl-results">
+                with [[_finditConfidence(cl)]]% confidence.
+              </strong>
+              <a target="_blank" href$=[[extension.findit_url]]>
+                (detail)
+              </a>
             </template>
-          </div>
-        </template>
+          </template>
+        </div>
       </div>
     </div>
   </template>
@@ -215,6 +240,30 @@
 
       _textForCL: function(cl) {
         return '(' + cl.substring(0, 7) + ')';
+      },
+
+      _isFlaky: function(failedTest) {
+        return failedTest && failedTest.is_flaky;
+      },
+
+      _hasSuspect: function(failedTest) {
+        return failedTest && failedTest.suspected_cls;
+      },
+
+      _finditIsRunning: function(extension) {
+        return extension && extension.findit_status == "RUNNING";
+      },
+
+      _finditApproach: function(cl) {
+        if (cl.analysis_approach == "HEURISTIC") {
+          return "Findit suspects CL ";
+        } else {
+          return "Findit found culprit ";
+        }
+      },
+
+      _finditConfidence: function(cl) {
+        return cl.confidence.toString();
       },
     });
   })();

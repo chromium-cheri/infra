@@ -31,7 +31,7 @@ func getNameForURL(URL string) string {
 }
 
 // Finder is a function which finds regression ranges for a given build.
-type Finder func(build *messages.Build) []*messages.RegressionRange
+type Finder func(build *messages.Build, finditResults []*messages.FinditResult, stepName string) []*messages.RegressionRange
 
 /* FIXME: Re-enable v8 and nacl revision range tracking
 * builder_alerts detects revision changes in a different manner than we do.
@@ -44,7 +44,7 @@ type Finder func(build *messages.Build) []*messages.RegressionRange
 
 // Default returns the regression ranges this build contains. It is the default
 // Finder provided by package regrange.
-func Default(build *messages.Build) []*messages.RegressionRange {
+func Default(build *messages.Build, finditResults []*messages.FinditResult, stepName string) []*messages.RegressionRange {
 	regRanges := []*messages.RegressionRange(nil)
 
 	revisionsByRepo := map[string][]string{}
@@ -64,6 +64,14 @@ func Default(build *messages.Build) []*messages.RegressionRange {
 		positionsByRepo[change.Repository] = append(positionsByRepo[change.Repository], fmt.Sprintf("%s@{#%d}", branch, position))
 	}
 
+	finditSuspectedCLs := map[string]*messages.SuspectCL{}
+	for _, result := range finditResults {
+		for _, cl := range result.SuspectedCLs {
+			if result.StepName == stepName {
+				finditSuspectedCLs[cl.Revision] = &cl
+			}
+		}
+	}
 	for URL, revisions := range revisionsByRepo {
 		positions := positionsByRepo[URL]
 		if len(revisions) > 1 {
@@ -87,6 +95,24 @@ func Default(build *messages.Build) []*messages.RegressionRange {
 			rr.Positions = positions
 		}
 
+		// Add Findit results.
+		revisionsWithResults := []messages.RevisionWithFinditResult{}
+		for _, revision := range revisions {
+			revisionWithResult := messages.RevisionWithFinditResult{
+				Revision:  revision,
+				IsSuspect: false,
+			}
+			cl, ok := finditSuspectedCLs[revision]
+			if ok {
+				revisionWithResult.IsSuspect = true
+				revisionWithResult.AnalysisApproach = cl.AnalysisApproach
+				revisionWithResult.Confidence = cl.Confidence
+			}
+			revisionsWithResults = append(revisionsWithResults, revisionWithResult)
+		}
+		sort.Sort(BySuspected(revisionsWithResults))
+		rr.RevisionsWithResults = revisionsWithResults
+
 		regRanges = append(regRanges, rr)
 	}
 
@@ -105,3 +131,15 @@ func (a ByRepo) Swap(i, j int) { a[i], a[j] = a[j], a[i] }
 
 // Less implements the sort interface.
 func (a ByRepo) Less(i, j int) bool { return a[i].Repo < a[j].Repo }
+
+// BySuspected is a slice of revisions to be sorted.
+type BySuspected []messages.RevisionWithFinditResult
+
+// Len implements the sort interface.
+func (s BySuspected) Len() int { return len(s) }
+
+// Swap implements the sort interface.
+func (s BySuspected) Swap(i, j int) { s[i], s[j] = s[j], s[i] }
+
+// Less implements the sort interface.
+func (s BySuspected) Less(i, j int) bool { return s[i].IsSuspect && !s[j].IsSuspect }
