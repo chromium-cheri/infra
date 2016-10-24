@@ -2,6 +2,148 @@
   "comments": [
     {
       "key": {
+        "uuid": "8105644c_9003f471",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/elements/som-extension-build-failure.html",
+        "patchSetId": 3
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1148599
+      },
+      "writtenOn": "2016-10-24T23:56:32Z",
+      "side": 1,
+      "message": "I think changing this to \"More details...\" would be good. Links with parens around them are strange to me personally.",
+      "revId": "f5e537c09d2468492564d265f1ab13aa4971eb83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8105644c_5067cc64",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/elements/som-extension-build-failure.html",
+        "patchSetId": 3
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1148599
+      },
+      "writtenOn": "2016-10-24T23:56:32Z",
+      "side": 1,
+      "message": "I\u0027d remove the parens around this. It reads cleaner without them, IMO",
+      "revId": "f5e537c09d2468492564d265f1ab13aa4971eb83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8105644c_70edb09b",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/elements/som-rev-range.html",
+        "patchSetId": 3
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1148599
+      },
+      "writtenOn": "2016-10-24T23:56:32Z",
+      "side": 1,
+      "message": "You can remove this double dom-if statement; you can have templates generate classes. Do something like\n\n\u003ca href$\u003d\"...\"\u003e\n  \u003cdiv class$\u003d\"_calulateClass(args here....)\"\u003e\n    [[_shortHash(rev.commit)]]\n  \u003c/div\u003e\n\u003c/a\u003e\n\nhttp://stackoverflow.com/questions/30607379/polymer-1-0-binding-css-classes",
+      "revId": "f5e537c09d2468492564d265f1ab13aa4971eb83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8105644c_50198ceb",
+        "filename": "go/src/infra/monitoring/analyzer/regrange/regrange.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1148599
+      },
+      "writtenOn": "2016-10-24T23:56:32Z",
+      "side": 1,
+      "message": "I don\u0027t think this logic really belongs here. It makes more sense to put this in whatever calls this. A Finder is just supposed to use logic in the build itself, not outside logic.\n\nSo, please move the code in here to line 832 in analyzer.go, where you call this. You can make a helper function in there if you want, but I\u0027d like to keep this package\u0027s interface clean.",
+      "revId": "f5e537c09d2468492564d265f1ab13aa4971eb83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8105644c_30e5e8c7",
+        "filename": "go/src/infra/monitoring/analyzer/step/test_step.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1148599
+      },
+      "writtenOn": "2016-10-24T23:56:32Z",
+      "side": 1,
+      "message": "Similar to my comment in alerts.go. Add a FIXME to merge this and FailedTests.\n\nWe sadly can\u0027t do this this round because alerts dispatcher and the frontend are deployed separately, so we have to do a staged rollout thing.",
+      "revId": "f5e537c09d2468492564d265f1ab13aa4971eb83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8105644c_d0529c7d",
+        "filename": "go/src/infra/monitoring/analyzer/step/test_step.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1148599
+      },
+      "writtenOn": "2016-10-24T23:56:32Z",
+      "side": 1,
+      "message": "change to:\n\nTests []Test `json:\"tests\"`",
+      "range": {
+        "startLine": 22,
+        "startChar": 15,
+        "endLine": 22,
+        "endChar": 35
+      },
+      "revId": "f5e537c09d2468492564d265f1ab13aa4971eb83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8105644c_10ea6495",
+        "filename": "go/src/infra/monitoring/analyzer/step/test_step.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1148599
+      },
+      "writtenOn": "2016-10-24T23:56:32Z",
+      "side": 1,
+      "message": "We don\u0027t need the name Findit in here. We can just have the flaky bool and SuspectedCLs, with no mention of Findit.",
+      "revId": "f5e537c09d2468492564d265f1ab13aa4971eb83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8105644c_90313452",
+        "filename": "go/src/infra/monitoring/analyzer/step/test_step.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1148599
+      },
+      "writtenOn": "2016-10-24T23:56:32Z",
+      "side": 1,
+      "message": "nit: move this append outside of the if",
+      "revId": "f5e537c09d2468492564d265f1ab13aa4971eb83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a1d8a809_baa1557d",
         "filename": "go/src/infra/monitoring/client/client.go",
         "patchSetId": 3
@@ -19,6 +161,74 @@
         "endLine": 300,
         "endChar": 25
       },
+      "revId": "f5e537c09d2468492564d265f1ab13aa4971eb83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8105644c_5096ac27",
+        "filename": "go/src/infra/monitoring/messages/alerts.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1148599
+      },
+      "writtenOn": "2016-10-24T23:56:32Z",
+      "side": 1,
+      "message": "What are these fields for? Can you document them? (the others should have docstrings too :/)\n\nI think they\u0027re extraneous, but i\u0027ll wait to see what you say they\u0027re for exactly.",
+      "revId": "f5e537c09d2468492564d265f1ab13aa4971eb83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8105644c_70c65037",
+        "filename": "go/src/infra/monitoring/messages/alerts.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1148599
+      },
+      "writtenOn": "2016-10-24T23:56:32Z",
+      "side": 1,
+      "message": "Can you add a FIXME to remove Revisions and Positions from this struct? I don\u0027t like duplication of information like this.",
+      "revId": "f5e537c09d2468492564d265f1ab13aa4971eb83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8105644c_50cb4c3b",
+        "filename": "go/src/infra/monitoring/messages/alerts.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1148599
+      },
+      "writtenOn": "2016-10-24T23:56:32Z",
+      "side": 1,
+      "message": "Please document these fields.",
+      "revId": "f5e537c09d2468492564d265f1ab13aa4971eb83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8105644c_d0b61cbe",
+        "filename": "go/src/infra/monitoring/messages/findit.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1148599
+      },
+      "writtenOn": "2016-10-24T23:56:32Z",
+      "side": 1,
+      "message": "This is effectively a copy of your data format, so it\u0027s reasonable to not document every field here. Is there a link you could put for documentation of these fields?",
       "revId": "f5e537c09d2468492564d265f1ab13aa4971eb83",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
