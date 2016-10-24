@@ -69,6 +69,46 @@
       "revId": "9bb61b273710ab87193a2f821c2c286ddfe51dc7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a1d8a809_113bac33",
+        "filename": "go/src/infra/monitoring/analyzer/regrange/regrange.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1148599
+      },
+      "writtenOn": "2016-10-24T23:56:32Z",
+      "side": 1,
+      "message": "Can you update the docstring. It doesn\u0027t make sense to add stepName given what it\u0027s written now.",
+      "revId": "9bb61b273710ab87193a2f821c2c286ddfe51dc7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a1d8a809_311910ed",
+        "filename": "go/src/infra/monitoring/analyzer/step/test_step.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1148599
+      },
+      "writtenOn": "2016-10-24T23:56:32Z",
+      "side": 1,
+      "message": "nit: shorter variable name, first letter lowercase",
+      "range": {
+        "startLine": 182,
+        "startChar": 1,
+        "endLine": 182,
+        "endChar": 23
+      },
+      "revId": "9bb61b273710ab87193a2f821c2c286ddfe51dc7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
