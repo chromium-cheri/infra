@@ -42,6 +42,24 @@
     },
     {
       "key": {
+        "uuid": "8105644c_b0343842",
+        "filename": "infra/tools/bot_setup/start/chrome.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1002080
+      },
+      "writtenOn": "2016-10-24T23:56:50Z",
+      "side": 1,
+      "message": "I did sort of just to see if this was the right incantation, but a job got picked up before it finished.\n\nI plan on committing this and getting a cipd package to canary, and manually setting a few instances to use that version to see if there is a performance increase.",
+      "parentUuid": "8105644c_f0d240e6",
+      "revId": "779d6f28e9621f0339d45c80d90dc2728369fee8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8105644c_d0cf3c3a",
         "filename": "infra/tools/bot_setup/start/chrome.py",
         "patchSetId": 1
@@ -53,6 +71,24 @@
       "writtenOn": "2016-10-24T23:47:31Z",
       "side": 1,
       "message": "and for windows?",
+      "revId": "779d6f28e9621f0339d45c80d90dc2728369fee8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8105644c_b04b98c9",
+        "filename": "infra/tools/bot_setup/start/chrome.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1002080
+      },
+      "writtenOn": "2016-10-24T23:56:50Z",
+      "side": 1,
+      "message": "Added todo",
+      "parentUuid": "8105644c_d0cf3c3a",
       "revId": "779d6f28e9621f0339d45c80d90dc2728369fee8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -76,6 +112,24 @@
         "endLine": 148,
         "endChar": 14
       },
+      "revId": "779d6f28e9621f0339d45c80d90dc2728369fee8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8105644c_904814ce",
+        "filename": "infra/tools/bot_setup/start/chrome.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1002080
+      },
+      "writtenOn": "2016-10-24T23:56:50Z",
+      "side": 1,
+      "message": "Done (tried manually, took about 4 minutes)",
+      "parentUuid": "8105644c_b0d8b808",
       "revId": "779d6f28e9621f0339d45c80d90dc2728369fee8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
