@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8105644c_70df70f3",
+        "filename": "infra/tools/bot_setup/start/chrome.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2016-10-24T23:47:31Z",
+      "side": 1,
+      "message": "have you verified it actually helps?\n\nOne issue with this kind of warmup is that disk cache isn\u0027t infinite. By reading everything, we might end up evicting important pages to keep \"warm\" unimportant one.\n\nIdeally we need some kind of \"noop\" git fetch run that touches only stuff that is really needed to be touched :(\n\nBut this will probably be good too.",
+      "range": {
+        "startLine": 138,
+        "startChar": 4,
+        "endLine": 138,
+        "endChar": 14
+      },
+      "revId": "779d6f28e9621f0339d45c80d90dc2728369fee8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8105644c_b0d8b808",
+        "filename": "infra/tools/bot_setup/start/chrome.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2016-10-24T23:47:31Z",
+      "side": 1,
+      "message": "nit: can you wrap it in a logging (with timing) so we can see how long it takes?",
+      "range": {
+        "startLine": 148,
+        "startChar": 4,
+        "endLine": 148,
+        "endChar": 14
+      },
+      "revId": "779d6f28e9621f0339d45c80d90dc2728369fee8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
