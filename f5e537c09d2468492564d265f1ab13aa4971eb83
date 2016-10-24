@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a1d8a809_baa1557d",
+        "filename": "go/src/infra/monitoring/client/client.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 300,
+      "author": {
+        "id": 1126390
+      },
+      "writtenOn": "2016-10-24T22:54:10Z",
+      "side": 1,
+      "message": "I will change this back.",
+      "range": {
+        "startLine": 300,
+        "startChar": 16,
+        "endLine": 300,
+        "endChar": 25
+      },
+      "revId": "f5e537c09d2468492564d265f1ab13aa4971eb83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
