@@ -1,0 +1,215 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fcfa47f1_3777ffb7",
+        "filename": "go/src/infra/tricium/service/gerrit-poller/handlers.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2016-10-24T17:32:34Z",
+      "side": 1,
+      "message": "why \"gerrit:\" prefix? The full entity key looks like \"GerritProject/gerrit:\u003cinstance\u003e:\u003cproject\u003e\", gerrit is specified twice",
+      "range": {
+        "startLine": 45,
+        "startChar": 23,
+        "endLine": 45,
+        "endChar": 30
+      },
+      "revId": "d19f510e929e3901678376a4beb1b7bec55ba18f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fcfa47f1_b754af12",
+        "filename": "go/src/infra/tricium/service/gerrit-poller/handlers.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2016-10-24T17:32:34Z",
+      "side": 1,
+      "message": "optional nit: strictly speaking you are storing this data twice, once in the key and once here. \n\n\nYou could mark these fields as `datastore:\"-\"` to avoid putting them into datastore entity properties and restore struct field values in readProjectData",
+      "revId": "d19f510e929e3901678376a4beb1b7bec55ba18f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fcfa47f1_f793d7a6",
+        "filename": "go/src/infra/tricium/service/gerrit-poller/handlers.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2016-10-24T17:32:34Z",
+      "side": 1,
+      "message": "same here, i think it is unnecessary\n\nalso gerritChangeId function does not actually include \"gerrit:\" prefix",
+      "range": {
+        "startLine": 55,
+        "startChar": 23,
+        "endLine": 55,
+        "endChar": 30
+      },
+      "revId": "d19f510e929e3901678376a4beb1b7bec55ba18f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fcfa47f1_b2a4bd8c",
+        "filename": "go/src/infra/tricium/service/gerrit-poller/handlers.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2016-10-24T17:32:34Z",
+      "side": 1,
+      "message": "note that strictly speaking now filtering is unnecessary because you check CurrentRevision in updateTracking. Your code is now idempotent which is great.",
+      "revId": "d19f510e929e3901678376a4beb1b7bec55ba18f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fcfa47f1_17ef6305",
+        "filename": "go/src/infra/tricium/service/gerrit-poller/handlers.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2016-10-24T17:32:34Z",
+      "side": 1,
+      "message": "GerritChange is not a child of GerritProject entity \u003d\u003e they do not belong same group \u003d\u003e this transaction spans many entity groups \u003d\u003e it is a cross-group (XG) transaction which is slow and has a limit (~5) on number of entity groups it can contain \u003d\u003e won\u0027t work for more than ~5 changes.\n\nyou can solve this problem by putting GerritChange in the same entity group as GerritProject. Make the parent of GerritChange\u0027s key the key of the GerritChange.",
+      "revId": "d19f510e929e3901678376a4beb1b7bec55ba18f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fcfa47f1_f7f2b7c7",
+        "filename": "go/src/infra/tricium/service/gerrit-poller/handlers.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2016-10-24T17:32:34Z",
+      "side": 1,
+      "message": "i didn\u0027t find which part of the function assumes this",
+      "range": {
+        "startLine": 186,
+        "startChar": 43,
+        "endLine": 186,
+        "endChar": 55
+      },
+      "revId": "d19f510e929e3901678376a4beb1b7bec55ba18f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fcfa47f1_1702c3b7",
+        "filename": "go/src/infra/tricium/service/gerrit-poller/handlers.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2016-10-24T17:32:34Z",
+      "side": 1,
+      "message": "consider using datastore.GetMulti to fetch all changes at once",
+      "revId": "d19f510e929e3901678376a4beb1b7bec55ba18f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fcfa47f1_77b507d3",
+        "filename": "go/src/infra/tricium/service/gerrit-poller/handlers.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2016-10-24T17:32:34Z",
+      "side": 1,
+      "message": "nit: you have 4 if statements where if one condition is true, next ifs are not executed. This is a perfect scenario for switch statement.\n\nswitch {\ncase err \u003d\u003d datastore.ErrNoSuchEntity:\ncase err !\u003d nil:\n//etc\n}",
+      "revId": "d19f510e929e3901678376a4beb1b7bec55ba18f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fcfa47f1_52d579cd",
+        "filename": "go/src/infra/tricium/service/gerrit-poller/handlers.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2016-10-24T17:32:34Z",
+      "side": 1,
+      "message": "the order of map enumeration in Golang is intentionally random, so `files` will have random order each time. In luci land we have a rule of thumb to sort the slice after map loop",
+      "revId": "d19f510e929e3901678376a4beb1b7bec55ba18f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fcfa47f1_57856b53",
+        "filename": "go/src/infra/tricium/service/gerrit-poller/handlers.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 342,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2016-10-24T17:32:34Z",
+      "side": 1,
+      "message": "this if statement is unnecessary",
+      "revId": "d19f510e929e3901678376a4beb1b7bec55ba18f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fcfa47f1_b7d94f85",
+        "filename": "go/src/infra/tricium/service/gerrit-poller/handlers.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 357,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2016-10-24T17:32:34Z",
+      "side": 1,
+      "message": "v.Encode() already does escaping, so p.Project and time (below) is escaped twice\n\ndo not escape here and L358",
+      "range": {
+        "startLine": 357,
+        "startChar": 14,
+        "endLine": 357,
+        "endChar": 30
+      },
+      "revId": "d19f510e929e3901678376a4beb1b7bec55ba18f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
