@@ -16,6 +16,24 @@
       "revId": "c4dfda3b026539d904caa8043d31375ff5908e6f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "21d3d849_583e8180",
+        "filename": "appengine/monorail/features/hotlist_views.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1167775
+      },
+      "writtenOn": "2016-10-25T21:59:24Z",
+      "side": 1,
+      "message": "what\u0027s the current plan for follower_ids? I thought we were ignoring it for now (not using it and keeping it off the UI) and waiting to see if users want either stars or follower status. but this sounds like we\u0027re using the follower_ids list to keep track of who has starred the hotlist.",
+      "parentUuid": "21d3d849_180369ea",
+      "revId": "c4dfda3b026539d904caa8043d31375ff5908e6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
