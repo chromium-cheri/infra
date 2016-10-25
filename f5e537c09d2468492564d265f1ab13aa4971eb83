@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "8105644c_d038dcea",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/elements/som-extension-build-failure.html",
+        "patchSetId": 3
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1126390
+      },
+      "writtenOn": "2016-10-25T01:57:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8105644c_9003f471",
+      "revId": "f5e537c09d2468492564d265f1ab13aa4971eb83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8105644c_5067cc64",
         "filename": "go/src/infra/appengine/sheriff-o-matic/elements/som-extension-build-failure.html",
         "patchSetId": 3
@@ -30,6 +48,24 @@
       "writtenOn": "2016-10-24T23:56:32Z",
       "side": 1,
       "message": "I\u0027d remove the parens around this. It reads cleaner without them, IMO",
+      "revId": "f5e537c09d2468492564d265f1ab13aa4971eb83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8105644c_3047a86d",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/elements/som-extension-build-failure.html",
+        "patchSetId": 3
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1126390
+      },
+      "writtenOn": "2016-10-25T01:57:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8105644c_5067cc64",
       "revId": "f5e537c09d2468492564d265f1ab13aa4971eb83",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "8105644c_90b3f437",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/elements/som-rev-range.html",
+        "patchSetId": 3
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1126390
+      },
+      "writtenOn": "2016-10-25T01:57:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8105644c_70edb09b",
+      "revId": "f5e537c09d2468492564d265f1ab13aa4971eb83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8105644c_50198ceb",
         "filename": "go/src/infra/monitoring/analyzer/regrange/regrange.go",
         "patchSetId": 3
@@ -70,6 +124,24 @@
     },
     {
       "key": {
+        "uuid": "8105644c_d0e57cf1",
+        "filename": "go/src/infra/monitoring/analyzer/regrange/regrange.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1126390
+      },
+      "writtenOn": "2016-10-25T01:57:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8105644c_50198ceb",
+      "revId": "f5e537c09d2468492564d265f1ab13aa4971eb83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8105644c_30e5e8c7",
         "filename": "go/src/infra/monitoring/analyzer/step/test_step.go",
         "patchSetId": 3
@@ -81,6 +153,24 @@
       "writtenOn": "2016-10-24T23:56:32Z",
       "side": 1,
       "message": "Similar to my comment in alerts.go. Add a FIXME to merge this and FailedTests.\n\nWe sadly can\u0027t do this this round because alerts dispatcher and the frontend are deployed separately, so we have to do a staged rollout thing.",
+      "revId": "f5e537c09d2468492564d265f1ab13aa4971eb83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8105644c_30084809",
+        "filename": "go/src/infra/monitoring/analyzer/step/test_step.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1126390
+      },
+      "writtenOn": "2016-10-25T01:57:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8105644c_30e5e8c7",
       "revId": "f5e537c09d2468492564d265f1ab13aa4971eb83",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -110,6 +200,30 @@
     },
     {
       "key": {
+        "uuid": "8105644c_30f168ed",
+        "filename": "go/src/infra/monitoring/analyzer/step/test_step.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1126390
+      },
+      "writtenOn": "2016-10-25T01:57:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8105644c_d0529c7d",
+      "range": {
+        "startLine": 22,
+        "startChar": 15,
+        "endLine": 22,
+        "endChar": 35
+      },
+      "revId": "f5e537c09d2468492564d265f1ab13aa4971eb83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8105644c_10ea6495",
         "filename": "go/src/infra/monitoring/analyzer/step/test_step.go",
         "patchSetId": 3
@@ -127,6 +241,24 @@
     },
     {
       "key": {
+        "uuid": "8105644c_7012d03c",
+        "filename": "go/src/infra/monitoring/analyzer/step/test_step.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1126390
+      },
+      "writtenOn": "2016-10-25T01:57:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8105644c_10ea6495",
+      "revId": "f5e537c09d2468492564d265f1ab13aa4971eb83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8105644c_90313452",
         "filename": "go/src/infra/monitoring/analyzer/step/test_step.go",
         "patchSetId": 3
@@ -138,6 +270,24 @@
       "writtenOn": "2016-10-24T23:56:32Z",
       "side": 1,
       "message": "nit: move this append outside of the if",
+      "revId": "f5e537c09d2468492564d265f1ab13aa4971eb83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8105644c_b0e43828",
+        "filename": "go/src/infra/monitoring/analyzer/step/test_step.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1126390
+      },
+      "writtenOn": "2016-10-25T01:57:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8105644c_90313452",
       "revId": "f5e537c09d2468492564d265f1ab13aa4971eb83",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -184,6 +334,24 @@
     },
     {
       "key": {
+        "uuid": "8105644c_706010bd",
+        "filename": "go/src/infra/monitoring/messages/alerts.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1126390
+      },
+      "writtenOn": "2016-10-25T01:57:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8105644c_5096ac27",
+      "revId": "f5e537c09d2468492564d265f1ab13aa4971eb83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8105644c_70c65037",
         "filename": "go/src/infra/monitoring/messages/alerts.go",
         "patchSetId": 3
@@ -195,6 +363,24 @@
       "writtenOn": "2016-10-24T23:56:32Z",
       "side": 1,
       "message": "Can you add a FIXME to remove Revisions and Positions from this struct? I don\u0027t like duplication of information like this.",
+      "revId": "f5e537c09d2468492564d265f1ab13aa4971eb83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8105644c_b069d8a7",
+        "filename": "go/src/infra/monitoring/messages/alerts.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1126390
+      },
+      "writtenOn": "2016-10-25T01:57:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8105644c_70c65037",
       "revId": "f5e537c09d2468492564d265f1ab13aa4971eb83",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -218,6 +404,24 @@
     },
     {
       "key": {
+        "uuid": "8105644c_908f7445",
+        "filename": "go/src/infra/monitoring/messages/alerts.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1126390
+      },
+      "writtenOn": "2016-10-25T01:57:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8105644c_50cb4c3b",
+      "revId": "f5e537c09d2468492564d265f1ab13aa4971eb83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8105644c_d0b61cbe",
         "filename": "go/src/infra/monitoring/messages/findit.go",
         "patchSetId": 3
@@ -229,6 +433,24 @@
       "writtenOn": "2016-10-24T23:56:32Z",
       "side": 1,
       "message": "This is effectively a copy of your data format, so it\u0027s reasonable to not document every field here. Is there a link you could put for documentation of these fields?",
+      "revId": "f5e537c09d2468492564d265f1ab13aa4971eb83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8105644c_70cad059",
+        "filename": "go/src/infra/monitoring/messages/findit.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1126390
+      },
+      "writtenOn": "2016-10-25T01:57:49Z",
+      "side": 1,
+      "message": "I added a link to a google doc. Although I need to modify it it a little to adapt all the new changes in this CL.",
+      "parentUuid": "8105644c_d0b61cbe",
       "revId": "f5e537c09d2468492564d265f1ab13aa4971eb83",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
