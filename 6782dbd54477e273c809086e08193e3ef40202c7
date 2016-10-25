@@ -127,6 +127,24 @@
     },
     {
       "key": {
+        "uuid": "8105644c_160d3c19",
+        "filename": "go/src/infra/tricium/service/gerrit-poller/handlers.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2016-10-25T16:28:26Z",
+      "side": 1,
+      "message": "it actually happens in order in code https://github.com/golang/appengine/blob/master/datastore/datastore.go#L285\nI doubt this will be changed: it is a breaking behavior change (big no no) and there is no reason to do that.\n\nso maybe you don\u0027t have to have t",
+      "parentUuid": "8105644c_f60d1855",
+      "revId": "6782dbd54477e273c809086e08193e3ef40202c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8105644c_361e8079",
         "filename": "go/src/infra/tricium/service/gerrit-poller/handlers.go",
         "patchSetId": 9
