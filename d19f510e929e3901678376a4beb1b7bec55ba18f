@@ -154,6 +154,24 @@
     },
     {
       "key": {
+        "uuid": "8105644c_b6343042",
+        "filename": "go/src/infra/tricium/service/gerrit-poller/handlers.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2016-10-25T16:20:52Z",
+      "side": 1,
+      "message": "yeah! simplicity is one of the most important characteristics of code to me",
+      "parentUuid": "0195f44b_0c6ef772",
+      "revId": "d19f510e929e3901678376a4beb1b7bec55ba18f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fcfa47f1_17ef6305",
         "filename": "go/src/infra/tricium/service/gerrit-poller/handlers.go",
         "patchSetId": 8
@@ -183,6 +201,24 @@
       "side": 1,
       "message": "L191 does this. I didn\u0027t originally think about this and got a warning about a XG transaction so  I put them in the same group and that warning went away. I think this verifies that it is done and that the keys are set up correctly (this is from the dev server).",
       "parentUuid": "fcfa47f1_17ef6305",
+      "revId": "d19f510e929e3901678376a4beb1b7bec55ba18f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8105644c_96312c52",
+        "filename": "go/src/infra/tricium/service/gerrit-poller/handlers.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2016-10-25T16:20:52Z",
+      "side": 1,
+      "message": "indeed, i missed that, thanks! note that you don\u0027t need to repeat any datastore key components of parent in the child key, so no need to put instance id, project name",
+      "parentUuid": "a1bb48d0_5978a335",
       "revId": "d19f510e929e3901678376a4beb1b7bec55ba18f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -335,6 +371,24 @@
     },
     {
       "key": {
+        "uuid": "8105644c_76b00897",
+        "filename": "go/src/infra/tricium/service/gerrit-poller/handlers.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2016-10-25T16:20:52Z",
+      "side": 1,
+      "message": "yes, i meant to sort after the loop.",
+      "parentUuid": "a1898840_a97ebd1d",
+      "revId": "d19f510e929e3901678376a4beb1b7bec55ba18f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fcfa47f1_57856b53",
         "filename": "go/src/infra/tricium/service/gerrit-poller/handlers.go",
         "patchSetId": 8
@@ -423,6 +477,24 @@
       "side": 1,
       "message": "Done",
       "parentUuid": "fcfa47f1_b7d94f85",
+      "revId": "d19f510e929e3901678376a4beb1b7bec55ba18f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8105644c_d6c0d4e5",
+        "filename": "go/src/infra/tricium/service/gerrit-poller/handlers.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 357,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2016-10-25T16:20:52Z",
+      "side": 1,
+      "message": "oops, missed extra %s",
+      "parentUuid": "0195f44b_8caae758",
       "revId": "d19f510e929e3901678376a4beb1b7bec55ba18f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
