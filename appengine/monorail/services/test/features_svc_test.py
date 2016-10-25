@@ -438,3 +438,62 @@ class FeaturesServiceTest(unittest.TestCase):
         self.cnxn, ['hot1'], [567])
     self.assertEqual(ret, {('hot1', 567) : 123})
     self.mox.VerifyAll()
+
+  def SetUpGetHotlists(self):
+    hotlist_rows = [(456, 'hotlist2', 'test hotlist 2',
+                     'test hotlist', False, '')]
+    self.features_service.hotlist_tbl.Select(
+        self.cnxn, cols=features_svc.HOTLIST_COLS,
+        id=[456]).AndReturn(hotlist_rows)
+    self.features_service.hotlist2user_tbl.Select(
+        self.cnxn, cols=['hotlist_id', 'user_id', 'role_name'],
+        hotlist_id=[456]).AndReturn([])
+    self.features_service.hotlist2issue_tbl.Select(
+        self.cnxn, cols=['hotlist_id', 'issue_id', 'rank'],
+        hotlist_id=[456],
+        order_by=[('rank DESC', ''), ('issue_id', '')]).AndReturn([])
+
+  def testGetHotlists(self):
+    hotlist1 = fake.Hotlist(hotlist_name='hotlist1', hotlist_id=123)
+    self.features_service.hotlist_2lc.CacheItem(123, hotlist1)
+    self.SetUpGetHotlists()
+    self.mox.ReplayAll()
+    hotlist_dict = self.features_service.GetHotlists(
+        self.cnxn, [123, 456])
+    self.mox.VerifyAll()
+    self.assertItemsEqual([123, 456], hotlist_dict.keys())
+    self.assertEqual('hotlist1', hotlist_dict[123].name)
+    self.assertEqual('hotlist2', hotlist_dict[456].name)
+
+  def SetUpUpdateHotlistRoles(
+      self, hotlist_id, owner_ids, editor_ids, follower_ids):
+
+    self.features_service.hotlist2user_tbl.Delete(
+        self.cnxn, hotlist_id=hotlist_id, role_name='owner', commit=False)
+    self.features_service.hotlist2user_tbl.Delete(
+        self.cnxn, hotlist_id=hotlist_id, role_name='editor', commit=False)
+    self.features_service.hotlist2user_tbl.Delete(
+        self.cnxn, hotlist_id=hotlist_id, role_name='follower', commit=False)
+
+    self.features_service.hotlist2user_tbl.InsertRows(
+        self.cnxn, ['hotlist_id', 'user_id', 'role_name'],
+        [(hotlist_id, user_id, 'owner') for user_id in owner_ids],
+        commit=False)
+    self.features_service.hotlist2user_tbl.InsertRows(
+        self.cnxn, ['hotlist_id', 'user_id', 'role_name'],
+        [(hotlist_id, user_id, 'editor') for user_id in editor_ids],
+        commit=False)
+    self.features_service.hotlist2user_tbl.InsertRows(
+        self.cnxn, ['hotlist_id', 'user_id', 'role_name'],
+        [(hotlist_id, user_id, 'follower') for user_id in follower_ids],
+        commit=False)
+
+    self.cnxn.Commit()
+
+  def testUpdateHotlistRoles(self):
+    self.SetUpGetHotlists()
+    self.SetUpUpdateHotlistRoles(456, [111L, 222L], [333L], [])
+    self.mox.ReplayAll()
+    self.features_service.UpdateHotlistRoles(
+        self.cnxn, 456, [111L, 222L], [333L], [])
+    self.mox.VerifyAll()
