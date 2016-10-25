@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "21d3d849_1b800343",
+        "filename": "appengine/monorail/services/test/features_svc_test.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2016-10-25T22:55:52Z",
+      "side": 1,
+      "message": "if you only need this in testGetHotlists, why not just make it a local variable to that method instead of an instance variable?",
+      "revId": "54c19a59e546f8aaa686029756d76a04ed90dc32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
