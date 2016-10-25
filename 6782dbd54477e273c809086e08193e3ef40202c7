@@ -1,0 +1,277 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8105644c_b6e27089",
+        "filename": "go/src/infra/tricium/service/gerrit-poller/handlers.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2016-10-25T16:20:52Z",
+      "side": 1,
+      "message": "Datastore key used: changeID. Parent is GerritProject",
+      "revId": "6782dbd54477e273c809086e08193e3ef40202c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8105644c_56cea414",
+        "filename": "go/src/infra/tricium/service/gerrit-poller/handlers.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2016-10-25T16:20:52Z",
+      "side": 1,
+      "message": "you are storing ChangeID twice",
+      "revId": "6782dbd54477e273c809086e08193e3ef40202c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8105644c_b6671043",
+        "filename": "go/src/infra/tricium/service/gerrit-poller/handlers.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2016-10-25T16:20:52Z",
+      "side": 1,
+      "message": "this will be logged even if transaction failed. If that was the first transaction attempt, this function will be called again and it will log again. I recommend logging after RunInTransaction call is returned",
+      "revId": "6782dbd54477e273c809086e08193e3ef40202c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8105644c_d66e141b",
+        "filename": "go/src/infra/tricium/service/gerrit-poller/handlers.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2016-10-25T16:20:52Z",
+      "side": 1,
+      "message": "nit: i find it more comprehensible to read \"Returns X\" than \"X is returned\".",
+      "range": {
+        "startLine": 184,
+        "startChar": 18,
+        "endLine": 184,
+        "endChar": 30
+      },
+      "revId": "6782dbd54477e273c809086e08193e3ef40202c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8105644c_569ce4f4",
+        "filename": "go/src/infra/tricium/service/gerrit-poller/handlers.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2016-10-25T16:20:52Z",
+      "side": 1,
+      "message": "you know number of keys in advance, allocate entire slice right away\n\nkeys :\u003d make([]*datastore.Key, len(changes))\nfor i, change :\u003d ranges {\n  keys[i] \u003d ...\n}",
+      "revId": "6782dbd54477e273c809086e08193e3ef40202c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8105644c_7625a8dc",
+        "filename": "go/src/infra/tricium/service/gerrit-poller/handlers.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2016-10-25T16:20:52Z",
+      "side": 1,
+      "message": "error is ignored if it is not appengine.MultiError. It should not be",
+      "revId": "6782dbd54477e273c809086e08193e3ef40202c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8105644c_f60d1855",
+        "filename": "go/src/infra/tricium/service/gerrit-poller/handlers.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2016-10-25T16:20:52Z",
+      "side": 1,
+      "message": "i wish GetMulti guaranteed that the order of entities and keys are the same. You wouldn\u0027t need this map. I think it does that internally, but docs don\u0027t say that :(",
+      "revId": "6782dbd54477e273c809086e08193e3ef40202c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8105644c_361e8079",
+        "filename": "go/src/infra/tricium/service/gerrit-poller/handlers.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2016-10-25T16:20:52Z",
+      "side": 1,
+      "message": "each case below prints something, so I think this log line is unnecessary",
+      "range": {
+        "startLine": 216,
+        "startChar": 6,
+        "endLine": 216,
+        "endChar": 11
+      },
+      "revId": "6782dbd54477e273c809086e08193e3ef40202c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8105644c_96e92c3f",
+        "filename": "go/src/infra/tricium/service/gerrit-poller/handlers.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2016-10-25T16:20:52Z",
+      "side": 1,
+      "message": "c.LastRevision?",
+      "range": {
+        "startLine": 217,
+        "startChar": 34,
+        "endLine": 217,
+        "endChar": 36
+      },
+      "revId": "6782dbd54477e273c809086e08193e3ef40202c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8105644c_f63b58e4",
+        "filename": "go/src/infra/tricium/service/gerrit-poller/handlers.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2016-10-25T16:20:52Z",
+      "side": 1,
+      "message": "consider moving this line before the switch and reusing in other cases",
+      "revId": "6782dbd54477e273c809086e08193e3ef40202c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8105644c_164c1c8c",
+        "filename": "go/src/infra/tricium/service/gerrit-poller/handlers.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2016-10-25T16:20:52Z",
+      "side": 1,
+      "message": "consider moving this line before the switch and reusing `key` in other `cases`",
+      "revId": "6782dbd54477e273c809086e08193e3ef40202c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8105644c_b631d00a",
+        "filename": "go/src/infra/tricium/service/gerrit-poller/handlers.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2016-10-25T16:20:52Z",
+      "side": 1,
+      "message": "consider using PutMulti and DeleteMulti after the loop. It would save you error handling in each switch case",
+      "revId": "6782dbd54477e273c809086e08193e3ef40202c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8105644c_16237cc3",
+        "filename": "go/src/infra/tricium/service/gerrit-poller/handlers.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2016-10-25T16:20:52Z",
+      "side": 1,
+      "message": "you don\u0027t need continue in these cases, here and below",
+      "revId": "6782dbd54477e273c809086e08193e3ef40202c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8105644c_b65f1028",
+        "filename": "go/src/infra/tricium/service/gerrit-poller/handlers.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2016-10-25T16:20:52Z",
+      "side": 1,
+      "message": "we should not bail out if err is NoSuchEntity",
+      "revId": "6782dbd54477e273c809086e08193e3ef40202c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8105644c_764c88b4",
+        "filename": "go/src/infra/tricium/service/gerrit-poller/handlers.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 412,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2016-10-25T16:20:52Z",
+      "side": 1,
+      "message": "GerritChange entity\u0027s parent is GerritProject entity, thus full GerritChange entity key is going to look like\n\n\"\u003csome prefix\u003e/GerritProject/\u003cinstance\u003e:\u003cproject\u003e/GerritChange/\u003cinstance\u003e:\u003cproject\u003e:\u003cchangeId\u003e\"\nso instance and project are duped. GerritChange\u0027s id should be the change id, so you don\u0027t even need this function",
+      "revId": "6782dbd54477e273c809086e08193e3ef40202c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
