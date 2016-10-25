@@ -34,6 +34,24 @@
       "revId": "c4dfda3b026539d904caa8043d31375ff5908e6f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "21d3d849_5b7f9b1b",
+        "filename": "appengine/monorail/features/hotlist_views.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2016-10-25T22:05:03Z",
+      "side": 1,
+      "message": "Thanks for reminding me.  Yeah, let\u0027s remove it from the UI.  If and when we do eventually add it back, then it will need to be looking at logged_in_user_id rather than effective_ids at this point.",
+      "parentUuid": "21d3d849_583e8180",
+      "revId": "c4dfda3b026539d904caa8043d31375ff5908e6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
