@@ -25,6 +25,24 @@
     },
     {
       "key": {
+        "uuid": "a1d8a809_546e0274",
+        "filename": "infra/services/sysmon/android_device_metrics.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1002080
+      },
+      "writtenOn": "2016-10-25T20:19:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fcfa47f1_e22de2ac",
+      "revId": "11c979ea8dd609d252d30272fad941003ef9a170",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fcfa47f1_22306a02",
         "filename": "infra/services/sysmon/test/android_device_metrics_test.py",
         "patchSetId": 1
@@ -48,6 +66,24 @@
     },
     {
       "key": {
+        "uuid": "21d3d849_98cad936",
+        "filename": "infra/services/sysmon/test/android_device_metrics_test.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1002080
+      },
+      "writtenOn": "2016-10-25T20:19:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fcfa47f1_22306a02",
+      "revId": "11c979ea8dd609d252d30272fad941003ef9a170",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fcfa47f1_4233f610",
         "filename": "infra/services/sysmon/test/data/valid_files/android_device_status.json",
         "patchSetId": 1
@@ -65,6 +101,24 @@
         "endLine": 15,
         "endChar": 13
       },
+      "revId": "11c979ea8dd609d252d30272fad941003ef9a170",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a1d8a809_d48192e3",
+        "filename": "infra/services/sysmon/test/data/valid_files/android_device_status.json",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1002080
+      },
+      "writtenOn": "2016-10-25T20:19:37Z",
+      "side": 1,
+      "message": "Yeah there was a bunch of trailing whitespaces.",
+      "parentUuid": "fcfa47f1_4233f610",
       "revId": "11c979ea8dd609d252d30272fad941003ef9a170",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
