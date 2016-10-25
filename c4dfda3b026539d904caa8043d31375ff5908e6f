@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "21d3d849_180369ea",
+        "filename": "appengine/monorail/features/hotlist_views.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2016-10-25T21:30:07Z",
+      "side": 1,
+      "message": "This is OK for now.  However, it might be better to only display the star when the logged_in_user_id is in the follower_ids.  The reason is that people will want to be able to star and unstar and they can only do that for themselves (the logged_in_user_id), not for user groups that they happen to be a part of (all the other effective_ids).",
+      "revId": "c4dfda3b026539d904caa8043d31375ff5908e6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
