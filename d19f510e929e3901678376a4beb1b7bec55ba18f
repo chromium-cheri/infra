@@ -25,6 +25,24 @@
     },
     {
       "key": {
+        "uuid": "c1cd9c7a_a2817ee4",
+        "filename": "go/src/infra/tricium/service/gerrit-poller/handlers.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1159394
+      },
+      "writtenOn": "2016-10-25T08:29:47Z",
+      "side": 1,
+      "message": "I agree. Removing.",
+      "parentUuid": "fcfa47f1_3777ffb7",
+      "revId": "d19f510e929e3901678376a4beb1b7bec55ba18f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fcfa47f1_b754af12",
         "filename": "go/src/infra/tricium/service/gerrit-poller/handlers.go",
         "patchSetId": 8
@@ -36,6 +54,24 @@
       "writtenOn": "2016-10-24T17:32:34Z",
       "side": 1,
       "message": "optional nit: strictly speaking you are storing this data twice, once in the key and once here. \n\n\nYou could mark these fields as `datastore:\"-\"` to avoid putting them into datastore entity properties and restore struct field values in readProjectData",
+      "revId": "d19f510e929e3901678376a4beb1b7bec55ba18f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c1cd9c7a_a21dfed9",
+        "filename": "go/src/infra/tricium/service/gerrit-poller/handlers.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1159394
+      },
+      "writtenOn": "2016-10-25T08:29:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fcfa47f1_b754af12",
       "revId": "d19f510e929e3901678376a4beb1b7bec55ba18f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -65,6 +101,24 @@
     },
     {
       "key": {
+        "uuid": "c1cd9c7a_827d5a27",
+        "filename": "go/src/infra/tricium/service/gerrit-poller/handlers.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1159394
+      },
+      "writtenOn": "2016-10-25T08:29:47Z",
+      "side": 1,
+      "message": "I agree. Removing in the gerritProjectID function. Note that the gerritChangeId includes the gerrit prefix via the given project ID.",
+      "parentUuid": "fcfa47f1_f793d7a6",
+      "revId": "d19f510e929e3901678376a4beb1b7bec55ba18f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fcfa47f1_b2a4bd8c",
         "filename": "go/src/infra/tricium/service/gerrit-poller/handlers.go",
         "patchSetId": 8
@@ -82,6 +136,24 @@
     },
     {
       "key": {
+        "uuid": "0195f44b_0c6ef772",
+        "filename": "go/src/infra/tricium/service/gerrit-poller/handlers.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1159394
+      },
+      "writtenOn": "2016-10-25T08:29:47Z",
+      "side": 1,
+      "message": "Yes, you\u0027re right. The added tracking of change state makes this unnecessary. That is, if a change was seen by a previous poll, then that poll will have handled the diff (adding a task for it and updated the state) and the second poll should not see a change diff (and then not add a task etc.). Unless, there was a new change of course. For the sake of simplicity, I\u0027m removing this part.",
+      "parentUuid": "fcfa47f1_b2a4bd8c",
+      "revId": "d19f510e929e3901678376a4beb1b7bec55ba18f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fcfa47f1_17ef6305",
         "filename": "go/src/infra/tricium/service/gerrit-poller/handlers.go",
         "patchSetId": 8
@@ -93,6 +165,24 @@
       "writtenOn": "2016-10-24T17:32:34Z",
       "side": 1,
       "message": "GerritChange is not a child of GerritProject entity \u003d\u003e they do not belong same group \u003d\u003e this transaction spans many entity groups \u003d\u003e it is a cross-group (XG) transaction which is slow and has a limit (~5) on number of entity groups it can contain \u003d\u003e won\u0027t work for more than ~5 changes.\n\nyou can solve this problem by putting GerritChange in the same entity group as GerritProject. Make the parent of GerritChange\u0027s key the key of the GerritChange.",
+      "revId": "d19f510e929e3901678376a4beb1b7bec55ba18f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a1bb48d0_5978a335",
+        "filename": "go/src/infra/tricium/service/gerrit-poller/handlers.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1159394
+      },
+      "writtenOn": "2016-10-25T08:29:47Z",
+      "side": 1,
+      "message": "L191 does this. I didn\u0027t originally think about this and got a warning about a XG transaction so  I put them in the same group and that warning went away. I think this verifies that it is done and that the keys are set up correctly (this is from the dev server).",
+      "parentUuid": "fcfa47f1_17ef6305",
       "revId": "d19f510e929e3901678376a4beb1b7bec55ba18f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -122,6 +212,24 @@
     },
     {
       "key": {
+        "uuid": "211918c1_059cf245",
+        "filename": "go/src/infra/tricium/service/gerrit-poller/handlers.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1159394
+      },
+      "writtenOn": "2016-10-25T08:29:47Z",
+      "side": 1,
+      "message": "Actually does not need to be sorted either. Updating.",
+      "parentUuid": "fcfa47f1_f7f2b7c7",
+      "revId": "d19f510e929e3901678376a4beb1b7bec55ba18f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fcfa47f1_1702c3b7",
         "filename": "go/src/infra/tricium/service/gerrit-poller/handlers.go",
         "patchSetId": 8
@@ -133,6 +241,24 @@
       "writtenOn": "2016-10-24T17:32:34Z",
       "side": 1,
       "message": "consider using datastore.GetMulti to fetch all changes at once",
+      "revId": "d19f510e929e3901678376a4beb1b7bec55ba18f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a1898840_4978e135",
+        "filename": "go/src/infra/tricium/service/gerrit-poller/handlers.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1159394
+      },
+      "writtenOn": "2016-10-25T08:29:47Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "fcfa47f1_1702c3b7",
       "revId": "d19f510e929e3901678376a4beb1b7bec55ba18f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -156,6 +282,24 @@
     },
     {
       "key": {
+        "uuid": "c1cd9c7a_c27e821f",
+        "filename": "go/src/infra/tricium/service/gerrit-poller/handlers.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1159394
+      },
+      "writtenOn": "2016-10-25T08:29:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fcfa47f1_77b507d3",
+      "revId": "d19f510e929e3901678376a4beb1b7bec55ba18f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fcfa47f1_52d579cd",
         "filename": "go/src/infra/tricium/service/gerrit-poller/handlers.go",
         "patchSetId": 8
@@ -167,6 +311,24 @@
       "writtenOn": "2016-10-24T17:32:34Z",
       "side": 1,
       "message": "the order of map enumeration in Golang is intentionally random, so `files` will have random order each time. In luci land we have a rule of thumb to sort the slice after map loop",
+      "revId": "d19f510e929e3901678376a4beb1b7bec55ba18f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a1898840_a97ebd1d",
+        "filename": "go/src/infra/tricium/service/gerrit-poller/handlers.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1159394
+      },
+      "writtenOn": "2016-10-25T08:29:47Z",
+      "side": 1,
+      "message": "Don\u0027t you mean after? A random iteration of the values in files will result in different order in the fc slice for the same input. I added sorting of fc.",
+      "parentUuid": "fcfa47f1_52d579cd",
       "revId": "d19f510e929e3901678376a4beb1b7bec55ba18f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -190,6 +352,24 @@
     },
     {
       "key": {
+        "uuid": "c1cd9c7a_62785636",
+        "filename": "go/src/infra/tricium/service/gerrit-poller/handlers.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 342,
+      "author": {
+        "id": 1159394
+      },
+      "writtenOn": "2016-10-25T08:29:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fcfa47f1_57856b53",
+      "revId": "d19f510e929e3901678376a4beb1b7bec55ba18f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fcfa47f1_b7d94f85",
         "filename": "go/src/infra/tricium/service/gerrit-poller/handlers.go",
         "patchSetId": 8
@@ -207,6 +387,42 @@
         "endLine": 357,
         "endChar": 30
       },
+      "revId": "d19f510e929e3901678376a4beb1b7bec55ba18f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0195f44b_8caae758",
+        "filename": "go/src/infra/tricium/service/gerrit-poller/handlers.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 357,
+      "author": {
+        "id": 1159394
+      },
+      "writtenOn": "2016-10-25T08:29:47Z",
+      "side": 1,
+      "message": "Done. This function had some other issues with a missing fmt string value as well as encoding issues. I\u0027ve been going back and forth on this encoding but I now found that the real problem was the encoding of the plus sign. The plus sign in itself is an encoding of a space, replacing the plus sign with a space makes this work.",
+      "parentUuid": "fcfa47f1_b7d94f85",
+      "revId": "d19f510e929e3901678376a4beb1b7bec55ba18f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c1cd9c7a_e28b86fe",
+        "filename": "go/src/infra/tricium/service/gerrit-poller/handlers.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 357,
+      "author": {
+        "id": 1159394
+      },
+      "writtenOn": "2016-10-25T08:29:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fcfa47f1_b7d94f85",
       "revId": "d19f510e929e3901678376a4beb1b7bec55ba18f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
