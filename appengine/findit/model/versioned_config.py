@@ -4,6 +4,7 @@
 
 """Versioned singleton entity with the global configuration."""
 
+from datetime import datetime
 import logging
 
 from google.appengine.ext import ndb
@@ -44,6 +45,7 @@ class VersionedConfig(VersionedModel):
     if dirty:
       user_name = user.email().split('@')[0]
       self.updated_by = user_name
+      self.updated_ts = datetime.utcnow()
       self.Save()
       logging.info('Config %s was updated by %s', self.__class__, user_name)
 
