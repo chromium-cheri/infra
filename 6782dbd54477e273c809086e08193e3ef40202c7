@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "815c8406_38b7e98d",
+        "filename": "go/src/infra/tricium/service/gerrit-poller/handlers.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1159394
+      },
+      "writtenOn": "2016-10-26T11:30:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8105644c_b6e27089",
+      "revId": "6782dbd54477e273c809086e08193e3ef40202c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8105644c_56cea414",
         "filename": "go/src/infra/tricium/service/gerrit-poller/handlers.go",
         "patchSetId": 9
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "417a8c69_762c10f3",
+        "filename": "go/src/infra/tricium/service/gerrit-poller/handlers.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1159394
+      },
+      "writtenOn": "2016-10-26T11:30:01Z",
+      "side": 1,
+      "message": "Yes, this is intentional to simplify the updating of the tracking. The conversion to the map in updateTracking needs the changeID and this is one way of providing it. An alternative would be to get the change id from the key, but in order to get it from the key, keys would need to be mapped to changes returned from datastore. There may not be a returned change per requested key so this would require additional handling of ErrNoSuchEntity. It seemed easier to do it this way and the change ID is not that large. Please let me know if you disagree or have other suggestions.",
+      "parentUuid": "8105644c_56cea414",
+      "revId": "6782dbd54477e273c809086e08193e3ef40202c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8105644c_b6671043",
         "filename": "go/src/infra/tricium/service/gerrit-poller/handlers.go",
         "patchSetId": 9
@@ -47,6 +83,24 @@
       "writtenOn": "2016-10-25T16:20:52Z",
       "side": 1,
       "message": "this will be logged even if transaction failed. If that was the first transaction attempt, this function will be called again and it will log again. I recommend logging after RunInTransaction call is returned",
+      "revId": "6782dbd54477e273c809086e08193e3ef40202c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e1a5401c_6b2f01e9",
+        "filename": "go/src/infra/tricium/service/gerrit-poller/handlers.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1159394
+      },
+      "writtenOn": "2016-10-26T11:30:01Z",
+      "side": 1,
+      "message": "Enclosed in a check of err. With this check I don\u0027t see why it would print when a transaction fails, but then I\u0027m assuming a failed transaction will correspond to a non-nil err from the previous statements. Is this not correct?",
+      "parentUuid": "8105644c_b6671043",
       "revId": "6782dbd54477e273c809086e08193e3ef40202c7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -76,6 +130,24 @@
     },
     {
       "key": {
+        "uuid": "815c8406_f8b4918b",
+        "filename": "go/src/infra/tricium/service/gerrit-poller/handlers.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1159394
+      },
+      "writtenOn": "2016-10-26T11:30:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8105644c_d66e141b",
+      "revId": "6782dbd54477e273c809086e08193e3ef40202c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8105644c_569ce4f4",
         "filename": "go/src/infra/tricium/service/gerrit-poller/handlers.go",
         "patchSetId": 9
@@ -93,6 +165,24 @@
     },
     {
       "key": {
+        "uuid": "c1af5cf4_32ba9075",
+        "filename": "go/src/infra/tricium/service/gerrit-poller/handlers.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1159394
+      },
+      "writtenOn": "2016-10-26T11:30:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8105644c_569ce4f4",
+      "revId": "6782dbd54477e273c809086e08193e3ef40202c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8105644c_7625a8dc",
         "filename": "go/src/infra/tricium/service/gerrit-poller/handlers.go",
         "patchSetId": 9
@@ -104,6 +194,24 @@
       "writtenOn": "2016-10-25T16:20:52Z",
       "side": 1,
       "message": "error is ignored if it is not appengine.MultiError. It should not be",
+      "revId": "6782dbd54477e273c809086e08193e3ef40202c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "411e0c19_16e01c81",
+        "filename": "go/src/infra/tricium/service/gerrit-poller/handlers.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1159394
+      },
+      "writtenOn": "2016-10-26T11:30:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8105644c_7625a8dc",
       "revId": "6782dbd54477e273c809086e08193e3ef40202c7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -145,6 +253,24 @@
     },
     {
       "key": {
+        "uuid": "a1b42848_d13fc41b",
+        "filename": "go/src/infra/tricium/service/gerrit-poller/handlers.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1159394
+      },
+      "writtenOn": "2016-10-26T11:30:01Z",
+      "side": 1,
+      "message": "I\u0027m reluctant to depend on that. I\u0027ll add a TODO to think about it more.",
+      "parentUuid": "8105644c_f60d1855",
+      "revId": "6782dbd54477e273c809086e08193e3ef40202c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8105644c_361e8079",
         "filename": "go/src/infra/tricium/service/gerrit-poller/handlers.go",
         "patchSetId": 9
@@ -168,6 +294,24 @@
     },
     {
       "key": {
+        "uuid": "411e0c19_f6af6032",
+        "filename": "go/src/infra/tricium/service/gerrit-poller/handlers.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1159394
+      },
+      "writtenOn": "2016-10-26T11:30:01Z",
+      "side": 1,
+      "message": "Yes, removing.",
+      "parentUuid": "8105644c_361e8079",
+      "revId": "6782dbd54477e273c809086e08193e3ef40202c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8105644c_96e92c3f",
         "filename": "go/src/infra/tricium/service/gerrit-poller/handlers.go",
         "patchSetId": 9
@@ -185,6 +329,24 @@
         "endLine": 217,
         "endChar": 36
       },
+      "revId": "6782dbd54477e273c809086e08193e3ef40202c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a13988ba_a9c0fd1a",
+        "filename": "go/src/infra/tricium/service/gerrit-poller/handlers.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1159394
+      },
+      "writtenOn": "2016-10-26T11:30:01Z",
+      "side": 1,
+      "message": "Yes, but now removed.",
+      "parentUuid": "8105644c_96e92c3f",
       "revId": "6782dbd54477e273c809086e08193e3ef40202c7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -225,6 +387,42 @@
     },
     {
       "key": {
+        "uuid": "a13988ba_c9c5312a",
+        "filename": "go/src/infra/tricium/service/gerrit-poller/handlers.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1159394
+      },
+      "writtenOn": "2016-10-26T11:30:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8105644c_164c1c8c",
+      "revId": "6782dbd54477e273c809086e08193e3ef40202c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "417a8c69_9657ec74",
+        "filename": "go/src/infra/tricium/service/gerrit-poller/handlers.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1159394
+      },
+      "writtenOn": "2016-10-26T11:30:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8105644c_f63b58e4",
+      "revId": "6782dbd54477e273c809086e08193e3ef40202c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8105644c_b631d00a",
         "filename": "go/src/infra/tricium/service/gerrit-poller/handlers.go",
         "patchSetId": 9
@@ -236,6 +434,24 @@
       "writtenOn": "2016-10-25T16:20:52Z",
       "side": 1,
       "message": "consider using PutMulti and DeleteMulti after the loop. It would save you error handling in each switch case",
+      "revId": "6782dbd54477e273c809086e08193e3ef40202c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a1dd08a2_0932c954",
+        "filename": "go/src/infra/tricium/service/gerrit-poller/handlers.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 1159394
+      },
+      "writtenOn": "2016-10-26T11:30:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8105644c_b631d00a",
       "revId": "6782dbd54477e273c809086e08193e3ef40202c7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -259,6 +475,24 @@
     },
     {
       "key": {
+        "uuid": "a13988ba_09b029c4",
+        "filename": "go/src/infra/tricium/service/gerrit-poller/handlers.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1159394
+      },
+      "writtenOn": "2016-10-26T11:30:01Z",
+      "side": 1,
+      "message": "Ah, was assuming java-like behavior. Nice, fallthrough needs to be stated explicitly, that is more readable (imo).",
+      "parentUuid": "8105644c_16237cc3",
+      "revId": "6782dbd54477e273c809086e08193e3ef40202c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8105644c_b65f1028",
         "filename": "go/src/infra/tricium/service/gerrit-poller/handlers.go",
         "patchSetId": 9
@@ -276,6 +510,24 @@
     },
     {
       "key": {
+        "uuid": "c1af5cf4_f2af6832",
+        "filename": "go/src/infra/tricium/service/gerrit-poller/handlers.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1159394
+      },
+      "writtenOn": "2016-10-26T11:30:01Z",
+      "side": 1,
+      "message": "If we got here we have a tracked change (from the tc map) which was indirectly read from the data store. For the non-concurrent case this should be fine, but perhaps you are thinking of a potential problem with concurrency. I\u0027m moving this to a DeleteMulti and will add a check for this (like you are suggesting: it should not be wrong to fail to remove something already removed).",
+      "parentUuid": "8105644c_b65f1028",
+      "revId": "6782dbd54477e273c809086e08193e3ef40202c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8105644c_764c88b4",
         "filename": "go/src/infra/tricium/service/gerrit-poller/handlers.go",
         "patchSetId": 9
@@ -287,6 +539,24 @@
       "writtenOn": "2016-10-25T16:20:52Z",
       "side": 1,
       "message": "GerritChange entity\u0027s parent is GerritProject entity, thus full GerritChange entity key is going to look like\n\n\"\u003csome prefix\u003e/GerritProject/\u003cinstance\u003e:\u003cproject\u003e/GerritChange/\u003cinstance\u003e:\u003cproject\u003e:\u003cchangeId\u003e\"\nso instance and project are duped. GerritChange\u0027s id should be the change id, so you don\u0027t even need this function",
+      "revId": "6782dbd54477e273c809086e08193e3ef40202c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "61d31097_e7616252",
+        "filename": "go/src/infra/tricium/service/gerrit-poller/handlers.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 412,
+      "author": {
+        "id": 1159394
+      },
+      "writtenOn": "2016-10-26T11:30:01Z",
+      "side": 1,
+      "message": "Ah, ok, I didn\u0027t realize the keys would be merged like that. My understanding was that I had to distinguish the change id from other projects. Updating.",
+      "parentUuid": "8105644c_764c88b4",
       "revId": "6782dbd54477e273c809086e08193e3ef40202c7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
