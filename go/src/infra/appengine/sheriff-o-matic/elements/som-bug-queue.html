@@ -50,10 +50,12 @@
       </div>
       <div id="loadingBugs" hidden$="[[!_showBugsLoading(_bugsLoaded, _bugQueueJsonError)]]"><paper-spinner active="[[!_bugsLoaded]]"></paper-spinner> Loading Bug Queue... </div>
       <div id="noBugs" hidden$="[[!_showNoBugs]]">No bugs in the queue!</div>
-      <template is="dom-repeat" items="[[_bugQueueJson.items]]" as="item">
+      <template is="dom-repeat" items="[[_sortBugs(_bugQueueJson.items)]]" as="item">
         <div class="bug">
           <div class="summary">[[item.summary]]</div>
-          <a href="http://crbug.com/[[item.id]]" target="_blank">Bug [[item.id]]</a> ([[item.status]])
+          <a href="http://crbug.com/[[item.id]]" target="_blank">Bug [[item.id]]</a>
+          ([[item.status]]<template is="dom-if" if="[[item.owner.name]]">,
+          [[item.owner.name]]</template>) (P[[_computePriority(item)]])
         </div>
       </template>
     </div>
@@ -108,6 +110,19 @@
         return !bugQueueLabel || bugQueueLabel === '';
       },
 
+      _computePriority: function (bug) {
+        if (!bug || !bug.labels) {
+          return '';
+        }
+        for (let i in bug.labels) {
+          let match = bug.labels[i].match(/^Pri-(\d)$/);
+          if (match) {
+            return parseInt(match[1]);
+          }
+        }
+        return '';
+      },
+
       _computeShowNoBugs: function(json, bugsLoaded, error) {
         // Show the "No bugs" message only when the queue is done loading
         return bugsLoaded && this._haveNoBugs(json) && this._haveNoErrors(error);
@@ -130,6 +145,16 @@
 
       _showBugsLoading: function(bugsLoaded, error) {
         return !bugsLoaded && this._haveNoErrors(error);
+      },
+
+      _sortBugs: function(bugs) {
+        if (bugs) {
+          // Sort bugs by priority.
+          bugs.sort((a, b) => {
+            return this._computePriority(a) - this._computePriority(b);
+          });
+        }
+        return bugs;
       }
     });
   })();
