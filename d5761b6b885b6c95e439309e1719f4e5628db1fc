@@ -16,6 +16,23 @@
       "revId": "d5761b6b885b6c95e439309e1719f4e5628db1fc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "66f40642_9f0593ef",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/elements/som-bug-queue.html",
+        "patchSetId": 1
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2016-10-26T23:38:05Z",
+      "side": 1,
+      "message": "return parseInt(match[1]) || \u0027\u0027; \n\nto make it consistent with the other return types. Otherwise this returns NaN on parse errors and that might mess up the sort predicate below.",
+      "revId": "d5761b6b885b6c95e439309e1719f4e5628db1fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
