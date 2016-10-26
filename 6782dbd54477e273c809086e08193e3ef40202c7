@@ -107,6 +107,24 @@
     },
     {
       "key": {
+        "uuid": "c17d9c54_96a27c7f",
+        "filename": "go/src/infra/tricium/service/gerrit-poller/handlers.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2016-10-26T19:56:01Z",
+      "side": 1,
+      "message": "no, it is not correct. A transaction may fail after tasks are enqueued",
+      "parentUuid": "e1a5401c_6b2f01e9",
+      "revId": "6782dbd54477e273c809086e08193e3ef40202c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8105644c_d66e141b",
         "filename": "go/src/infra/tricium/service/gerrit-poller/handlers.go",
         "patchSetId": 9
@@ -522,6 +540,24 @@
       "side": 1,
       "message": "If we got here we have a tracked change (from the tc map) which was indirectly read from the data store. For the non-concurrent case this should be fine, but perhaps you are thinking of a potential problem with concurrency. I\u0027m moving this to a DeleteMulti and will add a check for this (like you are suggesting: it should not be wrong to fail to remove something already removed).",
       "parentUuid": "8105644c_b65f1028",
+      "revId": "6782dbd54477e273c809086e08193e3ef40202c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c17d9c54_56ad5467",
+        "filename": "go/src/infra/tricium/service/gerrit-poller/handlers.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2016-10-26T19:56:01Z",
+      "side": 1,
+      "message": "yeah, fwiu the general rule in distributed systems is to write idempotent code, so if we are trying to remove something non-existent, that\u0027s not an error",
+      "parentUuid": "c1af5cf4_f2af6832",
       "revId": "6782dbd54477e273c809086e08193e3ef40202c7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
