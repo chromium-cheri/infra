@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "c17d9c54_f1775245",
+        "filename": "go/src/infra/monitoring/pubsubalerts/inmemstore.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2016-10-26T22:00:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9c714b5a_f2a69961",
+      "revId": "04ae4d0da33891a179fb5b1de83d4c2dbe176b7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9c714b5a_f2421982",
         "filename": "go/src/infra/monitoring/pubsubalerts/persistentstore.go",
         "patchSetId": 2
@@ -66,6 +84,24 @@
       "side": 1,
       "message": "I\u0027m suggesting something simpler:\n\nfor _, p in :\u003d m[\"FailingBuilders\"].Slice() {\n  sVal, err :\u003d p.Project(PTString)\n  if err !\u003d nil { return err }\n  sa.FailingBuilders[sVal] \u003d struct{}{}\n}\ndelete(m, \"FailingBuilders\")\n// same for PassingBuilders\n\n// Now load all of the rest of m into sa\nreturn datastore.GetPLS(sa).Load(m)\n\nor some similar refactoring (maybe stringSet can load from a PropertySlice). The goal here is to not have to have 2 sets of seemingly-redundant-but-not-actually fields in the struct. The struct should only contain fields that are safe to manipulate in go-land.",
       "parentUuid": "1c8e3bb3_a6d90c43",
+      "revId": "04ae4d0da33891a179fb5b1de83d4c2dbe176b7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c17d9c54_3641b003",
+        "filename": "go/src/infra/monitoring/pubsubalerts/persistentstore.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2016-10-26T22:00:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fcfa47f1_b615d864",
       "revId": "04ae4d0da33891a179fb5b1de83d4c2dbe176b7d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -136,6 +172,24 @@
       "writtenOn": "2016-10-20T22:24:24Z",
       "side": 1,
       "message": "Hm... why? datastore.Put will do this automatically (and with fewer RPCs).",
+      "revId": "04ae4d0da33891a179fb5b1de83d4c2dbe176b7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c17d9c54_b6f140c7",
+        "filename": "go/src/infra/monitoring/pubsubalerts/persistentstore.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2016-10-26T22:00:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9c714b5a_72570941",
       "revId": "04ae4d0da33891a179fb5b1de83d4c2dbe176b7d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -264,6 +318,24 @@
     },
     {
       "key": {
+        "uuid": "c17d9c54_d6a16433",
+        "filename": "go/src/infra/monitoring/pubsubalerts/persistentstore.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2016-10-26T22:00:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9c714b5a_f210d975",
+      "revId": "04ae4d0da33891a179fb5b1de83d4c2dbe176b7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9c714b5a_f2f7791e",
         "filename": "go/src/infra/monitoring/pubsubalerts/pubsub.go",
         "patchSetId": 2
@@ -275,6 +347,24 @@
       "writtenOn": "2016-10-20T22:24:24Z",
       "side": 1,
       "message": "if you give this a pointer reciever, you can do the allocation of the stringSet as well (and set a target size of len(s))",
+      "revId": "04ae4d0da33891a179fb5b1de83d4c2dbe176b7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c17d9c54_b6bf80b7",
+        "filename": "go/src/infra/monitoring/pubsubalerts/pubsub.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2016-10-26T22:00:18Z",
+      "side": 1,
+      "message": "just made it a func.",
+      "parentUuid": "9c714b5a_f2f7791e",
       "revId": "04ae4d0da33891a179fb5b1de83d4c2dbe176b7d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -298,6 +388,24 @@
     },
     {
       "key": {
+        "uuid": "c17d9c54_3618d037",
+        "filename": "go/src/infra/monitoring/pubsubalerts/pubsub_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2016-10-26T22:00:18Z",
+      "side": 1,
+      "message": "I don\u0027t have an index.yaml file yet, and it\u0027s not obvious where this test should load it from in any event. Calling AddIndexes manually for now.",
+      "parentUuid": "9c714b5a_32543111",
+      "revId": "04ae4d0da33891a179fb5b1de83d4c2dbe176b7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9c714b5a_b276e1b8",
         "filename": "go/src/infra/monitoring/pubsubalerts/pubsub_test.go",
         "patchSetId": 2
@@ -315,6 +423,42 @@
     },
     {
       "key": {
+        "uuid": "c17d9c54_b64ce03e",
+        "filename": "go/src/infra/monitoring/pubsubalerts/pubsub_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2016-10-26T22:00:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9c714b5a_b276e1b8",
+      "revId": "04ae4d0da33891a179fb5b1de83d4c2dbe176b7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c17d9c54_b62a20ad",
+        "filename": "go/src/infra/monitoring/pubsubalerts/pubsub_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2016-10-26T22:00:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9c714b5a_b276e1b8",
+      "revId": "04ae4d0da33891a179fb5b1de83d4c2dbe176b7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9c714b5a_b2c4a19c",
         "filename": "go/src/infra/monitoring/pubsubalerts/pubsub_test.go",
         "patchSetId": 2
@@ -326,6 +470,24 @@
       "writtenOn": "2016-10-20T22:24:24Z",
       "side": 1,
       "message": "If you\u0027ve dot-imported goconvey, you probably want the various print statements there: https://github.com/smartystreets/goconvey/blob/master/convey/doc.go#L177 . You can just do Printf(\u003cstuff\u003e).",
+      "revId": "04ae4d0da33891a179fb5b1de83d4c2dbe176b7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c17d9c54_d65164d9",
+        "filename": "go/src/infra/monitoring/pubsubalerts/pubsub_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2016-10-26T22:00:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9c714b5a_b2c4a19c",
       "revId": "04ae4d0da33891a179fb5b1de83d4c2dbe176b7d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
