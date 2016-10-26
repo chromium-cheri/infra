@@ -1,0 +1,158 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c17d9c54_d19b2e4e",
+        "filename": "go/src/infra/monitoring/analyzer/analyzer.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 670,
+      "author": {
+        "id": 1148599
+      },
+      "writtenOn": "2016-10-26T22:09:49Z",
+      "side": 1,
+      "message": "Have you tested this with weird builder names that contain spaces? I could consider using the url package to do this url stuff, rather than just fmt.Sprintf. https://golang.org/pkg/net/url/#Values",
+      "revId": "79ffae6ede85bf38f2ad71bbb404dd0c48b94267",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c17d9c54_f1c59229",
+        "filename": "go/src/infra/monitoring/analyzer/analyzer.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 854,
+      "author": {
+        "id": 1148599
+      },
+      "writtenOn": "2016-10-26T22:09:49Z",
+      "side": 1,
+      "message": "can you add a comment about why you want to sort it? For tests?",
+      "revId": "79ffae6ede85bf38f2ad71bbb404dd0c48b94267",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c17d9c54_31829ae8",
+        "filename": "go/src/infra/monitoring/analyzer/step/test_step.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1148599
+      },
+      "writtenOn": "2016-10-26T22:09:49Z",
+      "side": 1,
+      "message": "nit: you can just set fields of testResult, and not make a new one, e.g.\n\ntestResult.IsFlaky \u003d result.IsFlakyTest",
+      "revId": "79ffae6ede85bf38f2ad71bbb404dd0c48b94267",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c17d9c54_16010cb4",
+        "filename": "go/src/infra/monitoring/messages/alerts.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1148599
+      },
+      "writtenOn": "2016-10-26T22:09:49Z",
+      "side": 1,
+      "message": "nit: put a newline after each field. So it should look like\n\n// comment\nthing string\n\n//coment 2 \nother_thing bool",
+      "revId": "79ffae6ede85bf38f2ad71bbb404dd0c48b94267",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c17d9c54_d6f6c4bb",
+        "filename": "go/src/infra/monitoring/messages/alerts.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1148599
+      },
+      "writtenOn": "2016-10-26T22:09:49Z",
+      "side": 1,
+      "message": "Range is 0-100, right?",
+      "revId": "79ffae6ede85bf38f2ad71bbb404dd0c48b94267",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c17d9c54_560394ba",
+        "filename": "go/src/infra/monitoring/messages/alerts.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1148599
+      },
+      "writtenOn": "2016-10-26T22:09:49Z",
+      "side": 1,
+      "message": "nit (grammar): Change to \"Use to indicated....\"",
+      "range": {
+        "startLine": 229,
+        "startChar": 4,
+        "endLine": 229,
+        "endChar": 15
+      },
+      "revId": "79ffae6ede85bf38f2ad71bbb404dd0c48b94267",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c17d9c54_761098ff",
+        "filename": "go/src/infra/monitoring/messages/alerts.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1148599
+      },
+      "writtenOn": "2016-10-26T22:09:49Z",
+      "side": 1,
+      "message": "nit (grammar): Only has a value",
+      "range": {
+        "startLine": 230,
+        "startChar": 4,
+        "endLine": 230,
+        "endChar": 18
+      },
+      "revId": "79ffae6ede85bf38f2ad71bbb404dd0c48b94267",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c17d9c54_763b388f",
+        "filename": "go/src/infra/monitoring/messages/findit.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1148599
+      },
+      "writtenOn": "2016-10-26T22:09:49Z",
+      "side": 1,
+      "message": "Your teams doesn\u0027t have any publically available documentation?\n\nIf you don\u0027t, can you indicate this is an internal only link.",
+      "range": {
+        "startLine": 8,
+        "startChar": 60,
+        "endLine": 8,
+        "endChar": 169
+      },
+      "revId": "79ffae6ede85bf38f2ad71bbb404dd0c48b94267",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
