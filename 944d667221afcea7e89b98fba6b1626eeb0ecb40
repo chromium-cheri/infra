@@ -25,6 +25,24 @@
     },
     {
       "key": {
+        "uuid": "064a6a70_074158a4",
+        "filename": "go/src/infra/tools/kitchen/cook.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 442,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2016-10-27T21:57:59Z",
+      "side": 1,
+      "message": "i prefer lower case letters",
+      "parentUuid": "fcfa47f1_66b1dfc7",
+      "revId": "944d667221afcea7e89b98fba6b1626eeb0ecb40",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fcfa47f1_86b86bab",
         "filename": "go/src/infra/tools/kitchen/cook.go",
         "patchSetId": 3
@@ -36,6 +54,24 @@
       "writtenOn": "2016-10-22T07:59:40Z",
       "side": 1,
       "message": "I don\u0027t think panic b/c a \"printCommand\" fails is reasonable. Either print the error or abort the call, but panic?",
+      "revId": "944d667221afcea7e89b98fba6b1626eeb0ecb40",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "064a6a70_07b4b885",
+        "filename": "go/src/infra/tools/kitchen/cook.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 450,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2016-10-27T21:57:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fcfa47f1_86b86bab",
       "revId": "944d667221afcea7e89b98fba6b1626eeb0ecb40",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -65,6 +101,24 @@
     },
     {
       "key": {
+        "uuid": "064a6a70_67cc8c21",
+        "filename": "go/src/infra/tools/kitchen/cook.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 453,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2016-10-27T21:57:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fcfa47f1_c6e8b3a0",
+      "revId": "944d667221afcea7e89b98fba6b1626eeb0ecb40",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fcfa47f1_26deb7f7",
         "filename": "go/src/infra/tools/kitchen/cook.go",
         "patchSetId": 3
@@ -82,6 +136,24 @@
         "endLine": 464,
         "endChar": 16
       },
+      "revId": "944d667221afcea7e89b98fba6b1626eeb0ecb40",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "064a6a70_47d190b3",
+        "filename": "go/src/infra/tools/kitchen/cook.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 464,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2016-10-27T21:57:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fcfa47f1_26deb7f7",
       "revId": "944d667221afcea7e89b98fba6b1626eeb0ecb40",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
