@@ -60,7 +60,7 @@ func testFailureAnalyzer(reader client.Reader, fs []*messages.BuildStep) ([]mess
 }
 
 func testAnalyzeFailure(reader client.Reader, f *messages.BuildStep) (messages.ReasonRaw, error) {
-	failedTests, err := getTestNames(reader, f)
+	suiteName, failedTests, err := getTestNames(reader, f)
 	if err != nil {
 		return nil, err
 	}
@@ -70,14 +70,14 @@ func testAnalyzeFailure(reader client.Reader, f *messages.BuildStep) (messages.R
 		sort.Strings(sortedNames)
 		return &testFailure{
 			TestNames: sortedNames,
-			StepName:  f.Step.Name,
+			StepName:  suiteName,
 		}, nil
 	}
 
 	return nil, nil
 }
 
-func getTestNames(reader client.Reader, f *messages.BuildStep) ([]string, error) {
+func getTestNames(reader client.Reader, f *messages.BuildStep) (string, []string, error) {
 	name := f.Step.Name
 	s := strings.Split(name, " ")
 	failedTests := []string{}
@@ -90,22 +90,30 @@ func getTestNames(reader client.Reader, f *messages.BuildStep) ([]string, error)
 	// Some test steps have names like "webkit_tests iOS(dbug)" so we look at the first
 	// term before the space, if there is one.
 	if !(strings.HasSuffix(s[0], "tests") || strings.HasSuffix(s[0], "test_apk")) {
-		return nil, nil
+		return "", nil, nil
+	}
+
+	// Recipes add a suffix to steps of the OS that it's run on, when the test
+	// is swarmed. The step name is formatted like this: "<task title> on <OS>".
+	// Added in this code:
+	// https://chromium.googlesource.com/chromium/tools/build/+/9ef66559727c320b3263d7e82fb3fcd1b6a3bd55/scripts/slave/recipe_modules/swarming/api.py#846
+	if len(s) > 2 && s[1] == "on" {
+		name = s[0]
 	}
 
 	testResults, err := reader.TestResults(f.Master, f.Build.BuilderName, name, f.Build.Number)
 	if err != nil {
-		return failedTests, fmt.Errorf("Error fetching test results: %v", err)
+		return name, failedTests, fmt.Errorf("Error fetching test results: %v", err)
 	}
 
 	if len(testResults.Tests) == 0 {
-		return failedTests, fmt.Errorf("No test results for %v", f)
+		return name, failedTests, fmt.Errorf("No test results for %v", f)
 	}
 
 	for testName, testResults := range testResults.Tests {
 		res, ok := testResults.(map[string]interface{})
 		if !ok {
-			return nil, err
+			return "", nil, err
 		}
 
 		// If res is a simple top-level test result, just check it here.
@@ -127,12 +135,12 @@ func getTestNames(reader client.Reader, f *messages.BuildStep) ([]string, error)
 		// the actual results.
 		ue, err := traverseResults(testName, res)
 		if err != nil {
-			return nil, err
+			return "", nil, err
 		}
 
 		failedTests = append(failedTests, ue...)
 	}
-	return failedTests, nil
+	return name, failedTests, nil
 }
 
 // unexpected returns the set of expected xor actual.
