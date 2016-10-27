@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "863d7abf_f04e00dd",
+        "filename": "appengine/monorail/static/js/tracker/tracker-nav.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2016-10-27T18:11:21Z",
+      "side": 1,
+      "message": "JS naming convention is lowerCamelCase for variables, so this should be isHotlist.",
+      "revId": "c33d32142f645fefa3c373d2e56f92d8c1ac62aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
