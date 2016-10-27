@@ -16,6 +16,7 @@ runOnLoad(function() {
   _ctxResultsPerPage = [default_results_per_page];
   _ctxArgs = _formatContextQueryArgs();
 
+
   function _goIssue(issueIndex, newWindow) {
     var url = _makeIssueLink(issueRefs[[]issueIndex]);
     _go(url, newWindow);
