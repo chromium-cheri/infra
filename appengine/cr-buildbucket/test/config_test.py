@@ -425,6 +425,7 @@ class ConfigTest(testing.AppengineTestCase):
             ]
           ),
           project_config_pb2.Bucket(),
+          project_config_pb2.Bucket(name='luci.x'),
         ]),
       [
         errmsg(
@@ -434,6 +435,10 @@ class ConfigTest(testing.AppengineTestCase):
         errmsg('Bucket b: acl #1: Identity has invalid format: ldap'),
         errmsg('Bucket b: acl #2: invalid group: a@a.com'),
         errmsg('Bucket #3: invalid name: Bucket not specified'),
+        errmsg(
+            'Bucket luci.x: invalid name: Bucket must start with '
+            '"luci.chromium." because it starts with "luci." and is defined in '
+            'the chromium project'),
       ]
     )
 
