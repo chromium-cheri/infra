@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "4128cc69_a972b956",
+        "filename": "go/src/infra/tricium/service/gerrit-poller/handlers.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1159394
+      },
+      "writtenOn": "2016-10-27T11:17:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c17d9c54_76ba58a4",
+      "revId": "653e09633b9da1e509cfc4e9b62fb94a928bd813",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c17d9c54_f6de68f5",
         "filename": "go/src/infra/tricium/service/gerrit-poller/handlers.go",
         "patchSetId": 10
@@ -30,6 +48,24 @@
       "writtenOn": "2016-10-26T19:56:01Z",
       "side": 1,
       "message": "nit: it is considered ok to exceed 80 chars in Go (just saying)",
+      "revId": "653e09633b9da1e509cfc4e9b62fb94a928bd813",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a150a8f0_116a0c9b",
+        "filename": "go/src/infra/tricium/service/gerrit-poller/handlers.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1159394
+      },
+      "writtenOn": "2016-10-27T11:17:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c17d9c54_f6de68f5",
       "revId": "653e09633b9da1e509cfc4e9b62fb94a928bd813",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "c6e9326b_a2371ef7",
+        "filename": "go/src/infra/tricium/service/gerrit-poller/handlers.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1159394
+      },
+      "writtenOn": "2016-10-27T11:17:45Z",
+      "side": 1,
+      "message": "Ok. Also added a comment.",
+      "parentUuid": "c17d9c54_d6e964a2",
+      "revId": "653e09633b9da1e509cfc4e9b62fb94a928bd813",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c17d9c54_16e4acc6",
         "filename": "go/src/infra/tricium/service/gerrit-poller/handlers.go",
         "patchSetId": 10
@@ -64,6 +118,24 @@
       "writtenOn": "2016-10-26T19:56:01Z",
       "side": 1,
       "message": "same nit here",
+      "revId": "653e09633b9da1e509cfc4e9b62fb94a928bd813",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "213cb8a3_6d71b58d",
+        "filename": "go/src/infra/tricium/service/gerrit-poller/handlers.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 1159394
+      },
+      "writtenOn": "2016-10-27T11:17:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c17d9c54_16e4acc6",
       "revId": "653e09633b9da1e509cfc4e9b62fb94a928bd813",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
