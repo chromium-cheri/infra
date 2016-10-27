@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "064a6a70_2781f495",
+        "filename": "go/src/infra/monitoring/analyzer/step/test_step.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1148599
+      },
+      "writtenOn": "2016-10-27T22:02:00Z",
+      "side": 1,
+      "message": "\u003e add \u0027formatted like \"[\u003cprefix\u003e] \u003ctask title\u003e on \u003cOS\u003e\"\u0027?\nDone.\n \u003e \n \u003e And what about non-swarmed tests. Does this change the analyzer behavior for any of those?\n\nI don\u0027t believe so.",
+      "parentUuid": "064a6a70_c71900eb",
+      "revId": "24aed58f808f6d807ae3d164150f88980cd54305",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "064a6a70_07e5d8c4",
         "filename": "go/src/infra/monitoring/analyzer/step/test_step.go",
         "patchSetId": 1
@@ -36,6 +54,24 @@
         "endLine": 99,
         "endChar": 15
       },
+      "revId": "24aed58f808f6d807ae3d164150f88980cd54305",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "064a6a70_a7d964da",
+        "filename": "go/src/infra/monitoring/analyzer/step/test_step.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1148599
+      },
+      "writtenOn": "2016-10-27T22:02:00Z",
+      "side": 1,
+      "message": "\u003e\n\nWe want something like \"X on Y\", which is 3 or more elements. I can change to \u003e\u003d if you think that\u0027d be more clear.",
+      "parentUuid": "064a6a70_07e5d8c4",
       "revId": "24aed58f808f6d807ae3d164150f88980cd54305",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
