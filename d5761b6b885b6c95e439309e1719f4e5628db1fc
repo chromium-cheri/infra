@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "66f40642_9f86b330",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/elements/som-bug-queue.html",
+        "patchSetId": 1
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2016-10-27T00:31:23Z",
+      "side": 1,
+      "message": "Added a check for that.",
+      "parentUuid": "66f40642_7fa08fdf",
+      "revId": "d5761b6b885b6c95e439309e1719f4e5628db1fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "66f40642_9f0593ef",
         "filename": "go/src/infra/appengine/sheriff-o-matic/elements/som-bug-queue.html",
         "patchSetId": 1
@@ -30,6 +48,24 @@
       "writtenOn": "2016-10-26T23:38:05Z",
       "side": 1,
       "message": "return parseInt(match[1]) || \u0027\u0027; \n\nto make it consistent with the other return types. Otherwise this returns NaN on parse errors and that might mess up the sort predicate below.",
+      "revId": "d5761b6b885b6c95e439309e1719f4e5628db1fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "66f40642_df8c3b56",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/elements/som-bug-queue.html",
+        "patchSetId": 1
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2016-10-27T00:31:23Z",
+      "side": 1,
+      "message": "Done! Good point. Though I realized that if the priority is 0, then it would return \u0027\u0027 with this. So I did an explicit check for NaN instead. \n\nI also am realizing that with \u0027\u0027 as a return value, subtracting would put no priority on the sort order as P0, so if there were multiple P0s and blank priority bugs, they\u0027d be mixed together. Went ahead and explicitly added ordering for this case.",
+      "parentUuid": "66f40642_9f0593ef",
       "revId": "d5761b6b885b6c95e439309e1719f4e5628db1fc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
