@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "064a6a70_878788f5",
+        "filename": "go/deps.yaml",
+        "patchSetId": 11
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2016-10-27T21:30:46Z",
+      "side": 1,
+      "message": "This shouldn\u0027t be here.\n\nGood thing you didn\u0027t actually update deps.lock, otherwise we\u0027d be building wrong revision of luci-go (from .vendor/*, not from src/) and didn\u0027t notice it.\n\nI\u0027ll remove it.",
+      "range": {
+        "startLine": 241,
+        "startChar": 1,
+        "endLine": 244,
+        "endChar": 18
+      },
+      "revId": "3178c097b3caa85f5dc00219e68d65d1199e4773",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
