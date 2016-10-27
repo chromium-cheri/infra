@@ -75,6 +75,24 @@
       "revId": "24aed58f808f6d807ae3d164150f88980cd54305",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "064a6a70_8771c8fc",
+        "filename": "go/src/infra/monitoring/analyzer/step/test_step.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2016-10-27T22:03:14Z",
+      "side": 1,
+      "message": "Ahh, I see! No change necessary then. :)",
+      "parentUuid": "064a6a70_a7d964da",
+      "revId": "24aed58f808f6d807ae3d164150f88980cd54305",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
