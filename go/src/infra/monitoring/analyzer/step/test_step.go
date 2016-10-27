@@ -93,6 +93,13 @@ func getTestNames(reader client.Reader, f *messages.BuildStep) ([]string, error)
 		return nil, nil
 	}
 
+	// Recipes add a suffix to steps of the OS that it's run on, when the test
+	// is swarmed. Added in this code:
+	// https://chromium.googlesource.com/chromium/tools/build/+/9ef66559727c320b3263d7e82fb3fcd1b6a3bd55/scripts/slave/recipe_modules/swarming/api.py#846
+	if len(s) > 2 && s[1] == "on" {
+		stepName = s[0]
+	}
+
 	testResults, err := reader.TestResults(f.Master, f.Build.BuilderName, name, f.Build.Number)
 	if err != nil {
 		return failedTests, fmt.Errorf("Error fetching test results: %v", err)
