@@ -62,7 +62,7 @@ var cmdCook = &subcommands.Command{
 			&c.Workdir,
 			"workdir",
 			"",
-			"The working directory for recipe execution. Defaults to a temp dir.")
+			`The working directory for recipe execution. Defaults to "./workdir. If it exists, it is removed before running."`)
 		fs.StringVar(&c.Properties, "properties", "",
 			"A json string containing the properties. Mutually exclusive with -properties-file.")
 		fs.StringVar(&c.PropertiesFile, "properties-file", "",
@@ -245,12 +245,17 @@ func (c *cookRun) remoteRun(ctx context.Context, props map[string]interface{}) (
 	// Prepare a workdir for the recipe run.
 	workDir := c.Workdir
 	if workDir == "" {
-		var tempWorkdir string
-		if tempWorkdir, err = ioutil.TempDir("", "kitchen-"); err != nil {
-			return 0, err
-		}
-		defer os.RemoveAll(tempWorkdir)
-		workDir = tempWorkdir
+		workDir = "workdir"
+	}
+	if abs, err := filepath.Abs(workDir); err != nil {
+		return 0, fmt.Errorf("could not make workdir %q absolute: %s", workDir, err)
+	} else {
+		workDir = abs
+	}
+	switch err := os.RemoveAll(workDir); {
+	case os.IsNotExist(err):
+	case err != nil:
+		return 0, fmt.Errorf("could not clear workdir %q: %s", workDir, err)
 	}
 
 	// Pass properties in a file.
