@@ -5,6 +5,7 @@
 
 """Helper functions and classes used by the hotlist pages."""
 
+
 def MembersWithoutGivenIDs(hotlist, exclude_ids):
   """Return three lists of member user IDs, with exclude_ids not in them."""
   owner_ids = [user_id for user_id in hotlist.owner_ids
