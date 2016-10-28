@@ -22,6 +22,24 @@
       "revId": "6f1765eea394a8c68a1d0f453f88dae5c092494c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c1667cd0_645d332e",
+        "filename": "go/src/infra/tools/kitchen/cook.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2016-10-28T02:13:16Z",
+      "side": 0,
+      "message": "yes, i\u0027ve updated commit message to explain",
+      "parentUuid": "c1667cd0_843c07df",
+      "revId": "6f1765eea394a8c68a1d0f453f88dae5c092494c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

@@ -25,6 +25,24 @@
     },
     {
       "key": {
+        "uuid": "01a974f7_a9d3aabf",
+        "filename": "go/src/infra/tools/kitchen/cook.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2016-10-28T02:13:16Z",
+      "side": 1,
+      "message": "changed to \"kitchen-workdir\"",
+      "parentUuid": "21c918eb_47b025c5",
+      "revId": "1930dbbd43cb58b292fbbfd377fada375795f12a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "868bbadf_2913d5cd",
         "filename": "go/src/infra/tools/kitchen/cook.go",
         "patchSetId": 2
@@ -42,6 +60,24 @@
         "endLine": 255,
         "endChar": 27
       },
+      "revId": "1930dbbd43cb58b292fbbfd377fada375795f12a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e19380d8_470681cc",
+        "filename": "go/src/infra/tools/kitchen/cook.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2016-10-28T02:13:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "868bbadf_2913d5cd",
       "revId": "1930dbbd43cb58b292fbbfd377fada375795f12a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
