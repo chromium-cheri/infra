@@ -1,0 +1,140 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6655e638_fa58659e",
+        "filename": "appengine/monorail/features/hotlistissues.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2016-10-28T19:23:27Z",
+      "side": 1,
+      "message": "Please add space after colon.",
+      "revId": "32a565aa93415e0791d48923cb228af15ce8dcf1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6655e638_3a42ddac",
+        "filename": "appengine/monorail/features/hotlistissues.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2016-10-28T19:23:27Z",
+      "side": 1,
+      "message": "Please delete unneeded code.",
+      "revId": "32a565aa93415e0791d48923cb228af15ce8dcf1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6655e638_5a4191a3",
+        "filename": "appengine/monorail/features/hotlistissues.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2016-10-28T19:23:27Z",
+      "side": 1,
+      "message": "This seems more like a local variable than a constant, so name it sortable_fields.",
+      "revId": "32a565aa93415e0791d48923cb228af15ce8dcf1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6655e638_da2c81f8",
+        "filename": "appengine/monorail/features/hotlistissues.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2016-10-28T19:23:27Z",
+      "side": 1,
+      "message": "Thanks for using explicit variable names for allowed_issues and sorted_issues.  I think that makes the code more clear.",
+      "revId": "32a565aa93415e0791d48923cb228af15ce8dcf1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6655e638_3aa5bd58",
+        "filename": "appengine/monorail/framework/sorting.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2016-10-28T19:23:27Z",
+      "side": 1,
+      "message": "Please add space after colon in docstring.",
+      "revId": "32a565aa93415e0791d48923cb228af15ce8dcf1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6655e638_7aaf3538",
+        "filename": "appengine/monorail/framework/sorting.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2016-10-28T19:23:27Z",
+      "side": 1,
+      "message": "\"if it is not\" -\u003e \"if they are not\".",
+      "revId": "32a565aa93415e0791d48923cb228af15ce8dcf1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6655e638_5ab4f186",
+        "filename": "appengine/monorail/framework/sorting.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2016-10-28T19:23:27Z",
+      "side": 1,
+      "message": "\"it is\" -\u003e \"they are\".",
+      "revId": "32a565aa93415e0791d48923cb228af15ce8dcf1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6655e638_7a81f594",
+        "filename": "appengine/monorail/tracker/tablecell.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2016-10-28T19:23:27Z",
+      "side": 1,
+      "message": "Good point.  I think that you could actually leave this as a TODO in this CL and come back to it in a separate CL.  You might approach it by passing in a \"context\" parameter that holds the ranking in this case, but it could be expanded to include more info in the future.  It would need to be passed through some of the functions in sorting.py and it would need to be added to all the TableCell subclasses.  Another way to future-proof it and maybe simplify the code might be to make all the TableCell __init__() functions take **kw and basically ignore any unneeded keywords.  Then, the context object could be a dict that is passed with ** to make it add a keyword parameter.  Let me know what approach you have in mind before digging too deep into it.",
+      "revId": "32a565aa93415e0791d48923cb228af15ce8dcf1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
