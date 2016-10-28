@@ -45,7 +45,6 @@ class IssueList(servlet.Servlet):
   _PAGE_TEMPLATE = 'tracker/issue-list-page.ezt'
   _ELIMINATE_BLANK_LINES = True
   _MAIN_TAB_MODE = servlet.Servlet.MAIN_TAB_ISSUES
-  _DEFAULT_RESULTS_PER_PAGE = tracker_constants.DEFAULT_RESULTS_PER_PAGE
 
   def GatherPageData(self, mr):
     """Build up a dictionary of data values to use when rendering the page.
@@ -79,7 +78,7 @@ class IssueList(servlet.Servlet):
 
     with self.profiler.Phase('starting frontend search pipeline'):
       pipeline = frontendsearchpipeline.FrontendSearchPipeline(
-          mr, self.services, self.profiler, self._DEFAULT_RESULTS_PER_PAGE)
+          mr, self.services, self.profiler)
 
     # Perform promises that require authentication information.
     with self.profiler.Phase('getting stars'):

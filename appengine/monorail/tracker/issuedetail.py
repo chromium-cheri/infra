@@ -386,9 +386,8 @@ class IssueDetail(issuepeek.IssuePeek):
 
     pagination_url = '%s?id=%d' % (urls.ISSUE_DETAIL, issue.local_id)
     pagination = paginate.VirtualPagination(
-        mr, len(all_comment_ids),
-        framework_constants.DEFAULT_COMMENTS_PER_PAGE,
-        list_page_url=pagination_url,
+        mr, len(all_comment_ids), pagination_url,
+        items_per_page=framework_constants.DEFAULT_COMMENTS_PER_PAGE,
         count_up=False, start_param='cstart', num_param='cnum',
         max_num=settings.max_comments_per_page)
     if pagination.last == 1 and pagination.start == len(all_comment_ids):
@@ -1033,7 +1032,7 @@ class _Flipper(object):
       return
 
     self.pipeline = frontendsearchpipeline.FrontendSearchPipeline(
-        mr, services, prof, None)
+        mr, services, prof)
 
     self.services = services
 

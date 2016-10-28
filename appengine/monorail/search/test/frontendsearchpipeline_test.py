@@ -85,7 +85,7 @@ class FrontendSearchPipelineTest(unittest.TestCase):
     self.mox.ReplayAll()
 
     pipeline = frontendsearchpipeline.FrontendSearchPipeline(
-      self.mr, self.services, self.profiler, 100)
+      self.mr, self.services, self.profiler)
     pipeline.unfiltered_iids = unfiltered_iids
     pipeline.nonviewable_iids = nonviewable_iids
     pipeline.SearchForIIDs()
@@ -108,7 +108,7 @@ class FrontendSearchPipelineTest(unittest.TestCase):
     self.mox.ReplayAll()
 
     pipeline = frontendsearchpipeline.FrontendSearchPipeline(
-      self.mr, self.services, self.profiler, 100)
+      self.mr, self.services, self.profiler)
     pipeline.unfiltered_iids = unfiltered_iids
     pipeline.nonviewable_iids = nonviewable_iids
     pipeline.SearchForIIDs()
@@ -133,7 +133,7 @@ class FrontendSearchPipelineTest(unittest.TestCase):
     self.mox.ReplayAll()
 
     pipeline = frontendsearchpipeline.FrontendSearchPipeline(
-      self.mr, self.services, self.profiler, 100)
+      self.mr, self.services, self.profiler)
     pipeline.unfiltered_iids = unfiltered_iids
     pipeline.nonviewable_iids = nonviewable_iids
     pipeline.SearchForIIDs()
@@ -143,7 +143,7 @@ class FrontendSearchPipelineTest(unittest.TestCase):
 
   def testMergeAndSortIssues_EmptyResult(self):
     pipeline = frontendsearchpipeline.FrontendSearchPipeline(
-      self.mr, self.services, self.profiler, 100)
+      self.mr, self.services, self.profiler)
     pipeline.filtered_iids = {0: [], 1: [], 2: []}
 
     pipeline.MergeAndSortIssues()
@@ -153,7 +153,7 @@ class FrontendSearchPipelineTest(unittest.TestCase):
 
   def testMergeAndSortIssues_Normal(self):
     pipeline = frontendsearchpipeline.FrontendSearchPipeline(
-      self.mr, self.services, self.profiler, 100)
+      self.mr, self.services, self.profiler)
     # In this unit test case we are not calling SearchForIIDs(), instead just
     # set pipeline.filtered_iids directly.
     pipeline.filtered_iids = {
@@ -174,7 +174,7 @@ class FrontendSearchPipelineTest(unittest.TestCase):
 
   def testDetermineIssuePosition_Normal(self):
     pipeline = frontendsearchpipeline.FrontendSearchPipeline(
-      self.mr, self.services, self.profiler, 100)
+      self.mr, self.services, self.profiler)
     # In this unit test case we are not calling SearchForIIDs(), instead just
     # set pipeline.filtered_iids directly.
     pipeline.filtered_iids = {
@@ -192,7 +192,7 @@ class FrontendSearchPipelineTest(unittest.TestCase):
 
   def testDetermineIssuePosition_NotInResults(self):
     pipeline = frontendsearchpipeline.FrontendSearchPipeline(
-      self.mr, self.services, self.profiler, 100)
+      self.mr, self.services, self.profiler)
     # In this unit test case we are not calling SearchForIIDs(), instead just
     # set pipeline.filtered_iids directly.
     pipeline.filtered_iids = {
@@ -210,7 +210,7 @@ class FrontendSearchPipelineTest(unittest.TestCase):
 
   def testDetermineIssuePositionInShard_IssueIsInShard(self):
     pipeline = frontendsearchpipeline.FrontendSearchPipeline(
-      self.mr, self.services, self.profiler, 100)
+      self.mr, self.services, self.profiler)
     # Let's assume issues 1, 2, and 3 are all in the same shard.
     pipeline.filtered_iids = {
       0: [self.issue_1.issue_id, self.issue_2.issue_id, self.issue_3.issue_id],
@@ -237,7 +237,7 @@ class FrontendSearchPipelineTest(unittest.TestCase):
 
   def testDetermineIssuePositionInShard_IssueIsNotInShard(self):
     pipeline = frontendsearchpipeline.FrontendSearchPipeline(
-      self.mr, self.services, self.profiler, 100)
+      self.mr, self.services, self.profiler)
 
     # The total ordering is issue_1, issue_3, issue_2 for high, med, low.
     pipeline.filtered_iids = {
@@ -270,7 +270,7 @@ class FrontendSearchPipelineTest(unittest.TestCase):
   def testFetchAllSamples_Empty(self):
     filtered_iids = {}
     pipeline = frontendsearchpipeline.FrontendSearchPipeline(
-        self.mr, self.services, self.profiler, 100)
+        self.mr, self.services, self.profiler)
     samples_by_shard, sample_iids_to_shard = pipeline._FetchAllSamples(
         filtered_iids)
     self.assertEqual({}, samples_by_shard)
@@ -282,7 +282,7 @@ class FrontendSearchPipelineTest(unittest.TestCase):
         1: [101, 111, 121],
         }
     pipeline = frontendsearchpipeline.FrontendSearchPipeline(
-        self.mr, self.services, self.profiler, 100)
+        self.mr, self.services, self.profiler)
 
     samples_by_shard, sample_iids_to_shard = pipeline._FetchAllSamples(
         filtered_iids)
@@ -291,7 +291,7 @@ class FrontendSearchPipelineTest(unittest.TestCase):
 
   def testFetchAllSamples_Normal(self):
     pipeline = frontendsearchpipeline.FrontendSearchPipeline(
-        self.mr, self.services, self.profiler, 100)
+        self.mr, self.services, self.profiler)
     issues = self.MakeIssues(23)
     filtered_iids = {
         0: [issue.issue_id for issue in issues],
@@ -309,7 +309,7 @@ class FrontendSearchPipelineTest(unittest.TestCase):
   def testChooseSampleIssues_Empty(self):
     """When the search gave no results, there cannot be any samples."""
     pipeline = frontendsearchpipeline.FrontendSearchPipeline(
-      self.mr, self.services, self.profiler, 100)
+      self.mr, self.services, self.profiler)
     issue_ids = []
     on_hand_issues, needed_iids = pipeline._ChooseSampleIssues(issue_ids)
     self.assertEqual({}, on_hand_issues)
@@ -318,7 +318,7 @@ class FrontendSearchPipelineTest(unittest.TestCase):
   def testChooseSampleIssues_Small(self):
     """When the search gave few results, don't bother with samples."""
     pipeline = frontendsearchpipeline.FrontendSearchPipeline(
-      self.mr, self.services, self.profiler, 100)
+      self.mr, self.services, self.profiler)
     issue_ids = [78901, 78902]
     on_hand_issues, needed_iids = pipeline._ChooseSampleIssues(issue_ids)
     self.assertEqual({}, on_hand_issues)
@@ -335,7 +335,7 @@ class FrontendSearchPipelineTest(unittest.TestCase):
   def testChooseSampleIssues_Normal(self):
     """We will choose at least one sample for every 10 results in a shard."""
     pipeline = frontendsearchpipeline.FrontendSearchPipeline(
-      self.mr, self.services, self.profiler, 100)
+      self.mr, self.services, self.profiler)
     issues = self.MakeIssues(23)
     issue_ids = [issue.issue_id for issue in issues]
     on_hand_issues, needed_iids = pipeline._ChooseSampleIssues(issue_ids)
@@ -346,7 +346,7 @@ class FrontendSearchPipelineTest(unittest.TestCase):
 
   def testLookupNeededUsers(self):
     pipeline = frontendsearchpipeline.FrontendSearchPipeline(
-      self.mr, self.services, self.profiler, 100)
+      self.mr, self.services, self.profiler)
 
     pipeline._LookupNeededUsers([])
     self.assertEqual([], pipeline.users_by_id.keys())
@@ -357,7 +357,7 @@ class FrontendSearchPipelineTest(unittest.TestCase):
   def testPaginate_Grid(self):
     self.mr.mode = 'grid'
     pipeline = frontendsearchpipeline.FrontendSearchPipeline(
-      self.mr, self.services, self.profiler, 100)
+      self.mr, self.services, self.profiler)
     pipeline.allowed_iids = [
       self.issue_1.issue_id, self.issue_2.issue_id, self.issue_3.issue_id]
     pipeline.allowed_results = [self.issue_1, self.issue_2, self.issue_3]
@@ -369,7 +369,7 @@ class FrontendSearchPipelineTest(unittest.TestCase):
 
   def testPaginate_List(self):
     pipeline = frontendsearchpipeline.FrontendSearchPipeline(
-      self.mr, self.services, self.profiler, 100)
+      self.mr, self.services, self.profiler)
     pipeline.allowed_iids = [
       self.issue_1.issue_id, self.issue_2.issue_id, self.issue_3.issue_id]
     pipeline.allowed_results = [self.issue_1, self.issue_2, self.issue_3]

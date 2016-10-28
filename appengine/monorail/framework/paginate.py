@@ -16,18 +16,18 @@ from framework import framework_helpers
 class VirtualPagination(object):
   """Class to calc Prev and Next pagination links based on result counts."""
 
-  def __init__(self, mr, total_count, items_per_page,
-               list_page_url=None, count_up=True,
-               start_param='start', num_param='num', max_num=None):
+  def __init__(
+      self, mr, total_count, list_page_url, items_per_page=None,
+      count_up=True, start_param='start', num_param='num', max_num=None):
     """Given 'num' and 'start' params, determine Prev and Next links.
 
     Args:
       mr: commonly used info parsed from the request.
       total_count: total number of artifacts that satisfy the query.
-      items_per_page: number of items to display on each page, e.g., 25.
       list_page_url: URL of the web application page that is displaying
         the list of artifacts.  Used to build the Prev and Next URLs.
         If None, no URLs will be built.
+      items_per_page: number of items to display on each page, e.g., 25.
       count_up: if False, count down from total_count.
       start_param: query string parameter name to use for the start
         of the pagination page.
@@ -44,7 +44,7 @@ class VirtualPagination(object):
     if max_num is None:
       max_num = settings.max_artifact_search_results_per_page
 
-    self.num = mr.GetPositiveIntParam(num_param, items_per_page)
+    self.num = mr.GetPositiveIntParam(num_param, default_value=items_per_page)
     self.num = min(self.num, max_num)
 
     if count_up:
@@ -97,16 +97,16 @@ class ArtifactPagination(VirtualPagination):
   """Class to calc Prev and Next pagination links based on a results list."""
 
   def __init__(
-      self, mr, results, items_per_page, list_page_url, total_count=None,
+      self, mr, results, list_page_url, items_per_page=None, total_count=None,
       limit_reached=False, skipped=0):
     """Given 'num' and 'start' params, determine Prev and Next links.
 
     Args:
       mr: commonly used info parsed from the request.
       results: a list of artifact ids that satisfy the query.
-      items_per_page: number of items to display on each page, e.g., 25.
       list_page_url: URL of the web application page that is displaying
         the list of artifacts.  Used to build the Prev and Next URLs.
+      items_per_page: number of items to display on each page, e.g., 25.
       total_count: specify total result count rather than the length of results
       limit_reached: optional boolean that indicates that more results could
         not be fetched because a limit was reached.
@@ -116,7 +116,7 @@ class ArtifactPagination(VirtualPagination):
     if total_count is None:
       total_count = skipped + len(results)
     super(ArtifactPagination, self).__init__(
-        mr, total_count, items_per_page, list_page_url=list_page_url)
+        mr, total_count, list_page_url, items_per_page=items_per_page)
 
     self.limit_reached = ezt.boolean(limit_reached)
     # Determine which of those results should be visible on the current page.

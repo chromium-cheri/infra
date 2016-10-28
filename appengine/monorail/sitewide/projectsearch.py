@@ -44,8 +44,8 @@ class ProjectSearchPipeline(object):
       list_page_url: string page URL for prev and next links.
     """
     self.pagination = paginate.ArtifactPagination(
-        self.mr, self.allowed_project_ids, self.default_results_per_page,
-        list_page_url)
+        self.mr, self.allowed_project_ids, list_page_url,
+        items_per_page=self.default_results_per_page)
     with self.profiler.Phase('getting projects on current pagination page'):
       project_dict = self.services.project.GetProjects(
           cnxn, self.pagination.visible_results)

@@ -11,6 +11,6 @@ before clicking the CSV link.
 [end]
 
 [if-any next_csv_link]
-This file is truncated to [item_count] out of [pagination.total_count] total results.
+This file includes [pagination.start] to [pagination.last] out of [pagination.total_count] total results.
 See [next_csv_link] for the next set of results.
 [end]

@@ -64,11 +64,10 @@ class FrontendSearchPipeline(object):
   is pretty much in the order of the source code lines here.
   """
 
-  def __init__(self, mr, services, prof, default_results_per_page):
+  def __init__(self, mr, services, prof):
     self.mr = mr
     self.services = services
     self.profiler = prof
-    self.default_results_per_page = default_results_per_page
     self.grid_mode = (mr.mode == 'grid')
     self.grid_limited = False
     self.pagination = None
@@ -422,8 +421,8 @@ class FrontendSearchPipeline(object):
     if self.grid_mode:
       # We don't paginate the grid view.  But, pagination object shows counts.
       self.pagination = paginate.ArtifactPagination(
-          self.mr, self.allowed_results, self.default_results_per_page,
-          total_count=self.total_count, list_page_url=urls.ISSUE_LIST)
+          self.mr, self.allowed_results, urls.ISSUE_LIST,
+          items_per_page=self.mr.num, total_count=self.total_count)
       # We limited the results, but still show the original total count.
       self.visible_results = self.allowed_results
 
@@ -433,8 +432,8 @@ class FrontendSearchPipeline(object):
       for shard_limit_reached in self.search_limit_reached.values():
         limit_reached |= shard_limit_reached
       self.pagination = paginate.ArtifactPagination(
-          self.mr, self.allowed_results, self.default_results_per_page,
-          total_count=self.total_count, list_page_url=urls.ISSUE_LIST,
+          self.mr, self.allowed_results, urls.ISSUE_LIST,
+          items_per_page=self.mr.num, total_count=self.total_count,
           limit_reached=limit_reached, skipped=self.num_skipped_at_start)
       self.visible_results = self.pagination.visible_results
 

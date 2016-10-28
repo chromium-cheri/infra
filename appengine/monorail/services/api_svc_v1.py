@@ -690,7 +690,7 @@ class MonorailApi(remote.Service):
               (mar.auth.email, project_name))
     prof = profiler.Profiler()
     pipeline = frontendsearchpipeline.FrontendSearchPipeline(
-        mar, self._services, prof, mar.num)
+        mar, self._services, prof)
     if not mar.errors.AnyErrors():
       pipeline.SearchForIIDs()
       pipeline.MergeAndSortIssues()

@@ -140,8 +140,8 @@ class ModerationQueue(servlet.Servlet):
         self.services.issue, self.services.spam, self.services.user,
         queue_items)
 
-    p = paginate.ArtifactPagination(mr, [], mr.num, urls.SPAM_MODERATION_QUEUE,
-        total_count)
+    p = paginate.ArtifactPagination(
+        mr, [], urls.SPAM_MODERATION_QUEUE, total_count=total_count)
 
     return {
         'spam_queue': decorated_queue,

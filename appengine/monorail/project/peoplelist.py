@@ -78,7 +78,7 @@ class PeopleList(servlet.Servlet):
       all_member_views = owner_views + committer_views + contributor_views
 
     pagination = paginate.ArtifactPagination(
-        mr, all_member_views, MEMBERS_PER_PAGE, urls.PEOPLE_LIST)
+        mr, all_member_views, urls.PEOPLE_LIST, items_per_page=MEMBERS_PER_PAGE)
 
     offer_membership_editing = mr.perms.HasPerm(
         permissions.EDIT_PROJECT, mr.auth.user_id, mr.project)

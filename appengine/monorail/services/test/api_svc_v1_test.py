@@ -365,7 +365,7 @@ class MonorailApiTest(testing.EndpointsTestCase):
     """Find issues of one project."""
 
     self.mock(frontendsearchpipeline, 'FrontendSearchPipeline',
-              lambda x, y, z, w: FakeFrontendSearchPipeline())
+              lambda x, y, z: FakeFrontendSearchPipeline())
 
     self.services.project.TestAddProject(
         'test-project', owner_ids=[2],

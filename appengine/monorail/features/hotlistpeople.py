@@ -54,7 +54,8 @@ class HotlistPeopleList(servlet.Servlet):
       all_member_views = owner_views + editor_views + follower_views
 
     pagination = paginate.ArtifactPagination(
-        mr, all_member_views, MEMBERS_PER_PAGE, urls.HOTLIST_PEOPLE)
+        mr, all_member_views, urls.HOTLIST_PEOPLE,
+        items_per_page=MEMBERS_PER_PAGE)
 
     offer_membership_editing = permissions.CanAdministerHotlist(
         mr.auth.effective_ids, mr.hotlist)

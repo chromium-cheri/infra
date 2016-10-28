@@ -94,9 +94,9 @@ class HotlistIssues(servlet.Servlet):
           tracker_bizobj.UsersInvolvedInIssues(issues or []))
 
     pagination = paginate.ArtifactPagination(
-        mr, [issue.issue_id for issue in issues],
-        features_constants.DEFAULT_RESULTS_PER_PAGE,
-        urls.HOTLIST_ISSUES, len(issues))
+        mr, [issue.issue_id for issue in issues], urls.HOTLIST_ISSUES,
+        items_per_page=features_constants.DEFAULT_RESULTS_PER_PAGE,
+        total_count=len(issues))
 
     with self.profiler.Phase('building table'):
       page_data = self.GetTableViewData(

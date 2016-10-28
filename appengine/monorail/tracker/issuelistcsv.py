@@ -5,7 +5,9 @@
 
 """Implemention of the issue list output as a CSV file."""
 
+import logging
 import settings
+
 from framework import framework_helpers
 from framework import permissions
 from framework import urls
@@ -44,6 +46,8 @@ class IssueListCsv(issuelist.IssueList):
 
     mr.ComputeColSpec(config)
     mr.col_spec = _RewriteColspec(mr.col_spec)
+    # Redo the num query parameter with a default appropriate to CSV files.
+    mr.num = mr.GetPositiveIntParam('num', self._DEFAULT_RESULTS_PER_PAGE)
     page_data = issuelist.IssueList.GatherPageData(self, mr)
 
     # CSV files are at risk for PDF content sniffing by Acrobat Reader.

@@ -89,7 +89,8 @@ class GroupDetail(servlet.Servlet):
         mr.viewed_user_auth.email, len(member_ids), group_settings,
         mr.viewed_user_auth.user_id)
     pagination = paginate.ArtifactPagination(
-        mr, member_user_views, MEMBERS_PER_PAGE, group_view.detail_url)
+        mr, member_user_views, group_view.detail_url,
+        items_per_page=MEMBERS_PER_PAGE)
 
     is_imported_group = bool(group_settings.ext_group_type)
 
