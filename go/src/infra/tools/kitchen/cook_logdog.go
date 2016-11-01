@@ -380,11 +380,11 @@ func (c *cookRun) runWithLogdogButler(ctx context.Context, cmd *exec.Cmd) (rc in
 		wg.Add(2)
 
 		// Explicitly add these streams to the Butler.
-		if err = b.AddStream(stdout, *stdoutFlags.Properties()); err != nil {
+		if err = b.AddStream(stdout, stdoutFlags.Properties()); err != nil {
 			err = errors.Annotate(err).Reason("failed to add STDOUT stream to Butler").Err()
 			return
 		}
-		if err = b.AddStream(stderr, *stderrFlags.Properties()); err != nil {
+		if err = b.AddStream(stderr, stderrFlags.Properties()); err != nil {
 			err = errors.Annotate(err).Reason("failed to add STDERR stream to Butler").Err()
 			return
 		}
