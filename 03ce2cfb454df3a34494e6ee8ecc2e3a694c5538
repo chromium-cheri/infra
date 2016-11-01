@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "46db8268_438b4404",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/pubsub.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1148599
+      },
+      "writtenOn": "2016-11-01T22:48:31Z",
+      "side": 1,
+      "message": "This call won\u0027t work in app engine. They whitelist IPs and stuff (or something, I forget/don\u0027t know the specifics), so you can\u0027t just curl gitiles from an app engine app. That\u0027s why we wrote luci-config.",
+      "revId": "03ce2cfb454df3a34494e6ee8ecc2e3a694c5538",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
