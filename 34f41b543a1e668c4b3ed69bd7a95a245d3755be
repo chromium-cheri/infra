@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "66d32697_e7ae823a",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/PRESUBMIT.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2016-11-01T23:46:19Z",
+      "side": 1,
+      "message": "I\u0027ll dig around and see if I can find the proper way to do this!",
+      "parentUuid": "66d32697_47d14ede",
+      "revId": "34f41b543a1e668c4b3ed69bd7a95a245d3755be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "66d32697_870d06ae",
         "filename": "go/src/infra/appengine/sheriff-o-matic/PRESUBMIT.py",
         "patchSetId": 1
@@ -30,6 +48,24 @@
       "writtenOn": "2016-11-01T23:24:17Z",
       "side": 1,
       "message": "This will only work if wct (and all of its dependencies) is installed on the CQ builders. I don\u0027t think it is, and getting it there might be complicated.",
+      "revId": "34f41b543a1e668c4b3ed69bd7a95a245d3755be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "66d32697_87a98636",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/PRESUBMIT.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2016-11-01T23:46:19Z",
+      "side": 1,
+      "message": "What are our options, then?",
+      "parentUuid": "66d32697_870d06ae",
       "revId": "34f41b543a1e668c4b3ed69bd7a95a245d3755be",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
