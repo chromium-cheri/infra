@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "66d32697_47d14ede",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/PRESUBMIT.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1148599
+      },
+      "writtenOn": "2016-11-01T23:23:34Z",
+      "side": 1,
+      "message": "I\u0027m pretty sure you shouldn\u0027t actually run subprocess here, but instead should return a command to run through the input_api, or something. I don\u0027t know where documentation is though :(",
+      "revId": "34f41b543a1e668c4b3ed69bd7a95a245d3755be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
