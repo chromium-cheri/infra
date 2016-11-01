@@ -11,7 +11,9 @@ import (
 	testhelper "infra/monitoring/analyzer/test"
 	"infra/monitoring/messages"
 
+	"github.com/luci/gae/service/urlfetch"
 	"github.com/luci/luci-go/appengine/gaetesting"
+	"github.com/luci/luci-go/server/auth"
 	"github.com/luci/luci-go/server/router"
 
 	. "github.com/smartystreets/goconvey/convey"
@@ -137,5 +139,23 @@ func TestPostMiloPubSubHandler(t *testing.T) {
 
 		So(w.Code, ShouldEqual, http.StatusOK)
 	})
+}
 
+func TestGetPubSubAlertsHandler(t *testing.T) {
+	t.Parallel()
+	Convey("main", t, func() {
+		c := gaetesting.TestingContext()
+		w := httptest.NewRecorder()
+		c = auth.SetAuthenticator(c, []auth.Method(nil))
+		c = urlfetch.Set(c, http.DefaultTransport)
+
+		getPubSubAlertsHandler(&router.Context{
+			Context: c,
+			Writer:  w,
+			Request: makeGetRequest(),
+			Params:  makeParams("tree", "chromium"),
+		})
+
+		So(w.Code, ShouldEqual, 200)
+	})
 }
