@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "66d32697_b0403e7d",
+        "filename": "infra/services/sysmon/puppet_metrics.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1116444
+      },
+      "writtenOn": "2016-11-02T19:30:23Z",
+      "side": 1,
+      "message": "Now that filename can be None, this will raise TypeError which is not caught. I\u0027d check for that explicitly before try: and just return with an appropriate logging.warning().",
+      "range": {
+        "startLine": 118,
+        "startChar": 9,
+        "endLine": 118,
+        "endChar": 23
+      },
+      "revId": "005393442169dcfbe3f065e4d1a416e7d11a95d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "66d32697_306bae13",
+        "filename": "infra/services/sysmon/puppet_metrics.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1116444
+      },
+      "writtenOn": "2016-11-02T19:30:23Z",
+      "side": 1,
+      "message": "nit: we usually write \u0027except IOError as e\u0027 - more readable and less prone to confusion with \u0027except (IOError, e)\u0027 which is a whole different thing :-)",
+      "range": {
+        "startLine": 120,
+        "startChar": 16,
+        "endLine": 120,
+        "endChar": 18
+      },
+      "revId": "005393442169dcfbe3f065e4d1a416e7d11a95d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "66d32697_708c06c3",
+        "filename": "infra/services/sysmon/puppet_metrics.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1116444
+      },
+      "writtenOn": "2016-11-02T19:30:23Z",
+      "side": 1,
+      "message": "Add \u0027return\u0027 after this - so you don\u0027t try to use an undefined exit_status below.",
+      "range": {
+        "startLine": 121,
+        "startChar": 4,
+        "endLine": 121,
+        "endChar": 71
+      },
+      "revId": "005393442169dcfbe3f065e4d1a416e7d11a95d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
