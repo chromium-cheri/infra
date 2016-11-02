@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "66d32697_ed7821a7",
+        "filename": "infra/services/sysmon/puppet_metrics.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1117044
+      },
+      "writtenOn": "2016-11-02T18:16:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "66d32697_ed2141d3",
+      "range": {
+        "startLine": 22,
+        "startChar": 28,
+        "endLine": 22,
+        "endChar": 40
+      },
+      "revId": "6eda23ae78a1cc45d1bb33165e379d7cbb8916f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "66d32697_4d896db1",
         "filename": "infra/services/sysmon/puppet_metrics.py",
         "patchSetId": 1
@@ -36,6 +60,30 @@
       "writtenOn": "2016-11-02T17:50:39Z",
       "side": 1,
       "message": "On Windows, if the file doesn\u0027t exist at all, the UNIX path is returned. Is that the intended behavior?",
+      "range": {
+        "startLine": 54,
+        "startChar": 2,
+        "endLine": 54,
+        "endChar": 9
+      },
+      "revId": "6eda23ae78a1cc45d1bb33165e379d7cbb8916f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "66d32697_6d6d51e2",
+        "filename": "infra/services/sysmon/puppet_metrics.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1117044
+      },
+      "writtenOn": "2016-11-02T18:16:19Z",
+      "side": 1,
+      "message": "Done.\n\nI figured that would be ok because it would error with file not found anyway.",
+      "parentUuid": "66d32697_4d896db1",
       "range": {
         "startLine": 54,
         "startChar": 2,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "66d32697_cdc71da0",
+        "filename": "infra/services/sysmon/puppet_metrics.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1117044
+      },
+      "writtenOn": "2016-11-02T18:16:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "66d32697_0d52d54d",
+      "range": {
+        "startLine": 119,
+        "startChar": 20,
+        "endLine": 119,
+        "endChar": 48
+      },
+      "revId": "6eda23ae78a1cc45d1bb33165e379d7cbb8916f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "66d32697_6d11d16f",
         "filename": "infra/services/sysmon/puppet_metrics.py",
         "patchSetId": 1
@@ -82,6 +154,30 @@
       "writtenOn": "2016-11-02T17:50:39Z",
       "side": 1,
       "message": "nit: as an option, consider not setting the metric at all, since the value is actually missing, and it might be missing for a good reason (e.g. the host is not managed by puppet). You can still find hosts that don\u0027t send the metric e.g. by joining with presence/up metric.",
+      "range": {
+        "startLine": 120,
+        "startChar": 4,
+        "endLine": 120,
+        "endChar": 30
+      },
+      "revId": "6eda23ae78a1cc45d1bb33165e379d7cbb8916f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "66d32697_cd19dd5d",
+        "filename": "infra/services/sysmon/puppet_metrics.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1117044
+      },
+      "writtenOn": "2016-11-02T18:16:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "66d32697_6d11d16f",
       "range": {
         "startLine": 120,
         "startChar": 4,
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "66d32697_4dab2dbf",
+        "filename": "infra/services/sysmon/puppet_metrics.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1117044
+      },
+      "writtenOn": "2016-11-02T18:16:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "66d32697_2d3cf9f5",
+      "range": {
+        "startLine": 122,
+        "startChar": 20,
+        "endLine": 122,
+        "endChar": 40
+      },
+      "revId": "6eda23ae78a1cc45d1bb33165e379d7cbb8916f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "66d32697_0debf539",
         "filename": "infra/services/sysmon/puppet_metrics.py",
         "patchSetId": 1
@@ -128,6 +248,30 @@
       "writtenOn": "2016-11-02T17:50:39Z",
       "side": 1,
       "message": "nit: similarly, consider not setting the metric, or setting to a special positive value - because by default negative values will be cut off from the graphs (one needs to be aware of it to make them visible).",
+      "range": {
+        "startLine": 123,
+        "startChar": 4,
+        "endLine": 123,
+        "endChar": 30
+      },
+      "revId": "6eda23ae78a1cc45d1bb33165e379d7cbb8916f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "66d32697_ad9f499a",
+        "filename": "infra/services/sysmon/puppet_metrics.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1117044
+      },
+      "writtenOn": "2016-11-02T18:16:19Z",
+      "side": 1,
+      "message": "Done.\n\nWoah didn\u0027t even consider the graphs with min\u003d0!",
+      "parentUuid": "66d32697_0debf539",
       "range": {
         "startLine": 123,
         "startChar": 4,
