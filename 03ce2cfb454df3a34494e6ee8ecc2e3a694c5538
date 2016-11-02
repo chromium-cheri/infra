@@ -16,6 +16,24 @@
       "revId": "03ce2cfb454df3a34494e6ee8ecc2e3a694c5538",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "66d32697_aa4d6f3e",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/pubsub.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2016-11-02T16:32:38Z",
+      "side": 1,
+      "message": "I just deployed this to staging to see if this was true and it\u0027s not. The request to gitiles went through fine. I think you\u0027re referring to internal repos, which this CL explicitly does not address (see description).",
+      "parentUuid": "46db8268_438b4404",
+      "revId": "03ce2cfb454df3a34494e6ee8ecc2e3a694c5538",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
