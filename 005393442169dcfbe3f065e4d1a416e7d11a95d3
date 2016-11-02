@@ -140,6 +140,24 @@
       "revId": "005393442169dcfbe3f065e4d1a416e7d11a95d3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "66d32697_f0ebd6f9",
+        "filename": "infra/services/sysmon/puppet_metrics.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1116444
+      },
+      "writtenOn": "2016-11-02T20:05:23Z",
+      "side": 1,
+      "message": "\u003e Done.\n \u003e \n \u003e I don\u0027t want to return as other people might add more to this module.  I nested the trys which might work too...\n\nSure, it\u0027s fine in this case. But if it gets more complex, I\u0027d factor this part out into a helper function and actually use returns :-)\n\nOh, and I forgot to ask about tests - I think you may need to add some, as you have more cases to cover.\n\n./test.py test infra --html-report \u003cfolder\u003e - very likely, you\u0027ll get missing coverage.",
+      "parentUuid": "66d32697_90bd3a10",
+      "revId": "005393442169dcfbe3f065e4d1a416e7d11a95d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
