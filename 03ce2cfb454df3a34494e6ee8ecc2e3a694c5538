@@ -88,6 +88,24 @@
       "revId": "03ce2cfb454df3a34494e6ee8ecc2e3a694c5538",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "66d32697_fb761747",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/pubsub.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2016-11-02T23:56:04Z",
+      "side": 1,
+      "message": "https://critique.corp.google.com/#review/72425301\n\nLooks like they fixed the glitch?",
+      "parentUuid": "66d32697_50810248",
+      "revId": "03ce2cfb454df3a34494e6ee8ecc2e3a694c5538",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
