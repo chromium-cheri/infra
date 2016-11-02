@@ -293,6 +293,7 @@ func convertToAnalysisTasks(changes []gerrit.ChangeInfo) []*common.AnalysisTask 
 		// Sorting files to account for random enumeration in go maps.
 		// This is to get consistent behavior for the same input.
 		sort.Sort(common.FileChangesByPath(fc))
+		rev := c.Revisions[c.CurrentRevision]
 		tasks = append(tasks, &common.AnalysisTask{
 			Context: common.GERRIT,
 			GerritChange: common.GerritChangeDetails{
@@ -300,7 +301,10 @@ func convertToAnalysisTasks(changes []gerrit.ChangeInfo) []*common.AnalysisTask 
 				Project:         c.Project,
 				ChangeID:        c.ChangeID,
 				CurrentRevision: c.CurrentRevision,
-				FileChanges:     fc,
+				ChangeURL: fmt.Sprintf("%s/c/%d/%d", instance, c.ChangeNumber,
+					rev.PatchSetNumber),
+				GitRef:      rev.Ref,
+				FileChanges: fc,
 			},
 		})
 	}
@@ -365,6 +369,8 @@ func enqueueChangesAsServiceTasks(ctx context.Context, tasks []*common.AnalysisT
 		u.Add("Project", c.Project)
 		u.Add("ChangeID", c.ChangeID)
 		u.Add("Revision", c.CurrentRevision)
+		u.Add("ChangeURL", c.ChangeURL)
+		u.Add("GitRef", c.GitRef)
 		for _, file := range c.FileChanges {
 			u.Add("File", fmt.Sprintf("%s:%s", file.Path, file.Status))
 		}
@@ -372,6 +378,7 @@ func enqueueChangesAsServiceTasks(ctx context.Context, tasks []*common.AnalysisT
 		if _, err := taskqueue.Add(ctx, t, "service-queue"); err != nil {
 			return err
 		}
+		log.Infof(ctx, "Converted analysis task %v to %v", task, u)
 	}
 	return nil
 }

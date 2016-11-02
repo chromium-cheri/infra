@@ -60,19 +60,16 @@ func queueHandler(w http.ResponseWriter, r *http.Request) {
 
 	// TODO: Parse common.AnalysisTask entry in queue
 
-	// Create and add run entry
-	id, err := common.NewRun(ctx)
+	// Create and add run entry.
+	r.ParseForm()
+	u := r.Form
+	id, err := common.NewRun(ctx, u)
 	if err != nil {
 		common.ReportServerError(ctx, w, err)
 		return
 	}
-
-	// Pass on to the workflow launcher
-	e := map[string][]string{
-		"Name": {"Workflow Launcher Task"},
-		"ID":   {strconv.FormatInt(id, 10)},
-	}
-	t := taskqueue.NewPOSTTask("/workflow-launcher/queue-handler", e)
+	u.Add("ID", strconv.FormatInt(id, 10))
+	t := taskqueue.NewPOSTTask("/workflow-launcher/queue-handler", u)
 	if _, err := taskqueue.Add(ctx, t, "workflow-launcher-queue"); err != nil {
 		common.ReportServerError(ctx, w, err)
 		return
