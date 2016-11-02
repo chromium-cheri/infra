@@ -52,6 +52,24 @@
       "revId": "03ce2cfb454df3a34494e6ee8ecc2e3a694c5538",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "66d32697_504f427e",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/pubsub.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2016-11-02T19:47:53Z",
+      "side": 1,
+      "message": "Forgive my ignorance, but what does any of this have to do with Gerrit? This is pinging gitiles, not code review. Are they the same app with different hostnames or something?",
+      "parentUuid": "66d32697_705fe655",
+      "revId": "03ce2cfb454df3a34494e6ee8ecc2e3a694c5538",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
