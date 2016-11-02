@@ -8,6 +8,7 @@ package common
 import (
 	"html/template"
 	"net/http"
+	"net/url"
 	"strconv"
 	"time"
 
@@ -32,6 +33,7 @@ type GerritChangeDetails struct {
 	Project         string
 	ChangeID        string
 	CurrentRevision string
+	ChangeURL       string
 	GitRef          string
 	FileChanges     []FileChangeDetails
 }
@@ -113,15 +115,17 @@ func (state RunState) String() string {
 
 // Run represents a run of one or more analyses on a change.
 type Run struct {
-	ID       int64
-	Received time.Time
-	RunKind  RunKind
-	RunState RunState
+	ID            int64
+	Received      time.Time
+	RunKind       RunKind
+	RunState      RunState
+	ChangeContext ChangeContext
+	ChangeURL     string
 }
 
 // NewRun creates a new run entry with a newly created ID and adds it to
 // internal storage for tracking. The created ID is returned.
-func NewRun(ctx context.Context) (int64, error) {
+func NewRun(ctx context.Context, u url.Values) (int64, error) {
 	// Create ID for run.
 	id, err := CreateNextRunID(ctx)
 	if err != nil {
@@ -134,6 +138,10 @@ func NewRun(ctx context.Context) (int64, error) {
 		Received: time.Now(),
 		RunKind:  TEST, //  TODO(emso): update this to LIVE
 		RunState: RECEIVED,
+	}
+	if u.Get("Context") == contexts[GERRIT-1] {
+		run.ChangeContext = GERRIT
+		run.ChangeURL = u.Get("ChangeURL")
 	}
 	return id, StoreRunUpdates(ctx, key, run)
 }
