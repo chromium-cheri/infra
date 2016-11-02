@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "66d32697_d07df294",
+        "filename": "infra/services/sysmon/puppet_metrics.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1117044
+      },
+      "writtenOn": "2016-11-02T19:52:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "66d32697_b0403e7d",
+      "range": {
+        "startLine": 118,
+        "startChar": 9,
+        "endLine": 118,
+        "endChar": 23
+      },
+      "revId": "005393442169dcfbe3f065e4d1a416e7d11a95d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "66d32697_306bae13",
         "filename": "infra/services/sysmon/puppet_metrics.py",
         "patchSetId": 2
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "66d32697_f0c2b691",
+        "filename": "infra/services/sysmon/puppet_metrics.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1117044
+      },
+      "writtenOn": "2016-11-02T19:52:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "66d32697_306bae13",
+      "range": {
+        "startLine": 120,
+        "startChar": 16,
+        "endLine": 120,
+        "endChar": 18
+      },
+      "revId": "005393442169dcfbe3f065e4d1a416e7d11a95d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "66d32697_708c06c3",
         "filename": "infra/services/sysmon/puppet_metrics.py",
         "patchSetId": 2
@@ -59,6 +107,30 @@
       "writtenOn": "2016-11-02T19:30:23Z",
       "side": 1,
       "message": "Add \u0027return\u0027 after this - so you don\u0027t try to use an undefined exit_status below.",
+      "range": {
+        "startLine": 121,
+        "startChar": 4,
+        "endLine": 121,
+        "endChar": 71
+      },
+      "revId": "005393442169dcfbe3f065e4d1a416e7d11a95d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "66d32697_90bd3a10",
+        "filename": "infra/services/sysmon/puppet_metrics.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1117044
+      },
+      "writtenOn": "2016-11-02T19:52:14Z",
+      "side": 1,
+      "message": "Done.\n\nI don\u0027t want to return as other people might add more to this module.  I nested the trys which might work too...",
+      "parentUuid": "66d32697_708c06c3",
       "range": {
         "startLine": 121,
         "startChar": 4,
