@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "66d32697_ed2141d3",
+        "filename": "infra/services/sysmon/puppet_metrics.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1116444
+      },
+      "writtenOn": "2016-11-02T17:50:39Z",
+      "side": 1,
+      "message": "GaugeMetric, because you\u0027re setting it to int values.",
+      "range": {
+        "startLine": 22,
+        "startChar": 28,
+        "endLine": 22,
+        "endChar": 40
+      },
+      "revId": "6eda23ae78a1cc45d1bb33165e379d7cbb8916f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "66d32697_4d896db1",
+        "filename": "infra/services/sysmon/puppet_metrics.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1116444
+      },
+      "writtenOn": "2016-11-02T17:50:39Z",
+      "side": 1,
+      "message": "On Windows, if the file doesn\u0027t exist at all, the UNIX path is returned. Is that the intended behavior?",
+      "range": {
+        "startLine": 54,
+        "startChar": 2,
+        "endLine": 54,
+        "endChar": 9
+      },
+      "revId": "6eda23ae78a1cc45d1bb33165e379d7cbb8916f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "66d32697_0d52d54d",
+        "filename": "infra/services/sysmon/puppet_metrics.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1116444
+      },
+      "writtenOn": "2016-11-02T17:50:39Z",
+      "side": 1,
+      "message": "I\u0027d add more info in the log, for debugging. E.g.:\nfilename \u003d _exit_status_file()\ntry:\n  ...\nexcept IOError as e:\n  logging.warning(\u0027exit status file not found (%s): %s\u0027, filename, e)",
+      "range": {
+        "startLine": 119,
+        "startChar": 20,
+        "endLine": 119,
+        "endChar": 48
+      },
+      "revId": "6eda23ae78a1cc45d1bb33165e379d7cbb8916f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "66d32697_6d11d16f",
+        "filename": "infra/services/sysmon/puppet_metrics.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1116444
+      },
+      "writtenOn": "2016-11-02T17:50:39Z",
+      "side": 1,
+      "message": "nit: as an option, consider not setting the metric at all, since the value is actually missing, and it might be missing for a good reason (e.g. the host is not managed by puppet). You can still find hosts that don\u0027t send the metric e.g. by joining with presence/up metric.",
+      "range": {
+        "startLine": 120,
+        "startChar": 4,
+        "endLine": 120,
+        "endChar": 30
+      },
+      "revId": "6eda23ae78a1cc45d1bb33165e379d7cbb8916f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "66d32697_2d3cf9f5",
+        "filename": "infra/services/sysmon/puppet_metrics.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1116444
+      },
+      "writtenOn": "2016-11-02T17:50:39Z",
+      "side": 1,
+      "message": "Same here - I\u0027d add more info, and the actual value rather than NaN.",
+      "range": {
+        "startLine": 122,
+        "startChar": 20,
+        "endLine": 122,
+        "endChar": 40
+      },
+      "revId": "6eda23ae78a1cc45d1bb33165e379d7cbb8916f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "66d32697_0debf539",
+        "filename": "infra/services/sysmon/puppet_metrics.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1116444
+      },
+      "writtenOn": "2016-11-02T17:50:39Z",
+      "side": 1,
+      "message": "nit: similarly, consider not setting the metric, or setting to a special positive value - because by default negative values will be cut off from the graphs (one needs to be aware of it to make them visible).",
+      "range": {
+        "startLine": 123,
+        "startChar": 4,
+        "endLine": 123,
+        "endChar": 30
+      },
+      "revId": "6eda23ae78a1cc45d1bb33165e379d7cbb8916f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
