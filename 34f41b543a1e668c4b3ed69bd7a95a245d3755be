@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "66d32697_3b36ef46",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/PRESUBMIT.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2016-11-02T21:26:31Z",
+      "side": 1,
+      "message": "Alright, I think I might have found the right way to do this.",
+      "parentUuid": "66d32697_47d14ede",
+      "revId": "34f41b543a1e668c4b3ed69bd7a95a245d3755be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "66d32697_870d06ae",
         "filename": "go/src/infra/appengine/sheriff-o-matic/PRESUBMIT.py",
         "patchSetId": 1
@@ -84,6 +102,24 @@
       "side": 1,
       "message": "Hmm, perhaps there might be a way to make a presubmit script that only runs locally and not on CQ? That could be a temporary solution to at least use presubmit to make sure tests are run without having to deal with the builders.",
       "parentUuid": "66d32697_87a98636",
+      "revId": "34f41b543a1e668c4b3ed69bd7a95a245d3755be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "66d32697_9ba9db36",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/PRESUBMIT.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2016-11-02T21:26:31Z",
+      "side": 1,
+      "message": "I found this: https://dev.chromium.org/developers/how-tos/depottools/presubmit-scripts \n\nI\u0027m not sure if I understand correctly, but from what I can tell CheckChangeOnUpload doesn\u0027t run in CQ while CheckChangeOnCommit does?",
+      "parentUuid": "66d32697_f030f6b5",
       "revId": "34f41b543a1e668c4b3ed69bd7a95a245d3755be",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
