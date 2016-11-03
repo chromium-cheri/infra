@@ -106,6 +106,24 @@
       "revId": "03ce2cfb454df3a34494e6ee8ecc2e3a694c5538",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "66d32697_36b726dc",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/pubsub.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2016-11-03T00:04:52Z",
+      "side": 1,
+      "message": "I don\u0027t know. It seems them moved the same existing logic into a different place. \n\nRegardless, if it works - fine. If it doesn\u0027t, there\u0027s an easy ACL change that can make it work. So using gitiles directly is fine. Many GAE apps do this already.",
+      "parentUuid": "66d32697_fb761747",
+      "revId": "03ce2cfb454df3a34494e6ee8ecc2e3a694c5538",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
