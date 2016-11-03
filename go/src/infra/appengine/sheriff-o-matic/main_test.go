@@ -206,6 +206,14 @@ func TestMain(t *testing.T) {
 						So(w.Code, ShouldEqual, 200)
 						So(body, ShouldEqual, "hithere")
 					})
+
+					Convey("trooper alerts", func() {
+						r, err := getTrooperAlerts(c)
+
+						So(err, ShouldBeNil)
+						body := string(r)
+						So(body, ShouldEqual, `{"alerts":[]}`)
+					})
 				})
 
 				Convey("POST", func() {
@@ -477,6 +485,14 @@ func TestMain(t *testing.T) {
 					_, err := refreshBugQueue(c, "tree")
 					So(err, ShouldNotBeNil)
 					getOAuthClient = oldOAClient
+				})
+
+				Convey("get alternate email", func() {
+					e := getAlternateEmail("test@chromium.org")
+					So(e, ShouldEqual, "test@google.com")
+
+					e = getAlternateEmail("test@google.com")
+					So(e, ShouldEqual, "test@chromium.org")
 				})
 			})
 		})
