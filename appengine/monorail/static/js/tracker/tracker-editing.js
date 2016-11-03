@@ -1323,7 +1323,6 @@ function TKR_toggleColumnUpdate(colIndex) {
       filteredCols.push(shownCols[i]);
     }
   }
-
   TKR_getColspecElement().value = filteredCols.join(' ');
   TKR_getSearchColspecElement().value = filteredCols.join(' ');
   TKR_toggleColumn('hide_col_' + colIndex);

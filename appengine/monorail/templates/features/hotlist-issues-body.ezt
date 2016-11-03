@@ -2,61 +2,8 @@
  [include "../tracker/issue-list-headings.ezt"]
 [end]
 
-[if-any table_data]
- [for table_data]
-
-  [include "../framework/artifact-list-group-row.ezt" "issue" "issues"]
-
-  <tr class="ifOpened hoverTarget [is cursor table_data.issue_ref]cursor_on[else]cursor_off[end]" data-idx="[table_data.idx]">
-    <td class="rowwidgets nowrap">
-     [if-any read_only][else]
-      [if-any owner_permissions editor_permissions][if-any is_cross_project][else][# TODO(jrobbins): cross-project bulk edit]
-       <input type="checkbox" id="cb_[table_data.local_id]" class="checkRangeSelect">
-      [end][end]
-      [# TODO(jojwang): check for some permission to set star]
-       <a class="star" id="star-[table_data.project_name]-[table_data.local_id]"
-        style="color:[if-any table_data.starred]cornflowerblue[else]gray[end];"
-        title="[if-any table_data.starred]Un-s[else]S[end]tar this issue"
-        data-project-name="[table_data.project_name]" data-local-id="[table_data.local_id]">
-        [if-any table_data.starred]&#9733;[else]&#9734;[end]
-       </a>
-     [end]
-    </td>
-
-    [for table_data.cells]
-     [is table_data.cells.type "ID"]
-      <td class="id col_[table_data.cells.col_index]"
-          [# TODO(jrobbins): re-implement preview_on_hover in polymer.]
-          ><a href="[table_data.issue_url]">
-              [if-any is_cross_project][table_data.project_name]:[end][table_data.local_id]</a></td>
-     [end]
-
-     [is table_data.cells.type "summary"]
-      <td class="col_[table_data.cells.col_index]" width="100%"
-        >[include "../framework/artifact-list-cell-values.ezt"]
-          [include "../framework/artifact-list-non-column-labels.ezt"]
-      </td>
-     [end]
-
-     [is table_data.cells.type "attr"]
-      <td class="col_[table_data.cells.col_index][if-any table_data.cells.NOWRAP] nowrap[end]"
-            [if-any table_data.cells.align]align="[table_data.cells.align]"[end]
-            >[include "../framework/artifact-list-cell-values.ezt"]</td>
-     [end]
-
-     [is table_data.cells.type "unfilterable"]
-       <td class="col_[table_data.cells.col_index] [if-any table_data.cells.NOWRAP]nowrap[end]"
-         [if-any table_data.cells.align]align="[table_data.cells.align]"[end]
-         >[include "../framework/artifact-list-cell-values.ezt"]</td>
-     [end]
-    [end]
-   <td>&nbsp;</td>
-  </tr>
- [end]
-
-[else]
-
- <tr>
+[if-any table_data][else]
+<tr>
   <td colspan="40" class="id">
    <div style="padding: 3em; text-align: center">
        This hotlist currently has no issues.<br>
@@ -66,5 +13,149 @@
     </div>
    </td>
   </tr>
-
 [end]
+
+
+<template id="issues-row-template">
+  <tbody>
+  </tbody>
+</template>
+
+
+<script type="text/javascript" nonce="[nonce]">
+runOnLoad(function(){
+  table	= $('resultstable');
+  var issueRowTemplate = document.querySelector("template");
+  var body = issueRowTemplate.content.querySelector("tbody");
+
+  function setAttributes(el, attrs) {
+    for (var key in attrs) {
+      el.setAttribute(key, attrs[[]key]);
+    }
+  }
+  
+  function createWidgets(projectName, localID, isStarred) {
+    var widgets = document.createElement('td');
+    widgets.setAttribute("class", "rowwidgets nowrap");
+    if ([if-any read_only]false[else]true[end]) {
+      if ([if-any owner_permissions editor_permissions]true[else]false[end]) {
+        if ([if-any is_cross_project]false[else]true[end]) {
+          var checkbox = document.createElement('input');
+	  setAttributes(checkbox, {"name": "checkRangeSelect",
+	  			  "id": "cb_"+localID,
+				  "type": "checkbox"});
+	  widgets.appendChild(checkbox);
+        }
+      }
+      var star = document.createElement('a');
+      var starColor = isStarred ? "cornflowerblue" : "gray";
+      var starred = isStarred ? "Un-s" : "S" ;
+      setAttributes(star, {
+      			  "name": "star", 
+			  "id": "star-" + projectName + localID,
+			  "style": "color:" + starColor,
+			  "title": starred + "tar this issue",
+			  "data-project-name": projectName,
+			  "data-local-id": localID});
+      star.innerHTML = (isStarred ? "&#9733" : "&#9734");
+      widgets.appendChild(star);
+    }
+    return widgets;
+  }
+
+  function createIDCell(td, projectName, localID, issueURL) {
+    var aLink = document.createElement('a');
+    aLink.setAttribute("href", issueURL);
+    var aLinkContent = ([if-any is_cross_project]true[else]false[end] ? (projectName + ":") : "" ) + localID;
+    aLink.innerHTML = aLinkContent;
+    td.appendChild(aLink);
+  }
+
+  function fillNonColumnLabel(td, value, isDerived) {
+      var aLabel = document.createElement('a');
+      setAttributes(aLabel, {"class": "label", "href": "list?q=label:" + value});
+      if (cellNonColLabel.isDerived) {
+        var i = document.createElement('i');
+	i.setTextContent(value);
+	aLabel.appendChild(i);
+      } else {
+      	aLabel.setTextContent(value);
+      }
+    td.appendChild(aLabel);
+  }
+
+  function fillValue(td, item, isDerived, last) {
+        if (isDerived) {
+	  var i = document.createElement('i');
+	  if (last) {
+	    i.innerHTML = item;
+	  } else {
+	    i.innerHTML = (item + ",");
+	  }
+	  td.appendChild(i);
+	} else {
+	  if (last) {
+	    td.innerHTML = td.innerHTML + item;
+	  } else {
+	    td.innerHTML = td.innerHTML + item + ",";
+	  }
+	}
+  }
+
+  function renderHotlistTable() {
+    [for table_data]
+      var tr = document.createElement('tr');
+      tr.setAttribute("class", "ifOpened hoverTarget");
+      if ([if-any cursor table_data.issue_ref]true[else]false[end]) {
+        tr.className += " cursor_on";
+      } else {
+        tr.className += " cursor_off";
+      }
+      tr.setAttribute("data-idx", "[table_data.idx]");
+      widgets = createWidgets("[table_data.project_name]", "[table_data.local_id]", [if-any table_data.starred]true[else]false[end]);
+      tr.appendChild(widgets);
+
+       [for table_data.cells]
+         var td = document.createElement('td');
+	 td.setAttribute("class", "col_" + [table_data.cells.col_index]);
+	 if ("[table_data.cells.type]" == "ID") {
+	   createIDCell(td, "[table_data.project_name]", "[table_data.local_id]", "[table_data.issue_url]");
+	 } else if ("[table_data.cells.type]" == "Summary") {
+	   td.setAttribute("width", "100%");
+	   if ([if-any table_data.cells.values]true[else]false[end]){
+	     [for table_data.cells.values]
+	       fillValue(td, "[table_data.cells.values.item]", "[table_data.cells.values.is_derived]", [if-index table_data.cells.values last]true[else]false[end]);
+	     [end]
+	   } else {
+	     td.innerHTML = ("---");
+	   }
+
+	   [for table_data.cells.non_column_labels]
+	   	fillNonColumnLabel(td, "[table_data.cells.non_column_labels.value]", "[table_data.cells.non_column_labels.is_derived]");
+	   [end]
+	 } else{
+
+	   if ([if-any table_data.cells.NOWRAP]true[else]false[end]) {
+      	     td.className += " nowrap";
+    	   }
+    	   if ([if-any table_data.cells.align]true[else]false[end]) {
+      	     td.setAttribute("align", "[table_data.cells.align]");
+    	   }
+	   if ([if-any table_data.cells.values]true[else]false[end]){
+             [for table_data.cells.values]
+               fillValue(td, "[table_data.cells.values.item]", "[table_data.cells.values.is_derived]", [if-index table_data.cells.values last]true[else]false[end]);
+             [end]
+           } else {
+             td.innerHTML = ("---");
+           }
+	 }
+	 tr.appendChild(td);
+       [end]
+        body.appendChild(tr);
+      [end]
+      var clone = document.importNode(issueRowTemplate.content, true);
+      table.appendChild(clone)
+  }
+  renderHotlistTable();
+});
+</script>
