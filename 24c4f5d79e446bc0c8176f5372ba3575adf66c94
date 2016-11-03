@@ -72,6 +72,23 @@
     },
     {
       "key": {
+        "uuid": "66d32697_e6ee7b99",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 486,
+      "author": {
+        "id": 1148599
+      },
+      "writtenOn": "2016-11-03T23:56:44Z",
+      "side": 1,
+      "message": "I\u0027ve a teensy bit nervous about copying what\u0027s at go/trooper-queue into here manually. Not sure how else to solve it, but it does duplicate information.",
+      "revId": "24c4f5d79e446bc0c8176f5372ba3575adf66c94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "66d32697_46b4a71d",
         "filename": "go/src/infra/appengine/sheriff-o-matic/main.go",
         "patchSetId": 1
@@ -107,6 +124,23 @@
       "side": 1,
       "message": "Done!",
       "parentUuid": "66d32697_46b4a71d",
+      "revId": "24c4f5d79e446bc0c8176f5372ba3575adf66c94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "66d32697_8627bf29",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 539,
+      "author": {
+        "id": 1148599
+      },
+      "writtenOn": "2016-11-03T23:56:44Z",
+      "side": 1,
+      "message": "this can theoretically break :( some people have different @google accounts from @chromium accounts.\n\nIt probably won\u0027t for infra team, but at least add a comment.\n\nThere\u0027s no good solution to getting this data in any of our web apps, AFAIK. I\u0027ve tried to figure out where the data is stored, and I\u0027ve never really succeeded at getting a clear answer and nice API.\n\nAlso, add docstring.",
       "revId": "24c4f5d79e446bc0c8176f5372ba3575adf66c94",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
