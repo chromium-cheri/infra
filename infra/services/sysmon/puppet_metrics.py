@@ -19,6 +19,8 @@ if sys.platform == 'win32':  # pragma: no cover
 config_version = ts_mon.GaugeMetric('puppet/version/config',
     description='The version of the puppet configuration.  By default this is '
                 'the time that the configuration was parsed')
+puppet_exit_status = ts_mon.GaugeMetric('puppet/exit_status',
+    description='Exit status of the previous puppet agent run.')
 puppet_version = ts_mon.StringMetric('puppet/version/puppet',
     description='Version of puppet client installed.')
 events = ts_mon.GaugeMetric('puppet/events',
@@ -40,6 +42,17 @@ def _lastrunfile():  # pragma: no cover
     return os.path.join(puppet_metrics_win32.common_appdata_path(),
                         'PuppetLabs\\puppet\\var\\state\\last_run_summary.yaml')
   return '/var/lib/puppet_last_run_summary.yaml'
+
+
+def _exitstatusfile():  # pragma: no cover
+  filename = 'puppet_exit_status.txt'
+  if sys.platform.startswith('win'):
+    for drive in ['C:', 'E:']:
+      path = os.path.join(drive, 'chrome-infra-logs', filename)
+      if os.path.exits(path):
+        return path
+    return
+  return os.path.join(os.path.sep, 'var', 'log', 'puppet', filename)
 
 
 def get_puppet_summary(time_fn=time.time):
@@ -98,3 +111,17 @@ def get_puppet_summary(time_fn=time.time):
         times.set(value, {'step': key})
   except KeyError:
     logging.warning('time not found in %s', path)
+
+  # Exit status.
+  filename = _exitstatusfile()
+  print filename
+  try:
+    with open(filename) as f:
+      exit_status = f.read()
+    try:
+      puppet_exit_status.set(int(exit_status))
+    except ValueError:
+      # repr: Show escaped characters if they exist.
+      logging.warning('error casting (%s) to int.', repr(exit_status))
+  except IOError as e:
+    logging.warning('exit status file not found (%s): %s', filename, e)
