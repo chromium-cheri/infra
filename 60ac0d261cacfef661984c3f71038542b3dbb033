@@ -1,0 +1,181 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "66d32697_dcf8690e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2016-11-03T12:50:35Z",
+      "side": 1,
+      "message": "from reading this i have a very vague idea of what i am going to review. In particular, questions arise \"what Gerrit info?\" and \"what results?\"",
+      "revId": "60ac0d261cacfef661984c3f71038542b3dbb033",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "66d32697_7ce85d3b",
+        "filename": "go/src/infra/tricium/service/common/common.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2016-11-03T12:50:35Z",
+      "side": 1,
+      "message": "nit: \n\nGERRIT ChangeContext \u003d 1 + iota\n\notherwise it is int",
+      "revId": "60ac0d261cacfef661984c3f71038542b3dbb033",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "66d32697_dc2b4999",
+        "filename": "go/src/infra/tricium/service/common/common.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2016-11-03T12:50:35Z",
+      "side": 1,
+      "message": "u[\"Context\"] and u[\"ChangeURL\"] are part of a protocol of some handler. This protocol is not common. Adding knowledge of a non-common protocol to this function makes it non-common.\n\nI think it is better to add ChangeContext and ChangeURL parameters explicitly and move parsing of query string parameters to the handler",
+      "revId": "60ac0d261cacfef661984c3f71038542b3dbb033",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "66d32697_bc1c957f",
+        "filename": "go/src/infra/tricium/service/common/common.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2016-11-03T12:50:35Z",
+      "side": 1,
+      "message": "this -1 thing is not obvious from the contexts declaration\n\ni think it would be simpler to put \"\" as a first value of contexts and remove -1s everywhere",
+      "range": {
+        "startLine": 142,
+        "startChar": 39,
+        "endLine": 142,
+        "endChar": 41
+      },
+      "revId": "60ac0d261cacfef661984c3f71038542b3dbb033",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "66d32697_3ceee549",
+        "filename": "go/src/infra/tricium/service/common/common.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2016-11-03T12:50:35Z",
+      "side": 1,
+      "message": "this will cause high contention, in practice the app will be able to create at most one Run per second. Is this acceptable for your application?",
+      "revId": "60ac0d261cacfef661984c3f71038542b3dbb033",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "66d32697_7c3b3de6",
+        "filename": "go/src/infra/tricium/service/default/handlers.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2016-11-03T12:50:35Z",
+      "side": 1,
+      "message": "another reason to move reading form fields here is it becomes easier to understand what query string parameters this handler accepts.",
+      "revId": "60ac0d261cacfef661984c3f71038542b3dbb033",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "66d32697_1c2e81a8",
+        "filename": "go/src/infra/tricium/service/default/handlers.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2016-11-03T12:50:35Z",
+      "side": 1,
+      "message": "now the push task will receive whatever garbage a user may specify in parameters to this handler",
+      "range": {
+        "startLine": 72,
+        "startChar": 64,
+        "endLine": 72,
+        "endChar": 65
+      },
+      "revId": "60ac0d261cacfef661984c3f71038542b3dbb033",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "66d32697_5c38f9e7",
+        "filename": "go/src/infra/tricium/service/gerrit-poller/handlers.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 304,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2016-11-03T12:50:35Z",
+      "side": 1,
+      "message": "fwiw this increases tech debt :(",
+      "range": {
+        "startLine": 304,
+        "startChar": 41,
+        "endLine": 304,
+        "endChar": 49
+      },
+      "revId": "60ac0d261cacfef661984c3f71038542b3dbb033",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "66d32697_bc43f55f",
+        "filename": "go/src/infra/tricium/service/gerrit-poller/handlers.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 304,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2016-11-03T12:50:35Z",
+      "side": 1,
+      "message": "this uses PG UI. Are you sure a user will see a change if PG wasn\u0027t enabled on a gerrit instance",
+      "range": {
+        "startLine": 304,
+        "startChar": 31,
+        "endLine": 304,
+        "endChar": 32
+      },
+      "revId": "60ac0d261cacfef661984c3f71038542b3dbb033",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
