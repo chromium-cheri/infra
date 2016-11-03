@@ -36,6 +36,24 @@
     },
     {
       "key": {
+        "uuid": "862ada5e_28188b35",
+        "filename": "go/src/infra/tricium/service/common/common.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1159394
+      },
+      "writtenOn": "2016-11-03T13:51:24Z",
+      "side": 1,
+      "message": "Thanks, will fix.",
+      "parentUuid": "66d32697_7ce85d3b",
+      "revId": "60ac0d261cacfef661984c3f71038542b3dbb033",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "66d32697_dc2b4999",
         "filename": "go/src/infra/tricium/service/common/common.go",
         "patchSetId": 2
@@ -47,6 +65,24 @@
       "writtenOn": "2016-11-03T12:50:35Z",
       "side": 1,
       "message": "u[\"Context\"] and u[\"ChangeURL\"] are part of a protocol of some handler. This protocol is not common. Adding knowledge of a non-common protocol to this function makes it non-common.\n\nI think it is better to add ChangeContext and ChangeURL parameters explicitly and move parsing of query string parameters to the handler",
+      "revId": "60ac0d261cacfef661984c3f71038542b3dbb033",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "862ada5e_4825bf70",
+        "filename": "go/src/infra/tricium/service/common/common.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1159394
+      },
+      "writtenOn": "2016-11-03T13:51:24Z",
+      "side": 1,
+      "message": "Makes sense, will fix.",
+      "parentUuid": "66d32697_dc2b4999",
       "revId": "60ac0d261cacfef661984c3f71038542b3dbb033",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -76,6 +112,30 @@
     },
     {
       "key": {
+        "uuid": "862ada5e_6822836b",
+        "filename": "go/src/infra/tricium/service/common/common.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1159394
+      },
+      "writtenOn": "2016-11-03T13:51:24Z",
+      "side": 1,
+      "message": "Good idea, will fix.",
+      "parentUuid": "66d32697_bc1c957f",
+      "range": {
+        "startLine": 142,
+        "startChar": 39,
+        "endLine": 142,
+        "endChar": 41
+      },
+      "revId": "60ac0d261cacfef661984c3f71038542b3dbb033",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "66d32697_3ceee549",
         "filename": "go/src/infra/tricium/service/common/common.go",
         "patchSetId": 2
@@ -87,6 +147,24 @@
       "writtenOn": "2016-11-03T12:50:35Z",
       "side": 1,
       "message": "this will cause high contention, in practice the app will be able to create at most one Run per second. Is this acceptable for your application?",
+      "revId": "60ac0d261cacfef661984c3f71038542b3dbb033",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c634d2c0_ad5f2989",
+        "filename": "go/src/infra/tricium/service/common/common.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1159394
+      },
+      "writtenOn": "2016-11-03T13:51:24Z",
+      "side": 1,
+      "message": "Yes, this may be a problem. Do you have other suggestions on how to share a counter?",
+      "parentUuid": "66d32697_3ceee549",
       "revId": "60ac0d261cacfef661984c3f71038542b3dbb033",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -110,6 +188,24 @@
     },
     {
       "key": {
+        "uuid": "e641d62c_6e38cfe8",
+        "filename": "go/src/infra/tricium/service/default/handlers.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1159394
+      },
+      "writtenOn": "2016-11-03T13:51:24Z",
+      "side": 1,
+      "message": "Will refactor.",
+      "parentUuid": "66d32697_7c3b3de6",
+      "revId": "60ac0d261cacfef661984c3f71038542b3dbb033",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "66d32697_1c2e81a8",
         "filename": "go/src/infra/tricium/service/default/handlers.go",
         "patchSetId": 2
@@ -121,6 +217,30 @@
       "writtenOn": "2016-11-03T12:50:35Z",
       "side": 1,
       "message": "now the push task will receive whatever garbage a user may specify in parameters to this handler",
+      "range": {
+        "startLine": 72,
+        "startChar": 64,
+        "endLine": 72,
+        "endChar": 65
+      },
+      "revId": "60ac0d261cacfef661984c3f71038542b3dbb033",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "862ada5e_e83593a3",
+        "filename": "go/src/infra/tricium/service/default/handlers.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1159394
+      },
+      "writtenOn": "2016-11-03T13:51:24Z",
+      "side": 1,
+      "message": "This queue handler is only invoked from either the service or from the gerrit poller, newer directly by the user (prevented by access control).",
+      "parentUuid": "66d32697_1c2e81a8",
       "range": {
         "startLine": 72,
         "startChar": 64,
@@ -167,6 +287,54 @@
       "writtenOn": "2016-11-03T12:50:35Z",
       "side": 1,
       "message": "this uses PG UI. Are you sure a user will see a change if PG wasn\u0027t enabled on a gerrit instance",
+      "range": {
+        "startLine": 304,
+        "startChar": 31,
+        "endLine": 304,
+        "endChar": 32
+      },
+      "revId": "60ac0d261cacfef661984c3f71038542b3dbb033",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8bef436f_a39f2433",
+        "filename": "go/src/infra/tricium/service/gerrit-poller/handlers.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 304,
+      "author": {
+        "id": 1159394
+      },
+      "writtenOn": "2016-11-03T13:51:24Z",
+      "side": 1,
+      "message": "Are you referring to the URL composition?",
+      "parentUuid": "66d32697_5c38f9e7",
+      "range": {
+        "startLine": 304,
+        "startChar": 41,
+        "endLine": 304,
+        "endChar": 49
+      },
+      "revId": "60ac0d261cacfef661984c3f71038542b3dbb033",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "862ada5e_081bc734",
+        "filename": "go/src/infra/tricium/service/gerrit-poller/handlers.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 304,
+      "author": {
+        "id": 1159394
+      },
+      "writtenOn": "2016-11-03T13:51:24Z",
+      "side": 1,
+      "message": "Hm, I think you are referring to the # appearing in the URL for non PG. A link is a convenient way to connect the change to the run for the user, but my goal here was to connect. Just including the change number would be sufficient for that. I\u0027m not sure I can determine if I should use a   PG URL or non-PG. When I try to use a PG URL when not having PG enabled, it redirects me to the non-PG URL.",
+      "parentUuid": "66d32697_bc43f55f",
       "range": {
         "startLine": 304,
         "startChar": 31,
