@@ -158,6 +158,24 @@
       "revId": "005393442169dcfbe3f065e4d1a416e7d11a95d3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "66d32697_5392a7df",
+        "filename": "infra/services/sysmon/puppet_metrics.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1117044
+      },
+      "writtenOn": "2016-11-03T19:42:19Z",
+      "side": 1,
+      "message": "I added some tests, but can\u0027t figure out why IOError isn\u0027t being triggered...  Test output html is here: http://slab.sfo.corp.google.com:8080/infra/infra_services_sysmon_puppet_metrics_py.html",
+      "parentUuid": "66d32697_f0ebd6f9",
+      "revId": "005393442169dcfbe3f065e4d1a416e7d11a95d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
