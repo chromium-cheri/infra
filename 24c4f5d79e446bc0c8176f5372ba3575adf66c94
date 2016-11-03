@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "66d32697_2655330d",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2016-11-03T21:37:00Z",
+      "side": 1,
+      "message": "Call this TrooperAlert since we\u0027re in package main.",
+      "revId": "24c4f5d79e446bc0c8176f5372ba3575adf66c94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "66d32697_666a8bcc",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2016-11-03T21:37:00Z",
+      "side": 1,
+      "message": "Why not check a.Type \u003d\u003d messages.AlertInfraFailure instead?",
+      "revId": "24c4f5d79e446bc0c8176f5372ba3575adf66c94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "66d32697_46b4a71d",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 487,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2016-11-03T21:37:00Z",
+      "side": 1,
+      "message": "just inline this in the format string?",
+      "range": {
+        "startLine": 487,
+        "startChar": 3,
+        "endLine": 487,
+        "endChar": 19
+      },
+      "revId": "24c4f5d79e446bc0c8176f5372ba3575adf66c94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
