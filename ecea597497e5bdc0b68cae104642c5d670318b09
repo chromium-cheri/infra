@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "66d32697_d340577e",
+        "filename": "infra/services/sysmon/test/puppet_metrics_test.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1117044
+      },
+      "writtenOn": "2016-11-03T19:42:19Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this throw the IOError?",
+      "revId": "ecea597497e5bdc0b68cae104642c5d670318b09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
