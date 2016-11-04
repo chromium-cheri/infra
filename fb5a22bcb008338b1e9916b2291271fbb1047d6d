@@ -91,6 +91,23 @@
       "revId": "fb5a22bcb008338b1e9916b2291271fbb1047d6d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cb285bc8_aa2fafa3",
+        "filename": "go/src/infra/tools/cloudtail/testing/loop_tests.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2016-11-04T11:00:24Z",
+      "side": 1,
+      "message": "delete the binary later? it seems you leak it and it appears in git-status",
+      "revId": "fb5a22bcb008338b1e9916b2291271fbb1047d6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
