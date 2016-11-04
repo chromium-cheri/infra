@@ -108,6 +108,24 @@
       "revId": "fb5a22bcb008338b1e9916b2291271fbb1047d6d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cb285bc8_8dd765d6",
+        "filename": "go/src/infra/tools/cloudtail/testing/loop_tests.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2016-11-04T16:31:33Z",
+      "side": 1,
+      "message": "It\u0027s difficult to do, because this script doesn\u0027t do proper shutdown, but just crashes with os._exit(1) on error or Ctrl+C.\n\nAdded .gitignore.",
+      "parentUuid": "cb285bc8_aa2fafa3",
+      "revId": "fb5a22bcb008338b1e9916b2291271fbb1047d6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
