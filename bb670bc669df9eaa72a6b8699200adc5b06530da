@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "66d32697_ffcd5a52",
+        "filename": "go/src/infra/tools/cloudtail/buffer_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2016-11-04T00:57:23Z",
+      "side": 0,
+      "message": "the root cause turned out to be bug in our clock library: https://codereview.chromium.org/2472243002/",
+      "range": {
+        "startLine": 140,
+        "startChar": 5,
+        "endLine": 140,
+        "endChar": 59
+      },
+      "revId": "bb670bc669df9eaa72a6b8699200adc5b06530da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

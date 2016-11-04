@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "66d32697_bf980253",
+        "filename": "go/src/infra/tools/cloudtail/buffer.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2016-11-04T00:57:23Z",
+      "side": 1,
+      "message": "this was the real bug, and it was not critical (\u0027error\u0027 instance sometimes was consumed by this goroutine instead of by \u003c-b.output below, so sometimes Stop returned nil instead of an error, but in practice error never happen anyway).",
+      "range": {
+        "startLine": 149,
+        "startChar": 7,
+        "endLine": 149,
+        "endChar": 15
+      },
+      "revId": "fb5a22bcb008338b1e9916b2291271fbb1047d6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "66d32697_1fc94e47",
+        "filename": "go/src/infra/tools/cloudtail/buffer.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2016-11-04T00:57:23Z",
+      "side": 1,
+      "message": "under certain racy conditions it didn\u0027t split the list of pending entries into FlushThreshold batches. It is also sort of a real bug, but not essential in practice (we very infrequently flush by FlushThreshold, the flush usually happens by timer instead).",
+      "range": {
+        "startLine": 202,
+        "startChar": 3,
+        "endLine": 202,
+        "endChar": 29
+      },
+      "revId": "fb5a22bcb008338b1e9916b2291271fbb1047d6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "66d32697_1fe02eb5",
+        "filename": "go/src/infra/tools/cloudtail/pipe_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2016-11-04T00:57:23Z",
+      "side": 1,
+      "message": "the test was just racy, I\u0027ve added the synchronization",
+      "range": {
+        "startLine": 113,
+        "startChar": 4,
+        "endLine": 113,
+        "endChar": 13
+      },
+      "revId": "fb5a22bcb008338b1e9916b2291271fbb1047d6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "66d32697_ffe43aca",
+        "filename": "go/src/infra/tools/cloudtail/testing/loop_tests.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2016-11-04T00:57:23Z",
+      "side": 1,
+      "message": "this script turned out to be extremely useful\n\nsome races happen only once in 60000 runs (at least on my macbook)",
+      "range": {
+        "startLine": 26,
+        "startChar": 4,
+        "endLine": 26,
+        "endChar": 12
+      },
+      "revId": "fb5a22bcb008338b1e9916b2291271fbb1047d6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
