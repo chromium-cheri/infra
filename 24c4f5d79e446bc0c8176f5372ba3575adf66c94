@@ -89,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "cb285bc8_d0fbb451",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 486,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2016-11-04T18:24:54Z",
+      "side": 1,
+      "message": "That\u0027s true. I suppose we could query the go link for the trooper queue, but that feels unnecessarily complicated and we\u0027d have to convert the owner:me part to explicitly pass in an email anyways. I\u0027m considering splitting up the API for the trooper query into two parts anyways, one to find all unowned bugs with the trooper label and another to find ones specific to the user currently logged in. So that results can be customized per user and still take advantage of the bug queue caching.",
+      "parentUuid": "66d32697_e6ee7b99",
+      "revId": "24c4f5d79e446bc0c8176f5372ba3575adf66c94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "66d32697_46b4a71d",
         "filename": "go/src/infra/appengine/sheriff-o-matic/main.go",
         "patchSetId": 1
@@ -141,6 +159,24 @@
       "writtenOn": "2016-11-03T23:56:44Z",
       "side": 1,
       "message": "this can theoretically break :( some people have different @google accounts from @chromium accounts.\n\nIt probably won\u0027t for infra team, but at least add a comment.\n\nThere\u0027s no good solution to getting this data in any of our web apps, AFAIK. I\u0027ve tried to figure out where the data is stored, and I\u0027ve never really succeeded at getting a clear answer and nice API.\n\nAlso, add docstring.",
+      "revId": "24c4f5d79e446bc0c8176f5372ba3575adf66c94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cb285bc8_305a109b",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 539,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2016-11-04T18:24:54Z",
+      "side": 1,
+      "message": "That\u0027s a good point. I went ahead and added a comment for this for now.",
+      "parentUuid": "66d32697_8627bf29",
       "revId": "24c4f5d79e446bc0c8176f5372ba3575adf66c94",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
