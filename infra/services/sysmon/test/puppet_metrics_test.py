@@ -19,26 +19,46 @@ class PuppetMetricsTest(unittest.TestCase):
     ts_mon.reset_for_unittest()
 
     self.tempdir = tempfile.mkdtemp()
-    self.filename = os.path.join(self.tempdir, 'last_run_summary.yaml')
-    self.fh = open(self.filename, 'w')
+    self.last_run_yaml = os.path.join(self.tempdir, 'last_run_summary.yaml')
+    self.yaml_fh = open(self.last_run_yaml, 'w')
 
     self.mock_lastrunfile = mock.patch(
         'infra.services.sysmon.puppet_metrics._lastrunfile').start()
-    self.mock_lastrunfile.return_value = self.filename
+    self.mock_lastrunfile.return_value = self.last_run_yaml
+
+    self.exit_status_file = os.path.join(self.tempdir, 'puppet_exit_status.txt')
+    self.exit_status_fh = open(self.exit_status_file, 'w')
+
+    self.mock_exitstatusfile = mock.patch(
+        'infra.services.sysmon.puppet_metrics._exitstatusfile').start()
+    self.mock_exitstatusfile.return_value = self.exit_status_file
 
   def tearDown(self):
     mock.patch.stopall()
 
-    self.fh.close()
+    self.yaml_fh.close()
+    self.exit_status_fh.close()
     shutil.rmtree(self.tempdir)
 
-  def test_empty_file(self):
+  def test_empty_exit_status_file(self):
+    puppet_metrics.get_puppet_exit_status()
+
+    self.assertIs(None, puppet_metrics.puppet_exit_status.get())
+
+  def test_empty_yaml_file(self):
     puppet_metrics.get_puppet_summary()
 
     self.assertIs(None, puppet_metrics.config_version.get())
     self.assertIs(None, puppet_metrics.puppet_version.get())
 
-  def test_file_not_found(self):
+  def test_exit_status_file_not_found(self):
+    self.mock_exitstatusfile.return_value = os.path.join(self.tempdir, 'missin')
+
+    puppet_metrics.get_puppet_exit_status()
+
+    self.assertIs(None, puppet_metrics.puppet_exit_status.get())
+
+  def test_yaml_file_not_found(self):
     self.mock_lastrunfile.return_value = os.path.join(self.tempdir, 'missing')
 
     puppet_metrics.get_puppet_summary()
@@ -46,9 +66,17 @@ class PuppetMetricsTest(unittest.TestCase):
     self.assertIs(None, puppet_metrics.config_version.get())
     self.assertIs(None, puppet_metrics.puppet_version.get())
 
-  def test_invalid_file(self):
-    self.fh.write('"')
-    self.fh.close()
+  def test_invalid_exit_status_file(self):
+    self.exit_status_fh.write('"')
+    self.exit_status_fh.close()
+
+    puppet_metrics.get_puppet_exit_status()
+
+    self.assertIs(None, puppet_metrics.puppet_exit_status.get())
+
+  def test_invalid_yaml_file(self):
+    self.yaml_fh.write('"')
+    self.yaml_fh.close()
 
     puppet_metrics.get_puppet_summary()
 
@@ -56,19 +84,27 @@ class PuppetMetricsTest(unittest.TestCase):
     self.assertIs(None, puppet_metrics.puppet_version.get())
 
   def test_file_contains_array(self):
-    self.fh.write("""\
+    self.yaml_fh.write("""\
 - one
 - two
 """)
-    self.fh.close()
+    self.yaml_fh.close()
 
     puppet_metrics.get_puppet_summary()
 
     self.assertIs(None, puppet_metrics.config_version.get())
     self.assertIs(None, puppet_metrics.puppet_version.get())
 
+  def test_exit_status(self):
+    self.exit_status_fh.write('2\n')
+    self.exit_status_fh.close()
+
+    puppet_metrics.get_puppet_exit_status()
+
+    self.assertEqual(2, puppet_metrics.puppet_exit_status.get())
+
   def test_summary(self):
-    self.fh.write("""\
+    self.yaml_fh.write("""\
 ---
   version:
     config: 1440131220
@@ -101,7 +137,7 @@ class PuppetMetricsTest(unittest.TestCase):
     success: 2
     total: 3
 """)
-    self.fh.close()
+    self.yaml_fh.close()
 
     mock_time = mock.create_autospec(time.time, spec_set=True)
     mock_time.return_value = 1440132466 + 123
@@ -138,13 +174,13 @@ class PuppetMetricsTest(unittest.TestCase):
     self.assertEqual(123, puppet_metrics.age.get())
 
   def test_summary_missing_sections(self):
-    self.fh.write("""\
+    self.yaml_fh.write("""\
 ---
   something_else:
     foo: 123
     bar: 456
 """)
-    self.fh.close()
+    self.yaml_fh.close()
 
     mock_time = mock.create_autospec(time.time, spec_set=True)
     mock_time.return_value = 1440132466 + 123
@@ -153,14 +189,22 @@ class PuppetMetricsTest(unittest.TestCase):
     self.assertEqual(None, puppet_metrics.config_version.get())
     self.assertEqual(None, puppet_metrics.puppet_version.get())
 
+  def test_exit_status_missing_values(self):
+    self.exit_status_fh.write('\n')
+    self.exit_status_fh.close()
+
+    puppet_metrics.get_puppet_exit_status()
+
+    self.assertEqual(None, puppet_metrics.puppet_exit_status.get())
+
   def test_summary_missing_values(self):
-    self.fh.write("""\
+    self.yaml_fh.write("""\
 ---
   version:
     config:
     puppet:
 """)
-    self.fh.close()
+    self.yaml_fh.close()
 
     mock_time = mock.create_autospec(time.time, spec_set=True)
     mock_time.return_value = 1440132466 + 123
@@ -168,3 +212,8 @@ class PuppetMetricsTest(unittest.TestCase):
 
     self.assertEqual(None, puppet_metrics.config_version.get())
     self.assertEqual(None, puppet_metrics.puppet_version.get())
+
+    puppet_metrics.get_puppet_summary()
+
+    self.assertIs(None, puppet_metrics.config_version.get())
+    self.assertIs(None, puppet_metrics.puppet_version.get())
