@@ -1,0 +1,174 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cb285bc8_2dd9193e",
+        "filename": "appengine/monorail/static/js/tracker/render-hotlist-table.js",
+        "patchSetId": 12
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2016-11-04T18:17:34Z",
+      "side": 1,
+      "message": "Remove space after dot.",
+      "revId": "b48a9038c0ddb784c2e03766451ab4d9459b4ede",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cb285bc8_b0da80fc",
+        "filename": "appengine/monorail/static/js/tracker/render-hotlist-table.js",
+        "patchSetId": 12
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2016-11-04T18:17:34Z",
+      "side": 1,
+      "message": "Remember to remove these when you are done.",
+      "revId": "b48a9038c0ddb784c2e03766451ab4d9459b4ede",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cb285bc8_0dded525",
+        "filename": "appengine/monorail/static/js/tracker/render-hotlist-table.js",
+        "patchSetId": 12
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2016-11-04T18:17:34Z",
+      "side": 1,
+      "message": "Nit: Use double quotes, here and throughout the file.  Some of our other JS files have the same problem, but we might as well make this one better.",
+      "revId": "b48a9038c0ddb784c2e03766451ab4d9459b4ede",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cb285bc8_8db2c5e8",
+        "filename": "appengine/monorail/static/js/tracker/render-hotlist-table.js",
+        "patchSetId": 12
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2016-11-04T18:17:34Z",
+      "side": 1,
+      "message": "This might be better as a separate named function, renderHotlistRow().",
+      "revId": "b48a9038c0ddb784c2e03766451ab4d9459b4ede",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cb285bc8_ed98a15d",
+        "filename": "appengine/monorail/static/js/tracker/render-hotlist-table.js",
+        "patchSetId": 12
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2016-11-04T18:17:34Z",
+      "side": 1,
+      "message": "No space before function keyword.",
+      "revId": "b48a9038c0ddb784c2e03766451ab4d9459b4ede",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cb285bc8_6da5d19e",
+        "filename": "appengine/monorail/static/js/tracker/render-hotlist-table.js",
+        "patchSetId": 12
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2016-11-04T18:17:34Z",
+      "side": 1,
+      "message": "Question: Why fill in the template then clone it instead of first cloning it and then filling in the clone? Also, are we getting any advantage of using \u003ctemplate\u003e instead of just DOM manipulations on the table in the page DOM?",
+      "revId": "b48a9038c0ddb784c2e03766451ab4d9459b4ede",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cb285bc8_30be909b",
+        "filename": "appengine/monorail/templates/features/hotlist-issues-body.ezt",
+        "patchSetId": 12
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2016-11-04T18:17:34Z",
+      "side": 1,
+      "message": "I guess that EZT passes through a [ that is at the end of a line.  But, I think it might be safer to use [[] just in a case someone edits this file in the future and adds something to the end of that line.",
+      "revId": "b48a9038c0ddb784c2e03766451ab4d9459b4ede",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cb285bc8_10c38c29",
+        "filename": "appengine/monorail/templates/features/hotlist-issues-body.ezt",
+        "patchSetId": 12
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2016-11-04T18:17:34Z",
+      "side": 1,
+      "message": "Same.",
+      "revId": "b48a9038c0ddb784c2e03766451ab4d9459b4ede",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cb285bc8_d0b8d4a8",
+        "filename": "appengine/monorail/templates/features/hotlist-issues-body.ezt",
+        "patchSetId": 12
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2016-11-04T18:17:34Z",
+      "side": 1,
+      "message": "This needs to be:\n \"[format \"js\"][table_data.cells.values.item][end]\",\nBecause the item is data from the user that could include characters that need to be escaped.  Make sure to test with input including all the characters that you can think of.",
+      "revId": "b48a9038c0ddb784c2e03766451ab4d9459b4ede",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cb285bc8_70c80842",
+        "filename": "appengine/monorail/templates/features/hotlist-issues-body.ezt",
+        "patchSetId": 12
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2016-11-04T18:17:34Z",
+      "side": 1,
+      "message": "This needs to be:\n \"[format \"js\"][table_data.cells.non_column_labels.value][end]\",",
+      "revId": "b48a9038c0ddb784c2e03766451ab4d9459b4ede",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
