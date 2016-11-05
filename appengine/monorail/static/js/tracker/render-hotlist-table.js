@@ -189,15 +189,65 @@ function renderHotlistRow(tableRow, pageSettings) {
 
 
 /**
+ * Helper function to create the group header row
+ * @param {dict} group dict of relevant values for the current group
+ * @returns a <tr> element to be added to the current <tbody>
+ */
+function renderGroupRow(group) {
+  var tr = document.createElement("tr");
+  tr.setAttribute("class", "group_row");
+  var td = document.createElement("td");
+  setAttributes(td, {"colspan": "100", "class": "toggleHidden",});
+  var whenClosedImg = document.createElement("img");
+  setAttributes(whenClosedImg, {"class": "ifClosed", "src": "/static/images/plus.gif",});
+  td.appendChild(whenClosedImg);
+  var whenOpenImg = document.createElement("img");
+  setAttributes(whenOpenImg, {"class": "ifOpened", "src": "/static/images/minus.gif",});
+  td.appendChild(whenOpenImg);
+  tr.appendChild(td);
+  td.innerText += group["rowsInGroup"];
+  td.innerText += (group["rowsInGroup"] == "1" ? " issue:": " issues:")
+
+  group["cells"].forEach(function(cell) {
+    var hasValue = false;
+    cell["values"].forEach(function(value) {
+      if (value["item"] !== "None") {
+        hasValue = true;
+      }
+    });
+    if (hasValue) {
+      cell.values.forEach(function(value) {
+        td.innerText += (" " + cell["groupName"] + "=" + value["item"]);
+      });
+    } else {
+      td.innerText += (" -has:" + cell["groupName"]);
+    }
+  });
+  return tr;
+}
+
+
+/**
  * Builds the body of a hotlistissues table.
  * @param {dict} tableData dict of relevant values from 'table_data'
  * @param {dict} pageSettings dict of relevant settings for the hotlist and user viewing the page.
- * @param
  */
 function renderHotlistTable(tableData, pageSettings) {
-  var body = document.createElement("tbody");
+  var body;
   var table = $('resultstable');
   tableData.forEach(function(tableRow) {
+    if(tableRow["group"] !== "no"){
+      //add current tbody to table, need a new tbody with group row
+      if (typeof body !== 'undefined') {
+        table.appendChild(body);
+      }
+      body = document.createElement("tbody");
+      body.setAttribute("class", "opened");
+      body.appendChild(renderGroupRow(tableRow["group"]));
+    }
+    if(typeof body == 'undefined') {
+      body = document.createElement("tbody");
+    }
     body.appendChild(renderHotlistRow(tableRow, pageSettings));
   });
 
