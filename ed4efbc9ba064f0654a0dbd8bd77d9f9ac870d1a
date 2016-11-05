@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cb285bc8_447d425d",
+        "filename": "appengine/monorail/static/js/tracker/render-hotlist-table.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1167775
+      },
+      "writtenOn": "2016-11-05T04:35:45Z",
+      "side": 1,
+      "message": "images aren\u0027t being added to \u003ctd\u003e and I cannot figure out why.",
+      "range": {
+        "startLine": 203,
+        "startChar": 2,
+        "endLine": 203,
+        "endChar": 32
+      },
+      "revId": "ed4efbc9ba064f0654a0dbd8bd77d9f9ac870d1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
