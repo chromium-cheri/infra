@@ -189,6 +189,24 @@
     },
     {
       "key": {
+        "uuid": "6b23efec_c74f7e7c",
+        "filename": "go/src/infra/tricium/service/common/common.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1159394
+      },
+      "writtenOn": "2016-11-07T08:00:53Z",
+      "side": 1,
+      "message": "In the first instance this seemed good enough and I was considering the readability when debugging. Performance is more important than that kind of readability. I\u0027ll add a TODO to update this in a later CL.",
+      "parentUuid": "cb285bc8_aada0ffc",
+      "revId": "60ac0d261cacfef661984c3f71038542b3dbb033",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "66d32697_7c3b3de6",
         "filename": "go/src/infra/tricium/service/default/handlers.go",
         "patchSetId": 2
@@ -283,6 +301,24 @@
       "side": 1,
       "message": "yeah, I understand that. The comment is about the u parameter (see highlighted part of text). This line puts all request parameters (specified by a user) that came to this request to the request to the push task, including parameters that unsupported by the push task handler. E.g. if someone calls this handler with ?blabla\u003dbla query string parameter, then the push task handler will receive blabla\u003dbla too. The previous version of code explicitly defined parameters for push task (explicit is good) and thus it wouldn\u0027t have this problem",
       "parentUuid": "862ada5e_e83593a3",
+      "revId": "60ac0d261cacfef661984c3f71038542b3dbb033",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0bf9938d_ac3ce3f6",
+        "filename": "go/src/infra/tricium/service/default/handlers.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1159394
+      },
+      "writtenOn": "2016-11-07T08:00:53Z",
+      "side": 1,
+      "message": "Refactored.",
+      "parentUuid": "cb285bc8_ead407d3",
       "revId": "60ac0d261cacfef661984c3f71038542b3dbb033",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -413,6 +449,24 @@
       "side": 1,
       "message": "\u003e Are you referring to the URL composition?\n\nyeah see the highlighted text. This function assumes that the changes comes from `instance` which is a constant. Later you will have to update this function to accept something like []ChangeInfo, where ChangeInfo is:\n\ntype ChangeInfo struct {\n  gerrit.ChangeInfo\n  Instance string\n}",
       "parentUuid": "8bef436f_a39f2433",
+      "revId": "60ac0d261cacfef661984c3f71038542b3dbb033",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0bf9938d_8c392707",
+        "filename": "go/src/infra/tricium/service/gerrit-poller/handlers.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 304,
+      "author": {
+        "id": 1159394
+      },
+      "writtenOn": "2016-11-07T08:00:53Z",
+      "side": 1,
+      "message": "Added instance as an argument via GerritProject.",
+      "parentUuid": "cb285bc8_2a1c5f7d",
       "revId": "60ac0d261cacfef661984c3f71038542b3dbb033",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
