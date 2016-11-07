@@ -45,7 +45,6 @@ func parseQuery(body io.Reader, c C) (string, string) {
 	var req bigquery.QueryRequest
 	err = json.Unmarshal(bodyBytes, &req)
 	c.So(err, ShouldBeNil)
-	c.So(req.TimeoutMs, ShouldEqual, 5000)
 
 	var params string
 	if len(req.QueryParameters) > 0 {
@@ -105,6 +104,12 @@ func TestGetFlakinessGroups(t *testing.T) {
 				},
 				{
 					Path:  "/projects/test-results-hrd/queries",
+					Query: suitesQuery,
+					Response: `{"totalRows": "2", "jobReference": {"jobId": "x"},
+											"rows": [{"f": [{"v": "MySuite"}]}]}`,
+				},
+				{
+					Path:  "/projects/test-results-hrd/queries",
 					Query: dirsQuery,
 					Response: `{"totalRows": "3", "jobReference": {"jobId": "y"},
 											"pageToken": "zz",
@@ -129,6 +134,7 @@ func TestGetFlakinessGroups(t *testing.T) {
 		So(err, ShouldBeNil)
 		So(Group{Name: "team1", Kind: "team"}, ShouldBeIn, groups)
 		So(Group{Kind: "unknown-team"}, ShouldBeIn, groups)
+		So(Group{Name: "MySuite", Kind: "test-suite"}, ShouldBeIn, groups)
 		So(Group{Name: "dir1", Kind: "dir"}, ShouldBeIn, groups)
 		So(Group{Name: "dir2", Kind: "dir"}, ShouldBeIn, groups)
 		So(Group{Kind: "unknown-dir"}, ShouldBeIn, groups)
@@ -181,7 +187,7 @@ func TestGetFlakinessData(t *testing.T) {
 
 		Convey("for tests in unknown dir", func() {
 			handler.ExpectedRequests[0].Query =
-				fmt.Sprintf(flakesQuery, "layout_test_dir is None")
+				fmt.Sprintf(flakesQuery, "layout_test_dir is Null")
 			handler.ExpectedRequests[0].Params =
 				`[{"name":"groupname","parameterType":{"type":"STRING"},` +
 					`"parameterValue":{}}]`
@@ -191,7 +197,7 @@ func TestGetFlakinessData(t *testing.T) {
 
 		Convey("for tests owned by an unknown team", func() {
 			handler.ExpectedRequests[0].Query =
-				fmt.Sprintf(flakesQuery, "layout_test_team is None")
+				fmt.Sprintf(flakesQuery, "layout_test_team is Null")
 			handler.ExpectedRequests[0].Params =
 				`[{"name":"groupname","parameterType":{"type":"STRING"},` +
 					`"parameterValue":{}}]`
@@ -201,7 +207,7 @@ func TestGetFlakinessData(t *testing.T) {
 
 		Convey("for tests in a particular test suite", func() {
 			handler.ExpectedRequests[0].Query =
-				fmt.Sprintf(flakesQuery, "STARTS_WITH(test_name, @groupname + '.')")
+				fmt.Sprintf(flakesQuery, "starts_with(test_name, concat(@groupname, '.'))")
 			handler.ExpectedRequests[0].Params =
 				`[{"name":"groupname","parameterType":{"type":"STRING"},` +
 					`"parameterValue":{"value":"FooBar"}}]`
@@ -212,12 +218,12 @@ func TestGetFlakinessData(t *testing.T) {
 
 		Convey("for tests containing a substring", func() {
 			handler.ExpectedRequests[0].Query =
-				fmt.Sprintf(flakesQuery, "STRPOS(test_name, @groupname) != 0")
+				fmt.Sprintf(flakesQuery, "strpos(test_name, @groupname) != 0")
 			handler.ExpectedRequests[0].Params =
 				`[{"name":"groupname","parameterType":{"type":"STRING"},` +
 					`"parameterValue":{"value":"FooBar"}}]`
 			_, err := getFlakinessData(
-				ctx, bq, Group{Name: "FooBar", Kind: "substring"})
+				ctx, bq, Group{Name: "FooBar", Kind: "search"})
 			So(err, ShouldBeNil)
 		})
 	})
