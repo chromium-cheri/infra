@@ -19,6 +19,8 @@ if sys.platform == 'win32':  # pragma: no cover
 config_version = ts_mon.GaugeMetric('puppet/version/config',
     description='The version of the puppet configuration.  By default this is '
                 'the time that the configuration was parsed')
+puppet_exit_status = ts_mon.GaugeMetric('puppet/exit_status',
+    description='Exit status of the previous puppet agent run.')
 puppet_version = ts_mon.StringMetric('puppet/version/puppet',
     description='Version of puppet client installed.')
 events = ts_mon.GaugeMetric('puppet/events',
@@ -35,15 +37,31 @@ age = ts_mon.FloatMetric('puppet/age',
                          units=ts_mon.MetricsDataUnits.SECONDS)
 
 
-def _lastrunfile():  # pragma: no cover
+def _last_run_file():  # pragma: no cover
   if sys.platform == 'win32':
     return os.path.join(puppet_metrics_win32.common_appdata_path(),
                         'PuppetLabs\\puppet\\var\\state\\last_run_summary.yaml')
   return '/var/lib/puppet_last_run_summary.yaml'
 
 
+def _exit_status_file(testdir=''):
+  filename = 'puppet_exit_status.txt'
+  if sys.platform.startswith('win'):
+    for drive in ['E', 'C']:
+      if not testdir:  # pragma: no cover
+        drive = drive + ':'
+      path = os.path.join(testdir, drive, 'chrome-infra-logs', filename)
+      if os.path.exists(path):
+        return path
+  else:
+    path = os.path.join(os.path.sep, testdir, 'var', 'log', 'puppet', filename)
+    if os.path.exists(path):
+      return path
+  return
+
+
 def get_puppet_summary(time_fn=time.time):
-  path = _lastrunfile()
+  path = _last_run_file()
 
   try:
     with open(path) as fh:
@@ -98,3 +116,16 @@ def get_puppet_summary(time_fn=time.time):
         times.set(value, {'step': key})
   except KeyError:
     logging.warning('time not found in %s', path)
+
+
+def get_puppet_exit_status():
+  filename = _exit_status_file()
+  if not filename:
+    logging.warning('exit status file not found: %s', filename)
+    return
+  with open(filename) as f:
+    exit_status = f.read()
+  try:
+    puppet_exit_status.set(int(exit_status))
+  except ValueError:
+    logging.warning('error casting (%s) to int.', repr(exit_status))
