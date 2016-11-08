@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8baca39c_9314cb26",
+        "filename": "appengine/monorail/static/js/tracker/render-hotlist-table.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2016-11-08T19:21:21Z",
+      "side": 1,
+      "message": "This would be more clear if named tbody.",
+      "revId": "67460058d4256e61cda8b092219e80a866b0e3df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8baca39c_f3b1872e",
+        "filename": "appengine/monorail/static/js/tracker/render-hotlist-table.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2016-11-08T19:21:21Z",
+      "side": 1,
+      "message": "Add space after if keyword.",
+      "revId": "67460058d4256e61cda8b092219e80a866b0e3df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8baca39c_33acdfd4",
+        "filename": "appengine/monorail/static/js/tracker/render-hotlist-table.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 256,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2016-11-08T19:21:21Z",
+      "side": 1,
+      "message": "Add space after if keyword.",
+      "revId": "67460058d4256e61cda8b092219e80a866b0e3df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
