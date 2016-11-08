@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "8baca39c_ac67bbd4",
+        "filename": "infra/services/sysmon/puppet_metrics.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1117044
+      },
+      "writtenOn": "2016-11-08T01:05:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cb285bc8_5396ae95",
+      "range": {
+        "startLine": 47,
+        "startChar": 24,
+        "endLine": 47,
+        "endChar": 42
+      },
+      "revId": "21126b525a665ebff4bdff8b53dc928b5554b91e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cb285bc8_b3056a33",
         "filename": "infra/services/sysmon/test/puppet_metrics_test.py",
         "patchSetId": 8
@@ -36,6 +60,30 @@
       "writtenOn": "2016-11-04T21:57:21Z",
       "side": 1,
       "message": "I\u0027d instead use infra_libs.temporary_directory directly in the test:\n\nwith temporary_directory(prefix\u003d\u0027puppet-test-\u0027) as tempdir:\n  filename \u003d os.path.join(tempdir, \u0027status.txt\u0027)\n  with open(filename, \u0027w\u0027) as f:\n    f.write(\u00272\\n\u0027)\n  \u003ctest code\u003e\n\nSee an example usage: https://cs.chromium.org/chromium/infra/infra/services/mastermon/test/monitor_test.py?dr\u0026q\u003dwith+tempo+file:%5Einfra/infra/\u0026sq\u003dpackage:chromium\u0026l\u003d57\n\nThis way all setup is localized to the test (easier to read), and it\u0027s also easier to make sure it\u0027s cleaned up on exit.",
+      "range": {
+        "startLine": 21,
+        "startChar": 4,
+        "endLine": 23,
+        "endChar": 48
+      },
+      "revId": "21126b525a665ebff4bdff8b53dc928b5554b91e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8baca39c_f23988ec",
+        "filename": "infra/services/sysmon/test/puppet_metrics_test.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1117044
+      },
+      "writtenOn": "2016-11-08T01:05:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cb285bc8_b3056a33",
       "range": {
         "startLine": 21,
         "startChar": 4,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "8baca39c_1237dcf9",
+        "filename": "infra/services/sysmon/test/puppet_metrics_test.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1117044
+      },
+      "writtenOn": "2016-11-08T01:05:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cb285bc8_732652d5",
+      "range": {
+        "startLine": 32,
+        "startChar": 4,
+        "endLine": 33,
+        "endChar": 71
+      },
+      "revId": "21126b525a665ebff4bdff8b53dc928b5554b91e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cb285bc8_b3cbaaab",
         "filename": "infra/services/sysmon/test/puppet_metrics_test.py",
         "patchSetId": 8
@@ -82,6 +154,30 @@
       "writtenOn": "2016-11-04T21:57:21Z",
       "side": 1,
       "message": "self.assertIsNone(...)",
+      "range": {
+        "startLine": 46,
+        "startChar": 9,
+        "endLine": 46,
+        "endChar": 22
+      },
+      "revId": "21126b525a665ebff4bdff8b53dc928b5554b91e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8baca39c_9244cc67",
+        "filename": "infra/services/sysmon/test/puppet_metrics_test.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1117044
+      },
+      "writtenOn": "2016-11-08T01:05:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cb285bc8_b3cbaaab",
       "range": {
         "startLine": 46,
         "startChar": 9,
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "8baca39c_b258f046",
+        "filename": "infra/services/sysmon/test/puppet_metrics_test.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1117044
+      },
+      "writtenOn": "2016-11-08T01:05:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cb285bc8_33a17ae5",
+      "range": {
+        "startLine": 59,
+        "startChar": 4,
+        "endLine": 59,
+        "endChar": 23
+      },
+      "revId": "21126b525a665ebff4bdff8b53dc928b5554b91e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cb285bc8_130f1615",
         "filename": "infra/services/sysmon/test/puppet_metrics_test.py",
         "patchSetId": 8
@@ -128,6 +248,30 @@
       "writtenOn": "2016-11-04T21:57:21Z",
       "side": 1,
       "message": "self.assertIsNone(...)",
+      "range": {
+        "startLine": 75,
+        "startChar": 4,
+        "endLine": 75,
+        "endChar": 22
+      },
+      "revId": "21126b525a665ebff4bdff8b53dc928b5554b91e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8baca39c_d255640f",
+        "filename": "infra/services/sysmon/test/puppet_metrics_test.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1117044
+      },
+      "writtenOn": "2016-11-08T01:05:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cb285bc8_130f1615",
       "range": {
         "startLine": 75,
         "startChar": 4,
@@ -163,6 +307,30 @@
     },
     {
       "key": {
+        "uuid": "8baca39c_f2526824",
+        "filename": "infra/services/sysmon/test/puppet_metrics_test.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1117044
+      },
+      "writtenOn": "2016-11-08T01:05:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cb285bc8_93fae6c7",
+      "range": {
+        "startLine": 198,
+        "startChar": 4,
+        "endLine": 198,
+        "endChar": 25
+      },
+      "revId": "21126b525a665ebff4bdff8b53dc928b5554b91e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cb285bc8_d3dd7e54",
         "filename": "infra/services/sysmon/test/puppet_metrics_test.py",
         "patchSetId": 8
@@ -186,6 +354,30 @@
     },
     {
       "key": {
+        "uuid": "8baca39c_32978095",
+        "filename": "infra/services/sysmon/test/puppet_metrics_test.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1117044
+      },
+      "writtenOn": "2016-11-08T01:05:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cb285bc8_d3dd7e54",
+      "range": {
+        "startLine": 209,
+        "startChar": 4,
+        "endLine": 210,
+        "endChar": 45
+      },
+      "revId": "21126b525a665ebff4bdff8b53dc928b5554b91e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cb285bc8_1359d614",
         "filename": "infra/services/sysmon/test/puppet_metrics_test.py",
         "patchSetId": 8
@@ -197,6 +389,30 @@
       "writtenOn": "2016-11-04T21:57:21Z",
       "side": 1,
       "message": "What does this test? It seems redundant.",
+      "range": {
+        "startLine": 216,
+        "startChar": 4,
+        "endLine": 219,
+        "endChar": 60
+      },
+      "revId": "21126b525a665ebff4bdff8b53dc928b5554b91e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8baca39c_126fdcaa",
+        "filename": "infra/services/sysmon/test/puppet_metrics_test.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1117044
+      },
+      "writtenOn": "2016-11-08T01:05:12Z",
+      "side": 1,
+      "message": "It seems to just add coverage.  I get 92% if I comment it out.",
+      "parentUuid": "cb285bc8_1359d614",
       "range": {
         "startLine": 216,
         "startChar": 4,
