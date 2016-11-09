@@ -1,0 +1,4 @@
+cron:
+ - description: Update datastore config cache.
+   url: /admin/datastoreCache/manager
+   schedule: every 10 minutes
