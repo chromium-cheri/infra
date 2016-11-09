@@ -2,6 +2,40 @@
   "comments": [
     {
       "key": {
+        "uuid": "6b55af38_9d64c3d1",
+        "filename": "infra/libs/git2/repo.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2016-11-09T09:48:48Z",
+      "side": 1,
+      "message": "but why? this is local op.",
+      "revId": "6b1a66dde0734be159037f9ee3458652935be330",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2bf0179f_b3056033",
+        "filename": "infra/libs/git2/repo.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2016-11-09T09:48:48Z",
+      "side": 1,
+      "message": "local op",
+      "revId": "6b1a66dde0734be159037f9ee3458652935be330",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4bad4bb0_01764cfb",
         "filename": "infra/libs/git2/repo.py",
         "patchSetId": 1
@@ -19,6 +53,74 @@
         "endLine": 169,
         "endChar": 42
       },
+      "revId": "6b1a66dde0734be159037f9ee3458652935be330",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6b55af38_fd717f8d",
+        "filename": "infra/libs/git2/repo.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2016-11-09T09:48:48Z",
+      "side": 1,
+      "message": "local op, remove timeout",
+      "revId": "6b1a66dde0734be159037f9ee3458652935be330",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6b55af38_dd6e3bad",
+        "filename": "infra/libs/git2/repo.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 275,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2016-11-09T09:48:48Z",
+      "side": 1,
+      "message": "local op, remove timeout",
+      "revId": "6b1a66dde0734be159037f9ee3458652935be330",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2b6bb700_5efa2904",
+        "filename": "infra/libs/git2/repo.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 371,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2016-11-09T09:48:48Z",
+      "side": 1,
+      "message": "i think this is also local op.",
+      "revId": "6b1a66dde0734be159037f9ee3458652935be330",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6b55af38_3d7db75e",
+        "filename": "infra/services/gnumbd/__main__.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2016-11-09T09:48:48Z",
+      "side": 1,
+      "message": "imo, local git ops can take arbitrary time. If you limit them by too small a timeout, there might be no progress at all. Also, initial fetch of chromium (say, because of a new slave) is unlikely to finish in 5 minutes.\n\nI\u0027m in favor of having a timeout of 1 minute for push, 5 minutes on fetching after initial clone, and perhaps 30 minutes for initial fetch.",
       "revId": "6b1a66dde0734be159037f9ee3458652935be330",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
