@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "eb799f3f_b4f9e610",
+        "filename": "appengine/monorail/static/js/tracker/render-hotlist-table.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2016-11-09T22:18:45Z",
+      "side": 1,
+      "message": "Style nit: Use single quotes in js. Sorry the original file made it through review without catching that!",
+      "revId": "58df0582ce8916cb2d2ee6b5bbe1ec84cae5404b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "eb799f3f_143a3ae1",
+        "filename": "appengine/monorail/templates/features/hotlist-issues-body.ezt",
+        "patchSetId": 4
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2016-11-09T22:18:45Z",
+      "side": 1,
+      "message": "It would be better to keep this code in a separate .js file (maybe just move it to render-hotlist-table.js). And single quotes in this code too.",
+      "revId": "58df0582ce8916cb2d2ee6b5bbe1ec84cae5404b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "eb799f3f_54ef6244",
+        "filename": "appengine/monorail/templates/features/hotlist-issues-body.ezt",
+        "patchSetId": 4
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2016-11-09T22:18:45Z",
+      "side": 1,
+      "message": "I don\u0027t think you want this to post to /_/clientmon.do :)",
+      "revId": "58df0582ce8916cb2d2ee6b5bbe1ec84cae5404b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
