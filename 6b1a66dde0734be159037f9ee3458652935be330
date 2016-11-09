@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4bad4bb0_01764cfb",
+        "filename": "infra/libs/git2/repo.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1116444
+      },
+      "writtenOn": "2016-11-09T02:20:27Z",
+      "side": 1,
+      "message": "This is solely to be able to add timeout\u003d\u003csomething\u003e at the call site, but explicit kwargs are not allowed after *args.",
+      "range": {
+        "startLine": 169,
+        "startChar": 34,
+        "endLine": 169,
+        "endChar": 42
+      },
+      "revId": "6b1a66dde0734be159037f9ee3458652935be330",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
