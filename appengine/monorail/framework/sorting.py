@@ -108,7 +108,6 @@ def SortArtifacts(
   using a multi-field comparison function.
   """
   sort_directives = ComputeSortDirectives(mr, config, tie_breakers=tie_breakers)
-
   # Build a list of accessors that will extract sort keys from the issues.
   accessor_pairs = [
       (sd, _MakeCombinedSortKeyAccessor(

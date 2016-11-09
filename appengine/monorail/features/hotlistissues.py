@@ -128,6 +128,19 @@ class HotlistIssues(servlet.Servlet):
           mr.auth.effective_ids, mr.hotlist)
       page_perms = template_helpers.EZTItem(EditIssue=None)
 
+    # TODO(jojwang): When group_by_spec, sort_spec, and default_sort_spec
+    # are empty, issues are sorted by project only. Consider having issues
+    # sorted by rank when user is viewing hotlist.
+    if (not mr.group_by_spec) and (mr.sort_spec):
+      if (mr.sort_spec.split()[0] == "rank") or (
+            mr.sort_spec.split()[0] == "-rank") and (
+                owner_permissions or editor_permissions):
+        allow_rerank = True
+      else:
+        allow_rerank = False
+    else:
+      allow_rerank = False
+
     # Note: The HotlistView is created and returned in servlet.py
     page_data.update({'owner_permissions': owner_permissions,
                       'editor_permissions': editor_permissions,
@@ -140,7 +153,8 @@ class HotlistIssues(servlet.Servlet):
                               mr.viewed_username, mr.hotlist_id,
                               urls.ISSUE_SETSTAR_JSON)),
                       'page_perms': page_perms,
-                      'colspec': mr.col_spec,})
+                      'colspec': mr.col_spec,
+                      'allow_rerank': ezt.boolean(allow_rerank),})
     return page_data
   # TODO(jojwang): implement grid_mode and update page_date; grid_mode will not
   # always be False
