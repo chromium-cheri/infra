@@ -52,7 +52,7 @@ class Repo(object):
   url = property(lambda self: self._url)
   repo_path = property(lambda self: self._repo_path)
 
-  def reify(self, share_from=None):
+  def reify(self, share_from=None, timeout=None):
     """Ensures the local mirror of this Repo exists.
 
     Args:
@@ -120,13 +120,15 @@ class Repo(object):
     if not os.path.isdir(rpath):
       self._log.debug('initializing %r -> %r', self, rpath)
       tmp_path = tempfile.mkdtemp(dir=self.repos_dir)
-      self.run('init', '--bare', os.path.basename(tmp_path), cwd=self.repos_dir)
+      self.run('init', '--bare', os.path.basename(tmp_path), cwd=self.repos_dir,
+               timeout=timeout)
       self.run(
-          'remote', 'add', '--mirror=fetch', 'origin', self.url, cwd=tmp_path)
+          'remote', 'add', '--mirror=fetch', 'origin', self.url, cwd=tmp_path,
+          timeout=timeout)
       ensure_config(tmp_path)
       self.run(
           'fetch', stdout=sys.stdout, stderr=sys.stderr,
-          cwd=tmp_path, silent=True)
+          cwd=tmp_path, silent=True, timeout=timeout)
       os.rename(tmp_path, os.path.join(self.repos_dir, folder))
     else:
       ensure_config(rpath)
@@ -164,13 +166,14 @@ class Repo(object):
     self._commit_cache[hsh] = r
     return r
 
-  def refglob(self, *globstrings):
+  def refglob(self, *globstrings, **kwargs):
     """Yield every Ref in this repo which matches a ``globstring`` according to
     the rules of git-for-each-ref.
 
     Defaults to all refs.
     """
-    refs = self.run('for-each-ref', '--format=%(refname)', *globstrings)
+    refs = self.run('for-each-ref', '--format=%(refname)',
+                    *globstrings, **kwargs)
     for ref in refs.splitlines():
       yield self[ref]
 
@@ -266,18 +269,21 @@ class Repo(object):
       sys.stderr.write(errout)
     return output
 
-  def intern(self, data, typ='blob'):
+  def intern(self, data, typ='blob', timeout=None):
     return self.run(
-        'hash-object', '-w', '-t', typ, '--stdin', indata=str(data)).strip()
+        'hash-object', '-w', '-t', typ, '--stdin', indata=str(data),
+        timeout=timeout).strip()
 
-  def fetch(self):
+  def fetch(self, timeout=None):
     """Update all local repo state to match remote.
 
     Clears queue_fast_forward entries.
+    Args:
+      timeout (number): kill the process after this many seconds.
     """
     self._queued_refs = {}
     LOGGER.debug('fetching %r', self)
-    self.run('fetch', stdout=sys.stdout, stderr=sys.stderr)
+    self.run('fetch', stdout=sys.stdout, stderr=sys.stderr, timeout=timeout)
 
   def fast_forward_push(self, refs_and_commits,
                         include_err=False, timeout=None):
@@ -346,7 +352,7 @@ class Repo(object):
     return self.fast_forward_push(
         queued, include_err=include_err, timeout=timeout)
 
-  def notes(self, obj, ref=None):
+  def notes(self, obj, ref=None, timeout=None):
     """Get git-notes content for this object.
 
     See also: ``Commit.notes``.
@@ -362,6 +368,6 @@ class Repo(object):
     ref = ref.ref if isinstance(ref, Ref) else ref
     try:
       args = ['notes'] + (['--ref', ref] if ref else []) + ['show', obj]
-      return self.run(*args)
+      return self.run(*args, timeout=timeout)
     except CalledProcessError:
       return None
