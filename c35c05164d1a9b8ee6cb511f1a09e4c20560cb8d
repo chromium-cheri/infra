@@ -2,6 +2,40 @@
   "comments": [
     {
       "key": {
+        "uuid": "ebe35fee_89e1f8bc",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/PRESUBMIT.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2016-11-09T00:47:57Z",
+      "side": 1,
+      "message": "You shouldn\u0027t need this, input_api should handle it for you",
+      "revId": "c35c05164d1a9b8ee6cb511f1a09e4c20560cb8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2bc73767_37fcc24a",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/PRESUBMIT.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2016-11-09T00:47:57Z",
+      "side": 1,
+      "message": "Make sure to add a CheckChangeOnCommit too. That\u0027s arguably much more important than CheckChangeOnUpload, because it can actually block commits, whereas OnUpload is just advisory.\n\nAlso, this probably needs a \"  # pragma: no cover\" on it.",
+      "revId": "c35c05164d1a9b8ee6cb511f1a09e4c20560cb8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8baca39c_107d0a21",
         "filename": "go/src/infra/appengine/sheriff-o-matic/PRESUBMIT.py",
         "patchSetId": 2
@@ -31,6 +65,40 @@
       "side": 1,
       "message": "Changed indentation.",
       "parentUuid": "8baca39c_107d0a21",
+      "revId": "c35c05164d1a9b8ee6cb511f1a09e4c20560cb8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ebe35fee_69a90c32",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/PRESUBMIT.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2016-11-09T00:47:57Z",
+      "side": 1,
+      "message": "I\u0027m kinda scared of this. A few things:\na) are we guaranteed that all developers have xvfb-run installed on their local machine?\nb) are we guaranteed that the bots running our presubmit recipe have xvfb-run installed?\nc) even if both of those are yes, do we want to make developers run this locally every time they upload a change? How slow is it? Does it create windows on top of whatever work they\u0027re doing?",
+      "revId": "c35c05164d1a9b8ee6cb511f1a09e4c20560cb8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2bde5729_1190aed4",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/PRESUBMIT.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2016-11-09T00:47:57Z",
+      "side": 1,
+      "message": "nit: indent the same about as the \"xvfb-run\"",
       "revId": "c35c05164d1a9b8ee6cb511f1a09e4c20560cb8d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
