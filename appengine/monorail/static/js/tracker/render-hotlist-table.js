@@ -35,6 +35,14 @@ function setAttributes(el, attrs) {
 function createWidgets(tableRow, readOnly, ownerEditorPerm, isCrossProject) {
   var widgets = document.createElement("td");
   widgets.setAttribute("class", "rowwidgets nowrap");
+
+  // TODO(jojwang): put gripper on the same line as the other widgets
+  var gripper = document.createElement("div");
+  gripper.setAttribute("class", "gripper");
+  gripper.innerText = "\u2610";
+  widgets.appendChild(gripper);
+
+  widgets.appendChild(document.createElement("div"));
   if (!readOnly) {
     if (ownerEditorPerm) {
       if (!isCrossProject) {
@@ -164,11 +172,13 @@ function fillValues(td, values) {
 function renderHotlistRow(tableRow, pageSettings) {
   var tr = document.createElement("tr");
   if (pageSettings["cursor"] || tableRow["issueRef"]) {
-    tr.setAttribute("class", "ifOpened hoverTarget cursor_on");
+    tr.setAttribute("class", "ifOpened hoverTarget cursor_on drag_item");
   } else {
-    tr.setAttribute("class", "ifOpened hoverTarget cursor_off");
+    tr.setAttribute("class", "ifOpened hoverTarget cursor_off drag_item");
   }
-  tr.setAttribute("data-idx", tableRow["idx"]);
+
+  /** Temporary value for data-id*/
+  setAttributes(tr, {"data-idx": tableRow["idx"], "data-id": tableRow["idx"]});
   widgets = createWidgets(tableRow, pageSettings["readOnly"],
                           ((pageSettings["ownerPerm"] == "True") || (pageSettings["editorPerm"] == "True")),
                           (pageSettings["isCrossProject"] == "True"));
@@ -242,22 +252,28 @@ function renderGroupRow(group) {
  */
 function renderHotlistTable(tableData, pageSettings) {
   var tbody;
-  var table = $('resultstable');
+  var table = $("resultstable")
+
+  for (i=0; i < table.childNodes.length; i++) {
+    if (table.childNodes[i].tagName == "TBODY") {
+      table.removeChild(table.childNodes[i]);
+    }
+  }
+
   tableData.forEach(function(tableRow) {
     if (tableRow["group"] !== "no"){
       //add current tbody to table, need a new tbody with group row
-      if (typeof tbody !== 'undefined') {
+      if (typeof tbody !== "undefined") {
         table.appendChild(tbody);
       }
       tbody = document.createElement("tbody");
       tbody.setAttribute("class", "opened");
       tbody.appendChild(renderGroupRow(tableRow["group"]));
     }
-    if (typeof tbody == 'undefined') {
+    if (typeof tbody == "undefined") {
       tbody = document.createElement("tbody");
     }
     tbody.appendChild(renderHotlistRow(tableRow, pageSettings));
   });
-
   table.appendChild(tbody)
 }
