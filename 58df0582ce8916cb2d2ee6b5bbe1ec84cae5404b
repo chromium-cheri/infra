@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "eb799f3f_7a7da51f",
+        "filename": "appengine/monorail/features/hotlistissues.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2016-11-09T23:57:40Z",
+      "side": 1,
+      "message": "This boolean logic is probably not what you intended because of the fact that OR has higher operator precedence than AND.  Instead, I think that you could replace both if-statements with:\nallow_rerank \u003d (not mr.group_by_spec and\n                mr.sort_spec.startswith((\u0027rank\u0027, \u0027-rank\u0027)) and \n                (owner_permissions or editor_permissions))",
+      "revId": "58df0582ce8916cb2d2ee6b5bbe1ec84cae5404b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "eb799f3f_b4f9e610",
         "filename": "appengine/monorail/static/js/tracker/render-hotlist-table.js",
         "patchSetId": 4
@@ -13,6 +30,23 @@
       "writtenOn": "2016-11-09T22:18:45Z",
       "side": 1,
       "message": "Style nit: Use single quotes in js. Sorry the original file made it through review without catching that!",
+      "revId": "58df0582ce8916cb2d2ee6b5bbe1ec84cae5404b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "eb799f3f_5ab8e979",
+        "filename": "appengine/monorail/static/js/tracker/render-hotlist-table.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2016-11-09T23:57:40Z",
+      "side": 1,
+      "message": "For some reason on your demo site I am seeing this displayed with opacity 0 so it is not visible.  And, I can\u0027t drag anything in my own hotlist.  \n\nAlso, the little square box shape that Lukas used for the ranked dependencies might not be the best choice if it looks too similar to a checkbox and is right next to a checkbox.  So, you could stick with it for now, but we might want to find a new icon before we launch.  Maybe something that looks more like grippy bumps \":::\".",
       "revId": "58df0582ce8916cb2d2ee6b5bbe1ec84cae5404b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
