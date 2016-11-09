@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "eb799f3f_aec677a4",
+        "filename": "appengine/chrome_infra_packages/cas/impl.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2016-11-09T20:33:35Z",
+      "side": 1,
+      "message": "that... uh... weird :/",
+      "revId": "2c28ca3517bfad51fc3fdee13c1b34df837c1500",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "eb799f3f_8e9a9ba7",
+        "filename": "appengine/chrome_infra_packages/cipd/client.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2016-11-09T20:33:35Z",
+      "side": 1,
+      "message": "use prefix here?",
+      "revId": "2c28ca3517bfad51fc3fdee13c1b34df837c1500",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "eb799f3f_ce098311",
+        "filename": "appengine/chrome_infra_packages/cipd/handlers.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2016-11-09T20:33:35Z",
+      "side": 1,
+      "message": "HTTP 4000 !",
+      "revId": "2c28ca3517bfad51fc3fdee13c1b34df837c1500",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "eb799f3f_ae18b757",
+        "filename": "appengine/chrome_infra_packages/cipd/handlers.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2016-11-09T20:33:35Z",
+      "side": 1,
+      "message": "s/No/Not",
+      "revId": "2c28ca3517bfad51fc3fdee13c1b34df837c1500",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "eb799f3f_0e0eabe2",
+        "filename": "appengine/chrome_infra_packages/cipd/handlers.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2016-11-09T20:33:35Z",
+      "side": 1,
+      "message": "shouldn\u0027t these be checks internal to repo? e.g. why can\u0027t we just let it crash on its own (and then get a stack trace in the logs)?",
+      "revId": "2c28ca3517bfad51fc3fdee13c1b34df837c1500",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "eb799f3f_ced8a33c",
+        "filename": "appengine/chrome_infra_packages/cipd/handlers.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2016-11-09T20:33:35Z",
+      "side": 1,
+      "message": "unsupported platform?",
+      "revId": "2c28ca3517bfad51fc3fdee13c1b34df837c1500",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
