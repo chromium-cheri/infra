@@ -107,6 +107,24 @@
     },
     {
       "key": {
+        "uuid": "eb799f3f_5f80dbe0",
+        "filename": "appengine/monorail/static/js/tracker/render-hotlist-table.js",
+        "patchSetId": 12
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2016-11-09T22:48:25Z",
+      "side": 1,
+      "message": "https://google.github.io/styleguide/javascriptguide.xml?showone\u003dStrings#Strings Is there some reason MR is different in this regard, compared to all of our other apps?  I think I\u0027ve been using single quote strings for JS in MR for a while.",
+      "parentUuid": "cb285bc8_0dded525",
+      "revId": "b48a9038c0ddb784c2e03766451ab4d9459b4ede",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cb285bc8_8db2c5e8",
         "filename": "appengine/monorail/static/js/tracker/render-hotlist-table.js",
         "patchSetId": 12
