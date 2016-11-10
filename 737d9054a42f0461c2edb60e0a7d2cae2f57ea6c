@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "eb799f3f_34bdf6b6",
+        "filename": "infra/services/sysmon/puppet_metrics.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1116444
+      },
+      "writtenOn": "2016-11-10T00:32:02Z",
+      "side": 1,
+      "message": "nit: I\u0027d just call it `dir` or `root`.",
+      "range": {
+        "startLine": 47,
+        "startChar": 22,
+        "endLine": 47,
+        "endChar": 29
+      },
+      "revId": "737d9054a42f0461c2edb60e0a7d2cae2f57ea6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "eb799f3f_d496f296",
+        "filename": "infra/services/sysmon/puppet_metrics.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1116444
+      },
+      "writtenOn": "2016-11-10T00:32:02Z",
+      "side": 1,
+      "message": "nit: not needed. Default return value is None.",
+      "range": {
+        "startLine": 60,
+        "startChar": 2,
+        "endLine": 60,
+        "endChar": 8
+      },
+      "revId": "737d9054a42f0461c2edb60e0a7d2cae2f57ea6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "eb799f3f_94d2aa18",
+        "filename": "infra/services/sysmon/test/puppet_metrics_test.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1116444
+      },
+      "writtenOn": "2016-11-10T00:32:02Z",
+      "side": 1,
+      "message": "nit: this is no longer necessary.",
+      "range": {
+        "startLine": 23,
+        "startChar": 2,
+        "endLine": 24,
+        "endChar": 24
+      },
+      "revId": "737d9054a42f0461c2edb60e0a7d2cae2f57ea6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "eb799f3f_daa059e3",
+        "filename": "infra/services/sysmon/test/puppet_metrics_test.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1116444
+      },
+      "writtenOn": "2016-11-10T00:32:02Z",
+      "side": 1,
+      "message": "There is no need to mock _exit_status_file; I\u0027d just mock sys.platform and combine this test with the above for _exit_status_file - here and in other similar tests.\n\nBasically, I\u0027d suggest to test the get_puppet_exit_status() directly for all the cases. You get the same coverage with fewer tests and fewer mocks.",
+      "range": {
+        "startLine": 160,
+        "startChar": 2,
+        "endLine": 162,
+        "endChar": 39
+      },
+      "revId": "737d9054a42f0461c2edb60e0a7d2cae2f57ea6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "eb799f3f_9a5df101",
+        "filename": "infra/services/sysmon/test/puppet_metrics_test.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 297,
+      "author": {
+        "id": 1116444
+      },
+      "writtenOn": "2016-11-10T00:32:02Z",
+      "side": 1,
+      "message": "nit: same as above - could just be lambda: \u003cnumber\u003e.\nBTW, is there any significance to the timestamp? Consider adding a comment.",
+      "range": {
+        "startLine": 296,
+        "startChar": 6,
+        "endLine": 297,
+        "endChar": 47
+      },
+      "revId": "737d9054a42f0461c2edb60e0a7d2cae2f57ea6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
