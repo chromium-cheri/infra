@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4b7aab69_5699d45e",
+        "filename": "go/src/infra/monitoring/sysmon/puppet/paths_windows.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2016-11-10T20:14:16Z",
+      "side": 1,
+      "message": "are you sure it will be easy to specify this path in puppet manifests?",
+      "range": {
+        "startLine": 28,
+        "startChar": 19,
+        "endLine": 28,
+        "endChar": 62
+      },
+      "revId": "7dd305f55e341ba2ce4c8d79662179c54bef3e43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
