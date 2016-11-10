@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "eb527fc5_23d86ad2",
+        "filename": "infra/libs/git2/repo.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2016-11-10T13:53:14Z",
+      "side": 1,
+      "message": "init --bare creates a few directories and files. Timeout here is useless at best (unless we are trying to outsmart harddrive with lots of bad sectors) and harmful at worst, if someone accidentally specifies too low number here and machine is temporarily IO-overloaded. \n\nThe same applies for git remote add.",
+      "parentUuid": "eb799f3f_801904eb",
+      "revId": "6b1a66dde0734be159037f9ee3458652935be330",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2bf0179f_b3056033",
         "filename": "infra/libs/git2/repo.py",
         "patchSetId": 1
@@ -229,6 +247,24 @@
       "side": 1,
       "message": "\u003e imo, local git ops can take arbitrary time. If you limit them by too small a timeout, there might be no progress at all.\n\nDo we know that local operations always succeed and never hang flakily? I\u0027m OK with that if that\u0027s the case, but I don\u0027t have any data or feel for it. I\u0027m inclined to keep the option of setting a timeout on local operations, but not actually setting it in gnumbd for now, and see how it goes. WDYT?\n\n\u003e Also, initial fetch of chromium (say, because of a new slave) is unlikely to finish in 5 minutes.\n\nTested it on the actual gnumbd bot:\n\ntime git clone --bare https://chromium.googlesource.com/chromium/src\nCloning into bare repository \u0027src.git\u0027...\nremote: Sending approximately 6.25 GiB ...\nremote: Counting objects: 259822, done\nremote: Finding sources: 100% (1148/1148)\nremote: Total 8556958 (delta 6602767), reused 8556545 (delta 6602767)\nReceiving objects: 100% (8556958/8556958), 6.24 GiB | 44.76 MiB/s, done.\nResolving deltas: 100% (6602767/6602767), done.\n\nreal\t12m1.564s\nuser\t28m3.202s\nsys\t2m4.539s\n\nIndeed, 5 min timeout will be a problem. How do I tell an initial fetch from an incremental one? It seems to be the same call in the code.\n\n \u003e \n \u003e I\u0027m in favor of having a timeout of 1 minute for push, 5 minutes on fetching after initial clone, and perhaps 30 minutes for initial fetch.\n\nBuildbot kills a process after 900s of no logs. We can extend that limit, but 15 min without commits is already a pretty long time. Though if fetch keeps stdout busy, at least buildbot should be happy with it. But I\u0027d also need to distinguish a hung git fetch from an active one for a timeout \u003e15 min, otherwise gnumbd will still fail flakily.\n\nIntroducing different timeouts increases the number of flags, so I\u0027d keep the number of timeouts to a minimum if possible; in particular, push \u0026 incremental fetch IMHO can share the same timeout, and only the initial fetch will need a separate one, if I can tell them apart.",
       "parentUuid": "6b55af38_3d7db75e",
+      "revId": "6b1a66dde0734be159037f9ee3458652935be330",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8be74356_00644661",
+        "filename": "infra/services/gnumbd/__main__.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2016-11-10T13:53:14Z",
+      "side": 1,
+      "message": "\u003e \u003e imo, local git ops can take arbitrary time. If you limit them by too small a timeout, there might be no progress at all.\n \u003e \n \u003e Do we know that local operations always succeed and never hang flakily? I\u0027m OK with that if that\u0027s the case, but I don\u0027t have any data or feel for it. I\u0027m inclined to keep the option of setting a timeout on local operations, but not actually setting it in gnumbd for now, and see how it goes. WDYT?\n\nIt\u0027s impossible to know this. Empirically the only hanging of git I\u0027ve seen had to do with network. Then, the problem at hand is also precisely that. Finally, easiest code to maintain is the one which isn\u0027t written. From this, I\u0027d be inclined to just add timeout for fetch/push ops only.\n\n \u003e \n \u003e \u003e Also, initial fetch of chromium (say, because of a new slave) is unlikely to finish in 5 minutes.\n \u003e \n \u003e Tested it on the actual gnumbd bot:\n \u003e \n \u003e time git clone --bare https://chromium.googlesource.com/chromium/src\n \u003e Cloning into bare repository \u0027src.git\u0027...\n \u003e remote: Sending approximately 6.25 GiB ...\n \u003e remote: Counting objects: 259822, done\n \u003e remote: Finding sources: 100% (1148/1148)\n \u003e remote: Total 8556958 (delta 6602767), reused 8556545 (delta 6602767)\n \u003e Receiving objects: 100% (8556958/8556958), 6.24 GiB | 44.76 MiB/s, done.\n \u003e Resolving deltas: 100% (6602767/6602767), done.\n \u003e \n \u003e real\t12m1.564s\n \u003e user\t28m3.202s\n \u003e sys\t2m4.539s\n \u003e \n \u003e Indeed, 5 min timeout will be a problem. How do I tell an initial fetch from an incremental one? It seems to be the same call in the code.\n\nThe reify() call doesn\u0027t fetch code if checkout already exists. So, timeout passed to it would  be for the initial fetch.\n\n \u003e \n \u003e  \u003e \n \u003e  \u003e I\u0027m in favor of having a timeout of 1 minute for push, 5 minutes on fetching after initial clone, and perhaps 30 minutes for initial fetch.\n \u003e \n \u003e Buildbot kills a process after 900s of no logs. We can extend that limit, but 15 min without commits is already a pretty long time. Though if fetch keeps stdout busy, at least buildbot should be happy with it. But I\u0027d also need to distinguish a hung git fetch from an active one for a timeout \u003e15 min, otherwise gnumbd will still fail flakily.\n\nIf gnumbd has no src/ checkout, timeouts are not going to help us fix that, and if chosen too low can easily make gnumdb unable to recover itself, making chromium wait a lot longer than 15 for more commits, particularly on weekends.\n\nSecond, distinguishing hung from active git fetch is nice, but not crucial here. IMO, 30 min on initial timeout is good enough - ensures progress in dire situations and cuts long tail of hung git fetch.\n\n \u003e \n \u003e Introducing different timeouts increases the number of flags, so I\u0027d keep the number of timeouts to a minimum if possible; in particular, push \u0026 incremental fetch IMHO can share the same timeout, and only the initial fetch will need a separate one, if I can tell them apart.\n\nSGTM.",
+      "parentUuid": "eb799f3f_e0e6c8d4",
       "revId": "6b1a66dde0734be159037f9ee3458652935be330",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
