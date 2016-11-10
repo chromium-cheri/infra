@@ -322,6 +322,7 @@ class ServletRegistry(object):
         urls.HOTLIST_ISSUES: hotlistissues.HotlistIssues,
         urls.HOTLIST_PEOPLE: hotlistpeople.HotlistPeopleList,
         urls.HOTLIST_DETAIL: hotlistdetails.HotlistDetails,
+        urls.HOTLIST_RERANK_JSON: hotlistissues.RerankHotlistIssue,
         })
 
     profile_redir = registerpages_helpers.MakeRedirectInScope(

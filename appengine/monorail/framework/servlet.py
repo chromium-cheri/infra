@@ -181,6 +181,7 @@ class Servlet(webapp2.RequestHandler):
         self.mr.ParseRequest(self.request, self.services, self.profiler)
 
       self.response.headers['X-Frame-Options'] = 'SAMEORIGIN'
+      print(self.request.route_kwargs)
       webapp2.RequestHandler.dispatch(self)
 
     except user_svc.NoSuchUserException as e:

@@ -84,9 +84,38 @@ runOnLoad(function(){
   "editorPerm": "[editor_permissions]",
   "isCrossProject": "[is_cross_project]",
   "readOnly": "[read_only]",
+  "allowRerank": "[allow_rerank]",
   };
 
   renderHotlistTable(tableData, pageSettings);
+
+  [if-any allow_rerank]
+  function onHotlistRerank(srcID, targetID, position) {
+    var data = {
+      parent_id: 123,
+      target_id: targetID,
+      move_ids: srcID,
+      split_above: position == "above",
+    }
+    CS_doPost("[hotlist_id]"+"/rerank.do", onHotlistResponse, data);
+  }
+
+  function onHotlistResponse(event) {
+    var xhr = event.target;
+    if (xhr.readyState != 4) {
+      return;
+    }
+    if (xhr.status != 200) {
+      [# TODO(jojwang): fill this in]
+      return;
+    }
+    var response = CS_parseJSON(xhr);
+    renderHotlistTable(tableData, pageSettings);
+    _initDragAndDrop($("resultstable"), onHotlistRerank, true);
+  }
+  _initDragAndDrop($("resultstable"), onHotlistRerank, true);
+  [end]
+
 });
 </script>
 

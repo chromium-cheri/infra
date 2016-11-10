@@ -19,6 +19,7 @@ from framework import permissions
 from framework import paginate
 from framework import framework_views
 from framework import framework_helpers
+from framework import jsonfeed
 from framework import table_view_helpers
 from framework import template_helpers
 from framework import urls
@@ -128,6 +129,19 @@ class HotlistIssues(servlet.Servlet):
           mr.auth.effective_ids, mr.hotlist)
       page_perms = template_helpers.EZTItem(EditIssue=None)
 
+    # TODO(jojwang): When group_by_spec, sort_spec, and default_sort_spec
+    # are empty, issues are sorted by project only. Consider having issues
+    # sorted by rank when user is viewing hotlist.
+    if (not mr.group_by_spec) and (mr.sort_spec):
+      if (mr.sort_spec.split()[0] == "rank") or (
+            mr.sort_spec.split()[0] == "-rank") and (
+                owner_permissions or editor_permissions):
+        allow_rerank = True
+      else:
+        allow_rerank = False
+    else:
+      allow_rerank = False
+
     # Note: The HotlistView is created and returned in servlet.py
     page_data.update({'owner_permissions': owner_permissions,
                       'editor_permissions': editor_permissions,
@@ -140,7 +154,8 @@ class HotlistIssues(servlet.Servlet):
                               mr.viewed_username, mr.hotlist_id,
                               urls.ISSUE_SETSTAR_JSON)),
                       'page_perms': page_perms,
-                      'colspec': mr.col_spec,})
+                      'colspec': mr.col_spec,
+                      'allow_rerank': ezt.boolean(allow_rerank),})
     return page_data
   # TODO(jojwang): implement grid_mode and update page_date; grid_mode will not
   # always be False
@@ -262,3 +277,23 @@ def _MakeTableData(issues, starred_iid_set, lower_columns,
         art.project_name, urls.ISSUE_DETAIL, id=art.local_id)
 
   return table_data
+
+class RerankHotlistIssue(jsonfeed.JsonFeed):
+  pass
+#  """Rerank an issue in a hotlist."""
+
+#  def AssertBasePermission(self, mr):
+#    super(SetStarForm, self).AssertBasePermission(mr)
+#    try:
+#      hotlist = self._GetHotlist(mr)
+#    except features_svc.NoSuchHotlistException:
+#      return
+#    permit_edit = permissions.CanEditHotlist(mr.auth.effective_ids, hotlist)
+#    if not permit_edit:
+#      raise permissions.PermissionException(
+#        'User is not allowed to edit this hotlist')
+
+#  def HandleRequest(self, mr):
+#    """Build up a dictionary of data values to use when rendering the page.."""
+#    # TODO(jojwang): Fill this function in.
+#    return {}
