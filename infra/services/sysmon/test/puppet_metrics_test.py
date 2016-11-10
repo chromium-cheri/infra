@@ -3,7 +3,9 @@
 # found in the LICENSE file.
 
 import os
+import os.path
 import shutil
+import sys
 import tempfile
 import time
 import unittest
@@ -11,64 +13,68 @@ import unittest
 import mock
 
 from infra.services.sysmon import puppet_metrics
-from infra_libs import ts_mon
+from infra_libs import temporary_directory, ts_mon
 
 
 class PuppetMetricsTest(unittest.TestCase):
   def setUp(self):
     ts_mon.reset_for_unittest()
 
-    self.tempdir = tempfile.mkdtemp()
-    self.filename = os.path.join(self.tempdir, 'last_run_summary.yaml')
-    self.fh = open(self.filename, 'w')
+  @mock.patch('infra.services.sysmon.puppet_metrics._last_run_file',
+      autospec=True)
+  def test_last_run_yaml_file(self, lrf_mock):
+    time_fn = lambda: 1440132466 + 123
+    with temporary_directory(prefix='puppet-metrics-test') as tempdir:
+      last_run_yaml = os.path.join(tempdir, 'last_run_summary.yaml')
 
-    self.mock_lastrunfile = mock.patch(
-        'infra.services.sysmon.puppet_metrics._lastrunfile').start()
-    self.mock_lastrunfile.return_value = self.filename
+      # File not found.
+      lrf_mock.return_value = os.path.join(tempdir, 'missing')
+      puppet_metrics.get_puppet_summary()
+      self.assertIsNone(puppet_metrics.config_version.get())
+      self.assertIsNone(puppet_metrics.puppet_version.get())
+      lrf_mock.return_value = last_run_yaml
 
-  def tearDown(self):
-    mock.patch.stopall()
+      # Empty yaml file.
+      with open(last_run_yaml, 'w') as _:
+        pass
+      puppet_metrics.get_puppet_summary()
+      self.assertIsNone(puppet_metrics.config_version.get())
+      self.assertIsNone(puppet_metrics.puppet_version.get())
 
-    self.fh.close()
-    shutil.rmtree(self.tempdir)
+      # Invalid yaml file.
+      with open(last_run_yaml, 'w') as yaml_fh:
+        yaml_fh.write(':')
+      puppet_metrics.get_puppet_summary()
+      self.assertIsNone(puppet_metrics.config_version.get())
+      self.assertIsNone(puppet_metrics.puppet_version.get())
 
-  def test_empty_file(self):
-    puppet_metrics.get_puppet_summary()
+      # Yaml contains an array.
+      with open(last_run_yaml, 'w') as yaml_fh:
+        yaml_fh.write('- one\n- two\n')
+      puppet_metrics.get_puppet_summary()
+      self.assertIsNone(puppet_metrics.config_version.get())
+      self.assertIsNone(puppet_metrics.puppet_version.get())
 
-    self.assertIs(None, puppet_metrics.config_version.get())
-    self.assertIs(None, puppet_metrics.puppet_version.get())
+      # Test summary missing sections.
+      with open(last_run_yaml, 'w') as yaml_fh:
+        yaml_fh.write('---\n  something_else:\n    foo: 123\n    bar: 456\n')
+      puppet_metrics.get_puppet_summary(time_fn)
+      self.assertIsNone(puppet_metrics.config_version.get())
+      self.assertIsNone(puppet_metrics.puppet_version.get())
 
-  def test_file_not_found(self):
-    self.mock_lastrunfile.return_value = os.path.join(self.tempdir, 'missing')
+      # Test summary missing values.
+      with open(last_run_yaml, 'w') as yaml_fh:
+        yaml_fh.write('---\n  version:\n    config:\n    puppet:\n')
+      puppet_metrics.get_puppet_summary(time_fn)
+      self.assertIsNone(puppet_metrics.config_version.get())
+      self.assertIsNone(puppet_metrics.puppet_version.get())
+      puppet_metrics.get_puppet_summary()
+      self.assertIsNone(puppet_metrics.config_version.get())
+      self.assertIsNone(puppet_metrics.puppet_version.get())
 
-    puppet_metrics.get_puppet_summary()
-
-    self.assertIs(None, puppet_metrics.config_version.get())
-    self.assertIs(None, puppet_metrics.puppet_version.get())
-
-  def test_invalid_file(self):
-    self.fh.write('"')
-    self.fh.close()
-
-    puppet_metrics.get_puppet_summary()
-
-    self.assertIs(None, puppet_metrics.config_version.get())
-    self.assertIs(None, puppet_metrics.puppet_version.get())
-
-  def test_file_contains_array(self):
-    self.fh.write("""\
-- one
-- two
-""")
-    self.fh.close()
-
-    puppet_metrics.get_puppet_summary()
-
-    self.assertIs(None, puppet_metrics.config_version.get())
-    self.assertIs(None, puppet_metrics.puppet_version.get())
-
-  def test_summary(self):
-    self.fh.write("""\
+      # Test summary.
+      with open(last_run_yaml, 'w') as yaml_fh:
+        yaml_fh.write("""\
 ---
   version:
     config: 1440131220
@@ -101,70 +107,108 @@ class PuppetMetricsTest(unittest.TestCase):
     success: 2
     total: 3
 """)
-    self.fh.close()
+      puppet_metrics.get_puppet_summary(time_fn)
 
-    mock_time = mock.create_autospec(time.time, spec_set=True)
-    mock_time.return_value = 1440132466 + 123
-    puppet_metrics.get_puppet_summary(time_fn=mock_time)
+      self.assertEqual(1440131220, puppet_metrics.config_version.get())
+      self.assertEqual('3.6.2', puppet_metrics.puppet_version.get())
 
-    self.assertEqual(1440131220, puppet_metrics.config_version.get())
-    self.assertEqual('3.6.2', puppet_metrics.puppet_version.get())
+      self.assertEqual(1, puppet_metrics.events.get({'result': 'failure'}))
+      self.assertEqual(2, puppet_metrics.events.get({'result': 'success'}))
+      self.assertIsNone(puppet_metrics.events.get({'result': 'total'}))
 
-    self.assertEqual(1, puppet_metrics.events.get({'result': 'failure'}))
-    self.assertEqual(2, puppet_metrics.events.get({'result': 'success'}))
-    self.assertEqual(None, puppet_metrics.events.get({'result': 'total'}))
+      self.assertEqual(1, puppet_metrics.resources.get({'action': 'changed'}))
+      self.assertEqual(2, puppet_metrics.resources.get({'action': 'failed'}))
+      self.assertEqual(3, puppet_metrics.resources.get({
+          'action': 'failed_to_restart'}))
+      self.assertEqual(4,
+          puppet_metrics.resources.get({'action': 'out_of_sync'}))
+      self.assertEqual(5, puppet_metrics.resources.get({'action': 'restarted'}))
+      self.assertEqual(6, puppet_metrics.resources.get({'action': 'scheduled'}))
+      self.assertEqual(7, puppet_metrics.resources.get({'action': 'skipped'}))
+      self.assertEqual(51, puppet_metrics.resources.get({'action': 'total'}))
 
-    self.assertEqual(1, puppet_metrics.resources.get({'action': 'changed'}))
-    self.assertEqual(2, puppet_metrics.resources.get({'action': 'failed'}))
-    self.assertEqual(3, puppet_metrics.resources.get({
-        'action': 'failed_to_restart'}))
-    self.assertEqual(4, puppet_metrics.resources.get({'action': 'out_of_sync'}))
-    self.assertEqual(5, puppet_metrics.resources.get({'action': 'restarted'}))
-    self.assertEqual(6, puppet_metrics.resources.get({'action': 'scheduled'}))
-    self.assertEqual(7, puppet_metrics.resources.get({'action': 'skipped'}))
-    self.assertEqual(51, puppet_metrics.resources.get({'action': 'total'}))
+      self.assertEqual(0.01, puppet_metrics.times.get({'step': 'anchor'}))
+      self.assertEqual(0.02, puppet_metrics.times.get({'step': 'apt_key'}))
+      self.assertEqual(0.03, puppet_metrics.times.get({
+          'step': 'config_retrieval'}))
+      self.assertEqual(0.04, puppet_metrics.times.get({'step': 'exec'}))
+      self.assertEqual(0.05, puppet_metrics.times.get({'step': 'file'}))
+      self.assertEqual(0.06, puppet_metrics.times.get({'step': 'filebucket'}))
+      self.assertEqual(0.07, puppet_metrics.times.get({'step': 'package'}))
+      self.assertEqual(0.08, puppet_metrics.times.get({'step': 'schedule'}))
+      self.assertEqual(0.09, puppet_metrics.times.get({'step': 'service'}))
+      self.assertIsNone(puppet_metrics.times.get({'step': 'total'}))
+      self.assertEqual(123, puppet_metrics.age.get())
 
-    self.assertEqual(0.01, puppet_metrics.times.get({'step': 'anchor'}))
-    self.assertEqual(0.02, puppet_metrics.times.get({'step': 'apt_key'}))
-    self.assertEqual(0.03, puppet_metrics.times.get({
-        'step': 'config_retrieval'}))
-    self.assertEqual(0.04, puppet_metrics.times.get({'step': 'exec'}))
-    self.assertEqual(0.05, puppet_metrics.times.get({'step': 'file'}))
-    self.assertEqual(0.06, puppet_metrics.times.get({'step': 'filebucket'}))
-    self.assertEqual(0.07, puppet_metrics.times.get({'step': 'package'}))
-    self.assertEqual(0.08, puppet_metrics.times.get({'step': 'schedule'}))
-    self.assertEqual(0.09, puppet_metrics.times.get({'step': 'service'}))
-    self.assertEqual(None, puppet_metrics.times.get({'step': 'total'}))
-    self.assertEqual(123, puppet_metrics.age.get())
+  @mock.patch('sys.platform', 'linux2')
+  @mock.patch('os.path.sep', '/')
+  def test_exit_status_file_non_windows(self):
+    # File not found.
+    with temporary_directory(prefix='puppet-metrics-test') as tempdir:
+      self.assertIsNone(puppet_metrics._exit_status_file(tempdir))
 
-  def test_summary_missing_sections(self):
-    self.fh.write("""\
----
-  something_else:
-    foo: 123
-    bar: 456
-""")
-    self.fh.close()
+    # File exists.
+    with temporary_directory(prefix='puppet-metrics-test') as tempdir:
+      path = os.path.sep.join([tempdir, 'var', 'log', 'puppet'])
+      os.makedirs(path)
+      exit_status_file = os.path.sep.join([path, 'puppet_exit_status.txt'])
+      with open(exit_status_file, 'w') as _:
+        pass
+      self.assertEqual(
+          exit_status_file, puppet_metrics._exit_status_file(tempdir))
 
-    mock_time = mock.create_autospec(time.time, spec_set=True)
-    mock_time.return_value = 1440132466 + 123
-    puppet_metrics.get_puppet_summary(time_fn=mock_time)
+  @mock.patch('sys.platform', 'windows')
+  @mock.patch('os.path.sep', '/')
+  def test_exit_status_file_windows(self):
+    # File not found.
+    with temporary_directory(prefix='puppet-metrics-test') as tempdir:
+      self.assertIsNone(puppet_metrics._exit_status_file(tempdir))
 
-    self.assertEqual(None, puppet_metrics.config_version.get())
-    self.assertEqual(None, puppet_metrics.puppet_version.get())
+    # File on C drive.
+    with temporary_directory(prefix='puppet-metrics-test') as tempdir:
+      path = os.path.join(tempdir, 'C', 'chrome-infra-logs')
+      os.makedirs(path)
+      exit_status_file = os.path.join(path, 'puppet_exit_status.txt')
+      with open(exit_status_file, 'w') as _:
+        pass
+      self.assertEqual(
+          exit_status_file, puppet_metrics._exit_status_file(tempdir))
 
-  def test_summary_missing_values(self):
-    self.fh.write("""\
----
-  version:
-    config:
-    puppet:
-""")
-    self.fh.close()
+    # File on E drive.
+    with temporary_directory(prefix='puppet-metrics-test') as tempdir:
+      path = os.path.join(tempdir, 'E', 'chrome-infra-logs')
+      os.makedirs(path)
+      exit_status_file = os.path.join(path, 'puppet_exit_status.txt')
+      with open(exit_status_file, 'w') as _:
+        pass
+      self.assertEqual(
+          exit_status_file, puppet_metrics._exit_status_file(tempdir))
 
-    mock_time = mock.create_autospec(time.time, spec_set=True)
-    mock_time.return_value = 1440132466 + 123
-    puppet_metrics.get_puppet_summary(time_fn=mock_time)
+  def test_get_exit_status_file_not_found(self):
+    puppet_metrics.get_puppet_exit_status()
+    self.assertIsNone(puppet_metrics.puppet_exit_status.get())
 
-    self.assertEqual(None, puppet_metrics.config_version.get())
-    self.assertEqual(None, puppet_metrics.puppet_version.get())
+  @mock.patch('infra.services.sysmon.puppet_metrics._exit_status_file',
+      autospec=True)
+  def test_exit_status_file(self, esf_mock):
+    with temporary_directory(prefix='puppet-metrics-test') as tempdir:
+      exit_status_file = os.path.join(tempdir, 'puppet_exit_status.txt')
+      esf_mock.return_value = exit_status_file
+
+      # Test empty file.
+      with open(exit_status_file, 'w') as _:
+        pass
+      puppet_metrics.get_puppet_exit_status()
+      self.assertIsNone(puppet_metrics.puppet_exit_status.get())
+
+      # Test missing values.
+      with open(exit_status_file, 'w') as exit_status_fh:
+        exit_status_fh.write('\n')
+      puppet_metrics.get_puppet_exit_status()
+      self.assertIsNone(puppet_metrics.puppet_exit_status.get())
+
+      # Test valid file.
+      with open(exit_status_file, 'w') as exit_status_fh:
+        exit_status_fh.write('2\n')
+      puppet_metrics.get_puppet_exit_status(exit_status_file)
+      self.assertEqual(2, puppet_metrics.puppet_exit_status.get())
