@@ -16,6 +16,24 @@
       "revId": "f563092248d247b8424af157a2af99c0fce01caf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0bf9938d_0cded725",
+        "filename": "go/src/infra/appengine/test-results/frontend/components/test-results-flakiness.html",
+        "patchSetId": 4
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2016-11-10T13:31:19Z",
+      "side": 1,
+      "message": "Hm. Good point. I did not realize that it was possible to write tests for Polymer components.",
+      "parentUuid": "8baca39c_cc006fb2",
+      "revId": "f563092248d247b8424af157a2af99c0fce01caf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
