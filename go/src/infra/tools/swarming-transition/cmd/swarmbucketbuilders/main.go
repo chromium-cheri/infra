@@ -11,7 +11,6 @@ import (
 	"io"
 	"os"
 	"os/exec"
-	"reflect"
 	"sort"
 
 	"github.com/golang/protobuf/proto"
@@ -194,49 +193,48 @@ func convert(in *buildersFile) (*buildbucket.Swarming, error) {
 		return nil, fmt.Errorf("no builders")
 	}
 
-	commonDims, err := in.commonDimensions()
-	if err != nil {
-		return nil, err
-	}
-	commonDims["pool"] = *poolDim
-	commonProps := in.commonProperties()
-	commonProperties, commonPropertiesJ := encodeProperties(commonProps)
-	out := &buildbucket.Swarming{
-		CommonRecipe: &buildbucket.Swarming_Recipe{
-			Name:        proto.String(in.commonRecipe()),
-			Properties:  commonProperties,
-			PropertiesJ: commonPropertiesJ,
-			Repository:  recipeRepo,
-		},
-		CommonDimensions:   mapToList(commonDims),
-		CommonSwarmingTags: []string{"allow_milo:1"},
-	}
+	commonSwarmingTags := []string{"allow_milo:1"}
+	out := &buildbucket.Swarming{}
 
 	for name, b := range in.Builders {
 		pool, err := in.pool(b)
 		if err != nil {
 			panic(err)
 		}
-		dims, err := pool.dimensions()
+
+		// Fold builder dimensions into common dimensions.
+		dims, err := in.commonDimensions()
+		if err != nil {
+			return nil, err
+		}
+		builderDims, err := pool.dimensions()
 		if err != nil {
 			panic(err)
 		}
-		dims = mapDiff(dims, commonDims)
-		delete(dims, "pool")
+		for k, v := range builderDims {
+			dims[k] = v
+		}
+		dims["pool"] = *poolDim
 
-		props := mapDiff(b.Properties, commonProps)
+		props := in.commonProperties()
+		for k, v := range b.Properties {
+			props[k] = v
+		}
 		properties, propertiesJ := encodeProperties(props)
+
 		recipeName := b.Recipe
-		if recipeName == out.CommonRecipe.GetName() {
-			recipeName = ""
+		if recipeName == "" {
+			recipeName = in.commonRecipe()
 		}
 		out.Builders = append(out.Builders, &buildbucket.Swarming_Builder{
 			Category:             &b.Category,
 			Dimensions:           mapToList(dims),
+			SwarmingTags:         commonSwarmingTags,
 			ExecutionTimeoutSecs: proto.Uint32(uint32(b.ExecutionTimeoutSecs)),
 			Name:                 proto.String(name + *builderSuffix),
 			Recipe: &buildbucket.Swarming_Recipe{
-				Name:        &recipeName,
+				Name:        proto.String(recipeName),
+				Repository:  recipeRepo,
 				Properties:  properties,
 				PropertiesJ: propertiesJ,
 			},
@@ -287,14 +285,6 @@ func writeConfig(w io.Writer, cfg *buildbucket.Swarming) error {
 			pstr(fieldName[prop], prop)
 		}
 	}
-
-	pstrlist("common_swarming_tags", cfg.CommonSwarmingTags)
-	pstrlist("common_dimensions", cfg.CommonDimensions)
-	p("common_recipe {")
-	indented.Level += 2
-	printRecipe(cfg.CommonRecipe)
-	indented.Level -= 2
-	p("}")
 
 	p("\n# Keep builders sorted by category, then name.")
 	builders := make(byCategoryThenName, len(cfg.Builders))
@@ -402,27 +392,6 @@ func mapToList(m map[string]interface{}) []string {
 		result = append(result, fmt.Sprintf("%s:%s", k, v))
 	}
 	sort.Strings(result)
-	return result
-}
-
-// mapDiff returns a map with values different from defaults.
-func mapDiff(values, defaults map[string]interface{}) map[string]interface{} {
-	result := make(map[string]interface{}, len(values))
-
-	// include values that are different from defaults
-	for k, v := range values {
-		if dv, ok := defaults[k]; !ok || !reflect.DeepEqual(v, dv) {
-			result[k] = v
-		}
-	}
-
-	// negate defaults that were not explicitly specified in values
-	for k, dv := range defaults {
-		zero := reflect.Zero(reflect.TypeOf(dv)).Interface()
-		if _, ok := values[k]; !ok && !reflect.DeepEqual(zero, dv) {
-			result[k] = zero
-		}
-	}
 	return result
 }
 
