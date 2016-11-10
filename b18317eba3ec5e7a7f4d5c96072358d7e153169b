@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "eb799f3f_e0f00879",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/elements/som-extension-build-failure.html",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2016-11-10T01:40:56Z",
+      "side": 1,
+      "message": "I liked the extra information shown in the UI, but I think maybe the styling for the headers should be adjusted some (or maybe the stuff around them). Right now they feel a bit cramped against the other content.",
+      "revId": "b18317eba3ec5e7a7f4d5c96072358d7e153169b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
