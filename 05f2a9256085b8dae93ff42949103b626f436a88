@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4b7aab69_0a4f2baa",
+        "filename": "infra/services/sysmon/puppet_metrics.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1117044
+      },
+      "writtenOn": "2016-11-10T23:20:19Z",
+      "side": 1,
+      "message": "I could never get yaml.YAMLError to throw... Every time I tested with known bad yaml, it threw this error.  Do you think this is ok to change?",
+      "revId": "05f2a9256085b8dae93ff42949103b626f436a88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
