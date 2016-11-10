@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "eb799f3f_801904eb",
+        "filename": "infra/libs/git2/repo.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1116444
+      },
+      "writtenOn": "2016-11-10T02:15:54Z",
+      "side": 1,
+      "message": "\u003e but why? this is local op.\n\nI just added timeouts to all calls to git, in case they are needed. See my other comment in __main__.py. But let me know if you feel strongly about it.",
+      "parentUuid": "6b55af38_9d64c3d1",
+      "revId": "6b1a66dde0734be159037f9ee3458652935be330",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2bf0179f_b3056033",
         "filename": "infra/libs/git2/repo.py",
         "patchSetId": 1
@@ -30,6 +48,24 @@
       "writtenOn": "2016-11-09T09:48:48Z",
       "side": 1,
       "message": "local op",
+      "revId": "6b1a66dde0734be159037f9ee3458652935be330",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "eb799f3f_40231c1f",
+        "filename": "infra/libs/git2/repo.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1116444
+      },
+      "writtenOn": "2016-11-10T02:15:54Z",
+      "side": 1,
+      "message": "ack.",
+      "parentUuid": "2bf0179f_b3056033",
       "revId": "6b1a66dde0734be159037f9ee3458652935be330",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -76,6 +112,24 @@
     },
     {
       "key": {
+        "uuid": "eb799f3f_606ad80e",
+        "filename": "infra/libs/git2/repo.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1116444
+      },
+      "writtenOn": "2016-11-10T02:15:54Z",
+      "side": 1,
+      "message": "Would it hurt to keep it?",
+      "parentUuid": "6b55af38_fd717f8d",
+      "revId": "6b1a66dde0734be159037f9ee3458652935be330",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6b55af38_dd6e3bad",
         "filename": "infra/libs/git2/repo.py",
         "patchSetId": 1
@@ -87,6 +141,24 @@
       "writtenOn": "2016-11-09T09:48:48Z",
       "side": 1,
       "message": "local op, remove timeout",
+      "revId": "6b1a66dde0734be159037f9ee3458652935be330",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "eb799f3f_4071dcfa",
+        "filename": "infra/libs/git2/repo.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 275,
+      "author": {
+        "id": 1116444
+      },
+      "writtenOn": "2016-11-10T02:15:54Z",
+      "side": 1,
+      "message": "ack",
+      "parentUuid": "6b55af38_dd6e3bad",
       "revId": "6b1a66dde0734be159037f9ee3458652935be330",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -110,6 +182,24 @@
     },
     {
       "key": {
+        "uuid": "eb799f3f_e09ec8ed",
+        "filename": "infra/libs/git2/repo.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 371,
+      "author": {
+        "id": 1116444
+      },
+      "writtenOn": "2016-11-10T02:15:54Z",
+      "side": 1,
+      "message": "ack",
+      "parentUuid": "2b6bb700_5efa2904",
+      "revId": "6b1a66dde0734be159037f9ee3458652935be330",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6b55af38_3d7db75e",
         "filename": "infra/services/gnumbd/__main__.py",
         "patchSetId": 1
@@ -121,6 +211,24 @@
       "writtenOn": "2016-11-09T09:48:48Z",
       "side": 1,
       "message": "imo, local git ops can take arbitrary time. If you limit them by too small a timeout, there might be no progress at all. Also, initial fetch of chromium (say, because of a new slave) is unlikely to finish in 5 minutes.\n\nI\u0027m in favor of having a timeout of 1 minute for push, 5 minutes on fetching after initial clone, and perhaps 30 minutes for initial fetch.",
+      "revId": "6b1a66dde0734be159037f9ee3458652935be330",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "eb799f3f_e0e6c8d4",
+        "filename": "infra/services/gnumbd/__main__.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1116444
+      },
+      "writtenOn": "2016-11-10T02:15:54Z",
+      "side": 1,
+      "message": "\u003e imo, local git ops can take arbitrary time. If you limit them by too small a timeout, there might be no progress at all.\n\nDo we know that local operations always succeed and never hang flakily? I\u0027m OK with that if that\u0027s the case, but I don\u0027t have any data or feel for it. I\u0027m inclined to keep the option of setting a timeout on local operations, but not actually setting it in gnumbd for now, and see how it goes. WDYT?\n\n\u003e Also, initial fetch of chromium (say, because of a new slave) is unlikely to finish in 5 minutes.\n\nTested it on the actual gnumbd bot:\n\ntime git clone --bare https://chromium.googlesource.com/chromium/src\nCloning into bare repository \u0027src.git\u0027...\nremote: Sending approximately 6.25 GiB ...\nremote: Counting objects: 259822, done\nremote: Finding sources: 100% (1148/1148)\nremote: Total 8556958 (delta 6602767), reused 8556545 (delta 6602767)\nReceiving objects: 100% (8556958/8556958), 6.24 GiB | 44.76 MiB/s, done.\nResolving deltas: 100% (6602767/6602767), done.\n\nreal\t12m1.564s\nuser\t28m3.202s\nsys\t2m4.539s\n\nIndeed, 5 min timeout will be a problem. How do I tell an initial fetch from an incremental one? It seems to be the same call in the code.\n\n \u003e \n \u003e I\u0027m in favor of having a timeout of 1 minute for push, 5 minutes on fetching after initial clone, and perhaps 30 minutes for initial fetch.\n\nBuildbot kills a process after 900s of no logs. We can extend that limit, but 15 min without commits is already a pretty long time. Though if fetch keeps stdout busy, at least buildbot should be happy with it. But I\u0027d also need to distinguish a hung git fetch from an active one for a timeout \u003e15 min, otherwise gnumbd will still fail flakily.\n\nIntroducing different timeouts increases the number of flags, so I\u0027d keep the number of timeouts to a minimum if possible; in particular, push \u0026 incremental fetch IMHO can share the same timeout, and only the initial fetch will need a separate one, if I can tell them apart.",
+      "parentUuid": "6b55af38_3d7db75e",
       "revId": "6b1a66dde0734be159037f9ee3458652935be330",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
