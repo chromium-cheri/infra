@@ -69,10 +69,6 @@ class HotlistIssues(servlet.Servlet):
       # NOTE: ComputeColSpec takes config but only calls config.default_col_spec
       # hotlists are not configs but have a default_col_spec
 
-    related_issues = {}
-    # TODO(jojwang): implement this, necessary for columns of
-    # BlockedOn/Blocking/MergedInto. {global issue_id: issue pb}
-
     hotlist_issues = mr.hotlist.iid_rank_pairs
     # list of HotlistIssues, not Issues
 
@@ -106,6 +102,23 @@ class HotlistIssues(servlet.Servlet):
           mr, allowed_issues, harmonized_config, sortable_fields,
           username_cols=tracker_constants.USERNAME_COLS,
           users_by_id=issues_users_by_id, tie_breakers=['rank', 'id'])
+
+    with self.profiler.Phase("getting related issues"):
+      related_iids = set()
+      # TODO(jojwang): if in grid_mode
+      # results_needing_related = allowed_issues or []
+      results_needing_related = sorted_issues
+      lower_cols = mr.col_spec.lower().split()
+      for issue in results_needing_related:
+        if 'blockedon' in lower_cols:
+          related_iids.update(issue.blocked_on_iids)
+        if 'blocking' in lower_cols:
+          related_iids.update(issue.blocking_iids)
+        if 'mergedinto' in lower_cols:
+          related_iids.add(issue.merged_into)
+      related_issues_list = self.services.issue.GetIssues(
+          mr.cnxn, list(related_iids))
+      related_issues = {issue.issue_id: issue for issue in related_issues_list}
 
     pagination = paginate.ArtifactPagination(
         mr, [issue.issue_id for issue in sorted_issues],
