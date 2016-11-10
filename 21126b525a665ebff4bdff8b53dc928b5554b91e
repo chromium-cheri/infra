@@ -422,6 +422,24 @@
       "revId": "21126b525a665ebff4bdff8b53dc928b5554b91e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "eb799f3f_e5949a20",
+        "filename": "infra/services/sysmon/test/puppet_metrics_test.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1116444
+      },
+      "writtenOn": "2016-11-10T00:32:02Z",
+      "side": 1,
+      "message": "\u003e It seems to just add coverage.  I get 92% if I comment it out.\n\nI tried it locally, and commenting the last 3 lines out doesn\u0027t change coverage (still at 100%). I think you can remove these, they seem redundant.",
+      "parentUuid": "8baca39c_126fdcaa",
+      "revId": "21126b525a665ebff4bdff8b53dc928b5554b91e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
