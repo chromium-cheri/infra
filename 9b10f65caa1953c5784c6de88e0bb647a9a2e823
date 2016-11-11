@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "4bf54bfd_5e6915d4",
+        "filename": "go/src/infra/tricium/service/default/handlers.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2016-11-11T12:23:05Z",
+      "side": 1,
+      "message": "Yes, but I can still forge a request with some missing parameters and that will create a task with undefined consequences. I\u0027d validate user input here.",
+      "parentUuid": "cbe13b42_858a24fd",
+      "revId": "9b10f65caa1953c5784c6de88e0bb647a9a2e823",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4bf54bfd_1e566d1a",
         "filename": "go/src/infra/tricium/service/templates/base.html",
         "patchSetId": 2
