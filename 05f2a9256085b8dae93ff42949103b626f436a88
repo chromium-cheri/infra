@@ -34,6 +34,24 @@
       "revId": "05f2a9256085b8dae93ff42949103b626f436a88",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4b7aab69_c52a8447",
+        "filename": "infra/services/sysmon/puppet_metrics.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1117044
+      },
+      "writtenOn": "2016-11-11T18:42:43Z",
+      "side": 1,
+      "message": "Yeah, the problem is the test suite then thinks there isn\u0027t 100% coverage as that isn\u0027t the exact exception that\u0027s thrown I think?  What should I do?",
+      "parentUuid": "4b7aab69_05fabc03",
+      "revId": "05f2a9256085b8dae93ff42949103b626f436a88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
