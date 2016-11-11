@@ -24,32 +24,30 @@ func init() {
 }
 
 func landingPageHandler(w http.ResponseWriter, r *http.Request) {
-	d := map[string]interface{}{
-		"Msg":             "This service is under construction ...",
-		"ShowRequestForm": true,
-	}
-	common.ShowBasePage(appengine.NewContext(r), w, d)
+	common.ShowBasePage(appengine.NewContext(r), w, "This service is under construction.")
 }
 
 func analyzeHandler(w http.ResponseWriter, r *http.Request) {
 	ctx := appengine.NewContext(r)
 
-	// TODO: Use common.AnalysisTask
 	// Add to the service queue.
-	e := map[string][]string{
-		"Name": {"Service Task"},
-	}
-	t := taskqueue.NewPOSTTask("/queue-handler", e)
+	u := url.Values{}
+	u.Add("Context", r.FormValue("Context"))
+	u.Add("ChangeURL", r.FormValue("ChangeURL"))
+	u.Add("Instance", r.FormValue("Instance"))
+	u.Add("Project", r.FormValue("Project"))
+	u.Add("ChangeID", r.FormValue("ChangeID"))
+	u.Add("Revision", r.FormValue("Revision"))
+	u.Add("GitRef", r.FormValue("GitRef"))
+	u.Add("ChangeURL", r.FormValue("ChangeURL"))
+	t := taskqueue.NewPOSTTask("/queue-handler", u)
 	if _, err := taskqueue.Add(ctx, t, "service-queue"); err != nil {
 		common.ReportServerError(ctx, w, err)
 		return
 	}
 
-	// Show request added page.
-	d := map[string]interface{}{
-		"Msg": "Dummy analysis request sent.",
-	}
-	common.ShowBasePage(appengine.NewContext(r), w, d)
+	// Return the landing page with a status message.
+	common.ShowBasePage(appengine.NewContext(r), w, "Analysis request sent.")
 }
 
 // TODO(emso): Add authentication checks.
