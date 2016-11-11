@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "cbe13b42_858a24fd",
+        "filename": "go/src/infra/tricium/service/default/handlers.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1159394
+      },
+      "writtenOn": "2016-11-11T12:09:28Z",
+      "side": 1,
+      "message": "All values are required in the form (the required attribute).",
+      "parentUuid": "2bf2d718_bdef7fdf",
+      "revId": "9b10f65caa1953c5784c6de88e0bb647a9a2e823",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4bf54bfd_1e566d1a",
         "filename": "go/src/infra/tricium/service/templates/base.html",
         "patchSetId": 2
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "eb527fc5_83135e3d",
+        "filename": "go/src/infra/tricium/service/templates/base.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1159394
+      },
+      "writtenOn": "2016-11-11T12:09:28Z",
+      "side": 1,
+      "message": "This is a very early UI. There will be a couple of more iterations before anyone else uses this. For now, this makes testing faster for me. I will add a TODO about this.",
+      "parentUuid": "4bf54bfd_1e566d1a",
+      "revId": "9b10f65caa1953c5784c6de88e0bb647a9a2e823",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4bf54bfd_7e53312a",
         "filename": "go/src/infra/tricium/service/templates/style.css",
         "patchSetId": 2
@@ -47,6 +83,24 @@
       "writtenOn": "2016-11-11T11:56:50Z",
       "side": 1,
       "message": "I am not a good reviewer for CSS/HTML code, so I\u0027d recommend to get someone with more experience e.g. Sean. He has given me great reviews for my Polymer code, which involved HTML+CSS+Javascript.",
+      "revId": "9b10f65caa1953c5784c6de88e0bb647a9a2e823",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4bf54bfd_fe7741b3",
+        "filename": "go/src/infra/tricium/service/templates/style.css",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1159394
+      },
+      "writtenOn": "2016-11-11T12:09:28Z",
+      "side": 1,
+      "message": "Thanks, I\u0027ll add Sean for some input. This UI will only be used by me for testing for a couple of more iterations, but it would be great to get some pointers.",
+      "parentUuid": "4bf54bfd_7e53312a",
       "revId": "9b10f65caa1953c5784c6de88e0bb647a9a2e823",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
