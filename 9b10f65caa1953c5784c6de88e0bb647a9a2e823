@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "4b7aab69_3121b7ca",
+        "filename": "go/src/infra/tricium/service/default/app.yaml",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2016-11-11T21:02:57Z",
+      "side": 1,
+      "message": "this exposes your Go HTML templates to users, which are not static. Did you mean to export only static files (like css)? Maybe create a separate directory only for static files?",
+      "revId": "9b10f65caa1953c5784c6de88e0bb647a9a2e823",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2bf2d718_bdef7fdf",
         "filename": "go/src/infra/tricium/service/default/handlers.go",
         "patchSetId": 2
@@ -84,6 +101,29 @@
       "side": 1,
       "message": "This is a very early UI. There will be a couple of more iterations before anyone else uses this. For now, this makes testing faster for me. I will add a TODO about this.",
       "parentUuid": "4bf54bfd_1e566d1a",
+      "revId": "9b10f65caa1953c5784c6de88e0bb647a9a2e823",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4b7aab69_f1ff3ff3",
+        "filename": "go/src/infra/tricium/service/templates/results.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2016-11-11T21:02:57Z",
+      "side": 1,
+      "message": "consider making it /static/style.css",
+      "range": {
+        "startLine": 4,
+        "startChar": 48,
+        "endLine": 4,
+        "endChar": 57
+      },
       "revId": "9b10f65caa1953c5784c6de88e0bb647a9a2e823",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
