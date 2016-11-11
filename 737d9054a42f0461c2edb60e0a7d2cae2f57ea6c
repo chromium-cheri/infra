@@ -166,6 +166,24 @@
     },
     {
       "key": {
+        "uuid": "4b7aab69_6510d06d",
+        "filename": "infra/services/sysmon/test/puppet_metrics_test.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1116444
+      },
+      "writtenOn": "2016-11-11T02:23:15Z",
+      "side": 1,
+      "message": "Oh, sorry - I should\u0027ve been clearer: what I meant was to just test get_puppet_exit_status() for the same cases as you do for _exit_status_file above, and skip those tests for _exit_status_file. E.g. this test could be:\n\n  @mock.patch(\u0027sys.platform\u0027, \u0027linux2\u0027)\n  @mock.patch(\u0027os.path.sep\u0027, \u0027/\u0027)\n  def test_exit_status(self):\n    with temporary_directory(prefix\u003d\u0027puppet-metrics-test\u0027) as tempdir:\n      exit_status_file \u003d os.path.join(tempdir, \u0027puppet_exit_status.txt\u0027)\n      esf_mock.return_value \u003d exit_status_file\n      with open(exit_status_file, \u0027w\u0027) as exit_status_fh:\n        exit_status_fh.write(\u00272\\n\u0027)\n\n      puppet_metrics.get_puppet_exit_status(tempdir)\n\n      self.assertEqual(2, puppet_metrics.puppet_exit_status.get())\n\nOf course, get_puppet_exit_status would need to take root instead of a filename and pass it on to _exit_status_file.\n\nThe advantage is that you don\u0027t need an equivalent test for _exist_status_file, since it\u0027ll be covered here, and you don\u0027t need to mock it - thus testing the actual calls to real functions.",
+      "parentUuid": "4b7aab69_4ade83c2",
+      "revId": "737d9054a42f0461c2edb60e0a7d2cae2f57ea6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "eb799f3f_9a5df101",
         "filename": "infra/services/sysmon/test/puppet_metrics_test.py",
         "patchSetId": 9
