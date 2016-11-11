@@ -36,6 +36,24 @@
     },
     {
       "key": {
+        "uuid": "4b7aab69_ffc633a5",
+        "filename": "appengine/chrome_infra_packages/cipd/client.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2016-11-11T01:15:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eb799f3f_8e9a9ba7",
+      "revId": "2c28ca3517bfad51fc3fdee13c1b34df837c1500",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "eb799f3f_ce098311",
         "filename": "appengine/chrome_infra_packages/cipd/handlers.py",
         "patchSetId": 1
@@ -47,6 +65,24 @@
       "writtenOn": "2016-11-09T20:33:35Z",
       "side": 1,
       "message": "HTTP 4000 !",
+      "revId": "2c28ca3517bfad51fc3fdee13c1b34df837c1500",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2b8e57b3_acf00b78",
+        "filename": "appengine/chrome_infra_packages/cipd/handlers.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2016-11-11T01:15:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eb799f3f_ce098311",
       "revId": "2c28ca3517bfad51fc3fdee13c1b34df837c1500",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -70,6 +106,24 @@
     },
     {
       "key": {
+        "uuid": "cb669bd0_8e698bd7",
+        "filename": "appengine/chrome_infra_packages/cipd/handlers.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2016-11-11T01:15:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eb799f3f_ae18b757",
+      "revId": "2c28ca3517bfad51fc3fdee13c1b34df837c1500",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "eb799f3f_0e0eabe2",
         "filename": "appengine/chrome_infra_packages/cipd/handlers.py",
         "patchSetId": 1
@@ -87,6 +141,24 @@
     },
     {
       "key": {
+        "uuid": "0b97d3c5_a59e64ec",
+        "filename": "appengine/chrome_infra_packages/cipd/handlers.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2016-11-11T01:15:30Z",
+      "side": 1,
+      "message": "It\u0027s not completely unexpected crash. This is expected condition if the service is deployed for the first time and not yet configured. I don\u0027t like dumping stack traces for expected conditions.",
+      "parentUuid": "eb799f3f_0e0eabe2",
+      "revId": "2c28ca3517bfad51fc3fdee13c1b34df837c1500",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "eb799f3f_ced8a33c",
         "filename": "appengine/chrome_infra_packages/cipd/handlers.py",
         "patchSetId": 1
@@ -98,6 +170,24 @@
       "writtenOn": "2016-11-09T20:33:35Z",
       "side": 1,
       "message": "unsupported platform?",
+      "revId": "2c28ca3517bfad51fc3fdee13c1b34df837c1500",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4b7aab69_5faf27ca",
+        "filename": "appengine/chrome_infra_packages/cipd/handlers.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2016-11-11T01:15:30Z",
+      "side": 1,
+      "message": "No. This happens if user specified non-existing version (or non-existing packages). Checking package existance is one additional RPC to datastore. I decided not to do it and just report \"No such package\" in both cases (for unknown platform and unknown version).",
+      "parentUuid": "eb799f3f_ced8a33c",
       "revId": "2c28ca3517bfad51fc3fdee13c1b34df837c1500",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
