@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1028e481_4d1419bb",
+        "filename": "DEPS",
+        "patchSetId": 5
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1003211
+      },
+      "writtenOn": "2016-11-12T01:29:44Z",
+      "side": 1,
+      "message": "There\u0027s no such commit:\nhttps://chromium.googlesource.com/external/github.com/luci/luci-go/+/dfc86b03e31ad98c0c8e4bdce4624fb770efcb1d",
+      "range": {
+        "startLine": 27,
+        "startChar": 7,
+        "endLine": 27,
+        "endChar": 47
+      },
+      "revId": "778f6f08a01bd57aecd88cd1be5d60009e945303",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
