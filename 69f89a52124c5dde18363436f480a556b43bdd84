@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cb669bd0_117bd0e2",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/elements/som-app.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 439,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2016-11-12T00:04:22Z",
+      "side": 1,
+      "message": "single quotes",
+      "revId": "69f89a52124c5dde18363436f480a556b43bdd84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2b8e57b3_11710e52",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/elements/som-app.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 614,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2016-11-12T00:04:22Z",
+      "side": 1,
+      "message": "It is kind of odd to show the \"Show Infra failures\" checkbox at all on the trooper page. It doesn\u0027t appear to do anything if you change its state. Can you make it hidden for /trooper?",
+      "revId": "69f89a52124c5dde18363436f480a556b43bdd84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "eb935fd8_a969d4d6",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 491,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2016-11-12T00:04:22Z",
+      "side": 1,
+      "message": "one could use q as part of a memcache key here, it would be unique per trooper but we don\u0027t expect there to be very many troopers at a time. Just a suggestion. refreshBugQueue might not deserve the added complexity, but if troopers notice that this times out or takes a long time they might not be willing to use this page as much.",
+      "revId": "69f89a52124c5dde18363436f480a556b43bdd84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4b91cbcd_cc82ad4e",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/test/som-app-test.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2016-11-12T00:04:22Z",
+      "side": 1,
+      "message": "nit: single quotes",
+      "revId": "69f89a52124c5dde18363436f480a556b43bdd84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
