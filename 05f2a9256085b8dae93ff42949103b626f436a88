@@ -52,6 +52,24 @@
       "revId": "05f2a9256085b8dae93ff42949103b626f436a88",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4b7aab69_878ec649",
+        "filename": "infra/services/sysmon/puppet_metrics.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1116444
+      },
+      "writtenOn": "2016-11-12T03:11:52Z",
+      "side": 1,
+      "message": "Coverage shouldn\u0027t depend on which exception is thrown, it depends on what lines / branches are executed. I didn\u0027t test in this specific case, but in general if exception A is a subclass of exception B, then throwing B in a test will get it caught by except A:, so it\u0027ll be covered as if A was thrown.\n\nIf yaml.parser.ParserError is not a subclass of yaml.YAMLError (which would be odd, but possible), then it wouldn\u0027t be caught and cause missing coverage. But also should probably fail the test, as the exception would fall through. In that case, I\u0027d do\n\nexcept (A, B) as e:\n\nto catch them both.",
+      "parentUuid": "4b7aab69_c52a8447",
+      "revId": "05f2a9256085b8dae93ff42949103b626f436a88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
