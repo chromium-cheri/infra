@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "2b8e57b3_3476f849",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/elements/som-app.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 439,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2016-11-12T00:42:35Z",
+      "side": 1,
+      "message": "Done. Thanks!",
+      "parentUuid": "cb669bd0_117bd0e2",
+      "revId": "69f89a52124c5dde18363436f480a556b43bdd84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2b8e57b3_11710e52",
         "filename": "go/src/infra/appengine/sheriff-o-matic/elements/som-app.html",
         "patchSetId": 2
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "ab6b279a_1123d7dc",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/elements/som-app.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 614,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2016-11-12T00:42:35Z",
+      "side": 1,
+      "message": "Sure, not a problem at all. Done. Eventually we\u0027ll want to change things so that show infra failures is not necessary at all, but I want to wait until we have troopers actually manning this page to do that.",
+      "parentUuid": "2b8e57b3_11710e52",
+      "revId": "69f89a52124c5dde18363436f480a556b43bdd84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "eb935fd8_a969d4d6",
         "filename": "go/src/infra/appengine/sheriff-o-matic/main.go",
         "patchSetId": 2
@@ -47,6 +83,24 @@
       "writtenOn": "2016-11-12T00:04:22Z",
       "side": 1,
       "message": "one could use q as part of a memcache key here, it would be unique per trooper but we don\u0027t expect there to be very many troopers at a time. Just a suggestion. refreshBugQueue might not deserve the added complexity, but if troopers notice that this times out or takes a long time they might not be willing to use this page as much.",
+      "revId": "69f89a52124c5dde18363436f480a556b43bdd84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "eb935fd8_8db50384",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 491,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2016-11-12T00:42:35Z",
+      "side": 1,
+      "message": "That is true. I think the slow loading time is definitely a concern though I think accuracy is a bigger concern. Caching per trooper might be a good solution, but I think it needs some thought. \n\nFor example, would anyone who visited the trooper tab be counted as a trooper whose cache gets updated or would we get the list of troopers from somewhere else? Using a list is too likely to miss people I think. I think it might make sense to do something like keep a list of people who have visited the trooper tab in the past hour or so and update the cache for them in the cron.",
+      "parentUuid": "eb935fd8_a969d4d6",
       "revId": "69f89a52124c5dde18363436f480a556b43bdd84",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
