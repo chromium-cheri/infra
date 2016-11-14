@@ -1,1 +1,5 @@
 cron:
+- description: Sunday morning calculate confidence
+  url: /calculate_confidence_scores.py
+  schedule: every sunday 09:00
+  timezone: PST8PDT
