@@ -184,6 +184,7 @@ class SwarmingTest(testing.AppengineTestCase):
     bad = [
       {'properties': []},
       {'properties': {'buildername': 'bar'}},
+      {'properties': {'path_config': 'bar'}},
       {'changes': 0},
       {'changes': [0]},
       {'changes': [{'author': 0}]},
@@ -310,6 +311,7 @@ class SwarmingTest(testing.AppengineTestCase):
             'a': 'b',
             'blamelist': ['bob@example.com'],
             'buildername': 'builder',
+            'path_config': swarming.PATH_CONFIG,
             'predefined-property': 'x',
             'predefined-property-bool': True,
             'repository': 'https://chromium.googlesource.com/chromium/src',
@@ -442,6 +444,7 @@ class SwarmingTest(testing.AppengineTestCase):
           '-recipe', 'recipe',
           '-properties', json.dumps({
             'buildername': 'builder',
+            'path_config': swarming.PATH_CONFIG,
             'predefined-property': 'x',
             'predefined-property-bool': True,
           }, sort_keys=True),

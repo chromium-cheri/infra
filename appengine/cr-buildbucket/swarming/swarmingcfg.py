@@ -193,6 +193,8 @@ def validate_recipe_properties(properties, properties_j, ctx):
       ctx.error(
           'do not specify buildername property; '
           'it is added by swarmbucket automatically')
+    elif key == 'path_config':
+      ctx.error('path_config property is reserved by swarmbucket')
     if key in keys:
       ctx.error('duplicate property "%s"', key)
 

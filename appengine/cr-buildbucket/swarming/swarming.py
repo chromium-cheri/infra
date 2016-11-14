@@ -62,6 +62,14 @@ PARAM_CHANGES = 'changes'
 DEFAULT_URL_FORMAT = 'https://{swarming_hostname}/task?id={task_id}'
 
 
+# Value of the "path_config" magical build property for infra_path recipe module
+# It controls paths on the bot
+# Relevant code:
+# https://chromium.googlesource.com/chromium/tools/depot_tools/+/248331450c05c59c8e966c806f00bd2475e36603/recipe_modules/infra_paths/api.py#12
+# https://chromium.googlesource.com/chromium/tools/depot_tools/+/248331450c05c59c8e966c806f00bd2475e36603/recipe_modules/infra_paths/path_config.py#57
+PATH_CONFIG = "swarmbucket"
+
+
 ################################################################################
 # Creation/cancellation of tasks.
 
@@ -151,6 +159,8 @@ def validate_build_parameters(builder_name, params):
     assert_object('properties', properties)
     if properties.get('buildername', builder_name) != builder_name:
       bad('inconsistent builder name')
+    if properties.get('path_config'):
+      bad('reserved build property "path_config"')
 
   swarming = params.pop(PARAM_SWARMING, None)
   if swarming is not None:
@@ -287,6 +297,7 @@ def create_task_def_async(project_id, swarming_cfg, builder_cfg, build):
     recipe_revision = swarming_param.get('recipe', {}).get('revision') or ''
 
     build_properties['buildername'] = builder_cfg.name
+    build_properties['path_config'] = PATH_CONFIG
 
     changes = params.get(PARAM_CHANGES)
     if changes:  # pragma: no branch

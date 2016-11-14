@@ -113,6 +113,7 @@ class SwarmingCfgTest(testing.AppengineTestCase):
               '',
               ':',
               'buildername:foobar',
+              'path_config:foobar',
               'x:y',
             ],
             properties_j=[
@@ -156,6 +157,8 @@ class SwarmingCfgTest(testing.AppengineTestCase):
       ('builder b2: recipe: properties #3: '
        'do not specify buildername property; '
        'it is added by swarmbucket automatically'),
+      ('builder b2: recipe: properties #4: path_config property is reserved by '
+        'swarmbucket'),
       'builder b2: recipe: properties_j #1: duplicate property "x"',
       'builder b2: recipe: properties_j #2: No JSON object could be decoded',
       'builder b2: recipe: properties_j #3: does not have colon',

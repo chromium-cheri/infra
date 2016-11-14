@@ -286,18 +286,14 @@ func (c *cookRun) Run(a subcommands.Application, args []string) (exitCode int) {
 		return 1
 	}
 
-	// Let infra_path recipe module know that we are using swarmbucket paths.
-	// Relevant code:
-	// https://chromium.googlesource.com/chromium/tools/depot_tools/+/248331450c05c59c8e966c806f00bd2475e36603/recipe_modules/infra_paths/api.py#12
-	// https://chromium.googlesource.com/chromium/tools/depot_tools/+/248331450c05c59c8e966c806f00bd2475e36603/recipe_modules/infra_paths/path_config.py#57
-	if _, ok := props["path_config"]; ok {
-		fmt.Fprintln(os.Stderr, `"path_config" property must not be set; it is reserved by kitchen`)
-	}
 	if props == nil {
 		props = map[string]interface{}{}
 	}
-	// TODO(nodir): remove path_config crbug.com/662586
-	props["path_config"] = "swarmbucket"
+
+	// TODO(nodir): remove this if statement. Swarmbucket passes this property.
+	if props["path_config"] == "" {
+		props["path_config"] = "swarmbucket"
+	}
 
 	if c.CacheDir != "" {
 		cacheDir := filepath.FromSlash(c.CacheDir)
