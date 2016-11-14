@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "1042a47e_fde98739",
+        "filename": "appengine/findit/handlers/calculate_confidence_scores.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2016-11-14T20:58:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1042a47e_9db3239b",
+      "revId": "6c11e73a9a34fe265547e077db7a766a4277a512",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4b7aab69_ae563618",
         "filename": "appengine/findit/handlers/calculate_confidence_scores.py",
         "patchSetId": 2
@@ -30,6 +48,24 @@
       "writtenOn": "2016-11-14T20:46:01Z",
       "side": 1,
       "message": "nit: maybe rename this TIME_RANGE_DAYS to make it clear that\u0027s what the 183 is for. Also, this looks like it can be configurable, add a TODO?",
+      "revId": "6c11e73a9a34fe265547e077db7a766a4277a512",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1042a47e_1d20b3af",
+        "filename": "appengine/findit/handlers/calculate_confidence_scores.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2016-11-14T20:58:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4b7aab69_ae563618",
       "revId": "6c11e73a9a34fe265547e077db7a766a4277a512",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "1042a47e_5d2a3b91",
+        "filename": "appengine/findit/handlers/calculate_confidence_scores.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2016-11-14T20:58:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1042a47e_3df64f71",
+      "revId": "6c11e73a9a34fe265547e077db7a766a4277a512",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1042a47e_5df51b60",
         "filename": "appengine/findit/handlers/calculate_confidence_scores.py",
         "patchSetId": 2
@@ -64,6 +118,24 @@
       "writtenOn": "2016-11-14T20:46:01Z",
       "side": 1,
       "message": "nit: looks like this comment can be consolidated into 2 lines",
+      "revId": "6c11e73a9a34fe265547e077db7a766a4277a512",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1042a47e_fd3867e8",
+        "filename": "appengine/findit/handlers/calculate_confidence_scores.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2016-11-14T20:58:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1042a47e_5df51b60",
       "revId": "6c11e73a9a34fe265547e077db7a766a4277a512",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -87,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "1042a47e_3d42cf5e",
+        "filename": "appengine/findit/handlers/calculate_confidence_scores.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2016-11-14T20:58:00Z",
+      "side": 1,
+      "message": "I\u0027m using this as the end_date for the query, so I\u0027ll keep it.",
+      "parentUuid": "1042a47e_1d49d3d1",
+      "revId": "6c11e73a9a34fe265547e077db7a766a4277a512",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4b7aab69_ce3a92e0",
         "filename": "appengine/findit/handlers/test/calculate_confidence_scores_test.py",
         "patchSetId": 2
@@ -104,6 +194,24 @@
     },
     {
       "key": {
+        "uuid": "1042a47e_5d419b55",
+        "filename": "appengine/findit/handlers/test/calculate_confidence_scores_test.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2016-11-14T20:58:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4b7aab69_ce3a92e0",
+      "revId": "6c11e73a9a34fe265547e077db7a766a4277a512",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4b7aab69_ee374ef6",
         "filename": "appengine/findit/handlers/test/calculate_confidence_scores_test.py",
         "patchSetId": 2
@@ -115,6 +223,24 @@
       "writtenOn": "2016-11-14T20:46:01Z",
       "side": 1,
       "message": "nit: 2 empty lines, same with BOTH_RESULTS and EXPECTED_CONFIDENCE",
+      "revId": "6c11e73a9a34fe265547e077db7a766a4277a512",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1042a47e_bd553f16",
+        "filename": "appengine/findit/handlers/test/calculate_confidence_scores_test.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2016-11-14T20:58:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4b7aab69_ee374ef6",
       "revId": "6c11e73a9a34fe265547e077db7a766a4277a512",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
