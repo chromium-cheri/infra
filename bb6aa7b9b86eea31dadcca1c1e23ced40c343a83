@@ -1,0 +1,349 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4b7aab69_2b821825",
+        "filename": "go/src/infra/appengine/test-results/frontend/src/test-results-flakiness.html",
+        "patchSetId": 5
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1115495
+      },
+      "writtenOn": "2016-11-14T19:33:40Z",
+      "side": 1,
+      "message": "Four-space indents for continuing lines",
+      "range": {
+        "startLine": 67,
+        "startChar": 6,
+        "endLine": 72,
+        "endChar": 48
+      },
+      "revId": "bb6aa7b9b86eea31dadcca1c1e23ced40c343a83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4b7aab69_2b2bf84c",
+        "filename": "go/src/infra/appengine/test-results/frontend/src/test-results-flakiness.html",
+        "patchSetId": 5
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1115495
+      },
+      "writtenOn": "2016-11-14T19:33:40Z",
+      "side": 1,
+      "message": "This will be shared across ALL instances of this element. The proper way to instantiate an array property is\n\nvalue: function() { return []; }\n\nAlso, the type is Array, not Object.",
+      "range": {
+        "startLine": 116,
+        "startChar": 19,
+        "endLine": 116,
+        "endChar": 21
+      },
+      "revId": "bb6aa7b9b86eea31dadcca1c1e23ced40c343a83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4b7aab69_4b3034b5",
+        "filename": "go/src/infra/appengine/test-results/frontend/src/test-results-flakiness.html",
+        "patchSetId": 5
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1115495
+      },
+      "writtenOn": "2016-11-14T19:33:40Z",
+      "side": 1,
+      "message": "Same comment as above.",
+      "range": {
+        "startLine": 127,
+        "startChar": 10,
+        "endLine": 130,
+        "endChar": 12
+      },
+      "revId": "bb6aa7b9b86eea31dadcca1c1e23ced40c343a83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4b7aab69_8b1a4c2d",
+        "filename": "go/src/infra/appengine/test-results/frontend/src/test-results-flakiness.html",
+        "patchSetId": 5
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1115495
+      },
+      "writtenOn": "2016-11-14T19:33:40Z",
+      "side": 1,
+      "message": "Do you need the else?",
+      "range": {
+        "startLine": 140,
+        "startChar": 12,
+        "endLine": 140,
+        "endChar": 18
+      },
+      "revId": "bb6aa7b9b86eea31dadcca1c1e23ced40c343a83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4b7aab69_ab170805",
+        "filename": "go/src/infra/appengine/test-results/frontend/src/test-results-flakiness.html",
+        "patchSetId": 5
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1115495
+      },
+      "writtenOn": "2016-11-14T19:33:40Z",
+      "side": 1,
+      "message": "Four-space indent on continuing lines.",
+      "range": {
+        "startLine": 150,
+        "startChar": 12,
+        "endLine": 150,
+        "endChar": 16
+      },
+      "revId": "bb6aa7b9b86eea31dadcca1c1e23ced40c343a83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4b7aab69_eb210067",
+        "filename": "go/src/infra/appengine/test-results/frontend/src/test-results-flakiness.html",
+        "patchSetId": 5
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1115495
+      },
+      "writtenOn": "2016-11-14T19:33:40Z",
+      "side": 1,
+      "message": "Observers and listeners typically go above methods",
+      "range": {
+        "startLine": 154,
+        "startChar": 0,
+        "endLine": 160,
+        "endChar": 10
+      },
+      "revId": "bb6aa7b9b86eea31dadcca1c1e23ced40c343a83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4b7aab69_6b4ed036",
+        "filename": "go/src/infra/appengine/test-results/frontend/src/test-results-flakiness.html",
+        "patchSetId": 5
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1115495
+      },
+      "writtenOn": "2016-11-14T19:33:40Z",
+      "side": 1,
+      "message": "Place these in an enum?",
+      "range": {
+        "startLine": 183,
+        "startChar": 17,
+        "endLine": 183,
+        "endChar": 23
+      },
+      "revId": "bb6aa7b9b86eea31dadcca1c1e23ced40c343a83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4b7aab69_0bf0fcbd",
+        "filename": "go/src/infra/appengine/test-results/frontend/src/test-results-flakiness.html",
+        "patchSetId": 5
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1115495
+      },
+      "writtenOn": "2016-11-14T19:33:40Z",
+      "side": 1,
+      "message": "I believe this can be replaced by \n\nreturn a.label - b.label;",
+      "range": {
+        "startLine": 218,
+        "startChar": 12,
+        "endLine": 224,
+        "endChar": 13
+      },
+      "revId": "bb6aa7b9b86eea31dadcca1c1e23ced40c343a83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4b7aab69_4bfaf49d",
+        "filename": "go/src/infra/appengine/test-results/frontend/src/test-results-flakiness.html",
+        "patchSetId": 5
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1115495
+      },
+      "writtenOn": "2016-11-14T19:33:40Z",
+      "side": 1,
+      "message": "if (!this._group) { return; }",
+      "range": {
+        "startLine": 228,
+        "startChar": 10,
+        "endLine": 228,
+        "endChar": 28
+      },
+      "revId": "bb6aa7b9b86eea31dadcca1c1e23ced40c343a83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4b7aab69_6bffb08b",
+        "filename": "go/src/infra/appengine/test-results/frontend/src/test-results-flakiness.html",
+        "patchSetId": 5
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1115495
+      },
+      "writtenOn": "2016-11-14T19:33:40Z",
+      "side": 1,
+      "message": "strict equality",
+      "range": {
+        "startLine": 229,
+        "startChar": 33,
+        "endLine": 229,
+        "endChar": 35
+      },
+      "revId": "bb6aa7b9b86eea31dadcca1c1e23ced40c343a83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4b7aab69_0bc2bc45",
+        "filename": "go/src/infra/appengine/test-results/frontend/src/test-results-flakiness.html",
+        "patchSetId": 5
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1115495
+      },
+      "writtenOn": "2016-11-14T19:33:40Z",
+      "side": 1,
+      "message": "let path \u003d group ? \u0027/\u0027 + group.kind + \u0027/\u0027 + group.name : \u0027\u0027;",
+      "range": {
+        "startLine": 245,
+        "startChar": 10,
+        "endLine": 245,
+        "endChar": 19
+      },
+      "revId": "bb6aa7b9b86eea31dadcca1c1e23ced40c343a83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4b7aab69_6bd1700b",
+        "filename": "go/src/infra/appengine/test-results/frontend/src/test-results-flakiness.html",
+        "patchSetId": 5
+      },
+      "lineNbr": 303,
+      "author": {
+        "id": 1115495
+      },
+      "writtenOn": "2016-11-14T19:33:40Z",
+      "side": 1,
+      "message": "Strict equality (here and everywhere except with exceptions)",
+      "range": {
+        "startLine": 303,
+        "startChar": 19,
+        "endLine": 303,
+        "endChar": 21
+      },
+      "revId": "bb6aa7b9b86eea31dadcca1c1e23ced40c343a83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4b7aab69_8b688ca5",
+        "filename": "go/src/infra/appengine/test-results/frontend/src/test-results.html",
+        "patchSetId": 5
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1115495
+      },
+      "writtenOn": "2016-11-14T19:33:40Z",
+      "side": 1,
+      "message": "does subroute get updated? If not, then I would go with one-way binding \n\n[[subroute]]",
+      "range": {
+        "startLine": 144,
+        "startChar": 17,
+        "endLine": 144,
+        "endChar": 29
+      },
+      "revId": "bb6aa7b9b86eea31dadcca1c1e23ced40c343a83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4b7aab69_0bab9c75",
+        "filename": "go/src/infra/appengine/test-results/frontend/test/index.html",
+        "patchSetId": 5
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1115495
+      },
+      "writtenOn": "2016-11-14T19:33:40Z",
+      "side": 1,
+      "message": "html and head tags are optional — https://google.github.io/styleguide/htmlcssguide.xml#Optional_Tags",
+      "range": {
+        "startLine": 2,
+        "startChar": 0,
+        "endLine": 3,
+        "endChar": 6
+      },
+      "revId": "bb6aa7b9b86eea31dadcca1c1e23ced40c343a83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4b7aab69_ab9c6851",
+        "filename": "go/src/infra/appengine/test-results/frontend/testflakiness.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1115495
+      },
+      "writtenOn": "2016-11-14T19:33:40Z",
+      "side": 1,
+      "message": "constants for these?",
+      "range": {
+        "startLine": 88,
+        "startChar": 6,
+        "endLine": 88,
+        "endChar": 12
+      },
+      "revId": "bb6aa7b9b86eea31dadcca1c1e23ced40c343a83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
