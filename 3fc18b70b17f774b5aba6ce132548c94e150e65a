@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4b7aab69_7ec933b2",
+        "filename": "appengine/findit/cron.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2016-11-14T17:17:42Z",
+      "side": 1,
+      "message": "Is this correct?",
+      "range": {
+        "startLine": 3,
+        "startChar": 8,
+        "endLine": 3,
+        "endChar": 35
+      },
+      "revId": "3fc18b70b17f774b5aba6ce132548c94e150e65a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4b7aab69_7e8e934c",
+        "filename": "appengine/findit/handlers/calculate_confidence_scores.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2016-11-14T17:17:42Z",
+      "side": 1,
+      "message": "We need docstrings to explain the functionality of these functions, especially those with logic on how a confidence is calculated.\n\nFor this one, how the data is generated?",
+      "range": {
+        "startLine": 50,
+        "startChar": 4,
+        "endLine": 50,
+        "endChar": 26
+      },
+      "revId": "3fc18b70b17f774b5aba6ce132548c94e150e65a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4b7aab69_fe2aa346",
+        "filename": "appengine/findit/handlers/calculate_confidence_scores.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2016-11-14T17:17:42Z",
+      "side": 1,
+      "message": "Add comment on why it is 183.",
+      "range": {
+        "startLine": 115,
+        "startChar": 50,
+        "endLine": 115,
+        "endChar": 53
+      },
+      "revId": "3fc18b70b17f774b5aba6ce132548c94e150e65a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4b7aab69_dea087e3",
+        "filename": "appengine/findit/handlers/calculate_confidence_scores.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2016-11-14T17:17:42Z",
+      "side": 1,
+      "message": "wording nit: categories of ...",
+      "range": {
+        "startLine": 143,
+        "startChar": 31,
+        "endLine": 143,
+        "endChar": 38
+      },
+      "revId": "3fc18b70b17f774b5aba6ce132548c94e150e65a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4b7aab69_3ea09bdd",
+        "filename": "appengine/findit/handlers/calculate_confidence_scores.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2016-11-14T17:17:42Z",
+      "side": 1,
+      "message": "no empty line above.",
+      "range": {
+        "startLine": 156,
+        "startChar": 17,
+        "endLine": 156,
+        "endChar": 27
+      },
+      "revId": "3fc18b70b17f774b5aba6ce132548c94e150e65a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
