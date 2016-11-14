@@ -290,11 +290,6 @@ func (c *cookRun) Run(a subcommands.Application, args []string) (exitCode int) {
 		props = map[string]interface{}{}
 	}
 
-	// TODO(nodir): remove this if statement. Swarmbucket passes this property.
-	if props["path_config"] == "" {
-		props["path_config"] = "swarmbucket"
-	}
-
 	if c.CacheDir != "" {
 		cacheDir := filepath.FromSlash(c.CacheDir)
 		cacheDir, err := filepath.Abs(cacheDir)
