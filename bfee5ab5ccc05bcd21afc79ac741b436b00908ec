@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1042a47e_8bdf4cf6",
+        "filename": "go/mobile_env.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1001629
+      },
+      "writtenOn": "2016-11-15T20:33:13Z",
+      "side": 1,
+      "message": "FWIW I think you can use the same clang binary for each arg as long as you pass in the right --target flag for each, like e.g. here: https://cs.chromium.org/chromium/src/build/config/android/BUILD.gn?q\u003d%5C--target+file:%5C.gn\u0026sq\u003dpackage:chromium\u0026l\u003d79\u0026dr\u003dC\n\nclang uses the same compiler binary for each output format (unlike gcc, where you have to pick at gcc configure time what the output arch should be).",
+      "revId": "bfee5ab5ccc05bcd21afc79ac741b436b00908ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
