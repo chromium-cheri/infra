@@ -1,0 +1,39 @@
+<script>
+
+//https://uberchromegw.corp.google.com/i/chromium.mac/builders/Mac10.9%20Tests%20%28dbg%29/builds/33067
+// to 
+// https://build.chromium.org/p/chromium.mac/builders/Mac10.9%20Tests%20%28dbg%29
+// https://luci-milo.appspot.com/buildbot/chromium.mac/Mac10.9%20Tests%20%28dbg%29/
+    LinkifyBehavior = {
+      _miloify: function(url) {
+        let u = new URL(url);
+        if (u.hostname.includes('chromium.org')) {
+          u.hostname = 'luci-milo.appspot.com';
+          u.pathname = u.pathname.replace('/p/', '/buildbot/');
+          u.pathname = u.pathname.replace('/builders/', '/');
+        }
+        u.protocol = 'https:'
+        return u.toString();
+      },
+
+      _uberify: function(url) {
+        let u = new URL(url);
+        if (u.hostname.includes('chromium.org')) {
+          u.hostname = 'uberchromegw.corp.google.com';
+          u.pathname = u.pathname.replace('/p/', '/i/');
+        }
+        u.protocol = 'https:'
+        return u.toString();
+      },
+
+      _linkifyIfEnabled: function(linkStyle, url) {
+        if (linkStyle === 'uber') {
+          return this._uberify(url);
+        } else if (linkStyle == 'milo') {
+          return this._miloify(url);
+        }
+        return url;
+      }
+    };
+
+</script>
