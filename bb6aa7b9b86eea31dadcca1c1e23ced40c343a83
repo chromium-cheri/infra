@@ -289,6 +289,24 @@
     },
     {
       "key": {
+        "uuid": "1042a47e_5597a727",
+        "filename": "go/src/infra/appengine/test-results/frontend/src/test-results-flakiness.html",
+        "patchSetId": 5
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1115495
+      },
+      "writtenOn": "2016-11-15T18:37:12Z",
+      "side": 1,
+      "message": "var GroupKind \u003d {\n  TEAM: \u0027team\u0027,\n  DIR: \u0027dir\u0027,\n  ...\n};",
+      "parentUuid": "d0f56c92_8b88edb2",
+      "revId": "bb6aa7b9b86eea31dadcca1c1e23ced40c343a83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1042a47e_0686a0a4",
         "filename": "go/src/infra/appengine/test-results/frontend/src/test-results-flakiness.html",
         "patchSetId": 5
@@ -400,6 +418,24 @@
       "side": 1,
       "message": "Why is this better? What if I add more lines into this function after this block in the future? They would then be skipped.",
       "parentUuid": "4b7aab69_4bfaf49d",
+      "revId": "bb6aa7b9b86eea31dadcca1c1e23ced40c343a83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1042a47e_d57bb72a",
+        "filename": "go/src/infra/appengine/test-results/frontend/src/test-results-flakiness.html",
+        "patchSetId": 5
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1115495
+      },
+      "writtenOn": "2016-11-15T18:37:12Z",
+      "side": 1,
+      "message": "https://github.com/golang/go/wiki/CodeReviewComments#indent-error-flow",
+      "parentUuid": "d0f56c92_2b473998",
       "revId": "bb6aa7b9b86eea31dadcca1c1e23ced40c343a83",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
