@@ -13,11 +13,13 @@ ref.
 import collections
 import logging
 import re
+import signal
 import time
 
 from infra.libs import git2
 from infra.libs.git2 import data
 from infra.libs.git2 import config_ref
+from infra.libs.git2.util import CalledProcessError
 from infra_libs import infra_types
 
 
@@ -472,12 +474,29 @@ def process_repo(repo, cref, git_timeout=None, clock=time):
   return success, synthesized_commits
 
 
-def inner_loop(repo, cref, git_timeout=None, clock=time):
+def fetch_repo(repo, git_timeout, retries, clock):
+  """Tries fetching repository 1 + retries times if prior attempt was killed
+  after git_timeout seconds.
+  """
+  for attempt in xrange(1 + retries):
+    try:
+      return repo.fetch(timeout=git_timeout)
+    except CalledProcessError as e:
+      # On *nix, where Gnumbd is supposed to run, killing process on timeout
+      # should set returncode to -signal.
+      if (attempt < retries and
+          e.returncode in (-signal.SIGKILL, -signal.SIGTERM)):
+        clock.sleep(1 + 2 ** attempt)
+        continue
+      raise
+
+
+def inner_loop(repo, cref, git_timeout=None, git_fetch_retry=5, clock=time):
   """Fetches the config ref and runs single iteration of processing.
 
   Returns:
     tuple (bool success status, list of synthesized commits).
   """
-  repo.fetch(timeout=git_timeout)
+  incremental_fetch_repo(repo, git_timeout, git_fetch_retry, clock)
   cref.evaluate()
   return process_repo(repo, cref, git_timeout=git_timeout, clock=clock)

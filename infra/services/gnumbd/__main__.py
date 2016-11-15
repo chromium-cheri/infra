@@ -19,7 +19,8 @@ from infra_libs import ts_mon
 
 # Return value of parse_args.
 Options = collections.namedtuple(
-    'Options', 'repo loop_opts json_output git_timeout git_init_timeout')
+    'Options',
+    'repo loop_opts json_output git_timeout git_init_timeout git_fetch_retry')
 
 commits_counter = ts_mon.CounterMetric('gnumbd/commit_count',
     description='Number of commits processed by gnumbd')
@@ -45,6 +46,9 @@ def parse_args(args):  # pragma: no cover
                       help='Path to write JSON with results of the run to')
   parser.add_argument('--git_timeout', metavar='SEC', default=300, type=int,
                       help='Timeout for individual git operations. '
+                      'Default %(default)s.')
+  parser.add_argument('--git_fetch_retry', metavar='SEC', default=4, type=int,
+                      help='How many times to retry if git fetch times out. '
                       'Default %(default)s.')
   parser.add_argument('--git_init_timeout', metavar='SEC', default=1800,
                       type=int,
@@ -75,7 +79,7 @@ def parse_args(args):  # pragma: no cover
   loop_opts = outer_loop.process_argparse_options(opts)
 
   return Options(repo, loop_opts, opts.json_output,
-                 opts.git_timeout, opts.git_init_timeout)
+                 opts.git_timeout, opts.git_init_timeout, opts.git_fetch_retry)
 
 
 def main(args):  # pragma: no cover
