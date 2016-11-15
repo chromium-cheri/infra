@@ -22,6 +22,24 @@
       "revId": "adc0fab3a23c2f4df250c150f7d852345d62b6dd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1042a47e_eee41d23",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/elements/som-alert-item.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2016-11-15T22:54:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1042a47e_4e89d10b",
+      "revId": "adc0fab3a23c2f4df250c150f7d852345d62b6dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
