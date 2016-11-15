@@ -16,6 +16,24 @@
       "revId": "bfee5ab5ccc05bcd21afc79ac741b436b00908ec",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1042a47e_6b7f5f55",
+        "filename": "go/mobile_env.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1170419
+      },
+      "writtenOn": "2016-11-15T21:55:56Z",
+      "side": 1,
+      "message": "Hmm, interesting...\n\nI just assumed each arch needed its own clang binary since the NDK is downloaded with a whole bunch. I\u0027ll have to play around with that.",
+      "parentUuid": "1042a47e_8bdf4cf6",
+      "revId": "bfee5ab5ccc05bcd21afc79ac741b436b00908ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
