@@ -153,9 +153,7 @@
       "RECIPE_MODULE[infra::sync_submodules]/resources/deps2submodules.py",
       "--path-prefix",
       "src/",
-      "DEPS",
-      "--extra-submodule",
-      "src/out=https://chromium.googlesource.com/chromium/src/out"
+      "DEPS"
     ],
     "cwd": "[HACK]/foo_builder",
     "name": "deps2submodules"
