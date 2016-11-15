@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d0f56c92_6b75c139",
+        "filename": "recipes/recipe_modules/sync_submodules/api.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1159394
+      },
+      "writtenOn": "2016-11-15T08:13:54Z",
+      "side": 1,
+      "message": "This may be the recipe convention, but noting that this variable is not only the arguments but also the command. Rename?",
+      "range": {
+        "startLine": 98,
+        "startChar": 4,
+        "endLine": 98,
+        "endChar": 24
+      },
+      "revId": "ad56aa975127be427a8e5404cb8b2bf3b35f344a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b028f8c6_6a75b739",
+        "filename": "recipes/recipe_modules/sync_submodules/resources/deps2submodules.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1159394
+      },
+      "writtenOn": "2016-11-15T08:13:54Z",
+      "side": 1,
+      "message": "Please add a comment documenting the format of the arguments. For instance, the extra module values are split on \u0027\u003d\u0027 later.",
+      "range": {
+        "startLine": 69,
+        "startChar": 4,
+        "endLine": 69,
+        "endChar": 47
+      },
+      "revId": "ad56aa975127be427a8e5404cb8b2bf3b35f344a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f0e6f0fd_dc882d0b",
+        "filename": "recipes/recipe_modules/sync_submodules/resources/deps2submodules.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1159394
+      },
+      "writtenOn": "2016-11-15T08:13:54Z",
+      "side": 1,
+      "message": "Please add comment. At least the previous comment for this block of code.",
+      "range": {
+        "startLine": 82,
+        "startChar": 4,
+        "endLine": 82,
+        "endChar": 14
+      },
+      "revId": "ad56aa975127be427a8e5404cb8b2bf3b35f344a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
