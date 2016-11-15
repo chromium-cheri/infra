@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1042a47e_4e89d10b",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/elements/som-alert-item.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2016-11-15T22:20:51Z",
+      "side": 1,
+      "message": "Maybe change to just linkify since ifEnabled doesn\u0027t really make sense anymore with this scheme.",
+      "range": {
+        "startLine": 181,
+        "startChar": 66,
+        "endLine": 181,
+        "endChar": 82
+      },
+      "revId": "adc0fab3a23c2f4df250c150f7d852345d62b6dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
