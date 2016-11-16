@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1042a47e_6442e07b",
+        "filename": "go/src/infra/monitoring/analyzer/analyzer.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 779,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2016-11-16T21:40:49Z",
+      "side": 1,
+      "message": "Please handle errors rather than ignore them.  In this case it\u0027s probably fine to log err and move on (don\u0027t need to return here if err !\u003d nil).",
+      "revId": "af547fce82d8122714811bbbf37bcd0ab56dfb8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
