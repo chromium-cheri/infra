@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "1042a47e_27c57af4",
+        "filename": "go/src/infra/monitoring/analyzer/analyzer.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 778,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2016-11-16T22:22:22Z",
+      "side": 1,
+      "message": "Does Go have a similar concept of None in python?\n\nFindit only returns a list of results if it has found something. Otherwise, it returns an empty list, e.g., for unsupported cases, still running analyses, etc.\n\nIn all such cases, we\u0027d better not request again.",
+      "range": {
+        "startLine": 778,
+        "startChar": 8,
+        "endLine": 778,
+        "endChar": 21
+      },
+      "revId": "af547fce82d8122714811bbbf37bcd0ab56dfb8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1042a47e_6442e07b",
         "filename": "go/src/infra/monitoring/analyzer/analyzer.go",
         "patchSetId": 2
