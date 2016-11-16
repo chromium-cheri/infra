@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1042a47e_2d8c42c6",
+        "filename": "appengine/findit/waterfall/flake/recursive_flake_pipeline.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 370,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2016-11-16T18:21:09Z",
+      "side": 1,
+      "message": "I\u0027m not sure about setting this to None to mark it as invalid, is it being checked somewhere? Is it possible for get_next_run to run into a subsequent stable/frequent region then try to +\u003d 1 this field?",
+      "range": {
+        "startLine": 370,
+        "startChar": 56,
+        "endLine": 370,
+        "endChar": 60
+      },
+      "revId": "16bbf309788406554decec36022c778157ff730c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
