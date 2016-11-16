@@ -1320,7 +1320,7 @@ func TestStepFailureAlerts(t *testing.T) {
 			test := test
 			Convey(test.name, func() {
 				mc.TestResultsValue = &test.testResults
-				alerts, err := a.stepFailureAlerts("tree", test.failures)
+				alerts, err := a.stepFailureAlerts("tree", test.failures, &messages.MasterLocation{URL: *urlParse("https://build.chromium.org/p/fake.master", t)}, "fake.builder", 42, []*messages.FinditResult{})
 				So(alerts, ShouldResemble, test.alerts)
 				So(err, ShouldResemble, test.err)
 			})
