@@ -1,0 +1,266 @@
+
+<!DOCTYPE html>
+<!--
+Chrome Infra’s Graph
+===============
+by Katie Thomas (teams/katthomas)
+http://go/cit-graph
+
+Inspired by http://go/noogler-graph
+by Julio Alegria (teams/alegria)
+
+If you want to collaborate, go to http://go/cit-graph-edit and
+“Fork” the codebin. Please DO NOT edit it directly, FORK it.
+Once you're done, email your version to katthomas@ for revision.
+-->
+
+<meta charset="utf-8">
+<title>Chrome Infra’s Graph</title>
+<link rel="shortcut icon" href="//www.google.com/favicon.ico">
+
+<style>
+  * {
+    margin: 0;
+    padding: 0;
+  }
+  body {
+    background-color: #f1f2f3;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol';
+    text-align: center;
+  }
+  .legend {
+    width: auto;
+    border: solid 1px #ccc;
+    background-color: #eee;
+    padding: 5px 5px 0 0;
+    display: inline-block;
+  }
+</style>
+<script src="https://graphviz.corp.google.com/js"></script>
+
+<body>
+  <h1>
+    Chrome Infra’s Graph
+  </h1>
+  <p>
+    (<a href="http://go/cit-graph">go/cit-graph</a>)
+  </p>
+  <p>
+    <b>Pro tip:</b> Most nodes are also go-links!
+  </p>
+  <br/>
+  <div class="legend">
+    <script type="text/dot" class="dot">//<![CDATA[
+      digraph {
+        graph [bgcolor=transparent rankdir=LR]
+        // Legend
+        node [fontname="Courier" fontsize=10 style=filled shape=note
+              height=0.4]
+        legend [label="Legend:" fillcolor="#00000000" shape=none
+                fontname="Courier-bold" fontsize=12]
+        infra [fillcolor="#4385F4BB"]
+        infra_internal[fillcolor="#EA4335BB"]
+        other [fillcolor="#FEF6E0"]
+        build [fillcolor="#FBE9E7"]
+        luci [fillcolor="#F3E5F5"]
+        external [fillcolor="#34A853BB"]
+        deprecated [style="dashed"]
+        edge [color="#FFFFFF00"]  // Invisible edges
+        legend -> infra -> infra_internal
+        infra_internal -> other
+        other -> build
+        build -> luci
+        luci -> external
+        external -> deprecated
+      }
+      //]]>
+    </script>
+  </div>
+  <br/>
+  <br/>
+  <br/>
+  <script type="text/dot" class="dot">//<![CDATA[
+    digraph {
+      graph [bgcolor=transparent rankdir=TB]
+      node [fontname="Courier" fontsize=12 style=filled height=.6 target="_blank"]
+      gob [label="Git-on-Borg (GoB)" href="http://go/gob" fillcolor="#34A853BB"]
+      cs [label="CodeSearch" href="https://cs.chromium.org" fillcolor="#34A853BB"]
+      gitiles [label="gitiles" href="https://chromium.googlesource.com/" fillcolor="#4385F4BB"]
+      gitcl [label="git cl" fillcolor="#FEF6E0" href="https://commondatastorage.googleapis.com/chrome-infra-docs/flat/depot_tools/docs/html/depot_tools_tutorial.html"]
+      gclient [label="gclient" fillcolor="#FEF6E0" href="https://commondatastorage.googleapis.com/chrome-infra-docs/flat/depot_tools/docs/html/depot_tools_tutorial.html"]
+      buildbucket [label="buildbucket" href="http://go/buildbucket" fillcolor="#4385F4BB"]
+      commitqueue [label="commit_queue (CQ)" href="http://go/commit-queue" fillcolor="#EA4335BB"]
+      gerrit [label="gerrit" href="https://chromium-review.googlesource.com" fillcolor="#FEF6E0"]
+      masters [label="masters" href="" fillcolor="#FBE9E7" href="https://chromium.googlesource.com/chromium/tools/build/+/master/scripts/tools/mastermap.py"]
+      builder [label="builder" fillcolor="#FBE9E7" href=""]
+      slaves [label="slaves"  fillcolor="#FBE9E7" href=""]
+      milo [label="milo/chromium_build" fillcolor="#4385F4BB" href="https://go/luci-milo"]
+      swarming [label="swarming" fillcolor="#4385F4BB" href="http://go/swarming"]
+      recipes [label="recipes" fillcolor="#4385F4BB" href="http://go/recipes"]
+      chromiumstatus [label="chromium-status" href="http://go/chromium-status" fillcolor="#4385F4BB"]
+      sheriffomatic [label="sheriff-o-matic" href="http://go/som" fillcolor="#4385F4BB"]
+      chromiumtryflakes [label="chromium_try_flakes" href="http://chromium-try-flakes.appspot.com/" fontsize="9pt" fillcolor="#4385F4BB"]
+      gatekeeperjson [label="gatekeeper_trees.json" fontsize="10pt" fillcolor="#FBE9E7" href="https://chromium.googlesource.com/chromium/tools/build/+/master/scripts/slave/gatekeeper_trees.json"]
+      gatekeeper [label="gatekeeper" fillcolor="#FBE9E7" href="https://chromium.googlesource.com/chromium/tools/build/+/master/scripts/slave/gatekeeper_ng.py"]
+      trees [label="trees" fillcolor="#FBE9E7"]
+      cbe [label="cbe" href="http://go/chome-build-extract-doc" fillcolor="#EA4335BB"]
+      isolate [label="isolate" fillcolor="#FBE9E7" href="https://github.com/luci/luci-py/tree/master/appengine/isolate"]
+      alertsdispatcher [label="alerts-dispatcher" fillcolor="#4385F4BB" href="https://chromium.googlesource.com/infra/infra/+/master/go/src/infra/monitoring/dispatcher/"]
+      monorail [label="monorail" href="http://go/monorail" fillcolor="#4385F4BB"]
+      goma [label="goma" href="http://go/goma" fillcolor="#34A853BB"]
+      bugdroid [label="bugdroid" href="" fillcolor="#4385F4BB" href="https://chromium.googlesource.com/infra/infra/+/master/infra/services/bugdroid/"]
+      cqstatus [label="cq-status" href="https://chromium-cq-status.appspot.com/" fillcolor="#4385F4BB" fontsize="9pt"]
+      findit [label="findit" fillcolor="#4385F4BB" href="http://findit-for-me.appspot.com/"]
+      gnumbd [label="gnumbd" href="http://go/gnumbd" fillcolor="#4385F4BB"]
+      rietveld [label="rietveld" fillcolor="#EA4335BB" style="dashed"]
+      builderalerts [label="builder-alerts" style="dashed" fillcolor="#4385F4BB"]
+      machineprovider [label="machine_provider" fillcolor="#F3E5F5" href="http://go/machine-provider"]
+      gce [label="GCE Backend" href="http://go/gce-backend" fillcolor="#F3E5F5"]
+      signcla [label="signcla" fillcolor="#34A853BB" fontsize="9pt"]
+      auth [label="chrome-infra-auth" fillcolor="#F3E5F5" fontsize="9pt" href="https://chrome-infra-auth.appspot.com/"]
+      logdog [label="logdog (logging)" href="https://chrome-internal.googlesource.com/infra/infra_internal/+/master/doc/logdog/overview.md" fillcolor="#F3E5F5"]
+      luciconfig [label="luci-config (config provider)" fillcolor="#F3E5F5"]
+      ts_mon [label="ts_mon (timeseries monitoring)" fillcolor="#4385F4BB"]
+      event_mon [label="event_mon (event monitoring)" fillcolor="#4385F4BB"]
+      cloudtail [label="cloudtail (logging)" fillcolor="#4385F4BB"]
+      viceroy [label="viceroy (monitoring front end)" href="https://viceroy.corp.google.com/chrome_infra/" fillcolor="#34A853BB"]
+
+      /********** EDGE LABELS ***********************/
+      node [style=none shape=plaintext height=0.1
+            fontname=none fontsize=11]
+      gob_cs [label="Search code with"]
+      gob_gitiles [label="Browse code with"]
+      gitcl_buildbucket [label="Schedule try job for local change with"]
+      gitcl_gerrit [label="Create/update CL on"]
+      gob_gclient [label="Checkout/configure code with"]
+      gerrit_commitqueue [label="Approve CL for and receive build updates and patches from"]
+      gerrit_rietveld [label="Replaces" weight=0]
+      commitqueue_buildbucket [label="Adds to build queue and monitor for build result on"]
+      buildbucket_masters [label="Make builds available for leasing by"]
+      masters_builder [label="Kick off tasks to"]
+      builder_slaves [label="Give directions to"]
+      slaves_recipes [label="Run"]
+      swarming_recipes [label="Runs and provides results of"]
+      recipes_swarming [label="Trigger new jobs on"]
+      milo_swarming [label="Interface for"]
+      commitqueue_chromiumstatus [label="Checks tree is open for accepting commits on"]
+      commitqueue_gob [label="Commits code to"]
+      gerrit_buildbucket [label="Schedule CQ dry run and get build status"]
+      swarming_isolate [label="Reads from"]
+      trees_masters [label="Are collections of"]
+      cbe_masters [label="Caches build and log data from"]
+      chromiumstatus_gatekeeper [label="Updates tree status from"]
+      gatekeeperjson_trees [label="Defines the"]
+      gatekeeper_trees [label="Opens and closes the"]
+      gatekeeper_cbe [label="Monitors logs from"]
+      chromiumstatus_sheriffomatic [label="Provide build status for"]
+      sheriffomatic_alertsdispatcher [label="Receives alerts from"]
+      alertsdispatcher_cbe [label="Monitors build logs on"]
+      sheriffomatic_monorail [label="Get bug queue from"]
+      buildbucket_swarming [label="Schedules tasks on"]
+      alertsdispatcher_builderalerts [label="Replaces"]
+      gob_gnumbd [label="Polled for new commits and rev # added by"]
+      recipes_goma [label="Compile code with"]
+      gob_bugdroid [label="Polled for bug updates by"]
+      bugdroid_monorail [label="Update bugs"]
+      commitqueue_cqstatus [label="Updates status on" fontsize="9pt"]
+      recipes_isolate [label="Cache binaries on"]
+      sheriffomatic_findit [label="Find guilty CL"]
+      cqstatus_chromiumtryflakes [label="Expose flakey try build failures for" fontsize="9pt"]
+      swarming_machineprovider [label="Requests VMs from"]
+      //commitqueue_luciconfig [label="Fetches projects with CQ config from" fontsize="9pt"]
+      commitqueue_signcla [label="Checks if contributor has a signed CLA on" fontsize="9pt"]
+      commitqueue_auth [label="Requests committer lists from" fontsize="9pt"]
+      machineprovider_gce [label="Leases VMs managed by"]
+      //gce_luciconfig [label="Gets config from"]
+
+      /************* EDGES **************************/
+      gob -> gob_cs -> cs
+      gob -> gob_gitiles -> gitiles
+      gitcl -> gitcl_gerrit -> gerrit
+      gob -> gob_gclient -> gclient
+      gerrit -> gerrit_commitqueue -> commitqueue
+      gerrit -> gerrit_rietveld -> rietveld
+      commitqueue -> commitqueue_buildbucket
+      commitqueue_buildbucket -> buildbucket
+      buildbucket -> buildbucket_masters -> masters
+      masters -> masters_builder -> builder
+      builder -> builder_slaves -> slaves
+      slaves -> slaves_recipes -> recipes
+      milo -> milo_swarming -> swarming
+      swarming -> swarming_recipes -> recipes
+      recipes -> recipes_swarming -> swarming
+      commitqueue -> commitqueue_chromiumstatus -> chromiumstatus
+      gob -> commitqueue_gob -> commitqueue [dir=back]
+      gerrit -> gerrit_buildbucket -> buildbucket
+      cbe -> cbe_masters -> masters
+      swarming -> swarming_isolate -> isolate
+      chromiumstatus -> chromiumstatus_gatekeeper -> gatekeeper
+      gatekeeper -> gatekeeper_cbe -> cbe
+      chromiumstatus -> chromiumstatus_sheriffomatic -> sheriffomatic
+      sheriffomatic -> sheriffomatic_alertsdispatcher -> alertsdispatcher 
+      alertsdispatcher -> alertsdispatcher_cbe -> cbe
+      sheriffomatic -> sheriffomatic_monorail -> monorail
+      buildbucket -> buildbucket_swarming -> swarming
+      alertsdispatcher -> alertsdispatcher_builderalerts -> builderalerts
+      gob -> gob_gnumbd -> gnumbd
+      recipes -> recipes_goma -> goma
+      gob -> gob_bugdroid -> bugdroid
+      bugdroid -> bugdroid_monorail -> monorail
+      commitqueue -> commitqueue_cqstatus -> cqstatus
+      trees -> trees_masters -> masters
+      gatekeeper -> gatekeeper_trees -> trees
+      gatekeeperjson -> gatekeeperjson_trees -> trees
+      recipes -> recipes_isolate -> isolate
+      sheriffomatic -> sheriffomatic_findit -> findit
+      cqstatus -> cqstatus_chromiumtryflakes -> chromiumtryflakes
+      swarming -> swarming_machineprovider -> machineprovider
+      //commitqueue -> commitqueue_luciconfig -> luciconfig
+      commitqueue -> commitqueue_signcla -> signcla
+      commitqueue -> commitqueue_auth -> auth
+      machineprovider -> machineprovider_gce -> gce
+      //gce -> gce_luciconfig -> luciconfig
+      gitcl -> gitcl_buildbucket -> buildbucket
+
+      // Some ordering
+      { rank=same; milo; milo_swarming; swarming; recipes; swarming_recipes;}
+      //{ rank=same; cs; gitiles;}
+      { rank=same; gerrit; gerrit_commitqueue; commitqueue; commitqueue_chromiumstatus; chromiumstatus; monorail}
+      { rank=same; gob; gnumbd; gob_gnumbd; }
+      { rank=same; trees; cbe; builderalerts; }
+      { rank=same; chromiumtryflakes; gatekeeperjson; gatekeeper; alertsdispatcher; }
+
+      subgraph cluster_depottools {
+        color=black;
+        gitcl; gclient;
+        label = "depot_tools";
+      }
+
+      subgraph cluster_buildbot {
+        color=black;
+        { masters; masters_builder; builder; builder_slaves; slaves;}
+        label = "Buildbot";
+      }
+      
+      edge [color="#FFFFFF00"]  // Invisible edges
+      logdog -> luciconfig
+      luciconfig -> ts_mon
+      ts_mon -> event_mon
+      event_mon -> cloudtail
+      cloudtail -> viceroy
+      subgraph cluster_ubiquitous {
+        color=black;
+        { logdog; luciconfig; ts_mon; event_mon; cloudtail; viceroy;}
+        label = "Used by many services";
+      }
+
+    }
+    //]]>
+  </script>
+  <br/>
+  <br/>
+  <br/>
+  <p>
+    Feedback? Improvements? Ideas? Email me: <a href="https://mail.google.com/mail/?view=cm&fs=1&to=katthomas%2bgraph@google.com&su=Chrome+Infra+Graph" target="_blank">katthomas@</a><br/>
+    View source to learn how to collaborate.
+  </p>
