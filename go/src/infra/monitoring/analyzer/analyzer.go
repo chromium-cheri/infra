@@ -574,7 +574,7 @@ func (a *Analyzer) builderStepAlerts(tree string, master *messages.MasterLocatio
 		return nil, []error{fmt.Errorf("while getting findit results: %s", err)}
 	}
 
-	importantAlerts, err := a.stepFailureAlerts(tree, importantFailures)
+	importantAlerts, err := a.stepFailureAlerts(tree, importantFailures, master, builderName, latestBuild, finditResults)
 	if err != nil {
 		return nil, []error{err}
 	}
@@ -593,7 +593,7 @@ func (a *Analyzer) builderStepAlerts(tree string, master *messages.MasterLocatio
 			break
 		}
 
-		as, err := a.stepFailureAlerts(tree, failures)
+		as, err := a.stepFailureAlerts(tree, failures, master, builderName, buildNum, []*messages.FinditResult{})
 		if err != nil {
 			errs = append(errs, err)
 		}
@@ -747,7 +747,7 @@ func (a *Analyzer) stepFailures(master *messages.MasterLocation, builderName str
 
 // stepFailureAlerts returns alerts generated from step failures. It applies filtering
 // logic specified in the gatekeeper config to ignore some failures.
-func (a *Analyzer) stepFailureAlerts(tree string, failures []*messages.BuildStep) ([]messages.Alert, error) {
+func (a *Analyzer) stepFailureAlerts(tree string, failures []*messages.BuildStep, master *messages.MasterLocation, builderName string, bID int64, finditResults []*messages.FinditResult) ([]messages.Alert, error) {
 	filteredFailures := []*messages.BuildStep{}
 
 	for _, failure := range failures {
@@ -773,6 +773,11 @@ func (a *Analyzer) stepFailureAlerts(tree string, failures []*messages.BuildStep
 	// Might not need full capacity buffer, since some failures are ignored below.
 	rs := make(chan res, len(filteredFailures))
 	reasons := a.reasonFinder(a.Reader, filteredFailures)
+
+	// Query Findit results if not exist.
+	if len(finditResults) == 0 {
+		finditResults, _ = a.Reader.Findit(master, builderName, bID, []string{})
+	}
 
 	scannedFailures := []*messages.BuildStep{}
 	for i, failure := range filteredFailures {
@@ -832,8 +837,6 @@ func (a *Analyzer) stepFailureAlerts(tree string, failures []*messages.BuildStep
 
 			// Read Findit results and add information to the revisions that Findit suspects.
 			regRanges := a.regrangeFinder(f.Build)
-
-			finditResults, _ := a.Reader.Findit(f.Master, f.Build.BuilderName, f.Build.Number, []string{})
 			finditSuspectedCLs := map[string][]*messages.SuspectCL{}
 			saveFinditResultInMap(finditResults, f.Step.Name, finditSuspectedCLs)
 
