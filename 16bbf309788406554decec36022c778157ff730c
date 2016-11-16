@@ -22,6 +22,30 @@
       "revId": "16bbf309788406554decec36022c778157ff730c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1042a47e_0ded0646",
+        "filename": "appengine/findit/waterfall/flake/recursive_flake_pipeline.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 370,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2016-11-16T18:29:44Z",
+      "side": 1,
+      "message": "flakiness_algorithm_results_dict[\u0027stables_first\u0027] will only +1 when flakiness_algorithm_results_dict[\u0027stables_first\u0027] \u003d\u003d 0 (line 329). But here we are at the flaky section which means either flakiness_algorithm_results_dict[\u0027flakes_first\u0027] \u003e 0 or it\u0027s set to None.",
+      "parentUuid": "1042a47e_2d8c42c6",
+      "range": {
+        "startLine": 370,
+        "startChar": 56,
+        "endLine": 370,
+        "endChar": 60
+      },
+      "revId": "16bbf309788406554decec36022c778157ff730c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
