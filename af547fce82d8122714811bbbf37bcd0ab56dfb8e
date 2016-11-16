@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "1042a47e_e7a6f2f5",
+        "filename": "go/src/infra/monitoring/analyzer/analyzer.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 778,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2016-11-16T22:32:17Z",
+      "side": 1,
+      "message": "If an analysis is still running, Findit will return a result saying it\u0027s running, and as we planned, we will also return something for cases where Findit doesn\u0027t find anything or it doesn\u0027t support the failure/configuration. \n\nThis check is mainly for not important failures (failures not from the latest build).",
+      "parentUuid": "1042a47e_27c57af4",
+      "range": {
+        "startLine": 778,
+        "startChar": 8,
+        "endLine": 778,
+        "endChar": 21
+      },
+      "revId": "af547fce82d8122714811bbbf37bcd0ab56dfb8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1042a47e_6442e07b",
         "filename": "go/src/infra/monitoring/analyzer/analyzer.go",
         "patchSetId": 2
