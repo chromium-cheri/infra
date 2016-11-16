@@ -87,6 +87,24 @@
       "revId": "f675dea1a735424e225afa874dcc960951028ea1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1042a47e_6d13ea7e",
+        "filename": "go/src/infra/monitoring/analyzer/official_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1148599
+      },
+      "writtenOn": "2016-11-16T18:27:53Z",
+      "side": 1,
+      "message": "Sorry, forgot to upload a new patchset.",
+      "parentUuid": "1042a47e_800d6221",
+      "revId": "f675dea1a735424e225afa874dcc960951028ea1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
