@@ -1,0 +1,153 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1042a47e_45b40c1a",
+        "filename": "infra/tools/restart/__main__.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1131920
+      },
+      "writtenOn": "2016-11-16T03:30:10Z",
+      "side": 1,
+      "message": "No need for the parens here",
+      "revId": "be522dd0a3be9d308c3f92e3a40b8255d7b590af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1042a47e_6512e840",
+        "filename": "infra/tools/restart/restart.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1131920
+      },
+      "writtenOn": "2016-11-16T03:30:10Z",
+      "side": 1,
+      "message": "type\u003dstr is the default - you can remove it here and elsewhere",
+      "range": {
+        "startLine": 88,
+        "startChar": 43,
+        "endLine": 88,
+        "endChar": 51
+      },
+      "revId": "be522dd0a3be9d308c3f92e3a40b8255d7b590af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1042a47e_a51cf052",
+        "filename": "infra/tools/restart/restart.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1131920
+      },
+      "writtenOn": "2016-11-16T03:30:10Z",
+      "side": 1,
+      "message": "2 newlines between top-level function definitions.  Elsewhere too.",
+      "revId": "be522dd0a3be9d308c3f92e3a40b8255d7b590af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1042a47e_e5fd58c1",
+        "filename": "infra/tools/restart/restart.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1131920
+      },
+      "writtenOn": "2016-11-16T03:30:10Z",
+      "side": 1,
+      "message": "4-space indentation",
+      "range": {
+        "startLine": 130,
+        "startChar": 4,
+        "endLine": 130,
+        "endChar": 9
+      },
+      "revId": "be522dd0a3be9d308c3f92e3a40b8255d7b590af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1042a47e_450b6c05",
+        "filename": "infra/tools/restart/restart.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1131920
+      },
+      "writtenOn": "2016-11-16T03:30:10Z",
+      "side": 1,
+      "message": "Convention in this file seems to be to use single-quotes",
+      "range": {
+        "startLine": 136,
+        "startChar": 16,
+        "endLine": 136,
+        "endChar": 17
+      },
+      "revId": "be522dd0a3be9d308c3f92e3a40b8255d7b590af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1042a47e_85f454d9",
+        "filename": "infra/tools/restart/restart.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1131920
+      },
+      "writtenOn": "2016-11-16T03:30:10Z",
+      "side": 1,
+      "message": "Just return this list, don\u0027t assign it to a temporary",
+      "range": {
+        "startLine": 138,
+        "startChar": 2,
+        "endLine": 138,
+        "endChar": 13
+      },
+      "revId": "be522dd0a3be9d308c3f92e3a40b8255d7b590af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1042a47e_05e844f5",
+        "filename": "infra/tools/restart/restart.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1131920
+      },
+      "writtenOn": "2016-11-16T03:30:10Z",
+      "side": 1,
+      "message": "Thanks for the docstring :)",
+      "range": {
+        "startLine": 143,
+        "startChar": 2,
+        "endLine": 160,
+        "endChar": 5
+      },
+      "revId": "be522dd0a3be9d308c3f92e3a40b8255d7b590af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
