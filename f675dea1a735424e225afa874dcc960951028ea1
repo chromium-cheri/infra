@@ -69,6 +69,24 @@
       "revId": "f675dea1a735424e225afa874dcc960951028ea1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1042a47e_800d6221",
+        "filename": "go/src/infra/monitoring/analyzer/official_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2016-11-16T05:16:35Z",
+      "side": 1,
+      "message": "I don\u0027t see that reflected in the latest patchset.",
+      "parentUuid": "1042a47e_ba3c0fd8",
+      "revId": "f675dea1a735424e225afa874dcc960951028ea1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
