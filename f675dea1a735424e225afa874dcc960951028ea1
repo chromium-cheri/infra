@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "1042a47e_da3e3bec",
+        "filename": "go/src/infra/monitoring/analyzer/analyzer.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 724,
+      "author": {
+        "id": 1148599
+      },
+      "writtenOn": "2016-11-16T01:41:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1042a47e_bf888ab2",
+      "revId": "f675dea1a735424e225afa874dcc960951028ea1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1042a47e_ffd97286",
         "filename": "go/src/infra/monitoring/analyzer/official_test.go",
         "patchSetId": 2
@@ -30,6 +48,24 @@
       "writtenOn": "2016-11-15T17:39:11Z",
       "side": 1,
       "message": "will this mess up other tests if you don\u0027t reset getVersionNumber back to the original implementation?  I\u0027ve used this mocking pattern in tests myself but I\u0027m not sure it\u0027s such a good idea.  Would it be too much work to construct analyzer state that contained a build with a Version: string in a Configure step?",
+      "revId": "f675dea1a735424e225afa874dcc960951028ea1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1042a47e_ba3c0fd8",
+        "filename": "go/src/infra/monitoring/analyzer/official_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1148599
+      },
+      "writtenOn": "2016-11-16T01:41:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1042a47e_ffd97286",
       "revId": "f675dea1a735424e225afa874dcc960951028ea1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
