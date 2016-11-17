@@ -42,8 +42,15 @@ handlers:
   script: main.api_application
   secure: always
 
-- url: /.*
-  script: main.default_web_application
+# PubSub push endpoint.
+- url: /_ah/push-handlers/crash/.*
+  script: main.crash_frontend_web_application
+  secure: always
+  login: admin
+
+# Web UI pages.
+- url: /crash/.*
+  script: main.crash_frontend_web_application
   secure: always
 
 includes:
