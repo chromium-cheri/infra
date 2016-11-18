@@ -2,6 +2,52 @@
   "comments": [
     {
       "key": {
+        "uuid": "b0355864_858924b8",
+        "filename": "appengine/findit/waterfall/flake/recursive_flake_pipeline.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 335,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2016-11-18T20:38:34Z",
+      "side": 1,
+      "message": "What if the rerun has the following results? (S\u003dstable, F\u003dflaky)\n\n(old build) S, S, S, S, S, S, S, S, F, F, S, F, F (starting point)\n\nstables_first \u003d 0, but should we stop going back to the old builds in such cases?",
+      "range": {
+        "startLine": 335,
+        "startChar": 14,
+        "endLine": 335,
+        "endChar": 15
+      },
+      "revId": "16bbf309788406554decec36022c778157ff730c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b0355864_652f40a0",
+        "filename": "appengine/findit/waterfall/flake/recursive_flake_pipeline.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 366,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2016-11-18T20:38:34Z",
+      "side": 1,
+      "message": "wording nit: \"on and off\" is not that clear to new contributors.",
+      "range": {
+        "startLine": 366,
+        "startChar": 24,
+        "endLine": 366,
+        "endChar": 35
+      },
+      "revId": "16bbf309788406554decec36022c778157ff730c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1042a47e_2d8c42c6",
         "filename": "appengine/findit/waterfall/flake/recursive_flake_pipeline.py",
         "patchSetId": 2
@@ -37,6 +83,29 @@
       "side": 1,
       "message": "flakiness_algorithm_results_dict[\u0027stables_first\u0027] will only +1 when flakiness_algorithm_results_dict[\u0027stables_first\u0027] \u003d\u003d 0 (line 329). But here we are at the flaky section which means either flakiness_algorithm_results_dict[\u0027flakes_first\u0027] \u003e 0 or it\u0027s set to None.",
       "parentUuid": "1042a47e_2d8c42c6",
+      "range": {
+        "startLine": 370,
+        "startChar": 56,
+        "endLine": 370,
+        "endChar": 60
+      },
+      "revId": "16bbf309788406554decec36022c778157ff730c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b0355864_05f994cf",
+        "filename": "appengine/findit/waterfall/flake/recursive_flake_pipeline.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 370,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2016-11-18T20:38:34Z",
+      "side": 1,
+      "message": "Will this cause issue for comparison in #332 above?",
       "range": {
         "startLine": 370,
         "startChar": 56,
