@@ -16,6 +16,24 @@
       "revId": "49805d685a8ab567679b5318fa77fd1d4e69d403",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b0e71824_b2efe090",
+        "filename": "infra/tools/restart/restart.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 366,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2016-11-18T12:00:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "70eda006_b0efd890",
+      "revId": "49805d685a8ab567679b5318fa77fd1d4e69d403",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
