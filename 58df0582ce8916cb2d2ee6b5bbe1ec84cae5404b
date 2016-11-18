@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "1042a47e_30502921",
+        "filename": "appengine/monorail/features/hotlistissues.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1167775
+      },
+      "writtenOn": "2016-11-18T22:43:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eb799f3f_7a7da51f",
+      "revId": "58df0582ce8916cb2d2ee6b5bbe1ec84cae5404b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "eb799f3f_b4f9e610",
         "filename": "appengine/monorail/static/js/tracker/render-hotlist-table.js",
         "patchSetId": 4
@@ -53,6 +71,24 @@
     },
     {
       "key": {
+        "uuid": "1042a47e_b02559c2",
+        "filename": "appengine/monorail/static/js/tracker/render-hotlist-table.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1167775
+      },
+      "writtenOn": "2016-11-18T22:43:53Z",
+      "side": 1,
+      "message": "Fixed. The first time the page is visited, the table was not sorted by \u0027rank\u0027. So drag and drop was disabled until the user clicked \u0027Sort Up/Down\u0027 under the \u0027rank\u0027 column. I\u0027ve changed it now so that the table is already sorted by \u0027rank\u0027 the first time the page is visited. Drag and drop should be enabled by default now.",
+      "parentUuid": "eb799f3f_5ab8e979",
+      "revId": "58df0582ce8916cb2d2ee6b5bbe1ec84cae5404b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "eb799f3f_143a3ae1",
         "filename": "appengine/monorail/templates/features/hotlist-issues-body.ezt",
         "patchSetId": 4
@@ -70,6 +106,24 @@
     },
     {
       "key": {
+        "uuid": "1042a47e_5047b56d",
+        "filename": "appengine/monorail/templates/features/hotlist-issues-body.ezt",
+        "patchSetId": 4
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1167775
+      },
+      "writtenOn": "2016-11-18T22:43:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eb799f3f_143a3ae1",
+      "revId": "58df0582ce8916cb2d2ee6b5bbe1ec84cae5404b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "eb799f3f_54ef6244",
         "filename": "appengine/monorail/templates/features/hotlist-issues-body.ezt",
         "patchSetId": 4
@@ -81,6 +135,24 @@
       "writtenOn": "2016-11-09T22:18:45Z",
       "side": 1,
       "message": "I don\u0027t think you want this to post to /_/clientmon.do :)",
+      "revId": "58df0582ce8916cb2d2ee6b5bbe1ec84cae5404b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1042a47e_90413d59",
+        "filename": "appengine/monorail/templates/features/hotlist-issues-body.ezt",
+        "patchSetId": 4
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1167775
+      },
+      "writtenOn": "2016-11-18T22:43:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eb799f3f_54ef6244",
       "revId": "58df0582ce8916cb2d2ee6b5bbe1ec84cae5404b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
