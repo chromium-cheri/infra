@@ -171,6 +171,10 @@ func getTrooperAlerts(c context.Context) ([]byte, error) {
 	alerts := []*TrooperAlert{}
 
 	for _, t := range trees {
+		if t.Name == "trooper" {
+			continue
+		}
+
 		q := datastore.NewQuery("AlertsJSON")
 		q = q.Ancestor(datastore.MakeKey(c, "Tree", t.Name))
 		q = q.Order("-Date")
