@@ -1,0 +1,118 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b0355864_8e5b7871",
+        "filename": "go/src/infra/appengine/test-results/frontend/builders.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1148599
+      },
+      "writtenOn": "2016-11-21T21:17:27Z",
+      "side": 1,
+      "message": "document",
+      "range": {
+        "startLine": 74,
+        "startChar": 5,
+        "endLine": 74,
+        "endChar": 15
+      },
+      "revId": "3629a44dd60200b49213bfa9b5af82993b73bf15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b0355864_302e4ac0",
+        "filename": "go/src/infra/appengine/test-results/frontend/builders.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1148599
+      },
+      "writtenOn": "2016-11-21T21:17:27Z",
+      "side": 1,
+      "message": "should this return a list?",
+      "range": {
+        "startLine": 81,
+        "startChar": 5,
+        "endLine": 81,
+        "endChar": 22
+      },
+      "revId": "3629a44dd60200b49213bfa9b5af82993b73bf15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b0355864_d064beca",
+        "filename": "go/src/infra/appengine/test-results/frontend/builders.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1148599
+      },
+      "writtenOn": "2016-11-21T21:17:27Z",
+      "side": 1,
+      "message": "why do you count first?",
+      "revId": "3629a44dd60200b49213bfa9b5af82993b73bf15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b0355864_f3746c3f",
+        "filename": "go/src/infra/appengine/test-results/frontend/builders.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1148599
+      },
+      "writtenOn": "2016-11-21T21:17:27Z",
+      "side": 1,
+      "message": "This is a long expiration. SOM would like a shorter expiration, I think. Will this data only get refreshed once an hour?",
+      "revId": "3629a44dd60200b49213bfa9b5af82993b73bf15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b0355864_33e094b1",
+        "filename": "go/src/infra/appengine/test-results/frontend/builders_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1148599
+      },
+      "writtenOn": "2016-11-21T21:17:27Z",
+      "side": 1,
+      "message": "Sounds like a bug?",
+      "revId": "3629a44dd60200b49213bfa9b5af82993b73bf15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b0355864_b3d4a4d8",
+        "filename": "go/src/infra/appengine/test-results/frontend/builders_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1148599
+      },
+      "writtenOn": "2016-11-21T21:17:27Z",
+      "side": 1,
+      "message": "We\u0027re doing an actual http request?\n\nWhy not just call the function directly?",
+      "revId": "3629a44dd60200b49213bfa9b5af82993b73bf15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
