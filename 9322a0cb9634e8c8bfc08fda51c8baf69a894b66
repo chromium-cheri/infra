@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d0dd6c5f_74095e4e",
+        "filename": "appengine/chromium_try_flakes/handlers/flake_issues.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2016-11-22T16:20:23Z",
+      "side": 1,
+      "message": "what does \"last\" mean? Isn\u0027t it the change to which this issue transitively deduplicates to % dedup loop, which results in None?",
+      "range": {
+        "startLine": 230,
+        "startChar": 13,
+        "endLine": 230,
+        "endChar": 17
+      },
+      "revId": "9322a0cb9634e8c8bfc08fda51c8baf69a894b66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f0e0b014_957726b1",
+        "filename": "appengine/chromium_try_flakes/handlers/flake_issues.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2016-11-22T16:20:23Z",
+      "side": 1,
+      "message": "the",
+      "range": {
+        "startLine": 237,
+        "startChar": 58,
+        "endLine": 237,
+        "endChar": 59
+      },
+      "revId": "9322a0cb9634e8c8bfc08fda51c8baf69a894b66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b0e71824_75f04220",
+        "filename": "appengine/chromium_try_flakes/handlers/flake_issues.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2016-11-22T16:20:23Z",
+      "side": 1,
+      "message": "isn\u0027t second part of the condition sufficient by itself?",
+      "range": {
+        "startLine": 242,
+        "startChar": 26,
+        "endLine": 242,
+        "endChar": 30
+      },
+      "revId": "9322a0cb9634e8c8bfc08fda51c8baf69a894b66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "70eda006_b37242c1",
+        "filename": "appengine/chromium_try_flakes/handlers/flake_issues.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 417,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2016-11-22T16:20:23Z",
+      "side": 1,
+      "message": "do you care if this takes long time? AFAIU, put() is blocking, so if you have long chain, that may take some time, potentially ending in a timeout.",
+      "range": {
+        "startLine": 417,
+        "startChar": 6,
+        "endLine": 417,
+        "endChar": 42
+      },
+      "revId": "9322a0cb9634e8c8bfc08fda51c8baf69a894b66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
