@@ -25,6 +25,24 @@
     },
     {
       "key": {
+        "uuid": "50f25ce7_b574683e",
+        "filename": "appengine/chromium_try_flakes/handlers/flake_issues.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2016-11-22T16:30:06Z",
+      "side": 1,
+      "message": "Yes, it is. Updated description a little.",
+      "parentUuid": "d0dd6c5f_74095e4e",
+      "revId": "9322a0cb9634e8c8bfc08fda51c8baf69a894b66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f0e0b014_957726b1",
         "filename": "appengine/chromium_try_flakes/handlers/flake_issues.py",
         "patchSetId": 3
@@ -42,6 +60,24 @@
         "endLine": 237,
         "endChar": 59
       },
+      "revId": "9322a0cb9634e8c8bfc08fda51c8baf69a894b66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "30496802_0133cc28",
+        "filename": "appengine/chromium_try_flakes/handlers/flake_issues.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2016-11-22T16:30:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f0e0b014_957726b1",
       "revId": "9322a0cb9634e8c8bfc08fda51c8baf69a894b66",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -71,6 +107,24 @@
     },
     {
       "key": {
+        "uuid": "70eda006_535af63d",
+        "filename": "appengine/chromium_try_flakes/handlers/flake_issues.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2016-11-22T16:30:06Z",
+      "side": 1,
+      "message": "Good point. Done.",
+      "parentUuid": "b0e71824_75f04220",
+      "revId": "9322a0cb9634e8c8bfc08fda51c8baf69a894b66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "70eda006_b37242c1",
         "filename": "appengine/chromium_try_flakes/handlers/flake_issues.py",
         "patchSetId": 3
@@ -88,6 +142,24 @@
         "endLine": 417,
         "endChar": 42
       },
+      "revId": "9322a0cb9634e8c8bfc08fda51c8baf69a894b66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "50f25ce7_95796438",
+        "filename": "appengine/chromium_try_flakes/handlers/flake_issues.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 417,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2016-11-22T16:30:06Z",
+      "side": 1,
+      "message": "Not likely. First of all, we find last issue in the chain and then update all flakes pointing at the first issue. Secondly, I haven\u0027t seen more than a dozes of flakes point at the same issue, so this should be done under 2-3 minutes. Timeout is 10 minutes because it\u0027s a task queue job.",
+      "parentUuid": "70eda006_b37242c1",
       "revId": "9322a0cb9634e8c8bfc08fda51c8baf69a894b66",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
