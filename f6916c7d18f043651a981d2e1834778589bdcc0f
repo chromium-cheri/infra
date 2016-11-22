@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7014c0d4_d8ab8d6e",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/elements/som-rev-range.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2016-11-22T19:33:48Z",
+      "side": 1,
+      "message": "This space here doesn\u0027t seem to show up in the UI for some reason.",
+      "range": {
+        "startLine": 32,
+        "startChar": 20,
+        "endLine": 32,
+        "endChar": 22
+      },
+      "revId": "f6916c7d18f043651a981d2e1834778589bdcc0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7014c0d4_d8470d1d",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/elements/som-rev-range.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2016-11-22T19:33:48Z",
+      "side": 1,
+      "message": "Add some sort of spacing between these two elements so that they don\u0027t look like they\u0027re running up against each other.",
+      "revId": "f6916c7d18f043651a981d2e1834778589bdcc0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
