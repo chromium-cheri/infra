@@ -62,6 +62,10 @@ def _HasFirstTimeFailure(tests, build_number):
   return False
 
 
+def _GetTryJobResultFromFirstFailure():
+  return None
+
+
 class StartTryJobOnDemandPipeline(BasePipeline):
 
   # Arguments number differs from overridden method - pylint: disable=W0221
@@ -77,6 +81,7 @@ class StartTryJobOnDemandPipeline(BasePipeline):
         heuristic_result, force_try_job)
 
     if not need_try_job:
+      _GetTryJobResultFromFirstFailure()
       return
 
     try_job_type = failure_info['failure_type']
