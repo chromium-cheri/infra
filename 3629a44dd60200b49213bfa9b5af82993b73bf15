@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "70eda006_93b17e97",
+        "filename": "go/src/infra/appengine/test-results/frontend/builders.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2016-11-22T12:25:41Z",
+      "side": 1,
+      "message": "Why were these imports moved down here? AFAIK, they should belong with the other standard lib imports at the top.",
+      "revId": "3629a44dd60200b49213bfa9b5af82993b73bf15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b0355864_8e5b7871",
         "filename": "go/src/infra/appengine/test-results/frontend/builders.go",
         "patchSetId": 1
@@ -65,6 +82,40 @@
     },
     {
       "key": {
+        "uuid": "70eda006_13beae62",
+        "filename": "go/src/infra/appengine/test-results/frontend/builders.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2016-11-22T12:25:41Z",
+      "side": 1,
+      "message": "Why is this necessary considering that you use project-distinct query in getRecentTests?",
+      "revId": "3629a44dd60200b49213bfa9b5af82993b73bf15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "70eda006_73b73a89",
+        "filename": "go/src/infra/appengine/test-results/frontend/builders.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2016-11-22T12:25:41Z",
+      "side": 1,
+      "message": "Is there any reason why using %v is better than WithError? This is not a request to change this line - I am just curious why you made the change.",
+      "revId": "3629a44dd60200b49213bfa9b5af82993b73bf15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b0355864_f3746c3f",
         "filename": "go/src/infra/appengine/test-results/frontend/builders.go",
         "patchSetId": 1
@@ -76,6 +127,24 @@
       "writtenOn": "2016-11-21T21:17:27Z",
       "side": 1,
       "message": "This is a long expiration. SOM would like a shorter expiration, I think. Will this data only get refreshed once an hour?",
+      "revId": "3629a44dd60200b49213bfa9b5af82993b73bf15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "70eda006_53b43682",
+        "filename": "go/src/infra/appengine/test-results/frontend/builders.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2016-11-22T12:25:41Z",
+      "side": 1,
+      "message": "AFAIK this is only for list of builders on test-results... does SoM read it via some endpoint? And it shouldn\u0027t be changing that frequently...",
+      "parentUuid": "b0355864_f3746c3f",
       "revId": "3629a44dd60200b49213bfa9b5af82993b73bf15",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
