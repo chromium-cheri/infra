@@ -26,9 +26,8 @@
     });
 
     test('does not render if no status app exists', function(done) {
-      element.tree = 'faketree';
+      element.statusApp = '';
       flush(function () {
-        assert.equal(false, element._hasStatusApp);
         assert.equal(false, element._hasError);
         assert.equal(true, element._hideNotice);
 
@@ -39,7 +38,7 @@
     });
 
     test('does not render if tree is open', function(done) {
-      element.tree = 'chromium';
+      element.statusApp = 'https://chromium-status.appspot.com';
 
       server.respondWith(
         'GET',
@@ -53,7 +52,6 @@
       server.respond();
 
       flush(function () {
-        assert.equal(true, element._hasStatusApp);
         assert.equal(false, element._hasError);
         assert.equal(true, element._hideNotice);
         assert.equal(false, element._isClosed);
@@ -66,7 +64,7 @@
     });
 
     test('renders if tree closed', function(done) {
-      element.tree = 'chromium';
+      element.statusApp = 'https://chromium-status.appspot.com';
 
       server.respondWith(
         'GET',
@@ -80,7 +78,6 @@
       server.respond();
 
       flush(function () {
-        assert.equal(true, element._hasStatusApp);
         assert.equal(false, element._hideNotice);
         assert.equal(true, element._isClosed);
 
@@ -95,7 +92,7 @@
     });
 
     test('shows error on response error', function(done) {
-      element.tree = 'chromium';
+      element.statusApp = 'https://chromium-status.appspot.com';
 
       server.respondWith(
         'GET',
@@ -109,7 +106,6 @@
       server.respond();
 
       flush(function () {
-        assert.equal(true, element._hasStatusApp);
         assert.equal(true, element._hideNotice);
 
         assert.equal(true, element.$.treeClosed.hidden);

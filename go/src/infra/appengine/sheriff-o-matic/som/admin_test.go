@@ -27,11 +27,9 @@ func TestRenderSettingsPage(t *testing.T) {
 		})
 
 		tree := &Tree{
-			Name:          "oak",
-			DisplayName:   "Great Oaakk",
-			BugQueueLabel: "test",
-			AlertStreams:  []string{"hello", "world"},
-			HelpLink:      "http://google.com/",
+			Name:         "oak",
+			DisplayName:  "Great Oaakk",
+			AlertStreams: []string{"hello", "world"},
 		}
 
 		So(datastore.Put(c, tree), ShouldBeNil)
@@ -40,17 +38,15 @@ func TestRenderSettingsPage(t *testing.T) {
 		Convey("Fields", func() {
 			fields, err := settingsUIPage.Fields(s, c)
 			So(err, ShouldBeNil)
-			So(len(fields), ShouldEqual, 4)
+			So(len(fields), ShouldEqual, 2)
 		})
 
 		Convey("ReadSettings", func() {
 			settings, err := settingsUIPage.ReadSettings(s, c)
 			So(err, ShouldBeNil)
-			So(len(settings), ShouldEqual, 4)
+			So(len(settings), ShouldEqual, 2)
 			So(settings["Trees"], ShouldEqual, "oak:Great Oaakk")
-			So(settings["BugQueueLabels"], ShouldEqual, "oak:test")
 			So(settings["AlertStreams-oak"], ShouldEqual, "hello,world")
-			So(settings["HelpLink-oak"], ShouldEqual, "http://google.com/")
 		})
 	})
 }
@@ -143,103 +139,6 @@ func TestWriteAllValues(t *testing.T) {
 				So(datastore.Get(c, tree), ShouldBeNil)
 				So(tree.DisplayName, ShouldEqual, "Oak")
 				So(tree.AlertStreams, ShouldResemble, []string(nil))
-			})
-		})
-
-		Convey("splitBugQueueLabels", func() {
-			Convey("single", func() {
-				labelMap, err := splitBugQueueLabels(c, "oak:thing")
-				So(err, ShouldBeNil)
-
-				So(labelMap["oak"], ShouldEqual, "thing")
-			})
-
-			Convey("mutiple", func() {
-				labelMap, err := splitBugQueueLabels(c, "oak:thing,maple:syrup,haha:haha")
-				So(err, ShouldBeNil)
-
-				So(labelMap["oak"], ShouldEqual, "thing")
-				So(labelMap["maple"], ShouldEqual, "syrup")
-				So(labelMap["haha"], ShouldEqual, "haha")
-			})
-		})
-
-		Convey("update BugQueueLabel", func() {
-			tree := &Tree{
-				Name:          "oak",
-				DisplayName:   "Oak",
-				BugQueueLabel: "test",
-			}
-
-			So(datastore.Put(c, tree), ShouldBeNil)
-			datastore.GetTestable(c).CatchupIndexes()
-
-			Convey("basic", func() {
-				values := map[string]string{
-					"BugQueueLabels": "oak:thing",
-				}
-				err := writeAllValues(c, values)
-				So(err, ShouldBeNil)
-				datastore.GetTestable(c).CatchupIndexes()
-
-				So(datastore.Get(c, tree), ShouldBeNil)
-				So(tree.Name, ShouldEqual, "oak")
-				So(tree.DisplayName, ShouldEqual, "Oak")
-				So(tree.BugQueueLabel, ShouldEqual, "thing")
-			})
-
-			Convey("remove label", func() {
-				values := map[string]string{
-					"BugQueueLabels": "oak:",
-				}
-				err := writeAllValues(c, values)
-				So(err, ShouldBeNil)
-				datastore.GetTestable(c).CatchupIndexes()
-
-				So(datastore.Get(c, tree), ShouldBeNil)
-				So(tree.Name, ShouldEqual, "oak")
-				So(tree.DisplayName, ShouldEqual, "Oak")
-				So(tree.BugQueueLabel, ShouldEqual, "")
-			})
-		})
-
-		Convey("update HelpLink", func() {
-			tree := &Tree{
-				Name:          "oak",
-				DisplayName:   "Oak",
-				HelpLink:      "Mwuhaha",
-				BugQueueLabel: "ShouldNotChange",
-			}
-
-			So(datastore.Put(c, tree), ShouldBeNil)
-			datastore.GetTestable(c).CatchupIndexes()
-
-			Convey("basic", func() {
-				values := map[string]string{
-					"HelpLink-oak": "http://google.com",
-				}
-				err := writeAllValues(c, values)
-				So(err, ShouldBeNil)
-				datastore.GetTestable(c).CatchupIndexes()
-
-				So(datastore.Get(c, tree), ShouldBeNil)
-				So(tree.DisplayName, ShouldEqual, "Oak")
-				So(tree.HelpLink, ShouldEqual, "http://google.com")
-				So(tree.BugQueueLabel, ShouldEqual, "ShouldNotChange")
-			})
-
-			Convey("delete", func() {
-				values := map[string]string{
-					"HelpLink-oak": "",
-				}
-				err := writeAllValues(c, values)
-				So(err, ShouldBeNil)
-				datastore.GetTestable(c).CatchupIndexes()
-
-				So(datastore.Get(c, tree), ShouldBeNil)
-				So(tree.DisplayName, ShouldEqual, "Oak")
-				So(tree.HelpLink, ShouldEqual, "")
-				So(tree.BugQueueLabel, ShouldEqual, "ShouldNotChange")
 			})
 		})
 	})

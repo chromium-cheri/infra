@@ -125,7 +125,17 @@
     });
 
     test('renders tree groups for troopers', function(done) {
+      let res = new window.Response('{}', {
+        status: 200,
+        headers: {
+          'Content-type': 'application/json',
+        }
+      });
+
+      window.fetch.returns(Promise.resolve(res));
       element._path = '/trooper';
+      assert.isTrue(window.fetch.calledOnce);
+
       element.set(['_alertsData', 'test'], [{
           'key': 'something',
           'severity': 2,
@@ -233,12 +243,23 @@
 
   suite('navigation', function() {
     setup(function() {
+      let res = new window.Response('{}', {
+        status: 200,
+        headers: {
+          'Content-type': 'application/json',
+        }
+      });
+
+      window.fetch.returns(Promise.resolve(res));
       element.$.url.path = '/chromium';
+      assert.isTrue(window.fetch.calledOnce);
+
       element.$.drawer.selectedAlertsGroup = 'chromium';
     });
 
     test('sync iron-page-url to alertsGroup and drawer selection', function(done) {
       element.$.url.path = '/chromium.perf';
+
       flush(function() {
         assert.equal('chromium.perf', element._tree);
         assert.equal('chromium.perf', element.$.drawer.tree);
@@ -246,10 +267,69 @@
       });
     });
 
-    test('sync drawer selection to alertsGroup to iron-page-url', function() {
+    test('sync drawer selection to alertsGroup to iron-page-url', function(done) {
       element.$.drawer.path = '/chromium.perf';
-      assert.equal('/chromium.perf', element.$.url.path);
-      assert.equal('chromium.perf', element._tree);
+      flush(function() {
+        assert.equal('/chromium.perf', element.$.url.path);
+        assert.equal('chromium.perf', element._tree);
+        done();
+      });
+    });
+  });
+
+  suite('tree config', function() {
+    test('loads tree config', function(done) {
+      element._treeConfig = {};
+
+      let config = {
+        'bugLabel': 'test',
+        'hasBugQueue': false,
+        'statusApp': '',
+        'notice': 'Developers, remember to write tests',
+        'rotationName': 'testing'
+      };
+
+      let res = new window.Response(JSON.stringify(config), {
+        status: 200,
+        headers: {
+          'Content-type': 'application/json',
+        }
+      });
+
+      window.fetch.returns(Promise.resolve(res));
+      element.$.url.path = '/faketree';
+      assert.isTrue(window.fetch.calledOnce);
+
+      flush(function() {
+        assert.equal('test', element._treeConfig.bugLabel);
+        assert.equal(false, element._treeConfig.hasBugQueue);
+        assert.equal('', element._treeConfig.statusApp);
+        assert.equal('Developers, remember to write tests',
+          element._treeConfig.notice);
+        assert.equal('testing', element._treeConfig.rotationName);
+        done();
+      });
+    });
+
+    test('tree config load fails', function(done) {
+      let res = new window.Response(null, {
+        status: 500,
+        headers: {
+          'Content-type': 'application/json',
+        }
+      });
+
+      window.fetch.returns(Promise.resolve(res));
+      element.$.url.path = '/blahtree';
+
+      flush(function() {
+        assert.equal('', element._treeConfig.bugLabel);
+        assert.equal(false, element._treeConfig.hasBugQueue);
+        assert.equal('', element._treeConfig.statusApp);
+        assert.equal('',element._treeConfig.notice);
+        assert.equal('', element._treeConfig.rotationName);
+        done();
+      });
     });
   });
 

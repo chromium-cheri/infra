@@ -52,6 +52,7 @@
 
       // Bug queue gets unhidden when we switch to a tree with a bug queue label
       element.bugQueueLabel = 'test';
+      element.hasBugQueue = true;
       assert.equal(false, element.$.main.hidden);
 
       element._bugQueueJson = {

@@ -76,6 +76,7 @@
           type: String,
           observer: '_changeBugQueueLabel',
         },
+        hasBugQueue: Boolean,
         _bugQueueJson: {
           type: Object,
           value: null,
@@ -89,9 +90,9 @@
           value: false,
         },
         _hideBugQueue: {
-          type:Boolean,
+          type: Boolean,
           value: true,
-          computed: '_computeHideBugQueue(bugQueueLabel)',
+          computed: '_computeHideBugQueue(hasBugQueue, bugQueueLabel)',
         },
         _isTrooperQueue: {
           type: Boolean,
@@ -114,10 +115,9 @@
         });
       },
 
-      _computeHideBugQueue: function(bugQueueLabel) {
+      _computeHideBugQueue: function(hasBugQueue, bugQueueLabel) {
         // No loading or empty message is shown unless a bug queue exists.
-        return !bugQueueLabel || bugQueueLabel === ''
-          || bugQueueLabel === 'Performance-Sheriff-BotHealth';
+        return !hasBugQueue || !bugQueueLabel || bugQueueLabel === '';
       },
 
       _computeIsTrooperQueue: function(bugQueueLabel) {

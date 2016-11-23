@@ -6,6 +6,7 @@
 <link rel="import" href="../bower_components/iron-icons/iron-icons.html">
 <link rel="import" href="../bower_components/iron-location/iron-location.html">
 <link rel="import" href="../bower_components/iron-pages/iron-pages.html">
+<link rel="import" href="../bower_components/marked-element/marked-element.html">
 <link rel="import" href="../bower_components/paper-badge/paper-badge.html">
 <link rel="import" href="../bower_components/paper-button/paper-button.html">
 <link rel="import" href="../bower_components/paper-drawer-panel/paper-drawer-panel.html">
@@ -95,7 +96,7 @@
       .notification {
         box-sizing: border-box;
         width: 100%;
-        padding: 8px 10px;
+        padding: 0px 10px;
         margin: 5px auto 10px;
         border: 1px solid #666;
         border-radius: 5px;
@@ -185,28 +186,18 @@
           </div>
           <paper-spinner id="fetchingAlerts" active="[[_fetchingAlerts]]"></paper-spinner>
         </paper-toolbar>
-        <som-annotations id="annotations" annotations="{{annotations}}" bug-queue-label="[[_bugQueueLabel]]"
+        <som-annotations id="annotations" annotations="{{annotations}}" bug-label="[[_treeConfig.bugLabel]]"
           local-state="{{localState}}" user="{{user}}" xsrf-token="{{xsrfToken}}"></som-annotations>
         <iron-pages attr-for-selected='id' selected="[[_selectedPage]]" class="flex layout vertical">
           <div id="alertsList" class="page-body">
             <div class="list-item">
-              <som-tree-status tree="[[_tree]]" id="treeStatus"></som-tree-status>
-              <div class="notification" hidden$="[[_isTrooperPage]]">
-                Start at the top and try to clear all the alerts. For additional guidance, see:
-                <span hidden="[[!_helpLink]]">
-                  <a href="[[_helpLink]]" target="_blank">[[_treeDisplayName]] Help</a>
-                </span>
-                <span hidden="[[_helpLink]]">
-                  <a href="/help-som">The Help Page</a>
-                </span>
-              </div>
-              <div class="notification" hidden$="[[!_isTrooperPage]]">
-                Troopers, don't forget to check <a href="http://go/trooper-pagers" target="_blank">go/trooper-pagers</a>
-                and <a href="http://go/trooper-alerts" target="_blank">go/trooper-alerts</a> as well.
-                For additional guidance, see: <a href="http://go/trooper" target="_blank">The Trooper Playbook</a>
-              </div>
+              <som-tree-status status-app="[[_treeConfig.statusApp]]" id="treeStatus"></som-tree-status>
+              <marked-element class="notification markdown-html" hidden$="[[!_treeConfig.notice]]" markdown="[[_treeConfig.notice]]"></marked-element>
             </div>
-            <som-bug-queue id="bugQueue" bug-queue-label="[[_bugQueueLabel]]" tree-display-name="[[_treeDisplayName]]"></som-bug-queue>
+            <som-bug-queue id="bugQueue"
+              bug-queue-label="[[_treeConfig.bugLabel]]"
+              has-bug-queue="[[_treeConfig.hasBugQueue]]"
+              tree-display-name="[[_treeDisplayName]]"></som-bug-queue>
             <div id="alertsListInner">
               <h2 class="header">[[_treeDisplayName]] Failure Alerts (<a href="/help-som">Help?</a>)</h2>
               <div id="fetchAlertsError" hidden=[[!_fetchAlertsError]]>[[_fetchAlertsError]]</div>
@@ -315,10 +306,6 @@
           type: Date,
           computed: '_computeLastUpdated(_alertsTimes.*)',
         },
-        _bugQueueLabel: {
-          type: Array,
-          computed: '_computeBugQueueLabel(_tree, _trees)',
-        },
         _fetchAlertsError: String,
         _fetchingAlerts: {
           type: Boolean,
@@ -364,6 +351,10 @@
           type: String,
           computed: '_computeTree(_path)',
           observer: '_treeChanged',
+        },
+        _treeConfig: {
+          type: Object,
+          value: function() { return {}; },
         },
         _treeDisplayName: {
           type: String,
@@ -421,33 +412,7 @@
         this.async(this._refreshAsync, refreshDelayMs);
       },
 
-      ////////////////////// Alerts and path ///////////////////////////
-
-      _alertsChanged: function(alerts) {
-        if (alerts && alerts.length > 0) {
-          document.title = '(' + alerts.length + ') Sheriff-o-Matic';
-        } else {
-          document.title = 'Sheriff-o-Matic';
-        }
-      },
-
-      _computeBugQueueLabel: function(tree, trees) {
-        if (tree in trees) {
-          return trees[tree].bug_queue_label;
-        }
-        return '';
-      },
-
-      _computeHelpLink: function(tree, trees) {
-        if (tree in trees) {
-          return trees[tree].help_link;
-        }
-        return '';
-      },
-
-      _computeIsTrooperPage: function(tree) {
-        return tree === 'trooper';
-      },
+      ////////////////////// Tree Data ///////////////////////////
 
       _computeTree: function(path) {
         let pathParts = path.split('/');
@@ -472,9 +437,48 @@
         return tree;
       },
 
-      _treeChanged: function() {
+      _treeChanged: function(tree) {
         this._alertsData = {};
         this._fetchedAlerts = false;
+
+        // Set these all possible values to blank defaults. Otherwise, there's
+        // weirdness with the paths.
+        this._treeConfig = {
+          'bugLabel': '',
+          'hasBugQueue': false,
+          'statusApp': '',
+          'notice': '',
+          'rotationName': ''
+        };
+
+        if (!(tree in this._staticPages)) {
+
+          fetch('/elements/config/' + this._tree + '.json'
+          ).then(jsonParsePromise).then((response) => {
+            this._treeConfig = response;
+          });
+        }
+      },
+
+      ////////////////////// Alerts and path ///////////////////////////
+
+      _alertsChanged: function(alerts) {
+        if (alerts && alerts.length > 0) {
+          document.title = '(' + alerts.length + ') Sheriff-o-Matic';
+        } else {
+          document.title = 'Sheriff-o-Matic';
+        }
+      },
+
+      _computeHelpLink: function(tree, trees) {
+        if (tree in trees) {
+          return trees[tree].help_link;
+        }
+        return '';
+      },
+
+      _computeIsTrooperPage: function(tree) {
+        return tree === 'trooper';
       },
 
       _computeAlertsGroups: function(tree, trees) {

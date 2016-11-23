@@ -30,12 +30,6 @@ func (settingsUIPage) Fields(c context.Context) ([]settings.UIField, error) {
 			Type:  settings.UIFieldText,
 			Help:  "Trees listed in SOM. Comma separated values. treeA,treeB",
 		},
-		{
-			ID:    "BugQueueLabels",
-			Title: "Bug Queue Labels",
-			Type:  settings.UIFieldText,
-			Help:  "Bug queue label for each tree. treeA:queueA,treeB:queueB",
-		},
 	}
 
 	q := datastore.NewQuery("Tree")
@@ -50,12 +44,6 @@ func (settingsUIPage) Fields(c context.Context) ([]settings.UIField, error) {
 			Type:  settings.UIFieldText,
 			Help:  "Alert streams for this tree. Defaults to tree name if blank. streamA,streamB",
 		})
-		fields = append(fields, settings.UIField{
-			ID:    fmt.Sprintf("HelpLink-%s", t.Name),
-			Title: fmt.Sprintf("%s Help Link", t.DisplayName),
-			Type:  settings.UIFieldText,
-			Help:  "A link to help documentation for this tree. ie. a playbook",
-		})
 	}
 
 	return fields, nil
@@ -66,20 +54,15 @@ func (settingsUIPage) ReadSettings(c context.Context) (map[string]string, error)
 	results := []*Tree{}
 	datastore.GetAll(c, q, &results)
 	trees := make([]string, len(results))
-	queues := make([]string, len(results))
-
 	values := make(map[string]string)
 
 	for i, t := range results {
 		trees[i] = fmt.Sprintf("%s:%s", t.Name, t.DisplayName)
-		queues[i] = fmt.Sprintf("%s:%s", t.Name, t.BugQueueLabel)
 
 		values[fmt.Sprintf("AlertStreams-%s", t.Name)] = strings.Join(t.AlertStreams, ",")
-		values[fmt.Sprintf("HelpLink-%s", t.Name)] = t.HelpLink
 	}
 
 	values["Trees"] = strings.Join(trees, ",")
-	values["BugQueueLabels"] = strings.Join(queues, ",")
 
 	return values, nil
 }
@@ -123,21 +106,6 @@ func initializeTrees(c context.Context, treeStr string) ([]*Tree, error) {
 	return trees, nil
 }
 
-// bugQueueLabels format is treeA:queueA,treeB:queueB
-func splitBugQueueLabels(c context.Context, bugQueueLabels string) (map[string]string, error) {
-	result := make(map[string]string)
-	queueLabels := strings.Split(bugQueueLabels, ",")
-	for _, label := range queueLabels {
-		split := strings.Split(label, ":")
-		if len(split) != 2 {
-			return nil, fmt.Errorf("invalid bugQueueLabels: %q", bugQueueLabels)
-		}
-		result[split[0]] = split[1]
-	}
-
-	return result, nil
-}
-
 func writeAllValues(c context.Context, values map[string]string) error {
 	trees := []*Tree{}
 	if treeStr, ok := values["Trees"]; ok {
@@ -158,31 +126,13 @@ func writeAllValues(c context.Context, values map[string]string) error {
 		datastore.GetAll(c, q, &trees)
 	}
 
-	labels := make(map[string]string)
-	if bugQueueLabels, ok := values["BugQueueLabels"]; ok && bugQueueLabels != "" {
-		// Split the bug queue labels first and write later to help minimize writes
-		l, err := splitBugQueueLabels(c, bugQueueLabels)
-		if err != nil {
-			return err
-		}
-		labels = l
-	}
-
 	for _, t := range trees {
-		if bugQueueLabel, ok := labels[t.Name]; ok {
-			t.BugQueueLabel = bugQueueLabel
-		}
-
 		if alertStreams, ok := values[fmt.Sprintf("AlertStreams-%s", t.Name)]; ok {
 			if alertStreams != "" {
 				t.AlertStreams = strings.Split(alertStreams, ",")
 			} else {
 				t.AlertStreams = []string(nil)
 			}
-		}
-
-		if helpLink, ok := values[fmt.Sprintf("HelpLink-%s", t.Name)]; ok {
-			t.HelpLink = helpLink
 		}
 
 		// Try to do only write per tree each save.

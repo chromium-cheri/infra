@@ -24,17 +24,17 @@
     </style>
     <iron-ajax
       id="treeStatus"
-      url="[[_statusUrl]]/current?format=json"
+      url="[[statusApp]]/current?format=json"
       handle-as="json"
       last-error="{{_statusErrorJson}}"
       last-response="{{_statusJson}}"
       debounce-duration="300"></iron-ajax>
     <div id="error" hidden$="[[!_hasError]]">
-      Error fetching tree status from <a href="[[_statusUrl]]" target="_blank">[[_statusUrl]]</a>
+      Error fetching tree status from <a href="[[statusApp]]" target="_blank">[[statusApp]]</a>
     </div>
     <div id="treeClosed" hidden$="[[_hideNotice]]">
       <som-formatted-text text="[[_message]]"></som-formatted-text>
-      by <a href="mailto:[[_email]]">[[_username]]</a> on [[_time]] (<a href="[[_statusUrl]]" target="_blank">More</a>)
+      by <a href="mailto:[[_email]]">[[_username]]</a> on [[_time]] (<a href="[[statusApp]]" target="_blank">More</a>)
     </div>
   </template>
   <script>
@@ -45,38 +45,22 @@
       is: 'som-tree-status',
 
       properties: {
-        tree: {
+        statusApp: {
           type: String,
           observer: 'refresh',
         },
         _hasError: {
           type: Boolean,
-          computed: '_computeHasError(_hasStatusApp, _statusErrorJson)',
+          computed: '_computeHasError(statusApp, _statusErrorJson)',
           value: false,
-        },
-        _hasStatusApp: {
-          type: Boolean,
-          computed: '_computeHasStatusApp(tree, _statusApps)',
         },
         _hideNotice: {
           type: Boolean,
-          computed: '_computeHideNotice(_hasStatusApp, _isClosed, _hasError)',
+          computed: '_computeHideNotice(statusApp, _isClosed, _hasError)',
           value: true,
-        },
-        _statusApps: {
-          type: Object,
-          value: {
-            'chromium': 'https://chromium-status.appspot.com',
-            'chromiumos': 'https://chromiumos-status.appspot.com',
-            'trooper': 'https://infra-status.appspot.com/',
-          },
         },
         _statusErrorJson: Object,
         _statusJson: Object,
-        _statusUrl: {
-          type: String,
-          computed: '_computeStatusUrl(tree, _statusApps)',
-        },
         // Processed JSON data
         _email: {
           type: String,
@@ -102,30 +86,18 @@
       },
 
       refresh: function() {
-        if (!this._hasStatusApp) {
+        if (!this.statusApp) {
           return;
         }
         this.$.treeStatus.generateRequest();
       },
 
-      _computeHasError: function(hasStatusApp, json) {
-        return hasStatusApp && !!json && Object.keys(json).length > 0;
+      _computeHasError: function(statusApp, json) {
+        return statusApp && !!json && Object.keys(json).length > 0;
       },
 
-      _computeHasStatusApp: function(tree, statusApps) {
-        return tree in statusApps;
-      },
-
-      _computeHideNotice: function(hasStatusApp, isClosed, hasError) {
-        return !hasStatusApp || !isClosed || hasError;
-      },
-
-      _computeStatusUrl: function(tree, statusApps) {
-        if (!this._hasStatusApp) {
-          return '';
-        }
-
-        return statusApps[tree];
+      _computeHideNotice: function(statusApp, isClosed, hasError) {
+        return !statusApp || !isClosed || hasError;
       },
 
       // Processing JSON data for display
