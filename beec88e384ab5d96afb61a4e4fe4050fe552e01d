@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6d08671c_c11d782b",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/elements/som-annotations.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2016-11-23T23:38:29Z",
+      "side": 1,
+      "message": "can you move this into a behavior so other elements can use it too?  If we don\u0027t have any other POSTs elsewhere in the code, just make it a TODO?",
+      "revId": "beec88e384ab5d96afb61a4e4fe4050fe552e01d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6d08671c_21de742a",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 357,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2016-11-23T23:38:29Z",
+      "side": 1,
+      "message": "extra newline",
+      "revId": "beec88e384ab5d96afb61a4e4fe4050fe552e01d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
