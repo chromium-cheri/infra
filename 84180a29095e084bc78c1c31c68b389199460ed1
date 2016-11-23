@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d0a56c1c_4b104571",
+        "filename": "appengine/chromium_try_flakes/main.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2016-11-23T13:54:38Z",
+      "side": 1,
+      "message": "Apparently, this fails in tests, since APPLICATION_ID is not defined in os.env when this module gets imported. I wonder how this can be fixed without a major refactoring.",
+      "revId": "84180a29095e084bc78c1c31c68b389199460ed1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
