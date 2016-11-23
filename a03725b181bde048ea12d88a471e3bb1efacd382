@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6d08671c_a1e72464",
+        "filename": "appengine/monorail/features/features_bizobj.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2016-11-23T23:27:41Z",
+      "side": 1,
+      "message": "lower. (period)",
+      "range": {
+        "startLine": 58,
+        "startChar": 52,
+        "endLine": 58,
+        "endChar": 57
+      },
+      "revId": "a03725b181bde048ea12d88a471e3bb1efacd382",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6d08671c_81a780f3",
+        "filename": "appengine/monorail/features/rerankhotlist.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2016-11-23T23:27:41Z",
+      "side": 1,
+      "message": "ugh. It would be much nicer if the SplitHotlistIssueRanks behavior was the same in either case. I guess we have existing data already for ranked issue dependencies, and that prevents us from just making it so?",
+      "range": {
+        "startLine": 130,
+        "startChar": 48,
+        "endLine": 130,
+        "endChar": 55
+      },
+      "revId": "a03725b181bde048ea12d88a471e3bb1efacd382",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
