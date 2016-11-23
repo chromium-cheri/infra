@@ -39,6 +39,7 @@ def CreateHotlistTableData(mr, hotlist_issues, profiler, services):
     harmonized_config = tracker_bizobj.HarmonizeConfigs(config_list)
 
   with profiler.Phase('Checking issue permissions and getting ranks'):
+    print hotlist_issues
     allowed_issues = FilterIssues(mr, issues_list, services)
     sorted_ranks = sorted(
         [hotlist_issue.rank for hotlist_issue in hotlist_issues])
@@ -58,7 +59,7 @@ def CreateHotlistTableData(mr, hotlist_issues, profiler, services):
     sortable_fields.update(
         {'rank': lambda issue: issue_ranks[issue.issue_id]})
     if not mr.sort_spec:
-      mr.sort_spec = '-rank'
+      mr.sort_spec = 'rank'
     sorted_issues = sorting.SortArtifacts(
         mr, allowed_issues, harmonized_config, sortable_fields,
         username_cols=tracker_constants.USERNAME_COLS,

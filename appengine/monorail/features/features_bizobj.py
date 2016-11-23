@@ -15,8 +15,10 @@ from framework import framework_bizobj
 from framework import urls
 from proto import features_pb2
 
+
 def GetOwnerIds(hotlist):
   return hotlist.owner_ids
+
 
 def UsersInvolvedInHotlists(hotlists):
   result = set()
@@ -26,10 +28,24 @@ def UsersInvolvedInHotlists(hotlists):
     result.update(hotlist.follower_ids)
   return result
 
+
 def UserOwnsHotlist(hotlist, effective_ids):
   return not effective_ids.isdisjoint(hotlist.owner_ids or set())
+
 
 def UserIsInHotlist(hotlist, effective_ids):
   return (UserOwnsHotlist(hotlist, effective_ids) or
           not effective_ids.isdisjoint(hotlist.editor_ids or set()) or
           not effective_ids.isdisjoint(hotlist.follower_ids or set()))
+
+
+def SplitHotlistIssueRanks(target_iid, split_above, iid_rank_pairs):
+  iid_rank_pairs.reverse()
+  offset = int(not split_above)
+  for i, (issue_id, _) in enumerate(iid_rank_pairs):
+    if issue_id == target_iid:
+      return iid_rank_pairs[:i + offset], iid_rank_pairs[i + offset:]
+  logging.error(
+      'Target issue %r was not found in the list of issue_id rank pairs',
+                target_iid)
+  return iid_rank_pairs, []
