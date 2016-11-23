@@ -19,6 +19,7 @@ sys.path.insert(0, os.path.join(THIRD_PARTY_DIR, 'test_results'))
 sys.path.insert(0, os.path.join(THIRD_PARTY_DIR, 'time_functions'))
 sys.path.insert(0, os.path.join(THIRD_PARTY_DIR, 'uritemplate'))
 
+from google.appengine.api import app_identity
 from handlers.cron_dispatch import CronDispatch
 from handlers.index import Index
 from handlers.post_comment import PostComment
@@ -39,5 +40,6 @@ handlers = [
 ]
 
 app = webapp2.WSGIApplication(handlers, debug=True)
-gae_ts_mon.initialize(app)
+is_staging = app_identity.get_application_id().endswith('-staging')
+gae_ts_mon.initialize(app, is_enabled_fn=lambda: not is_staging)
 gae_event_mon.initialize('flakiness_pipeline')
