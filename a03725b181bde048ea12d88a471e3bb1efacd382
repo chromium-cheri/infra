@@ -25,6 +25,24 @@
     },
     {
       "key": {
+        "uuid": "6d08671c_0c228717",
+        "filename": "appengine/monorail/features/features_bizobj.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1167775
+      },
+      "writtenOn": "2016-11-23T23:45:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6d08671c_a1e72464",
+      "revId": "a03725b181bde048ea12d88a471e3bb1efacd382",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6d08671c_81a780f3",
         "filename": "appengine/monorail/features/rerankhotlist.py",
         "patchSetId": 5
@@ -42,6 +60,24 @@
         "endLine": 130,
         "endChar": 55
       },
+      "revId": "a03725b181bde048ea12d88a471e3bb1efacd382",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6d08671c_6c1343d5",
+        "filename": "appengine/monorail/features/rerankhotlist.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1167775
+      },
+      "writtenOn": "2016-11-23T23:45:51Z",
+      "side": 1,
+      "message": "Can you clarify what you mean by \u0027SplitHotlistIssueRanks behavior\u0027. I also don\u0027t know what \u0027existing data\u0027 for ranked issue dependencies is. \n\nSplitHotlistIssueRanks would not need to be changed if Hotlist issues were also allowed to be reranked when they are sorted High to Low. When calling it we would just give \u0027mr.split_above\u0027 instead of \u0027not mr.split_above\u0027. If \u0027behavior\u0027 means what I think it means then I think it would be the same in either case.",
+      "parentUuid": "6d08671c_81a780f3",
       "revId": "a03725b181bde048ea12d88a471e3bb1efacd382",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
