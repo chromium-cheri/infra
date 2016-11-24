@@ -4,12 +4,6 @@
 
 import os
 
-APP_DIR = os.path.dirname(os.path.abspath(__file__))
-import google
-
-google.__path__.insert(
-  0, os.path.join(APP_DIR, 'components', 'third_party', 'protobuf', 'google'))
-
 from components import config
 from components import ereporter2
 from components import utils
