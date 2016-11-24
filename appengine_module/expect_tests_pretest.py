@@ -8,6 +8,11 @@
 import os
 import sys
 
+# Fix the AppEngine SDK omission of declaring 'google' as a namespace
+# package.
+# google_path = os.path.abspath(google.__file__)
+# __import__('pkg_resources').fixup_namespace_packages(google_path)
+
 
 def _fix_sys_path_for_appengine(pretest_filename):
   infra_base_dir = os.path.abspath(pretest_filename)

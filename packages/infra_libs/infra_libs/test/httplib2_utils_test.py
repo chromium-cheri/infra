@@ -14,7 +14,7 @@ from infra_libs import ts_mon
 
 import httplib2
 import mock
-import oauth2client.client
+from oauth2client.service_account import ServiceAccountCredentials
 
 
 DATA_DIR = os.path.join(os.path.dirname(os.path.realpath(__file__)), 'data')
@@ -75,28 +75,29 @@ class GetSignedJwtAssertionCredentialsTest(unittest.TestCase):
     creds = infra_libs.get_signed_jwt_assertion_credentials(
       'valid_creds.json',
       service_accounts_creds_root=DATA_DIR)
-    self.assertIsInstance(creds,
-                          oauth2client.client.SignedJwtAssertionCredentials)
+    self.assertIsInstance(creds, ServiceAccountCredentials)
     # A default scope must be provided, we don't care which one
-    self.assertTrue(creds.scope)
+    self.assertFalse(creds.create_scoped_required())
 
   def test_valid_credentials_with_scope_as_string(self):
     creds = infra_libs.get_signed_jwt_assertion_credentials(
       'valid_creds.json',
       scope='repo',
       service_accounts_creds_root=DATA_DIR)
-    self.assertIsInstance(creds,
-                          oauth2client.client.SignedJwtAssertionCredentials)
-    self.assertIn('repo', creds.scope)
+    self.assertIsInstance(creds, ServiceAccountCredentials)
+    # Warning: use of internal variable. There is no official API to
+    # extract the scope from credentials anymore.
+    self.assertIn('repo', creds._scopes)
 
   def test_valid_credentials_with_scope_as_list(self):
     creds = infra_libs.get_signed_jwt_assertion_credentials(
       'valid_creds.json',
       scope=['gist'],
       service_accounts_creds_root=DATA_DIR)
-    self.assertIsInstance(creds,
-                          oauth2client.client.SignedJwtAssertionCredentials)
-    self.assertIn('gist', creds.scope)
+    self.assertIsInstance(creds, ServiceAccountCredentials)
+    # Warning: use of internal variable. There is no official API to
+    # extract the scope from credentials anymore.
+    self.assertIn('gist', creds._scopes)
 
   # Only test one malformed case and rely on LoadJsonCredentialsTest
   # for the other cases.

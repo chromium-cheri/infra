@@ -13,7 +13,7 @@ import sys
 import time
 
 import httplib2
-import oauth2client.client
+from oauth2client.service_account import ServiceAccountCredentials
 
 from googleapiclient import errors
 from infra_libs.ts_mon.common import http_metrics
@@ -36,7 +36,7 @@ class AuthError(Exception):
 
 def load_service_account_credentials(credentials_filename,
                                      service_accounts_creds_root=None):
-  """Loads and validate a credential JSON file.
+  """Loads and validates a credential JSON file.
 
   Example of a well-formatted file:
     {
@@ -122,8 +122,7 @@ def get_signed_jwt_assertion_credentials(credentials_filename,
     credentials_filename,
     service_accounts_creds_root=service_accounts_creds_root)
 
-  return oauth2client.client.SignedJwtAssertionCredentials(
-    key['client_email'], key['private_key'], scope)
+  return ServiceAccountCredentials.from_json_keyfile_dict(key, scope)
 
 
 def get_authenticated_http(credentials_filename,

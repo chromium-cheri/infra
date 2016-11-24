@@ -35,4 +35,4 @@ main_handlers = [
 ]
 
 app = webapp2.WSGIApplication(main_handlers, debug=True)
-gae_ts_mon.initialize()
+gae_ts_mon.initialize(app)

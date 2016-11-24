@@ -60,16 +60,16 @@
     'rev': 'cb7238ec2ca715f95479c9863a12dd58e488a705',
   },
   'google_api_python_client': {
-    'version': '1.4.2',
+    'version': '1.5.5',
     'build': '0',
     'repo': 'external/github.com/google/google-api-python-client',
-    'rev': 'd83246e69b22f084d1ae92da5897572a4a4eb03d',
+    'rev': 'f19307d2079e3c3854cac887f059655a66c49896',
   },
   'httplib2': {
-    'version': '0.9',
+    'version': '0.9.2',
     'build': '0',
     'repo': 'external/github.com/jcgregorio/httplib2',
-    'rev': '7d1b88a3cf34774242bf4c0578c09c0092bb05d8',
+    'rev': 'cf631a73e2f3f43897b65206127ced82382d35f5',
   },
   'idna': {
     'version': '2.1',
@@ -79,10 +79,10 @@
     'implicit': True,  # Required by cryptography
   },
   'infra_libs': {
-    'version': '1.1.0',
+    'version': '1.1.1',
     'build': '0',
     'repo': 'infra/infra/packages/infra_libs',
-    'rev': 'b078b02f877c3ca56367c525f15e1e5e47ef84da',
+    'rev': '2e1efa4db050681e384539ccb9d69f59f4dbf563',
   },
   'ipaddress': {
     'version': '1.0.16',
@@ -118,10 +118,10 @@
     # Required to run/test some appengine apps locally
   },
   'oauth2client': {
-    'version': '1.4.12',
+    'version': '4.0.0',
     'build': '0',
     'repo': 'external/github.com/google/oauth2client',
-    'rev': 'f46290a33418bd18308af27e519db95a51b0136c',
+    'rev': 'a731be362014d61630044c46495c5b750437ab88',
   },
   'pyOpenSSL': {
     'version': '0.14',
@@ -130,23 +130,23 @@
     'rev': '496f40dca9a47c0f1dfe0cd841256485708c8442',
   },
   'protobuf': {
-    'version': '2.6.0',
+    'version': '3.0.0',
     'build': '0',
     'repo': 'external/github.com/google/protobuf',
-    'rev': '629a556879cc84e0f52546f0484b65b72ce44fe8',
+    'rev': 'e8ae137c96444ea313485ed1118c5e43b2099cf1',
   },
   'pyasn1': {
-    'version': '0.1.7',
+    'version': '0.1.9',
     'build': '0',
     'repo': 'external/github.com/etingof/pyasn1',
-    'rev': '4181b2379eeae3d6fd9f4f76d0e6ae3789ed56e7',
+    'rev': '7c8e89be2f81cf879d1c8b2bd471c10a1ce8ed7e',
     'implicit': True,  # Required by oauth2client
   },
   'pyasn1_modules': {
-    'version': '0.0.5',
+    'version': '0.0.8',
     'build': '0',
     'repo': 'external/github.com/etingof/pyasn1-modules',
-    'rev': '956fee4f8e5fd3b1c500360dc4aa12dc5a766cb2',
+    'rev': '2bec19fdec335f8227139fe0a4e26ea2d7ea1bd3',
     'implicit': True,  # Required by oauth2client
   },
   'python_dateutil': {
@@ -194,10 +194,10 @@
     'rev': '630198cdc4386478ab8eba18beed94c1847f1087',
   },
   'rsa': {
-    'version': '3.1.4',
+    'version': '3.4.2',
     'build': '0',
     'repo': 'external/github.com/sybrenstuvel/python-rsa',
-    'rev': '75117e4a1fad188da8599ff18939d1484cc53335',
+    'rev': 'fd70d79610ac1af8b072aa27fadf660b4a64797c',
     'implicit': True,  # Required by oauth2client
   },
   'simplejson': {
@@ -205,13 +205,12 @@
     'build': '0',
     'repo': 'external/github.com/simplejson/simplejson',
     'rev': 'd52cd59d28766c72314537e2a087665b8b54fa9b',
-    'implicit': True,  # Required by uritemplate
   },
   'six': {
-    'version': '1.7.3',
+    'version': '1.10.0',
     'build': '0',
     'repo': 'external/bitbucket.org/gutworth/six',
-    'rev': 'e0898d97d5951af01ba56e86acaa7530762155c8',
+    'rev': '06daa9c7a4b43c49bf2a3d588c52672e1c5e3a2c',
     'implicit': True,  # Required by python_dateutil, webtest, uritemplate.
   },
   'testing_support': {
@@ -226,10 +225,10 @@
     'gs': 'd69c0f47b56c70523e60f6cf17f1f21c00b1ba6b.tar.gz',
   },
   'uritemplate': {
-    'version': '0.6',
+    'version': '3.0.0',
     'build': '0',
-    'repo': 'external/github.com/uri-templates/uritemplate-py',
-    'rev': '1e780a49412cdbb273e9421974cb91845c124f3f',
+    'repo': 'https://chromium.googlesource.com/external/github.com/sigmavirus24/uritemplate',
+    'rev': '623fce3c9065dead7e2892f716680ed3064f1a56',
     'implicit': True,  # Required by google_api_python_client
   },
   'waitress': {
