@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8d8afbd9_cab1f72a",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/elements/som-master-restarts.html",
+        "patchSetId": 3
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1148599
+      },
+      "writtenOn": "2016-11-28T18:33:01Z",
+      "side": 1,
+      "message": "quote this? If we\u0027re allowing for random states to be put here",
+      "range": {
+        "startLine": 33,
+        "startChar": 24,
+        "endLine": 33,
+        "endChar": 52
+      },
+      "revId": "e24a5f6f1df8d62d84a42333c72dfe764d386e1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8d8afbd9_eaff1bb7",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/alerts.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1148599
+      },
+      "writtenOn": "2016-11-28T18:33:01Z",
+      "side": 1,
+      "message": "nit: not needed",
+      "revId": "e24a5f6f1df8d62d84a42333c72dfe764d386e1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
