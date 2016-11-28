@@ -8,8 +8,6 @@ import os
 import sys
 import webapp2
 
-sys.path.insert(0, os.path.join(os.path.dirname(__file__), 'third_party'))
-
 from google.appengine.api import app_identity
 from handlers.cron_dispatch import CronDispatch
 from handlers.index import Index
