@@ -65,6 +65,40 @@
     },
     {
       "key": {
+        "uuid": "b0355864_539afb5c",
+        "filename": "go/src/infra/appengine/test-results/frontend/builders.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2016-11-28T20:23:15Z",
+      "side": 1,
+      "message": "recommend `map[testTriple]struct{}` instead as it takes less memory.\n\nCan evaluate \"is present\" via `_, present :\u003d mapObj[key]`\nCan assign to it via `mapObj[key] \u003d struct{}{}`",
+      "revId": "3629a44dd60200b49213bfa9b5af82993b73bf15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "903a1454_0398a507",
+        "filename": "go/src/infra/appengine/test-results/frontend/builders.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2016-11-28T20:23:15Z",
+      "side": 1,
+      "message": "I would recommend using a time unit instead of days (e.g. time.Duration). Passing `7` to this function looks a bit magical.",
+      "revId": "3629a44dd60200b49213bfa9b5af82993b73bf15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b0355864_d064beca",
         "filename": "go/src/infra/appengine/test-results/frontend/builders.go",
         "patchSetId": 1
@@ -76,6 +110,23 @@
       "writtenOn": "2016-11-21T21:17:27Z",
       "side": 1,
       "message": "why do you count first?",
+      "revId": "3629a44dd60200b49213bfa9b5af82993b73bf15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "700680a0_3ee976c8",
+        "filename": "go/src/infra/appengine/test-results/frontend/builders.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2016-11-28T20:23:15Z",
+      "side": 1,
+      "message": "This seems really inefficient; you issue a query to walk through all the entities to count them, then you issue the same query again to load them? Why not use the `datastore.Run` method (https://godoc.org/github.com/luci/gae/service/datastore#Run). This will let you iteratively count/add the items (or even filter them if you want to eventually remove some items from your allocated result set).",
       "revId": "3629a44dd60200b49213bfa9b5af82993b73bf15",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -99,6 +150,23 @@
     },
     {
       "key": {
+        "uuid": "b0355864_6ee71464",
+        "filename": "go/src/infra/appengine/test-results/frontend/builders.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2016-11-28T20:23:15Z",
+      "side": 1,
+      "message": "you could also build this incrementally in getRecentTests if you use Run",
+      "revId": "3629a44dd60200b49213bfa9b5af82993b73bf15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "70eda006_73b73a89",
         "filename": "go/src/infra/appengine/test-results/frontend/builders.go",
         "patchSetId": 1
@@ -110,6 +178,24 @@
       "writtenOn": "2016-11-22T12:25:41Z",
       "side": 1,
       "message": "Is there any reason why using %v is better than WithError? This is not a request to change this line - I am just curious why you made the change.",
+      "revId": "3629a44dd60200b49213bfa9b5af82993b73bf15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8d8afbd9_b0b506b1",
+        "filename": "go/src/infra/appengine/test-results/frontend/builders.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2016-11-28T20:23:15Z",
+      "side": 1,
+      "message": "same question as Sergiy. logging.WithError(err) is the recommended practice.",
+      "parentUuid": "70eda006_73b73a89",
       "revId": "3629a44dd60200b49213bfa9b5af82993b73bf15",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
