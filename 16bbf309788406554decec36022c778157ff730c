@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "8d8afbd9_96131ad4",
+        "filename": "appengine/findit/waterfall/flake/recursive_flake_pipeline.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 335,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2016-11-28T22:56:08Z",
+      "side": 1,
+      "message": "My question is not the single S between those Fs.\n\nThere are 5 S in a row although they are not from the starting point. Will we stop going backward in such case?\n\nDoes this code here match \"Bail out when all swarming tasks are stable continuously\" as said in the CL description?",
+      "parentUuid": "b0355864_08cf6b17",
+      "range": {
+        "startLine": 335,
+        "startChar": 14,
+        "endLine": 335,
+        "endChar": 15
+      },
+      "revId": "16bbf309788406554decec36022c778157ff730c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b0355864_652f40a0",
         "filename": "appengine/findit/waterfall/flake/recursive_flake_pipeline.py",
         "patchSetId": 2
@@ -178,6 +202,30 @@
       "side": 1,
       "message": "Comparing None with an integer doesn\u0027t cause issue.Or do you refer other possible issue?",
       "parentUuid": "b0355864_05f994cf",
+      "range": {
+        "startLine": 370,
+        "startChar": 56,
+        "endLine": 370,
+        "endChar": 60
+      },
+      "revId": "16bbf309788406554decec36022c778157ff730c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8d8afbd9_f6d4e6da",
+        "filename": "appengine/findit/waterfall/flake/recursive_flake_pipeline.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 370,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2016-11-28T22:56:08Z",
+      "side": 1,
+      "message": "Just feel comparing between None and an integer might not be the norms.\n\nYou may check the code style for this.\nIn chromium codebase, I haven\u0027t seen such comparison so far.",
+      "parentUuid": "b0355864_a47f7818",
       "range": {
         "startLine": 370,
         "startChar": 56,
