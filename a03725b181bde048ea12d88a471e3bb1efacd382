@@ -81,6 +81,24 @@
       "revId": "a03725b181bde048ea12d88a471e3bb1efacd382",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d01acc56_96b42db2",
+        "filename": "appengine/monorail/features/rerankhotlist.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2016-11-29T20:24:15Z",
+      "side": 1,
+      "message": "Oh I see, I misunderstood. Carry on!",
+      "parentUuid": "6d08671c_6c1343d5",
+      "revId": "a03725b181bde048ea12d88a471e3bb1efacd382",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
