@@ -15,6 +15,7 @@ import (
 	"testing"
 
 	"github.com/luci/gae/impl/memory"
+	"github.com/luci/luci-go/server/router"
 	. "github.com/smartystreets/goconvey/convey"
 	"golang.org/x/net/context"
 	bigquery "google.golang.org/api/bigquery/v2"
@@ -87,6 +88,53 @@ func (h *fakeBQHandler) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 
 	panic(fmt.Sprintf("Unexpected request: %#v %#v %#v %#v\nExpected: %#v", path,
 		query, params, pageToken, h.ExpectedRequests))
+}
+
+func TestFlakinessHandlers(t *testing.T) {
+	t.Parallel()
+
+	Convey("flakiness handlers", t, func(c C) {
+		// Start mock BQ sever.
+		handler := fakeBQHandler{
+			C:                c,
+			ExpectedRequests: []expectedRequest{},
+		}
+		server := httptest.NewServer(&handler)
+		bq, err := bigquery.New(&http.Client{})
+		So(err, ShouldBeNil)
+		bq.BasePath = server.URL + "/"
+
+		// Prepare context.
+		ctx := memory.Use(context.Background())
+		ctx = context.WithValue(ctx, mockBQCtxKey, bq)
+		withTestingContext := func(c *router.Context, next router.Handler) {
+			c.Context = ctx
+			next(c)
+		}
+
+		// Start mock HTTP server.
+		r := router.New()
+		mw := router.NewMiddlewareChain(withTestingContext)
+		r.GET("/test_flakiness", mw, testFlakinessHandler)
+		r.GET("/test_flakiness_groups", mw, testFlakinessGroupsHandler)
+		srv := httptest.NewServer(r)
+		client := &http.Client{}
+
+		Convey("/test_flakiness_groups", func() {
+			handler.ExpectedRequests = []expectedRequest{}
+
+			req, err := http.NewRequest("GET", srv.URL+"/test_flakiness_groups", nil)
+			So(err, ShouldBeNil)
+			resp, err := client.Do(req)
+			So(err, ShouldBeNil)
+			defer resp.Body.Close()
+			So(resp.StatusCode, ShouldEqual, http.StatusOK)
+
+			body, err := ioutil.ReadAll(resp.Body)
+			So(err, ShouldBeNil)
+			So(body, ShouldEqual, "[{\"name\": \"test\", \"kind\": \"team\"}]")
+		})
+	})
 }
 
 func TestGetFlakinessGroups(t *testing.T) {
