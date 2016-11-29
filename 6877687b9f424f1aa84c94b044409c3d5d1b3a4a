@@ -69,6 +69,24 @@
       "revId": "6877687b9f424f1aa84c94b044409c3d5d1b3a4a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d01acc56_2c0a528c",
+        "filename": "go/src/infra/tools/cloudtail/tail.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 475,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2016-11-29T07:09:52Z",
+      "side": 1,
+      "message": "Oh, and this watcher.Remove(...) works because fsnotify guts keeps a mapping \"path \u003d\u003e watch identifier\" that becomes   invalid after the rename (because watch identifier no longer corresponds to \u0027path\u0027). But they do not skip calling inotify API when adding already existing watch: https://github.com/fsnotify/fsnotify/blob/master/inotify.go#L93\n\nInstead old watch identifier is silently overridden. In their defense, watch ID is not a duppable/closable resource. It is associated with a file: adding a watch to same file twice (even if referencing it through a symlink) returns exact same watch ID. So they way they implemented Add sort of make sense (it is idempotent). But it obscures the real behavior. I\u0027d prefer Remove(...) to accept an ID returned by Add(...), not a path...\n\n(All these are details of inotify/fsnotify API that I hoped I would never learn...)",
+      "parentUuid": "d01acc56_ac0e42a9",
+      "revId": "6877687b9f424f1aa84c94b044409c3d5d1b3a4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
