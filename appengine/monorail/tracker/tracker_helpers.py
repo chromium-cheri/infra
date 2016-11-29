@@ -64,6 +64,7 @@ SORTABLE_FIELDS = {
     'ownermodified': lambda issue: issue.owner_modified_timestamp,
     'statusmodified': lambda issue: issue.status_modified_timestamp,
     'componentmodified': lambda issue: issue.component_modified_timestamp,
+    'ownerlastvisit': tracker_bizobj.GetOwnerId,  # @@@
     }
 
 
