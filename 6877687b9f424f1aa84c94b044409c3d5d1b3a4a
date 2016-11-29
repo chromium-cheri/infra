@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "d01acc56_4c206e0d",
+        "filename": "go/src/infra/tools/cloudtail/cmd/cloudtail/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2016-11-29T07:01:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d01acc56_580bc905",
+      "revId": "6877687b9f424f1aa84c94b044409c3d5d1b3a4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d01acc56_b8575de6",
         "filename": "go/src/infra/tools/cloudtail/tail.go",
         "patchSetId": 2
@@ -30,6 +48,24 @@
       "writtenOn": "2016-11-29T05:44:39Z",
       "side": 1,
       "message": "hm... wasn\u0027t this polling before in order to catch e.g. log rotations?\n\nedit: I see you added a test :)",
+      "revId": "6877687b9f424f1aa84c94b044409c3d5d1b3a4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d01acc56_ac0e42a9",
+        "filename": "go/src/infra/tools/cloudtail/tail.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 475,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2016-11-29T07:01:19Z",
+      "side": 1,
+      "message": "It was polling to catch file disappearance and appearance (including rotations, since it\u0027s brief disappearance event). And it worked, except it didn\u0027t unregister old watches. So it kept watching static rotated out files too. The shape of the fsnotify Go API (that operates in terms of paths) led me to think that inotify works on path level, not file system object level. Turns out this is wrong assumption: watches are placed on FS objects, and \"follow\" this object when it is renamed.",
+      "parentUuid": "d01acc56_b8575de6",
       "revId": "6877687b9f424f1aa84c94b044409c3d5d1b3a4a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
