@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d01acc56_f855553d",
+        "filename": "go/src/infra/tools/cloudtail/cmd/cloudtail/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2016-11-29T04:49:53Z",
+      "side": 1,
+      "message": "this is needed to speed up the smoke test\n\ncan be useful in general too",
+      "range": {
+        "startLine": 80,
+        "startChar": 36,
+        "endLine": 80,
+        "endChar": 52
+      },
+      "revId": "6d37c963be7f7da34d9a042f45c189dc066a866e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d01acc56_d827b9de",
+        "filename": "go/src/infra/tools/cloudtail/tail.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 475,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2016-11-29T04:49:53Z",
+      "side": 1,
+      "message": "this line is the main point of this CL, cloudtail has been leaking inotify watches when log files were rotated, see the bug\n\nI reproduced the error in smoke_test.py first, then verified this change fixes it (without breaking anything else).",
+      "range": {
+        "startLine": 475,
+        "startChar": 5,
+        "endLine": 475,
+        "endChar": 25
+      },
+      "revId": "6d37c963be7f7da34d9a042f45c189dc066a866e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d01acc56_78396501",
+        "filename": "go/src/infra/tools/cloudtail/testing/smoke_test.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2016-11-29T04:49:53Z",
+      "side": 1,
+      "message": "tl;dr please do not review this file too zealously \n\nIt is too slow and finicky to run on the waterfall. Considering cloudtail code path is touched infrequently, and I\u0027m mostly the sole developer, I decided it\u0027s not a good investment of time to make this test sufficiently fast and reliable to run on waterfall. This is smoke test (and not a unit test), because it tests stuff related to OS pipe buffers, signals, timeouts, inotify shit, etc.\n\nI run it manually whenever making tricky changes.",
+      "range": {
+        "startLine": 3,
+        "startChar": 3,
+        "endLine": 3,
+        "endChar": 57
+      },
+      "revId": "6d37c963be7f7da34d9a042f45c189dc066a866e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

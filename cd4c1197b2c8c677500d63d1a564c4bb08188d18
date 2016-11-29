@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d01acc56_58658922",
+        "filename": "go/src/infra/tools/cloudtail/cmd/cloudtail/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 327,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2016-11-29T04:49:53Z",
+      "side": 0,
+      "message": "turns out closing a fd doesn\u0027t abort a pending read from it on Linux :) It seems to work on OSX though. Replaced with io.Pipe magic.",
+      "range": {
+        "startLine": 327,
+        "startChar": 12,
+        "endLine": 327,
+        "endChar": 26
+      },
+      "revId": "cd4c1197b2c8c677500d63d1a564c4bb08188d18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d01acc56_9814616d",
+        "filename": "go/src/infra/tools/cloudtail/testing/smoke_test.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2016-11-29T04:49:53Z",
+      "side": 0,
+      "message": "this is the line I forgot to change when switched to Cloud Logging v2 format. Oops.",
+      "range": {
+        "startLine": 42,
+        "startChar": 4,
+        "endLine": 42,
+        "endChar": 34
+      },
+      "revId": "cd4c1197b2c8c677500d63d1a564c4bb08188d18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
