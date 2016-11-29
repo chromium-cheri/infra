@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "d01acc56_5139df92",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/elements/som-app.html",
+        "patchSetId": 3
+      },
+      "lineNbr": 256,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2016-11-29T22:27:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d01acc56_f1164b31",
+      "revId": "ecd4e76ce23813b0d62a84ddf6114e7b4e6e19bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d01acc56_b1a5b3eb",
         "filename": "go/src/infra/appengine/sheriff-o-matic/elements/som-swarming-bots.html",
         "patchSetId": 3
@@ -65,6 +83,24 @@
     },
     {
       "key": {
+        "uuid": "d01acc56_11d4c7ff",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/trooper.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2016-11-29T22:27:22Z",
+      "side": 1,
+      "message": "That\u0027s only if we want to export the type and make it visible outside of package som (we don\u0027t, at least not yet)",
+      "parentUuid": "d01acc56_d1578fe5",
+      "revId": "ecd4e76ce23813b0d62a84ddf6114e7b4e6e19bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d01acc56_316703d0",
         "filename": "go/src/infra/appengine/sheriff-o-matic/som/trooper.go",
         "patchSetId": 3
@@ -88,6 +124,24 @@
     },
     {
       "key": {
+        "uuid": "d01acc56_b1abf36e",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/trooper.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2016-11-29T22:27:22Z",
+      "side": 1,
+      "message": "I surround with spaces and gofmt sqeezes it back together like this. *shrug*",
+      "parentUuid": "d01acc56_316703d0",
+      "revId": "ecd4e76ce23813b0d62a84ddf6114e7b4e6e19bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cd46b36b_a3b4ba1b",
         "filename": "go/src/infra/appengine/sheriff-o-matic/som/trooper.go",
         "patchSetId": 3
@@ -99,6 +153,24 @@
       "writtenOn": "2016-11-29T22:20:22Z",
       "side": 1,
       "message": "FYI, you don\u0027t need to call .Error(), I\u0027d actually recommend against that.",
+      "revId": "ecd4e76ce23813b0d62a84ddf6114e7b4e6e19bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d01acc56_31a0e385",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/trooper.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2016-11-29T22:27:22Z",
+      "side": 1,
+      "message": "or right. %v will work with err.",
+      "parentUuid": "cd46b36b_a3b4ba1b",
       "revId": "ecd4e76ce23813b0d62a84ddf6114e7b4e6e19bf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
