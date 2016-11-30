@@ -120,6 +120,7 @@ def _generate_proto_new():
   data_set_by_name = {}
 
   count = 0
+  error_count = 0
   for (target, metric, start_time, end_time, fields_values
        ) in state.store.get_all():
     for fields, value in fields_values.iteritems():
@@ -135,17 +136,36 @@ def _generate_proto_new():
         target._populate_target_pb_new(collection_by_target[target])
       collection_pb = collection_by_target[target]
 
-      if metric.name not in data_set_by_name:
-        data_set_by_name[metric.name] = collection_pb.metrics_data_set.add()
-        metric._populate_data_set(data_set_by_name[metric.name], fields)
+      new_data_set = False
+      data_set = None
+      data = None
+      try:
+        if metric.name in data_set_by_name:
+          data_set = data_set_by_name[metric.name]
+        else:
+          new_data_set = True
+          data_set = collection_pb.metrics_data_set.add()
+          metric._populate_data_set(data_set, fields)
 
-      metric._populate_data(data_set_by_name[metric.name], start_time,
-                            end_time, fields, value)
+        data = data_set.data.add()
+        metric._populate_data(data, start_time, end_time, fields, value)
+      except errors.MonitoringError:
+        if new_data_set:
+          collection_pb.metrics_data_set.remove(data_set)
+        elif data is not None:
+          data_set.data.remove(data)
+        error_count += 1
+        continue
 
+      if new_data_set:
+        data_set_by_name[metric.name] = data_set
       count += 1
 
   if count > 0:
     yield proto
+
+  if error_count:
+    raise errors.MonitoringFailedToFlushAllMetricsError(error_count)
 
 
 def _generate_proto():
