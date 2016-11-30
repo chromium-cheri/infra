@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d01acc56_fefb6e07",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/elements/som-bug-queue.html",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2016-11-30T17:06:34Z",
+      "side": 1,
+      "message": "Maybe add text-overflow: ellipsis; and max-width to something comfortable?",
+      "revId": "9c923a1045fdfab5afd719f71fd72163e2355b98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d01acc56_3ef6e61e",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/elements/som-bug-queue.html",
+        "patchSetId": 1
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2016-11-30T17:06:34Z",
+      "side": 1,
+      "message": "And here add title\u003d\"[[bug.summary]]\" so they can see it all on hover?",
+      "revId": "9c923a1045fdfab5afd719f71fd72163e2355b98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
