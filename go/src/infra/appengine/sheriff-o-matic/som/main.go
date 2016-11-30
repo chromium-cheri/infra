@@ -104,7 +104,7 @@ func indexPage(ctx *router.Context) {
 
 	tok, err := xsrf.Token(c)
 	if err != nil {
-		logging.Errorf(c, "while getting xrsf token: %s", err)
+		logging.Errorf(c, "\n\n\nwhile getting xrsf token: %v\n\n\n", err)
 	}
 
 	AnalyticsID := stagingAnalyticsID
