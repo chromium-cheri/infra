@@ -30,6 +30,7 @@ def CreateHotlistTableData(mr, hotlist_issues, profiler, services):
   issues_list = services.issue.GetIssues(
         mr.cnxn,
         [hotlist_issue.issue_id for hotlist_issue in hotlist_issues])
+
   with profiler.Phase('Getting config'):
     hotlist_issues_project_ids = GetAllProjectsOfIssues(
         [issue for issue in issues_list])
@@ -85,6 +86,7 @@ def CreateHotlistTableData(mr, hotlist_issues, profiler, services):
     context_for_all_issues = {issue.issue_id: {
           'issue_rank': issue_ranks[issue.issue_id]}
                                 for issue in sorted_issues}
+
     table_data = _MakeTableData(
         sorted_issues, starred_iid_set, mr.col_spec.lower().split(),
         mr.group_by_spec.lower().split(), issues_users_by_id,
