@@ -45,6 +45,30 @@
       "revId": "ef05fed70a35d168a486516bb26ff63d97a75613",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "adffbf6a_5293493d",
+        "filename": "appengine/findit/waterfall/flake/recursive_flake_pipeline.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 359,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2016-12-01T21:39:17Z",
+      "side": 1,
+      "message": "What should we do about cases like below?\n\n1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16\nF S F F F F F F S S  S  S  S  S  F  S\n\nShould we stop at 10 (when stabled out) or 4 (when also flake out)?\n\nNoted 15 will not be a flake_region since it\u0027s not the first one.",
+      "parentUuid": "adffbf6a_d9bac407",
+      "range": {
+        "startLine": 358,
+        "startChar": 4,
+        "endLine": 359,
+        "endChar": 30
+      },
+      "revId": "ef05fed70a35d168a486516bb26ff63d97a75613",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
