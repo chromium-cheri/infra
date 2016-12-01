@@ -83,6 +83,8 @@ class HotlistIssues(servlet.Servlet):
                       'page_perms': page_perms,
                       'colspec': mr.col_spec,
                       'allow_rerank': ezt.boolean(allow_rerank),})
+    print page_data['table_data']
+    print '************************'
     return page_data
   # TODO(jojwang): implement grid_mode and update page_date; grid_mode will not
   # always be False
