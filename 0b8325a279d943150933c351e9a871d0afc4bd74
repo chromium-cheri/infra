@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "adffbf6a_7b43d311",
+        "filename": "packages/infra_libs/infra_libs/ts_mon/common/interface.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1116444
+      },
+      "writtenOn": "2016-12-01T03:06:00Z",
+      "side": 1,
+      "message": "I\u0027d use a compute-then-commit approach, so you don\u0027t have to clean up after an exception, e.g.:\n\n      try:\n        metrics_pb \u003d metrics_pb2.MetricsData()\n        metric.serialize_to(metrics_pb, start_time, fields, value, target)\n        # Past this point, no exceptions should be raised.\n        proto.data.add().CopyFrom(metrics_pb)\n      except errors.MonitoringError:\n        error_count +\u003d 1\n        ...\n\nThis way, you\u0027re guaranteed to modify a proto only if no exceptions were raised in serialization.",
+      "range": {
+        "startLine": 162,
+        "startChar": 6,
+        "endLine": 166,
+        "endChar": 37
+      },
+      "revId": "0b8325a279d943150933c351e9a871d0afc4bd74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "adffbf6a_387b116a",
         "filename": "packages/infra_libs/infra_libs/ts_mon/common/interface.py",
         "patchSetId": 1
@@ -65,6 +88,24 @@
         "endLine": 91,
         "endChar": 80
       },
+      "revId": "0b8325a279d943150933c351e9a871d0afc4bd74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "adffbf6a_1b256772",
+        "filename": "packages/infra_libs/infra_libs/ts_mon/common/test/interface_test.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1116444
+      },
+      "writtenOn": "2016-12-01T03:06:00Z",
+      "side": 1,
+      "message": "And after actually trying it out, the above code does work if you remove the MockTarget() override (keep the default target).",
+      "parentUuid": "adffbf6a_3bb82bab",
       "revId": "0b8325a279d943150933c351e9a871d0afc4bd74",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
