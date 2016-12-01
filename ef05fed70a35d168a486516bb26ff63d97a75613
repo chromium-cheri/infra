@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "adffbf6a_39acb0d4",
+        "filename": "appengine/findit/waterfall/flake/recursive_flake_pipeline.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 335,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2016-12-01T18:59:55Z",
+      "side": 1,
+      "message": "Should we use stable_in_a_row instead and make stables_first as a boolean?",
+      "range": {
+        "startLine": 335,
+        "startChar": 42,
+        "endLine": 335,
+        "endChar": 55
+      },
+      "revId": "ef05fed70a35d168a486516bb26ff63d97a75613",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "adffbf6a_d9bac407",
+        "filename": "appengine/findit/waterfall/flake/recursive_flake_pipeline.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 359,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2016-12-01T18:59:55Z",
+      "side": 1,
+      "message": "If stabled_out already, we should not go back again.",
+      "range": {
+        "startLine": 358,
+        "startChar": 4,
+        "endLine": 359,
+        "endChar": 30
+      },
+      "revId": "ef05fed70a35d168a486516bb26ff63d97a75613",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
