@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "adffbf6a_b92a608b",
+        "filename": "packages/infra_libs/infra_libs/ts_mon/common/interface.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2016-12-01T19:35:47Z",
+      "side": 1,
+      "message": "Done.\nI\u0027d not done that earlier because I thought we might care about the extra copy of the populated proto (calling add() first creates and populates the proto in place).",
+      "parentUuid": "adffbf6a_7b43d311",
+      "range": {
+        "startLine": 162,
+        "startChar": 6,
+        "endLine": 166,
+        "endChar": 37
+      },
+      "revId": "0b8325a279d943150933c351e9a871d0afc4bd74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "adffbf6a_387b116a",
         "filename": "packages/infra_libs/infra_libs/ts_mon/common/interface.py",
         "patchSetId": 1
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "adffbf6a_d9564421",
+        "filename": "packages/infra_libs/infra_libs/ts_mon/common/interface.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2016-12-01T19:35:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "adffbf6a_387b116a",
+      "range": {
+        "startLine": 168,
+        "startChar": 56,
+        "endLine": 168,
+        "endChar": 62
+      },
+      "revId": "0b8325a279d943150933c351e9a871d0afc4bd74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "adffbf6a_9862fdbc",
         "filename": "packages/infra_libs/infra_libs/ts_mon/common/interface.py",
         "patchSetId": 1
@@ -59,6 +107,30 @@
       "writtenOn": "2016-12-01T02:10:59Z",
       "side": 1,
       "message": "This is redundant: logging.exception already prints a stack trace.",
+      "range": {
+        "startLine": 169,
+        "startChar": 8,
+        "endLine": 169,
+        "endChar": 45
+      },
+      "revId": "0b8325a279d943150933c351e9a871d0afc4bd74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "adffbf6a_b953802f",
+        "filename": "packages/infra_libs/infra_libs/ts_mon/common/interface.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2016-12-01T19:35:47Z",
+      "side": 1,
+      "message": "Done, Duh :/",
+      "parentUuid": "adffbf6a_9862fdbc",
       "range": {
         "startLine": 169,
         "startChar": 8,
@@ -112,6 +184,24 @@
     },
     {
       "key": {
+        "uuid": "adffbf6a_79a638f6",
+        "filename": "packages/infra_libs/infra_libs/ts_mon/common/test/interface_test.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2016-12-01T19:35:47Z",
+      "side": 1,
+      "message": "Thanks.\nI was led astray by the test_flush example. That doesn\u0027t need any mocks either...",
+      "parentUuid": "adffbf6a_1b256772",
+      "revId": "0b8325a279d943150933c351e9a871d0afc4bd74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "adffbf6a_1bfc474e",
         "filename": "packages/infra_libs/infra_libs/ts_mon/common/test/interface_test.py",
         "patchSetId": 1
@@ -123,6 +213,30 @@
       "writtenOn": "2016-12-01T02:10:59Z",
       "side": 1,
       "message": "This assumption is not really true - metrics are stored in a dict indexed by names, so the iteration order is random. The test, however, will confirm that send() is called on all the good metrics - it wouldn\u0027t be called at all without this patch.",
+      "range": {
+        "startLine": 93,
+        "startChar": 6,
+        "endLine": 94,
+        "endChar": 29
+      },
+      "revId": "0b8325a279d943150933c351e9a871d0afc4bd74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "adffbf6a_f9b1882a",
+        "filename": "packages/infra_libs/infra_libs/ts_mon/common/test/interface_test.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2016-12-01T19:35:47Z",
+      "side": 1,
+      "message": "Removed the comment.\n\nThe test is a little weaker than I\u0027d like then -- if in the future, the code changes such that only the metrics that are processed till we hit the first error are reported (skipping the rest), this test doesn\u0027t necessarily fail.\n\nBut I don\u0027t see an easy way to test that.",
+      "parentUuid": "adffbf6a_1bfc474e",
       "range": {
         "startLine": 93,
         "startChar": 6,
