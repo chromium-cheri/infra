@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "adffbf6a_3bf66bba",
+        "filename": "packages/infra_libs/infra_libs/ts_mon/common/interface.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1116444
+      },
+      "writtenOn": "2016-12-01T03:11:09Z",
+      "side": 1,
+      "message": "See if you can rewrite this in a \"compute-then-commit\" style as I suggested in https://chromium-review.googlesource.com/c/415447/1/packages/infra_libs/infra_libs/ts_mon/common/interface.py#166\n\nI\u0027m concerned that the cleanup logic may get too complex and potentially buggy; it\u0027s best not to need it if possible.",
+      "range": {
+        "startLine": 139,
+        "startChar": 0,
+        "endLine": 156,
+        "endChar": 36
+      },
+      "revId": "974d51f8e318a17cbbd1c0dfb33189a84aa3da9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "adffbf6a_5b236fcc",
+        "filename": "packages/infra_libs/infra_libs/ts_mon/common/interface.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1116444
+      },
+      "writtenOn": "2016-12-01T03:11:09Z",
+      "side": 1,
+      "message": "Redundant: logging.exception already prints a stack trace.",
+      "range": {
+        "startLine": 159,
+        "startChar": 8,
+        "endLine": 159,
+        "endChar": 45
+      },
+      "revId": "974d51f8e318a17cbbd1c0dfb33189a84aa3da9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
