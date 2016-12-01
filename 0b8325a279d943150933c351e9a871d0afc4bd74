@@ -49,6 +49,24 @@
     },
     {
       "key": {
+        "uuid": "adffbf6a_ed09bede",
+        "filename": "packages/infra_libs/infra_libs/ts_mon/common/interface.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1116444
+      },
+      "writtenOn": "2016-12-01T23:40:01Z",
+      "side": 1,
+      "message": "This proto only holds a single value for a single stream - it\u0027s a tiny memory overhead. It may take a bit more time though, which may have an impact for large number of metrics, but I don\u0027t actually expect it to be noticeable.",
+      "parentUuid": "adffbf6a_b92a608b",
+      "revId": "0b8325a279d943150933c351e9a871d0afc4bd74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "adffbf6a_387b116a",
         "filename": "packages/infra_libs/infra_libs/ts_mon/common/interface.py",
         "patchSetId": 1
