@@ -44,7 +44,7 @@ class GlobalsTest(unittest.TestCase):
 
     # pylint: disable=unused-argument
     def serialize_to(pb, start_time, fields, value, target):
-      pb.data.add().name = 'foo'
+      pb.name = 'foo'
 
     fake_metric = mock.create_autospec(metrics.Metric, spec_set=True)
     fake_metric.name = 'fake'
@@ -65,6 +65,51 @@ class GlobalsTest(unittest.TestCase):
     interface.flush()
     interface.state.global_monitor.send.assert_not_called()
 
+  def test_flush_corrupt_metric(self):
+    """Test that a corrupt metric does not affect flushing other metrics."""
+    interface.state.global_monitor = stubs.MockMonitor()
+    interface.state.target = stubs.MockTarget()
+
+    # pylint: disable=unused-argument
+    def serialize_to_raises(*_args, **_kwargs):
+      raise errors.MonitoringInvalidFieldTypeError('fooMetric', 'fooKey',
+                                                   'fooValue')
+
+    def serialize_to_sets_name(name, pb):
+      pb.name = name
+
+    fake_good_metric_1 = mock.create_autospec(metrics.Metric, spec_set=True)
+    fake_good_metric_1.name = 'fake_good_1'
+    fake_good_metric_1.serialize_to.side_effect = (
+        lambda pb, *_args, **_kwargs: serialize_to_sets_name('fake_good_1', pb))
+    fake_bad_metric = mock.create_autospec(metrics.Metric, spec_set=True)
+    fake_bad_metric.name = 'fake_bad'
+    fake_bad_metric.serialize_to.side_effect = serialize_to_raises
+    fake_good_metric_2 = mock.create_autospec(metrics.Metric, spec_set=True)
+    fake_good_metric_2.name = 'fake_good_2'
+    fake_good_metric_2.serialize_to.side_effect = (
+        lambda pb, *_args, **_kwargs: serialize_to_sets_name('fake_good_2', pb))
+
+    # Here be an assumption that flush() iterates through the metrics in the
+    # order that we register. If that is not true, this test doesn't really
+    # validate flush()'s ability to continue flushing after a corrupt metric
+    # raises.
+    interface.register(fake_good_metric_1)
+    interface.register(fake_bad_metric)
+    interface.register(fake_good_metric_2)
+    interface.state.store.set('fake_good_1', (), None, 123)
+    interface.state.store.set('fake_bad', (), None, 123)
+    interface.state.store.set('fake_good_2', (), None, 123)
+
+    with self.assertRaises(errors.MonitoringFailedToFlushAllMetricsError):
+      interface.flush()
+
+    interface.state.global_monitor.send.assert_called_once()
+    proto = interface.state.global_monitor.send.call_args[0][0]
+    self.assertEqual(2, len(proto.data))
+    reported_metrics = set([x.name for x in proto.data])
+    self.assertEqual(set(['fake_good_1', 'fake_good_2']), reported_metrics)
+
   def test_flush_new(self):
     interface.state.metric_name_prefix = '/infra/test/'
     interface.state.global_monitor = stubs.MockMonitor()
@@ -84,6 +129,56 @@ class GlobalsTest(unittest.TestCase):
 
     data_set = proto.metrics_collection[0].metrics_data_set[0]
     self.assertEqual('/infra/test/counter', data_set.metric_name)
+
+  def test_flush_corrupt_metric_new(self):
+    """Test that a corrupt metric does not affect flushing other metrics."""
+    interface.state.global_monitor = stubs.MockMonitor()
+    interface.state.target = targets.TaskTarget('a', 'b', 'c', 'd', 1)
+    interface.state.use_new_proto = True
+
+    def populate_data_set_raises(*_args, **_kwargs):
+      raise errors.MonitoringTooManyFieldsError('fooMetric', 'fooFields')
+
+    def populate_data_may_raise(data, _start_time, _end_time, fields, _value):
+      if 'bad' in fields:
+        raise errors.MonitoringInvalidValueTypeError('fooMetric', 'fooValue')
+      else:
+        data.string_value = 'success'
+
+    # This is a lonely corrupt metric. The data_set shouldn't even appear in the
+    # flushed proto.
+    fake_bad_metric_1 = mock.create_autospec(metrics.Metric, spec_set=True)
+    fake_bad_metric_1.name = 'fake_bad_1'
+    fake_bad_metric_1._populate_data_set.side_effect = populate_data_set_raises
+
+    # This metric has some good data and some bad data. The bad data should be
+    # skipped.
+    fake_bad_metric_2 = mock.create_autospec(metrics.Metric, spec_set=True)
+    fake_bad_metric_2.name = 'fake_bad_2'
+    fake_bad_metric_2._populate_data.side_effect = populate_data_may_raise
+
+    # Here be an assumption that flush() iterates through the metrics in the
+    # order that we register. If that is not true, this test doesn't really
+    # validate flush()'s ability to continue flushing after a corrupt metric
+    # raises.
+    interface.register(fake_bad_metric_1)
+    interface.register(fake_bad_metric_2)
+    interface.state.store.set('fake_bad_1', (), None, 123)
+    interface.state.store.set('fake_bad_2', ('bad', 0), None, 234)
+    interface.state.store.set('fake_bad_2', ('good', 0), None, 345)
+
+    with self.assertRaises(errors.MonitoringFailedToFlushAllMetricsError):
+      interface.flush()
+
+    interface.state.global_monitor.send.assert_called_once()
+
+    proto = interface.state.global_monitor.send.call_args[0][0]
+    self.assertEqual(1, len(proto.metrics_collection))
+    self.assertEqual(1, len(proto.metrics_collection[0].metrics_data_set))
+
+    data_set = proto.metrics_collection[0].metrics_data_set[0]
+    self.assertEqual(1, len(data_set.data))
+    self.assertEqual('success', data_set.data[0].string_value)
 
   def test_flush_empty_new(self):
     interface.state.metric_name_prefix = '/infra/test/'
@@ -112,7 +207,7 @@ class GlobalsTest(unittest.TestCase):
 
     # pylint: disable=unused-argument
     def serialize_to(pb, start_time, fields, value, target):
-      pb.data.add().name = 'foo'
+      pb.name = 'foo'
 
     # We can't use the mock's call_args_list here because the same object is
     # reused as the argument to both calls and cleared inbetween.
@@ -166,7 +261,7 @@ class GlobalsTest(unittest.TestCase):
 
     # pylint: disable=unused-argument
     def serialize_to(pb, start_time, fields, value, target):
-      pb.data.add().name = 'foo'
+      pb.name = 'foo'
 
     fake_metric = mock.create_autospec(metrics.Metric, spec_set=True)
     fake_metric.name = 'fake'
