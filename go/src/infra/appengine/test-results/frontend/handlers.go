@@ -7,14 +7,18 @@
 package frontend
 
 import (
+	"bytes"
 	"encoding/json"
+	"fmt"
 	"html/template"
+	"io/ioutil"
 	"net/http"
 	"time"
 
 	"github.com/luci/gae/service/datastore"
 	"github.com/luci/gae/service/info"
 	"github.com/luci/luci-go/appengine/gaemiddleware"
+	"github.com/luci/luci-go/common/data/rand/mathrand"
 	"github.com/luci/luci-go/common/logging"
 	"github.com/luci/luci-go/server/router"
 	"github.com/luci/luci-go/server/templates"
@@ -31,6 +35,39 @@ const (
 	monitoringPath = "/internal/monitoring/upload"
 )
 
+var proxyHostKey struct{}
+
+func withRequestReplication(ctx *router.Context, next router.Handler) {
+	c, w, r := ctx.Context, ctx.Writer, ctx.Request
+
+	if r.Host == "test-results.appspot.com" && mathrand.Float64(c) < 0.01 {
+		body, err := ioutil.ReadAll(r.Body)
+		if err != nil {
+			http.Error(w, err.Error(), http.StatusInternalServerError)
+			return
+		}
+
+		// Allow to mock host to which request is replicated for testing.
+		proxyHost, ok := c.Value(&proxyHostKey).(string)
+		if !ok {
+			proxyHost = "test-results-test.appspot.com"
+		}
+
+		r.Body = ioutil.NopCloser(bytes.NewReader(body))
+		url := fmt.Sprintf(
+			"%s://%s%s", r.URL.Scheme, proxyHost, r.RequestURI)
+		proxyReq, err := http.NewRequest(r.Method, url, bytes.NewReader(body))
+		proxyReq.Header = r.Header
+
+		resp, err := http.DefaultClient.Do(proxyReq)
+		if err == nil {
+			resp.Body.Close()
+		}
+	}
+
+	next(ctx)
+}
+
 func init() {
 	r := router.New()
 
@@ -46,7 +83,10 @@ func init() {
 
 	r.GET("/testfile", getMW, getHandler)
 	r.GET("/testfile/", getMW, getHandler)
-	r.POST("/testfile/upload", baseMW.Extend(withParsedUploadForm), uploadHandler)
+	r.POST(
+		"/testfile/upload",
+		baseMW.Extend(withRequestReplication).Extend(withParsedUploadForm),
+		uploadHandler)
 
 	r.GET("/builders", baseMW, getBuildersHandler)
 	r.GET("/updatebuilders", baseMW, updateBuildersHandler)

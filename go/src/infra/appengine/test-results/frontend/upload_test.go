@@ -16,6 +16,7 @@ import (
 	"net/url"
 	"os"
 	"path/filepath"
+	"strings"
 	"testing"
 
 	"golang.org/x/net/context"
@@ -293,5 +294,44 @@ func TestUses409ResponseCodeForBuildNumberConflict(t *testing.T) {
 		se, ok := err.(statusError)
 		So(ok, ShouldBeTrue)
 		So(se.code, ShouldEqual, 409)
+	})
+}
+
+type lastRequestRecorder struct {
+	LastRequest *http.Request
+}
+
+func (lrr lastRequestRecorder) ServeHTTP(w http.ResponseWriter, r *http.Request) {
+	lrr.LastRequest = r
+}
+
+func TestReplicatesRequestToTestInstance(t *testing.T) {
+	t.Parallel()
+
+	Convey("Replicates request", t, func() {
+		testBody := strings.NewReader("{\"test\": \"body\"}")
+		req, err := http.NewRequest(
+			"POST", "http://test-results.appspot.com/testfile/upload",
+			testBody)
+		So(err, ShouldBeNil)
+		req.Header.Set("Content-Type", "application/json")
+
+		lrr := lastRequestRecorder{}
+		srv := httptest.NewServer(lrr)
+
+		ctx := memory.Use(context.Background())
+		ctx = context.WithValue(ctx, proxyHostKey, srv.URL)
+
+		rc := router.Context{Context: ctx, Writer: httptest.NewRecorder()}
+		withRequestReplication(&rc, func(*router.Context) {})
+
+		url := lrr.LastRequest.URL.String()
+		body, err := ioutil.ReadAll(lrr.LastRequest.Body)
+		So(err, ShouldBeNil)
+		contentType := lrr.LastRequest.Header.Get("Content-Type")
+
+		So(url, ShouldEqual, "http://test-results-test.appspot.com/testfile/upload")
+		So(body, ShouldResemble, "{\"test\": \"body\"}")
+		So(contentType, ShouldEqual, "application/json")
 	})
 }
