@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "adffbf6a_387b116a",
+        "filename": "packages/infra_libs/infra_libs/ts_mon/common/interface.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1116444
+      },
+      "writtenOn": "2016-12-01T02:10:59Z",
+      "side": 1,
+      "message": "nit: technically, the error may be due to many reasons, not just due to a bad metric field. I\u0027d just say \u0027Failed to serialize a metric.\u0027",
+      "range": {
+        "startLine": 168,
+        "startChar": 56,
+        "endLine": 168,
+        "endChar": 62
+      },
+      "revId": "0b8325a279d943150933c351e9a871d0afc4bd74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "adffbf6a_9862fdbc",
+        "filename": "packages/infra_libs/infra_libs/ts_mon/common/interface.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1116444
+      },
+      "writtenOn": "2016-12-01T02:10:59Z",
+      "side": 1,
+      "message": "This is redundant: logging.exception already prints a stack trace.",
+      "range": {
+        "startLine": 169,
+        "startChar": 8,
+        "endLine": 169,
+        "endChar": 45
+      },
+      "revId": "0b8325a279d943150933c351e9a871d0afc4bd74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "adffbf6a_3bb82bab",
+        "filename": "packages/infra_libs/infra_libs/ts_mon/common/test/interface_test.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1116444
+      },
+      "writtenOn": "2016-12-01T02:10:59Z",
+      "side": 1,
+      "message": "I\u0027m usually not a fan of mocking. In this case, you only need MockMonitor and MockTarget (to prevent actual network access), then declare real metrics, and set one of them with a bad field (e.g. a generic Mock() instance - protos shouldn\u0027t accept that). The flush() invocation and subsequent checks should still work as is.\n\nI\u0027d try something like:\n\ngood_metric_1 \u003d metrics.GaugeMetric(\u0027good_metric_1\u0027)\ngood_metric_2 \u003d metrics.GaugeMetric(\u0027good_metric_2\u0027)\nbad_metric \u003d metrics.GaugeMetric(\u0027bad_metric\u0027)\n\ngood_metric_1.set(1, fields\u003d{\u0027good\u0027: \u0027I am a field\u0027})\ngood_metric_2.set(2)\nbad_metric.set(3, fields\u003d{\u0027bad\u0027: mock.Mock()})",
+      "range": {
+        "startLine": 81,
+        "startChar": 4,
+        "endLine": 91,
+        "endChar": 80
+      },
+      "revId": "0b8325a279d943150933c351e9a871d0afc4bd74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "adffbf6a_1bfc474e",
+        "filename": "packages/infra_libs/infra_libs/ts_mon/common/test/interface_test.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1116444
+      },
+      "writtenOn": "2016-12-01T02:10:59Z",
+      "side": 1,
+      "message": "This assumption is not really true - metrics are stored in a dict indexed by names, so the iteration order is random. The test, however, will confirm that send() is called on all the good metrics - it wouldn\u0027t be called at all without this patch.",
+      "range": {
+        "startLine": 93,
+        "startChar": 6,
+        "endLine": 94,
+        "endChar": 29
+      },
+      "revId": "0b8325a279d943150933c351e9a871d0afc4bd74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
