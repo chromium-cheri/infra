@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "adffbf6a_219e38f4",
+        "filename": "go/src/infra/appengine/test-results/frontend/builders.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1128941
+      },
+      "writtenOn": "2016-12-01T13:56:39Z",
+      "side": 1,
+      "message": "I don\u0027t know what happened. Something with goimports I guess. Fixed.",
+      "parentUuid": "70eda006_93b17e97",
+      "revId": "3629a44dd60200b49213bfa9b5af82993b73bf15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b0355864_8e5b7871",
         "filename": "go/src/infra/appengine/test-results/frontend/builders.go",
         "patchSetId": 1
@@ -36,6 +54,24 @@
         "endLine": 74,
         "endChar": 15
       },
+      "revId": "3629a44dd60200b49213bfa9b5af82993b73bf15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "adffbf6a_41fd3cfb",
+        "filename": "go/src/infra/appengine/test-results/frontend/builders.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1128941
+      },
+      "writtenOn": "2016-12-01T13:56:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b0355864_8e5b7871",
       "revId": "3629a44dd60200b49213bfa9b5af82993b73bf15",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -82,6 +118,24 @@
     },
     {
       "key": {
+        "uuid": "adffbf6a_e1839092",
+        "filename": "go/src/infra/appengine/test-results/frontend/builders.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1128941
+      },
+      "writtenOn": "2016-12-01T13:56:39Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "b0355864_539afb5c",
+      "revId": "3629a44dd60200b49213bfa9b5af82993b73bf15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "903a1454_0398a507",
         "filename": "go/src/infra/appengine/test-results/frontend/builders.go",
         "patchSetId": 1
@@ -93,6 +147,24 @@
       "writtenOn": "2016-11-28T20:23:15Z",
       "side": 1,
       "message": "I would recommend using a time unit instead of days (e.g. time.Duration). Passing `7` to this function looks a bit magical.",
+      "revId": "3629a44dd60200b49213bfa9b5af82993b73bf15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "adffbf6a_8150c44f",
+        "filename": "go/src/infra/appengine/test-results/frontend/builders.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1128941
+      },
+      "writtenOn": "2016-12-01T13:56:39Z",
+      "side": 1,
+      "message": "The problem is I\u0027m using the AddDate() method that takes the number of days so taking a Duration and rounding to days would be unexpected behavior. I could just drop days altogether and stick to a week if that seems better, this is only used locally.",
+      "parentUuid": "903a1454_0398a507",
       "revId": "3629a44dd60200b49213bfa9b5af82993b73bf15",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -116,6 +188,24 @@
     },
     {
       "key": {
+        "uuid": "adffbf6a_c1592c79",
+        "filename": "go/src/infra/appengine/test-results/frontend/builders.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1128941
+      },
+      "writtenOn": "2016-12-01T13:56:39Z",
+      "side": 1,
+      "message": "Debugging. See next reply",
+      "parentUuid": "b0355864_d064beca",
+      "revId": "3629a44dd60200b49213bfa9b5af82993b73bf15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "700680a0_3ee976c8",
         "filename": "go/src/infra/appengine/test-results/frontend/builders.go",
         "patchSetId": 1
@@ -127,6 +217,24 @@
       "writtenOn": "2016-11-28T20:23:15Z",
       "side": 1,
       "message": "This seems really inefficient; you issue a query to walk through all the entities to count them, then you issue the same query again to load them? Why not use the `datastore.Run` method (https://godoc.org/github.com/luci/gae/service/datastore#Run). This will let you iteratively count/add the items (or even filter them if you want to eventually remove some items from your allocated result set).",
+      "revId": "3629a44dd60200b49213bfa9b5af82993b73bf15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "adffbf6a_e160b015",
+        "filename": "go/src/infra/appengine/test-results/frontend/builders.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1128941
+      },
+      "writtenOn": "2016-12-01T13:56:39Z",
+      "side": 1,
+      "message": "I was expecting Count() to be implemented as an O(1) index lookup, is that not the case? Switched to Run() so I could delete some code anyway.",
+      "parentUuid": "700680a0_3ee976c8",
       "revId": "3629a44dd60200b49213bfa9b5af82993b73bf15",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -161,6 +269,24 @@
       "writtenOn": "2016-11-28T20:23:15Z",
       "side": 1,
       "message": "you could also build this incrementally in getRecentTests if you use Run",
+      "revId": "3629a44dd60200b49213bfa9b5af82993b73bf15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "adffbf6a_211918a3",
+        "filename": "go/src/infra/appengine/test-results/frontend/builders.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1128941
+      },
+      "writtenOn": "2016-12-01T13:56:39Z",
+      "side": 1,
+      "message": "Switched to doing incrementally with Run.",
+      "parentUuid": "b0355864_6ee71464",
       "revId": "3629a44dd60200b49213bfa9b5af82993b73bf15",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -202,6 +328,24 @@
     },
     {
       "key": {
+        "uuid": "adffbf6a_c1076c3a",
+        "filename": "go/src/infra/appengine/test-results/frontend/builders.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1128941
+      },
+      "writtenOn": "2016-12-01T13:56:39Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "8d8afbd9_b0b506b1",
+      "revId": "3629a44dd60200b49213bfa9b5af82993b73bf15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b0355864_f3746c3f",
         "filename": "go/src/infra/appengine/test-results/frontend/builders.go",
         "patchSetId": 1
@@ -237,6 +381,24 @@
     },
     {
       "key": {
+        "uuid": "adffbf6a_a104e836",
+        "filename": "go/src/infra/appengine/test-results/frontend/builders.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1128941
+      },
+      "writtenOn": "2016-12-01T13:56:39Z",
+      "side": 1,
+      "message": "This was being refreshed much less frequently before since lots of updates were failing. In the best case it was every 30 minutes. Agree with Sergiy that it doesn\u0027t change often.",
+      "parentUuid": "70eda006_53b43682",
+      "revId": "3629a44dd60200b49213bfa9b5af82993b73bf15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b0355864_33e094b1",
         "filename": "go/src/infra/appengine/test-results/frontend/builders_test.go",
         "patchSetId": 1
@@ -254,6 +416,24 @@
     },
     {
       "key": {
+        "uuid": "adffbf6a_a1606826",
+        "filename": "go/src/infra/appengine/test-results/frontend/builders_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1128941
+      },
+      "writtenOn": "2016-12-01T13:56:39Z",
+      "side": 1,
+      "message": "Changed the type signature to return a set now but moved the comment and added a TODO since I\u0027m too busy to create a small repro case right now.",
+      "parentUuid": "b0355864_33e094b1",
+      "revId": "3629a44dd60200b49213bfa9b5af82993b73bf15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b0355864_b3d4a4d8",
         "filename": "go/src/infra/appengine/test-results/frontend/builders_test.go",
         "patchSetId": 1
@@ -265,6 +445,24 @@
       "writtenOn": "2016-11-21T21:17:27Z",
       "side": 1,
       "message": "We\u0027re doing an actual http request?\n\nWhy not just call the function directly?",
+      "revId": "3629a44dd60200b49213bfa9b5af82993b73bf15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7014c0d4_01be7098",
+        "filename": "go/src/infra/appengine/test-results/frontend/builders_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1128941
+      },
+      "writtenOn": "2016-12-01T13:56:39Z",
+      "side": 1,
+      "message": "I took this from the /testfile handler since it\u0027s more of an end-to-end test. If you don\u0027t think it adds any value I\u0027ll remove it, lmk.",
+      "parentUuid": "b0355864_b3d4a4d8",
       "revId": "3629a44dd60200b49213bfa9b5af82993b73bf15",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
