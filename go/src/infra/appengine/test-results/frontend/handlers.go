@@ -46,7 +46,10 @@ func init() {
 
 	r.GET("/testfile", getMW, getHandler)
 	r.GET("/testfile/", getMW, getHandler)
-	r.POST("/testfile/upload", baseMW.Extend(withParsedUploadForm), uploadHandler)
+	r.POST(
+		"/testfile/upload",
+		baseMW.Extend(withRequestReplication).Extend(withParsedUploadForm),
+		uploadHandler)
 
 	r.GET("/builders", baseMW, getBuildersHandler)
 	r.GET("/updatebuilders", baseMW, updateBuildersHandler)

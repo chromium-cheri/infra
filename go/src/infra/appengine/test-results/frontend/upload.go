@@ -9,6 +9,7 @@ import (
 	"encoding/json"
 	"errors"
 	"io"
+	"io/ioutil"
 	"mime/multipart"
 	"net/http"
 	"strconv"
@@ -19,6 +20,7 @@ import (
 
 	"github.com/luci/gae/service/datastore"
 	"github.com/luci/gae/service/taskqueue"
+	"github.com/luci/luci-go/common/data/rand/mathrand"
 	"github.com/luci/luci-go/common/logging"
 	"github.com/luci/luci-go/server/router"
 
@@ -72,6 +74,49 @@ func GetUploadParams(c context.Context) *UploadParams {
 // UploadParams added to it.
 func SetUploadParams(c context.Context, p *UploadParams) context.Context {
 	return context.WithValue(c, uploadContextKey, p)
+}
+
+var testInstanceHostKey struct{}
+
+// withRequestReplication replicates 1% of the requests to test instance of the
+// app.
+//
+// It will read request's Body into memory and replace it with a new io.Reader
+// from memory, so that later middlewares or handlers can consume it again. Due
+// to this, it is require to add withRequestReplication before any other
+// middlwares that consume Body. It is also recommened to put it before any
+// middlwares that may modify the request in any other way to make sure that
+// test instance receives a request as similar to the original request as
+// possible.
+func withRequestReplication(ctx *router.Context, next router.Handler) {
+	c, w, r := ctx.Context, ctx.Writer, ctx.Request
+
+	if r.Host == "test-results.appspot.com" && mathrand.Float64(c) < 0.01 {
+		body, err := ioutil.ReadAll(r.Body)
+		if err != nil {
+			http.Error(w, err.Error(), http.StatusInternalServerError)
+			return
+		}
+
+		// Allow to mock host to which request is replicated for testing.
+		testInstanceHost, ok := c.Value(&testInstanceHostKey).(string)
+		if !ok {
+			testInstanceHost = "test-results-test.appspot.com"
+		}
+
+		r.Body = ioutil.NopCloser(bytes.NewReader(body))
+		url := *r.URL
+		url.Host = testInstanceHost
+		req, err := http.NewRequest(r.Method, url.String(), bytes.NewReader(body))
+		req.Header = r.Header
+
+		resp, err := http.DefaultClient.Do(req)
+		if err == nil {
+			resp.Body.Close()
+		}
+	}
+
+	next(ctx)
 }
 
 // withParsedUploadForm is middleware that verifies and adds
