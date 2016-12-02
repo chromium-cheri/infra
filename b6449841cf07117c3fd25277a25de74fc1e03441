@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ad109fcf_ad8ae96a",
+        "filename": "appengine/monorail/services/test/features_svc_test.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 508,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2016-12-02T20:29:57Z",
+      "side": 1,
+      "message": "I\u0027m curious, did you find out what objects are being shared between tests?  I thought that everything was being created separately for each test run in setUp().",
+      "revId": "b6449841cf07117c3fd25277a25de74fc1e03441",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
