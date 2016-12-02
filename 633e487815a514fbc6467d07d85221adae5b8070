@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ad109fcf_4a823354",
+        "filename": "go/src/infra/monitoring/client/client.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2016-12-02T19:21:54Z",
+      "side": 1,
+      "message": "Does milo not have a proper gRPC api we could use instead? This is probably fine but if there\u0027s a gRPC go stub we should use that.",
+      "revId": "633e487815a514fbc6467d07d85221adae5b8070",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6dedc706_d0749cf1",
+        "filename": "go/src/infra/monitoring/client/client.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 261,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2016-12-02T19:21:54Z",
+      "side": 1,
+      "message": "rm",
+      "revId": "633e487815a514fbc6467d07d85221adae5b8070",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
