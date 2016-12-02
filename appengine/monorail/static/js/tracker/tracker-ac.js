@@ -435,7 +435,9 @@ function TKR_setUpSearchStore(
                 'Blocked on the specified issues');
   TKR_addACItem(searchWords, docDict, 'blocking:1',
                 'Blocking the specified issues');
-  TKR_addACItem(searchWords, docDict, 'is:spam', 'Issues classified as spam');
+  TKR_addACItem(searchWords, docDict, 'is:ownerbouncing',
+		'Issues with owners we cannot contact');
+  TKR_addACItem(searchWords, docDict, 'is:open', 'Issues that are open');
   // We do not suggest -is:spam because it is implicit.
 
   TKR_addACDateItems(searchWords, docDict, 'opened', 'Opened');
