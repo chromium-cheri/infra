@@ -16,6 +16,24 @@
       "revId": "eb7fef7040ccd775d15e4e66e33adb4cc67842ed",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4dde43f8_12188aec",
+        "filename": "go/src/infra/appengine/test-results/frontend/handlers.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2016-12-02T11:15:45Z",
+      "side": 1,
+      "message": "\u003e It\u0027s not good that we\u0027re deciding what to do implicitly based on the environment we\u0027re deployed in, especially in code and not top-level configuration.\n\nI\u0027d be happy to move these constants elsewhere, but I am not sure what do you mean by \"top-level configuration\"? Should this be some JSON/YAML file in the root of the app or should I just create config.go with const block similar to the one above?\n\n\u003e Can you come up with an approach that allows for cleaner separation? How about a pubsub channel that we push to when new results come in? A separate subscriber can upload to test-results-test.\n\nThe only way not to introduce a similar check is to modify all test launchers that are uploading to test-results to upload to pubsub channel and fan out from there as you suggested. However, that requires figuring out all places from which we upload (recipes, python scripts, compiled binaries) and I am not sure whether it\u0027s worth the effort.",
+      "parentUuid": "adffbf6a_72cdadc2",
+      "revId": "eb7fef7040ccd775d15e4e66e33adb4cc67842ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
