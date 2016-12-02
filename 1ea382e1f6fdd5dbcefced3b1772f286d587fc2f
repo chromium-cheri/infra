@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "adffbf6a_699e5bf5",
+        "filename": "appengine/findit/handlers/flake/list_flakes.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2016-12-02T19:38:56Z",
+      "side": 1,
+      "message": "I have tried to remove those unused parameters and it works fine",
+      "parentUuid": "0dd36b49_d56edc6c",
+      "range": {
+        "startLine": 92,
+        "startChar": 4,
+        "endLine": 101,
+        "endChar": 53
+      },
+      "revId": "1ea382e1f6fdd5dbcefced3b1772f286d587fc2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0dd36b49_f569d866",
         "filename": "appengine/findit/handlers/flake/list_flakes.py",
         "patchSetId": 2
@@ -60,6 +84,30 @@
       "writtenOn": "2016-12-02T17:29:06Z",
       "side": 1,
       "message": "page_size can be removed with cursor approach",
+      "range": {
+        "startLine": 127,
+        "startChar": 9,
+        "endLine": 127,
+        "endChar": 18
+      },
+      "revId": "1ea382e1f6fdd5dbcefced3b1772f286d587fc2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "adffbf6a_2984539b",
+        "filename": "appengine/findit/handlers/flake/list_flakes.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2016-12-02T19:38:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0dd36b49_f569d866",
       "range": {
         "startLine": 127,
         "startChar": 9,
@@ -95,6 +143,30 @@
     },
     {
       "key": {
+        "uuid": "ad109fcf_eafc4701",
+        "filename": "appengine/findit/index.yaml",
+        "patchSetId": 2
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2016-12-02T19:38:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "adffbf6a_23575274",
+      "range": {
+        "startLine": 45,
+        "startChar": 8,
+        "endLine": 45,
+        "endChar": 27
+      },
+      "revId": "1ea382e1f6fdd5dbcefced3b1772f286d587fc2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "adffbf6a_432c1608",
         "filename": "appengine/findit/templates/flake/dashboard.html",
         "patchSetId": 2
@@ -106,6 +178,30 @@
       "writtenOn": "2016-12-02T06:39:35Z",
       "side": 1,
       "message": "If the value is not set or empty or default, it seems better to not include it in the parameter dict.",
+      "range": {
+        "startLine": 42,
+        "startChar": 6,
+        "endLine": 47,
+        "endChar": 115
+      },
+      "revId": "1ea382e1f6fdd5dbcefced3b1772f286d587fc2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ad109fcf_aa23efbc",
+        "filename": "appengine/findit/templates/flake/dashboard.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2016-12-02T19:38:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "adffbf6a_432c1608",
       "range": {
         "startLine": 42,
         "startChar": 6,
@@ -141,6 +237,30 @@
     },
     {
       "key": {
+        "uuid": "adffbf6a_c37ac6d9",
+        "filename": "appengine/findit/templates/flake/dashboard.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2016-12-02T19:38:56Z",
+      "side": 1,
+      "message": "when filter, no cursor will be passed in, so these cursors will not affect new query at all",
+      "parentUuid": "adffbf6a_63615a4d",
+      "range": {
+        "startLine": 69,
+        "startChar": 20,
+        "endLine": 69,
+        "endChar": 26
+      },
+      "revId": "1ea382e1f6fdd5dbcefced3b1772f286d587fc2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "adffbf6a_a36b422a",
         "filename": "appengine/findit/templates/flake/dashboard.html",
         "patchSetId": 2
@@ -152,6 +272,30 @@
       "writtenOn": "2016-12-02T06:39:35Z",
       "side": 1,
       "message": "A question for discussion: do we really want to show those \"Running\", \"Error\", \"Pending\" in the dashboard?",
+      "range": {
+        "startLine": 182,
+        "startChar": 12,
+        "endLine": 182,
+        "endChar": 18
+      },
+      "revId": "1ea382e1f6fdd5dbcefced3b1772f286d587fc2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "adffbf6a_a37fc2c8",
+        "filename": "appengine/findit/templates/flake/dashboard.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2016-12-02T19:38:56Z",
+      "side": 1,
+      "message": "They are valid for us, right? Although I agree we can hide them from users.",
+      "parentUuid": "adffbf6a_a36b422a",
       "range": {
         "startLine": 182,
         "startChar": 12,
@@ -187,6 +331,30 @@
     },
     {
       "key": {
+        "uuid": "adffbf6a_0364ce39",
+        "filename": "appengine/findit/templates/flake/dashboard.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2016-12-02T19:38:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "adffbf6a_63131ad5",
+      "range": {
+        "startLine": 223,
+        "startChar": 50,
+        "endLine": 223,
+        "endChar": 58
+      },
+      "revId": "1ea382e1f6fdd5dbcefced3b1772f286d587fc2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "adffbf6a_03220e17",
         "filename": "appengine/findit/templates/flake/dashboard.html",
         "patchSetId": 2
@@ -210,6 +378,30 @@
     },
     {
       "key": {
+        "uuid": "adffbf6a_e360aa27",
+        "filename": "appengine/findit/templates/flake/dashboard.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2016-12-02T19:38:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "adffbf6a_03220e17",
+      "range": {
+        "startLine": 224,
+        "startChar": 42,
+        "endLine": 224,
+        "endChar": 46
+      },
+      "revId": "1ea382e1f6fdd5dbcefced3b1772f286d587fc2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "adffbf6a_030b2e8f",
         "filename": "appengine/findit/templates/flake/dashboard.html",
         "patchSetId": 2
@@ -221,6 +413,30 @@
       "writtenOn": "2016-12-02T06:39:35Z",
       "side": 1,
       "message": "Can we have these two button at the top of the table as well?",
+      "range": {
+        "startLine": 222,
+        "startChar": 2,
+        "endLine": 225,
+        "endChar": 8
+      },
+      "revId": "1ea382e1f6fdd5dbcefced3b1772f286d587fc2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "adffbf6a_436ed619",
+        "filename": "appengine/findit/templates/flake/dashboard.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2016-12-02T19:38:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "adffbf6a_030b2e8f",
       "range": {
         "startLine": 222,
         "startChar": 2,
