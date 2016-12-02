@@ -6,9 +6,12 @@ package client
 
 import (
 	"bytes"
+	"compress/gzip"
+	"encoding/base64"
 	"encoding/json"
 	"expvar"
 	"fmt"
+	"io"
 	"io/ioutil"
 	"log"
 	"math"
@@ -222,13 +225,44 @@ func (r *reader) TestResults(master *messages.MasterLocation, builderName, stepN
 }
 
 func (r *reader) BuildExtract(masterURL *messages.MasterLocation) (*messages.BuildExtract, error) {
-	URL := fmt.Sprintf("%s/get_master/%s", chromeBuildExtractURL, masterURL.Name())
+	URL := fmt.Sprintf("https://luci-milo.appspot.com/prpc/milo.Buildbot/GetCompressedMasterJSON")
+
+	b := bytes.NewBuffer(nil)
+	err := json.NewEncoder(b).Encode(map[string]string{
+		"name": masterURL.Name(),
+	})
+
+	if err != nil {
+		return nil, err
+	}
+
+	resp := map[string]string{}
+	status, err := r.hc.postJSON(URL, b, &resp, ")]}'\n")
+	if err != nil {
+		return nil, err
+	}
+
+	if status != http.StatusOK {
+		return nil, fmt.Errorf("Bad response code: %v", status)
+	}
+
+	gzipReader, err := gzip.NewReader(base64.NewDecoder(base64.StdEncoding, strings.NewReader(resp["data"])))
+	if err != nil {
+		return nil, err
+	}
+
 	ret := &messages.BuildExtract{}
+	err = json.NewDecoder(gzipReader).Decode(ret)
+	if err != nil {
+		return nil, err
+	}
+	return ret, nil
 
-	expvars.Add("BuildExtract", 1)
-	defer expvars.Add("BuildExtract", -1)
-	code, err := r.hc.getJSON(URL, ret)
+	//expvars.Add("BuildExtract", 1)
+	//defer expvars.Add("BuildExtract", -1)
+	//code, err := r.hc.getJSON(URL, ret)
 
+	code := 0
 	if code == 404 {
 		// FIXME: Don't directly poll so many builders.
 		URL = fmt.Sprintf("%s/json", masterURL.String())
@@ -308,7 +342,7 @@ func (r *reader) Findit(master *messages.MasterLocation, builder string, buildNu
 	expvars.Add("Findit", 1)
 	defer expvars.Add("Findit", -1)
 	res := &finditAPIResponse{}
-	if code, err := r.hc.postJSON(URL, b.Bytes(), res); err != nil {
+	if code, err := r.hc.postJSON(URL, b, res, ""); err != nil {
 		errLog.Printf("Error (%d) fetching %s: %v", code, URL, err)
 		return nil, err
 	}
@@ -378,10 +412,10 @@ func (hc *trackingHTTPClient) attemptJSONGet(url string, v interface{}) (bool, i
 		return false, 0, 0, err
 	}
 
-	return hc.attemptReq(req, v)
+	return hc.attemptReq(req, v, "")
 }
 
-func (hc *trackingHTTPClient) attemptReq(r *http.Request, v interface{}) (bool, int, int64, error) {
+func (hc *trackingHTTPClient) attemptReq(r *http.Request, v interface{}, prefix string) (bool, int, int64, error) {
 	r.Header.Set("User-Agent", "Go-http-client/1.1 alerts_dispatcher")
 	resp, err := hc.c.Do(r)
 	if err != nil {
@@ -395,16 +429,25 @@ func (hc *trackingHTTPClient) attemptReq(r *http.Request, v interface{}) (bool, 
 		return false, status, 0, fmt.Errorf("Bad response code: %v", status)
 	}
 
-	if err = json.NewDecoder(resp.Body).Decode(v); err != nil {
+	toRead := io.Reader(resp.Body)
+	if prefix != "" {
+		all, err := ioutil.ReadAll(resp.Body)
+		if err != nil {
+			return false, 0, 0, fmt.Errorf("while parsing body to strip prefix %q: %s", prefix, err)
+		}
+
+		dataPrefix := string(all[:len(prefix)])
+		if dataPrefix != prefix {
+			return false, 0, 0, fmt.Errorf("prefix %q not found; %q found instead", prefix, dataPrefix)
+		}
+		toRead = bytes.NewReader(all[len(prefix):])
+	}
+
+	if err = json.NewDecoder(toRead).Decode(v); err != nil {
 		errLog.Printf("Error decoding response: %v", err)
 		return false, status, 0, err
 	}
-	ct := strings.ToLower(resp.Header.Get("Content-Type"))
-	expected := "application/json"
-	if !strings.HasPrefix(ct, expected) {
-		err = fmt.Errorf("unexpected Content-Type, expected \"%s\", got \"%s\": %s", expected, ct, r.URL)
-		return false, status, 0, err
-	}
+
 	infoLog.Printf("Fetched(%d) json: %s", status, r.URL)
 
 	return true, status, resp.ContentLength, err
@@ -413,10 +456,12 @@ func (hc *trackingHTTPClient) attemptReq(r *http.Request, v interface{}) (bool, 
 // postJSON does a simple HTTP POST on a endpoint, with retries and backoff.
 //
 // Returns the status code and the error, if any.
-func (hc *trackingHTTPClient) postJSON(url string, data []byte, v interface{}) (status int, err error) {
-	req, err := http.NewRequest("POST", url, bytes.NewReader(data))
+func (hc *trackingHTTPClient) postJSON(url string, data io.Reader, v interface{}, prefix string) (status int, err error) {
+	req, err := http.NewRequest("POST", url, data)
 	req.Header.Set("User-Agent", "Go-http-client/1.1 alerts_dispatcher")
 	req.Header.Set("Content-Type", "application/json")
+	req.Header.Set("Accept", "application/json")
+
 	if err != nil {
 		return 0, err
 	}
@@ -425,7 +470,7 @@ func (hc *trackingHTTPClient) postJSON(url string, data []byte, v interface{}) (
 		attempts := 0
 		for {
 			infoLog.Printf("Fetching json (%d in flight, attempt %d of %d): %s", hc.currReqs, attempts, maxRetries, url)
-			done, tStatus, length, err := hc.attemptReq(req, v)
+			done, tStatus, length, err := hc.attemptReq(req, v, prefix)
 			status = tStatus
 			if done {
 				return length, err
