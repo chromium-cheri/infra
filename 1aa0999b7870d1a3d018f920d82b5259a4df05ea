@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ad109fcf_708f284b",
+        "filename": "appengine/findit/waterfall/flake/recursive_flake_pipeline.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 331,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2016-12-02T22:24:04Z",
+      "side": 1,
+      "message": "Why we need to narrow down those two region? Mind filing a bug for what is to be done here exactly?",
+      "range": {
+        "startLine": 331,
+        "startChar": 6,
+        "endLine": 331,
+        "endChar": 68
+      },
+      "revId": "1aa0999b7870d1a3d018f920d82b5259a4df05ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ad109fcf_1086ac34",
+        "filename": "appengine/findit/waterfall/flake/recursive_flake_pipeline.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 338,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2016-12-02T22:24:04Z",
+      "side": 1,
+      "message": "Assert that the lower_boundary is already set?",
+      "range": {
+        "startLine": 338,
+        "startChar": 8,
+        "endLine": 338,
+        "endChar": 22
+      },
+      "revId": "1aa0999b7870d1a3d018f920d82b5259a4df05ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ad109fcf_d010143a",
+        "filename": "appengine/findit/waterfall/flake/recursive_flake_pipeline.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 360,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2016-12-02T22:24:04Z",
+      "side": 1,
+      "message": "This is always True, right?\n\nstables_first was set to zero in initialize_flake_pipeline.py, but never updated anywhere.",
+      "range": {
+        "startLine": 360,
+        "startChar": 7,
+        "endLine": 360,
+        "endChar": 61
+      },
+      "revId": "1aa0999b7870d1a3d018f920d82b5259a4df05ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
