@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "adffbf6a_03bfb1ae",
+        "filename": "appengine/monorail/static/js/tracker/render-hotlist-table.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1167775
+      },
+      "writtenOn": "2016-12-02T02:31:40Z",
+      "side": 0,
+      "message": "I think it would make sense in hotlists to show checkboxes show regardless of whether or not the list has issues from multiple projects. So far the checkboxes will only be used for removing issues.",
+      "range": {
+        "startLine": 47,
+        "startChar": 6,
+        "endLine": 47,
+        "endChar": 28
+      },
+      "revId": "77ccf72e6a0ea5fd9981fa0d7a688bfe31094cbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
