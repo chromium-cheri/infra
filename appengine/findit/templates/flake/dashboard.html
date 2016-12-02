@@ -45,7 +45,6 @@
       parameters['step_name'] = $('#step_name').val();
       parameters['test_name'] = $('#test_name').val();
       parameters['result_status'] = $('#result_status').val() == 'default' ? undefined : $('#result_status').val();
-      parameters['offset'] = {{ offset }};
       return parameters
     }
 
@@ -64,27 +63,24 @@
       }
     };
 
-    function loadPrevious() {
-      new_offset = {{ offset }} - {{ page_size }};
-      if (new_offset < 0) {
-        new_offset = 0
+    function loadPage(obj) {
+      parameters = getParameters();
+      if (obj.attr('id') == 'previous-button') {
+        parameters['cursor'] = '{{ prev_cursor }}';
+        parameters['direction'] = 'previous';
+      } else if (obj.attr('id') == 'next-button') {
+        parameters['cursor'] = '{{ cursor }}';
+        parameters['direction'] = 'next';
+      } else {
+        return;
       }
-      parameters = getParameters();
-      parameters['offset'] = new_offset;
-      var newUrl = createUrl(parameters);
-      window.location.replace(newUrl);
-    }
-
-    function loadNext() {
-      parameters = getParameters();
-      parameters['offset'] = {{ offset }} + {{ page_size }};
       var newUrl = createUrl(parameters);
       window.location.replace(newUrl);
     }
 
     function requestFilteredResults(e) {
       parameters = getParameters()
-      newUrl = CreateUrl(parameters);
+      newUrl = createUrl(parameters);
       window.location.replace(newUrl);
       e.preventDefault();
     };
@@ -98,8 +94,9 @@
     };
 
     $(document).ready(function() {
-      $('#previous-button').click(loadPrevious);
-      $('#next-button').click(loadNext);
+      $(document).on("click","#previous-button, #next-button",function() {
+        loadPage($(this));
+      });
 
       if ('{{ result_status_filter }}' != '-1') {
         $('#result_status').val('{{ result_status_filter }}');
@@ -107,16 +104,16 @@
       $('#result_status').change(handleResultStatusChanged);
       $('#filter_results').click(handleFilterResults);
 
-      if ('{{ more }}' == 'True') {
-        $('#next-button').removeAttr('disabled');
-      } else {
+      if ('{{ cursor }}' == '') {
         $('#next-button').attr('disabled', 'disabled');
-        $('#next-button').addClass('disabled');     
+        $('#next-button').addClass('disabled');
+      } else {
+        $('#next-button').removeAttr('disabled');
       }
 
-      if ({{ offset }} < 1) {
+      if ('{{ prev_cursor }}' == '') {
         $('#previous-button').attr('disabled', 'disabled');
-        $('#previous-button').addClass('disabled');        
+        $('#previous-button').addClass('disabled');
       } else {
         $('#previous-button').removeAttr('disabled');
       }
