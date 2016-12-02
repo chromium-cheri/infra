@@ -1,0 +1,188 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "adffbf6a_634afac6",
+        "filename": "appengine/findit/handlers/flake/list_flakes.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2016-12-02T06:39:35Z",
+      "side": 1,
+      "message": "What if any of this parameter is not provided? Will exception be thrown here?",
+      "range": {
+        "startLine": 92,
+        "startChar": 4,
+        "endLine": 101,
+        "endChar": 53
+      },
+      "revId": "1ea382e1f6fdd5dbcefced3b1772f286d587fc2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "adffbf6a_23575274",
+        "filename": "appengine/findit/index.yaml",
+        "patchSetId": 2
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2016-12-02T06:39:35Z",
+      "side": 1,
+      "message": "Will this single index work if a test/step name is typed in?",
+      "range": {
+        "startLine": 45,
+        "startChar": 8,
+        "endLine": 45,
+        "endChar": 27
+      },
+      "revId": "1ea382e1f6fdd5dbcefced3b1772f286d587fc2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "adffbf6a_432c1608",
+        "filename": "appengine/findit/templates/flake/dashboard.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2016-12-02T06:39:35Z",
+      "side": 1,
+      "message": "If the value is not set or empty or default, it seems better to not include it in the parameter dict.",
+      "range": {
+        "startLine": 42,
+        "startChar": 6,
+        "endLine": 47,
+        "endChar": 115
+      },
+      "revId": "1ea382e1f6fdd5dbcefced3b1772f286d587fc2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "adffbf6a_63615a4d",
+        "filename": "appengine/findit/templates/flake/dashboard.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2016-12-02T06:39:35Z",
+      "side": 1,
+      "message": "If any of the filter has changed between requests (result status filter is changed, a test name is typed in, etc), will the cursor be still valid?",
+      "range": {
+        "startLine": 69,
+        "startChar": 20,
+        "endLine": 69,
+        "endChar": 26
+      },
+      "revId": "1ea382e1f6fdd5dbcefced3b1772f286d587fc2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "adffbf6a_a36b422a",
+        "filename": "appengine/findit/templates/flake/dashboard.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2016-12-02T06:39:35Z",
+      "side": 1,
+      "message": "A question for discussion: do we really want to show those \"Running\", \"Error\", \"Pending\" in the dashboard?",
+      "range": {
+        "startLine": 182,
+        "startChar": 12,
+        "endLine": 182,
+        "endChar": 18
+      },
+      "revId": "1ea382e1f6fdd5dbcefced3b1772f286d587fc2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "adffbf6a_63131ad5",
+        "filename": "appengine/findit/templates/flake/dashboard.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2016-12-02T06:39:35Z",
+      "side": 1,
+      "message": "\"Previous\"",
+      "range": {
+        "startLine": 223,
+        "startChar": 50,
+        "endLine": 223,
+        "endChar": 58
+      },
+      "revId": "1ea382e1f6fdd5dbcefced3b1772f286d587fc2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "adffbf6a_03220e17",
+        "filename": "appengine/findit/templates/flake/dashboard.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2016-12-02T06:39:35Z",
+      "side": 1,
+      "message": "\"Next\"",
+      "range": {
+        "startLine": 224,
+        "startChar": 42,
+        "endLine": 224,
+        "endChar": 46
+      },
+      "revId": "1ea382e1f6fdd5dbcefced3b1772f286d587fc2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "adffbf6a_030b2e8f",
+        "filename": "appengine/findit/templates/flake/dashboard.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2016-12-02T06:39:35Z",
+      "side": 1,
+      "message": "Can we have these two button at the top of the table as well?",
+      "range": {
+        "startLine": 222,
+        "startChar": 2,
+        "endLine": 225,
+        "endChar": 8
+      },
+      "revId": "1ea382e1f6fdd5dbcefced3b1772f286d587fc2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
