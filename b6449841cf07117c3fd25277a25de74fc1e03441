@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "ad109fcf_6d0071e3",
+        "filename": "appengine/monorail/services/test/features_svc_test.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2016-12-02T20:43:37Z",
+      "side": 1,
+      "message": "BTW, this instance variable is being set many times because it is indented into the for-loop.  And, I don\u0027t think that it is used in any test because you use local variable hotlist1 instead of self.hotlist1, so you can probably delete this line.",
+      "revId": "b6449841cf07117c3fd25277a25de74fc1e03441",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ad109fcf_ad8ae96a",
         "filename": "appengine/monorail/services/test/features_svc_test.py",
         "patchSetId": 7
