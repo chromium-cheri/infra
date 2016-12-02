@@ -33,6 +33,24 @@
       "revId": "b6449841cf07117c3fd25277a25de74fc1e03441",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ad109fcf_30cf7042",
+        "filename": "appengine/monorail/services/test/features_svc_test.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 508,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2016-12-02T21:20:51Z",
+      "side": 1,
+      "message": "I wonder if this is a caching issue. Is there a way to clear the caches in setup/teardown?",
+      "parentUuid": "ad109fcf_ad8ae96a",
+      "revId": "b6449841cf07117c3fd25277a25de74fc1e03441",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
