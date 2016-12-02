@@ -10,18 +10,21 @@ import (
 	"infra/appengine/test-results/model"
 	"io"
 	"io/ioutil"
+	"math/rand"
 	"mime/multipart"
 	"net/http"
 	"net/http/httptest"
 	"net/url"
 	"os"
 	"path/filepath"
+	"strings"
 	"testing"
 
 	"golang.org/x/net/context"
 
 	"github.com/luci/gae/impl/memory"
 	"github.com/luci/gae/service/datastore"
+	"github.com/luci/luci-go/common/data/rand/mathrand"
 	"github.com/luci/luci-go/server/router"
 
 	. "github.com/smartystreets/goconvey/convey"
@@ -293,5 +296,44 @@ func TestUses409ResponseCodeForBuildNumberConflict(t *testing.T) {
 		se, ok := err.(statusError)
 		So(ok, ShouldBeTrue)
 		So(se.code, ShouldEqual, 409)
+	})
+}
+
+func TestReplicatesRequestToTestInstance(t *testing.T) {
+	t.Parallel()
+
+	Convey("withRequestReplication", t, func(c C) {
+		var lastRequest *http.Request
+		var lastBody []byte
+		r := router.New()
+		mw := router.NewMiddlewareChain()
+		r.POST("/testfile/upload", mw, func(ctx *router.Context) {
+			lastRequest = ctx.Request
+			lastBody, _ = ioutil.ReadAll(lastRequest.Body)
+		})
+		srv := httptest.NewServer(r)
+
+		testBody := strings.NewReader("{\"test\": \"body\"}")
+		req, err := http.NewRequest(
+			"POST", "http://test-results.appspot.com/testfile/upload",
+			testBody)
+		So(err, ShouldBeNil)
+		req.Header.Set("Content-Type", "application/json")
+
+		ctx := memory.Use(context.Background())
+		srvURL, err := url.Parse(srv.URL)
+		So(err, ShouldBeNil)
+		ctx = context.WithValue(ctx, &testInstanceHostKey, srvURL.Host)
+		ctx = mathrand.Set(ctx, rand.New(rand.NewSource(9)))
+
+		rc := router.Context{
+			Context: ctx, Writer: httptest.NewRecorder(), Request: req}
+		withRequestReplication(&rc, func(*router.Context) {})
+
+		So(lastRequest, ShouldNotBeNil)
+		So(lastRequest.Method, ShouldEqual, "POST")
+		So(lastRequest.URL.String(), ShouldEqual, "/testfile/upload")
+		So(string(lastBody), ShouldEqual, "{\"test\": \"body\"}")
+		So(lastRequest.Header.Get("Content-Type"), ShouldEqual, "application/json")
 	})
 }
