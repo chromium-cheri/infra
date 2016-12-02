@@ -69,6 +69,30 @@
       "revId": "ef05fed70a35d168a486516bb26ff63d97a75613",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "adffbf6a_a344e2b8",
+        "filename": "appengine/findit/waterfall/flake/recursive_flake_pipeline.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 359,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2016-12-02T06:41:42Z",
+      "side": 1,
+      "message": "As discussed offline, for now we will not go further back after 10. But we still want to further narrow down to a single build.",
+      "parentUuid": "adffbf6a_5293493d",
+      "range": {
+        "startLine": 358,
+        "startChar": 4,
+        "endLine": 359,
+        "endChar": 30
+      },
+      "revId": "ef05fed70a35d168a486516bb26ff63d97a75613",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
