@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "adffbf6a_43b259e5",
+        "filename": "appengine/monorail/templates/features/hotlist-issues-body.ezt",
+        "patchSetId": 4
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1167775
+      },
+      "writtenOn": "2016-12-02T02:31:40Z",
+      "side": 1,
+      "message": "I only added two lines in this file. This line and its [else][end] at 96 and 97",
+      "range": {
+        "startLine": 22,
+        "startChar": 2,
+        "endLine": 22,
+        "endChar": 21
+      },
+      "revId": "e9eee966494b30258eb5b3915b4f40086fe0f26e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
