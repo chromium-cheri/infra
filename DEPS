@@ -40,23 +40,6 @@ deps = {
      "GoogleCloudPlatform/appengine-gcs-client.git"
      "@76162a98044f2a481e2ef34d32b7e8196e534b78"),
 
-  "infra/appengine/third_party/six":
-    ("https://chromium.googlesource.com/external/bitbucket.org/gutworth/six.git"
-     "@e0898d97d5951af01ba56e86acaa7530762155c8"),
-
-  "infra/appengine/third_party/oauth2client":
-    ("https://chromium.googlesource.com/external/github.com/google/oauth2client.git"
-     "@e8b1e794d28f2117dd3e2b8feeb506b4c199c533"),
-
-  "infra/appengine/third_party/uritemplate":
-    ("https://chromium.googlesource.com/external/github.com/uri-templates/"
-     "uritemplate-py.git"
-     "@1e780a49412cdbb273e9421974cb91845c124f3f"),
-
-  "infra/appengine/third_party/httplib2":
-    ("https://chromium.googlesource.com/external/github.com/jcgregorio/httplib2.git"
-     "@058a1f9448d5c27c23772796f83a596caf9188e6"),
-
   "infra/appengine/third_party/endpoints-proto-datastore":
     ("https://chromium.googlesource.com/external/github.com/"
      "GoogleCloudPlatform/endpoints-proto-datastore.git"
@@ -70,11 +53,6 @@ deps = {
     ("https://chromium.googlesource.com/external/github.com/"
      "GoogleCloudPlatform/appengine-pipelines.git"
      "@58cf59907f67db359fe626ee06b6d3ac448c9e15"),
-
-  "infra/appengine/third_party/google-api-python-client":
-    ("https://chromium.googlesource.com/external/github.com/google/"
-     "google-api-python-client.git"
-     "@49d45a6c3318b75e551c3022020f46c78655f365"),
 
   "infra/appengine/third_party/catapult":
     ("https://chromium.googlesource.com/external/github.com/catapult-project/"

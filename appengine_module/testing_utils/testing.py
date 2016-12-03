@@ -6,10 +6,6 @@ from contextlib import contextmanager
 import collections
 import time
 
-# appengine sdk is supposed to be on the path.
-import dev_appserver
-dev_appserver.fix_sys_path()
-
 import endpoints
 from google.appengine.api import oauth
 from google.appengine.api import urlfetch

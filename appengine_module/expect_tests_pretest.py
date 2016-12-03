@@ -10,11 +10,11 @@ import sys
 
 
 def _fix_sys_path_for_appengine(pretest_filename):
-  infra_base_dir = os.path.abspath(pretest_filename)
-  pos = infra_base_dir.rfind('/infra/appengine')
+  app_dir = os.path.abspath(os.path.dirname(pretest_filename))
+  pos = app_dir.rfind('/infra/appengine')
   if pos == -1:
     return
-  infra_base_dir = infra_base_dir[:pos + len('/infra')]
+  infra_base_dir = app_dir[:pos + len('/infra')]
 
   # Remove the base infra directory from the path, since this isn't available
   # on appengine.
@@ -26,6 +26,7 @@ def _fix_sys_path_for_appengine(pretest_filename):
 
   import dev_appserver as pretest_dev_appserver
   pretest_dev_appserver.fix_sys_path()
+
 
 
 def _load_appengine_config(pretest_filename):
@@ -51,3 +52,7 @@ _fix_sys_path_for_appengine(pretest_filename)
 # namespaces, etc.). This is according to
 # https://cloud.google.com/appengine/docs/python/tools/localunittesting
 _load_appengine_config(pretest_filename)
+
+# Fix AppEngine SDK's omission of declaring a namespace.
+import google
+__import__('pkg_resources').declare_namespace('google')
