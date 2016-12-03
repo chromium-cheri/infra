@@ -22,7 +22,7 @@ import (
 	"github.com/luci/luci-go/server/router"
 )
 
-func getBugsFromMonorail(c context.Context, q string) (*monorail.IssuesListResponse, error) {
+func getBugsFromMonorail(c context.Context, q string, opened bool) (*monorail.IssuesListResponse, error) {
 	// Get authenticated monorail client.
 	ctx, _ := context.WithDeadline(c, clock.Now(c).Add(time.Second*30))
 
@@ -38,8 +38,11 @@ func getBugsFromMonorail(c context.Context, q string) (*monorail.IssuesListRespo
 	// object
 	req := &monorail.IssuesListRequest{
 		ProjectId: "chromium",
-		Can:       monorail.IssuesListRequest_OPEN,
 		Q:         q,
+	}
+
+	if opened {
+		req.Can = monorail.IssuesListRequest_OPEN
 	}
 
 	before := clock.Now(c)
@@ -68,7 +71,7 @@ func getBugQueueHandler(ctx *router.Context) {
 		q := fmt.Sprintf("Infra=Troopers -has:owner OR Infra=Troopers owner:%s"+
 			" OR owner:%s Infra=Troopers", user.Email(), email)
 
-		bugs, err := getBugsFromMonorail(c, q)
+		bugs, err := getBugsFromMonorail(c, q, true)
 
 		out, err := json.Marshal(bugs)
 		if err != nil {
@@ -103,7 +106,7 @@ func getBugQueueHandler(ctx *router.Context) {
 func refreshBugQueue(c context.Context, label string) (memcache.Item, error) {
 	q := fmt.Sprintf("label:%s", label)
 
-	res, err := getBugsFromMonorail(c, q)
+	res, err := getBugsFromMonorail(c, q, true)
 	if err != nil {
 		return nil, err
 	}

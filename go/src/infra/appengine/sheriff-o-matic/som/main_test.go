@@ -359,10 +359,21 @@ func TestMain(t *testing.T) {
 						So(err, ShouldBeNil)
 						body := string(r)
 						So(w.Code, ShouldEqual, 200)
-						rslt := []*Annotation{}
+						rslt := []*AnnotationResponse{}
 						So(json.NewDecoder(strings.NewReader(body)).Decode(&rslt), ShouldBeNil)
 						So(rslt, ShouldHaveLength, 1)
-						So(rslt[0], ShouldResemble, ann)
+						So(&rslt[0].Annotation, ShouldResemble, ann)
+					})
+					Convey("refresh annotation metadata", func() {
+						refreshAnnotationsHandler(&router.Context{
+							Context: c,
+							Writer:  w,
+							Request: makeGetRequest(),
+						})
+
+						_, err := ioutil.ReadAll(w.Body)
+						So(err, ShouldBeNil)
+						So(w.Code, ShouldEqual, 500)
 					})
 				})
 				Convey("POST", func() {
