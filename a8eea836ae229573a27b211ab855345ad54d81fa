@@ -2,6 +2,52 @@
   "comments": [
     {
       "key": {
+        "uuid": "ad109fcf_7e57f91d",
+        "filename": "appengine/findit/handlers/flake/list_flakes.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2016-12-03T05:00:22Z",
+      "side": 1,
+      "message": "I think we could do more like 300 so that we don\u0027t have to support pagination for the cases of filtering by step or test or both.\n\nQuestion as I asked this afternoon: what filterings do we want to support? IMO, we don\u0027t have to support all combination.\n\nWe\u0027d better figure this out before we go further in this CL.",
+      "range": {
+        "startLine": 18,
+        "startChar": 12,
+        "endLine": 18,
+        "endChar": 15
+      },
+      "revId": "a8eea836ae229573a27b211ab855345ad54d81fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ad109fcf_9e6aad26",
+        "filename": "appengine/findit/handlers/flake/list_flakes.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2016-12-03T05:00:22Z",
+      "side": 1,
+      "message": "Move into the if/else below? We don\u0027t need both at the same time.",
+      "range": {
+        "startLine": 41,
+        "startChar": 1,
+        "endLine": 44,
+        "endChar": 39
+      },
+      "revId": "a8eea836ae229573a27b211ab855345ad54d81fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0dd36b49_b84fd5ab",
         "filename": "appengine/findit/handlers/flake/list_flakes.py",
         "patchSetId": 4
@@ -25,6 +71,121 @@
     },
     {
       "key": {
+        "uuid": "ad109fcf_9947671c",
+        "filename": "appengine/findit/handlers/flake/list_flakes.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2016-12-03T05:00:22Z",
+      "side": 1,
+      "message": "To double check: do we need to reverse the order to be consistent?",
+      "range": {
+        "startLine": 47,
+        "startChar": 4,
+        "endLine": 47,
+        "endChar": 12
+      },
+      "revId": "a8eea836ae229573a27b211ab855345ad54d81fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ad109fcf_f9de632b",
+        "filename": "appengine/findit/handlers/flake/list_flakes.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2016-12-03T05:00:22Z",
+      "side": 1,
+      "message": "Do this within the HandleGet function below instead?",
+      "range": {
+        "startLine": 54,
+        "startChar": 16,
+        "endLine": 54,
+        "endChar": 27
+      },
+      "revId": "a8eea836ae229573a27b211ab855345ad54d81fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ad109fcf_847eda1a",
+        "filename": "appengine/findit/handlers/flake/list_flakes.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2016-12-03T05:00:22Z",
+      "side": 1,
+      "message": "No need to covert to urlsafe?",
+      "range": {
+        "startLine": 97,
+        "startChar": 20,
+        "endLine": 97,
+        "endChar": 31
+      },
+      "revId": "a8eea836ae229573a27b211ab855345ad54d81fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ad109fcf_9eb06d93",
+        "filename": "appengine/findit/index.yaml",
+        "patchSetId": 4
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2016-12-03T05:00:22Z",
+      "side": 1,
+      "message": "Double check: why we need two indexes like this? Because we support both \"next\" and \"previous\" page? A single index won\u0027t work?",
+      "range": {
+        "startLine": 53,
+        "startChar": 0,
+        "endLine": 65,
+        "endChar": 19
+      },
+      "revId": "a8eea836ae229573a27b211ab855345ad54d81fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ad109fcf_5eee7542",
+        "filename": "appengine/findit/templates/flake/dashboard.html",
+        "patchSetId": 4
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2016-12-03T05:00:22Z",
+      "side": 1,
+      "message": "Use the css style class \"previous\" and \"next\" to check instead of id?",
+      "range": {
+        "startLine": 65,
+        "startChar": 6,
+        "endLine": 73,
+        "endChar": 7
+      },
+      "revId": "a8eea836ae229573a27b211ab855345ad54d81fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0dd36b49_b87915e8",
         "filename": "appengine/findit/templates/flake/dashboard.html",
         "patchSetId": 4
@@ -41,6 +202,98 @@
         "startChar": 114,
         "endLine": 94,
         "endChar": 116
+      },
+      "revId": "a8eea836ae229573a27b211ab855345ad54d81fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ad109fcf_be2331bd",
+        "filename": "appengine/findit/templates/flake/dashboard.html",
+        "patchSetId": 4
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2016-12-03T05:00:22Z",
+      "side": 1,
+      "message": "using class \"previous\" and \"next\" will be shorter.",
+      "range": {
+        "startLine": 94,
+        "startChar": 30,
+        "endLine": 94,
+        "endChar": 114
+      },
+      "revId": "a8eea836ae229573a27b211ab855345ad54d81fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ad109fcf_7e2ed9a3",
+        "filename": "appengine/findit/templates/flake/dashboard.html",
+        "patchSetId": 4
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2016-12-03T05:00:22Z",
+      "side": 1,
+      "message": "Same here, use style class instead?",
+      "range": {
+        "startLine": 105,
+        "startChar": 7,
+        "endLine": 108,
+        "endChar": 51
+      },
+      "revId": "a8eea836ae229573a27b211ab855345ad54d81fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ad109fcf_79a1538a",
+        "filename": "appengine/findit/templates/flake/dashboard.html",
+        "patchSetId": 4
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2016-12-03T05:00:22Z",
+      "side": 1,
+      "message": "Removed?",
+      "range": {
+        "startLine": 129,
+        "startChar": 5,
+        "endLine": 129,
+        "endChar": 31
+      },
+      "revId": "a8eea836ae229573a27b211ab855345ad54d81fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ad109fcf_599e8f50",
+        "filename": "appengine/findit/templates/flake/dashboard.html",
+        "patchSetId": 4
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2016-12-03T05:00:22Z",
+      "side": 1,
+      "message": "Remove the table now as we have much less inputs?",
+      "range": {
+        "startLine": 131,
+        "startChar": 5,
+        "endLine": 131,
+        "endChar": 10
       },
       "revId": "a8eea836ae229573a27b211ab855345ad54d81fa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
