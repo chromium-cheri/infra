@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "ad109fcf_44c0e2e8",
+        "filename": "appengine/findit/handlers/flake/list_flakes.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2016-12-03T07:36:51Z",
+      "side": 1,
+      "message": "Changed it to 200, since 300 per page seems a little to many records... WDYT?\n\nsince we have removed sort in memory, so we still need indexes to support ordering. Based on this I realized I can remove all indexes if there is no request_time. And also for test_name and/or step_name, the asc ordering of request_time can also be removed.\n\n\nFor other possible combinations, if we don\u0027t support, we need to add logic to dashboard to explicitly disable certain filters so users won\u0027t see error page if they filter in an unsupported way. And I think we can do it in a separate CL?",
+      "parentUuid": "ad109fcf_7e57f91d",
+      "range": {
+        "startLine": 18,
+        "startChar": 12,
+        "endLine": 18,
+        "endChar": 15
+      },
+      "revId": "a8eea836ae229573a27b211ab855345ad54d81fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ad109fcf_9e6aad26",
         "filename": "appengine/findit/handlers/flake/list_flakes.py",
         "patchSetId": 4
@@ -36,6 +60,30 @@
       "writtenOn": "2016-12-03T05:00:22Z",
       "side": 1,
       "message": "Move into the if/else below? We don\u0027t need both at the same time.",
+      "range": {
+        "startLine": 41,
+        "startChar": 1,
+        "endLine": 44,
+        "endChar": 39
+      },
+      "revId": "a8eea836ae229573a27b211ab855345ad54d81fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ad109fcf_24bdee64",
+        "filename": "appengine/findit/handlers/flake/list_flakes.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2016-12-03T07:36:51Z",
+      "side": 1,
+      "message": "Just moved master_flake_analysis_query_newer since master_flake_analysis_query_older should be default.",
+      "parentUuid": "ad109fcf_9e6aad26",
       "range": {
         "startLine": 41,
         "startChar": 1,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "ad109fcf_04cb0a0c",
+        "filename": "appengine/findit/handlers/flake/list_flakes.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2016-12-03T07:36:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0dd36b49_b84fd5ab",
+      "range": {
+        "startLine": 46,
+        "startChar": 14,
+        "endLine": 46,
+        "endChar": 15
+      },
+      "revId": "a8eea836ae229573a27b211ab855345ad54d81fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ad109fcf_9947671c",
         "filename": "appengine/findit/handlers/flake/list_flakes.py",
         "patchSetId": 4
@@ -82,6 +154,30 @@
       "writtenOn": "2016-12-03T05:00:22Z",
       "side": 1,
       "message": "To double check: do we need to reverse the order to be consistent?",
+      "range": {
+        "startLine": 47,
+        "startChar": 4,
+        "endLine": 47,
+        "endChar": 12
+      },
+      "revId": "a8eea836ae229573a27b211ab855345ad54d81fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ad109fcf_24296ef7",
+        "filename": "appengine/findit/handlers/flake/list_flakes.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2016-12-03T07:36:51Z",
+      "side": 1,
+      "message": "Yes, that\u0027s how we enable previous with cursor.",
+      "parentUuid": "ad109fcf_9947671c",
       "range": {
         "startLine": 47,
         "startChar": 4,
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "ad109fcf_0470aafb",
+        "filename": "appengine/findit/handlers/flake/list_flakes.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2016-12-03T07:36:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ad109fcf_f9de632b",
+      "range": {
+        "startLine": 54,
+        "startChar": 16,
+        "endLine": 54,
+        "endChar": 27
+      },
+      "revId": "a8eea836ae229573a27b211ab855345ad54d81fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ad109fcf_847eda1a",
         "filename": "appengine/findit/handlers/flake/list_flakes.py",
         "patchSetId": 4
@@ -128,6 +248,30 @@
       "writtenOn": "2016-12-03T05:00:22Z",
       "side": 1,
       "message": "No need to covert to urlsafe?",
+      "range": {
+        "startLine": 97,
+        "startChar": 20,
+        "endLine": 97,
+        "endChar": 31
+      },
+      "revId": "a8eea836ae229573a27b211ab855345ad54d81fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ad109fcf_e47476f1",
+        "filename": "appengine/findit/handlers/flake/list_flakes.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2016-12-03T07:36:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ad109fcf_847eda1a",
       "range": {
         "startLine": 97,
         "startChar": 20,
@@ -163,6 +307,30 @@
     },
     {
       "key": {
+        "uuid": "ad109fcf_040e6aaa",
+        "filename": "appengine/findit/index.yaml",
+        "patchSetId": 4
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2016-12-03T07:36:51Z",
+      "side": 1,
+      "message": "Yes, since the ordering is different for previous and next, both direction if indexing is needed.\n\nAs I mentioned in another comments in list_flakes.py, removed request_time asc indexes for test_name and/or step_name.",
+      "parentUuid": "ad109fcf_9eb06d93",
+      "range": {
+        "startLine": 53,
+        "startChar": 0,
+        "endLine": 65,
+        "endChar": 19
+      },
+      "revId": "a8eea836ae229573a27b211ab855345ad54d81fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ad109fcf_5eee7542",
         "filename": "appengine/findit/templates/flake/dashboard.html",
         "patchSetId": 4
@@ -174,6 +342,30 @@
       "writtenOn": "2016-12-03T05:00:22Z",
       "side": 1,
       "message": "Use the css style class \"previous\" and \"next\" to check instead of id?",
+      "range": {
+        "startLine": 65,
+        "startChar": 6,
+        "endLine": 73,
+        "endChar": 7
+      },
+      "revId": "a8eea836ae229573a27b211ab855345ad54d81fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ad109fcf_24304e45",
+        "filename": "appengine/findit/templates/flake/dashboard.html",
+        "patchSetId": 4
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2016-12-03T07:36:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ad109fcf_5eee7542",
       "range": {
         "startLine": 65,
         "startChar": 6,
@@ -232,6 +424,54 @@
     },
     {
       "key": {
+        "uuid": "ad109fcf_44334254",
+        "filename": "appengine/findit/templates/flake/dashboard.html",
+        "patchSetId": 4
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2016-12-03T07:36:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ad109fcf_be2331bd",
+      "range": {
+        "startLine": 94,
+        "startChar": 30,
+        "endLine": 94,
+        "endChar": 114
+      },
+      "revId": "a8eea836ae229573a27b211ab855345ad54d81fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ad109fcf_04a2ea4b",
+        "filename": "appengine/findit/templates/flake/dashboard.html",
+        "patchSetId": 4
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2016-12-03T07:36:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0dd36b49_b87915e8",
+      "range": {
+        "startLine": 94,
+        "startChar": 114,
+        "endLine": 94,
+        "endChar": 116
+      },
+      "revId": "a8eea836ae229573a27b211ab855345ad54d81fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ad109fcf_7e2ed9a3",
         "filename": "appengine/findit/templates/flake/dashboard.html",
         "patchSetId": 4
@@ -243,6 +483,30 @@
       "writtenOn": "2016-12-03T05:00:22Z",
       "side": 1,
       "message": "Same here, use style class instead?",
+      "range": {
+        "startLine": 105,
+        "startChar": 7,
+        "endLine": 108,
+        "endChar": 51
+      },
+      "revId": "a8eea836ae229573a27b211ab855345ad54d81fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ad109fcf_64364646",
+        "filename": "appengine/findit/templates/flake/dashboard.html",
+        "patchSetId": 4
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2016-12-03T07:36:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ad109fcf_7e2ed9a3",
       "range": {
         "startLine": 105,
         "startChar": 7,
@@ -278,6 +542,30 @@
     },
     {
       "key": {
+        "uuid": "ad109fcf_c4f05275",
+        "filename": "appengine/findit/templates/flake/dashboard.html",
+        "patchSetId": 4
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2016-12-03T07:36:51Z",
+      "side": 1,
+      "message": "We still have filters for step name and test name",
+      "parentUuid": "ad109fcf_79a1538a",
+      "range": {
+        "startLine": 129,
+        "startChar": 5,
+        "endLine": 129,
+        "endChar": 31
+      },
+      "revId": "a8eea836ae229573a27b211ab855345ad54d81fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ad109fcf_599e8f50",
         "filename": "appengine/findit/templates/flake/dashboard.html",
         "patchSetId": 4
@@ -301,6 +589,30 @@
     },
     {
       "key": {
+        "uuid": "ad109fcf_a4f55e63",
+        "filename": "appengine/findit/templates/flake/dashboard.html",
+        "patchSetId": 4
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2016-12-03T07:36:51Z",
+      "side": 1,
+      "message": "Same as above",
+      "parentUuid": "ad109fcf_599e8f50",
+      "range": {
+        "startLine": 131,
+        "startChar": 5,
+        "endLine": 131,
+        "endChar": 10
+      },
+      "revId": "a8eea836ae229573a27b211ab855345ad54d81fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0dd36b49_5857a144",
         "filename": "appengine/findit/templates/flake/dashboard.html",
         "patchSetId": 4
@@ -312,6 +624,30 @@
       "writtenOn": "2016-12-03T03:18:11Z",
       "side": 1,
       "message": "nit: move this \u003cbr\u003e above the buttons instead of below so it\u0027s closer to the table",
+      "range": {
+        "startLine": 163,
+        "startChar": 5,
+        "endLine": 163,
+        "endChar": 6
+      },
+      "revId": "a8eea836ae229573a27b211ab855345ad54d81fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ad109fcf_24572e74",
+        "filename": "appengine/findit/templates/flake/dashboard.html",
+        "patchSetId": 4
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2016-12-03T07:36:51Z",
+      "side": 1,
+      "message": "I added the \u003cbr\u003e here on purpose so there\u0027s a little space between table and buttons.",
+      "parentUuid": "0dd36b49_5857a144",
       "range": {
         "startLine": 163,
         "startChar": 5,
