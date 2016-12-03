@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "ad109fcf_7e0b798f",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2016-12-03T00:01:39Z",
+      "side": 1,
+      "message": "Perhaps make this statement an else clause on if err \u003d\u003d memcache.ErrCacheMiss to simplify the logic?",
+      "range": {
+        "startLine": 170,
+        "startChar": 3,
+        "endLine": 170,
+        "endChar": 46
+      },
+      "revId": "aa2ce17ee84bd629060df5fc5dae4bbd37ab050b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ad109fcf_9e1cede1",
         "filename": "go/src/infra/appengine/sheriff-o-matic/som/main.go",
         "patchSetId": 1
