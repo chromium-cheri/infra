@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0dd36b49_b84fd5ab",
+        "filename": "appengine/findit/handlers/flake/list_flakes.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2016-12-03T03:18:11Z",
+      "side": 1,
+      "message": "nit: just to be safe, use direction.lower()",
+      "range": {
+        "startLine": 46,
+        "startChar": 14,
+        "endLine": 46,
+        "endChar": 15
+      },
+      "revId": "a8eea836ae229573a27b211ab855345ad54d81fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0dd36b49_b87915e8",
+        "filename": "appengine/findit/templates/flake/dashboard.html",
+        "patchSetId": 4
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2016-12-03T03:18:11Z",
+      "side": 1,
+      "message": "nit: should these be single or double quotes? Also, space before function()",
+      "range": {
+        "startLine": 94,
+        "startChar": 114,
+        "endLine": 94,
+        "endChar": 116
+      },
+      "revId": "a8eea836ae229573a27b211ab855345ad54d81fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0dd36b49_5857a144",
+        "filename": "appengine/findit/templates/flake/dashboard.html",
+        "patchSetId": 4
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2016-12-03T03:18:11Z",
+      "side": 1,
+      "message": "nit: move this \u003cbr\u003e above the buttons instead of below so it\u0027s closer to the table",
+      "range": {
+        "startLine": 163,
+        "startChar": 5,
+        "endLine": 163,
+        "endChar": 6
+      },
+      "revId": "a8eea836ae229573a27b211ab855345ad54d81fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
