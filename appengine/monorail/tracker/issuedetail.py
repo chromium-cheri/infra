@@ -351,6 +351,7 @@ class IssueDetail(issuepeek.IssuePeek):
     Returns:
       A dict of values to drive on-page user help, to be added to page_data.
     """
+    help_data = super(IssueDetail, self).GatherHelpData(mr, page_data)
     cue = None
     dismissed = []
     if mr.auth.user_pb:
@@ -380,11 +381,12 @@ class IssueDetail(issuepeek.IssuePeek):
           'availibility_msgs' not in dismissed):
       cue = 'availibility_msgs'
 
-    return {
+    help_data.update({
         'is_privileged_domain_user': ezt.boolean(is_privileged_domain_user),
         'jump_local_id': jump_local_id,
         'cue': cue,
-        }
+        })
+    return help_data
 
   # TODO(sheyang): Support comments incremental loading in API
   def _PaginatePartialComments(self, mr, issue):

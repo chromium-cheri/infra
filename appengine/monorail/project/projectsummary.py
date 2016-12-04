@@ -43,16 +43,17 @@ class ProjectSummary(servlet.Servlet):
 
     return page_data
 
-  def GatherHelpData(self, mr, _page_data):
+  def GatherHelpData(self, mr, page_data):
     """Return a dict of values to drive on-page user help.
 
     Args:
       mr: common information parsed from the HTTP request.
-      _page_data: Dictionary of base and page template data.
+      page_data: Dictionary of base and page template data.
 
     Returns:
       A dict of values to drive on-page user help, to be added to page_data.
     """
+    help_data = super(ProjectSummary, self).GatherHelpData(mr, page_data)
     cue = None
     dismissed = mr.auth.user_pb.dismissed_cues
     project = mr.project
@@ -65,6 +66,7 @@ class ProjectSummary(servlet.Servlet):
                 mr.cnxn, mr.project_id).commitments):
         cue = 'document_team_duties'
 
-    return {
+    help_data.update({
         'cue': cue,
-        }
+        })
+    return help_data

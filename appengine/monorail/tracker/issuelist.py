@@ -325,6 +325,7 @@ class IssueList(servlet.Servlet):
     Returns:
       A dict of values to drive on-page user help, to be added to page_data.
     """
+    help_data = super(IssueList, self).GatherHelpData(mr, page_data)
     cue = None
     dismissed = []
     if mr.auth.user_pb:
@@ -366,10 +367,10 @@ class IssueList(servlet.Servlet):
           'stale_fulltext' not in dismissed):
       cue = 'stale_fulltext'
 
-    return {
+    help_data.update({
         'cue': cue,
-        }
-
+        })
+    return help_data
 
 def _AnyDerivedValues(table_data):
   """Return True if any value in the given table_data was derived."""
