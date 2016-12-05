@@ -26,6 +26,21 @@
     </select>
     <span id='bulk-action-loading' class='loading' style='visibility:hidden'>Processing</span>
    [end]
+
+   [if-any owner_permissions editor_permissions]
+   <span style="margin:0 .7em">Select:
+     <a id="selectall" href="#">All</a>
+     <a id="selectnone" href="#">None</a>
+   </span>
+   <select id="moreactions" class="drop-down-bub">
+     <option value="moreactions" disabled="disabled" selected="selected">Actions...</option>
+     <option value="addissues">Add issues...</option>
+     <option value="removeissues">Remove issues...</options>
+     <option value="colspec">Change columns...</option>
+     <option value="issuesperpage">Change issues per page...</option>
+   </select>
+   [end]
+
    <form id="colspecform" action=[if-any hotlist_id]"[hotlist_id]"[else]"list"[end] method="GET" autocomplete="off"
          style="display:inline; margin-left:1em">
     <input type="hidden" name="can" value="[can]">
@@ -45,6 +60,12 @@
   <input type="hidden" name="token" value="[flag_spam_token]">
   <input type="hidden" id="bulk_spam_ids" name="ids">
   <input type="hidden" id="bulk_spam_value" name="spam" value="true">
+</form>
+
+<form id='bulkremoveissues' method="POST" action="[hotlist_id].do">
+  <input type="hidden" name="token" value="[remove_issues_token]">
+  <input type="hidden" id="bulk_remove_ids" name="iids">
+  <input type ="hidden" id="bulk_remove_value" name = "remove" value="true">
 </form>
 
 <script type="text/javascript" nonce="[nonce]">

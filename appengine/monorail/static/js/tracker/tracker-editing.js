@@ -1043,6 +1043,14 @@ function TKR_handleListActions(actionsMenu) {
     case 'unflagspam':
       TKR_flagSpam(false);
       break;
+    case 'addissues':
+      break;
+    case 'removeissues':
+      HTL_removeIssues(false);
+      break;
+    case 'issuesperpage':
+      break;
+
   }
   actionsMenu.value = 'moreactions';
 }
@@ -1430,4 +1438,32 @@ function TKR_trimCommas() {
   if (ccField) {
     ccField.value = ccField.value.replace(/,\s*$/, '');
    }
+}
+
+
+/**
+ */
+function HTL_removeIssues() {
+  var selectedIIDs = [];
+  console.log(issueRefs);
+  for (var i = 0; i<issueRefs.length; i++) {
+    var checkbox = document.getElementById('cb_' + issueRefs[i]['id']);
+    if (checkbox && checkbox.checked) {
+      selectedIIDs.push(issueRefs[i]['project_name']+':'+issueRefs[i]['id']);
+    }
+  }
+  if (selectedIIDs.length > 0) {
+    if (!confirm('Remove all selected issues?')) {
+      return;
+    }
+    var selectedIIDString = selectedIIDs.join(',');
+    console.log(selectedIIDString);
+    $('bulk_remove_ids').value = selectedIIDString;
+
+    var form = $('bulkremoveissues');
+    form.submit();
+  }
+  else {
+    alert('Please select some issues to remove');
+  }
 }
