@@ -22,6 +22,24 @@
       "revId": "ad4701c8aab20e911bcce04de5c11ff4a2898be1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ad109fcf_f41e657a",
+        "filename": "appengine/monorail/sitewide/userclearbouncing.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2016-12-05T17:09:13Z",
+      "side": 1,
+      "message": "True, it is unused for now.  But I like to always have logging imported into every .py file so that I can easily add debugging log statements without having to remember to add it.  Generally, we do remove unused imports, but I treat logging as an exception to that style rule.",
+      "parentUuid": "ad109fcf_d41da18e",
+      "revId": "ad4701c8aab20e911bcce04de5c11ff4a2898be1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
