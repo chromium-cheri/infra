@@ -306,6 +306,8 @@ def get_next_run(master_flake_analysis, flakiness_algorithm_results_dict):
   upper_flake_threshold = flake_settings.get('upper_flake_threshold')
   max_stable_in_a_row = flake_settings.get('max_stable_in_a_row')
   max_flake_in_a_row = flake_settings.get('max_flake_in_a_row')
+  max_dive_in_a_row = flake_settings.get('max_dive_in_a_row')
+  rate_dive_threshold = flake_settings.get('rate_dive_threshold')
 
   if last_result < 0:  # Test doesn't exist in the current build number.
     flakiness_algorithm_results_dict['stable_in_a_row'] += 1
@@ -335,6 +337,7 @@ def get_next_run(master_flake_analysis, flakiness_algorithm_results_dict):
     if (flakiness_algorithm_results_dict['stable_in_a_row'] >
         max_stable_in_a_row):
       flakiness_algorithm_results_dict['stabled_out'] = True
+
       # Flake region is also found, ready for sequential search.
       if (flakiness_algorithm_results_dict['flaked_out'] or
           flakiness_algorithm_results_dict['flakes_first']):
@@ -351,14 +354,26 @@ def get_next_run(master_flake_analysis, flakiness_algorithm_results_dict):
 
     if ((flakiness_algorithm_results_dict['flaked_out'] or
          flakiness_algorithm_results_dict['flakes_first']) and
-        not flakiness_algorithm_results_dict['stabled_out'] and
-        not flakiness_algorithm_results_dict['lower_boundary']):
+        not flakiness_algorithm_results_dict['stabled_out'] and (
+            not flakiness_algorithm_results_dict['lower_boundary'] or
+            flakiness_algorithm_results_dict['dives_in_a_row'])):
       # Identified a candidate for the lower boundary.
       # Latest stable point to the left of a flaky region.
       flakiness_algorithm_results_dict['lower_boundary'] = cur_run
       flakiness_algorithm_results_dict['lower_boundary_result'] = 'STABLE'
+      if flakiness_algorithm_results_dict['dives_in_a_row']:
+        # A stable is found, dive check needs to stop.
+        flakiness_algorithm_results_dict['dives_in_a_row'] = 0
+
     flakiness_algorithm_results_dict['flakes_in_a_row'] = 0
-    step_size = flakiness_algorithm_results_dict['stable_in_a_row'] + 1
+
+    if (flakiness_algorithm_results_dict['flaked_out'] or
+         flakiness_algorithm_results_dict['flakes_first']):
+      # Just to confirm the test is really stable at this point,
+      # no need to increase step size here.
+      step_size = 1
+    else:
+      step_size = flakiness_algorithm_results_dict['stable_in_a_row'] + 1
     return cur_run - step_size
 
   else:
@@ -373,15 +388,54 @@ def get_next_run(master_flake_analysis, flakiness_algorithm_results_dict):
         max_flake_in_a_row):  # Identified a flaky region.
       flakiness_algorithm_results_dict['flaked_out'] = True
 
+    # Checks dive case.
+    if len( master_flake_analysis.data_points) > 1:
+      second_last_result = master_flake_analysis.data_points[-2].pass_rate
+    else:
+      second_last_result = 0
+
+    if (second_last_result > lower_flake_threshold and
+        second_last_result < upper_flake_threshold): # Flaky result.
+      if last_result - second_last_result > rate_dive_threshold:
+        # Possibly a dive just happened.
+        # Set dives_in_a_row to one since this is the first sign of diving.
+        flakiness_algorithm_results_dict['dives_in_a_row'] = 1
+      elif second_last_result - last_result > rate_dive_threshold:
+        # A rise just happened, sets dives_in_a_row back to 0.
+        flakiness_algorithm_results_dict['dives_in_a_row'] = 0
+      elif flakiness_algorithm_results_dict[
+          'dives_in_a_row']:  # pragma: no cover
+        # Two last results are close, if dives_in_a_row is not 0, increases it.
+        flakiness_algorithm_results_dict['dives_in_a_row'] += 1
+
+    if flakiness_algorithm_results_dict['dives_in_a_row'] > max_dive_in_a_row:
+      # Dived out.
+      flakiness_algorithm_results_dict['dived_out'] = True
+
     if ((flakiness_algorithm_results_dict['flaked_out'] or
          flakiness_algorithm_results_dict['flakes_first']) and
-        not flakiness_algorithm_results_dict['stabled_out']):
+         flakiness_algorithm_results_dict['dives_in_a_row'] and
+         not flakiness_algorithm_results_dict['lower_boundary']):
+      # Identified a candidate for the lower boundary.
+      # The point where rate dive just happened.
+      flakiness_algorithm_results_dict['lower_boundary'] = cur_run
+      flakiness_algorithm_results_dict['lower_boundary_result'] = 'DIVE'
+
+    if ((flakiness_algorithm_results_dict['flaked_out'] or
+         flakiness_algorithm_results_dict['flakes_first']) and
+         not flakiness_algorithm_results_dict['dives_in_a_row']):
       # Identified a candidate for the upper boundary.
       # Earliest flaky point to the right of a stable region.
       flakiness_algorithm_results_dict['upper_boundary'] = cur_run
       flakiness_algorithm_results_dict['lower_boundary'] = None
+
     flakiness_algorithm_results_dict['stable_in_a_row'] = 0
-    step_size = flakiness_algorithm_results_dict['flakes_in_a_row'] + 1
+    if flakiness_algorithm_results_dict['dives_in_a_row']:
+      # Just to confirm the pass rate of the test is really changed at the
+      # last run, no need to increase step size here.
+      step_size = 1
+    else:
+      step_size = flakiness_algorithm_results_dict['flakes_in_a_row'] + 1
     return cur_run - step_size
 
 
@@ -441,7 +495,8 @@ class NextBuildNumberPipeline(BasePipeline):
       return
 
     # Figure out what build_number to trigger a swarming rerun on next, if any.
-    if flakiness_algorithm_results_dict['stabled_out']:
+    if (flakiness_algorithm_results_dict['stabled_out'] or
+        flakiness_algorithm_results_dict['dived_out']):
       next_run = sequential_next_run(
           master_flake_analysis, flakiness_algorithm_results_dict)
     else:

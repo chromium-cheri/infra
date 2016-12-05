@@ -123,7 +123,9 @@ class RecursiveFlakePipelineTest(wf_testcase.WaterfallTestCase):
         'lower_boundary_result': None,
         'sequential_run_index': 0,
         'flakes_first': 0,
-        'stables_happened': 0
+        'stables_happened': 0,
+        'dives_in_a_row': 0,
+        'dived_out': False,
     }
 
     analysis = MasterFlakeAnalysis.Create(
@@ -189,7 +191,9 @@ class RecursiveFlakePipelineTest(wf_testcase.WaterfallTestCase):
         'lower_boundary_result': None,
         'sequential_run_index': 0,
         'flakes_first': 0,
-        'stables_happened': False
+        'stables_happened': False,
+        'dives_in_a_row': 0,
+        'dived_out': False,
     }
     self._CreateAndSaveMasterFlakeAnalysis(
         master_name, builder_name, build_number, step_name,
@@ -238,7 +242,9 @@ class RecursiveFlakePipelineTest(wf_testcase.WaterfallTestCase):
         'lower_boundary_result': None,
         'sequential_run_index': 0,
         'flakes_first': 0,
-        'stables_happened': False
+        'stables_happened': False,
+        'dives_in_a_row': 0,
+        'dived_out': False,
     }
 
     self._CreateAndSaveMasterFlakeAnalysis(
@@ -287,7 +293,9 @@ class RecursiveFlakePipelineTest(wf_testcase.WaterfallTestCase):
         'lower_boundary_result': None,
         'sequential_run_index': 0,
         'flakes_first': None,
-        'stables_happened': True
+        'stables_happened': True,
+        'dives_in_a_row': 0,
+        'dived_out': False,
 
     }
 
@@ -339,7 +347,9 @@ class RecursiveFlakePipelineTest(wf_testcase.WaterfallTestCase):
         'lower_boundary_result': None,
         'sequential_run_index': 0,
         'flakes_first': None,
-        'stables_happened': True
+        'stables_happened': True,
+        'dives_in_a_row': 0,
+        'dived_out': False,
     }
 
     self._CreateAndSaveMasterFlakeAnalysis(
@@ -387,7 +397,9 @@ class RecursiveFlakePipelineTest(wf_testcase.WaterfallTestCase):
         'lower_boundary_result': None,
         'sequential_run_index': 0,
         'flakes_first': 4,
-        'stables_happened': True
+        'stables_happened': True,
+        'dives_in_a_row': 0,
+        'dived_out': False,
 
     }
 
@@ -437,7 +449,9 @@ class RecursiveFlakePipelineTest(wf_testcase.WaterfallTestCase):
         'lower_boundary_result': None,
         'sequential_run_index': 0,
         'flakes_first': 0,
-        'stables_happened': False
+        'stables_happened': False,
+        'dives_in_a_row': 0,
+        'dived_out': False,
     }
     self._CreateAndSaveMasterFlakeAnalysis(
         master_name, builder_name, build_number, step_name,
@@ -495,7 +509,9 @@ class RecursiveFlakePipelineTest(wf_testcase.WaterfallTestCase):
         'lower_boundary_result': None,
         'sequential_run_index': 0,
         'flakes_first': 0,
-        'stables_happened': False
+        'stables_happened': False,
+        'dives_in_a_row': 0,
+        'dived_out': False,
 
     }
     self._CreateAndSaveMasterFlakeAnalysis(
@@ -551,7 +567,9 @@ class RecursiveFlakePipelineTest(wf_testcase.WaterfallTestCase):
         'lower_boundary_result': 'FLAKE',
         'sequential_run_index': 0,
         'flakes_first': 0,
-        'stables_happened': True
+        'stables_happened': True,
+        'dives_in_a_row': 0,
+        'dived_out': False,
     }
     self._CreateAndSaveMasterFlakeAnalysis(
         master_name, builder_name, build_number, step_name,
@@ -606,7 +624,9 @@ class RecursiveFlakePipelineTest(wf_testcase.WaterfallTestCase):
         'lower_boundary_result': None,
         'sequential_run_index': 0,
         'flakes_first': 2,
-        'stables_happened': True
+        'stables_happened': True,
+        'dives_in_a_row': 0,
+        'dived_out': False,
     }
     self._CreateAndSaveMasterFlakeAnalysis(
         master_name, builder_name, build_number, step_name,
@@ -667,7 +687,9 @@ class RecursiveFlakePipelineTest(wf_testcase.WaterfallTestCase):
         'lower_boundary_result': None,
         'sequential_run_index': 0,
         'flakes_first': 4,
-        'stables_happened': True
+        'stables_happened': True,
+        'dives_in_a_row': 0,
+        'dived_out': False,
     }
 
     get_next_run(analysis, flakiness_algorithm_results_dict)
@@ -705,7 +727,9 @@ class RecursiveFlakePipelineTest(wf_testcase.WaterfallTestCase):
         'lower_boundary_result': None,
         'sequential_run_index': 0,
         'flakes_first': None,
-        'stables_happened': True
+        'stables_happened': True,
+        'dives_in_a_row': 0,
+        'dived_out': False,
     }
 
     get_next_run(analysis, flakiness_algorithm_results_dict)
@@ -740,7 +764,9 @@ class RecursiveFlakePipelineTest(wf_testcase.WaterfallTestCase):
         'lower_boundary_result': 'STABLE',
         'sequential_run_index': 0,
         'flakes_first': 0,
-        'stables_happened': False
+        'stables_happened': False,
+        'dives_in_a_row': 0,
+        'dived_out': False,
     }
     next_run = sequential_next_run(analysis, flakiness_algorithm_results_dict)
     self.assertEqual(next_run, 101)
@@ -774,7 +800,9 @@ class RecursiveFlakePipelineTest(wf_testcase.WaterfallTestCase):
         'lower_boundary_result': 'STABLE',
         'sequential_run_index': 1,
         'flakes_first': 0,
-        'stables_happened': False
+        'stables_happened': False,
+        'dives_in_a_row': 0,
+        'dived_out': False,
     }
     next_run = sequential_next_run(analysis, flakiness_algorithm_results_dict)
     self.assertEqual(next_run, -1)
@@ -809,7 +837,9 @@ class RecursiveFlakePipelineTest(wf_testcase.WaterfallTestCase):
         'lower_boundary_result': 'FLAKE',
         'sequential_run_index': 1,
         'flakes_first': 0,
-        'stables_happened': False
+        'stables_happened': False,
+        'dives_in_a_row': 0,
+        'dived_out': False,
     }
     next_run = sequential_next_run(analysis, flakiness_algorithm_results_dict)
     self.assertEqual(next_run, -1)
@@ -844,7 +874,9 @@ class RecursiveFlakePipelineTest(wf_testcase.WaterfallTestCase):
         'lower_boundary_result': 'STABLE',
         'sequential_run_index': 1,
         'flakes_first': 0,
-        'stables_happened': False
+        'stables_happened': False,
+        'dives_in_a_row': 0,
+        'dived_out': False,
     }
     next_run = sequential_next_run(analysis, flakiness_algorithm_results_dict)
     self.assertEqual(next_run, 102)
@@ -873,7 +905,9 @@ class RecursiveFlakePipelineTest(wf_testcase.WaterfallTestCase):
         'lower_boundary_result': None,
         'sequential_run_index': 0,
         'flakes_first': 0,
-        'stables_happened': False
+        'stables_happened': False,
+        'dives_in_a_row': 0,
+        'dived_out': False,
 
     }
 
@@ -916,7 +950,9 @@ class RecursiveFlakePipelineTest(wf_testcase.WaterfallTestCase):
         'lower_boundary_result': None,
         'sequential_run_index': 0,
         'flakes_first': None,
-        'stables_happened': True
+        'stables_happened': True,
+        'dives_in_a_row': 0,
+        'dived_out': False,
     }
 
     next_run = get_next_run(master, flakiness_algorithm_results_dict)
@@ -927,7 +963,7 @@ class RecursiveFlakePipelineTest(wf_testcase.WaterfallTestCase):
     self.assertEqual('STABLE',
                      flakiness_algorithm_results_dict['lower_boundary_result'])
 
-  def testNextBuildFlakesFirstThenStabledOut(self):
+  def testNextBuildFlakesFirstThenStable(self):
     master = MasterFlakeAnalysis.Create('m', 'b', 100, 's', 't')
     master.data_points = self._GenerateDataPoints(
         pass_rates=[0.8, 1.0], build_numbers=[100, 80])
@@ -943,11 +979,13 @@ class RecursiveFlakePipelineTest(wf_testcase.WaterfallTestCase):
         'lower_boundary_result': None,
         'sequential_run_index': 0,
         'flakes_first': 1,
-        'stables_happened': True
+        'stables_happened': True,
+        'dives_in_a_row': 0,
+        'dived_out': False,
     }
 
     next_run = get_next_run(master, flakiness_algorithm_results_dict)
-    self.assertEqual(78, next_run)
+    self.assertEqual(79, next_run)
     self.assertEqual(80, flakiness_algorithm_results_dict['lower_boundary'])
     self.assertEqual('STABLE',
                      flakiness_algorithm_results_dict['lower_boundary_result'])
@@ -967,7 +1005,9 @@ class RecursiveFlakePipelineTest(wf_testcase.WaterfallTestCase):
         'lower_boundary_result': None,
         'sequential_run_index': 0,
         'flakes_first': 3,
-        'stables_happened': True
+        'stables_happened': True,
+        'dives_in_a_row': 0,
+        'dived_out': False,
     }
 
     next_run = get_next_run(master, flakiness_algorithm_results_dict)
@@ -997,7 +1037,9 @@ class RecursiveFlakePipelineTest(wf_testcase.WaterfallTestCase):
         'lower_boundary_result': None,
         'sequential_run_index': 0,
         'flakes_first': None,
-        'stables_happened': True
+        'stables_happened': True,
+        'dives_in_a_row': 0,
+        'dived_out': False,
     }
     self._CreateAndSaveMasterFlakeAnalysis(
         master_name, builder_name, master_build_number, step_name,
@@ -1042,7 +1084,9 @@ class RecursiveFlakePipelineTest(wf_testcase.WaterfallTestCase):
         'lower_boundary_result': None,
         'sequential_run_index': 0,
         'flakes_first': None,
-        'stables_happened': True
+        'stables_happened': True,
+        'dives_in_a_row': 0,
+        'dived_out': False,
     }
     analysis = MasterFlakeAnalysis.Create(
         master_name, builder_name, master_build_number, step_name, test_name)
@@ -1334,3 +1378,109 @@ class RecursiveFlakePipelineTest(wf_testcase.WaterfallTestCase):
     self.assertTrue('om / ob / os' in comment)
 
     self.assertEqual(mock.call().start(queue_name='queue'), calls[1])
+
+  def testNextBuildFlakesInDiveFirstThenStable(self):
+    master = MasterFlakeAnalysis.Create('m', 'b', 100, 's', 't')
+    master.data_points = self._GenerateDataPoints(
+        pass_rates=[0.2, 0.8, 1.0], build_numbers=[100, 90, 80])
+
+    flakiness_algorithm_results_dict = {
+        'flakes_in_a_row': 2,
+        'stable_in_a_row': 0,
+        'stabled_out': False,
+        'flaked_out': False,
+        'last_build_number': 0,
+        'lower_boundary': None,
+        'upper_boundary': 100,
+        'lower_boundary_result': None,
+        'sequential_run_index': 0,
+        'flakes_first': 2,
+        'stables_happened': True,
+        'dives_in_a_row': 1,
+        'dived_out': False,
+    }
+
+    next_run = get_next_run(master, flakiness_algorithm_results_dict)
+    self.assertEqual(79, next_run)
+    self.assertEqual(80, flakiness_algorithm_results_dict['lower_boundary'])
+    self.assertEqual('STABLE',
+                     flakiness_algorithm_results_dict['lower_boundary_result'])
+    self.assertEqual(0, flakiness_algorithm_results_dict['dives_in_a_row'])
+
+  def testNextBuildFlakesDiveHappened(self):
+    master = MasterFlakeAnalysis.Create('m', 'b', 100, 's', 't')
+    master.data_points = self._GenerateDataPoints(
+      pass_rates=[0.2, 0.8], build_numbers=[100, 90])
+
+    flakiness_algorithm_results_dict = {
+      'flakes_in_a_row': 1,
+      'stable_in_a_row': 0,
+      'stabled_out': False,
+      'flaked_out': False,
+      'last_build_number': 0,
+      'lower_boundary': None,
+      'upper_boundary': 100,
+      'lower_boundary_result': None,
+      'sequential_run_index': 0,
+      'flakes_first': 1,
+      'stables_happened': True,
+      'dives_in_a_row': 0,
+      'dived_out': False,
+    }
+
+    next_run = get_next_run(master, flakiness_algorithm_results_dict)
+    self.assertEqual(89, next_run)
+    self.assertEqual(90, flakiness_algorithm_results_dict['lower_boundary'])
+    self.assertEqual('DIVE',
+                     flakiness_algorithm_results_dict['lower_boundary_result'])
+    self.assertEqual(1, flakiness_algorithm_results_dict['dives_in_a_row'])
+
+  def testNextBuildFlakesDivedOut(self):
+    master = MasterFlakeAnalysis.Create('m', 'b', 100, 's', 't')
+    master.data_points = self._GenerateDataPoints(
+      pass_rates=[0.2, 0.8, 0.78], build_numbers=[100, 90, 89])
+
+    flakiness_algorithm_results_dict = {
+      'flakes_in_a_row': 2,
+      'stable_in_a_row': 0,
+      'stabled_out': False,
+      'flaked_out': False,
+      'last_build_number': 0,
+      'lower_boundary': 90,
+      'upper_boundary': 100,
+      'lower_boundary_result': None,
+      'sequential_run_index': 0,
+      'flakes_first': 2,
+      'stables_happened': True,
+      'dives_in_a_row': 4,
+      'dived_out': False,
+    }
+
+    next_run = get_next_run(master, flakiness_algorithm_results_dict)
+    self.assertEqual(88, next_run)
+    self.assertTrue(flakiness_algorithm_results_dict['dived_out'])
+
+  def testNextBuildFlakesRiseHappened(self):
+    master = MasterFlakeAnalysis.Create('m', 'b', 100, 's', 't')
+    master.data_points = self._GenerateDataPoints(
+      pass_rates=[0.2, 0.8, 0.2], build_numbers=[100, 90, 89])
+
+    flakiness_algorithm_results_dict = {
+      'flakes_in_a_row': 2,
+      'stable_in_a_row': 0,
+      'stabled_out': False,
+      'flaked_out': False,
+      'last_build_number': 0,
+      'lower_boundary': 90,
+      'upper_boundary': 100,
+      'lower_boundary_result': None,
+      'sequential_run_index': 0,
+      'flakes_first': 2,
+      'stables_happened': True,
+      'dives_in_a_row': 1,
+      'dived_out': False,
+    }
+
+    next_run = get_next_run(master, flakiness_algorithm_results_dict)
+    self.assertEqual(85, next_run)
+    self.assertEqual(0, flakiness_algorithm_results_dict['dives_in_a_row'])
