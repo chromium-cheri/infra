@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "ad109fcf_006d2fe0",
+        "filename": "appengine/findit/handlers/flake/list_flakes.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2016-12-05T23:44:02Z",
+      "side": 1,
+      "message": "As discussed offline, no changes needed here.",
+      "parentUuid": "ad109fcf_60886b08",
+      "range": {
+        "startLine": 52,
+        "startChar": 14,
+        "endLine": 52,
+        "endChar": 25
+      },
+      "revId": "5abde59d72330ff59309ddd3a6a8604c56d139b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ad109fcf_25496532",
         "filename": "appengine/findit/handlers/flake/list_flakes.py",
         "patchSetId": 7
@@ -36,6 +60,30 @@
       "writtenOn": "2016-12-05T22:34:53Z",
       "side": 1,
       "message": "Not sure if using end_cursor instead could save us from reverse the cursor and result. Not sure if it also impacts the returned cursor. https://cloud.google.com/appengine/docs/python/ndb/queryclass\n\nMind a try?\n\nIf it works, we might use the same query as in line #41.",
+      "range": {
+        "startLine": 53,
+        "startChar": 19,
+        "endLine": 54,
+        "endChar": 22
+      },
+      "revId": "5abde59d72330ff59309ddd3a6a8604c56d139b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ad109fcf_c076f7b5",
+        "filename": "appengine/findit/handlers/flake/list_flakes.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2016-12-05T23:44:02Z",
+      "side": 1,
+      "message": "As discussed offline, use start_cursor and end_cursor will only work if we go previous once. So no changes needed here.",
+      "parentUuid": "ad109fcf_25496532",
       "range": {
         "startLine": 53,
         "startChar": 19,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "ad109fcf_60e3cb1a",
+        "filename": "appengine/findit/handlers/flake/list_flakes.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2016-12-05T23:44:02Z",
+      "side": 1,
+      "message": "As discussed offline, right now if parameters are empty, they will not be provided in the url and the parameters here will be an empty string.",
+      "parentUuid": "ad109fcf_205cb39a",
+      "range": {
+        "startLine": 86,
+        "startChar": 34,
+        "endLine": 87,
+        "endChar": 44
+      },
+      "revId": "5abde59d72330ff59309ddd3a6a8604c56d139b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ad109fcf_8507f1c9",
         "filename": "appengine/findit/handlers/flake/list_flakes.py",
         "patchSetId": 7
@@ -82,6 +154,30 @@
       "writtenOn": "2016-12-05T22:34:53Z",
       "side": 1,
       "message": "What if it is not provided by the client side?",
+      "range": {
+        "startLine": 89,
+        "startChar": 46,
+        "endLine": 89,
+        "endChar": 52
+      },
+      "revId": "5abde59d72330ff59309ddd3a6a8604c56d139b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ad109fcf_a085435c",
+        "filename": "appengine/findit/handlers/flake/list_flakes.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2016-12-05T23:44:02Z",
+      "side": 1,
+      "message": "This line of code will be cursor \u003d Cursor(), which works successfully.",
+      "parentUuid": "ad109fcf_8507f1c9",
       "range": {
         "startLine": 89,
         "startChar": 46,
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "ad109fcf_20bef308",
+        "filename": "appengine/findit/handlers/flake/list_flakes.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2016-12-05T23:44:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ad109fcf_45ea19bd",
+      "range": {
+        "startLine": 103,
+        "startChar": 15,
+        "endLine": 103,
+        "endChar": 49
+      },
+      "revId": "5abde59d72330ff59309ddd3a6a8604c56d139b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ad109fcf_65ed1dd3",
         "filename": "appengine/findit/handlers/flake/list_flakes.py",
         "patchSetId": 7
@@ -128,6 +248,30 @@
       "writtenOn": "2016-12-05T22:34:53Z",
       "side": 1,
       "message": "To be in parity, move to #100?",
+      "range": {
+        "startLine": 105,
+        "startChar": 20,
+        "endLine": 105,
+        "endChar": 54
+      },
+      "revId": "5abde59d72330ff59309ddd3a6a8604c56d139b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ad109fcf_407c4788",
+        "filename": "appengine/findit/handlers/flake/list_flakes.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2016-12-05T23:44:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ad109fcf_65ed1dd3",
       "range": {
         "startLine": 105,
         "startChar": 20,
@@ -163,6 +307,30 @@
     },
     {
       "key": {
+        "uuid": "ad109fcf_a0d2e363",
+        "filename": "appengine/findit/templates/flake/dashboard.html",
+        "patchSetId": 7
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2016-12-05T23:44:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ad109fcf_20a2734c",
+      "range": {
+        "startLine": 75,
+        "startChar": 22,
+        "endLine": 75,
+        "endChar": 29
+      },
+      "revId": "5abde59d72330ff59309ddd3a6a8604c56d139b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ad109fcf_e0da1b06",
         "filename": "appengine/findit/templates/flake/dashboard.html",
         "patchSetId": 7
@@ -174,6 +342,30 @@
       "writtenOn": "2016-12-05T22:34:53Z",
       "side": 1,
       "message": "Show this above the top-right corner of the table instead of top-left.",
+      "range": {
+        "startLine": 154,
+        "startChar": 2,
+        "endLine": 157,
+        "endChar": 8
+      },
+      "revId": "5abde59d72330ff59309ddd3a6a8604c56d139b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ad109fcf_00ac0fd3",
+        "filename": "appengine/findit/templates/flake/dashboard.html",
+        "patchSetId": 7
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2016-12-05T23:44:02Z",
+      "side": 1,
+      "message": "Since the width of the table is not fixed, showing the buttons to top-right may make the page look weird. I\u0027ll not make this change.",
+      "parentUuid": "ad109fcf_e0da1b06",
       "range": {
         "startLine": 154,
         "startChar": 2,
