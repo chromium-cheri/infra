@@ -41,10 +41,10 @@ const suitesQuery = `
   HAVING suite is not Null;`
 
 const flakesQuery = `
-  SELECT test_name, normalized_step_name, flakiness, runs
+  SELECT test_name, normalized_step_name, total_flaky_failures, total_tries
   FROM plx.google.chrome_infra.flaky_tests_with_layout_team_dir_info.all
   WHERE %s
-  ORDER BY flakiness DESC
+  ORDER BY total_flaky_failures / total_tries DESC
   LIMIT 1000;`
 
 const bqProjectID = "test-results-hrd"
@@ -78,8 +78,8 @@ type Flakiness struct {
 	TestName           string  `json:"test_name"`
 	Flakiness          float64 `json:"flakiness"`
 	NormalizedStepName string  `json:"normalized_step_name"`
-	FalseRejections    uint64  `json:"false_rejections"`
-	Runs               uint64  `json:"runs"`
+	TotalFlakyFailures uint64  `json:"total_flaky_failures"`
+	TotalTries         uint64  `json:"total_tries"`
 }
 
 // Group represents infromation about flakiness of a group of tests.
@@ -156,32 +156,32 @@ func getFlakinessData(ctx context.Context, bq *bigquery.Service, group Group) ([
 			return nil, errors.New("query returned non-string value for normalized_step_name column")
 		}
 
-		flakinessStr, ok := row.F[2].V.(string)
+		totalFlakyFailuresStr, ok := row.F[2].V.(string)
 		if !ok {
-			return nil, errors.New("query returned non-string value for flakiness column")
+			return nil, errors.New("query returned non-string value for total_flaky_failures column")
 		}
 
-		flakiness, err := strconv.ParseFloat(flakinessStr, 64)
+		totalFlakyFailures, err := strconv.ParseUint(totalFlakyFailuresStr, 10, 64)
 		if err != nil {
-			return nil, errors.Annotate(err).Reason("Failed to convert flakiness value to float").Err()
+			return nil, errors.Annotate(err).Reason("Failed to convert total_flaky_failures value to uint64").Err()
 		}
 
-		runsStr, ok := row.F[3].V.(string)
+		totalTriesStr, ok := row.F[3].V.(string)
 		if !ok {
-			return nil, errors.New("query returned non-string value for runs column")
+			return nil, errors.New("query returned non-string value for total_tries column")
 		}
 
-		runs, err := strconv.ParseUint(runsStr, 10, 64)
+		totalTries, err := strconv.ParseUint(totalTriesStr, 10, 64)
 		if err != nil {
-			return nil, errors.Annotate(err).Reason("Failed to convert runs value to uint64").Err()
+			return nil, errors.Annotate(err).Reason("Failed to convert total_tries value to uint64").Err()
 		}
 
 		// TODO(sergiyb): Add number of false rejections per test.
 		data = append(data, Flakiness{
 			TestName:           name,
 			NormalizedStepName: normalizedStepName,
-			Flakiness:          flakiness,
-			Runs:               runs,
+			TotalTries:         totalTries,
+			TotalFlakyFailures: totalFlakyFailures,
 		})
 	}
 
