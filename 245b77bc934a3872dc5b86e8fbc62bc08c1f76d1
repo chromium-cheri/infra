@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ad109fcf_e0a0dbda",
+        "filename": "appengine/findit/waterfall/flake/initialize_flake_pipeline.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2016-12-05T23:22:04Z",
+      "side": 1,
+      "message": "Can we avoid adding more state like this?\nHow about fixing https://bugs.chromium.org/p/chromium/issues/detail?id\u003d670382 before this CL?",
+      "range": {
+        "startLine": 148,
+        "startChar": 9,
+        "endLine": 148,
+        "endChar": 23
+      },
+      "revId": "245b77bc934a3872dc5b86e8fbc62bc08c1f76d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ad109fcf_a05c2338",
+        "filename": "appengine/findit/waterfall/flake/recursive_flake_pipeline.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 371,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2016-12-05T23:22:04Z",
+      "side": 1,
+      "message": "not aligned.",
+      "range": {
+        "startLine": 371,
+        "startChar": 0,
+        "endLine": 371,
+        "endChar": 9
+      },
+      "revId": "245b77bc934a3872dc5b86e8fbc62bc08c1f76d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ad109fcf_80823f51",
+        "filename": "appengine/findit/waterfall/flake/recursive_flake_pipeline.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 373,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2016-12-05T23:22:04Z",
+      "side": 1,
+      "message": "This is a change I wanted too. I was considering this last week.",
+      "range": {
+        "startLine": 372,
+        "startChar": 6,
+        "endLine": 373,
+        "endChar": 43
+      },
+      "revId": "245b77bc934a3872dc5b86e8fbc62bc08c1f76d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ad109fcf_60dceb75",
+        "filename": "appengine/findit/waterfall/flake/recursive_flake_pipeline.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 407,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2016-12-05T23:22:04Z",
+      "side": 1,
+      "message": "Could we have a test case for this?",
+      "range": {
+        "startLine": 407,
+        "startChar": 30,
+        "endLine": 407,
+        "endChar": 48
+      },
+      "revId": "245b77bc934a3872dc5b86e8fbc62bc08c1f76d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ad109fcf_c047171b",
+        "filename": "appengine/findit/waterfall/flake/recursive_flake_pipeline.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 499,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2016-12-05T23:22:04Z",
+      "side": 1,
+      "message": "In a real dive, the test is always flaky. And I think line #460 will be reached immediately. This is unexpected though, because we have both lower and upper bounds for a dive, and would like to search for the first biggest dive point from the pass rate level at the lower-bound build.",
+      "range": {
+        "startLine": 499,
+        "startChar": 8,
+        "endLine": 499,
+        "endChar": 53
+      },
+      "revId": "245b77bc934a3872dc5b86e8fbc62bc08c1f76d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
