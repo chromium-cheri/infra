@@ -8,6 +8,7 @@
 from third_party import ezt
 
 import settings
+import time
 
 from features import features_constants
 from features import hotlist_views
@@ -122,7 +123,36 @@ class HotlistIssues(servlet.Servlet):
         'csv_link': framework_helpers.FormatURL(mr, 'csv'),
         'preview_on_hover': (
             settings.enable_quick_edit and mr.auth.user_pb.preview_on_hover),
+        'remove_issues_token': xsrf.GenerateToken(
+            mr.auth.user_id,
+            '/u/%s/hotlists/%s.do' % (mr.auth.user_id, mr.hotlist_id))
         }
     table_view_data.update(table_related_dict)
 
     return table_view_data
+
+  def ProcessFormData(self, mr, post_data):
+    project_and_local_ids = post_data.get('local_ids')
+    issue_refs_tuples = [(pair.split(':')[0], int(pair.split(':')[1]))
+                         for pair in project_and_local_ids.split(',')]
+    project_names = {project_name for (project_name, _) in issue_refs_tuples}
+    projects_dict = self.services.project.GetProjectsByName(
+        mr.cnxn, project_names)
+
+    selected_iids = self.services.issue.ResolveIssueRefs(
+        mr.cnxn, projects_dict, mr.project_name, issue_refs_tuples)
+    removing = post_data.get('remove')
+
+    if removing:
+      self.services.features.UpdateHotlistIssues(
+          mr.cnxn, mr.hotlist_id, selected_iids, [])
+    else:
+      current_high_rank = 100
+      added_pairs = [(issue_id, current_high_rank + multiplier*10)
+                     for (multiplier, issue_id) in enumerate(selected_iids)]
+      self.services.features.UpdateHotlistIsssues(
+          mr.cnxn, mr.hotlist_id, [], added_pairs)
+
+    return framework_helpers.FormatAbsoluteURL(
+          mr, '/u/%s/hotlists/%s' % (mr.auth.user_id, mr.hotlist_id),
+          saved=1, ts=int(time.time()), include_project=False)
