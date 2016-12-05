@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ad109fcf_e74d953d",
+        "filename": "appengine/monorail/services/features_svc.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 569,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2016-12-05T19:33:15Z",
+      "side": 1,
+      "message": "This would look better if reformatted as:\ninsert_rows \u003d [\n    (hotlist_id, issue_id, rank)\n    for (issue_id, rank) in added_pairs]",
+      "revId": "361a1e076d0b4affa6941f7f06af2b5ad0164686",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ad109fcf_47c22143",
+        "filename": "appengine/monorail/services/features_svc.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 584,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2016-12-05T19:33:15Z",
+      "side": 1,
+      "message": "This should be a set.  current_issues_ids \u003d set([...]), or you can use the brace notation for sets:\n current_issues_ids \u003d {\n     iid_rank_pair.issue_id for iid_rank_pair in hotlist.iid_rank_pairs}",
+      "revId": "361a1e076d0b4affa6941f7f06af2b5ad0164686",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ad109fcf_e7c8f566",
+        "filename": "appengine/monorail/services/features_svc.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 587,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2016-12-05T19:33:15Z",
+      "side": 1,
+      "message": "Would be more clear if formatted as:\nnew_hotlist_issues \u003d [\n        features_pb2.MakeHotlistIssue(issue_id, rank)\n        for (issue_id, rank) in added_pairs\n        if issue_id not in current_issue_ids]",
+      "revId": "361a1e076d0b4affa6941f7f06af2b5ad0164686",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
