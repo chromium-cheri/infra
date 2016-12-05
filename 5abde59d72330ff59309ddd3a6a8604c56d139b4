@@ -1,0 +1,188 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ad109fcf_60886b08",
+        "filename": "appengine/findit/handlers/flake/list_flakes.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2016-12-05T22:34:53Z",
+      "side": 1,
+      "message": "Question to double check: do we need to reverse this cursor or not to keep it in the same direction to be consistent between to requests?",
+      "range": {
+        "startLine": 52,
+        "startChar": 14,
+        "endLine": 52,
+        "endChar": 25
+      },
+      "revId": "5abde59d72330ff59309ddd3a6a8604c56d139b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ad109fcf_25496532",
+        "filename": "appengine/findit/handlers/flake/list_flakes.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2016-12-05T22:34:53Z",
+      "side": 1,
+      "message": "Not sure if using end_cursor instead could save us from reverse the cursor and result. Not sure if it also impacts the returned cursor. https://cloud.google.com/appengine/docs/python/ndb/queryclass\n\nMind a try?\n\nIf it works, we might use the same query as in line #41.",
+      "range": {
+        "startLine": 53,
+        "startChar": 19,
+        "endLine": 54,
+        "endChar": 22
+      },
+      "revId": "5abde59d72330ff59309ddd3a6a8604c56d139b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ad109fcf_205cb39a",
+        "filename": "appengine/findit/handlers/flake/list_flakes.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2016-12-05T22:34:53Z",
+      "side": 1,
+      "message": "We can\u0027t assume that the client side will only pass over these parameters if they are not empty, even though we do that in the JS.",
+      "range": {
+        "startLine": 86,
+        "startChar": 34,
+        "endLine": 87,
+        "endChar": 44
+      },
+      "revId": "5abde59d72330ff59309ddd3a6a8604c56d139b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ad109fcf_8507f1c9",
+        "filename": "appengine/findit/handlers/flake/list_flakes.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2016-12-05T22:34:53Z",
+      "side": 1,
+      "message": "What if it is not provided by the client side?",
+      "range": {
+        "startLine": 89,
+        "startChar": 46,
+        "endLine": 89,
+        "endChar": 52
+      },
+      "revId": "5abde59d72330ff59309ddd3a6a8604c56d139b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ad109fcf_45ea19bd",
+        "filename": "appengine/findit/handlers/flake/list_flakes.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2016-12-05T22:34:53Z",
+      "side": 1,
+      "message": "Same here.",
+      "range": {
+        "startLine": 103,
+        "startChar": 15,
+        "endLine": 103,
+        "endChar": 49
+      },
+      "revId": "5abde59d72330ff59309ddd3a6a8604c56d139b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ad109fcf_65ed1dd3",
+        "filename": "appengine/findit/handlers/flake/list_flakes.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2016-12-05T22:34:53Z",
+      "side": 1,
+      "message": "To be in parity, move to #100?",
+      "range": {
+        "startLine": 105,
+        "startChar": 20,
+        "endLine": 105,
+        "endChar": 54
+      },
+      "revId": "5abde59d72330ff59309ddd3a6a8604c56d139b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ad109fcf_20a2734c",
+        "filename": "appengine/findit/templates/flake/dashboard.html",
+        "patchSetId": 7
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2016-12-05T22:34:53Z",
+      "side": 1,
+      "message": "Replace won\u0027t add a history record in the navigation: the top-left \"go back\" button in the browser is greyed out.\n\nMay try with window.location.assign(url) or window.location.href\u003durl",
+      "range": {
+        "startLine": 75,
+        "startChar": 22,
+        "endLine": 75,
+        "endChar": 29
+      },
+      "revId": "5abde59d72330ff59309ddd3a6a8604c56d139b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ad109fcf_e0da1b06",
+        "filename": "appengine/findit/templates/flake/dashboard.html",
+        "patchSetId": 7
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2016-12-05T22:34:53Z",
+      "side": 1,
+      "message": "Show this above the top-right corner of the table instead of top-left.",
+      "range": {
+        "startLine": 154,
+        "startChar": 2,
+        "endLine": 157,
+        "endChar": 8
+      },
+      "revId": "5abde59d72330ff59309ddd3a6a8604c56d139b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
