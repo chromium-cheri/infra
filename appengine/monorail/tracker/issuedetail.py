@@ -103,7 +103,8 @@ class IssueDetail(issuepeek.IssuePeek):
       config = self.services.config.GetProjectConfig(mr.cnxn, mr.project_id)
 
     # The flipper is not itself a Promise, but it contains Promises.
-    flipper = _Flipper(mr, self.services, self.profiler)
+    hotlist_id = self.request.params.get('hotlist_id') # None if no hotlist_id
+    flipper = _Flipper(mr, self.services, self.profiler, hotlist_id=hotlist_id)
 
     if mr.local_id is None:
       return self._GetMissingIssuePageData(mr, issue_not_specified=True)
@@ -191,7 +192,7 @@ class IssueDetail(issuepeek.IssuePeek):
       issue_spam_hist_cnxn = sql.MonorailConnection()
       issue_spam_hist_promise = framework_helpers.Promise(
           self.services.spam.LookupIssueVerdictHistory, issue_spam_hist_cnxn,
-          [issue.issue_id])     
+          [issue.issue_id])
 
     with self.profiler.Phase('finishing getting comments and pagination'):
       (descriptions, visible_comments,
@@ -1031,16 +1032,19 @@ def _ShouldShowFlipper(mr, services):
 class _Flipper(object):
   """Helper class for user to flip among issues within a search result."""
 
-  def __init__(self, mr, services, prof):
+  def __init__(self, mr, services, prof, hotlist_id=None):
     """Store info for issue flipper widget (prev & next navigation).
 
     Args:
       mr: commonly used info parsed from the request.
       services: connections to backend services.
       prof: a Profiler for the sevlet's handling of the current request.
+      hotlist_id: optional, the hotlist_id of the hotlist to be flipped through
+        when in a hotlist context
     """
 
     if not _ShouldShowFlipper(mr, services):
+      # TODO(jojwang): check if should show in hotlist context
       self.show = ezt.boolean(False)
       self.pipeline = None
       return
@@ -1049,6 +1053,7 @@ class _Flipper(object):
         mr, services, prof, None)
 
     self.services = services
+    self.hotlist_id = hotlist_id
 
   def SearchForIIDs(self, mr, issue):
     """Do the next step of searching for issue IDs for the flipper.
