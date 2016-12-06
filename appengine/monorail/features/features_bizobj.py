@@ -66,3 +66,34 @@ def SplitHotlistIssueRanks(target_iid, split_above, iid_rank_pairs):
       'Target issue %r was not found in the list of issue_id rank pairs',
                 target_iid)
   return iid_rank_pairs, []
+
+
+def DetermineHotlistIssuePosition(issue, iid_rank_pairs):
+  """Find position of an issue in a hotlist for a flipper.
+
+  Args:
+    issue: The issue PB currently being viewed
+    iid_rank_pairs: list of HotlistIssue PBs that the flipper
+      should flip through
+
+  Returns:
+    A 3-tuple (prev_iid, index, next_iid) where prev_iid is the
+    IID of the previous issue in the total ordering (or None),
+    index is the index that the current issue has in the sorted
+    list of issues in the hotlist,
+    next_iid is the next issue (or None).
+  """
+
+  iid_rank_pairs_sorted = sorted(
+          iid_rank_pairs, key=lambda pair: pair.rank)
+  prev_iid, next_iid = None, None
+  total_issues = len(iid_rank_pairs)
+  for i, pair in enumerate(iid_rank_pairs_sorted):
+    if pair.issue_id == issue.issue_id:
+      index = i
+      if i < total_issues-1:
+        next_iid = iid_rank_pairs_sorted[i+1].issue_id
+      if i > 0:
+        prev_iid = iid_rank_pairs_sorted[i-1].issue_id
+      break
+  return prev_iid, index, next_iid
