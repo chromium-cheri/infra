@@ -2,6 +2,7 @@
 # Use of this source code is governed by a BSD-style license that can be
 # found in the LICENSE file.
 
+import base64
 import logging
 
 from google.appengine.api import users
@@ -84,7 +85,7 @@ class CheckFlake(BaseHandler):
       builder_name = self.request.get('builder_name', '').strip()
       build_number = self.request.get('build_number', '').strip()
       step_name = self.request.get('step_name', '').strip()
-      test_name = self.request.get('test_name', '').strip()
+      test_name = base64.b64decode(self.request.get('test_name', '').strip())
       bug_id = self.request.get('bug_id', '').strip()
       # TODO(lijeffrey): Add support for force flag to trigger a rerun.
 

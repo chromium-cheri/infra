@@ -2,6 +2,7 @@
 # Use of this source code is governed by a BSD-style license that can be
 # found in the LICENSE file.
 
+import base64
 from datetime import datetime
 from datetime import time
 from datetime import timedelta
@@ -84,7 +85,7 @@ class ListFlakes(BaseHandler):
     status_code = int(
         self.request.get('result_status', result_status.UNSPECIFIED))
     step_name = self.request.get('step_name').strip()
-    test_name = self.request.get('test_name').strip()
+    test_name = base64.b64decode(self.request.get('test_name').strip())
     triage = self.request.get('triage') == '1'
     cursor = Cursor(urlsafe=self.request.get('cursor'))
     direction = self.request.get('direction').strip()

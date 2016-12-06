@@ -2,6 +2,7 @@
 # Use of this source code is governed by a BSD-style license that can be
 # found in the LICENSE file.
 
+import base64
 import collections
 import json
 import logging
@@ -24,8 +25,17 @@ def ToJson(data):
   return json.dumps(data, sort_keys=True)  # Sort by key to keep order on UI.
 
 
-JINJA_ENVIRONMENT.filters['tojson'] = ToJson
+def B64Encode(data):
+  return base64.b64encode(data)
 
+
+def B64Decode(data):
+  return base64.b64decode(data)
+
+
+JINJA_ENVIRONMENT.filters['tojson'] = ToJson
+JINJA_ENVIRONMENT.filters['b64encode'] = B64Encode
+JINJA_ENVIRONMENT.filters['b64decode'] = B64Decode
 
 class Permission(object):
   ADMIN = 0

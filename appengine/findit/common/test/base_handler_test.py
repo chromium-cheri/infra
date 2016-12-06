@@ -2,6 +2,7 @@
 # Use of this source code is governed by a BSD-style license that can be
 # found in the LICENSE file.
 
+import base64
 import mock
 import re
 import urllib
@@ -267,6 +268,16 @@ class ResultFormatTest(testing.AppengineTestCase):
 
   def testToJson(self):
     self.assertEqual('{}', base_handler.ToJson({}))
+
+  def testB64Encode(self):
+    test_str = 'test'
+    expected = base64.b64encode(test_str)
+    self.assertEqual(expected, base_handler.B64Encode(test_str))
+
+  def testB64Decode(self):
+    expected = 'test'
+    b64_str = base64.b64encode(expected)
+    self.assertEqual(expected, base_handler.B64Decode(b64_str))
 
 
 class InternalExceptionHandler(BaseHandler):

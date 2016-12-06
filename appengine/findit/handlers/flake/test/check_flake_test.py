@@ -2,6 +2,7 @@
 # Use of this source code is governed by a BSD-style license that can be
 # found in the LICENSE file.
 
+import base64
 import datetime
 import mock
 import re
@@ -34,6 +35,7 @@ class CheckFlakeTest(wf_testcase.WaterfallTestCase):
     build_number = '123'
     step_name = 's'
     test_name = 't'
+    test_name_encoded = base64.b64encode(test_name)
 
     analysis = MasterFlakeAnalysis.Create(
         master_name, builder_name, build_number, step_name, test_name)
@@ -46,7 +48,7 @@ class CheckFlakeTest(wf_testcase.WaterfallTestCase):
         'builder_name': builder_name,
         'build_number': build_number,
         'step_name': step_name,
-        'test_name': test_name})
+        'test_name': test_name_encoded})
 
     self.assertEquals(200, response.status_int)
 
@@ -56,6 +58,7 @@ class CheckFlakeTest(wf_testcase.WaterfallTestCase):
     build_number = '123'
     step_name = 's'
     test_name = 't'
+    test_name_encoded = base64.b64encode(test_name)
 
     self.assertRaisesRegexp(
         webtest.app.AppError,
@@ -68,7 +71,7 @@ class CheckFlakeTest(wf_testcase.WaterfallTestCase):
             'builder_name': builder_name,
             'build_number': build_number,
             'step_name': step_name,
-            'test_name': test_name
+            'test_name': test_name_encoded
         })
 
   def testAnyoneCanViewScheduledAnalysis(self):
@@ -131,6 +134,7 @@ class CheckFlakeTest(wf_testcase.WaterfallTestCase):
     build_number = 123
     step_name = 's'
     test_name = 't'
+    test_name_encoded = base64.b64encode(test_name)
 
     self.assertRaisesRegexp(
         webtest.app.AppError,
@@ -142,7 +146,7 @@ class CheckFlakeTest(wf_testcase.WaterfallTestCase):
             'builder_name': builder_name,
             'build_number': build_number,
             'step_name': step_name,
-            'test_name': test_name,
+            'test_name': test_name_encoded,
             'format': 'json'})
 
   @mock.patch.object(flake_analysis_service, 'ScheduleAnalysisForFlake',
@@ -153,6 +157,7 @@ class CheckFlakeTest(wf_testcase.WaterfallTestCase):
     build_number = 123
     step_name = 's'
     test_name = 't'
+    test_name_encoded = base64.b64encode(test_name)
     success_rate = 0.9
 
     previous_analysis = MasterFlakeAnalysis.Create(
@@ -185,7 +190,7 @@ class CheckFlakeTest(wf_testcase.WaterfallTestCase):
         'builder_name': builder_name,
         'build_number': build_number,
         'step_name': step_name,
-        'test_name': test_name,
+        'test_name': test_name_encoded,
         'format': 'json'})
 
     expected_check_flake_result = {
@@ -221,6 +226,7 @@ class CheckFlakeTest(wf_testcase.WaterfallTestCase):
     build_number = 123
     step_name = 's'
     test_name = 't'
+    test_name_encoded = base64.b64encode(test_name)
 
     previous_request = FlakeAnalysisRequest.Create(test_name, False, None)
     previous_request.AddBuildStep(
@@ -238,7 +244,7 @@ class CheckFlakeTest(wf_testcase.WaterfallTestCase):
             'builder_name': builder_name,
             'build_number': build_number,
             'step_name': step_name,
-            'test_name': test_name,
+            'test_name': test_name_encoded,
             'format': 'json'})
 
   @mock.patch.object(users, 'is_current_user_admin', return_value=True)
@@ -248,6 +254,7 @@ class CheckFlakeTest(wf_testcase.WaterfallTestCase):
     build_number = '123'
     step_name = 's'
     test_name = 't'
+    test_name_encoded = base64.b64encode(test_name)
     suspected_flake_build_number = 123
     triage_result = 2
     user_name = 'test'
@@ -265,7 +272,7 @@ class CheckFlakeTest(wf_testcase.WaterfallTestCase):
         'builder_name': builder_name,
         'build_number': build_number,
         'step_name': step_name,
-        'test_name': test_name,
+        'test_name': test_name_encoded,
         'format': 'json'})
 
     # Because TriagedResult uses auto_now=True, a direct dict comparison will

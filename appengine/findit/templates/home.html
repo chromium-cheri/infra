@@ -5,6 +5,18 @@
   <meta charset="utf-8">
   <script src="https://ajax.googleapis.com/ajax/libs/jquery/1.11.1/jquery.min.js"></script>
   <script>
+
+  function getParameters() {
+    parameters = {}
+    parameters['master_name'] = $('#master_name').val();
+    parameters['builder_name'] = $('#builder_name').val();
+    parameters['build_number'] = $('#build_number').val();
+    parameters['step_name'] = $('#step_name').val();
+    parameters['test_name'] = window.btoa($('#test_name').val());
+    parameters['bug_id'] = window.btoa($('#bug_id').val());
+    return parameters
+  }
+
   $(document).ready(function() {
       var testUrlRegexOnBuildbot = /^https?\:\/\/build\.chromium\.org\/p\/([^\/]+)\/builders\/([^\/]+)\/builds\/([\d]+)\/steps\/([^\/]+)\/logs\/([^\/]+)$/;
       var testUrlRegexOnUberProxy = /^https?\:\/\/uberchromegw\.corp\.google\.com\/i\/([^\/]+)\/builders\/([^\/]+)\/builds\/([\d]+)\/steps\/([^\/]+)\/logs\/([^\/]+)$/;
@@ -26,6 +38,20 @@
       $('#build_number').val(groups[3]);
       $('#step_name').val(groups[4]);
       $('#test_name').val(groups[5]);
+    });
+
+    $('#submit').click(function(e) {
+      var params = [];
+      var parameters = getParameters();
+      for(var key in parameters) {
+        if (parameters[key] != undefined) {
+          params.push(key + '=' + parameters[key]);
+        }
+      }
+
+      var newUrl = '/waterfall/check-flake?' + params.join('&');
+      window.location.assign(newUrl);
+      e.preventDefault();
     });
   });
   </script>
@@ -68,7 +94,7 @@
           <br>
           Bug (optional): <input type="text" name="bug_id" id="bug_id" size="100" placeholder="123456 (Bug number on Monorail for Findit to notify with findings)"/><br>
           <br>
-          <input type="submit" value="Find Regression Range">
+          <input type="submit" value="Find Regression Range" id="submit">
         </form>
       </div>
     </li>
