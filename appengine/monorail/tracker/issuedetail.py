@@ -99,6 +99,7 @@ class IssueDetail(issuepeek.IssuePeek):
     Returns:
       Dict of values used by EZT for rendering the page.
     """
+
     with self.profiler.Phase('getting project issue config'):
       config = self.services.config.GetProjectConfig(mr.cnxn, mr.project_id)
 
@@ -191,7 +192,7 @@ class IssueDetail(issuepeek.IssuePeek):
       issue_spam_hist_cnxn = sql.MonorailConnection()
       issue_spam_hist_promise = framework_helpers.Promise(
           self.services.spam.LookupIssueVerdictHistory, issue_spam_hist_cnxn,
-          [issue.issue_id])     
+          [issue.issue_id])
 
     with self.profiler.Phase('finishing getting comments and pagination'):
       (descriptions, visible_comments,
