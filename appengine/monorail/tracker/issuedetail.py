@@ -102,8 +102,13 @@ class IssueDetail(issuepeek.IssuePeek):
     with self.profiler.Phase('getting project issue config'):
       config = self.services.config.GetProjectConfig(mr.cnxn, mr.project_id)
 
-    # The flipper is not itself a Promise, but it contains Promises.
-    flipper = _Flipper(mr, self.services, self.profiler)
+    hotlist_id = self.request.params.get('hotlist_id') # None if no hotlist_id
+    if hotlist_id:
+      # TODO(jojwang): create _HotlistFlipper class
+      flipper = _Flipper(mr, self.services, self.profiler)
+    else:
+      # The flipper is not itself a Promise, but it contains Promises.
+      flipper = _Flipper(mr, self.services, self.profiler)
 
     if mr.local_id is None:
       return self._GetMissingIssuePageData(mr, issue_not_specified=True)
@@ -191,7 +196,7 @@ class IssueDetail(issuepeek.IssuePeek):
       issue_spam_hist_cnxn = sql.MonorailConnection()
       issue_spam_hist_promise = framework_helpers.Promise(
           self.services.spam.LookupIssueVerdictHistory, issue_spam_hist_cnxn,
-          [issue.issue_id])     
+          [issue.issue_id])
 
     with self.profiler.Phase('finishing getting comments and pagination'):
       (descriptions, visible_comments,
