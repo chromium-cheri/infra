@@ -104,6 +104,24 @@
       "revId": "dc6342a2d79752d32b345b6c8b2a3dacf06f0a75",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cd24f349_4612377d",
+        "filename": "recipes/recipe_modules/wct/api.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2016-12-07T22:30:45Z",
+      "side": 1,
+      "message": "Oops, typo. I meant it does NOT have node-v4.2.4-linux-x64 directory. You can fetch and examine the zip archive:\n\n$ cipd pkg-fetch infra/nodejs/nodejs/linux-amd64 -version\u003dlatest -out nodejs.zip\n\nAlso it seems cipd client is incapable of installing it, at least on Mac :-/ I\u0027ll investigate this separately:\n\n$ cipd install infra/nodejs/nodejs/linux-amd64\nInstalling infra/nodejs/nodejs/linux-amd64 (version \"latest\")...\n[P67082 14:27:02.156 client.go:928 I] cipd: resolving fetch URL for infra/nodejs/nodejs/linux-amd64:a8f6d846020a5086845bc4bc1d8b1cc6b887f5e7\n[P67082 14:27:02.240 storage.go:249 I] cipd: initiating the fetch\n[P67082 14:27:02.409 storage.go:214 I] cipd: about to fetch 12.8 Mb\n[P67082 14:27:02.409 storage.go:205 I] cipd: fetching - 0%\n[P67082 14:27:04.145 storage.go:205 I] cipd: fetching - 100%\n[P67082 14:27:04.145 storage.go:205 I] cipd: fetching - 100%\n[P67082 14:27:04.145 storage.go:221 I] cipd: fetch finished successfully\n[P67082 14:27:04.145 client.go:883 I] cipd: successfully fetched infra/nodejs/nodejs/linux-amd64:a8f6d846020a5086845bc4bc1d8b1cc6b887f5e7\n[P67082 14:27:04.167 deployer.go:138 I] Deploying infra/nodejs/nodejs/linux-amd64:a8f6d846020a5086845bc4bc1d8b1cc6b887f5e7 into /tmp/delete_me\n[P67082 14:27:04.168 reader.go:162 I] cipd: about to extract 34.7 Mb\n[P67082 14:27:04.470 reader.go:172 I] cipd: extracting - 68%\nError: open /tmp/delete_me/.cipd/pkgs/nodejs_linux-amd64_7EA0yfSm9J/GRo6huMjX2J2/x/lib/node_modules/npm/node_modules/request/node_modules/qs/Readme.md: file exists.",
+      "parentUuid": "cd24f349_9050857e",
+      "revId": "dc6342a2d79752d32b345b6c8b2a3dacf06f0a75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
