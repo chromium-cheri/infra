@@ -1,0 +1,11 @@
+# web-component-tester support package
+
+package: infra/testing/wct/${platform}
+description: Support for running web-component-tester.
+builders:
+  - infra-continuous-precise-64
+# TODO: Basic project that has nothing besides WCT, instead of using SoM.
+root: ../../go/src/infra/appengine/sheriff-o-matic
+data:
+  - dir: node_modules
+
