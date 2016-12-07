@@ -122,7 +122,7 @@
         _showNoBugs: {
           type: Boolean,
           value: false,
-          computed: '_computeShowNoBugs(_bugQueueJson, _bugsLoaded, _bugQueueJsonError)',
+          computed: '_computeShowNoBugs(_bugs, _bugsLoaded, _bugQueueJsonError)',
         },
       },
 
@@ -159,9 +159,9 @@
         return '';
       },
 
-      _computeShowNoBugs: function(json, bugsLoaded, error) {
+      _computeShowNoBugs: function(bugs, bugsLoaded, error) {
         // Show the "No bugs" message only when the queue is done loading
-        return bugsLoaded && this._haveNoBugs(json) && this._haveNoErrors(error);
+        return bugsLoaded && this._haveNoBugs(bugs) && this._haveNoErrors(error);
       },
 
       _changeBugQueueLabel: function() {
@@ -185,8 +185,8 @@
         return this._computePriority(bug) !== '';
       },
 
-      _haveNoBugs: function(json) {
-        return !json || !json.items || json.items.length == 0;
+      _haveNoBugs: function(bugs) {
+        return !bugs || bugs.length == 0;
       },
 
       _haveNoErrors: function(error) {
