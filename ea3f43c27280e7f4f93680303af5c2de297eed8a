@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cd24f349_abcf54b8",
+        "filename": "appengine/monorail/features/features_bizobj.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2016-12-07T21:50:30Z",
+      "side": 1,
+      "message": "Spaces are needed around the + and - operators on three lines in this file.",
+      "revId": "ea3f43c27280e7f4f93680303af5c2de297eed8a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cd24f349_0ba768f4",
+        "filename": "appengine/monorail/features/features_bizobj.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2016-12-07T21:50:30Z",
+      "side": 1,
+      "message": "You could just return values here.  Then, the final return of the function would be:\nreturn None, None, None\nThat avoids a current problem where index could be undefined in the case where iid_rank_pairs \u003d\u003d [].  That case could happen if a user views an issue in a hotlist, and then someone deleted all the issues from the hotlist, and then the original user reloads the issue detail page.",
+      "revId": "ea3f43c27280e7f4f93680303af5c2de297eed8a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
