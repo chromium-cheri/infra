@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cd24f349_b5cd7375",
+        "filename": "build/packages/wct.yaml",
+        "patchSetId": 3
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2016-12-07T19:44:32Z",
+      "side": 1,
+      "message": "but there are no \"node_modules\" there in the repo... This will be picked up by \"infra-continuous-precise-64\" and it will start building empty packages (because it doesn\u0027t initialize \"node_modules\" directory).\n\nDo you use this to run \"build.py\" manually on your machine that has \"node_modules\" initialized? If so, replace \"infra-continuous-precise-64\" with \"none\" or \"manual\" or something that doesn\u0027t match any builder names. \n\n(I believe removing \"builders:\" completely will make it build on all builders).",
+      "range": {
+        "startLine": 10,
+        "startChar": 9,
+        "endLine": 10,
+        "endChar": 21
+      },
+      "revId": "dc6342a2d79752d32b345b6c8b2a3dacf06f0a75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cd24f349_d0da7d06",
+        "filename": "recipes/recipe_modules/wct/api.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2016-12-07T19:44:32Z",
+      "side": 1,
+      "message": "this should match the version of infra/nodejs/nodejs cipd package somehow.\n\ne.g. instead of using \u0027latest\u0027, we can tag the cipd package package as \u0027version:4.2.4\u0027.\n\nOtherwise this stuff would suddenly break when nodejs package is updated to have a newer version.\n\nIn fact, it already has tag \"node_version:4.5.0\":\n\n$ ./cipd describe infra/nodejs/nodejs/linux-amd64 -version latest\nPackage:       infra/nodejs/nodejs/linux-amd64\nInstance ID:   a8f6d846020a5086845bc4bc1d8b1cc6b887f5e7\nRegistered by: user:dnj@google.com\nRegistered at: 2016-09-02 16:39:24.65658 -0700 PDT\nRefs:\n  latest\nTags:\n  node_version:4.5.0\n\n(And it does have \"node-v4.2.4-linux-x64\" directory in it...)",
+      "range": {
+        "startLine": 32,
+        "startChar": 31,
+        "endLine": 32,
+        "endChar": 52
+      },
+      "revId": "dc6342a2d79752d32b345b6c8b2a3dacf06f0a75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cd24f349_f0df79f3",
+        "filename": "recipes/recipe_modules/wct/api.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2016-12-07T19:44:32Z",
+      "side": 1,
+      "message": "this should match the version of infra/nodejs/nodejs cipd package somehow.\n\ne.g. instead of using \u0027latest\u0027, we can tag the cipd package package as \u0027version:4.2.4\u0027.\n\nOtherwise this stuff would suddenly break when nodejs package is updated to have a newer version.\n\nIn fact, it already has tag \"node_version:4.5.0\":\n\n$ ./cipd describe infra/nodejs/nodejs/linux-amd64 -version latest\nPackage:       infra/nodejs/nodejs/linux-amd64\nInstance ID:   a8f6d846020a5086845bc4bc1d8b1cc6b887f5e7\nRegistered by: user:dnj@google.com\nRegistered at: 2016-09-02 16:39:24.65658 -0700 PDT\nRefs:\n  latest\nTags:\n  node_version:4.5.0\n\n(And it does have \"node-v4.2.4-linux-x64\" directory in it...)",
+      "range": {
+        "startLine": 32,
+        "startChar": 31,
+        "endLine": 32,
+        "endChar": 52
+      },
+      "revId": "dc6342a2d79752d32b345b6c8b2a3dacf06f0a75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
