@@ -1723,6 +1723,11 @@ def replace_bug(message):
       'https://bugs.chromium.org/p/%s/issues/detail?id=%s')
   monorail_valid_trackers = ('chromium', 'crashpad', 'gyp', 'monorail',
                              'pdfium', 'skia', 'v8', 'webrtc')
+  catapult_valid_trackers = ('catapult',)
+  catapult_base_tracker_url = (
+      'https://github.com/catapult-project/%s/issues/%s')
+  all_valid_trackers = dit_valid_trackers + monorail_valid_trackers + \
+      catapult_valid_trackers
 
   bugs = re.split(r"[\s,]+", message.group(1))
   urls = []
@@ -1732,7 +1737,7 @@ def replace_bug(message):
     tracker = 'chromium'
     if ':' in bug:
       tracker, bug_id = bug.split(':', 1)
-      if tracker not in dit_valid_trackers + monorail_valid_trackers:
+      if tracker not in all_valid_trackers:
         urls.append(bug)
         continue
     else:
@@ -1740,6 +1745,10 @@ def replace_bug(message):
     # If a project is not specified then use Monorail by default.
     if tracker in dit_valid_trackers:
       base_tracker_url = dit_base_tracker_url
+    elif tracker in catapult_valid_trackers:
+      base_tracker_url = catapult_base_tracker_url
+      # If the bug id is in the form #1234 remove the #.
+      bug_id = bug_id[1:] if bug_id.startswith('#') else bug_id
     else:
       base_tracker_url = monorail_base_tracker_url
     url = '<a href="' + base_tracker_url % (tracker, bug_id) + '">'
@@ -1804,7 +1813,7 @@ def show(request):
   issue.description = cgi.escape(issue.description)
   issue.description = urlize(issue.description)
   re_string = r"(?<=BUG=)"
-  re_string += "(\s*(?:[a-z0-9-]+:)?\d+\s*(?:,\s*(?:[a-z0-9-]+:)?\d+\s*)*)"
+  re_string += "(\s*(?:[a-z0-9-]+:)?#?\d+\s*(?:,\s*(?:[a-z0-9-]+:)?\d+\s*)*)"
   expression = re.compile(re_string, re.IGNORECASE)
   issue.description = re.sub(expression, replace_bug, issue.description)
   src_url = _map_base_url(issue.base)
