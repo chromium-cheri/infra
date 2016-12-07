@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cd24f349_4666b702",
+        "filename": "appengine/monorail/features/hotlistissues.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1167775
+      },
+      "writtenOn": "2016-12-07T22:49:57Z",
+      "side": 1,
+      "message": "The issues shown and passed into the grid/list table for hotlists are already filtered by the privacy settings of each issue\u0027s project. So it should not be possible to see, and star, an issue you don\u0027t have permission to see/star. In the context of hotlists, are there any additional requirements for permission to star issues?",
+      "range": {
+        "startLine": 68,
+        "startChar": 6,
+        "endLine": 68,
+        "endChar": 68
+      },
+      "revId": "ba6ce297227cb175c8200342bd79080db93ea768",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cd24f349_c68ac76c",
+        "filename": "appengine/monorail/framework/grid_view_helpers.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 390,
+      "author": {
+        "id": 1167775
+      },
+      "writtenOn": "2016-12-07T22:49:57Z",
+      "side": 1,
+      "message": "all changes here were copied from issuelist.py, excluding line 390 and lines 396-399",
+      "revId": "ba6ce297227cb175c8200342bd79080db93ea768",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cd24f349_46dc7775",
+        "filename": "appengine/monorail/templates/tracker/issue-grid-body.ezt",
+        "patchSetId": 6
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1167775
+      },
+      "writtenOn": "2016-12-07T22:49:57Z",
+      "side": 1,
+      "message": "Right now, this is just a link back to the hotlistissues mode\u003dlist page. What do we actually want this link to be?",
+      "range": {
+        "startLine": 34,
+        "startChar": 17,
+        "endLine": 34,
+        "endChar": 51
+      },
+      "revId": "ba6ce297227cb175c8200342bd79080db93ea768",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
