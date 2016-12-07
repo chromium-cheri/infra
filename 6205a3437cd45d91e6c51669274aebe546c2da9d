@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "cd24f349_b517b3be",
+        "filename": "recipes/recipe_modules/wct/api.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2016-12-07T18:23:28Z",
+      "side": 1,
+      "message": "I assume querying the OS is trivial to do but uses some weirdo recipe-specific API. Is there a better user guide than this doc?\nhttps://chromium.googlesource.com/external/github.com/luci/recipes-py.git/+/master/doc/user_guide.md",
+      "parentUuid": "cd24f349_7fe9faf8",
+      "revId": "6205a3437cd45d91e6c51669274aebe546c2da9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cd24f349_9fe65629",
         "filename": "recipes/recipe_modules/wct/api.py",
         "patchSetId": 1
@@ -30,6 +48,24 @@
       "writtenOn": "2016-12-07T14:05:43Z",
       "side": 1,
       "message": "You shouldn\u0027t be modifying the OS path. You can change the path in a step by using the env keyword, I believe. So something like\n\nself.m.step(...., env\u003d{\u0027PATH\u0027: \u0027:\u0027.join(...)})\n\nhttps://cs.chromium.org/chromium/build/scripts/slave/recipe_modules/chromium_android/api.py?type\u003dcs\u0026q\u003dchromium_android/api\u0026sq\u003dpackage:chromium\u0026l\u003d1357 has an example you can look at. I forget where this is documented :/",
+      "revId": "6205a3437cd45d91e6c51669274aebe546c2da9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cd24f349_35a16379",
+        "filename": "recipes/recipe_modules/wct/api.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2016-12-07T18:23:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cd24f349_9fe65629",
       "revId": "6205a3437cd45d91e6c51669274aebe546c2da9d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -53,6 +89,24 @@
         "endLine": 13,
         "endChar": 35
       },
+      "revId": "6205a3437cd45d91e6c51669274aebe546c2da9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cd24f349_55297ff5",
+        "filename": "recipes/recipe_modules/wct/example.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2016-12-07T18:23:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cd24f349_3fe3821b",
       "revId": "6205a3437cd45d91e6c51669274aebe546c2da9d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
