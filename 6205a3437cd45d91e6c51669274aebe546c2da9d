@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cd24f349_7fe9faf8",
+        "filename": "recipes/recipe_modules/wct/api.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1148599
+      },
+      "writtenOn": "2016-12-07T14:05:43Z",
+      "side": 1,
+      "message": "nit: should probably error if we\u0027re not on linux here",
+      "revId": "6205a3437cd45d91e6c51669274aebe546c2da9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cd24f349_9fe65629",
+        "filename": "recipes/recipe_modules/wct/api.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1148599
+      },
+      "writtenOn": "2016-12-07T14:05:43Z",
+      "side": 1,
+      "message": "You shouldn\u0027t be modifying the OS path. You can change the path in a step by using the env keyword, I believe. So something like\n\nself.m.step(...., env\u003d{\u0027PATH\u0027: \u0027:\u0027.join(...)})\n\nhttps://cs.chromium.org/chromium/build/scripts/slave/recipe_modules/chromium_android/api.py?type\u003dcs\u0026q\u003dchromium_android/api\u0026sq\u003dpackage:chromium\u0026l\u003d1357 has an example you can look at. I forget where this is documented :/",
+      "revId": "6205a3437cd45d91e6c51669274aebe546c2da9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cd24f349_3fe3821b",
+        "filename": "recipes/recipe_modules/wct/example.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1148599
+      },
+      "writtenOn": "2016-12-07T14:05:43Z",
+      "side": 1,
+      "message": "This should be replaced by \"start_dir\". https://chromium-review.googlesource.com/c/412401/",
+      "range": {
+        "startLine": 13,
+        "startChar": 24,
+        "endLine": 13,
+        "endChar": 35
+      },
+      "revId": "6205a3437cd45d91e6c51669274aebe546c2da9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
