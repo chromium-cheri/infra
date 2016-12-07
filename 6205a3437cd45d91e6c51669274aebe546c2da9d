@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "cd24f349_1561c74d",
+        "filename": "recipes/recipe_modules/wct/api.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1148599
+      },
+      "writtenOn": "2016-12-07T18:25:37Z",
+      "side": 1,
+      "message": "Look at https://github.com/luci/recipes-py/blob/master/recipe_modules/platform/api.py#L63, and the properties there and below.",
+      "parentUuid": "cd24f349_b517b3be",
+      "revId": "6205a3437cd45d91e6c51669274aebe546c2da9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cd24f349_9fe65629",
         "filename": "recipes/recipe_modules/wct/api.py",
         "patchSetId": 1
