@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cd24f349_323739a1",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/annotations.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2016-12-07T18:33:08Z",
+      "side": 1,
+      "message": "Combine with line 85:\nif err \u003d json.Unmarshal...; err !\u003d nil {",
+      "revId": "fd0ab5ba778c2347214df30a630b5b11d8951d61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cd24f349_b2d8293f",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/annotations.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2016-12-07T18:33:08Z",
+      "side": 1,
+      "message": "You could do this all with strings instead of using a bytes.Buffer. \n\nmq :\u003d \"id:\"\n\nThen below on 124, replace the inner for loop with mq \u003d fmt.Sprintf(\"%s%s\", mq, strings.Join(a.Bugs, \",\"))\n\nhttps://golang.org/pkg/strings/#Join",
+      "revId": "fd0ab5ba778c2347214df30a630b5b11d8951d61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cd24f349_32edf9d3",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/annotations.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2016-12-07T18:33:08Z",
+      "side": 1,
+      "message": "why not map[int]monorail.Issue and avoid the Sprintf on 138?",
+      "revId": "fd0ab5ba778c2347214df30a630b5b11d8951d61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cd24f349_32c2d942",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/bugqueue.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2016-12-07T18:33:08Z",
+      "side": 1,
+      "message": "Changing opened from a bool to an enum named \u0027can\u0027 would be a better API.  Then you can just set req.Can \u003d can and it\u0027s more obvious what\u0027s going on if all you see is the getBugsFromMonorail call site.",
+      "revId": "fd0ab5ba778c2347214df30a630b5b11d8951d61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
