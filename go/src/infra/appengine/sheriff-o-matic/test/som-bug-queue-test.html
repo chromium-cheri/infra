@@ -31,16 +31,15 @@
 
     test('_haveNoBugs', function() {
       assert.equal(true, element._haveNoBugs());
-      assert.equal(true, element._haveNoBugs({}));
-      assert.equal(true, element._haveNoBugs({items:[]}));
+      assert.equal(true, element._haveNoBugs([]));
       assert.equal(false,
-          element._haveNoBugs({items:[{id:1, status: 'foo'}]}));
+          element._haveNoBugs([{id:1, status: 'foo'}]));
     });
 
     test('renders empty', function(done) {
       assert.equal(true, element.$.main.hidden);
       element._bugQueueJson = {};
-      assert.equal(true, element._haveNoBugs(element._bugQueueJson));
+      assert.equal(true, element._haveNoBugs(element._bugs));
       flush( () => {
         assert.equal(true, element.$.main.hidden);
         done();
