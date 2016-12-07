@@ -25,6 +25,75 @@
     },
     {
       "key": {
+        "uuid": "cd24f349_e1b00d94",
+        "filename": "appengine/monorail/features/hotlistissues.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2016-12-07T23:40:26Z",
+      "side": 1,
+      "message": "There is permissions.SET_STAR, as I had initially envisioned it, you would check the SET_STAR permission for the signed in user in the project that the issue belongs to, and pass it to the template on a per-issue basis rather than one boolean for the entire page.   However, in practice, we have never limited the ability of users to star any issues that they can view.  So, I think it would be OK to just check if the user is signed in, and leave a TODO about checking SET_STAR in the issue\u0027s project.\n\nThe need to check permissions in the project that the issue belongs to will come back up again when we offer bulk edit. I.e., if there are some issues that I am allowed see but not edit, we probably should not offer a checkbox on that row to select that issue for a bulk edit.",
+      "parentUuid": "cd24f349_4666b702",
+      "revId": "ba6ce297227cb175c8200342bd79080db93ea768",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cd24f349_81b6f98b",
+        "filename": "appengine/monorail/features/hotlistissues.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2016-12-07T23:40:26Z",
+      "side": 1,
+      "message": "Need spaces around \u003d\u003d.",
+      "revId": "ba6ce297227cb175c8200342bd79080db93ea768",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cd24f349_21d045b7",
+        "filename": "appengine/monorail/features/hotlistissues.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2016-12-07T23:40:26Z",
+      "side": 1,
+      "message": "It\u0027s good that you thought of this, some users will want to export hotlists to spreadsheets.",
+      "revId": "ba6ce297227cb175c8200342bd79080db93ea768",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cd24f349_616b9d08",
+        "filename": "appengine/monorail/features/hotlistissues.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2016-12-07T23:40:26Z",
+      "side": 1,
+      "message": "You can just use the boolean expression:\ngrid_limited \u003d len(allowed_issues) \u003e limit",
+      "revId": "ba6ce297227cb175c8200342bd79080db93ea768",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cd24f349_c68ac76c",
         "filename": "appengine/monorail/framework/grid_view_helpers.py",
         "patchSetId": 6
