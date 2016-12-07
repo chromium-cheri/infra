@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cd24f349_a6dc6bcf",
+        "filename": "build/build-wct.sh",
+        "patchSetId": 4
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2016-12-07T22:30:45Z",
+      "side": 1,
+      "message": "Builders don\u0027t have \u0027npm\u0027 available by default.",
+      "range": {
+        "startLine": 1,
+        "startChar": 43,
+        "endLine": 1,
+        "endChar": 62
+      },
+      "revId": "b5fcbb07252c9a4c4255888aac70d0eb2bf4c55c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cd24f349_46d9d7dc",
+        "filename": "build/build-wct.sh",
+        "patchSetId": 4
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2016-12-07T22:30:45Z",
+      "side": 1,
+      "message": "does the package have binaries?",
+      "range": {
+        "startLine": 10,
+        "startChar": 48,
+        "endLine": 10,
+        "endChar": 68
+      },
+      "revId": "b5fcbb07252c9a4c4255888aac70d0eb2bf4c55c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
