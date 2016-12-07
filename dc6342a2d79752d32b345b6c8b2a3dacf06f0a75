@@ -25,6 +25,24 @@
     },
     {
       "key": {
+        "uuid": "cd24f349_50050d77",
+        "filename": "build/packages/wct.yaml",
+        "patchSetId": 3
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2016-12-07T20:17:49Z",
+      "side": 1,
+      "message": "Done.\n\nI left the build-wct.sh script out of the first patch set. Added here.",
+      "parentUuid": "cd24f349_b5cd7375",
+      "revId": "dc6342a2d79752d32b345b6c8b2a3dacf06f0a75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cd24f349_d0da7d06",
         "filename": "recipes/recipe_modules/wct/api.py",
         "patchSetId": 3
@@ -65,6 +83,24 @@
         "endLine": 32,
         "endChar": 52
       },
+      "revId": "dc6342a2d79752d32b345b6c8b2a3dacf06f0a75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cd24f349_9050857e",
+        "filename": "recipes/recipe_modules/wct/api.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2016-12-07T20:17:49Z",
+      "side": 1,
+      "message": "\"(And it does have \"node-v4.2.4-linux-x64\" directory in it...)\" LOL of course it does :)\n\nDone.",
+      "parentUuid": "cd24f349_d0da7d06",
       "revId": "dc6342a2d79752d32b345b6c8b2a3dacf06f0a75",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
