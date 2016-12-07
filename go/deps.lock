@@ -1,8 +1,8 @@
-hash: 99bb5b2d684779c4da0c3560a088e62722f1dfb5deaeedcf932b66a6dc4be200
-updated: 2016-11-29T18:12:09.42063167-08:00
+hash: 57132460bed4ff9c24027910428bace618aee9654dbf4070d2339a922ecc05b6
+updated: 2016-12-07T15:20:54.424350127+01:00
 imports:
 - name: cloud.google.com/go
-  version: a2e776edd7c5463ed144b91a28640db71619ae3c
+  version: c5ecfd520262b5fb5f6f6d2a9447eeb18ea14400
   repo: https://code.googlesource.com/gocloud.git
   subpackages:
   - bigtable
@@ -18,13 +18,13 @@ imports:
   version: 947ce303a7986ba00a8c29f5835c5c58f649f856
   repo: https://chromium.googlesource.com/external/github.com/DATA-DOG/go-sqlmock.git
 - name: github.com/dustin/go-humanize
-  version: bd88f87ad3a420f7bcf05e90566fd1ceb351fa7f
+  version: ef638b6c2e62b857442c6443dace9366a48c0ee2
   repo: https://chromium.googlesource.com/external/github.com/dustin/go-humanize.git
 - name: github.com/go-ole/go-ole
   version: 5e9c030faf78847db7aa77e3661b9cc449de29b7
   repo: https://chromium.googlesource.com/external/github.com/go-ole/go-ole.git
 - name: github.com/go-sql-driver/mysql
-  version: 4ac31a97ccff97de60ba3c630bfb4733c1bb6d0e
+  version: a0583e0143b1624142adab07e0e97fe106d99561
   repo: https://chromium.googlesource.com/external/github.com/go-sql-driver/mysql.git
 - name: github.com/golang/lint
   version: 206c0f020eba0f7fbcfbc467a5eb808037df2ed6
@@ -38,6 +38,11 @@ imports:
   - jsonpb
   - proto
   - protoc-gen-go
+- name: github.com/google/go-querystring
+  version: 9235644dd9e52eeae6fa48efd539fdc351a0af53
+  repo: https://chromium.googlesource.com/external/github.com/google/go-querystring.git
+  subpackages:
+  - query
 - name: github.com/googleapis/gax-go
   version: da06d194a00e19ce00d9011a13931c3f6f6887c7
   repo: https://chromium.googlesource.com/external/github.com/googleapis/gax-go.git
@@ -53,7 +58,7 @@ imports:
   version: 8ddce2a84170772b95dd5d576c48d517b22cac63
   repo: https://chromium.googlesource.com/external/github.com/jtolds/gls.git
 - name: github.com/julienschmidt/httprouter
-  version: 4563b0ba73e4db6c6423b60a26f3cadd2e9a1ec9
+  version: 5dd70ee059943e81987a817fa1a755b11dd119c1
   repo: https://chromium.googlesource.com/external/github.com/julienschmidt/httprouter.git
 - name: github.com/kardianos/osext
   version: c2c54e542fb797ad986b31721e1baedf214ca413
@@ -62,7 +67,7 @@ imports:
   version: db0ca22445717d1b2c51ac1034440e0a2a2de645
   repo: https://chromium.googlesource.com/external/github.com/kisielk/errcheck.git
 - name: github.com/kisielk/gotool
-  version: 5e136deb9b893bbe6c8f23236ff4378b7a8a0dbb
+  version: 0de1eaf82fa3f583ce21fde859f1e7e0c5e9b220
   repo: https://chromium.googlesource.com/external/github.com/kisielk/gotool.git
 - name: github.com/klauspost/compress
   version: e3b7981a12dd3cab49afa1d3a50e715846f23732
@@ -112,7 +117,7 @@ imports:
   version: c286dcecd19ff979eeb73ea444e479b903f2cfcb
   repo: https://chromium.googlesource.com/external/github.com/mgutz/ansi.git
 - name: github.com/mitchellh/go-homedir
-  version: 756f7b183b7ab78acdbbee5c7f392838ed459dda
+  version: b8bc1bf767474819792c23f32d8286a45736f1c6
   repo: https://chromium.googlesource.com/external/github.com/mitchellh/go-homedir.git
 - name: github.com/op/go-logging
   version: 970db520ece77730c7e4724c61121037378659d9
@@ -123,7 +128,7 @@ imports:
   subpackages:
   - difflib
 - name: github.com/sergi/go-diff
-  version: 552b4e9bbdca9e5adafd95ee98c822fdd11b330b
+  version: 83532ca1c1caa393179c677b6facf48e61f4ca5d
   repo: https://chromium.googlesource.com/external/github.com/sergi/go-diff.git
   subpackages:
   - diffmatchpatch
@@ -161,39 +166,39 @@ imports:
   subpackages:
   - encoding/json5
 - name: golang.org/x/build
-  version: 4f62cec36813742c0acea7f0f3922fdff3dd475c
+  version: 71265acedb238754a8e088a228e750cfbe77e454
   repo: https://go.googlesource.com/build.git
   subpackages:
   - gerrit
 - name: golang.org/x/mobile
-  version: aa9922ad4c79ee8a56cd45bf433f2aa943712b09
+  version: 72eef9d09307f0b437153fd152229f56edc0ab20
   repo: https://go.googlesource.com/mobile.git
   subpackages:
   - cmd/gomobile
 - name: golang.org/x/net
-  version: 4971afdc2f162e82d185353533d3cf16188a9f4e
+  version: 9773060888fba93b172cedcd70127db1ab739bd1
   repo: https://go.googlesource.com/net.git
   subpackages:
   - context
   - context/ctxhttp
 - name: golang.org/x/oauth2
-  version: d5040cddfc0da40b408c9a1da4728662435176a9
+  version: f6093e37b6cb4092101a298aba5d794eb570757f
   repo: https://go.googlesource.com/oauth2.git
   subpackages:
   - google
   - jwt
 - name: golang.org/x/sync
-  version: 1ae7c7b29e06598039be46c5083819ba6fd7a97e
+  version: 450f422ab23cf9881c94e2db30cac0eb1b7cf80c
   repo: https://go.googlesource.com/sync.git
   subpackages:
   - errgroup
 - name: golang.org/x/sys
-  version: d5645953809d8b4752afb2c3224b1f1ad73dfa70
+  version: 478fcf54317e52ab69f40bb4c7a1520288d7f7ea
   repo: https://go.googlesource.com/sys.git
   subpackages:
   - windows
 - name: golang.org/x/tools
-  version: b66e054640c8249b6bc92cebffaec2bcf8b5efd0
+  version: 99be5a0b85664c12d36a536b14d0d0b85c74da45
   repo: https://go.googlesource.com/tools.git
   subpackages:
   - cmd/callgraph
@@ -206,7 +211,7 @@ imports:
   - cmd/oracle
   - cmd/stringer
 - name: google.golang.org/api
-  version: 3cc2e591b550923a2c5f0ab5a803feda924d5823
+  version: 793872d1e17c62c1e2e4e305cac963158acb8624
   repo: https://code.googlesource.com/google-api-go-client.git
   subpackages:
   - bigquery/v2
@@ -238,7 +243,7 @@ imports:
   subpackages:
   - protobuf
 - name: google.golang.org/grpc
-  version: cc3363f26e0b0908b9bea322aa3a3489bd930913
+  version: 708a7f9f3283aa2d4f6132d287d78683babe55c8
   repo: https://chromium.googlesource.com/external/github.com/grpc/grpc-go.git
   subpackages:
   - codes
