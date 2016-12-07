@@ -22,6 +22,30 @@
       "revId": "d24e879f66f91d9e31e35f779907978654be9bc3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6db5c743_90337428",
+        "filename": "appengine/chromium_rietveld/codereview/views.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 1726,
+      "author": {
+        "id": 1115925
+      },
+      "writtenOn": "2016-12-07T16:59:28Z",
+      "side": 1,
+      "message": "yeah otherwise Python treats the brackets as logical rather than tuple declaration: https://wiki.python.org/moin/TupleSyntax :(\n\n(I have been burnt before - in the middle of a change to some multiprocess code I once \u0027refactored\u0027 (foo,) to (foo) ...5 hours of debugging later I realized - second most annoying single character bug ever :()",
+      "parentUuid": "cd24f349_326e5919",
+      "range": {
+        "startLine": 1726,
+        "startChar": 39,
+        "endLine": 1726,
+        "endChar": 40
+      },
+      "revId": "d24e879f66f91d9e31e35f779907978654be9bc3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
