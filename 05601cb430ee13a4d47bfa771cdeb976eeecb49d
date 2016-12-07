@@ -96,6 +96,29 @@
     },
     {
       "key": {
+        "uuid": "8d711b5a_cf673102",
+        "filename": "appengine/findit/waterfall/flake/recursive_flake_pipeline.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 316,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2016-12-07T22:18:35Z",
+      "side": 1,
+      "message": "nit: k - 1 with spaces",
+      "range": {
+        "startLine": 316,
+        "startChar": 41,
+        "endLine": 316,
+        "endChar": 42
+      },
+      "revId": "05601cb430ee13a4d47bfa771cdeb976eeecb49d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cd24f349_900ac5d1",
         "filename": "appengine/findit/waterfall/flake/recursive_flake_pipeline.py",
         "patchSetId": 1
@@ -237,6 +260,29 @@
     },
     {
       "key": {
+        "uuid": "8d711b5a_af767db4",
+        "filename": "appengine/findit/waterfall/flake/recursive_flake_pipeline.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 369,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2016-12-07T22:18:35Z",
+      "side": 1,
+      "message": "in order to avoid the extra ndb reads, make upper/lower_flake_threshold input parameters here",
+      "range": {
+        "startLine": 369,
+        "startChar": 27,
+        "endLine": 369,
+        "endChar": 49
+      },
+      "revId": "05601cb430ee13a4d47bfa771cdeb976eeecb49d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cd24f349_4ba1e077",
         "filename": "appengine/findit/waterfall/flake/recursive_flake_pipeline.py",
         "patchSetId": 1
@@ -277,6 +323,46 @@
         "startChar": 2,
         "endLine": 370,
         "endChar": 16
+      },
+      "revId": "05601cb430ee13a4d47bfa771cdeb976eeecb49d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8d711b5a_cf9091a3",
+        "filename": "appengine/findit/waterfall/flake/recursive_flake_pipeline.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 380,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2016-12-07T22:18:35Z",
+      "side": 1,
+      "message": "Move the contents of this if statement to a function like\n\ndef _IsStable(pass_rate, lower_flake_threshold, upper_flake_threshold) to make this code more readable. Can also be reused in get_next_run\n\nThis way the # Stable and # Flaky comments can be removed",
+      "revId": "05601cb430ee13a4d47bfa771cdeb976eeecb49d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8d711b5a_ef955590",
+        "filename": "appengine/findit/waterfall/flake/recursive_flake_pipeline.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 423,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2016-12-07T22:18:35Z",
+      "side": 1,
+      "message": "provide flake_settings as an input parameter to avoid the extra ndb reads?",
+      "range": {
+        "startLine": 423,
+        "startChar": 28,
+        "endLine": 423,
+        "endChar": 49
       },
       "revId": "05601cb430ee13a4d47bfa771cdeb976eeecb49d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
