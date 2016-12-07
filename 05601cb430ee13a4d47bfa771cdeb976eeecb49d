@@ -119,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "cd24f349_66d653b0",
+        "filename": "appengine/findit/waterfall/flake/recursive_flake_pipeline.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 316,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2016-12-07T22:29:07Z",
+      "side": 1,
+      "message": "Code has been deleted",
+      "parentUuid": "8d711b5a_cf673102",
+      "range": {
+        "startLine": 316,
+        "startChar": 41,
+        "endLine": 316,
+        "endChar": 42
+      },
+      "revId": "05601cb430ee13a4d47bfa771cdeb976eeecb49d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cd24f349_900ac5d1",
         "filename": "appengine/findit/waterfall/flake/recursive_flake_pipeline.py",
         "patchSetId": 1
@@ -283,6 +307,30 @@
     },
     {
       "key": {
+        "uuid": "cd24f349_466eb719",
+        "filename": "appengine/findit/waterfall/flake/recursive_flake_pipeline.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 369,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2016-12-07T22:29:07Z",
+      "side": 1,
+      "message": "function have been removed",
+      "parentUuid": "8d711b5a_af767db4",
+      "range": {
+        "startLine": 369,
+        "startChar": 27,
+        "endLine": 369,
+        "endChar": 49
+      },
+      "revId": "05601cb430ee13a4d47bfa771cdeb976eeecb49d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cd24f349_4ba1e077",
         "filename": "appengine/findit/waterfall/flake/recursive_flake_pipeline.py",
         "patchSetId": 1
@@ -347,6 +395,24 @@
     },
     {
       "key": {
+        "uuid": "cd24f349_6684139c",
+        "filename": "appengine/findit/waterfall/flake/recursive_flake_pipeline.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 380,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2016-12-07T22:29:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8d711b5a_cf9091a3",
+      "revId": "05601cb430ee13a4d47bfa771cdeb976eeecb49d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8d711b5a_ef955590",
         "filename": "appengine/findit/waterfall/flake/recursive_flake_pipeline.py",
         "patchSetId": 1
@@ -358,6 +424,30 @@
       "writtenOn": "2016-12-07T22:18:35Z",
       "side": 1,
       "message": "provide flake_settings as an input parameter to avoid the extra ndb reads?",
+      "range": {
+        "startLine": 423,
+        "startChar": 28,
+        "endLine": 423,
+        "endChar": 49
+      },
+      "revId": "05601cb430ee13a4d47bfa771cdeb976eeecb49d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cd24f349_2634db0e",
+        "filename": "appengine/findit/waterfall/flake/recursive_flake_pipeline.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 423,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2016-12-07T22:29:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8d711b5a_ef955590",
       "range": {
         "startLine": 423,
         "startChar": 28,
