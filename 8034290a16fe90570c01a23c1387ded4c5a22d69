@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cd24f349_0e00ccb3",
+        "filename": "appengine/monorail/features/features_bizobj.py",
+        "patchSetId": 13
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2016-12-08T23:13:00Z",
+      "side": 1,
+      "message": "Please add a one-line docstring here.  This function is clear enough that it is not really needed, but I\u0027d like to keep the code consistently having docstrings for all non-private functions.",
+      "revId": "8034290a16fe90570c01a23c1387ded4c5a22d69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
