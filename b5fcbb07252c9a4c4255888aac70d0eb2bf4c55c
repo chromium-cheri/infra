@@ -25,6 +25,24 @@
     },
     {
       "key": {
+        "uuid": "cd24f349_0855293d",
+        "filename": "build/build-wct.sh",
+        "patchSetId": 4
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2016-12-08T02:00:00Z",
+      "side": 1,
+      "message": "added a comment",
+      "parentUuid": "cd24f349_a6dc6bcf",
+      "revId": "b5fcbb07252c9a4c4255888aac70d0eb2bf4c55c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cd24f349_46d9d7dc",
         "filename": "build/build-wct.sh",
         "patchSetId": 4
@@ -42,6 +60,24 @@
         "endLine": 10,
         "endChar": 68
       },
+      "revId": "b5fcbb07252c9a4c4255888aac70d0eb2bf4c55c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cd24f349_2814a56b",
+        "filename": "build/build-wct.sh",
+        "patchSetId": 4
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2016-12-08T02:00:00Z",
+      "side": 1,
+      "message": "find -type f -executable -exec file -i \u0027{}\u0027 \\; | grep \u0027x-executable; charset\u003dbinary\u0027\nsays:\n./node_modules/web-component-tester/node_modules/wct-sauce/node_modules/sauce-connect-launcher/sc/sc-4.4.2-linux/bin/sc: application/x-executable; charset\u003dbinary\n./node_modules/web-component-tester/node_modules/wct-local/node_modules/selenium-standalone/.selenium/chromedriver/2.25-x64-chromedriver: application/x-executable; charset\u003dbinary\n./node_modules/web-component-tester/node_modules/wct-local/node_modules/selenium-standalone/.selenium/geckodriver/0.11.1-x64-geckodriver: application/x-executable; charset\u003dbinary",
+      "parentUuid": "cd24f349_46d9d7dc",
       "revId": "b5fcbb07252c9a4c4255888aac70d0eb2bf4c55c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
