@@ -520,6 +520,30 @@
     },
     {
       "key": {
+        "uuid": "cd24f349_d4734856",
+        "filename": "appengine/findit/waterfall/flake/recursive_flake_pipeline.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 336,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2016-12-08T18:44:51Z",
+      "side": 1,
+      "message": "Even without flake region, I think it is still helpful to identify the build in which build the test was added. Because some test might be not that flaky to be reproduced in our approach.\n\nThis is not urgent, and could be done in a follow-up CL if not a easy change.",
+      "parentUuid": "cd24f349_79d6edaf",
+      "range": {
+        "startLine": 336,
+        "startChar": 25,
+        "endLine": 336,
+        "endChar": 71
+      },
+      "revId": "79945766ba69b46eef23129c8a98e84f4120017c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cd24f349_abac2f6a",
         "filename": "appengine/findit/waterfall/flake/recursive_flake_pipeline.py",
         "patchSetId": 4
