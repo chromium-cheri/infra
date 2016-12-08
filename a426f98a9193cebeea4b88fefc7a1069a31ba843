@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cd24f349_1ab807ab",
+        "filename": "appengine/monorail/features/features_bizobj.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2016-12-08T21:26:51Z",
+      "side": 1,
+      "message": "This code is fine, but I think that it could take 1/2 the time if you use any() and an implicit generator:\nreturn any(issue_id \u003d\u003d hotlist_issue.issue_id for hotlist_issue in hotlist.iid_rank_pairs)",
+      "revId": "a426f98a9193cebeea4b88fefc7a1069a31ba843",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cd24f349_da17efbd",
+        "filename": "appengine/monorail/tracker/issuedetail.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2016-12-08T21:26:51Z",
+      "side": 1,
+      "message": "You could use: hotlist_id \u003d mr.GetIntParam(\u0027hotlist_id\u0027)",
+      "revId": "a426f98a9193cebeea4b88fefc7a1069a31ba843",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cd24f349_7a025b72",
+        "filename": "appengine/monorail/tracker/issuedetail.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2016-12-08T21:26:51Z",
+      "side": 1,
+      "message": "You could use: permissions.CanViewHotlist(mr.auth.effective_ids, hotlist)",
+      "revId": "a426f98a9193cebeea4b88fefc7a1069a31ba843",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cd24f349_da65af59",
+        "filename": "appengine/monorail/tracker/issuedetail.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 1085,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2016-12-08T21:26:51Z",
+      "side": 1,
+      "message": "Start with a capital \"A\".",
+      "revId": "a426f98a9193cebeea4b88fefc7a1069a31ba843",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cd24f349_5a33df53",
+        "filename": "appengine/monorail/tracker/issuedetail.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 1152,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2016-12-08T21:26:51Z",
+      "side": 1,
+      "message": "This would be a better place for the TODO about sorting.\nTo get this to work with all sorting directives, you probably need to retrieve all the allowed issues and sort them like they way it is done on the hotlist issue list, then just pass a list of issue_ids to DeterminHotlistIssuePosititon().",
+      "revId": "a426f98a9193cebeea4b88fefc7a1069a31ba843",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cd24f349_ba4d53e2",
+        "filename": "appengine/monorail/tracker/issuedetail.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 1184,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2016-12-08T21:26:51Z",
+      "side": 1,
+      "message": "When calling base class __init__(), always do it as the first line of this class\u0027s __init__(), and use the super() syntax.",
+      "revId": "a426f98a9193cebeea4b88fefc7a1069a31ba843",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
