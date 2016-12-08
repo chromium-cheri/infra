@@ -472,6 +472,30 @@
     },
     {
       "key": {
+        "uuid": "cd24f349_ab142f09",
+        "filename": "appengine/findit/waterfall/flake/recursive_flake_pipeline.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 336,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2016-12-08T08:06:26Z",
+      "side": 1,
+      "message": "To double check, if the previous tested build is 100, and the current build is 95 in which the test doesn\u0027t exist (the test was added at build 98), will we check 96, 97, and 98?",
+      "parentUuid": "cd24f349_eb2307bc",
+      "range": {
+        "startLine": 336,
+        "startChar": 25,
+        "endLine": 336,
+        "endChar": 71
+      },
+      "revId": "79945766ba69b46eef23129c8a98e84f4120017c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cd24f349_abac2f6a",
         "filename": "appengine/findit/waterfall/flake/recursive_flake_pipeline.py",
         "patchSetId": 4
@@ -554,6 +578,30 @@
       "side": 1,
       "message": "the change should not work since if stables_in_a_row \u003c\u003d max_stable_in_a_row and current data_point is not the last one in the list, nothing will be returned yet, we need to check next data_point in list.",
       "parentUuid": "cd24f349_4bfc7b4e",
+      "range": {
+        "startLine": 347,
+        "startChar": 6,
+        "endLine": 347,
+        "endChar": 48
+      },
+      "revId": "79945766ba69b46eef23129c8a98e84f4120017c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cd24f349_6b705787",
+        "filename": "appengine/findit/waterfall/flake/recursive_flake_pipeline.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 347,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2016-12-08T08:06:26Z",
+      "side": 1,
+      "message": "OK. My point is to avoid the nesting here to improve readability. And we could still do that, right?\n\nif stables_in_a_row \u003c\u003d max_stable_in_a_row:\n  next_build_number \u003d build_number - 1\n  continue\n\nif not flake_out and not flakes_first:\n  return _NO_NEXT_RUN, None\n\n# other un-nested code here.",
+      "parentUuid": "cd24f349_8b4e1382",
       "range": {
         "startLine": 347,
         "startChar": 6,
