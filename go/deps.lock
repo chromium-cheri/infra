@@ -33,6 +33,11 @@ imports:
   - jsonpb
   - proto
   - protoc-gen-go
+- name: github.com/google/go-querystring
+  version: 9235644dd9e52eeae6fa48efd539fdc351a0af53
+  repo: https://chromium.googlesource.com/external/github.com/google/go-querystring.git
+  subpackages:
+  - query
 - name: github.com/googleapis/gax-go
   version: 4f7da601ca02aa546c5ef911a0b6595fdadf4e18
   repo: https://chromium.googlesource.com/external/github.com/googleapis/gax-go.git
