@@ -496,6 +496,30 @@
     },
     {
       "key": {
+        "uuid": "cd24f349_79d6edaf",
+        "filename": "appengine/findit/waterfall/flake/recursive_flake_pipeline.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 336,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2016-12-08T17:39:17Z",
+      "side": 1,
+      "message": "If we have a flake region, yes; otherwise no.",
+      "parentUuid": "cd24f349_ab142f09",
+      "range": {
+        "startLine": 336,
+        "startChar": 25,
+        "endLine": 336,
+        "endChar": 71
+      },
+      "revId": "79945766ba69b46eef23129c8a98e84f4120017c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cd24f349_abac2f6a",
         "filename": "appengine/findit/waterfall/flake/recursive_flake_pipeline.py",
         "patchSetId": 4
@@ -602,6 +626,30 @@
       "side": 1,
       "message": "OK. My point is to avoid the nesting here to improve readability. And we could still do that, right?\n\nif stables_in_a_row \u003c\u003d max_stable_in_a_row:\n  next_build_number \u003d build_number - 1\n  continue\n\nif not flake_out and not flakes_first:\n  return _NO_NEXT_RUN, None\n\n# other un-nested code here.",
       "parentUuid": "cd24f349_8b4e1382",
+      "range": {
+        "startLine": 347,
+        "startChar": 6,
+        "endLine": 347,
+        "endChar": 48
+      },
+      "revId": "79945766ba69b46eef23129c8a98e84f4120017c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cd24f349_b98a45a8",
+        "filename": "appengine/findit/waterfall/flake/recursive_flake_pipeline.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 347,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2016-12-08T17:39:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cd24f349_6b705787",
       "range": {
         "startLine": 347,
         "startChar": 6,
