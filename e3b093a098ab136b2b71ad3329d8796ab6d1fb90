@@ -1,0 +1,165 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cd24f349_f922fdc7",
+        "filename": "appengine/findit/templates/home.html",
+        "patchSetId": 1
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2016-12-08T17:59:04Z",
+      "side": 1,
+      "message": "build-failure.",
+      "range": {
+        "startLine": 108,
+        "startChar": 40,
+        "endLine": 108,
+        "endChar": 47
+      },
+      "revId": "e3b093a098ab136b2b71ad3329d8796ab6d1fb90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cd24f349_99f18927",
+        "filename": "appengine/findit/templates/home.html",
+        "patchSetId": 1
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2016-12-08T17:59:04Z",
+      "side": 1,
+      "message": "check-flake",
+      "range": {
+        "startLine": 111,
+        "startChar": 38,
+        "endLine": 111,
+        "endChar": 43
+      },
+      "revId": "e3b093a098ab136b2b71ad3329d8796ab6d1fb90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cd24f349_995ae96b",
+        "filename": "appengine/findit/templates/home.html",
+        "patchSetId": 1
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2016-12-08T17:59:04Z",
+      "side": 1,
+      "message": "Nit: Please paste the URL and hit ENTER?",
+      "range": {
+        "startLine": 120,
+        "startChar": 4,
+        "endLine": 120,
+        "endChar": 41
+      },
+      "revId": "e3b093a098ab136b2b71ad3329d8796ab6d1fb90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cd24f349_9943c97f",
+        "filename": "appengine/findit/templates/home.html",
+        "patchSetId": 1
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2016-12-08T17:59:04Z",
+      "side": 1,
+      "message": "404 not found when open this page. Although the example is more for the url, this seems not a good user experience",
+      "range": {
+        "startLine": 122,
+        "startChar": 63,
+        "endLine": 122,
+        "endChar": 142
+      },
+      "revId": "e3b093a098ab136b2b71ad3329d8796ab6d1fb90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cd24f349_593d31ec",
+        "filename": "appengine/findit/templates/home.html",
+        "patchSetId": 1
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2016-12-08T17:59:04Z",
+      "side": 1,
+      "message": "We should directly display the urls as example instead, so the users know that the examples are for the URL input. I was confused and assumed the examples will lead me to result pages at the first place.",
+      "range": {
+        "startLine": 122,
+        "startChar": 232,
+        "endLine": 122,
+        "endChar": 239
+      },
+      "revId": "e3b093a098ab136b2b71ad3329d8796ab6d1fb90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cd24f349_d92861b2",
+        "filename": "appengine/findit/templates/home.html",
+        "patchSetId": 1
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2016-12-08T17:59:04Z",
+      "side": 1,
+      "message": "Please open the example pages in a new tab.",
+      "range": {
+        "startLine": 122,
+        "startChar": 54,
+        "endLine": 122,
+        "endChar": 63
+      },
+      "revId": "e3b093a098ab136b2b71ad3329d8796ab6d1fb90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cd24f349_d9f6211f",
+        "filename": "appengine/findit/templates/home.html",
+        "patchSetId": 1
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2016-12-08T17:59:04Z",
+      "side": 1,
+      "message": "This part showed up when I entered a build url and hit enter.",
+      "range": {
+        "startLine": 135,
+        "startChar": 4,
+        "endLine": 135,
+        "endChar": 7
+      },
+      "revId": "e3b093a098ab136b2b71ad3329d8796ab6d1fb90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
