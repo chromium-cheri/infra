@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "cd24f349_3aace3d3",
+        "filename": "appengine/monorail/features/features_bizobj.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1167775
+      },
+      "writtenOn": "2016-12-08T22:31:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cd24f349_1ab807ab",
+      "revId": "a426f98a9193cebeea4b88fefc7a1069a31ba843",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cd24f349_da17efbd",
         "filename": "appengine/monorail/tracker/issuedetail.py",
         "patchSetId": 8
@@ -30,6 +48,24 @@
       "writtenOn": "2016-12-08T21:26:51Z",
       "side": 1,
       "message": "You could use: hotlist_id \u003d mr.GetIntParam(\u0027hotlist_id\u0027)",
+      "revId": "a426f98a9193cebeea4b88fefc7a1069a31ba843",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cd24f349_9a0097e4",
+        "filename": "appengine/monorail/tracker/issuedetail.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1167775
+      },
+      "writtenOn": "2016-12-08T22:31:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cd24f349_da17efbd",
       "revId": "a426f98a9193cebeea4b88fefc7a1069a31ba843",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "cd24f349_fa1aeb54",
+        "filename": "appengine/monorail/tracker/issuedetail.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1167775
+      },
+      "writtenOn": "2016-12-08T22:31:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cd24f349_7a025b72",
+      "revId": "a426f98a9193cebeea4b88fefc7a1069a31ba843",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cd24f349_da65af59",
         "filename": "appengine/monorail/tracker/issuedetail.py",
         "patchSetId": 8
@@ -64,6 +118,24 @@
       "writtenOn": "2016-12-08T21:26:51Z",
       "side": 1,
       "message": "Start with a capital \"A\".",
+      "revId": "a426f98a9193cebeea4b88fefc7a1069a31ba843",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cd24f349_fa60abb9",
+        "filename": "appengine/monorail/tracker/issuedetail.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 1085,
+      "author": {
+        "id": 1167775
+      },
+      "writtenOn": "2016-12-08T22:31:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cd24f349_da65af59",
       "revId": "a426f98a9193cebeea4b88fefc7a1069a31ba843",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -87,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "cd24f349_3a25c371",
+        "filename": "appengine/monorail/tracker/issuedetail.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 1152,
+      "author": {
+        "id": 1167775
+      },
+      "writtenOn": "2016-12-08T22:31:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cd24f349_5a33df53",
+      "revId": "a426f98a9193cebeea4b88fefc7a1069a31ba843",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cd24f349_ba4d53e2",
         "filename": "appengine/monorail/tracker/issuedetail.py",
         "patchSetId": 8
@@ -98,6 +188,24 @@
       "writtenOn": "2016-12-08T21:26:51Z",
       "side": 1,
       "message": "When calling base class __init__(), always do it as the first line of this class\u0027s __init__(), and use the super() syntax.",
+      "revId": "a426f98a9193cebeea4b88fefc7a1069a31ba843",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cd24f349_faf3cbec",
+        "filename": "appengine/monorail/tracker/issuedetail.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 1184,
+      "author": {
+        "id": 1167775
+      },
+      "writtenOn": "2016-12-08T22:31:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cd24f349_ba4d53e2",
       "revId": "a426f98a9193cebeea4b88fefc7a1069a31ba843",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
