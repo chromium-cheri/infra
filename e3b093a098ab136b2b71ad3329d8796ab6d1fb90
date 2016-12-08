@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "cd24f349_190c9920",
+        "filename": "appengine/findit/templates/home.html",
+        "patchSetId": 1
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2016-12-08T19:25:30Z",
+      "side": 1,
+      "message": "Just updated the url mapping to support this shorter link.",
+      "parentUuid": "cd24f349_f922fdc7",
+      "range": {
+        "startLine": 108,
+        "startChar": 40,
+        "endLine": 108,
+        "endChar": 47
+      },
+      "revId": "e3b093a098ab136b2b71ad3329d8796ab6d1fb90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cd24f349_99f18927",
         "filename": "appengine/findit/templates/home.html",
         "patchSetId": 1
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "cd24f349_3911553c",
+        "filename": "appengine/findit/templates/home.html",
+        "patchSetId": 1
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2016-12-08T19:25:30Z",
+      "side": 1,
+      "message": "Same here.",
+      "parentUuid": "cd24f349_99f18927",
+      "range": {
+        "startLine": 111,
+        "startChar": 38,
+        "endLine": 111,
+        "endChar": 43
+      },
+      "revId": "e3b093a098ab136b2b71ad3329d8796ab6d1fb90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cd24f349_995ae96b",
         "filename": "appengine/findit/templates/home.html",
         "patchSetId": 1
@@ -59,6 +107,30 @@
       "writtenOn": "2016-12-08T17:59:04Z",
       "side": 1,
       "message": "Nit: Please paste the URL and hit ENTER?",
+      "range": {
+        "startLine": 120,
+        "startChar": 4,
+        "endLine": 120,
+        "endChar": 41
+      },
+      "revId": "e3b093a098ab136b2b71ad3329d8796ab6d1fb90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cd24f349_b9e6c528",
+        "filename": "appengine/findit/templates/home.html",
+        "patchSetId": 1
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2016-12-08T19:25:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cd24f349_995ae96b",
       "range": {
         "startLine": 120,
         "startChar": 4,
@@ -140,6 +212,30 @@
     },
     {
       "key": {
+        "uuid": "cd24f349_79e02d0c",
+        "filename": "appengine/findit/templates/home.html",
+        "patchSetId": 1
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2016-12-08T19:25:30Z",
+      "side": 1,
+      "message": "I was debating on showing the whole url because they are a bit long.\nAnyway, just show them without links.",
+      "parentUuid": "cd24f349_d92861b2",
+      "range": {
+        "startLine": 122,
+        "startChar": 54,
+        "endLine": 122,
+        "endChar": 63
+      },
+      "revId": "e3b093a098ab136b2b71ad3329d8796ab6d1fb90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cd24f349_d9f6211f",
         "filename": "appengine/findit/templates/home.html",
         "patchSetId": 1
@@ -151,6 +247,30 @@
       "writtenOn": "2016-12-08T17:59:04Z",
       "side": 1,
       "message": "This part showed up when I entered a build url and hit enter.",
+      "range": {
+        "startLine": 135,
+        "startChar": 4,
+        "endLine": 135,
+        "endChar": 7
+      },
+      "revId": "e3b093a098ab136b2b71ad3329d8796ab6d1fb90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cd24f349_54cf3840",
+        "filename": "appengine/findit/templates/home.html",
+        "patchSetId": 1
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2016-12-08T19:25:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cd24f349_d9f6211f",
       "range": {
         "startLine": 135,
         "startChar": 4,
