@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ed1d374e_a46e626b",
+        "filename": "appengine/findit/templates/home.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2016-12-08T20:02:56Z",
+      "side": 1,
+      "message": "nit: remove this extra space and add 1 before the if statement in line 31",
+      "revId": "6d38cf01bd03bee917e8d70ea53153214e3639bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ed1d374e_649e2a3f",
+        "filename": "appengine/findit/templates/home.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2016-12-08T20:02:56Z",
+      "side": 1,
+      "message": "How about:\n\nPaste the url to either a build failure or the stdio of a flaky test and press ENTER to view analysis results.\n\nFor example,\n- Build failure: https://build.chromium.org...\n- Flaky gtest log on Waterfall/CQ: https://chromium.org/p/...",
+      "revId": "6d38cf01bd03bee917e8d70ea53153214e3639bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ed1d374e_a4bca29f",
+        "filename": "appengine/findit/templates/home.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2016-12-08T20:02:56Z",
+      "side": 1,
+      "message": "Just a side idea, add (paste URL here and press ENTER to continue) as the watermark text in the url field? I don\u0027t feel strongly about this so it\u0027s fine to leave this idea out.",
+      "range": {
+        "startLine": 140,
+        "startChar": 31,
+        "endLine": 140,
+        "endChar": 36
+      },
+      "revId": "6d38cf01bd03bee917e8d70ea53153214e3639bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
