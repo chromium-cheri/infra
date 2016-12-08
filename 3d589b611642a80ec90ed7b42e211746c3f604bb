@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cd24f349_9adf37c4",
+        "filename": "appengine/monorail/tracker/issuedetail.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2016-12-08T21:30:51Z",
+      "side": 1,
+      "message": "Why use_cache\u003dFalse?",
+      "revId": "3d589b611642a80ec90ed7b42e211746c3f604bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cd24f349_da792fe7",
+        "filename": "appengine/monorail/tracker/issuedetail.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 265,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2016-12-08T21:30:51Z",
+      "side": 1,
+      "message": "Checking the class name is not a good way to do it.  Instead, you could change _ComputeBackToListURL() so that it knows about the hotlist_id query string parameter.",
+      "revId": "3d589b611642a80ec90ed7b42e211746c3f604bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
