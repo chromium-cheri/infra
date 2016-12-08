@@ -1,0 +1,136 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8d711b5a_efb1d5e0",
+        "filename": "appengine/findit/waterfall/flake/recursive_flake_pipeline.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2016-12-08T01:58:45Z",
+      "side": 1,
+      "message": "nit: I think it\u0027s better to use suspected_build is not None, just in case the master gets reset and the build numbers start from 0 again which IIRC is possible (i.e. our Findit trybots start from 0)",
+      "revId": "02413ed77dcee04b987a0d582763d62278ffa4bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8d711b5a_727b8e2c",
+        "filename": "appengine/findit/waterfall/flake/recursive_flake_pipeline.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 296,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2016-12-08T01:58:45Z",
+      "side": 1,
+      "message": "nit: Since we use -1 for \"test does not exist\", is that considered \"Stable\"? (It will return true in this function)",
+      "range": {
+        "startLine": 296,
+        "startChar": 4,
+        "endLine": 296,
+        "endChar": 13
+      },
+      "revId": "02413ed77dcee04b987a0d582763d62278ffa4bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8d711b5a_12881207",
+        "filename": "appengine/findit/waterfall/flake/recursive_flake_pipeline.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 305,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2016-12-08T01:58:45Z",
+      "side": 1,
+      "message": "nit: A list of data points of already-completed tasks for this analysis.",
+      "range": {
+        "startLine": 305,
+        "startChar": 46,
+        "endLine": 305,
+        "endChar": 49
+      },
+      "revId": "02413ed77dcee04b987a0d582763d62278ffa4bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8d711b5a_328516f0",
+        "filename": "appengine/findit/waterfall/flake/recursive_flake_pipeline.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 309,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2016-12-08T01:58:45Z",
+      "side": 1,
+      "message": "nit: The next build number to check and suspected build number that the flakiness was introduced in.",
+      "range": {
+        "startLine": 309,
+        "startChar": 33,
+        "endLine": 309,
+        "endChar": 37
+      },
+      "revId": "02413ed77dcee04b987a0d582763d62278ffa4bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8d711b5a_d2927a39",
+        "filename": "appengine/findit/waterfall/flake/recursive_flake_pipeline.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 317,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2016-12-08T01:58:45Z",
+      "side": 1,
+      "message": "Just an idea, but how about make these parameters too so they don\u0027t have to be looked up each time? Not a big deal to need to change in my opinion",
+      "range": {
+        "startLine": 317,
+        "startChar": 2,
+        "endLine": 317,
+        "endChar": 20
+      },
+      "revId": "02413ed77dcee04b987a0d582763d62278ffa4bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8d711b5a_928c0219",
+        "filename": "appengine/findit/waterfall/flake/recursive_flake_pipeline.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 350,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2016-12-08T01:58:45Z",
+      "side": 1,
+      "message": "how about make -1 a constant at the top, TEST_DOES_NOT_EXIST or something?",
+      "range": {
+        "startLine": 350,
+        "startChar": 20,
+        "endLine": 350,
+        "endChar": 21
+      },
+      "revId": "02413ed77dcee04b987a0d582763d62278ffa4bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
