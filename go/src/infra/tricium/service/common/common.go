@@ -6,9 +6,12 @@
 package common
 
 import (
+	"fmt"
 	"html/template"
 	"net/http"
+	"net/url"
 	"strconv"
+	"strings"
 	"time"
 
 	"golang.org/x/net/context"
@@ -16,6 +19,163 @@ import (
 	"google.golang.org/appengine/datastore"
 	"google.golang.org/appengine/log"
 )
+
+// ServiceRequest lists information needed to make an analysis request to the service.
+// This struct lists the expected fields of an entry in the service queue.
+type ServiceRequest struct {
+	// The name of the project connected to Tricium.
+	Project string `url:"project"`
+	// The Git ref to use in the Git repo connected to the project.
+	GitRef string `url:"git-ref"`
+	// Paths to files to analyze (from the repo root).
+	Files []string `url:",files"`
+}
+
+// ParseServiceRequest creates and populates a ServiceRequest struct from URL values.
+// An error is raised if one or more values are missing.
+func ParseServiceRequest(v url.Values) (*ServiceRequest, error) {
+	res := &ServiceRequest{}
+	res.Project = v.Get("project")
+	res.GitRef = v.Get("git-ref")
+	res.Files = strings.Split(v.Get("files"), ",")
+	if res.Project == "" || res.GitRef == "" || len(res.Files) == 0 {
+		return nil, fmt.Errorf("failed to parse service request, missing values")
+	}
+	return res, nil
+}
+
+// LaunchRequest lists information needed to launch a workflow for a run.
+// A run correspond to one instance of a request.
+type LaunchRequest struct {
+	// The ID of this run.
+	RunID string `url:"run-id"`
+	// The name of the project connected to Tricium.
+	Project string `url:"project"`
+	// The Git ref to use in the Git repo connected to the project.
+	GitRef string `url:"git-ref"`
+	// Paths to files to analyze (from the repo root).
+	Files []string `url:",files"`
+	// URL to the Git repo connected to this project.
+	GitRepo string `url:"git-repo"`
+}
+
+// ParseLaunchRequest creates and populates a LaunchRequest struct from URL values.
+// An error is raised if one or more values are missing.
+func ParseLaunchRequest(v url.Values) (*LaunchRequest, error) {
+	res := &LaunchRequest{}
+	res.RunID = v.Get("run-id")
+	res.Project = v.Get("project")
+	res.GitRepo = v.Get("git-repo")
+	res.GitRef = v.Get("git-ref")
+	res.Files = strings.Split(v.Get("files"), ",")
+	if res.RunID == "" || res.Project == "" || res.GitRepo == "" ||
+		res.GitRef == "" || len(res.Files) == 0 {
+		return nil, fmt.Errorf("failed to parse launch request, missing values")
+	}
+	return res, nil
+}
+
+// DriverRequest lists information needed to launch a worker and driver the
+// workflow from that worker.
+type DriverRequest struct {
+	// The kind of driver request; trigger, collect.
+	Kind string `url:"kind"`
+	// The ID of this run.
+	RunID string `url:"run-id"`
+	// The hash to the isolated input with Tricium data needed by this worker.
+	IsolatedInput string `url:"isolated-input"`
+	// The name of the worker to launch a swarming task for.
+	Worker string `url:"worker"`
+}
+
+// ParseDriverRequest creates and populates a DriverRequest struct from URL values.
+// An error is raised if one or more values are missing.
+func ParseDriverRequest(v url.Values) (*DriverRequest, error) {
+	res := &DriverRequest{}
+	res.Kind = v.Get("kind")
+	res.RunID = v.Get("run-id")
+	res.IsolatedInput = v.Get("isolated-input")
+	res.Worker = v.Get("worker")
+	if res.Kind == "" || res.RunID == "" || res.IsolatedInput == "" || res.Worker == "" {
+		return nil, fmt.Errorf("failed to parse driver request, missing values")
+	}
+	return res, nil
+}
+
+// ReporterRequest lists information needed to report progress for a request,
+// workflow, or worker. Four kinds of requests are supported; 'request-received',
+// 'workflow-launched', 'worker-launched', and 'worker-done'.
+type ReporterRequest struct {
+	// The kind of reporter request.
+	Kind string `url:"kind"`
+	// The ID of this run.
+	RunID string `url:"run-id"`
+	// The name of the project connected to Tricium.
+	// Included in 'request-received'.
+	Project string `url:"project,omitempty"`
+	// The Git ref to use in the Git repo connected to the project.
+	// Included in 'request-received'.
+	GitRef string `url:"git-ref,omitempty"`
+	// Paths to files to analyze (from the repo root).
+	// Included in 'request-received'.
+	Files []string `url:",files,omitempty"`
+	// URL to the Git repo connected to this project.
+	// Included in 'request-received'.
+	GitRepo string `url:"git-repo,omitempty"`
+	// The hash to the isolated input with Tricium data needed by the named worker.
+	// Included in 'worker-launched'.
+	IsolatedInput string `url:"isolated-input,omitempty"`
+	// The name of the worker.
+	// Included in 'worker-launched' and 'worker-done'.
+	Worker string `url:"worker,omitempty"`
+	// URL to the task launched for a worker.
+	// Included in 'worker-launched'.
+	TaskURL string `url:"task-url,omitempty"`
+	// The hash to the isolated output, with Tricium data, provided by the named worker.
+	// Included in 'worker-done'.
+	IsolatedOutput string `url:"isolated-output,omitempty"`
+	// The exit code of the worker.
+	// Included in 'worker-done'.
+	ExitCode string `url:"exit-code,omitempty"`
+}
+
+// ParseReporterRequest creates and populates a ReporterRequest struct from URL values.
+// An error is raised if one or more values are missing. Required values vary depending on
+// request kind.
+func ParseReporterRequest(v url.Values) (*ReporterRequest, error) {
+	res := &ReporterRequest{}
+	res.Kind = v.Get("kind")
+	res.RunID = v.Get("run-id")
+	if res.Kind == "" || res.RunID == "" {
+		return nil, fmt.Errorf("failed to parse reporter request, missing values")
+	}
+	if res.Kind == "request-received" {
+		res.Project = v.Get("project")
+		res.GitRepo = v.Get("git-repo")
+		res.GitRef = v.Get("git-ref")
+		res.Files = strings.Split(v.Get("files"), ",")
+		if res.Project == "" || res.GitRepo == "" || res.GitRef == "" || len(res.Files) == 0 {
+			return nil, fmt.Errorf("failed to parse reporter request, missing values for kind request-received")
+		}
+	}
+	if res.Kind == "worker-launched" {
+		res.Worker = v.Get("worker")
+		res.IsolatedInput = v.Get("isolated-input")
+		res.TaskURL = v.Get("task-url")
+		if res.Worker == "" || res.IsolatedInput == "" || res.TaskURL == "" {
+			return nil, fmt.Errorf("failed to parse reporter request, missing values for kind worker-launched")
+		}
+	}
+	if res.Kind == "worker-done" {
+		res.Worker = v.Get("worker")
+		res.IsolatedOutput = v.Get("isolated-output")
+		res.ExitCode = v.Get("exit-code")
+		if res.Worker == "" || res.IsolatedOutput == "" || res.ExitCode == "" {
+			return nil, fmt.Errorf("failed to parse reporter request, missing values for kind worker-done")
+		}
+	}
+	return res, nil
+}
 
 // AnalysisTask includes information needed to start a new analysis task.
 // This include the context of a change and details needed for a change in

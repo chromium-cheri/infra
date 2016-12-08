@@ -10,7 +10,6 @@ import (
 
 	"google.golang.org/appengine"
 	"google.golang.org/appengine/datastore"
-	"google.golang.org/appengine/taskqueue"
 
 	"infra/tricium/service/common"
 )
@@ -37,41 +36,31 @@ func resultsPageHandler(w http.ResponseWriter, r *http.Request) {
 func queueHandler(w http.ResponseWriter, r *http.Request) {
 	ctx := appengine.NewContext(r)
 
-	// Get the key for the string repsentation of the run id.
-	strID := r.FormValue("ID")
-	key, err := common.GetRunKey(ctx, strID)
+	// Parse reporter request.
+	if err := r.ParseForm(); err != nil {
+		common.ReportServerError(ctx, w, err)
+		return
+	}
+	rr, err := common.ParseReporterRequest(r.Form)
 	if err != nil {
 		common.ReportServerError(ctx, w, err)
 		return
 	}
 
-	// Get the run entry.
-	run, err := common.GetRun(ctx, key)
-	if err != nil {
-		common.ReportServerError(ctx, w, err)
-		return
+	if rr.Kind == "request-received" {
+		// TODO(emso): Add run entry for tracking and mark as received.
 	}
 
-	// TODO(emso): Also read progress and results from the queue.
-	// TODO(emso): Process request (put progress/results in data store).
-
-	// Register that this run is now done.
-	run.RunState = common.DONE
-
-	if err := common.StoreRunUpdates(ctx, key, run); err != nil {
-		common.ReportServerError(ctx, w, err)
-		return
+	if rr.Kind == "workflow-launched" {
+		// TODO(emso): Mark run as launched and add entries for worker tracking.
 	}
 
-	// TODO(emso): Check which reporter to re-route to, for now, enqueue a Gerrit reporter task.
-
-	// Enqueue Gerrit reporter task
-	e := map[string][]string{
-		"ID": {strID},
+	if rr.Kind == "worker-launched" {
+		// TODO(emso): Mark worker as launched and add invocation details.
 	}
-	t := taskqueue.NewPOSTTask("/gerrit-reporter/queue-handler", e)
-	if _, e := taskqueue.Add(ctx, t, "gerrit-reporter-queue"); e != nil {
-		common.ReportServerError(ctx, w, err)
-		return
+
+	if rr.Kind == "worker-done" {
+		// TODO(emso): Mark worker as done and add result details.
+		// TODO(emso): Propagate done to enclosing workers, workflow and run if applicable.
 	}
 }
