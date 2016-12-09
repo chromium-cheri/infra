@@ -203,7 +203,9 @@ class IssueList(servlet.Servlet):
     for art in results:
       all_label_values[art.local_id] = (
           grid_view_helpers.MakeLabelValuesDict(art))
-
+      print art.labels, art.derived_labels
+    print all_label_values
+    print "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX"
     if grid_x_attr == '--':
       grid_x_headings = ['All']
     else:
