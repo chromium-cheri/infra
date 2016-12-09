@@ -69,6 +69,7 @@ func getGitiles(c context.Context, URL string) ([]byte, error) {
 	if resp.StatusCode != http.StatusOK {
 		return nil, fmt.Errorf("HTTP status code %d from %s", resp.StatusCode, resp.Request.URL)
 	}
+	defer resp.Body.Close()
 
 	defer resp.Body.Close()
 
