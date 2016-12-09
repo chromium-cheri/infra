@@ -16,6 +16,24 @@
       "revId": "5950cffff791de65e176d465219bc3d8254c6a1d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5a427b4d_0454a414",
+        "filename": "appengine/monorail/tracker/issuelistcsv.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2016-12-09T20:09:18Z",
+      "side": 1,
+      "message": "I thought that too, but it is the recommended prefix.  I tried it and it works and it takes advantage of the spreadsheet app behavior that a leading \u0027 will not be shown in the cell (unless you edit the cell).",
+      "parentUuid": "5a427b4d_242b28b0",
+      "revId": "5950cffff791de65e176d465219bc3d8254c6a1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
