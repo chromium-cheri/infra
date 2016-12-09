@@ -217,6 +217,8 @@ class IssueList(servlet.Servlet):
           grid_x_attr, grid_x_headings, users_by_id, config,
           tracker_helpers.SORTABLE_FIELDS)
 
+    print grid_x_attr
+    print "XXXXXXXXXXXXXXXXXXX"
     if grid_y_attr == '--':
       grid_y_headings = ['All']
     else:

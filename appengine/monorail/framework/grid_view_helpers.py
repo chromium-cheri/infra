@@ -216,6 +216,18 @@ def GetArtifactAttr(
   if attribute_name == 'attachments':
     return [art.attachment_count]
   # TODO(jrobbins): support blocked on, blocking, and mergedinto.
+  if attribute_name == 'blocked':
+    return ['True']
+#    return [len(art.blocked_on_iids) > 0]
+#  if attribute_name == 'blocking':
+#    return [art.blocking_iids]
+#  if attribute_name == 'blockedon':
+#    return [art.blocked_on_iids]
+#  if attribute_name == 'mergedinto':
+#    if art.merged_into and art.merged_into != 0:
+#      return [art.merged_into]
+#  if attribute_name == 'project':
+#    return [art.project_name]
   if attribute_name == 'reporter':
     return [users_by_id[art.reporter_id].display_name]
   if attribute_name == 'owner':
