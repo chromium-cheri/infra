@@ -43,6 +43,24 @@
     },
     {
       "key": {
+        "uuid": "cd24f349_ce8f3449",
+        "filename": "appengine/monorail/features/hotlistissues.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1167775
+      },
+      "writtenOn": "2016-12-09T00:37:40Z",
+      "side": 1,
+      "message": "I understand why we should check permissions in the project for non-hotlist issue lists. But for hotlists, the design doc only mentioned offering Remove/Add Issues as options for \u0027bulk edit\u0027, and that\u0027s not really editing the issues, it\u0027s just editing the hotlist. Are we adding more \u0027Actions\u0027 options to hotlists that would let users actually edit the issues?",
+      "parentUuid": "cd24f349_e1b00d94",
+      "revId": "ba6ce297227cb175c8200342bd79080db93ea768",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cd24f349_81b6f98b",
         "filename": "appengine/monorail/features/hotlistissues.py",
         "patchSetId": 6
@@ -54,6 +72,24 @@
       "writtenOn": "2016-12-07T23:40:26Z",
       "side": 1,
       "message": "Need spaces around \u003d\u003d.",
+      "revId": "ba6ce297227cb175c8200342bd79080db93ea768",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cd24f349_ee59d047",
+        "filename": "appengine/monorail/features/hotlistissues.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1167775
+      },
+      "writtenOn": "2016-12-09T00:37:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cd24f349_81b6f98b",
       "revId": "ba6ce297227cb175c8200342bd79080db93ea768",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -88,6 +124,24 @@
       "writtenOn": "2016-12-07T23:40:26Z",
       "side": 1,
       "message": "You can just use the boolean expression:\ngrid_limited \u003d len(allowed_issues) \u003e limit",
+      "revId": "ba6ce297227cb175c8200342bd79080db93ea768",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cd24f349_2ecd88c2",
+        "filename": "appengine/monorail/features/hotlistissues.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1167775
+      },
+      "writtenOn": "2016-12-09T00:37:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cd24f349_616b9d08",
       "revId": "ba6ce297227cb175c8200342bd79080db93ea768",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
