@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "5a427b4d_092ddda8",
+        "filename": "appengine/findit/handlers/config.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2016-12-09T19:34:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ed1d374e_274d14e1",
+      "range": {
+        "startLine": 203,
+        "startChar": 35,
+        "endLine": 203,
+        "endChar": 54
+      },
+      "revId": "26d7292a19a9cb657296c54a78a9c052c9130188",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5a427b4d_fe5ecd2e",
         "filename": "appengine/findit/waterfall/flake/recursive_flake_pipeline.py",
         "patchSetId": 3
@@ -36,6 +60,30 @@
       "writtenOn": "2016-12-09T18:46:24Z",
       "side": 1,
       "message": "Should dives_in_a_row be reset in this branch?",
+      "range": {
+        "startLine": 353,
+        "startChar": 4,
+        "endLine": 353,
+        "endChar": 18
+      },
+      "revId": "26d7292a19a9cb657296c54a78a9c052c9130188",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5a427b4d_a94a5170",
+        "filename": "appengine/findit/waterfall/flake/recursive_flake_pipeline.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 353,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2016-12-09T19:34:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5a427b4d_fe5ecd2e",
       "range": {
         "startLine": 353,
         "startChar": 4,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "5a427b4d_29cc21c9",
+        "filename": "appengine/findit/waterfall/flake/recursive_flake_pipeline.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 390,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2016-12-09T19:34:51Z",
+      "side": 1,
+      "message": "I\u0027m not sure if I understand you correctly. I am looking for the previous pass rate so I can make comparison, if i \u003d\u003d0, this is the first data point and it has nothing to compare to (just like if previous is stable I don\u0027t need to make comparison). Changed it to -1 if that\u0027s better.\n\n-- And which if statement you are referring?",
+      "parentUuid": "5a427b4d_de29c99c",
+      "range": {
+        "startLine": 390,
+        "startChar": 65,
+        "endLine": 390,
+        "endChar": 71
+      },
+      "revId": "26d7292a19a9cb657296c54a78a9c052c9130188",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ed1d374e_0739f833",
         "filename": "appengine/findit/waterfall/flake/recursive_flake_pipeline.py",
         "patchSetId": 3
@@ -82,6 +154,30 @@
       "writtenOn": "2016-12-09T18:30:43Z",
       "side": 1,
       "message": "I would add a comment here on what counts as a dive. It appears you\u0027re checking for a sudden drop in pass rate, so I\u0027d change this comment to\n\n# Checks for dives. A dive is a sudden drop in pass rate.\n\nAlso, I\u0027m a bit skeptical of the approach in using a fixed dive rate threshold, which I feel depending on how it\u0027s adjusted will miss a lot of cases or give a lot of false positives and vice versa over the same set of flakiness graphs. Are there plans of making this dynamic? i.e. the threshold should be based on this flakiness graph\u0027s trends, not a fixed value for all graphs since different tests and flakiness can have vastly different behaviors.\n\nJust an idea: as we traverse we calculate the relative deltas between pass rates to determine the dive threshold. i.e. if we see little changes (99 - 97% pass rate) over a few builds, then it may be safe to use a smaller dive threshold. Whereas if we see wildly fluctuating patterns as we go (99%, 40%, 60%, 100%, 30%) then a larger value can be used?\n\nCan you update the doc please with a short/quick explanation for the dive heuristic you\u0027re using here with an example in case I\u0027m misunderstanding?",
+      "range": {
+        "startLine": 396,
+        "startChar": 15,
+        "endLine": 396,
+        "endChar": 19
+      },
+      "revId": "26d7292a19a9cb657296c54a78a9c052c9130188",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5a427b4d_646ed072",
+        "filename": "appengine/findit/waterfall/flake/recursive_flake_pipeline.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 396,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2016-12-09T19:34:51Z",
+      "side": 1,
+      "message": "We need some threshold anyway, if not, we would treat 99 - 98 as a dive as well. I agree a fixed threshold is not perfect but I\u0027ll keep this for now and we can improve it over time.",
+      "parentUuid": "ed1d374e_0739f833",
       "range": {
         "startLine": 396,
         "startChar": 15,
@@ -141,6 +237,30 @@
     },
     {
       "key": {
+        "uuid": "5a427b4d_e9ff39b5",
+        "filename": "appengine/findit/waterfall/flake/recursive_flake_pipeline.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 397,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2016-12-09T19:34:51Z",
+      "side": 1,
+      "message": "Yes, we\u0027ll find the earliest dive.",
+      "parentUuid": "5a427b4d_be6e05aa",
+      "range": {
+        "startLine": 397,
+        "startChar": 6,
+        "endLine": 397,
+        "endChar": 62
+      },
+      "revId": "26d7292a19a9cb657296c54a78a9c052c9130188",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ed1d374e_2736f444",
         "filename": "appengine/findit/waterfall/flake/recursive_flake_pipeline.py",
         "patchSetId": 3
@@ -164,6 +284,30 @@
     },
     {
       "key": {
+        "uuid": "5a427b4d_a90ff1e1",
+        "filename": "appengine/findit/waterfall/flake/recursive_flake_pipeline.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 408,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2016-12-09T19:34:51Z",
+      "side": 1,
+      "message": "we have max_flake_in_a_row and max_stable_in_a_row, just follow the convention.",
+      "parentUuid": "ed1d374e_2736f444",
+      "range": {
+        "startLine": 408,
+        "startChar": 27,
+        "endLine": 408,
+        "endChar": 44
+      },
+      "revId": "26d7292a19a9cb657296c54a78a9c052c9130188",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5a427b4d_feb7ed1c",
         "filename": "appengine/findit/waterfall/flake/recursive_flake_pipeline.py",
         "patchSetId": 3
@@ -175,6 +319,30 @@
       "writtenOn": "2016-12-09T18:46:24Z",
       "side": 1,
       "message": "after because data is sorted in descending order?",
+      "range": {
+        "startLine": 417,
+        "startChar": 6,
+        "endLine": 417,
+        "endChar": 33
+      },
+      "revId": "26d7292a19a9cb657296c54a78a9c052c9130188",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5a427b4d_69e109e6",
+        "filename": "appengine/findit/waterfall/flake/recursive_flake_pipeline.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 417,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2016-12-09T19:34:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5a427b4d_feb7ed1c",
       "range": {
         "startLine": 417,
         "startChar": 6,
@@ -227,6 +395,24 @@
     },
     {
       "key": {
+        "uuid": "5a427b4d_29db013a",
+        "filename": "appengine/findit/waterfall/flake/recursive_flake_pipeline.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 463,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2016-12-09T19:34:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5a427b4d_7efe5df9",
+      "revId": "26d7292a19a9cb657296c54a78a9c052c9130188",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ed1d374e_6730ec46",
         "filename": "appengine/findit/waterfall/flake/test/recursive_flake_pipeline_test.py",
         "patchSetId": 3
@@ -238,6 +424,30 @@
       "writtenOn": "2016-12-09T18:30:43Z",
       "side": 1,
       "message": "looks like an incomplete rebase?",
+      "range": {
+        "startLine": 199,
+        "startChar": 10,
+        "endLine": 199,
+        "endChar": 14
+      },
+      "revId": "26d7292a19a9cb657296c54a78a9c052c9130188",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5a427b4d_a9337106",
+        "filename": "appengine/findit/waterfall/flake/test/recursive_flake_pipeline_test.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2016-12-09T19:34:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ed1d374e_6730ec46",
       "range": {
         "startLine": 199,
         "startChar": 10,
