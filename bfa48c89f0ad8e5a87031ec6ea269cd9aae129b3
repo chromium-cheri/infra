@@ -22,6 +22,24 @@
       "revId": "bfa48c89f0ad8e5a87031ec6ea269cd9aae129b3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5a427b4d_8fe675f8",
+        "filename": "appengine/findit/templates/home.html",
+        "patchSetId": 5
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2016-12-09T00:35:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ed1d374e_24599247",
+      "revId": "bfa48c89f0ad8e5a87031ec6ea269cd9aae129b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
