@@ -210,9 +210,11 @@ class IssueList(servlet.Servlet):
       grid_x_items = table_view_helpers.ExtractUniqueValues(
           [grid_x_attr], results, users_by_id, config)
       grid_x_headings = grid_x_items[0].filter_values
+
       if grid_view_helpers.AnyArtifactHasNoAttr(
           results, grid_x_attr, users_by_id, all_label_values, config):
         grid_x_headings.append(framework_constants.NO_VALUES)
+
       grid_x_headings = grid_view_helpers.SortGridHeadings(
           grid_x_attr, grid_x_headings, users_by_id, config,
           tracker_helpers.SORTABLE_FIELDS)

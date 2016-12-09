@@ -178,8 +178,21 @@ def ExtractUniqueValues(columns, artifact_list, users_by_id, config):
       if status:
         column_values['status'][status.lower()] = status
 
-  # TODO(jrobbins): merged into, blocked on, and blocking.  And, the ability
-  # to parse a user query on those fields and do a SQL search.
+  if 'project' in column_values:
+    for art in artifact_list:
+      project_name = art.project_name
+      column_values['project'][project_name] = project_name
+
+  if 'mergedinto' in column_values:
+    for art in artifact_list:
+      logging.info(art.merged_into)
+      if art.merged_into and art.merged_into != 0:
+        merged_into = str(art.merged_into)
+        column_values['mergedinto'][merged_into] = merged_into
+  logging.info(column_values)
+
+  # TODO(jrobbins): merged into(convert to local_id), blocked on, and blocking.
+  # And, the ability to parse a user query on those fields and do a SQL search.
 
   if 'attachments' in column_values:
     for art in artifact_list:
@@ -226,6 +239,7 @@ def ExtractUniqueValues(columns, artifact_list, users_by_id, config):
 
   # Return EZTItems for each column in left-to-right display order.
   result = []
+  print column_values
   for i, col_name in enumerate(columns):
     # TODO(jrobbins): sort each set of column values top-to-bottom, by the
     # order specified in the project artifact config. For now, just sort
