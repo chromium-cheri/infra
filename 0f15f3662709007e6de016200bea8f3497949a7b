@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9a179337_597843e1",
+        "filename": "go/src/infra/appengine/test-results/frontend/upload_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2016-12-09T14:40:39Z",
+      "side": 1,
+      "message": "Check govet in presubmit was failing without this change.",
+      "revId": "0f15f3662709007e6de016200bea8f3497949a7b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
