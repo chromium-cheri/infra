@@ -6,12 +6,16 @@
 package handlers
 
 import (
+	"fmt"
 	"net/http"
+
+	"github.com/google/go-querystring/query"
 
 	"google.golang.org/appengine"
 	"google.golang.org/appengine/taskqueue"
 
 	"infra/tricium/service/common"
+	config "infra/tricium/service/common/config"
 )
 
 func init() {
@@ -21,43 +25,82 @@ func init() {
 func queueHandler(w http.ResponseWriter, r *http.Request) {
 	ctx := appengine.NewContext(r)
 
-	// Get the Run entry from the key in the queue
-	strID := r.FormValue("ID")
-	key, err := common.GetRunKey(ctx, strID)
-	if err != nil {
+	// Parse launch request.
+	if err := r.ParseForm(); err != nil {
 		common.ReportServerError(ctx, w, err)
 		return
 	}
-	run, err := common.GetRun(ctx, key)
-	if err != nil {
-		common.ReportServerError(ctx, w, err)
-		return
-	}
-
-	// TODO(emso): Get merged config from luci-config and
-	// compute workflow using metafile info provided in the task.
-
-	// TODO(emso): Create change details from information provided in the task,
-	// this data will be consumed by the first task of the workflow.
-
-	// TODO(emso): Launch workflow via SwarmBucket providing the workflow config and
-	// change details as build properties.
-
-	// Register that this run is now launched
-	run.RunState = common.LAUNCHED
-
-	err = common.StoreRunUpdates(ctx, key, run)
+	lr, err := common.ParseLaunchRequest(r.Form)
 	if err != nil {
 		common.ReportServerError(ctx, w, err)
 		return
 	}
 
-	// Enqueue workflow listener task
-	e := map[string][]string{
-		"ID": {strID},
+	// Store workflow as 'Workflow' entity, using run ID as key.
+	// TODO(emso): Get workflow config from config module.
+	workflow := config.Workflow{}
+	workflow.Workers = []config.Worker{{
+		Name:     "Hello",
+		Needs:    config.GitFileDetails,
+		Provides: config.Files,
+		Dimensions: []string{
+			"pool:Chrome",
+			"os:Ubuntu-14.04",
+			"cpu:x84-64",
+		},
+		Cmd: config.Cmd{
+			Exec: "echo",
+			Args: []string{
+				"'hello'",
+			},
+		},
+		Deadline: 30,
+	}}
+	/* TODO(emso): store workflow config as json string in datastore
+	workflowKey := datastore.NewKey(ctx, "Workflow", lr.RunID, 0, nil)
+	if _, err := datastore.Put(ctx, workflowKey, workflow); err != nil {
+		common.ReportServerError(ctx, w, fmt.Errorf("Failed to store workflow: %v", err))
+		return
 	}
-	t := taskqueue.NewPOSTTask("/driver/queue-handler", e)
-	if _, e := taskqueue.Add(ctx, t, "driver-queue"); e != nil {
+	*/
+
+	// TODO(emso): Create initial Tricium data, git file details.
+	// TODO(emso): Isolate created Tricium data.
+	isolatedInput := "abcdef"
+
+	// TODO(emso): Get root workers from the workflow config.
+	workers := [1]string{"hello"}
+
+	// Trigger root workers, enqueue driver requests.
+	for _, worker := range workers {
+		rd := common.DriverRequest{}
+		rd.Kind = common.TRIGGER
+		rd.RunID = lr.RunID
+		rd.IsolatedInput = isolatedInput
+		rd.Worker = worker
+		vd, err := query.Values(rd)
+		if err != nil {
+			common.ReportServerError(ctx, w, fmt.Errorf("failed to encode launch request"))
+			return
+		}
+		td := taskqueue.NewPOSTTask("/launcher/queue", vd)
+		if _, err := taskqueue.Add(ctx, td, "launcher-queue"); err != nil {
+			common.ReportServerError(ctx, w, err)
+			return
+		}
+	}
+
+	// Report progress, enqueue reporter request.
+	rr := common.ReporterRequest{}
+	rr.Kind = common.WorkflowLaunched
+	rr.RunID = lr.RunID
+	vr, err := query.Values(rr)
+	if err != nil {
+		common.ReportServerError(ctx, w, fmt.Errorf("failed to encode reporter request"))
+		return
+	}
+	tr := taskqueue.NewPOSTTask("/reporter/queue", vr)
+	if _, err := taskqueue.Add(ctx, tr, "reporter-queue"); err != nil {
 		common.ReportServerError(ctx, w, err)
 		return
 	}
