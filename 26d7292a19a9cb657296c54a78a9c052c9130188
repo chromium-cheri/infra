@@ -117,6 +117,30 @@
     },
     {
       "key": {
+        "uuid": "ed1d374e_c779a0e7",
+        "filename": "appengine/findit/waterfall/flake/recursive_flake_pipeline.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 397,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2016-12-09T18:57:12Z",
+      "side": 1,
+      "message": "It can go either way IMO, \"dive\" should be more severe than \"dip\" so if we expect big drops in pass rate we can say \"dive\"",
+      "parentUuid": "5a427b4d_be6e05aa",
+      "range": {
+        "startLine": 397,
+        "startChar": 6,
+        "endLine": 397,
+        "endChar": 62
+      },
+      "revId": "26d7292a19a9cb657296c54a78a9c052c9130188",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ed1d374e_2736f444",
         "filename": "appengine/findit/waterfall/flake/recursive_flake_pipeline.py",
         "patchSetId": 3
