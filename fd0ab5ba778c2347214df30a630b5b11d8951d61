@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "5a427b4d_e96179bb",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/annotations.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2016-12-10T00:32:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cd24f349_323739a1",
+      "revId": "fd0ab5ba778c2347214df30a630b5b11d8951d61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cd24f349_b2d8293f",
         "filename": "go/src/infra/appengine/sheriff-o-matic/som/annotations.go",
         "patchSetId": 1
@@ -30,6 +48,24 @@
       "writtenOn": "2016-12-07T18:33:08Z",
       "side": 1,
       "message": "You could do this all with strings instead of using a bytes.Buffer. \n\nmq :\u003d \"id:\"\n\nThen below on 124, replace the inner for loop with mq \u003d fmt.Sprintf(\"%s%s\", mq, strings.Join(a.Bugs, \",\"))\n\nhttps://golang.org/pkg/strings/#Join",
+      "revId": "fd0ab5ba778c2347214df30a630b5b11d8951d61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5a427b4d_09171d0c",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/annotations.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2016-12-10T00:32:11Z",
+      "side": 1,
+      "message": "Thanks! Simplified this.",
+      "parentUuid": "cd24f349_b2d8293f",
       "revId": "fd0ab5ba778c2347214df30a630b5b11d8951d61",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "5a427b4d_c401fc6e",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/annotations.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2016-12-10T00:32:11Z",
+      "side": 1,
+      "message": "Mostly because the bug ids are still stored as strings in the Datastore (before this change, it stores the full URL of the bug). \n\nThen we\u0027d have to do string parsing in make annotation response instead which gets hairier, I think. Alternatively, we could just convert the bug id storage to just be an int, but then we\u0027ll have to make sure to convert the annotations data on production when we push. This might be a good idea so we don\u0027t end up keeping code to account for old cases forever.",
+      "parentUuid": "cd24f349_32edf9d3",
+      "revId": "fd0ab5ba778c2347214df30a630b5b11d8951d61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cd24f349_32c2d942",
         "filename": "go/src/infra/appengine/sheriff-o-matic/som/bugqueue.go",
         "patchSetId": 1
@@ -64,6 +118,24 @@
       "writtenOn": "2016-12-07T18:33:08Z",
       "side": 1,
       "message": "Changing opened from a bool to an enum named \u0027can\u0027 would be a better API.  Then you can just set req.Can \u003d can and it\u0027s more obvious what\u0027s going on if all you see is the getBugsFromMonorail call site.",
+      "revId": "fd0ab5ba778c2347214df30a630b5b11d8951d61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5a427b4d_e44f60db",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/bugqueue.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2016-12-10T00:32:11Z",
+      "side": 1,
+      "message": "Very good point! Done. :D",
+      "parentUuid": "cd24f349_32c2d942",
       "revId": "fd0ab5ba778c2347214df30a630b5b11d8951d61",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
