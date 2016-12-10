@@ -121,7 +121,7 @@ class IssueList(servlet.Servlet):
       if pipeline.grid_mode:
         page_data = self.GetGridViewData(
             mr, pipeline.allowed_results or [], config, pipeline.users_by_id,
-            starred_iid_set, pipeline.grid_limited)
+            starred_iid_set, pipeline.grid_limited, related_issues)
       else:
         page_data = self.GetTableViewData(
             mr, pipeline.visible_results or [], config, pipeline.users_by_id,
@@ -174,7 +174,8 @@ class IssueList(servlet.Servlet):
     return page_data
 
   def GetGridViewData(
-      self, mr, results, config, users_by_id, starred_iid_set, grid_limited):
+      self, mr, results, config, users_by_id, starred_iid_set,
+      grid_limited, related_issues):
     """EZT template values to render a Grid View of issues.
 
     Args:
@@ -185,6 +186,7 @@ class IssueList(servlet.Servlet):
           involved in results.
       starred_iid_set: Set of issues that the user has starred.
       grid_limited: True if the results were limited to fit within the grid.
+      related_issues: dict {issue_id: issue} of pre-fetched related issues.
 
     Returns:
       Dictionary for EZT template rendering of the Grid View.
@@ -208,10 +210,11 @@ class IssueList(servlet.Servlet):
       grid_x_headings = ['All']
     else:
       grid_x_items = table_view_helpers.ExtractUniqueValues(
-          [grid_x_attr], results, users_by_id, config)
+          [grid_x_attr], results, users_by_id, config, related_issues)
       grid_x_headings = grid_x_items[0].filter_values
       if grid_view_helpers.AnyArtifactHasNoAttr(
-          results, grid_x_attr, users_by_id, all_label_values, config):
+          results, grid_x_attr, users_by_id, all_label_values,
+          config, related_issues):
         grid_x_headings.append(framework_constants.NO_VALUES)
       grid_x_headings = grid_view_helpers.SortGridHeadings(
           grid_x_attr, grid_x_headings, users_by_id, config,
@@ -221,10 +224,11 @@ class IssueList(servlet.Servlet):
       grid_y_headings = ['All']
     else:
       grid_y_items = table_view_helpers.ExtractUniqueValues(
-          [grid_y_attr], results, users_by_id, config)
+          [grid_y_attr], results, users_by_id, config, related_issues)
       grid_y_headings = grid_y_items[0].filter_values
       if grid_view_helpers.AnyArtifactHasNoAttr(
-          results, grid_y_attr, users_by_id, all_label_values, config):
+          results, grid_y_attr, users_by_id, all_label_values,
+          config, related_issues):
         grid_y_headings.append(framework_constants.NO_VALUES)
       grid_y_headings = grid_view_helpers.SortGridHeadings(
           grid_y_attr, grid_y_headings, users_by_id, config,
@@ -235,7 +239,7 @@ class IssueList(servlet.Servlet):
     grid_data = _MakeGridData(
         results, starred_iid_set, grid_x_attr, grid_x_headings,
         grid_y_attr, grid_y_headings, users_by_id, all_label_values,
-        config)
+        config, related_issues)
 
     grid_axis_choice_dict = {}
     for oc in ordered_columns:
@@ -299,7 +303,7 @@ class IssueList(servlet.Servlet):
 
     # Used to offer easy filtering of each unique value in each column.
     column_values = table_view_helpers.ExtractUniqueValues(
-        lower_columns, results, users_by_id, config)
+        lower_columns, results, users_by_id, config, related_issues)
 
     table_view_data = {
         'table_data': table_data,
@@ -405,7 +409,7 @@ def _MakeTableData(
 def _MakeGridData(
     allowed_results, starred_iid_set, x_attr,
     grid_col_values, y_attr, grid_row_values, users_by_id, all_label_values,
-    config):
+    config, related_issues):
   """Return all data needed for EZT to render the body of the grid view."""
 
   def IssueViewFactory(issue):
@@ -415,7 +419,7 @@ def _MakeGridData(
 
   grid_data = grid_view_helpers.MakeGridData(
       allowed_results, x_attr, grid_col_values, y_attr, grid_row_values,
-      users_by_id, IssueViewFactory, all_label_values, config)
+      users_by_id, IssueViewFactory, all_label_values, config, related_issues)
   for grid_row in grid_data:
     for grid_cell in grid_row.cells_in_row:
       for tile in grid_cell.tiles:
