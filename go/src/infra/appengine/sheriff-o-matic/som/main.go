@@ -35,6 +35,7 @@ import (
 const (
 	authGroup           = "sheriff-o-matic-access"
 	bugQueueCacheFormat = "bugqueue-%s"
+	annotationsCacheKey = "annotations"
 	settingsKey         = "tree"
 	// annotations will expire after this amount of time
 	annotationExpiration  = time.Hour * 24 * 10
@@ -386,6 +387,7 @@ func init() {
 	// Non-public endpoints.
 	r.GET("/_cron/refresh/bugqueue/:label", basemw, refreshBugQueueHandler)
 	r.GET("/_cron/annotations/flush_old/", basemw, flushOldAnnotationsHandler)
+	r.GET("/_cron/annotations/refresh/", basemw, refreshAnnotationsHandler)
 	r.POST("/_/clientmon", basemw, postClientMonHandler)
 	r.POST("/_ah/push-handlers/milo", basemw, postMiloPubSubHandler)
 
