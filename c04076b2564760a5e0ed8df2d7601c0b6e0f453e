@@ -16,6 +16,24 @@
       "revId": "c04076b2564760a5e0ed8df2d7601c0b6e0f453e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5a427b4d_6a7a0d9a",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/elements/som-app.html",
+        "patchSetId": 1
+      },
+      "lineNbr": 620,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2016-12-12T23:31:54Z",
+      "side": 1,
+      "message": "This doesn\u0027t fix the trooper timestamp issue since that problem is based on the response format of the /trooper endpoint. This is just a side slightly related issue I investigated along the way. Trooper timestamp cl fix common soon™. \n\n(unless it\u0027d be better to make them one CL, but I figured the division might be nice since a bug was already filed for this issue?)",
+      "parentUuid": "5a427b4d_eae83d37",
+      "revId": "c04076b2564760a5e0ed8df2d7601c0b6e0f453e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
