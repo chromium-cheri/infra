@@ -34,6 +34,24 @@
       "revId": "eb7fef7040ccd775d15e4e66e33adb4cc67842ed",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fa024ff6_5fa6ef60",
+        "filename": "go/src/infra/appengine/test-results/frontend/handlers.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2016-12-12T13:07:31Z",
+      "side": 1,
+      "message": "Well, you can also modify *this* handler to push to pubsub, so that all the tooling calls this handling, which pushes to pubsub, from which several apps are fetching stuff.",
+      "parentUuid": "4dde43f8_12188aec",
+      "revId": "eb7fef7040ccd775d15e4e66e33adb4cc67842ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
