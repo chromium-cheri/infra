@@ -16,6 +16,8 @@ import (
 	"strconv"
 	"time"
 
+	"github.com/google/go-querystring/query"
+
 	"golang.org/x/build/gerrit"
 	"golang.org/x/net/context"
 	"golang.org/x/oauth2"
@@ -57,6 +59,33 @@ type GerritChange struct {
 	ChangeID     string
 	LastRevision string
 }
+
+// GerritChangeDetails includes information needed to analyse an updated patch set.
+type GerritChangeDetails struct {
+	Instance        string
+	Project         string
+	ChangeID        string
+	CurrentRevision string
+	ChangeURL       string
+	GitRef          string
+	FileChanges     []FileChangeDetails
+}
+
+// FileChangeDetails includes information for a file change.
+// The status field corresponds to the FileInfo status field
+// used by Gerrit, where "A"=Added, "D"=Deleted, "R"=Renamed,
+// "C"=Copied, "W"=Rewritten, and "M"=Modified (same as not set).
+type FileChangeDetails struct {
+	Path   string
+	Status string
+}
+
+// FileChangesByPath is used to sort FileChangeDetails lexically on path name.
+type FileChangesByPath []FileChangeDetails
+
+func (f FileChangesByPath) Len() int           { return len(f) }
+func (f FileChangesByPath) Swap(i, j int)      { f[i], f[j] = f[j], f[i] }
+func (f FileChangesByPath) Less(i, j int) bool { return f[i].Path < f[j].Path }
 
 // byUpdateTime sorts changes based on update timestamps.
 type byUpdatedTime []gerrit.ChangeInfo
@@ -164,8 +193,8 @@ func pollHandler(w http.ResponseWriter, r *http.Request) {
 			return err
 		}
 		// Convert to analysis tasks and enqueue.
-		tasks := convertToAnalysisTasks(p, uc)
-		return enqueueChangesAsServiceTasks(ctx, tasks)
+		changeDetails := convertToChangeDetails(p, uc)
+		return enqueueServiceRequests(ctx, changeDetails)
 	}, nil); err != nil {
 		common.ReportServerError(ctx, w, err)
 		return
@@ -268,35 +297,31 @@ func updateTracking(ctx context.Context, p *GerritProject, changes []gerrit.Chan
 	return diff, nil
 }
 
-// convertToAnalysisTasks converts the given list of changes to analysis tasks to
-// be added to the service queue.
-func convertToAnalysisTasks(p *GerritProject, changes []gerrit.ChangeInfo) []*common.AnalysisTask {
-	var tasks []*common.AnalysisTask
+// convertToChangeDetails converts the given list of changes to change details structs.
+func convertToChangeDetails(p *GerritProject, changes []gerrit.ChangeInfo) []*GerritChangeDetails {
+	var tasks []*GerritChangeDetails
 	for _, c := range changes {
-		var fc []common.FileChangeDetails
+		var fc []FileChangeDetails
 		files := c.Revisions[c.CurrentRevision].Files
 		for k, v := range files {
-			fc = append(fc, common.FileChangeDetails{
+			fc = append(fc, FileChangeDetails{
 				Path:   k,
 				Status: v.Status,
 			})
 		}
 		// Sorting files to account for random enumeration in go maps.
 		// This is to get consistent behavior for the same input.
-		sort.Sort(common.FileChangesByPath(fc))
+		sort.Sort(FileChangesByPath(fc))
 		rev := c.Revisions[c.CurrentRevision]
-		tasks = append(tasks, &common.AnalysisTask{
-			Context: common.GERRIT,
-			GerritChange: common.GerritChangeDetails{
-				Instance:        instance,
-				Project:         c.Project,
-				ChangeID:        c.ChangeID,
-				CurrentRevision: c.CurrentRevision,
-				ChangeURL: fmt.Sprintf("%s/c/%d/%d", p.Instance, c.ChangeNumber,
-					rev.PatchSetNumber),
-				GitRef:      rev.Ref,
-				FileChanges: fc,
-			},
+		tasks = append(tasks, &GerritChangeDetails{
+			Instance:        instance,
+			Project:         c.Project,
+			ChangeID:        c.ChangeID,
+			CurrentRevision: c.CurrentRevision,
+			ChangeURL: fmt.Sprintf("%s/c/%d/%d", p.Instance, c.ChangeNumber,
+				rev.PatchSetNumber),
+			GitRef:      rev.Ref,
+			FileChanges: fc,
 		})
 	}
 	return tasks
@@ -349,27 +374,29 @@ func queryChanges(ctx context.Context, p *GerritProject, offset int) ([]gerrit.C
 	return changes, more, nil
 }
 
-// enqueueChangesAsServiceTasks enqueues the given analysis tasks.
-func enqueueChangesAsServiceTasks(ctx context.Context, tasks []*common.AnalysisTask) error {
-	for _, task := range tasks {
-		// TODO(emso): Improve this encoding.
-		u := url.Values{}
-		u.Add("Context", strconv.Itoa(int(task.Context)))
-		c := &task.GerritChange
-		u.Add("Instance", c.Instance)
-		u.Add("Project", c.Project)
-		u.Add("ChangeID", c.ChangeID)
-		u.Add("Revision", c.CurrentRevision)
-		u.Add("ChangeURL", c.ChangeURL)
-		u.Add("GitRef", c.GitRef)
+// enqueueServiceRequests enqueues service requests for the given change details.
+func enqueueServiceRequests(ctx context.Context, changes []*GerritChangeDetails) error {
+	for _, c := range changes {
+		// Add to the service queue.
+		sr := common.ServiceRequest{}
+		sr.Project = c.Project
+		sr.GitRef = c.GitRef
+		var files []string
 		for _, file := range c.FileChanges {
-			u.Add("File", fmt.Sprintf("%s:%s", file.Path, file.Status))
+			if file.Status != "Delete" {
+				files = append(files, file.Path)
+			}
 		}
-		t := taskqueue.NewPOSTTask("/queue-handler", u)
+		sr.Files = files
+		v, err := query.Values(sr)
+		if err != nil {
+			return fmt.Errorf("failed to encode service request")
+		}
+		t := taskqueue.NewPOSTTask("/queue-handler", v)
 		if _, err := taskqueue.Add(ctx, t, "service-queue"); err != nil {
 			return err
 		}
-		log.Infof(ctx, "Converted analysis task %v to %v", task, u)
+		log.Infof(ctx, "Converted change details (%v) to service request (%v)", c, sr)
 	}
 	return nil
 }
