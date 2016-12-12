@@ -52,6 +52,24 @@
       "revId": "eb7fef7040ccd775d15e4e66e33adb4cc67842ed",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1afac331_60146c29",
+        "filename": "go/src/infra/appengine/test-results/frontend/handlers.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2016-12-12T14:59:09Z",
+      "side": 1,
+      "message": "Hm. That\u0027s a good point. I\u0027d estimate that will take me another 1-2 days to implement this since I don\u0027t have any experience using pubsub (even less so in Go) and there is no pubsub wrapper in luci/gae, so writing tests will take considerable time. I can see 3 options for this CL:\n - Hold it for now and rewrite later. This will keep our test instance useless and I\u0027ll continue to deploy to prod as before.\n - Land as is with a TODO for the future. Will make test instance immediately useful, but will add technical debt.\n - Rewrite this CL now and land. Makes test instance useful without adding technical debt, but will delay other work.\n\nErik, what, in your opinion, is best way to go forward here?",
+      "parentUuid": "fa024ff6_5fa6ef60",
+      "revId": "eb7fef7040ccd775d15e4e66e33adb4cc67842ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
