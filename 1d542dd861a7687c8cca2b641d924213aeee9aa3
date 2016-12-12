@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3afdc727_218f8810",
+        "filename": "go/src/infra/appengine/test-results/frontend/src/test-results-flakiness.html",
+        "patchSetId": 7
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2016-12-12T12:59:11Z",
+      "side": 1,
+      "message": "we",
+      "range": {
+        "startLine": 100,
+        "startChar": 19,
+        "endLine": 100,
+        "endChar": 20
+      },
+      "revId": "1d542dd861a7687c8cca2b641d924213aeee9aa3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7aef3f70_c020de5f",
+        "filename": "go/src/infra/appengine/test-results/frontend/src/test-results-flakiness.html",
+        "patchSetId": 7
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2016-12-12T12:59:11Z",
+      "side": 1,
+      "message": "by flaky or realible failures",
+      "range": {
+        "startLine": 101,
+        "startChar": 15,
+        "endLine": 101,
+        "endChar": 45
+      },
+      "revId": "1d542dd861a7687c8cca2b641d924213aeee9aa3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "daff4b21_fea37d82",
+        "filename": "go/src/infra/appengine/test-results/frontend/testflakiness.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2016-12-12T12:59:11Z",
+      "side": 1,
+      "message": "this reminds me of CQ code, pointless error checking :(",
+      "range": {
+        "startLine": 177,
+        "startChar": 2,
+        "endLine": 177,
+        "endChar": 23
+      },
+      "revId": "1d542dd861a7687c8cca2b641d924213aeee9aa3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
