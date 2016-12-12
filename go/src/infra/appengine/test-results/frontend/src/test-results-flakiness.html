@@ -355,7 +355,8 @@
           if (this._group) {
             this._loadData();
           } else {
-            this._data = [];
+            this._group = {kind: 'all', name: 'all'}
+            this._loadData();
             this._updateSelectedGroup('');
           }
 
