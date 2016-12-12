@@ -61,6 +61,24 @@
     },
     {
       "key": {
+        "uuid": "5a427b4d_c77c598a",
+        "filename": "appengine/monorail/features/hotlistissues.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2016-12-12T00:35:09Z",
+      "side": 1,
+      "message": "I think that we will have a \"bulk edit\" that would allow editing of the issues at some point in the future.  But, we could defer that feature.  Go ahead and enter a separate /p/monorail issue to track that enhancement.",
+      "parentUuid": "cd24f349_ce8f3449",
+      "revId": "ba6ce297227cb175c8200342bd79080db93ea768",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cd24f349_81b6f98b",
         "filename": "appengine/monorail/features/hotlistissues.py",
         "patchSetId": 6
