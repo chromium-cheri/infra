@@ -6,13 +6,20 @@
 package handlers
 
 import (
+	"encoding/json"
+	"fmt"
+	"html/template"
 	"net/http"
+	"strings"
+	"time"
 
 	"google.golang.org/appengine"
 	"google.golang.org/appengine/datastore"
-	"google.golang.org/appengine/taskqueue"
+	"google.golang.org/appengine/log"
 
 	"infra/tricium/service/common"
+	config "infra/tricium/service/common/config"
+	track "infra/tricium/service/common/track"
 )
 
 func init() {
@@ -22,56 +29,225 @@ func init() {
 
 func resultsPageHandler(w http.ResponseWriter, r *http.Request) {
 	ctx := appengine.NewContext(r)
-
-	// Read run state from datastore
+	// Read run state from datastore.
 	q := datastore.NewQuery("Run").Order("-Received").Limit(20)
-	var runs []common.Run
+	var runs []track.Run
 	_, err := q.GetAll(ctx, &runs)
 	if err != nil {
 		common.ReportServerError(ctx, w, err)
 		return
 	}
-	common.ShowResultsPage(appengine.NewContext(r), w, runs)
+	// Show results template.
+	d := map[string]interface{}{
+		"Runs": runs,
+	}
+	t := template.Must(template.ParseFiles("templates/results.html"))
+	if err := t.Execute(w, d); err != nil {
+		common.ReportServerError(ctx, w, err)
+	}
 }
 
 func queueHandler(w http.ResponseWriter, r *http.Request) {
 	ctx := appengine.NewContext(r)
 
-	// Get the key for the string repsentation of the run id.
-	strID := r.FormValue("ID")
-	key, err := common.GetRunKey(ctx, strID)
+	// Parse reporter request.
+	if err := r.ParseForm(); err != nil {
+		common.ReportServerError(ctx, w, err)
+		return
+	}
+	rr, err := common.ParseReporterRequest(r.Form)
 	if err != nil {
 		common.ReportServerError(ctx, w, err)
 		return
 	}
 
-	// Get the run entry.
-	run, err := common.GetRun(ctx, key)
-	if err != nil {
-		common.ReportServerError(ctx, w, err)
-		return
+	if rr.Kind == common.RequestReceived {
+		run := &track.Run{
+			ID:       rr.RunID,
+			Received: time.Now(),
+			State:    track.Received,
+			Project:  rr.Project,
+			Files:    rr.Files,
+			GitRepo:  rr.GitRepo,
+			GitRef:   rr.GitRef,
+		}
+		key := datastore.NewKey(ctx, "Run", run.ID, 0, nil)
+		if _, err := datastore.Put(ctx, key, run); err != nil {
+			common.ReportServerError(ctx, w, fmt.Errorf("Failed to mark run as received: %v", err))
+			return
+		}
 	}
 
-	// TODO(emso): Also read progress and results from the queue.
-	// TODO(emso): Process request (put progress/results in data store).
-
-	// Register that this run is now done.
-	run.RunState = common.DONE
-
-	if err := common.StoreRunUpdates(ctx, key, run); err != nil {
-		common.ReportServerError(ctx, w, err)
-		return
+	if rr.Kind == common.WorkflowLaunched {
+		run := &track.Run{}
+		runKey := datastore.NewKey(ctx, "Run", rr.RunID, 0, nil)
+		if err := datastore.Get(ctx, runKey, run); err != nil {
+			common.ReportServerError(ctx, w, fmt.Errorf("Failed to retrieve run: %v", err))
+			return
+		}
+		run.State = track.Launched
+		if _, err := datastore.Put(ctx, runKey, run); err != nil {
+			common.ReportServerError(ctx, w, fmt.Errorf("Failed to mark workflow as launched: %v", err))
+			return
+		}
+		// Read workflow config from datastore and add tracking entries for analyzers and workers (with state RECEIVED).
+		workflowKey := datastore.NewKey(ctx, "Workflow", rr.RunID, 0, nil)
+		e := new(common.Entity)
+		if err := datastore.Get(ctx, workflowKey, e); err != nil {
+			common.ReportServerError(ctx, w, fmt.Errorf("Failed to retrieve workflow config: %v", err))
+			return
+		}
+		wf := &config.Workflow{}
+		json.Unmarshal(e.Value, wf)
+		for w := range wf.Workers {
+			// TODO(emso): Extract analyzer-*worker structure and add tracking entries
+			log.Infof(ctx, "Extracting config details about worker %v", w)
+		}
 	}
 
-	// TODO(emso): Check which reporter to re-route to, for now, enqueue a Gerrit reporter task.
-
-	// Enqueue Gerrit reporter task
-	e := map[string][]string{
-		"ID": {strID},
+	if rr.Kind == common.WorkerLaunched {
+		runKey := datastore.NewKey(ctx, "Run", rr.RunID, 0, nil)
+		// Assuming that the analyzer name is included in the worker name, before the first underscore.
+		analyzerName := strings.Split(rr.Worker, "_")[0]
+		analyzerKey := datastore.NewKey(ctx, "Analyzer", analyzerName, 0, runKey)
+		workerKey := datastore.NewKey(ctx, "Worker", rr.Worker, 0, analyzerKey)
+		// Update worker state, set to launched.
+		worker := &track.Worker{}
+		if err := datastore.Get(ctx, workerKey, worker); err != nil {
+			common.ReportServerError(ctx, w, fmt.Errorf("Failed to retrieve worker: %v", err))
+			return
+		}
+		worker.State = track.Launched
+		if _, err := datastore.Put(ctx, workerKey, worker); err != nil {
+			common.ReportServerError(ctx, w, fmt.Errorf("Failed to mark worker as launched: %v", err))
+			return
+		}
+		// Maybe update analyzer state, set to launched.
+		analyzer := &track.Analyzer{}
+		if err := datastore.Get(ctx, analyzerKey, analyzer); err != nil {
+			common.ReportServerError(ctx, w, fmt.Errorf("Failed to retrieve analyzer: %v", err))
+			return
+		}
+		if analyzer.State == track.Received {
+			analyzer.State = track.Launched
+			if _, err := datastore.Put(ctx, analyzerKey, analyzer); err != nil {
+				common.ReportServerError(ctx, w, fmt.Errorf("Failed to mark analyzer as launched: %v", err))
+				return
+			}
+		}
 	}
-	t := taskqueue.NewPOSTTask("/gerrit-reporter/queue-handler", e)
-	if _, e := taskqueue.Add(ctx, t, "gerrit-reporter-queue"); e != nil {
-		common.ReportServerError(ctx, w, err)
-		return
+
+	if rr.Kind == common.WorkerDone {
+		runKey := datastore.NewKey(ctx, "Run", rr.RunID, 0, nil)
+		// Assuming that the analyzer name is included in the worker name, before the first underscore.
+		analyzerName := strings.Split(rr.Worker, "_")[0]
+		analyzerKey := datastore.NewKey(ctx, "Analyzer", analyzerName, 0, runKey)
+		workerKey := datastore.NewKey(ctx, "Worker", rr.Worker, 0, analyzerKey)
+		// Update worker state, set to done-*.
+		worker := &track.Worker{}
+		if err := datastore.Get(ctx, workerKey, worker); err != nil {
+			common.ReportServerError(ctx, w, fmt.Errorf("Failed to retrieve worker: %v", err))
+			return
+		}
+		// TODO(emso): add DONE_FAILURE if results
+		if rr.ExitCode != 0 {
+			worker.State = track.DoneException
+		} else {
+			worker.State = track.DoneSuccess
+		}
+		if _, err := datastore.Put(ctx, workerKey, worker); err != nil {
+			common.ReportServerError(ctx, w, fmt.Errorf("Failed to mark worker as done-*: %v", err))
+			return
+		}
+		// TODO(emso): add result details from isolated output.
+
+		// Update analyzer state, set to done-* if all workers are done.
+		analyzer := &track.Analyzer{}
+		if err := datastore.Get(ctx, analyzerKey, analyzer); err != nil {
+			common.ReportServerError(ctx, w, fmt.Errorf("Failed to retrieve analyzer: %v", err))
+			return
+		}
+		// Assume analyzer success and then review state of workers.
+		prevState := analyzer.State
+		analyzer.State = track.DoneSuccess
+		q := datastore.NewQuery("Worker").Ancestor(analyzerKey)
+		t := q.Run(ctx)
+		for {
+			aw := track.Worker{}
+			_, err := t.Next(&aw)
+			if err == datastore.Done {
+				break
+			}
+			if err != nil {
+				common.ReportServerError(ctx, w, fmt.Errorf("Failed to retrieve worker: %v", err))
+			}
+			// When all workers are done, aggregate the result.
+			// All worker DONE_SUCCESS -> analyzer DONE_SUCCESS
+			// One or more workers DONE_FAILURE -> analyzer DONE_FAILURE
+			// If not DONE_FAILURE, then one or more workers DONE_EXCEPTION -> analyzer DONE_EXCEPTION
+			if aw.State == track.DoneSuccess || aw.State == track.DoneFailure || aw.State == track.DoneException {
+				if aw.State == track.DoneFailure {
+					analyzer.State = track.DoneFailure
+				} else if aw.State == track.DoneException && analyzer.State == track.DoneSuccess {
+					analyzer.State = track.DoneException
+				}
+			} else {
+				// Found non-done worker, reset analyzer state and stop.
+				analyzer.State = prevState
+				break
+			}
+		}
+
+		// If state change for analyzer, store analyzer state and update run state.
+		if prevState != analyzer.State {
+			// Update analyzer state.
+			if _, err := datastore.Put(ctx, analyzerKey, analyzer); err != nil {
+				common.ReportServerError(ctx, w, fmt.Errorf("Failed to mark analyzer as done-*: %v", err))
+				return
+			}
+			// Maybe update run state.
+			run := &track.Run{}
+			if err := datastore.Get(ctx, runKey, analyzer); err != nil {
+				common.ReportServerError(ctx, w, fmt.Errorf("Failed to retrieve run: %v", err))
+				return
+			}
+			// Store previous run state and assume success.
+			prevState = run.State
+			run.State = track.DoneSuccess
+			q := datastore.NewQuery("Analyzer").Ancestor(runKey)
+			t := q.Run(ctx)
+			for {
+				a := track.Analyzer{}
+				_, err := t.Next(&a)
+				if err == datastore.Done {
+					break
+				}
+				if err != nil {
+					common.ReportServerError(ctx, w, fmt.Errorf("Failed to retrieve analyzer: %v", err))
+				}
+				// When all analyzers are done, aggregate the result.
+				// All analyzers DONE_SUCCESS -> run DONE_SUCCESS
+				// One or more analyzers DONE_FAILURE -> run DONE_FAILURE
+				// If not DONE_FAILURE, then one or more analyzers DONE_EXCEPTION -> run DONE_EXCEPTION
+				if a.State == track.DoneSuccess || a.State == track.DoneFailure || a.State == track.DoneException {
+					if a.State == track.DoneFailure {
+						run.State = track.DoneFailure
+					} else if a.State == track.DoneException && run.State == track.DoneSuccess {
+						run.State = track.DoneException
+					}
+				} else {
+					// Found non-done analyzer, reset run state and stop.
+					run.State = prevState
+					break
+				}
+			}
+			if prevState != run.State {
+				// Update run state.
+				if _, err := datastore.Put(ctx, runKey, run); err != nil {
+					common.ReportServerError(ctx, w, fmt.Errorf("Failed to mark run as done-*: %v", err))
+					return
+				}
+			}
+		}
 	}
 }
