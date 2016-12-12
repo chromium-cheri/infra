@@ -79,7 +79,7 @@ def _WKSortingValue(value, well_known_list):
 
 def MakeGridData(
     artifacts, x_attr, x_headings, y_attr, y_headings, users_by_id,
-    artifact_view_factory, all_label_values, config):
+    artifact_view_factory, all_label_values, config, related_issues):
   """Return a list of grid row items for display by EZT.
 
   Args:
@@ -93,6 +93,7 @@ def MakeGridData(
     all_label_values: pre-parsed dictionary of values from the key-value
         labels on each issue: {issue_id: {key: [val,...], ...}, ...}
     config: ProjectIssueConfig PB for the current project.
+    related_issues: dict {issue_id: issue} of pre-fetched related issues.
 
   Returns:
     A list of EZTItems, each representing one grid row, and each having
@@ -113,9 +114,9 @@ def MakeGridData(
   for art in artifacts:
     label_value_dict = all_label_values[art.local_id]
     x_vals = GetArtifactAttr(
-        art, x_attr, users_by_id, label_value_dict, config)
+        art, x_attr, users_by_id, label_value_dict, config, related_issues)
     y_vals = GetArtifactAttr(
-        art, y_attr, users_by_id, label_value_dict, config)
+        art, y_attr, users_by_id, label_value_dict, config, related_issues)
     tile = artifact_view_factory(art)
 
     # Put the current issue into each cell where it belongs, which will usually
@@ -189,7 +190,8 @@ def MakeLabelValuesDict(art):
 
 
 def GetArtifactAttr(
-    art, attribute_name, users_by_id, label_attr_values_dict, config):
+    art, attribute_name, users_by_id, label_attr_values_dict,
+    config, related_issues):
   """Return the requested attribute values of the given artifact.
 
   Args:
@@ -198,6 +200,7 @@ def GetArtifactAttr(
     users_by_id: dictionary of UserViews already created.
     label_attr_values_dict: dictionary {'key': [value, ...], }.
     config: ProjectIssueConfig PB for the current project.
+    related_issues: dict {issue_id: issue} of pre-fetched related issues.
 
   Returns:
     A list of string attribute values, or [framework_constants.NO_VALUES]
@@ -215,7 +218,16 @@ def GetArtifactAttr(
     return [art.star_count]
   if attribute_name == 'attachments':
     return [art.attachment_count]
-  # TODO(jrobbins): support blocked on, blocking, and mergedinto.
+  # TODO(jrobbins): support blocked on, blocking
+  if attribute_name == 'project':
+    return [art.project_name]
+  if attribute_name == 'mergedinto':
+    if art.merged_into and art.merged_into != 0:
+      return [
+          related_issues[art.merged_into].project_name +
+          ':' + str(related_issues[art.merged_into].local_id)]
+    else:
+      return [framework_constants.NO_VALUES]
   if attribute_name == 'reporter':
     return [users_by_id[art.reporter_id].display_name]
   if attribute_name == 'owner':
@@ -261,14 +273,15 @@ def GetArtifactAttr(
 
 
 def AnyArtifactHasNoAttr(
-    artifacts, attr_name, users_by_id, all_label_values, config):
+    artifacts, attr_name, users_by_id, all_label_values, config,
+    related_issues):
   """Return true if any artifact does not have a value for attr_name."""
   # TODO(jrobbins): all_label_values needs to be keyed by issue_id to allow
   # cross-project grid views.
   for art in artifacts:
     vals = GetArtifactAttr(
         art, attr_name.lower(), users_by_id, all_label_values[art.local_id],
-        config)
+        config, related_issues)
     if framework_constants.NO_VALUES in vals:
       return True
 
