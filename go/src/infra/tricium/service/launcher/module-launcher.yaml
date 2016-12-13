@@ -5,7 +5,7 @@ api_version: go1
 
 handlers:
 
- - url: /launcher/queue-handler
+ - url: /launcher/queue
    script: _go_app
    login: admin
 
