@@ -52,6 +52,24 @@
       "revId": "e63c4c1e353834f84cdd4206020a9076c9416357",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1a756307_ab4f8ddb",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/elements/som-bug-queue.html",
+        "patchSetId": 1
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2016-12-13T23:28:51Z",
+      "side": 1,
+      "message": "Woops, you\u0027re right. Forgot to upload. Should be here now.",
+      "parentUuid": "1a756307_0bf42165",
+      "revId": "e63c4c1e353834f84cdd4206020a9076c9416357",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
