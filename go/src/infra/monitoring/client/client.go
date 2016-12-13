@@ -479,11 +479,11 @@ func (hc *trackingHTTPClient) postJSON(ctx context.Context, url string, data []b
 
 			attempts++
 			if attempts > maxRetries {
-				return 0, fmt.Errorf("error fetching %s, max retries exceeded", url)
+				return status, fmt.Errorf("error fetching %s, max retries exceeded", url)
 			}
 
 			if status >= 400 && status < 500 {
-				return 0, fmt.Errorf("HTTP status %d, not retrying: %s", status, url)
+				return status, fmt.Errorf("HTTP status %d, not retrying: %s", status, url)
 			}
 
 			time.Sleep(time.Duration(math.Pow(2, float64(attempts))) * time.Second)
@@ -512,11 +512,11 @@ func (hc *trackingHTTPClient) getJSON(ctx context.Context, url string, v interfa
 
 			attempts++
 			if attempts > maxRetries {
-				return 0, fmt.Errorf("error fetching %s, max retries exceeded", url)
+				return status, fmt.Errorf("error fetching %s, max retries exceeded", url)
 			}
 
 			if status >= 400 && status < 500 {
-				return 0, fmt.Errorf("HTTP status %d, not retrying: %s", status, url)
+				return status, fmt.Errorf("HTTP status %d, not retrying: %s", status, url)
 			}
 
 			time.Sleep(time.Duration(math.Pow(2, float64(attempts))) * time.Second)
