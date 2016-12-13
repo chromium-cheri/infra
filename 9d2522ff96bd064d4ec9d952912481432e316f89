@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5a427b4d_b5fe16f6",
+        "filename": "recipes/recipes/sheriff-o-matic-wct.expected/basic.json",
+        "patchSetId": 2
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1148599
+      },
+      "writtenOn": "2016-12-13T00:48:04Z",
+      "side": 1,
+      "message": "you\u0027re installing cipd twice",
+      "revId": "9d2522ff96bd064d4ec9d952912481432e316f89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5a427b4d_f5149e65",
+        "filename": "recipes/recipes/sheriff-o-matic-wct.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1148599
+      },
+      "writtenOn": "2016-12-13T00:48:04Z",
+      "side": 1,
+      "message": "nit: move down closer to usage",
+      "revId": "9d2522ff96bd064d4ec9d952912481432e316f89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5a427b4d_55fdaaf6",
+        "filename": "recipes/recipes/sheriff-o-matic-wct.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1148599
+      },
+      "writtenOn": "2016-12-13T00:48:04Z",
+      "side": 1,
+      "message": "this forces an install of cipd. You already have one. should make it optional, or detect if cipd is already installed?",
+      "revId": "9d2522ff96bd064d4ec9d952912481432e316f89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
