@@ -2,7 +2,7 @@
   <div class="issuecommentheader" style="background:#e8e8e8">
     <span class="author">
       <a name="c[comments.sequence]"
-         href="[project_home_url]/issues/detail?id=[issue.local_id]#c[comments.sequence]">Comment [comments.sequence]</a>
+         href="[project_home_url]/issues/detail?id=[issue.local_id][if-any flipper.is_hotlist_flipper]&hotlist_id=[flipper.hotlist.hotlist_id][end]#c[comments.sequence]">Comment [comments.sequence]</a>
       <span style="margin-left: 1em">Deleted</span>
     </span>
   </div>
