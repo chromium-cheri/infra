@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1a756307_0ba18147",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/elements/som-app.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 475,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2016-12-13T23:33:51Z",
+      "side": 1,
+      "message": "Conditional nesting looks a little odd. Would this work?\nif (isTrooperPage \u0026\u0026 bugs) {\n  return bugs.length;",
+      "range": {
+        "startLine": 475,
+        "startChar": 12,
+        "endLine": 475,
+        "endChar": 25
+      },
+      "revId": "d39f85ea41cf781425e499eca93346d294b30fe8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1a756307_abb14d92",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/elements/som-app.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 479,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2016-12-13T23:33:51Z",
+      "side": 1,
+      "message": "And here:\nelse if ( !isTrooperPage \u0026\u0026 alerts) { ?",
+      "range": {
+        "startLine": 479,
+        "startChar": 19,
+        "endLine": 479,
+        "endChar": 25
+      },
+      "revId": "d39f85ea41cf781425e499eca93346d294b30fe8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
