@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5a427b4d_56fdb0f6",
+        "filename": "go/src/infra/appengine/test-results/frontend/src/test-results-flakiness.html",
+        "patchSetId": 6
+      },
+      "lineNbr": 294,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2016-12-13T15:24:15Z",
+      "side": 1,
+      "message": "FYI you could also do this.$.omnibox.items.forEach((item) \u003d\u003e { ...}) if items is just an Array.",
+      "range": {
+        "startLine": 294,
+        "startChar": 26,
+        "endLine": 294,
+        "endChar": 46
+      },
+      "revId": "62830e6733746562b5bad154b6d90b61222a68b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5a427b4d_76f8b408",
+        "filename": "go/src/infra/appengine/test-results/frontend/src/test-results-flakiness.html",
+        "patchSetId": 6
+      },
+      "lineNbr": 296,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2016-12-13T15:24:15Z",
+      "side": 1,
+      "message": "where is self declared? Did you mean this instead?",
+      "range": {
+        "startLine": 296,
+        "startChar": 16,
+        "endLine": 296,
+        "endChar": 20
+      },
+      "revId": "62830e6733746562b5bad154b6d90b61222a68b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
