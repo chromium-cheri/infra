@@ -256,8 +256,9 @@ func TestGetFlakinessData(t *testing.T) {
 				fmt.Sprintf(flakesQuery, "layout_test_dir is Null")
 			handler.ExpectedRequests[0].Params =
 				`[{"name":"groupname","parameterType":{"type":"STRING"},` +
-					`"parameterValue":{}}]`
-			_, err := getFlakinessData(ctx, bq, Group{Kind: UnknownDirKind})
+					`"parameterValue":{"value":"unknown-dir"}}]`
+			_, err := getFlakinessData(
+				ctx, bq, Group{Name: UnknownDirKind, Kind: UnknownDirKind})
 			So(err, ShouldBeNil)
 		})
 
@@ -266,8 +267,9 @@ func TestGetFlakinessData(t *testing.T) {
 				fmt.Sprintf(flakesQuery, "layout_test_team is Null")
 			handler.ExpectedRequests[0].Params =
 				`[{"name":"groupname","parameterType":{"type":"STRING"},` +
-					`"parameterValue":{}}]`
-			_, err := getFlakinessData(ctx, bq, Group{Kind: UnknownTeamKind})
+					`"parameterValue":{"value":"unknown-team"}}]`
+			_, err := getFlakinessData(
+				ctx, bq, Group{Name: UnknownTeamKind, Kind: UnknownTeamKind})
 			So(err, ShouldBeNil)
 		})
 
@@ -290,6 +292,16 @@ func TestGetFlakinessData(t *testing.T) {
 					`"parameterValue":{"value":"FooBar"}}]`
 			_, err := getFlakinessData(
 				ctx, bq, Group{Name: "FooBar", Kind: SearchKind})
+			So(err, ShouldBeNil)
+		})
+
+		Convey("for all tests", func() {
+			handler.ExpectedRequests[0].Query = fmt.Sprintf(flakesQuery, "")
+			handler.ExpectedRequests[0].Params =
+				`[{"name":"groupname","parameterType":{"type":"STRING"},` +
+					`"parameterValue":{"value":"all"}}]`
+			_, err := getFlakinessData(
+				ctx, bq, Group{Name: AllKind, Kind: AllKind})
 			So(err, ShouldBeNil)
 		})
 	})
