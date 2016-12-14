@@ -2,25 +2,31 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-// Package handlers implements HTTP handlers for the default module.
+// Package handlers implements HTTP handlers for the default (service) module.
 package handlers
 
 import (
 	"fmt"
 	"net/http"
-	"net/url"
-	"strconv"
+	"strings"
+	"time"
+
+	"github.com/google/go-querystring/query"
 
 	"google.golang.org/appengine"
+	"google.golang.org/appengine/datastore"
+	"google.golang.org/appengine/log"
 	"google.golang.org/appengine/taskqueue"
 
 	"infra/tricium/service/common"
+	"infra/tricium/service/common/pipeline"
+	"infra/tricium/service/common/track"
 )
 
 func init() {
 	http.HandleFunc("/", landingPageHandler)
 	http.HandleFunc("/analyze", analyzeHandler)
-	http.HandleFunc("/queue-handler", queueHandler)
+	http.HandleFunc("/queue", queueHandler)
 }
 
 func landingPageHandler(w http.ResponseWriter, r *http.Request) {
@@ -30,29 +36,29 @@ func landingPageHandler(w http.ResponseWriter, r *http.Request) {
 func analyzeHandler(w http.ResponseWriter, r *http.Request) {
 	ctx := appengine.NewContext(r)
 
+	r.ParseForm()
+	log.Infof(ctx, "Raw analyze request: %v", r.Form)
+
 	// Verify form values.
-	cctx := r.FormValue("Context")
-	curl := r.FormValue("ChangeURL")
-	cinst := r.FormValue("Instance")
-	cproj := r.FormValue("Project")
-	cid := r.FormValue("ChangeID")
-	crev := r.FormValue("Revision")
-	cref := r.FormValue("GitRef")
-	if cctx == "" || curl == "" || cinst == "" || cproj == "" || cid == "" || crev == "" || cref == "" {
+	project := r.FormValue("Project")
+	ref := r.FormValue("GitRef")
+	files := strings.Split(r.FormValue("Files"), ",")
+	if project == "" || ref == "" || len(files) == 0 {
 		common.ReportServerError(ctx, w, fmt.Errorf("missing required information"))
 		return
 	}
 
 	// Add to the service queue.
-	u := url.Values{}
-	u.Add("Context", cctx)
-	u.Add("ChangeURL", curl)
-	u.Add("Instance", cinst)
-	u.Add("Project", cproj)
-	u.Add("ChangeID", cid)
-	u.Add("Revision", crev)
-	u.Add("GitRef", cref)
-	t := taskqueue.NewPOSTTask("/queue-handler", u)
+	sr := pipeline.ServiceRequest{}
+	sr.Project = project
+	sr.GitRef = ref
+	sr.Files = files
+	v, err := query.Values(sr)
+	if err != nil {
+		common.ReportServerError(ctx, w, fmt.Errorf("failed to encode service request"))
+		return
+	}
+	t := taskqueue.NewPOSTTask("/queue", v)
 	if _, err := taskqueue.Add(ctx, t, "service-queue"); err != nil {
 		common.ReportServerError(ctx, w, err)
 		return
@@ -62,40 +68,62 @@ func analyzeHandler(w http.ResponseWriter, r *http.Request) {
 	common.ShowBasePage(appengine.NewContext(r), w, "Analysis request sent.")
 }
 
-// TODO(emso): Add authentication checks.
 func queueHandler(w http.ResponseWriter, r *http.Request) {
 	ctx := appengine.NewContext(r)
 
-	// TODO(emso): Dedup service tasks.
-	// That is, check for already active runs for changes in the queue.
-	// If there is a run entry for a change that is not DONE then
-	// consider the task a dup and drop (with logging).
+	r.ParseForm()
+	log.Infof(ctx, "Raw analyze queue request: %v", r.Form)
 
-	// Create and add run entry.
-	ictx, err := strconv.Atoi(r.FormValue("Context"))
-	if err != nil {
-		common.ReportServerError(ctx, w, fmt.Errorf("Context parameter: %s", err))
+	// Parse service request.
+	if err := r.ParseForm(); err != nil {
+		common.ReportServerError(ctx, w, err)
 		return
 	}
-	cctx := common.ChangeContext(ictx)
-	curl := r.FormValue("ChangeURL")
-	id, err := common.NewRun(ctx, cctx, curl)
+	sr, err := pipeline.ParseServiceRequest(r.Form)
 	if err != nil {
 		common.ReportServerError(ctx, w, err)
 		return
 	}
-	u := url.Values{}
-	u.Add("ID", strconv.FormatInt(id, 10))
-	u.Add("Context", strconv.Itoa(ictx))
-	u.Add("ChangeURL", curl)
-	// TODO(emso): Add filtering for other contexts
-	u.Add("Instance", r.FormValue("Instance"))
-	u.Add("Project", r.FormValue("Project"))
-	u.Add("ChangeID", r.FormValue("ChangeID"))
-	u.Add("Revision", r.FormValue("Revision"))
-	u.Add("GitRef", r.FormValue("GitRef"))
-	t := taskqueue.NewPOSTTask("/launcher/queue-handler", u)
-	if _, err := taskqueue.Add(ctx, t, "launcher-queue"); err != nil {
+
+	log.Infof(ctx, "Received service request: %v", sr)
+
+	// TODO(emso): Verify that the project in the request is known.
+	// TODO(emso): Verify that the user making the request has permission.
+	// TODO(emso): Verify that there is no current run for this request (map hashed requests to run IDs).
+
+	// TODO(emso): Read Git repo info from the configuration projects/ endpoint.
+	repo := "https://chromium-review.googlesource.com/playground/gerrit-tricium"
+
+	// Create run entry.
+	run := &track.Run{
+		Received: time.Now(),
+		State:    track.Received,
+		Project:  sr.Project,
+		Files:    sr.Files,
+		GitRepo:  repo,
+		GitRef:   sr.GitRef,
+	}
+	key := datastore.NewIncompleteKey(ctx, "Run", nil)
+	key, err = datastore.Put(ctx, key, run)
+	if err != nil {
+		common.ReportServerError(ctx, w, fmt.Errorf("Failed to add run entry: %v", err))
+		return
+	}
+
+	// Launch workflow, enqueue launch request.
+	rl := pipeline.LaunchRequest{}
+	rl.RunID = key.IntID()
+	rl.Project = sr.Project
+	rl.Files = sr.Files
+	rl.GitRepo = repo
+	rl.GitRef = sr.GitRef
+	vl, err := query.Values(rl)
+	if err != nil {
+		common.ReportServerError(ctx, w, fmt.Errorf("failed to encode launch request"))
+		return
+	}
+	tl := taskqueue.NewPOSTTask("/launcher/queue", vl)
+	if _, err := taskqueue.Add(ctx, tl, "launcher-queue"); err != nil {
 		common.ReportServerError(ctx, w, err)
 		return
 	}

@@ -5,7 +5,11 @@ api_version: go1
 
 handlers:
 
-- url: /driver/queue-handler
+- url: /driver/queue
+  script: _go_app
+  login: admin
+
+- url: /_ah/push-handlers/notify
   script: _go_app
   login: admin
 
