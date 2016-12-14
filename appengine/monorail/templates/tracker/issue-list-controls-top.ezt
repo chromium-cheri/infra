@@ -63,9 +63,21 @@
   <input type="hidden" id="bulk_spam_value" name="spam" value="true">
 </form>
 
+<form id='editissuesperpage' method="POST" action="[hotlist_id].do">
+<input type="hidden" name="token" value="[hotlist_actions_token]">
+  <input type="hidden" id="issues_perpage" name="issues_perpage" value="true">
+  <span id="change_issues_pp" style="display:none; font-size:90%">
+    <span>Issues per page:</span>
+    <span id="num_field"><input type="text" size="60" name="new_num_field"
+                   value=""></span>
+    <input type="submit" name="nobtn" value="Update">
+  </span>
+</form>
+
 <form id='bulkremoveissues' method="POST" action="[hotlist_id].do">
-<input type="hidden" name="token" value="[remove_issues_token]">
+<input type="hidden" name="token" value="[hotlist_actions_token]">
   <input type="hidden" id="bulk_remove_local_ids" name="remove_local_ids">
+  <input type="hidden" id="issues_perpage" name="issues_perpage" value="false">
   <input type ="hidden" id="bulk_remove_value" name = "remove" value="false">
   <span id="addissuesspec" style="display:none; font-size:90%">
     <span>Issues:</span>

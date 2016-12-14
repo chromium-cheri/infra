@@ -128,7 +128,7 @@ class HotlistIssues(servlet.Servlet):
         'csv_link': '', # TODO(jojwang): fill in when done w/ hotlists CSV
         'preview_on_hover': (
             settings.enable_quick_edit and mr.auth.user_pb.preview_on_hover),
-        'remove_issues_token': xsrf.GenerateToken(
+        'hotlist_actions_token': xsrf.GenerateToken(
             mr.auth.user_id,
             '/u/%s/hotlists/%s.do' % (mr.auth.user_id, mr.hotlist_id))
         }
@@ -137,6 +137,17 @@ class HotlistIssues(servlet.Servlet):
     return table_view_data
 
   def ProcessFormData(self, mr, post_data):
+    default_url = framework_helpers.FormatAbsoluteURL(
+          mr, '/u/%s/hotlists/%s' % (mr.auth.user_id, mr.hotlist_id),
+          include_project=False)
+    if post_data.get('issues_perpage') == 'true':
+      new_num_field = post_data.get('new_num_field')
+      if not new_num_field:
+        return default_url
+      mr.num = new_num_field
+      return framework_helpers.FormatAbsoluteURL(
+          mr, '/u/%s/hotlists/%s' % (mr.auth.user_id, mr.hotlist_id),
+          include_project=False, num=new_num_field)
     sorting.InvalidateArtValuesKeys(
         mr.cnxn,
         [hotlist_issue.issue_id for hotlist_issue
@@ -146,6 +157,8 @@ class HotlistIssues(servlet.Servlet):
       project_and_local_ids = post_data.get('remove_local_ids')
     else:
       project_and_local_ids = post_data.get('add_local_ids')
+      if not project_and_local_ids:
+        return default_url
 
     issue_refs_tuples = [(pair.split(':')[0].strip(),
                           int(pair.split(':')[1].strip()))
