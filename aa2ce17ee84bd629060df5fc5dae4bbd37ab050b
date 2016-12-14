@@ -25,6 +25,24 @@
     },
     {
       "key": {
+        "uuid": "1a756307_84db9b37",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1148599
+      },
+      "writtenOn": "2016-12-14T21:13:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ad109fcf_7e0b798f",
+      "revId": "aa2ce17ee84bd629060df5fc5dae4bbd37ab050b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ad109fcf_9e1cede1",
         "filename": "go/src/infra/appengine/sheriff-o-matic/som/main.go",
         "patchSetId": 1
@@ -42,6 +60,24 @@
     },
     {
       "key": {
+        "uuid": "1a756307_444fe338",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1148599
+      },
+      "writtenOn": "2016-12-14T21:13:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ad109fcf_9e1cede1",
+      "revId": "aa2ce17ee84bd629060df5fc5dae4bbd37ab050b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ad109fcf_bef0d173",
         "filename": "go/src/infra/appengine/sheriff-o-matic/som/main.go",
         "patchSetId": 1
@@ -53,6 +89,24 @@
       "writtenOn": "2016-12-03T00:00:24Z",
       "side": 1,
       "message": "same here",
+      "revId": "aa2ce17ee84bd629060df5fc5dae4bbd37ab050b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1a756307_a4efb7d0",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1148599
+      },
+      "writtenOn": "2016-12-14T21:13:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ad109fcf_bef0d173",
       "revId": "aa2ce17ee84bd629060df5fc5dae4bbd37ab050b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
