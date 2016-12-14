@@ -9,7 +9,7 @@ handlers:
   script: _go_app
   login: admin
 
-- url: /queue-handler
+- url: /queue
   script: _go_app
   login: admin
 
