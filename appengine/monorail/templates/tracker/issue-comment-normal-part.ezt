@@ -4,7 +4,7 @@
     <span class="author">
       [if-any comments.creator_role]<span class="role_label">Project Member</span>[end]
       <a name="c[comments.sequence]" id="c_ts[comments.timestamp]"
-         href="[project_home_url]/issues/detail?id=[issue.local_id]#c[comments.sequence]">Comment [comments.sequence]</a>
+         href="[project_home_url]/issues/detail?id=[issue.local_id][if-any flipper.is_hotlist_flipper]&hotlist_id=[flipper_hotlist_id][end]#c[comments.sequence]">Comment [comments.sequence]</a>
       by
       [include "../framework/user-link.ezt" comments.creator]</span>,
       <span class="date" title="[comments.date_tooltip] UTC">
