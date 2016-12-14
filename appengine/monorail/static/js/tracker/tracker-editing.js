@@ -1047,6 +1047,7 @@ function TKR_handleListActions(actionsMenu) {
       HTL_removeIssues();
       break;
     case 'issuesperpage':
+      _showID('change_issues_pp');
       break;
 
   }
