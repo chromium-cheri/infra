@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1a756307_ddcd66c5",
+        "filename": "go/src/infra/appengine/test-results/frontend/src/test-results-flakiness.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1128941
+      },
+      "writtenOn": "2016-12-14T22:28:26Z",
+      "side": 1,
+      "message": "I don\u0027t think you need this disclaimer since we aren\u0027t getting an influx of bug reports or feature requests. In fact, this might discourage people from filing issues.\n\nI don\u0027t feel too strongly since I don\u0027t imagine this will be here for too long.",
+      "revId": "8e1bca2acc13907be32250e18074a92511df3d59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
