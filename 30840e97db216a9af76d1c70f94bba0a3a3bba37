@@ -36,6 +36,24 @@
     },
     {
       "key": {
+        "uuid": "1a756307_e2e6ff2a",
+        "filename": "appengine/monorail/templates/tracker/issue-comment-normal-part.ezt",
+        "patchSetId": 5
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1167775
+      },
+      "writtenOn": "2016-12-14T22:11:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1a756307_0eafcac7",
+      "revId": "30840e97db216a9af76d1c70f94bba0a3a3bba37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1a756307_ae0236ea",
         "filename": "appengine/monorail/templates/tracker/issue-comment-tombstone-part.ezt",
         "patchSetId": 5
@@ -47,6 +65,24 @@
       "writtenOn": "2016-12-14T18:59:22Z",
       "side": 1,
       "message": "Same here.",
+      "revId": "30840e97db216a9af76d1c70f94bba0a3a3bba37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1a756307_226c97b1",
+        "filename": "appengine/monorail/templates/tracker/issue-comment-tombstone-part.ezt",
+        "patchSetId": 5
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1167775
+      },
+      "writtenOn": "2016-12-14T22:11:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1a756307_ae0236ea",
       "revId": "30840e97db216a9af76d1c70f94bba0a3a3bba37",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -81,6 +117,24 @@
       "writtenOn": "2016-12-14T18:59:22Z",
       "side": 1,
       "message": "You could add a TODO here somewhere as a reminder to reduce code duplication with hotlist_helpers.py CreateHotlistTableData.  If you refactor some of that code into a new function, it is OK to import hotlist_helpers here and call it.",
+      "revId": "30840e97db216a9af76d1c70f94bba0a3a3bba37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1a756307_221017fe",
+        "filename": "appengine/monorail/tracker/issuedetail.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 1194,
+      "author": {
+        "id": 1167775
+      },
+      "writtenOn": "2016-12-14T22:11:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1a756307_2ec7265a",
       "revId": "30840e97db216a9af76d1c70f94bba0a3a3bba37",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
