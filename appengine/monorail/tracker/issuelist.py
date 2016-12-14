@@ -171,7 +171,7 @@ class IssueList(servlet.Servlet):
         # last three are needed by templates for hotlists
         'owner_permissions': ezt.boolean(False),
         'editor_permissions': ezt.boolean(False),
-        'remove_issues_token': '',
+        'hotlist_actions_token': '',
     })
 
     return page_data

@@ -96,10 +96,23 @@ def CreateHotlistTableData(mr, hotlist_issues, profiler, services):
   unshown_columns = table_view_helpers.ComputeUnshownColumns(
       sorted_issues, mr.col_spec.split(), harmonized_config,
       features_constants.OTHER_BUILT_IN_COLS)
+
+  issues_per_page = mr.num if (
+      features_constants.DEFAULT_RESULTS_PER_PAGE != mr.num
+  ) else features_constants.DEFAULT_RESULTS_PER_PAGE
+  # NOTE: urls.HOTLIST_ISSUES is an empty string. Passing it in to
+  # ArtifactPagination would result in empty next/prev_urls
   pagination = paginate.ArtifactPagination(
-        mr, [issue.issue_id for issue in sorted_issues],
-        features_constants.DEFAULT_RESULTS_PER_PAGE,
-        urls.HOTLIST_ISSUES, len(sorted_issues))
+        mr, sorted_issues,
+        issues_per_page,
+        'hotlist', len(sorted_issues))
+
+  table_data = _MakeTableData(
+      pagination.visible_results, starred_iid_set, mr.col_spec.lower().split(),
+      mr.group_by_spec.lower().split(), issues_users_by_id,
+      tablecell.CELL_FACTORIES,
+      related_issues, harmonized_config,
+      context_for_all_issues, mr.hotlist_id)
 
   table_related_dict = {
       'column_values': column_values, 'unshown_columns': unshown_columns,
