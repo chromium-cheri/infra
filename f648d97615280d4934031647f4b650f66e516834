@@ -1,0 +1,188 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1a756307_3fccb77b",
+        "filename": "go/src/infra/tricium/service/common/common.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2016-12-14T14:18:19Z",
+      "side": 1,
+      "message": "generally we make the template a global, so it is compiled once at process startup but not repeatedly.",
+      "range": {
+        "startLine": 29,
+        "startChar": 6,
+        "endLine": 29,
+        "endChar": 14
+      },
+      "revId": "f648d97615280d4934031647f4b650f66e516834",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1a756307_5fd1730e",
+        "filename": "go/src/infra/tricium/service/common/track/track.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2016-12-14T14:18:19Z",
+      "side": 1,
+      "message": "Generally start a single sentence, then put an empty line, then add the rest. You can see it live with \"godoc -http\u003d:6060\" to see the difference it makes in the generated doc.",
+      "range": {
+        "startLine": 50,
+        "startChar": 0,
+        "endLine": 50,
+        "endChar": 1
+      },
+      "revId": "f648d97615280d4934031647f4b650f66e516834",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1a756307_ff985f61",
+        "filename": "go/src/infra/tricium/service/default/app.yaml",
+        "patchSetId": 10
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2016-12-14T14:18:19Z",
+      "side": 1,
+      "message": "It\u0027d be preferable to categorize the URLs right away. A somewhat common pattern is to prefix with /internal/ then a category, like /internal/queue. Then you can just do:\n- url: /internal.*\n  script: _go_app\n  login: admin",
+      "range": {
+        "startLine": 12,
+        "startChar": 1,
+        "endLine": 12,
+        "endChar": 2
+      },
+      "revId": "f648d97615280d4934031647f4b650f66e516834",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1a756307_1a69c968",
+        "filename": "go/src/infra/tricium/service/default/handlers.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2016-12-14T14:18:19Z",
+      "side": 1,
+      "message": "why not fill the members right away?\nrl :\u003d pipeline.LaunchRequest{\n  RunID: key.IntID(),\n  ..\n}",
+      "range": {
+        "startLine": 114,
+        "startChar": 1,
+        "endLine": 114,
+        "endChar": 3
+      },
+      "revId": "f648d97615280d4934031647f4b650f66e516834",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1a756307_3a6e8571",
+        "filename": "go/src/infra/tricium/service/dispatch.yaml",
+        "patchSetId": 10
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2016-12-14T14:18:19Z",
+      "side": 1,
+      "message": "Having a pattern that starts with * looks like a recipe for long term maintenance pain. I\u0027d prefer to not use this.",
+      "range": {
+        "startLine": 4,
+        "startChar": 10,
+        "endLine": 4,
+        "endChar": 18
+      },
+      "revId": "f648d97615280d4934031647f4b650f66e516834",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1a756307_da8651fe",
+        "filename": "go/src/infra/tricium/service/gerrit-poller/handlers.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 394,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2016-12-14T14:18:19Z",
+      "side": 1,
+      "message": "use errors.New() when no formatting is needed.",
+      "range": {
+        "startLine": 394,
+        "startChar": 14,
+        "endLine": 394,
+        "endChar": 20
+      },
+      "revId": "f648d97615280d4934031647f4b650f66e516834",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1a756307_fa830deb",
+        "filename": "go/src/infra/tricium/service/launcher/handlers.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2016-12-14T14:18:19Z",
+      "side": 1,
+      "message": "1 is not needed.",
+      "range": {
+        "startLine": 86,
+        "startChar": 13,
+        "endLine": 86,
+        "endChar": 14
+      },
+      "revId": "f648d97615280d4934031647f4b650f66e516834",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1a756307_1a90e92c",
+        "filename": "go/src/infra/tricium/service/templates/base.html",
+        "patchSetId": 10
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2016-12-14T14:18:19Z",
+      "side": 1,
+      "message": "Do you want to eventually turn it into polymer UI or is it not worth? (I don\u0027t mind, just to know what your long term preference)",
+      "range": {
+        "startLine": 1,
+        "startChar": 2,
+        "endLine": 1,
+        "endChar": 9
+      },
+      "revId": "f648d97615280d4934031647f4b650f66e516834",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
