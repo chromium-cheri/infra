@@ -236,6 +236,24 @@
     },
     {
       "key": {
+        "uuid": "1a756307_e2d276e8",
+        "filename": "go/src/infra/tricium/service/common/pipeline/pipeline.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2016-12-15T22:15:24Z",
+      "side": 1,
+      "message": "General comment: If you enforce at entity write time as much restrictions as possible, it\u0027ll save you from maintenance headaches down the road. It\u0027s always easier to allow more, it\u0027s always harder to allow less.\n\nFor path handling, either enforcing native paths everywhere or normalized / everywhere. Which may not matter that much but choose one.",
+      "parentUuid": "9a887374_11b9eca8",
+      "revId": "f648d97615280d4934031647f4b650f66e516834",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1a756307_59734506",
         "filename": "go/src/infra/tricium/service/common/pipeline/pipeline.go",
         "patchSetId": 10
@@ -464,6 +482,24 @@
       "side": 1,
       "message": "That first asterisk is to match when running on the dev or the prod instance. For instance, \"/launcher/*\" is not considered valid. It would need to be \u0027chrome-infra-tricium-dev.appspot.com/launcher/*\u0027.",
       "parentUuid": "1a756307_3a6e8571",
+      "revId": "f648d97615280d4934031647f4b650f66e516834",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1a756307_a2787e30",
+        "filename": "go/src/infra/tricium/service/dispatch.yaml",
+        "patchSetId": 10
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2016-12-15T22:15:24Z",
+      "side": 1,
+      "message": "I don\u0027t understand, the hostname is always excluded from the pattern matching (?)",
+      "parentUuid": "da790b40_ab6d0943",
       "revId": "f648d97615280d4934031647f4b650f66e516834",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
