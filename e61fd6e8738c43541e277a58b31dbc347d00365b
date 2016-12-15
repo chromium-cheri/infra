@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1a756307_128b5fb1",
+        "filename": "test.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2016-12-15T22:49:10Z",
+      "side": 1,
+      "message": "no changes here, just moved",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 21
+      },
+      "revId": "e61fd6e8738c43541e277a58b31dbc347d00365b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1a756307_5285d797",
+        "filename": "test.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2016-12-15T22:49:10Z",
+      "side": 1,
+      "message": "extracted copy-pasted block into a a function",
+      "range": {
+        "startLine": 58,
+        "startChar": 4,
+        "endLine": 58,
+        "endChar": 31
+      },
+      "revId": "e61fd6e8738c43541e277a58b31dbc347d00365b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1a756307_526eb71b",
+        "filename": "test.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2016-12-15T22:49:10Z",
+      "side": 1,
+      "message": "it worked as is, but I prefer to be rigorous in treating \"python module name vs file system path\".",
+      "range": {
+        "startLine": 141,
+        "startChar": 36,
+        "endLine": 141,
+        "endChar": 57
+      },
+      "revId": "e61fd6e8738c43541e277a58b31dbc347d00365b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
