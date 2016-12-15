@@ -28,7 +28,9 @@ class CheckFlakeTest(wf_testcase.WaterfallTestCase):
       ('/waterfall/flake', check_flake.CheckFlake),
   ], debug=True)
 
-  def testCorpUserCanScheduleANewAnalysis(self):
+  @mock.patch.object(flake_analysis_service, 'ScheduleAnalysisForFlake',
+                     return_value=True)
+  def testCorpUserCanScheduleANewAnalysis(self, _):
     master_name = 'm'
     builder_name = 'b'
     build_number = '123'
@@ -242,7 +244,9 @@ class CheckFlakeTest(wf_testcase.WaterfallTestCase):
             'format': 'json'})
 
   @mock.patch.object(users, 'is_current_user_admin', return_value=True)
-  def testGetTriageHistory(self, _):
+  @mock.patch.object(flake_analysis_service, 'ScheduleAnalysisForFlake',
+                     return_value=True)
+  def testGetTriageHistory(self, *_):
     master_name = 'm'
     builder_name = 'b'
     build_number = '123'
