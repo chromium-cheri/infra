@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1a756307_7cbb8aa7",
+        "filename": "go/src/infra/tricium/service/common/config/workflow.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2016-12-15T21:22:22Z",
+      "side": 1,
+      "message": "do these structs map to proto messages one-to-one? If so, might be better to use proto generated messages directly (and jsonpb encoding for serializing to JSON).",
+      "range": {
+        "startLine": 27,
+        "startChar": 5,
+        "endLine": 27,
+        "endChar": 13
+      },
+      "revId": "fc2facd7ee74b2d00bfa967ef81d1daeef0c7e96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1a756307_9c64c660",
+        "filename": "go/src/infra/tricium/service/common/pipeline/pipeline.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2016-12-15T21:22:22Z",
+      "side": 1,
+      "message": "consider using gRPC service (serving via pRPC protocol, so it works on GAE).\n\nFor example, here\u0027s service definition: https://github.com/luci/luci-go/blob/master/tokenserver/api/minter/v1/token_minter.proto#L60\n\nAnd here\u0027s web UI for tinkering with it: https://luci-token-server-dev.appspot.com/rpcexplorer/services/tokenserver.minter.TokenMinter/\n\nAnd here\u0027s implementation of a method: https://github.com/luci/luci-go/blob/master/tokenserver/appengine/machinetoken/rpc_mint_machine_token.go#L60\n\nThere\u0027s also auto-generated (go) client for calling it.\n\nThe protocol itself is simple and can be easily used from python or even curl. Each call is a POST to /prpc/\u003cservice\u003e/\u003cmethod\u003e with body containing the request (as JSON or proto), and reply containing the response (as JSON or proto, based on headers).",
+      "range": {
+        "startLine": 59,
+        "startChar": 5,
+        "endLine": 59,
+        "endChar": 23
+      },
+      "revId": "fc2facd7ee74b2d00bfa967ef81d1daeef0c7e96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1a756307_3c8832b2",
+        "filename": "go/src/infra/tricium/service/reporter/handlers.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2016-12-15T21:22:22Z",
+      "side": 1,
+      "message": "this can probably look simple as a lookup table: Kind \u003d\u003e handler function.\n\nAlso, I see no transactions here. This can potentially lead to subtle errors.",
+      "range": {
+        "startLine": 68,
+        "startChar": 4,
+        "endLine": 68,
+        "endChar": 46
+      },
+      "revId": "fc2facd7ee74b2d00bfa967ef81d1daeef0c7e96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
