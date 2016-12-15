@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1a756307_b3b0da8f",
+        "filename": "appengine/findit/first_party/annotations.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2016-12-15T00:44:59Z",
+      "side": 1,
+      "message": "Can we create a sub-dir for Logdog\u0027s proto and related code?",
+      "range": {
+        "startLine": 7,
+        "startChar": 8,
+        "endLine": 7,
+        "endChar": 12
+      },
+      "revId": "ff4c20140b4510c50151a655185ac1aaa284b012",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1a756307_13d60ead",
+        "filename": "appengine/findit/libs/six.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2016-12-15T00:44:59Z",
+      "side": 1,
+      "message": "six.py is available in third_party/ already.",
+      "range": {
+        "startLine": 3,
+        "startChar": 16,
+        "endLine": 3,
+        "endChar": 25
+      },
+      "revId": "ff4c20140b4510c50151a655185ac1aaa284b012",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1a756307_d38d56c6",
+        "filename": "appengine/findit/waterfall/flake/step_mapper.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2016-12-15T00:44:59Z",
+      "side": 1,
+      "message": "Can we use the http client so that we have auto-retry by default?",
+      "range": {
+        "startLine": 49,
+        "startChar": 8,
+        "endLine": 49,
+        "endChar": 23
+      },
+      "revId": "ff4c20140b4510c50151a655185ac1aaa284b012",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1a756307_1388ceb1",
+        "filename": "appengine/findit/waterfall/flake/step_mapper.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2016-12-15T00:44:59Z",
+      "side": 1,
+      "message": "Same here.",
+      "range": {
+        "startLine": 55,
+        "startChar": 14,
+        "endLine": 55,
+        "endChar": 21
+      },
+      "revId": "ff4c20140b4510c50151a655185ac1aaa284b012",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1a756307_b3261adc",
+        "filename": "appengine/findit/waterfall/flake/step_mapper.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2016-12-15T00:44:59Z",
+      "side": 1,
+      "message": "With this, we could remove the hard-coded mapping.",
+      "range": {
+        "startLine": 221,
+        "startChar": 2,
+        "endLine": 222,
+        "endChar": 55
+      },
+      "revId": "ff4c20140b4510c50151a655185ac1aaa284b012",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1a756307_53196691",
+        "filename": "appengine/findit/waterfall/flake/step_mapper.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 310,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2016-12-15T00:44:59Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this be handled by the step metadata?",
+      "range": {
+        "startLine": 306,
+        "startChar": 2,
+        "endLine": 310,
+        "endChar": 50
+      },
+      "revId": "ff4c20140b4510c50151a655185ac1aaa284b012",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
