@@ -42,6 +42,24 @@
     },
     {
       "key": {
+        "uuid": "1a756307_b08a83fd",
+        "filename": "test.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2016-12-15T23:28:18Z",
+      "side": 1,
+      "message": "I don\u0027t know. We can theoretically recurse using listdir up to some depths and check paths against a regexp to \"covert\" blacklist to whitelist.",
+      "parentUuid": "1a756307_b27d2bd3",
+      "revId": "e61fd6e8738c43541e277a58b31dbc347d00365b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1a756307_5285d797",
         "filename": "test.py",
         "patchSetId": 2
