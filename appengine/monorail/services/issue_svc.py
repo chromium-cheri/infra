@@ -375,14 +375,17 @@ class IssueService(object):
 
   ### Issue ID lookups
 
-  def LookupIssueIDs(self, cnxn, project_local_id_pairs):
+  def LookupIssueIDs(self, cnxn, project_local_id_pairs, return_missed=False):
     """Find the global issue IDs given the project ID and local ID of each."""
-    issue_id_dict, _misses = self.issue_id_2lc.GetAll(
+    issue_id_dict, misses = self.issue_id_2lc.GetAll(
         cnxn, project_local_id_pairs)
 
     # Put the Issue IDs in the order specified by project_local_id_pairs
     issue_ids = [issue_id_dict[pair] for pair in project_local_id_pairs
                  if pair in issue_id_dict]
+
+    if return_missed:
+      return issue_ids, misses
 
     return issue_ids
 
@@ -395,7 +398,8 @@ class IssueService(object):
       raise NoSuchIssueException()
 
   def ResolveIssueRefs(
-      self, cnxn, ref_projects, default_project_name, refs):
+      self, cnxn, ref_projects, default_project_name,
+      refs, return_missed=False):
     """Look up all the referenced issues and return their issue_ids.
 
     Args:
@@ -407,6 +411,7 @@ class IssueService(object):
       refs: list of (project_name, local_id) pairs.  These are parsed from
           textual references in issue descriptions, comments, and the input
           in the blocked-on field.
+      return_missed: boolean for whether missed issues need to be returned.
 
     Returns:
       A list of issue_ids for all the referenced issues.  References to issues
@@ -422,8 +427,7 @@ class IssueService(object):
         continue  # ignore any refs to issues in deleted projects
       project_local_id_pairs.append((project.project_id, local_id))
 
-    issue_ids = self.LookupIssueIDs(cnxn, project_local_id_pairs)
-    return issue_ids
+      return self.LookupIssueIDs(cnxn, project_local_id_pairs, return_missed)
 
   ### Issue objects
 
