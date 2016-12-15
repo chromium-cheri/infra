@@ -1588,7 +1588,16 @@ function postHeightChangedMessage()
 
 function _currentBuilders()
 {
-    return builders.getBuilders(g_history.crossDashboardState.testType);
+    var defaultTestType = g_history.crossDashboardState.testType;
+    var testTypes = builders.getTestTypes();
+    if (defaultTestType in testTypes)
+        return builders.getBuilders(defaultTestType);
+
+    if (testTypes.length > 0) {
+        return builders.getBuilders(testTypes[0]);
+    } else {
+        console.error("No test types have been loaded.");
+    }
 }
 
 if (window != parent)

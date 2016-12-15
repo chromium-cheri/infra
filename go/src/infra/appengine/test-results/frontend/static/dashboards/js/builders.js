@@ -74,6 +74,11 @@ builders.testTypeUploadsToFlakinessDashboardServer = function(testType)
     return true;
 }
 
+builders.getTestTypes = function()
+{
+    return Object.keys(builders.testTypeToBuilder);
+}
+
 builders.getBuilders = function(testType)
 {
     var currentBuilders = builders.testTypeToBuilder[testType];
