@@ -10,7 +10,7 @@ import (
 )
 
 func init() {
-	http.HandleFunc("/gerrit-reporter/queue-handler", queueHandler)
+	http.HandleFunc("/gerrit-reporter/queue", queueHandler)
 }
 
 func queueHandler(w http.ResponseWriter, r *http.Request) {

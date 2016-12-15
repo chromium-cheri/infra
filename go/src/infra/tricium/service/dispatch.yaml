@@ -4,6 +4,9 @@ dispatch:
 - url: "*/launcher/*"
   module: launcher
 
+- url: "*/push-handlers/notify"
+  module: driver
+
 - url: "*/driver/*"
   module: driver
 
