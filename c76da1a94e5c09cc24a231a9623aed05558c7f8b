@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1a756307_f285e35c",
+        "filename": "appengine/monorail/features/hotlistissues.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2016-12-15T23:06:27Z",
+      "side": 1,
+      "message": "I prefer it if one servlet does not import another servlet (except for a subclass importing a superclass).  Please move this to hotlist_helpers or features_constants.",
+      "revId": "c76da1a94e5c09cc24a231a9623aed05558c7f8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1a756307_72bd730a",
+        "filename": "appengine/monorail/features/hotlistissues.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2016-12-15T23:06:27Z",
+      "side": 1,
+      "message": "You should leave off the \"is not None\" and just treat the result of pattern.match() as a boolean.",
+      "revId": "c76da1a94e5c09cc24a231a9623aed05558c7f8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1a756307_d21e2748",
+        "filename": "appengine/monorail/services/issue_svc.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 378,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2016-12-15T23:06:27Z",
+      "side": 1,
+      "message": "I don\u0027t like the idea of a function returning either one or two results.  Let\u0027s make it always return the missed items.  That means that you will need to update all existing callers to be like:\nissue_ids, _misses \u003d self.services.issue.LookupIssueIDs(...)",
+      "revId": "c76da1a94e5c09cc24a231a9623aed05558c7f8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1a756307_1200bfe1",
+        "filename": "appengine/monorail/services/issue_svc.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 402,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2016-12-15T23:06:27Z",
+      "side": 1,
+      "message": "Same thing here.  I would prefer that the number of returned values is always the same.",
+      "revId": "c76da1a94e5c09cc24a231a9623aed05558c7f8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1a756307_12899f47",
+        "filename": "appengine/monorail/static/js/tracker/render-hotlist-table.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2016-12-15T23:06:27Z",
+      "side": 1,
+      "message": "Need spaces around +.\n\nThat string contains a colon, right?  I believe that colon is valid in an HTML element ID, but it might be a good idea to look up the W3C HTML5 spec to verify that.",
+      "revId": "c76da1a94e5c09cc24a231a9623aed05558c7f8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
