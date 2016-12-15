@@ -25,6 +25,24 @@
     },
     {
       "key": {
+        "uuid": "5a199b0d_d7f35c7d",
+        "filename": "go/src/infra/tricium/service/common/common.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1159394
+      },
+      "writtenOn": "2016-12-15T11:26:42Z",
+      "side": 1,
+      "message": "Yes, the launcher uses it when it stores the workflow config, and the reporter uses it when it reads the config.",
+      "parentUuid": "1a756307_b982799b",
+      "revId": "f648d97615280d4934031647f4b650f66e516834",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1a756307_3fccb77b",
         "filename": "go/src/infra/tricium/service/common/common.go",
         "patchSetId": 10
@@ -42,6 +60,24 @@
         "endLine": 29,
         "endChar": 14
       },
+      "revId": "f648d97615280d4934031647f4b650f66e516834",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "da24ab49_b3e038b2",
+        "filename": "go/src/infra/tricium/service/common/common.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1159394
+      },
+      "writtenOn": "2016-12-15T11:26:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1a756307_3fccb77b",
       "revId": "f648d97615280d4934031647f4b650f66e516834",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -71,6 +107,24 @@
     },
     {
       "key": {
+        "uuid": "7a149fd4_78d361ee",
+        "filename": "go/src/infra/tricium/service/common/pipeline/pipeline.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1159394
+      },
+      "writtenOn": "2016-12-15T11:26:42Z",
+      "side": 1,
+      "message": "This informs go-querystring to encode the slice using a comma separator. I replaced this with a repeated fields and renamed it to Path.",
+      "parentUuid": "1a756307_38bda80b",
+      "revId": "f648d97615280d4934031647f4b650f66e516834",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1a756307_98ccdccb",
         "filename": "go/src/infra/tricium/service/common/pipeline/pipeline.go",
         "patchSetId": 10
@@ -88,6 +142,24 @@
     },
     {
       "key": {
+        "uuid": "7a149fd4_d80cedb6",
+        "filename": "go/src/infra/tricium/service/common/pipeline/pipeline.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1159394
+      },
+      "writtenOn": "2016-12-15T11:26:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1a756307_98ccdccb",
+      "revId": "f648d97615280d4934031647f4b650f66e516834",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1a756307_38a4c8ef",
         "filename": "go/src/infra/tricium/service/common/pipeline/pipeline.go",
         "patchSetId": 10
@@ -99,6 +171,24 @@
       "writtenOn": "2016-12-15T03:15:37Z",
       "side": 1,
       "message": "comma separated files? I don\u0027t like that, that will cause pain in a few years because a file had a comma in its name.",
+      "revId": "f648d97615280d4934031647f4b650f66e516834",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fa27af48_142b14f5",
+        "filename": "go/src/infra/tricium/service/common/pipeline/pipeline.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1159394
+      },
+      "writtenOn": "2016-12-15T11:26:42Z",
+      "side": 1,
+      "message": "Yes, not great. Changed this to a repeated field called \u0027path\u0027.",
+      "parentUuid": "1a756307_38a4c8ef",
       "revId": "f648d97615280d4934031647f4b650f66e516834",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -128,6 +218,24 @@
     },
     {
       "key": {
+        "uuid": "9a887374_11b9eca8",
+        "filename": "go/src/infra/tricium/service/common/pipeline/pipeline.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1159394
+      },
+      "writtenOn": "2016-12-15T11:26:42Z",
+      "side": 1,
+      "message": "Yes, that makes sense I guess. Added all comments for consistency. Some have more info, and I\u0027ll add more gotcha info when I have it. \n\nThere is some info for paths (\u0027from the repo root\u0027) but there should probably be more. How do you typically handle paths for multi-platforms? Do you specify the path segments and build the paths? Not sure about short git refs. I\u0027ve experimented with the refs used by Gerrit.I\u0027ll have some more details on that once I implement the GitFileDetailsIsolator.\n\nRemoved some comments. Will add more info to some fields later.",
+      "parentUuid": "1a756307_99c21ded",
+      "revId": "f648d97615280d4934031647f4b650f66e516834",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1a756307_59734506",
         "filename": "go/src/infra/tricium/service/common/pipeline/pipeline.go",
         "patchSetId": 10
@@ -139,6 +247,24 @@
       "writtenOn": "2016-12-15T03:15:37Z",
       "side": 1,
       "message": "either always include the id in the errors returned by this function or never. I\u0027d recommend to include it.",
+      "revId": "f648d97615280d4934031647f4b650f66e516834",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fa27af48_74d368ee",
+        "filename": "go/src/infra/tricium/service/common/pipeline/pipeline.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1159394
+      },
+      "writtenOn": "2016-12-15T11:26:42Z",
+      "side": 1,
+      "message": "Updated error messages in this file to include the run ID when available.",
+      "parentUuid": "1a756307_59734506",
       "revId": "f648d97615280d4934031647f4b650f66e516834",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -168,6 +294,24 @@
     },
     {
       "key": {
+        "uuid": "7a149fd4_f811b1c9",
+        "filename": "go/src/infra/tricium/service/common/track/track.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1159394
+      },
+      "writtenOn": "2016-12-15T11:26:42Z",
+      "side": 1,
+      "message": "Updated here and elsewhere.",
+      "parentUuid": "1a756307_5fd1730e",
+      "revId": "f648d97615280d4934031647f4b650f66e516834",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1a756307_997dbdd3",
         "filename": "go/src/infra/tricium/service/common/track/track.go",
         "patchSetId": 10
@@ -179,6 +323,24 @@
       "writtenOn": "2016-12-15T03:15:37Z",
       "side": 1,
       "message": "what\u0027s invalid as a name? Do you validate it?",
+      "revId": "f648d97615280d4934031647f4b650f66e516834",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7a149fd4_981675bf",
+        "filename": "go/src/infra/tricium/service/common/track/track.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1159394
+      },
+      "writtenOn": "2016-12-15T11:26:42Z",
+      "side": 1,
+      "message": "This is the name of the analyzer from the Tricium configuration (used to generated the workflow configuration). This name is never provided by the user. The config endpoint has a validator that will be connected to luci-config (will also be possible to call directly).",
+      "parentUuid": "1a756307_997dbdd3",
       "revId": "f648d97615280d4934031647f4b650f66e516834",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -208,6 +370,24 @@
     },
     {
       "key": {
+        "uuid": "9a887374_51d694df",
+        "filename": "go/src/infra/tricium/service/default/app.yaml",
+        "patchSetId": 10
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1159394
+      },
+      "writtenOn": "2016-12-15T11:26:42Z",
+      "side": 1,
+      "message": "OK, refactored through out.",
+      "parentUuid": "1a756307_ff985f61",
+      "revId": "f648d97615280d4934031647f4b650f66e516834",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1a756307_1a69c968",
         "filename": "go/src/infra/tricium/service/default/handlers.go",
         "patchSetId": 10
@@ -225,6 +405,24 @@
         "endLine": 114,
         "endChar": 3
       },
+      "revId": "f648d97615280d4934031647f4b650f66e516834",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9a887374_d10cc4b6",
+        "filename": "go/src/infra/tricium/service/default/handlers.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1159394
+      },
+      "writtenOn": "2016-12-15T11:26:42Z",
+      "side": 1,
+      "message": "Changed here and elsewhere.",
+      "parentUuid": "1a756307_1a69c968",
       "revId": "f648d97615280d4934031647f4b650f66e516834",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -254,6 +452,24 @@
     },
     {
       "key": {
+        "uuid": "da790b40_ab6d0943",
+        "filename": "go/src/infra/tricium/service/dispatch.yaml",
+        "patchSetId": 10
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1159394
+      },
+      "writtenOn": "2016-12-15T11:26:42Z",
+      "side": 1,
+      "message": "That first asterisk is to match when running on the dev or the prod instance. For instance, \"/launcher/*\" is not considered valid. It would need to be \u0027chrome-infra-tricium-dev.appspot.com/launcher/*\u0027.",
+      "parentUuid": "1a756307_3a6e8571",
+      "revId": "f648d97615280d4934031647f4b650f66e516834",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1a756307_da8651fe",
         "filename": "go/src/infra/tricium/service/gerrit-poller/handlers.go",
         "patchSetId": 10
@@ -271,6 +487,24 @@
         "endLine": 394,
         "endChar": 20
       },
+      "revId": "f648d97615280d4934031647f4b650f66e516834",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3a322788_761e10d8",
+        "filename": "go/src/infra/tricium/service/gerrit-poller/handlers.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 394,
+      "author": {
+        "id": 1159394
+      },
+      "writtenOn": "2016-12-15T11:26:42Z",
+      "side": 1,
+      "message": "Ack. Fixed here and elsewhere.",
+      "parentUuid": "1a756307_da8651fe",
       "revId": "f648d97615280d4934031647f4b650f66e516834",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -300,6 +534,24 @@
     },
     {
       "key": {
+        "uuid": "9a887374_b11b40e8",
+        "filename": "go/src/infra/tricium/service/launcher/handlers.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1159394
+      },
+      "writtenOn": "2016-12-15T11:26:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1a756307_fa830deb",
+      "revId": "f648d97615280d4934031647f4b650f66e516834",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1a756307_1a90e92c",
         "filename": "go/src/infra/tricium/service/templates/base.html",
         "patchSetId": 10
@@ -317,6 +569,24 @@
         "endLine": 1,
         "endChar": 9
       },
+      "revId": "f648d97615280d4934031647f4b650f66e516834",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fa7c0f2f_6c1e5bd8",
+        "filename": "go/src/infra/tricium/service/templates/base.html",
+        "patchSetId": 10
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1159394
+      },
+      "writtenOn": "2016-12-15T11:26:42Z",
+      "side": 1,
+      "message": "That\u0027s probably a good idea - filed crbug/674478.",
+      "parentUuid": "1a756307_1a90e92c",
       "revId": "f648d97615280d4934031647f4b650f66e516834",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
