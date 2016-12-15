@@ -31,7 +31,7 @@ devserver:
 # gae.py does not support that.
 
 dirty=
-ifneq ($(shell git status --porcelain --untracked-files=no),)
+ifneq ($(shell git diff origin/master..HEAD),)
   dirty="-tainted"
 endif
 VERSION?= `git show --format='%h' --no-patch`$(dirty)
