@@ -6,58 +6,117 @@
 package handlers
 
 import (
+	"encoding/json"
+	"errors"
+	"fmt"
 	"net/http"
 
+	"github.com/google/go-querystring/query"
+
 	"google.golang.org/appengine"
+	"google.golang.org/appengine/datastore"
+	"google.golang.org/appengine/log"
 	"google.golang.org/appengine/taskqueue"
 
 	"infra/tricium/service/common"
+	"infra/tricium/service/common/config"
+	"infra/tricium/service/common/pipeline"
 )
 
 func init() {
-	http.HandleFunc("/launcher/queue-handler", queueHandler)
+	http.HandleFunc("/launcher/internal/queue", queueHandler)
 }
 
 func queueHandler(w http.ResponseWriter, r *http.Request) {
 	ctx := appengine.NewContext(r)
 
-	// Get the Run entry from the key in the queue
-	strID := r.FormValue("ID")
-	key, err := common.GetRunKey(ctx, strID)
-	if err != nil {
+	log.Infof(ctx, "Received launch request: %v", r)
+
+	// Parse launch request.
+	if err := r.ParseForm(); err != nil {
 		common.ReportServerError(ctx, w, err)
 		return
 	}
-	run, err := common.GetRun(ctx, key)
-	if err != nil {
-		common.ReportServerError(ctx, w, err)
-		return
-	}
-
-	// TODO(emso): Get merged config from luci-config and
-	// compute workflow using metafile info provided in the task.
-
-	// TODO(emso): Create change details from information provided in the task,
-	// this data will be consumed by the first task of the workflow.
-
-	// TODO(emso): Launch workflow via SwarmBucket providing the workflow config and
-	// change details as build properties.
-
-	// Register that this run is now launched
-	run.RunState = common.LAUNCHED
-
-	err = common.StoreRunUpdates(ctx, key, run)
+	lr, err := pipeline.ParseLaunchRequest(r.Form)
 	if err != nil {
 		common.ReportServerError(ctx, w, err)
 		return
 	}
 
-	// Enqueue workflow listener task
-	e := map[string][]string{
-		"ID": {strID},
+	log.Infof(ctx, "Parsed launch request: %v", lr)
+
+	// Store workflow as 'Workflow' entity, using run ID as key.
+	// TODO(emso): Get workflow config from config module.
+	wf := config.Workflow{}
+	wf.Workers = []config.Worker{{
+		Name:     "Hello_Ubuntu14.04_x86-64",
+		Needs:    config.GitFileDetails,
+		Provides: config.Files,
+		Platform: "Ubuntu14.04_x86-64",
+		Dimensions: []string{
+			"pool:Chrome",
+			"os:Ubuntu-14.04",
+			"cpu:x84-64",
+		},
+		Cmd: config.Cmd{
+			Exec: "echo",
+			Args: []string{
+				"'hello'",
+			},
+		},
+		Deadline: 30,
+	}}
+	wfB, err := json.Marshal(wf)
+	if err != nil {
+		common.ReportServerError(ctx, w, fmt.Errorf("Failed to marshal workflow: %v", err))
+		return
 	}
-	t := taskqueue.NewPOSTTask("/driver/queue-handler", e)
-	if _, e := taskqueue.Add(ctx, t, "driver-queue"); e != nil {
+	workflowKey := datastore.NewKey(ctx, "Workflow", "", lr.RunID, nil)
+	e := new(common.Entity)
+	e.Value = wfB
+	if _, err := datastore.Put(ctx, workflowKey, e); err != nil {
+		common.ReportServerError(ctx, w, fmt.Errorf("Failed to store workflow: %v", err))
+		return
+	}
+
+	// TODO(emso): Create initial Tricium data, git file details.
+	// TODO(emso): Isolate created Tricium data.
+	isolatedInput := "abcdef"
+
+	// TODO(emso): Get root workers from the workflow config.
+	workers := []string{"Hello_Ubuntu14.04_x86-64"}
+
+	// Trigger root workers, enqueue driver requests.
+	for _, worker := range workers {
+		rd := pipeline.DriverRequest{}
+		rd.Kind = pipeline.DriverCollect
+		rd.RunID = lr.RunID
+		rd.IsolatedInput = isolatedInput
+		rd.Worker = worker
+		vd, err := query.Values(rd)
+		if err != nil {
+			common.ReportServerError(ctx, w, errors.New("failed to encode launch request"))
+			return
+		}
+		td := taskqueue.NewPOSTTask("/driver/internal/queue", vd)
+		if _, err := taskqueue.Add(ctx, td, "driver-queue"); err != nil {
+			common.ReportServerError(ctx, w, err)
+			return
+		}
+	}
+
+	// Report progress, enqueue reporter request.
+	rr := pipeline.ReporterRequest{
+		Kind:  pipeline.ReportWorkflowLaunched,
+		RunID: lr.RunID,
+	}
+	vr, err := query.Values(rr)
+	if err != nil {
+		common.ReportServerError(ctx, w, errors.New("failed to encode reporter request"))
+		return
+	}
+	tr := taskqueue.NewPOSTTask("/reporter/internal/queue", vr)
+	if _, err := taskqueue.Add(ctx, tr, "reporter-queue"); err != nil {
 		common.ReportServerError(ctx, w, err)
 		return
 	}
