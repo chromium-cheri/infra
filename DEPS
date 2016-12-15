@@ -24,7 +24,7 @@ deps = {
 
   "infra/go/src/github.com/luci/luci-go":
     ("https://chromium.googlesource.com/external/github.com/luci/luci-go"
-     "@b838e8d9837b9604ff8a0b2c0ce4c1344d5acaac"),
+     "@6ffe5b834ad4e5892ef8bfe36cfb27ed3109e0dd"),
 
   "infra/go/src/github.com/luci/gae":
     ("https://chromium.googlesource.com/external/github.com/luci/gae"
