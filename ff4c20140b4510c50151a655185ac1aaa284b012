@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "dac82b9b_76d14e5d",
+        "filename": "appengine/findit/first_party/annotations.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2016-12-15T14:22:37Z",
+      "side": 1,
+      "message": "I don\u0027t have the best knowledge for your question. But this is a simple copy of current annotations.proto so I can compile it.",
+      "parentUuid": "1a756307_b3b0da8f",
+      "range": {
+        "startLine": 7,
+        "startChar": 8,
+        "endLine": 7,
+        "endChar": 12
+      },
+      "revId": "ff4c20140b4510c50151a655185ac1aaa284b012",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1a756307_13d60ead",
         "filename": "appengine/findit/libs/six.py",
         "patchSetId": 1
@@ -71,6 +95,30 @@
     },
     {
       "key": {
+        "uuid": "dac82b9b_f6779e78",
+        "filename": "appengine/findit/waterfall/flake/step_mapper.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2016-12-15T14:22:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1a756307_d38d56c6",
+      "range": {
+        "startLine": 49,
+        "startChar": 8,
+        "endLine": 49,
+        "endChar": 23
+      },
+      "revId": "ff4c20140b4510c50151a655185ac1aaa284b012",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1a756307_1388ceb1",
         "filename": "appengine/findit/waterfall/flake/step_mapper.py",
         "patchSetId": 1
@@ -82,6 +130,30 @@
       "writtenOn": "2016-12-15T00:44:59Z",
       "side": 1,
       "message": "Same here.",
+      "range": {
+        "startLine": 55,
+        "startChar": 14,
+        "endLine": 55,
+        "endChar": 21
+      },
+      "revId": "ff4c20140b4510c50151a655185ac1aaa284b012",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dac82b9b_d67ca25f",
+        "filename": "appengine/findit/waterfall/flake/step_mapper.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2016-12-15T14:22:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1a756307_1388ceb1",
       "range": {
         "startLine": 55,
         "startChar": 14,
@@ -117,6 +189,30 @@
     },
     {
       "key": {
+        "uuid": "dac82b9b_f6f55ed2",
+        "filename": "appengine/findit/waterfall/flake/step_mapper.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2016-12-15T14:22:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1a756307_b3261adc",
+      "range": {
+        "startLine": 221,
+        "startChar": 2,
+        "endLine": 222,
+        "endChar": 55
+      },
+      "revId": "ff4c20140b4510c50151a655185ac1aaa284b012",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1a756307_53196691",
         "filename": "appengine/findit/waterfall/flake/step_mapper.py",
         "patchSetId": 1
@@ -128,6 +224,30 @@
       "writtenOn": "2016-12-15T00:44:59Z",
       "side": 1,
       "message": "Shouldn\u0027t this be handled by the step metadata?",
+      "range": {
+        "startLine": 306,
+        "startChar": 2,
+        "endLine": 310,
+        "endChar": 50
+      },
+      "revId": "ff4c20140b4510c50151a655185ac1aaa284b012",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dac82b9b_36e4f620",
+        "filename": "appengine/findit/waterfall/flake/step_mapper.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 310,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2016-12-15T14:22:37Z",
+      "side": 1,
+      "message": "Modified code. Noted after this change, we will request for step_metadata regardless if the step is from CQ or waterfall.",
+      "parentUuid": "1a756307_53196691",
       "range": {
         "startLine": 306,
         "startChar": 2,
