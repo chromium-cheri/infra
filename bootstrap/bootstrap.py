@@ -16,7 +16,7 @@ import tempfile
 import time
 
 from util import STORAGE_URL, OBJECT_URL, LOCAL_STORAGE_PATH, LOCAL_OBJECT_URL
-from util import read_deps, merge_deps, print_deps, platform_tag
+from util import filter_deps, read_deps, merge_deps, print_deps, platform_tag
 
 LOGGER = logging.getLogger(__name__)
 
@@ -279,8 +279,38 @@ def main(args):
   opts = parser.parse_args(args)
   opts.deps_file = opts.deps_file or [os.path.join(ROOT, 'bootstrap/deps.pyl')]
 
-  deps = merge_deps(opts.deps_file)
+  # Skip deps not available for this flavor of Python interpreter.
+  #
+  # Possible platform names:
+  #   macosx_x86_64
+  #   linux_i686
+  #   linux_x86_64
+  #   windows_i686
+  #   windows_x86_64
+  if sys.platform.startswith('linux'):
+    osname = 'linux'
+  elif sys.platform == 'darwin':
+    osname = 'macosx'
+  elif sys.platform == 'win32':
+    osname = 'windows'
+  else:
+    osname = sys.platform
+  if sys.maxsize == (2 ** 31) - 1:
+    bitness = 'i686'
+  else:
+    bitness = 'x86_64'
+  plat = '%s_%s' % (osname, bitness)
+
+  deps, kicked = filter_deps(merge_deps(opts.deps_file), plat)
   activate_env(opts.env_path, deps, opts.quiet, opts.run_within_virtualenv)
+
+  if not opts.quiet and kicked:
+    print '---------------------------'
+    print 'WARNING! WARNING! WARNING! '
+    print '---------------------------'
+    print 'The following deps were skipped, they are not available on %s' % plat
+    for pkg, dep in sorted(kicked.iteritems()):
+      print '  * %s (%s)' % (pkg, dep['version'])
 
 
 if __name__ == '__main__':
