@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "1a756307_b982799b",
+        "filename": "go/src/infra/tricium/service/common/common.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2016-12-15T03:15:37Z",
+      "side": 1,
+      "message": "Is it used anywhere?",
+      "range": {
+        "startLine": 18,
+        "startChar": 12,
+        "endLine": 18,
+        "endChar": 18
+      },
+      "revId": "f648d97615280d4934031647f4b650f66e516834",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1a756307_3fccb77b",
         "filename": "go/src/infra/tricium/service/common/common.go",
         "patchSetId": 10
@@ -25,6 +48,103 @@
     },
     {
       "key": {
+        "uuid": "1a756307_38bda80b",
+        "filename": "go/src/infra/tricium/service/common/pipeline/pipeline.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2016-12-15T03:15:37Z",
+      "side": 1,
+      "message": "why trailing comma?",
+      "range": {
+        "startLine": 23,
+        "startChar": 22,
+        "endLine": 23,
+        "endChar": 27
+      },
+      "revId": "f648d97615280d4934031647f4b650f66e516834",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1a756307_98ccdccb",
+        "filename": "go/src/infra/tricium/service/common/pipeline/pipeline.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2016-12-15T03:15:37Z",
+      "side": 1,
+      "message": "Same, use constructor.",
+      "revId": "f648d97615280d4934031647f4b650f66e516834",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1a756307_38a4c8ef",
+        "filename": "go/src/infra/tricium/service/common/pipeline/pipeline.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2016-12-15T03:15:37Z",
+      "side": 1,
+      "message": "comma separated files? I don\u0027t like that, that will cause pain in a few years because a file had a comma in its name.",
+      "revId": "f648d97615280d4934031647f4b650f66e516834",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1a756307_99c21ded",
+        "filename": "go/src/infra/tricium/service/common/pipeline/pipeline.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2016-12-15T03:15:37Z",
+      "side": 1,
+      "message": "Most of these are obvious, it\u0027s fine to not document them all IMHO, especially when it\u0027s not adding notes about the gotchas.\n\nFor example, can files include \"./\" prefix? On Windows, should it use / or \\? Is short git ref allowed? That\u0027s what I\u0027d like to see more.",
+      "range": {
+        "startLine": 128,
+        "startChar": 0,
+        "endLine": 128,
+        "endChar": 1
+      },
+      "revId": "f648d97615280d4934031647f4b650f66e516834",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1a756307_59734506",
+        "filename": "go/src/infra/tricium/service/common/pipeline/pipeline.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2016-12-15T03:15:37Z",
+      "side": 1,
+      "message": "either always include the id in the errors returned by this function or never. I\u0027d recommend to include it.",
+      "revId": "f648d97615280d4934031647f4b650f66e516834",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1a756307_5fd1730e",
         "filename": "go/src/infra/tricium/service/common/track/track.go",
         "patchSetId": 10
@@ -42,6 +162,23 @@
         "endLine": 50,
         "endChar": 1
       },
+      "revId": "f648d97615280d4934031647f4b650f66e516834",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1a756307_997dbdd3",
+        "filename": "go/src/infra/tricium/service/common/track/track.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2016-12-15T03:15:37Z",
+      "side": 1,
+      "message": "what\u0027s invalid as a name? Do you validate it?",
       "revId": "f648d97615280d4934031647f4b650f66e516834",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
