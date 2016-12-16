@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9a5073f1_9af3717e",
+        "filename": "appengine/findit/first_party/logdog/__init__.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2016-12-16T06:28:11Z",
+      "side": 1,
+      "message": "Why we want this here?",
+      "range": {
+        "startLine": 5,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 41
+      },
+      "revId": "a86bc41ed6fb2d46d84604b979ef8bd9643b4a44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9a5073f1_faf2bd76",
+        "filename": "appengine/findit/waterfall/flake/step_mapper.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2016-12-16T06:28:11Z",
+      "side": 1,
+      "message": "To be more explicit, why this hack? We need a comment to explain here.",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 59
+      },
+      "revId": "a86bc41ed6fb2d46d84604b979ef8bd9643b4a44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9a5073f1_3a05257b",
+        "filename": "appengine/findit/waterfall/flake/step_mapper.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2016-12-16T06:28:11Z",
+      "side": 1,
+      "message": "This is easy to understand, and could be removed.",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 46
+      },
+      "revId": "a86bc41ed6fb2d46d84604b979ef8bd9643b4a44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9a5073f1_5a02e973",
+        "filename": "appengine/findit/waterfall/flake/step_mapper.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2016-12-16T06:28:11Z",
+      "side": 1,
+      "message": "Does this function need to know about such details ?",
+      "range": {
+        "startLine": 52,
+        "startChar": 2,
+        "endLine": 54,
+        "endChar": 32
+      },
+      "revId": "a86bc41ed6fb2d46d84604b979ef8bd9643b4a44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9a5073f1_fa6d5d42",
+        "filename": "appengine/findit/waterfall/flake/step_mapper.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2016-12-16T06:28:11Z",
+      "side": 1,
+      "message": "Is it now waterfall_mastername or still wf_mastername?",
+      "range": {
+        "startLine": 240,
+        "startChar": 38,
+        "endLine": 240,
+        "endChar": 51
+      },
+      "revId": "a86bc41ed6fb2d46d84604b979ef8bd9643b4a44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
