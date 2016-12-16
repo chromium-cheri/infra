@@ -254,6 +254,24 @@
     },
     {
       "key": {
+        "uuid": "3acce7f8_66b9eea8",
+        "filename": "go/src/infra/tricium/service/common/pipeline/pipeline.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1159394
+      },
+      "writtenOn": "2016-12-16T08:57:04Z",
+      "side": 1,
+      "message": "Wise words. I\u0027ll review restrictions.\n\nFor paths, one requests can result in runs on multiple platforms (depending on project config). Is it reasonable to require paths on the form \u0027/path/from/root/of/repo\u0027 and then convert on platforms when needed (letting that path format be the format used through out Tricium). This would require paths to be translated by, for instance, windows workers (when reading from the Tricium data type, and when writing to a Tricium data type).",
+      "parentUuid": "1a756307_e2d276e8",
+      "revId": "f648d97615280d4934031647f4b650f66e516834",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1a756307_59734506",
         "filename": "go/src/infra/tricium/service/common/pipeline/pipeline.go",
         "patchSetId": 10
@@ -500,6 +518,24 @@
       "side": 1,
       "message": "I don\u0027t understand, the hostname is always excluded from the pattern matching (?)",
       "parentUuid": "da790b40_ab6d0943",
+      "revId": "f648d97615280d4934031647f4b650f66e516834",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7ab57f43_505aac99",
+        "filename": "go/src/infra/tricium/service/dispatch.yaml",
+        "patchSetId": 10
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1159394
+      },
+      "writtenOn": "2016-12-16T08:57:04Z",
+      "side": 1,
+      "message": "This is what I gather from looking at https://cloud.google.com/appengine/docs/python/config/dispatchref and trying to add \u0027/launch*\u0027 with failure.",
+      "parentUuid": "1a756307_a2787e30",
       "revId": "f648d97615280d4934031647f4b650f66e516834",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
