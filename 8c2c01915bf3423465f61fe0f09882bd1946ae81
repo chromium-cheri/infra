@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9a5073f1_9177dc79",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2016-12-16T02:49:49Z",
+      "side": 1,
+      "message": "I think the \u0027wheels off PyPI\u0027 isn\u0027t relevant to this CL any more?",
+      "revId": "8c2c01915bf3423465f61fe0f09882bd1946ae81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9a5073f1_711ef825",
+        "filename": "bootstrap/deps.pyl",
+        "patchSetId": 3
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2016-12-16T02:49:49Z",
+      "side": 1,
+      "message": "maybe \u0027only_on\u0027?",
+      "revId": "8c2c01915bf3423465f61fe0f09882bd1946ae81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
