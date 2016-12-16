@@ -1041,6 +1041,8 @@ class SetStarForm(jsonfeed.JsonFeed):
     super(SetStarForm, self).AssertBasePermission(mr)
     issue = self.services.issue.GetIssueByLocalID(
         mr.cnxn, mr.project_id, mr.local_id)
+    print issue
+    print ")))))))))))))))))))))))))))))))))))))))))))))))))"
     if not self.CheckPerm(mr, permissions.SET_STAR, art=issue):
       raise permissions.PermissionException(
           'You are not allowed to star issues')

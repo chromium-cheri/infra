@@ -81,10 +81,6 @@ class HotlistIssues(servlet.Servlet):
                       'editor_permissions': ezt.boolean(editor_permissions),
                       'issue_tab_mode': 'issueList',
                       'grid_mode': ezt.boolean(mr.mode == 'grid'),
-                      'set_star_token': xsrf.GenerateToken(
-                          mr.auth.user_id, '/u/%s/hotlsits/%d%s.do' % (
-                              mr.viewed_username, mr.hotlist_id,
-                              urls.ISSUE_SETSTAR_JSON)),
                       'page_perms': page_perms,
                       'colspec': mr.col_spec,
                       'allow_rerank': ezt.boolean(allow_rerank),
@@ -128,6 +124,7 @@ class HotlistIssues(servlet.Servlet):
         'csv_link': '', # TODO(jojwang): fill in when done w/ hotlists CSV
         'preview_on_hover': (
             settings.enable_quick_edit and mr.auth.user_pb.preview_on_hover),
+        'set_star_token': '',
         'remove_issues_token': xsrf.GenerateToken(
             mr.auth.user_id,
             '/u/%s/hotlists/%s.do' % (mr.auth.user_id, mr.hotlist_id))
