@@ -102,6 +102,24 @@
     },
     {
       "key": {
+        "uuid": "9a5073f1_663ab4f7",
+        "filename": "go/src/infra/tricium/service/common/pipeline/pipeline.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2016-12-16T21:03:36Z",
+      "side": 1,
+      "message": "No, I\u0027m suggesting pRPC only for externally accessible API.\n\nThough I myself prefer the following pattern:\n1. Make an admin-only gRPC service with methods that implement most of the logic of what task queues and crons are supposed to do.\n2. Make task queue handlers (regular HTTP ones) parse http.Request and call corresponding gRPC methods directly (like regular method calls), then convert grpc.Error into http response.\n\nThat way I have structured documentation for internal API (*.proto with rpc definition), and can call it myself manually via RPC Explorer if I wish so.\n\nE.g. https://github.com/luci/luci-go/blob/master/tokenserver/appengine/frontend/main.go#L176\n\nI realize it may be more complicated in your case though (due to the dispatch.yaml and many different modules). So this approach is likely not worth it.",
+      "parentUuid": "3aa30717_8eccfb24",
+      "revId": "fc2facd7ee74b2d00bfa967ef81d1daeef0c7e96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1a756307_3c8832b2",
         "filename": "go/src/infra/tricium/service/reporter/handlers.go",
         "patchSetId": 12
