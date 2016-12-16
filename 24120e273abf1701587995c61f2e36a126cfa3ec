@@ -22,6 +22,41 @@
       "revId": "24120e273abf1701587995c61f2e36a126cfa3ec",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9a5073f1_80d300bb",
+        "filename": "appengine/monorail/features/hotlistissues.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2016-12-16T18:25:46Z",
+      "side": 1,
+      "message": "No, not already taken care of.  The permission checking in SetStarForm controls whether the staring action is processed by the server.  We need per-issue permission checking here to decide whether or not to offer the star icon.  If we always offer the icon, but it sometimes doesn\u0027t work, that will frustrate users.  However, since we almost never restrict setting stars, it can be left as a TODO for now.",
+      "parentUuid": "1a756307_a9193994",
+      "revId": "24120e273abf1701587995c61f2e36a126cfa3ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9a5073f1_4064b83a",
+        "filename": "appengine/monorail/static/js/tracker/render-hotlist-table.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2016-12-16T18:25:46Z",
+      "side": 1,
+      "message": "This docstring part should be deleted too.",
+      "revId": "24120e273abf1701587995c61f2e36a126cfa3ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
