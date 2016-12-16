@@ -25,6 +25,24 @@
     },
     {
       "key": {
+        "uuid": "7ab57f43_705d3090",
+        "filename": "go/src/infra/tricium/service/common/config/workflow.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1159394
+      },
+      "writtenOn": "2016-12-16T08:57:04Z",
+      "side": 1,
+      "message": "Yes. I\u0027ll review how I can use the proto specs here.",
+      "parentUuid": "1a756307_7cbb8aa7",
+      "revId": "fc2facd7ee74b2d00bfa967ef81d1daeef0c7e96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1a756307_9c64c660",
         "filename": "go/src/infra/tricium/service/common/pipeline/pipeline.go",
         "patchSetId": 12
@@ -48,6 +66,24 @@
     },
     {
       "key": {
+        "uuid": "7ab57f43_10502478",
+        "filename": "go/src/infra/tricium/service/common/pipeline/pipeline.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1159394
+      },
+      "writtenOn": "2016-12-16T08:57:04Z",
+      "side": 1,
+      "message": "Using pRPC sounds like a good idea and I think that makes sense for the main service requests. Are you also proposing to use it for launch requests, which are sent to the internal launcher module queue (same question for other internal modules: driver, reporter)?",
+      "parentUuid": "1a756307_9c64c660",
+      "revId": "fc2facd7ee74b2d00bfa967ef81d1daeef0c7e96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1a756307_3c8832b2",
         "filename": "go/src/infra/tricium/service/reporter/handlers.go",
         "patchSetId": 12
@@ -65,6 +101,24 @@
         "endLine": 68,
         "endChar": 46
       },
+      "revId": "fc2facd7ee74b2d00bfa967ef81d1daeef0c7e96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9ab4f348_f12008c4",
+        "filename": "go/src/infra/tricium/service/reporter/handlers.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1159394
+      },
+      "writtenOn": "2016-12-16T08:57:04Z",
+      "side": 1,
+      "message": "Yes, probably. Will refactor and ping.",
+      "parentUuid": "1a756307_3c8832b2",
       "revId": "fc2facd7ee74b2d00bfa967ef81d1daeef0c7e96",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
