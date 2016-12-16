@@ -16,6 +16,24 @@
       "revId": "0874824e21a5363a7725baf7c1335cf9e1817ab9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9a5073f1_7dd082e0",
+        "filename": "bootstrap/ingest_pypi_wheels.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2016-12-16T23:24:17Z",
+      "side": 1,
+      "message": "renamed to \u0027get_file_sha1\u0027.",
+      "parentUuid": "9a5073f1_11ea0cf2",
+      "revId": "0874824e21a5363a7725baf7c1335cf9e1817ab9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
