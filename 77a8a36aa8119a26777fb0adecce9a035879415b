@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1a756307_a62329bd",
+        "filename": "infra/tools/cq_stats/cq_stats.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 510,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2016-12-16T00:32:46Z",
+      "side": 1,
+      "message": "verified it produces same results by running this: https://paste.googleplex.com/5062476089524224",
+      "range": {
+        "startLine": 510,
+        "startChar": 4,
+        "endLine": 510,
+        "endChar": 15
+      },
+      "revId": "77a8a36aa8119a26777fb0adecce9a035879415b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
