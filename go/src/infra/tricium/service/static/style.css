@@ -10,12 +10,6 @@ legend {
   font-size: 20px;
   font-weight: bold;
 }
-label.field {
-  text-align: right;
-  width: 100px;
-  float: left;
-  font-weight: bold;
-}
 fieldset p {
   padding: 5px;
 }
@@ -28,7 +22,6 @@ input.textbox-400 {
 div.fieldSet {
   border: solid black thin;
   width: 600px;
-  background-color: rgba(255, 255, 0, 0.5);
 }
 input.button {
   font-size: 16px;
