@@ -76,6 +76,7 @@ HOTLIST_ISSUES = ''
 HOTLIST_PEOPLE = '/people'
 HOTLIST_DETAIL = '/details'
 HOTLIST_RERANK_JSON = '/rerank'
+HOTLIST_ISSUE_SETSTAR_JSON = '/setstar'
 
 # URLs of issue tracker project pages
 ISSUE_LIST = '/issues/list'

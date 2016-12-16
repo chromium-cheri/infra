@@ -23,6 +23,7 @@ from framework import framework_views
 from framework import grid_view_helpers
 from framework import template_helpers
 from framework import urls
+from framework import jsonfeed
 from framework import xsrf
 from services import features_svc
 from tracker import tracker_bizobj
@@ -82,9 +83,9 @@ class HotlistIssues(servlet.Servlet):
                       'issue_tab_mode': 'issueList',
                       'grid_mode': ezt.boolean(mr.mode == 'grid'),
                       'set_star_token': xsrf.GenerateToken(
-                          mr.auth.user_id, '/u/%s/hotlsits/%d%s.do' % (
+                          mr.auth.user_id, '/u/%s/hotlists/%d%s.do' % (
                               mr.viewed_username, mr.hotlist_id,
-                              urls.ISSUE_SETSTAR_JSON)),
+                              urls.HOTLIST_ISSUE_SETSTAR_JSON)),
                       'page_perms': page_perms,
                       'colspec': mr.col_spec,
                       'allow_rerank': ezt.boolean(allow_rerank),
