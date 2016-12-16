@@ -361,15 +361,31 @@ func TestBasicFailure(t *testing.T) {
 
 func TestGetTestSuite(t *testing.T) {
 	Convey("GetTestSuite", t, func() {
-		s := &messages.Step{
-			Name: "thing_tests",
+		s := &messages.BuildStep{
+			Step: &messages.Step{
+				Name: "thing_tests",
+			},
+		}
+		url, err := url.Parse("https://build.chromium.org/p/chromium.linux")
+		So(err, ShouldBeNil)
+		s.Master = &messages.MasterLocation{
+			URL: *url,
 		}
 		Convey("basic", func() {
 			So(GetTestSuite(s), ShouldEqual, "thing_tests")
 		})
 		Convey("with suffixes", func() {
-			s.Name = "thing_tests on Intel GPU on Linux"
+			s.Step.Name = "thing_tests on Intel GPU on Linux"
 			So(GetTestSuite(s), ShouldEqual, "thing_tests")
+		})
+		Convey("with suffixes, on perf", func() {
+			url, err := url.Parse("https://build.chromium.org/p/chromium.perf")
+			So(err, ShouldBeNil)
+			s.Master = &messages.MasterLocation{
+				URL: *url,
+			}
+			s.Step.Name = "battor.power_cases on Intel GPU on Linux"
+			So(GetTestSuite(s), ShouldEqual, "battor.power_cases")
 		})
 	})
 }
