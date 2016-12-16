@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1a756307_a9193994",
+        "filename": "appengine/monorail/features/hotlistissues.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1167775
+      },
+      "writtenOn": "2016-12-16T01:42:46Z",
+      "side": 1,
+      "message": "This TODO was added as a result of this conversation: https://chromium-review.googlesource.com/c/417409/6/appengine/monorail/features/hotlistissues.py#68\n\nBut I\u0027ve realized that the process of starring and unstarring issues in any list (hotlist or project) goes through \nthe SetStarForm class in issuedetail.py, which checks the permissions of the user with the project and issue. So it seems like this TODO is already taken care of?",
+      "range": {
+        "startLine": 71,
+        "startChar": 4,
+        "endLine": 72,
+        "endChar": 43
+      },
+      "revId": "24120e273abf1701587995c61f2e36a126cfa3ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
