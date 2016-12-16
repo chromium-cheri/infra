@@ -111,16 +111,23 @@
             Flaky Failures*
           </div>
           <paper-tooltip for="flaky-failures-header" animation-delay="0">
-            This is a lower bound since we ignore runs where all tries fail,
-            because we can not determine whether test failures in them are
-            caused by flaky or realible failures.
+            This column shows an estimate of the total number of flaky failures
+            out of total tries. Note that we do not account for flaky failures
+            in runs where all (re-)tries a test have failed since we can not
+            distinguish them from reliable failures on CQ. Therefore, in
+            practice, this number will always be a lower-bound for the actual
+            number of flaky failures. Also tests that have many flaky failures
+            will also have more tries, since they are re-tried more frequently.
           </paper-tooltip>
           <div class="test-stats" id="flakiness-header">
             Flakiness*
           </div>
           <paper-tooltip for="flakiness-header" animation-delay="0">
-            Estimated true flakiness of a test corrected for ignored flaky
-            failures in runs where all tries failed.
+            This is an estimate of the probability of a test to fail. It is
+            based on the estimated number of flaky failures and total tries, but
+            it is also statistically corrected for missing flaky failures. For
+            more, details please see the
+            <a href="https://docs.google.com/document/d/1g587hOo4KySenWGNzZnItINI7zFP8hsNDn_CyhQ6X5Q#heading=h.pxq4v6o23v5v">flakiness for individual tests<a/>.
           </paper-tooltip>
         </div>
         <template is="dom-repeat" items="[[_data]]" as="test">
