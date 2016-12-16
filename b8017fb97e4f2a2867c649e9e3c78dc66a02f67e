@@ -589,6 +589,24 @@
     },
     {
       "key": {
+        "uuid": "9a5073f1_da16d9bf",
+        "filename": "appengine/findit/waterfall/flake/step_mapper.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2016-12-16T06:28:11Z",
+      "side": 1,
+      "message": "To be more explicit:\nAt #106 we don\u0027t assume ``logs`` is a list and we do a check at #107.\nHere at #111, we don\u0027t check that ``datagram`` is a dict, but just assume that it is a dict with ``data`` as a key.",
+      "parentUuid": "5a88bba4_ffaf1f30",
+      "revId": "b8017fb97e4f2a2867c649e9e3c78dc66a02f67e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9a5073f1_74d8a680",
         "filename": "appengine/findit/waterfall/flake/step_mapper.py",
         "patchSetId": 4
