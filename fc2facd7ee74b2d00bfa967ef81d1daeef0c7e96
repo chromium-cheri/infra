@@ -84,6 +84,24 @@
     },
     {
       "key": {
+        "uuid": "3aa30717_8eccfb24",
+        "filename": "go/src/infra/tricium/service/common/pipeline/pipeline.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1159394
+      },
+      "writtenOn": "2016-12-16T12:26:01Z",
+      "side": 1,
+      "message": "For example, could https://github.com/luci/luci-go/blob/master/tokenserver/appengine/machinetoken/rpc_mint_machine_token.go#L60 be the handler for a queue where tasks are added using taskqueue.Add (https://cs.chromium.org/chromium/infra/go/src/infra/tricium/service/default/handlers.go?l\u003d97) ? The signature for the queue handler is quite different (https://cs.chromium.org/chromium/infra/go/src/infra/tricium/service/launcher/handlers.go?rcl\u003d0\u0026l\u003d21) taking http.ResponseWriter and http.Request.",
+      "parentUuid": "7ab57f43_10502478",
+      "revId": "fc2facd7ee74b2d00bfa967ef81d1daeef0c7e96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1a756307_3c8832b2",
         "filename": "go/src/infra/tricium/service/reporter/handlers.go",
         "patchSetId": 12
