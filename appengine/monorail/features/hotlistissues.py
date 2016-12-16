@@ -81,10 +81,7 @@ class HotlistIssues(servlet.Servlet):
                       'editor_permissions': ezt.boolean(editor_permissions),
                       'issue_tab_mode': 'issueList',
                       'grid_mode': ezt.boolean(mr.mode == 'grid'),
-                      'set_star_token': xsrf.GenerateToken(
-                          mr.auth.user_id, '/u/%s/hotlsits/%d%s.do' % (
-                              mr.viewed_username, mr.hotlist_id,
-                              urls.ISSUE_SETSTAR_JSON)),
+                      'set_star_token': '', # needed for shared ezt templates.
                       'page_perms': page_perms,
                       'colspec': mr.col_spec,
                       'allow_rerank': ezt.boolean(allow_rerank),
