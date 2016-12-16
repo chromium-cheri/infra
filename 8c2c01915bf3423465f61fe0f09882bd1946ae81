@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "9a5073f1_7d5de28f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2016-12-16T23:29:21Z",
+      "side": 1,
+      "message": "Why?\n\nThe CL description says basically \"We are using PyPI wheels now. PyPI doesn\u0027t have wheels for all platforms. So we skip some platforms.\"",
+      "parentUuid": "9a5073f1_9177dc79",
+      "revId": "8c2c01915bf3423465f61fe0f09882bd1946ae81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9a5073f1_711ef825",
         "filename": "bootstrap/deps.pyl",
         "patchSetId": 3
@@ -30,6 +48,24 @@
       "writtenOn": "2016-12-16T02:49:49Z",
       "side": 1,
       "message": "maybe \u0027only_on\u0027?",
+      "revId": "8c2c01915bf3423465f61fe0f09882bd1946ae81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9a5073f1_bd458ab9",
+        "filename": "bootstrap/deps.pyl",
+        "patchSetId": 3
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2016-12-16T23:29:21Z",
+      "side": 1,
+      "message": "Done. Whatever.",
+      "parentUuid": "9a5073f1_711ef825",
       "revId": "8c2c01915bf3423465f61fe0f09882bd1946ae81",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
