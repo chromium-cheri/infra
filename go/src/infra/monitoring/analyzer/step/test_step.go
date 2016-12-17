@@ -203,6 +203,7 @@ func getTestNames(ctx context.Context, f *messages.BuildStep) (string, []string,
 	}
 
 	if len(failedTests) > maxFailedTests {
+		sort.Strings(failedTests) // For reliable testing
 		logging.Errorf(ctx, "Too many failed tests (%d) to put in the resulting json.", len(failedTests))
 		failedTests = append(failedTests[:maxFailedTests], tooManyFailuresText)
 	}
