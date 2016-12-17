@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9a5073f1_10cafd3e",
+        "filename": "appengine/monorail/registerpages.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2016-12-17T00:30:50Z",
+      "side": 1,
+      "message": "Let\u0027s allow dots in hotlist names.  I have a feeling that people are going to want to include software version numbers in hotlist names.",
+      "revId": "60735453e3a82b403bcc1570ac257c29bb488615",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
