@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9a5073f1_3d099ae1",
+        "filename": "appengine/monorail/features/hotlistissues.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1167775
+      },
+      "writtenOn": "2016-12-17T00:18:54Z",
+      "side": 1,
+      "message": "Editor may not be owner, so url should use viewed_user_auth which should be the hotlist owner\u0027s id",
+      "range": {
+        "startLine": 145,
+        "startChar": 13,
+        "endLine": 145,
+        "endChar": 41
+      },
+      "revId": "3cc65dbcfb0274ffecbb35fbda9714b566ba865d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
