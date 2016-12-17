@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9a5073f1_50ac856b",
+        "filename": "go/src/infra/monitoring/analyzer/step/device.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2016-12-17T00:32:56Z",
+      "side": 1,
+      "message": "Reading this, I would assume that any time I see \"Device ID\", it would be interchangeable with \"Bot ID\" - is that the case? should this be called getDeviceID instead?",
+      "range": {
+        "startLine": 18,
+        "startChar": 12,
+        "endLine": 18,
+        "endChar": 21
+      },
+      "revId": "4b00f493b640823f96dc4af784fdb00808cbc0db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
