@@ -120,6 +120,24 @@
     },
     {
       "key": {
+        "uuid": "f71b4a68_5496cc2b",
+        "filename": "go/src/infra/tricium/service/common/pipeline/pipeline.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1159394
+      },
+      "writtenOn": "2016-12-19T11:24:21Z",
+      "side": 1,
+      "message": "I refactored some more and added a service API (moving proto\u0027s out to a separate api structure in the process). \n\nI think it makes sense to implement the service and switch to luci in one CL, but after this one (which is already quite big). I think it might be useful to move the module APIs into proto service definitions as part of the admin api (put the workflow config there for now as that is internal). I\u0027ll look at that in a follow up CL, maybe in the LUCI migration CL.",
+      "parentUuid": "9a5073f1_663ab4f7",
+      "revId": "fc2facd7ee74b2d00bfa967ef81d1daeef0c7e96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1a756307_3c8832b2",
         "filename": "go/src/infra/tricium/service/reporter/handlers.go",
         "patchSetId": 12
