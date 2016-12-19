@@ -272,6 +272,24 @@
     },
     {
       "key": {
+        "uuid": "9a5073f1_e94e703b",
+        "filename": "go/src/infra/tricium/service/common/pipeline/pipeline.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2016-12-19T16:37:20Z",
+      "side": 1,
+      "message": "If paths need to be OS agnostic, use \u0027/\u0027 then translate upon use. That\u0027s good, just make sure it\u0027s clear and enforced (e.g. trying to use \u0027\\\u0027 will cause an error).",
+      "parentUuid": "3acce7f8_66b9eea8",
+      "revId": "f648d97615280d4934031647f4b650f66e516834",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1a756307_59734506",
         "filename": "go/src/infra/tricium/service/common/pipeline/pipeline.go",
         "patchSetId": 10
