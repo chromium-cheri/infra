@@ -154,6 +154,24 @@
     },
     {
       "key": {
+        "uuid": "9a5073f1_bfff393b",
+        "filename": "go/src/infra/tricium/appengine/common/pipeline/pipeline.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2016-12-19T20:46:06Z",
+      "side": 1,
+      "message": "I had meant \"%# v\" but the actual difference is minimal.\nhttps://play.golang.org/p/59pYVn7R0R\n\nI took it from https://godoc.org/github.com/kr/pretty but overall, \"%#v\" is appropriate here so don\u0027t bother.",
+      "parentUuid": "f71b4a68_9410e470",
+      "revId": "34b28e05ae12fbbaa29ab8c8102344822afac280",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9a5073f1_09d65410",
         "filename": "go/src/infra/tricium/appengine/common/pipeline/pipeline.go",
         "patchSetId": 15
@@ -189,6 +207,24 @@
       "side": 1,
       "message": "In this case, there is a cast later to DriverRequestKind. Is there a way to get that into that densified expression?",
       "parentUuid": "9a5073f1_09d65410",
+      "revId": "34b28e05ae12fbbaa29ab8c8102344822afac280",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9a5073f1_ff638155",
+        "filename": "go/src/infra/tricium/appengine/common/pipeline/pipeline.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2016-12-19T20:46:06Z",
+      "side": 1,
+      "message": "Ah no, ignore.",
+      "parentUuid": "5742564d_af61391c",
       "revId": "34b28e05ae12fbbaa29ab8c8102344822afac280",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -359,6 +395,24 @@
     },
     {
       "key": {
+        "uuid": "9a5073f1_5f53ad86",
+        "filename": "go/src/infra/tricium/appengine/common/track/track.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2016-12-19T20:46:06Z",
+      "side": 1,
+      "message": "ok then what about removing State from this entity so then it is never mutated? Maybe it is not a big deal here because the update rate is low anyway.",
+      "parentUuid": "1728de81_4d465976",
+      "revId": "34b28e05ae12fbbaa29ab8c8102344822afac280",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9a5073f1_09d1f40f",
         "filename": "go/src/infra/tricium/appengine/common/track/track.go",
         "patchSetId": 15
@@ -435,6 +489,24 @@
     },
     {
       "key": {
+        "uuid": "9a5073f1_7f507179",
+        "filename": "go/src/infra/tricium/appengine/common/track/track.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2016-12-19T20:46:06Z",
+      "side": 1,
+      "message": "lgtm",
+      "parentUuid": "5742564d_8f5e755a",
+      "revId": "34b28e05ae12fbbaa29ab8c8102344822afac280",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9a5073f1_84878bf9",
         "filename": "go/src/infra/tricium/appengine/common/track/track.go",
         "patchSetId": 15
@@ -505,6 +577,24 @@
       "side": 1,
       "message": "One analyzer may have several workers, e.g., clang tidy on windows and on linux. The results of those workers should be merged into one list of results for the analyzer. The plan is to use that common analyzer parent as the parent for the merged results. It also provides a point where over all analyzer progress can be tracked.",
       "parentUuid": "9a5073f1_048abbff",
+      "revId": "34b28e05ae12fbbaa29ab8c8102344822afac280",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9a5073f1_bf5ad996",
+        "filename": "go/src/infra/tricium/appengine/common/track/track.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2016-12-19T20:46:06Z",
+      "side": 1,
+      "message": "Ok, I was thinking that multiple Analyzer entity would be created, one for clang-tidy-win, one for clang-tidy-linux.\n\nI don\u0027t mind so you can ignore.",
+      "parentUuid": "f71b4a68_94e9043b",
       "revId": "34b28e05ae12fbbaa29ab8c8102344822afac280",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -657,6 +747,218 @@
       "side": 1,
       "message": "Done",
       "parentUuid": "9a5073f1_849eab3b",
+      "revId": "34b28e05ae12fbbaa29ab8c8102344822afac280",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f7498a7c_c4833e57",
+        "filename": "go/src/infra/tricium/appengine/tracker/handlers.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2016-12-19T20:46:06Z",
+      "side": 1,
+      "message": "m[-1] will return nil, which will cause a panic. Better to handle explicitly.",
+      "range": {
+        "startLine": 53,
+        "startChar": 7,
+        "endLine": 53,
+        "endChar": 8
+      },
+      "revId": "34b28e05ae12fbbaa29ab8c8102344822afac280",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9a5073f1_dfc79dfe",
+        "filename": "go/src/infra/tricium/appengine/tracker/handlers.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2016-12-19T20:46:06Z",
+      "side": 1,
+      "message": "https://godoc.org/github.com/luci/gae is supposed to help with this. (You can switch over in a follow up since it\u0027s been long enough)",
+      "range": {
+        "startLine": 74,
+        "startChar": 12,
+        "endLine": 74,
+        "endChar": 21
+      },
+      "revId": "34b28e05ae12fbbaa29ab8c8102344822afac280",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9a5073f1_1fc205ef",
+        "filename": "go/src/infra/tricium/appengine/tracker/handlers.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2016-12-19T20:46:06Z",
+      "side": 1,
+      "message": "that should be done before the transaction, no need to run this string parsing code within the transaction.",
+      "revId": "34b28e05ae12fbbaa29ab8c8102344822afac280",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9a5073f1_5fdc8dce",
+        "filename": "go/src/infra/tricium/appengine/tracker/handlers.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2016-12-19T20:46:06Z",
+      "side": 1,
+      "message": "do the two GET-then-PUT concurrently. You can use two inner goroutines sharing the same context. (Actually you only need one as the other code path can run in the original goroutine)",
+      "range": {
+        "startLine": 108,
+        "startChar": 12,
+        "endLine": 108,
+        "endChar": 21
+      },
+      "revId": "34b28e05ae12fbbaa29ab8c8102344822afac280",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9a5073f1_1f7da5d0",
+        "filename": "go/src/infra/tricium/appengine/tracker/handlers.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2016-12-19T20:46:06Z",
+      "side": 1,
+      "message": "same; calculate these values before the transaction",
+      "range": {
+        "startLine": 125,
+        "startChar": 16,
+        "endLine": 125,
+        "endChar": 17
+      },
+      "revId": "34b28e05ae12fbbaa29ab8c8102344822afac280",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9a5073f1_9f7195fa",
+        "filename": "go/src/infra/tricium/appengine/tracker/handlers.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2016-12-19T20:46:06Z",
+      "side": 1,
+      "message": "Do you think it would be possible to not have to do the query inside the transaction? In particular, I\u0027m thinking about:\n- Gather all the children entity keys before the transaction\n- In the transaction, do a GetMulti() to gather all the entities at once.\n\nOtherwise, fetch all the entities at once to reduce the back and forth.",
+      "range": {
+        "startLine": 152,
+        "startChar": 7,
+        "endLine": 152,
+        "endChar": 16
+      },
+      "revId": "34b28e05ae12fbbaa29ab8c8102344822afac280",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9a5073f1_1f94c5ce",
+        "filename": "go/src/infra/tricium/appengine/tracker/handlers.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2016-12-19T20:46:06Z",
+      "side": 1,
+      "message": "Strictly speaking, this query doesn\u0027t need to be done in the transaction. This can be done afterward, as doing a GET is consistent. This is fine as long as the following assumption is true:\n- No Analyzer is added under a Run after it has started.\n\nAlso, you could keep a cache in the Run entity so you don\u0027t need to query each of them.",
+      "range": {
+        "startLine": 163,
+        "startChar": 11,
+        "endLine": 163,
+        "endChar": 14
+      },
+      "revId": "34b28e05ae12fbbaa29ab8c8102344822afac280",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9a5073f1_bf601916",
+        "filename": "go/src/infra/tricium/appengine/tracker/handlers.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2016-12-19T20:46:06Z",
+      "side": 1,
+      "message": "another option is:\nam :\u003d map[string]*analyzerWorker{}",
+      "revId": "34b28e05ae12fbbaa29ab8c8102344822afac280",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9a5073f1_1f2685e6",
+        "filename": "go/src/infra/tricium/appengine/tracker/handlers.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2016-12-19T20:46:06Z",
+      "side": 1,
+      "message": "SplitN(w.Name, \"_\", 2)",
+      "revId": "34b28e05ae12fbbaa29ab8c8102344822afac280",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9a5073f1_5f0bad49",
+        "filename": "go/src/infra/tricium/appengine/tracker/handlers.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 273,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2016-12-19T20:46:06Z",
+      "side": 1,
+      "message": "I\u0027d recommend using one large PutMulti() instead of serializing all the DB operations.",
+      "range": {
+        "startLine": 273,
+        "startChar": 16,
+        "endLine": 273,
+        "endChar": 25
+      },
       "revId": "34b28e05ae12fbbaa29ab8c8102344822afac280",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
