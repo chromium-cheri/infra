@@ -1,0 +1,359 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9a5073f1_a9354894",
+        "filename": "go/src/infra/tricium/api/v1/tricium.proto",
+        "patchSetId": 15
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2016-12-19T17:13:18Z",
+      "side": 1,
+      "message": "optional style nit: I see \"The\" used at many places as the prefix of a description. This is not needed IMHO.",
+      "revId": "34b28e05ae12fbbaa29ab8c8102344822afac280",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9a5073f1_2904f8c7",
+        "filename": "go/src/infra/tricium/appengine/common/pipeline/pipeline.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2016-12-19T17:13:18Z",
+      "side": 1,
+      "message": "worth adding an empty line in between",
+      "range": {
+        "startLine": 27,
+        "startChar": 1,
+        "endLine": 27,
+        "endChar": 2
+      },
+      "revId": "34b28e05ae12fbbaa29ab8c8102344822afac280",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9a5073f1_690600d1",
+        "filename": "go/src/infra/tricium/appengine/common/pipeline/pipeline.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2016-12-19T17:13:18Z",
+      "side": 1,
+      "message": "if p :\u003d v[\"path\"]; len(p) !\u003d 0 {\n  res.Path \u003d make([]string, len(p))\n  copy(res.Path, p)\n}\n\n?\nThat reduces heap fragmentation (and yes, this is totally a micro optimization) so it depends if this code path is going to be hit often or not. But since it\u0027s only one additional line I like to do it preemptively for consistency.",
+      "range": {
+        "startLine": 34,
+        "startChar": 1,
+        "endLine": 34,
+        "endChar": 2
+      },
+      "revId": "34b28e05ae12fbbaa29ab8c8102344822afac280",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9a5073f1_8913240c",
+        "filename": "go/src/infra/tricium/appengine/common/pipeline/pipeline.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2016-12-19T17:13:18Z",
+      "side": 1,
+      "message": "\"#% v\" may be helpful here, otherwise the string will be hard to understand.",
+      "revId": "34b28e05ae12fbbaa29ab8c8102344822afac280",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9a5073f1_09d65410",
+        "filename": "go/src/infra/tricium/appengine/common/pipeline/pipeline.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2016-12-19T17:13:18Z",
+      "side": 1,
+      "message": "optional style nit: For code paths like that, when err is already defined, you can do:\n\nif res.Kind, err \u003d strconv.Atoi(kind); err !\u003d nil {\n...\n\nthis slightly increase code density but that requires err to already be defined.",
+      "range": {
+        "startLine": 119,
+        "startChar": 8,
+        "endLine": 119,
+        "endChar": 9
+      },
+      "revId": "34b28e05ae12fbbaa29ab8c8102344822afac280",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9a5073f1_29db183a",
+        "filename": "go/src/infra/tricium/appengine/common/pipeline/pipeline.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2016-12-19T17:13:18Z",
+      "side": 1,
+      "message": "optional style nit: you can move this to line 173 to:\n\nres :\u003d \u0026TrackRequest{RunID:r}",
+      "range": {
+        "startLine": 163,
+        "startChar": 5,
+        "endLine": 163,
+        "endChar": 6
+      },
+      "revId": "34b28e05ae12fbbaa29ab8c8102344822afac280",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9a5073f1_69ed20d7",
+        "filename": "go/src/infra/tricium/appengine/common/pipeline/pipeline.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2016-12-19T17:13:18Z",
+      "side": 1,
+      "message": "This code is not 32 bits safe; you want to use strconv.ParseInt(runID, 10, 64) if you need 64 bits integers.",
+      "range": {
+        "startLine": 169,
+        "startChar": 11,
+        "endLine": 169,
+        "endChar": 18
+      },
+      "revId": "34b28e05ae12fbbaa29ab8c8102344822afac280",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9a5073f1_89ea44be",
+        "filename": "go/src/infra/tricium/appengine/common/pipeline/pipeline.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2016-12-19T17:13:18Z",
+      "side": 1,
+      "message": "use a\nswitch res.Kind {\n}\n\nstatement, so that a default: case is obvious to catch invalid (or not yet implemented) values.",
+      "range": {
+        "startLine": 179,
+        "startChar": 15,
+        "endLine": 179,
+        "endChar": 16
+      },
+      "revId": "34b28e05ae12fbbaa29ab8c8102344822afac280",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9a5073f1_c9c60c5c",
+        "filename": "go/src/infra/tricium/appengine/common/track/track.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2016-12-19T17:13:18Z",
+      "side": 1,
+      "message": "Could these properties be fetched from the (read-only) request entity instead? So that they wouldn\u0027t have to be stored here.",
+      "range": {
+        "startLine": 20,
+        "startChar": 8,
+        "endLine": 20,
+        "endChar": 15
+      },
+      "revId": "34b28e05ae12fbbaa29ab8c8102344822afac280",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9a5073f1_09d1f40f",
+        "filename": "go/src/infra/tricium/appengine/common/track/track.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2016-12-19T17:13:18Z",
+      "side": 1,
+      "message": "wdyt of Pending? That\u0027s the term used elsewhere.",
+      "range": {
+        "startLine": 34,
+        "startChar": 4,
+        "endLine": 34,
+        "endChar": 12
+      },
+      "revId": "34b28e05ae12fbbaa29ab8c8102344822afac280",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9a5073f1_e494d722",
+        "filename": "go/src/infra/tricium/appengine/common/track/track.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2016-12-19T17:13:18Z",
+      "side": 1,
+      "message": "I think I\u0027d prefer AnalyzerResult or something like that. The name is somewhat ambiguous otherwise.",
+      "revId": "34b28e05ae12fbbaa29ab8c8102344822afac280",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9a5073f1_84878bf9",
+        "filename": "go/src/infra/tricium/appengine/common/track/track.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2016-12-19T17:13:18Z",
+      "side": 1,
+      "message": "Analyzer is stored under Analyzer?\n\n\"Stored with \u0027Run\u0027 as parent.\" would be fine enough.",
+      "revId": "34b28e05ae12fbbaa29ab8c8102344822afac280",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9a5073f1_048abbff",
+        "filename": "go/src/infra/tricium/appengine/common/track/track.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2016-12-19T17:13:18Z",
+      "side": 1,
+      "message": "Why a different entity than Analyzer?",
+      "range": {
+        "startLine": 64,
+        "startChar": 9,
+        "endLine": 64,
+        "endChar": 10
+      },
+      "revId": "34b28e05ae12fbbaa29ab8c8102344822afac280",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9a5073f1_248fbf0f",
+        "filename": "go/src/infra/tricium/appengine/common/track/track.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2016-12-19T17:13:18Z",
+      "side": 1,
+      "message": "Is that the description of the request or the result?",
+      "range": {
+        "startLine": 72,
+        "startChar": 20,
+        "endLine": 72,
+        "endChar": 28
+      },
+      "revId": "34b28e05ae12fbbaa29ab8c8102344822afac280",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9a5073f1_44a4c38b",
+        "filename": "go/src/infra/tricium/appengine/common/track/track.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2016-12-19T17:13:18Z",
+      "side": 1,
+      "message": "Inputs are already available in the initial request, no need to duplicate data here (?)",
+      "range": {
+        "startLine": 74,
+        "startChar": 8,
+        "endLine": 74,
+        "endChar": 16
+      },
+      "revId": "34b28e05ae12fbbaa29ab8c8102344822afac280",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9a5073f1_a49baf4b",
+        "filename": "go/src/infra/tricium/appengine/common/track/track.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2016-12-19T17:13:18Z",
+      "side": 1,
+      "message": "I don\u0027t understand what this is.",
+      "revId": "34b28e05ae12fbbaa29ab8c8102344822afac280",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9a5073f1_849eab3b",
+        "filename": "go/src/infra/tricium/appengine/common/track/track.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2016-12-19T17:13:18Z",
+      "side": 1,
+      "message": "I prefer to save the server URL and the task id independently.",
+      "revId": "34b28e05ae12fbbaa29ab8c8102344822afac280",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
