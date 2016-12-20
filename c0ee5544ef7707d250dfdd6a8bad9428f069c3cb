@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d7a2c67b_efd62cdf",
+        "filename": "appengine/monorail/schema/tracker.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 724,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2016-12-20T21:24:31Z",
+      "side": 1,
+      "message": "Please use 2 blank lines before a top-level statement.\n\nAlso, add this to alter-table-log.txt.",
+      "revId": "c0ee5544ef7707d250dfdd6a8bad9428f069c3cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d7a2c67b_8f63f857",
+        "filename": "appengine/monorail/static/js/framework/framework-stars.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2016-12-20T21:24:31Z",
+      "side": 1,
+      "message": "This would be more clear if it was written out as an if-else chain:\nif (type \u003d\u003d \u0027hotlists\u0027) {\n      args[\u0027item\u0027] \u003d hotlistId;\n} else if (type \u003d\u003d \u0027project\u0027) {\n      args[\u0027item\u0027] \u003d projectName;\n} else {\n      args[\u0027item\u0027] \u003d userId;\n}",
+      "revId": "c0ee5544ef7707d250dfdd6a8bad9428f069c3cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d7a2c67b_0f4f08dd",
+        "filename": "appengine/monorail/templates/features/hotlist-issues-page.ezt",
+        "patchSetId": 1
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2016-12-20T21:24:31Z",
+      "side": 1,
+      "message": "Extra whitespace.",
+      "revId": "c0ee5544ef7707d250dfdd6a8bad9428f069c3cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d7a2c67b_6fa0fc44",
+        "filename": "appengine/monorail/templates/sitewide/user-profile-page.ezt",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2016-12-20T21:24:31Z",
+      "side": 1,
+      "message": "Good catch.",
+      "revId": "c0ee5544ef7707d250dfdd6a8bad9428f069c3cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
