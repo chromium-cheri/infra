@@ -64,6 +64,7 @@
 
 <form id='bulkremoveissues' method="POST" action="[hotlist_id].do">
 <input type="hidden" name="token" value="[remove_issues_token]">
+<input type="hidden" id="hotlist_view" name="hotlist_view_url" value="[hotlist.url]">
   <input type="hidden" id="bulk_remove_local_ids" name="remove_local_ids">
   <input type ="hidden" id="bulk_remove_value" name = "remove" value="false">
   <span id="addissuesspec" style="display:none; font-size:90%">
