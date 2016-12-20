@@ -1692,6 +1692,25 @@ class FeaturesService(object):
     hotlists_dict, _ = self.GetHotlistsByID(
         cnxn, [hotlist_id], use_cache=use_cache)
     return hotlists_dict[hotlist_id]
+
+  def UpdateHotlistRoles(
+      self, cnxn, hotlist_id, owner_ids, editor_ids, follower_ids):
+    hotlist = self.hotlists_by_id.get(hotlist_id)
+    if not hotlist:
+      raise features_svc.NoSuchHotlistException(
+          'Hotlist "%s" not found!' % hotlist_id)
+    hotlist.owner_ids = owner_ids
+    hotlist.editor_ids = editor_ids
+    hotlist.follower_ids = follower_ids
+
+  def GetURLOfHotlist(self, cnxn, hotlist, user_service):
+    owner_id = hotlist.owner_ids[0]  # only one owner allowed
+    owner = user_service.GetUser(cnxn, owner_id)
+    if owner.obscure_email:
+      return '/u/%d/hotlists/%s' % (owner_id, hotlist.name.replace(' ', '-'))
+    return (
+        '/u/%s/hotlists/%s' % (
+            owner.email, hotlist.name.replace(' ', '-')))
   # end of Hotlist functions
 
   def ExpungeSavedQueriesExecuteInProject(self, _cnxn, project_id):
