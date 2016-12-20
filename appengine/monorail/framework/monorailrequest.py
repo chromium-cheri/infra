@@ -707,7 +707,7 @@ def _ParsePathIdentifiers(path):
           if not match:
             raise InputException('Could not parse hotlist id or name')
           else:
-            hotlist_name = string
+            hotlist_name = string.lower()
 
     if split_path[0] == 'g':
       viewed_user_val = urllib.unquote(split_path[1])

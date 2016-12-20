@@ -565,3 +565,19 @@ class FeaturesServiceTest(unittest.TestCase):
         self.cnxn, 456, [555L],
         [(111L, 100), (222L, 200), (333L, 300)], commit=False)
     self.mox.VerifyAll()
+
+  def testGetURLOfHotlist(self):
+    user_service = fake.UserService()
+    user = user_service.TestAddUser('claremont@email.com', 432)
+    user.obscure_email = False
+    hotlist1 = fake.Hotlist(
+        hotlist_name='hotlist1', hotlist_id=123, owner_ids=[432])
+    self.features_service.hotlist_2lc.CacheItem(123, hotlist1)
+    url = self.features_service.GetURLOfHotlist(
+        self.cnxn, hotlist1, user_service)
+    self.assertEqual('/u/claremont@email.com/hotlists/hotlist1', url)
+
+    user.obscure_email = True
+    url = self.features_service.GetURLOfHotlist(
+        self.cnxn, hotlist1, user_service)
+    self.assertEqual('/u/432/hotlists/hotlist1', url)
