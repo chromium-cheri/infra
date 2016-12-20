@@ -414,12 +414,15 @@ func init() {
 	r.GET("/_cron/refresh/bugqueue/:label", basemw, refreshBugQueueHandler)
 	r.GET("/_cron/annotations/flush_old/", basemw, flushOldAnnotationsHandler)
 	r.GET("/_cron/annotations/refresh/", basemw, refreshAnnotationsHandler)
+	r.GET("/_cron/analyze/:tree", basemw, getAnalyzeHandler)
 	r.POST("/_/clientmon", basemw, postClientMonHandler)
 	r.POST("/_ah/push-handlers/milo", basemw, postMiloPubSubHandler)
 
 	// Ingore reqeuests from builder-alerts rather than 404.
 	r.GET("/alerts", gaemiddleware.BaseProd(), noopHandler)
 	r.POST("/alerts", gaemiddleware.BaseProd(), noopHandler)
+	r.GET("/status/poll", gaemiddleware.BaseProd(), noopHandler)
+	r.GET("/status", gaemiddleware.BaseProd(), noopHandler)
 
 	rootRouter := router.New()
 	rootRouter.GET("/*path", basemw, indexPage)
