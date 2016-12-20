@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "d7a2c67b_ef014ce9",
+        "filename": "go/src/infra/monitoring/client/gitiles.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2016-12-20T21:51:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d7a2c67b_cfd6d054",
+      "revId": "0ea8b73fbdab9b97bff2a3614c209dd4f3214d43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d7a2c67b_6fa55cec",
         "filename": "go/src/infra/monitoring/client/test/gititles.go",
         "patchSetId": 1
@@ -30,6 +48,24 @@
       "writtenOn": "2016-12-20T21:46:10Z",
       "side": 1,
       "message": "typo in the filename",
+      "revId": "0ea8b73fbdab9b97bff2a3614c209dd4f3214d43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d7a2c67b_cfafb0c4",
+        "filename": "go/src/infra/monitoring/client/test/gititles.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2016-12-20T21:51:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d7a2c67b_6fa55cec",
       "revId": "0ea8b73fbdab9b97bff2a3614c209dd4f3214d43",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
