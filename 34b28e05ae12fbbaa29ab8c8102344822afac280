@@ -172,6 +172,24 @@
     },
     {
       "key": {
+        "uuid": "973ccec1_b161a01c",
+        "filename": "go/src/infra/tricium/appengine/common/pipeline/pipeline.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1159394
+      },
+      "writtenOn": "2016-12-20T09:37:34Z",
+      "side": 1,
+      "message": "Was mostly referring to the inverted order, #% rather than %#, wasn\u0027t paying much attention to the space. See what you mean now, putting that away for future use.",
+      "parentUuid": "9a5073f1_bfff393b",
+      "revId": "34b28e05ae12fbbaa29ab8c8102344822afac280",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9a5073f1_09d65410",
         "filename": "go/src/infra/tricium/appengine/common/pipeline/pipeline.go",
         "patchSetId": 15
@@ -407,6 +425,24 @@
       "side": 1,
       "message": "ok then what about removing State from this entity so then it is never mutated? Maybe it is not a big deal here because the update rate is low anyway.",
       "parentUuid": "1728de81_4d465976",
+      "revId": "34b28e05ae12fbbaa29ab8c8102344822afac280",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f71b4a68_149294a4",
+        "filename": "go/src/infra/tricium/appengine/common/track/track.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1159394
+      },
+      "writtenOn": "2016-12-20T09:37:34Z",
+      "side": 1,
+      "message": "State is mutated later as the run is tracked, for example, from pending to launched. However, the request could be stored read-only as a child. Updating.",
+      "parentUuid": "9a5073f1_5f53ad86",
       "revId": "34b28e05ae12fbbaa29ab8c8102344822afac280",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -776,6 +812,24 @@
     },
     {
       "key": {
+        "uuid": "f71b4a68_54c12c92",
+        "filename": "go/src/infra/tricium/appengine/tracker/handlers.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1159394
+      },
+      "writtenOn": "2016-12-20T09:37:34Z",
+      "side": 1,
+      "message": "OK, switching to switch-case to also handle the unknown kind case.",
+      "parentUuid": "f7498a7c_c4833e57",
+      "revId": "34b28e05ae12fbbaa29ab8c8102344822afac280",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9a5073f1_dfc79dfe",
         "filename": "go/src/infra/tricium/appengine/tracker/handlers.go",
         "patchSetId": 15
@@ -799,6 +853,24 @@
     },
     {
       "key": {
+        "uuid": "973ccec1_d13d44ee",
+        "filename": "go/src/infra/tricium/appengine/tracker/handlers.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1159394
+      },
+      "writtenOn": "2016-12-20T09:37:34Z",
+      "side": 1,
+      "message": "OK. Migrating to LUCI in a coming CL.",
+      "parentUuid": "9a5073f1_dfc79dfe",
+      "revId": "34b28e05ae12fbbaa29ab8c8102344822afac280",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9a5073f1_1fc205ef",
         "filename": "go/src/infra/tricium/appengine/tracker/handlers.go",
         "patchSetId": 15
@@ -810,6 +882,24 @@
       "writtenOn": "2016-12-19T20:46:06Z",
       "side": 1,
       "message": "that should be done before the transaction, no need to run this string parsing code within the transaction.",
+      "revId": "34b28e05ae12fbbaa29ab8c8102344822afac280",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3726c2ad_364eb8b3",
+        "filename": "go/src/infra/tricium/appengine/tracker/handlers.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1159394
+      },
+      "writtenOn": "2016-12-20T09:37:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9a5073f1_1fc205ef",
       "revId": "34b28e05ae12fbbaa29ab8c8102344822afac280",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -839,6 +929,24 @@
     },
     {
       "key": {
+        "uuid": "f71b4a68_349fd09e",
+        "filename": "go/src/infra/tricium/appengine/tracker/handlers.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1159394
+      },
+      "writtenOn": "2016-12-20T09:37:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9a5073f1_5fdc8dce",
+      "revId": "34b28e05ae12fbbaa29ab8c8102344822afac280",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9a5073f1_1f7da5d0",
         "filename": "go/src/infra/tricium/appengine/tracker/handlers.go",
         "patchSetId": 15
@@ -856,6 +964,24 @@
         "endLine": 125,
         "endChar": 17
       },
+      "revId": "34b28e05ae12fbbaa29ab8c8102344822afac280",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1728de81_4dfc19bd",
+        "filename": "go/src/infra/tricium/appengine/tracker/handlers.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1159394
+      },
+      "writtenOn": "2016-12-20T09:37:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9a5073f1_1f7da5d0",
       "revId": "34b28e05ae12fbbaa29ab8c8102344822afac280",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -885,6 +1011,24 @@
     },
     {
       "key": {
+        "uuid": "f71b4a68_d4b53c17",
+        "filename": "go/src/infra/tricium/appengine/tracker/handlers.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1159394
+      },
+      "writtenOn": "2016-12-20T09:37:34Z",
+      "side": 1,
+      "message": "I refactored this part a bit to extract the queries and divide the transaction.",
+      "parentUuid": "9a5073f1_9f7195fa",
+      "revId": "34b28e05ae12fbbaa29ab8c8102344822afac280",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9a5073f1_1f94c5ce",
         "filename": "go/src/infra/tricium/appengine/tracker/handlers.go",
         "patchSetId": 15
@@ -908,6 +1052,24 @@
     },
     {
       "key": {
+        "uuid": "f71b4a68_b4b2c02b",
+        "filename": "go/src/infra/tricium/appengine/tracker/handlers.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1159394
+      },
+      "writtenOn": "2016-12-20T09:37:34Z",
+      "side": 1,
+      "message": "I\u0027ve extracted the query and divided up the transaction, putting the propagation of state in a function.",
+      "parentUuid": "9a5073f1_1f94c5ce",
+      "revId": "34b28e05ae12fbbaa29ab8c8102344822afac280",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9a5073f1_bf601916",
         "filename": "go/src/infra/tricium/appengine/tracker/handlers.go",
         "patchSetId": 15
@@ -919,6 +1081,24 @@
       "writtenOn": "2016-12-19T20:46:06Z",
       "side": 1,
       "message": "another option is:\nam :\u003d map[string]*analyzerWorker{}",
+      "revId": "34b28e05ae12fbbaa29ab8c8102344822afac280",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b73712da_d289c447",
+        "filename": "go/src/infra/tricium/appengine/tracker/handlers.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 1159394
+      },
+      "writtenOn": "2016-12-20T09:37:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9a5073f1_bf601916",
       "revId": "34b28e05ae12fbbaa29ab8c8102344822afac280",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -942,6 +1122,24 @@
     },
     {
       "key": {
+        "uuid": "17237e9f_35feb08d",
+        "filename": "go/src/infra/tricium/appengine/tracker/handlers.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1159394
+      },
+      "writtenOn": "2016-12-20T09:37:34Z",
+      "side": 1,
+      "message": "SplitN still returns a slice, with the argument indicating how many elements to include in the result.",
+      "parentUuid": "9a5073f1_1f2685e6",
+      "revId": "34b28e05ae12fbbaa29ab8c8102344822afac280",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9a5073f1_5f0bad49",
         "filename": "go/src/infra/tricium/appengine/tracker/handlers.go",
         "patchSetId": 15
@@ -959,6 +1157,24 @@
         "endLine": 273,
         "endChar": 25
       },
+      "revId": "34b28e05ae12fbbaa29ab8c8102344822afac280",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d7180671_36c47632",
+        "filename": "go/src/infra/tricium/appengine/tracker/handlers.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 273,
+      "author": {
+        "id": 1159394
+      },
+      "writtenOn": "2016-12-20T09:37:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9a5073f1_5f0bad49",
       "revId": "34b28e05ae12fbbaa29ab8c8102344822afac280",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
