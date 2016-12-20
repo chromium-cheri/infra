@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d7a2c67b_e2a2c390",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/analyze.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1148599
+      },
+      "writtenOn": "2016-12-20T23:08:35Z",
+      "side": 1,
+      "message": "WHy would we set MasterOnly?",
+      "revId": "3d1243c776acbd263481d62cdd64effc2b5e8bad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
