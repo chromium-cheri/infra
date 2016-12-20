@@ -36,6 +36,24 @@
     },
     {
       "key": {
+        "uuid": "d7a2c67b_5d505bee",
+        "filename": "appengine/monorail/features/hotlistissues.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1167775
+      },
+      "writtenOn": "2016-12-20T18:30:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f7498a7c_2aef7b94",
+      "revId": "5dab211fc4bb4cac3dce58a5ecc3dd5fd3849dfd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d7a2c67b_72e226ee",
         "filename": "appengine/monorail/features/test/hotlistissues_test.py",
         "patchSetId": 6
@@ -47,6 +65,24 @@
       "writtenOn": "2016-12-20T17:15:23Z",
       "side": 1,
       "message": "I\u0027d prefer that you keep it as 222L here and on the lines below. I use int constants like 111L to represent user IDs.  It\u0027s just a convention that helps me read the tests and keep track of which ID number is which.",
+      "revId": "5dab211fc4bb4cac3dce58a5ecc3dd5fd3849dfd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d7a2c67b_1d3bc3dd",
+        "filename": "appengine/monorail/features/test/hotlistissues_test.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1167775
+      },
+      "writtenOn": "2016-12-20T18:30:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d7a2c67b_72e226ee",
       "revId": "5dab211fc4bb4cac3dce58a5ecc3dd5fd3849dfd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -70,6 +106,24 @@
     },
     {
       "key": {
+        "uuid": "d7a2c67b_7d467776",
+        "filename": "appengine/monorail/features/test/hotlistissues_test.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1167775
+      },
+      "writtenOn": "2016-12-20T18:30:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d7a2c67b_72cb0664",
+      "revId": "5dab211fc4bb4cac3dce58a5ecc3dd5fd3849dfd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d7a2c67b_f29ff647",
         "filename": "appengine/monorail/framework/monorailrequest.py",
         "patchSetId": 6
@@ -81,6 +135,24 @@
       "writtenOn": "2016-12-20T17:15:23Z",
       "side": 1,
       "message": "Please rename \"string\" and \"raw_string\" to something descriptive.  E.g., \"last_path\" and \"raw_last_path\", or something like that.",
+      "revId": "5dab211fc4bb4cac3dce58a5ecc3dd5fd3849dfd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d7a2c67b_1d73c38e",
+        "filename": "appengine/monorail/framework/monorailrequest.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 710,
+      "author": {
+        "id": 1167775
+      },
+      "writtenOn": "2016-12-20T18:30:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d7a2c67b_f29ff647",
       "revId": "5dab211fc4bb4cac3dce58a5ecc3dd5fd3849dfd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -104,6 +176,24 @@
     },
     {
       "key": {
+        "uuid": "d7a2c67b_dd8c4b5a",
+        "filename": "appengine/monorail/services/features_svc.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 781,
+      "author": {
+        "id": 1167775
+      },
+      "writtenOn": "2016-12-20T18:30:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d7a2c67b_5d685b63",
+      "revId": "5dab211fc4bb4cac3dce58a5ecc3dd5fd3849dfd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f7498a7c_4afab752",
         "filename": "appengine/monorail/templates/tracker/issue-list-controls-top.ezt",
         "patchSetId": 6
@@ -115,6 +205,24 @@
       "writtenOn": "2016-12-20T17:15:23Z",
       "side": 1,
       "message": "This seems like a small but unneeded security risk.  Whenever we pass info to the client-side, we can\u0027t trust what comes back because someone could try to tamper with it.  It would be better to leave this out and then calculate the URL again when processing the form based on the hotlist name and info found in the DB.",
+      "revId": "5dab211fc4bb4cac3dce58a5ecc3dd5fd3849dfd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d7a2c67b_dd63ebc3",
+        "filename": "appengine/monorail/templates/tracker/issue-list-controls-top.ezt",
+        "patchSetId": 6
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1167775
+      },
+      "writtenOn": "2016-12-20T18:30:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f7498a7c_4afab752",
       "revId": "5dab211fc4bb4cac3dce58a5ecc3dd5fd3849dfd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
