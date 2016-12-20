@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d7a2c67b_5daffb7c",
+        "filename": "appengine/monorail/features/hotlist_views.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2016-12-20T18:41:28Z",
+      "side": 1,
+      "message": "Since we don\u0027t allow spaces in hotlist names, let\u0027s leave off the replace() here and below. In fact, if we ever did allow spaces and then converted them to dashes, it could make a conflict between two hotlists named \"2017 Q1\" and \"2017-Q1\".",
+      "revId": "231944f57839387b10b899445065bfb0e93a16a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d7a2c67b_18c43132",
+        "filename": "appengine/monorail/testing/fake.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 1706,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2016-12-20T18:41:28Z",
+      "side": 1,
+      "message": "I don\u0027t think you need this function now.",
+      "revId": "231944f57839387b10b899445065bfb0e93a16a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
