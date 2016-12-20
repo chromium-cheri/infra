@@ -680,8 +680,7 @@ class FeaturesService(object):
             (name.lower(), owner_id) : hotlist_id
             for ((name, owner_id), hotlist_id) in retrieved_dict.items()}
         self.hotlist_names_owner_to_ids.CacheAll(to_cache)
-        id_dict.update(retrieved_dict)
-
+        id_dict.update(to_cache)
     return id_dict
 
   def LookupUserHotlists(self, cnxn, user_ids):
@@ -779,6 +778,24 @@ class FeaturesService(object):
     hotlist.editor_ids = editor_ids
     hotlist.follower_ids = follower_ids
 
+  def GetURLOfHotlist(self, cnxn, hotlist, user_service):
+    """Determines the url to be used to access the given hotlist.
+
+    Args:
+      cnxn: connection to SQL database
+      hotlist: the hotlist_pb
+      user_service: interface to user data storage
+
+    Returns:
+      The string url to be used when accessing this hotlist.
+    """
+    owner_id = hotlist.owner_ids[0]  # only one owner allowed
+    owner = user_service.GetUser(cnxn, owner_id)
+    if owner.obscure_email:
+      return '/u/%d/hotlists/%s' % (owner_id, hotlist.name.replace(' ', '-'))
+    return (
+        '/u/%s/hotlists/%s' % (
+            owner.email, hotlist.name.replace(' ', '-')))
 
 class HotlistAlreadyExists(Exception):
   """Tried to create a hotlist with the same name as another hotlist
