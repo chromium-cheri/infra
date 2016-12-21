@@ -6,78 +6,79 @@
 package frontend
 
 import (
-	"errors"
 	"fmt"
 	"html/template"
 	"net/http"
-	"time"
 
 	"github.com/google/go-querystring/query"
+	ds "github.com/luci/gae/service/datastore"
+	tq "github.com/luci/gae/service/taskqueue"
+	"github.com/luci/luci-go/appengine/gaemiddleware"
+	"github.com/luci/luci-go/common/lhttp"
+	"github.com/luci/luci-go/common/logging"
+	"github.com/luci/luci-go/grpc/discovery"
+	"github.com/luci/luci-go/grpc/prpc"
+	"github.com/luci/luci-go/server/auth"
+	"github.com/luci/luci-go/server/router"
 
-	"golang.org/x/net/context"
-
-	"google.golang.org/appengine"
-	"google.golang.org/appengine/datastore"
-	"google.golang.org/appengine/log"
-	"google.golang.org/appengine/taskqueue"
-
-	"infra/tricium/appengine/common"
+	"infra/tricium/api/v1"
 	"infra/tricium/appengine/common/pipeline"
 	"infra/tricium/appengine/common/track"
 )
 
 var baseTemplate = template.Must(template.ParseFiles("templates/base.html"))
-
-// showBasePage executes the base page template.
-// This is the service landing page showing navigation links, a form for
-// Gerrit analysis requests, and a status message (provided as an argument).
-func showBasePage(ctx context.Context, w http.ResponseWriter, m string) {
-	u := map[string]interface{}{
-		"StatusMsg": m,
-	}
-	if err := baseTemplate.Execute(w, u); err != nil {
-		common.ReportServerError(ctx, w, err)
-	}
-}
+var resultsTemplate = template.Must(template.ParseFiles("templates/results.html"))
 
 func init() {
-	http.HandleFunc("/internal/analyze", analyzeHandler)
-	http.HandleFunc("/internal/queue", queueHandler)
-	http.HandleFunc("/results", resultsPageHandler)
-	http.HandleFunc("/", landingPageHandler)
+	r := router.New()
+	basemw := gaemiddleware.BaseProd()
+
+	gaemiddleware.InstallHandlers(r, basemw)
+
+	r.POST("/internal/analyze", basemw, analyzeHandler)
+	r.POST("/internal/queue", basemw, queueHandler)
+	r.GET("/results", basemw, resultsPageHandler)
+	r.GET("/", basemw, landingPageHandler)
+
+	// Configure pRPC server.
+	server := prpc.Server{
+		Authenticator: prpc.NoAuthenticator,
+	}
+	tricium.RegisterTriciumServer(&server, &TriciumServer{})
+	discovery.Enable(&server)
+	server.InstallHandlers(r, basemw)
+
+	// Plug the router into std HTTP stack.
+	http.DefaultServeMux.Handle("/", r)
 }
 
-func landingPageHandler(w http.ResponseWriter, r *http.Request) {
-	showBasePage(appengine.NewContext(r), w, "This service is under construction.")
+func landingPageHandler(c *router.Context) {
+	showBasePage(c, "This service is under construction.")
 }
 
-func resultsPageHandler(w http.ResponseWriter, r *http.Request) {
-	ctx := appengine.NewContext(r)
+func resultsPageHandler(ctx *router.Context) {
+	c := ctx.Context
 	// Read run state from datastore.
-	q := datastore.NewQuery("Run").Order("-Received").Limit(20)
+	q := ds.NewQuery("Run").Order("-Received").Limit(20)
 	var runs []track.Run
-	_, err := q.GetAll(ctx, &runs)
-	if err != nil {
-		common.ReportServerError(ctx, w, err)
+	if err := ds.GetAll(c, q, &runs); err != nil {
+		logging.WithError(err).Errorf(c, "Failed to read Run entries")
 		return
 	}
 	// Show results template.
 	d := map[string]interface{}{
 		"Runs": runs,
 	}
-	t := template.Must(template.ParseFiles("templates/results.html"))
-	if err := t.Execute(w, d); err != nil {
-		common.ReportServerError(ctx, w, err)
+	if err := resultsTemplate.Execute(ctx.Writer, d); err != nil {
+		logging.WithError(err).Errorf(c, "Failed to execute results template")
 	}
 }
 
-func analyzeHandler(w http.ResponseWriter, r *http.Request) {
-	ctx := appengine.NewContext(r)
-
-	r.ParseForm()
-	log.Infof(ctx, "[frontend] Raw analyze request: %v", r.Form)
+func analyzeHandler(ctx *router.Context) {
+	r, c := ctx.Request, ctx.Context
 
 	// Verify form values.
+	r.ParseForm()
 	project := r.FormValue("Project")
 	ref := r.FormValue("GitRef")
 	path := []string{}
@@ -85,7 +86,7 @@ func analyzeHandler(w http.ResponseWriter, r *http.Request) {
 		path = append(path, p)
 	}
 	if project == "" || ref == "" || len(path) == 0 {
-		common.ReportServerError(ctx, w, errors.New("missing required information"))
+		logging.Errorf(c, "Missing information in form")
 		return
 	}
 
@@ -93,91 +94,76 @@ func analyzeHandler(w http.ResponseWriter, r *http.Request) {
 	sr := pipeline.ServiceRequest{
 		Project: project,
 		GitRef:  ref,
-		Path:    path,
+		Paths:   path,
 	}
+
+	logging.Infof(c, "[frontend] Service request: %# v", sr)
+
 	v, err := query.Values(sr)
 	if err != nil {
-		common.ReportServerError(ctx, w, errors.New("failed to encode service request"))
+		logging.WithError(err).Errorf(c, "Failed to encode service request")
 		return
 	}
-	t := taskqueue.NewPOSTTask("/internal/queue", v)
-	if _, err := taskqueue.Add(ctx, t, "service-queue"); err != nil {
-		common.ReportServerError(ctx, w, err)
+	t := tq.NewPOSTTask("/internal/queue", v)
+	if err := tq.Add(c, "service-queue", t); err != nil {
+		logging.WithError(err).Errorf(c, "Failed to enqueue service request")
 		return
 	}
 
 	// Return the landing page with a status message.
-	showBasePage(appengine.NewContext(r), w, "Analysis request sent.")
+	showBasePage(ctx, "Analysis request sent.")
 
-	log.Infof(ctx, "[frontend] Analysis request enqueued")
+	logging.Infof(c, "[frontend] Analysis request enqueued")
 }
 
-func queueHandler(w http.ResponseWriter, r *http.Request) {
-	ctx := appengine.NewContext(r)
-
-	r.ParseForm()
-
+func queueHandler(ctx *router.Context) {
+	r, c := ctx.Request, ctx.Context
 	// Parse service request.
+	r.ParseForm()
 	if err := r.ParseForm(); err != nil {
-		common.ReportServerError(ctx, w, err)
+		logging.WithError(err).Errorf(c, "Failed to parse service queue form")
 		return
 	}
 	sr, err := pipeline.ParseServiceRequest(r.Form)
 	if err != nil {
-		common.ReportServerError(ctx, w, err)
+		logging.WithError(err).Errorf(c, "Failed to parse service request form")
 		return
 	}
-
-	log.Infof(ctx, "[frontend] Parsed service request (project: %s, Git ref: %s)", sr.Project, sr.GitRef)
-
-	// TODO(emso): Verify that the project in the request is known.
-	// TODO(emso): Verify that the user making the request has permission.
-	// TODO(emso): Verify that there is no current run for this request (map hashed requests to run IDs).
-
-	// TODO(emso): Read Git repo info from the configuration projects/ endpoint.
-	repo := "https://chromium-review.googlesource.com/playground/gerrit-tricium"
-
-	err = datastore.RunInTransaction(ctx, func(ctx context.Context) error {
-		// Create run entry.
-		run := &track.Run{
-			Received: time.Now(),
-			State:    track.Pending,
-		}
-		req := &track.ServiceRequest{
-			Project: sr.Project,
-			Path:    sr.Path,
-			GitRepo: repo,
-			GitRef:  sr.GitRef,
-		}
-		k := datastore.NewIncompleteKey(ctx, "Run", nil)
-		runKey, err := datastore.Put(ctx, k, run)
-		if err != nil {
-			return fmt.Errorf("failed to add run entry: %v", err)
-		}
-		reqKey := datastore.NewKey(ctx, "ServiceRequest", "", 0, runKey)
-		if _, err = datastore.Put(ctx, reqKey, req); err != nil {
-			return fmt.Errorf("failed to add service request entry: %v", err)
-		}
-		// Launch workflow, enqueue launch request.
-		rl := pipeline.LaunchRequest{
-			RunID:   runKey.IntID(),
-			Project: sr.Project,
-			Path:    sr.Path,
-			GitRepo: repo,
-			GitRef:  sr.GitRef,
-		}
-		vl, err := query.Values(rl)
-		if err != nil {
-			return errors.New("failed to encode launch request")
-		}
-		tl := taskqueue.NewPOSTTask("/launcher/internal/queue", vl)
-		if _, err := taskqueue.Add(ctx, tl, "launcher-queue"); err != nil {
-			return fmt.Errorf("faile to enqueue launch request: %v", err)
-		}
-		return nil
-	}, nil)
+	logging.Infof(c, "[frontend] Parsed service queue request (project: %s, Git ref: %s)", sr.Project, sr.GitRef)
+	logging.Infof(c, "[frontend] Client host %s", r.Host)
+	// Send Analyze RPC
+	tr, err := auth.GetRPCTransport(c, auth.AsSelf)
 	if err != nil {
-		common.ReportServerError(ctx, w, fmt.Errorf("failed to track and launch request: %v", err))
+		panic(err)
+	}
+	client := &prpc.Client{
+		C:       &http.Client{Transport: tr},
+		Host:    r.Host,
+		Options: prpc.DefaultOptions(),
+	}
+	client.Options.Insecure = lhttp.IsLocalHost(r.Host)
+	tc := tricium.NewTriciumPRPCClient(client)
+
+	res, err := tc.Analyze(c, &tricium.TriciumRequest{
+		Project: sr.Project,
+		GitRef:  sr.GitRef,
+		Paths:   sr.Paths,
+	})
+	if err != nil {
+		logging.WithError(err).Errorf(c, "Failed to call Tricium.Analyze RPC")
 		return
+	}
+	if res.GetErrorCode() != tricium.ErrorCode_SUCCESS {
+		logging.Errorf(c, "Tricium.Analyze RPC failed, result code: %d", res.ErrorCode)
+	}
+}
+
+func showBasePage(c *router.Context, m string) {
+	u := map[string]interface{}{
+		"StatusMsg": m,
+	}
+	c.Writer.Header().Set("Content-Type", "text/html")
+	if err := baseTemplate.Execute(c.Writer, u); err != nil {
+		fmt.Fprintln(c.Writer, "error showing base page")
 	}
 }
