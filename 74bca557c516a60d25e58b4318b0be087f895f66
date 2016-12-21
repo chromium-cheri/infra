@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d7a2c67b_c9e48325",
+        "filename": "infra/services/service_manager/service.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2016-12-21T22:16:42Z",
+      "side": 0,
+      "message": "where did this check go? Is service_manager still capable of operating without cloudtail? It seems it would attempt to use dummy factory and die with the exception.",
+      "range": {
+        "startLine": 189,
+        "startChar": 4,
+        "endLine": 189,
+        "endChar": 46
+      },
+      "revId": "74bca557c516a60d25e58b4318b0be087f895f66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
