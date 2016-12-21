@@ -16,6 +16,24 @@
       "revId": "1696e84fe4b09f317973e02393155da56682dc67",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d7a2c67b_de61971b",
+        "filename": "appengine/monorail/tracker/issueentry.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2016-12-21T19:50:33Z",
+      "side": 1,
+      "message": "It is a CSS class (or at least part of the class name).",
+      "parentUuid": "d7a2c67b_3bff9db7",
+      "revId": "1696e84fe4b09f317973e02393155da56682dc67",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
