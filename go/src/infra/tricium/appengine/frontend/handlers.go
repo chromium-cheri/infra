@@ -6,31 +6,53 @@
 package frontend
 
 import (
-	"errors"
 	"fmt"
 	"html/template"
 	"net/http"
-	"time"
 
-	"github.com/google/go-querystring/query"
+	"github.com/luci/luci-go/grpc/discovery"
+	"github.com/luci/luci-go/grpc/prpc"
+	"github.com/luci/luci-go/server/router"
 
-	"golang.org/x/net/context"
-
-	"google.golang.org/appengine"
-	"google.golang.org/appengine/datastore"
-	"google.golang.org/appengine/log"
-	"google.golang.org/appengine/taskqueue"
-
-	"infra/tricium/appengine/common"
-	"infra/tricium/appengine/common/pipeline"
-	"infra/tricium/appengine/common/track"
+	"infra/tricium/api/v1"
 )
+
+func init() {
+	// pRPC uses luci-go router that implements http.Handler.
+	r := router.New()
+
+	// We use no middleware in this example.
+	middleware := router.MiddlewareChain{}
+
+	r.POST("/internal/analyze", middleware, analyzeHandler)
+	r.POST("/internal/queue", middleware, queueHandler)
+	r.GET("/results", middleware, resultsPageHandler)
+	r.GET("/", middleware, landingPageHandler)
+
+	// Configure pRPC server.
+	var server prpc.Server
+	server.Authenticator = prpc.NoAuthenticator
+	tricium.RegisterTriciumServer(&server, &TriciumServer{})
+	discovery.Enable(&server)
+	server.InstallHandlers(r, middleware)
+
+	// Plug the router into std HTTP stack.
+	http.DefaultServeMux.Handle("/", r)
+
+	/*
+		http.HandleFunc("/internal/analyze", analyzeHandler)
+		http.HandleFunc("/internal/queue", queueHandler)
+		http.HandleFunc("/results", resultsPageHandler)
+		http.HandleFunc("/", landingPageHandler)
+	*/
+}
 
 var baseTemplate = template.Must(template.ParseFiles("templates/base.html"))
 
 // showBasePage executes the base page template.
 // This is the service landing page showing navigation links, a form for
 // Gerrit analysis requests, and a status message (provided as an argument).
+/*
 func showBasePage(ctx context.Context, w http.ResponseWriter, m string) {
 	u := map[string]interface{}{
 		"StatusMsg": m,
@@ -39,20 +61,24 @@ func showBasePage(ctx context.Context, w http.ResponseWriter, m string) {
 		common.ReportServerError(ctx, w, err)
 	}
 }
-
-func init() {
-	http.HandleFunc("/internal/analyze", analyzeHandler)
-	http.HandleFunc("/internal/queue", queueHandler)
-	http.HandleFunc("/results", resultsPageHandler)
-	http.HandleFunc("/", landingPageHandler)
+*/
+func showBasePage(c *router.Context, m string) {
+	u := map[string]interface{}{
+		"StatusMsg": m,
+	}
+	c.Writer.Header().Set("Content-Type", "text/html")
+	if err := baseTemplate.Execute(c.Writer, u); err != nil {
+		fmt.Fprintln(c.Writer, "error showing base page")
+	}
 }
 
-func landingPageHandler(w http.ResponseWriter, r *http.Request) {
-	showBasePage(appengine.NewContext(r), w, "This service is under construction.")
+func landingPageHandler(c *router.Context) {
+	showBasePage(c, "This service is under construction.")
+
 }
 
-func resultsPageHandler(w http.ResponseWriter, r *http.Request) {
-	ctx := appengine.NewContext(r)
+func resultsPageHandler(c *router.Context) {
+	/* TODO(emso): convert
 	// Read run state from datastore.
 	q := datastore.NewQuery("Run").Order("-Received").Limit(20)
 	var runs []track.Run
@@ -69,9 +95,11 @@ func resultsPageHandler(w http.ResponseWriter, r *http.Request) {
 	if err := t.Execute(w, d); err != nil {
 		common.ReportServerError(ctx, w, err)
 	}
+	*/
 }
 
-func analyzeHandler(w http.ResponseWriter, r *http.Request) {
+func analyzeHandler(c *router.Context) {
+	/* TODO(emso): convert to pRPC
 	ctx := appengine.NewContext(r)
 
 	r.ParseForm()
@@ -110,9 +138,11 @@ func analyzeHandler(w http.ResponseWriter, r *http.Request) {
 	showBasePage(appengine.NewContext(r), w, "Analysis request sent.")
 
 	log.Infof(ctx, "[frontend] Analysis request enqueued")
+	*/
 }
 
-func queueHandler(w http.ResponseWriter, r *http.Request) {
+func queueHandler(c *router.Context) {
+	/* TODO(emso): convert to pRPC
 	ctx := appengine.NewContext(r)
 
 	r.ParseForm()
@@ -180,4 +210,5 @@ func queueHandler(w http.ResponseWriter, r *http.Request) {
 		common.ReportServerError(ctx, w, fmt.Errorf("failed to track and launch request: %v", err))
 		return
 	}
+	*/
 }
