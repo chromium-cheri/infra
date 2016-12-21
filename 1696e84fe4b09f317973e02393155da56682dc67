@@ -34,6 +34,24 @@
       "revId": "1696e84fe4b09f317973e02393155da56682dc67",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d7a2c67b_1eebaff5",
+        "filename": "appengine/monorail/tracker/issueentry.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2016-12-21T20:22:11Z",
+      "side": 1,
+      "message": "Right, my point was that enshrining CSS classes inside python logic feels like a violation of encapsulation. This code should say \"the owner is in state X\", the html template should say \"state X means class Y\", and the CSS should say \"class Y means color Z\". Pushing the fact that it is a CSS class into the python means that we\u0027d have to change this code if, instead of using the result dict to populate a template, it returned the result dict as a JSON object (e.g. as an API method).",
+      "parentUuid": "d7a2c67b_de61971b",
+      "revId": "1696e84fe4b09f317973e02393155da56682dc67",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
