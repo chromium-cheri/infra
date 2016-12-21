@@ -61,7 +61,7 @@ func queueHandler(w http.ResponseWriter, r *http.Request) {
 func handleWorkflowLaunched(ctx context.Context, rr *pipeline.TrackRequest) error {
 	log.Infof(ctx, "[tracker] Workflow launched (run ID: %s)", rr.RunID)
 	// Read workflow config from datastore and add tracking entries for analyzers and workers.
-	workflowKey := datastore.NewKey(ctx, "Workflow", "", rr.RunID, nil)
+	workflowKey := datastore.NewKey(ctx, "Workflow", rr.RunID, 0, nil)
 	e := new(common.Entity)
 	if err := datastore.Get(ctx, workflowKey, e); err != nil {
 		return fmt.Errorf("Failed to retrieve workflow config: %v", err)
@@ -74,7 +74,7 @@ func handleWorkflowLaunched(ctx context.Context, rr *pipeline.TrackRequest) erro
 	return datastore.RunInTransaction(ctx, func(ctx context.Context) error {
 		// Update state of run to launched.
 		run := &track.Run{}
-		runKey := datastore.NewKey(ctx, "Run", "", rr.RunID, nil)
+		runKey := datastore.NewKey(ctx, "Run", rr.RunID, 0, nil)
 		if err := datastore.Get(ctx, runKey, run); err != nil {
 			return fmt.Errorf("Failed to retrieve run: %v", err)
 		}
@@ -92,7 +92,7 @@ func handleWorkflowLaunched(ctx context.Context, rr *pipeline.TrackRequest) erro
 func handleWorkerLaunched(ctx context.Context, rr *pipeline.TrackRequest) error {
 	log.Infof(ctx, "[tracker] Worker launched (run ID: %s, worker: %s)", rr.RunID, rr.Worker)
 
-	runKey := datastore.NewKey(ctx, "Run", "", rr.RunID, nil)
+	runKey := datastore.NewKey(ctx, "Run", rr.RunID, 0, nil)
 	// Assuming that the analyzer name is included in the worker name, before the first underscore.
 	analyzerName := strings.Split(rr.Worker, "_")[0]
 	analyzerKey := datastore.NewKey(ctx, "Analyzer", analyzerName, 0, runKey)
@@ -134,7 +134,7 @@ func handleWorkerLaunched(ctx context.Context, rr *pipeline.TrackRequest) error 
 
 func handleWorkerDone(ctx context.Context, rr *pipeline.TrackRequest) error {
 	log.Infof(ctx, "[tracker] Worker done (run ID: %s, worker: %s)", rr.RunID, rr.Worker)
-	runKey := datastore.NewKey(ctx, "Run", "", rr.RunID, nil)
+	runKey := datastore.NewKey(ctx, "Run", rr.RunID, 0, nil)
 	// Assuming that the analyzer name is included in the worker name, before the first underscore.
 	analyzerName := strings.Split(rr.Worker, "_")[0]
 	analyzerKey := datastore.NewKey(ctx, "AnalyzerRun", analyzerName, 0, runKey)

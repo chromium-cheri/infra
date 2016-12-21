@@ -20,7 +20,7 @@ type ServiceRequest struct {
 	// The Git ref to use in the Git repo connected to the project.
 	GitRef string `url:"git-ref"`
 	// Paths to files to analyze (from the repo root).
-	Path []string `url:"path"`
+	Paths []string `url:"path"`
 }
 
 // ParseServiceRequest creates and populates a ServiceRequest struct from URL values.
@@ -32,10 +32,10 @@ func ParseServiceRequest(v url.Values) (*ServiceRequest, error) {
 		GitRef:  v.Get("git-ref"),
 	}
 	if p := v["path"]; len(p) != 0 {
-		res.Path = make([]string, len(p))
-		copy(res.Path, p)
+		res.Paths = make([]string, len(p))
+		copy(res.Paths, p)
 	}
-	if res.Project == "" || res.GitRef == "" || len(res.Path) == 0 {
+	if res.Project == "" || res.GitRef == "" || len(res.Paths) == 0 {
 		return nil, fmt.Errorf("failed to parse service request, missing values: %#v", res)
 	}
 	return res, nil
@@ -45,7 +45,7 @@ func ParseServiceRequest(v url.Values) (*ServiceRequest, error) {
 //
 // A run correspond to one instance of a request.
 type LaunchRequest struct {
-	RunID int64 `url:"run-id"`
+	RunID string `url:"run-id"`
 	// The name of the project connected to Tricium.
 	Project string `url:"project"`
 	// The Git ref to use in the Git repo connected to the project.
@@ -64,27 +64,22 @@ func ParseLaunchRequest(v url.Values) (*LaunchRequest, error) {
 		Project: v.Get("project"),
 		GitRepo: v.Get("git-repo"),
 		GitRef:  v.Get("git-ref"),
+		RunID:   v.Get("run-id"),
 	}
-	runID := v.Get("run-id")
 	for _, p := range v["path"] {
 		res.Path = append(res.Path, p)
 	}
-	if runID == "" || res.Project == "" || res.GitRepo == "" ||
+	if res.RunID == "" || res.Project == "" || res.GitRepo == "" ||
 		res.GitRef == "" || len(res.Path) == 0 {
-		return nil, fmt.Errorf("failed to parse launch request, missing values (id: %s)", runID)
+		return nil, fmt.Errorf("failed to parse launch request, missing values (id: %s)", res.RunID)
 	}
-	r, err := strconv.Atoi(runID)
-	if err != nil {
-		return nil, fmt.Errorf("failed to parse launcher request, failed to convert run ID (id: %s)", runID)
-	}
-	res.RunID = int64(r)
 	return res, nil
 }
 
 // DriverRequest lists information needed to launch a worker and drive the workflow from that worker.
 type DriverRequest struct {
 	Kind  DriverRequestKind `url:"kind"`
-	RunID int64             `url:"run-id"`
+	RunID string            `url:"run-id"`
 	// The hash to the isolated input with Tricium data needed by this worker.
 	IsolatedInput string `url:"isolated-input"`
 	// The name of the worker to launch a swarming task for.
@@ -107,20 +102,15 @@ func ParseDriverRequest(v url.Values) (*DriverRequest, error) {
 	res := &DriverRequest{
 		IsolatedInput: v.Get("isolated-input"),
 		Worker:        v.Get("worker"),
+		RunID:         v.Get("run-id"),
 	}
 	kind := v.Get("kind")
-	runID := v.Get("run-id")
-	if kind == "" || runID == "" || res.IsolatedInput == "" || res.Worker == "" {
-		return nil, fmt.Errorf("failed to parse driver request, missing values (id: %s)", runID)
+	if kind == "" || res.RunID == "" || res.IsolatedInput == "" || res.Worker == "" {
+		return nil, fmt.Errorf("failed to parse driver request, missing values (id: %s)", res.RunID)
 	}
-	r, err := strconv.Atoi(runID)
-	if err != nil {
-		return nil, fmt.Errorf("failed to parse driver request, failed to convert run ID (id: %s)", runID)
-	}
-	res.RunID = int64(r)
 	k, err := strconv.Atoi(kind)
 	if err != nil {
-		return nil, fmt.Errorf("failed to parse driver request, failed to convert request kind (id: %s)", runID)
+		return nil, fmt.Errorf("failed to parse driver request, failed to convert request kind (id: %s)", res.RunID)
 	}
 	res.Kind = DriverRequestKind(k)
 	return res, nil
@@ -129,7 +119,7 @@ func ParseDriverRequest(v url.Values) (*DriverRequest, error) {
 // TrackRequest lists information needed to report progress for a request, workflow, or worker.
 type TrackRequest struct {
 	Kind  TrackRequestKind `url:"kind"`
-	RunID int64            `url:"run-id"`
+	RunID string           `url:"run-id"`
 	// The hash to the isolated input with Tricium data needed by the named worker.
 	// Included in 'worker-launched'.
 	IsolatedInput string `url:"isolated-input,omitempty"`
@@ -166,20 +156,15 @@ const (
 // request kind.
 func ParseTrackRequest(v url.Values) (*TrackRequest, error) {
 	kind := v.Get("kind")
-	runID := v.Get("run-id")
-	if kind == "" || runID == "" {
-		return nil, fmt.Errorf("failed to parse reporter request, missing values (id: %s)", runID)
-	}
-	r, err := strconv.ParseInt(runID, 10, 64)
-	if err != nil {
-		return nil, fmt.Errorf("failed to parse reporter request, failed to convert run ID (id: %s): %v", runID, err)
-	}
 	res := &TrackRequest{
-		RunID: r,
+		RunID: v.Get("run-id"),
+	}
+	if kind == "" || res.RunID == "" {
+		return nil, fmt.Errorf("failed to parse reporter request, missing values (id: %s)", res.RunID)
 	}
 	k, err := strconv.Atoi(kind)
 	if err != nil {
-		return nil, fmt.Errorf("failed to parse reporter request, failed to convert request kind (id: %s): %v", runID, err)
+		return nil, fmt.Errorf("failed to parse reporter request, failed to convert request kind (id: %s): %v", res.RunID, err)
 	}
 	res.Kind = TrackRequestKind(k)
 	switch res.Kind {
@@ -191,18 +176,18 @@ func ParseTrackRequest(v url.Values) (*TrackRequest, error) {
 		res.SwarmingURL = v.Get("swarming-url")
 		res.TaskID = v.Get("task-id")
 		if res.Worker == "" || res.IsolatedInput == "" || res.SwarmingURL == "" || res.TaskID == "" {
-			return nil, fmt.Errorf("failed to parse track request, missing values for kind worker-launched (id: %s)", runID)
+			return nil, fmt.Errorf("failed to parse track request, missing values for kind worker-launched (id: %s)", res.RunID)
 		}
 	case TrackWorkerDone:
 		res.Worker = v.Get("worker")
 		res.IsolatedOutput = v.Get("isolated-output")
 		exitCode := v.Get("exit-code")
 		if res.Worker == "" || res.IsolatedOutput == "" || exitCode == "" {
-			return nil, fmt.Errorf("failed to parse track request, missing values for kind worker-done (id: %s)", runID)
+			return nil, fmt.Errorf("failed to parse track request, missing values for kind worker-done (id: %s)", res.RunID)
 		}
 		res.ExitCode, err = strconv.Atoi(exitCode)
 		if err != nil {
-			return nil, fmt.Errorf("failed to parse track request, failed to convert exit code (id: %s): %v", runID, err)
+			return nil, fmt.Errorf("failed to parse track request, failed to convert exit code (id: %s): %v", res.RunID, err)
 		}
 	default:
 		return nil, fmt.Errorf("unknown track request kind: %d", res.Kind)

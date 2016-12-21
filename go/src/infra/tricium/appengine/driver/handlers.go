@@ -132,13 +132,13 @@ func notifyHandler(w http.ResponseWriter, r *http.Request) {
 	log.Infof(ctx, "[driver]: Received notify")
 
 	// TODO(emso): Extract actual run ID, isolated input hash, and worker name from notification details.
-	runID := 1234567
+	runID := "1234567"
 	isolatedInput := "abcdefg"
 	worker := "Hello_Ubuntu14.04_x86-64"
 
 	rd := pipeline.DriverRequest{
 		Kind:          pipeline.DriverCollect,
-		RunID:         int64(runID),
+		RunID:         runID,
 		IsolatedInput: isolatedInput,
 		Worker:        worker,
 	}

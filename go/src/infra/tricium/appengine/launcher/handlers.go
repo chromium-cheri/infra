@@ -76,7 +76,7 @@ func queueHandler(w http.ResponseWriter, r *http.Request) {
 		common.ReportServerError(ctx, w, fmt.Errorf("Failed to marshal workflow: %v", err))
 		return
 	}
-	workflowKey := datastore.NewKey(ctx, "Workflow", "", lr.RunID, nil)
+	workflowKey := datastore.NewKey(ctx, "Workflow", lr.RunID, 0, nil)
 	e := new(common.Entity)
 	e.Value = []byte(wfs)
 	if _, err := datastore.Put(ctx, workflowKey, e); err != nil {
