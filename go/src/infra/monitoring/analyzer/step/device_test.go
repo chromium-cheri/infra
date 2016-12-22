@@ -5,6 +5,7 @@
 package step
 
 import (
+	"fmt"
 	"net/url"
 	"testing"
 
@@ -116,7 +117,7 @@ func TestDeviceAnalyzer(t *testing.T) {
 				nil,
 				&deviceFailure{
 					Builder: "fake_builder",
-					Devices: []int{4},
+					Bots:    []string{"4"},
 				},
 			})
 		})
@@ -157,15 +158,15 @@ func TestDeviceAnalyzer(t *testing.T) {
 				nil,
 				&deviceFailure{
 					Builder: "fake_builder",
-					Devices: []int{4},
+					Bots:    []string{"4"},
 				},
 				&deviceFailure{
 					Builder: "fake_builder",
-					Devices: []int{4},
+					Bots:    []string{"4"},
 				},
 				&deviceFailure{
 					Builder: "fake_builder",
-					Devices: []int{4},
+					Bots:    []string{"4"},
 				},
 			})
 		})
@@ -210,19 +211,19 @@ func TestDeviceAnalyzer(t *testing.T) {
 				nil,
 				&deviceFailure{
 					Builder: "fake_builder",
-					Devices: []int{4},
+					Bots:    []string{"4"},
 				},
 				&deviceFailure{
 					Builder: "fake_builder",
-					Devices: []int{4},
+					Bots:    []string{"4"},
 				},
 				&deviceFailure{
 					Builder: "fake_builder",
-					Devices: []int{4},
+					Bots:    []string{"4"},
 				},
 				&deviceFailure{
 					Builder: "fake_builder",
-					Devices: []int{4},
+					Bots:    []string{"4"},
 				},
 			})
 		})
@@ -267,19 +268,19 @@ func TestDeviceAnalyzer(t *testing.T) {
 				nil,
 				&deviceFailure{
 					Builder: "fake_builder",
-					Devices: []int{4},
+					Bots:    []string{"4"},
 				},
 				&deviceFailure{
 					Builder: "fake_builder",
-					Devices: []int{4},
+					Bots:    []string{"4"},
 				},
 				&deviceFailure{
 					Builder: "fake_builder",
-					Devices: []int{4},
+					Bots:    []string{"4"},
 				},
 				&deviceFailure{
 					Builder: "fake_builder",
-					Devices: []int{4},
+					Bots:    []string{"4"},
 				},
 			})
 		})
@@ -337,15 +338,15 @@ func TestDeviceAnalyzer(t *testing.T) {
 				nil,
 				&deviceFailure{
 					Builder: "fake_builder",
-					Devices: []int{4},
+					Bots:    []string{"4"},
 				},
 				&deviceFailure{
 					Builder: "fake_builder",
-					Devices: []int{4},
+					Bots:    []string{"4"},
 				},
 				&deviceFailure{
 					Builder: "fake_builder",
-					Devices: []int{4},
+					Bots:    []string{"4"},
 				},
 			})
 		})
@@ -356,13 +357,13 @@ func TestPerfDeviceFailure(t *testing.T) {
 	Convey("test", t, func() {
 		Convey("devicesStr", func() {
 			p := &deviceFailure{
-				Devices: []int{1},
+				Bots: []string{"1"},
 			}
 			Convey("one device", func() {
 				So(p.devicesStr(), ShouldEqual, "1")
 			})
 
-			p.Devices = append(p.Devices, 2)
+			p.Bots = append(p.Bots, "2")
 
 			Convey("multiple devices", func() {
 				So(p.devicesStr(), ShouldEqual, "1, 2")
@@ -381,31 +382,36 @@ func TestGetDeviceAffinity(t *testing.T) {
 			}
 
 			Convey("non perf step", func() {
-				rec, _, err := getDeviceAffinity(step)
+				rec, _, err := getBotID(step)
 				So(err, ShouldBeNil)
 				So(rec, ShouldBeFalse)
 			})
 
-			Convey("perf step", func() {
-				step.Text = []string{
-					"Device Affinity: 1",
-				}
-				rec, num, err := getDeviceAffinity(step)
-				So(err, ShouldBeNil)
-				So(rec, ShouldBeTrue)
-				So(num, ShouldEqual, 1)
-
-				Convey("with br", func() {
-					// Copied from buildbot logs
+			for title, prefix := range map[string]string{
+				"perf android": "Device Affinity:",
+				"perf desktop": "Bot id:",
+			} {
+				Convey(fmt.Sprintf("%s step", title), func() {
 					step.Text = []string{
-						"smoothness.key_silk_cases.reference<br>smoothness.key_silk_cases.reference<br><div class=\"BuildResultInfo\"><br></div><br><br/>Device Affinity: 4<br/>",
+						fmt.Sprintf("%s foo", prefix),
 					}
-					rec, num, err := getDeviceAffinity(step)
+					rec, num, err := getBotID(step)
 					So(err, ShouldBeNil)
 					So(rec, ShouldBeTrue)
-					So(num, ShouldEqual, 4)
+					So(num, ShouldEqual, "foo")
+
+					Convey("with br", func() {
+						// Copied from buildbot logs
+						step.Text = []string{
+							fmt.Sprintf("smoothness.key_silk_cases.reference<br>smoothness.key_silk_cases.reference<br><div class=\"BuildResultInfo\"><br></div><br><br/>%s bar<br/>", prefix),
+						}
+						rec, num, err := getBotID(step)
+						So(err, ShouldBeNil)
+						So(rec, ShouldBeTrue)
+						So(num, ShouldEqual, "bar")
+					})
 				})
-			})
+			}
 		})
 	})
 }
