@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d7a2c67b_6ab45383",
+        "filename": "appengine/monorail/features/hotlistpeople.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1167775
+      },
+      "writtenOn": "2016-12-22T22:00:23Z",
+      "side": 1,
+      "message": "Do we still want this?/What is left for this page?",
+      "range": {
+        "startLine": 99,
+        "startChar": 21,
+        "endLine": 99,
+        "endChar": 34
+      },
+      "revId": "07e7e4c34c367b8cba09755fc0b236207858d740",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d7a2c67b_2ad73bab",
+        "filename": "appengine/monorail/services/features_svc.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 777,
+      "author": {
+        "id": 1167775
+      },
+      "writtenOn": "2016-12-22T22:00:23Z",
+      "side": 1,
+      "message": "What is the best place to put this? in hotlistpeople.ProcessTransferOwnership right after UpdateHotlistRoles? or keep the action of invalidating keys confined within the service?\nWithout this, the user that is becoming the new owner of the hotlist will not see on their userhotlists page unless they create a hotlist(a process that invalidates hotlist_user_to_ids).",
+      "range": {
+        "startLine": 777,
+        "startChar": 4,
+        "endLine": 777,
+        "endChar": 68
+      },
+      "revId": "07e7e4c34c367b8cba09755fc0b236207858d740",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d7a2c67b_2a62db1f",
+        "filename": "appengine/monorail/templates/features/transfer-hotlist-form.ezt",
+        "patchSetId": 7
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1167775
+      },
+      "writtenOn": "2016-12-22T22:00:23Z",
+      "side": 1,
+      "message": "Open to suggestions for better UI. Do we want to offer old owners to stay on as editors and do we want to offer a star somewhere on the dialog for convenience?",
+      "revId": "07e7e4c34c367b8cba09755fc0b236207858d740",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
