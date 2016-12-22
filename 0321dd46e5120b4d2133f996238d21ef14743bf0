@@ -1,0 +1,211 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d7a2c67b_ca4eb186",
+        "filename": "go/src/infra/tricium/appengine/common/common.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2016-12-22T01:28:24Z",
+      "side": 1,
+      "message": "I\u0027m not sure we\u0027ll ever need this (if we are going to use pRPC).",
+      "range": {
+        "startLine": 72,
+        "startChar": 3,
+        "endLine": 72,
+        "endChar": 20
+      },
+      "revId": "0321dd46e5120b4d2133f996238d21ef14743bf0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d7a2c67b_aa6fb5da",
+        "filename": "go/src/infra/tricium/appengine/common/common.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2016-12-22T01:28:24Z",
+      "side": 1,
+      "message": "see https://github.com/luci/luci-go/blob/master/server/templates/bundle.go#L44",
+      "range": {
+        "startLine": 128,
+        "startChar": 19,
+        "endLine": 128,
+        "endChar": 25
+      },
+      "revId": "0321dd46e5120b4d2133f996238d21ef14743bf0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d7a2c67b_ca80f14c",
+        "filename": "go/src/infra/tricium/appengine/common/common.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2016-12-22T01:28:24Z",
+      "side": 1,
+      "message": "Golang templating library is... unique. luci-go wrapper inherited some of this uniqueness. Here\u0027s how it works:\n\nWhen rendering pages/abc.html, the luci-go would load all includes/* and pass includes/* and pages/abc.html to Go template lib. It would parse all the templates (basically concatenating them together) and come up with some internal representation. Then we render a template called \"base\" defines somewhere in parsed files (in our case, it is defined in includes/base.html, see {{define \"base\"}}).\n\nThis base template may include other templates (like \"body\"). \"body\" must be defined in pages/abc.html.\n\nThat\u0027t how we do template includes and reuse :-/\n\nIt\u0027s a bit confusing to setup at first, but adding new pages is a breeze (just look at existing pages I\u0027ve converted).",
+      "range": {
+        "startLine": 131,
+        "startChar": 2,
+        "endLine": 131,
+        "endChar": 17
+      },
+      "revId": "0321dd46e5120b4d2133f996238d21ef14743bf0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d7a2c67b_6acbfdb1",
+        "filename": "go/src/infra/tricium/appengine/common/common.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2016-12-22T01:28:24Z",
+      "side": 1,
+      "message": "this would need to be used with WithTokenCheck middleware (https://github.com/luci/luci-go/blob/master/server/auth/xsrf/xsrf.go#L72) to protect from CSRF. See the doc for the rest of functions there.",
+      "range": {
+        "startLine": 151,
+        "startChar": 4,
+        "endLine": 151,
+        "endChar": 15
+      },
+      "revId": "0321dd46e5120b4d2133f996238d21ef14743bf0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d7a2c67b_0ad04959",
+        "filename": "go/src/infra/tricium/appengine/config/handlers.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2016-12-22T01:28:24Z",
+      "side": 1,
+      "message": "I\u0027m not sure what these handlers are supposed to do...",
+      "range": {
+        "startLine": 19,
+        "startChar": 9,
+        "endLine": 19,
+        "endChar": 33
+      },
+      "revId": "0321dd46e5120b4d2133f996238d21ef14743bf0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d7a2c67b_cad9d184",
+        "filename": "go/src/infra/tricium/appengine/config/module-config.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2016-12-22T01:28:24Z",
+      "side": 1,
+      "message": "this MUST be set everywhere. We must not use http:// anywhere.",
+      "range": {
+        "startLine": 10,
+        "startChar": 2,
+        "endLine": 10,
+        "endChar": 16
+      },
+      "revId": "0321dd46e5120b4d2133f996238d21ef14743bf0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d7a2c67b_8aa519ef",
+        "filename": "go/src/infra/tricium/appengine/config/module-config.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2016-12-22T01:28:24Z",
+      "side": 1,
+      "message": "I think luci-go frameworks make assumption that internal/* routes are admin-only...",
+      "range": {
+        "startLine": 20,
+        "startChar": 2,
+        "endLine": 20,
+        "endChar": 18
+      },
+      "revId": "0321dd46e5120b4d2133f996238d21ef14743bf0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d7a2c67b_0ab92911",
+        "filename": "go/src/infra/tricium/appengine/frontend/handlers.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2016-12-22T01:28:24Z",
+      "side": 1,
+      "message": "this is needed only on default module",
+      "range": {
+        "startLine": 36,
+        "startChar": 1,
+        "endLine": 36,
+        "endChar": 30
+      },
+      "revId": "0321dd46e5120b4d2133f996238d21ef14743bf0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d7a2c67b_eaafedc3",
+        "filename": "go/src/infra/tricium/appengine/templates/includes/base.html",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2016-12-22T01:28:24Z",
+      "side": 1,
+      "message": "this is essentially \"include\".",
+      "range": {
+        "startLine": 14,
+        "startChar": 4,
+        "endLine": 14,
+        "endChar": 25
+      },
+      "revId": "0321dd46e5120b4d2133f996238d21ef14743bf0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
