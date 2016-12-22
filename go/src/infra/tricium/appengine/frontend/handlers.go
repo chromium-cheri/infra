@@ -15,11 +15,10 @@ import (
 
 	"golang.org/x/net/context"
 
-	"google.golang.org/appengine/datastore"
-	"google.golang.org/appengine/log"
-	"google.golang.org/appengine/taskqueue"
-
+	ds "github.com/luci/gae/service/datastore"
+	tq "github.com/luci/gae/service/taskqueue"
 	"github.com/luci/luci-go/appengine/gaemiddleware"
+	"github.com/luci/luci-go/common/logging"
 	"github.com/luci/luci-go/server/router"
 	"github.com/luci/luci-go/server/templates"
 
@@ -52,82 +51,63 @@ func landingPageHandler(c *router.Context) {
 	})
 }
 
-func resultsPageHandler(c *router.Context) {
-	ctx := common.NewGAEContext(c)
+func resultsPageHandler(ctx *router.Context) {
+	c := ctx.Context
 	// Read run state from datastore.
-	q := datastore.NewQuery("Run").Order("-Received").Limit(20)
+	q := ds.NewQuery("Run").Order("-Received").Limit(20)
 	var runs []track.Run
-	_, err := q.GetAll(ctx, &runs)
-	if err != nil {
-		common.ReportServerError(c, err)
+	if err := ds.GetAll(c, q, &runs); err != nil {
+		logging.WithError(err).Errorf(c, "Failed to read run entries from datastore")
 		return
 	}
 	// Show results template.
-	templates.MustRender(c.Context, c.Writer, "pages/results.html", map[string]interface{}{
+	templates.MustRender(c, ctx.Writer, "pages/results.html", map[string]interface{}{
 		"Runs": runs,
 	})
 }
 
-func analyzeHandler(c *router.Context) {
-	ctx := common.NewGAEContext(c)
+func analyzeHandler(ctx *router.Context) {
+	c, r, w := ctx.Context, ctx.Request, ctx.Writer
 
-	c.Request.ParseForm()
-	log.Infof(ctx, "[frontend] Raw analyze request: %v", c.Request.Form)
-
-	// Verify form values.
-	project := c.Request.FormValue("Project")
-	ref := c.Request.FormValue("GitRef")
-	path := []string{}
-	for _, p := range c.Request.Form["Path[]"] {
-		path = append(path, p)
-	}
-	if project == "" || ref == "" || len(path) == 0 {
-		common.ReportServerError(c, errors.New("missing required information"))
-		return
-	}
-
-	// Add to the service queue.
-	sr := pipeline.ServiceRequest{
-		Project: project,
-		GitRef:  ref,
-		Path:    path,
-	}
-	v, err := query.Values(sr)
+	sr, err := parseRequestForm(r)
 	if err != nil {
-		common.ReportServerError(c, errors.New("failed to encode service request"))
-		return
-	}
-	t := taskqueue.NewPOSTTask("/internal/queue", v)
-	if _, err := taskqueue.Add(ctx, t, "service-queue"); err != nil {
-		common.ReportServerError(c, err)
+		logging.WithError(err).Errorf(c, "Failed to parse analyze request")
+		w.WriteHeader(500)
 		return
 	}
 
-	// Return the landing page with a status message.
-	templates.MustRender(c.Context, c.Writer, "pages/index.html", map[string]interface{}{
+	if _, err := analyze(c, sr); err != nil {
+		logging.WithError(err).Errorf(c, "Analyze handler encountered errors")
+		w.WriteHeader(500)
+		return
+	}
+
+	logging.Infof(c, "Analyzer handler successfully completed")
+	templates.MustRender(c, w, "pages/index.html", map[string]interface{}{
 		"StatusMsg": "Analysis request sent.",
 	})
-
-	log.Infof(ctx, "[frontend] Analysis request enqueued")
+	w.WriteHeader(200)
 }
 
-func queueHandler(c *router.Context) {
-	ctx := common.NewGAEContext(c)
-
-	c.Request.ParseForm()
-
-	// Parse service request.
-	if err := c.Request.ParseForm(); err != nil {
-		common.ReportServerError(c, err)
-		return
+func parseRequestForm(r *http.Request) (*pipeline.ServiceRequest, error) {
+	r.ParseForm()
+	project := r.FormValue("Project")
+	ref := r.FormValue("GitRef")
+	paths := []string{}
+	for _, p := range r.Form["Path[]"] {
+		paths = append(paths, p)
 	}
-	sr, err := pipeline.ParseServiceRequest(c.Request.Form)
-	if err != nil {
-		common.ReportServerError(c, err)
-		return
+	if project == "" || ref == "" || len(paths) == 0 {
+		return nil, fmt.Errorf("Missing required information, project: %s, ref: %s, paths: %v", project, ref, paths)
 	}
+	return &pipeline.ServiceRequest{
+		Project: project,
+		GitRef:  ref,
+		Path:    paths,
+	}, nil
+}
 
-	log.Infof(ctx, "[frontend] Parsed service request (project: %s, Git ref: %s)", sr.Project, sr.GitRef)
+func analyze(c context.Context, sr *pipeline.ServiceRequest) (int64, error) {
 
 	// TODO(emso): Verify that the project in the request is known.
 	// TODO(emso): Verify that the user making the request has permission.
@@ -136,47 +116,73 @@ func queueHandler(c *router.Context) {
 	// TODO(emso): Read Git repo info from the configuration projects/ endpoint.
 	repo := "https://chromium-review.googlesource.com/playground/gerrit-tricium"
 
-	err = datastore.RunInTransaction(ctx, func(ctx context.Context) error {
-		// Create run entry.
-		run := &track.Run{
-			Received: time.Now(),
-			State:    track.Pending,
+	run := &track.Run{
+		Received: time.Now(),
+		State:    track.Pending,
+	}
+
+	err := ds.RunInTransaction(c, func(c context.Context) error {
+		// Add tracking entries for run and request.
+		if err := ds.Put(c, run); err != nil {
+			return err
 		}
+
+		logging.Infof(c, "[frontend] Run ID: %s, key: %s", run.ID, ds.KeyForObj(c, run))
+
 		req := &track.ServiceRequest{
+			Parent:  ds.KeyForObj(c, run),
 			Project: sr.Project,
 			Path:    sr.Path,
 			GitRepo: repo,
 			GitRef:  sr.GitRef,
 		}
-		k := datastore.NewIncompleteKey(ctx, "Run", nil)
-		runKey, err := datastore.Put(ctx, k, run)
-		if err != nil {
-			return fmt.Errorf("failed to add run entry: %v", err)
+		if err := ds.Put(c, req); err != nil {
+			return err
 		}
-		reqKey := datastore.NewKey(ctx, "ServiceRequest", "", 0, runKey)
-		if _, err = datastore.Put(ctx, reqKey, req); err != nil {
-			return fmt.Errorf("failed to add service request entry: %v", err)
-		}
+
 		// Launch workflow, enqueue launch request.
 		rl := pipeline.LaunchRequest{
-			RunID:   runKey.IntID(),
+			RunID:   run.ID,
 			Project: sr.Project,
 			Path:    sr.Path,
 			GitRepo: repo,
 			GitRef:  sr.GitRef,
 		}
-		vl, err := query.Values(rl)
+		v, err := query.Values(rl)
 		if err != nil {
 			return errors.New("failed to encode launch request")
 		}
-		tl := taskqueue.NewPOSTTask("/launcher/internal/queue", vl)
-		if _, err := taskqueue.Add(ctx, tl, "launcher-queue"); err != nil {
-			return fmt.Errorf("faile to enqueue launch request: %v", err)
+		t := tq.NewPOSTTask("/launcher/internal/queue", v)
+		if err := tq.Add(c, "launcher-queue", t); err != nil {
+			return err
 		}
 		return nil
 	}, nil)
 	if err != nil {
-		common.ReportServerError(c, fmt.Errorf("failed to track and launch request: %v", err))
+		logging.WithError(err).Errorf(c, "failed to track and launch request")
+		return 0, err
+	}
+	return run.ID, nil
+}
+
+func queueHandler(ctx *router.Context) {
+	c, r := ctx.Context, ctx.Request
+
+	// Parse service request.
+	if err := r.ParseForm(); err != nil {
+		logging.WithError(err).Errorf(c, "Failed to parse service request form")
+		return
+	}
+	sr, err := pipeline.ParseServiceRequest(r.Form)
+	if err != nil {
+		logging.WithError(err).Errorf(c, "Failed to parse service request")
+		return
+	}
+
+	logging.Infof(c, "[frontend] Parsed service request (project: %s, Git ref: %s)", sr.Project, sr.GitRef)
+
+	if _, err := analyze(c, sr); err != nil {
+		logging.WithError(err).Errorf(c, "Failed to handle analyze request")
 		return
 	}
 }
