@@ -72,7 +72,7 @@ class HotlistPeopleList(servlet.Servlet):
         'newly_added_views': newly_added_views,
         'offer_membership_editing': ezt.boolean(offer_membership_editing),
         'total_num_owners': len(mr.hotlist.owner_ids),
-        'check_abandonment': ezt.boolean(False),
+        'check_abandonment': ezt.boolean(True),
         # TODO(jojwang): implement ShouldCheckForHotlistAbandonment for
         # check_abandonment
         }
@@ -84,6 +84,8 @@ class HotlistPeopleList(servlet.Servlet):
     if not permit_edit:
       raise permissions.PermissionException(
           'User is not permitted to edit hotlist membership')
+    print post_data
+    print "********************************************"
     if 'addbtn' in post_data:
       return self.ProcessAddMembers(mr, post_data)
     elif 'removebtn' in post_data:
