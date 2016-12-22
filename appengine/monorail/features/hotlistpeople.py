@@ -72,9 +72,9 @@ class HotlistPeopleList(servlet.Servlet):
         'newly_added_views': newly_added_views,
         'offer_membership_editing': ezt.boolean(offer_membership_editing),
         'total_num_owners': len(mr.hotlist.owner_ids),
-        'check_abandonment': ezt.boolean(False),
-        # TODO(jojwang): implement ShouldCheckForHotlistAbandonment for
-        # check_abandonment
+        'check_abandonment': ezt.boolean(True),
+        'initial_new_owner_id': 'new-owner-user_id',
+        'open_dialog': ezt.boolean(False),
         }
 
   def ProcessFormData(self, mr, post_data):
@@ -88,7 +88,9 @@ class HotlistPeopleList(servlet.Servlet):
       return self.ProcessAddMembers(mr, post_data)
     elif 'removebtn' in post_data:
       return self.ProcessRemoveMembers(mr, post_data)
-    # TODO(jojwang): add changebtn, transferbtn
+    elif 'change-owners' in post_data:
+      return self.ProcessChangeOwnership(mr, post_data)
+    # TODO(jojwang): add changebtn
 
   def _MakeMemberViews(self, mr, member_ids):
     """Return a sorted list of MemberViews for display by EZT."""
@@ -98,6 +100,34 @@ class HotlistPeopleList(servlet.Servlet):
         mr.hotlist) for member_id in member_ids]
     member_views.sort(key=lambda mv: mv.user.email)
     return member_views
+
+  def ProcessChangeOwnership(self, mr, post_data):
+    new_owner_id_set = project_helpers.ParseUsernames(
+        mr.cnxn, self.services.user, post_data.get('change-owners'))
+    remain_as_editor = post_data.get('become-editor')=='on'
+    if len(new_owner_id_set) != 1:
+      mr.errors.transfer_ownership = (
+          'Please add one valid user email.')
+
+    if mr.errors.AnyErrors():
+      self.PleaseCorrect(
+          mr, initial_new_owner_id=post_data.get('change-owners'),
+          open_dialog=ezt.boolean(True))
+    else:
+      new_owner_id = new_owner_id_set.pop()
+      (_, editor_ids, follower_ids) = hotlist_helpers.MembersWithoutGivenIDs(
+          mr.hotlist, [mr.hotlist.owner_ids[0], new_owner_id])
+      print editor_ids, follower_ids
+      if remain_as_editor:
+        editor_ids.append(mr.hotlist.owner_ids[0])
+
+      self.services.features.UpdateHotlistRoles(
+        mr.cnxn, mr.hotlist_id, [new_owner_id], editor_ids, follower_ids)
+      return framework_helpers.FormatAbsoluteURL(
+          mr, '/u/%s/hotlists/%s%s' % (
+              new_owner_id, mr.hotlist_id, urls.HOTLIST_PEOPLE),
+          saved=1, ts=int(time.time()),
+          include_project=False)
 
   def ProcessAddMembers(self, mr, post_data):
     """Process the user's request to add members.
@@ -112,7 +142,7 @@ class HotlistPeopleList(servlet.Servlet):
     # NOTE: using project_helpers function
     new_member_ids = project_helpers.ParseUsernames(
         mr.cnxn, self.services.user, post_data.get('addmembers'))
-    # add mr.error when email is invalid
+    # TODO(jojwang): add mr.error when email is invalid
     role = post_data['role']
 
     (owner_ids, editor_ids, follower_ids) = hotlist_helpers.MembersWithGivenIDs(
