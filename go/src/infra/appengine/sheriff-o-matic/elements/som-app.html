@@ -25,6 +25,8 @@
 <link rel="import" href="../elements/pages/som-help.html">
 <link rel="import" href="../elements/pages/som-rotation-calendar.html">
 
+<script src="../bower_components/moment/min/moment.min.js"></script>
+<script src="../bower_components/moment-timezone/builds/moment-timezone-with-data.min.js"></script>
 <dom-module id="som-app">
   <template>
     <style>
@@ -175,7 +177,7 @@
           <div class="layout horizontal flex">
             <paper-icon-button icon="menu" paper-drawer-toggle></paper-icon-button>
             <div class="flex title" id="tree-title">[[_tree]]</div>
-            <div hidden$="[[_lastUpdate]]" class="flex last-updated">
+            <div class="flex last-updated">
               Last updated: [[_lastUpdated]]
             </div>
             <div class="horizontal user-name">
@@ -596,8 +598,8 @@
 
         // Assume it takes less than 1 millisecond to calculate that.
         if (Date.now() - oldestDate > 1) {
-          return new Date(oldestDate * 1000).toLocaleString(false,
-            {timeZoneName: 'short'});
+          let date = moment(oldestDate * 1000).tz('America/Los_Angeles');
+          return `${date.format('MM/DD/YYYY, h:mm a z')} (${date.fromNow()})`;
         }
         return 'Unknown';
       },
