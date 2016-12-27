@@ -134,7 +134,6 @@ class HotlistIssues(servlet.Servlet):
         'preview': mr.preview,
         'default_colspec': features_constants.DEFAULT_COL_SPEC,
         'default_results_per_page': 10,
-        'csv_link': '', # TODO(jojwang): fill in when done w/ hotlists CSV
         'preview_on_hover': (
             settings.enable_quick_edit and mr.auth.user_pb.preview_on_hover),
         'remove_issues_token': xsrf.GenerateToken(
