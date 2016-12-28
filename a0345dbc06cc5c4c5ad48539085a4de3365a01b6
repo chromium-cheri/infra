@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d7a2c67b_faa56454",
+        "filename": "go/src/infra/monitoring/analyzer/step/bot_affinity.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2016-12-28T21:32:38Z",
+      "side": 1,
+      "message": "move to line 71?",
+      "revId": "a0345dbc06cc5c4c5ad48539085a4de3365a01b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d7a2c67b_7aa09487",
+        "filename": "go/src/infra/monitoring/analyzer/step/bot_affinity.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2016-12-28T21:32:38Z",
+      "side": 1,
+      "message": "do you mean devFailure.Bots? This code appears to only ever refer to a single instance of devFailure (the only one allocated is on line 108). Are results slice values all supposed to point to the same instance of devFailure?",
+      "range": {
+        "startLine": 123,
+        "startChar": 17,
+        "endLine": 123,
+        "endChar": 24
+      },
+      "revId": "a0345dbc06cc5c4c5ad48539085a4de3365a01b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d7a2c67b_daaf487b",
+        "filename": "go/src/infra/monitoring/analyzer/step/bot_affinity.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2016-12-28T21:32:38Z",
+      "side": 1,
+      "message": "when would present ever be false?",
+      "range": {
+        "startLine": 130,
+        "startChar": 5,
+        "endLine": 130,
+        "endChar": 12
+      },
+      "revId": "a0345dbc06cc5c4c5ad48539085a4de3365a01b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d7a2c67b_557c8b21",
+        "filename": "go/src/infra/monitoring/analyzer/step/bot_affinity.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2016-12-28T21:32:38Z",
+      "side": 1,
+      "message": "and if I\u0027m reading this code correctly, wouldn\u0027t all values of results now contain the same list of Bots? Is that intended?",
+      "range": {
+        "startLine": 131,
+        "startChar": 14,
+        "endLine": 131,
+        "endChar": 18
+      },
+      "revId": "a0345dbc06cc5c4c5ad48539085a4de3365a01b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
