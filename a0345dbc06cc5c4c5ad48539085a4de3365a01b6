@@ -42,6 +42,24 @@
     },
     {
       "key": {
+        "uuid": "d7a2c67b_35322f4d",
+        "filename": "go/src/infra/monitoring/analyzer/step/bot_affinity.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1148599
+      },
+      "writtenOn": "2016-12-28T22:22:50Z",
+      "side": 1,
+      "message": "Yes. They all should point at the same failure, so that they all have the same reason, and are grouped accordingly.",
+      "parentUuid": "d7a2c67b_7aa09487",
+      "revId": "a0345dbc06cc5c4c5ad48539085a4de3365a01b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d7a2c67b_daaf487b",
         "filename": "go/src/infra/monitoring/analyzer/step/bot_affinity.go",
         "patchSetId": 4
@@ -65,6 +83,24 @@
     },
     {
       "key": {
+        "uuid": "d7a2c67b_95c3e3f2",
+        "filename": "go/src/infra/monitoring/analyzer/step/bot_affinity.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1148599
+      },
+      "writtenOn": "2016-12-28T22:22:50Z",
+      "side": 1,
+      "message": "When a bot has passing tests on it. present gets set on line 122.",
+      "parentUuid": "d7a2c67b_daaf487b",
+      "revId": "a0345dbc06cc5c4c5ad48539085a4de3365a01b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d7a2c67b_557c8b21",
         "filename": "go/src/infra/monitoring/analyzer/step/bot_affinity.go",
         "patchSetId": 4
@@ -82,6 +118,24 @@
         "endLine": 131,
         "endChar": 18
       },
+      "revId": "a0345dbc06cc5c4c5ad48539085a4de3365a01b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d7a2c67b_55dd6bc8",
+        "filename": "go/src/infra/monitoring/analyzer/step/bot_affinity.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1148599
+      },
+      "writtenOn": "2016-12-28T22:22:50Z",
+      "side": 1,
+      "message": "Yes. The analyzer gets failures per builder, and per builder, there is one list of failing bots.",
+      "parentUuid": "d7a2c67b_557c8b21",
       "revId": "a0345dbc06cc5c4c5ad48539085a4de3365a01b6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
