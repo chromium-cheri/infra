@@ -119,6 +119,24 @@
     },
     {
       "key": {
+        "uuid": "d7a2c67b_f5a0172d",
+        "filename": "go/src/infra/monitoring/analyzer/step/bot_affinity.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2016-12-28T22:32:14Z",
+      "side": 1,
+      "message": "I meant that I think you can just remove the conditional (ie always do the append here) since botHasFailure[anything] never gets set to false. Only to true on line 122. It appears that the only way a bot gets into this map at all is if it has a failure.",
+      "parentUuid": "d7a2c67b_95c3e3f2",
+      "revId": "a0345dbc06cc5c4c5ad48539085a4de3365a01b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d7a2c67b_557c8b21",
         "filename": "go/src/infra/monitoring/analyzer/step/bot_affinity.go",
         "patchSetId": 4
