@@ -22,6 +22,24 @@
       "revId": "dba185242001fc1e3c9472e0cc02b406d4d4d9c0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d7a2c67b_829f2638",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/elements/som-rev-range/som-rev-range.html",
+        "patchSetId": 3
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2016-12-29T19:52:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d7a2c67b_bf8d9955",
+      "revId": "dba185242001fc1e3c9472e0cc02b406d4d4d9c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
