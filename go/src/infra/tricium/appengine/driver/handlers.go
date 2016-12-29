@@ -6,48 +6,51 @@
 package driver
 
 import (
-	"errors"
 	"fmt"
-	"net/http"
+
+	"golang.org/x/net/context"
 
 	"github.com/google/go-querystring/query"
-
-	"google.golang.org/appengine/taskqueue"
-
+	tq "github.com/luci/gae/service/taskqueue"
 	"github.com/luci/luci-go/common/logging"
 	"github.com/luci/luci-go/server/router"
 
+	admin "infra/tricium/api/admin/v1"
+	"infra/tricium/api/v1"
 	"infra/tricium/appengine/common"
 	"infra/tricium/appengine/common/pipeline"
 )
 
-func init() {
-	r := router.New()
-	base := common.MiddlewareForInternal()
-
-	r.POST("/driver/internal/queue", base, queueHandler)
-	r.POST("/_ah/push-handlers/notify", base, notifyHandler)
-
-	http.DefaultServeMux.Handle("/", r)
+type workflowProvider interface {
+	readConfig(int64) (*admin.Workflow, error)
 }
 
-func queueHandler(c *router.Context) {
-	ctx := common.NewGAEContext(c)
-
-	// Parse driver request.
-	if err := c.Request.ParseForm(); err != nil {
-		common.ReportServerError(c, err)
+func queueHandler(ctx *router.Context) {
+	c, r, w := ctx.Context, ctx.Request, ctx.Writer
+	if err := r.ParseForm(); err != nil {
+		logging.WithError(err).Errorf(c, "Driver queue handler encountered errors")
+		w.WriteHeader(500)
 		return
 	}
-	dr, err := pipeline.ParseDriverRequest(c.Request.Form)
+	dr, err := pipeline.ParseDriverRequest(r.Form)
 	if err != nil {
-		common.ReportServerError(c, err)
+		logging.WithError(err).Errorf(c, "Driver queue handler encountered errors")
+		w.WriteHeader(501)
 		return
 	}
+	logging.Infof(c, "[driver] Driver request (run ID: %d, Worker: %s)", dr.RunID, dr.Worker)
+	if err = drive(c, dr, &dsConfigProvider{}); err != nil {
+		logging.WithError(err).Errorf(c, "Driver queue handler encountered errors")
+		w.WriteHeader(502)
+		return
+	}
+	logging.Infof(c, "[driver] Successfully completed")
+}
 
+func drive(c context.Context, dr *pipeline.DriverRequest, wp workflowProvider) error {
 	switch dr.Kind {
 	case pipeline.DriverTrigger:
-		logging.Infof(c.Context, "[driver]: Received trigger request (runID: %d, worker: %s)", dr.RunID, dr.Worker)
+		logging.Infof(c, "[driver]: Received trigger request (run ID: %d, worker: %s)", dr.RunID, dr.Worker)
 
 		// TODO(emso): Read workflow config.
 		// TODO(emso): Runtime type check.
@@ -68,16 +71,14 @@ func queueHandler(c *router.Context) {
 		}
 		vr, err := query.Values(rr)
 		if err != nil {
-			common.ReportServerError(c, errors.New("failed to encode reporter request"))
-			return
+			return fmt.Errorf("Failed to encode track request: %v", err)
 		}
-		tr := taskqueue.NewPOSTTask("/tracker/internal/queue", vr)
-		if _, err := taskqueue.Add(ctx, tr, "tracker-queue"); err != nil {
-			common.ReportServerError(c, err)
-			return
+		tr := tq.NewPOSTTask("/tracker/internal/queue", vr)
+		if err := tq.Add(c, common.TrackerQueue, tr); err != nil {
+			return fmt.Errorf("Failed to enqueue track request: %v", err)
 		}
 	case pipeline.DriverCollect:
-		logging.Infof(c.Context, "[driver]: Received collect request (runID: %d, worker: %s)", dr.RunID, dr.Worker)
+		logging.Infof(c, "[driver]: Received collect request (run ID: %d, worker: %s)", dr.RunID, dr.Worker)
 
 		// TODO(emso): Read workflow config.
 		// TODO(emso): Collect results from swarming task, getting actual isolated output and exit code.
@@ -94,13 +95,11 @@ func queueHandler(c *router.Context) {
 		}
 		vr, err := query.Values(rr)
 		if err != nil {
-			common.ReportServerError(c, errors.New("failed to encode reporter request"))
-			return
+			return fmt.Errorf("Failed to encode track request: %v", err)
 		}
-		tr := taskqueue.NewPOSTTask("/tracker/internal/queue", vr)
-		if _, err := taskqueue.Add(ctx, tr, "tracker-queue"); err != nil {
-			common.ReportServerError(c, err)
-			return
+		tr := tq.NewPOSTTask("/tracker/internal/queue", vr)
+		if err := tq.Add(c, common.TrackerQueue, tr); err != nil {
+			return fmt.Errorf("Failed to enqueue track request: %v", err)
 		}
 
 		// TODO(emso): Get actual successors for this worker from the workflow config.
@@ -118,24 +117,23 @@ func queueHandler(c *router.Context) {
 			}
 			vd, err := query.Values(rd)
 			if err != nil {
-				common.ReportServerError(c, errors.New("failed to encode launch request"))
-				return
+				return fmt.Errorf("Failed to encode driver request: %v", err)
 			}
-			td := taskqueue.NewPOSTTask("/driver/internal/queue", vd)
-			if _, err := taskqueue.Add(ctx, td, "driver-queue"); err != nil {
-				common.ReportServerError(c, err)
-				return
+			td := tq.NewPOSTTask("/driver/internal/queue", vd)
+			if err := tq.Add(c, common.DriverQueue, td); err != nil {
+				return fmt.Errorf("Failed to enqueue driver request: %v", err)
 			}
 		}
 	default:
-		common.ReportServerError(c, fmt.Errorf("Unknown kind: %s", dr.Kind))
+		return fmt.Errorf("Unknown driver request kind: %d", dr.Kind)
 	}
+	return nil
 }
 
-func notifyHandler(c *router.Context) {
-	ctx := common.NewGAEContext(c)
+func notifyHandler(ctx *router.Context) {
+	c, w := ctx.Context, ctx.Writer
 
-	logging.Infof(c.Context, "[driver]: Received notify")
+	logging.Infof(c, "[driver]: Received notify")
 
 	// TODO(emso): Extract actual run ID, isolated input hash, and worker name from notification details.
 	runID := 1234567
@@ -150,12 +148,43 @@ func notifyHandler(c *router.Context) {
 	}
 	vd, err := query.Values(rd)
 	if err != nil {
-		common.ReportServerError(c, errors.New("failed to encode driver request"))
+		logging.WithError(err).Errorf(c, "Failed to encode driver request: %v", err)
+		w.WriteHeader(500)
 		return
 	}
-	td := taskqueue.NewPOSTTask("/driver/internal/queue", vd)
-	if _, err := taskqueue.Add(ctx, td, "driver-queue"); err != nil {
-		common.ReportServerError(c, err)
+	td := tq.NewPOSTTask("/driver/internal/queue", vd)
+	if err := tq.Add(c, common.DriverQueue, td); err != nil {
+		logging.WithError(err).Errorf(c, "Failed to enqueue driver request: %v", err)
+		w.WriteHeader(501)
 		return
 	}
+}
+
+type dsConfigProvider struct {
+}
+
+func (s *dsConfigProvider) readConfig(runID int64) (*admin.Workflow, error) {
+	// TODO(emso): Replace this dummy config with one read from luci-config.
+	return &admin.Workflow{
+		WorkerTopic:    "projects/tricium-dev/topics/worker-completion",
+		ServiceAccount: "emso@chromium.org",
+		Workers: []*admin.Worker{
+			{
+				Name:     "Hello_Ubuntu14.04_x86-64",
+				Needs:    tricium.Data_GIT_FILE_DETAILS,
+				Provides: tricium.Data_FILES,
+				Platform: "Ubuntu14.04_x86-64",
+				Dimensions: []string{
+					"pool:Chrome",
+				},
+				Cmd: &tricium.Cmd{
+					Exec: "echo",
+					Args: []string{
+						"'hello'",
+					},
+				},
+				Deadline: 30,
+			},
+		},
+	}, nil
 }
