@@ -193,6 +193,22 @@ def ExtractUniqueValues(columns, artifact_list, users_by_id,
             merged_issue.local_id)
         column_values['mergedinto'][merged_into] = merged_into
 
+  if 'blocked' in column_values:
+    for art in artifact_list:
+      if art.blocked_on_iids:
+        column_values['blocked']['is_blocked'] = 'yes'
+      else:
+        column_values['blocked']['is_not_blocked'] = 'no'
+
+  if 'blockedon' in column_values:
+    for art in artifact_list:
+      if art.blocked_on_iids:
+        for blocked_on_iid in art.blocked_on_iids:
+          blocked_on_issue = related_issues[blocked_on_iid]
+          blocked_on = blocked_on_issue.project_name + ':' + str(
+              blocked_on_issue.local_id)
+          column_values['blockedon'][blocked_on] = blocked_on
+
   # TODO(jrobbins): blocked on, and blocking.
   # And, the ability to parse a user query on those fields and do a SQL search.
 
@@ -235,7 +251,8 @@ def ExtractUniqueValues(columns, artifact_list, users_by_id,
         val = 'Yes' if fv.int_value else 'No'
 
       column_values[field_col][val] = val
-
+  print column_values
+  print "($%*@)#($*@#)($*@#)($*@#_($*@#_($*#@_$*!_)(!@$_)*"
   # TODO(jrobbins): make the capitalization of well-known unique label and
   # status values match the way it is written in the issue config.
 
@@ -246,6 +263,8 @@ def ExtractUniqueValues(columns, artifact_list, users_by_id,
     # order specified in the project artifact config. For now, just sort
     # lexicographically to make expected output defined.
     sorted_col_values = sorted(column_values[col_name].values())
+    print sorted_col_values
+    print "lskdfjoweifncldksfjsldkfj"
     result.append(template_helpers.EZTItem(
         col_index=i, column_name=col_name, filter_values=sorted_col_values))
 
