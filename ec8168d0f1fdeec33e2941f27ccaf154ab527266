@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5755f637_2063d059",
+        "filename": "appengine/chromium_cq_status/handlers/patch_status.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1115859
+      },
+      "writtenOn": "2017-01-03T23:45:51Z",
+      "side": 1,
+      "message": "We still need to cgi.escape() this, the string may include \u003c/script\u003e.",
+      "revId": "ec8168d0f1fdeec33e2941f27ccaf154ab527266",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
