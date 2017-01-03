@@ -22,6 +22,24 @@
       "revId": "d951fcf116260d127dee89bc4aa3d6ae86cea6dc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d7a2c67b_9b8d4856",
+        "filename": "go/src/infra/monitoring/analyzer/step/bot_affinity.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1148599
+      },
+      "writtenOn": "2017-01-03T19:49:32Z",
+      "side": 1,
+      "message": "The way the analyzers work is you return one reason per failure passed in in the failures slice. You can\u0027t just return one reason, you need one reason per failure passed to you",
+      "parentUuid": "d7a2c67b_196e4d3e",
+      "revId": "d951fcf116260d127dee89bc4aa3d6ae86cea6dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
