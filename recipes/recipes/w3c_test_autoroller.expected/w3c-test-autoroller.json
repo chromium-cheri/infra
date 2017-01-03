@@ -153,7 +153,6 @@
       "python",
       "-u",
       "[START_DIR]/src/third_party/WebKit/Tools/Scripts/update-w3c-deps",
-      "--verbose",
       "--auto-update",
       "--auth-refresh-token-json",
       "/creds/refresh_tokens/blink-w3c-test-autoroller",
@@ -216,8 +215,12 @@
     "cmd": [
       "python",
       "-u",
+<<<<<<< HEAD
       "[START_DIR]/src/third_party/WebKit/Tools/Scripts/update-w3c-deps",
       "--verbose",
+=======
+      "[SLAVE_BUILD]/src/third_party/WebKit/Tools/Scripts/update-w3c-deps",
+>>>>>>> a683432a4... Revert "w3c-test-autoroller recipe: Add --verbose flag."
       "--auto-update",
       "--auth-refresh-token-json",
       "/creds/refresh_tokens/blink-w3c-test-autoroller",
