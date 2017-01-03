@@ -1,0 +1,165 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f7118a99_e44efa85",
+        "filename": "go/src/infra/tricium/appengine/common/common.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2017-01-03T22:52:41Z",
+      "side": 1,
+      "message": "tbh, this looks like an unnecessary abstraction",
+      "range": {
+        "startLine": 41,
+        "startChar": 5,
+        "endLine": 41,
+        "endChar": 11
+      },
+      "revId": "e2bcae6397bb4f0f7102e9be330a4f3309425c38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d7e3a6ee_1b68db62",
+        "filename": "go/src/infra/tricium/appengine/launcher/handlers.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2017-01-03T22:52:41Z",
+      "side": 1,
+      "message": "nit: readConfig(context.Context, string) (...)\n\nIf method is expected to make RPCs somewhere, it must accept a context.",
+      "range": {
+        "startLine": 27,
+        "startChar": 1,
+        "endLine": 27,
+        "endChar": 12
+      },
+      "revId": "e2bcae6397bb4f0f7102e9be330a4f3309425c38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "97d20e17_61685632",
+        "filename": "go/src/infra/tricium/appengine/launcher/handlers.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2017-01-03T22:52:41Z",
+      "side": 1,
+      "message": "FWIW, I think POST with JSON body is more appropriate serialization method for internal calls. The format of the expected arguments can be documented as a go struct. It also strongly typed (not just strings).",
+      "range": {
+        "startLine": 35,
+        "startChar": 11,
+        "endLine": 35,
+        "endChar": 24
+      },
+      "revId": "e2bcae6397bb4f0f7102e9be330a4f3309425c38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d7e3a6ee_bb78c72d",
+        "filename": "go/src/infra/tricium/appengine/launcher/handlers.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2017-01-03T22:52:41Z",
+      "side": 1,
+      "message": "I think w.WriteHeader(200) is still required. Not sure.",
+      "range": {
+        "startLine": 52,
+        "startChar": 1,
+        "endLine": 52,
+        "endChar": 14
+      },
+      "revId": "e2bcae6397bb4f0f7102e9be330a4f3309425c38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d7e3a6ee_5bc42333",
+        "filename": "go/src/infra/tricium/appengine/launcher/handlers.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2017-01-03T22:52:41Z",
+      "side": 1,
+      "message": "why not do:\n\ntype Workflow struct {\n  ID int64 `gae:\"$id\"`\n  SerializedWorkflow []byte `gae:\",noindex\"`\n}\n\n?\n\nAlso, jsonpb encoding is NOT forward compatible: trying to deserialize a value with a filed not present in the schema results in a error. Better to use regular binary proto encoding.",
+      "range": {
+        "startLine": 70,
+        "startChar": 11,
+        "endLine": 70,
+        "endChar": 19
+      },
+      "revId": "e2bcae6397bb4f0f7102e9be330a4f3309425c38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d7e3a6ee_3be8379a",
+        "filename": "go/src/infra/tricium/appengine/launcher/handlers.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2017-01-03T22:52:41Z",
+      "side": 1,
+      "message": "is it ok to override this entity if it already exists? This can happen if \u0027launch\u0027 dies on line 95 or after. Note that it will also make multiple /tracker/internal/queue tasks.",
+      "range": {
+        "startLine": 73,
+        "startChar": 12,
+        "endLine": 73,
+        "endChar": 24
+      },
+      "revId": "e2bcae6397bb4f0f7102e9be330a4f3309425c38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d7e3a6ee_bbd367ed",
+        "filename": "go/src/infra/tricium/appengine/launcher/handlers.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2017-01-03T22:52:41Z",
+      "side": 1,
+      "message": "nit: use a batch version of Add. tq.Add(c, common.DriverQueue, tasks...)\n\nAlso note that there can be duplicate tasks if request dies somewhere in the middle of this loop (it can happen).",
+      "range": {
+        "startLine": 111,
+        "startChar": 12,
+        "endLine": 111,
+        "endChar": 18
+      },
+      "revId": "e2bcae6397bb4f0f7102e9be330a4f3309425c38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
