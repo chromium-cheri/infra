@@ -8,16 +8,14 @@ package tracker
 import (
 	"bytes"
 	"fmt"
-	"net/http"
 	"strings"
 
 	"github.com/golang/protobuf/jsonpb"
 
 	"golang.org/x/net/context"
 
-	"google.golang.org/appengine/datastore"
-	"google.golang.org/appengine/log"
-
+	ds "github.com/luci/gae/service/datastore"
+	"github.com/luci/luci-go/common/logging"
 	"github.com/luci/luci-go/server/router"
 
 	admin "infra/tricium/api/admin/v1"
@@ -26,107 +24,101 @@ import (
 	"infra/tricium/appengine/common/track"
 )
 
-func init() {
-	r := router.New()
-	base := common.MiddlewareForInternal()
-
-	r.POST("/tracker/internal/queue", base, queueHandler)
-
-	http.DefaultServeMux.Handle("/", r)
+type workflowConfigProvider interface {
+	readConfig(context.Context, int64) (*admin.Workflow, error)
 }
 
-func queueHandler(c *router.Context) {
-	ctx := common.NewGAEContext(c)
-
-	// Parse track request.
-	if err := c.Request.ParseForm(); err != nil {
-		common.ReportServerError(c, err)
+func queueHandler(ctx *router.Context) {
+	c, r, w := ctx.Context, ctx.Request, ctx.Writer
+	if err := r.ParseForm(); err != nil {
+		logging.WithError(err).Errorf(c, "Tracker queue handler encountered errors")
+		w.WriteHeader(500)
 		return
 	}
-	rr, err := pipeline.ParseTrackRequest(c.Request.Form)
+	rr, err := pipeline.ParseTrackRequest(r.Form)
 	if err != nil {
-		common.ReportServerError(c, err)
+		logging.WithError(err).Errorf(c, "Tracker queue handler encountered errors")
+		w.WriteHeader(501)
 		return
 	}
-
+	logging.Infof(c, "[tracker] Track request (run ID: %d, kind: %d)", rr.RunID, rr.Kind)
 	switch rr.Kind {
 	case pipeline.TrackWorkflowLaunched:
-		err = handleWorkflowLaunched(ctx, rr)
+		err = handleWorkflowLaunched(c, rr, &datastoreConfigProvider{})
 	case pipeline.TrackWorkerLaunched:
-		err = handleWorkerLaunched(ctx, rr)
+		err = handleWorkerLaunched(c, rr)
 	case pipeline.TrackWorkerDone:
-		err = handleWorkerDone(ctx, rr)
+		err = handleWorkerDone(c, rr)
 	default:
 		err = fmt.Errorf("Unknown kind: %d", rr.Kind)
 	}
 	if err != nil {
-		common.ReportServerError(c, fmt.Errorf("Failed to handle track request: %v", err))
+		logging.WithError(err).Errorf(c, "Tracker queue handler encountered errors")
+		w.WriteHeader(502)
+		return
 	}
+	logging.Infof(c, "[tracker] Successfully completed")
 }
 
-func handleWorkflowLaunched(ctx context.Context, rr *pipeline.TrackRequest) error {
-	log.Infof(ctx, "[tracker] Workflow launched (run ID: %s)", rr.RunID)
-	// Read workflow config from datastore and add tracking entries for analyzers and workers.
-	workflowKey := datastore.NewKey(ctx, "Workflow", "", rr.RunID, nil)
-	e := new(common.Entity)
-	if err := datastore.Get(ctx, workflowKey, e); err != nil {
-		return fmt.Errorf("Failed to retrieve workflow config: %v", err)
+// handleWorkflowLaunched reads the workflow configuration for the run ID in the track request,
+// marks the run as launched, and adds tracking entries for analyzers and workers in the workflow
+// of the run.
+func handleWorkflowLaunched(c context.Context, rr *pipeline.TrackRequest, wp workflowConfigProvider) error {
+	logging.Infof(c, "[tracker] Workflow launched (run ID: %s)", rr.RunID)
+	wf, err := wp.readConfig(c, rr.RunID)
+	if err != nil {
+		return fmt.Errorf("Failed to read workflow config: %v", err)
 	}
-	wf := &admin.Workflow{}
-	if err := jsonpb.Unmarshal(bytes.NewReader(e.Value), wf); err != nil {
-		return fmt.Errorf("Failed to unmarshal workflow config: %v", err)
-	}
-	log.Infof(ctx, "[tracker] Read workflow config: %# v", wf)
-	return datastore.RunInTransaction(ctx, func(ctx context.Context) error {
-		// Update state of run to launched.
-		run := &track.Run{}
-		runKey := datastore.NewKey(ctx, "Run", "", rr.RunID, nil)
-		if err := datastore.Get(ctx, runKey, run); err != nil {
-			return fmt.Errorf("Failed to retrieve run: %v", err)
+	return ds.RunInTransaction(c, func(c context.Context) error {
+		run := &track.Run{
+			ID: rr.RunID,
+		}
+		if err := ds.Get(c, run); err != nil {
+			return fmt.Errorf("Failed to retrieve run entry: %v", err)
 		}
 		run.State = track.Launched
-		if _, err := datastore.Put(ctx, runKey, run); err != nil {
+		if err := ds.Put(c, run); err != nil {
 			return fmt.Errorf("Failed to mark workflow as launched: %v", err)
 		}
-		if err := enableTrackingOfWorkflow(ctx, wf, runKey); err != nil {
-			return fmt.Errorf("Failed to enable tracking of workflow: %v", err)
+		if err := enableTrackingOfWorkers(c, wf, run); err != nil {
+			return fmt.Errorf("Failed to enable tracking of workers: %v", err)
 		}
 		return nil
 	}, nil)
 }
 
-func handleWorkerLaunched(ctx context.Context, rr *pipeline.TrackRequest) error {
-	log.Infof(ctx, "[tracker] Worker launched (run ID: %s, worker: %s)", rr.RunID, rr.Worker)
-
-	runKey := datastore.NewKey(ctx, "Run", "", rr.RunID, nil)
-	// Assuming that the analyzer name is included in the worker name, before the first underscore.
-	analyzerName := strings.Split(rr.Worker, "_")[0]
-	analyzerKey := datastore.NewKey(ctx, "Analyzer", analyzerName, 0, runKey)
-	workerKey := datastore.NewKey(ctx, "Worker", rr.Worker, 0, analyzerKey)
-	log.Infof(ctx, "[tracker] Looking up worker, key: %s", workerKey)
-
-	return datastore.RunInTransaction(ctx, func(ctx context.Context) error {
+func handleWorkerLaunched(c context.Context, rr *pipeline.TrackRequest) error {
+	logging.Infof(c, "[tracker] Worker launched (run ID: %s, worker: %s)", rr.RunID, rr.Worker)
+	_, analyzerKey, workerKey := createKeys(c, rr.RunID, rr.Worker)
+	logging.Infof(c, "[tracker] Looking up worker, key: %s", workerKey)
+	return ds.RunInTransaction(c, func(c context.Context) error {
 		done := make(chan error)
 		// Update worker state, set to launched.
 		go func() {
-			worker := &track.Worker{}
-			if err := datastore.Get(ctx, workerKey, worker); err != nil {
+			w := &track.WorkerInvocation{
+				ID:     workerKey.StringID(),
+				Parent: workerKey.Parent(),
+			}
+			if err := ds.Get(c, w); err != nil {
 				done <- fmt.Errorf("Failed to retrieve worker: %v", err)
 			}
-			worker.State = track.Launched
-			if _, err := datastore.Put(ctx, workerKey, worker); err != nil {
+			w.State = track.Launched
+			if err := ds.Put(c, w); err != nil {
 				done <- fmt.Errorf("Failed to mark worker as launched: %v", err)
 			}
 			done <- nil
 		}()
 		// Maybe update analyzer state, set to launched.
-		analyzer := &track.AnalyzerRun{}
-		if err := datastore.Get(ctx, analyzerKey, analyzer); err != nil {
+		a := &track.AnalyzerInvocation{
+			ID:     analyzerKey.StringID(),
+			Parent: analyzerKey.Parent(),
+		}
+		if err := ds.Get(c, a); err != nil {
 			return fmt.Errorf("Failed to retrieve analyzer: %v", err)
 		}
-		if analyzer.State == track.Pending {
-			analyzer.State = track.Launched
-			if _, err := datastore.Put(ctx, analyzerKey, analyzer); err != nil {
+		if a.State == track.Pending {
+			a.State = track.Launched
+			if err := ds.Put(c, a); err != nil {
 				return fmt.Errorf("Failed to mark analyzer as launched: %v", err)
 			}
 		}
@@ -138,27 +130,26 @@ func handleWorkerLaunched(ctx context.Context, rr *pipeline.TrackRequest) error 
 	}, nil)
 }
 
-func handleWorkerDone(ctx context.Context, rr *pipeline.TrackRequest) error {
-	log.Infof(ctx, "[tracker] Worker done (run ID: %s, worker: %s)", rr.RunID, rr.Worker)
-	runKey := datastore.NewKey(ctx, "Run", "", rr.RunID, nil)
-	// Assuming that the analyzer name is included in the worker name, before the first underscore.
-	analyzerName := strings.Split(rr.Worker, "_")[0]
-	analyzerKey := datastore.NewKey(ctx, "AnalyzerRun", analyzerName, 0, runKey)
-	workerKey := datastore.NewKey(ctx, "Worker", rr.Worker, 0, analyzerKey)
-	err := datastore.RunInTransaction(ctx, func(ctx context.Context) error {
+func handleWorkerDone(c context.Context, rr *pipeline.TrackRequest) error {
+	logging.Infof(c, "[tracker] Worker done (run ID: %s, worker: %s)", rr.RunID, rr.Worker)
+	runKey, analyzerKey, workerKey := createKeys(c, rr.RunID, rr.Worker)
+	err := ds.RunInTransaction(c, func(c context.Context) error {
 		// Update worker state, set to done-*.
-		worker := &track.Worker{}
-		if err := datastore.Get(ctx, workerKey, worker); err != nil {
+		w := &track.WorkerInvocation{
+			ID:     workerKey.StringID(),
+			Parent: workerKey.Parent(),
+		}
+		if err := ds.Get(c, w); err != nil {
 			return fmt.Errorf("Failed to retrieve worker: %v", err)
 		}
 		// TODO(emso): add DoneFailure if results
 		if rr.ExitCode != 0 {
-			worker.State = track.DoneException
+			w.State = track.DoneException
 		} else {
-			worker.State = track.DoneSuccess
+			w.State = track.DoneSuccess
 		}
 		// TODO(emso): add result details from isolated output.
-		if _, err := datastore.Put(ctx, workerKey, worker); err != nil {
+		if err := ds.Put(c, w); err != nil {
 			return fmt.Errorf("Failed to mark worker as done-*: %v", err)
 		}
 		return nil
@@ -166,43 +157,44 @@ func handleWorkerDone(ctx context.Context, rr *pipeline.TrackRequest) error {
 	if err != nil {
 		return err
 	}
-	return propagateStateUpdate(ctx, runKey, analyzerKey)
+	return propagateStateUpdate(c, runKey, analyzerKey)
 }
 
-func propagateStateUpdate(ctx context.Context, runKey, analyzerKey *datastore.Key) error {
+func createKeys(c context.Context, runID int64, worker string) (*ds.Key, *ds.Key, *ds.Key) {
+	runKey := ds.NewKey(c, "Run", "", runID, nil)
+	// Assuming that the analyzer name is included in the worker name, before the first underscore.
+	analyzerName := strings.Split(worker, "_")[0]
+	analyzerKey := ds.NewKey(c, "AnalyzerInvocation", analyzerName, 0, runKey)
+	return runKey, analyzerKey, ds.NewKey(c, "WorkerInvocation", worker, 0, analyzerKey)
+}
+
+func propagateStateUpdate(c context.Context, runKey, analyzerKey *ds.Key) error {
 	// Fetch workers of analyzer.
-	workers := []*track.Worker{}
-	q := datastore.NewQuery("Worker").Ancestor(analyzerKey)
-	t := q.Run(ctx)
-	for {
-		w := &track.Worker{}
-		_, err := t.Next(w)
-		if err == datastore.Done {
-			break
-		}
-		if err != nil {
-			return fmt.Errorf("Failed to retrieve worker: %v", err)
-		}
-		workers = append(workers, w)
+	workers := []*track.WorkerInvocation{}
+	if err := ds.GetAll(c, ds.NewQuery("WorkerInvocation").Ancestor(analyzerKey), &workers); err != nil {
+		return fmt.Errorf("Failed to retrieve worker invocations: %v", err)
 	}
 	// Update analyzer state, set to done-* if all workers are done.
-	analyzer := &track.AnalyzerRun{}
-	err := datastore.RunInTransaction(ctx, func(ctx context.Context) error {
-		if err := datastore.Get(ctx, analyzerKey, analyzer); err != nil {
+	analyzer := &track.AnalyzerInvocation{
+		ID:     analyzerKey.StringID(),
+		Parent: analyzerKey.Parent(),
+	}
+	err := ds.RunInTransaction(c, func(c context.Context) error {
+		if err := ds.Get(c, analyzer); err != nil {
 			return fmt.Errorf("Failed to retrieve analyzer: %v", err)
 		}
 		// Assume analyzer success and then review state of workers.
 		prevState := analyzer.State
 		analyzer.State = track.DoneSuccess
-		for _, aw := range workers {
+		for _, w := range workers {
 			// When all workers are done, aggregate the result.
 			// All worker DoneSuccess -> analyzer DoneSuccess
 			// One or more workers DoneFailure -> analyzer DoneFailure
 			// If not DoneFailure, then one or more workers DoneException -> analyzer DoneException
-			if aw.State == track.DoneSuccess || aw.State == track.DoneFailure || aw.State == track.DoneException {
-				if aw.State == track.DoneFailure {
+			if w.State == track.DoneSuccess || w.State == track.DoneFailure || w.State == track.DoneException {
+				if w.State == track.DoneFailure {
 					analyzer.State = track.DoneFailure
-				} else if aw.State == track.DoneException && analyzer.State == track.DoneSuccess {
+				} else if w.State == track.DoneException && analyzer.State == track.DoneSuccess {
 					analyzer.State = track.DoneException
 				}
 			} else {
@@ -212,7 +204,7 @@ func propagateStateUpdate(ctx context.Context, runKey, analyzerKey *datastore.Ke
 		}
 		// If state change for analyzer, store updated analyzer state.
 		if prevState != analyzer.State {
-			if _, err := datastore.Put(ctx, analyzerKey, analyzer); err != nil {
+			if err := ds.Put(c, analyzer); err != nil {
 				return fmt.Errorf("Failed to mark analyzer as done-*: %v", err)
 			}
 		}
@@ -228,25 +220,17 @@ func propagateStateUpdate(ctx context.Context, runKey, analyzerKey *datastore.Ke
 	}
 
 	// Fetch analyzers of run.
-	analyzers := []*track.AnalyzerRun{}
-	q = datastore.NewQuery("AnalyzerRun").Ancestor(runKey)
-	t = q.Run(ctx)
-	for {
-		a := &track.AnalyzerRun{}
-		_, err := t.Next(a)
-		if err == datastore.Done {
-			break
-		}
-		if err != nil {
-			return fmt.Errorf("Failed to retrieve analyzer: %v", err)
-		}
-		analyzers = append(analyzers, a)
+	analyzers := []*track.AnalyzerInvocation{}
+	if err := ds.GetAll(c, ds.NewQuery("AnalyzerInvocation").Ancestor(runKey), &analyzers); err != nil {
+		return fmt.Errorf("Failed to retrieve analyzer invocations: %v", err)
 	}
 
-	// Maybe uupdate run state.
-	err = datastore.RunInTransaction(ctx, func(ctx context.Context) error {
-		run := &track.Run{}
-		if err := datastore.Get(ctx, runKey, run); err != nil {
+	// Maybe update run state.
+	err = ds.RunInTransaction(c, func(c context.Context) error {
+		run := &track.Run{
+			ID: runKey.IntID(),
+		}
+		if err := ds.Get(c, run); err != nil {
 			return fmt.Errorf("Failed to retrieve run: %v", err)
 		}
 		// Store previous run state and assume success.
@@ -270,7 +254,7 @@ func propagateStateUpdate(ctx context.Context, runKey, analyzerKey *datastore.Ke
 		}
 		if prevState != run.State {
 			// Update run state.
-			if _, err := datastore.Put(ctx, runKey, run); err != nil {
+			if err := ds.Put(c, runKey, run); err != nil {
 				return fmt.Errorf("Failed to mark run as done-*: %v", err)
 			}
 		}
@@ -282,26 +266,59 @@ func propagateStateUpdate(ctx context.Context, runKey, analyzerKey *datastore.Ke
 	return nil
 }
 
-type analyzerWorker struct {
-	Analyzer *track.AnalyzerRun
-	Worker   []*track.Worker
+// enableTrackingOfWorkers adds tracking entries for analyzer and worker invocations to
+// enable tracking of progress and results.
+func enableTrackingOfWorkers(c context.Context, wf *admin.Workflow, run *track.Run) error {
+	aw := extractAnalyzerWorkerStructure(c, wf)
+	logging.Infof(c, "[tracker] Extracted analyzers and workers from config: %# v", aw)
+	// Store analyzer invocation entries.
+	analyzerValues := []*track.AnalyzerInvocation{}
+	for _, v := range aw {
+		logging.Infof(c, "[tracker] Analyzer entry (run ID: %s, analyzer: %v)", run.ID, v.Analyzer)
+		v.Analyzer.Parent = ds.KeyForObj(c, run)
+		analyzerValues = append(analyzerValues, v.Analyzer)
+	}
+	if err := ds.Put(c, analyzerValues); err != nil {
+		return fmt.Errorf("Failed to store analyzer entries: %v", err)
+	}
+	// Store worker invocation entries.
+	workerValues := []*track.WorkerInvocation{}
+	for _, v := range aw {
+		for _, vv := range v.Workers {
+			logging.Infof(c, "[tracker] Worker entry (run ID: %s, worker: %v)", run.ID, vv.Name)
+			vv.Parent = ds.KeyForObj(c, v.Analyzer)
+			workerValues = append(workerValues, vv)
+		}
+	}
+	if err := ds.Put(c, workerValues); err != nil {
+		return fmt.Errorf("Failed to store worker entries: %v", err)
+	}
+	return nil
 }
 
-func enableTrackingOfWorkflow(ctx context.Context, wf *admin.Workflow, runKey *datastore.Key) error {
-	// Extract analyzer-*worker structure from workflow config.
-	am := map[string]*analyzerWorker{}
+type analyzerToWorkers struct {
+	Analyzer *track.AnalyzerInvocation
+	Workers  []*track.WorkerInvocation
+}
+
+// exatractAnalyzerWorkerStructure extracts analyzer-*worker structure from workflow config.
+func extractAnalyzerWorkerStructure(c context.Context, wf *admin.Workflow) map[string]*analyzerToWorkers {
+	m := map[string]*analyzerToWorkers{}
 	for _, w := range wf.Workers {
 		analyzer := strings.Split(w.Name, "_")[0]
-		a, ok := am[analyzer]
+		a, ok := m[analyzer]
 		if !ok {
-			a = &analyzerWorker{
-				Analyzer: &track.AnalyzerRun{
-					Name: analyzer,
+			a = &analyzerToWorkers{
+				Analyzer: &track.AnalyzerInvocation{
+					ID:    analyzer,
+					Name:  analyzer,
+					State: track.Pending,
 				},
 			}
-			am[analyzer] = a
+			m[analyzer] = a
 		}
-		aw := &track.Worker{
+		aw := &track.WorkerInvocation{
+			ID:       w.Name,
 			Name:     w.Name,
 			State:    track.Pending,
 			Platform: w.Platform,
@@ -309,32 +326,26 @@ func enableTrackingOfWorkflow(ctx context.Context, wf *admin.Workflow, runKey *d
 		for _, n := range w.Next {
 			aw.Next = append(aw.Next, n)
 		}
-		a.Worker = append(a.Worker, aw)
-		log.Infof(ctx, "Found analyzer/worker: %v", a)
+		a.Workers = append(a.Workers, aw)
+		logging.Infof(c, "Found analyzer/worker: %v", a)
 	}
-	log.Infof(ctx, "[tracker] Extracted analyzers and workers from config: %# v", am)
-	analyzerKeys := []*datastore.Key{}
-	analyzerValues := []*track.AnalyzerRun{}
-	workerKeys := []*datastore.Key{}
-	workerValues := []*track.Worker{}
-	// Store tracking entries.
-	for k, v := range am {
-		analyzerKey := datastore.NewKey(ctx, "Analyzer", k, 0, runKey)
-		log.Infof(ctx, "[tracker] Storing analyzer entry (key: %s, analyzer: %v)", analyzerKey, v.Analyzer)
-		analyzerKeys = append(analyzerKeys, analyzerKey)
-		analyzerValues = append(analyzerValues, v.Analyzer)
-		for _, tw := range v.Worker {
-			workerKey := datastore.NewKey(ctx, "Worker", tw.Name, 0, analyzerKey)
-			log.Infof(ctx, "[tracker] Storing worker entry (key: %s, worker: %v)", workerKey, tw.Name)
-			workerKeys = append(workerKeys, workerKey)
-			workerValues = append(workerValues, tw)
-		}
+	return m
+}
+
+type datastoreConfigProvider struct {
+}
+
+func (*datastoreConfigProvider) readConfig(c context.Context, runID int64) (*admin.Workflow, error) {
+	e := &common.Entity{
+		ID:   runID,
+		Kind: "Workflow",
 	}
-	if _, err := datastore.PutMulti(ctx, analyzerKeys, analyzerValues); err != nil {
-		return fmt.Errorf("Failed to store analyzer entries: %v", err)
+	if err := ds.Get(c, e); err != nil {
+		return nil, err
 	}
-	if _, err := datastore.PutMulti(ctx, workerKeys, workerValues); err != nil {
-		return fmt.Errorf("Failed to store worker entries: %v", err)
+	wf := &admin.Workflow{}
+	if err := jsonpb.Unmarshal(bytes.NewBuffer(e.Value), wf); err != nil {
+		return nil, err
 	}
-	return nil
+	return wf, nil
 }
