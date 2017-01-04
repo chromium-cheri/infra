@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d7e3a6ee_7ec8ed0c",
+        "filename": "appengine/monorail/templates/features/hotlist-details-page.ezt",
+        "patchSetId": 3
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2017-01-04T00:23:31Z",
+      "side": 1,
+      "message": "Delete this line?",
+      "revId": "0bf3efde94df43b42b2225405583c87453b2b9e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d7e3a6ee_5ec331f3",
+        "filename": "appengine/monorail/templates/features/hotlist-details-page.ezt",
+        "patchSetId": 3
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2017-01-04T00:23:31Z",
+      "side": 1,
+      "message": "Please delete extra whitespace on two lines.",
+      "revId": "0bf3efde94df43b42b2225405583c87453b2b9e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
