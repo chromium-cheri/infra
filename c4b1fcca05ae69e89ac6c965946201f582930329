@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d7e3a6ee_1e5e0993",
+        "filename": "go/src/infra/tricium/appengine/common/track/track.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2017-01-04T00:10:09Z",
+      "side": 1,
+      "message": "consider using `gae:\",noindex\"` tag for all fields that you don\u0027t plan on filtering on in the future. It speeds up Puts and reduces their cost.",
+      "range": {
+        "startLine": 91,
+        "startChar": 1,
+        "endLine": 91,
+        "endChar": 14
+      },
+      "revId": "c4b1fcca05ae69e89ac6c965946201f582930329",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d7e3a6ee_db9cb356",
+        "filename": "go/src/infra/tricium/appengine/tracker/handlers.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2017-01-04T00:10:09Z",
+      "side": 1,
+      "message": "I assume it will become a part of some shared package later? All modules define it.",
+      "range": {
+        "startLine": 27,
+        "startChar": 5,
+        "endLine": 27,
+        "endChar": 27
+      },
+      "revId": "c4b1fcca05ae69e89ac6c965946201f582930329",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d7e3a6ee_3e96652b",
+        "filename": "go/src/infra/tricium/appengine/tracker/handlers.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2017-01-04T00:10:09Z",
+      "side": 1,
+      "message": "move this to defer. I\u0027m not sure what could happen if gorouting is still running after RunInTransaction is already finished (in case of early return above).",
+      "range": {
+        "startLine": 126,
+        "startChar": 2,
+        "endLine": 128,
+        "endChar": 3
+      },
+      "revId": "c4b1fcca05ae69e89ac6c965946201f582930329",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d7e3a6ee_7ee2adbb",
+        "filename": "go/src/infra/tricium/appengine/tracker/handlers.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 293,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2017-01-04T00:10:09Z",
+      "side": 1,
+      "message": "you can also combine it with analyzerValues put above, e.g. \n\nentities :\u003d []interface{}{}\nfor _, v :\u003d range aw {\n  ...\n  entities \u003d append(entities, v.Analyzer)\n  for _, vv :\u003d range v.Workers {\n    ...\n    entities \u003d append(entities, vv)\n  }\n} \nds.Put(c, entities)",
+      "range": {
+        "startLine": 293,
+        "startChar": 11,
+        "endLine": 293,
+        "endChar": 17
+      },
+      "revId": "c4b1fcca05ae69e89ac6c965946201f582930329",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
