@@ -22,6 +22,24 @@
       "revId": "74bca557c516a60d25e58b4318b0be087f895f66",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5755f637_60814899",
+        "filename": "infra/services/service_manager/service.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1131920
+      },
+      "writtenOn": "2017-01-04T04:29:34Z",
+      "side": 0,
+      "message": "The dummy factory raises OSError which is caught and swallowed here, a few lines down.  It\u0027s the same as if cloudtail was configured but the binary wasn\u0027t present.",
+      "parentUuid": "d7a2c67b_c9e48325",
+      "revId": "74bca557c516a60d25e58b4318b0be087f895f66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
