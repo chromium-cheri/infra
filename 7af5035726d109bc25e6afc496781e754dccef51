@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f7498a7c_10418178",
+        "filename": "appengine/monorail/features/hotlist_helpers.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2017-01-04T17:55:13Z",
+      "side": 1,
+      "message": "Need two blank lines before a top-level function.",
+      "revId": "7af5035726d109bc25e6afc496781e754dccef51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f7498a7c_f03dc5ed",
+        "filename": "appengine/monorail/services/features_svc.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 787,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2017-01-04T17:55:13Z",
+      "side": 1,
+      "message": "You can make the first 2 statements have commit\u003dFalse and just keep the last one with commit\u003dcommit.",
+      "revId": "7af5035726d109bc25e6afc496781e754dccef51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
