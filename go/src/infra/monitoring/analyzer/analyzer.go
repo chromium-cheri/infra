@@ -839,7 +839,8 @@ func (a *Analyzer) stepFailureAlerts(ctx context.Context, tree string, failures 
 		}
 		scannedFailures = append(scannedFailures, failure)
 		i := i
-		go func(f *messages.BuildStep) {
+		f := failure
+		go func() {
 			expvars.Add("StepFailures", 1)
 			defer expvars.Add("StepFailures", -1)
 
@@ -848,6 +849,13 @@ func (a *Analyzer) stepFailureAlerts(ctx context.Context, tree string, failures 
 				Time:      f.Build.Times[0],
 				StartTime: f.Build.Times[0],
 				Severity:  messages.NewFailure,
+			}
+
+			for name, href := range f.Step.Links {
+				alr.Links = append(alr.Links, messages.Link{
+					Title: name,
+					Href:  href,
+				})
 			}
 
 			regRanges := a.regrangeFinder(f.Build)
@@ -936,7 +944,7 @@ func (a *Analyzer) stepFailureAlerts(ctx context.Context, tree string, failures 
 				a:   &alr,
 				err: nil,
 			}
-		}(failure)
+		}()
 	}
 
 	for range filteredFailures {
