@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f71b4a68_087cb720",
+        "filename": "recipes/recipes/w3c_test_autoroller.expected/w3c-test-autoroller.json",
+        "patchSetId": 2
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2017-01-04T13:50:51Z",
+      "side": 1,
+      "message": "this is not good. Please, regenerate expectations with \"train\" subcommand",
+      "range": {
+        "startLine": 218,
+        "startChar": 8,
+        "endLine": 218,
+        "endChar": 12
+      },
+      "revId": "cb4e8ffbd74e85a611252d6af687ff7953c352a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
