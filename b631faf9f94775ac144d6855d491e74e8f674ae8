@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d7e3a6ee_2eb54aac",
+        "filename": "appengine/monorail/proto/features_pb2.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2017-01-05T18:26:44Z",
+      "side": 1,
+      "message": "You will not need these two new imports if you use messages.IntegerField().",
+      "revId": "b631faf9f94775ac144d6855d491e74e8f674ae8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d7e3a6ee_aec95a4a",
+        "filename": "appengine/monorail/proto/features_pb2.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2017-01-05T18:26:44Z",
+      "side": 1,
+      "message": "In the rest of the code we don\u0027t actually use DateTimeField, we use IntegerField to hold a unix timestamp int.  I think that it is easier to always deal with timestamps rather than python datetime objects because that way there are fewer places where we do conversions.  So, could you make this an IntegerField?",
+      "revId": "b631faf9f94775ac144d6855d491e74e8f674ae8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d7e3a6ee_13eb57c3",
+        "filename": "appengine/monorail/schema/tracker.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 702,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2017-01-05T18:26:44Z",
+      "side": 1,
+      "message": "Please add a foreign key constraint on User(user_id).  Here and in alter-table-log.txt.",
+      "revId": "b631faf9f94775ac144d6855d491e74e8f674ae8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d7e3a6ee_d3b9efca",
+        "filename": "appengine/monorail/services/features_svc.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2017-01-05T18:26:44Z",
+      "side": 1,
+      "message": "This line looks like it has one extra space of indentation.",
+      "revId": "b631faf9f94775ac144d6855d491e74e8f674ae8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d7e3a6ee_73b49bce",
+        "filename": "appengine/monorail/services/features_svc.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 480,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2017-01-05T18:26:44Z",
+      "side": 1,
+      "message": "I normally use variable name \"ts\" for a unix timestamp integer.  Using the name \"date\" implies that it is a python Date or DateTime object.",
+      "revId": "b631faf9f94775ac144d6855d491e74e8f674ae8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
