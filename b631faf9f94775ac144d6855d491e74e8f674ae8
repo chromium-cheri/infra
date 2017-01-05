@@ -36,6 +36,24 @@
     },
     {
       "key": {
+        "uuid": "d7e3a6ee_aecb1ab0",
+        "filename": "appengine/monorail/proto/features_pb2.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1167775
+      },
+      "writtenOn": "2017-01-05T20:30:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d7e3a6ee_aec95a4a",
+      "revId": "b631faf9f94775ac144d6855d491e74e8f674ae8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d7e3a6ee_13eb57c3",
         "filename": "appengine/monorail/schema/tracker.sql",
         "patchSetId": 3
@@ -47,6 +65,24 @@
       "writtenOn": "2017-01-05T18:26:44Z",
       "side": 1,
       "message": "Please add a foreign key constraint on User(user_id).  Here and in alter-table-log.txt.",
+      "revId": "b631faf9f94775ac144d6855d491e74e8f674ae8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d7e3a6ee_a9f4f464",
+        "filename": "appengine/monorail/schema/tracker.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 702,
+      "author": {
+        "id": 1167775
+      },
+      "writtenOn": "2017-01-05T20:30:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d7e3a6ee_13eb57c3",
       "revId": "b631faf9f94775ac144d6855d491e74e8f674ae8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -70,6 +106,24 @@
     },
     {
       "key": {
+        "uuid": "d7e3a6ee_69bf4c92",
+        "filename": "appengine/monorail/services/features_svc.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1167775
+      },
+      "writtenOn": "2017-01-05T20:30:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d7e3a6ee_d3b9efca",
+      "revId": "b631faf9f94775ac144d6855d491e74e8f674ae8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d7e3a6ee_73b49bce",
         "filename": "appengine/monorail/services/features_svc.py",
         "patchSetId": 3
@@ -81,6 +135,24 @@
       "writtenOn": "2017-01-05T18:26:44Z",
       "side": 1,
       "message": "I normally use variable name \"ts\" for a unix timestamp integer.  Using the name \"date\" implies that it is a python Date or DateTime object.",
+      "revId": "b631faf9f94775ac144d6855d491e74e8f674ae8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d7e3a6ee_89c49834",
+        "filename": "appengine/monorail/services/features_svc.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 480,
+      "author": {
+        "id": 1167775
+      },
+      "writtenOn": "2017-01-05T20:30:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d7e3a6ee_73b49bce",
       "revId": "b631faf9f94775ac144d6855d491e74e8f674ae8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
