@@ -71,6 +71,24 @@
     },
     {
       "key": {
+        "uuid": "f7e0aa14_6cb4fb82",
+        "filename": "go/src/infra/tricium/appengine/launcher/handlers.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1159394
+      },
+      "writtenOn": "2017-01-05T14:20:59Z",
+      "side": 1,
+      "message": "Added a TODO for now. I was contemplating to use pRPC for the internal modules, as part of the admin API, but I guess this would still require some solution like this.",
+      "parentUuid": "97d20e17_61685632",
+      "revId": "e2bcae6397bb4f0f7102e9be330a4f3309425c38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d7e3a6ee_bb78c72d",
         "filename": "go/src/infra/tricium/appengine/launcher/handlers.go",
         "patchSetId": 2
@@ -88,6 +106,24 @@
         "endLine": 52,
         "endChar": 14
       },
+      "revId": "e2bcae6397bb4f0f7102e9be330a4f3309425c38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f7e0aa14_8cae0734",
+        "filename": "go/src/infra/tricium/appengine/launcher/handlers.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1159394
+      },
+      "writtenOn": "2017-01-05T14:20:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d7e3a6ee_bb78c72d",
       "revId": "e2bcae6397bb4f0f7102e9be330a4f3309425c38",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -117,6 +153,24 @@
     },
     {
       "key": {
+        "uuid": "f7e0aa14_ecc8eb11",
+        "filename": "go/src/infra/tricium/appengine/launcher/handlers.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1159394
+      },
+      "writtenOn": "2017-01-05T14:20:59Z",
+      "side": 1,
+      "message": "Yes, that\u0027s better. Adding TODO to fix in a future CL.",
+      "parentUuid": "d7e3a6ee_5bc42333",
+      "revId": "e2bcae6397bb4f0f7102e9be330a4f3309425c38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d7e3a6ee_3be8379a",
         "filename": "go/src/infra/tricium/appengine/launcher/handlers.go",
         "patchSetId": 2
@@ -134,6 +188,24 @@
         "endLine": 73,
         "endChar": 24
       },
+      "revId": "e2bcae6397bb4f0f7102e9be330a4f3309425c38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f7e0aa14_8cc727fe",
+        "filename": "go/src/infra/tricium/appengine/launcher/handlers.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1159394
+      },
+      "writtenOn": "2017-01-05T14:20:59Z",
+      "side": 1,
+      "message": "It would be wasteful and should be avoided. There is a possibility of the config changing in between two runs, in which case there may be running workers for an outdated config. In the case where there is no config change, there is still duplicate workers to worry about. Currently, the latest worker details would override the older ones (things like task URLs etc). Results would be duplicated. Overall, the duplication should be avoided. I\u0027m adding a TODO for now. Do you have suggestions for how to best check for running things? Maybe I need to keep track of launched things to guard against duplication.",
+      "parentUuid": "d7e3a6ee_3be8379a",
       "revId": "e2bcae6397bb4f0f7102e9be330a4f3309425c38",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
