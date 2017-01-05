@@ -699,6 +699,8 @@ CREATE TABLE Hotlist2Issue (
   issue_id INT NOT NULL,
 
   rank BIGINT NOT NULL,
+  adder_id INT UNSIGNED,
+  added TIMESTAMP,
 
   PRIMARY KEY (hotlist_id, issue_id),
   INDEX (hotlist_id),
