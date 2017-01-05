@@ -41,6 +41,8 @@ const (
 
 // Entity encapsulates a byte slice for storing in datastore.
 type Entity struct {
+	ID    int64  `gae:"$id"`
+	Kind  string `gae:"$kind"`
 	Value []byte
 }
 
