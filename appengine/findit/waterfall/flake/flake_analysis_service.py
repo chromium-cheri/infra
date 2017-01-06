@@ -205,7 +205,13 @@ def ScheduleAnalysisForFlake(request, user_email, is_admin, triggering_source):
   flake_source = 'cq' if request.on_cq else 'waterfall'
 
   for build_step in request.build_steps:
-    step_mapper.FindMatchingWaterfallStep(build_step, request.name)
+    if build_step.on_cq:
+      step_mapper.FindMatchingWaterfallStep(build_step, request.name)
+    else:
+      build_step.wf_master_name = build_step.master_name
+      build_step.wf_builder_name = build_step.builder_name
+      build_step.wf_build_number = build_step.build_number
+      build_step.wf_step_name = build_step.step_name
 
   version_number, build_step = _CheckForNewAnalysis(request)
   if version_number and build_step:
