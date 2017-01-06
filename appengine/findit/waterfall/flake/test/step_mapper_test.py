@@ -370,6 +370,22 @@ class StepMapperTest(wf_testcase.WaterfallTestCase):
     step = step_mapper._GetAnnotationsProto(self.build_step, self.http_client)
     self.assertIsNone(step)
 
+  @mock.patch.object(step_mapper, '_GetResponseFromLogDog')
+  def testGetAnnotationsTailReturnedEmpty(self, mock_fn):
+    data = {
+        'logs': [
+            {
+                'datagram': {
+                    'data': 'data'
+                }
+            }
+        ]
+    }
+    mock_fn.side_effect = [_GenerateResWithPrefix({}),
+                           _GenerateResWithPrefix(data)]
+    step = step_mapper._GetAnnotationsProto(self.build_step, self.http_client)
+    self.assertIsNone(step)
+
   def testGetResultJsonException(self):
     self.assertIsNone(step_mapper._GetResultJson('res'))
 
