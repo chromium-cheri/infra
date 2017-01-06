@@ -24,7 +24,7 @@ google.__path__.append(os.path.join(third_party, 'google'))
 from logdog import annotations_pb2
 
 
-_LOGDOG_ENDPOINT = 'https://luci-logdog.appspot.com/prpc/logdog.Logs/'
+_LOGDOG_ENDPOINT = 'https://luci-logdog.appspot.com/prpc/logdog.Logs'
 _LOGDOG_TAIL_ENDPOINT = '%s/Tail' % _LOGDOG_ENDPOINT
 _LOGDOG_GET_ENDPOINT = '%s/Get' % _LOGDOG_ENDPOINT
 _BASE_LOGDOG_REQUEST_PATH = 'bb/%s/%s/%s/+/%s'
@@ -102,7 +102,12 @@ def _GetAnnotationsProto(cq_build_step, http_client):
 
   response_json = _GetResultJson(response)
   if not response_json:
-    return None
+    # Due to a bug(crbug.com/678831) in LogDog, Tail request might return
+    # empty data. So use Get request as a backup.
+    response = _GetResponseFromLogDog(_LOGDOG_GET_ENDPOINT, path, http_client)
+    response_json = _GetResultJson(response)
+    if not response_json:
+      return
 
   # Gets data for proto. Data format as below:
   # {
@@ -299,11 +304,6 @@ def FindMatchingWaterfallStep(build_step, test_name):
 
   build_step.swarmed = False
   build_step.supported = False
-
-  wf_master_name = None
-  wf_builder_name = None
-  wf_build_number = None
-  wf_step_name = None
 
   http_client = HttpClientAppengine()
 

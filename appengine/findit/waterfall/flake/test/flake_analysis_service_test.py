@@ -257,7 +257,7 @@ class FlakeAnalysisServiceTest(wf_testcase.WaterfallTestCase):
   @mock.patch.object(
       flake_analysis_service.step_mapper, 'FindMatchingWaterfallStep')
   def testAuthorizedAccessAndNewAnalysisNeededButNotTriggered(self, _mock):
-    step = BuildStep.Create('m', 'b', 80, 's', datetime(2016, 10, 20))
+    step = BuildStep.Create('tryserver.m', 'b', 80, 's', datetime(2016, 10, 20))
     request = FlakeAnalysisRequest.Create('flake', False, 123)
     request.build_steps = [step]
     user_email = 'test@chromium.org'
@@ -271,7 +271,7 @@ class FlakeAnalysisServiceTest(wf_testcase.WaterfallTestCase):
       return 1, step
 
     normalized_test = TestInfo('wf_m', 'wf_b', 100, 'wf_s', 'flake')
-    original_test = TestInfo('m', 'b', 80, 's', 'flake')
+    original_test = TestInfo('tryserver.m', 'b', 80, 's', 'flake')
     with mock.patch.object(
         flake_analysis_service, '_CheckForNewAnalysis',
         side_effect=CheckForNewAnalysis) as (
