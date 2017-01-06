@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d7e3a6ee_0705ccc3",
+        "filename": "appengine/monorail/features/hotlistcreate.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2017-01-06T16:04:05Z",
+      "side": 1,
+      "message": "Please use single quotes here and on the line above.",
+      "revId": "169d2533f41398c957f6b50a06bd0b46557cc5ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d7e3a6ee_2712c809",
+        "filename": "appengine/monorail/testing/fake.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 1607,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2017-01-06T16:04:05Z",
+      "side": 1,
+      "message": "This indentation does not look right.",
+      "revId": "169d2533f41398c957f6b50a06bd0b46557cc5ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
