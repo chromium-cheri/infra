@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d7e3a6ee_1496c6d9",
+        "filename": "go/src/infra/monitoring/analyzer/analyzer.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 857,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2017-01-09T20:51:21Z",
+      "side": 1,
+      "message": "Is there an expected set of domains these links point to? One safety measure would be to whitelist those if we can.",
+      "revId": "e1774a11616836650981c67fe12b8e7a2ded36e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
