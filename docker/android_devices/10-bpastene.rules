@@ -1,0 +1,1 @@
+ACTION=="add", SUBSYSTEM=="usb", ATTR{idVendor}=="18d1", RUN+="/usr/bin/python /home/chrome-bot/android_docker/manage_containers.py add_device --device $attr{serial} -v"
