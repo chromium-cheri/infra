@@ -1,0 +1,289 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d7e3a6ee_e846e373",
+        "filename": "go/src/infra/tricium/appengine/common/track/track.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2017-01-09T20:04:11Z",
+      "side": 1,
+      "message": "You may want to fix this.",
+      "range": {
+        "startLine": 16,
+        "startChar": 10,
+        "endLine": 16,
+        "endChar": 15
+      },
+      "revId": "b5fa3b478e35db66eb3495b68b3371534a9cebf4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d7e3a6ee_b9326b4a",
+        "filename": "go/src/infra/tricium/appengine/tracker/handlers.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2017-01-09T20:04:11Z",
+      "side": 1,
+      "message": "It\u0027s more a 400, I don\u0027t think this should be retried.",
+      "range": {
+        "startLine": 36,
+        "startChar": 16,
+        "endLine": 36,
+        "endChar": 19
+      },
+      "revId": "b5fa3b478e35db66eb3495b68b3371534a9cebf4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d7e3a6ee_d9a01747",
+        "filename": "go/src/infra/tricium/appengine/tracker/handlers.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2017-01-09T20:04:11Z",
+      "side": 1,
+      "message": "same here. I looked at ParseTrackRequest() and it\u0027s a pure validating function.",
+      "revId": "b5fa3b478e35db66eb3495b68b3371534a9cebf4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d7e3a6ee_59b40783",
+        "filename": "go/src/infra/tricium/appengine/tracker/handlers.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2017-01-09T20:04:11Z",
+      "side": 1,
+      "message": "that should return a 400 too",
+      "range": {
+        "startLine": 54,
+        "startChar": 8,
+        "endLine": 54,
+        "endChar": 11
+      },
+      "revId": "b5fa3b478e35db66eb3495b68b3371534a9cebf4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d7e3a6ee_d9c9f714",
+        "filename": "go/src/infra/tricium/appengine/tracker/handlers.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2017-01-09T20:04:11Z",
+      "side": 1,
+      "message": "This is 500, not 502. 502 is when there is internal connectivity error between servers.",
+      "revId": "b5fa3b478e35db66eb3495b68b3371534a9cebf4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d7e3a6ee_59dde7c8",
+        "filename": "go/src/infra/tricium/appengine/tracker/handlers.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2017-01-09T20:04:11Z",
+      "side": 1,
+      "message": "optional style nit: things like that are fine to put on a single line, as there will never be more members initialized.",
+      "revId": "b5fa3b478e35db66eb3495b68b3371534a9cebf4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d7e3a6ee_194fdfaf",
+        "filename": "go/src/infra/tricium/appengine/tracker/handlers.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2017-01-09T20:04:11Z",
+      "side": 1,
+      "message": "FYI; often I use err1, err2, .. to make it clearer instead of aliasing. That said, the errN themselves can become confusing, so it depends...",
+      "revId": "b5fa3b478e35db66eb3495b68b3371534a9cebf4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d7e3a6ee_b9d42ba5",
+        "filename": "go/src/infra/tricium/appengine/tracker/handlers.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2017-01-09T20:04:11Z",
+      "side": 1,
+      "message": "did you mean to return right after?",
+      "range": {
+        "startLine": 104,
+        "startChar": 8,
+        "endLine": 104,
+        "endChar": 9
+      },
+      "revId": "b5fa3b478e35db66eb3495b68b3371534a9cebf4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d7e3a6ee_d972d702",
+        "filename": "go/src/infra/tricium/appengine/tracker/handlers.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2017-01-09T20:04:11Z",
+      "side": 1,
+      "message": "same",
+      "revId": "b5fa3b478e35db66eb3495b68b3371534a9cebf4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d7e3a6ee_79638334",
+        "filename": "go/src/infra/tricium/appengine/tracker/handlers.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2017-01-09T20:04:11Z",
+      "side": 1,
+      "message": "this needs to be at around line 97, not here. Also, you should do something like:\n\ndefer func() {\n  if err2:\u003d \u003c- done; err \u003d\u003d nil {\n    err \u003d err2\n  }\n}()",
+      "revId": "b5fa3b478e35db66eb3495b68b3371534a9cebf4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d7e3a6ee_993beff7",
+        "filename": "go/src/infra/tricium/appengine/tracker/handlers.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2017-01-09T20:04:11Z",
+      "side": 1,
+      "message": "FYI,\nvar workers []*track.WorkerInvocation\nhas the advantage of not allocating an empty array when none were retrieved.",
+      "revId": "b5fa3b478e35db66eb3495b68b3371534a9cebf4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d7e3a6ee_9914cf66",
+        "filename": "go/src/infra/tricium/appengine/tracker/handlers.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2017-01-09T20:04:11Z",
+      "side": 1,
+      "message": "(totally optional)\nmay I recommend to add in common/track/\n\nfunc (r RunState) IsDone() bool {\n  return r \u003d\u003d DoneSuccess || r \u003d\u003d DoneFailure || r \u003d\u003d DoneException\n}\n\n\nAnother idea is to replace RunState with a int (or int32) and use a bitmask, especially for Done bits. So:\nconst (\n    Pending RunState \u003d 1 \u003c\u003c 0\n    Launched \u003d 1 \u003c\u003c 1\n    Done \u003d 1 \u003c\u003c 2\n    DoneSuccess \u003d Done | 1 \u003c\u003c 3\n    DoneFailure \u003d Done | 2 \u003c\u003c 3\n    DoneException \u003d Done | 4 \u003c\u003c 3\n)\n\nor something like that. but that\u0027s totally a micro optimization so it\u0027s not important.\n\nIt\u0027s probably me reading too many CPU datasheets over the holidays.",
+      "revId": "b5fa3b478e35db66eb3495b68b3371534a9cebf4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d7e3a6ee_5955e711",
+        "filename": "go/src/infra/tricium/appengine/tracker/handlers.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 275,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2017-01-09T20:04:11Z",
+      "side": 1,
+      "message": "make([]interface{}, 0, len(aw))\n\nas a start to reduce heap fragmentation",
+      "range": {
+        "startLine": 275,
+        "startChar": 11,
+        "endLine": 275,
+        "endChar": 12
+      },
+      "revId": "b5fa3b478e35db66eb3495b68b3371534a9cebf4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d7e3a6ee_397adb97",
+        "filename": "go/src/infra/tricium/appengine/tracker/handlers.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 290,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2017-01-09T20:04:11Z",
+      "side": 1,
+      "message": "btw, the golang style guide asks for errors to start with a lower case;\nhttps://github.com/golang/go/wiki/CodeReviewComments#error-strings",
+      "revId": "b5fa3b478e35db66eb3495b68b3371534a9cebf4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d7e3a6ee_d993b7a9",
+        "filename": "go/src/infra/tricium/appengine/tracker/handlers.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 300,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2017-01-09T20:04:11Z",
+      "side": 1,
+      "message": "extractAnalyzerWorkerStructure",
+      "revId": "b5fa3b478e35db66eb3495b68b3371534a9cebf4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
