@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e3e9cd6a_dd79dc6e",
+        "filename": "docker/android_devices/usb_device.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1002637
+      },
+      "writtenOn": "2017-01-10T23:59:48Z",
+      "side": 1,
+      "message": "NotImplementedError? although the docs imply that\u0027s meant more for abstract classes to use",
+      "range": {
+        "startLine": 18,
+        "startChar": 8,
+        "endLine": 18,
+        "endChar": 17
+      },
+      "revId": "c5b0f1c0c49d15020c4067a2fdad00d4135bfc44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e3e9cd6a_3d48c81d",
+        "filename": "docker/android_devices/usb_device.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1002637
+      },
+      "writtenOn": "2017-01-10T23:59:48Z",
+      "side": 1,
+      "message": "might be a race condition here if the file goes away before you stat it. might be a more useful idea to just try/catch OSError no matter what happens?",
+      "range": {
+        "startLine": 47,
+        "startChar": 10,
+        "endLine": 47,
+        "endChar": 14
+      },
+      "revId": "c5b0f1c0c49d15020c4067a2fdad00d4135bfc44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
