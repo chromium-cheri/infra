@@ -22,6 +22,24 @@
       "revId": "15db2baadf8007313cb7f2ec7f84c100226027b8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f71d0a4e_8417a65e",
+        "filename": "go/src/infra/tricium/appengine/launcher/handlers.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1159394
+      },
+      "writtenOn": "2017-01-10T15:10:03Z",
+      "side": 1,
+      "message": "Ah, thanks! Done.",
+      "parentUuid": "e3e9cd6a_e8a5078a",
+      "revId": "15db2baadf8007313cb7f2ec7f84c100226027b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
