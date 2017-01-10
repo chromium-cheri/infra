@@ -14,6 +14,7 @@ DEPS = [
   'depot_tools/bot_update',
   'depot_tools/gclient',
   'depot_tools/git',
+  'recipe_engine/json',
   'recipe_engine/path',
   'recipe_engine/properties',
   'recipe_engine/python',
@@ -50,7 +51,18 @@ def RunSteps(api):
       '/creds/refresh_tokens/blink-w3c-test-autoroller',
       name,
     ]
-    api.python('update ' + name, script, args, cwd=blink_dir)
+    update_result = api.python('update ' + name, script, args, cwd=blink_dir)
+
+    # Add a link to the issue.
+    issue_step = api.m.git(
+        'cl', 'issue', api.json.output(),
+        name='git cl issue (%s)' % name,
+        step_test_data=lambda: api.m.json.test_api.output({
+            'issue': 123456789,
+            'issue_url': 'https://codereview.chromium.org/123456789'}))
+    issue_result = issue_step.json.output
+    link_text = 'issue %s' % issue_result['issue']
+    update_result.presentation.links[link_text] = issue_result['issue_url']
 
   with new_branch('update_wpt'):
     update_w3c_repo('wpt')
@@ -59,6 +71,7 @@ def RunSteps(api):
 
 
 def GenTests(api):
+
   yield (api.test('w3c-test-autoroller') +
          api.properties(mastername='chromium.infra.cron',
                         buildername='w3c-test-autoroller',
