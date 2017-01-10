@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e3e9cd6a_288d2f18",
+        "filename": "go/src/infra/tricium/appengine/driver/handlers.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2017-01-10T01:52:17Z",
+      "side": 1,
+      "message": "I see sometimes you use the numbers, sometimes the const.  Please choose one.",
+      "range": {
+        "startLine": 168,
+        "startChar": 16,
+        "endLine": 168,
+        "endChar": 19
+      },
+      "revId": "b182ebfe936606bedf5bd0a97a39f54d0d122169",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e3e9cd6a_e89e2744",
+        "filename": "go/src/infra/tricium/appengine/driver/handlers.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2017-01-10T01:52:17Z",
+      "side": 1,
+      "message": "return nil\n?\n\nNo need to construct an empty array",
+      "range": {
+        "startLine": 197,
+        "startChar": 10,
+        "endLine": 197,
+        "endChar": 16
+      },
+      "revId": "b182ebfe936606bedf5bd0a97a39f54d0d122169",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
