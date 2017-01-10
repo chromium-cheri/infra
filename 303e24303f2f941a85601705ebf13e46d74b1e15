@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2b61eebb_ecaf6f35",
+        "filename": "recipes/recipe_modules/recipe_autoroller/api.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 295,
+      "author": {
+        "id": 1148599
+      },
+      "writtenOn": "2017-01-10T18:26:24Z",
+      "side": 1,
+      "message": "What is the time used for?",
+      "revId": "303e24303f2f941a85601705ebf13e46d74b1e15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2b61eebb_60fa83a4",
+        "filename": "recipes/recipe_modules/recipe_autoroller/api.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 298,
+      "author": {
+        "id": 1148599
+      },
+      "writtenOn": "2017-01-10T18:26:24Z",
+      "side": 1,
+      "message": "This is incompatible with the current data stored there, right?  Although it looks like nothing will break if you were to commit this.",
+      "revId": "303e24303f2f941a85601705ebf13e46d74b1e15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
