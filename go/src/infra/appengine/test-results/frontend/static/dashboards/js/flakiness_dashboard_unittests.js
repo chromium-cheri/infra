@@ -679,7 +679,7 @@ test('htmlForPopupForBuildWithGitHashes', 1, function() {
     var name = 'Master1';
     builders.masters[name] = new builders.Master({name: name, url_name: name, tests: tests});
 
-    equal(htmlForPopupForBuild(builder.key(), 0), '12/31/1969 ' +
+    equal(htmlForPopupForBuild(builder.key(), 0, "test_name"), '12/31/1969 ' +
         new Date(1234000).toLocaleTimeString(undefined, {timeZoneName: 'short'}) +
         '<ul>' +
             '<li>' +
@@ -689,6 +689,40 @@ test('htmlForPopupForBuildWithGitHashes', 1, function() {
             '</li>' +
             '<li>' +
                 '<a href="https://storage.googleapis.com/chromium-layout-test-archives/WebKit_Linux__dbg_/4/layout-test-results.zip">' +
+                    'layout-test-results.zip' +
+                '</a>' +
+            '</li>' +
+        '</ul>');
+});
+
+test('htmlForPopupForBuildWithIOSPlatform', 1, function() {
+    resetGlobals();
+
+    var builder = new builders.Builder('Master1', 'ios-simulator [Platform iPad Air iOS 10.0.1]');
+    g_resultsByBuilder[builder.key()] = {
+        buildNumbers: [4, 3],
+        chromeRevision: ['asdf', 'qwer'],
+        secondsSinceEpoch: [1234, 1234],
+        failure_map: FAILURE_MAP
+    };
+
+    var tests = {}
+    var basePath = 'http://build.chromium.org/p/';
+    var name = 'Master1';
+    builders.masters[name] = new builders.Master({name: name, url_name: name, tests: tests});
+
+    // The platform information is stripped from the "Build log" link
+    // but not from the "layout-test-results.zip" link.
+    equal(htmlForPopupForBuild(builder.key(), 0), '12/31/1969 ' +
+        new Date(1234000).toLocaleTimeString(undefined, {timeZoneName: 'short'}) +
+        '<ul>' +
+            '<li>' +
+                '<a href="http://build.chromium.org/p/Master1/builders/ios-simulator/builds/4" target="_blank">' +
+                    'Build log' +
+                '</a>' +
+            '</li>' +
+            '<li>' +
+                '<a href="https://storage.googleapis.com/chromium-layout-test-archives/ios-simulator_[Platform_iPad_Air_iOS_10_0_1]/4/layout-test-results.zip">' +
                     'layout-test-results.zip' +
                 '</a>' +
             '</li>' +

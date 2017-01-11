@@ -551,9 +551,17 @@ function htmlForPopupForBuild(builderKey, index, opt_testName)
                 date.toLocaleTimeString(undefined, {timeZoneName: 'short'});
     }
 
+    // Strip iOS-specific platform information that was synthetically
+    // added to the builderName.
+    var builderName = builder.builderName;
+    var platformIndex = builderName.indexOf(" [Platform ");
+    if (platformIndex > 0) {
+      builderName = builderName.substr(0, platformIndex);
+    }
+
     var buildNumber = g_resultsByBuilder[builder.key()].buildNumbers[index];
     var master = builder.master();
-    var buildBasePath = master.logPath(builder.builderName, buildNumber);
+    var buildBasePath = master.logPath(builderName, buildNumber);
 
     html += '<ul><li>' + linkHTMLToOpenWindow(buildBasePath, 'Build log') + '</li>';
 
