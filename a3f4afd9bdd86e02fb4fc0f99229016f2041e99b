@@ -16,6 +16,24 @@
       "revId": "a3f4afd9bdd86e02fb4fc0f99229016f2041e99b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e360ede6_0a371b4f",
+        "filename": "go/src/infra/appengine/test-results/frontend/src/test-results-flakiness.html",
+        "patchSetId": 1
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-01-11T11:05:55Z",
+      "side": 1,
+      "message": "Tooltips appear below the header and disappear as soon as user moves their cursor away, thus making it impossible to click on a link embedded in the tooltip. Also I find it nice to have a link to the design doc even if the user is not reading any tooltips.",
+      "parentUuid": "6354fd0e_26e456af",
+      "revId": "a3f4afd9bdd86e02fb4fc0f99229016f2041e99b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
