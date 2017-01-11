@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c3d8490b_da70d9f5",
+        "filename": "appengine/monorail/features/hotlist_helpers.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2017-01-11T16:34:33Z",
+      "side": 1,
+      "message": "I think that what you had before was better.  It is possible that the rank column will not be shown, but it still could be a good default sort even when the column is not shown.  In general, col_spec and sort_spec are independent.",
+      "revId": "5640333439023eb65e2793e3700009836b46d25d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
