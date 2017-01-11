@@ -17,6 +17,7 @@ from model import analysis_status
 from model.analysis_status import STATUS_TO_DESCRIPTION
 from model.flake.flake_analysis_request import BuildStep
 from model.flake.flake_analysis_request import FlakeAnalysisRequest
+from model.flake.flake_culprit import FlakeCulprit
 from model.flake.master_flake_analysis import DataPoint
 from model.flake.master_flake_analysis import MasterFlakeAnalysis
 from waterfall.flake import flake_analysis_service
@@ -77,11 +78,11 @@ class CheckFlakeTest(wf_testcase.WaterfallTestCase):
                      return_value={
                          'build_number': 100,
                          'commit_position': 12345,
-                         'git_hash': 'git_hash_1',
+                         'revision': 'revision_1',
                          'triage_result': 0})
   @mock.patch.object(check_flake, '_GetCoordinatesData',
-                     return_value=[[12345, 0.9, '1', 100, 'git_hash_2',
-                                    12344, 'git_hash_1']])
+                     return_value=[[12345, 0.9, '1', 100, 'revision_2',
+                                    12344, 'revision_1']])
   def testAnyoneCanViewScheduledAnalysis(self, *_):
     master_name = 'm'
     builder_name = 'b'
@@ -111,8 +112,8 @@ class CheckFlakeTest(wf_testcase.WaterfallTestCase):
 
     expected_check_flake_result = {
         'key': analysis.key.urlsafe(),
-        'pass_rates': [[12345, 0.9, '1', 100, 'git_hash_2', 12344,
-                        'git_hash_1']],
+        'pass_rates': [[12345, 0.9, '1', 100, 'revision_2', 12344,
+                        'revision_1']],
         'analysis_status': STATUS_TO_DESCRIPTION.get(analysis.status),
         'master_name': master_name,
         'builder_name': builder_name,
@@ -128,11 +129,12 @@ class CheckFlakeTest(wf_testcase.WaterfallTestCase):
         'suspected_flake': {
             'build_number': 100,
             'commit_position': 12345,
-            'git_hash': 'git_hash_1',
+            'revision': 'revision_1',
             'triage_result': 0
         },
         'version_number': 1,
-        'show_debug_info': False
+        'show_debug_info': False,
+        'culprit': {}
     }
 
     self.assertEquals(200, response.status_int)
@@ -164,11 +166,11 @@ class CheckFlakeTest(wf_testcase.WaterfallTestCase):
                      return_value={
                          'build_number': 100,
                          'commit_position': 12345,
-                         'git_hash': 'a_git_hash',
+                         'revision': 'a_revision',
                          'triage_result': 0})
   @mock.patch.object(check_flake, '_GetCoordinatesData',
-                     return_value=[[12345, 0.9, '1', 100, 'git_hash_2',
-                                    12344, 'git_hash_1']])
+                     return_value=[[12345, 0.9, '1', 100, 'revision_2',
+                                    12344, 'revision_1']])
   def testRequestExistingAnalysis(self, *_):
     master_name = 'm'
     builder_name = 'b'
@@ -212,8 +214,8 @@ class CheckFlakeTest(wf_testcase.WaterfallTestCase):
 
     expected_check_flake_result = {
         'key': previous_analysis.key.urlsafe(),
-        'pass_rates': [[12345, 0.9, '1', 100, 'git_hash_2', 12344,
-                        'git_hash_1']],
+        'pass_rates': [[12345, 0.9, '1', 100, 'revision_2', 12344,
+                        'revision_1']],
         'analysis_status': STATUS_TO_DESCRIPTION.get(previous_analysis.status),
         'master_name': master_name,
         'builder_name': builder_name,
@@ -229,11 +231,12 @@ class CheckFlakeTest(wf_testcase.WaterfallTestCase):
         'suspected_flake': {
             'build_number': 100,
             'commit_position': 12345,
-            'git_hash': 'a_git_hash',
+            'revision': 'a_revision',
             'triage_result': 0
         },
         'version_number': 1,
-        'show_debug_info': False
+        'show_debug_info': False,
+        'culprit': {}
     }
 
     self.assertEqual(200, response.status_int)
@@ -271,11 +274,11 @@ class CheckFlakeTest(wf_testcase.WaterfallTestCase):
                      return_value={
                          'build_number': 100,
                          'commit_position': 12345,
-                         'git_hash': 'a_git_hash',
+                         'revision': 'a_revision',
                          'triage_result': 0})
   @mock.patch.object(check_flake, '_GetCoordinatesData',
-                     return_value=[[12345, 0.9, '1', 100, 'git_hash_2',
-                                    12344, 'git_hash_1']])
+                     return_value=[[12345, 0.9, '1', 100, 'revision_2',
+                                    12344, 'revision_1']])
   @mock.patch.object(users, 'is_current_user_admin', return_value=True)
   @mock.patch.object(flake_analysis_service, 'ScheduleAnalysisForFlake',
                      return_value=True)
@@ -356,22 +359,50 @@ class CheckFlakeTest(wf_testcase.WaterfallTestCase):
     data_point.build_number = 123
     data_point.pass_rate = 0.9
     data_point.commit_position = 2
-    data_point.git_hash = 'git_hash_2'
+    data_point.revision = 'revision_2'
     data_point.previous_build_commit_position = 1
-    data_point.previous_build_git_hash = 'git_hash_1'
+    data_point.previous_build_revision = 'revision_1'
     analysis.data_points.append(data_point)
     analysis.Save()
 
     expected_result = {
         'build_number': analysis.suspected_flake_build_number,
         'commit_position': 2,
-        'git_hash': 'git_hash_2',
+        'revision': 'revision_2',
         'previous_build_commit_position': 1,
-        'previous_build_git_hash': 'git_hash_1',
+        'previous_build_revision': 'revision_1',
         'triage_result': 0
     }
     self.assertEqual(expected_result,
                      check_flake._GetSuspectedFlakeInfo(analysis))
+
+  def testGetCulpritInfo(self):
+    commit_position = 2
+    revision = 'revision_2'
+    url = 'url'
+    culprit = FlakeCulprit.Create('chromium', revision, commit_position, url)
+    culprit.put()
+
+    analysis = MasterFlakeAnalysis.Create('m', 'b', 123, 's', 't')
+    analysis.suspected_flake_build_number = 123
+    data_point = DataPoint()
+    data_point.pass_rate = 0.9
+    data_point.commit_position = commit_position
+    data_point.revision = revision
+    data_point.previous_build_commit_position = 1
+    data_point.previous_build_revision = 'revision_1'
+    data_point.try_job_url = 'try_job_url'
+    analysis.data_points.append(data_point)
+    analysis.culprit = culprit
+    analysis.Save()
+
+    expected_result = {
+        'commit_position': commit_position,
+        'revision': revision,
+        'url': url
+    }
+    self.assertEqual(expected_result,
+                     check_flake._GetCulpritInfo(analysis))
 
   def testGetCoordinatesData(self):
     master_name = 'm'
@@ -386,12 +417,12 @@ class CheckFlakeTest(wf_testcase.WaterfallTestCase):
     data_point.build_number = build_number
     data_point.pass_rate = success_rate
     data_point.commit_position = 2
-    data_point.git_hash = 'git_hash_2'
+    data_point.revision = 'revision_2'
     data_point.previous_build_commit_position = 1
-    data_point.previous_build_git_hash = 'git_hash_1'
+    data_point.previous_build_revision = 'revision_1'
     analysis.data_points.append(data_point)
     analysis.Save()
 
-    self.assertEqual([[2, success_rate, None, build_number, 'git_hash_2', 1,
-                       'git_hash_1']],
+    self.assertEqual([[2, success_rate, None, build_number, 'revision_2', 1,
+                       'revision_1']],
                      check_flake._GetCoordinatesData(analysis))

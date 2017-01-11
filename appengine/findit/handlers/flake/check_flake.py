@@ -31,9 +31,9 @@ def _GetSuspectedFlakeInfo(analysis):
       {
           'build_number': int,
           'commit_position': int,
-          'git_hash': str,
+          'revision': str,
           'previous_build_commit_position': int,
-          'previous_build_git_hash': str,
+          'previous_build_revision': str,
           'triage_result': int (correct, incorrect, etc.)
       }
   """
@@ -46,13 +46,41 @@ def _GetSuspectedFlakeInfo(analysis):
   return {
       'build_number': analysis.suspected_flake_build_number,
       'commit_position': data_point.commit_position,
-      'git_hash': data_point.git_hash,
+      'revision': data_point.revision,
       'previous_build_commit_position': (
           data_point.previous_build_commit_position),
-      'previous_build_git_hash': data_point.previous_build_git_hash,
+      'previous_build_revision': data_point.previous_build_revision,
       'triage_result': (
           analysis.triage_history[-1].triage_result if analysis.triage_history
           else triage_status.UNTRIAGED)
+  }
+
+
+def _GetCulpritInfo(analysis):
+  """Returns a dict with information about the culprit revision.
+
+  Args:
+    analysis (MasterFlakeAnalysis): The master flake analysis the suspected
+      flake build is associated with.
+
+  Returns:
+    A dict in the format:
+      {
+          'commit_position': int,
+          'revision': str,
+          'url': str,
+      }
+  """
+  if analysis.culprit is None:
+    return {}
+
+  data_point = analysis.GetDataPointOfCulprit()
+  assert data_point
+
+  return {
+      'commit_position': data_point.commit_position,
+      'revision': data_point.revision,
+      'url': analysis.culprit.url
   }
 
 
@@ -65,9 +93,9 @@ def _GetCoordinatesData(analysis):
   for data_point in analysis.data_points:
     coordinates.append([
         data_point.commit_position, data_point.pass_rate,
-        data_point.task_id, data_point.build_number, data_point.git_hash,
+        data_point.task_id, data_point.build_number, data_point.revision,
         data_point.previous_build_commit_position,
-        data_point.previous_build_git_hash])
+        data_point.previous_build_revision])
 
   # Order by build number from earliest to latest.
   coordinates.sort(key=lambda x: x[0])
@@ -194,6 +222,7 @@ class CheckFlake(BaseHandler):
           }
 
     suspected_flake = _GetSuspectedFlakeInfo(analysis)
+    culprit = _GetCulpritInfo(analysis)
 
     data = {
         'key': analysis.key.urlsafe(),
@@ -206,6 +235,7 @@ class CheckFlake(BaseHandler):
         'analysis_status': analysis.status_description,
         'version_number': analysis.version_number,
         'suspected_flake': suspected_flake,
+        'culprit': culprit,
         'request_time': time_util.FormatDatetime(
             analysis.request_time),
         'task_number': len(analysis.data_points),
