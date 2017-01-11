@@ -189,4 +189,48 @@ class MasterFlakeAnalysisTest(TestCase):
 
     self.assertIsNone(analysis.GetDataPointOfSuspectedBuild())
 
+  def testGetDataPointOfCulprit(self):
+    revision = 'rev'
+    data_point = DataPoint()
+    data_point.git_hash = revision
+
+    commit_position = 1
+    url = 'url'
+    culprit = FlakeCulprit.Create('chromium', revision, commit_position, url)
+    culprit.put()
+
+    analysis = MasterFlakeAnalysis.Create('m', 'b', 125, 's', 't')
+    analysis.culprit = culprit
+    analysis.data_points.append(data_point)
+
+    culprit_data_point = analysis.GetDataPointOfCulprit()
+    self.assertEqual(analysis.culprit.revision, culprit_data_point.git_hash)
+
+  def testGetDataPointOfCulpritNoCulprit(self):
+    revision = 'rev'
+    data_point = DataPoint()
+    data_point.git_hash = revision
+
+    analysis = MasterFlakeAnalysis.Create('m', 'b', 125, 's', 't')
+    analysis.data_points.append(data_point)
+
+    self.assertIsNone(analysis.GetDataPointOfCulprit())
+
+
+  def testGetDataPointOfCulpritNoMatch(self):
+    revision = 'rev'
+    data_point = DataPoint()
+    data_point.git_hash = revision
+
+    commit_position = 1
+    url = 'url'
+    culprit = FlakeCulprit.Create('chromium', 'other_rev', commit_position, url)
+    culprit.put()
+
+    analysis = MasterFlakeAnalysis.Create('m', 'b', 125, 's', 't')
+    analysis.culprit = culprit
+    analysis.data_points.append(data_point)
+
+    self.assertIsNone(analysis.GetDataPointOfCulprit())
+
 

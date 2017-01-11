@@ -105,6 +105,15 @@ class MasterFlakeAnalysis(
 
     return None
 
+  def GetDataPointOfCulprit(self):
+    """Gets the corresponding data point to the culprit revision."""
+    if self.culprit is not None:
+      for data_point in self.data_points:
+        if data_point.git_hash == self.culprit.revision:
+          return data_point
+
+    return None
+
   def Reset(self):
     super(MasterFlakeAnalysis, self).Reset()
     self.original_master_name = None
@@ -176,7 +185,7 @@ class MasterFlakeAnalysis(
   # The status of try jobs, if any. None if try jobs have not been triggered.
   # Status should be PENDING or STARTED when the first try job is triggered,
   # and COMPLETED when the last one finishes. If any try job ends in error,
-  # status will be ERROR. 
+  # status will be ERROR.
   try_job_status = ndb.IntegerProperty(indexed=False)
 
   # The data points used to plot the flakiness graph build over build.
