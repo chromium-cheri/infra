@@ -78,7 +78,8 @@ class HotlistPeopleList(servlet.Servlet):
         'offer_membership_editing': ezt.boolean(offer_membership_editing),
         'total_num_owners': len(mr.hotlist.owner_ids),
         'check_abandonment': ezt.boolean(True),
-        'initial_new_owner_username': 'new-owner-username',
+        'initial_new_owner_username': '',
+        'placeholder': 'new-owner-username',
         'open_dialog': ezt.boolean(False),
         }
 
@@ -114,13 +115,18 @@ class HotlistPeopleList(servlet.Servlet):
     if len(new_owner_id_set) != 1:
       mr.errors.transfer_ownership = (
           'Please add one valid user email.')
+    else:
+      new_owner_id = new_owner_id_set.pop()
+      if self.services.features.LookupHotlistIDs(
+          mr.cnxn, [mr.hotlist.name], [new_owner_id]):
+        mr.errors.transfer_ownership = (
+            'This user already owns a hotlist with the same name')
 
     if mr.errors.AnyErrors():
       self.PleaseCorrect(
           mr, initial_new_owner_username=post_data.get('change-owners'),
           open_dialog=ezt.boolean(True))
     else:
-      new_owner_id = new_owner_id_set.pop()
       (_, editor_ids, follower_ids) = hotlist_helpers.MembersWithoutGivenIDs(
           mr.hotlist, [mr.hotlist.owner_ids[0], new_owner_id])
       if remain_as_editor:

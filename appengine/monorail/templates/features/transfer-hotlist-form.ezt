@@ -1,7 +1,7 @@
 <a id="transfer-ownership">Transfer ownership</a>
 <dialog id='transfer-ownership-dialog' [if-any open_dialog]open[end]>
   <section>
-  Transfer hotlist ownership to: <input name="change-owners" placeholder=[initial_new_owner_username]>
+  Transfer hotlist ownership to: <input name="change-owners" value="[initial_new_owner_username]" placeholder=[placeholder]>
   [if-any errors.transfer_ownership]
   <div class="fielderror">[errors.transfer_ownership]</div>
   [end]
