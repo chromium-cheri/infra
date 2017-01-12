@@ -238,7 +238,7 @@ class FieldHelpersTest(unittest.TestCase):
     fv1 = tracker_bizobj.MakeFieldValue(123, 80386, None, None, None, False)
     fv2 = tracker_bizobj.MakeFieldValue(123, 68040, None, None, None, False)
     fv3 = tracker_bizobj.MakeFieldValue(
-        124, None, None, None, 1234512000, False)
+        124, None, None, None, 1234483200, False)
     self.assertEqual([fv1, fv2, fv3], field_values)
 
   def testValidateOneCustomField_IntType(self):
