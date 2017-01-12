@@ -54,6 +54,7 @@
     findit.builderName = "{{ builder_name }}";
     findit.regressedBuildNumber = {{ suspected_flake.build_number or -1 }};
     findit.passRates = {{ pass_rates | tojson | safe }};
+    findit.culpritRevision = "e1d42d636990425056ede44086ef49a1f8c6a0a5";
 
     function getTriageParameters(triageResult) {
       parameters = {}
@@ -161,7 +162,7 @@
           color: "green",
           label: "flake condition in a specific revision",
         });
-        revision_data_sery_index = max(run_data_sery_index, build_data_sery_index) + 1;
+        revision_data_sery_index = Math.max(run_data_sery_index, build_data_sery_index) + 1;
       }
 
       var options = {
@@ -226,10 +227,10 @@
         var tooltipStr = 'Pass rate: ' + passRate + '%';
 
         if (previousBuildCommitPosition && previousBuildGitHash && thisBuildCommitPosition && thisBuildGitHash) {
-          tooltipStr += '<br>Range: <a href="https://crrev.com/' + previousBuildGitHash + '..' + thisBuildGitHash + '"target="_blank">' + previousBuildCommitPosition + ':' + thisBuildCommitPosition + '</a>';
+          tooltipStr += '<br>Range: <a href="https://crrev.com/' + previousBuildGitHash + '..' + thisBuildGitHash + '" target="_blank">' + previousBuildCommitPosition + ':' + thisBuildCommitPosition + '</a>';
         } else if (thisBuildCommitPosition && thisBuildGitHash) {
           // Previous information not available, so only show this build.
-          tooltipStr += '<br>Range: <a href="https://crrev.com/' + thisBuildGitHash + '" "target="_blank">' + thisBuildCommitPosition + '</a>';
+          tooltipStr += '<br>Commit_position: <a href="https://crrev.com/' + thisBuildGitHash + '" target="_blank">' + thisBuildCommitPosition + '</a>';
         }
 
         if (buildNumber) {
@@ -274,6 +275,12 @@
           plot.highlight(build_data_sery_index, index);
         }
       });
+
+      $.each(revision_run_data, function(index, value) {
+        if (value[4] == findit.culpritRevision) {
+          plot.highlight(revision_data_sery_index, index);
+        }
+      });
     }
 
     function triageSuspectedFlake(e) {
@@ -314,6 +321,12 @@
       <br>
       Regression Range: <a href="https://crrev.com/{{ suspected_flake.previous_build_git_hash }}..{{ suspected_flake.git_hash }}" target="_blank" style="color:red;font-weight:bold">{{ suspected_flake.previous_build_commit_position }}:{{ suspected_flake.commit_position }}</a>
       <br>
+    {% endif %}
+
+    {% if (culprit.commit_position or culprit.revision) and culprit.url %}
+        <br>
+        Culprit: <a href="{{ culprit.url }}" target="_blank" style="color:red;font-weight:bold">{{ culprit.commit_position or culprit.revision }}</a>
+        <br>
     {% endif %}
 
   </div>
