@@ -14,7 +14,7 @@ import (
 // Run tracks the processing of one analysis request.
 type Run struct {
 	// LUCI datastore fields.
-	ID int64 `gae:"$id"`
+	ID string `gae:"$id"`
 	// Time when the corresponding request was received, time recorded in the reporter.
 	Received time.Time
 	// State of this run; received, launched, or done-*, with done indicating success.

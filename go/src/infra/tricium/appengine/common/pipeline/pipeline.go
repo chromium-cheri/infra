@@ -45,7 +45,7 @@ func ParseServiceRequest(v url.Values) (*ServiceRequest, error) {
 //
 // A run correspond to one instance of a request.
 type LaunchRequest struct {
-	RunID int64 `url:"run-id"`
+	RunID string `url:"run-id"`
 	// The name of the project connected to Tricium.
 	Project string `url:"project"`
 	// The Git ref to use in the Git repo connected to the project.
@@ -61,31 +61,26 @@ type LaunchRequest struct {
 func ParseLaunchRequest(v url.Values) (*LaunchRequest, error) {
 	fmt.Printf("Converting URL values to launch request: %v", v)
 	res := &LaunchRequest{
+		RunID: v.Get("run-id"),
 		Project: v.Get("project"),
 		GitRepo: v.Get("git-repo"),
 		GitRef:  v.Get("git-ref"),
 	}
-	runID := v.Get("run-id")
 	if p := v["path"]; len(p) != 0 {
 		res.Paths = make([]string, len(p))
 		copy(res.Paths, p)
 	}
-	if runID == "" || res.Project == "" || res.GitRepo == "" ||
+	if res.RunID == "" || res.Project == "" || res.GitRepo == "" ||
 		res.GitRef == "" || len(res.Paths) == 0 {
-		return nil, fmt.Errorf("failed to parse launch request, missing values (id: %s)", runID)
+		return nil, fmt.Errorf("failed to parse launch request, missing values (id: %s)", res.RunID)
 	}
-	r, err := strconv.Atoi(runID)
-	if err != nil {
-		return nil, fmt.Errorf("failed to parse launcher request, failed to convert run ID (id: %s)", runID)
-	}
-	res.RunID = int64(r)
 	return res, nil
 }
 
 // DriverRequest lists information needed to launch a worker and drive the workflow from that worker.
 type DriverRequest struct {
 	Kind  DriverRequestKind `url:"kind"`
-	RunID int64             `url:"run-id"`
+	RunID string            `url:"run-id"`
 	// The hash to the isolated input with Tricium data needed by this worker.
 	IsolatedInput string `url:"isolated-input"`
 	// The name of the worker to launch a swarming task for.
@@ -106,22 +101,17 @@ const (
 // An error is raised if one or more values are missing.
 func ParseDriverRequest(v url.Values) (*DriverRequest, error) {
 	res := &DriverRequest{
+		RunID:         v.Get("run-id"),
 		IsolatedInput: v.Get("isolated-input"),
 		Worker:        v.Get("worker"),
 	}
 	kind := v.Get("kind")
-	runID := v.Get("run-id")
-	if kind == "" || runID == "" || res.IsolatedInput == "" || res.Worker == "" {
-		return nil, fmt.Errorf("failed to parse driver request, missing values (id: %s)", runID)
+	if kind == "" || res.RunID == "" || res.IsolatedInput == "" || res.Worker == "" {
+		return nil, fmt.Errorf("failed to parse driver request, missing values (id: %s)", res.RunID)
 	}
-	r, err := strconv.Atoi(runID)
-	if err != nil {
-		return nil, fmt.Errorf("failed to parse driver request, failed to convert run ID (id: %s)", runID)
-	}
-	res.RunID = int64(r)
 	k, err := strconv.Atoi(kind)
 	if err != nil {
-		return nil, fmt.Errorf("failed to parse driver request, failed to convert request kind (id: %s)", runID)
+		return nil, fmt.Errorf("failed to parse driver request, failed to convert request kind (id: %s)", res.RunID)
 	}
 	res.Kind = DriverRequestKind(k)
 	return res, nil
@@ -130,7 +120,7 @@ func ParseDriverRequest(v url.Values) (*DriverRequest, error) {
 // TrackRequest lists information needed to report progress for a request, workflow, or worker.
 type TrackRequest struct {
 	Kind  TrackRequestKind `url:"kind"`
-	RunID int64            `url:"run-id"`
+	RunID string           `url:"run-id"`
 	// The hash to the isolated input with Tricium data needed by the named worker.
 	// Included in 'worker-launched'.
 	IsolatedInput string `url:"isolated-input,omitempty"`
@@ -171,13 +161,7 @@ func ParseTrackRequest(v url.Values) (*TrackRequest, error) {
 	if kind == "" || runID == "" {
 		return nil, fmt.Errorf("failed to parse reporter request, missing values (id: %s)", runID)
 	}
-	r, err := strconv.ParseInt(runID, 10, 64)
-	if err != nil {
-		return nil, fmt.Errorf("failed to parse reporter request, failed to convert run ID (id: %s): %v", runID, err)
-	}
-	res := &TrackRequest{
-		RunID: r,
-	}
+	res := &TrackRequest{RunID: runID}
 	k, err := strconv.Atoi(kind)
 	if err != nil {
 		return nil, fmt.Errorf("failed to parse reporter request, failed to convert request kind (id: %s): %v", runID, err)

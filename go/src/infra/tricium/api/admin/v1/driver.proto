@@ -1,0 +1,41 @@
+// Copyright 2017 The Chromium Authors. All rights reserved. Use of this source
+// code is governed by a BSD-style license that can be found in the LICENSE
+// file.
+
+syntax = "proto3";
+
+package tricium.admin;
+
+// Driver implements the internal driver API of the Tricium service.
+service Driver {
+
+  // Trigger triggers a swarming task for a Tricium worker.
+  rpc Trigger(TriggerRequest) returns (TriggerResponse);
+
+  // Collect collects results from a swarming task running a Tricium worker.
+  rpc Collect(CollectRequest) returns (CollectResponse);
+}
+
+// TriggerRequest contains the details needed to launch a swarming task for a
+// Tricium worker.
+message TriggerRequest {
+  string run_id = 1;
+  string isolated_input_hash = 2;
+  string worker = 3;
+}
+
+message TriggerResponse {
+}
+
+// CollectRequest contains the details needed to collect results from a swarming task
+// running a Tricium worker and to launch succeeding Tricium workers.
+message CollectRequest {
+  string run_id = 1;
+  string isolated_input_hash = 2;
+  string worker = 3;
+}
+
+message CollectResponse {
+}
+
+

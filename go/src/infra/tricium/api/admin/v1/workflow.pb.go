@@ -2,16 +2,6 @@
 // source: infra/tricium/api/admin/v1/workflow.proto
 // DO NOT EDIT!
 
-/*
-Package tricium_admin is a generated protocol buffer package.
-
-It is generated from these files:
-	infra/tricium/api/admin/v1/workflow.proto
-
-It has these top-level messages:
-	Workflow
-	Worker
-*/
 package tricium_admin
 
 import proto "github.com/golang/protobuf/proto"
@@ -25,12 +15,6 @@ var _ = proto.Marshal
 var _ = fmt.Errorf
 var _ = math.Inf
 
-// This is a compile-time assertion to ensure that this generated file
-// is compatible with the proto package it is being compiled against.
-// A compilation error at this line likely means your copy of the
-// proto package needs to be updated.
-const _ = proto.ProtoPackageIsVersion2 // please upgrade the proto package
-
 // Tricium workflow configuration.
 //
 // Workflow configurations are typically generated from a Tricium configuration.
@@ -43,7 +27,7 @@ type Workflow struct {
 func (m *Workflow) Reset()                    { *m = Workflow{} }
 func (m *Workflow) String() string            { return proto.CompactTextString(m) }
 func (*Workflow) ProtoMessage()               {}
-func (*Workflow) Descriptor() ([]byte, []int) { return fileDescriptor0, []int{0} }
+func (*Workflow) Descriptor() ([]byte, []int) { return fileDescriptor3, []int{0} }
 
 func (m *Workflow) GetWorkerTopic() string {
 	if m != nil {
@@ -96,7 +80,7 @@ type Worker struct {
 func (m *Worker) Reset()                    { *m = Worker{} }
 func (m *Worker) String() string            { return proto.CompactTextString(m) }
 func (*Worker) ProtoMessage()               {}
-func (*Worker) Descriptor() ([]byte, []int) { return fileDescriptor0, []int{1} }
+func (*Worker) Descriptor() ([]byte, []int) { return fileDescriptor3, []int{1} }
 
 func (m *Worker) GetName() string {
 	if m != nil {
@@ -166,9 +150,9 @@ func init() {
 	proto.RegisterType((*Worker)(nil), "tricium.admin.Worker")
 }
 
-func init() { proto.RegisterFile("infra/tricium/api/admin/v1/workflow.proto", fileDescriptor0) }
+func init() { proto.RegisterFile("infra/tricium/api/admin/v1/workflow.proto", fileDescriptor3) }
 
-var fileDescriptor0 = []byte{
+var fileDescriptor3 = []byte{
 	// 353 bytes of a gzipped FileDescriptorProto
 	0x1f, 0x8b, 0x08, 0x00, 0x00, 0x09, 0x6e, 0x88, 0x02, 0xff, 0x74, 0x91, 0xdf, 0x4e, 0xc2, 0x30,
 	0x18, 0xc5, 0x33, 0xc6, 0x9f, 0xd1, 0x21, 0x26, 0x8d, 0x26, 0x0d, 0x17, 0x38, 0xb8, 0x71, 0xde,
