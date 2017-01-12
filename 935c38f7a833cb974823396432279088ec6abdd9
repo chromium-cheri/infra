@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c3d8490b_9338ee41",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/analyze.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1148599
+      },
+      "writtenOn": "2017-01-12T22:45:48Z",
+      "side": 1,
+      "message": "do something like\n\nnewC, cancelFunc :\u003d context.WithDeadline(c, time.Second*60)\nbuildExtract, err :\u003d client.BuildExtract(newC, \u0026masterLoc)",
+      "revId": "935c38f7a833cb974823396432279088ec6abdd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
