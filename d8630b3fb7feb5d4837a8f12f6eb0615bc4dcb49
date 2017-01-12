@@ -22,6 +22,54 @@
       "revId": "d8630b3fb7feb5d4837a8f12f6eb0615bc4dcb49",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c3d8490b_3ff309b9",
+        "filename": "appengine/findit/model/flake/master_flake_analysis.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-01-12T18:22:40Z",
+      "side": 1,
+      "message": "If we want to",
+      "parentUuid": "c3d8490b_4905fcc6",
+      "range": {
+        "startLine": 26,
+        "startChar": 2,
+        "endLine": 26,
+        "endChar": 25
+      },
+      "revId": "d8630b3fb7feb5d4837a8f12f6eb0615bc4dcb49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c3d8490b_bfce1965",
+        "filename": "appengine/findit/model/flake/master_flake_analysis.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-01-12T18:22:40Z",
+      "side": 1,
+      "message": "revision is used in BaseSuspectedCL, so going with \u0027git_hash\u0027 is also not a good idea. If we want to be consistent on parameter names, we have to update legacy data, and I think maybe \u0027git_hash\u0027 is relatively better.\n\nI\u0027m fine with using different names as well.",
+      "parentUuid": "c3d8490b_4905fcc6",
+      "range": {
+        "startLine": 26,
+        "startChar": 2,
+        "endLine": 26,
+        "endChar": 25
+      },
+      "revId": "d8630b3fb7feb5d4837a8f12f6eb0615bc4dcb49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
