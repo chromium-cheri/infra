@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c3d8490b_02234a0c",
+        "filename": "recipes/recipes/w3c_test_autoroller.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2017-01-12T18:52:58Z",
+      "side": 1,
+      "message": "missing \u0027--json\u0027 arg.",
+      "range": {
+        "startLine": 66,
+        "startChar": 21,
+        "endLine": 66,
+        "endChar": 24
+      },
+      "revId": "4453134e715b786112f2af620e06b67235b8cc27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
