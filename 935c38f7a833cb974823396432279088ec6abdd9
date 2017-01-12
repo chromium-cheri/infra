@@ -16,6 +16,24 @@
       "revId": "935c38f7a833cb974823396432279088ec6abdd9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c3d8490b_13eabe5b",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/analyze.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2017-01-12T22:50:20Z",
+      "side": 1,
+      "message": "Doing that inside client/milo.go in a separate CL.",
+      "parentUuid": "c3d8490b_9338ee41",
+      "revId": "935c38f7a833cb974823396432279088ec6abdd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
