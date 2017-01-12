@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c3d8490b_ee22ad06",
+        "filename": "appengine/monorail/proto/features_pb2.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2017-01-12T23:58:56Z",
+      "side": 1,
+      "message": "This time.time() will be the time when the server start up.  Instead, you need to say date_added\u003dNone and then in the body of the function do:\nif date_added is None:\n  date_added \u003d int(time.time())",
+      "revId": "ae8226194362d446a228a23ee12f563c5ff60506",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c3d8490b_cecc891b",
+        "filename": "appengine/monorail/services/features_svc.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 633,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2017-01-12T23:58:56Z",
+      "side": 1,
+      "message": "Is this TODO resolved now?",
+      "revId": "ae8226194362d446a228a23ee12f563c5ff60506",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
