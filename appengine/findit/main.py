@@ -10,6 +10,7 @@ import gae_ts_mon
 from common.pipeline_wrapper import pipeline_handlers
 from common.pipeline_wrapper import pipeline_status_ui
 from findit_api import FindItApi
+from handlers import bottleneck_stats
 from handlers import build_failure
 from handlers import calculate_confidence_scores
 from handlers import check_duplicate_failures
@@ -73,6 +74,7 @@ gae_ts_mon.initialize(pipeline_backend_application)
 waterfall_frontend_web_pages_handler_mappings = [
     ('/build-failure', build_failure.BuildFailure),
     ('/list-analyses', list_analyses.ListAnalyses),
+    ('/waterfall/bottleneck', bottleneck_stats.BottleneckStats),
     ('/waterfall/build-failure', build_failure.BuildFailure),
     ('/waterfall/calculate-confidence-scores',
      calculate_confidence_scores.CalculateConfidenceScores),
