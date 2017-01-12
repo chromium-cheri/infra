@@ -61,16 +61,24 @@ func getAnalyzeHandler(ctx *router.Context) {
 	}
 
 	alerts := []messages.Alert{}
+	logging.Infof(c, "Getting compressed master json for %d masters", len(treeCfg.Masters))
+
+	alertsCh := make(chan []messages.Alert)
 	for masterLoc := range treeCfg.Masters {
-		buildExtract, err := client.BuildExtract(c, &masterLoc)
-		if err != nil {
-			errStatus(c, w, http.StatusInternalServerError, err.Error())
-			return
-		}
-		masterAlerts := a.MasterAlerts(c, &masterLoc, buildExtract)
-		builderAlerts := a.BuilderAlerts(c, tree, &masterLoc, buildExtract)
-		alerts = append(alerts, masterAlerts...)
-		alerts = append(alerts, builderAlerts...)
+		masterLoc := masterLoc
+		go func() {
+			buildExtract, err := client.BuildExtract(c, &masterLoc)
+			if err != nil {
+				errStatus(c, w, http.StatusInternalServerError, err.Error())
+				return
+			}
+			alertsCh <- a.MasterAlerts(c, &masterLoc, buildExtract)
+			alertsCh <- a.BuilderAlerts(c, tree, &masterLoc, buildExtract)
+		}()
+	}
+
+	for i := 0; i < len(treeCfg.Masters)*2; i++ {
+		alerts = append(alerts, <-alertsCh...)
 	}
 
 	if err := storeAlertsSummary(c, a, tree, &messages.AlertsSummary{
