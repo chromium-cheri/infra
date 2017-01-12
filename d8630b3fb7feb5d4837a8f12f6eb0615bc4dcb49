@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c3d8490b_4905fcc6",
+        "filename": "appengine/findit/model/flake/master_flake_analysis.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-01-12T07:36:02Z",
+      "side": 1,
+      "message": "If we rename the property here, do we have to update legacy data again? I\u0027d like to know the plan before we land this CL.\n\nOr should we just go with \"git_hash\" instead?\n\nJeff, what\u0027s your opinion?",
+      "range": {
+        "startLine": 26,
+        "startChar": 2,
+        "endLine": 26,
+        "endChar": 25
+      },
+      "revId": "d8630b3fb7feb5d4837a8f12f6eb0615bc4dcb49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
