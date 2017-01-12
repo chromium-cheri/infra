@@ -54,6 +54,7 @@
     findit.builderName = "{{ builder_name }}";
     findit.regressedBuildNumber = {{ suspected_flake.build_number or -1 }};
     findit.passRates = {{ pass_rates | tojson | safe }};
+    findit.culpritRevision = {{ culprit.revision }};
 
     function getTriageParameters(triageResult) {
       parameters = {}
@@ -274,6 +275,12 @@
           plot.highlight(build_data_sery_index, index);
         }
       });
+
+      $.each(revision_run_data, function(index, value) {
+        if (value[4] == findit.culpritRevision) {
+          plot.highlight(revision_data_sery_index, index);
+        }
+      });
     }
 
     function triageSuspectedFlake(e) {
@@ -314,6 +321,12 @@
       <br>
       Regression Range: <a href="https://crrev.com/{{ suspected_flake.previous_build_git_hash }}..{{ suspected_flake.git_hash }}" target="_blank" style="color:red;font-weight:bold">{{ suspected_flake.previous_build_commit_position }}:{{ suspected_flake.commit_position }}</a>
       <br>
+    {% endif %}
+
+    {% if (culprit.commit_position or culprit.revision) and culprit.url %}
+        <br>
+        Culprit: <a href="{{ culprit.url }}" target="_blank" style="color:red;font-weight:bold">{{ culprit.commit_position or culprit.revision }}</a>
+        <br>
     {% endif %}
 
   </div>
