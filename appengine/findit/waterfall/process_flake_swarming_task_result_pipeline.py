@@ -82,12 +82,12 @@ class ProcessFlakeSwarmingTaskResultPipeline(
       previous_build = build_util.GetBuildInfo(
           master_name, builder_name, build_number - 1)
       data_point.previous_build_commit_position = previous_build.commit_position
-      data_point.previous_build_git_hash = previous_build.chromium_revision
+      data_point.previous_build_revision = previous_build.chromium_revision
 
     build_info = build_util.GetBuildInfo(
         master_name, builder_name, build_number)
     data_point.commit_position = build_info.commit_position
-    data_point.git_hash = build_info.chromium_revision
+    data_point.revision = build_info.chromium_revision
     data_point.blame_list = build_info.blame_list
 
     master_flake_analysis.data_points.append(data_point)
