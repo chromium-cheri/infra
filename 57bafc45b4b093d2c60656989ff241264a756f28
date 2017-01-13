@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "c3d8490b_1445c4ad",
+        "filename": "appengine/findit/handlers/flake/check_flake.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-01-13T02:39:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c3d8490b_39ba41cd",
+      "revId": "57bafc45b4b093d2c60656989ff241264a756f28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c3d8490b_59dce526",
         "filename": "appengine/findit/model/flake/test/master_flake_analysis_test.py",
         "patchSetId": 6
@@ -30,6 +48,30 @@
       "writtenOn": "2017-01-13T02:06:56Z",
       "side": 1,
       "message": "nit: culprit doesn\u0027t get put(), since it\u0027s part of analysis. Instead, this should be analysis.culprit \u003d culprit as you already have below",
+      "range": {
+        "startLine": 201,
+        "startChar": 12,
+        "endLine": 201,
+        "endChar": 15
+      },
+      "revId": "57bafc45b4b093d2c60656989ff241264a756f28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c3d8490b_f41da0de",
+        "filename": "appengine/findit/model/flake/test/master_flake_analysis_test.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-01-13T02:39:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c3d8490b_59dce526",
       "range": {
         "startLine": 201,
         "startChar": 12,
@@ -59,6 +101,24 @@
     },
     {
       "key": {
+        "uuid": "c3d8490b_b4ef188e",
+        "filename": "appengine/findit/templates/flake/result.html",
+        "patchSetId": 6
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-01-13T02:39:19Z",
+      "side": 1,
+      "message": "I got an error saying max is not defined...",
+      "parentUuid": "c3d8490b_19f65da9",
+      "revId": "57bafc45b4b093d2c60656989ff241264a756f28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c3d8490b_59d3850e",
         "filename": "appengine/findit/templates/flake/result.html",
         "patchSetId": 6
@@ -76,6 +136,24 @@
     },
     {
       "key": {
+        "uuid": "c3d8490b_54e4acaf",
+        "filename": "appengine/findit/templates/flake/result.html",
+        "patchSetId": 6
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-01-13T02:39:19Z",
+      "side": 1,
+      "message": "Changed to Commit",
+      "parentUuid": "c3d8490b_59d3850e",
+      "revId": "57bafc45b4b093d2c60656989ff241264a756f28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c3d8490b_f9c35935",
         "filename": "appengine/findit/waterfall/process_flake_swarming_task_result_pipeline.py",
         "patchSetId": 6
@@ -87,6 +165,24 @@
       "writtenOn": "2017-01-13T02:06:56Z",
       "side": 1,
       "message": "isn\u0027t this supposed to be git_hash?",
+      "revId": "57bafc45b4b093d2c60656989ff241264a756f28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c3d8490b_540d8caf",
+        "filename": "appengine/findit/waterfall/process_flake_swarming_task_result_pipeline.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-01-13T02:39:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c3d8490b_f9c35935",
       "revId": "57bafc45b4b093d2c60656989ff241264a756f28",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
