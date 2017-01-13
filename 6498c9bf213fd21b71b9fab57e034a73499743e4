@@ -1,0 +1,197 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "23c0454e_d7d0fe4f",
+        "filename": "go/src/infra/tricium/api/admin/v1/driver.proto",
+        "patchSetId": 8
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2017-01-13T18:46:07Z",
+      "side": 1,
+      "message": "Shouldn\u0027t the run_id be sufficient?",
+      "revId": "6498c9bf213fd21b71b9fab57e034a73499743e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "23c0454e_7799eabc",
+        "filename": "go/src/infra/tricium/api/admin/v1/launcher.proto",
+        "patchSetId": 8
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2017-01-13T18:46:07Z",
+      "side": 1,
+      "message": "can you describe what is means a bit?",
+      "revId": "6498c9bf213fd21b71b9fab57e034a73499743e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "23c0454e_97ada6dd",
+        "filename": "go/src/infra/tricium/api/admin/v1/launcher.proto",
+        "patchSetId": 8
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2017-01-13T18:46:07Z",
+      "side": 1,
+      "message": "can you state allowed formats? E.g. branch names and commit hashes. Likely not HEAD~1 and other relative things.",
+      "revId": "6498c9bf213fd21b71b9fab57e034a73499743e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "23c0454e_d7fe3eb7",
+        "filename": "go/src/infra/tricium/api/admin/v1/tracker.proto",
+        "patchSetId": 8
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2017-01-13T18:46:07Z",
+      "side": 1,
+      "message": "I forget, who is supposed to call this?",
+      "revId": "6498c9bf213fd21b71b9fab57e034a73499743e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "23c0454e_b7f1c2e8",
+        "filename": "go/src/infra/tricium/api/admin/v1/tracker.proto",
+        "patchSetId": 8
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2017-01-13T18:46:07Z",
+      "side": 1,
+      "message": "you note the swarming server url but not the isolate server url. Maybe safer to keep both.",
+      "revId": "6498c9bf213fd21b71b9fab57e034a73499743e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "23c0454e_373212c8",
+        "filename": "go/src/infra/tricium/appengine/launcher/handlers.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2017-01-13T18:46:07Z",
+      "side": 1,
+      "message": "generally prefer to keep err !\u003d nil for consistency of the conditions path. So I\u0027d prefer to write as:\n\nif _, err \u003d server.Launch(c, lr); err !\u003d nil {\n}\n\nand reverse the success/error paths.",
+      "revId": "6498c9bf213fd21b71b9fab57e034a73499743e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "23c0454e_d72abe48",
+        "filename": "go/src/infra/tricium/appengine/launcher/rpc_launch.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2017-01-13T18:46:07Z",
+      "side": 1,
+      "message": "Why not use struct Workflow?",
+      "revId": "6498c9bf213fd21b71b9fab57e034a73499743e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "23c0454e_d741def8",
+        "filename": "go/src/infra/tricium/appengine/tracker/handlers.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2017-01-13T18:46:07Z",
+      "side": 1,
+      "message": "I\u0027m assuming some of this boilerplate functions will be removed eventually (?)",
+      "range": {
+        "startLine": 22,
+        "startChar": 5,
+        "endLine": 22,
+        "endChar": 28
+      },
+      "revId": "6498c9bf213fd21b71b9fab57e034a73499743e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "23c0454e_370052b8",
+        "filename": "go/src/infra/tricium/appengine/tracker/rpc_worker_done.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2017-01-13T18:46:07Z",
+      "side": 1,
+      "message": "you can return directly.",
+      "revId": "6498c9bf213fd21b71b9fab57e034a73499743e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "23c0454e_17fb569e",
+        "filename": "go/src/infra/tricium/appengine/tracker/rpc_worker_done.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2017-01-13T18:46:07Z",
+      "side": 1,
+      "message": "this is unnecessary.",
+      "revId": "6498c9bf213fd21b71b9fab57e034a73499743e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "23c0454e_970e86ea",
+        "filename": "go/src/infra/tricium/appengine/tracker/rpc_worker_done.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2017-01-13T18:46:07Z",
+      "side": 1,
+      "message": "isn\u0027t it done at multiple places?",
+      "revId": "6498c9bf213fd21b71b9fab57e034a73499743e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
