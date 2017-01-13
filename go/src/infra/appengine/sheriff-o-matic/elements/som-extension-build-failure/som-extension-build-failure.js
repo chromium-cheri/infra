@@ -9,8 +9,14 @@
     behaviors: [LinkifyBehavior],
 
     properties: {
-      extension: {type: Object, value: null},
-      type: {type: String, value: ''},
+      extension: {
+        type: Object,
+        value: null
+      },
+      type: {
+        type: String,
+        value: ''
+      },
       _suspectedCls: {
         type: Array,
         computed: '_computeSuspectedCls(extension)',
@@ -30,7 +36,8 @@
     },
 
     _classForBuilder: function(builder) {
-      let classes = ['builder'] if (this._failureCount(builder) > 1) {
+      let classes = ['builder'];
+      if (this._failureCount(builder) > 1) {
         classes.push('multiple-failures');
       }
       if (this.type == 'infra-failure') {
@@ -46,15 +53,13 @@
       }
       let revisions = {};
       for (var i in extension.suspected_cls) {
-        revisions[extension.suspected_cls[i].revision] =
-            extension.suspected_cls[i];
+        revisions[extension.suspected_cls[i].revision] = extension.suspected_cls[i];
       }
       return Object.values(revisions);
     },
 
     _finditIsRunning: function(extension) {
-      return extension && extension.findit_status == 'RUNNING' &&
-          !this._haveSuspectCLs(extension);
+      return extension && extension.findit_status == 'RUNNING' && !this._haveSuspectCLs(extension);
     },
 
     _finditApproach: function(cl) {
@@ -70,8 +75,7 @@
     },
 
     _haveFinditData: function(extension) {
-      return this._haveSuspectCLs(extension) ||
-          this._haveRegressionRanges(extension);
+      return this._haveSuspectCLs(extension) || this._haveRegressionRanges(extension);
     },
 
     _haveSuspectCLs: function(extension) {
@@ -92,13 +96,13 @@
 
     _linkForTest: function(reason, testName) {
       return testResultsURL + 'dashboards/' +
-          'flakiness_dashboard.html#' +
-          'tests=' + encodeURIComponent(testName) +
-          '&testType=' + encodeURIComponent(reason.step);
+        'flakiness_dashboard.html#' +
+        'tests=' + encodeURIComponent(testName) +
+        '&testType=' + encodeURIComponent(reason.step);
     },
 
     _linkToCSForTest: function(testName) {
-      let url = codeSearchURL + 'search/?q=';
+      let url =  codeSearchURL + 'search/?q=';
       let query = testName;
       if (testName.includes('#')) {
         // Guessing that it's a java test; the format expected is
@@ -128,12 +132,9 @@
     },
 
     _testText: function(tests) {
-      // NOTE: This really shouldn't happen; we should only be calling this
-      // function
-      // when tests is actually defined. We are though, for some reason, and it
-      // looks
-      // like it might be some weird dom-repeat/Polymer bug. So check that tests
-      // is
+      // NOTE: This really shouldn't happen; we should only be calling this function
+      // when tests is actually defined. We are though, for some reason, and it looks
+      // like it might be some weird dom-repeat/Polymer bug. So check that tests is
       // ok here anyways.
       if (tests == null) {
         return '';
@@ -142,9 +143,9 @@
       let len = tests.length;
 
       if (len == 1) {
-        return '1 test failed';
+        return "1 test failed";
       }
-      return len.toString() + ' tests failed';
+      return len.toString() + " tests failed";
     },
 
     _textForCL: function(cl) {
