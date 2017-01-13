@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "23c0454e_7ac47123",
+        "filename": "appengine/monorail/services/features_svc.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 712,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2017-01-13T19:01:01Z",
+      "side": 1,
+      "message": "No need for parens here.",
+      "revId": "3d694fd06a45574e1b8f7cdc7211c6b4b4f3e8ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
