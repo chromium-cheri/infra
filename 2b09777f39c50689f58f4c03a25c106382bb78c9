@@ -16,6 +16,24 @@
       "revId": "2b09777f39c50689f58f4c03a25c106382bb78c9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "23c0454e_28671390",
+        "filename": "appengine/monorail/templates/tracker/issue-list-controls-top.ezt",
+        "patchSetId": 3
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1167775
+      },
+      "writtenOn": "2017-01-13T22:01:24Z",
+      "side": 1,
+      "message": "Will do in follow-up CL. Added TODO.",
+      "parentUuid": "23c0454e_baf1a9e8",
+      "revId": "2b09777f39c50689f58f4c03a25c106382bb78c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
