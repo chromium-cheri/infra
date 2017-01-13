@@ -77,7 +77,7 @@ func handleWorkflowLaunched(c context.Context, rr *pipeline.TrackRequest, wp wor
 	return ds.RunInTransaction(c, func(c context.Context) error {
 		run := &track.Run{ID: rr.RunID}
 		if err := ds.Get(c, run); err != nil {
-			return fmt.Errorf("failed to retrieve run entry: %v", err)
+			return fmt.Errorf("failed to retrieve run entry (run ID: %d): %v", run.ID, err)
 		}
 		run.State = track.Launched
 		if err := ds.Put(c, run); err != nil {

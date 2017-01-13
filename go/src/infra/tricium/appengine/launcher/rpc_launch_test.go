@@ -17,7 +17,6 @@ import (
 	admin "infra/tricium/api/admin/v1"
 	"infra/tricium/api/v1"
 	"infra/tricium/appengine/common"
-	"infra/tricium/appengine/common/pipeline"
 	trit "infra/tricium/appengine/common/testing"
 )
 
@@ -47,17 +46,17 @@ func TestLaunchRequest(t *testing.T) {
 	Convey("Test Environment", t, func() {
 		tt := &trit.Testing{}
 		ctx := tt.Context()
-		lr := &pipeline.LaunchRequest{
-			RunID:   123456789,
-			Project: "test-project",
-			GitRef:  "ref/test",
-			Paths: []string{
-				"README.md",
-				"README2.md",
-			},
-		}
+		runID := int64(123456789)
 		Convey("Launch request", func() {
-			err := launch(ctx, lr, &mockConfigProvider{})
+			err := launch(ctx, &admin.LaunchRequest{
+				RunId:   runID,
+				Project: "test-project",
+				GitRef:  "ref/test",
+				Paths: []string{
+					"README.md",
+					"README2.md",
+				},
+			}, &mockConfigProvider{})
 			So(err, ShouldBeNil)
 
 			Convey("Enqueues track request", func() {
@@ -66,7 +65,7 @@ func TestLaunchRequest(t *testing.T) {
 
 			Convey("Stores workflow config", func() {
 				wf := &common.Entity{
-					ID:   lr.RunID,
+					ID:   runID,
 					Kind: "Workflow",
 				}
 				err := ds.Get(ctx, wf)

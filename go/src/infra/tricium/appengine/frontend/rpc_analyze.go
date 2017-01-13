@@ -5,10 +5,9 @@
 package frontend
 
 import (
-	"errors"
 	"strconv"
 
-	"github.com/google/go-querystring/query"
+	"github.com/golang/protobuf/proto"
 	ds "github.com/luci/gae/service/datastore"
 	tq "github.com/luci/gae/service/taskqueue"
 	"github.com/luci/luci-go/common/clock"
@@ -19,9 +18,9 @@ import (
 	"google.golang.org/grpc"
 	"google.golang.org/grpc/codes"
 
+	admin "infra/tricium/api/admin/v1"
 	"infra/tricium/api/v1"
 	"infra/tricium/appengine/common"
-	"infra/tricium/appengine/common/pipeline"
 	"infra/tricium/appengine/common/track"
 )
 
@@ -63,12 +62,15 @@ func (r *TriciumServer) Analyze(c context.Context, req *tricium.TriciumRequest) 
 		GitRepo: repo,
 		GitRef:  req.GitRef,
 	}
-	rl := pipeline.LaunchRequest{
+	lr := &admin.LaunchRequest{
 		Project: sr.Project,
 		Paths:   sr.Paths,
 		GitRepo: repo,
 		GitRef:  sr.GitRef,
 	}
+	// This is a cross-group transaction because the key of run is
+	// stored as the prent of service request, but the parent key
+	// is retrieved after run has been stored.
 	err := ds.RunInTransaction(c, func(c context.Context) error {
 		// Add tracking entries for run and request.
 		if err := ds.Put(c, run); err != nil {
@@ -79,14 +81,15 @@ func (r *TriciumServer) Analyze(c context.Context, req *tricium.TriciumRequest) 
 			return err
 		}
 		// Launch workflow, enqueue launch request.
-		rl.RunID = run.ID
-		v, err := query.Values(rl)
+		lr.RunId = run.ID
+		t := tq.NewPOSTTask("/launcher/internal/queue", nil)
+		b, err := proto.Marshal(lr)
 		if err != nil {
-			return errors.New("failed to encode launch request")
+			return err
 		}
-		t := tq.NewPOSTTask("/launcher/internal/queue", v)
+		t.Payload = b
 		return tq.Add(c, common.LauncherQueue, t)
-	}, nil)
+	}, &ds.TransactionOptions{XG: true})
 	if err != nil {
 		return nil, grpc.Errorf(codes.Internal, "failed to track and launch request: %v", err)
 	}
