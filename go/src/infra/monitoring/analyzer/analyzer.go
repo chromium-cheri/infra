@@ -31,6 +31,10 @@ const (
 
 	// Step result values.
 	resInfraFailure = float64(4)
+
+	// This is pretty aggressive, and tuned mainly for chromium.perf. Consider
+	// making this a per-tree setting.
+	maxConcurrentBuilders = 2
 )
 
 var (
@@ -129,6 +133,7 @@ func (a *Analyzer) MasterAlerts(ctx context.Context, master *messages.MasterLoca
 	}
 	expvars.Add("MasterAlerts", 1)
 	defer expvars.Add("MasterAlerts", -1)
+
 	elapsed := a.Now().Sub(be.CreatedTimestamp.Time())
 	if elapsed > a.StaleMasterThreshold {
 		ret = append(ret, messages.Alert{
@@ -166,12 +171,27 @@ func (a *Analyzer) BuilderAlerts(ctx context.Context, tree string, master *messa
 	// TODO: get a list of all the running builds from be.Slaves? It
 	// appears to be used later on in the original py.
 	scannedBuilders := []string{}
+
+	// Limit the number of concurrently analyzed builders in order to throttle
+	// memory usage. TODO(seanmccullough): Consider using luci-go's WorkerPool.
+	maxBuilders := maxConcurrentBuilders
+	if maxBuilders > len(be.Builders) {
+		maxBuilders = len(be.Builders)
+	}
+	builderSem := make(chan bool, maxBuilders)
+
 	for builderName, builder := range be.Builders {
 		if a.BuilderOnly != "" && builderName != a.BuilderOnly {
 			continue
 		}
 		scannedBuilders = append(scannedBuilders, builderName)
+
+		logging.Infof(ctx, "Waiting to acquire semaphore: %s", builderName)
+		builderSem <- true
+		logging.Infof(ctx, "Acquired semaphore: %s", builderName)
+
 		go func(builderName string, b messages.Builder) {
+			defer func() { <-builderSem }()
 			out := r{builderName: builderName, b: b}
 			defer func() {
 				c <- out
@@ -195,6 +215,12 @@ func (a *Analyzer) BuilderAlerts(ctx context.Context, tree string, master *messa
 		} else {
 			ret = append(ret, r.alerts...)
 		}
+	}
+
+	// Fill the semaphore channel back up to make sure all of the goroutines have
+	// finished running.
+	for i := 0; i < cap(builderSem); i++ {
+		builderSem <- true
 	}
 
 	ret = a.mergeAlertsByReason(ctx, ret)
@@ -863,20 +889,16 @@ func (a *Analyzer) stepFailureAlerts(ctx context.Context, tree string, failures 
 
 			allowedSet := stringset.NewFromSlice(allowedLinkHosts...)
 			for name, href := range f.Step.Links {
-				fmt.Printf("DOING %s\n", href)
 				URL, err := url.Parse(href)
 				if err != nil {
 					logging.Warningf(ctx, "Failed to parse step link %s: %s", href, err)
 					continue
 				}
-				fmt.Printf("HOST %s LIST %s\n", URL.Host, allowedSet)
 				if !allowedSet.Has(URL.Host) {
-					fmt.Printf("SUP\n")
 					logging.Debugf(ctx, "Step link not in whitelist: %s", href)
 					break
 				}
 
-				fmt.Printf("POTATAO\n")
 				alr.Links = append(alr.Links, messages.Link{
 					Title: name,
 					Href:  href,
