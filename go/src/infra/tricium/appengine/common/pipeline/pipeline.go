@@ -60,12 +60,12 @@ type LaunchRequest struct {
 // An error is raised if one or more values are missing.
 func ParseLaunchRequest(v url.Values) (*LaunchRequest, error) {
 	fmt.Printf("Converting URL values to launch request: %v", v)
+	runID := v.Get("run-id")
 	res := &LaunchRequest{
 		Project: v.Get("project"),
 		GitRepo: v.Get("git-repo"),
 		GitRef:  v.Get("git-ref"),
 	}
-	runID := v.Get("run-id")
 	if p := v["path"]; len(p) != 0 {
 		res.Paths = make([]string, len(p))
 		copy(res.Paths, p)
@@ -76,7 +76,7 @@ func ParseLaunchRequest(v url.Values) (*LaunchRequest, error) {
 	}
 	r, err := strconv.Atoi(runID)
 	if err != nil {
-		return nil, fmt.Errorf("failed to parse launcher request, failed to convert run ID (id: %s)", runID)
+		return nil, fmt.Errorf("failed to parse driver request, failed to convert request kind (id: %d)", res.RunID)
 	}
 	res.RunID = int64(r)
 	return res, nil
@@ -116,12 +116,12 @@ func ParseDriverRequest(v url.Values) (*DriverRequest, error) {
 	}
 	r, err := strconv.Atoi(runID)
 	if err != nil {
-		return nil, fmt.Errorf("failed to parse driver request, failed to convert run ID (id: %s)", runID)
+		return nil, fmt.Errorf("failed to parse driver request, failed to convert run ID (id: %d)", res.RunID)
 	}
 	res.RunID = int64(r)
 	k, err := strconv.Atoi(kind)
 	if err != nil {
-		return nil, fmt.Errorf("failed to parse driver request, failed to convert request kind (id: %s)", runID)
+		return nil, fmt.Errorf("failed to parse driver request, failed to convert request kind (id: %d)", res.RunID)
 	}
 	res.Kind = DriverRequestKind(k)
 	return res, nil
@@ -171,13 +171,11 @@ func ParseTrackRequest(v url.Values) (*TrackRequest, error) {
 	if kind == "" || runID == "" {
 		return nil, fmt.Errorf("failed to parse reporter request, missing values (id: %s)", runID)
 	}
-	r, err := strconv.ParseInt(runID, 10, 64)
+	r, err := strconv.Atoi(runID)
 	if err != nil {
 		return nil, fmt.Errorf("failed to parse reporter request, failed to convert run ID (id: %s): %v", runID, err)
 	}
-	res := &TrackRequest{
-		RunID: r,
-	}
+	res := &TrackRequest{RunID: int64(r)}
 	k, err := strconv.Atoi(kind)
 	if err != nil {
 		return nil, fmt.Errorf("failed to parse reporter request, failed to convert request kind (id: %s): %v", runID, err)
