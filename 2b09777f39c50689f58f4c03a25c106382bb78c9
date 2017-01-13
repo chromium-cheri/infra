@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "23c0454e_baf1a9e8",
+        "filename": "appengine/monorail/templates/tracker/issue-list-controls-top.ezt",
+        "patchSetId": 3
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2017-01-13T20:03:36Z",
+      "side": 1,
+      "message": "It would be nice to offer a link to the page to create a new hotlist, if the user has zero hotlists or even if they have some hotlists.",
+      "revId": "2b09777f39c50689f58f4c03a25c106382bb78c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
