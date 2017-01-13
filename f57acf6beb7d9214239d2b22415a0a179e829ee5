@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "23c0454e_fd315b0d",
+        "filename": "appengine/monorail/testing/fake.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 1534,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2017-01-13T21:22:01Z",
+      "side": 1,
+      "message": "We normally use two spaces before the # comment marker when it is at the end of a line.\nIf you hit the 80 column limit, put the comment on its own line.",
+      "revId": "f57acf6beb7d9214239d2b22415a0a179e829ee5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
