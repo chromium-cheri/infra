@@ -25,6 +25,24 @@
     },
     {
       "key": {
+        "uuid": "c3d8490b_d979b597",
+        "filename": "docker/android_devices/usb_device.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1170419
+      },
+      "writtenOn": "2017-01-13T01:27:16Z",
+      "side": 1,
+      "message": "That works too. Changed it.",
+      "parentUuid": "e3e9cd6a_dd79dc6e",
+      "revId": "c5b0f1c0c49d15020c4067a2fdad00d4135bfc44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e3e9cd6a_3d48c81d",
         "filename": "docker/android_devices/usb_device.py",
         "patchSetId": 1
@@ -42,6 +60,24 @@
         "endLine": 47,
         "endChar": 14
       },
+      "revId": "c5b0f1c0c49d15020c4067a2fdad00d4135bfc44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c3d8490b_19c73d98",
+        "filename": "docker/android_devices/usb_device.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1170419
+      },
+      "writtenOn": "2017-01-13T01:27:16Z",
+      "side": 1,
+      "message": "Ah, good point. Changed it.",
+      "parentUuid": "e3e9cd6a_3d48c81d",
       "revId": "c5b0f1c0c49d15020c4067a2fdad00d4135bfc44",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
