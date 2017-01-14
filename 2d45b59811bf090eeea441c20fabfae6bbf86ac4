@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "23c0454e_1b161c02",
+        "filename": "appengine/monorail/framework/urls.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2017-01-14T09:09:26Z",
+      "side": 1,
+      "message": "\"To\" is a separate word, so it should be \"addToHotlist\".",
+      "revId": "2d45b59811bf090eeea441c20fabfae6bbf86ac4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "23c0454e_3be2f8e6",
+        "filename": "appengine/monorail/registerpages.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 246,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2017-01-14T09:09:26Z",
+      "side": 1,
+      "message": "If this is registered as a project servlet, how will copying issues from one hotlist to another work since that is not in a project?  You could make this a site-wide servlet instead.",
+      "revId": "2d45b59811bf090eeea441c20fabfae6bbf86ac4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "23c0454e_db0bc4d8",
+        "filename": "appengine/monorail/static/js/tracker/tracker-editing.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 1175,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2017-01-14T09:09:26Z",
+      "side": 1,
+      "message": "You don\u0027t need the window part here.",
+      "revId": "2d45b59811bf090eeea441c20fabfae6bbf86ac4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
