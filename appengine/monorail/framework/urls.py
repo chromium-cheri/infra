@@ -124,6 +124,7 @@ ISSUE_EXPORT = '/issues/export'
 ISSUE_EXPORT_JSON = '/issues/export/json'
 ISSUE_IMPORT = '/issues/import'
 ISSUE_RERANK_BLOCKED_ON = '/issues/rerankBlockedOn'
+ISSUE_ADD_TO_HOTLIST = '/issues/addtoHotlist'
 
 # URLs for hotlist features
 HOTLIST_CREATE = '/hosting/createHotlist'
