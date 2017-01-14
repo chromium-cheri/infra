@@ -89,6 +89,7 @@ from tracker import issueimport
 from tracker import issuereindex
 from tracker import issuererank
 from tracker import issuetips
+from tracker import issueaddtohotlist
 from tracker import spam
 
 from api import api_service
@@ -242,6 +243,7 @@ class ServletRegistry(object):
         urls.ISSUE_IMPORT: issueimport.IssueImport,
         urls.SPAM_MODERATION_QUEUE: spam.ModerationQueue,
         urls.ISSUE_RERANK_BLOCKED_ON: issuererank.IssueRerank,
+        urls.ISSUE_ADD_TO_HOTLIST: issueaddtohotlist.AddtoHotlist,
         })
 
     self._SetupUserServlets({
