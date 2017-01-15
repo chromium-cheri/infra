@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "8342d14a_98659921",
+        "filename": "go/src/infra/tricium/api/admin/v1/driver.proto",
+        "patchSetId": 8
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1159394
+      },
+      "writtenOn": "2017-01-15T12:18:03Z",
+      "side": 1,
+      "message": "The worker is needed to now which worker this concerns in the workflow, and the input hash is used to create the input hash of successor workers (to let them inherit the info from earlier workers). Adding comments to explain.",
+      "parentUuid": "23c0454e_d7d0fe4f",
+      "revId": "6498c9bf213fd21b71b9fab57e034a73499743e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "23c0454e_7799eabc",
         "filename": "go/src/infra/tricium/api/admin/v1/launcher.proto",
         "patchSetId": 8
@@ -30,6 +48,24 @@
       "writtenOn": "2017-01-13T18:46:07Z",
       "side": 1,
       "message": "can you describe what is means a bit?",
+      "revId": "6498c9bf213fd21b71b9fab57e034a73499743e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c365a9f6_cf4eb17a",
+        "filename": "go/src/infra/tricium/api/admin/v1/launcher.proto",
+        "patchSetId": 8
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1159394
+      },
+      "writtenOn": "2017-01-15T12:18:03Z",
+      "side": 1,
+      "message": "Added comments and some TODOs.",
+      "parentUuid": "23c0454e_7799eabc",
       "revId": "6498c9bf213fd21b71b9fab57e034a73499743e4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "8342d14a_7832f531",
+        "filename": "go/src/infra/tricium/api/admin/v1/launcher.proto",
+        "patchSetId": 8
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1159394
+      },
+      "writtenOn": "2017-01-15T12:18:03Z",
+      "side": 1,
+      "message": "Added comments and some TODOs.",
+      "parentUuid": "23c0454e_97ada6dd",
+      "revId": "6498c9bf213fd21b71b9fab57e034a73499743e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "23c0454e_d7fe3eb7",
         "filename": "go/src/infra/tricium/api/admin/v1/tracker.proto",
         "patchSetId": 8
@@ -64,6 +118,24 @@
       "writtenOn": "2017-01-13T18:46:07Z",
       "side": 1,
       "message": "I forget, who is supposed to call this?",
+      "revId": "6498c9bf213fd21b71b9fab57e034a73499743e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e360ede6_70a4484a",
+        "filename": "go/src/infra/tricium/api/admin/v1/tracker.proto",
+        "patchSetId": 8
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1159394
+      },
+      "writtenOn": "2017-01-15T12:18:03Z",
+      "side": 1,
+      "message": "The launcher after a workflow has been launched, that is, trigger requests have been sent to the driver for the root workers of the workflow. Adding a comment.",
+      "parentUuid": "23c0454e_d7fe3eb7",
       "revId": "6498c9bf213fd21b71b9fab57e034a73499743e4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -87,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "e360ede6_50a94420",
+        "filename": "go/src/infra/tricium/api/admin/v1/tracker.proto",
+        "patchSetId": 8
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1159394
+      },
+      "writtenOn": "2017-01-15T12:18:03Z",
+      "side": 1,
+      "message": "Adding.",
+      "parentUuid": "23c0454e_b7f1c2e8",
+      "revId": "6498c9bf213fd21b71b9fab57e034a73499743e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "23c0454e_373212c8",
         "filename": "go/src/infra/tricium/appengine/launcher/handlers.go",
         "patchSetId": 8
@@ -104,6 +194,24 @@
     },
     {
       "key": {
+        "uuid": "e360ede6_3055b032",
+        "filename": "go/src/infra/tricium/appengine/launcher/handlers.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1159394
+      },
+      "writtenOn": "2017-01-15T12:18:03Z",
+      "side": 1,
+      "message": "Changed here and elsewhere.",
+      "parentUuid": "23c0454e_373212c8",
+      "revId": "6498c9bf213fd21b71b9fab57e034a73499743e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "23c0454e_d72abe48",
         "filename": "go/src/infra/tricium/appengine/launcher/rpc_launch.go",
         "patchSetId": 8
@@ -115,6 +223,24 @@
       "writtenOn": "2017-01-13T18:46:07Z",
       "side": 1,
       "message": "Why not use struct Workflow?",
+      "revId": "6498c9bf213fd21b71b9fab57e034a73499743e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8342d14a_98135981",
+        "filename": "go/src/infra/tricium/appengine/launcher/rpc_launch.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1159394
+      },
+      "writtenOn": "2017-01-15T12:18:03Z",
+      "side": 1,
+      "message": "Fixed. Also moved things around a little to add a guard to not launch again if there is already a stored workflow config (want to let the first stored config have priority and don\u0027t want to launch workers more than once, and put everything in the same transaction.",
+      "parentUuid": "23c0454e_d72abe48",
       "revId": "6498c9bf213fd21b71b9fab57e034a73499743e4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -144,6 +270,24 @@
     },
     {
       "key": {
+        "uuid": "6354fd0e_6cafcf40",
+        "filename": "go/src/infra/tricium/appengine/tracker/handlers.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1159394
+      },
+      "writtenOn": "2017-01-15T12:18:03Z",
+      "side": 1,
+      "message": "Depends on the options. They have the job of unwrapping the RPC and communicate with the queue. Also there is one per function to split things up, removing the earlier use of Kind. I\u0027m not aware of any other way to put a queue in front of the RPCs (and I liked Vadims suggestion of having an admin API).",
+      "parentUuid": "23c0454e_d741def8",
+      "revId": "6498c9bf213fd21b71b9fab57e034a73499743e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "23c0454e_370052b8",
         "filename": "go/src/infra/tricium/appengine/tracker/rpc_worker_done.go",
         "patchSetId": 8
@@ -155,6 +299,24 @@
       "writtenOn": "2017-01-13T18:46:07Z",
       "side": 1,
       "message": "you can return directly.",
+      "revId": "6498c9bf213fd21b71b9fab57e034a73499743e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e360ede6_90657c21",
+        "filename": "go/src/infra/tricium/appengine/tracker/rpc_worker_done.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1159394
+      },
+      "writtenOn": "2017-01-15T12:18:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "23c0454e_370052b8",
       "revId": "6498c9bf213fd21b71b9fab57e034a73499743e4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -178,6 +340,24 @@
     },
     {
       "key": {
+        "uuid": "e360ede6_b06880f9",
+        "filename": "go/src/infra/tricium/appengine/tracker/rpc_worker_done.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1159394
+      },
+      "writtenOn": "2017-01-15T12:18:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "23c0454e_17fb569e",
+      "revId": "6498c9bf213fd21b71b9fab57e034a73499743e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "23c0454e_970e86ea",
         "filename": "go/src/infra/tricium/appengine/tracker/rpc_worker_done.go",
         "patchSetId": 8
@@ -189,6 +369,24 @@
       "writtenOn": "2017-01-13T18:46:07Z",
       "side": 1,
       "message": "isn\u0027t it done at multiple places?",
+      "revId": "6498c9bf213fd21b71b9fab57e034a73499743e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e360ede6_70320832",
+        "filename": "go/src/infra/tricium/appengine/tracker/rpc_worker_done.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1159394
+      },
+      "writtenOn": "2017-01-15T12:18:03Z",
+      "side": 1,
+      "message": "This function is called once in the worker done RPC and once in the worker launched RPC, and from tests. There is also a Split in the workflow launched RPC, but that one doesn\u0027t need the keys.",
+      "parentUuid": "23c0454e_970e86ea",
       "revId": "6498c9bf213fd21b71b9fab57e034a73499743e4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
