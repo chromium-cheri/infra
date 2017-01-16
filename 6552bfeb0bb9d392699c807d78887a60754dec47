@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "e360ede6_d0f0941c",
+        "filename": "go/src/infra/tricium/api/admin/v1/driver.proto",
+        "patchSetId": 10
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1159394
+      },
+      "writtenOn": "2017-01-16T09:22:15Z",
+      "side": 1,
+      "message": "Arg. Removed.",
+      "parentUuid": "23c0454e_d16f23a1",
+      "revId": "6552bfeb0bb9d392699c807d78887a60754dec47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "23c0454e_71800f20",
         "filename": "go/src/infra/tricium/api/admin/v1/tracker.proto",
         "patchSetId": 10
@@ -30,6 +48,24 @@
       "writtenOn": "2017-01-16T02:46:06Z",
       "side": 1,
       "message": "you can run :%s/ \\+$//",
+      "revId": "6552bfeb0bb9d392699c807d78887a60754dec47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e360ede6_b0ed2043",
+        "filename": "go/src/infra/tricium/api/admin/v1/tracker.proto",
+        "patchSetId": 10
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1159394
+      },
+      "writtenOn": "2017-01-16T09:22:15Z",
+      "side": 1,
+      "message": "Thanks. Done.",
+      "parentUuid": "23c0454e_71800f20",
       "revId": "6552bfeb0bb9d392699c807d78887a60754dec47",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -59,6 +95,24 @@
     },
     {
       "key": {
+        "uuid": "233125ed_f251601c",
+        "filename": "go/src/infra/tricium/appengine/driver/rpc_collect.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1159394
+      },
+      "writtenOn": "2017-01-16T09:22:15Z",
+      "side": 1,
+      "message": "Yes, nicer. Adding to the admin package in a workflow helper file.",
+      "parentUuid": "23c0454e_312db767",
+      "revId": "6552bfeb0bb9d392699c807d78887a60754dec47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "23c0454e_71372fb7",
         "filename": "go/src/infra/tricium/appengine/frontend/rpc_analyze.go",
         "patchSetId": 10
@@ -76,6 +130,24 @@
     },
     {
       "key": {
+        "uuid": "8342d14a_5843b155",
+        "filename": "go/src/infra/tricium/appengine/frontend/rpc_analyze.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1159394
+      },
+      "writtenOn": "2017-01-16T09:22:15Z",
+      "side": 1,
+      "message": "I first thought it shouldn\u0027t be XG but trying it out I couldn\u0027t get it to work without. Maybe there is something in how the ServiceRequest is connected to the Run entry that isn\u0027t correct.",
+      "parentUuid": "23c0454e_71372fb7",
+      "revId": "6552bfeb0bb9d392699c807d78887a60754dec47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "23c0454e_913ccb9b",
         "filename": "go/src/infra/tricium/appengine/frontend/rpc_analyze.go",
         "patchSetId": 10
@@ -87,6 +159,24 @@
       "writtenOn": "2017-01-16T02:46:06Z",
       "side": 1,
       "message": "This could happen concurrently to the second Put()?",
+      "revId": "6552bfeb0bb9d392699c807d78887a60754dec47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e360ede6_7017a865",
+        "filename": "go/src/infra/tricium/appengine/frontend/rpc_analyze.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1159394
+      },
+      "writtenOn": "2017-01-16T09:22:15Z",
+      "side": 1,
+      "message": "Yes, adding.",
+      "parentUuid": "23c0454e_913ccb9b",
       "revId": "6552bfeb0bb9d392699c807d78887a60754dec47",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -116,6 +206,24 @@
     },
     {
       "key": {
+        "uuid": "c365a9f6_efc6159a",
+        "filename": "go/src/infra/tricium/appengine/launcher/rpc_launch.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1159394
+      },
+      "writtenOn": "2017-01-16T09:22:15Z",
+      "side": 1,
+      "message": "Palatalized here. Will review the tracker transactions as well while addressing review comments.",
+      "parentUuid": "23c0454e_f12a5f48",
+      "revId": "6552bfeb0bb9d392699c807d78887a60754dec47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "23c0454e_1128bb4e",
         "filename": "go/src/infra/tricium/appengine/launcher/rpc_launch.go",
         "patchSetId": 10
@@ -127,6 +235,24 @@
       "writtenOn": "2017-01-16T02:46:06Z",
       "side": 1,
       "message": "it could be a method?",
+      "revId": "6552bfeb0bb9d392699c807d78887a60754dec47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e360ede6_302130c0",
+        "filename": "go/src/infra/tricium/appengine/launcher/rpc_launch.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1159394
+      },
+      "writtenOn": "2017-01-16T09:22:15Z",
+      "side": 1,
+      "message": "Added a RootWorkers method to *Workflow in the workflow helper file.",
+      "parentUuid": "23c0454e_1128bb4e",
       "revId": "6552bfeb0bb9d392699c807d78887a60754dec47",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -150,6 +276,24 @@
     },
     {
       "key": {
+        "uuid": "6354fd0e_6c7d8fd0",
+        "filename": "go/src/infra/tricium/appengine/tracker/init.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1159394
+      },
+      "writtenOn": "2017-01-16T09:22:15Z",
+      "side": 1,
+      "message": "I assume you are referring to the specification order. Reordering.",
+      "parentUuid": "23c0454e_3154d7bf",
+      "revId": "6552bfeb0bb9d392699c807d78887a60754dec47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "23c0454e_9153ebd4",
         "filename": "go/src/infra/tricium/appengine/tracker/rpc_worker_done.go",
         "patchSetId": 10
@@ -161,6 +305,24 @@
       "writtenOn": "2017-01-16T02:46:06Z",
       "side": 1,
       "message": "What happens if propagateStateUpdate() fails but the transaction above succeeded? I guess it\u0027s fine but it\u0027s important to not create a \"fast path\" so that complete RPC retries on partial update works fine. Long story short, the current code is fine but it\u0027s easy to mess up.",
+      "revId": "6552bfeb0bb9d392699c807d78887a60754dec47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e360ede6_9031fc0e",
+        "filename": "go/src/infra/tricium/appengine/tracker/rpc_worker_done.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1159394
+      },
+      "writtenOn": "2017-01-16T09:22:15Z",
+      "side": 1,
+      "message": "Refactored to move all datastore calls get/put into the same transaction and parallelized.",
+      "parentUuid": "23c0454e_9153ebd4",
       "revId": "6552bfeb0bb9d392699c807d78887a60754dec47",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -184,6 +346,24 @@
     },
     {
       "key": {
+        "uuid": "e360ede6_703e88df",
+        "filename": "go/src/infra/tricium/appengine/tracker/rpc_worker_done.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1159394
+      },
+      "writtenOn": "2017-01-16T09:22:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "23c0454e_510073b8",
+      "revId": "6552bfeb0bb9d392699c807d78887a60754dec47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "23c0454e_31fbf79e",
         "filename": "go/src/infra/tricium/appengine/tracker/rpc_worker_done.go",
         "patchSetId": 10
@@ -195,6 +375,24 @@
       "writtenOn": "2017-01-16T02:46:06Z",
       "side": 1,
       "message": "This loop can be moved before the transaction.",
+      "revId": "6552bfeb0bb9d392699c807d78887a60754dec47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6354fd0e_6ca46f4a",
+        "filename": "go/src/infra/tricium/appengine/tracker/rpc_worker_done.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1159394
+      },
+      "writtenOn": "2017-01-16T09:22:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "23c0454e_31fbf79e",
       "revId": "6552bfeb0bb9d392699c807d78887a60754dec47",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -218,6 +416,24 @@
     },
     {
       "key": {
+        "uuid": "032ee190_14129ad1",
+        "filename": "go/src/infra/tricium/appengine/tracker/rpc_workflow_launched.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1159394
+      },
+      "writtenOn": "2017-01-16T09:22:15Z",
+      "side": 1,
+      "message": "Refactored and parallelized.",
+      "parentUuid": "23c0454e_910a0bd7",
+      "revId": "6552bfeb0bb9d392699c807d78887a60754dec47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "23c0454e_b10e27ea",
         "filename": "go/src/infra/tricium/appengine/tracker/rpc_workflow_launched.go",
         "patchSetId": 10
@@ -229,6 +445,24 @@
       "writtenOn": "2017-01-16T02:46:06Z",
       "side": 1,
       "message": "I don\u0027t see why this code needs to run inside the transaction.",
+      "revId": "6552bfeb0bb9d392699c807d78887a60754dec47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "233125ed_726570f5",
+        "filename": "go/src/infra/tricium/appengine/tracker/rpc_workflow_launched.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1159394
+      },
+      "writtenOn": "2017-01-16T09:22:15Z",
+      "side": 1,
+      "message": "No need. Extracted.",
+      "parentUuid": "23c0454e_b10e27ea",
       "revId": "6552bfeb0bb9d392699c807d78887a60754dec47",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
