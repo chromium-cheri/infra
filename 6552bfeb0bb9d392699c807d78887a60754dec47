@@ -1,0 +1,237 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "23c0454e_d16f23a1",
+        "filename": "go/src/infra/tricium/api/admin/v1/driver.proto",
+        "patchSetId": 10
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2017-01-16T02:46:06Z",
+      "side": 1,
+      "message": "This trailing whitespace is painted as red  here and corrupting our life.",
+      "revId": "6552bfeb0bb9d392699c807d78887a60754dec47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "23c0454e_71800f20",
+        "filename": "go/src/infra/tricium/api/admin/v1/tracker.proto",
+        "patchSetId": 10
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2017-01-16T02:46:06Z",
+      "side": 1,
+      "message": "you can run :%s/ \\+$//",
+      "revId": "6552bfeb0bb9d392699c807d78887a60754dec47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "23c0454e_312db767",
+        "filename": "go/src/infra/tricium/appengine/driver/rpc_collect.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2017-01-16T02:46:06Z",
+      "side": 1,
+      "message": "optional:\nfunc (w *Workflow) GetNext(cw string) []string {\n}\n?",
+      "range": {
+        "startLine": 85,
+        "startChar": 5,
+        "endLine": 85,
+        "endChar": 21
+      },
+      "revId": "6552bfeb0bb9d392699c807d78887a60754dec47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "23c0454e_71372fb7",
+        "filename": "go/src/infra/tricium/appengine/frontend/rpc_analyze.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2017-01-16T02:46:06Z",
+      "side": 1,
+      "message": "I can\u0027t parse this sentence, and I can\u0027t see why it has to be XG.",
+      "revId": "6552bfeb0bb9d392699c807d78887a60754dec47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "23c0454e_913ccb9b",
+        "filename": "go/src/infra/tricium/appengine/frontend/rpc_analyze.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2017-01-16T02:46:06Z",
+      "side": 1,
+      "message": "This could happen concurrently to the second Put()?",
+      "revId": "6552bfeb0bb9d392699c807d78887a60754dec47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "23c0454e_f12a5f48",
+        "filename": "go/src/infra/tricium/appengine/launcher/rpc_launch.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2017-01-16T02:46:06Z",
+      "side": 1,
+      "message": "A few transaction will benefit (fine to do later) from increased parallelism.",
+      "range": {
+        "startLine": 108,
+        "startChar": 15,
+        "endLine": 108,
+        "endChar": 18
+      },
+      "revId": "6552bfeb0bb9d392699c807d78887a60754dec47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "23c0454e_1128bb4e",
+        "filename": "go/src/infra/tricium/appengine/launcher/rpc_launch.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2017-01-16T02:46:06Z",
+      "side": 1,
+      "message": "it could be a method?",
+      "revId": "6552bfeb0bb9d392699c807d78887a60754dec47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "23c0454e_3154d7bf",
+        "filename": "go/src/infra/tricium/appengine/tracker/init.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2017-01-16T02:46:06Z",
+      "side": 1,
+      "message": "would generally prefer these to be sorted. It makes addition and removal deterministic.",
+      "revId": "6552bfeb0bb9d392699c807d78887a60754dec47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "23c0454e_9153ebd4",
+        "filename": "go/src/infra/tricium/appengine/tracker/rpc_worker_done.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2017-01-16T02:46:06Z",
+      "side": 1,
+      "message": "What happens if propagateStateUpdate() fails but the transaction above succeeded? I guess it\u0027s fine but it\u0027s important to not create a \"fast path\" so that complete RPC retries on partial update works fine. Long story short, the current code is fine but it\u0027s easy to mess up.",
+      "revId": "6552bfeb0bb9d392699c807d78887a60754dec47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "23c0454e_510073b8",
+        "filename": "go/src/infra/tricium/appengine/tracker/rpc_worker_done.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2017-01-16T02:46:06Z",
+      "side": 1,
+      "message": "This loop can be moved before the transaction.",
+      "revId": "6552bfeb0bb9d392699c807d78887a60754dec47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "23c0454e_31fbf79e",
+        "filename": "go/src/infra/tricium/appengine/tracker/rpc_worker_done.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2017-01-16T02:46:06Z",
+      "side": 1,
+      "message": "This loop can be moved before the transaction.",
+      "revId": "6552bfeb0bb9d392699c807d78887a60754dec47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "23c0454e_910a0bd7",
+        "filename": "go/src/infra/tricium/appengine/tracker/rpc_workflow_launched.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2017-01-16T02:46:06Z",
+      "side": 1,
+      "message": "I like then a transaction is clear and flat. In this case, the boundary of the transaction is less clear.\n\nFor example, the put at line 50 and at line 80 could be parallelized.",
+      "revId": "6552bfeb0bb9d392699c807d78887a60754dec47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "23c0454e_b10e27ea",
+        "filename": "go/src/infra/tricium/appengine/tracker/rpc_workflow_launched.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2017-01-16T02:46:06Z",
+      "side": 1,
+      "message": "I don\u0027t see why this code needs to run inside the transaction.",
+      "revId": "6552bfeb0bb9d392699c807d78887a60754dec47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
