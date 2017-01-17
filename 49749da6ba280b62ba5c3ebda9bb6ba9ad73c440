@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "23c0454e_c9605745",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/elements/som-annotations/som-annotations.html",
+        "patchSetId": 4
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2017-01-17T18:55:14Z",
+      "side": 1,
+      "message": "Add a sanitize\u003d\"true\" attribute to \u003cmarked-element\u003e and this should be good to go: https://groups.google.com/a/google.com/d/msg/polymerdiscuss/RCWPv7vCUQU/XWCF9xAaFQAJ",
+      "range": {
+        "startLine": 126,
+        "startChar": 13,
+        "endLine": 126,
+        "endChar": 28
+      },
+      "revId": "49749da6ba280b62ba5c3ebda9bb6ba9ad73c440",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
