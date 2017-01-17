@@ -17,6 +17,9 @@ from model import result_status
 from model.flake.flake_swarming_task import FlakeSwarmingTask
 from model.flake.master_flake_analysis import MasterFlakeAnalysis
 from waterfall import waterfall_config
+from waterfall.flake import recursive_flake_try_job_pipeline
+from waterfall.flake.recursive_flake_try_job_pipeline import (
+    RecursiveFlakeTryJobPipeline)
 from waterfall.post_comment_to_bug_pipeline import PostCommentToBugPipeline
 from waterfall.process_flake_swarming_task_result_pipeline import (
     ProcessFlakeSwarmingTaskResultPipeline)
@@ -429,13 +432,39 @@ def _GetNextBuildNumber(data_points, flake_settings):
   return next_build_number, _NO_BUILD_NUMBER
 
 
+def _StartTryJobsToIdentifyCulpritAtRevisionLevel(master_flake_analysis):
+  suspected_data_point = master_flake_analysis.GetDataPointOfSuspectedBuild()
+  blame_list = suspected_data_point.blame_list
+
+  assert suspected_data_point
+  assert blame_list
+
+  if len(blame_list) > 1:
+    # Start try jobs 1 commit position behind the suspected build to avoid
+    # redundant data.
+    start_commit_position = suspected_data_point.commit_position - 1
+    start_revision = suspected_data_point.GetRevisionAtCommitPosition(
+        start_commit_position)
+    pipeline_job = RecursiveFlakeTryJobPipeline(
+        master_flake_analysis.key.urlsafe(), start_revision)
+    pipeline_job.target = (  # pylint: disable=W0201
+        appengine_util.GetTargetNameForModule(constants.WATERFALL_BACKEND))
+    pipeline_job.start()
+  else:
+    # If there is only 1 commit in |blame_list|, that must be the culprit.
+    culprit = recursive_flake_try_job_pipeline.CreateCulprit(
+        suspected_data_point.git_hash, suspected_data_point.commit_position)
+    recursive_flake_try_job_pipeline.UpdateAnalysisTryJobStatusUponCompletion(
+        master_flake_analysis, culprit, analysis_status.COMPLETED, None)
+
+
 class NextBuildNumberPipeline(BasePipeline):
 
   # Arguments number differs from overridden method - pylint: disable=W0221
   # Unused argument - pylint: disable=W0613
   def run(
       self, master_name, builder_name, triggering_build_number,
-       current_build_number, step_name, test_name, version_number,
+      current_build_number, step_name, test_name, version_number,
       use_nearby_neighbor=False, manually_triggered=False):
 
     # Get MasterFlakeAnalysis success list corresponding to parameters.
@@ -480,6 +509,15 @@ class NextBuildNumberPipeline(BasePipeline):
           None)
       _UpdateBugWithResult(
           master_flake_analysis, self.queue_name or constants.DEFAULT_QUEUE)
+
+      # Trigger try jobs to identify the culprit at the revision level.
+      check_flake_try_job_settings = (
+          waterfall_config.GetCheckFlakeTryJobSettings() or {})
+      should_run_try_jobs = check_flake_try_job_settings.get(
+          'run_try_jobs', False)
+      if should_run_try_jobs:  # pragma: no cover.
+        # TODO(lijeffrey): Enable once confidence score is in place.
+        _StartTryJobsToIdentifyCulpritAtRevisionLevel(master_flake_analysis)
       return
 
     pipeline_job = RecursiveFlakePipeline(

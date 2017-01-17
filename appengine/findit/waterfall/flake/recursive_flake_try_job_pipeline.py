@@ -36,7 +36,7 @@ _GIT_REPO = CachedGitilesRepository(
     'https://chromium.googlesource.com/chromium/src.git')
 
 
-def _CreateCulprit(revision, commit_position, repo_name='chromium'):
+def CreateCulprit(revision, commit_position, repo_name='chromium'):
   """Sets culprit information."""
   change_log = _GIT_REPO.GetChangeLog(revision)
 
@@ -51,7 +51,7 @@ def _CreateCulprit(revision, commit_position, repo_name='chromium'):
   return culprit
 
 
-def _UpdateAnalysisTryJobStatusUponCompletion(
+def UpdateAnalysisTryJobStatusUponCompletion(
     flake_analysis, culprit, status, error):
   flake_analysis.end_time = time_util.GetUTCNow()
   flake_analysis.try_job_status = status
@@ -266,7 +266,7 @@ class NextCommitPositionPipeline(BasePipeline):
           'error': 'Try job %s failed' % try_job.try_job_id,
           'message': 'The last try job did not complete as expected'
       }
-      _UpdateAnalysisTryJobStatusUponCompletion(
+      UpdateAnalysisTryJobStatusUponCompletion(
           flake_analysis, None, analysis_status.ERROR, error)
       return
 
@@ -299,8 +299,8 @@ class NextCommitPositionPipeline(BasePipeline):
 
       culprit_revision = suspected_build_data_point.GetRevisionAtCommitPosition(
           suspected_commit_position)
-      culprit = _CreateCulprit(culprit_revision, suspected_commit_position)
-      _UpdateAnalysisTryJobStatusUponCompletion(
+      culprit = CreateCulprit(culprit_revision, suspected_commit_position)
+      UpdateAnalysisTryJobStatusUponCompletion(
           flake_analysis, culprit, analysis_status.COMPLETED, None)
       return
 

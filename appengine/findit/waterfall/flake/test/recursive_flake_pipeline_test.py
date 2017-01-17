@@ -182,7 +182,7 @@ class RecursiveFlakePipelineTest(wf_testcase.WaterfallTestCase):
       queue_name['x'] = True  # pragma: no cover
 
     self.mock(
-      recursive_flake_pipeline.RecursiveFlakePipeline, 'start', my_mocked_run)
+        recursive_flake_pipeline.RecursiveFlakePipeline, 'start', my_mocked_run)
 
     NextBuildNumberPipeline.run(
         NextBuildNumberPipeline(), master_name, builder_name,
@@ -283,7 +283,6 @@ class RecursiveFlakePipelineTest(wf_testcase.WaterfallTestCase):
     self.assertEqual(-1, result)
     self.assertEqual(next_run, -1)
 
-
   def testGetNextRunFlakedOut(self):
     master_name = 'm'
     builder_name = 'b'
@@ -360,7 +359,6 @@ class RecursiveFlakePipelineTest(wf_testcase.WaterfallTestCase):
     self.assertEqual(result, 95)
     self.assertEqual(next_run, -1)
 
-
   def testSequentialNextRunDone(self):
     master_name = 'm'
     builder_name = 'b'
@@ -425,7 +423,6 @@ class RecursiveFlakePipelineTest(wf_testcase.WaterfallTestCase):
         data_points, DEFAULT_CONFIG_DATA['check_flake_settings'])
     self.assertEquals(100, result)
     self.assertEqual(-1, next_run)
-
 
   def testNextBuildWhenDivedOutSequence(self):
     data_points = self._GenerateDataPoints(
@@ -726,3 +723,51 @@ class RecursiveFlakePipelineTest(wf_testcase.WaterfallTestCase):
     self.assertTrue('om / ob / os' in comment)
 
     self.assertEqual(mock.call().start(queue_name='queue'), calls[1])
+
+  @mock.patch(
+      ('waterfall.flake.recursive_flake_try_job_pipeline.'
+       'RecursiveFlakeTryJobPipeline'))
+  def testStartTryJobsToIdentifyCulpritAtRevisionLevel(self, mocked_pipeline):
+    suspected_data_point = DataPoint()
+    suspected_data_point.commit_position = 100
+    suspected_data_point.git_hash = 'r100'
+    suspected_data_point.blame_list = ['r96', 'r97', 'r98', 'r99', 'r100']
+    suspected_data_point.previous_build_git_hash = 'r95'
+    suspected_data_point.build_number = 12345
+    suspected_data_point.previous_build_commit_position = 95
+
+    analysis = MasterFlakeAnalysis.Create('m', 'b', 123, 's', 't')
+    analysis.suspected_flake_build_number = 12345
+    analysis.data_points = [suspected_data_point]
+    analysis.Save()
+
+    recursive_flake_pipeline._StartTryJobsToIdentifyCulpritAtRevisionLevel(
+        analysis)
+    mocked_pipeline.assert_called()
+
+  @mock.patch(
+      ('waterfall.flake.recursive_flake_try_job_pipeline.'
+       'RecursiveFlakeTryJobPipeline'))
+  def testStartTryJobsToIdentifyCulpritAtRevisionLevelSingleRevision(
+      self, mocked_pipeline):
+    suspected_data_point = DataPoint()
+    suspected_data_point.commit_position = 100
+    suspected_data_point.git_hash = 'r100'
+    suspected_data_point.blame_list = ['r100']
+    suspected_data_point.previous_build_git_hash = 'r99'
+    suspected_data_point.build_number = 12345
+    suspected_data_point.previous_build_commit_position = 99
+
+    analysis = MasterFlakeAnalysis.Create('m', 'b', 123, 's', 't')
+    analysis.suspected_flake_build_number = 12345
+    analysis.data_points = [suspected_data_point]
+    analysis.Save()
+
+    recursive_flake_pipeline._StartTryJobsToIdentifyCulpritAtRevisionLevel(
+        analysis)
+    mocked_pipeline.assert_not_called()
+    self.assertIsNotNone(analysis.culprit)
+    self.assertEqual(analysis.culprit.commit_position,
+                     suspected_data_point.commit_position)
+    self.assertEqual(analysis.culprit.revision,
+                     suspected_data_point.git_hash)
