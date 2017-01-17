@@ -186,6 +186,10 @@ class IssuePeek(servlet.Servlet):
         'quick_edit_submit_url': tracker_helpers.FormatRelativeIssueURL(
             issue.project_name, urls.ISSUE_PEEK + '.do', id=issue.local_id),
         'previous_locations': previous_locations,
+        # for template issue-meta-part shared by issuedetail servlet
+        'user_issue_hotlists': [],
+        'issue_hotlists': [],
+        'user_hotlists': [],
         }
 
   def GetPreviousLocations(self, mr, issue):
