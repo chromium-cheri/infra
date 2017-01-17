@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "23c0454e_49d36741",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/elements/som-annotations/som-annotations.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2017-01-17T19:28:36Z",
+      "side": 1,
+      "message": "}; here",
+      "revId": "9af87955c285656a75c20335b686bddd42bb11aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "23c0454e_c96e97a8",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/elements/som-annotations/som-annotations.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2017-01-17T19:28:36Z",
+      "side": 1,
+      "message": "so clang-format doesn\u0027t indent this code so much :)",
+      "revId": "9af87955c285656a75c20335b686bddd42bb11aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "23c0454e_292b8b4e",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/elements/som-tree-status/som-tree-status.html",
+        "patchSetId": 5
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2017-01-17T19:28:36Z",
+      "side": 1,
+      "message": "sanitize doesn\u0027t go on marked-element?",
+      "range": {
+        "startLine": 42,
+        "startChar": 36,
+        "endLine": 42,
+        "endChar": 44
+      },
+      "revId": "9af87955c285656a75c20335b686bddd42bb11aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
