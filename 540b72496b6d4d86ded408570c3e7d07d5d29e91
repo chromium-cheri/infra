@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "23c0454e_89a9ff23",
+        "filename": "go/src/infra/monitoring/analyzer/analyzer.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1148599
+      },
+      "writtenOn": "2017-01-17T19:08:00Z",
+      "side": 1,
+      "message": "To be clear, this error is non nil if any worker gives you an error. And i\u0027m not sure if the work pool keeps going if it receives an error from one of its functions. You should check on that.",
+      "revId": "540b72496b6d4d86ded408570c3e7d07d5d29e91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
