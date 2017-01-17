@@ -17,13 +17,13 @@ from model.flake.flake_try_job import FlakeTryJob
 from model.flake.master_flake_analysis import DataPoint
 from model.flake.master_flake_analysis import MasterFlakeAnalysis
 from waterfall.flake import recursive_flake_try_job_pipeline
-from waterfall.flake.recursive_flake_try_job_pipeline import _CreateCulprit
+from waterfall.flake.recursive_flake_try_job_pipeline import CreateCulprit
 from waterfall.flake.recursive_flake_try_job_pipeline import (
     _GetNextCommitPosition)
 from waterfall.flake.recursive_flake_try_job_pipeline import (
     _GetTryJobDataPoints)
 from waterfall.flake.recursive_flake_try_job_pipeline import (
-    _UpdateAnalysisTryJobStatusUponCompletion)
+    UpdateAnalysisTryJobStatusUponCompletion)
 from waterfall.flake.recursive_flake_try_job_pipeline import (
     NextCommitPositionPipeline)
 from waterfall.flake.recursive_flake_try_job_pipeline import (
@@ -289,7 +289,7 @@ class RecursiveFlakeTryJobPipelineTest(wf_testcase.WaterfallTestCase):
     change_log = ChangeLog(None, None, revision,
                            commit_position, None, None, url, None)
     mocked_module.return_value = change_log
-    culprit = _CreateCulprit(revision, commit_position, repo_name)
+    culprit = CreateCulprit(revision, commit_position, repo_name)
 
     self.assertEqual(commit_position, culprit.commit_position)
     self.assertEqual(revision, culprit.revision)
@@ -301,7 +301,7 @@ class RecursiveFlakeTryJobPipelineTest(wf_testcase.WaterfallTestCase):
     revision = 'a1b2c3d4'
     commit_position = 12345
     repo_name = 'repo_name'
-    culprit = _CreateCulprit(revision, commit_position, repo_name)
+    culprit = CreateCulprit(revision, commit_position, repo_name)
 
     self.assertEqual(commit_position, culprit.commit_position)
     self.assertEqual(revision, culprit.revision)
@@ -311,7 +311,7 @@ class RecursiveFlakeTryJobPipelineTest(wf_testcase.WaterfallTestCase):
   def testUpdateAnalysisTryJobStatusUponCompletionFound(self):
     analysis = MasterFlakeAnalysis.Create('m', 'b', 123, 's', 't')
     culprit = FlakeCulprit.Create('repo_name', 'a1b2c3d4', 12345, 'url')
-    _UpdateAnalysisTryJobStatusUponCompletion(
+    UpdateAnalysisTryJobStatusUponCompletion(
         analysis, culprit, analysis_status.COMPLETED, None)
     self.assertIsNone(analysis.error)
     self.assertEqual(culprit.revision, analysis.culprit.revision)
@@ -320,7 +320,7 @@ class RecursiveFlakeTryJobPipelineTest(wf_testcase.WaterfallTestCase):
 
   def testUpdateAnalysisTryJobStatusUponCompletionNotFound(self):
     analysis = MasterFlakeAnalysis.Create('m', 'b', 123, 's', 't')
-    _UpdateAnalysisTryJobStatusUponCompletion(
+    UpdateAnalysisTryJobStatusUponCompletion(
         analysis, None, analysis_status.COMPLETED, None)
     self.assertIsNone(analysis.error)
     self.assertIsNone(analysis.culprit)
@@ -329,7 +329,7 @@ class RecursiveFlakeTryJobPipelineTest(wf_testcase.WaterfallTestCase):
 
   def testUpdateAnalysisTryJobStatusError(self):
     analysis = MasterFlakeAnalysis.Create('m', 'b', 123, 's', 't')
-    _UpdateAnalysisTryJobStatusUponCompletion(
+    UpdateAnalysisTryJobStatusUponCompletion(
         analysis, None, analysis_status.ERROR, {'error': 'errror'})
     self.assertIsNotNone(analysis.error)
     self.assertIsNone(analysis.culprit)

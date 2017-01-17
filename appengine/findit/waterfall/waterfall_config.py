@@ -173,3 +173,8 @@ def GetActionSettings():
 
 def GetCheckFlakeSettings():
   return FinditConfig().Get().check_flake_settings
+
+
+def GetCheckFlakeTryJobSettings():  # pragma: no cover
+  # TODO(lijeffrey): Add config for check flake try job settings.
+  return FinditConfig().Get().check_flake_try_job_settings
