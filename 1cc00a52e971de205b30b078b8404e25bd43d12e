@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0847de68_26e578ad",
+        "filename": "go/src/infra/monitoring/analyzer/analyzer.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 421,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2017-01-18T22:33:04Z",
+      "side": 1,
+      "message": "Is there a cleaner way to start iteration later in a range?",
+      "range": {
+        "startLine": 421,
+        "startChar": 3,
+        "endLine": 421,
+        "endChar": 12
+      },
+      "revId": "1cc00a52e971de205b30b078b8404e25bd43d12e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
