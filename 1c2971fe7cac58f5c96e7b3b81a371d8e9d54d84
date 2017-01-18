@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0847de68_23d1eaae",
+        "filename": "appengine/monorail/static/js/tracker/tracker-editing.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 1167,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2017-01-18T21:43:53Z",
+      "side": 1,
+      "message": "Remove debugging lines.",
+      "revId": "1c2971fe7cac58f5c96e7b3b81a371d8e9d54d84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0847de68_232d6acc",
+        "filename": "appengine/monorail/tracker/issueaddtohotlist.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2017-01-18T21:43:53Z",
+      "side": 1,
+      "message": "I think that you can return a list of ints and it will be sent to the client as a JS array of ints.  That\u0027s probably better than a string with digits and commas in the string.   E.g.,\nreturn {\n    \u0027issues\u0027: mr.issue_refs,\n    \u0027hotlists\u0027: mr.hotlist_ids,\n    }",
+      "revId": "1c2971fe7cac58f5c96e7b3b81a371d8e9d54d84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
