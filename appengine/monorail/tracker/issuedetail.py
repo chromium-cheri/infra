@@ -314,11 +314,11 @@ class IssueDetail(issuepeek.IssuePeek):
           ) for verdict in issue_spam_hist]
 
     # get hotlists that contain the current issue
-    issue_hotlists = self.services.features.GetHotlistsByIssueID(
+    issue_hotlist_pbs = self.services.features.GetHotlistsByIssueID(
         mr.cnxn, issue.issue_id)
     users_by_id = framework_views.MakeAllUserViews(
         mr.cnxn, self.services.user, features_bizobj.UsersInvolvedInHotlists(
-            issue_hotlists))
+            issue_hotlist_pbs))
 
     issue_hotlists = [hotlist_views.HotlistView(
         hotlist_pb, mr.auth, mr.auth.user_id, users_by_id,
@@ -332,6 +332,10 @@ class IssueDetail(issuepeek.IssuePeek):
         view.role_name=='owner' or view.role_name=='editor')]
     remaining_issue_hotlists = [view for view in visible_issue_hotlists if
                                 view not in user_issue_hotlists]
+    users_hotlists = [hotlist for hotlist in
+                      self.services.features.GetHotlistsByUserID(
+                          mr.cnxn, mr.auth.user_id) if
+                      hotlist not in issue_hotlist_pbs]
     return {
         'issue_tab_mode': 'issueDetail',
         'issue': issue_view,
@@ -368,7 +372,6 @@ class IssueDetail(issuepeek.IssuePeek):
             mr.auth.user_id, '/p/%s%s.do' % (
                 mr.project_name, urls.ISSUE_SETSTAR_JSON)),
 
-
         # For deep linking and input correction after a failed submit.
         'initial_summary': issue_view.summary,
         'initial_comment': '',
@@ -398,6 +401,8 @@ class IssueDetail(issuepeek.IssuePeek):
         'previous_locations': previous_locations,
         'spam_verdict_history': spam_verdict_history,
 
+        # For adding issue to user's hotlists
+        'users_hotlists': users_hotlists,
         # For showing hotlists that contain this issue
         'user_issue_hotlists': user_issue_hotlists,
         'remaining_issue_hotlists': remaining_issue_hotlists
