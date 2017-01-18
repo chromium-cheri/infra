@@ -229,11 +229,13 @@
     [end]
 
     [if-any user_issue_hotlists]
-      <br><b>Your hotlists:</b><br>
+      <br><b>Found in hotlists:</b><br>
       [for user_issue_hotlists]
-        <a href="[user_issue_hotlists.url]">[user_issue_hotlists.name]</a><br>
+        <a href="[user_issue_hotlists.url]">[user_issue_hotlists.name]</a>
       [end]
     [end]
+
+    [if-any logged_in_user]<br><a id="add-issue-to-hotlist">Add to a[if-any user_issue_hotlists]nother[end] hotlist</a><br>[end]
     [if-any remaining_issue_hotlists]
       [# TODO(jojwang): add collapse/expand for remainig_issue_hotlists]
       <br><b>[if-any user_issue_hotlists]Other h[else]H[end]otlists containing this issue:</b><br>
@@ -272,6 +274,31 @@
  [end][# not read_only]
 [end]
 
+<dialog id="add-to-hotlist">
+  <table>
+  [if-any users_hotlists]
+    [for users_hotlists]
+      <tr class="hotlist_rows">
+        <td>
+          <input type="checkbox" id="cb_hotlist_[users_hotlists.hotlist_id]" class="checkRangeSelect">
+        <td>
+        <td class="hotlistname">[users_hotlists.name]</td>
+      </tr>
+    [end]
+  [else]
+  You have no hotlists.
+  [end]
+  </table>
+  <menu>
+    <button id="cancel-add-hotlist" type="reset">Cancel</button>
+    <button id="add-issues">Confirm</button>
+    [# TODO(jojwang): pass in selected issues to put into createhotlist form for the user]
+    <a href="/hosting/createHotlist">
+      <input type="button" value="Create hotlist">
+    </a>
+  </menu>
+</dialog>
+
 <script type="text/javascript" nonce="[nonce]">
 runOnLoad(function() {
   if ($("addacomment")) {
@@ -280,5 +307,20 @@ runOnLoad(function() {
       event.preventDefault();
     });
   }
+
+  $("add-issue-to-hotlist").addEventListener("click", function(event) {
+    ShowAddToHotlistDialog([[]"[issue.project_name]:[issue.local_id]"]);
+  });
+  [if-any users_hotlists]
+  window.usersHotlists = [[]
+    [for users_hotlists]
+    [users_hotlists.hotlist_id]
+    [if-index users_hotlists last][else],[end]
+    [end]
+  ];
+ [else]
+ window.usersHotlists = [[]]
+ [end]
+
 });
 </script>
