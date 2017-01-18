@@ -369,12 +369,12 @@ td.rowwidgets { padding: 2px 2px 0 7px; }
   margin-left: 2em;
 }
 
-#show-ranks, #hide-ranks {
+#show-ranks, #hide-ranks, #add-issue-to-hotlist{
   color: #555;
   cursor: pointer;
 }
 
-.rel_issues:hover #show-ranks, #hide-ranks:hover {
+.rel_issues:hover #show-ranks, #hide-ranks:hover, #add-issue-to-hotlist:hover {
   text-decoration: underline;
 }
 
