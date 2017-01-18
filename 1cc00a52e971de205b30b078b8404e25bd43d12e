@@ -40,6 +40,24 @@
       "revId": "1cc00a52e971de205b30b078b8404e25bd43d12e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0847de68_46ee3403",
+        "filename": "go/src/infra/monitoring/analyzer/analyzer.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 421,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2017-01-18T22:51:18Z",
+      "side": 1,
+      "message": "actually omit i if you do it that way since you don\u0027t need it any more.",
+      "parentUuid": "0847de68_660010eb",
+      "revId": "1cc00a52e971de205b30b078b8404e25bd43d12e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
