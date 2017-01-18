@@ -38,6 +38,7 @@
      <option value="addissues" [if-any add_issues_selected]selected="selected"[end]>Add issues...</option>
      <option value="removeissues">Remove issues...</options>
      <option value="colspec">Change columns...</option>
+     [if-any show_hotlist_feature]<option value="addtohotlist">Add to hotlist...</option>[end]
    </select>
    [end]
 
