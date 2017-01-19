@@ -56,8 +56,8 @@ func getAnalyzeHandler(ctx *router.Context) {
 	// TODO(seanmccullough): Set a.MasterOnly, BuilderOnly, Build etc based on Params.
 
 	if client.GetReader(c) == nil {
-		miloReader := client.NewMiloReader(c, "")
-		c = client.WithReader(c, miloReader)
+		luciReader := client.NewLUCIReader(c, "", "")
+		c = client.WithReader(c, luciReader)
 	}
 
 	alerts := []messages.Alert{}
