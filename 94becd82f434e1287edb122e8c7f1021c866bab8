@@ -1,0 +1,257 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0847de68_b67749a2",
+        "filename": "docker/android_devices/Dockerfile",
+        "patchSetId": 1
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-01-19T22:57:27Z",
+      "side": 1,
+      "message": "Do we really want to do this? Shouldn\u0027t we just pick a Docker base image that already is updated?",
+      "range": {
+        "startLine": 5,
+        "startChar": 0,
+        "endLine": 6,
+        "endChar": 36
+      },
+      "revId": "94becd82f434e1287edb122e8c7f1021c866bab8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0847de68_f6f021e5",
+        "filename": "docker/android_devices/Dockerfile",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-01-19T22:57:27Z",
+      "side": 1,
+      "message": "Let\u0027s put this in a subdirectory, something like \"/tmp/setup-deps\"?",
+      "range": {
+        "startLine": 18,
+        "startChar": 31,
+        "endLine": 18,
+        "endChar": 36
+      },
+      "revId": "94becd82f434e1287edb122e8c7f1021c866bab8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0847de68_d6fd25bb",
+        "filename": "docker/android_devices/Dockerfile",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-01-19T22:57:27Z",
+      "side": 1,
+      "message": "Then you can make this \"/tmp/setup-deps/*.sh\"",
+      "range": {
+        "startLine": 22,
+        "startChar": 19,
+        "endLine": 22,
+        "endChar": 46
+      },
+      "revId": "94becd82f434e1287edb122e8c7f1021c866bab8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0847de68_d6940565",
+        "filename": "docker/android_devices/Dockerfile",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-01-19T22:57:27Z",
+      "side": 1,
+      "message": "Note that this leaves files beginning with \".\" in the directory. It also expands the *s onto the command line, meaning if any of these is really full, it could overflow.\n\nConsider:\nfind /var/lib/apt/lists /tmp /var/tmp (etc., no *s) -mindepth 1 -delete",
+      "range": {
+        "startLine": 27,
+        "startChar": 37,
+        "endLine": 27,
+        "endChar": 43
+      },
+      "revId": "94becd82f434e1287edb122e8c7f1021c866bab8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0847de68_b18073e4",
+        "filename": "docker/android_devices/Dockerfile",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-01-19T22:57:27Z",
+      "side": 1,
+      "message": "Rather than using xargs here, use \"-exec rm -rf \\;\"",
+      "range": {
+        "startLine": 30,
+        "startChar": 40,
+        "endLine": 30,
+        "endChar": 42
+      },
+      "revId": "94becd82f434e1287edb122e8c7f1021c866bab8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0847de68_318ec314",
+        "filename": "docker/android_devices/Dockerfile",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-01-19T22:57:27Z",
+      "side": 1,
+      "message": "Put this somewhere more specific, /opt/swarming_bootstrap/...",
+      "range": {
+        "startLine": 34,
+        "startChar": 23,
+        "endLine": 34,
+        "endChar": 28
+      },
+      "revId": "94becd82f434e1287edb122e8c7f1021c866bab8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0847de68_71b9dbb9",
+        "filename": "docker/android_devices/Dockerfile",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-01-19T22:57:27Z",
+      "side": 1,
+      "message": "Rather than \"chmod\", you can just run this through bash?\n/bin/bash /opt/start_swarm_bot.sh",
+      "range": {
+        "startLine": 37,
+        "startChar": 5,
+        "endLine": 37,
+        "endChar": 30
+      },
+      "revId": "94becd82f434e1287edb122e8c7f1021c866bab8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0847de68_9bc8f65a",
+        "filename": "docker/android_devices/build.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-01-19T22:57:27Z",
+      "side": 1,
+      "message": "Recommend consistency: ${date}",
+      "range": {
+        "startLine": 12,
+        "startChar": 42,
+        "endLine": 12,
+        "endChar": 46
+      },
+      "revId": "94becd82f434e1287edb122e8c7f1021c866bab8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0847de68_7bcd3a68",
+        "filename": "docker/android_devices/build.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-01-19T22:57:27Z",
+      "side": 1,
+      "message": "Is there a ready we hard-code the docker path here? Some users/distros/etc. may have a different docker on PATH, probably should go with that one?",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 15
+      },
+      "revId": "94becd82f434e1287edb122e8c7f1021c866bab8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0847de68_1ba526a3",
+        "filename": "docker/android_devices/start_swarm_bot.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-01-19T22:57:27Z",
+      "side": 1,
+      "message": "WDYT about making this consistent with our Swarming slaves at /b/swarming https://chromium.googlesource.com/infra/infra/+/55935c182443eeb86c1a9c194a13f76d9e035be7/infra/tools/bot_setup/start/swarming.py\n\nActually, we probably should just use the \"bot_setup\" script directly so we have one less thing that sets up bots.",
+      "range": {
+        "startLine": 3,
+        "startChar": 0,
+        "endLine": 3,
+        "endChar": 24
+      },
+      "revId": "94becd82f434e1287edb122e8c7f1021c866bab8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0847de68_7692f1ad",
+        "filename": "docker/android_devices/start_swarm_bot.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-01-19T22:57:27Z",
+      "side": 1,
+      "message": "/bin/su?",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 2
+      },
+      "revId": "94becd82f434e1287edb122e8c7f1021c866bab8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
