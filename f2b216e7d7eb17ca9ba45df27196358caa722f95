@@ -81,6 +81,30 @@
       "revId": "f2b216e7d7eb17ca9ba45df27196358caa722f95",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4842b67f_e0643c26",
+        "filename": "appengine/findit/waterfall/flake/recursive_flake_pipeline.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 479,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-01-19T18:41:39Z",
+      "side": 1,
+      "message": "Sorry I introduced this inconsistency in my CL when I decided to introduce try_job_status I forgot to change this part back to COMPLETED.\n\nWith status and try_job_status separated it\u0027s possible to have analysis status COMPLETED, try job status RUNNING meaning the user can keep waiting if they want but the clue suspected build number is already available if they want to investigate themselves, analysis status COMPLETED, try job status NONE meaning try jobs aren\u0027t happening and the user should investigate on their own, or analysis status COMPLETED try job status COMPLETED meaning everything\u0027s done.",
+      "parentUuid": "0847de68_a2126b7c",
+      "range": {
+        "startLine": 479,
+        "startChar": 59,
+        "endLine": 479,
+        "endChar": 68
+      },
+      "revId": "f2b216e7d7eb17ca9ba45df27196358caa722f95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
