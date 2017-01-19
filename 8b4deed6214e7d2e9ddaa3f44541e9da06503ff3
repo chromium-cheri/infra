@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0847de68_b783d0f0",
+        "filename": "recipes/recipes/w3c_test_autoroller.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2017-01-19T00:13:41Z",
+      "side": 0,
+      "message": "I\u0027d keep this here, otherwise you\u0027d have to specify it every test case in which issue exist; you can stil override step data inside the test where it fails:  https://cs.chromium.org/chromium/infra/recipes-py/recipe_engine/recipe_test_api.py?q\u003doverride+step_data\u0026sq\u003dpackage:chromium\u0026l\u003d547\u0026dr\u003dCSs",
+      "range": {
+        "startLine": 68,
+        "startChar": 6,
+        "endLine": 68,
+        "endChar": 20
+      },
+      "revId": "8b4deed6214e7d2e9ddaa3f44541e9da06503ff3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

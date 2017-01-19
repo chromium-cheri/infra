@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0847de68_178e2414",
+        "filename": "recipes/recipes/w3c_test_autoroller.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2017-01-19T00:13:41Z",
+      "side": 1,
+      "message": "for whatever reason I thought that if there is no issue, git cl issue exists with non-0 code. but the failed (purple) build suggests you are correct here :)",
+      "range": {
+        "startLine": 106,
+        "startChar": 25,
+        "endLine": 106,
+        "endChar": 63
+      },
+      "revId": "d9317a7b7601386dbb8f872bbe22eb0ce8518c97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
