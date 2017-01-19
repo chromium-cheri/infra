@@ -76,6 +76,24 @@
       "revId": "7199b7f15af80ee80653fada5d399ada72be943f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0847de68_56d135ad",
+        "filename": "appengine/findit/templates/flake/result.html",
+        "patchSetId": 1
+      },
+      "lineNbr": 349,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-01-19T22:16:05Z",
+      "side": 1,
+      "message": "\u003e +1 to SKIPPED, though it\u0027s possible the normal analysis is still running and Not Started would be correct in that case.\n\u003e \n\u003e For simplicity I think if swarming reruns are still in progress we should not even mention \"Culprit analysis\" and only when swarming reruns are completed successfully do we put \"SKIPPED/RUNNING/COMPLETED\" for Culprit analysis\n\nYes, this sounds good.",
+      "parentUuid": "4842b67f_23946e27",
+      "revId": "7199b7f15af80ee80653fada5d399ada72be943f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
