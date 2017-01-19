@@ -68,6 +68,7 @@ var (
 	replayTime          = flag.String("replay-time", "", "Specify a simulated starting time for the replay in RFC3339 format, used with --replay-snapshot.")
 	serviceAccountJSON  = flag.String("service-account", "", "Service account JSON file.")
 	miloHost            = flag.String("milo-host", "", "Hostname of milo service to use instead of buildbot/CBE")
+	logdogHost          = flag.String("logdog-host", "", "Hostname of logdog service to use instead of buildbot/CBE")
 
 	duration, cycle time.Duration
 
@@ -381,8 +382,8 @@ func loadConfigsAndRun(ctx context.Context) error {
 		r = client.NewSnapshot(r, *snapshot)
 	case *replay != "":
 		r = client.NewReplay(*replay)
-	case *miloHost != "":
-		r = client.NewMiloReader(ctx, *miloHost)
+	case *miloHost != "" || *logdogHost != "":
+		r = client.NewLUCIReader(ctx, *miloHost, *logdogHost)
 	}
 
 	ctx = client.WithReader(ctx, r)
