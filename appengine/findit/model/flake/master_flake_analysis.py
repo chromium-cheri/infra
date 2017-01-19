@@ -236,6 +236,9 @@ class MasterFlakeAnalysis(
   # The suspected build number to have introduced the flakiness.
   suspected_flake_build_number = ndb.IntegerProperty()
 
+  # The confidence in the suspected build to have introduced the flakiness.
+  confidence_in_suspected_build = ndb.FloatProperty(indexed=False)
+
   # The culprit CL associated with the try job results, if any.
   culprit = ndb.LocalStructuredProperty(FlakeCulprit)
 

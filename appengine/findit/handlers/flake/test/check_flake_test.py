@@ -367,9 +367,11 @@ class CheckFlakeTest(wf_testcase.WaterfallTestCase):
     data_point.previous_build_commit_position = 1
     data_point.previous_build_git_hash = 'git_hash_1'
     analysis.data_points.append(data_point)
+    analysis.confidence_in_suspected_build = 0
     analysis.Save()
 
     expected_result = {
+        'confidence': 0,
         'build_number': analysis.suspected_flake_build_number,
         'commit_position': 2,
         'git_hash': 'git_hash_2',
