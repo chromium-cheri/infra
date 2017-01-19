@@ -22,6 +22,24 @@
       "revId": "7199b7f15af80ee80653fada5d399ada72be943f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0847de68_9b5596bf",
+        "filename": "appengine/findit/templates/flake/result.html",
+        "patchSetId": 1
+      },
+      "lineNbr": 349,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-01-19T21:45:35Z",
+      "side": 1,
+      "message": "Good point. We might need a status SKIPPED here.",
+      "parentUuid": "0847de68_7b63fac2",
+      "revId": "7199b7f15af80ee80653fada5d399ada72be943f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
