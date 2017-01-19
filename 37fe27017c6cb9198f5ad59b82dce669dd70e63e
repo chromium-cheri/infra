@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4842b67f_20b904bb",
+        "filename": "appengine/findit/waterfall/flake/recursive_flake_pipeline.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-01-19T14:58:13Z",
+      "side": 1,
+      "message": "nit: The build number that triggered this analysis",
+      "revId": "37fe27017c6cb9198f5ad59b82dce669dd70e63e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4842b67f_80be18a1",
+        "filename": "appengine/findit/waterfall/flake/recursive_flake_pipeline.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 464,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-01-19T14:58:13Z",
+      "side": 1,
+      "message": "Should this be configurable?",
+      "range": {
+        "startLine": 464,
+        "startChar": 70,
+        "endLine": 464,
+        "endChar": 71
+      },
+      "revId": "37fe27017c6cb9198f5ad59b82dce669dd70e63e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "88b74eb5_87f0c6ab",
+        "filename": "appengine/findit/waterfall/flake/recursive_flake_pipeline.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 471,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-01-19T14:58:13Z",
+      "side": 1,
+      "message": "nit: \"Skipping try jobs due to insufficient confidence %f in suspected build number\", build_confidence_score",
+      "revId": "37fe27017c6cb9198f5ad59b82dce669dd70e63e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4842b67f_a0a4f48e",
+        "filename": "appengine/findit/waterfall/flake/recursive_flake_try_job_pipeline.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-01-19T14:58:13Z",
+      "side": 1,
+      "message": "nit: extra whitespace",
+      "revId": "37fe27017c6cb9198f5ad59b82dce669dd70e63e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
