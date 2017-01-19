@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0847de68_9b335635",
+        "filename": "appengine/monorail/templates/tracker/issue-meta-part.ezt",
+        "patchSetId": 5
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2017-01-19T21:20:41Z",
+      "side": 1,
+      "message": "Clever, but I think the label might be better as just \"Add to hotlist\" without the a/another.  We do have a/another logic for attachments, but I don\u0027t think that it provides any user value to justify the complexity.",
+      "revId": "22cb1b7a0641abf58256251effdbc028c5dad9a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0847de68_3b32222f",
+        "filename": "appengine/monorail/templates/tracker/issue-meta-part.ezt",
+        "patchSetId": 5
+      },
+      "lineNbr": 277,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2017-01-19T21:20:41Z",
+      "side": 1,
+      "message": "Can you check that this does not show up initially when viewed in Firefox, IE, or Safari?  See related issue https://bugs.chromium.org/p/monorail/issues/detail?id\u003d2104\n\nAlso, can you refactor what you here and in issue-list-controls-top.ezt into one new add-to-hotlist-dialog.ezt file?",
+      "revId": "22cb1b7a0641abf58256251effdbc028c5dad9a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
