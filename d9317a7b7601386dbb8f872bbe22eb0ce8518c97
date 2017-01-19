@@ -22,6 +22,24 @@
       "revId": "d9317a7b7601386dbb8f872bbe22eb0ce8518c97",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0847de68_bd428ffb",
+        "filename": "recipes/recipes/w3c_test_autoroller.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2017-01-19T04:02:05Z",
+      "side": 1,
+      "message": "The exception in the failed build I think is related to adding a link annotation to a step with a non-string url, not just that there\u0027s no issue.",
+      "parentUuid": "0847de68_178e2414",
+      "revId": "d9317a7b7601386dbb8f872bbe22eb0ce8518c97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

@@ -22,6 +22,24 @@
       "revId": "8b4deed6214e7d2e9ddaa3f44541e9da06503ff3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0847de68_3d4fbf2a",
+        "filename": "recipes/recipes/w3c_test_autoroller.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2017-01-19T04:02:05Z",
+      "side": 0,
+      "message": "I think in this case it\u0027s OK, since I think I won\u0027t want to add many more test cases. The (very small) advantage of removing it from here I think is that it keeps the test-case-related stuff separate in its own place.",
+      "parentUuid": "0847de68_b783d0f0",
+      "revId": "8b4deed6214e7d2e9ddaa3f44541e9da06503ff3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
