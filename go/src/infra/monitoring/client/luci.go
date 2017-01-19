@@ -8,7 +8,9 @@ import (
 	"bytes"
 	"compress/gzip"
 	"encoding/json"
+	"fmt"
 	"net/http"
+	"strings"
 	"time"
 
 	"golang.org/x/net/context"
@@ -18,26 +20,34 @@ import (
 	"github.com/luci/gae/service/urlfetch"
 	"github.com/luci/luci-go/common/logging"
 	"github.com/luci/luci-go/grpc/prpc"
+	logdog "github.com/luci/luci-go/logdog/api/endpoints/coordinator/logs/v1"
+	logpb "github.com/luci/luci-go/logdog/api/logpb"
 	milo "github.com/luci/luci-go/milo/api/proto"
 )
 
 const (
 	buildBotSvcName = "milo.Buildbot"
+	logsSvcName     = "logdog.Logs"
 	miloHost        = "luci-milo.appspot.com"
+	logdogHost      = "luci-logdog.appspot.com"
 )
 
-type miloReader struct {
+type luciReader struct {
 	reader
-	host string
+	miloHost, logdogHost string
 }
 
-// NewMiloReader returns a new reader implementation, which will read data from Milo.
-func NewMiloReader(ctx context.Context, host string) readerType {
-	if host == "" {
-		host = miloHost
+// NewLUCIReader returns a new reader implementation, which will read data from Milo and LogDog.
+func NewLUCIReader(ctx context.Context, miloH, logdogH string) readerType {
+	if miloH == "" {
+		miloH = miloHost
 	}
-	return &miloReader{
-		host: host,
+	if logdogH == "" {
+		logdogH = logdogHost
+	}
+	return &luciReader{
+		miloHost:   miloH,
+		logdogHost: logdogH,
 		reader: reader{
 			hc: &trackingHTTPClient{
 				// TODO: Somehow get this transport from ctx instead of hard-coding
@@ -49,9 +59,9 @@ func NewMiloReader(ctx context.Context, host string) readerType {
 	}
 }
 
-func (r *miloReader) Build(ctx context.Context, master *messages.MasterLocation, builder string, buildNum int64) (*messages.Build, error) {
+func (r *luciReader) Build(ctx context.Context, master *messages.MasterLocation, builder string, buildNum int64) (*messages.Build, error) {
 	miloClient := &prpc.Client{
-		Host: r.host,
+		Host: r.miloHost,
 		C:    &http.Client{Transport: urlfetch.Get(ctx)},
 	}
 
@@ -71,9 +81,9 @@ func (r *miloReader) Build(ctx context.Context, master *messages.MasterLocation,
 	return build, nil
 }
 
-func (r *miloReader) LatestBuilds(ctx context.Context, master *messages.MasterLocation, builder string) ([]*messages.Build, error) {
+func (r *luciReader) LatestBuilds(ctx context.Context, master *messages.MasterLocation, builder string) ([]*messages.Build, error) {
 	miloClient := &prpc.Client{
-		Host: r.host,
+		Host: r.miloHost,
 		C:    &http.Client{Transport: urlfetch.Get(ctx)},
 	}
 
@@ -96,12 +106,12 @@ func (r *miloReader) LatestBuilds(ctx context.Context, master *messages.MasterLo
 	return builds, nil
 }
 
-func (r *miloReader) BuildExtract(ctx context.Context, master *messages.MasterLocation) (*messages.BuildExtract, error) {
+func (r *luciReader) BuildExtract(ctx context.Context, master *messages.MasterLocation) (*messages.BuildExtract, error) {
 	ctx, cancelFunc := context.WithTimeout(ctx, 60*time.Second)
 	defer cancelFunc()
 
 	miloClient := &prpc.Client{
-		Host: r.host,
+		Host: r.miloHost,
 		C:    &http.Client{Transport: urlfetch.Get(ctx)},
 	}
 
@@ -122,6 +132,55 @@ func (r *miloReader) BuildExtract(ctx context.Context, master *messages.MasterLo
 	ret := &messages.BuildExtract{}
 	if err := dec.Decode(ret); err != nil {
 		return nil, err
+	}
+
+	return ret, nil
+}
+
+func (r *luciReader) StdioForStep(ctx context.Context, master *messages.MasterLocation, builder, step string, buildNum int64) ([]string, error) {
+	// use logdog.GetRequest and logdog.QueryRequest to get the build log.
+	ctx, cancelFunc := context.WithTimeout(ctx, 60*time.Second)
+	defer cancelFunc()
+
+	logdogClient := &prpc.Client{
+		Host: r.logdogHost,
+		C:    &http.Client{Transport: urlfetch.Get(ctx)},
+	}
+
+	// May need to transform builder string to replace spaces with _s.
+
+	// Paths are of the form /bb/<master name>/<builder name>/<build number>/+/recipes/steps/<step name>..."
+	queryReq := &logdog.QueryRequest{
+		Project: "chromium", // Should be derived from Tree, which we don't have here due to the client.Reader interface.
+		Path:    fmt.Sprintf("bb/%s/%s/%d/+/recipes/steps/%s/**", master.Name(), builder, buildNum, step),
+	}
+	queryResp := &logdog.QueryResponse{}
+	if err := logdogClient.Call(ctx, logsSvcName, "Query", queryReq, queryResp); err != nil {
+		logging.Errorf(ctx, "error getting build extract for %s: %v", master.Name(), err)
+		return nil, err
+	}
+
+	ret := []string{}
+	for _, stream := range queryResp.Streams {
+		// Construct *another* rpc to get the actual log output.
+		getReq := &logdog.GetRequest{
+			Project: "chromium",
+			Path:    stream.Path,
+		}
+		getResp := &logdog.GetResponse{}
+		if err := logdogClient.Call(ctx, logsSvcName, "Get", getReq, getResp); err != nil {
+			return nil, err
+		}
+		for _, log := range getResp.Logs {
+			content, ok := log.Content.(*logpb.LogEntry_Text)
+			if !ok {
+				continue
+			}
+			for _, line := range content.Text.Lines {
+				lines := strings.Split(line.Value, line.Delimiter)
+				ret = append(ret, lines...)
+			}
+		}
 	}
 
 	return ret, nil
