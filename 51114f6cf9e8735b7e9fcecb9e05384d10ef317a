@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0847de68_db78a96a",
+        "filename": "cr-buildbucket-dev.cfg",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2017-01-20T01:51:43Z",
+      "side": 1,
+      "message": "this doesn\u0027t work btw currently, we\u0027ll need to fix it",
+      "range": {
+        "startLine": 22,
+        "startChar": 25,
+        "endLine": 22,
+        "endChar": 38
+      },
+      "revId": "51114f6cf9e8735b7e9fcecb9e05384d10ef317a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
