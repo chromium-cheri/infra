@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "4842b67f_868630b4",
+        "filename": "appengine/monorail/static/css/ph_detail.css",
+        "patchSetId": 12
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 1167775
+      },
+      "writtenOn": "2017-01-20T17:48:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0847de68_de0092ec",
+      "revId": "7c4e730f63ccc1aff497b76b95513fc36ba40b73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0847de68_5ef4a2d8",
         "filename": "appengine/monorail/static/js/hotlists/edit-hotlist.js",
         "patchSetId": 12
@@ -30,6 +48,24 @@
       "writtenOn": "2017-01-20T17:21:15Z",
       "side": 1,
       "message": "Spaces around \"\u003d\".",
+      "revId": "7c4e730f63ccc1aff497b76b95513fc36ba40b73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4842b67f_668b24bc",
+        "filename": "appengine/monorail/static/js/hotlists/edit-hotlist.js",
+        "patchSetId": 12
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1167775
+      },
+      "writtenOn": "2017-01-20T17:48:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0847de68_5ef4a2d8",
       "revId": "7c4e730f63ccc1aff497b76b95513fc36ba40b73",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "4842b67f_c66f9811",
+        "filename": "appengine/monorail/static/js/hotlists/edit-hotlist.js",
+        "patchSetId": 12
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1167775
+      },
+      "writtenOn": "2017-01-20T17:48:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0847de68_7e0f5e18",
+      "revId": "7c4e730f63ccc1aff497b76b95513fc36ba40b73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4842b67f_66d684a8",
         "filename": "appengine/monorail/templates/tracker/issue-meta-part.ezt",
         "patchSetId": 12
@@ -64,6 +118,24 @@
       "writtenOn": "2017-01-20T17:21:15Z",
       "side": 1,
       "message": "Let\u0027s not use \"Found in\" because that has an existing meaning of the software product version in which a failure was observed.  How about just going with \"Hotlists:\"?",
+      "revId": "7c4e730f63ccc1aff497b76b95513fc36ba40b73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4842b67f_067a20d2",
+        "filename": "appengine/monorail/templates/tracker/issue-meta-part.ezt",
+        "patchSetId": 12
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1167775
+      },
+      "writtenOn": "2017-01-20T17:48:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4842b67f_66d684a8",
       "revId": "7c4e730f63ccc1aff497b76b95513fc36ba40b73",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -87,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "4842b67f_869f50f2",
+        "filename": "appengine/monorail/tracker/issuedetail.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 317,
+      "author": {
+        "id": 1167775
+      },
+      "writtenOn": "2017-01-20T17:48:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4842b67f_a6e7ec91",
+      "revId": "7c4e730f63ccc1aff497b76b95513fc36ba40b73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4842b67f_06e50089",
         "filename": "appengine/monorail/tracker/issuedetail.py",
         "patchSetId": 12
@@ -98,6 +188,24 @@
       "writtenOn": "2017-01-20T17:21:15Z",
       "side": 1,
       "message": "This would become:\n\u0027user_hotlists\u0027: user_hotlist_views,",
+      "revId": "7c4e730f63ccc1aff497b76b95513fc36ba40b73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4842b67f_a6952cd2",
+        "filename": "appengine/monorail/tracker/issuedetail.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 405,
+      "author": {
+        "id": 1167775
+      },
+      "writtenOn": "2017-01-20T17:48:35Z",
+      "side": 1,
+      "message": "user_hotlists is a list of pbs, but I\u0027ve updated the name of  two below this since they are views.",
+      "parentUuid": "4842b67f_06e50089",
       "revId": "7c4e730f63ccc1aff497b76b95513fc36ba40b73",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
