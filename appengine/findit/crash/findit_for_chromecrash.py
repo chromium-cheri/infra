@@ -8,11 +8,11 @@ from google.appengine.ext import ndb
 
 from common import appengine_util
 from crash import detect_regression_range
-from crash.changelist_classifier import ChangelistClassifier
 from crash.chromecrash_parser import ChromeCrashParser
 from crash.component_classifier import Component
 from crash.component_classifier import ComponentClassifier
 from crash.findit import Findit
+from crash.loglinear.changelist_classifier import LogLinearChangelistClassifier
 from crash.predator import Predator
 from crash.project_classifier import ProjectClassifier
 from crash.type_enums import CrashClient
@@ -55,10 +55,14 @@ class FinditForChromeCrash(Findit):
 
     self._stacktrace_parser = ChromeCrashParser()
 
+    weights = {
+        'MinDistance': 1.,
+        'TopFrameIndex': 1.,
+    }
     # The top_n is the number of components we should return as
     # components suggestion results.
     self._predator = Predator(
-        cl_classifier = ChangelistClassifier(get_repository),
+        cl_classifier = LogLinearChangelistClassifier(get_repository, weights),
         component_classifier = ComponentClassifier(
             [Component(component_name, path_regex, function_regex)
             for path_regex, function_regex, component_name
