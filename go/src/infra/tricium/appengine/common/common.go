@@ -245,3 +245,89 @@ func (*DatastoreConfigProvider) ReadConfigForRun(c context.Context, runID int64)
 	}
 	return wf, nil
 }
+
+func ProjectIsKnown(p string) (bool, error) {
+	// TODO(emso): check for project in the service config.
+	return true, nil
+}
+
+func CanRequest(c context.Context, p string) (bool, error) {
+	// TODO(emso): check acls in the project config.
+	// TODO(emso): cache project-details.
+	return true, nil
+}
+
+func CanRead(c context.Context) ([]string, error) {
+	// TODO(emso): check for projects in the service config and acls in the project configs.
+	return []string{"all"}, nil
+}
+
+func loadServiceConfig() (*tricium.ServiceConfig, error) {
+	/*
+		// TODO(emso): Read service config from luci-config.
+		return &tricium.ServiceConfig{
+			SwarmingWorkerTopic: "projects/tricium-dev/topics/worker-completion",
+			Platforms: []*tricium.Platform{
+				&tricium.Platform{
+					Name: "Ubuntu-14.04-x86-64",
+					Dimensions: []string{
+							"pool:default",
+							"os:Ubuntu-14.04",
+							"cpu:x86-64",
+						},
+					},
+				},
+			},
+			// TODO(emso): Should return a result comment.
+			Analyzers: []*tricium.Analyzer{
+				&tricium.Analyzer{
+					Name: "Hello",
+					Needs: tricium.Data_GIT_FILE_DETAILS,
+					Provides: tricium.Data_RESULTS,
+					Owner: "emso@chromium.org",
+					Component: "monorail:Infra>CodeAnalysis",
+					Impls: []tricium.Impl{
+						&tricium.Impl{
+							Cmd: "echo",
+							Args: []string{
+								"hello",
+							},
+						},
+					},
+				},
+			},
+			Projects: []*tricium.ProjectDetails{
+				&tricium.ProjectDetails{
+					Name: "playground/gerrit-tricium",
+					RepoDetails: &tricium.RepoDetails{
+						Kind: tricium.RepoDetails_Kind.GIT,
+						GitDetails: &tricium.GitRepoDetails{
+							Repository: "https://chromium.googlesource.com/playground/gerrit-tricium",
+							Ref: "master",
+						},
+					},
+				},
+			},
+		}
+	*/
+	return nil, nil
+}
+
+func loadProjectConfig(p string) (*tricium.ProjectConfig, error) {
+	// TODO(emso): Read project config from luci-config.
+	return &tricium.ProjectConfig{
+		Name: "playground/gerrit-tricium",
+		Acls: []*tricium.Acl{
+			{
+				Role:  tricium.Acl_REQUESTER,
+				Group: "tricium-playground-requestor",
+			},
+		},
+		Selections: []*tricium.Selection{
+			{
+				Analyzer: "Hello",
+				Platform: "Ubuntu-14.04-x86-64",
+			},
+		},
+	}, nil
+}
