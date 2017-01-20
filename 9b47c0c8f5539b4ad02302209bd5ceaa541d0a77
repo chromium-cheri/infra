@@ -40,6 +40,24 @@
       "revId": "9b47c0c8f5539b4ad02302209bd5ceaa541d0a77",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0847de68_35490e22",
+        "filename": "go/src/infra/monitoring/client/luci.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2017-01-20T00:10:22Z",
+      "side": 1,
+      "message": "yeah we\u0027re hashing it out elsewhere: https://chromium-review.googlesource.com/c/430264/ we\u0027ll have to extract this from build properties.",
+      "parentUuid": "0847de68_753666bd",
+      "revId": "9b47c0c8f5539b4ad02302209bd5ceaa541d0a77",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
