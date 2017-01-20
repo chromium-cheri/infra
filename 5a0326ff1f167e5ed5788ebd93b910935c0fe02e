@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "4842b67f_e3a566f1",
+        "filename": "appengine/monorail/features/hotlist_helpers.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1167775
+      },
+      "writtenOn": "2017-01-20T01:55:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0847de68_15f4d29e",
+      "revId": "5a0326ff1f167e5ed5788ebd93b910935c0fe02e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0847de68_f5f016ac",
         "filename": "appengine/monorail/features/hotlist_helpers.py",
         "patchSetId": 4
@@ -30,6 +48,24 @@
       "writtenOn": "2017-01-20T00:13:18Z",
       "side": 1,
       "message": "\"computer\" -\u003e \"Computing\"",
+      "revId": "5a0326ff1f167e5ed5788ebd93b910935c0fe02e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4842b67f_43009aea",
+        "filename": "appengine/monorail/features/hotlist_helpers.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1167775
+      },
+      "writtenOn": "2017-01-20T01:55:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0847de68_f5f016ac",
       "revId": "5a0326ff1f167e5ed5788ebd93b910935c0fe02e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
