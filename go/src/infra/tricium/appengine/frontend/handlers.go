@@ -34,12 +34,13 @@ func landingPageHandler(c *router.Context) {
 
 func resultsHandler(ctx *router.Context) {
 	c, w := ctx.Context, ctx.Writer
-	if _, err := runs(c); err != nil {
-		logging.WithError(err).Errorf(c, "results handler encountered errors")
+	p, err := common.CanRead(c)
+	if err != nil {
+		logging.WithError(err).Errorf(c, "failed to check reader permission")
 		w.WriteHeader(http.StatusInternalServerError)
 		return
 	}
-	r, err := runs(c)
+	r, err := runs(c, p)
 	if err != nil {
 		logging.WithError(err).Errorf(c, "failed to retrieve runs")
 		w.WriteHeader(http.StatusInternalServerError)
@@ -50,14 +51,28 @@ func resultsHandler(ctx *router.Context) {
 	})
 }
 
-func runs(c context.Context) ([]*track.Run, error) {
+func runs(c context.Context, projects []string) ([]*track.Run, error) {
 	var runs []*track.Run
+	// TODO(emso): filter on projects in the query?
 	q := ds.NewQuery("Run").Order("-Received").Limit(20)
 	if err := ds.GetAll(c, q, &runs); err != nil {
 		logging.WithError(err).Errorf(c, "failed to read run entries from datastore")
 		return nil, err
 	}
-	return runs, nil
+	// No provided list or an initial "all" entry will show runs for all projects.
+	if len(projects) == 0 || p[0] == "all" {
+		return runs, nil
+	}
+	// Only include listed projects.
+	var rs []*track.Run
+	for r := range runs {
+		for _, p := range projects {
+			if r.Project == p {
+				rs = append(rs, r)
+			}
+		}
+	}
+	return rs, nil
 }
 
 func analyzeFormHandler(ctx *router.Context) {
