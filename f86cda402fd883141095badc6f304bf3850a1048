@@ -16,6 +16,24 @@
       "revId": "f86cda402fd883141095badc6f304bf3850a1048",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0847de68_3a20bc17",
+        "filename": "appengine/monorail/testing/fake.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 1701,
+      "author": {
+        "id": 1167775
+      },
+      "writtenOn": "2017-01-23T22:08:59Z",
+      "side": 1,
+      "message": "noo, deleted",
+      "parentUuid": "0847de68_5ff48a9f",
+      "revId": "f86cda402fd883141095badc6f304bf3850a1048",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
