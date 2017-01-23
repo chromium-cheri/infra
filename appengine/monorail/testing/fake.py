@@ -1698,6 +1698,7 @@ class FeaturesService(object):
     id_dict = {}
     for name in hotlist_names:
       hotlist = self.test_hotlists.get(name)
+      logging.info(hotlist)
       if hotlist:
         if hotlist.owner_ids[0] in owner_ids:
           id_dict[(name, hotlist.owner_ids[0])] = hotlist
