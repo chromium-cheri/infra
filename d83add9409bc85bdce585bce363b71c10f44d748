@@ -1,0 +1,188 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0847de68_99845dfa",
+        "filename": "infra/services/android_docker/containers.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1002637
+      },
+      "writtenOn": "2017-01-23T22:51:17Z",
+      "side": 1,
+      "message": "I guess we\u0027re assuming docker is installed on the machine, and there\u0027s some kind of docker lib?",
+      "range": {
+        "startLine": 8,
+        "startChar": 7,
+        "endLine": 8,
+        "endChar": 13
+      },
+      "revId": "d83add9409bc85bdce585bce363b71c10f44d748",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0847de68_752ac79b",
+        "filename": "infra/services/android_docker/containers.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1002637
+      },
+      "writtenOn": "2017-01-23T22:51:17Z",
+      "side": 1,
+      "message": "I guess with an implicit \u0027return None\u0027?",
+      "range": {
+        "startLine": 62,
+        "startChar": 14,
+        "endLine": 62,
+        "endChar": 23
+      },
+      "revId": "d83add9409bc85bdce585bce363b71c10f44d748",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0847de68_f59b57b6",
+        "filename": "infra/services/android_docker/containers.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1002637
+      },
+      "writtenOn": "2017-01-23T22:51:17Z",
+      "side": 1,
+      "message": "I initially read this thinking it was the comment for the function, not of line 113. Can you put a \"\"\"heredoc\"\"\" for get_container_uptime to disambiguate?",
+      "range": {
+        "startLine": 111,
+        "startChar": 28,
+        "endLine": 111,
+        "endChar": 34
+      },
+      "revId": "d83add9409bc85bdce585bce363b71c10f44d748",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0847de68_958c238c",
+        "filename": "infra/services/android_docker/containers.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1002637
+      },
+      "writtenOn": "2017-01-23T22:51:17Z",
+      "side": 1,
+      "message": "can we trust numbers won\u0027t be truncated? like 0.11110300 will be printed like that and not 0.111103?",
+      "range": {
+        "startLine": 113,
+        "startChar": 70,
+        "endLine": 113,
+        "endChar": 71
+      },
+      "revId": "d83add9409bc85bdce585bce363b71c10f44d748",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0847de68_35d7af31",
+        "filename": "infra/services/android_docker/containers.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1002637
+      },
+      "writtenOn": "2017-01-23T22:51:17Z",
+      "side": 1,
+      "message": "do we want to trap the race condition here where the pid dies between the time you find it and the time you send it a signal? or maybe exec_run doesn\u0027t raise anything",
+      "range": {
+        "startLine": 137,
+        "startChar": 6,
+        "endLine": 137,
+        "endChar": 10
+      },
+      "revId": "d83add9409bc85bdce585bce363b71c10f44d748",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0847de68_7549a720",
+        "filename": "infra/services/android_docker/containers.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1002637
+      },
+      "writtenOn": "2017-01-23T22:51:17Z",
+      "side": 1,
+      "message": "nit: can you move sleep time to the function declaration? sleep_time\u003d1.0, then we can override it if we need to",
+      "range": {
+        "startLine": 144,
+        "startChar": 9,
+        "endLine": 144,
+        "endChar": 14
+      },
+      "revId": "d83add9409bc85bdce585bce363b71c10f44d748",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0847de68_35f1efae",
+        "filename": "infra/services/android_docker/containers.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1002637
+      },
+      "writtenOn": "2017-01-23T22:51:17Z",
+      "side": 1,
+      "message": "same as above",
+      "range": {
+        "startLine": 179,
+        "startChar": 11,
+        "endLine": 179,
+        "endChar": 16
+      },
+      "revId": "d83add9409bc85bdce585bce363b71c10f44d748",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0847de68_79af6168",
+        "filename": "infra/services/android_docker/test/containers_test.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1002637
+      },
+      "writtenOn": "2017-01-23T22:51:17Z",
+      "side": 1,
+      "message": "very cool to have this file, we should make sure other docker setups also have testing like this",
+      "range": {
+        "startLine": 1,
+        "startChar": 25,
+        "endLine": 1,
+        "endChar": 33
+      },
+      "revId": "d83add9409bc85bdce585bce363b71c10f44d748",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
