@@ -1193,8 +1193,10 @@ function onAddIssuesResponse(event) {
     missed = ' \n' + response['missed'].join(', ') + ' could not be added.';
     message = message + missed;
   }
-  messageDisplay.innerText = message;
-  messageDisplay.style.display = 'block';
+  noticeText = $('notice');
+  noticeText.innerText = message;
+  $('add-to-hotlist').style.display = 'none';
+  $('alert-table').style.display = 'table';
 }
 
 /**
