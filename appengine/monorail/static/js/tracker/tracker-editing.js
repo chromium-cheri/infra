@@ -1185,7 +1185,6 @@ function onAddIssuesResponse(event) {
       return;
     }
   var response = CS_parseJSON(xhr);
-  var messageDisplay = $('response-message');
   var issues = response['added'].join(', ');
   var hotlists = response['hotlist_names'].join(', ');
   var message = issues + ' successfully added to ' + hotlists;
@@ -1193,8 +1192,10 @@ function onAddIssuesResponse(event) {
     missed = ' \n' + response['missed'].join(', ') + ' could not be added.';
     message = message + missed;
   }
-  messageDisplay.innerText = message;
-  messageDisplay.style.display = 'block';
+  noticeText = $('notice');
+  noticeText.innerText = message;
+  $('add-to-hotlist').style.display = 'none';
+  $('alert-table').style.display = 'table';
 }
 
 /**
