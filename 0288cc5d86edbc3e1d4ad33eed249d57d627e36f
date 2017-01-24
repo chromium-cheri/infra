@@ -1,0 +1,159 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "85c24234_afc95a7e",
+        "filename": "appengine/findit/util_scripts/remote_queries/bottleneck_query.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-01-24T23:53:06Z",
+      "side": 1,
+      "message": "Nit: since the name doesn\u0027t change, \u0027as pipeline\u0027 can be removed?",
+      "range": {
+        "startLine": 34,
+        "startChar": 3,
+        "endLine": 34,
+        "endChar": 31
+      },
+      "revId": "0288cc5d86edbc3e1d4ad33eed249d57d627e36f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "747159cf_806daf73",
+        "filename": "appengine/findit/util_scripts/remote_queries/bottleneck_query.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-01-24T23:53:06Z",
+      "side": 1,
+      "message": "Question: When will the threads are left?",
+      "range": {
+        "startLine": 124,
+        "startChar": 8,
+        "endLine": 124,
+        "endChar": 12
+      },
+      "revId": "0288cc5d86edbc3e1d4ad33eed249d57d627e36f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f2880e36_92be66c5",
+        "filename": "appengine/findit/util_scripts/remote_queries/bottleneck_query.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-01-24T23:53:06Z",
+      "side": 1,
+      "message": "FYI, I actually have a CL in review about using milo to get build data.",
+      "range": {
+        "startLine": 163,
+        "startChar": 4,
+        "endLine": 163,
+        "endChar": 25
+      },
+      "revId": "0288cc5d86edbc3e1d4ad33eed249d57d627e36f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a1163194_89b21730",
+        "filename": "appengine/findit/util_scripts/remote_queries/bottleneck_query.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-01-24T23:53:06Z",
+      "side": 1,
+      "message": "Or use CLIENT_SINGLETON.Post",
+      "range": {
+        "startLine": 172,
+        "startChar": 0,
+        "endLine": 174,
+        "endChar": 37
+      },
+      "revId": "0288cc5d86edbc3e1d4ad33eed249d57d627e36f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "713f1def_a7db8751",
+        "filename": "appengine/findit/util_scripts/remote_queries/bottleneck_query.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-01-24T23:53:06Z",
+      "side": 1,
+      "message": "nit: Not aligned.",
+      "range": {
+        "startLine": 192,
+        "startChar": 56,
+        "endLine": 192,
+        "endChar": 72
+      },
+      "revId": "0288cc5d86edbc3e1d4ad33eed249d57d627e36f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "95bcf017_4bf50bcb",
+        "filename": "appengine/findit/util_scripts/remote_queries/bottleneck_query.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-01-24T23:53:06Z",
+      "side": 1,
+      "message": "I\u0027m not sure if process_base_swarming_task_result_pipeline._ConvertDateTime is what you wanted",
+      "range": {
+        "startLine": 201,
+        "startChar": 4,
+        "endLine": 201,
+        "endChar": 22
+      },
+      "revId": "0288cc5d86edbc3e1d4ad33eed249d57d627e36f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d4e75b22_6879cbac",
+        "filename": "appengine/findit/util_scripts/remote_queries/bottleneck_query.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-01-24T23:53:06Z",
+      "side": 1,
+      "message": "Nit: 2 lines",
+      "revId": "0288cc5d86edbc3e1d4ad33eed249d57d627e36f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
