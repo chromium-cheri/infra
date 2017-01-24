@@ -8,6 +8,7 @@ import (
 	"golang.org/x/net/context"
 
 	"github.com/luci/luci-go/common/data/stringset"
+	"github.com/luci/luci-go/common/logging"
 
 	"infra/monitoring/messages"
 )
@@ -103,6 +104,13 @@ func botAnalyzer(ctx context.Context, failures []*messages.BuildStep) ([]message
 	for _, step := range failures[0].Build.Steps {
 		ID := getBotID(&step)
 		if ID == "" {
+			continue
+		}
+
+		// TODO(martiniss): Remove this. This can be removed once step_metadata is
+		// fully implemented on all builders. This is currently blocked on some work
+		// in the test runners though, so have to do this hack for now :(
+		if strings.HasPrefix(step.Name, "[trigger]") {
 			continue
 		}
 
