@@ -25,6 +25,24 @@
     },
     {
       "key": {
+        "uuid": "0847de68_5cc9335c",
+        "filename": "infra/services/android_docker/containers.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1170419
+      },
+      "writtenOn": "2017-01-24T00:30:07Z",
+      "side": 1,
+      "message": "Added to infra\u0027s virtual env in https://chromium.googlesource.com/infra/infra/+/8568c4f89c9a4ed4b40c912410b2b762a59025a9",
+      "parentUuid": "0847de68_99845dfa",
+      "revId": "d83add9409bc85bdce585bce363b71c10f44d748",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0847de68_752ac79b",
         "filename": "infra/services/android_docker/containers.py",
         "patchSetId": 3
@@ -42,6 +60,24 @@
         "endLine": 62,
         "endChar": 23
       },
+      "revId": "d83add9409bc85bdce585bce363b71c10f44d748",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c804e64f_f1408866",
+        "filename": "infra/services/android_docker/containers.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1170419
+      },
+      "writtenOn": "2017-01-24T00:30:07Z",
+      "side": 1,
+      "message": "Ye",
+      "parentUuid": "0847de68_752ac79b",
       "revId": "d83add9409bc85bdce585bce363b71c10f44d748",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -71,6 +107,24 @@
     },
     {
       "key": {
+        "uuid": "0847de68_bfbff96a",
+        "filename": "infra/services/android_docker/containers.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1170419
+      },
+      "writtenOn": "2017-01-24T00:30:07Z",
+      "side": 1,
+      "message": "Ahh, you\u0027re right, that is confusing. Added doc string and reworded.",
+      "parentUuid": "0847de68_f59b57b6",
+      "revId": "d83add9409bc85bdce585bce363b71c10f44d748",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0847de68_958c238c",
         "filename": "infra/services/android_docker/containers.py",
         "patchSetId": 3
@@ -88,6 +142,24 @@
         "endLine": 113,
         "endChar": 71
       },
+      "revId": "d83add9409bc85bdce585bce363b71c10f44d748",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0847de68_62a68a55",
+        "filename": "infra/services/android_docker/containers.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1170419
+      },
+      "writtenOn": "2017-01-24T00:30:07Z",
+      "side": 1,
+      "message": "We can\u0027t, but datetime.strptime is smart enough to parse it anyway. (It just can\u0027t parse it when number of digits \u003e 6)",
+      "parentUuid": "0847de68_958c238c",
       "revId": "d83add9409bc85bdce585bce363b71c10f44d748",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -117,6 +189,24 @@
     },
     {
       "key": {
+        "uuid": "0847de68_62568acb",
+        "filename": "infra/services/android_docker/containers.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1170419
+      },
+      "writtenOn": "2017-01-24T00:30:07Z",
+      "side": 1,
+      "message": "Caught API exception.",
+      "parentUuid": "0847de68_35d7af31",
+      "revId": "d83add9409bc85bdce585bce363b71c10f44d748",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0847de68_7549a720",
         "filename": "infra/services/android_docker/containers.py",
         "patchSetId": 3
@@ -140,6 +230,24 @@
     },
     {
       "key": {
+        "uuid": "e8ffea69_32fa1099",
+        "filename": "infra/services/android_docker/containers.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1170419
+      },
+      "writtenOn": "2017-01-24T00:30:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0847de68_7549a720",
+      "revId": "d83add9409bc85bdce585bce363b71c10f44d748",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0847de68_35f1efae",
         "filename": "infra/services/android_docker/containers.py",
         "patchSetId": 3
@@ -157,6 +265,24 @@
         "endLine": 179,
         "endChar": 16
       },
+      "revId": "d83add9409bc85bdce585bce363b71c10f44d748",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "880aee5b_0f07e593",
+        "filename": "infra/services/android_docker/containers.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1170419
+      },
+      "writtenOn": "2017-01-24T00:30:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0847de68_35f1efae",
       "revId": "d83add9409bc85bdce585bce363b71c10f44d748",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
