@@ -22,6 +22,23 @@
       "revId": "281fec41ed7d1ba97862601ed8f972b63b952be7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9cce77e7_73a4b360",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/elements/som-examine/som-examine.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1108834
+      },
+      "writtenOn": "2017-01-24T22:03:06Z",
+      "side": 0,
+      "message": "I\u0027ve just pushed that check slightly later to the new 43.  Or am I missing something?",
+      "revId": "281fec41ed7d1ba97862601ed8f972b63b952be7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

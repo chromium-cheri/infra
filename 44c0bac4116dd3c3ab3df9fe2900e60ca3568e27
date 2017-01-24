@@ -53,6 +53,23 @@
     },
     {
       "key": {
+        "uuid": "c3b22b0a_1440fb09",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/elements/som-extension-build-failure/som-extension-build-failure.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1108834
+      },
+      "writtenOn": "2017-01-24T22:03:06Z",
+      "side": 1,
+      "message": "Done",
+      "revId": "44c0bac4116dd3c3ab3df9fe2900e60ca3568e27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fbee7c92_459389ba",
         "filename": "go/src/infra/appengine/sheriff-o-matic/elements/som-extension-cros-failure/som-extension-cros-failure.html",
         "patchSetId": 2
@@ -64,6 +81,23 @@
       "writtenOn": "2017-01-24T17:27:25Z",
       "side": 1,
       "message": "spaces, not tabs",
+      "revId": "44c0bac4116dd3c3ab3df9fe2900e60ca3568e27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4f74b876_be2e3ab5",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/elements/som-extension-cros-failure/som-extension-cros-failure.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1108834
+      },
+      "writtenOn": "2017-01-24T22:03:06Z",
+      "side": 1,
+      "message": "Done",
       "revId": "44c0bac4116dd3c3ab3df9fe2900e60ca3568e27",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -104,6 +138,23 @@
     },
     {
       "key": {
+        "uuid": "5f22dbbe_6b2ee8b9",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/elements/som-extension-cros-failure/som-extension-cros-failure.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1108834
+      },
+      "writtenOn": "2017-01-24T22:03:06Z",
+      "side": 1,
+      "message": "As per offline chat, this is what clang-format is generating.",
+      "revId": "44c0bac4116dd3c3ab3df9fe2900e60ca3568e27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4fc7316b_7c61b98d",
         "filename": "go/src/infra/appengine/sheriff-o-matic/elements/som-extension-cros-failure/som-extension-cros-failure.js",
         "patchSetId": 2
@@ -115,6 +166,23 @@
       "writtenOn": "2017-01-24T17:27:25Z",
       "side": 1,
       "message": "missing semicolon",
+      "revId": "44c0bac4116dd3c3ab3df9fe2900e60ca3568e27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6efa81ac_4caf1da8",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/elements/som-extension-cros-failure/som-extension-cros-failure.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1108834
+      },
+      "writtenOn": "2017-01-24T22:03:06Z",
+      "side": 1,
+      "message": "Done",
       "revId": "44c0bac4116dd3c3ab3df9fe2900e60ca3568e27",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
