@@ -60,7 +60,7 @@ func (c *replay) BuildExtract(ctx context.Context, master *messages.MasterLocati
 
 // StdioForStep fetches the standard output for a given build step, and an error if any
 // occurred.
-func (c *replay) StdioForStep(ctx context.Context, master *messages.MasterLocation, builder, step string, buildNum int64) ([]string, error) {
+func (c *replay) StdioForStep(ctx context.Context, master *messages.MasterLocation, builder, step string, buildNum int64, ldProject, ldPrefix string) ([]string, error) {
 	s := []string{}
 	err := read(ctx, filepath.Join(c.baseDir, "stdioforstep", master.Name(), builder, step, fmt.Sprintf("%d", buildNum)), &s)
 	return s, err

@@ -88,7 +88,7 @@ type readerType interface {
 
 	BuildExtract(ctx context.Context, master *messages.MasterLocation) (*messages.BuildExtract, error)
 
-	StdioForStep(ctx context.Context, master *messages.MasterLocation, builder, step string, buildNum int64) ([]string, error)
+	StdioForStep(ctx context.Context, master *messages.MasterLocation, builder, step string, buildNum int64, ldProject, ldPrefix string) ([]string, error)
 
 	CrbugItems(ctx context.Context, label string) ([]messages.CrbugItem, error)
 
@@ -125,8 +125,8 @@ func BuildExtract(ctx context.Context, master *messages.MasterLocation) (*messag
 
 // StdioForStep fetches the standard output for a given build step, and an error if any
 // occurred.
-func StdioForStep(ctx context.Context, master *messages.MasterLocation, builder, step string, buildNum int64) ([]string, error) {
-	return GetReader(ctx).StdioForStep(ctx, master, builder, step, buildNum)
+func StdioForStep(ctx context.Context, master *messages.MasterLocation, builder, step string, buildNum int64, ldProject, ldPrefix string) ([]string, error) {
+	return GetReader(ctx).StdioForStep(ctx, master, builder, step, buildNum, ldProject, ldPrefix)
 }
 
 // CrbugItems fetches a list of open issues from crbug matching the given label.
@@ -296,7 +296,7 @@ func (r *reader) BuildExtract(ctx context.Context, masterURL *messages.MasterLoc
 	return ret, nil
 }
 
-func (r *reader) StdioForStep(ctx context.Context, master *messages.MasterLocation, builder, step string, buildNum int64) ([]string, error) {
+func (r *reader) StdioForStep(ctx context.Context, master *messages.MasterLocation, builder, step string, buildNum int64, ldProject, ldPrefix string) ([]string, error) {
 	URL := fmt.Sprintf("https://build.chromium.org/p/%s/builders/%s/builds/%d/steps/%s/logs/stdio/text", master, builder, buildNum, step)
 
 	expvars.Add("StdioForStep", 1)

@@ -12,6 +12,8 @@ import (
 
 	"golang.org/x/net/context"
 
+	"github.com/luci/luci-go/common/logging"
+
 	"infra/monitoring/client"
 	"infra/monitoring/messages"
 )
@@ -69,7 +71,27 @@ func compileAnalyzeFailure(ctx context.Context, f *messages.BuildStep) (messages
 		return nil, nil
 	}
 
-	stdio, err := client.StdioForStep(ctx, f.Master, f.Build.BuilderName, f.Step.Name, f.Build.Number)
+	ldProject, ldPrefix := "", ""
+
+	// I hate schemaless json.
+	for _, prop := range f.Build.Properties {
+		for i, field := range prop {
+			name, ok := field.(string)
+			if !ok {
+				continue
+			}
+			if name == "logdog_project" {
+				ldProject, ok = prop[i+1].(string)
+			}
+			if name == "logdog_prefix" {
+				ldPrefix = prop[i+1].(string)
+			}
+		}
+	}
+
+	logging.Debugf(ctx, "logdog project, prefix: %q, %q", ldProject, ldPrefix)
+
+	stdio, err := client.StdioForStep(ctx, f.Master, f.Build.BuilderName, f.Step.Name, f.Build.Number, ldProject, ldPrefix)
 	if err != nil {
 		return nil, fmt.Errorf("Couldn't get stdio for %s.%s.%s: %v", f.Master.Name(), f.Build.BuilderName, f.Step.Name, err)
 	}

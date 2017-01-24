@@ -86,8 +86,8 @@ func (c *snapshot) BuildExtract(ctx context.Context, master *messages.MasterLoca
 
 // StdioForStep fetches the standard output for a given build step, and an error if any
 // occurred.
-func (c *snapshot) StdioForStep(ctx context.Context, master *messages.MasterLocation, builder, step string, buildNum int64) ([]string, error) {
-	s, err := c.wrapped.StdioForStep(ctx, master, builder, step, buildNum)
+func (c *snapshot) StdioForStep(ctx context.Context, master *messages.MasterLocation, builder, step string, buildNum int64, ldProject, ldPrefix string) ([]string, error) {
+	s, err := c.wrapped.StdioForStep(ctx, master, builder, step, buildNum, ldProject, ldPrefix)
 	if err != nil {
 		return nil, err
 	}
