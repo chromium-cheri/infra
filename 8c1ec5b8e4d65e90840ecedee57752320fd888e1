@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "25bf389a_edc2fb34",
+        "filename": "appengine/findit/model/wf_config.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-01-24T18:59:16Z",
+      "side": 1,
+      "message": "Nit: introduced",
+      "range": {
+        "startLine": 92,
+        "startChar": 59,
+        "endLine": 92,
+        "endChar": 70
+      },
+      "revId": "8c1ec5b8e4d65e90840ecedee57752320fd888e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "00ac1d81_9fde1cee",
+        "filename": "appengine/findit/waterfall/flake/recursive_flake_pipeline.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 310,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-01-24T18:59:16Z",
+      "side": 1,
+      "message": "Maybe use constants for default values here?",
+      "range": {
+        "startLine": 305,
+        "startChar": 2,
+        "endLine": 310,
+        "endChar": 74
+      },
+      "revId": "8c1ec5b8e4d65e90840ecedee57752320fd888e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7026f004_cd730fa4",
+        "filename": "appengine/findit/waterfall/flake/recursive_flake_pipeline.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 454,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-01-24T18:59:16Z",
+      "side": 1,
+      "message": "Same here: constant?",
+      "range": {
+        "startLine": 454,
+        "startChar": 42,
+        "endLine": 454,
+        "endChar": 45
+      },
+      "revId": "8c1ec5b8e4d65e90840ecedee57752320fd888e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3b33c27f_49797816",
+        "filename": "appengine/findit/waterfall/flake/recursive_flake_pipeline.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 466,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-01-24T18:59:16Z",
+      "side": 1,
+      "message": "Do we need a default here?",
+      "range": {
+        "startLine": 466,
+        "startChar": 11,
+        "endLine": 466,
+        "endChar": 50
+      },
+      "revId": "8c1ec5b8e4d65e90840ecedee57752320fd888e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5fe72737_db8d2cf9",
+        "filename": "appengine/findit/waterfall/flake/recursive_flake_try_job_pipeline.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-01-24T18:59:16Z",
+      "side": 1,
+      "message": "Add default values?",
+      "range": {
+        "startLine": 158,
+        "startChar": 2,
+        "endLine": 161,
+        "endChar": 67
+      },
+      "revId": "8c1ec5b8e4d65e90840ecedee57752320fd888e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "76b3a85e_65305f90",
+        "filename": "appengine/findit/waterfall/flake/recursive_flake_try_job_pipeline.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 298,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-01-24T18:59:16Z",
+      "side": 1,
+      "message": "default to {}?",
+      "range": {
+        "startLine": 298,
+        "startChar": 22,
+        "endLine": 298,
+        "endChar": 24
+      },
+      "revId": "8c1ec5b8e4d65e90840ecedee57752320fd888e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
