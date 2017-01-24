@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "40c49bde_c1f86a02",
+        "filename": "appengine/findit/util_scripts/remote_queries/analyze_bottlenecks.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-01-24T23:53:06Z",
+      "side": 1,
+      "message": "if not options.coalesce_hashes, result would be undefined.",
+      "range": {
+        "startLine": 73,
+        "startChar": 16,
+        "endLine": 73,
+        "endChar": 22
+      },
+      "revId": "b18e1ad301df341b9eb80d92f52492ee37fd4583",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bebdfd2a_df5a9583",
+        "filename": "appengine/findit/util_scripts/remote_queries/analyze_bottlenecks.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-01-24T23:53:06Z",
+      "side": 1,
+      "message": "failure_type?",
+      "range": {
+        "startLine": 97,
+        "startChar": 15,
+        "endLine": 97,
+        "endChar": 28
+      },
+      "revId": "b18e1ad301df341b9eb80d92f52492ee37fd4583",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
