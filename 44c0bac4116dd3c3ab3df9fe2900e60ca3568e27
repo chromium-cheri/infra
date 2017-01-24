@@ -70,6 +70,23 @@
     },
     {
       "key": {
+        "uuid": "d5882caf_8d1c80c0",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/elements/som-extension-cros-failure/som-extension-cros-failure.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2017-01-24T17:35:00Z",
+      "side": 1,
+      "message": "Also, please add a unit test for this in ../../test, there are examples there you can use.\nRun the tests with make test.",
+      "revId": "44c0bac4116dd3c3ab3df9fe2900e60ca3568e27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f5c4c5a9_ad4280b0",
         "filename": "go/src/infra/appengine/sheriff-o-matic/elements/som-extension-cros-failure/som-extension-cros-failure.js",
         "patchSetId": 2
