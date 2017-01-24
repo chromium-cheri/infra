@@ -46,8 +46,16 @@ func (r *TriciumServer) Analyze(c context.Context, req *tricium.AnalyzeRequest) 
 	if len(req.Paths) == 0 {
 		return nil, grpc.Errorf(codes.InvalidArgument, "missing paths to analyze")
 	}
-	// TODO(emso): Verify that the project in the request is known.
-	// TODO(emso): Verify that the user making the request has permission.
+	if !common.ProjectIsKnown(project) {
+		return nil, grpc.Errorf(codes.InvalidArgument, "unknown project")
+	}
+	ok, err := common.CanRequest(c, project)
+	if err != nil {
+		return nil, grpc.Errorf(codes.InternalServerError, "failed to authorize")
+	}
+	if !ok {
+		return nil, grpc.Errorf(codes.PermissionDenied, "no request access for project")
+	}
 	// TODO(emso): Verify that there is no current run for this request (map hashed requests to run IDs).
 	// TODO(emso): Read Git repo info from the configuration projects/ endpoint.
 	repo := "https://chromium-review.googlesource.com/playground/gerrit-tricium"
