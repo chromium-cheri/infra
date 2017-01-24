@@ -25,6 +25,23 @@
     },
     {
       "key": {
+        "uuid": "7254735d_6a9e5ab5",
+        "filename": "go/src/infra/monitoring/client/luci.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2017-01-24T22:35:52Z",
+      "side": 1,
+      "message": "urlfetch is already auth\u0027d as the appengine app.",
+      "revId": "daf8075ad6f16f971399299aa4b69d66c1e928ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0847de68_f81febd4",
         "filename": "go/src/infra/monitoring/client/luci.go",
         "patchSetId": 3
@@ -42,6 +59,24 @@
         "endLine": 150,
         "endChar": 105
       },
+      "revId": "daf8075ad6f16f971399299aa4b69d66c1e928ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "08f6fe9d_ebca5123",
+        "filename": "go/src/infra/monitoring/client/luci.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2017-01-24T22:35:52Z",
+      "side": 1,
+      "message": "That\u0027s really chatty. Does no other user have this use case of \"give me stdio for (\u003cbuilder\u003e, \u003cbuildnum\u003e, \u003cstep\u003e)\"? I skipped 1-3 here since we already have the build properties from milo.",
+      "parentUuid": "0847de68_f81febd4",
       "revId": "daf8075ad6f16f971399299aa4b69d66c1e928ca",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -71,6 +106,23 @@
     },
     {
       "key": {
+        "uuid": "1980a6fd_40041f1a",
+        "filename": "go/src/infra/monitoring/client/luci.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2017-01-24T22:35:52Z",
+      "side": 1,
+      "message": "RPC rough edges are fine. This is Google :) Have you seen go/no-wrapper-libraries ?",
+      "revId": "daf8075ad6f16f971399299aa4b69d66c1e928ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0847de68_f8f80b53",
         "filename": "go/src/infra/monitoring/client/luci.go",
         "patchSetId": 3
@@ -88,6 +140,23 @@
         "endLine": 156,
         "endChar": 58
       },
+      "revId": "daf8075ad6f16f971399299aa4b69d66c1e928ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f4fb7ed1_c3634141",
+        "filename": "go/src/infra/monitoring/client/luci.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2017-01-24T22:35:52Z",
+      "side": 1,
+      "message": "Is there some overview of what streampath, streamname etc are, and why they are separate concepts, and why this wrapper library\u0027s Query func takes a string for path, but the StreamPath type doesn\u0027t have any (obvious) way to turn it back into a string other than with a cast?",
       "revId": "daf8075ad6f16f971399299aa4b69d66c1e928ca",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -117,6 +186,24 @@
     },
     {
       "key": {
+        "uuid": "68f3faab_0e06cb3e",
+        "filename": "go/src/infra/monitoring/client/luci.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2017-01-24T22:35:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0847de68_d84aefba",
+      "revId": "daf8075ad6f16f971399299aa4b69d66c1e928ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0847de68_f84dabd4",
         "filename": "go/src/infra/monitoring/client/luci.go",
         "patchSetId": 3
@@ -140,6 +227,24 @@
     },
     {
       "key": {
+        "uuid": "0847de68_63ea237d",
+        "filename": "go/src/infra/monitoring/client/luci.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2017-01-24T22:35:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0847de68_f84dabd4",
+      "revId": "daf8075ad6f16f971399299aa4b69d66c1e928ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0847de68_384463b2",
         "filename": "go/src/infra/monitoring/client/luci.go",
         "patchSetId": 3
@@ -157,6 +262,24 @@
         "endLine": 181,
         "endChar": 54
       },
+      "revId": "daf8075ad6f16f971399299aa4b69d66c1e928ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0847de68_e3f5f35a",
+        "filename": "go/src/infra/monitoring/client/luci.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2017-01-24T22:35:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0847de68_384463b2",
       "revId": "daf8075ad6f16f971399299aa4b69d66c1e928ca",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
