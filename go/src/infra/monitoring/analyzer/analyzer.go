@@ -571,7 +571,7 @@ func (a *Analyzer) builderStepAlerts(ctx context.Context, tree string, master *m
 	sort.Sort(buildNums(recentBuildIDs))
 	// Check for alertable step failures.  We group them by key to de-duplicate and merge values
 	// once we've scanned everything.
-	stepAlertsByKey := map[string][]messages.Alert{}
+	stepAlertsByKey := map[string][]*messages.Alert{}
 
 	importantFailures, err := a.findImportantFailures(ctx, master, builderName, recentBuildIDs)
 
@@ -606,37 +606,85 @@ func (a *Analyzer) builderStepAlerts(ctx context.Context, tree string, master *m
 		logging.Errorf(ctx, "while getting findit results for build: %s", err)
 	}
 
+	type r struct {
+		alrs     []messages.Alert
+		buildNum int64
+	}
+	alertsChan := make(chan *r, len(recentBuildIDs))
+	goodBuilds := make(chan int64, len(recentBuildIDs))
+	errChan := make(chan error, len(recentBuildIDs))
+	wg := sync.WaitGroup{}
 	for _, buildNum := range recentBuildIDs {
-		failures, err := a.stepFailures(ctx, master, builderName, buildNum)
-		if err != nil {
-			errs = append(errs, err)
-		}
-		if len(failures) == 0 {
-			// Bail as soon as we find a successful build.
-			break
-		}
-
-		fResults := []*messages.FinditResult{}
-		if buildNum == latestBuild {
-			fResults = finditResults
-		} else {
-			// Get findit results for other build.
-			f, err := client.Findit(ctx, master, builderName, buildNum, []string{})
+		buildNum := buildNum
+		wg.Add(1)
+		go func() {
+			failures, err := a.stepFailures(ctx, master, builderName, buildNum)
 			if err != nil {
-				logging.Errorf(ctx, "while getting findit results for build: %s", err)
-			} else {
-				fResults = f
+				errChan <- err
+				wg.Done()
+				return
 			}
+
+			if len(failures) == 0 {
+				// Bail as soon as we find a successful build.
+				goodBuilds <- buildNum
+				wg.Done()
+				return
+			}
+
+			fResults := []*messages.FinditResult{}
+			if buildNum == latestBuild {
+				fResults = finditResults
+			} else {
+				// Get findit results for other build.
+				stepNames := make([]string, len(failures))
+				for i, f := range failures {
+					stepNames[i] = f.Step.Name
+				}
+
+				f, err := client.Findit(ctx, master, builderName, buildNum, stepNames)
+				if err != nil {
+					logging.Errorf(ctx, "while getting findit results for build: %s", err)
+				} else {
+					fResults = f
+				}
+			}
+
+			as, err := a.stepFailureAlerts(ctx, tree, failures, fResults)
+			if err != nil {
+				errChan <- err
+			}
+			alertsChan <- &r{as, buildNum}
+			wg.Done()
+		}()
+	}
+
+	wg.Wait()
+	close(goodBuilds)
+	close(alertsChan)
+	close(errChan)
+
+	for err := range errChan {
+		errs = append(errs, err)
+	}
+
+	firstSuccessfulBuild := int64(-1)
+	for num := range goodBuilds {
+		if firstSuccessfulBuild == -1 || num < firstSuccessfulBuild {
+			firstSuccessfulBuild = num
 		}
-		as, err := a.stepFailureAlerts(ctx, tree, failures, fResults)
-		if err != nil {
-			errs = append(errs, err)
+	}
+
+	for rs := range alertsChan {
+		if rs.buildNum >= firstSuccessfulBuild && firstSuccessfulBuild != -1 {
+			continue
 		}
 
 		// Group alerts by key so they can be merged across builds/regression ranges.
-		for _, alr := range as {
+		for _, alr := range rs.alrs {
+			alr := alr
 			if importantKeys.Has(alr.Key) {
-				stepAlertsByKey[alr.Key] = append(stepAlertsByKey[alr.Key], alr)
+				stepAlertsByKey[alr.Key] = append(stepAlertsByKey[alr.Key], &alr)
 			}
 		}
 	}
@@ -718,7 +766,7 @@ func (a *Analyzer) builderStepAlerts(ctx context.Context, tree string, master *m
 			}
 		}
 
-		alerts = append(alerts, mergedAlert)
+		alerts = append(alerts, *mergedAlert)
 	}
 
 	return alerts, errs
