@@ -22,6 +22,52 @@
       "revId": "4fd2071302e63fe5d0e8862ba6952b39226d7ca7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6f0c1555_b6daf987",
+        "filename": "go/src/infra/appengine/test-results/frontend/app.yaml",
+        "patchSetId": 4
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2017-01-25T23:07:59Z",
+      "side": 1,
+      "message": "specify it for ALL handlers, we should not be using http:// at all",
+      "range": {
+        "startLine": 36,
+        "startChar": 4,
+        "endLine": 36,
+        "endChar": 18
+      },
+      "revId": "4fd2071302e63fe5d0e8862ba6952b39226d7ca7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "276b59c8_4fa4d7f1",
+        "filename": "go/src/infra/appengine/test-results/frontend/upload.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2017-01-25T23:07:59Z",
+      "side": 1,
+      "message": "Looks like this is not being initialized because test-results doesn\u0027t invoke any authentication.\n\nYou\u0027ll need to change https://chromium.googlesource.com/infra/infra/+/master/go/src/infra/appengine/test-results/frontend/handlers.go#49 into:\n\nimport (\n  \"github.com/luci/luci-go/server/auth\"\n  \"github.com/luci/luci-go/appengine/gaeauth/server\"\n)\n\n...\n\nauthMW :\u003d baseMW.Extend(\n  // Declare what auth methods are supported.\n  auth.Use(auth.Authenticator{\n    \u0026server.OAuth2Method{Scopes: []string{server.EmailScope}},\n  }),\n  // Actually do the authentication.\n  auth.Authenticate, \n)\n\nr.POST(\"/testfile/upload\", authMW.Extend(withParsedUploadForm), uploadHandler)\n\n---\n\nIt means /testfile/upload will start to accept OAuth tokens, if they are given. If not token it given, it will still work (auth.CurrentIdentity(ctx) will be \"anonymous:anonymous\" in this case, but it\u0027s not important since test results doesn\u0027t use it).\n\nThe main point is that calling auth.Authenticate initializes auth.GetState(...) properly.\n\nNote, that you will need to configure auth service URL first before deploying this change, or it will start failing all requests with message \"auth system is not configured\". I\u0027ll reply on the bug for how to do it.",
+      "range": {
+        "startLine": 136,
+        "startChar": 21,
+        "endLine": 136,
+        "endChar": 37
+      },
+      "revId": "4fd2071302e63fe5d0e8862ba6952b39226d7ca7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
