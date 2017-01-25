@@ -77,7 +77,10 @@ class FakeContainerBackend(object):
 
   def exec_run(self, cmd):
     self.exec_inputs.append(cmd)
-    return self.exec_outputs.pop(0)
+    result = self.exec_outputs.pop(0)
+    if isinstance(result, Exception):
+      raise result
+    return result
 
 
 class FakeContainerList(object):
@@ -224,6 +227,12 @@ class TestContainer(unittest.TestCase):
     # Ensure nothing was killed when the bot's pid couldn't be found.
     self.assertFalse(
         any('kill -15' in cmd for cmd in self.container_backend.exec_inputs))
+
+  def test_kill_swarming_bot_missing_container(self):
+    self.container_backend.exec_outputs = [
+        '123', docker.errors.APIError('omg missing container')]
+    self.container.kill_swarming_bot()
+    self.assertEquals(self.container_backend.exec_inputs[-1], 'kill -15 123')
 
   @mock.patch('time.sleep')
   @mock.patch('os.open')
