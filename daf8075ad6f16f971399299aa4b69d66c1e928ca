@@ -117,6 +117,23 @@
     },
     {
       "key": {
+        "uuid": "0fdcb629_aac1a41b",
+        "filename": "go/src/infra/monitoring/client/luci.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2017-01-25T20:25:48Z",
+      "side": 1,
+      "message": "The way the analyzer currently works is to look at steps from the build extract it gets from milo, and group failures based on the step name from those failed steps. So I\u0027m thinking this means if I want to use logdog I\u0027d have rewrite the analyzer to scan the build from logdog instead of milo if I want to get individual step logs from logdog.  And at that point why even query milo in the first place. Is logdog a strict superset of the data in milo?",
+      "revId": "daf8075ad6f16f971399299aa4b69d66c1e928ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0847de68_38ffc33e",
         "filename": "go/src/infra/monitoring/client/luci.go",
         "patchSetId": 3
