@@ -490,6 +490,8 @@ class NextBuildNumberPipeline(BasePipeline):
         # Based on analysis of historical data, 60% confidence could filter out
         # almost all false positives.
         logging.info('Skipping try jobs due to insufficient confidence')
+        analysis.try_job_status = analysis_status.SKIPPED
+        analysis.put()
       else:
         # Hook up with try-jobs.
         suspected_build_point = analysis.GetDataPointOfSuspectedBuild()
@@ -514,9 +516,12 @@ class NextBuildNumberPipeline(BasePipeline):
                 culprit_confidence_score)
 
             analysis.culprit = culprit
+            analysis.try_job_status = analysis_status.COMPLETED
             analysis.put()
         else:
           logging.info('No suspected build or empty blame list')
+          analysis.try_job_status = analysis_status.SKIPPED
+          analysis.put()
 
       yield UpdateFlakeBugPipeline(analysis.key.urlsafe())
       return
