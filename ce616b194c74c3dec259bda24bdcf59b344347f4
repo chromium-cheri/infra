@@ -19,6 +19,23 @@
     },
     {
       "key": {
+        "uuid": "a1c31676_8e2c247b",
+        "filename": "go/src/infra/tricium/api/v1/config.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1159394
+      },
+      "writtenOn": "2017-01-25T11:59:27Z",
+      "side": 1,
+      "message": "Done",
+      "revId": "ce616b194c74c3dec259bda24bdcf59b344347f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1d72dc21_1a038859",
         "filename": "go/src/infra/tricium/appengine/common/common.go",
         "patchSetId": 4
@@ -30,6 +47,23 @@
       "writtenOn": "2017-01-24T20:58:15Z",
       "side": 1,
       "message": "Load or Get?",
+      "revId": "ce616b194c74c3dec259bda24bdcf59b344347f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8f5f4571_7b65e769",
+        "filename": "go/src/infra/tricium/appengine/common/common.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 1159394
+      },
+      "writtenOn": "2017-01-25T11:59:27Z",
+      "side": 1,
+      "message": "Change to Get. After more consideration I think it aligns better with how other naming.",
       "revId": "ce616b194c74c3dec259bda24bdcf59b344347f4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -53,6 +87,23 @@
     },
     {
       "key": {
+        "uuid": "ad99ae00_93223630",
+        "filename": "go/src/infra/tricium/appengine/common/common.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1159394
+      },
+      "writtenOn": "2017-01-25T11:59:27Z",
+      "side": 1,
+      "message": "Adding an argument name to clarify.",
+      "revId": "ce616b194c74c3dec259bda24bdcf59b344347f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5aef3aa0_cb1e19b2",
         "filename": "go/src/infra/tricium/appengine/common/common.go",
         "patchSetId": 4
@@ -64,6 +115,23 @@
       "writtenOn": "2017-01-24T20:58:15Z",
       "side": 1,
       "message": "Technically in the meantime it should be a mockConfigProvider and there\u0027s no need for this scaffolding in the meantime, but assuming you\u0027ll implement it soon I don\u0027t mind.",
+      "revId": "ce616b194c74c3dec259bda24bdcf59b344347f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3fb905ee_9dae263f",
+        "filename": "go/src/infra/tricium/appengine/common/common.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 1159394
+      },
+      "writtenOn": "2017-01-25T11:59:27Z",
+      "side": 1,
+      "message": "Yes, coming up soon in the next config change (or the one after that). Making a mental note :)",
       "revId": "ce616b194c74c3dec259bda24bdcf59b344347f4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -87,6 +155,23 @@
     },
     {
       "key": {
+        "uuid": "6a9024a7_1eb618c9",
+        "filename": "go/src/infra/tricium/appengine/common/common.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 331,
+      "author": {
+        "id": 1159394
+      },
+      "writtenOn": "2017-01-25T11:59:27Z",
+      "side": 1,
+      "message": "Done",
+      "revId": "ce616b194c74c3dec259bda24bdcf59b344347f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "09334f89_f22e1854",
         "filename": "go/src/infra/tricium/appengine/common/common.go",
         "patchSetId": 4
@@ -98,6 +183,23 @@
       "writtenOn": "2017-01-24T20:58:15Z",
       "side": 1,
       "message": "Same here, as a method to tricium.ProjectConfig.",
+      "revId": "ce616b194c74c3dec259bda24bdcf59b344347f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ca994d8e_65f95440",
+        "filename": "go/src/infra/tricium/appengine/common/common.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 352,
+      "author": {
+        "id": 1159394
+      },
+      "writtenOn": "2017-01-25T11:59:27Z",
+      "side": 1,
+      "message": "Done",
       "revId": "ce616b194c74c3dec259bda24bdcf59b344347f4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -127,6 +229,23 @@
     },
     {
       "key": {
+        "uuid": "4d3ea6d0_935a24e0",
+        "filename": "go/src/infra/tricium/appengine/common/common.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 357,
+      "author": {
+        "id": 1159394
+      },
+      "writtenOn": "2017-01-25T11:59:27Z",
+      "side": 1,
+      "message": "Done",
+      "revId": "ce616b194c74c3dec259bda24bdcf59b344347f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9ec3159e_58383156",
         "filename": "go/src/infra/tricium/appengine/frontend/handlers.go",
         "patchSetId": 4
@@ -150,6 +269,23 @@
     },
     {
       "key": {
+        "uuid": "1a0e6353_cf2687b7",
+        "filename": "go/src/infra/tricium/appengine/frontend/handlers.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1159394
+      },
+      "writtenOn": "2017-01-25T11:59:27Z",
+      "side": 1,
+      "message": "Refactored to add CanRead to *ProjectConfig and then added this check.",
+      "revId": "ce616b194c74c3dec259bda24bdcf59b344347f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4acc020b_f63fc872",
         "filename": "go/src/infra/tricium/appengine/frontend/rpc_analyze.go",
         "patchSetId": 4
@@ -161,6 +297,23 @@
       "writtenOn": "2017-01-24T20:58:15Z",
       "side": 1,
       "message": "this would mean that here you would load the config explicitly then call the method on the config. I think it makes more sense.",
+      "revId": "ce616b194c74c3dec259bda24bdcf59b344347f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "34124e30_fd03e0ce",
+        "filename": "go/src/infra/tricium/appengine/frontend/rpc_analyze.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1159394
+      },
+      "writtenOn": "2017-01-25T11:59:27Z",
+      "side": 1,
+      "message": "I refactored this part.",
       "revId": "ce616b194c74c3dec259bda24bdcf59b344347f4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
