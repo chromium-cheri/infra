@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "00a8df52_eb6a0351",
+        "filename": "go/src/infra/monitoring/analyzer/analyzer.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 617,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2017-01-25T00:02:26Z",
+      "side": 1,
+      "message": "can you do these using your worker pool so we can keep a handle on memory usage?",
+      "revId": "eb47c0310ea9aeb1f6e83fa3c01d0ec837c77f45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
