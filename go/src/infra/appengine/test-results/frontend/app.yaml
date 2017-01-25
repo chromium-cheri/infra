@@ -31,5 +31,9 @@ handlers:
     upload: static/pages/uploadform.html
     mime_type: text/html; charset=utf-8
 
+  - url: /testfile/upload
+    script: _go_app
+    secure: always
+
   - url: /.*
     script: _go_app
