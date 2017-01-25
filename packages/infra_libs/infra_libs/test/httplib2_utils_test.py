@@ -213,9 +213,9 @@ class InstrumentedHttplib2Test(unittest.TestCase):
     response, _ = self.http.request('http://foo/')
     self.assertEqual(200, response.status)
     self.assertEqual(1, http_metrics.response_status.get(
-        {'name': 'test', 'client': 'httplib2', 'status': 200}))
+        (200, 'test', 'httplib2')))
     self.assertIsNone(http_metrics.response_status.get(
-        {'name': 'test', 'client': 'httplib2', 'status': 404}))
+        (404, 'test', 'httplib2')))
 
   def test_error_status(self):
     self.http._request.return_value = (
@@ -225,9 +225,9 @@ class InstrumentedHttplib2Test(unittest.TestCase):
     response, _ = self.http.request('http://foo/')
     self.assertEqual(404, response.status)
     self.assertIsNone(http_metrics.response_status.get(
-        {'name': 'test', 'client': 'httplib2', 'status': 200}))
+        (200, 'test', 'httplib2')))
     self.assertEqual(1, http_metrics.response_status.get(
-        {'name': 'test', 'client': 'httplib2', 'status': 404}))
+        (404, 'test', 'httplib2')))
 
   def test_timeout(self):
     self.http._request.side_effect = socket.timeout
@@ -235,10 +235,9 @@ class InstrumentedHttplib2Test(unittest.TestCase):
     with self.assertRaises(socket.timeout):
       self.http.request('http://foo/')
     self.assertIsNone(http_metrics.response_status.get(
-        {'name': 'test', 'client': 'httplib2', 'status': 200}))
+        (200, 'test', 'httplib2')))
     self.assertEqual(1, http_metrics.response_status.get(
-        {'name': 'test', 'client': 'httplib2',
-         'status': http_metrics.STATUS_TIMEOUT}))
+        (http_metrics.STATUS_TIMEOUT, 'test', 'httplib2')))
 
   def test_connection_error(self):
     self.http._request.side_effect = socket.error
@@ -246,10 +245,9 @@ class InstrumentedHttplib2Test(unittest.TestCase):
     with self.assertRaises(socket.error):
       self.http.request('http://foo/')
     self.assertIsNone(http_metrics.response_status.get(
-        {'name': 'test', 'client': 'httplib2', 'status': 200}))
+        (200, 'test', 'httplib2')))
     self.assertEqual(1, http_metrics.response_status.get(
-        {'name': 'test', 'client': 'httplib2',
-         'status': http_metrics.STATUS_ERROR}))
+        (http_metrics.STATUS_ERROR, 'test', 'httplib2')))
 
   def test_exception(self):
     self.http._request.side_effect = httplib2.HttpLib2Error
@@ -257,10 +255,9 @@ class InstrumentedHttplib2Test(unittest.TestCase):
     with self.assertRaises(httplib2.HttpLib2Error):
       self.http.request('http://foo/')
     self.assertIsNone(http_metrics.response_status.get(
-        {'name': 'test', 'client': 'httplib2', 'status': 200}))
+        (200, 'test', 'httplib2')))
     self.assertEqual(1, http_metrics.response_status.get(
-        {'name': 'test', 'client': 'httplib2',
-         'status': http_metrics.STATUS_EXCEPTION}))
+        (http_metrics.STATUS_EXCEPTION, 'test', 'httplib2')))
 
   def test_response_bytes(self):
     self.http._request.return_value = (
@@ -270,9 +267,9 @@ class InstrumentedHttplib2Test(unittest.TestCase):
     _, content = self.http.request('http://foo/')
     self.assertEqual('content', content)
     self.assertEqual(1, http_metrics.response_bytes.get(
-        {'name': 'test', 'client': 'httplib2'}).count)
+        ('test', 'httplib2')).count)
     self.assertEqual(7, http_metrics.response_bytes.get(
-        {'name': 'test', 'client': 'httplib2'}).sum)
+        ('test', 'httplib2')).sum)
 
   def test_request_bytes(self):
     self.http._request.return_value = (
@@ -282,9 +279,9 @@ class InstrumentedHttplib2Test(unittest.TestCase):
     _, content = self.http.request('http://foo/', body='wibblewibble')
     self.assertEqual('content', content)
     self.assertEqual(1, http_metrics.request_bytes.get(
-        {'name': 'test', 'client': 'httplib2'}).count)
+        ('test', 'httplib2')).count)
     self.assertEqual(12, http_metrics.request_bytes.get(
-        {'name': 'test', 'client': 'httplib2'}).sum)
+        ('test', 'httplib2')).sum)
 
   def test_duration(self):
     current_time = [4.2]
@@ -301,9 +298,9 @@ class InstrumentedHttplib2Test(unittest.TestCase):
 
     _, _ = self.http.request('http://foo/')
     self.assertEqual(1, http_metrics.durations.get(
-        {'name': 'test', 'client': 'httplib2'}).count)
+        ('test', 'httplib2')).count)
     self.assertAlmostEqual(300, http_metrics.durations.get(
-        {'name': 'test', 'client': 'httplib2'}).sum)
+        ('test', 'httplib2')).sum)
 
 
 class HttpMockTest(unittest.TestCase):

@@ -143,8 +143,8 @@ def _generate_proto_new():
       new_data_set = None
       try:
         if key not in data_sets:
-            new_data_set = new_metrics_pb2.MetricsDataSet()
-            metric._populate_data_set(new_data_set, fields)
+          new_data_set = new_metrics_pb2.MetricsDataSet()
+          metric._populate_data_set(new_data_set)
 
         data = new_metrics_pb2.MetricsData()
         metric._populate_data(data, start_time, end_time, fields, value)

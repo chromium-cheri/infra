@@ -20,4 +20,4 @@ class StandardMetricsTest(unittest.TestCase):
 
   def test_up(self):
     standard_metrics.init()
-    self.assertTrue(standard_metrics.up.get())
+    self.assertTrue(standard_metrics.up.get(None))

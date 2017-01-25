@@ -33,50 +33,50 @@ class InstrumentedRequestsTest(unittest.TestCase):
     self.hook(self.response)
 
     self.assertEquals(1, http_metrics.response_status.get(
-        {'name': 'foo', 'client': 'requests', 'status': 200}))
+        (200, 'foo', 'requests')))
     self.assertIsNone(http_metrics.response_status.get(
-        {'name': 'foo', 'client': 'requests', 'status': 404}))
+        (404, 'foo', 'requests')))
 
   def test_error_status(self):
     self.response.status_code = 404
     self.hook(self.response)
 
     self.assertIsNone(http_metrics.response_status.get(
-        {'name': 'foo', 'client': 'requests', 'status': 200}))
+        (200, 'foo', 'requests')))
     self.assertEquals(1, http_metrics.response_status.get(
-        {'name': 'foo', 'client': 'requests', 'status': 404}))
+        (404, 'foo', 'requests')))
 
   def test_response_bytes_none(self):
     self.hook(self.response)
 
     self.assertEquals(0, http_metrics.response_bytes.get(
-        {'name': 'foo', 'client': 'requests'}).sum)
+        ('foo', 'requests')).sum)
 
   def test_response_bytes(self):
     self.response.headers['content-length'] = '7'
     self.hook(self.response)
 
     self.assertEquals(7, http_metrics.response_bytes.get(
-        {'name': 'foo', 'client': 'requests'}).sum)
+        ('foo', 'requests')).sum)
 
   def test_request_bytes_none(self):
     self.hook(self.response)
 
     self.assertEquals(0, http_metrics.request_bytes.get(
-        {'name': 'foo', 'client': 'requests'}).sum)
+        ('foo', 'requests')).sum)
 
   def test_request_bytes(self):
     self.response.request.headers['content-length'] = '5'
     self.hook(self.response)
 
     self.assertEquals(5, http_metrics.request_bytes.get(
-        {'name': 'foo', 'client': 'requests'}).sum)
+        ('foo', 'requests')).sum)
 
   def test_durations(self):
     self.hook(self.response)
 
     self.assertEquals(2500, http_metrics.durations.get(
-        {'name': 'foo', 'client': 'requests'}).sum)
+        ('foo', 'requests')).sum)
 
   @staticmethod
   def _setup_wrap(hooks=None, side_effect=None):
@@ -115,27 +115,24 @@ class InstrumentedRequestsTest(unittest.TestCase):
       self._setup_wrap(side_effect=requests.exceptions.ReadTimeout)
 
     self.assertIsNone(http_metrics.response_status.get(
-        {'name': 'foo', 'client': 'requests', 'status': 200}))
+        (200, 'foo', 'requests')))
     self.assertEquals(1, http_metrics.response_status.get(
-        {'name': 'foo', 'client': 'requests',
-         'status': http_metrics.STATUS_TIMEOUT}))
+        (http_metrics.STATUS_TIMEOUT, 'foo', 'requests')))
 
   def test_wrap_errors_out(self):
     with self.assertRaises(requests.exceptions.ConnectionError):
       self._setup_wrap(side_effect=requests.exceptions.ConnectionError)
 
     self.assertIsNone(http_metrics.response_status.get(
-        {'name': 'foo', 'client': 'requests', 'status': 200}))
+        (200, 'foo', 'requests')))
     self.assertEquals(1, http_metrics.response_status.get(
-        {'name': 'foo', 'client': 'requests',
-         'status': http_metrics.STATUS_ERROR}))
+        (http_metrics.STATUS_ERROR, 'foo', 'requests')))
 
   def test_wrap_raises_other_exception(self):
     with self.assertRaises(requests.exceptions.RequestException):
       self._setup_wrap(side_effect=requests.exceptions.RequestException)
 
     self.assertIsNone(http_metrics.response_status.get(
-        {'name': 'foo', 'client': 'requests', 'status': 200}))
+        (200, 'foo', 'requests')))
     self.assertEquals(1, http_metrics.response_status.get(
-        {'name': 'foo', 'client': 'requests',
-         'status': http_metrics.STATUS_EXCEPTION}))
+        (http_metrics.STATUS_EXCEPTION, 'foo', 'requests')))
