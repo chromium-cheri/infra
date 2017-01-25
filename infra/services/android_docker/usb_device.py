@@ -8,15 +8,16 @@ Wraps python-libusb1 to provide config/descriptions for a device. Does not
 provide any low-level IO support over the bus.
 """
 
+import logging
 import os
 import sys
-import libusb1
-import logging
-import usb1
 
 
 if sys.platform != 'linux2':
   raise NotImplementedError('This library only supported on linux systems.')
+else:
+  import libusb1
+  import usb1
 
 
 _SUPPORTED_VENDORS = [
