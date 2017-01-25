@@ -60,7 +60,7 @@ class GlobalsTest(auto_stub.TestCase):
     self.assertEquals(interface.state.target.region, 'reg')
     self.assertEquals(args.ts_mon_flush, 'auto')
     self.assertIsNotNone(interface.state.flush_thread)
-    self.assertTrue(standard_metrics.up.get())
+    self.assertTrue(standard_metrics.up.get(None))
 
   @mock.patch('requests.get', autospec=True)
   @mock.patch('socket.getfqdn', autospec=True)
@@ -86,7 +86,7 @@ class GlobalsTest(auto_stub.TestCase):
     self.assertEquals(interface.state.target.region, 'reg')
     self.assertEquals(args.ts_mon_flush, 'auto')
     self.assertIsNotNone(interface.state.flush_thread)
-    self.assertTrue(standard_metrics.up.get())
+    self.assertTrue(standard_metrics.up.get(None))
 
   @mock.patch('requests.get', autospec=True)
   @mock.patch('socket.getfqdn', autospec=True)

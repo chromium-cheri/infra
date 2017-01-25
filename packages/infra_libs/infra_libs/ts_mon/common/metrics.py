@@ -17,6 +17,40 @@ from infra_libs.ts_mon.common import interface
 MICROSECONDS_PER_SECOND = 1000000
 
 
+class Field(object):
+  def __init__(self, name, allowed_python_types, v1_type, v2_type):
+    self.name = name
+    self.allowed_python_types = allowed_python_types
+    self.v1_type = v1_type
+    self.v2_type = v2_type
+
+  def validate_value(self, metric_name, value):
+    if not isinstance(value, self.allowed_python_types):
+      raise errors.MonitoringInvalidFieldTypeError(
+          metric_name, self.name, value)
+
+
+class StringField(Field):
+  def __init__(self, name):
+    super(StringField, self).__init__(name, basestring,
+        metrics_pb2.MetricsField.STRING,
+        new_metrics_pb2.MetricsDataSet.MetricFieldDescriptor.STRING)
+
+
+class IntegerField(Field):
+  def __init__(self, name):
+    super(IntegerField, self).__init__(name, (int, long),
+        metrics_pb2.MetricsField.INT,
+        new_metrics_pb2.MetricsDataSet.MetricFieldDescriptor.INT64)
+
+
+class BooleanField(Field):
+  def __init__(self, name):
+    super(BooleanField, self).__init__(name, bool,
+        metrics_pb2.MetricsField.BOOL,
+        new_metrics_pb2.MetricsDataSet.MetricFieldDescriptor.BOOL)
+
+
 class Metric(object):
   """Abstract base class for a metric.
 
@@ -51,25 +85,38 @@ class Metric(object):
   See http://go/inframon-doc for help designing and using your metrics.
   """
 
-  def __init__(self, name, fields=None, description=None, units=None):
+  def __init__(self, name, description, field_spec, units=None):
     """Create an instance of a Metric.
 
     Args:
       name (str): the file-like name of this metric
-      fields (dict): a set of key-value pairs to be set as default metric fields
       description (string): help string for the metric. Should be enough to
                             know what the metric is about.
+      field_spec (list): a list of Field subclasses to define the fields that
+                         are allowed on this metric.  Pass either StringField,
+                         IntegerField or BooleanField here.
       units (int): the unit used to measure data for given
                    metric. Please use the attributes of MetricDataUnit to find
                    valid integer values for this argument.
     """
+    if field_spec is None:
+      field_spec = []
+
     self._name = name.lstrip('/')
+
+    if not isinstance(description, basestring):
+      raise errors.MetricDefinitionError('Metric description must be a string')
+    if not description:
+      raise errors.MetricDefinitionError('Metric must have a description')
+    if (not isinstance(field_spec, (list, tuple)) or
+        any(not isinstance(x, Field) for x in field_spec)):
+      raise errors.MetricDefinitionError(
+          'Metric constructor takes a list of Fields, or None')
+    if len(field_spec) > 7:
+      raise errors.MonitoringTooManyFieldsError(self._name, field_spec)
+
     self._start_time = None
-    fields = fields or {}
-    if len(fields) > 7:
-      raise errors.MonitoringTooManyFieldsError(self._name, fields)
-    self._fields = fields
-    self._normalized_fields = self._normalize_fields(self._fields)
+    self._field_spec = field_spec
     self._description = description
     self._units = units
 
@@ -88,7 +135,7 @@ class Metric(object):
 
   def __eq__(self, other):
     return (self.name == other.name and
-            self._fields == other._fields and
+            self._field_spec == other._field_spec and
             type(self) == type(other))
 
   def unregister(self):
@@ -104,7 +151,7 @@ class Metric(object):
     else:
       return '{unknown}'
 
-  def _populate_data_set(self, data_set, fields):
+  def _populate_data_set(self, data_set):
     """Populate MetricsDataSet."""
     data_set.metric_name = '%s%s' % (interface.state.metric_name_prefix,
                                      self._name)
@@ -117,7 +164,7 @@ class Metric(object):
       data_set.stream_kind = new_metrics_pb2.GAUGE
 
     self._populate_value_type(data_set)
-    self._populate_field_descriptors(data_set, fields)
+    self._populate_field_descriptors(data_set)
 
   def _populate_data(self, data, start_time, end_time, fields, value):
     """Populate a new metrics_pb2.MetricsData.
@@ -145,8 +192,7 @@ class Metric(object):
 
     metric_pb.metric_name_prefix = interface.state.metric_name_prefix
     metric_pb.name = self._name
-    if self._description is not None:
-      metric_pb.description = self._description
+    metric_pb.description = self._description
     if self._units is not None:
       metric_pb.units = self._units
 
@@ -155,100 +201,86 @@ class Metric(object):
 
     target._populate_target_pb(metric_pb)
 
-  def _populate_field_descriptors(self, data_set, fields):
+  def _populate_field_descriptors(self, data_set):
     """Populate `field_descriptor` in MetricsDataSet.
 
     Args:
-      data_set (new_metrics_pb2.MetricsDataSet): a data set protobuf to
-          populate
-      fields (list of (key, value) tuples): normalized metric fields
-
-    Raises:
-      MonitoringInvalidFieldTypeError: if a field has a value of unknown type
+      data_set (new_metrics_pb2.MetricsDataSet): a data set protobuf to populate
     """
-    field_type = new_metrics_pb2.MetricsDataSet.MetricFieldDescriptor
-    for key, value in fields:
+    for spec in self._field_spec:
       descriptor = data_set.field_descriptor.add()
-      descriptor.name = key
-      if isinstance(value, basestring):
-        descriptor.field_type = field_type.STRING
-      elif isinstance(value, bool):
-        descriptor.field_type = field_type.BOOL
-      elif isinstance(value, int):
-        descriptor.field_type = field_type.INT64
-      else:
-        raise errors.MonitoringInvalidFieldTypeError(self._name, key, value)
+      descriptor.name = spec.name
+      descriptor.field_type = spec.v2_type
 
-  def _populate_fields_new(self, data, fields):
+  def _populate_fields_new(self, data, field_values):
     """Fill in the fields attribute of a metric protocol buffer.
 
     Args:
       metric (metrics_pb2.MetricsData): a metrics protobuf to populate
-      fields (list of (key, value) tuples): normalized metric fields
-
-    Raises:
-      MonitoringInvalidFieldTypeError: if a field has a value of unknown type
+      field_values (tuple): field values
     """
-    for key, value in fields:
+    for spec, value in zip(self._field_spec, field_values):
       field = data.field.add()
-      field.name = key
-      if isinstance(value, basestring):
+      field.name = spec.name
+      if isinstance(spec, StringField):
         field.string_value = value
-      elif isinstance(value, bool):
+      elif isinstance(spec, BooleanField):
         field.bool_value = value
-      elif isinstance(value, int):
+      elif isinstance(spec, IntegerField):
         field.int64_value = value
-      else:
-        raise errors.MonitoringInvalidFieldTypeError(self._name, key, value)
+      else:  # pragma: no cover
+        raise RuntimeError('Unknown field type %s (%s)' % (spec, type(spec)))
 
-  def _populate_fields(self, metric, fields):
+  def _populate_fields(self, metric, field_values):
     """Fill in the fields attribute of a metric protocol buffer.
 
     Args:
       metric (metrics_pb2.MetricsData): a metrics protobuf to populate
-      fields (list of (key, value) tuples): normalized metric fields
-
-    Raises:
-      MonitoringInvalidFieldTypeError: if a field has a value of unknown type
+      field_values (tuple): field values
     """
-    for key, value in fields:
+    for spec, value in zip(self._field_spec, field_values):
       field = metric.fields.add()
-      field.name = key
-      if isinstance(value, basestring):
-        field.type = metrics_pb2.MetricsField.STRING
+      field.name = spec.name
+      field.type = spec.v1_type
+      if isinstance(spec, StringField):
         field.string_value = value
-      elif isinstance(value, bool):
-        field.type = metrics_pb2.MetricsField.BOOL
+      elif isinstance(spec, BooleanField):
         field.bool_value = value
-      elif isinstance(value, int):
-        field.type = metrics_pb2.MetricsField.INT
+      elif isinstance(spec, IntegerField):
         field.int_value = value
-      else:
-        raise errors.MonitoringInvalidFieldTypeError(self._name, key, value)
+      else:  # pragma: no cover
+        raise RuntimeError('Unknown field type %s (%s)' % (spec, type(spec)))
 
-  def _normalize_fields(self, fields):
-    """Merges the fields with the default fields and returns something hashable.
+  def _validate_field_values(self, field_values):
+    """Checks the correct number and types of field values were provided.
 
     Args:
-      fields (dict): A dict of fields passed by the user, or None.
+      field_values (list): A list of field values given by the user, or None.
 
     Returns:
-      A tuple of (key, value) tuples, ordered by key.  This whole tuple is used
-      as the key in the self._values dict to identify the cell for a value.
+      field_values converted to a tuple.
 
     Raises:
-      MonitoringTooManyFieldsError: if there are more than seven metric fields
+      WrongNumberOfFieldsError: if you provide a different number of fields to
+        those the metric was defined with.
+      MonitoringInvalidFieldTypeError: if the field value was the wrong type for
+        the field spec.
     """
-    if fields is None:
-      return self._normalized_fields
+    if field_values is None:
+      field_values = ()
 
-    all_fields = copy.copy(self._fields)
-    all_fields.update(fields)
+    if not isinstance(field_values, (list, tuple)):
+      raise ValueError('field_values should be a list or tuple, got %r '
+                       '(%s)' % (field_values, type(field_values)))
 
-    if len(all_fields) > 7:
-      raise errors.MonitoringTooManyFieldsError(self._name, all_fields)
+    if len(field_values) != len(self._field_spec):
+      raise errors.WrongNumberOfFieldsError(
+          self.name, len(field_values), len(self._field_spec))
 
-    return tuple(sorted(all_fields.iteritems()))
+    for spec, value in zip(self._field_spec, field_values):
+      spec.validate_value(self.name, value)
+
+    return tuple(field_values)
 
   def _populate_value(self, metric, value, start_time):
     """Fill in the the data values of a metric protocol buffer.
@@ -278,7 +310,7 @@ class Metric(object):
     """
     raise NotImplementedError()
 
-  def set(self, value, fields=None, target_fields=None):
+  def set(self, value, field_values, target_fields=None):
     """Set a new value for this metric. Results in sending a new value.
 
     The subclass should do appropriate type checking on value and then call
@@ -286,19 +318,19 @@ class Metric(object):
 
     Args:
       value (see concrete class): the value of the metric to be set
-      fields (dict): additional metric fields to complement those on self
+      field_values (args): metric field values
       target_fields (dict): overwrite some of the default target fields
     """
     raise NotImplementedError()
 
-  def get(self, fields=None, target_fields=None):
+  def get(self, field_values, target_fields=None):
     """Returns the current value for this metric.
 
     Subclasses should never use this to get a value, modify it and set it again.
     Instead use _incr with a modify_fn.
     """
     return interface.state.store.get(
-        self.name, self._normalize_fields(fields), target_fields)
+        self.name, self._validate_field_values(field_values), target_fields)
 
   def get_all(self):
     return interface.state.store.iter_field_values(self.name)
@@ -312,13 +344,15 @@ class Metric(object):
 
     interface.state.store.reset_for_unittest(self.name)
 
-  def _set(self, fields, target_fields, value, enforce_ge=False):
-    interface.state.store.set(self.name, self._normalize_fields(fields),
-                              target_fields, value, enforce_ge=enforce_ge)
+  def _set(self, field_values, target_fields, value, enforce_ge=False):
+    interface.state.store.set(
+        self.name, self._validate_field_values(field_values), target_fields,
+        value, enforce_ge=enforce_ge)
 
-  def _incr(self, fields, target_fields, delta, modify_fn=None):
-    interface.state.store.incr(self.name, self._normalize_fields(fields),
-                               target_fields, delta, modify_fn=modify_fn)
+  def _incr(self, field_values, target_fields, delta, modify_fn=None):
+    interface.state.store.incr(
+        self.name, self._validate_field_values(field_values), target_fields,
+        delta, modify_fn=modify_fn)
 
 
 class StringMetric(Metric):
@@ -333,10 +367,10 @@ class StringMetric(Metric):
   def _populate_value_type(self, data_set):
     data_set.value_type = new_metrics_pb2.STRING
 
-  def set(self, value, fields=None, target_fields=None):
+  def set(self, value, field_values, target_fields=None):
     if not isinstance(value, basestring):
       raise errors.MonitoringInvalidValueTypeError(self._name, value)
-    self._set(fields, target_fields, value)
+    self._set(field_values, target_fields, value)
 
   def is_cumulative(self):
     return False
@@ -354,10 +388,10 @@ class BooleanMetric(Metric):
   def _populate_value_type(self, data_set):
     data_set.value_type = new_metrics_pb2.BOOL
 
-  def set(self, value, fields=None, target_fields=None):
+  def set(self, value, field_values, target_fields=None):
     if not isinstance(value, bool):
       raise errors.MonitoringInvalidValueTypeError(self._name, value)
-    self._set(fields, target_fields, value)
+    self._set(field_values, target_fields, value)
 
   def is_cumulative(self):
     return False
@@ -365,22 +399,21 @@ class BooleanMetric(Metric):
 
 class NumericMetric(Metric):  # pylint: disable=abstract-method
   """Abstract base class for numeric (int or float) metrics."""
-  # TODO(agable): Figure out if there's a way to send units with these metrics.
 
-  def increment(self, fields=None, target_fields=None):
-    self._incr(fields, target_fields, 1)
+  def increment(self, field_values, target_fields=None):
+    self._incr(field_values, target_fields, 1)
 
-  def increment_by(self, step, fields=None, target_fields=None):
-    self._incr(fields, target_fields, step)
+  def increment_by(self, step, field_values, target_fields=None):
+    self._incr(field_values, target_fields, step)
 
 
 class CounterMetric(NumericMetric):
   """A metric whose value type is a monotonically increasing integer."""
 
-  def __init__(self, name, fields=None, start_time=None, description=None,
+  def __init__(self, name, description, field_spec, start_time=None,
                units=None):
     super(CounterMetric, self).__init__(
-        name, fields=fields, description=description, units=units)
+        name, description, field_spec, units=units)
     self._start_time = start_time
 
   def _populate_value(self, metric, value, start_time):
@@ -393,15 +426,15 @@ class CounterMetric(NumericMetric):
   def _populate_value_type(self, data_set):
     data_set.value_type = new_metrics_pb2.INT64
 
-  def set(self, value, fields=None, target_fields=None):
+  def set(self, value, field_values, target_fields=None):
     if not isinstance(value, (int, long)):
       raise errors.MonitoringInvalidValueTypeError(self._name, value)
-    self._set(fields, target_fields, value, enforce_ge=True)
+    self._set(field_values, target_fields, value, enforce_ge=True)
 
-  def increment_by(self, step, fields=None, target_fields=None):
+  def increment_by(self, step, field_values, target_fields=None):
     if not isinstance(step, (int, long)):
       raise errors.MonitoringInvalidValueTypeError(self._name, step)
-    self._incr(fields, target_fields, step)
+    self._incr(field_values, target_fields, step)
 
   def is_cumulative(self):
     return True
@@ -419,10 +452,10 @@ class GaugeMetric(NumericMetric):
   def _populate_value_type(self, data_set):
     data_set.value_type = new_metrics_pb2.INT64
 
-  def set(self, value, fields=None, target_fields=None):
+  def set(self, value, field_values, target_fields=None):
     if not isinstance(value, (int, long)):
       raise errors.MonitoringInvalidValueTypeError(self._name, value)
-    self._set(fields, target_fields, value)
+    self._set(field_values, target_fields, value)
 
   def is_cumulative(self):
     return False
@@ -431,10 +464,10 @@ class GaugeMetric(NumericMetric):
 class CumulativeMetric(NumericMetric):
   """A metric whose value type is a monotonically increasing float."""
 
-  def __init__(self, name, fields=None, start_time=None, description=None,
+  def __init__(self, name, description, field_spec, start_time=None,
                units=None):
     super(CumulativeMetric, self).__init__(
-        name, fields=fields, description=description, units=units)
+        name, description, field_spec, units=units)
     self._start_time = start_time
 
   def _populate_value(self, metric, value, start_time):
@@ -447,10 +480,10 @@ class CumulativeMetric(NumericMetric):
   def _populate_value_type(self, data_set):
     data_set.value_type = new_metrics_pb2.DOUBLE
 
-  def set(self, value, fields=None, target_fields=None):
+  def set(self, value, field_values, target_fields=None):
     if not isinstance(value, (float, int)):
       raise errors.MonitoringInvalidValueTypeError(self._name, value)
-    self._set(fields, target_fields, float(value), enforce_ge=True)
+    self._set(field_values, target_fields, float(value), enforce_ge=True)
 
   def is_cumulative(self):
     return True
@@ -468,10 +501,10 @@ class FloatMetric(NumericMetric):
   def _populate_value_type(self, data_set_pb):
     data_set_pb.value_type = new_metrics_pb2.DOUBLE
 
-  def set(self, value, fields=None, target_fields=None):
+  def set(self, value, field_values, target_fields=None):
     if not isinstance(value, (float, int)):
       raise errors.MonitoringInvalidValueTypeError(self._name, value)
-    self._set(fields, target_fields, float(value))
+    self._set(field_values, target_fields, float(value))
 
   def is_cumulative(self):
     return False
@@ -491,10 +524,10 @@ class DistributionMetric(Metric):
       10: metrics_pb2.PrecomputedDistribution.CANONICAL_POWERS_OF_10,
   }
 
-  def __init__(self, name, is_cumulative=True, bucketer=None, fields=None,
-               start_time=None, description=None, units=None):
+  def __init__(self, name, description, field_spec, is_cumulative=True,
+               bucketer=None, start_time=None, units=None):
     super(DistributionMetric, self).__init__(
-        name, fields=fields, description=description, units=units)
+        name, description, field_spec, units=units)
     self._start_time = start_time
 
     if bucketer is None:
@@ -579,16 +612,16 @@ class DistributionMetric(Metric):
           count = 0
         yield value
 
-  def add(self, value, fields=None, target_fields=None):
+  def add(self, value, field_values, target_fields=None):
     def modify_fn(dist, value):
       if dist == 0:
         dist = distribution.Distribution(self.bucketer)
       dist.add(value)
       return dist
 
-    self._incr(fields, target_fields, value, modify_fn=modify_fn)
+    self._incr(field_values, target_fields, value, modify_fn=modify_fn)
 
-  def set(self, value, fields=None, target_fields=None):
+  def set(self, value, field_values, target_fields=None):
     """Replaces the distribution with the given fields with another one.
 
     This only makes sense on non-cumulative DistributionMetrics.
@@ -604,7 +637,7 @@ class DistributionMetric(Metric):
     if not isinstance(value, distribution.Distribution):
       raise errors.MonitoringInvalidValueTypeError(self._name, value)
 
-    self._set(fields, target_fields, value)
+    self._set(field_values, target_fields, value)
 
   def is_cumulative(self):
     raise NotImplementedError()  # Keep this class abstract.
@@ -613,14 +646,11 @@ class DistributionMetric(Metric):
 class CumulativeDistributionMetric(DistributionMetric):
   """A DistributionMetric with is_cumulative set to True."""
 
-  def __init__(self, name, bucketer=None, fields=None,
-               description=None, units=None):
+  def __init__(self, name, description, field_spec, bucketer=None, units=None):
     super(CumulativeDistributionMetric, self).__init__(
-        name,
+        name, description, field_spec,
         is_cumulative=True,
         bucketer=bucketer,
-        fields=fields,
-        description=description,
         units=units)
 
   def is_cumulative(self):
@@ -630,14 +660,11 @@ class CumulativeDistributionMetric(DistributionMetric):
 class NonCumulativeDistributionMetric(DistributionMetric):
   """A DistributionMetric with is_cumulative set to False."""
 
-  def __init__(self, name, bucketer=None, fields=None,
-               description=None, units=None):
+  def __init__(self, name, description, field_spec, bucketer=None, units=None):
     super(NonCumulativeDistributionMetric, self).__init__(
-        name,
+        name, description, field_spec,
         is_cumulative=False,
         bucketer=bucketer,
-        fields=fields,
-        description=description,
         units=units)
 
   def is_cumulative(self):

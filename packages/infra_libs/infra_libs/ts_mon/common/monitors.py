@@ -141,10 +141,8 @@ class PubSubMonitor(Monitor):
   def _update_init_metrics(self, status):
     if not self._use_instrumented_http:
       return
-    fields = {'name': 'acq-mon-api-pubsub',
-              'client': 'discovery',
-              'status': status}
-    http_metrics.response_status.increment(fields=fields)
+    http_metrics.response_status.increment(
+        (status, 'acq-mon-api-pubsub', 'discovery'))
 
   def _check_initialize(self):
     if self._api:
