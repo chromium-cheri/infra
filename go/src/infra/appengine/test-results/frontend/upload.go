@@ -20,6 +20,7 @@ import (
 	"github.com/luci/gae/service/datastore"
 	"github.com/luci/gae/service/taskqueue"
 	"github.com/luci/luci-go/common/logging"
+	"github.com/luci/luci-go/server/auth"
 	"github.com/luci/luci-go/server/router"
 
 	"infra/appengine/test-results/masters"
@@ -130,7 +131,24 @@ func withParsedUploadForm(ctx *router.Context, next router.Handler) {
 // uploadHandler is the HTTP handler for upload
 // requests.
 func uploadHandler(ctx *router.Context) {
+	// Only bots should upload test results. Check IP address against a whitelist.
 	c, w, r := ctx.Context, ctx.Writer, ctx.Request
+	whilisted, err := auth.GetState(c).DB().IsInWhitelist(
+		c, auth.GetState(c).PeerIP(), "bots")
+	if err != nil {
+		logging.WithError(err).Errorf("uploadHandler: check IP whitelist")
+		http.Error(w, nil, http.StatusInternalServerError)
+		return
+	}
+
+	if !whitelisted {
+		logging.WithError(err).Errorf("Uploading IP is not whitelisted")
+		// TODO(sergiyb): Uncomment code below after checking that whitelist "bots"
+		// is sufficient.
+		//http.Error(w, "IP is not whitelisted", http.StatusUnauthorized)
+		//return
+	}
+
 	fileheaders := r.MultipartForm.File["file"]
 
 	for _, fh := range fileheaders {
