@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "849a7bfe_af51f073",
+        "filename": "go/src/infra/appengine/test-results/frontend/app.yaml",
+        "patchSetId": 4
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1128941
+      },
+      "writtenOn": "2017-01-25T15:29:18Z",
+      "side": 1,
+      "message": "Do you know if the python clients will handle redirects correctly? Should they be updated to https first?\n\nhttps://cs.chromium.org/search/?q\u003dhttp://test-results%5C.appspot+case:yes\u0026sq\u003dpackage:chromium\u0026type\u003dcs",
+      "range": {
+        "startLine": 36,
+        "startChar": 12,
+        "endLine": 36,
+        "endChar": 18
+      },
+      "revId": "4fd2071302e63fe5d0e8862ba6952b39226d7ca7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
