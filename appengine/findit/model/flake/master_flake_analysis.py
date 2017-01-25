@@ -153,8 +153,12 @@ class MasterFlakeAnalysis(
 
     if triage_result == triage_status.TRIAGED_CORRECT:
       self.result_status = result_status.FOUND_CORRECT
+      if suspect_info.get('culprit_revision'):
+        self.correct_culprit = True
     else:
       self.result_status = result_status.FOUND_INCORRECT
+      if suspect_info.get('culprit_revision'):
+        self.correct_culprit = False
 
   def GetDataPointOfSuspectedBuild(self):
     """Gets the corresponding data point to the suspected flake build."""
