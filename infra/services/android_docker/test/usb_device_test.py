@@ -7,10 +7,15 @@ from datetime import datetime
 import docker
 import mock
 import unittest
-import usb1
+import sys
 
 from infra.services.android_docker import usb_device
 
+if sys.platform != 'linux2':
+  raise NotImplementedError('This library only supported on linux systems.')
+else:
+  import libusb1
+  import usb1
 
 class FakeUSBContext(object):
   def __init__(self, devices):
