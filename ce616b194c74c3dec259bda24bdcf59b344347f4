@@ -104,6 +104,52 @@
     },
     {
       "key": {
+        "uuid": "61b5a008_a97993b2",
+        "filename": "go/src/infra/tricium/appengine/common/common.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 357,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2017-01-25T00:07:38Z",
+      "side": 1,
+      "message": "prefer using batch version, by passing a list of groups to check\n\nIn this case, it will involve moving IsMember call outside the loop:\n1) While iterating over pc.Acls do acl.Identity checks and gather a list of groups to check in an array.\n2) Call IsMember(c, groups...) once outside the loop. It returns \u0027true\u0027 if caller is member of any of the groups.\n\n(Currently it still does the check sequentially, but it may change in the future).",
+      "range": {
+        "startLine": 357,
+        "startChar": 14,
+        "endLine": 357,
+        "endChar": 27
+      },
+      "revId": "ce616b194c74c3dec259bda24bdcf59b344347f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9ec3159e_58383156",
+        "filename": "go/src/infra/tricium/appengine/frontend/handlers.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2017-01-25T00:07:38Z",
+      "side": 1,
+      "message": "any specific reason you decided to do it that way rather than using \"CanRead(project) \u003d\u003e bool\" predicate (like CanRequest)? Using predicate is faster when working with single specific request, and it can be efficiently applied as a post filter too, with a bit of caching:\n\nchecked :\u003d map[string]bool{}\nfor r :\u003d range runs {\n  if _, ok :\u003d checked[r.Project]; !ok {\n    checked[r.Project] \u003d CanRead(r.Project)\n  }\n  if checked[r.Project] {\n    rs \u003d append(rs, r)\n  }\n}\n\n(this can be made a little bit more reusable by extending the request context)",
+      "range": {
+        "startLine": 54,
+        "startChar": 28,
+        "endLine": 54,
+        "endChar": 46
+      },
+      "revId": "ce616b194c74c3dec259bda24bdcf59b344347f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4acc020b_f63fc872",
         "filename": "go/src/infra/tricium/appengine/frontend/rpc_analyze.go",
         "patchSetId": 4
