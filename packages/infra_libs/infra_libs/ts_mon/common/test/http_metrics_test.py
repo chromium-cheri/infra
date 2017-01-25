@@ -29,7 +29,7 @@ class TestHttpMetrics(unittest.TestCase):
     http_metrics.update_http_server_metrics(
         '/', 200, 125.4,
         request_size=100, response_size=200, user_agent='Chrome')
-    fields = {'status': 200, 'name': '/', 'is_robot': False}
+    fields = (200, '/', False)
     self.assertEqual(1, http_metrics.server_response_status.get(fields))
     self.assertEqual(125.4, http_metrics.server_durations.get(fields).sum)
     self.assertEqual(100, http_metrics.server_request_bytes.get(fields).sum)
@@ -37,7 +37,7 @@ class TestHttpMetrics(unittest.TestCase):
 
   def test_update_http_server_metrics_no_sizes(self):
     http_metrics.update_http_server_metrics('/', 200, 125.4)
-    fields = {'status': 200, 'name': '/', 'is_robot': False}
+    fields = (200, '/', False)
     self.assertEqual(1, http_metrics.server_response_status.get(fields))
     self.assertEqual(125.4, http_metrics.server_durations.get(fields).sum)
     self.assertIsNone(http_metrics.server_request_bytes.get(fields))

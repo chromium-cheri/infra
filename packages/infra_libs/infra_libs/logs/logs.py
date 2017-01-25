@@ -41,10 +41,12 @@ import textwrap
 
 import pytz
 
-from infra_libs.ts_mon.common.metrics import CumulativeMetric
+from infra_libs.ts_mon.common import metrics
 
-log_metric = CumulativeMetric(
-  'proc/log_lines', description="Number of log lines, per severity level.")
+log_metric = metrics.CumulativeMetric(
+    'proc/log_lines',
+    'Number of log lines, per severity level.',
+    [metrics.StringField('level')])
 
 if sys.platform.startswith('win'):  # pragma: no cover
   DEFAULT_LOG_DIRECTORIES = os.pathsep.join([
@@ -82,7 +84,7 @@ class InfraFilter(logging.Filter):  # pragma: no cover
     dt = datetime.datetime.fromtimestamp(record.created, tz=pytz.utc)
     record.iso8601 = self.tz.normalize(dt).isoformat()
     record.severity = record.levelname[0]
-    log_metric.increment(fields={'level': record.severity})
+    log_metric.increment((record.severity,))
     record.fullModuleName = self._full_module_name() or record.module
     if self.module_name_blacklist:
       if self.module_name_blacklist.search(record.fullModuleName):

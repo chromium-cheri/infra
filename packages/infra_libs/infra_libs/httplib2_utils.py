@@ -229,22 +229,21 @@ class InstrumentedHttp(httplib2.Http):
     """
 
     super(InstrumentedHttp, self).__init__(timeout=timeout, **kwargs)
-    self.fields = {'name': name, 'client': 'httplib2'}
+    self.fields = [name, 'httplib2']
     self.time_fn = time_fn
 
   def _update_metrics(self, status, start_time):
-    status_fields = {'status': status}
-    status_fields.update(self.fields)
-    http_metrics.response_status.increment(fields=status_fields)
+    status_fields = [status] + self.fields
+    http_metrics.response_status.increment(status_fields)
 
     duration_msec = (self.time_fn() - start_time) * 1000
-    http_metrics.durations.add(duration_msec, fields=self.fields)
+    http_metrics.durations.add(duration_msec, self.fields)
 
   def request(self, uri, method="GET", body=None, *args, **kwargs):
     request_bytes = 0
     if body is not None:
       request_bytes = len(body)
-    http_metrics.request_bytes.add(request_bytes, fields=self.fields)
+    http_metrics.request_bytes.add(request_bytes, self.fields)
 
     start_time = self.time_fn()
     try:
@@ -259,7 +258,7 @@ class InstrumentedHttp(httplib2.Http):
     except httplib2.HttpLib2Error:
       self._update_metrics(http_metrics.STATUS_EXCEPTION, start_time)
       raise
-    http_metrics.response_bytes.add(len(content), fields=self.fields)
+    http_metrics.response_bytes.add(len(content), self.fields)
 
     self._update_metrics(response.status, start_time)
 
