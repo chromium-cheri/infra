@@ -33,6 +33,23 @@
       "revId": "d0b4c5e775dbf89d9975404d2e985e471b4b33d4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "66f90646_2ce7ea63",
+        "filename": "appengine/findit/waterfall/buildbot.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 470,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-01-25T00:44:16Z",
+      "side": 1,
+      "message": "user lower() here too and for other string comparisons",
+      "revId": "d0b4c5e775dbf89d9975404d2e985e471b4b33d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
