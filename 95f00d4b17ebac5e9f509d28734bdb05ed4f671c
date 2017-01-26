@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b880810d_beb9af90",
+        "filename": "appengine/findit/waterfall/flake/recursive_flake_pipeline.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 523,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-01-26T00:06:03Z",
+      "side": 1,
+      "message": "Maybe we can set analysis.try_job_status \u003d analysis_status.SKIPPED in _UpdateAnalysisStatusUponCompletion as default and change it to COMPLETED at line 519?\n\nOr you need to set this also when analysis.status \u003d ERROR",
+      "range": {
+        "startLine": 523,
+        "startChar": 52,
+        "endLine": 523,
+        "endChar": 59
+      },
+      "revId": "95f00d4b17ebac5e9f509d28734bdb05ed4f671c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
