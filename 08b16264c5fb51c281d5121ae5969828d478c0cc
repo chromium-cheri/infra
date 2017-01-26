@@ -25,6 +25,29 @@
     },
     {
       "key": {
+        "uuid": "f0a9f6ae_b35b9aa3",
+        "filename": "appengine/findit/waterfall/flake/recursive_flake_pipeline.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 500,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-01-26T18:52:16Z",
+      "side": 1,
+      "message": "This shouldn\u0027t be necessary. All branches in here should have the status updated. By default, it\u0027s SKIPPED. RecursiveFlakeTryJobPipeline will set it to RUNNING, else branch will set COMPLETED",
+      "range": {
+        "startLine": 500,
+        "startChar": 8,
+        "endLine": 500,
+        "endChar": 70
+      },
+      "revId": "08b16264c5fb51c281d5121ae5969828d478c0cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4c2b6719_74397db4",
         "filename": "appengine/findit/waterfall/flake/recursive_flake_try_job_pipeline.py",
         "patchSetId": 2
@@ -36,6 +59,29 @@
       "writtenOn": "2017-01-26T03:07:48Z",
       "side": 1,
       "message": "change this to if flake_analysis.try_job_status \u003d\u003d analysis_status.PENDING?",
+      "range": {
+        "startLine": 120,
+        "startChar": 4,
+        "endLine": 120,
+        "endChar": 64
+      },
+      "revId": "08b16264c5fb51c281d5121ae5969828d478c0cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0f4347e4_7d4b622b",
+        "filename": "appengine/findit/waterfall/flake/recursive_flake_try_job_pipeline.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-01-26T18:52:16Z",
+      "side": 1,
+      "message": "As discussed before offline since this is the overall try job analysis status, PENDING doesn\u0027t make sense. Individual try jobs themselves have PENDING/RUNNING/COMPLETED but here it should indeed be RUNNING, meaning analysis is in try job mode. I\u0027ve added a comment to make this clear.",
       "range": {
         "startLine": 120,
         "startChar": 4,
