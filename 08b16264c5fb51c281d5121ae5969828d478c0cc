@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2cabd277_b244fb35",
+        "filename": "appengine/findit/waterfall/flake/recursive_flake_pipeline.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 500,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-01-26T03:07:48Z",
+      "side": 1,
+      "message": "We need to update try_job_status here as well, maybe pending?",
+      "range": {
+        "startLine": 500,
+        "startChar": 8,
+        "endLine": 500,
+        "endChar": 70
+      },
+      "revId": "08b16264c5fb51c281d5121ae5969828d478c0cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4c2b6719_74397db4",
+        "filename": "appengine/findit/waterfall/flake/recursive_flake_try_job_pipeline.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-01-26T03:07:48Z",
+      "side": 1,
+      "message": "change this to if flake_analysis.try_job_status \u003d\u003d analysis_status.PENDING?",
+      "range": {
+        "startLine": 120,
+        "startChar": 4,
+        "endLine": 120,
+        "endChar": 64
+      },
+      "revId": "08b16264c5fb51c281d5121ae5969828d478c0cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
