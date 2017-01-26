@@ -16,6 +16,23 @@
       "revId": "3a62e04905bd3810785faa925e4d266ee9f350dd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bf1a8d7a_66f80ccd",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/test/som-bug-queue-test.html",
+        "patchSetId": 1
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2017-01-26T23:13:09Z",
+      "side": 0,
+      "message": "I changed the way sorting worked to have bugs with no priority just set to a really big priority (the UNSET_PRIORITY constant), so it would just use the default JavaScript sorting instead of having to use a custom sort function. So _sortBugs was removed completely. \n\nYou have a good point that it isn\u0027t good to leave this functionality untested, regardless. I replaced this with a new unit test that checks the results of _computeBugsByPriority",
+      "revId": "3a62e04905bd3810785faa925e4d266ee9f350dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
