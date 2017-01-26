@@ -117,7 +117,7 @@ class RecursiveFlakeTryJobPipeline(BasePipeline):
         flake_analysis.master_name, flake_analysis.builder_name,
         flake_analysis.canonical_step_name, flake_analysis.test_name, revision)
 
-    if flake_analysis.try_job_status is None:  # pragma: no branch
+    if flake_analysis.try_job_status != analysis_status.RUNNING:  # pragma: no branch
       flake_analysis.try_job_status = analysis_status.RUNNING
       flake_analysis.put()
 
