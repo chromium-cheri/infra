@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3c8f47ad_40b562a4",
+        "filename": "appengine/monorail/schema/tracker.sql",
+        "patchSetId": 6
+      },
+      "lineNbr": 270,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2017-01-26T22:58:26Z",
+      "side": 1,
+      "message": "Let\u0027s always use the term \"Issue\" rather than \"Bug\".",
+      "revId": "3763398f0a912027307a8b3f99d0aa1880a50a83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2d7b8fb8_c11297b4",
+        "filename": "appengine/monorail/services/user_svc.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2017-01-26T22:58:26Z",
+      "side": 1,
+      "message": "created -\u003e viewed, right?",
+      "revId": "3763398f0a912027307a8b3f99d0aa1880a50a83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "527db779_87a745df",
+        "filename": "appengine/monorail/services/user_svc.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 441,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2017-01-26T22:58:26Z",
+      "side": 1,
+      "message": "I think that you would want:\norder_by\u003d[(\u0027viewed DESC\u0027, [])], limit\u003d10",
+      "revId": "3763398f0a912027307a8b3f99d0aa1880a50a83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1df73ffc_6796ee1f",
+        "filename": "appengine/monorail/services/user_svc.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 445,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2017-01-26T22:58:26Z",
+      "side": 1,
+      "message": "Rather than delete and insert, you could call InsertRows with replace\u003d1.\n\nThis doesn\u0027t address how to limit the total number of rows per user.   My first thought was to do an SQL statement like \nDELETE from RecentHotlists2User ORDER BY viewed OFFSET 10\nbut, MySQL does not allow OFFSET on DELETE statements.\n\nSo, we could do it by the age of the viewed time, something like,\nself.recent_hotlists_tbl.Delete(\n    cnxn, hotlist_id\u003dhotlist_id, user_id\u003duser_id,\n    where\u003d[(\u0027viewed \u003c %s\u0027, [int(time.time() - framework_constants.SECS_PER_DAY * 10])])\n\nOr, first select all such rows, check if there are \u003e 10, then use the viewed time on the 11th row in the DELETE WHERE clause.",
+      "revId": "3763398f0a912027307a8b3f99d0aa1880a50a83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
