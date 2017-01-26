@@ -1044,3 +1044,27 @@ ALTER TABLE Hotlist2Issue
       ADD COLUMN adder_id INT UNSIGNED,
       ADD COLUMN added INT,
       ADD FOREIGN KEY (adder_id) REFERENCES User(user_id);
+
+================================================================
+2017-01-26: Add two tables to keep track of hotlists and bugs
+that users have visited
+
+CREATE TABLE RecentHotlist2User (
+  hotlist_id INT UNSIGNED NOT NULL,
+  user_id INT UNSIGNED NOT NULL,
+  viewed INT NOT NULL,
+
+  PRIMARY KEY (hotlist_id, user_id),
+  INDEX (user_id),
+  FOREIGN KEY (hotlist_id) REFERENCES Hotlist(id),
+  FOREIGN KEY (user_id) REFERENCES User(user_id)
+) ENGINE=INNODB;
+
+CREATE TABLE RecentBug2User (
+  issue_id INT NOT NULL,
+  owner_id INT UNSIGNED NOT NULL,
+  viewed INT NOT NULL,
+
+  FOREIGN KEY (issue_id) REFERENCES Issue(id),
+  FOREIGN KEY (owner_id) REFERENCES User(user_id)
+) ENGINE=INNODB;
