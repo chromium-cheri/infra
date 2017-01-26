@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2684e308_da9010fd",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/elements/som-bug-queue/som-bug-queue.html",
+        "patchSetId": 1
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1148599
+      },
+      "writtenOn": "2017-01-26T21:53:33Z",
+      "side": 1,
+      "message": "This is great! Could you maybe surround this with an iron-collapse? I\u0027d love to use this for perf, but they have a ton of bugs, so it\u0027d be hard if it was always uncollapsed.",
+      "revId": "a7d40645cadcfda3e27aa236325bc9b0d7da3920",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fe344d83_6518efcf",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/elements/som-bug-queue/som-bug-queue.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1148599
+      },
+      "writtenOn": "2017-01-26T21:53:33Z",
+      "side": 1,
+      "message": "o_O. This is built into JS?",
+      "range": {
+        "startLine": 94,
+        "startChar": 25,
+        "endLine": 94,
+        "endChar": 31
+      },
+      "revId": "a7d40645cadcfda3e27aa236325bc9b0d7da3920",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d125950c_7ec74950",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/elements/som-bug-queue/som-bug-queue.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1148599
+      },
+      "writtenOn": "2017-01-26T21:53:33Z",
+      "side": 1,
+      "message": "nit: should change this to do \u0027this.UNSET_PRIORITY\u0027, to be consistent with unit tests",
+      "range": {
+        "startLine": 126,
+        "startChar": 15,
+        "endLine": 126,
+        "endChar": 29
+      },
+      "revId": "a7d40645cadcfda3e27aa236325bc9b0d7da3920",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "551bf34a_d1d3ed7b",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/elements/som-bug-queue/som-bug-queue.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1148599
+      },
+      "writtenOn": "2017-01-26T21:53:33Z",
+      "side": 1,
+      "message": "nit: It looks weird to say \"Priority None\". Could you make the whole thing say \"No priority\" instead?",
+      "revId": "a7d40645cadcfda3e27aa236325bc9b0d7da3920",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
