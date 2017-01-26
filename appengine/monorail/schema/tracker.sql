@@ -267,6 +267,15 @@ CREATE TABLE Issue2Notify (
   FOREIGN KEY (issue_id) REFERENCES Issue(id)
 ) ENGINE=INNODB;
 
+CREATE TABLE RecentBug2User (
+  issue_id INT NOT NULL,
+  owner_id INT UNSIGNED NOT NULL,
+  viewed INT,
+
+  FOREIGN KEY (issue_id) REFERENCES Issue(id),
+  FOREIGN KEY (owner_id) REFERENCES User(user_id)
+) ENGINE=INNODB;
+
 
 CREATE TABLE IssueStar (
   issue_id INT NOT NULL,
@@ -728,6 +737,17 @@ CREATE TABLE Hotlist2User (
 CREATE TABLE HotlistStar (
   hotlist_id INT UNSIGNED NOT NULL,
   user_id INT UNSIGNED NOT NULL,
+
+  PRIMARY KEY (hotlist_id, user_id),
+  INDEX (user_id),
+  FOREIGN KEY (hotlist_id) REFERENCES Hotlist(id),
+  FOREIGN KEY (user_id) REFERENCES User(user_id)
+) ENGINE=INNODB;
+
+CREATE TABLE RecentHotlist2User (
+  hotlist_id INT UNSIGNED NOT NULL,
+  user_id INT UNSIGNED NOT NULL,
+  viewed INT,
 
   PRIMARY KEY (hotlist_id, user_id),
   INDEX (user_id),
