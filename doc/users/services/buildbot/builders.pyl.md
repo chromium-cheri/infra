@@ -190,6 +190,42 @@ By convention, the value is "service-account-\<project\>.json".
 The <project> field is usually "luci-milo" for most masters.  If not
 set, it defaults to None.
 
+### builder_defaults
+
+This is an *optional* field and must be a dict of the same format as values of
+`builders` dict below.
+It defines default builder configuration values.
+Builders can override a value or cancel the default by setting it to `null`.
+
+Example:
+
+```python
+"builders_defaults": {
+  "recipe": "chromium",
+  "use_remote_run": True,
+  "scheduler": None,
+  "properties": {
+    # Defines common properties.
+    "$recipe_engine": {"mode_flags": {"use_subprocess42": True}},
+  },
+},
+"builders": {
+  "Android Tests (trial)(dbg)": {
+    "slave_pools": ["trial_device_slave"],
+    "category": "2Testers",
+    "mergeRequests": True,
+  },
+  "Jelly Bean Tester": {
+    "slave_pools": ["jelly_bean_tester"],
+    "category": "2Testers",
+  },
+  "x86 Emulator Tester": {
+    # Overrides recipe name.
+    "recipe": "emulator",
+  },
+},
+```
+
 ### builders
 
 This is a *required* field and must be a dict of builder names and their
