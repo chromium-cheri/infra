@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "74ee8435_fb7396f5",
+        "filename": "appengine/findit/model/flake/master_flake_analysis.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-01-26T19:32:09Z",
+      "side": 1,
+      "message": "nit: this is unrelated to this CL but while you\u0027re modifying this file mind removing this extra try_job_url? It must have snuck in as part of a conflict resolution",
+      "range": {
+        "startLine": 49,
+        "startChar": 20,
+        "endLine": 49,
+        "endChar": 34
+      },
+      "revId": "b7ff5d23594377b0dae1759114a765f50076fb19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "adbb828b_eb086ee1",
+        "filename": "appengine/findit/model/flake/master_flake_analysis.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-01-26T19:32:09Z",
+      "side": 1,
+      "message": "Maybe include a comment in here that we can triage either commit or suspected flake build, depending what\u0027s available and list some possible cases?",
+      "revId": "b7ff5d23594377b0dae1759114a765f50076fb19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
