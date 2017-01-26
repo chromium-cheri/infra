@@ -48,6 +48,23 @@
     },
     {
       "key": {
+        "uuid": "94045520_535f634c",
+        "filename": "go/src/infra/appengine/test-results/frontend/app.yaml",
+        "patchSetId": 4
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-01-26T10:16:59Z",
+      "side": 1,
+      "message": "There are two use-cases that I can see here:\n1) Humans using website. IIUC, browser will redirect requests to https and users won\u0027t even notice.\n2) Bots using website. Some clients may still be using HTTP and we need to update them before forcing HTTPS.\n\nI\u0027ll remove this change and instead add a warning when the endpoint is accessed via HTTP to track how many clients are still using it.",
+      "revId": "4fd2071302e63fe5d0e8862ba6952b39226d7ca7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "276b59c8_4fa4d7f1",
         "filename": "go/src/infra/appengine/test-results/frontend/upload.go",
         "patchSetId": 4
@@ -65,6 +82,23 @@
         "endLine": 136,
         "endChar": 37
       },
+      "revId": "4fd2071302e63fe5d0e8862ba6952b39226d7ca7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "91e1729a_aa400388",
+        "filename": "go/src/infra/appengine/test-results/frontend/upload.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-01-26T10:16:59Z",
+      "side": 1,
+      "message": "Thanks a lot for detailed response. Done.",
       "revId": "4fd2071302e63fe5d0e8862ba6952b39226d7ca7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
