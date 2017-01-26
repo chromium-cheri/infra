@@ -65,6 +65,23 @@
     },
     {
       "key": {
+        "uuid": "32295ce9_a4004cf0",
+        "filename": "go/src/infra/appengine/test-results/frontend/app.yaml",
+        "patchSetId": 4
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-01-26T11:44:32Z",
+      "side": 1,
+      "message": "I\u0027ve also verified that uploading test-results using http when secure is set to always fails: https://build.chromium.org/p/chromium.fyi/builders/LTO%20Linux/builds/1927/steps/Upload%20to%20test-results%20%5Bprinting_unittests%5D/logs/stdio. Therefore we can not enable secure: always until we\u0027ve updated the python clients, which I am doing here:\n* https://chromium-review.googlesource.com/c/433717/\n* https://codereview.chromium.org/2660433002/\n* https://codereview.chromium.org/2651153006/",
+      "revId": "4fd2071302e63fe5d0e8862ba6952b39226d7ca7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "276b59c8_4fa4d7f1",
         "filename": "go/src/infra/appengine/test-results/frontend/upload.go",
         "patchSetId": 4
