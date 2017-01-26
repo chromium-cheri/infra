@@ -25,6 +25,23 @@
     },
     {
       "key": {
+        "uuid": "fbeeb8f2_f4f5244d",
+        "filename": "docker/android_devices/Dockerfile",
+        "patchSetId": 1
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1170419
+      },
+      "writtenOn": "2017-01-26T00:41:40Z",
+      "side": 1,
+      "message": "eh, I\u0027d rather just use the well-supported ubuntu images from the docker repo that clear their lists:\nhttps://github.com/tianon/docker-brew-ubuntu-core/blob/b6f1fe19228e5b6b7aed98dcba02f18088282f90/trusty/Dockerfile#L36",
+      "revId": "94becd82f434e1287edb122e8c7f1021c866bab8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0847de68_f6f021e5",
         "filename": "docker/android_devices/Dockerfile",
         "patchSetId": 1
@@ -42,6 +59,23 @@
         "endLine": 18,
         "endChar": 36
       },
+      "revId": "94becd82f434e1287edb122e8c7f1021c866bab8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a090b40a_aa0708bd",
+        "filename": "docker/android_devices/Dockerfile",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1170419
+      },
+      "writtenOn": "2017-01-26T00:41:40Z",
+      "side": 1,
+      "message": "Done",
       "revId": "94becd82f434e1287edb122e8c7f1021c866bab8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -71,6 +105,23 @@
     },
     {
       "key": {
+        "uuid": "a3007d70_082707bc",
+        "filename": "docker/android_devices/Dockerfile",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1170419
+      },
+      "writtenOn": "2017-01-26T00:41:40Z",
+      "side": 1,
+      "message": "Done",
+      "revId": "94becd82f434e1287edb122e8c7f1021c866bab8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0847de68_d6940565",
         "filename": "docker/android_devices/Dockerfile",
         "patchSetId": 1
@@ -88,6 +139,23 @@
         "endLine": 27,
         "endChar": 43
       },
+      "revId": "94becd82f434e1287edb122e8c7f1021c866bab8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "795403f1_b0720aa8",
+        "filename": "docker/android_devices/Dockerfile",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1170419
+      },
+      "writtenOn": "2017-01-26T00:41:40Z",
+      "side": 1,
+      "message": "Done",
       "revId": "94becd82f434e1287edb122e8c7f1021c866bab8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -117,6 +185,23 @@
     },
     {
       "key": {
+        "uuid": "4092d087_9b094a7c",
+        "filename": "docker/android_devices/Dockerfile",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1170419
+      },
+      "writtenOn": "2017-01-26T00:41:40Z",
+      "side": 1,
+      "message": "Done",
+      "revId": "94becd82f434e1287edb122e8c7f1021c866bab8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0847de68_318ec314",
         "filename": "docker/android_devices/Dockerfile",
         "patchSetId": 1
@@ -134,6 +219,23 @@
         "endLine": 34,
         "endChar": 28
       },
+      "revId": "94becd82f434e1287edb122e8c7f1021c866bab8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fa9abcc7_185bbeb1",
+        "filename": "docker/android_devices/Dockerfile",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1170419
+      },
+      "writtenOn": "2017-01-26T00:41:40Z",
+      "side": 1,
+      "message": "Done",
       "revId": "94becd82f434e1287edb122e8c7f1021c866bab8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -163,6 +265,23 @@
     },
     {
       "key": {
+        "uuid": "c3405d96_24a8998d",
+        "filename": "docker/android_devices/Dockerfile",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1170419
+      },
+      "writtenOn": "2017-01-26T00:41:40Z",
+      "side": 1,
+      "message": "sure why not",
+      "revId": "94becd82f434e1287edb122e8c7f1021c866bab8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0847de68_9bc8f65a",
         "filename": "docker/android_devices/build.sh",
         "patchSetId": 1
@@ -180,6 +299,23 @@
         "endLine": 12,
         "endChar": 46
       },
+      "revId": "94becd82f434e1287edb122e8c7f1021c866bab8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e6612bb5_e678ccf8",
+        "filename": "docker/android_devices/build.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1170419
+      },
+      "writtenOn": "2017-01-26T00:41:40Z",
+      "side": 1,
+      "message": "Done",
       "revId": "94becd82f434e1287edb122e8c7f1021c866bab8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -209,6 +345,23 @@
     },
     {
       "key": {
+        "uuid": "b1481827_ca28b43d",
+        "filename": "docker/android_devices/build.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1170419
+      },
+      "writtenOn": "2017-01-26T00:41:40Z",
+      "side": 1,
+      "message": "Made it a var at the top. I don\u0027t foresee this build script run on many different distros/environments/etc, so I don\u0027t think it\u0027s too big of a deal.",
+      "revId": "94becd82f434e1287edb122e8c7f1021c866bab8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0847de68_1ba526a3",
         "filename": "docker/android_devices/start_swarm_bot.sh",
         "patchSetId": 1
@@ -232,6 +385,23 @@
     },
     {
       "key": {
+        "uuid": "10b3ab7c_b037eb32",
+        "filename": "docker/android_devices/start_swarm_bot.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1170419
+      },
+      "writtenOn": "2017-01-26T00:41:40Z",
+      "side": 1,
+      "message": "Changed the name, but that script is more geared for ccompute instances:\nhttps://chromium.googlesource.com/infra/infra/+/55935c182443eeb86c1a9c194a13f76d9e035be7/infra/tools/bot_setup/start/__main__.py#51",
+      "revId": "94becd82f434e1287edb122e8c7f1021c866bab8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0847de68_7692f1ad",
         "filename": "docker/android_devices/start_swarm_bot.sh",
         "patchSetId": 1
@@ -249,6 +419,23 @@
         "endLine": 20,
         "endChar": 2
       },
+      "revId": "94becd82f434e1287edb122e8c7f1021c866bab8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4d24c031_e38d398a",
+        "filename": "docker/android_devices/start_swarm_bot.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1170419
+      },
+      "writtenOn": "2017-01-26T00:41:40Z",
+      "side": 1,
+      "message": "Done",
       "revId": "94becd82f434e1287edb122e8c7f1021c866bab8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
