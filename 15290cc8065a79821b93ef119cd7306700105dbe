@@ -19,6 +19,23 @@
     },
     {
       "key": {
+        "uuid": "796c4d05_e6375547",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/elements/som-bug-queue/som-bug-queue.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2017-01-27T22:18:50Z",
+      "side": 1,
+      "message": "I think I\u0027ll hold off on that for now, but that might be a good idea for a followup CL. (That maybe pulls constants from different places in the codebase?)",
+      "revId": "15290cc8065a79821b93ef119cd7306700105dbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e50057f9_1a7e03bb",
         "filename": "go/src/infra/appengine/sheriff-o-matic/elements/som-bug-queue/som-bug-queue.js",
         "patchSetId": 4
@@ -36,6 +53,23 @@
         "endLine": 195,
         "endChar": 23
       },
+      "revId": "15290cc8065a79821b93ef119cd7306700105dbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0d41b1e5_abd4b5cf",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/elements/som-bug-queue/som-bug-queue.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2017-01-27T22:18:50Z",
+      "side": 1,
+      "message": "Done. Thanks!",
       "revId": "15290cc8065a79821b93ef119cd7306700105dbe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
