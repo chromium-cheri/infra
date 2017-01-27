@@ -178,7 +178,7 @@ message ConfigDef {
 // recipe-based or binary-based.
 message Impl {
   // Platforms this implementation applies to.
-  repeated Platform platforms = 1;
+  repeated string platforms = 1;
 
   // Cipd packages needed by this implementation.
   repeated CipdPackage cipd_packages = 2;
