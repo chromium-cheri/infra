@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "10f9ecd3_99e77e0f",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/elements/som-bug-queue/som-bug-queue.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2017-01-27T20:10:07Z",
+      "side": 1,
+      "message": "could also make a constants.js file in elements/ and include that in here and the unit test.",
+      "revId": "15290cc8065a79821b93ef119cd7306700105dbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e50057f9_1a7e03bb",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/elements/som-bug-queue/som-bug-queue.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2017-01-27T20:10:07Z",
+      "side": 1,
+      "message": "make sure this $$ call actually returns something. assign it to a var so you can use it again on 198.",
+      "range": {
+        "startLine": 195,
+        "startChar": 6,
+        "endLine": 195,
+        "endChar": 23
+      },
+      "revId": "15290cc8065a79821b93ef119cd7306700105dbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
