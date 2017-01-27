@@ -84,6 +84,23 @@
       "revId": "3763398f0a912027307a8b3f99d0aa1880a50a83",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a2924e83_15c7ab01",
+        "filename": "appengine/monorail/services/user_svc.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 445,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2017-01-27T18:17:33Z",
+      "side": 1,
+      "message": "OK, a cron job is also a good way to do it.",
+      "revId": "3763398f0a912027307a8b3f99d0aa1880a50a83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
