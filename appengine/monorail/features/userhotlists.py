@@ -5,6 +5,8 @@
 
 """Page for showing a user's hotlists."""
 
+import logging
+
 from features import features_bizobj
 from features import hotlist_views
 from framework import framework_views
@@ -17,6 +19,7 @@ class UserHotlists(servlet.Servlet):
   _PAGE_TEMPLATE = 'features/user-hotlists.ezt'
 
   def GatherPageData(self, mr):
+    logging.info(mr.auth.effective_ids)
     viewed_users_hotlists = self.services.features.GetHotlistsByUserID(
         mr.cnxn, mr.viewed_user_auth.user_id)
 
