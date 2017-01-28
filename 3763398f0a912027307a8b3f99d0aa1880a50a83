@@ -19,6 +19,23 @@
     },
     {
       "key": {
+        "uuid": "92ef0420_0c397ac5",
+        "filename": "appengine/monorail/schema/tracker.sql",
+        "patchSetId": 6
+      },
+      "lineNbr": 270,
+      "author": {
+        "id": 1167775
+      },
+      "writtenOn": "2017-01-28T00:00:40Z",
+      "side": 1,
+      "message": "Done",
+      "revId": "3763398f0a912027307a8b3f99d0aa1880a50a83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2d7b8fb8_c11297b4",
         "filename": "appengine/monorail/services/user_svc.py",
         "patchSetId": 6
@@ -36,6 +53,23 @@
     },
     {
       "key": {
+        "uuid": "aea29dba_8663240d",
+        "filename": "appengine/monorail/services/user_svc.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1167775
+      },
+      "writtenOn": "2017-01-28T00:00:40Z",
+      "side": 1,
+      "message": "Done",
+      "revId": "3763398f0a912027307a8b3f99d0aa1880a50a83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "527db779_87a745df",
         "filename": "appengine/monorail/services/user_svc.py",
         "patchSetId": 6
@@ -50,6 +84,23 @@
       "revId": "3763398f0a912027307a8b3f99d0aa1880a50a83",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8fe5c8c1_c0332059",
+        "filename": "appengine/monorail/services/user_svc.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 441,
+      "author": {
+        "id": 1167775
+      },
+      "writtenOn": "2017-01-28T00:00:40Z",
+      "side": 1,
+      "message": "Done",
+      "revId": "3763398f0a912027307a8b3f99d0aa1880a50a83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -98,6 +149,23 @@
       "writtenOn": "2017-01-27T18:17:33Z",
       "side": 1,
       "message": "OK, a cron job is also a good way to do it.",
+      "revId": "3763398f0a912027307a8b3f99d0aa1880a50a83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f23e3a9a_2c270666",
+        "filename": "appengine/monorail/services/user_svc.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 445,
+      "author": {
+        "id": 1167775
+      },
+      "writtenOn": "2017-01-28T00:00:40Z",
+      "side": 1,
+      "message": "cron job added",
       "revId": "3763398f0a912027307a8b3f99d0aa1880a50a83",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
