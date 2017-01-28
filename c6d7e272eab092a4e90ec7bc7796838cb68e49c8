@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "69ef59ff_07088ed8",
+        "filename": "appengine/monorail/features/userhotlists.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2017-01-28T00:24:06Z",
+      "side": 1,
+      "message": "still needed?",
+      "revId": "c6d7e272eab092a4e90ec7bc7796838cb68e49c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "19a6aea2_4ce744fb",
+        "filename": "appengine/monorail/framework/expungevisitedpages.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2017-01-28T00:24:06Z",
+      "side": 1,
+      "message": "As a matter of principle, servlets shouldn\u0027t directly access sql tables with Select and Delete etc. This code should probably go into user_service.ExpungeVisitedHotlists (or some such) and this servlet should call it.\n\nThis may be small enough though and jrobbins might have other opinions on it.",
+      "revId": "c6d7e272eab092a4e90ec7bc7796838cb68e49c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
