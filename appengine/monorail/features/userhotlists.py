@@ -5,6 +5,8 @@
 
 """Page for showing a user's hotlists."""
 
+import logging
+
 from features import features_bizobj
 from features import hotlist_views
 from framework import framework_views
