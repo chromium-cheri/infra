@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b94bd0ef_f327720f",
+        "filename": "appengine/monorail/features/userhotlists.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2017-01-28T01:04:12Z",
+      "side": 1,
+      "message": "rm",
+      "revId": "9f1335e6588a940148de45f998dae408935eb971",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "435264bd_62de15ca",
+        "filename": "appengine/monorail/framework/expungevisitedpages.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2017-01-28T01:04:12Z",
+      "side": 1,
+      "message": "rm both of these",
+      "revId": "9f1335e6588a940148de45f998dae408935eb971",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
