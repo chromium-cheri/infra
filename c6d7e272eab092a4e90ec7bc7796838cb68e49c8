@@ -19,6 +19,23 @@
     },
     {
       "key": {
+        "uuid": "acfd6010_fd578316",
+        "filename": "appengine/monorail/features/userhotlists.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1167775
+      },
+      "writtenOn": "2017-01-28T01:02:38Z",
+      "side": 1,
+      "message": "Done",
+      "revId": "c6d7e272eab092a4e90ec7bc7796838cb68e49c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "19a6aea2_4ce744fb",
         "filename": "appengine/monorail/framework/expungevisitedpages.py",
         "patchSetId": 10
@@ -47,6 +64,40 @@
       "writtenOn": "2017-01-28T00:42:09Z",
       "side": 1,
       "message": "No other opinion, let\u0027s keep all SQL out of servlets and in the services layer if at all possible.",
+      "revId": "c6d7e272eab092a4e90ec7bc7796838cb68e49c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c237a5b3_ffae1726",
+        "filename": "appengine/monorail/framework/expungevisitedpages.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1167775
+      },
+      "writtenOn": "2017-01-28T01:02:38Z",
+      "side": 1,
+      "message": "Done",
+      "revId": "c6d7e272eab092a4e90ec7bc7796838cb68e49c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "73c6015d_ae509c1e",
+        "filename": "appengine/monorail/framework/expungevisitedpages.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1167775
+      },
+      "writtenOn": "2017-01-28T01:02:38Z",
+      "side": 1,
+      "message": "Done",
       "revId": "c6d7e272eab092a4e90ec7bc7796838cb68e49c8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
