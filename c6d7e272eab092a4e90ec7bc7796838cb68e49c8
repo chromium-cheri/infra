@@ -33,6 +33,23 @@
       "revId": "c6d7e272eab092a4e90ec7bc7796838cb68e49c8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5f3cf0f1_d91403f3",
+        "filename": "appengine/monorail/framework/expungevisitedpages.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2017-01-28T00:42:09Z",
+      "side": 1,
+      "message": "No other opinion, let\u0027s keep all SQL out of servlets and in the services layer if at all possible.",
+      "revId": "c6d7e272eab092a4e90ec7bc7796838cb68e49c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
