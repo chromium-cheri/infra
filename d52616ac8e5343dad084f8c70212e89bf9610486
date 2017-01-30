@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2987ce3a_8b3082a3",
+        "filename": "appengine/monorail/services/spam_svc.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 268,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2017-01-30T23:56:39Z",
+      "side": 1,
+      "message": "This was already in the other CL.",
+      "revId": "d52616ac8e5343dad084f8c70212e89bf9610486",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c612d3e6_d33819bb",
+        "filename": "appengine/monorail/services/spam_svc.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 349,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2017-01-30T23:56:39Z",
+      "side": 1,
+      "message": "Existing extra space character.",
+      "revId": "d52616ac8e5343dad084f8c70212e89bf9610486",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
