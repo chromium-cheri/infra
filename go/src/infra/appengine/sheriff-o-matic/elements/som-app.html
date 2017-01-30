@@ -3,6 +3,7 @@
 <link rel="import" href="../bower_components/iron-flex-layout/classes/iron-flex-layout.html">
 <link rel="import" href="../bower_components/iron-icons/hardware-icons.html">
 <link rel="import" href="../bower_components/iron-icon/iron-icon.html">
+<link rel="import" href="../bower_components/iron-list/iron-list.html">
 <link rel="import" href="../bower_components/iron-icons/iron-icons.html">
 <link rel="import" href="../bower_components/iron-location/iron-location.html">
 <link rel="import" href="../bower_components/iron-pages/iron-pages.html">
@@ -51,7 +52,19 @@
       }
       #alertsList {
         padding: 0;
+        display: flex;
+        flex-direction: column;
       }
+      .my-list {
+        display: block;
+        height: 100vh;
+        display: flex;
+        flex-direction: column;
+      }
+      iron-list {
+        flex: 1 1 auto;
+      }
+
       #alertsListInner h2 {
         font-size: 22px;
       }
@@ -211,38 +224,44 @@
                   <img src="/images/jparent-jump.gif" alt="Julie Jumping" title="Julie Jumping">
                 </div>
               </template>
-              <template is="dom-repeat" items="[[_computeSeverities(_alerts)]]" as="sev">
-                <div class="severity-title layout horizontal justified">
-                  <h3 class="self-center">[[_getSeverityTitle(sev)]]:</h3>
-                  <template is="dom-if" if="[[useCompactView]]">
-                    <div class="self-center end section-buttons">
-                      <paper-button raised on-tap="collapseAll">
-                        Collapse all
-                      </paper-button>
-                      <paper-button raised on-tap="expandAll">
-                        Expand all
-                      </paper-button>
+              <iron-list items="[[_computeSeverities(_alerts)]]" as="sev">
+                <template>
+                  <div>
+                    <div class="severity-title layout horizontal justified">
+                      <h3 class="self-center">[[_getSeverityTitle(sev)]]:</h3>
+                      <template is="dom-if" if="[[useCompactView]]">
+                        <div class="self-center end section-buttons">
+                          <paper-button raised on-tap="collapseAll">
+                            Collapse all
+                          </paper-button>
+                          <paper-button raised on-tap="expandAll">
+                            Expand all
+                          </paper-button>
+                        </div>
+                      </template>
                     </div>
-                  </template>
-                </div>
-                <template is="dom-repeat" items="[[_alertsWithSeverity(_alerts, sev)]]" as="alert">
-                  <div class="list-item" tabindex$="[[tabIndex]]">
-                    <som-alert-item
-                        alert="{{alert}}"
-                        tree="[[_tree]]"
-                        selected="[[selected]]"
-                        annotation="[[computeAnnotation(annotations, alert)]]"
-                        use-uberify="[[useUberify]]"
-                        on-annotation-change="_handleAnnotation"
-                        on-comment="_handleComment"
-                        on-link-bug="_handleLinkBug"
-                        on-snooze="_handleSnooze"
-                        on-opened-change="_handleOpenedChange"
-                        use-compact-view="[[useCompactView]]"
-                    ></som-alert-item>
+                    <div class="my-list">
+                      <template is="dom-repeat" items="[[_alertsWithSeverity(_alerts, sev)]]" as="alert">
+                          <div class="list-item" tabindex$="[[tabIndex]]">
+                            <som-alert-item
+                                alert="{{alert}}"
+                                tree="[[_tree]]"
+                                selected="[[selected]]"
+                                annotation="[[computeAnnotation(annotations, alert.item)]]"
+                                use-uberify="[[useUberify]]"
+                                on-annotation-change="_handleAnnotation"
+                                on-comment="_handleComment"
+                                on-link-bug="_handleLinkBug"
+                                on-snooze="_handleSnooze"
+                                on-opened-change="_handleOpenedChange"
+                                use-compact-view="[[useCompactView]]"
+                            ></som-alert-item>
+                          </div>
+                      </template>
+                    </div>
                   </div>
                 </template>
-              </template>
+              </iron-list>
             </div>
           </div>
           <template is="dom-if" if="[[_examinedAlert]]">
