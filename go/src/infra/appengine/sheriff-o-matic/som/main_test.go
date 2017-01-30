@@ -247,11 +247,13 @@ func TestMain(t *testing.T) {
 							return &http.Client{}, nil
 						}
 
+						swarmingBasePath = "http://localhost"
+
 						sa := getSwarmingAlerts(c)
 
 						getOAuthClient = oldOAClient
 						So(sa, ShouldResemble, &swarmingAlerts{
-							Error: []string{"googleapi: Error 403: , forbidden", "googleapi: Error 403: , forbidden"},
+							Error: []string{"Get http://localhost/bots/list?alt=json&is_dead=TRUE: dial tcp [::1]:80: getsockopt: connection refused", "Get http://localhost/bots/list?alt=json&quarantined=TRUE: dial tcp [::1]:80: getsockopt: connection refused"},
 						})
 					})
 				})
