@@ -669,6 +669,9 @@ CREATE TABLE SpamVerdict (
 
   overruled BOOL NOT NULL,
 
+  -- True indicates that the prediction service PRC failed and we gave up.
+  fail_open BOOL DEFAULT FALSE,
+
   INDEX (issue_id),
   INDEX (comment_id),
   INDEX (classifier_confidence),
