@@ -91,3 +91,95 @@ func TestCanRequest(t *testing.T) {
 		})
 	})
 }
+
+func TestLookupAnalyzer(t *testing.T) {
+	Convey("Test Environment", t, func() {
+
+		analyzer := "PyLint"
+		sc := &ServiceConfig{
+			Analyzers: []*Analyzer{
+				{
+					Name: analyzer,
+				},
+			},
+		}
+
+		Convey("Known service analyzer is known", func() {
+			a, err := sc.LookupAnalyzer(analyzer)
+			So(err, ShouldBeNil)
+			So(a, ShouldNotBeNil)
+			So(a.Name, ShouldEqual, analyzer)
+		})
+
+		Convey("Unknown service analyzer is unknown", func() {
+			a, err := sc.LookupAnalyzer("blabla")
+			So(err, ShouldBeNil)
+			So(a, ShouldBeNil)
+		})
+
+		pc := &ProjectConfig{
+			Analyzers: []*Analyzer{
+				{},
+			},
+		}
+
+		Convey("Analyzer without name causes error", func() {
+			_, err := pc.LookupAnalyzer(analyzer)
+			So(err, ShouldNotBeNil)
+		})
+	})
+}
+
+func TestSupportsPlatform(t *testing.T) {
+	Convey("Test Environment", t, func() {
+
+		platform := "Ubuntu14.04-x86-64"
+		a := Analyzer{
+			Name: "PyLint",
+			Impls: []*Impl{
+				{
+					Platforms: []string{"Windows"},
+				},
+				{
+					Platforms: []string{platform},
+				},
+			},
+		}
+
+		Convey("Supported platform is supported", func() {
+			ok := a.SupportsPlatform(platform)
+			So(ok, ShouldBeTrue)
+		})
+
+		Convey("Unsupported platform is not supported", func() {
+			ok := a.SupportsPlatform("Mac")
+			So(ok, ShouldBeFalse)
+		})
+	})
+}
+
+func TestSupportsConfig(t *testing.T) {
+	Convey("Test Environment", t, func() {
+
+		configName := "enable"
+		a := Analyzer{
+			Name: "PyLint",
+			ConfigDefs: []*ConfigDef{
+				{
+					Name:    configName,
+					Default: "all",
+				},
+			},
+		}
+
+		Convey("Supported config is supported", func() {
+			ok := a.SupportsConfig(&Config{Name: configName})
+			So(ok, ShouldBeTrue)
+		})
+
+		Convey("Unsupported config is not supported", func() {
+			ok := a.SupportsConfig(&Config{Name: "blabla"})
+			So(ok, ShouldBeFalse)
+		})
+	})
+}
