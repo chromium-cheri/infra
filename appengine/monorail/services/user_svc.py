@@ -9,6 +9,8 @@ Business objects are described in user_pb2.py.
 """
 
 import logging
+import time
+from itertools import groupby
 
 import settings
 from framework import actionlimit
@@ -24,6 +26,7 @@ from services import caches
 USER_TABLE_NAME = 'User'
 ACTIONLIMIT_TABLE_NAME = 'ActionLimit'
 DISMISSEDCUES_TABLE_NAME = 'DismissedCues'
+RECENT_HOTLISTS_TABLE_NAME = 'RecentHotlist2User'
 
 USER_COLS = [
     'user_id', 'email', 'is_site_admin', 'notify_issue_change',
@@ -36,6 +39,7 @@ ACTIONLIMIT_COLS = [
     'lifetime_count', 'lifetime_limit', 'period_soft_limit',
     'period_hard_limit']
 DISMISSEDCUES_COLS = ['user_id', 'cue']
+RECENT_HOTLISTS_COLS = ['hotlist_id', 'user_id', 'viewed']
 
 
 class UserTwoLevelCache(caches.AbstractTwoLevelCache):
@@ -155,6 +159,7 @@ class UserService(object):
     self.user_tbl = sql.SQLTableManager(USER_TABLE_NAME)
     self.actionlimit_tbl = sql.SQLTableManager(ACTIONLIMIT_TABLE_NAME)
     self.dismissedcues_tbl = sql.SQLTableManager(DISMISSEDCUES_TABLE_NAME)
+    self.recent_hotlists_tbl = sql.SQLTableManager(RECENT_HOTLISTS_TABLE_NAME)
 
     # Like a dictionary {user_id: email}
     self.email_cache = cache_manager.MakeCache('user', max_size=50000)
@@ -430,6 +435,33 @@ class UserService(object):
 
     cnxn.Commit()
     self.user_2lc.InvalidateKeys(cnxn, [user_id])
+
+  def GetRecentlyVisitedHotlists(self, cnxn, user_id):
+    recent_hotlist_rows = self.recent_hotlists_tbl.Select(
+        cnxn, cols=['hotlist_id'], user_id=[user_id],
+        order_by=[('viewed DESC')], limit=10)
+    return recent_hotlist_rows
+
+  def AddVisitedHotlist(self, cnxn, user_id, hotlist_id, commit=True):
+    self.recent_hotlists_tbl.Delete(
+        cnxn, hotlist_id=hotlist_id, user_id=user_id)
+    self.recent_hotlists_tbl.InsertRows(
+        cnxn, RECENT_HOTLISTS_COLS, [(hotlist_id, user_id, int(time.time()))],
+        commit=commit)
+
+  def ExpungeUserVisitedHotlists(self, cnxn, commit=True):
+    user_id_rows = self.recent_hotlists_tbl.Select(cnxn, cols=['user_id'])
+    user_ids = list(set([row[0] for row in user_id_rows]))
+
+    for user_id in user_ids:
+       viewed_hotlist_rows = self.recent_hotlists_tbl.Select(
+          cnxn, cols=[], user_id=user_id, order_by=[('viewed', [])])
+       if len(viewed_hotlist_rows) > 10:
+         cut_off_date = viewed_hotlist_rows[9][2]
+         self.recent_hotlists_tbl.Delete(
+             cnxn, user_id=user_id, where=[('viewed < ', [cut_off_date])],
+             commit=commit)
+
 
   def UpdateUserSettings(
       self, cnxn, user_id, user, notify=None, notify_starred=None,
