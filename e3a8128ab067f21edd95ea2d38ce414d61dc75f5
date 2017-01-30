@@ -1,0 +1,123 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9a6d259c_ebc12dcb",
+        "filename": "recipes/recipes/android_docker_image_builder.expected/failed image deletion.json",
+        "patchSetId": 1
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1148599
+      },
+      "writtenOn": "2017-01-30T18:44:26Z",
+      "side": 1,
+      "message": "Do you want this test case to still try to push an image?\n\nIf you want, you can add something like\n\napi.post_process(DidNotRun(\u0027Push Image\u0027))\n\nto the test, and recipes will assert that a step named \u0027Push image\u0027 didn\u0027t run.\n\nExample usage here: https://cs.chromium.org/chromium/build/scripts/slave/recipes/chromium.py?q\u003dchromium.py\u0026sq\u003dpackage:chromium\u0026ssfr\u003d1\u0026l\u003d914",
+      "revId": "e3a8128ab067f21edd95ea2d38ce414d61dc75f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "79a0346f_dbc8b3c4",
+        "filename": "recipes/recipes/android_docker_image_builder.expected/unknown_version.json",
+        "patchSetId": 1
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1148599
+      },
+      "writtenOn": "2017-01-30T18:44:26Z",
+      "side": 1,
+      "message": "Similarly, for here, you can do something like\n\napi.post_process(Filter(\u0027Get docker version\u0027))\n\nso that this expectation file only changes if the \u0027Get docker version\u0027 step logic changes.\n\nUp to you",
+      "revId": "e3a8128ab067f21edd95ea2d38ce414d61dc75f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1df5c2fb_0a378c42",
+        "filename": "recipes/recipes/android_docker_image_builder.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1148599
+      },
+      "writtenOn": "2017-01-30T18:44:26Z",
+      "side": 1,
+      "message": "Could you add a FIXME of like making a docker recipe module? It\u0027s probably overkill here, but I could see one being useful in the future.",
+      "revId": "e3a8128ab067f21edd95ea2d38ce414d61dc75f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "661faf1b_e2e9d241",
+        "filename": "recipes/recipes/android_docker_image_builder.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1148599
+      },
+      "writtenOn": "2017-01-30T18:44:26Z",
+      "side": 1,
+      "message": "Is there any way to package docker and upload it to cipd? Or something?\n\nI\u0027m not an expert on that, so maybe this is fine as is.",
+      "revId": "e3a8128ab067f21edd95ea2d38ce414d61dc75f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a6e8e8b2_a2217e0e",
+        "filename": "recipes/recipes/android_docker_image_builder.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1148599
+      },
+      "writtenOn": "2017-01-30T18:44:26Z",
+      "side": 1,
+      "message": "This is just to display, right",
+      "revId": "e3a8128ab067f21edd95ea2d38ce414d61dc75f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5221cb4a_c0bd8c4a",
+        "filename": "recipes/recipes/android_docker_image_builder.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1148599
+      },
+      "writtenOn": "2017-01-30T18:44:26Z",
+      "side": 1,
+      "message": "Generally, we discourage parsing stdout for steps. Not sure if it\u0027s possible to make docker output json to a file somewhere, but in a quick glance we can\u0027t. So ¯\\_(ツ)_/¯",
+      "revId": "e3a8128ab067f21edd95ea2d38ce414d61dc75f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c6b0b02e_ebbdd797",
+        "filename": "recipes/recipes/android_docker_image_builder.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1148599
+      },
+      "writtenOn": "2017-01-30T18:44:26Z",
+      "side": 1,
+      "message": "go/stiptime? or does it require a specific format.",
+      "revId": "e3a8128ab067f21edd95ea2d38ce414d61dc75f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
