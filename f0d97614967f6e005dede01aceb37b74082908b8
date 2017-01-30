@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "269d1775_eb5fa2e6",
+        "filename": "appengine/monorail/services/spam_svc.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 291,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2017-01-30T23:52:18Z",
+      "side": 1,
+      "message": "It would help to add another field to this dict indicating that it was a phrase match and not the classifier that caught it. This way we can differentiate from classifer verdicts. Also we should update the SpamVerdict table\u0027s reason enum to include a value for \u0027phrasematch\u0027, and actually set it.",
+      "revId": "f0d97614967f6e005dede01aceb37b74082908b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
