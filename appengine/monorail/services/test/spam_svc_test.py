@@ -291,6 +291,17 @@ class SpamServiceTest(unittest.TestCase):
         'test@chromium.org')
     self.assertEqual('ham', res['outputLabel'])
 
+  def testClassifyIssue_SpamPhrase(self):
+    issue = fake.MakeTestIssue(
+        project_id=789, local_id=1, reporter_id=111L, owner_id=456,
+        summary='www.hd' + 'dom.net', status='Live', issue_id=78901)
+    # Note that _predict() is never called on known-spam phrase match.
+
+    comment_pb = tracker_pb2.IssueComment()
+    comment_pb.content = 'some comment body'
+    res = self.spam_service.ClassifyIssue(issue, comment_pb, 'test@test.com')
+    self.assertEqual('spam', res['outputLabel'])
+
   def testClassifyComment_spam(self):
     self.spam_service._predict = lambda body: (
         {'outputLabel': 'spam'})
@@ -321,3 +332,10 @@ class SpamServiceTest(unittest.TestCase):
     res = self.spam_service.ClassifyComment('this is spam',
         'test@chromium.org')
     self.assertEqual('ham', res['outputLabel'])
+
+  def testClassifyComment_SpamPhrase(self):
+    # Note that _predict() is never called on known-spam phrase match.
+    res = self.spam_service.ClassifyComment(
+        'check out www.hd' + 'dom.net is hot',
+        'test@test.com')
+    self.assertEqual('spam', res['outputLabel'])

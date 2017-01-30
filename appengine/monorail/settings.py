@@ -298,6 +298,26 @@ spam_whitelisted_suffixes = (
 # Comments. This should be the same value that the model was trained with.
 spam_feature_hashes = 500
 
+# A list of known spam phrases that are used to detect spam before using
+# our ML model.  Phrases should be strings of lowercase words with single
+# spaces and no punctuation.
+# TODO(jrobbins): use DB table instead.
+spam_phrases = [
+  '762 8448',
+  'facebook support number',
+  'facebook customer care',
+  'facebook customer support',
+  'facebook tollfree',
+  'facebook hotline',
+  'genuine facebook',
+  'hddom net',
+  '414 4868',
+  'intuit quickbooks support',
+  'quickbooks support phone',
+  'quickbooks customer service',
+  'online customer service phone',
+  ]
+
 ratelimiting_enabled = False
 
 # Enable cost-based rate limiting. This only applies if

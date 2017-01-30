@@ -9,6 +9,7 @@
 import collections
 import httplib2
 import logging
+import re
 import settings
 import sys
 import settings
@@ -35,6 +36,8 @@ REASON_CLASSIFIER = 'classifier'
 SPAMREPORT_COLS = ['issue_id', 'reported_user_id', 'user_id']
 MANUALVERDICT_COLS = ['user_id', 'issue_id', 'is_spam', 'reason', 'project_id']
 THRESHVERDICT_COLS = ['issue_id', 'is_spam', 'reason', 'project_id']
+
+WORD_RE = re.compile(r'\w+')
 
 
 class SpamService(object):
@@ -283,6 +286,12 @@ class SpamService(object):
       logging.info('%s excempted from spam filtering', author_email)
       return result
 
+    if self._CheckSpamPhrases(issue.summary + ' ' + firstComment.content):
+      return {
+          'outputLabel': 'spam',
+          'outputMulti': [{'label': 'spam', 'score': '1.0'}]
+          }
+
     if not self.prediction_service:
       logging.error("prediction_service not initialized.")
       return result
@@ -290,7 +299,7 @@ class SpamService(object):
     features = spam_helpers.GenerateFeatures(issue.summary,
         firstComment.content, author_email, settings.spam_feature_hashes,
         settings.spam_whitelisted_suffixes)
- 
+
     remaining_retries = 3
     while remaining_retries > 0:
       try:
@@ -326,6 +335,12 @@ class SpamService(object):
       logging.info('%s excempted from spam filtering', author_email)
       return result
 
+    if self._CheckSpamPhrases(comment_content):
+      return {
+          'outputLabel': 'spam',
+          'outputMulti': [{'label': 'spam', 'score': '1.0'}]
+          }
+
     if not self.prediction_service:
       logging.error("prediction_service not initialized.")
       return result
@@ -350,6 +365,16 @@ class SpamService(object):
         logging.error('Error calling prediction API: %s' % sys.exc_info()[0])
 
     return result
+
+  def _CheckSpamPhrases(self, content):
+    """Return True if the given content contains a known-spam string."""
+    word_string = ' '.join(WORD_RE.findall(content.lower()))
+    # TODO(jrobbins): Implement new DB table instead.
+    for phrase in settings.spam_phrases:
+      if phrase in word_string:
+        logging.info('Detected spam phrase: %r in %r', phrase, word_string)
+        return True
+    return False
 
   def GetModerationQueue(
       self, cnxn, _issue_service, project_id, offset=0, limit=10):
