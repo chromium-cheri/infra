@@ -70,6 +70,23 @@
     },
     {
       "key": {
+        "uuid": "ec033eaf_2bb8673f",
+        "filename": "recipes/recipes/android_docker_image_builder.expected/unknown_version.json",
+        "patchSetId": 1
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1148599
+      },
+      "writtenOn": "2017-01-30T19:20:06Z",
+      "side": 1,
+      "message": "Ack",
+      "revId": "e3a8128ab067f21edd95ea2d38ce414d61dc75f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1df5c2fb_0a378c42",
         "filename": "recipes/recipes/android_docker_image_builder.py",
         "patchSetId": 1
@@ -98,6 +115,23 @@
       "writtenOn": "2017-01-30T19:14:45Z",
       "side": 1,
       "message": "Yeah, I thought about it, but it didn\u0027t seem worth it.",
+      "revId": "e3a8128ab067f21edd95ea2d38ce414d61dc75f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "303d9fbf_2b30b999",
+        "filename": "recipes/recipes/android_docker_image_builder.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1148599
+      },
+      "writtenOn": "2017-01-30T19:20:06Z",
+      "side": 1,
+      "message": "Ack",
       "revId": "e3a8128ab067f21edd95ea2d38ce414d61dc75f5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -138,6 +172,23 @@
     },
     {
       "key": {
+        "uuid": "54142b66_ab60e5c9",
+        "filename": "recipes/recipes/android_docker_image_builder.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1148599
+      },
+      "writtenOn": "2017-01-30T19:20:06Z",
+      "side": 1,
+      "message": "Ack",
+      "revId": "e3a8128ab067f21edd95ea2d38ce414d61dc75f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a6e8e8b2_a2217e0e",
         "filename": "recipes/recipes/android_docker_image_builder.py",
         "patchSetId": 1
@@ -166,6 +217,23 @@
       "writtenOn": "2017-01-30T19:14:45Z",
       "side": 1,
       "message": "Yeah, figured it wouldn\u0027t hurt",
+      "revId": "e3a8128ab067f21edd95ea2d38ce414d61dc75f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f7cb334b_49ecc982",
+        "filename": "recipes/recipes/android_docker_image_builder.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1148599
+      },
+      "writtenOn": "2017-01-30T19:20:06Z",
+      "side": 1,
+      "message": "Ack",
       "revId": "e3a8128ab067f21edd95ea2d38ce414d61dc75f5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -206,6 +274,23 @@
     },
     {
       "key": {
+        "uuid": "f0c50392_9108d849",
+        "filename": "recipes/recipes/android_docker_image_builder.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1148599
+      },
+      "writtenOn": "2017-01-30T19:20:06Z",
+      "side": 1,
+      "message": "Ack",
+      "revId": "e3a8128ab067f21edd95ea2d38ce414d61dc75f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c6b0b02e_ebbdd797",
         "filename": "recipes/recipes/android_docker_image_builder.py",
         "patchSetId": 1
@@ -234,6 +319,23 @@
       "writtenOn": "2017-01-30T19:14:45Z",
       "side": 1,
       "message": "Can\u0027t have the colon character (\u0027:\u0027)\nDocker parses that as a tag delimiter.",
+      "revId": "e3a8128ab067f21edd95ea2d38ce414d61dc75f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3056eb7a_4e81df99",
+        "filename": "recipes/recipes/android_docker_image_builder.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1148599
+      },
+      "writtenOn": "2017-01-30T19:20:06Z",
+      "side": 1,
+      "message": "Ack",
       "revId": "e3a8128ab067f21edd95ea2d38ce414d61dc75f5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
