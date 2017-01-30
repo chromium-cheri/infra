@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cc0a2268_81101e22",
+        "filename": "appengine/monorail/services/spam_svc.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 262,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2017-01-30T23:25:43Z",
+      "side": 1,
+      "message": "Oh FFS. This typo must have been the problem! Looks like it was introduced in https://chromium.googlesource.com/infra/infra/+/82dd8fad920fd3a8580a8e286cd6938846df0303%5E%21/appengine/monorail/services/spam_svc.py and has been there since it was introduced in May.",
+      "range": {
+        "startLine": 262,
+        "startChar": 39,
+        "endLine": 262,
+        "endChar": 40
+      },
+      "revId": "476e963a170537ced0a72886f2010c32e26d52e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
