@@ -193,12 +193,14 @@
           key: 'foo',
           snoozed: false,
           opened: false,
+          comments: [],
         });
 
       assert.deepEqual(element.computeAnnotation(annotations, {key: 'baz'}), {
           key: 'baz',
           snoozed: false,
           opened: true,
+          comments: [],
         });
 
       annotations.foo.snoozeTime = 200;
@@ -206,6 +208,7 @@
           key: 'foo',
           snoozed: true,
           opened: false,
+          comments: [],
         });
 
       assert.deepEqual(element.computeAnnotation(annotations, {key: 'bar'}), {
@@ -213,6 +216,7 @@
           bugs:['bar'],
           snoozed: false,
           opened: false,
+          comments: [],
         });
     });
   });
