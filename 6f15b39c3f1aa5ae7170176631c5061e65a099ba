@@ -71,6 +71,23 @@
     },
     {
       "key": {
+        "uuid": "89898379_70a61227",
+        "filename": "appengine/cr-buildbucket/service.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2017-01-31T20:40:20Z",
+      "side": 1,
+      "message": "Just read that this was a review suggestion (my second paragraph)... so never mind that.",
+      "revId": "6f15b39c3f1aa5ae7170176631c5061e65a099ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "aadb2312_a2fc2b62",
         "filename": "appengine/cr-buildbucket/service.py",
         "patchSetId": 7
