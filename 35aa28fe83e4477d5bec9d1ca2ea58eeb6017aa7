@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "df8e2be0_a0cb5661",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/elements/som-annotation-manager-behavior.html",
+        "patchSetId": 1
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2017-01-31T15:46:33Z",
+      "side": 1,
+      "message": "could this also be done with Array.filter?",
+      "revId": "35aa28fe83e4477d5bec9d1ca2ea58eeb6017aa7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5928e051_74df19da",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/elements/som-annotation-manager-behavior.html",
+        "patchSetId": 1
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2017-01-31T15:46:33Z",
+      "side": 1,
+      "message": "declare and decrement dateCutoff prior to entering this loop.",
+      "revId": "35aa28fe83e4477d5bec9d1ca2ea58eeb6017aa7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
