@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e49f0466_e33c39f8",
+        "filename": "appengine/cr-buildbucket/service.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-01-31T18:43:23Z",
+      "side": 1,
+      "message": "this can be just `custom_tags` which is simpler and may make less allocations",
+      "range": {
+        "startLine": 96,
+        "startChar": 27,
+        "endLine": 96,
+        "endChar": 50
+      },
+      "revId": "94ac85a51fffd6ca83c994d9936a49bffba072f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dcc888c6_15548dbf",
+        "filename": "appengine/cr-buildbucket/service.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-01-31T18:43:23Z",
+      "side": 1,
+      "message": "using a set would be more efficient",
+      "range": {
+        "startLine": 97,
+        "startChar": 24,
+        "endLine": 97,
+        "endChar": 25
+      },
+      "revId": "94ac85a51fffd6ca83c994d9936a49bffba072f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "84e7f26f_a84cbb1a",
+        "filename": "appengine/cr-buildbucket/service.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-01-31T18:43:23Z",
+      "side": 1,
+      "message": "i already started this CL and it raises errors.InvalidInputError if\n1) user-supplied tags specify different values of builder, or\n2) builder tag is user-supplied and different from the builder name in parameters\nlet\u0027s implement them in your CL and land it",
+      "revId": "94ac85a51fffd6ca83c994d9936a49bffba072f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
