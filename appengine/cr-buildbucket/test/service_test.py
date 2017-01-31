@@ -128,6 +128,40 @@ class BuildBucketServiceTest(testing.AppengineTestCase):
     with self.assertRaises(auth.AuthorizationError):
       service.add(self.test_build.bucket)
 
+  def test_validate_tags_none(self):
+    self.assertIsNone(service.validate_tags(None))
+
+  def test_validate_tags_nonlist(self):
+    with self.assertRaises(errors.InvalidInputError):
+      service.validate_tags('tag:value')
+
+  def test_validate_tags_nonstring(self):
+    with self.assertRaises(errors.InvalidInputError):
+      service.validate_tags(['tag:value', 123456])
+
+  def test_validate_tags_no_colon(self):
+    with self.assertRaises(errors.InvalidInputError):
+      service.validate_tags(['tag,value'])
+
+  def test_calculate_auto_tags_none(self):
+    self.assertIsNone(service.calculate_auto_tags({'foo': 123}))
+
+  def test_calculate_auto_tags(self):
+    actual = service.calculate_auto_tags({'builder_name': 'foo'})
+    self.assertEqual(actual, ['builder:foo'])
+
+  def test_merge_tags_none_none(self):
+    actual = service.merge_tags(None, None)
+    self.assertEqual(actual, [])
+
+  def test_merge_tags(self):
+    actual = service.merge_tags(['tag1:v1'], ['tag2:v2'])
+    self.assertEqual(sorted(actual), ['tag1:v1', 'tag2:v2'])
+
+  def test_merge_tags_override(self):
+    actual = service.merge_tags(['tag1:v1'], ['tag1:v3', 'tag2:v2'])
+    self.assertEqual(sorted(actual), ['tag1:v1', 'tag2:v2'])
+
   ################################### RETRY ####################################
 
   def test_retry(self):
