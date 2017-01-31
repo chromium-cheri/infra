@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9a9d3ba2_c3123ce1",
+        "filename": "appengine/findit/waterfall/flake/recursive_flake_pipeline.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 497,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-01-31T18:38:26Z",
+      "side": 1,
+      "message": "This is for no suspected build or confidence is too low, so use FOUND_UNTRIAGED directly is incorrect.\n\nsince analysis.result_status has been set in _UpdateAnalysisStatusUponCompletion, maybe you can use\n\nanalysis.result_status \u003d analysis.result_status or result_status.FOUND_UNTRIAGED",
+      "range": {
+        "startLine": 497,
+        "startChar": 47,
+        "endLine": 497,
+        "endChar": 62
+      },
+      "revId": "aa058e91515c57eb59951ba360d68c22ba7cd046",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
