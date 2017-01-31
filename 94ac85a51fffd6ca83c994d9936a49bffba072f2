@@ -25,6 +25,23 @@
     },
     {
       "key": {
+        "uuid": "626b1fcb_792f8d85",
+        "filename": "appengine/cr-buildbucket/service.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2017-01-31T18:58:45Z",
+      "side": 1,
+      "message": "Done",
+      "revId": "94ac85a51fffd6ca83c994d9936a49bffba072f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dcc888c6_15548dbf",
         "filename": "appengine/cr-buildbucket/service.py",
         "patchSetId": 2
@@ -48,6 +65,23 @@
     },
     {
       "key": {
+        "uuid": "1ab2f5f8_da285386",
+        "filename": "appengine/cr-buildbucket/service.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2017-01-31T18:58:45Z",
+      "side": 1,
+      "message": "Done",
+      "revId": "94ac85a51fffd6ca83c994d9936a49bffba072f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "84e7f26f_a84cbb1a",
         "filename": "appengine/cr-buildbucket/service.py",
         "patchSetId": 2
@@ -59,6 +93,23 @@
       "writtenOn": "2017-01-31T18:43:23Z",
       "side": 1,
       "message": "i already started this CL and it raises errors.InvalidInputError if\n1) user-supplied tags specify different values of builder, or\n2) builder tag is user-supplied and different from the builder name in parameters\nlet\u0027s implement them in your CL and land it",
+      "revId": "94ac85a51fffd6ca83c994d9936a49bffba072f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dfa806ff_fa33a35b",
+        "filename": "appengine/cr-buildbucket/service.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2017-01-31T18:58:45Z",
+      "side": 1,
+      "message": "Ok, I think I understand what you\u0027re saying, and added two raises and associated tests. PTAL.",
       "revId": "94ac85a51fffd6ca83c994d9936a49bffba072f2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
