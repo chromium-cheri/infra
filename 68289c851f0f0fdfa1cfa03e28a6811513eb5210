@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d88bb9a7_297793f9",
+        "filename": "appengine/cr-buildbucket/service.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-01-31T19:13:49Z",
+      "side": 1,
+      "message": "buildbucket never prohibited duplicated tags in general and I don\u0027t think we should start doing it suddenly. Let\u0027s check for duplicate builder tags specifically.\n\nAlso tags are considered a set, so [\u0027builder:a\u0027, \u0027builder:a\u0027] is not bad, see line 168",
+      "revId": "68289c851f0f0fdfa1cfa03e28a6811513eb5210",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c9737ff6_b9742a90",
+        "filename": "appengine/cr-buildbucket/service.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-01-31T19:13:49Z",
+      "side": 1,
+      "message": "this is not a conflict. A conflict is if values are different\n\nI think these two functions operate on a higher level of abstraction than this problem deserves. This causes complexity. Consider simplifying the whole thing by removing the concept of \"auto tags\" and work with builder concept directly",
+      "revId": "68289c851f0f0fdfa1cfa03e28a6811513eb5210",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
