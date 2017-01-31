@@ -48,6 +48,40 @@
     },
     {
       "key": {
+        "uuid": "df45983b_3374ed07",
+        "filename": "appengine/cr-buildbucket/service.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2017-01-31T21:14:57Z",
+      "side": 1,
+      "message": "Replaced with showing just the different values for builder.",
+      "revId": "6f15b39c3f1aa5ae7170176631c5061e65a099ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0ed59cb9_1464246f",
+        "filename": "appengine/cr-buildbucket/service.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2017-01-31T21:14:57Z",
+      "side": 1,
+      "message": "Done",
+      "revId": "6f15b39c3f1aa5ae7170176631c5061e65a099ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6032a6ac_501390b3",
         "filename": "appengine/cr-buildbucket/service.py",
         "patchSetId": 7
@@ -82,6 +116,23 @@
       "writtenOn": "2017-01-31T20:40:20Z",
       "side": 1,
       "message": "Just read that this was a review suggestion (my second paragraph)... so never mind that.",
+      "revId": "6f15b39c3f1aa5ae7170176631c5061e65a099ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4f971d0b_52f07119",
+        "filename": "appengine/cr-buildbucket/service.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2017-01-31T21:14:57Z",
+      "side": 1,
+      "message": "Yes, they\u0027re supposed to be the same. The buildbucket recipe module api sets them to be the same. The trigger.py script used by the trigger module simply doesn\u0027t set builder: at all.",
       "revId": "6f15b39c3f1aa5ae7170176631c5061e65a099ba",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -131,6 +182,40 @@
       "revId": "6f15b39c3f1aa5ae7170176631c5061e65a099ba",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "638045ea_d7f193c6",
+        "filename": "appengine/cr-buildbucket/service.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2017-01-31T21:14:57Z",
+      "side": 1,
+      "message": "Done",
+      "revId": "6f15b39c3f1aa5ae7170176631c5061e65a099ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2742da06_96d4acf2",
+        "filename": "appengine/cr-buildbucket/service.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2017-01-31T21:14:57Z",
+      "side": 1,
+      "message": "Done",
+      "revId": "6f15b39c3f1aa5ae7170176631c5061e65a099ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
