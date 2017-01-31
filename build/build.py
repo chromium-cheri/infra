@@ -226,6 +226,10 @@ def hacked_workspace(go_workspace, goos=None, goarch=None):
   else:
     os.environ.pop('GOARM', None)
 
+  # Support mips64.
+  if plat.startswith('mips') or os.environ.get('GOARCH') == 'mips64':
+    os.environ['GOARCH'] = 'mips64'
+
   # Debug info (DW_AT_comp_dir attribute in particular) contains current
   # working directory, which by default depends on the build directory, making
   # the build non-deterministic. 'ld' uses os.Getcwd(), and os.Getcwd()'s doc
