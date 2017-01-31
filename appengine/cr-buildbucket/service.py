@@ -86,6 +86,22 @@ def validate_tags(tags):
       raise errors.InvalidInputError('Invalid tag "%s": does not contain ":"')
 
 
+def calculate_auto_tags(parameters):
+  if parameters and parameters.get('builder_name'):
+    return ['builder:%s' % parameters.get('builder_name')]
+  return None
+
+
+def merge_tags(custom_tags, auto_tags):
+  tags = custom_tags[:] if custom_tags is not None else []
+  custom_tag_prefixes = [tag.split(':', 1)[0] for tag in custom_tags or []]
+  for tag in auto_tags or []:
+    auto_tag_prefix = tag.split(':', 1)[0]
+    if auto_tag_prefix not in custom_tag_prefixes:
+      tags.append(tag)
+  return tags
+
+
 @ndb.tasklet
 def add_async(
     bucket, tags=None, parameters=None, lease_expiration_date=None,
@@ -124,7 +140,7 @@ def add_async(
     raise errors.InvalidInputError('parameters must be a dict or None')
   validate_lease_expiration_date(lease_expiration_date)
   validate_tags(tags)
-  tags = tags or []
+  tags = merge_tags(tags, calculate_auto_tags(parameters))
 
   ctx = ndb.get_context()
   identity = auth.get_current_identity()
