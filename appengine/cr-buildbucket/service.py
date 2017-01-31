@@ -74,9 +74,23 @@ def fix_max_builds(max_builds):
   return min(MAX_RETURN_BUILDS, max_builds)
 
 
+def calculate_auto_tags(parameters):
+  if 'builder_name' in parameters:
+    return ['builder:%s' % parameters['builder_name']]
+  return None
+
+
+def merge_tags(custom_tags, auto_tags):
+  tags = custom_tags[:] if custom_tags is not None else []
+  custom_tag_prefixes = [tag.split(':', 1)[0] for tag in custom_tags or []]
+  for tag in auto_tags or []:
+    auto_tag_prefix = tag.split(':', 1)[0]
+    if auto_tag_prefix not in custom_tag_prefixes:
+      tags.append(tag)
+  return tags
+
+
 def validate_tags(tags):
-  if tags is None:
-    return
   if not isinstance(tags, list):
     raise errors.InvalidInputError('tags must be a list')
   for t in tags:
@@ -123,8 +137,8 @@ def add_async(
   if parameters is not None and not isinstance(parameters, dict):
     raise errors.InvalidInputError('parameters must be a dict or None')
   validate_lease_expiration_date(lease_expiration_date)
+  tags = merge_tags(tags, calculate_auto_tags(parameters))
   validate_tags(tags)
-  tags = tags or []
 
   ctx = ndb.get_context()
   identity = auth.get_current_identity()
