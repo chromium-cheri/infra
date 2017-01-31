@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b8a50964_d8bf100e",
+        "filename": "build/build.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2017-01-31T01:58:46Z",
+      "side": 1,
+      "message": "this is not needed, since GOARCH is naturally mips64 if the host is mips64. In fact, we can theoretically do \"GOARCH\u003d386\" on MIPS host, and this code will do the wrong thing (build MIPS variant).\n\nThis leaves us \nif os.environe.get(\u0027GOARCH\u0027) \u003d\u003d \u0027mips64\u0027:\n  os.environ[\u0027GOARCH\u0027] \u003d \u0027mips64\u0027\n\nwhich is noop",
+      "range": {
+        "startLine": 230,
+        "startChar": 5,
+        "endLine": 230,
+        "endChar": 28
+      },
+      "revId": "a05779b74c83a385099399dc78f1db2d7098b676",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
