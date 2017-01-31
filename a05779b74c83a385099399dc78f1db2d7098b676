@@ -22,6 +22,23 @@
       "revId": "a05779b74c83a385099399dc78f1db2d7098b676",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ebe2c28f_bc2b6a2c",
+        "filename": "build/build.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-01-31T02:08:15Z",
+      "side": 1,
+      "message": "Yeah I was thinking more of the \"startswith\", like mips64el or something, but w/e we\u0027ll adapt when/if we need it. Done.",
+      "revId": "a05779b74c83a385099399dc78f1db2d7098b676",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
