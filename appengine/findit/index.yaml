@@ -8,6 +8,11 @@ indexes:
   - name: build_start_time
     direction: desc
 
+- kind: WfBuild
+  properties:
+  - name: last_crawled_time
+    direction: desc
+
 - kind: WfFailureGroup
   properties:
   - name: build_failure_type
