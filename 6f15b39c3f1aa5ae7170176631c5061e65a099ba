@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e76a8210_467bac40",
+        "filename": "appengine/cr-buildbucket/service.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-01-31T20:09:28Z",
+      "side": 1,
+      "message": "I think this is unnecessary. This may become a very long exception message with the important information in the very end",
+      "range": {
+        "startLine": 107,
+        "startChar": 21,
+        "endLine": 107,
+        "endChar": 26
+      },
+      "revId": "6f15b39c3f1aa5ae7170176631c5061e65a099ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8371d84b_0cd80c99",
+        "filename": "appengine/cr-buildbucket/service.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-01-31T20:09:28Z",
+      "side": 1,
+      "message": "s/multiple/different/",
+      "range": {
+        "startLine": 107,
+        "startChar": 28,
+        "endLine": 107,
+        "endChar": 36
+      },
+      "revId": "6f15b39c3f1aa5ae7170176631c5061e65a099ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aadb2312_a2fc2b62",
+        "filename": "appengine/cr-buildbucket/service.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-01-31T20:09:28Z",
+      "side": 1,
+      "message": "s/tag/builder tag/",
+      "range": {
+        "startLine": 110,
+        "startChar": 16,
+        "endLine": 110,
+        "endChar": 20
+      },
+      "revId": "6f15b39c3f1aa5ae7170176631c5061e65a099ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9eb03b35_993b718b",
+        "filename": "appengine/cr-buildbucket/service.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-01-31T20:09:28Z",
+      "side": 1,
+      "message": "this will render as \n  set([\u0027my_builder\u0027])\nwhich is not user friendly\n\nI think this and the `builder not in values` part would be simpler if values was a list:\n  values \u003d list(set(....))",
+      "range": {
+        "startLine": 110,
+        "startChar": 21,
+        "endLine": 110,
+        "endChar": 25
+      },
+      "revId": "6f15b39c3f1aa5ae7170176631c5061e65a099ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
