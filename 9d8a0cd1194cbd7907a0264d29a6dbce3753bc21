@@ -1,0 +1,180 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "51dbd004_5dd1d89f",
+        "filename": "go/src/infra/tricium/api/admin/v1/config.proto",
+        "patchSetId": 10
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2017-02-01T18:26:53Z",
+      "side": 1,
+      "message": "The comment is not super useful, it\u0027s literally \"Implements the \u003cname\u003e \u003ctype\u003e\".\nI\u0027d recommend to just not put any as I feel this is a \"I feel bad about not putting a comment\" comment. Don\u0027t feel bad about it, not everything needs a comment.",
+      "revId": "9d8a0cd1194cbd7907a0264d29a6dbce3753bc21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "301118cd_7285de28",
+        "filename": "go/src/infra/tricium/api/admin/v1/config.proto",
+        "patchSetId": 10
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2017-02-01T18:26:53Z",
+      "side": 1,
+      "message": "I don\u0027t understand this comment.",
+      "revId": "9d8a0cd1194cbd7907a0264d29a6dbce3753bc21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "95a9d9dd_0dd028dd",
+        "filename": "go/src/infra/tricium/api/v1/config_helpers.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2017-02-01T18:26:53Z",
+      "side": 1,
+      "message": "Please keep all the methods for a struct in the same file that defines the struct.",
+      "revId": "9d8a0cd1194cbd7907a0264d29a6dbce3753bc21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "53a22bb1_cbcf8316",
+        "filename": "go/src/infra/tricium/api/v1/config_helpers_test.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2017-02-01T18:26:53Z",
+      "side": 1,
+      "message": "btw this could be put on a single line, overall it\u0027d probably be readable enough.",
+      "revId": "9d8a0cd1194cbd7907a0264d29a6dbce3753bc21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9820a3cd_07ff9c70",
+        "filename": "go/src/infra/tricium/appengine/config/init.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2017-02-01T18:26:53Z",
+      "side": 1,
+      "message": "not a fan of doing this implicitly.",
+      "revId": "9d8a0cd1194cbd7907a0264d29a6dbce3753bc21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "88816bec_368d7ada",
+        "filename": "go/src/infra/tricium/appengine/config/rpc_validate.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2017-02-01T18:26:53Z",
+      "side": 1,
+      "message": "42-43 can be put on a single line",
+      "range": {
+        "startLine": 42,
+        "startChar": 10,
+        "endLine": 42,
+        "endChar": 11
+      },
+      "revId": "9d8a0cd1194cbd7907a0264d29a6dbce3753bc21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "49728b2d_026b06c4",
+        "filename": "go/src/infra/tricium/appengine/config/rpc_validate.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2017-02-01T18:26:53Z",
+      "side": 1,
+      "message": "you could probably just return the return values from merge() directly.",
+      "revId": "9d8a0cd1194cbd7907a0264d29a6dbce3753bc21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e25b7f6d_54de3cf9",
+        "filename": "go/src/infra/tricium/appengine/config/rpc_validate.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2017-02-01T18:26:53Z",
+      "side": 1,
+      "message": "why not Flatten() as a method on Analyzer? Each item is modified independently.",
+      "revId": "9d8a0cd1194cbd7907a0264d29a6dbce3753bc21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b171db51_8c21cd91",
+        "filename": "go/src/infra/tricium/appengine/config/rpc_validate.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2017-02-01T18:26:53Z",
+      "side": 1,
+      "message": "var impls []*tricium.Impl\nno need to allocate if it\u0027s empty.",
+      "revId": "9d8a0cd1194cbd7907a0264d29a6dbce3753bc21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fd05cb63_617dd09c",
+        "filename": "go/src/infra/tricium/appengine/config/rpc_validate.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2017-02-01T18:26:53Z",
+      "side": 1,
+      "message": "keyboard dysfunction.",
+      "revId": "9d8a0cd1194cbd7907a0264d29a6dbce3753bc21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
