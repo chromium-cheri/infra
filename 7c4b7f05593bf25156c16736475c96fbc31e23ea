@@ -16,6 +16,52 @@
       "revId": "7c4b7f05593bf25156c16736475c96fbc31e23ea",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a4b43a65_be72c242",
+        "filename": "appengine/cr-buildbucket/config.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2017-02-01T03:20:14Z",
+      "side": 1,
+      "message": "nit: move this right before cfg.buckets loop (line 93), where it is used.",
+      "range": {
+        "startLine": 74,
+        "startChar": 0,
+        "endLine": 75,
+        "endChar": 22
+      },
+      "revId": "7c4b7f05593bf25156c16736475c96fbc31e23ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "49396c70_737076f9",
+        "filename": "appengine/cr-buildbucket/config.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2017-02-01T03:20:14Z",
+      "side": 1,
+      "message": "maybe also remove duplicates?",
+      "range": {
+        "startLine": 230,
+        "startChar": 6,
+        "endLine": 230,
+        "endChar": 26
+      },
+      "revId": "7c4b7f05593bf25156c16736475c96fbc31e23ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
