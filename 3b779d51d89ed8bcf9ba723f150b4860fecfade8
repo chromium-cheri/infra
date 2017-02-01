@@ -25,6 +25,23 @@
     },
     {
       "key": {
+        "uuid": "ae5b95c2_c94c9b7b",
+        "filename": "packages/infra_libs/infra_libs/ts_mon/common/metrics.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1131920
+      },
+      "writtenOn": "2017-02-01T04:42:00Z",
+      "side": 1,
+      "message": "Done",
+      "revId": "3b779d51d89ed8bcf9ba723f150b4860fecfade8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e73125d0_12728f1d",
         "filename": "packages/infra_libs/infra_libs/ts_mon/common/metrics.py",
         "patchSetId": 5
@@ -48,6 +65,23 @@
     },
     {
       "key": {
+        "uuid": "d7bf65f0_f97565ff",
+        "filename": "packages/infra_libs/infra_libs/ts_mon/common/metrics.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1131920
+      },
+      "writtenOn": "2017-02-01T04:42:00Z",
+      "side": 1,
+      "message": "Done",
+      "revId": "3b779d51d89ed8bcf9ba723f150b4860fecfade8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "be9f1f22_75a5aae8",
         "filename": "packages/infra_libs/infra_libs/ts_mon/common/metrics.py",
         "patchSetId": 5
@@ -65,6 +99,23 @@
         "endLine": 116,
         "endChar": 70
       },
+      "revId": "3b779d51d89ed8bcf9ba723f150b4860fecfade8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5bf53071_d2eb7990",
+        "filename": "packages/infra_libs/infra_libs/ts_mon/common/metrics.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1131920
+      },
+      "writtenOn": "2017-02-01T04:42:00Z",
+      "side": 1,
+      "message": "Hmm yes, here: http://shortn/_mkUQiFHHy1\nI\u0027ve added this validation here too.  Should probably also do it in the Go client.",
       "revId": "3b779d51d89ed8bcf9ba723f150b4860fecfade8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -94,6 +145,23 @@
     },
     {
       "key": {
+        "uuid": "150f96e1_dd76d889",
+        "filename": "packages/infra_libs/infra_libs/ts_mon/common/metrics.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1131920
+      },
+      "writtenOn": "2017-02-01T04:42:00Z",
+      "side": 1,
+      "message": "I\u0027m not sure this is useful, I\u0027ve just removed __eq__",
+      "revId": "3b779d51d89ed8bcf9ba723f150b4860fecfade8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "edf0fcff_fbf7bee6",
         "filename": "packages/infra_libs/infra_libs/ts_mon/common/metrics.py",
         "patchSetId": 5
@@ -114,6 +182,23 @@
       "revId": "3b779d51d89ed8bcf9ba723f150b4860fecfade8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a9815d18_871764cd",
+        "filename": "packages/infra_libs/infra_libs/ts_mon/common/metrics.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 1131920
+      },
+      "writtenOn": "2017-02-01T04:42:00Z",
+      "side": 1,
+      "message": "Done",
+      "revId": "3b779d51d89ed8bcf9ba723f150b4860fecfade8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -140,6 +225,23 @@
     },
     {
       "key": {
+        "uuid": "1b919428_289ed090",
+        "filename": "packages/infra_libs/infra_libs/ts_mon/common/metrics.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1131920
+      },
+      "writtenOn": "2017-02-01T04:42:00Z",
+      "side": 1,
+      "message": "Done",
+      "revId": "3b779d51d89ed8bcf9ba723f150b4860fecfade8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "18958e1e_fa0466c0",
         "filename": "packages/infra_libs/infra_libs/ts_mon/common/metrics.py",
         "patchSetId": 5
@@ -163,6 +265,23 @@
     },
     {
       "key": {
+        "uuid": "62ceddf7_ca96af78",
+        "filename": "packages/infra_libs/infra_libs/ts_mon/common/metrics.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 271,
+      "author": {
+        "id": 1131920
+      },
+      "writtenOn": "2017-02-01T04:42:00Z",
+      "side": 1,
+      "message": "Done",
+      "revId": "3b779d51d89ed8bcf9ba723f150b4860fecfade8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "40458497_98e0c9b6",
         "filename": "packages/infra_libs/infra_libs/ts_mon/common/metrics.py",
         "patchSetId": 5
@@ -183,6 +302,23 @@
       "revId": "3b779d51d89ed8bcf9ba723f150b4860fecfade8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5af7fad9_724df6cf",
+        "filename": "packages/infra_libs/infra_libs/ts_mon/common/metrics.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 277,
+      "author": {
+        "id": 1131920
+      },
+      "writtenOn": "2017-02-01T04:42:00Z",
+      "side": 1,
+      "message": "Done",
+      "revId": "3b779d51d89ed8bcf9ba723f150b4860fecfade8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
