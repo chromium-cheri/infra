@@ -53,9 +53,9 @@ def instrumentation_hook(name):
     duration_msec = response.elapsed.total_seconds() * 1000
 
     fields = {'name': name, 'client': 'requests'}
-    http_metrics.request_bytes.add(request_bytes, fields=fields)
-    http_metrics.response_bytes.add(response_bytes, fields=fields)
-    http_metrics.durations.add(duration_msec, fields=fields)
+    http_metrics.request_bytes.add(request_bytes, fields)
+    http_metrics.response_bytes.add(response_bytes, fields)
+    http_metrics.durations.add(duration_msec, fields)
 
     _update_status(name, response.status_code)
 
@@ -63,8 +63,8 @@ def instrumentation_hook(name):
 
 
 def _update_status(name, status):
-  fields = {'status': status, 'name': name, 'client': 'requests'}
-  http_metrics.response_status.increment(fields=fields)
+  http_metrics.response_status.increment(
+      {'status': status, 'name': name, 'client': 'requests'})
 
 
 def _wrap(method, name, url, *args, **kwargs):
