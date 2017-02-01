@@ -88,6 +88,7 @@ func update(c context.Context) error {
 
 	file, status, staleness, err := loadFile(c, filepath.Join(usr.HomeDir, fileName))
 	metricReadStatus.Set(c, string(status))
+	metricSecondsStale.Set(c, staleness)
 	if status == notFound {
 		// Don't log an error message if the file wasn't found - this is the
 		// usual case on most machines.
@@ -97,7 +98,6 @@ func update(c context.Context) error {
 		return err
 	}
 
-	metricSecondsStale.Set(c, staleness)
 	updateFromFile(c, file)
 	return nil
 }
