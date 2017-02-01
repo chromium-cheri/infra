@@ -1,0 +1,188 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d12040fa_7b6c388d",
+        "filename": "packages/infra_libs/infra_libs/ts_mon/common/metrics.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2017-02-01T03:47:41Z",
+      "side": 1,
+      "message": "nit: consider using class attributes, it will be more pythonic (and eat less memory, but it\u0027s peanuts):\n\nclass Field(object):\n  allowed_python_types \u003d ()\n  v1_type \u003d None\n  v2_type \u003d None\n\n  def __init__(self, name):\n    self.name \u003d name\n\n  def validate_value(...): ...\n\n\nclass StringField(Field):\n  allowed_python_types \u003d (basestring,)\n  v1_type \u003d metrics_pb2.MetricsField.STRING\n  v2_type \u003d new_metrics_pb2.MetricsDataSet.MetricFieldDescriptor.STRING",
+      "range": {
+        "startLine": 35,
+        "startChar": 44,
+        "endLine": 37,
+        "endChar": 67
+      },
+      "revId": "3b779d51d89ed8bcf9ba723f150b4860fecfade8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e73125d0_12728f1d",
+        "filename": "packages/infra_libs/infra_libs/ts_mon/common/metrics.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2017-02-01T03:47:41Z",
+      "side": 1,
+      "message": "I think we should make it required, so old code breaks at init time (when loading modules), not at runtime. I\u0027m pretty sure unit tests won\u0027t be enough to catch all old metric definitions.\n\nThis means all field-less metrics will have to be updated too to specify [] as a field_spec.",
+      "range": {
+        "startLine": 88,
+        "startChar": 40,
+        "endLine": 88,
+        "endChar": 55
+      },
+      "revId": "3b779d51d89ed8bcf9ba723f150b4860fecfade8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "be9f1f22_75a5aae8",
+        "filename": "packages/infra_libs/infra_libs/ts_mon/common/metrics.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2017-02-01T03:47:41Z",
+      "side": 1,
+      "message": "are there any restrictions on field names?",
+      "range": {
+        "startLine": 116,
+        "startChar": 60,
+        "endLine": 116,
+        "endChar": 70
+      },
+      "revId": "3b779d51d89ed8bcf9ba723f150b4860fecfade8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5ea99c1c_00a06807",
+        "filename": "packages/infra_libs/infra_libs/ts_mon/common/metrics.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2017-02-01T03:47:41Z",
+      "side": 1,
+      "message": "This shouldn\u0027t work. It compares pointers. Consider implementing __eq__ in Field class.",
+      "range": {
+        "startLine": 139,
+        "startChar": 12,
+        "endLine": 139,
+        "endChar": 49
+      },
+      "revId": "3b779d51d89ed8bcf9ba723f150b4860fecfade8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "edf0fcff_fbf7bee6",
+        "filename": "packages/infra_libs/infra_libs/ts_mon/common/metrics.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2017-02-01T03:47:41Z",
+      "side": 1,
+      "message": "use polymorphism! :)\n\nclass Field(...):\n  def populate_proto_v2(self, proto, value):\n    raise NotImplementedError()\n\nclass StringField(Field):\n  def populate_proto_v2(self, proto, value):\n    proto.string_value \u003d value\n\nOr alternatively:\n\nclass Field(...):\n  proto_v2_field \u003d None\n\n  def populate_proto_v2(self, proto, value):\n    setattr(proto, self.proto_v2_field, value)\n\nclass StringField(Field):\n  proto_v2_field \u003d \u0027string_value\u0027",
+      "range": {
+        "startLine": 226,
+        "startChar": 9,
+        "endLine": 226,
+        "endChar": 38
+      },
+      "revId": "3b779d51d89ed8bcf9ba723f150b4860fecfade8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "43d2624d_a5bf6d49",
+        "filename": "packages/infra_libs/infra_libs/ts_mon/common/metrics.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2017-02-01T03:47:41Z",
+      "side": 1,
+      "message": "same here",
+      "range": {
+        "startLine": 242,
+        "startChar": 8,
+        "endLine": 242,
+        "endChar": 12
+      },
+      "revId": "3b779d51d89ed8bcf9ba723f150b4860fecfade8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "18958e1e_fa0466c0",
+        "filename": "packages/infra_libs/infra_libs/ts_mon/common/metrics.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 271,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2017-02-01T03:47:41Z",
+      "side": 1,
+      "message": "nit: fields \u003d fields or {}",
+      "range": {
+        "startLine": 270,
+        "startChar": 4,
+        "endLine": 271,
+        "endChar": 17
+      },
+      "revId": "3b779d51d89ed8bcf9ba723f150b4860fecfade8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "40458497_98e0c9b6",
+        "filename": "packages/infra_libs/infra_libs/ts_mon/common/metrics.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 277,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2017-02-01T03:47:41Z",
+      "side": 1,
+      "message": "this is not necessary, a dict is iterable of keys already",
+      "range": {
+        "startLine": 277,
+        "startChar": 20,
+        "endLine": 277,
+        "endChar": 27
+      },
+      "revId": "3b779d51d89ed8bcf9ba723f150b4860fecfade8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
