@@ -415,6 +415,7 @@ func init() {
 	r.GET("/_cron/annotations/flush_old/", basemw, flushOldAnnotationsHandler)
 	r.GET("/_cron/annotations/refresh/", basemw, refreshAnnotationsHandler)
 	r.GET("/_cron/analyze/:tree", basemw, getAnalyzeHandler)
+	r.GET("/alertdiff/:tree", basemw, getMiloDiffHandler)
 	r.POST("/_/clientmon", basemw, postClientMonHandler)
 	r.POST("/_ah/push-handlers/milo", basemw, postMiloPubSubHandler)
 
@@ -434,6 +435,7 @@ func init() {
 	http.DefaultServeMux.Handle("/_/", r)
 	http.DefaultServeMux.Handle("/logos/", r)
 	http.DefaultServeMux.Handle("/alerts", r)
+	http.DefaultServeMux.Handle("/alertdiff/", r)
 
 	http.DefaultServeMux.Handle("/", rootRouter)
 }
