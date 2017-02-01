@@ -25,6 +25,23 @@
     },
     {
       "key": {
+        "uuid": "8b952e11_06d94326",
+        "filename": "packages/infra_libs/infra_libs/ts_mon/common/errors.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1131920
+      },
+      "writtenOn": "2017-02-01T02:30:14Z",
+      "side": 1,
+      "message": "I deleted errors_test.py because it\u0027s pretty useless, and I didn\u0027t want to add another useless test for my new exception.  All this is covered by other tests for other modules anyway.",
+      "revId": "bf8ff76aee705fd88b038c42e63a6649b51a273f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "61d58ecb_ff999277",
         "filename": "packages/infra_libs/infra_libs/ts_mon/common/errors.py",
         "patchSetId": 3
@@ -71,6 +88,23 @@
     },
     {
       "key": {
+        "uuid": "9a107f64_a46de4fa",
+        "filename": "packages/infra_libs/infra_libs/ts_mon/common/interface.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1131920
+      },
+      "writtenOn": "2017-02-01T02:30:14Z",
+      "side": 1,
+      "message": "This code can\u0027t raise errors.MonitoringError any more!",
+      "revId": "bf8ff76aee705fd88b038c42e63a6649b51a273f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "61a34a6e_64f486ad",
         "filename": "packages/infra_libs/infra_libs/ts_mon/common/interface.py",
         "patchSetId": 3
@@ -88,6 +122,23 @@
         "endLine": 172,
         "endChar": 44
       },
+      "revId": "bf8ff76aee705fd88b038c42e63a6649b51a273f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "38819a1d_329b116a",
+        "filename": "packages/infra_libs/infra_libs/ts_mon/common/interface.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1131920
+      },
+      "writtenOn": "2017-02-01T02:30:14Z",
+      "side": 1,
+      "message": "Same here - the validation that was here (and raised MonitoringError) has been moved elsewhere.",
       "revId": "bf8ff76aee705fd88b038c42e63a6649b51a273f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -114,6 +165,23 @@
       "revId": "bf8ff76aee705fd88b038c42e63a6649b51a273f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f62a72e1_88043b3b",
+        "filename": "packages/infra_libs/infra_libs/ts_mon/common/metrics.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1131920
+      },
+      "writtenOn": "2017-02-01T02:30:14Z",
+      "side": 1,
+      "message": "I\u0027ve changed the getters and setters back to accepting dicts of fields.  I still prefer passing a list of Field subclasses here though.",
+      "revId": "bf8ff76aee705fd88b038c42e63a6649b51a273f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
