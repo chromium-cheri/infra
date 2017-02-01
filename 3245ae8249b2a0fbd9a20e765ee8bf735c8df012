@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9638be34_6497a1b9",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/analyze.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1148599
+      },
+      "writtenOn": "2017-02-01T18:25:23Z",
+      "side": 1,
+      "message": "return after this line?",
+      "revId": "3245ae8249b2a0fbd9a20e765ee8bf735c8df012",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5b30dd0a_f77558df",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/analyze_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1148599
+      },
+      "writtenOn": "2017-02-01T18:25:23Z",
+      "side": 1,
+      "message": "The usual style with Convey tests (I think) is to have something like\n\nConvey(\"MiloDiffhandler\", t, func() {\n\n})\n\nAnd then put everything in that. That mainly means you both don\u0027t have to put t in every convey, and it shows up a bit nicer on the UI.\n\nUp to you though.",
+      "revId": "3245ae8249b2a0fbd9a20e765ee8bf735c8df012",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "630eb641_1843e9b4",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/analyze_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1148599
+      },
+      "writtenOn": "2017-02-01T18:25:23Z",
+      "side": 1,
+      "message": "You can extract some of this common logic into the stuff above this.",
+      "range": {
+        "startLine": 190,
+        "startChar": 0,
+        "endLine": 193,
+        "endChar": 4
+      },
+      "revId": "3245ae8249b2a0fbd9a20e765ee8bf735c8df012",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "844505b3_39c73cf2",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 418,
+      "author": {
+        "id": 1148599
+      },
+      "writtenOn": "2017-02-01T18:25:23Z",
+      "side": 1,
+      "message": "shouldn\u0027t this require auth, since it allows people to see alert json? Also, this isn\u0027t nonpublic, is it?",
+      "revId": "3245ae8249b2a0fbd9a20e765ee8bf735c8df012",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
