@@ -22,6 +22,23 @@
       "revId": "ca87d108b5b03b78ee4f2966f994bd0dbd522e02",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2bb4fffb_3b733f8b",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/Makefile",
+        "patchSetId": 1
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1148599
+      },
+      "writtenOn": "2017-02-01T00:20:53Z",
+      "side": 1,
+      "message": "Yes. It\u0027s in the commit message (just added it).",
+      "revId": "ca87d108b5b03b78ee4f2966f994bd0dbd522e02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
