@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "73a52075_c2e39a2d",
+        "filename": "packages/infra_libs/infra_libs/httplib2_utils.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2017-02-01T23:52:24Z",
+      "side": 1,
+      "message": "can we avoid this?.. It makes an HTTP call just to build this string: \"https://iam.googleapis.com/v1/projects/\u003cname\u003e/serviceAccounts/\u003cname\u003e:signBlob\" that is very-very unlikely to ever change between runs. \n\n(I personally think googleapiclient.discovery doesn\u0027t make ANY sense the way it is implemented. It should have been static code generator, like it\u0027s done in other languages. Instead it builds python classes at runtime based on HTTP reply. Why?! To be fancy?.. In exchange for performance and stability?.. Seems like a bad tradeoff to me.)\n\nIf you still like to use it, make sure to catch and retry HTTP 500 errors that inevitably happen inside \u0027discovery.build\u0027.\n\nWith all these discoveries and tokens, sending 1 metric takes 5 sequential HTTP calls :(",
+      "range": {
+        "startLine": 195,
+        "startChar": 20,
+        "endLine": 195,
+        "endChar": 35
+      },
+      "revId": "d170a0490009f4cc8d80047da744543cad2246a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d0ad6caa_6411f219",
+        "filename": "packages/infra_libs/infra_libs/ts_mon/common/monitors.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2017-02-01T23:52:24Z",
+      "side": 1,
+      "message": "woah, this is too broad. With this a leaked token for account with sufficient permissions can be used to update GAE apps, and launch GCE bots and so on :)\n\nTry \"https://www.googleapis.com/auth/iam\" instead.",
+      "range": {
+        "startLine": 82,
+        "startChar": 47,
+        "endLine": 82,
+        "endChar": 61
+      },
+      "revId": "d170a0490009f4cc8d80047da744543cad2246a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
