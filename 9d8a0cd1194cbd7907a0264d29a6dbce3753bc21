@@ -36,6 +36,52 @@
     },
     {
       "key": {
+        "uuid": "3f98fe3f_0b6a4156",
+        "filename": "go/src/infra/tricium/api/admin/v1/config.proto",
+        "patchSetId": 10
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2017-02-01T23:28:46Z",
+      "side": 1,
+      "message": "FYI, luci-config has support for config validation built-in: e.g. if bad config is committed, it won\u0027t be accepted and the author will receive an email. Unfortunately:\n1) This is not implemented in luci-go version of luci-config client.\n2) This is post-commit validation, not pre-commit.\n\nSo having a separate method is still a good idea.",
+      "range": {
+        "startLine": 18,
+        "startChar": 6,
+        "endLine": 18,
+        "endChar": 14
+      },
+      "revId": "9d8a0cd1194cbd7907a0264d29a6dbce3753bc21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3b43668d_dacd2cff",
+        "filename": "go/src/infra/tricium/api/admin/v1/config.proto",
+        "patchSetId": 10
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2017-02-01T23:28:46Z",
+      "side": 1,
+      "message": "hm, I\u0027d expect also some structured errors to be returned for invalid config.\n\nFor example, here\u0027s how config validator looks like in cr-buildbucket:\nhttps://chromium.googlesource.com/infra/infra/+/master/appengine/cr-buildbucket/swarming/swarmingcfg.py#222\n\nIt collect all errors and returns them to be displayed to the user in full.\n\nCan be TODO.",
+      "range": {
+        "startLine": 36,
+        "startChar": 8,
+        "endLine": 36,
+        "endChar": 24
+      },
+      "revId": "9d8a0cd1194cbd7907a0264d29a6dbce3753bc21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "95a9d9dd_0dd028dd",
         "filename": "go/src/infra/tricium/api/v1/config_helpers.go",
         "patchSetId": 10
@@ -47,6 +93,23 @@
       "writtenOn": "2017-02-01T18:26:53Z",
       "side": 1,
       "message": "Please keep all the methods for a struct in the same file that defines the struct.",
+      "revId": "9d8a0cd1194cbd7907a0264d29a6dbce3753bc21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "884319ec_f597cae9",
+        "filename": "go/src/infra/tricium/api/v1/config_helpers.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2017-02-01T23:28:46Z",
+      "side": 1,
+      "message": "+1\n\nAlso attaching methods to proto-generated classes can turn bad. One example is https://github.com/luci/luci-go/commit/ddb0837e0b4e21c415daca7ccdb0f050f2b63927 (not the best example, but still...).\n\nConsider just making them functions.",
       "revId": "9d8a0cd1194cbd7907a0264d29a6dbce3753bc21",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -81,6 +144,23 @@
       "writtenOn": "2017-02-01T18:26:53Z",
       "side": 1,
       "message": "not a fan of doing this implicitly.",
+      "revId": "9d8a0cd1194cbd7907a0264d29a6dbce3753bc21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9121ade8_1ae4f3ae",
+        "filename": "go/src/infra/tricium/appengine/config/init.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2017-02-01T23:28:46Z",
+      "side": 1,
+      "message": "What do you mean?.. How else to do it?",
       "revId": "9d8a0cd1194cbd7907a0264d29a6dbce3753bc21",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
