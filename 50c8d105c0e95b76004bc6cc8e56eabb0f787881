@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "db0c57e3_4bded85d",
+        "filename": "packages/infra_libs/infra_libs/ts_mon/common/metrics.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 610,
+      "author": {
+        "id": 1116444
+      },
+      "writtenOn": "2017-02-02T01:22:09Z",
+      "side": 1,
+      "message": "The original reason for an exception was to discourage the direct use of DistributionMetric, and instead use [Non]CumulativeDistributionMetric everywhere. Unfortunately, we never cleaned it up, hence the errors and other mess.\n\nIMHO, having two explicit classes is cleaner and more explicit, rather than guessing what DistributionMetric really is (I remember forgetting it every time and thinking it\u0027s non-cumulative by default).\n\nI\u0027m fine with this change, but I also think we should just remove DistributionMetric from __init__.py, and rename all uses to the appropriate specific classes. I don\u0027t think it\u0027s any harder than this change alone, since ts_mon still needs to be rolled in all the places. We might be able to complete the cleanup with the same number of CLs. WDYT?",
+      "range": {
+        "startLine": 610,
+        "startChar": 4,
+        "endLine": 610,
+        "endChar": 30
+      },
+      "revId": "50c8d105c0e95b76004bc6cc8e56eabb0f787881",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
