@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "562d5bd5_515c56c5",
+        "filename": "appengine/findit/waterfall/flake/lookback_algorithm.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-02-02T19:26:19Z",
+      "side": 1,
+      "message": "This seems not valid for try jobs?\n\nShouldn\u0027t we return the revision of suspected build as result?",
+      "range": {
+        "startLine": 85,
+        "startChar": 8,
+        "endLine": 85,
+        "endChar": 25
+      },
+      "revId": "d0fbe1871b9a793aab89457b8dd805fb4c809738",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6b08baab_915938ba",
+        "filename": "appengine/findit/waterfall/flake/lookback_algorithm.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-02-02T19:26:19Z",
+      "side": 1,
+      "message": "Remove these empty lines?",
+      "range": {
+        "startLine": 165,
+        "startChar": 0,
+        "endLine": 167,
+        "endChar": 0
+      },
+      "revId": "d0fbe1871b9a793aab89457b8dd805fb4c809738",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3496fc9f_9b168551",
+        "filename": "appengine/findit/waterfall/flake/recursive_flake_try_job_pipeline.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-02-02T19:26:19Z",
+      "side": 1,
+      "message": "To be consistent, move this to _NormalizeDataPoints?",
+      "range": {
+        "startLine": 162,
+        "startChar": 0,
+        "endLine": 163,
+        "endChar": 29
+      },
+      "revId": "d0fbe1871b9a793aab89457b8dd805fb4c809738",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
