@@ -1,0 +1,124 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a43d21d8_9234c659",
+        "filename": "appengine/findit/waterfall/flake/recursive_flake_pipeline.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-02-02T18:00:17Z",
+      "side": 1,
+      "message": "move these to config",
+      "range": {
+        "startLine": 43,
+        "startChar": 0,
+        "endLine": 45,
+        "endChar": 20
+      },
+      "revId": "8412a18ae1f5640280a1f496467c9503cfefc533",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1e2a1550_28d71253",
+        "filename": "appengine/findit/waterfall/flake/recursive_flake_pipeline.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-02-02T18:00:17Z",
+      "side": 1,
+      "message": "nit: how about rename this _RetryWithDelay?\n\nAlso, how about using exponential backoff? Though I\u0027m not sure if that really matters what the retry interval is to minimize waiting time without flooding the swarming server",
+      "range": {
+        "startLine": 226,
+        "startChar": 6,
+        "endLine": 226,
+        "endChar": 20
+      },
+      "revId": "8412a18ae1f5640280a1f496467c9503cfefc533",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "be88f598_fe34ca84",
+        "filename": "appengine/findit/waterfall/flake/recursive_flake_pipeline.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-02-02T18:00:17Z",
+      "side": 1,
+      "message": "nit: rename _BotsAvailableForTask or something?",
+      "range": {
+        "startLine": 231,
+        "startChar": 6,
+        "endLine": 231,
+        "endChar": 28
+      },
+      "revId": "8412a18ae1f5640280a1f496467c9503cfefc533",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "06064591_3848389d",
+        "filename": "appengine/findit/waterfall/flake/recursive_flake_pipeline.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 281,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-02-02T18:00:17Z",
+      "side": 1,
+      "message": "This looks a bit hacky, since technically bots aren\u0027t available (meaning it should start off peak hours, right?) it can still evaluate to true?\n\nHow about moving this logic to a separate function _ShouldStartOffPeakHours or _CanStartAsSoonAsPossible or something that does the retries and if the max number is exceeded returns whether to start now or off peak hours?",
+      "revId": "8412a18ae1f5640280a1f496467c9503cfefc533",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "99dd0359_3bc89317",
+        "filename": "appengine/findit/waterfall/flake/recursive_flake_pipeline.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 284,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-02-02T18:00:17Z",
+      "side": 1,
+      "message": "nit: how about just \"tries\" since a retry sounds like it has already been tried which is not true for the first try?",
+      "revId": "8412a18ae1f5640280a1f496467c9503cfefc533",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "87f6305c_fae258bf",
+        "filename": "appengine/findit/waterfall/swarming_util.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 607,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-02-02T18:00:17Z",
+      "side": 1,
+      "message": "nit: why not just return directly?",
+      "revId": "8412a18ae1f5640280a1f496467c9503cfefc533",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
