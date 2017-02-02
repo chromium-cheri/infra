@@ -607,7 +607,7 @@ class DistributionMetric(Metric):
     self._set(fields, target_fields, value)
 
   def is_cumulative(self):
-    raise NotImplementedError()  # Keep this class abstract.
+    return self._is_cumulative
 
 
 class CumulativeDistributionMetric(DistributionMetric):
@@ -623,9 +623,6 @@ class CumulativeDistributionMetric(DistributionMetric):
         description=description,
         units=units)
 
-  def is_cumulative(self):
-    return True
-
 
 class NonCumulativeDistributionMetric(DistributionMetric):
   """A DistributionMetric with is_cumulative set to False."""
@@ -639,9 +636,6 @@ class NonCumulativeDistributionMetric(DistributionMetric):
         fields=fields,
         description=description,
         units=units)
-
-  def is_cumulative(self):
-    return False
 
 
 class MetaMetricsDataUnits(type):

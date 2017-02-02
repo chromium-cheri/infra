@@ -745,3 +745,8 @@ class DistributionMetricTest(TestBase):
     ncd = metrics.NonCumulativeDistributionMetric('test2')
     self.assertTrue(cd.is_cumulative())
     self.assertFalse(ncd.is_cumulative())
+
+    cd = metrics.DistributionMetric('test3', is_cumulative=True)
+    ncd = metrics.DistributionMetric('test3', is_cumulative=False)
+    self.assertTrue(cd.is_cumulative())
+    self.assertFalse(ncd.is_cumulative())
