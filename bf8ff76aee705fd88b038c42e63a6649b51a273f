@@ -42,6 +42,23 @@
     },
     {
       "key": {
+        "uuid": "555082e2_91d0e93c",
+        "filename": "packages/infra_libs/infra_libs/ts_mon/common/errors.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1116444
+      },
+      "writtenOn": "2017-02-02T02:31:36Z",
+      "side": 1,
+      "message": "Well, this being Python, I like to see an explicit 100% coverage when possible, just because a silly typo is often only a runtime error. I\u0027ve had smoke tests catch those errors before (if only Python had typechecking!). My vote is still to keep this \"useless\" test just for coverage.",
+      "revId": "bf8ff76aee705fd88b038c42e63a6649b51a273f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "61d58ecb_ff999277",
         "filename": "packages/infra_libs/infra_libs/ts_mon/common/errors.py",
         "patchSetId": 3
