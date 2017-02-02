@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "15da4c2a_210eeb59",
+        "filename": "appengine/monorail/framework/expungevisitedpages.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2017-02-02T22:12:44Z",
+      "side": 1,
+      "message": "Could we rename this to \"TrimVisitedHistory\"?\n\nIn the existing code, the verb \"expunge\" was used to mean transitively deleting a business object and all of its parts, which is not what we are doing here.  And, I like the idea of using one servlet to handle all visited history rather than one just for hotlists.",
+      "revId": "06d31cb18ebe9685091f431cae196957fa16395b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7e010690_cfca2482",
+        "filename": "appengine/monorail/schema/tracker.sql",
+        "patchSetId": 12
+      },
+      "lineNbr": 270,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2017-02-02T22:12:44Z",
+      "side": 1,
+      "message": "Let\u0027s go with a more specific name here, like \"IssueVisitHistory\".",
+      "revId": "06d31cb18ebe9685091f431cae196957fa16395b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "afa58faf_78fe7674",
+        "filename": "appengine/monorail/schema/tracker.sql",
+        "patchSetId": 12
+      },
+      "lineNbr": 747,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2017-02-02T22:12:44Z",
+      "side": 1,
+      "message": "Likewise, this would be \"HotlistVisitHistory\".",
+      "revId": "06d31cb18ebe9685091f431cae196957fa16395b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
