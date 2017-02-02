@@ -91,10 +91,10 @@
     'implicit': True,  # Required by cryptography
   },
   'infra_libs': {
-    'version': '1.1.3',
+    'version': '1.1.4',
     'build': '0',
     'repo': 'infra/infra/packages/infra_libs',
-    'rev': '3ae8974686065d78f6319b7ac7638eda5859bbbe',
+    'rev': '54f1d09bf5e1e2ddb5cb712b1308642f76db0217',
   },
   'ipaddress': {
     'version': '1.0.16',
