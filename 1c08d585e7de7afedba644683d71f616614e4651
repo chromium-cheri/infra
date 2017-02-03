@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "25b28ab5_7cc73f8d",
+        "filename": "go/src/infra/tools/kitchen/cook_logdog.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2017-02-03T04:54:13Z",
+      "side": 1,
+      "message": "this will also fix the current regression of kitchen not caching oauth tokens between runs (because authOpts.SecretsDir was at some point was set to \"\").",
+      "range": {
+        "startLine": 212,
+        "startChar": 1,
+        "endLine": 212,
+        "endChar": 42
+      },
+      "revId": "1c08d585e7de7afedba644683d71f616614e4651",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "336922d4_62ab4891",
+        "filename": "go/src/infra/tools/kitchen/cook_logdog.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2017-02-03T04:54:13Z",
+      "side": 1,
+      "message": "I\u0027m planning to remove automatic \"sniffing\" for GCE in common/auth. It is weird for our mixed environment where many machines do not run on GCE.\n\nClients of commn/auth would have to do the check themselves, like is done here. (There\u0027ll probably be also an CLI option).",
+      "range": {
+        "startLine": 220,
+        "startChar": 2,
+        "endLine": 220,
+        "endChar": 42
+      },
+      "revId": "1c08d585e7de7afedba644683d71f616614e4651",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "51eaefbe_96106df8",
+        "filename": "go/src/infra/tools/logdog/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2017-02-03T04:54:13Z",
+      "side": 1,
+      "message": "see, didn\u0027t forget :P",
+      "range": {
+        "startLine": 23,
+        "startChar": 2,
+        "endLine": 23,
+        "endChar": 20
+      },
+      "revId": "1c08d585e7de7afedba644683d71f616614e4651",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
