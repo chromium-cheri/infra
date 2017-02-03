@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4b58284e_9b5f6f16",
+        "filename": "appengine/monorail/templates/tracker/add-to-hotlist-dialog.ezt",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1115899
+      },
+      "writtenOn": "2017-02-03T22:18:16Z",
+      "side": 1,
+      "message": "This is great but you probably want this to be lower case:\n\n\u003clabel for\u003d\"cb_hotlist_[user_hotlists.hotlist_id]\"\u003e[user_hotlists.name]\u003c/label\u003e\n\nI was using upper-case to identify the element in the report, my bad!",
+      "range": {
+        "startLine": 10,
+        "startChar": 33,
+        "endLine": 10,
+        "endChar": 38
+      },
+      "revId": "1c8928225c6fc531dbbec72623c0d753ad3d0871",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
