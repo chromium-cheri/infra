@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "99eafb91_988d7924",
+        "filename": "appengine/findit/waterfall/flake/recursive_flake_pipeline.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 277,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-02-03T23:32:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "17ee82bc_12ed24ca",
+      "revId": "56f90ad8b65dd26151570b46f64e9062f1c3bcc4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c9aff058_96a9b06e",
         "filename": "appengine/findit/waterfall/flake/recursive_flake_pipeline.py",
         "patchSetId": 4
@@ -36,6 +54,24 @@
         "endLine": 292,
         "endChar": 35
       },
+      "revId": "56f90ad8b65dd26151570b46f64e9062f1c3bcc4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "25e84f06_ed2434d5",
+        "filename": "appengine/findit/waterfall/flake/recursive_flake_pipeline.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 292,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-02-03T23:32:36Z",
+      "side": 1,
+      "message": "I prefer enqueueing a new task (use start) instead of keeping the task(use sleep) to minimize latency.",
+      "parentUuid": "c9aff058_96a9b06e",
       "revId": "56f90ad8b65dd26151570b46f64e9062f1c3bcc4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
