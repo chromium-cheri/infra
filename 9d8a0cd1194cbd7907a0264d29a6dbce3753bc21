@@ -290,6 +290,24 @@
     },
     {
       "key": {
+        "uuid": "af344d89_90950298",
+        "filename": "go/src/infra/tricium/appengine/config/init.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2017-02-03T20:55:01Z",
+      "side": 1,
+      "message": "I meant as public function that returns a router, but I don\u0027t mind.",
+      "parentUuid": "a1ceffe0_90d26f43",
+      "revId": "9d8a0cd1194cbd7907a0264d29a6dbce3753bc21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "88816bec_368d7ada",
         "filename": "go/src/infra/tricium/appengine/config/rpc_validate.go",
         "patchSetId": 10
