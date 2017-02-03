@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "17ee82bc_12ed24ca",
+        "filename": "appengine/findit/waterfall/flake/recursive_flake_pipeline.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 277,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-02-03T22:07:38Z",
+      "side": 1,
+      "message": "nit: I think the indentation here should have the if statement align with the ( above?",
+      "revId": "56f90ad8b65dd26151570b46f64e9062f1c3bcc4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c9aff058_96a9b06e",
+        "filename": "appengine/findit/waterfall/flake/recursive_flake_pipeline.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 292,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-02-03T22:07:38Z",
+      "side": 1,
+      "message": "This still seems hacky that we check for retries maxing out. How about a function that simply returns start now vs start later?\n\ninstead of _RetryWithDelay doing .start(), how about just do sleep? (And rename accordingly)\n\nThen:\n\ndef _CanStartAnalysisImmediatelyWithRetry(self, retries):\n  while retries \u003e 0:\n     can_start_analysis \u003d self._BotsAvailable(...)\n     if can_start_analysis:\n        return True\n     _RetryWithDelay(retries) # actually just waits, doesn\u0027t actually call start()\n     retries -\u003d 1\n  return False\n\n...\ncan_start_analysis \u003d _CanStartAnalysisImmediately()\n\nif can_start_analysis:\n  pipeline_job.target ...\n  pipeline_job.start()\nelse:\n  pipeline_job._StartOffPstPeakHours(\n...",
+      "range": {
+        "startLine": 292,
+        "startChar": 19,
+        "endLine": 292,
+        "endChar": 35
+      },
+      "revId": "56f90ad8b65dd26151570b46f64e9062f1c3bcc4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
