@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "af3dfa39_9b689b62",
+        "filename": "infra/services/android_docker/usb_device.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1181690
+      },
+      "writtenOn": "2017-02-03T20:53:19Z",
+      "side": 1,
+      "message": "Yeah, we should either make this case work or raise an exception.",
+      "revId": "64f2bb288cefc6e1cde393ccf298a5940ac2e34c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
