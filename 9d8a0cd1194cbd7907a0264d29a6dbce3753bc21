@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "cedd0f52_0edd5800",
+        "filename": "go/src/infra/tricium/api/admin/v1/config.proto",
+        "patchSetId": 10
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1159394
+      },
+      "writtenOn": "2017-02-03T14:26:56Z",
+      "side": 1,
+      "message": "Removed :)",
+      "parentUuid": "51dbd004_5dd1d89f",
+      "revId": "9d8a0cd1194cbd7907a0264d29a6dbce3753bc21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "301118cd_7285de28",
         "filename": "go/src/infra/tricium/api/admin/v1/config.proto",
         "patchSetId": 10
@@ -30,6 +48,24 @@
       "writtenOn": "2017-02-01T18:26:53Z",
       "side": 1,
       "message": "I don\u0027t understand this comment.",
+      "revId": "9d8a0cd1194cbd7907a0264d29a6dbce3753bc21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "297aadc0_c339cda0",
+        "filename": "go/src/infra/tricium/api/admin/v1/config.proto",
+        "patchSetId": 10
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1159394
+      },
+      "writtenOn": "2017-02-03T14:26:56Z",
+      "side": 1,
+      "message": "I\u0027d like this RPC to be accessible to users, directly or indirectly. Indirectly via luci-config if that is the best option.\nUpdating the comment.",
+      "parentUuid": "301118cd_7285de28",
       "revId": "9d8a0cd1194cbd7907a0264d29a6dbce3753bc21",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -59,6 +95,24 @@
     },
     {
       "key": {
+        "uuid": "d363c5d5_4ebaa262",
+        "filename": "go/src/infra/tricium/api/admin/v1/config.proto",
+        "patchSetId": 10
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1159394
+      },
+      "writtenOn": "2017-02-03T14:26:56Z",
+      "side": 1,
+      "message": "I was hoping to connect this to luci-config and/or make it available to users directly. Given the merge semantics of the config, validation would be very useful for users. Also, when I was initially discussing luci-config with nodir I got the impression that the validation could be done elsewhere, for instance, via an RPC.",
+      "parentUuid": "3f98fe3f_0b6a4156",
+      "revId": "9d8a0cd1194cbd7907a0264d29a6dbce3753bc21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3b43668d_dacd2cff",
         "filename": "go/src/infra/tricium/api/admin/v1/config.proto",
         "patchSetId": 10
@@ -76,6 +130,24 @@
         "endLine": 36,
         "endChar": 24
       },
+      "revId": "9d8a0cd1194cbd7907a0264d29a6dbce3753bc21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "21019342_a7c9ef1d",
+        "filename": "go/src/infra/tricium/api/admin/v1/config.proto",
+        "patchSetId": 10
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1159394
+      },
+      "writtenOn": "2017-02-03T14:26:56Z",
+      "side": 1,
+      "message": "OK, adding a TODO. Currently the error is communicated as an invalid argument error message and there is no collection of errors, only first detected error.",
+      "parentUuid": "3b43668d_dacd2cff",
       "revId": "9d8a0cd1194cbd7907a0264d29a6dbce3753bc21",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -116,6 +188,23 @@
     },
     {
       "key": {
+        "uuid": "a5e0df6c_983f2a7c",
+        "filename": "go/src/infra/tricium/api/v1/config_helpers.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1159394
+      },
+      "writtenOn": "2017-02-03T14:26:56Z",
+      "side": 1,
+      "message": "With this being a proto generated type it is not possible to put the method in the same file as the struct as this is a generated file. I see Vadims point (but don\u0027t think the risk is high in this case) and have changed these methods into functions.",
+      "revId": "9d8a0cd1194cbd7907a0264d29a6dbce3753bc21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "53a22bb1_cbcf8316",
         "filename": "go/src/infra/tricium/api/v1/config_helpers_test.go",
         "patchSetId": 10
@@ -130,6 +219,23 @@
       "revId": "9d8a0cd1194cbd7907a0264d29a6dbce3753bc21",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "23cc1acc_132f77dc",
+        "filename": "go/src/infra/tricium/api/v1/config_helpers_test.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1159394
+      },
+      "writtenOn": "2017-02-03T14:26:56Z",
+      "side": 1,
+      "message": "Done",
+      "revId": "9d8a0cd1194cbd7907a0264d29a6dbce3753bc21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -167,6 +273,23 @@
     },
     {
       "key": {
+        "uuid": "a1ceffe0_90d26f43",
+        "filename": "go/src/infra/tricium/appengine/config/init.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1159394
+      },
+      "writtenOn": "2017-02-03T14:26:56Z",
+      "side": 1,
+      "message": "Also wondering :)",
+      "revId": "9d8a0cd1194cbd7907a0264d29a6dbce3753bc21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "88816bec_368d7ada",
         "filename": "go/src/infra/tricium/appengine/config/rpc_validate.go",
         "patchSetId": 10
@@ -190,6 +313,24 @@
     },
     {
       "key": {
+        "uuid": "e3cb7208_56de6f05",
+        "filename": "go/src/infra/tricium/appengine/config/rpc_validate.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1159394
+      },
+      "writtenOn": "2017-02-03T14:26:56Z",
+      "side": 1,
+      "message": "Yes, you are right. Missed that one :)",
+      "parentUuid": "88816bec_368d7ada",
+      "revId": "9d8a0cd1194cbd7907a0264d29a6dbce3753bc21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "49728b2d_026b06c4",
         "filename": "go/src/infra/tricium/appengine/config/rpc_validate.go",
         "patchSetId": 10
@@ -207,6 +348,24 @@
     },
     {
       "key": {
+        "uuid": "084a6a02_a5ea9f49",
+        "filename": "go/src/infra/tricium/appengine/config/rpc_validate.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1159394
+      },
+      "writtenOn": "2017-02-03T14:26:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "49728b2d_026b06c4",
+      "revId": "9d8a0cd1194cbd7907a0264d29a6dbce3753bc21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e25b7f6d_54de3cf9",
         "filename": "go/src/infra/tricium/appengine/config/rpc_validate.go",
         "patchSetId": 10
@@ -218,6 +377,24 @@
       "writtenOn": "2017-02-01T18:26:53Z",
       "side": 1,
       "message": "why not Flatten() as a method on Analyzer? Each item is modified independently.",
+      "revId": "9d8a0cd1194cbd7907a0264d29a6dbce3753bc21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ca33cb61_3994e1aa",
+        "filename": "go/src/infra/tricium/appengine/config/rpc_validate.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1159394
+      },
+      "writtenOn": "2017-02-03T14:26:56Z",
+      "side": 1,
+      "message": "Moved to Analyzer.",
+      "parentUuid": "e25b7f6d_54de3cf9",
       "revId": "9d8a0cd1194cbd7907a0264d29a6dbce3753bc21",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -241,6 +418,24 @@
     },
     {
       "key": {
+        "uuid": "d1b0d6a3_4430d0bc",
+        "filename": "go/src/infra/tricium/appengine/config/rpc_validate.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1159394
+      },
+      "writtenOn": "2017-02-03T14:26:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b171db51_8c21cd91",
+      "revId": "9d8a0cd1194cbd7907a0264d29a6dbce3753bc21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fd05cb63_617dd09c",
         "filename": "go/src/infra/tricium/appengine/config/rpc_validate.go",
         "patchSetId": 10
@@ -255,6 +450,24 @@
       "revId": "9d8a0cd1194cbd7907a0264d29a6dbce3753bc21",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c29a4b17_2a0eb375",
+        "filename": "go/src/infra/tricium/appengine/config/rpc_validate.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1159394
+      },
+      "writtenOn": "2017-02-03T14:26:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fd05cb63_617dd09c",
+      "revId": "9d8a0cd1194cbd7907a0264d29a6dbce3753bc21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
