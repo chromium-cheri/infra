@@ -66,6 +66,24 @@
     },
     {
       "key": {
+        "uuid": "05f1b42d_e04093ec",
+        "filename": "go/src/infra/tools/kitchen/cook_logdog.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2017-02-03T05:03:50Z",
+      "side": 1,
+      "message": "Binaries that want to automagically use GCE service account when running on GCE would have to code this manually, exactly like is done here.\n\nI\u0027ve seen only pain so far from this feature. For example, \"cipd\" when running on GCE automatically tries to use GCE service account, but doesn\u0027t when running in Golo, it causes some WTFs. Similarly at some point \"cipd\" was broken when running on GCE machines that don\u0027t have \u0027userinfo\u0027 OAuth scope. From user point of view it was seen as exact same binary without any credentials working locally, but failing on GCE.\n\nI\u0027m not sure yet. We\u0027ll also need to add (or not) sniffing of LUCI_CONTEXT[\u0027local_auth\u0027]. It is very similar to GCE metadata. I\u0027m considering maybe adding a new CLI flag like \"-auth-method\u003dgce\" or \"-auth-method\u003dluci\" or \"-auth-method\u003dauth\".",
+      "parentUuid": "90a7953b_6acd4ab2",
+      "revId": "1c08d585e7de7afedba644683d71f616614e4651",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "51eaefbe_96106df8",
         "filename": "go/src/infra/tools/logdog/main.go",
         "patchSetId": 1
