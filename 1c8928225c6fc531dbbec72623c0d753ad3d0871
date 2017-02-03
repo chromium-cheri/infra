@@ -22,6 +22,24 @@
       "revId": "1c8928225c6fc531dbbec72623c0d753ad3d0871",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bfd175e4_3c34dad6",
+        "filename": "appengine/monorail/templates/tracker/add-to-hotlist-dialog.ezt",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1167775
+      },
+      "writtenOn": "2017-02-03T22:31:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4b58284e_9b5f6f16",
+      "revId": "1c8928225c6fc531dbbec72623c0d753ad3d0871",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
