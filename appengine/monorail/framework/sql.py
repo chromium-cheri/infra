@@ -534,7 +534,7 @@ class Statement(object):
     self.offset = offset
 
   def AddWhereTerms(self, where_cond_pairs, **kwargs):
-    """Gererate a WHERE clause."""
+    """Generate a WHERE clause."""
     where_cond_pairs = where_cond_pairs or []
 
     for cond, args in where_cond_pairs:
@@ -567,6 +567,10 @@ class Statement(object):
         self.where_conds.append(col + ' ' + op + ' %s')
         self.where_args.append(val)
 
+  def AddHavingClause(self, having_clause):
+    """Save HAVING clause."""
+    assert _IsValidHavingClause(having_clause), having_clause
+    self.having_clauses.append(having_clause)
 
 def PlaceHolders(sql_args):
   """Return a comma-separated list of %s placeholders for the given args."""
@@ -605,6 +609,7 @@ TABLE_RE = _MakeRE('^{table}$')
 TAB_COL_RE = _MakeRE('^{tab_col}$')
 USE_CLAUSE_RE = _MakeRE(
     r'^USE INDEX \({column}\) USE INDEX FOR ORDER BY \({column}\)$')
+HAVING_CLAUSE_RE = _MakeRE(r'^{tab_col} {compare_op} {tab_col}$')
 COLUMN_RE_LIST = [
     TAB_COL_RE,
     _MakeRE(r'\*'),
@@ -713,6 +718,18 @@ def _IsValidColumnName(column_expr):
 
 def _IsValidUseClause(use_clause):
   return USE_CLAUSE_RE.match(use_clause)
+
+def _IsValidHavingClause(having_clause):
+  if having_clause.startswith('(') and having_clause.endswith(')'):
+    having_clause = having_clause[1:-1]
+
+  if ' OR ' in having_clause:
+    return all(_IsValidHavingClause(hc) for hc in having_clause.split(' OR '))
+
+  if ' AND ' in having_clause:
+    return all(_IsValidHavingClause(hc) for hc in having_clause.split(' AND '))
+
+  return HAVING_CLAUSE_RE.match(having_clause)
 
 
 def _IsValidJoin(join):
