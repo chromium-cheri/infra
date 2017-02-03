@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "8945133f_a492d29f",
+        "filename": "infra/services/android_docker/test/usb_device_test.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1170419
+      },
+      "writtenOn": "2017-02-03T20:35:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "96287a1c_36bc0d32",
+      "revId": "01c7a71977be0f2df7291c80e26acdd0b520210a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c43253d9_ec29c630",
         "filename": "infra/services/android_docker/usb_device.py",
         "patchSetId": 2
@@ -30,6 +48,24 @@
       "writtenOn": "2017-02-02T20:25:53Z",
       "side": 1,
       "message": "Mentioned offline: this bears striking similarity to https://codesearch.chromium.org/chromium/src/third_party/catapult/devil/devil/utils/usb_hubs.py",
+      "revId": "01c7a71977be0f2df7291c80e26acdd0b520210a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4d2e7f86_cd115908",
+        "filename": "infra/services/android_docker/usb_device.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1170419
+      },
+      "writtenOn": "2017-02-03T20:35:11Z",
+      "side": 1,
+      "message": "Indeed it does. I\u0027m beginning to regret https://chromium-review.googlesource.com/c/429450/\n\nThough, I\u0027m not sure going through the trouble of DEPSing/glyco\u0027ing/CIPDing/GSing it back into infra\u0027s virtual env is an easy \u0026 simple enough process to *just do*.\n\nAlso, that devil file deals mainly with the hubs themselves, and I\u0027m not sure that filtering on a set of whitelisted hubs here is a good idea. Of the two different hub types I\u0027ve seen (2109 and 0bda), they follow the same port list scheme (1,2,3,4.1,4.2,4.3,4.4). If a new hub type is used/labs deploys a new one, I\u0027m not quite convinced the logic here has a high chance of breaking. So I think it\u0027s fine as-is. \n\nLet me know if you disagree with any of that.",
+      "parentUuid": "c43253d9_ec29c630",
       "revId": "01c7a71977be0f2df7291c80e26acdd0b520210a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
