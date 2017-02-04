@@ -87,6 +87,24 @@
       "revId": "01c7a71977be0f2df7291c80e26acdd0b520210a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5ec3bcf8_44ebd934",
+        "filename": "infra/services/android_docker/usb_device.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1170419
+      },
+      "writtenOn": "2017-02-04T00:27:22Z",
+      "side": 1,
+      "message": "If my test cases are to be trusted, it\u0027ll throw an exception, complain in the logs, and fail to launch any containers. Any hole in hardware resources like that would be noticed, I think.",
+      "parentUuid": "02e2a3c7_cfc264b5",
+      "revId": "01c7a71977be0f2df7291c80e26acdd0b520210a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
