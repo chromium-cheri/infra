@@ -1153,6 +1153,13 @@ function ShowAddToHotlistDialog(issueRefs){
   });
   $('add-issues').addEventListener('click', function () {
     AddIssuesToHotlist(addToHotlistDialog, issueRefs)});
+  $().addEventListener('click', function () {
+    CreateNewHotlistWithIssues(issueRefs)
+  });
+}
+
+function CreateNewHotlistWithIssues(issueRefs) {
+  CS_doPost('/hosting/createHotlist.do', data);
 }
 
 function AddIssuesToHotlist(dialogBox, issueRefs) {
