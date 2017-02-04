@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4afb7416_866f20d1",
+        "filename": "appengine/monorail/framework/sql.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2017-02-04T00:49:18Z",
+      "side": 1,
+      "message": "Let\u0027s name this \"having\" and make this one follow the pattern of the earlier clause types in that it would be a list of (str, args) pairs.",
+      "revId": "9a8d88e64fd2d2ad3cfe616c678b90f1bbb201cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5bf83237_a354bc0f",
+        "filename": "appengine/monorail/framework/sql.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 461,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2017-02-04T00:49:18Z",
+      "side": 1,
+      "message": "Let\u0027s go with self.having_conds for the strings with placeholders and a separate self.having_args list for the integer constants.",
+      "revId": "9a8d88e64fd2d2ad3cfe616c678b90f1bbb201cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0ef845e7_ebd6e54f",
+        "filename": "appengine/monorail/framework/sql.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 579,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2017-02-04T00:49:18Z",
+      "side": 1,
+      "message": "Need another blank line after this so that PlaceHolders() has two blank lines above it.",
+      "revId": "9a8d88e64fd2d2ad3cfe616c678b90f1bbb201cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ba72f9cf_cd6d7541",
+        "filename": "appengine/monorail/framework/sql.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 618,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2017-02-04T00:49:18Z",
+      "side": 1,
+      "message": "I think our first usage of HAVING will be with COUNT(*) and an int constant.\nAlso, let\u0027s make it a list for easier future expansion:\nHAVING_RE_LIST \u003d [\n    _MakeRE(r\u0027^COUNT\\(\\*\\) {compare_op} {placeholder}$\u0027),\n    ]\n\nWe don\u0027t have other regexes that match int constants, instead we always pass a \"%s\" placeholder in the SQL string and then put the value in a separate array.",
+      "revId": "9a8d88e64fd2d2ad3cfe616c678b90f1bbb201cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
