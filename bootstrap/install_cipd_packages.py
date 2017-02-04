@@ -45,31 +45,31 @@ DEFAULT_CERT_FILE = os.path.join(ROOT, 'data', 'cacert.pem')
 # CIPD server round-trip lookup. This can be obtained for a given package via:
 # $ cipd resolve \
 #     infra/tools/cipd/ \
-#     -version=git_revision:9249eb05a614e65bc222ffe8f98961aa4d588bfe
+#     -version=git_revision:de76ea17e8b2e9c3da862ff9a3da87ca86b9be00
 ARCH_CONFIG_MAP = {
   ('Linux', 'x86_64'): {
     'cipd_package': 'infra/tools/cipd/linux-amd64',
-    'cipd_package_version': 'a47119c00beb49adf5533c8e3b33e2a9e19ff81a',
+    'cipd_package_version': '05c9b5c59f0641dd4605a1d8959add9517418800',
     'cipd_install_list': 'cipd_linux_amd64.txt',
   },
   ('Linux', 'x86'): {
     'cipd_package': 'infra/tools/cipd/linux-386',
-    'cipd_package_version': 'c34e0b8f9271193420ce8d914adc7bc6e1488c03',
+    'cipd_package_version': '15850efcecf36ada457f56e0dd87b0fba2f0be3e',
     'cipd_install_list': None,
   },
   ('Darwin', 'x86_64'): {
     'cipd_package': 'infra/tools/cipd/mac-amd64',
-    'cipd_package_version': 'b5800d796256b4edf0f5e0bbcb1b6f4faf8efd65',
+    'cipd_package_version': '01139aa2b567c96ff57b82b8ddb3d3aafed6da22',
     'cipd_install_list': 'cipd_mac_amd64.txt',
   },
   ('Windows', 'x86_64'): {
     'cipd_package': 'infra/tools/cipd/windows-amd64',
-    'cipd_package_version': 'e5067b7892d837e7b5ca25c5436bc8e355d044d9',
+    'cipd_package_version': '6d273a882b58b4b0032e9b2c8cd0a4ee1f395894',
     'cipd_install_list': None,
   },
   ('Windows', 'x86'): {
     'cipd_package': 'infra/tools/cipd/windows-386',
-    'cipd_package_version': '9db34b3660897c529ab10b6ad411c0428002bd2d',
+    'cipd_package_version': 'd9acb6d72ca201891975c135e89f53af9f1af792',
     'cipd_install_list': None,
   },
 }
@@ -221,7 +221,7 @@ class CipdClient(object):
     logging.debug('Installing CIPD packages from [%s] to [%s]', list_path, root)
     self.call(
         'ensure',
-        '-list', list_path,
+        '-ensure-file', list_path,
         '-root', root,
         '-service-url', self.cipd_backend.url)
 
