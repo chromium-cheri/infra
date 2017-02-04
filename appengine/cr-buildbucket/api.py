@@ -252,6 +252,7 @@ class BuildBucketApi(remote.Service):
       lease_expiration_date=parse_datetime(request.lease_expiration_ts),
       client_operation_id=request.client_operation_id,
       pubsub_callback=pubsub_callback_from_message(request.pubsub_callback),
+      retry_of=None,
     ))
     return build_to_response_message(build, include_lease_key=True)
 
@@ -282,6 +283,7 @@ class BuildBucketApi(remote.Service):
         lease_expiration_date=parse_datetime(put_req.lease_expiration_ts),
         client_operation_id=put_req.client_operation_id,
         pubsub_callback=pubsub_callback_from_message(put_req.pubsub_callback),
+        retry_of=None,
       ))
       for put_req in request.builds
     ]
