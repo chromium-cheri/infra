@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "40368da8_e1530cf9",
+        "filename": "appengine/findit/waterfall/swarming_util.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 599,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-02-04T00:16:56Z",
+      "side": 1,
+      "message": "Should we raise an exception rather than return 0 if there\u0027s an error? (And handle that from the calling side)",
+      "range": {
+        "startLine": 599,
+        "startChar": 10,
+        "endLine": 599,
+        "endChar": 11
+      },
+      "revId": "79804f3fce71112b425f428b23fd750ecdc1b775",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
