@@ -25,6 +25,24 @@
     },
     {
       "key": {
+        "uuid": "821a8269_c89bc70a",
+        "filename": "packages/infra_libs/infra_libs/httplib2_utils.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1131920
+      },
+      "writtenOn": "2017-02-06T03:26:39Z",
+      "side": 1,
+      "message": "Agreed, done.",
+      "parentUuid": "73a52075_c2e39a2d",
+      "revId": "d170a0490009f4cc8d80047da744543cad2246a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d0ad6caa_6411f219",
         "filename": "packages/infra_libs/infra_libs/ts_mon/common/monitors.py",
         "patchSetId": 2
@@ -42,6 +60,24 @@
         "endLine": 82,
         "endChar": 61
       },
+      "revId": "d170a0490009f4cc8d80047da744543cad2246a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "770f1f3f_0ba86fac",
+        "filename": "packages/infra_libs/infra_libs/ts_mon/common/monitors.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1131920
+      },
+      "writtenOn": "2017-02-06T03:26:39Z",
+      "side": 1,
+      "message": "Oops yeah /iam works, thanks.",
+      "parentUuid": "d0ad6caa_6411f219",
       "revId": "d170a0490009f4cc8d80047da744543cad2246a3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
