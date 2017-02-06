@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ec03f6e3_ebd69286",
+        "filename": "appengine/findit/findit_api.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-02-06T23:53:08Z",
+      "side": 1,
+      "message": "this can be shortened to\n\nsuspected_cls_in_result \u003d suspected_cls_in_result or []",
+      "range": {
+        "startLine": 192,
+        "startChar": 31,
+        "endLine": 192,
+        "endChar": 54
+      },
+      "revId": "c9b31ae389b4eb09f81aa1a7a1f76fbd8f959550",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f6f09621_c0c45266",
+        "filename": "appengine/findit/findit_api.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 424,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-02-06T23:53:08Z",
+      "side": 1,
+      "message": "it seems unecessary to have is_finished, why not just use heuristic_analysis.completed directly?",
+      "revId": "c9b31ae389b4eb09f81aa1a7a1f76fbd8f959550",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a39590f1_5c2eba8c",
+        "filename": "appengine/findit/findit_api.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 430,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-02-06T23:53:08Z",
+      "side": 1,
+      "message": "nit: 4 spaces",
+      "revId": "c9b31ae389b4eb09f81aa1a7a1f76fbd8f959550",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5bb34782_fc151501",
+        "filename": "appengine/findit/findit_api.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 447,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-02-06T23:53:08Z",
+      "side": 1,
+      "message": "nit: 4 spaces",
+      "revId": "c9b31ae389b4eb09f81aa1a7a1f76fbd8f959550",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
