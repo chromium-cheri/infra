@@ -25,6 +25,24 @@
     },
     {
       "key": {
+        "uuid": "4c3ce661_a88b3e7b",
+        "filename": "recipes/recipes/wpt_export.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2017-02-06T22:35:13Z",
+      "side": 1,
+      "message": "We don\u0027t have any sort of documentation page for WPT export. I can add clarification though.",
+      "parentUuid": "fdd23bb6_59eb88e6",
+      "revId": "c8a66018730ed4a61eb7dffa8c075c757b5355a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "99d9978d_3561024c",
         "filename": "recipes/recipes/wpt_export.py",
         "patchSetId": 1
@@ -48,6 +66,24 @@
     },
     {
       "key": {
+        "uuid": "d8a0abd4_5824b2ed",
+        "filename": "recipes/recipes/wpt_export.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2017-02-06T22:35:13Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "99d9978d_3561024c",
+      "revId": "c8a66018730ed4a61eb7dffa8c075c757b5355a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5e2b34b1_f5558214",
         "filename": "recipes/recipes/wpt_export.py",
         "patchSetId": 1
@@ -59,6 +95,24 @@
       "writtenOn": "2017-02-06T21:55:54Z",
       "side": 1,
       "message": "Optionally this could use the same email as is used for importing (blink-w3c-test-autoroller@chromium.org), if that\u0027s easier",
+      "revId": "c8a66018730ed4a61eb7dffa8c075c757b5355a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8fd1a026_ffdb3ff4",
+        "filename": "recipes/recipes/wpt_export.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2017-02-06T22:35:13Z",
+      "side": 1,
+      "message": "This will be the committer identity that will show up on GitHub, right? I haven\u0027t heard back about creating an email for the WPT Export GitHub bot, but maybe we can re-use that email since it already exists?",
+      "parentUuid": "8d8d7859_ba5b3a7b",
       "revId": "c8a66018730ed4a61eb7dffa8c075c757b5355a5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -88,6 +142,24 @@
     },
     {
       "key": {
+        "uuid": "5d0d3804_67458a64",
+        "filename": "recipes/recipes/wpt_export.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2017-02-06T22:35:13Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "43f23d9c_a9702e02",
+      "revId": "c8a66018730ed4a61eb7dffa8c075c757b5355a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7ad8a8af_c4a1faea",
         "filename": "recipes/recipes/wpt_export.py",
         "patchSetId": 1
@@ -105,6 +177,24 @@
         "endLine": 73,
         "endChar": 63
       },
+      "revId": "c8a66018730ed4a61eb7dffa8c075c757b5355a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ab2a9e28_282c249b",
+        "filename": "recipes/recipes/wpt_export.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2017-02-06T22:35:13Z",
+      "side": 1,
+      "message": "Got it, I still have no idea how these work",
+      "parentUuid": "7ad8a8af_c4a1faea",
       "revId": "c8a66018730ed4a61eb7dffa8c075c757b5355a5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
