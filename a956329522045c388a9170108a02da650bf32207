@@ -48,6 +48,24 @@
     },
     {
       "key": {
+        "uuid": "a4628a12_d77cccf3",
+        "filename": "appengine/cr-buildbucket/service.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-02-06T21:52:09Z",
+      "side": 1,
+      "message": "I agree that add_request function name is misleading.\n\nI like namedtuple because it is immutable, I\u0027d like to preserve this feature of AddRequest.\n\nI made AddRequest a class derived from a namedtuple, so it is still immutable, but now does not require optional fields. Also normalize() and related stuff is now inside AddRequest. I think it got better, thanks\n\nPTAL",
+      "parentUuid": "9c150556_56d07a0d",
+      "revId": "a956329522045c388a9170108a02da650bf32207",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "eaba7ba7_4a0cdfcd",
         "filename": "appengine/cr-buildbucket/service.py",
         "patchSetId": 5
@@ -68,6 +86,24 @@
       "revId": "a956329522045c388a9170108a02da650bf32207",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "06cd06de_16218a6e",
+        "filename": "appengine/cr-buildbucket/service.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-02-06T21:52:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eaba7ba7_4a0cdfcd",
+      "revId": "a956329522045c388a9170108a02da650bf32207",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
