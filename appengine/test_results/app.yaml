@@ -8,9 +8,11 @@ instance_class: F4
 handlers:
 - url: /appengine_module/components
   static_dir: appengine_module/components
+  secure: always
 
 - url: /.*
   script: appengine_module.test_results.main.app
+  secure: always
 
 - url: /internal/monitoring/upload
   script: appengine_module.test_results.main.app
