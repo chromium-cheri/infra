@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "f89da7ef_8ca6fb84",
+        "filename": "appengine/monorail/framework/expungevisitedpages.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1167775
+      },
+      "writtenOn": "2017-02-06T23:52:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "15da4c2a_210eeb59",
+      "revId": "06d31cb18ebe9685091f431cae196957fa16395b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7e010690_cfca2482",
         "filename": "appengine/monorail/schema/tracker.sql",
         "patchSetId": 12
@@ -33,6 +51,24 @@
       "revId": "06d31cb18ebe9685091f431cae196957fa16395b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "24858c89_289c0f85",
+        "filename": "appengine/monorail/schema/tracker.sql",
+        "patchSetId": 12
+      },
+      "lineNbr": 270,
+      "author": {
+        "id": 1167775
+      },
+      "writtenOn": "2017-02-06T23:52:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7e010690_cfca2482",
+      "revId": "06d31cb18ebe9685091f431cae196957fa16395b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "ddd94176_327cc7b0",
+        "filename": "appengine/monorail/schema/tracker.sql",
+        "patchSetId": 12
+      },
+      "lineNbr": 747,
+      "author": {
+        "id": 1167775
+      },
+      "writtenOn": "2017-02-06T23:52:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "afa58faf_78fe7674",
+      "revId": "06d31cb18ebe9685091f431cae196957fa16395b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9de282bb_77206367",
         "filename": "appengine/monorail/services/user_svc.py",
         "patchSetId": 12
@@ -70,6 +124,24 @@
     },
     {
       "key": {
+        "uuid": "0e3bb5c4_e8bda202",
+        "filename": "appengine/monorail/services/user_svc.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 447,
+      "author": {
+        "id": 1167775
+      },
+      "writtenOn": "2017-02-06T23:52:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9de282bb_77206367",
+      "revId": "06d31cb18ebe9685091f431cae196957fa16395b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "97fc262b_c0ea9e8c",
         "filename": "appengine/monorail/services/user_svc.py",
         "patchSetId": 12
@@ -81,6 +153,24 @@
       "writtenOn": "2017-02-02T22:32:47Z",
       "side": 1,
       "message": "This is not scalable because this list will eventually grow to be many thousands of users, and this step will take a long time and the loop below will make the cron task run a long time.\n\nWe could make this scalable by breaking the list of users into parts, do the query with limit\u003d1000 and then remember what the highest user_id processed was, and then continue on from where we left off on the next cron task run.\n\nAnother way to do it would be to use SQL\u0027s GROUP BY and HAVING clauses.  Our sql.py file has support for GROUP BY, but you would need to add HAVING.  The call might look like:\nuser_id_rows \u003d self.recent_hotlists_tbl.Select(\n   cnxn, cols\u003d[\u0027user_id\u0027], group_by\u003d\u0027user_id\u0027, having\u003d[(\u0027COUNT(*) \u003e %s\u0027, [10])], limit\u003d1000)\nto generate an SQL statement that looks like\nSELECT user_id \nFROM RecentHotlist2User\nGROUP BY user_id\nHAVING COUNT(*) \u003e 10\nLIMIT 1000;\n\n\nIf neither of those approaches works out, we could fall back on an age limit rather than a limited number of visits.  E.g.,\nself.recent_hotlists_tbl.Delete(cnxn, where\u003d[(\u0027viewed \u003c %s\u0027, thirty_days_ago)], limit\u003d1000)  \nor just start with that and leave a TODO to go with a count-based cut off.",
+      "revId": "06d31cb18ebe9685091f431cae196957fa16395b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7e4ea98a_ff3da361",
+        "filename": "appengine/monorail/services/user_svc.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 453,
+      "author": {
+        "id": 1167775
+      },
+      "writtenOn": "2017-02-06T23:52:25Z",
+      "side": 1,
+      "message": "\u003e We could make this scalable by breaking the list of users into parts, do the query with limit\u003d1000 and then remember what the highest user_id processed was, and then continue on from where we left off on the next cron task run.\n\nDid you have something in mind for how to remember the highest processed user_id?",
+      "parentUuid": "97fc262b_c0ea9e8c",
       "revId": "06d31cb18ebe9685091f431cae196957fa16395b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
