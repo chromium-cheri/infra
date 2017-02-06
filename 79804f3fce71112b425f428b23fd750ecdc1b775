@@ -22,6 +22,24 @@
       "revId": "79804f3fce71112b425f428b23fd750ecdc1b775",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "14153964_944a5cb0",
+        "filename": "appengine/findit/waterfall/swarming_util.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 599,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-02-06T08:36:27Z",
+      "side": 1,
+      "message": "I\u0027m ok with returning 0 here, since the calling code interprets it and just tries again later. If it\u0027s returning 0 because of exceptions caught in _SendRequestToServer (as we saw from flake swarming tasks can run into quite often) ts_mon is hooked up to document those errors",
+      "parentUuid": "40368da8_e1530cf9",
+      "revId": "79804f3fce71112b425f428b23fd750ecdc1b775",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
