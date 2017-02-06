@@ -47,6 +47,13 @@ func (*mockConfigProvider) ReadConfigForRun(c context.Context, runID int64) (*ad
 	}, nil
 }
 
+type mockSwarmingAPI struct {
+}
+
+func (*mockSwarmingAPI) trigger(c context.Context, req *admin.TriggerRequest, isolate string) (string, error) {
+	return "abcdefg", nil
+}
+
 func TestTriggerRequest(t *testing.T) {
 	Convey("Test Environment", t, func() {
 		tt := &trit.Testing{}
@@ -57,7 +64,7 @@ func TestTriggerRequest(t *testing.T) {
 			err := trigger(ctx, &admin.TriggerRequest{
 				RunId:  runID,
 				Worker: "Hello",
-			}, &mockConfigProvider{})
+			}, &mockConfigProvider{}, &mockSwarmingAPI{})
 			So(err, ShouldBeNil)
 			Convey("Enqueues track request", func() {
 				So(len(tq.GetTestable(ctx).GetScheduledTasks()[common.TrackerQueue]), ShouldEqual, 1)

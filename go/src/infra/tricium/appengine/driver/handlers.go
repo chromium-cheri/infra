@@ -9,11 +9,14 @@ import (
 	"io/ioutil"
 	"net/http"
 
+	"cloud.google.com/go/pubsub"
+
 	"github.com/golang/protobuf/proto"
 	tq "github.com/luci/gae/service/taskqueue"
 	"github.com/luci/luci-go/common/logging"
 	"github.com/luci/luci-go/server/router"
 
+	"google.golang.org/api/iterator"
 	"google.golang.org/grpc"
 	"google.golang.org/grpc/codes"
 
@@ -107,5 +110,66 @@ func notifyHandler(ctx *router.Context) {
 		return
 	}
 	logging.Infof(c, "[driver] Successfully completed PubSub notify")
+	w.WriteHeader(http.StatusOK)
+}
+
+func pullHandler(ctx *router.Context) {
+	c, w := ctx.Context, ctx.Writer
+	logging.Infof(c, "[driver]: Received pull request")
+
+	client, err := pubsub.NewClient(ctx, "tricium-dev")
+	if err != nil {
+		log.Fatalf("Could not create pubsub Client: %v", err)
+	}
+
+	sub := client.Subscription("projects/tricium-dev/subscriptions/workstation-subscriber")
+	it, err := sub.Pull(ctx)
+	if err != nil {
+		logging.WithError(err).Errorf(c, "failed to pull pubsub messages: %v", err)
+		w.WriteHeader(http.StatusInternalServerError)
+		return
+	}
+	defer it.Stop()
+
+	// Consume 10 messages.
+	for i := 0; i < 10; i++ {
+		msg, err := it.Next()
+		if err == iterator.Done {
+			break
+		}
+		if err != nil {
+			logging.WithError(err).Errorf(c, "failed read pubsub message: %v", err)
+			w.WriteHeader(http.StatusInternalServerError)
+			return
+		}
+		logging.Info(ctx, "Got message: %q\n", string(msg.Data))
+		// TODO(emso) unmarshall message
+		msg.Done(true)
+	}
+	/*
+		// TODO(emso): Extract actual run ID, isolated input hash, and worker name from notification details.
+		runID := int64(1234567)
+		inputHash := "abcdefg"
+		worker := "Hello_Ubuntu14.04_x86-64"
+		// Enqueue collect request
+		b, err := proto.Marshal(&admin.CollectRequest{
+			RunId:             runID,
+			IsolatedInputHash: inputHash,
+			Worker:            worker,
+		})
+		if err != nil {
+			logging.WithError(err).Errorf(c, "failed to marshal collect request: %v", err)
+			w.WriteHeader(http.StatusBadRequest)
+			return
+		}
+		t := tq.NewPOSTTask("/driver/internal/collect", nil)
+		t.Payload = b
+		if err := tq.Add(c, common.DriverQueue, t); err != nil {
+			logging.WithError(err).Errorf(c, "failed to enqueue collect request: %v", err)
+			w.WriteHeader(http.StatusInternalServerError)
+			return
+		}
+	*/
+	logging.Infof(c, "[driver] Successfully completed PubSub pull")
 	w.WriteHeader(http.StatusOK)
 }
