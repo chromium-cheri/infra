@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fdd23bb6_59eb88e6",
+        "filename": "recipes/recipes/wpt_export.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2017-02-06T21:55:54Z",
+      "side": 1,
+      "message": "Maybe a link to documentation and clarification that this is for web-platform-tests.",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 4
+      },
+      "revId": "c8a66018730ed4a61eb7dffa8c075c757b5355a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "99d9978d_3561024c",
+        "filename": "recipes/recipes/wpt_export.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2017-02-06T21:55:54Z",
+      "side": 1,
+      "message": "After updating this, remember to remove unused recipe module dependencies",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 25
+      },
+      "revId": "c8a66018730ed4a61eb7dffa8c075c757b5355a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5e2b34b1_f5558214",
+        "filename": "recipes/recipes/wpt_export.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2017-02-06T21:55:54Z",
+      "side": 1,
+      "message": "Optionally this could use the same email as is used for importing (blink-w3c-test-autoroller@chromium.org), if that\u0027s easier",
+      "revId": "c8a66018730ed4a61eb7dffa8c075c757b5355a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "43f23d9c_a9702e02",
+        "filename": "recipes/recipes/wpt_export.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2017-02-06T21:55:54Z",
+      "side": 1,
+      "message": "These TODOs should probably be a note in a bug rather than a TODO in the code, because both of these things will be changes outside this file.",
+      "range": {
+        "startLine": 36,
+        "startChar": 4,
+        "endLine": 36,
+        "endChar": 23
+      },
+      "revId": "c8a66018730ed4a61eb7dffa8c075c757b5355a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7ad8a8af_c4a1faea",
+        "filename": "recipes/recipes/wpt_export.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2017-02-06T21:55:54Z",
+      "side": 1,
+      "message": "Will want to update the GenTests part as well.",
+      "range": {
+        "startLine": 41,
+        "startChar": 0,
+        "endLine": 73,
+        "endChar": 63
+      },
+      "revId": "c8a66018730ed4a61eb7dffa8c075c757b5355a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
