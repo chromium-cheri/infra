@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2a98b759_0061a544",
+        "filename": "appengine/cr-buildbucket/service.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2017-02-06T15:16:05Z",
+      "side": 1,
+      "message": "IMO, a hand-written\nclass AddRequest(object):\n  def __init__(self,  bucket\u003dx, ...):\n    # comment\n    self.bucket \u003d bucket\n    ..\n\nwill be same number of lines \u0026\u0026 you won\u0027t need this method calling `_replace`. As a bonus, pylint and other tooling will have easier time autocompleting and highlighting errors.",
+      "range": {
+        "startLine": 125,
+        "startChar": 0,
+        "endLine": 125,
+        "endChar": 34
+      },
+      "revId": "a956329522045c388a9170108a02da650bf32207",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9c150556_56d07a0d",
+        "filename": "appengine/cr-buildbucket/service.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2017-02-06T15:16:05Z",
+      "side": 1,
+      "message": "the name `add_request` reads like a verb to me. AddRequest, given your Python style, is indicating it\u0027s an object, so is OK. If you go with namedtuple, consider renaming this to something like `make_add_request_args`",
+      "range": {
+        "startLine": 125,
+        "startChar": 4,
+        "endLine": 125,
+        "endChar": 15
+      },
+      "revId": "a956329522045c388a9170108a02da650bf32207",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eaba7ba7_4a0cdfcd",
+        "filename": "appengine/cr-buildbucket/service.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2017-02-06T15:16:05Z",
+      "side": 1,
+      "message": "and if you accept my above proposal, this could be a method  on AddRequest, and the _replace method can just call constructor with **self.__dict__.",
+      "range": {
+        "startLine": 161,
+        "startChar": 4,
+        "endLine": 161,
+        "endChar": 25
+      },
+      "revId": "a956329522045c388a9170108a02da650bf32207",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
