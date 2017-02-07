@@ -1,0 +1,140 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5f9ab5ee_a737d0b1",
+        "filename": "appengine/monorail/framework/urls.py",
+        "patchSetId": 16
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2017-02-07T00:45:19Z",
+      "side": 1,
+      "message": "Constant name is still in old naming convention.",
+      "revId": "b9a097a53a6a3e19f0dd0c8c1851c49a8e7cabe5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8593ca38_436b4288",
+        "filename": "appengine/monorail/registerpages.py",
+        "patchSetId": 16
+      },
+      "lineNbr": 300,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2017-02-07T00:45:19Z",
+      "side": 1,
+      "message": "Here too.",
+      "revId": "b9a097a53a6a3e19f0dd0c8c1851c49a8e7cabe5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4ba4ce8a_a60b6902",
+        "filename": "appengine/monorail/schema/tracker.sql",
+        "patchSetId": 16
+      },
+      "lineNbr": 270,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2017-02-07T00:45:19Z",
+      "side": 1,
+      "message": "This table could have a primary key just like the hotlist table has.  It would be better to add it now than to have to alter the table later.",
+      "revId": "b9a097a53a6a3e19f0dd0c8c1851c49a8e7cabe5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "64e8602e_2963b24b",
+        "filename": "appengine/monorail/schema/tracker.sql",
+        "patchSetId": 16
+      },
+      "lineNbr": 755,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2017-02-07T00:45:19Z",
+      "side": 1,
+      "message": "We can avoid the need for the user_id index by making the primary key have the index first.  E.g.\nPRIMARY KEY (user_id, hotlist_id)\nand then no need for INDEX (user_id).\nThis is because the SQL query optimizer can use a prefix of a primary key or index.\n\nAfter you drop the user_id index and change the primary key in your local mysql DB, you use the SQL EXPLAIN command on the SELECT statements that your code generates.  With that, you can verify that the revised primary key is used.",
+      "revId": "b9a097a53a6a3e19f0dd0c8c1851c49a8e7cabe5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2fa222e9_5d05754b",
+        "filename": "appengine/monorail/services/user_svc.py",
+        "patchSetId": 16
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2017-02-07T00:45:19Z",
+      "side": 1,
+      "message": "Constant name is in old format.",
+      "revId": "b9a097a53a6a3e19f0dd0c8c1851c49a8e7cabe5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "73124437_91f4c92d",
+        "filename": "appengine/monorail/services/user_svc.py",
+        "patchSetId": 16
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2017-02-07T00:45:19Z",
+      "side": 1,
+      "message": "This constant name is also in old format.",
+      "revId": "b9a097a53a6a3e19f0dd0c8c1851c49a8e7cabe5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a39d6ac8_088f22ca",
+        "filename": "appengine/monorail/services/user_svc.py",
+        "patchSetId": 16
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2017-02-07T00:45:19Z",
+      "side": 1,
+      "message": "Instance variable name in old format.",
+      "revId": "b9a097a53a6a3e19f0dd0c8c1851c49a8e7cabe5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b512f865_dae6cf58",
+        "filename": "appengine/monorail/services/user_svc.py",
+        "patchSetId": 16
+      },
+      "lineNbr": 473,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2017-02-07T00:45:19Z",
+      "side": 1,
+      "message": "There *should* be at least 10 rows, but it will take some time to work through up to 1000 users, so it is possible that something could change during that time.  It would be more robust to check that there are \u003e 9 or \u003e\u003d 10 rows for that user.",
+      "revId": "b9a097a53a6a3e19f0dd0c8c1851c49a8e7cabe5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
