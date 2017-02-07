@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a2027b17_e9bf1a2a",
+        "filename": "appengine/monorail/services/user_svc.py",
+        "patchSetId": 14
+      },
+      "lineNbr": 475,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2017-02-07T00:06:18Z",
+      "side": 1,
+      "message": "You need a SQL value placeholder here:\nwhere\u003d[(\u0027viewed \u003c %s\u0027, [cut_off_date])]",
+      "revId": "ff04eb5a9273c339e978c19a7afb65fd5e7697dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
