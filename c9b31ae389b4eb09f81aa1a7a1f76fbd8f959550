@@ -78,6 +78,24 @@
     },
     {
       "key": {
+        "uuid": "450412aa_ad8719ea",
+        "filename": "appengine/findit/findit_api.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 424,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-02-07T00:05:57Z",
+      "side": 1,
+      "message": "then how about just\n\nis_finished \u003d heuristic_analysis.completed?",
+      "parentUuid": "e94241e3_d6391d21",
+      "revId": "c9b31ae389b4eb09f81aa1a7a1f76fbd8f959550",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a39590f1_5c2eba8c",
         "filename": "appengine/findit/findit_api.py",
         "patchSetId": 2
