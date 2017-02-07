@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "b07b1b46_9a0d2e85",
+        "filename": "appengine/cr-buildbucket/api.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2017-02-07T00:59:45Z",
+      "side": 1,
+      "message": "this looks very much like a function call to add a request somewhere :(\n\nMaybe rename it to BuildRequest?",
+      "range": {
+        "startLine": 248,
+        "startChar": 24,
+        "endLine": 248,
+        "endChar": 42
+      },
+      "revId": "356fc413db8e46e87af729e012ead0a7aea30f51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ff5125aa_18ce570b",
         "filename": "appengine/cr-buildbucket/service.py",
         "patchSetId": 7
@@ -18,6 +41,29 @@
         "startChar": 0,
         "endLine": 90,
         "endChar": 15
+      },
+      "revId": "356fc413db8e46e87af729e012ead0a7aea30f51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "51ed8619_f444092c",
+        "filename": "appengine/cr-buildbucket/service.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2017-02-07T00:59:45Z",
+      "side": 1,
+      "message": "nit: Returns a validated and normalized AddRequest.",
+      "range": {
+        "startLine": 123,
+        "startChar": 7,
+        "endLine": 123,
+        "endChar": 45
       },
       "revId": "356fc413db8e46e87af729e012ead0a7aea30f51",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
