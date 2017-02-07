@@ -51,7 +51,8 @@ class HotlistsJsonFeed(jsonfeed.JsonFeed):
                      h in user_hotlists if mr.auth.user_id in h.editor_ids],
         'starred_hotlists': [(h.name, hotlist_helpers.GetURLOfHotlist(
             mr.cnxn, h, self.services.user)) for
-                             h in user_starred_hotlists.values()],
+                             h in user_starred_hotlists.values() if
+                             h not in user_hotlists],
         'user': mr.auth.email
         }
     return hotlists_dict
