@@ -1,0 +1,33 @@
+# vim: ft=python
+
+# This is the only import which is allowed.
+from bindeps import Var, Subdir, Depend, HostPlatform, HostArch, Error
+
+# These define all the variables that bindeps.py will accept and their types.
+want_nacl = Var(bool, "want to build with Native Client")
+want_whatever = Var(bool, "want to build with Native Client")
+target_platform = Var(str, "the target platform")
+target_arch = Var(str, "the target architecture")
+
+want_both = want_nacl and want_whatever or target_platform == "super"
+
+Depend("some/always/package", "latest")
+
+with Subdir("something"):
+  Depend("some/always/package", "latest")
+
+if want_nacl:
+  some_var = "hello"
+  with Subdir("path/to/subdir"):
+    Depend("some/package", "some_version")
+    Depend("some/other/package", "some_version")
+elif want_whatever:
+  some_var = "mellow"
+  Depend("some/whatever", "some_version")
+else:
+  Error("confused: want_nacl:%s want_whatever:%s", want_nacl, want_whatever)
+
+if target_arch == HostArch():
+  Depend("some/whatever", "some_version")
+elif target_arch in ('mac', 'linux'):
+  Depend("some/posix_whatever", "some_version")
