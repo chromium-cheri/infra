@@ -85,7 +85,7 @@ def rmtree(file_path):  # pragma: no cover
     return
 
   def remove_with_retry(rmfunc, path):
-    if os.path.islink(path):
+    if os.path.islink(path) or os.path.isfile(path):
       return os.remove(path)
     else:
       return rmfunc(path)
