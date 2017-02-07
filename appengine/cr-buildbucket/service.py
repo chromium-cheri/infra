@@ -219,6 +219,7 @@ def add_async(add_request):
       if build:  # pragma: no branch
         raise ndb.Return(build)
 
+  logging.info('build id before saving: %s', build_id)
   build = model.Build(
     id=model.new_build_id(),
     bucket=req.bucket,
