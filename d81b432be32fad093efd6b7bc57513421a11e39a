@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ad4aa6a0_3acb927d",
+        "filename": "appengine/monorail/framework/trimvisitedpages.py",
+        "patchSetId": 15
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2017-02-07T00:21:27Z",
+      "side": 1,
+      "message": "This would need to be TrimVisitedPages to match the reference in registerpages.py.",
+      "revId": "d81b432be32fad093efd6b7bc57513421a11e39a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fd3f1997_6bc1dbf5",
+        "filename": "appengine/monorail/framework/urls.py",
+        "patchSetId": 15
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2017-02-07T00:21:27Z",
+      "side": 1,
+      "message": "Let\u0027s change this to /_cron/trimVisitedPages to match the servlet name.  Also, update the cron.yaml file.",
+      "revId": "d81b432be32fad093efd6b7bc57513421a11e39a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cdf35834_9bb863cc",
+        "filename": "appengine/monorail/services/user_svc.py",
+        "patchSetId": 15
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2017-02-07T00:21:27Z",
+      "side": 1,
+      "message": "This variable name and table name should match the SQL table name.",
+      "revId": "d81b432be32fad093efd6b7bc57513421a11e39a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "69647c01_818d9083",
+        "filename": "appengine/monorail/services/user_svc.py",
+        "patchSetId": 15
+      },
+      "lineNbr": 472,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2017-02-07T00:21:27Z",
+      "side": 1,
+      "message": "For the 9th oldest visit, then I think that the order_by should be \u0027viewed DESC\u0027.",
+      "revId": "d81b432be32fad093efd6b7bc57513421a11e39a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
