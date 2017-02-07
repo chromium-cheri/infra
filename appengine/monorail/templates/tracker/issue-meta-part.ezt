@@ -228,23 +228,7 @@
       </div>
     [end]
 
-    [if-any user_issue_hotlists]
-      <br><b>Hotlists:</b><br>
-      [for user_issue_hotlists]
-        <a href="[user_issue_hotlists.url]">[user_issue_hotlists.name]</a>
-      [end]
-    [end]
-
-    [if-any logged_in_user]<br><a id="add-issue-to-hotlist">Add to hotlist</a><br>
-    [include "add-to-hotlist-dialog.ezt"]
-    [end]
-    [if-any remaining_issue_hotlists]
-      [# TODO(jojwang): add collapse/expand for remainig_issue_hotlists]
-      <br><b>[if-any user_issue_hotlists]Other h[else]H[end]otlists containing this issue:</b><br>
-      [for remaining_issue_hotlists]
-      <a href="[remaining_issue_hotlists.url]">[remaining_issue_hotlists.name]</a><br>
-      [end]
-    [end]
+    [include "issue-hotlists-part.ezt"]
 </div>
 
 
