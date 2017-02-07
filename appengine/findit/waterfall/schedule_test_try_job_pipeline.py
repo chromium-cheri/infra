@@ -8,6 +8,7 @@ import logging
 from common.waterfall import failure_type
 from model.wf_try_job import WfTryJob
 from model.wf_try_job_data import WfTryJobData
+from waterfall import waterfall_config
 from waterfall.schedule_try_job_pipeline import ScheduleTryJobPipeline
 
 
@@ -43,6 +44,9 @@ class ScheduleTestTryJobPipeline(ScheduleTryJobPipeline):
     try_job_data.try_job_type = failure_type.GetDescriptionForFailureType(
         failure_type.TEST)
     try_job_data.put()
+
+  def _GetTrybot(self, master_name, builder_name):
+    return waterfall_config.GetWaterfallTrybot(master_name, builder_name)
 
   # Arguments number differs from overridden method - pylint: disable=W0221
   def run(
