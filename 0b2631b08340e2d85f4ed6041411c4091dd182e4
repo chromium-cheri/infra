@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c89a619f_b0e9c7b9",
+        "filename": "infra/services/android_docker/containers.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1181690
+      },
+      "writtenOn": "2017-02-07T18:37:40Z",
+      "side": 1,
+      "message": "This should not be handled by an assertion.",
+      "revId": "0b2631b08340e2d85f4ed6041411c4091dd182e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cd309fd4_c2b3697a",
+        "filename": "infra/services/android_docker/containers.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1181690
+      },
+      "writtenOn": "2017-02-07T18:37:40Z",
+      "side": 1,
+      "message": "I don\u0027t think this should be handled by an assertion, either.",
+      "revId": "0b2631b08340e2d85f4ed6041411c4091dd182e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
