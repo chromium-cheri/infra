@@ -142,6 +142,23 @@
     },
     {
       "key": {
+        "uuid": "939c84bd_cf0cb9ea",
+        "filename": "appengine/monorail/services/user_svc.py",
+        "patchSetId": 16
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2017-02-07T22:19:46Z",
+      "side": 1,
+      "message": "Needed?",
+      "revId": "b9a097a53a6a3e19f0dd0c8c1851c49a8e7cabe5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2fa222e9_5d05754b",
         "filename": "appengine/monorail/services/user_svc.py",
         "patchSetId": 16
@@ -276,6 +293,24 @@
       "side": 1,
       "message": "If we\u0027re double checking whether or not we need to delete rows why \u003e 9 or \u003e\u003d10 instead of \u003e10?",
       "parentUuid": "b512f865_dae6cf58",
+      "revId": "b9a097a53a6a3e19f0dd0c8c1851c49a8e7cabe5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ee5c9820_0574243d",
+        "filename": "appengine/monorail/services/user_svc.py",
+        "patchSetId": 16
+      },
+      "lineNbr": 473,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2017-02-07T22:19:46Z",
+      "side": 1,
+      "message": "Either way is fine.",
+      "parentUuid": "5ee7e021_e543e891",
       "revId": "b9a097a53a6a3e19f0dd0c8c1851c49a8e7cabe5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
