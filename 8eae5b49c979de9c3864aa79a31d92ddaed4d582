@@ -16,6 +16,24 @@
       "revId": "8eae5b49c979de9c3864aa79a31d92ddaed4d582",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3bd808a2_f70d38d8",
+        "filename": "appengine/monorail/services/spam_svc.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 290,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2017-02-08T17:31:01Z",
+      "side": 1,
+      "message": "Gone.",
+      "parentUuid": "72f928b4_3a08fa62",
+      "revId": "8eae5b49c979de9c3864aa79a31d92ddaed4d582",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
