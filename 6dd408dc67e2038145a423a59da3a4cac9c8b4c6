@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0f62371a_4faeac4c",
+        "filename": "appengine/monorail/services/user_svc.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 470,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2017-02-08T22:11:08Z",
+      "side": 1,
+      "message": "I think that user_id here is not getting an integer.  Instead it is getting a one-item tuple with an integer in it.  It works because the Select() on the next line can accept a tuple.   E.g., instead of generating SQL like\nSELECT * FROM HotlistVisitHistory WHERE user_id\u003d123456 ORDER BY ...\nit is instead generating\nSELECT * FROM HotlistVisitHistory WHERE user_id IN (123456) ORDER BY ...\nWe should change it because it is confusing and could lead to errors if this code is edited in the future.",
+      "revId": "6dd408dc67e2038145a423a59da3a4cac9c8b4c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4c299eae_a4fad2ea",
+        "filename": "appengine/monorail/services/user_svc.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 472,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2017-02-08T22:11:08Z",
+      "side": 1,
+      "message": "It would be better to specify cols\u003d[\u0027viewed\u0027] and change the [9][2] to [9][0] below.  The reason is that we might change the columns of the table at some point in the future and visited might not be the 3rd column.",
+      "revId": "6dd408dc67e2038145a423a59da3a4cac9c8b4c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
