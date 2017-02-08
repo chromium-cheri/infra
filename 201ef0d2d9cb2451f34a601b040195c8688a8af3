@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "639858a3_2a04e2d8",
+        "filename": "bootstrap/cipd/doc/infra/adb/README.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1170419
+      },
+      "writtenOn": "2017-02-08T02:22:54Z",
+      "side": 1,
+      "message": "Should this be \"version\" or \"adb_version\" ?",
+      "range": {
+        "startLine": 31,
+        "startChar": 10,
+        "endLine": 31,
+        "endChar": 17
+      },
+      "revId": "201ef0d2d9cb2451f34a601b040195c8688a8af3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
