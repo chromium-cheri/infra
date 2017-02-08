@@ -5,6 +5,7 @@
 import json
 import time
 
+from google.appengine.api import taskqueue
 from google.appengine.ext import ndb
 
 from common.pipeline_wrapper import BasePipeline
@@ -163,7 +164,7 @@ def _DictsAreEqual(dict_1, dict_2, exclude_keys=None):
 
 
 def _UpdateLastBuildbucketResponse(try_job_data, build):
-  if not build or not build.response:
+  if not build or not build.response:  # pragma: no cover
     return
 
   if not _DictsAreEqual(try_job_data.last_buildbucket_response,
@@ -179,9 +180,11 @@ class MonitorTryJobPipeline(BasePipeline):
   which type of build failure we are running try job for.
   """
 
+  async = True
   UNKNOWN = 'UNKNOWN'
 
   @ndb.transactional
+  # TODO -- many of these are already in self, refactor.
   def _UpdateTryJobResult(self, urlsafe_try_job_key, try_job_type, try_job_id,
                           try_job_url, status, result_content=None):
     """Updates try job result based on response try job status and result."""
@@ -214,8 +217,24 @@ class MonitorTryJobPipeline(BasePipeline):
 
     return result_to_update
 
+
+  def __init__(self, *args, **kwargs):
+    super(MonitorTryJobPipeline, self).__init__(*args, **kwargs)
+    self.try_job_type = None
+    self.urlsafe_try_job_key = None
+    self.try_job_id = None
+    self.try_job_data = None
+
+    self.deadline = None
+    self.start_time = None
+    self.backoff_time = None
+    self.error_count = None
+    self.already_set_started = None
+    self.max_error_times = None
+    self.timeout_hours = None
+    self.default_pipeline_wait_seconds = None
+
   # Arguments number differs from overridden method - pylint: disable=W0221
-  # TODO(chanli): Handle try job for test failures later.
   def run(self, urlsafe_try_job_key, try_job_type, try_job_id):
     """Monitors and waits for a try job to complete.
 
@@ -228,83 +247,123 @@ class MonitorTryJobPipeline(BasePipeline):
     Returns:
       The result of the try job as a dict.
     """
-    if not try_job_id:
-      return None
 
-    timeout_hours = waterfall_config.GetTryJobSettings().get(
-        'job_timeout_hours')
-    default_pipeline_wait_seconds = waterfall_config.GetTryJobSettings().get(
-        'server_query_interval_seconds')
-    max_error_times = waterfall_config.GetTryJobSettings().get(
-        'allowed_response_error_times')
-    pipeline_wait_seconds = default_pipeline_wait_seconds
-    allowed_response_error_times = max_error_times
+    self.try_job_id = try_job_id
+    self.try_job_type = try_job_type
+    self.urlsafe_try_job_key = urlsafe_try_job_key
 
-    if try_job_type == failure_type.FLAKY_TEST:
-      try_job_data = FlakeTryJobData.Get(try_job_id)
+    if not self.try_job_id:
+      self.complete()
+      return
+
+    if self.try_job_type == failure_type.FLAKY_TEST:
+      self.try_job_data = FlakeTryJobData.Get(self.try_job_id)
     else:
-      try_job_data = WfTryJobData.Get(try_job_id)
+      self.try_job_data = WfTryJobData.Get(self.try_job_id)
+
+    # Check if callback url is already registered with the TryJob entity to
+    # guarantee this run method is idempotent when called again with the same
+    # params.
+    callback_url = self.get_callback_url()
+    if callback_url == self.try_job_data.callback_url:
+      return
+    self.try_job_data.callback_url = callback_url
+    self.try_job_data.put()
+
+    self.timeout_hours = waterfall_config.GetTryJobSettings().get(
+        'job_timeout_hours')
+    self.default_pipeline_wait_seconds = waterfall_config.GetTryJobSettings(
+        ).get( 'server_query_interval_seconds')
+    self.max_error_times = waterfall_config.GetTryJobSettings().get(
+        'allowed_response_error_times')
 
     # TODO(chanli): Make sure total wait time equals to timeout_hours
     # regardless of retries.
-    deadline = time.time() + timeout_hours * 60 * 60
-    already_set_started = False
-    start_time = None
-    while True:
-      error, build = buildbucket_client.GetTryJobs([try_job_id])[0]
+    self.deadline = time.time() + self.timeout_hours * 60 * 60
+    self.already_set_started = False
+    self.start_time = None
+    self.backoff_time = self.default_pipeline_wait_seconds
+    self.error_count = 0
 
-      if error:
-        if allowed_response_error_times > 0:
-          allowed_response_error_times -= 1
-          pipeline_wait_seconds += default_pipeline_wait_seconds
-        else:  # pragma: no cover
-          # Buildbucket has responded error more than 5 times, retry pipeline.
-          _UpdateTryJobMetadata(
-              try_job_data, try_job_type, start_time, build, error, False)
-          raise pipeline.Retry(
-              'Error "%s" occurred. Reason: "%s"' % (error.message,
-                                                     error.reason))
-      elif build.status == BuildbucketBuild.COMPLETED:
+    # Guarantee one callback 10 minutes after the deadline to clean up even if
+    # buildbucket fails to call us back.
+    self.delay_callback((self.timeout_hours * 60 + 10) * 60)
+
+    # Run immediately in case the job already went from scheduled to started.
+    self.callback()
+
+  def delay_callback(self, timeout):  # pragma: no cover
+    task = self.get_callback_task(countdown=timeout)
+    task.add(self.queue_name)
+
+  def callback(self):
+    if not self.try_job_id:
+      return
+
+    error, build = buildbucket_client.GetTryJobs([self.try_job_id])[0]
+
+    if error:
+      if self.error_count < self.max_error_times:
+        self.error_count += 1
+        self.delay_callback(self.backoff_time)
+        self.backoff_time += self.backoff_time
+        return
+      else:  # pragma: no cover
+        # Buildbucket has responded error more than 5 times, retry pipeline.
         _UpdateTryJobMetadata(
-            try_job_data, try_job_type, start_time, build, error, False)
-        result_to_update = self._UpdateTryJobResult(
-            urlsafe_try_job_key, try_job_type, try_job_id, build.url,
-            BuildbucketBuild.COMPLETED, build.report)
-        return result_to_update[-1]
-      else:
-        if allowed_response_error_times < max_error_times:
-          # Recovers from errors.
-          allowed_response_error_times = max_error_times
-          pipeline_wait_seconds = default_pipeline_wait_seconds
-        if build.status == BuildbucketBuild.STARTED and not already_set_started:
-          # It is possible this branch is skipped if a fast build goes from
-          # 'SCHEDULED' to 'COMPLETED' between queries, so start_time may be
-          # unavailable.
-          start_time = time_util.MicrosecondsToDatetime(build.updated_time)
-          self._UpdateTryJobResult(
-              urlsafe_try_job_key, try_job_type, try_job_id, build.url,
-              BuildbucketBuild.STARTED)
+            self.try_job_data, self.try_job_type, self.start_time, build, error,
+            False)
+        raise pipeline.Retry(
+            'Error "%s" occurred. Reason: "%s"' % (error.message,
+                                                   error.reason))
+    elif build.status == BuildbucketBuild.COMPLETED:
+      _UpdateTryJobMetadata(
+          self.try_job_data, self.try_job_type, self.start_time, build, error,
+          False)
+      result_to_update = self._UpdateTryJobResult(
+          self.urlsafe_try_job_key, self.try_job_type, self.try_job_id,
+          build.url, BuildbucketBuild.COMPLETED, build.report)
+      self.complete(result_to_update[-1])
+      return
+    else:
+      self.error_count = 0
+      self.backoff_time = self.default_pipeline_wait_seconds
+      if build.status == BuildbucketBuild.STARTED and not (
+          self.already_set_started):
+        # It is possible this branch is skipped if a fast build goes from
+        # 'SCHEDULED' to 'COMPLETED' between queries, so start_time may be
+        # unavailable.
+        self.start_time = time_util.MicrosecondsToDatetime(build.updated_time)
+        self._UpdateTryJobResult(
+            self.urlsafe_try_job_key, self.try_job_type, self.try_job_id,
+            build.url, BuildbucketBuild.STARTED)
 
-          # Update as much try job metadata as soon as possible to avoid data
-          # loss in case of errors.
-          try_job_data.start_time = start_time
-          try_job_data.request_time = (
-              time_util.MicrosecondsToDatetime(build.request_time))
-          try_job_data.try_job_url = build.url
-          try_job_data.put()
+        # Update as much try job metadata as soon as possible to avoid data
+        # loss in case of errors.
+        self.try_job_data.start_time = self.start_time
+        self.try_job_data.request_time = (
+            time_util.MicrosecondsToDatetime(build.request_time))
+        self.try_job_data.try_job_url = build.url
+        self.try_job_data.put()
 
-          already_set_started = True
+        self.already_set_started = True
 
-      if time.time() > deadline:  # pragma: no cover
-        _UpdateTryJobMetadata(
-            try_job_data, try_job_type, start_time, build, error, True)
-        # Explicitly abort the whole pipeline.
-        raise pipeline.Abort(
-            'Try job %s timed out after %d hours.' % (
-                try_job_id, timeout_hours))
+    if time.time() > self.deadline:  # pragma: no cover
+      _UpdateTryJobMetadata(
+          self.try_job_data, self.try_job_type, self.start_time, build, error,
+          True)
+      # Explicitly abort the whole pipeline.
+      raise pipeline.Abort(
+          'Try job %s timed out after %d hours.' % (
+              self.try_job_id, self.timeout_hours))
+    else:
+      # TODO(robertocn): Remove this whole clause when all tryjobs running have
+      # pubsub callbacks. It is meant to keep polling jobs that were created
+      # with no pubsub callback, and no pipeline callback associated with the
+      # entities.
+      self.delay_callback(5 * 60)
 
-      # Ensure last_buildbucket_response is always the most recent
-      # whenever available during intermediate queries.
-      _UpdateLastBuildbucketResponse(try_job_data, build)
+    # Ensure last_buildbucket_response is always the most recent
+    # whenever available during intermediate queries.
+    _UpdateLastBuildbucketResponse(self.try_job_data, build)
 
-      time.sleep(pipeline_wait_seconds)  # pragma: no cover
