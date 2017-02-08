@@ -30,6 +30,7 @@ class EventMonUploader(webapp2.RequestHandler):
       payload = json.loads(self.request.body)
     except ValueError:
       logging.error('Failed to parse request payload as JSON')
+      logging.debug('received body: %s', self.request.body)
       self.response.set_status(400)
       return
 
@@ -38,7 +39,8 @@ class EventMonUploader(webapp2.RequestHandler):
     builder = payload.get('builder')
     build_number = payload.get('build_number')
     test_type = payload.get('test_type')
-    if not master or not builder or not build_number or not test_type:
+    if (master is None or builder is None or build_number is None or
+        test_type is None):
       logging.error(
           'Missing required parameters: (master=%s, builder=%s, '
           'build_number=%s, test_type=%s)' %
