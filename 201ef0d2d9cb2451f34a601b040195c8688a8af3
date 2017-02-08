@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "c969365c_616521ba",
+        "filename": "bootstrap/cipd/doc/infra/adb/README.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-02-08T02:44:44Z",
+      "side": 1,
+      "message": "Maybe better to construct this in a different directory and just specifically move \"adb\" into $ROOT?",
+      "range": {
+        "startLine": 12,
+        "startChar": 6,
+        "endLine": 18,
+        "endChar": 28
+      },
+      "revId": "201ef0d2d9cb2451f34a601b040195c8688a8af3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0deaeb13_9af6eb43",
         "filename": "bootstrap/cipd/doc/infra/adb/README.md",
         "patchSetId": 1
