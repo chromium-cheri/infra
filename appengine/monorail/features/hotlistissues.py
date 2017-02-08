@@ -52,6 +52,9 @@ class HotlistIssues(servlet.Servlet):
     if not permit_view:
       raise permissions.PermissionException(
         'User is not allowed to view this hotlist')
+    if self.mr.auth.user_id:
+      self.services.user.AddVisitedHotlist(
+          mr.cnxn, self.mr.auth.user_id, hotlist.hotlist_id)
 
   def GatherPageData(self, mr):
     """Build up a dictionary of data values to use when rendering the page.
