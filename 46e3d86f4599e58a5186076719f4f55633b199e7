@@ -25,6 +25,24 @@
     },
     {
       "key": {
+        "uuid": "a0c0dc4a_a820351d",
+        "filename": "appengine/findit/common/pubsub_util.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-02-08T23:48:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fd7834db_7805fd58",
+      "revId": "46e3d86f4599e58a5186076719f4f55633b199e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "74a89830_8926004d",
         "filename": "appengine/findit/common/pubsub_util.py",
         "patchSetId": 1
@@ -48,6 +66,23 @@
     },
     {
       "key": {
+        "uuid": "7274c3a1_364aa559",
+        "filename": "appengine/findit/common/pubsub_util.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-02-08T23:48:07Z",
+      "side": 1,
+      "message": "Done",
+      "revId": "46e3d86f4599e58a5186076719f4f55633b199e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cc687e2d_20042ebf",
         "filename": "appengine/findit/common/pubsub_util.py",
         "patchSetId": 1
@@ -65,6 +100,24 @@
         "endLine": 60,
         "endChar": 12
       },
+      "revId": "46e3d86f4599e58a5186076719f4f55633b199e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "468dd9fe_8bee49f5",
+        "filename": "appengine/findit/common/pubsub_util.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-02-08T23:48:07Z",
+      "side": 1,
+      "message": "Yeah, according to this: https://cs.chromium.org/chromium/infra/appengine/cr-buildbucket/notifications.py?rcl\u003d2dc02ad98257dc71bb197a0d870c4a5c0a06d2e4\u0026l\u003d26",
+      "parentUuid": "cc687e2d_20042ebf",
       "revId": "46e3d86f4599e58a5186076719f4f55633b199e7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -94,6 +147,24 @@
     },
     {
       "key": {
+        "uuid": "3e010d5e_85296a82",
+        "filename": "appengine/findit/waterfall/monitor_try_job_pipeline.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 268,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-02-08T23:48:07Z",
+      "side": 1,
+      "message": "The first time run() runs there should be no callback, hence the new callback will be different from None (or \u0027\u0027) and will go through.\nAsync pipelines are supposed to be idempotent, so if the run method is called again for the same pipeline the callback will be the same and we\u0027ll exit, to prevent duplicating work done later in the run() method.\n\nIf the pipeline is retried, then the callback will be different and it makes sense to re-do the work that comes later in run() (we\u0027ll overwrite the callback)",
+      "parentUuid": "1460caf2_392dd119",
+      "revId": "46e3d86f4599e58a5186076719f4f55633b199e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b63d1012_aaba65b6",
         "filename": "appengine/findit/waterfall/monitor_try_job_pipeline.py",
         "patchSetId": 1
@@ -111,6 +182,24 @@
         "endLine": 281,
         "endChar": 28
       },
+      "revId": "46e3d86f4599e58a5186076719f4f55633b199e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0491c27a_607b6713",
+        "filename": "appengine/findit/waterfall/monitor_try_job_pipeline.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 281,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-02-08T23:48:07Z",
+      "side": 1,
+      "message": "I think that my change doesn\u0027t fix this, because retrying the pipeline will set the deadline again. We\u0027d have to store the deadline in the tryjobdata so that a retried pipeline respects it, another option would be to use the timestamp (created_ts) in buildbucket\u0027s response instead of time.time(), that way we won\u0027t have to change the model for this.",
+      "parentUuid": "b63d1012_aaba65b6",
       "revId": "46e3d86f4599e58a5186076719f4f55633b199e7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
