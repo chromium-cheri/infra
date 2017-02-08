@@ -25,6 +25,24 @@
     },
     {
       "key": {
+        "uuid": "1d050d66_889a5935",
+        "filename": "bootstrap/cipd/doc/infra/adb/README.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1170419
+      },
+      "writtenOn": "2017-02-08T02:52:47Z",
+      "side": 1,
+      "message": "Maybe? I think it\u0027s simpler to do it all in place, rather than keep track of two different tmp/build directories.",
+      "parentUuid": "c969365c_616521ba",
+      "revId": "201ef0d2d9cb2451f34a601b040195c8688a8af3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0deaeb13_9af6eb43",
         "filename": "bootstrap/cipd/doc/infra/adb/README.md",
         "patchSetId": 1
@@ -45,6 +63,24 @@
       "revId": "201ef0d2d9cb2451f34a601b040195c8688a8af3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0db8000d_a8621d9b",
+        "filename": "bootstrap/cipd/doc/infra/adb/README.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1170419
+      },
+      "writtenOn": "2017-02-08T02:52:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0deaeb13_9af6eb43",
+      "revId": "201ef0d2d9cb2451f34a601b040195c8688a8af3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -83,6 +119,24 @@
       "side": 1,
       "message": "Doesn\u0027t really matter. Look like for consistency with protoc, it might be better to use \"adb_version\".",
       "parentUuid": "639858a3_2a04e2d8",
+      "revId": "201ef0d2d9cb2451f34a601b040195c8688a8af3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b5afbe33_cd6ce329",
+        "filename": "bootstrap/cipd/doc/infra/adb/README.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1170419
+      },
+      "writtenOn": "2017-02-08T02:52:47Z",
+      "side": 1,
+      "message": "Changed it.",
+      "parentUuid": "f012e65a_041e0be7",
       "revId": "201ef0d2d9cb2451f34a601b040195c8688a8af3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
