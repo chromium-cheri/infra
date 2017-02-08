@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "02d607ac_f976cfe5",
+        "filename": "appengine/monorail/framework/test/sql_test.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 449,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2017-02-08T22:13:20Z",
+      "side": 1,
+      "message": "I think you are missing the HAVING clause in this SQL string.",
+      "revId": "ebafddb5bb5f343c96a19c41b0dc643efd172a44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
