@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fd7834db_7805fd58",
+        "filename": "appengine/findit/common/pubsub_util.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-02-08T01:53:43Z",
+      "side": 1,
+      "message": "Nit: these 2 lines should be before line 9",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 36
+      },
+      "revId": "46e3d86f4599e58a5186076719f4f55633b199e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "74a89830_8926004d",
+        "filename": "appengine/findit/common/pubsub_util.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-02-08T01:53:43Z",
+      "side": 1,
+      "message": "Could you provide a more detailed message format: like what will be the data included in message?",
+      "range": {
+        "startLine": 57,
+        "startChar": 10,
+        "endLine": 57,
+        "endChar": 11
+      },
+      "revId": "46e3d86f4599e58a5186076719f4f55633b199e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cc687e2d_20042ebf",
+        "filename": "appengine/findit/common/pubsub_util.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-02-08T01:53:43Z",
+      "side": 1,
+      "message": "So this is returned from buildbucket?",
+      "range": {
+        "startLine": 60,
+        "startChar": 4,
+        "endLine": 60,
+        "endChar": 12
+      },
+      "revId": "46e3d86f4599e58a5186076719f4f55633b199e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1460caf2_392dd119",
+        "filename": "appengine/findit/waterfall/monitor_try_job_pipeline.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 268,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-02-08T01:53:43Z",
+      "side": 1,
+      "message": "I don\u0027t fully understand this check: the callback_url is supposed to be different from saved callback_url?",
+      "range": {
+        "startLine": 268,
+        "startChar": 4,
+        "endLine": 268,
+        "endChar": 54
+      },
+      "revId": "46e3d86f4599e58a5186076719f4f55633b199e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b63d1012_aaba65b6",
+        "filename": "appengine/findit/waterfall/monitor_try_job_pipeline.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 281,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-02-08T01:53:43Z",
+      "side": 1,
+      "message": "If I understand you correctly, this TODO is done by your change? If so, could you help me remove it?",
+      "range": {
+        "startLine": 280,
+        "startChar": 0,
+        "endLine": 281,
+        "endChar": 28
+      },
+      "revId": "46e3d86f4599e58a5186076719f4f55633b199e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
