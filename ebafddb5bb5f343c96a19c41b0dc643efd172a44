@@ -16,6 +16,24 @@
       "revId": "ebafddb5bb5f343c96a19c41b0dc643efd172a44",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "02fcd0de_64e563fb",
+        "filename": "appengine/monorail/framework/test/sql_test.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 449,
+      "author": {
+        "id": 1167775
+      },
+      "writtenOn": "2017-02-09T19:41:31Z",
+      "side": 1,
+      "message": "I made Generate() ignore HAVING terms if there are no GROUP BY terms. This is testing that.",
+      "parentUuid": "02d607ac_f976cfe5",
+      "revId": "ebafddb5bb5f343c96a19c41b0dc643efd172a44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
