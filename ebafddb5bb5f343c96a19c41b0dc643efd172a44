@@ -34,6 +34,24 @@
       "revId": "ebafddb5bb5f343c96a19c41b0dc643efd172a44",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ddb2bb12_8f01ba21",
+        "filename": "appengine/monorail/framework/test/sql_test.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 449,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2017-02-09T20:09:07Z",
+      "side": 1,
+      "message": "Ah.  Good point.  It would be even better to assert that condition in Generate().  E.g.,\nif self.having_conds:\n  assert self.group_by_terms",
+      "parentUuid": "02fcd0de_64e563fb",
+      "revId": "ebafddb5bb5f343c96a19c41b0dc643efd172a44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
