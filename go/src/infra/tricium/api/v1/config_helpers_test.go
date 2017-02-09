@@ -190,6 +190,36 @@ func TestSupportsConfig(t *testing.T) {
 	})
 }
 
+func TestLookupImplForPlatform(t *testing.T) {
+	Convey("Test Environment", t, func() {
+		platform := "Linux"
+		a := &Analyzer{Impls: []*Impl{{Platforms: []string{platform}}}}
+		Convey("Impl for known platform is returned", func() {
+			i := LookupImplForPlatform(a, platform)
+			So(i, ShouldNotBeNil)
+		})
+		Convey("Impl for unknown platform returns nil", func() {
+			i := LookupImplForPlatform(a, "blabla")
+			So(i, ShouldBeNil)
+		})
+	})
+}
+
+func TestLookupPlatform(t *testing.T) {
+	Convey("Test Environment", t, func() {
+		platform := "Ubuntu14.04-x86-64"
+		sc := &ServiceConfig{Platforms: []*Platform{{Name: platform}}}
+		Convey("Known platform is returned", func() {
+			p := LookupPlatform(sc, platform)
+			So(p, ShouldNotBeNil)
+		})
+		Convey("Unknown platform returns nil", func() {
+			p := LookupPlatform(sc, "blabla")
+			So(p, ShouldBeNil)
+		})
+	})
+}
+
 func TestIsValid(t *testing.T) {
 	Convey("Test Environment", t, func() {
 

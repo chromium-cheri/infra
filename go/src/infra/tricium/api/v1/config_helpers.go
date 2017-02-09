@@ -85,6 +85,28 @@ func lookupAnalyzer(analyzers []*Analyzer, analyzer string) (*Analyzer, error) {
 	return nil, nil
 }
 
+// LookupImplForPlatform returns the first impl supporting the provided platform.
+func LookupImplForPlatform(a *Analyzer, platform string) *Impl {
+	for _, i := range a.Impls {
+		for _, p := range i.Platforms {
+			if p == platform {
+				return i
+			}
+		}
+	}
+	return nil
+}
+
+// LookupPlatform returns the first platform matching the provided platform name.
+func LookupPlatform(sc *ServiceConfig, platform string) *Platform {
+	for _, p := range sc.Platforms {
+		if p.Name == platform {
+			return p
+		}
+	}
+	return nil
+}
+
 // SupportsPlatform checks if the analyzer has an implementation for the provided platform.
 func SupportsPlatform(a *Analyzer, platform string) bool {
 	for _, i := range a.Impls {
