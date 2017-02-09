@@ -7,10 +7,15 @@ package tricium
 import (
 	"errors"
 	"fmt"
+	"strings"
 
 	"golang.org/x/net/context"
 
 	"github.com/luci/luci-go/server/auth"
+)
+
+const (
+	winExecSuffix = "exe"
 )
 
 // ProjectIsKnown checks if the provided project is known to the Tricium service.
@@ -85,6 +90,28 @@ func lookupAnalyzer(analyzers []*Analyzer, analyzer string) (*Analyzer, error) {
 	return nil, nil
 }
 
+// LookupImplForPlatform returns the first impl supporting the provided platform.
+func LookupImplForPlatform(a *Analyzer, platform string) *Impl {
+	for _, i := range a.Impls {
+		for _, p := range i.Platforms {
+			if p == platform {
+				return i
+			}
+		}
+	}
+	return nil
+}
+
+// LookupPlatform returns the first platform matching the provided platform name.
+func LookupPlatform(sc *ServiceConfig, platform string) *Platform {
+	for _, p := range sc.Platforms {
+		if p.Name == platform {
+			return p
+		}
+	}
+	return nil
+}
+
 // SupportsPlatform checks if the analyzer has an implementation for the provided platform.
 func SupportsPlatform(a *Analyzer, platform string) bool {
 	for _, i := range a.Impls {
@@ -105,6 +132,35 @@ func SupportsConfig(a *Analyzer, config *Config) bool {
 		}
 	}
 	return false
+}
+
+// GetRecipePackages returns the base service recipe packages for recipe-based implementations.
+func GetRecipePackages(sc *ServiceConfig, platform string) ([]*CipdPackage, error) {
+	if len(sc.RecipePackages) == 0 {
+		return nil, errors.New("service recipe packages missing")
+	}
+	// TODO(emso): adjust packages for platform.
+	return sc.RecipePackages, nil
+}
+
+// GetRecipeCmd returns the base service command for recipe-based implementations.
+func GetRecipeCmd(sc *ServiceConfig, platform string) (*Cmd, error) {
+	if sc.GetRecipeCmd() == nil {
+		return nil, errors.New("service recipe command missing")
+	}
+	p := LookupPlatform(sc, platform)
+	cmd := &Cmd{
+		Exec: sc.RecipeCmd.Exec,
+		Args: sc.RecipeCmd.Args,
+	}
+	for _, d := range p.Dimensions {
+		if strings.HasPrefix(d, "os:") && strings.Contains(d, "Win") {
+			// TODO(emso): list execution suffix in platform map
+			cmd.Exec = fmt.Sprintf("%s.%s", cmd.Exec, winExecSuffix)
+			break
+		}
+	}
+	return cmd, nil
 }
 
 // IsAnalyzerValid checks if the analyzer config entry is valid.

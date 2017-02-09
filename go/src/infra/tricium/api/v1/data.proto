@@ -12,13 +12,21 @@ package tricium;
 message Data {
 
   // Available data types should be listed in this enum and have a
-  // corresponding Data message.
+  // corresponding message.
+  //
+  // Instances of data types with names ending with '_PLATFORM'
+  // are tied to the platform on which they are insantiated. 
+  // This platform-specific indicator is used in the composition
+  // of workflows, in that, workers providing a platform-specific
+  // data type will only be succeeded by workers running on the
+  // same platform. 
   enum Type {
     NONE = 0;
     GIT_FILE_DETAILS = 1;
     FILES = 2;
-    CLANG_DETAILS = 3;
+    CLANG_DETAILS_PLATFORM = 3;
     RESULTS = 4;
+    RESULTS_PLATFORM = 5;
   }
 
 
