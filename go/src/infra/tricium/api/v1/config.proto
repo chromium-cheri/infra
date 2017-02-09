@@ -24,6 +24,19 @@ message ServiceConfig {
 
   // PubSub topic used to collect worker completion notifications from Swarming.
   string swarming_worker_topic = 4;
+
+  // Base recipe command used for workers implemented as recipes.
+  //
+  // This command will be adjusted for platform, e.g., adding .exe for Windows,
+  // and specific recipe details for the worker will be added as flags at the
+  // end of the argument list. 
+  Cmd RecipeCmd = 5;
+
+  // Base recipe packages used for workers implemented as recipes.
+  //
+  // These packages will be adjusted for the platform in question, by appending
+  // platform name details to the end of the package name.
+  repeated CipdPackage RecipePackages = 6;
 }
 
 message ProjectDetails {
