@@ -1,0 +1,169 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "37426516_137f4a7e",
+        "filename": "go/src/infra/tricium/api/v1/config.proto",
+        "patchSetId": 10
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2017-02-10T14:06:18Z",
+      "side": 1,
+      "message": "I like using \"key\" instead of \"name\" but I don\u0027t know what the recipes generally use, so name is probably better.",
+      "revId": "ce15d48d8a705d0d6a96c2f234ee35ff06092db9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3612b0f8_6b954664",
+        "filename": "go/src/infra/tricium/api/v1/config_helpers.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2017-02-10T14:06:18Z",
+      "side": 1,
+      "message": "technically speaking, it is \".exe\"",
+      "revId": "ce15d48d8a705d0d6a96c2f234ee35ff06092db9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1cc59dd6_54c7842d",
+        "filename": "go/src/infra/tricium/api/v1/config_helpers.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2017-02-10T14:06:18Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this should be done on the worker side? Also, windows will find the executable just fine, no need to append .exe, so basically this whole exception can go away.",
+      "revId": "ce15d48d8a705d0d6a96c2f234ee35ff06092db9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1af00e58_ab78ecf6",
+        "filename": "go/src/infra/tricium/api/v1/data.proto",
+        "patchSetId": 10
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2017-02-10T14:06:18Z",
+      "side": 1,
+      "message": "I\u0027d like two options:\n- use an explicit boolean to call out that it is platform specific\n- use a bitmask, where:\n\nPLATFORM \u003d 1\u003c\u003c24\n\nthen OR the bit. So then it\u0027s easy to check if the data is platform specific. In the end it is still a bool but it is encoded in the type itself.\n\nAlso clang could very will run on another platform than the one that the tests are supposed to run on.",
+      "range": {
+        "startLine": 17,
+        "startChar": 34,
+        "endLine": 17,
+        "endChar": 39
+      },
+      "revId": "ce15d48d8a705d0d6a96c2f234ee35ff06092db9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b1c0f55c_ec6a9481",
+        "filename": "go/src/infra/tricium/appengine/config/rpc_generate_workflow.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2017-02-10T14:06:18Z",
+      "side": 1,
+      "message": "could you add a short explanation of this function purpose? \"generate\" is quite generic and the function is complex enough to not be obvious.",
+      "revId": "ce15d48d8a705d0d6a96c2f234ee35ff06092db9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ee4184a3_1dab08cc",
+        "filename": "go/src/infra/tricium/appengine/config/rpc_generate_workflow.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2017-02-10T14:06:18Z",
+      "side": 1,
+      "message": "I would have used \"valid\" but I now prefer \"sane\" :)",
+      "revId": "ce15d48d8a705d0d6a96c2f234ee35ff06092db9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d88b660f_327469bc",
+        "filename": "go/src/infra/tricium/appengine/config/rpc_generate_workflow.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2017-02-10T14:06:18Z",
+      "side": 1,
+      "message": "I forget if \"_\" is a valid character in either Analyzer and Platform. The reason I\u0027m noting this is that you may want to use another separate character here that is refused in the names, like \"/\".\n\nBe careful in what you accept or deny, as people will abuse these later to split the string and extract the values.",
+      "revId": "ce15d48d8a705d0d6a96c2f234ee35ff06092db9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "87ba724f_47bbaca9",
+        "filename": "go/src/infra/tricium/appengine/config/rpc_generate_workflow.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2017-02-10T14:06:18Z",
+      "side": 1,
+      "message": "That\u0027s kind of adhoc and an abstraction layer leak but we can live with it for now.",
+      "revId": "ce15d48d8a705d0d6a96c2f234ee35ff06092db9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "09170400_bd2d4534",
+        "filename": "go/src/infra/tricium/appengine/config/rpc_generate_workflow.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2017-02-10T14:06:18Z",
+      "side": 1,
+      "message": "This function is n², we assume the scale of the number of workers will be below 1000?",
+      "range": {
+        "startLine": 223,
+        "startChar": 1,
+        "endLine": 223,
+        "endChar": 4
+      },
+      "revId": "ce15d48d8a705d0d6a96c2f234ee35ff06092db9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
