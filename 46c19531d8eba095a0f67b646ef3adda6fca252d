@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1808f590_47cb682a",
+        "filename": "appengine/findit/findit_api.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 422,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-02-10T21:39:43Z",
+      "side": 1,
+      "message": "Could we phrase it like:\nbool(heuristic_analysis.resut and not heuristic_analysis.failed)\n?\nThere is no need for a ternary operator if the only possible outcomes are True and False.",
+      "range": {
+        "startLine": 421,
+        "startChar": 19,
+        "endLine": 422,
+        "endChar": 55
+      },
+      "revId": "46c19531d8eba095a0f67b646ef3adda6fca252d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
