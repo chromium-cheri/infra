@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "0dd59f9e_f387900b",
+        "filename": "appengine/monorail/services/user_svc.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 470,
+      "author": {
+        "id": 1167775
+      },
+      "writtenOn": "2017-02-10T21:39:02Z",
+      "side": 1,
+      "message": "user_id here is an integer because user_id_rows is  [(111L), (222L), (333L)] which python turns into  [111L, 222L, 333L].\nIn my test I have:\nself.user_service.hotlistvisithistory_tbl.Select(\n        self.cnxn, cols\u003d[\u0027user_id\u0027], group_by\u003d\u0027user_id\u0027,\n        having\u003d[(\u0027COUNT(*) \u003e %s\u0027, [10])], limit\u003d1000).AndReturn([\n            (111L), (222L), (333L)])\nI could  change it to:\n.AndReturn([\n            (111L,), (222L,), (333L,)])\n\nbut I\u0027m not sure how the real Select handles it when we ask for a single column.",
+      "parentUuid": "0f62371a_4faeac4c",
+      "revId": "6dd408dc67e2038145a423a59da3a4cac9c8b4c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4c299eae_a4fad2ea",
         "filename": "appengine/monorail/services/user_svc.py",
         "patchSetId": 1
@@ -33,6 +51,24 @@
       "revId": "6dd408dc67e2038145a423a59da3a4cac9c8b4c6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8b69e7ef_f779c235",
+        "filename": "appengine/monorail/services/user_svc.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 472,
+      "author": {
+        "id": 1167775
+      },
+      "writtenOn": "2017-02-10T21:39:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4c299eae_a4fad2ea",
+      "revId": "6dd408dc67e2038145a423a59da3a4cac9c8b4c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
