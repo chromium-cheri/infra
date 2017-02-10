@@ -192,7 +192,7 @@ func TestMergeAnalyzers(t *testing.T) {
 				Provides: tricium.Data_RESULTS,
 			}, &tricium.Analyzer{
 				Name:     analyzer,
-				Provides: tricium.Data_CLANG_DETAILS,
+				Provides: tricium.Data_CLANG_DETAILS_PLATFORM,
 			})
 			So(err, ShouldNotBeNil)
 		})
@@ -301,5 +301,3 @@ func TestMergeImpls(t *testing.T) {
 		})
 	})
 }
-
-// TODO(emso): test checks

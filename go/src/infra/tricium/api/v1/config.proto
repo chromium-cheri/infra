@@ -24,6 +24,19 @@ message ServiceConfig {
 
   // PubSub topic used to collect worker completion notifications from Swarming.
   string swarming_worker_topic = 4;
+
+  // Base recipe command used for workers implemented as recipes.
+  //
+  // This command will be adjusted for platform, e.g., adding .exe for Windows,
+  // and specific recipe details for the worker will be added as flags at the
+  // end of the argument list.
+  Cmd RecipeCmd = 5;
+
+  // Base recipe packages used for workers implemented as recipes.
+  //
+  // These packages will be adjusted for the platform in question, by appending
+  // platform name details to the end of the package name.
+  repeated CipdPackage RecipePackages = 6;
 }
 
 message ProjectDetails {
@@ -206,8 +219,17 @@ message Recipe {
   // Revision to use.
   string revision = 3;
 
-  // A json string containing properties for the recipe.
-  string properties = 4;
+  // Recipe properties which will be provided as a JSON string to the recipe.
+  repeated Property properties = 4;
+}
+
+// Property used to configure a recipe.
+//
+// All properties for a recipe are encoded as a JSON string and passed via
+// the 'kitchen cook' command, ending up as build properties.
+message Property {
+  string name = 1;
+  string value = 2;
 }
 
 // Analyzer configuration used when selecting an analyzer implementation.
