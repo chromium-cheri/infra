@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6799142d_b8c83448",
+        "filename": "appengine/monorail/static/js/framework/framework-myhotlists.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2017-02-11T21:36:06Z",
+      "side": 1,
+      "message": "Please change tabs to spaces on this line and next two lines.",
+      "revId": "0ccc28020b4990cd409df41a54b70d60b995f878",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "67dc08d0_f10b5dc9",
+        "filename": "appengine/monorail/static/js/framework/framework-myhotlists.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2017-02-11T21:36:06Z",
+      "side": 1,
+      "message": "So, they are listed alphabetically?  I would think that they would be ordered by time of last visit.  Which do you think is best?",
+      "revId": "0ccc28020b4990cd409df41a54b70d60b995f878",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fa5817fd_8b8bd81c",
+        "filename": "appengine/monorail/static/js/framework/framework-myhotlists.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2017-02-11T21:36:06Z",
+      "side": 1,
+      "message": "The indentation of this new code does not match the surrounding code.",
+      "revId": "0ccc28020b4990cd409df41a54b70d60b995f878",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
