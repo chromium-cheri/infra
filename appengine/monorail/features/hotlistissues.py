@@ -167,6 +167,7 @@ class HotlistIssues(servlet.Servlet):
   def ProcessFormData(self, mr, post_data):
     hotlist_view_url = hotlist_helpers.GetURLOfHotlist(
         mr.cnxn, mr.hotlist, self.services.user)
+    current_col_spec = post_data.get('current_col_spec')
     default_url = framework_helpers.FormatAbsoluteURL(
           mr, hotlist_view_url,
           include_project=False)
@@ -216,10 +217,9 @@ class HotlistIssues(servlet.Servlet):
                          selected_iids]
         self.services.features.UpdateHotlistItems(
             mr.cnxn, mr.hotlist_id, [], added_tuples)
-
       return framework_helpers.FormatAbsoluteURL(
-          mr, hotlist_view_url,
-          saved=1, ts=int(time.time()), include_project=False)
+          mr, hotlist_view_url, saved=1, ts=int(time.time()),
+          include_project=False, colspec=current_col_spec)
 
   def GetGridViewData(self, mr):
     """EZT template values to render a Table View of issues.
