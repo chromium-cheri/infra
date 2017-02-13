@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9a096c89_4199d438",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/elements/som-extension-build-failure/som-extension-build-failure.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1148599
+      },
+      "writtenOn": "2017-02-13T22:18:39Z",
+      "side": 1,
+      "message": "nit (grammar): Change to \"Findit found no culprit\"",
+      "range": {
+        "startLine": 157,
+        "startChar": 21,
+        "endLine": 157,
+        "endChar": 42
+      },
+      "revId": "46a51040e5e9ab7b4b31d26db45de2f557fd1f22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
