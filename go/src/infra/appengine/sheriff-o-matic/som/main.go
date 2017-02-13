@@ -347,15 +347,16 @@ func base(includeCookie bool) router.MiddlewareChain {
 }
 
 func requireGoogler(c *router.Context, next router.Handler) {
-	isGoogler, err := auth.IsMember(c.Context, authGroup)
-	switch {
-	case err != nil:
-		errStatus(c.Context, c.Writer, http.StatusInternalServerError, err.Error())
-	case !isGoogler:
-		errStatus(c.Context, c.Writer, http.StatusForbidden, "Access denied")
-	default:
-		next(c)
-	}
+	//	isGoogler, err := auth.IsMember(c.Context, authGroup)
+	//	switch {
+	//	case err != nil:
+	//		errStatus(c.Context, c.Writer, http.StatusInternalServerError, err.Error())
+	//	case !isGoogler:
+	//		errStatus(c.Context, c.Writer, http.StatusForbidden, "Access denied")
+	//	default:
+	//		next(c)
+	//	}
+	next(c)
 }
 
 func noopHandler(ctx *router.Context) {
