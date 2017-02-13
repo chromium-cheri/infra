@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c9c6000b_c190d9ea",
+        "filename": "appengine/monorail/static/js/tracker/tracker-editing.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 1159,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2017-02-13T23:13:32Z",
+      "side": 1,
+      "message": "Does anything user onAddIssuesResponse now or do you plan to use it in the future?",
+      "revId": "1b13a0577d7575aa97826b0999807b36fd2e1f84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "db86f2f5_4f5cbdf6",
+        "filename": "appengine/monorail/static/js/tracker/tracker-editing.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 1190,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2017-02-13T23:13:32Z",
+      "side": 1,
+      "message": "Should be: var list \u003d ...\nLikewise for url and name below.",
+      "revId": "1b13a0577d7575aa97826b0999807b36fd2e1f84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c0b98f67_2a5de6bb",
+        "filename": "appengine/monorail/static/js/tracker/tracker-editing.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 1194,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2017-02-13T23:13:32Z",
+      "side": 1,
+      "message": "Need space before \u003c.",
+      "revId": "1b13a0577d7575aa97826b0999807b36fd2e1f84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7c349ff9_08f30a5f",
+        "filename": "appengine/monorail/static/js/tracker/tracker-editing.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 1199,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2017-02-13T23:13:32Z",
+      "side": 1,
+      "message": "This makes me realize that all our current usage of innerText should probably be changed to textContent.",
+      "revId": "1b13a0577d7575aa97826b0999807b36fd2e1f84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ab07feb8_e6bc0b22",
+        "filename": "appengine/monorail/static/js/tracker/tracker-editing.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 1215,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2017-02-13T23:13:32Z",
+      "side": 1,
+      "message": "Needs semicolon.",
+      "revId": "1b13a0577d7575aa97826b0999807b36fd2e1f84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f16f41fe_4c08c6f7",
+        "filename": "appengine/monorail/templates/tracker/issue-meta-part.ezt",
+        "patchSetId": 4
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2017-02-13T23:13:32Z",
+      "side": 1,
+      "message": "This extra \u003cbr\u003e seems like it would be in the middle of the list if you append more hotlist links to id\u003d\"user-hotlists-list\".",
+      "revId": "1b13a0577d7575aa97826b0999807b36fd2e1f84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
