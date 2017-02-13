@@ -16,6 +16,24 @@
       "revId": "642ccc920c3acf79fde01791aeef185a86cbae46",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a84c01e6_e963c240",
+        "filename": "go/src/infra/appengine/test-results/frontend/builders_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-02-13T22:27:41Z",
+      "side": 0,
+      "message": "Not sure what caused this change... I have removed this change.",
+      "parentUuid": "eb539b97_d80d6980",
+      "revId": "642ccc920c3acf79fde01791aeef185a86cbae46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
