@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "f6784b23_f0773bb4",
+        "filename": "infra/services/android_docker/__main__.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1170419
+      },
+      "writtenOn": "2017-02-13T23:43:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "803cd8a2_7996708f",
+      "revId": "636d8b32acd9ab560fdfc5f0006fcd6e94d86d81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "74b7e280_6a0b46cc",
         "filename": "infra/services/android_docker/__main__.py",
         "patchSetId": 2
@@ -33,6 +51,24 @@
       "revId": "636d8b32acd9ab560fdfc5f0006fcd6e94d86d81",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a5717069_1c96d228",
+        "filename": "infra/services/android_docker/__main__.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1170419
+      },
+      "writtenOn": "2017-02-13T23:43:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "74b7e280_6a0b46cc",
+      "revId": "636d8b32acd9ab560fdfc5f0006fcd6e94d86d81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "8977116e_b1899c89",
+        "filename": "infra/services/android_docker/__main__.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1170419
+      },
+      "writtenOn": "2017-02-13T23:43:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5a447d8e_7cfdbba0",
+      "revId": "636d8b32acd9ab560fdfc5f0006fcd6e94d86d81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a9ba5a09_9a6bc51d",
         "filename": "infra/services/android_docker/__main__.py",
         "patchSetId": 2
@@ -67,6 +121,24 @@
       "revId": "636d8b32acd9ab560fdfc5f0006fcd6e94d86d81",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9dce8b29_900dbb78",
+        "filename": "infra/services/android_docker/__main__.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1170419
+      },
+      "writtenOn": "2017-02-13T23:43:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a9ba5a09_9a6bc51d",
+      "revId": "636d8b32acd9ab560fdfc5f0006fcd6e94d86d81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -87,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "57d45903_a0ad9d3f",
+        "filename": "infra/services/android_docker/__main__.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1170419
+      },
+      "writtenOn": "2017-02-13T23:43:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3be67b95_8839bcf1",
+      "revId": "636d8b32acd9ab560fdfc5f0006fcd6e94d86d81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b92b55b7_5a21330c",
         "filename": "infra/services/android_docker/__main__.py",
         "patchSetId": 2
@@ -98,6 +188,24 @@
       "writtenOn": "2017-02-13T22:55:07Z",
       "side": 1,
       "message": "os.path.join?",
+      "revId": "636d8b32acd9ab560fdfc5f0006fcd6e94d86d81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0f30c041_e8020431",
+        "filename": "infra/services/android_docker/__main__.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1170419
+      },
+      "writtenOn": "2017-02-13T23:43:13Z",
+      "side": 1,
+      "message": "It\u0027s actually a url. Changed the name.",
+      "parentUuid": "b92b55b7_5a21330c",
       "revId": "636d8b32acd9ab560fdfc5f0006fcd6e94d86d81",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -132,6 +240,24 @@
       "writtenOn": "2017-02-13T22:55:07Z",
       "side": 1,
       "message": "This might wind up logging the exception trace twice.",
+      "revId": "636d8b32acd9ab560fdfc5f0006fcd6e94d86d81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4f313464_1806b758",
+        "filename": "infra/services/android_docker/__main__.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1170419
+      },
+      "writtenOn": "2017-02-13T23:43:13Z",
+      "side": 1,
+      "message": "Will it? If so, rather twice than not at all :)",
+      "parentUuid": "03d52e54_5408f10c",
       "revId": "636d8b32acd9ab560fdfc5f0006fcd6e94d86d81",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
