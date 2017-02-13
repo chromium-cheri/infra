@@ -1,0 +1,140 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "803cd8a2_7996708f",
+        "filename": "infra/services/android_docker/__main__.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1181690
+      },
+      "writtenOn": "2017-02-13T22:55:07Z",
+      "side": 1,
+      "message": "nits: no (c), 2017",
+      "revId": "636d8b32acd9ab560fdfc5f0006fcd6e94d86d81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "74b7e280_6a0b46cc",
+        "filename": "infra/services/android_docker/__main__.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1181690
+      },
+      "writtenOn": "2017-02-13T22:55:07Z",
+      "side": 1,
+      "message": "nit: add a comment mentioning that this returns the uptime in minutes.",
+      "revId": "636d8b32acd9ab560fdfc5f0006fcd6e94d86d81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5a447d8e_7cfdbba0",
+        "filename": "infra/services/android_docker/__main__.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1181690
+      },
+      "writtenOn": "2017-02-13T22:55:07Z",
+      "side": 1,
+      "message": "nit: drop \u0027add_device\u0027 onto a separate line",
+      "revId": "636d8b32acd9ab560fdfc5f0006fcd6e94d86d81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a9ba5a09_9a6bc51d",
+        "filename": "infra/services/android_docker/__main__.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1181690
+      },
+      "writtenOn": "2017-02-13T22:55:07Z",
+      "side": 1,
+      "message": "nit: drop \u0027launch\u0027 onto a separate line",
+      "revId": "636d8b32acd9ab560fdfc5f0006fcd6e94d86d81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3be67b95_8839bcf1",
+        "filename": "infra/services/android_docker/__main__.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1181690
+      },
+      "writtenOn": "2017-02-13T22:55:07Z",
+      "side": 1,
+      "message": "Consider splitting launch and add_device into their own functions for readability. This could include using set_defaults(func\u003d...), which I\u0027ve come to like after seeing it in https://codesearch.chromium.org/chromium/src/tools/mb/mb.py (among other places).",
+      "revId": "636d8b32acd9ab560fdfc5f0006fcd6e94d86d81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b92b55b7_5a21330c",
+        "filename": "infra/services/android_docker/__main__.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1181690
+      },
+      "writtenOn": "2017-02-13T22:55:07Z",
+      "side": 1,
+      "message": "os.path.join?",
+      "revId": "636d8b32acd9ab560fdfc5f0006fcd6e94d86d81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4c45418a_a175328a",
+        "filename": "infra/services/android_docker/__main__.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1181690
+      },
+      "writtenOn": "2017-02-13T22:55:07Z",
+      "side": 1,
+      "message": "Yeah, I\u0027m a bit wary of this, though I suppose it doesn\u0027t necessarily need to be addressed in this CL.",
+      "revId": "636d8b32acd9ab560fdfc5f0006fcd6e94d86d81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "03d52e54_5408f10c",
+        "filename": "infra/services/android_docker/__main__.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1181690
+      },
+      "writtenOn": "2017-02-13T22:55:07Z",
+      "side": 1,
+      "message": "This might wind up logging the exception trace twice.",
+      "revId": "636d8b32acd9ab560fdfc5f0006fcd6e94d86d81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
