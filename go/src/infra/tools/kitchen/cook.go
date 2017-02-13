@@ -292,6 +292,45 @@ func (c *cookRun) pathModuleProperties() (map[string]string, error) {
 	return props, nil
 }
 
+// prepareProperties parses the properties specified by flags,
+// verifies them and add some extra properties to describe current build
+// environment.
+func (c *cookRun) prepareProperties() (map[string]string, error) {
+	props, err := parseProperties(c.Properties, c.PropertiesFile)
+	if err != nil {
+		return nil, fmt.Errorf("could not parse properties: %s", err)
+	}
+	if props == nil {
+		props = map[string]interface{}{}
+	}
+
+	if _, ok := props["path_config"]; ok {
+		// not specifying path_config means that all paths must be passed
+		// explicitly. We do that below.
+		return nil, fmt.Errorf(`"path_config" property must not be set`)
+	}
+	// Configure paths that the recipe will use.
+	pathProps, err := c.pathModuleProperties()
+	if err != nil {
+		return err
+	}
+	props["$recipe_engine/path"] = pathProps
+
+	// Hereby we declare that we disapprove the term "slave". However Buildbot
+	// uses this terminology and so do existing recipes that were designed to
+	// work in the Buildbot environment. Due to the way recipe properties work,
+	// we cannot rename this property to something more appropriate.
+	if props["slavename"] == "" {
+		if botId, ok := environ.System().Get("SWARMING_BOT_ID"); ok && botId != "" {
+			props["slavename"] = botId
+		} else {
+			fmt.Fprintln(os.Stderr, "a valid bot id was expected in $SWARMING_BOT_ID")
+		}
+	}
+
+	return props, nil
+}
+
 func (c *cookRun) Run(a subcommands.Application, args []string, env subcommands.Env) (exitCode int) {
 	ctx := cli.GetContext(a, c, env)
 
@@ -308,30 +347,10 @@ func (c *cookRun) Run(a subcommands.Application, args []string, env subcommands.
 		return 1
 	}
 
-	// Parse properties.
-	props, err := parseProperties(c.Properties, c.PropertiesFile)
+	props, err := c.prepareProperties()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "could not parse properties: %s", err)
+		fmt.Fprintf(os.Stderr, err)
 		return 1
-	}
-
-	// Let infra_path recipe module know that we are using swarmbucket paths.
-	// Relevant code:
-	// https://chromium.googlesource.com/chromium/tools/depot_tools/+/248331450c05c59c8e966c806f00bd2475e36603/recipe_modules/infra_paths/api.py#12
-	// https://chromium.googlesource.com/chromium/tools/depot_tools/+/248331450c05c59c8e966c806f00bd2475e36603/recipe_modules/infra_paths/path_config.py#57
-	if _, ok := props["path_config"]; ok {
-		fmt.Fprintln(os.Stderr, `"path_config" property must not be set; it is reserved by kitchen`)
-		return 1
-	}
-	if props == nil {
-		props = map[string]interface{}{}
-	}
-	// Configure paths that the recipe will use.
-	if pathProps, err := c.pathModuleProperties(); err != nil {
-		fmt.Fprintln(os.Stderr, err)
-		return 1
-	} else if len(pathProps) > 0 {
-		props["$recipe_engine/path"] = pathProps
 	}
 
 	// If we're not using LogDog, send out annotations.
@@ -408,8 +427,7 @@ func parseProperties(properties, propertiesFile string) (result map[string]inter
 		}
 		err = unmarshalJSONWithNumber(b, &result)
 		if err != nil {
-			err = fmt.Errorf("could not parse JSON from file %s\n%s\n%s",
-				propertiesFile, b, err)
+			err = fmt.Errorf("could not parse JSON from file %s\n%s\n%s", propertiesFile, b, err)
 		}
 	}
 	return
