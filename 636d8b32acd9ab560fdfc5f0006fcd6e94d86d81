@@ -212,6 +212,24 @@
     },
     {
       "key": {
+        "uuid": "ed50fc17_8de78df6",
+        "filename": "infra/services/android_docker/__main__.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1181690
+      },
+      "writtenOn": "2017-02-13T23:55:05Z",
+      "side": 1,
+      "message": "SGTM",
+      "parentUuid": "0f30c041_e8020431",
+      "revId": "636d8b32acd9ab560fdfc5f0006fcd6e94d86d81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4c45418a_a175328a",
         "filename": "infra/services/android_docker/__main__.py",
         "patchSetId": 2
@@ -258,6 +276,24 @@
       "side": 1,
       "message": "Will it? If so, rather twice than not at all :)",
       "parentUuid": "03d52e54_5408f10c",
+      "revId": "636d8b32acd9ab560fdfc5f0006fcd6e94d86d81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b3d366b7_c992aa56",
+        "filename": "infra/services/android_docker/__main__.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1181690
+      },
+      "writtenOn": "2017-02-13T23:55:05Z",
+      "side": 1,
+      "message": "hah, true.",
+      "parentUuid": "4f313464_1806b758",
       "revId": "636d8b32acd9ab560fdfc5f0006fcd6e94d86d81",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
