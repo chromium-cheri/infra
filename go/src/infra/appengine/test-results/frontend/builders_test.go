@@ -115,7 +115,7 @@ func TestBuildersHandler(t *testing.T) {
 				Master:   "testing",
 				Builder:  "Testing Tests",
 				TestType: "browser_tests",
-			}: struct{}{}}
+			}: {}}
 			So(tests, ShouldResemble, expected)
 		})
 
