@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3404252c_18411aa3",
+        "filename": "appengine/monorail/tracker/issueaddtohotlist.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1167775
+      },
+      "writtenOn": "2017-02-14T20:50:40Z",
+      "side": 1,
+      "message": "This is dumb. I only have to call getHotlistsByUserID once. Not in a while loop. Changing after lunch.",
+      "range": {
+        "startLine": 53,
+        "startChar": 42,
+        "endLine": 53,
+        "endChar": 44
+      },
+      "revId": "95e0551414d0c53cfd2383812cd503e85b01ff7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
