@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ffb6e239_981a6b39",
+        "filename": "appengine/monorail/templates/tracker/issue-bulk-edit-page.ezt",
+        "patchSetId": 4
+      },
+      "lineNbr": 322,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2017-02-14T20:58:30Z",
+      "side": 1,
+      "message": "Same.",
+      "revId": "d1a6fc7c710ab902043c915c8888a8ea6ff8b21b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c46eed23_2b59283e",
+        "filename": "appengine/monorail/templates/tracker/issue-entry-page.ezt",
+        "patchSetId": 4
+      },
+      "lineNbr": 358,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2017-02-14T20:58:30Z",
+      "side": 1,
+      "message": "Did you manually test this one?  As I understand it, textContent is a little different than innerText in that textContent includes whitespace in the markup, which could affect it\u0027s true/false value.",
+      "revId": "d1a6fc7c710ab902043c915c8888a8ea6ff8b21b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "38ec3e35_165f7dfe",
+        "filename": "appengine/monorail/templates/tracker/issue-update-form.ezt",
+        "patchSetId": 4
+      },
+      "lineNbr": 427,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2017-02-14T20:58:30Z",
+      "side": 1,
+      "message": "Same.",
+      "revId": "d1a6fc7c710ab902043c915c8888a8ea6ff8b21b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
