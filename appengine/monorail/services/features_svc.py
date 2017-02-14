@@ -18,6 +18,7 @@ from framework import framework_bizobj
 from framework import sql
 from proto import features_pb2
 from services import caches
+from services import user_svc
 from tracker import tracker_bizobj
 from tracker import tracker_constants
 
