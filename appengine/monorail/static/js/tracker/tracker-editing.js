@@ -1154,6 +1154,37 @@ function ShowAddToHotlistDialog(issueRefs, opt_onResponse){
   });
   $('add-issues').addEventListener('click', function () {
     AddIssuesToHotlist(addToHotlistDialog, issueRefs, opt_onResponse)});
+  $('create-new-hotlist').addEventListener('click', function () {
+    CreateNewHotlistWithIssues(issueRefs)
+  });
+}
+
+function CreateNewHotlistWithIssues(issueRefs) {
+  var data = {'issue_refs': issueRefs.join(',')}
+  // dialog needs to be closed here. If put in onResponse function
+  // double quickly may result in more than one hotlist being create
+  // WITH THE SAME NAME
+  $('add-to-hotlist').style.display = 'none';
+  CS_doPost('/hosting/addToHotlist.do', onCreateHotlistResponse, data);
+}
+
+function onCreateHotlistResponse(event) {
+  var xhr = event.target;
+  if (xhr.readyState != 4) {
+    return;
+  }
+  if (xhr.status != 200) {
+    console.error('200 page error');
+    // TODO(jojwang): fill this in more
+    console.log(xhr.status)
+    return;
+  }
+  var response = CS_parseJSON(xhr);
+  var message = 'Issues successfully added to new hotlist ' + response['addedHotlistNames'][0];
+  noticeText = $('notice');
+  noticeText.innerText = message;
+  $('add-to-hotlist').style.display = 'none';
+  $('alert-table').style.display = 'table';
 }
 
 function AddIssuesToHotlist(dialogBox, issueRefs, opt_onResponse) {
