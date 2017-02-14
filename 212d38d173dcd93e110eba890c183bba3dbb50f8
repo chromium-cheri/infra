@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d6df648b_dc333aab",
+        "filename": "appengine/findit/model/flake/master_flake_analysis.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-02-14T20:53:43Z",
+      "side": 1,
+      "message": "how about switching the order since for most of cases we should use the new format?",
+      "range": {
+        "startLine": 111,
+        "startChar": 12,
+        "endLine": 113,
+        "endChar": 39
+      },
+      "revId": "212d38d173dcd93e110eba890c183bba3dbb50f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
