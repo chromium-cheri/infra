@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "1d1c41b7_3b4ac250",
+        "filename": "go/src/infra/tools/kitchen/cook.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 301,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-02-14T00:32:08Z",
+      "side": 1,
+      "message": "\"If an operand implements the error interface, the Error method will be invoked to convert the object to a string, which will then be formatted as required by the verb (if any).\" from https://godoc.org/fmt",
+      "parentUuid": "8bfda1c4_74d64f05",
+      "range": {
+        "startLine": 301,
+        "startChar": 55,
+        "endLine": 301,
+        "endChar": 56
+      },
+      "revId": "da7203b2d5e835d55106e8aece212b4de2d2212f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2f367ef1_c7d90244",
         "filename": "go/src/infra/tools/kitchen/cook.go",
         "patchSetId": 1
@@ -36,6 +60,30 @@
       "writtenOn": "2017-02-13T23:07:05Z",
       "side": 1,
       "message": "Stupid question, but should check: CApS matter, right?",
+      "range": {
+        "startLine": 323,
+        "startChar": 11,
+        "endLine": 323,
+        "endChar": 20
+      },
+      "revId": "da7203b2d5e835d55106e8aece212b4de2d2212f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8d48da75_beafba6f",
+        "filename": "go/src/infra/tools/kitchen/cook.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 323,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-02-14T00:32:08Z",
+      "side": 1,
+      "message": "right https://cs.chromium.org/chromium/infra/recipes-py/recipe_modules/properties/api.py?q\u003dproperties/api+package:%5Echromium$\u0026l\u003d36",
+      "parentUuid": "2f367ef1_c7d90244",
       "range": {
         "startLine": 323,
         "startChar": 11,
@@ -94,6 +142,54 @@
     },
     {
       "key": {
+        "uuid": "49c92e18_272dd2e1",
+        "filename": "go/src/infra/tools/kitchen/cook.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 324,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-02-14T00:32:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c9585d3d_c660fb63",
+      "range": {
+        "startLine": 324,
+        "startChar": 59,
+        "endLine": 324,
+        "endChar": 65
+      },
+      "revId": "da7203b2d5e835d55106e8aece212b4de2d2212f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "051fa93a_36b241dc",
+        "filename": "go/src/infra/tools/kitchen/cook.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 324,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-02-14T00:32:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9292c0b1_556cc771",
+      "range": {
+        "startLine": 324,
+        "startChar": 18,
+        "endLine": 324,
+        "endChar": 34
+      },
+      "revId": "da7203b2d5e835d55106e8aece212b4de2d2212f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1e4f0c33_42323522",
         "filename": "go/src/infra/tools/kitchen/cook.go",
         "patchSetId": 1
@@ -105,6 +201,30 @@
       "writtenOn": "2017-02-13T23:07:05Z",
       "side": 1,
       "message": "Is there a reason not to make this fatal?",
+      "range": {
+        "startLine": 327,
+        "startChar": 3,
+        "endLine": 327,
+        "endChar": 77
+      },
+      "revId": "da7203b2d5e835d55106e8aece212b4de2d2212f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "582fe1d0_480d8361",
+        "filename": "go/src/infra/tools/kitchen/cook.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 327,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-02-14T00:32:08Z",
+      "side": 1,
+      "message": "I generally agree, but the recent talks about kitchen on buildbot made me think that maybe I should not fail the build. dunno",
+      "parentUuid": "1e4f0c33_42323522",
       "range": {
         "startLine": 327,
         "startChar": 3,
