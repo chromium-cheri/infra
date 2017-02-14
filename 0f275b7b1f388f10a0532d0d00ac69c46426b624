@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "51a65984_4b40f1a6",
+        "filename": "appengine/findit/templates/flake/dashboard.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-02-14T17:52:23Z",
+      "side": 1,
+      "message": "What do you think if we change these new columns to:\nBuild Analysis Status  Suspected Build (Confidence %)  Culprit Analysis Status  Culprit",
+      "range": {
+        "startLine": 186,
+        "startChar": 8,
+        "endLine": 186,
+        "endChar": 98
+      },
+      "revId": "0f275b7b1f388f10a0532d0d00ac69c46426b624",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ad52925d_6111b59a",
+        "filename": "appengine/findit/templates/flake/dashboard.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-02-14T17:52:23Z",
+      "side": 1,
+      "message": "Also add target\u003d\"_blank\" here?",
+      "range": {
+        "startLine": 231,
+        "startChar": 12,
+        "endLine": 231,
+        "endChar": 68
+      },
+      "revId": "0f275b7b1f388f10a0532d0d00ac69c46426b624",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "134a3069_184310ee",
+        "filename": "appengine/findit/templates/flake/dashboard.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-02-14T17:52:23Z",
+      "side": 1,
+      "message": "Change the title to \u0027Build Analysis Status\u0027",
+      "range": {
+        "startLine": 245,
+        "startChar": 60,
+        "endLine": 245,
+        "endChar": 74
+      },
+      "revId": "0f275b7b1f388f10a0532d0d00ac69c46426b624",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9f677561_e9b8494d",
+        "filename": "appengine/findit/templates/flake/dashboard.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-02-14T17:52:23Z",
+      "side": 1,
+      "message": "Change the title to \u0027Culprit Analysis Status\u0027",
+      "range": {
+        "startLine": 254,
+        "startChar": 53,
+        "endLine": 254,
+        "endChar": 69
+      },
+      "revId": "0f275b7b1f388f10a0532d0d00ac69c46426b624",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
