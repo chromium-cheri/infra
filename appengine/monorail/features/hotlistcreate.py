@@ -13,6 +13,7 @@ from features import features_constants
 from features import hotlist_helpers
 from framework import framework_bizobj
 from framework import framework_helpers
+from framework import jsonfeed
 from framework import permissions
 from framework import servlet
 from framework import urls
