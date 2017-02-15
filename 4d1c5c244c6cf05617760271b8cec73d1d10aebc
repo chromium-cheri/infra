@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7880c464_22ec7f36",
+        "filename": "appengine/findit/waterfall/flake/recursive_flake_try_job_pipeline.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-02-15T06:46:18Z",
+      "side": 1,
+      "message": "nit: I don\u0027t think this pragma is necessary?",
+      "range": {
+        "startLine": 99,
+        "startChar": 29,
+        "endLine": 99,
+        "endChar": 35
+      },
+      "revId": "4d1c5c244c6cf05617760271b8cec73d1d10aebc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
