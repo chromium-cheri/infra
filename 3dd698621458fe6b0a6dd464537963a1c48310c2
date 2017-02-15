@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "09bb886c_06c50e0e",
+        "filename": "appengine/chromium_build_stats/gopath/src/compilerproxylog/compiler_proxy_log.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2017-02-15T04:45:13Z",
+      "side": 1,
+      "message": "define \n\nfunc (re skippableRegexp) FindStringSubmatch(s string) []string {\n  if !strings.Contain(s, re.Fastcheck) {\n     return nil\n  }\n  return re.RE.FindStringSubmatch(s)\n}",
+      "revId": "3dd698621458fe6b0a6dd464537963a1c48310c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "32fc6453_f9931592",
         "filename": "appengine/chromium_build_stats/gopath/src/compilerproxylog/compiler_proxy_log.go",
         "patchSetId": 4
@@ -37,6 +54,23 @@
     },
     {
       "key": {
+        "uuid": "ce3c14b6_0889c2c3",
+        "filename": "appengine/chromium_build_stats/gopath/src/compilerproxylog/compiler_proxy_log.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 301,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2017-02-15T04:45:13Z",
+      "side": 1,
+      "message": "just use m :\u003d re.FindStringSubmatch(logtext[0])\n\nwith FIndStringSubmatch on skippableRegexp.",
+      "revId": "3dd698621458fe6b0a6dd464537963a1c48310c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "6aec12f1_47e45f48",
         "filename": "appengine/chromium_build_stats/gopath/src/compilerproxylog/compiler_proxy_log.go",
         "patchSetId": 4
@@ -48,6 +82,57 @@
       "writtenOn": "2017-02-15T04:28:51Z",
       "side": 1,
       "message": "Don\u0027t we use Fastcheck here? If not, why?",
+      "revId": "3dd698621458fe6b0a6dd464537963a1c48310c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a2b1ae2e_40711004",
+        "filename": "appengine/chromium_build_stats/gopath/src/compilerproxylog/compiler_proxy_log.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 337,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2017-02-15T04:45:13Z",
+      "side": 1,
+      "message": "taskRE.FindStringSubmatch(log.Lines[0]) \n?",
+      "revId": "3dd698621458fe6b0a6dd464537963a1c48310c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7a0dafb0_3513f92c",
+        "filename": "appengine/chromium_build_stats/gopath/src/compilerproxylog/compiler_proxy_log.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 341,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2017-02-15T04:45:13Z",
+      "side": 1,
+      "message": "startRE.FindStringSubmatch(",
+      "revId": "3dd698621458fe6b0a6dd464537963a1c48310c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f150125d_2132b770",
+        "filename": "appengine/chromium_build_stats/gopath/src/compilerproxylog/compiler_proxy_log.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 347,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2017-02-15T04:45:13Z",
+      "side": 1,
+      "message": "replyRE.FindStringSubmatch(",
       "revId": "3dd698621458fe6b0a6dd464537963a1c48310c2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
