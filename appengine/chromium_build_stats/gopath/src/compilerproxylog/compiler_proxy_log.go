@@ -13,17 +13,47 @@ import (
 	"time"
 )
 
+type skippableRegexp struct {
+	fastcheck string
+	re        *regexp.Regexp
+}
+
+func (sr skippableRegexp) FindStringSubmatch(s string) []string {
+	if strings.Contains(s, sr.fastcheck) {
+		return sr.re.FindStringSubmatch(s)
+	}
+	return nil
+}
+
 var (
-	gomaRevisionRE  = regexp.MustCompile(`.*goma built revision (.*)`)
-	gomaVersionRE   = regexp.MustCompile(`.*goma version:(.*)`)
-	gomaFlagsRE     = regexp.MustCompile(`.*goma flags:(.*)`)
-	gomaLimitsRE    = regexp.MustCompile(`.*(max incoming:.*)`)
-	crashDumpRE     = regexp.MustCompile(`.* Crash Dump (.*)`)
-	dumpStatsRE     = regexp.MustCompile(`.* Dumping stats...(.*)`)
-	dumpHistogramRE = regexp.MustCompile(`.* Dumping histogram...(.*)`)
-	taskRE          = regexp.MustCompile(`Task:(\d+) (.*)`)
-	startRE         = regexp.MustCompile(`Start (.*)`)
-	replyRE         = regexp.MustCompile(`ReplyResponse: (.*)`)
+	gomaRevisionRE = skippableRegexp{
+		"goma built revision",
+		regexp.MustCompile(`.*goma built revision (.*)`),
+	}
+	gomaVersionRE = skippableRegexp{
+		"goma version",
+		regexp.MustCompile(`.*goma version:(.*)`),
+	}
+	gomaFlagsRE = skippableRegexp{
+		"goma flags",
+		regexp.MustCompile(`.*goma flags:(.*)`),
+	}
+	gomaLimitsRE = skippableRegexp{
+		"max incoming",
+		regexp.MustCompile(`.*(max incoming:.*)`),
+	}
+	crashDumpRE = skippableRegexp{
+		" Crash Dump",
+		regexp.MustCompile(`.* Crash Dump (.*)`),
+	}
+	dumpStatsRE = skippableRegexp{
+		" Dumping stats",
+		regexp.MustCompile(`.* Dumping stats...(.*)`),
+	}
+	dumpHistogramRE = skippableRegexp{
+		" Dumping histogram",
+		regexp.MustCompile(`.* Dumping histogram...(.*)`),
+	}
 )
 
 // CompileMode is mode of compilation.
@@ -245,6 +275,28 @@ type CompilerProxyLog struct {
 	tasks map[string]*TaskLog
 }
 
+// parseTaskLine parses line as `Task:(\d+) (.*)`.
+func parseTaskLine(line string) []string {
+	const task = "Task:"
+	taskIdx := strings.Index(line, task)
+	if taskIdx == -1 {
+		return nil
+	}
+	afterTask := line[taskIdx+len(task):]
+	afterTaskId := strings.TrimLeft(afterTask, "0123456789")
+	if afterTaskId == afterTask {
+		return nil
+	}
+
+	if !strings.HasPrefix(afterTaskId, " ") {
+		return nil
+	}
+
+	taskId := afterTask[:len(afterTask)-len(afterTaskId)]
+
+	return []string{line, taskId, afterTaskId[1:]}
+}
+
 // Parse parses compiler_proxy.
 func Parse(fname string, rd io.Reader) (*CompilerProxyLog, error) {
 	cpl := &CompilerProxyLog{
@@ -258,11 +310,12 @@ func Parse(fname string, rd io.Reader) (*CompilerProxyLog, error) {
 	cpl.Created = gp.Created
 	cpl.Machine = gp.Machine
 
-	parseSpecial := func(field *string, re *regexp.Regexp, skipFirstLine bool) func([]string) bool {
+	parseSpecial := func(field *string, re skippableRegexp, skipFirstLine bool) func([]string) bool {
 		return func(logtext []string) bool {
 			if *field != "" {
 				return false
 			}
+
 			m := re.FindStringSubmatch(logtext[0])
 			if m != nil {
 				var lines []string
@@ -296,20 +349,25 @@ Lines:
 				continue Lines
 			}
 		}
-		m := taskRE.FindStringSubmatch(log.Lines[0])
+		m := parseTaskLine(log.Lines[0])
 		if m != nil {
 			t := cpl.taskLog(m[1], log.Timestamp, log)
 			taskLog := m[2]
-			m = startRE.FindStringSubmatch(taskLog)
-			if m != nil {
+
+			const start = "Start "
+
+			startIdx := strings.Index(taskLog, start)
+			if startIdx != -1 {
 				t.StartTime = log.Timestamp
-				t.CompileMode, t.Desc = parseStart(m[1])
+				t.CompileMode, t.Desc = parseStart(taskLog[startIdx+len(start):])
 				continue Lines
 			}
-			m = replyRE.FindStringSubmatch(taskLog)
-			if m != nil {
+
+			const reply = "ReplyResponse: "
+			replyIdx := strings.Index(taskLog, reply)
+			if replyIdx != -1 {
 				t.EndTime = log.Timestamp
-				t.Response = m[1]
+				t.Response = taskLog[replyIdx+len(reply):]
 			}
 		}
 	}
