@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "94c40232_ed991446",
+        "filename": "appengine/monorail/static/js/tracker/tracker-editing.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 1157,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2017-02-15T17:40:12Z",
+      "side": 1,
+      "message": "Adding the event listeners in the function that opens the dialog box has the undesired effect of adding the same listener multiple times if the user uses the dialog box multiple times.   I just tried it on staging and found that a single button press created multiple hotlists, some of which had conflicting names because the requests can be sent to different GAE jobs at about the same time.",
+      "revId": "2b52ba7efa6a681ce381b9415b584e006401c81e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "20d66454_9e3849d3",
+        "filename": "appengine/monorail/static/js/tracker/tracker-editing.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 1165,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2017-02-15T17:40:12Z",
+      "side": 1,
+      "message": "This comment is unclear.  It sounds like it should be a TODO.",
+      "revId": "2b52ba7efa6a681ce381b9415b584e006401c81e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c914cd88_ffb01fae",
+        "filename": "appengine/monorail/static/js/tracker/tracker-editing.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 1179,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2017-02-15T17:40:12Z",
+      "side": 1,
+      "message": "Needs a semicolon.",
+      "revId": "2b52ba7efa6a681ce381b9415b584e006401c81e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
