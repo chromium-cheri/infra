@@ -44,12 +44,12 @@ func getTrooperAlerts(c context.Context) ([]byte, error) {
 	trees := []*Tree{}
 	datastore.GetAll(c, q, &trees)
 
-	result := make(map[string]interface{})
 	alerts := []*TrooperAlert{}
 
 	// Assume that none of the timestamps will be from after right now.
 	timestamp := messages.EpochTime(time.Now().Unix())
 
+	res := &TrooperAlert{}
 	for _, t := range trees {
 		q := datastore.NewQuery("AlertsJSON")
 		q = q.Ancestor(datastore.MakeKey(c, "Tree", t.Name))
@@ -65,7 +65,7 @@ func getTrooperAlerts(c context.Context) ([]byte, error) {
 		if len(alertsJSON) > 0 {
 			data := alertsJSON[0].Contents
 
-			result["date"] = alertsJSON[0].Date
+			res.Date = alertsJSON[0].Date
 
 			alertsSummary := &messages.AlertsSummary{}
 
@@ -78,7 +78,7 @@ func getTrooperAlerts(c context.Context) ([]byte, error) {
 			if newTime > 0 && newTime < timestamp {
 				timestamp = newTime
 			}
-			result["revision_summaries"] = alertsSummary.RevisionSummaries
+			result.RevisionSummaries = alertsSummary.RevisionSummaries
 
 			for _, a := range alertsSummary.Alerts {
 				if a.Type == messages.AlertInfraFailure ||
@@ -90,17 +90,25 @@ func getTrooperAlerts(c context.Context) ([]byte, error) {
 		}
 	}
 
-	result["timestamp"] = timestamp
-	result["alerts"] = alerts
-	result["swarming"] = <-swarmAlerts
+	res.Timestamp = timestamp
+	res.Alerts = alerts
+	res.SwarmingAlerts = <-swarmAlerts
 
-	out, err := json.Marshal(result)
+	out, err := json.Marshal(res)
 
 	if err != nil {
 		return nil, err
 	}
 
 	return out, nil
+}
+
+type trooperAlerts struct {
+	Timestamp         messages.EpochTime                  `json:"timestamp"`
+	Alerts            []*TrooperAlert                     `json:"alerts"`
+	SwarmingAlerts    *swarmingAlerts                     `json:"swarming"`
+	Date              time.Time                           `json:"date"`
+	RevisionSummaries map[string]messages.RevisionSummary `json:"revision_summaries"`
 }
 
 func getSwarmingAlerts(c context.Context) *swarmingAlerts {

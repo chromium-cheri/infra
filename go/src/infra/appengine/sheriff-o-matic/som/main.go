@@ -319,7 +319,7 @@ func getTreeLogo(ctx *router.Context, sa string, sign signer) {
 
 // getOAuthClient returns a client capable of making HTTP requests authenticated
 // with OAuth access token for userinfo.email scope.
-var getOAuthClient = func(c context.Context) (*http.Client, error) {
+func getOAuthClient(c context.Context) (*http.Client, error) {
 	// Note: "https://www.googleapis.com/auth/userinfo.email" is the default
 	// scope used by GetRPCTransport(AsSelf). Use auth.WithScopes(...) option to
 	// override.
