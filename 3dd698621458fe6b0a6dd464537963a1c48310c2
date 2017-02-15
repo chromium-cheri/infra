@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "11ad2cc6_2fca5bad",
+        "filename": "appengine/chromium_build_stats/gopath/src/compilerproxylog/compiler_proxy_log.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1107806
+      },
+      "writtenOn": "2017-02-15T04:42:35Z",
+      "side": 1,
+      "message": "+1\ntype is not public and this is not implementing external interface, field might not need to be public.",
+      "parentUuid": "32fc6453_f9931592",
+      "revId": "3dd698621458fe6b0a6dd464537963a1c48310c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "6aec12f1_47e45f48",
         "filename": "appengine/chromium_build_stats/gopath/src/compilerproxylog/compiler_proxy_log.go",
         "patchSetId": 4
