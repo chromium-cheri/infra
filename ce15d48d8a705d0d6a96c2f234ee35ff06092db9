@@ -76,6 +76,30 @@
     },
     {
       "key": {
+        "uuid": "e1e9b250_066bad7a",
+        "filename": "go/src/infra/tricium/api/v1/data.proto",
+        "patchSetId": 10
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1151765
+      },
+      "writtenOn": "2017-02-15T11:27:57Z",
+      "side": 1,
+      "message": "This comment changes things a bit. It specifically changes the requirement on how platforms should be handled in the config, removing the earlier assumption that the data-dependency platform and the runtime platform for a worker would be the same. \n\nAfter playing around with a couple of different options, I have updated the config to allow for a more flexible specification of platform-specific data dependencies. I also added a platform bit field to the data messages and changed the platform name to an enum. The idea is to let the enum position of a name decide the bit for that platform.\n\nI\u0027ll get back to you regarding the other comments, but I wanted to get your opinion on this larger change first. Note that I have only updated the protos so far and that the code needs to be updated accordingly.",
+      "parentUuid": "1af00e58_ab78ecf6",
+      "range": {
+        "startLine": 17,
+        "startChar": 34,
+        "endLine": 17,
+        "endChar": 39
+      },
+      "revId": "ce15d48d8a705d0d6a96c2f234ee35ff06092db9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b1c0f55c_ec6a9481",
         "filename": "go/src/infra/tricium/appengine/config/rpc_generate_workflow.go",
         "patchSetId": 10
