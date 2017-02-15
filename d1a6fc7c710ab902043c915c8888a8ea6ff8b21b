@@ -36,6 +36,24 @@
     },
     {
       "key": {
+        "uuid": "1486de45_c610def8",
+        "filename": "appengine/monorail/templates/tracker/issue-entry-page.ezt",
+        "patchSetId": 4
+      },
+      "lineNbr": 358,
+      "author": {
+        "id": 1167775
+      },
+      "writtenOn": "2017-02-15T00:17:08Z",
+      "side": 1,
+      "message": "I\u0027ve done:\n\n if (confirmmsg.innerText.length\u003e0) {\n    console.log(\"inner\");\n  }\n  confirmmsg.textContent \u003d \" \";\n  if (confirmmsg.textContent.length\u003e0) {\n    console.log(\"content\")\n  }\n\nand \n\n if (confirmmsg.innerText) {\n    console.log(\"inner\");\n  }\n  confirmmsg.textContent \u003d \" \";\n  if (confirmmsg.textContent) {\n    console.log(\"content\")\n  }\n\nand set set innerText and textContent  \u003d \"\", \" \", and \"test\"\n\nThe same behavior is exhibited. console.log(\"content\") is always called when console.log(\"inner\") is called and vice versa.",
+      "parentUuid": "c46eed23_2b59283e",
+      "revId": "d1a6fc7c710ab902043c915c8888a8ea6ff8b21b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "38ec3e35_165f7dfe",
         "filename": "appengine/monorail/templates/tracker/issue-update-form.ezt",
         "patchSetId": 4
