@@ -16,6 +16,24 @@
       "revId": "1946c34409cd2152f5984f9529d2ec055448fdf7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a726f60c_ad92ab46",
+        "filename": "appengine/chromium_build_stats/gopath/src/compilerproxylog/glog.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1151126
+      },
+      "writtenOn": "2017-02-15T06:45:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1d206b8a_9eec9164",
+      "revId": "1946c34409cd2152f5984f9529d2ec055448fdf7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
