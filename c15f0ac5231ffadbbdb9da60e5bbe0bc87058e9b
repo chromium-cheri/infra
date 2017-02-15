@@ -16,6 +16,24 @@
       "revId": "c15f0ac5231ffadbbdb9da60e5bbe0bc87058e9b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ecf3e186_ee542231",
+        "filename": "appengine/chromium_build_stats/gopath/src/compilerproxylog/compiler_proxy_log.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1151126
+      },
+      "writtenOn": "2017-02-15T06:19:12Z",
+      "side": 1,
+      "message": "I stopped to use regexp.",
+      "parentUuid": "dbef9c8c_c2ff0a0f",
+      "revId": "c15f0ac5231ffadbbdb9da60e5bbe0bc87058e9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
