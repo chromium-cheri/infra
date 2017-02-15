@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "4b82fa71_816079ec",
+        "filename": "appengine/chromium_build_stats/gopath/src/compilerproxylog/compiler_proxy_log.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1151126
+      },
+      "writtenOn": "2017-02-15T05:28:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "09bb886c_06c50e0e",
+      "revId": "3dd698621458fe6b0a6dd464537963a1c48310c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "32fc6453_f9931592",
         "filename": "appengine/chromium_build_stats/gopath/src/compilerproxylog/compiler_proxy_log.go",
         "patchSetId": 4
@@ -54,6 +72,24 @@
     },
     {
       "key": {
+        "uuid": "18f72797_d1976c0a",
+        "filename": "appengine/chromium_build_stats/gopath/src/compilerproxylog/compiler_proxy_log.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1151126
+      },
+      "writtenOn": "2017-02-15T05:28:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "11ad2cc6_2fca5bad",
+      "revId": "3dd698621458fe6b0a6dd464537963a1c48310c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ce3c14b6_0889c2c3",
         "filename": "appengine/chromium_build_stats/gopath/src/compilerproxylog/compiler_proxy_log.go",
         "patchSetId": 4
@@ -68,6 +104,24 @@
       "revId": "3dd698621458fe6b0a6dd464537963a1c48310c2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "70d79caf_666f95f7",
+        "filename": "appengine/chromium_build_stats/gopath/src/compilerproxylog/compiler_proxy_log.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 301,
+      "author": {
+        "id": 1151126
+      },
+      "writtenOn": "2017-02-15T05:28:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ce3c14b6_0889c2c3",
+      "revId": "3dd698621458fe6b0a6dd464537963a1c48310c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -105,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "d9e19a3a_fc2208c8",
+        "filename": "appengine/chromium_build_stats/gopath/src/compilerproxylog/compiler_proxy_log.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 337,
+      "author": {
+        "id": 1151126
+      },
+      "writtenOn": "2017-02-15T05:28:00Z",
+      "side": 1,
+      "message": "quick skip is not so effective here.\nI wrote parsing function for \"Task:(\\d+) (.*)\"",
+      "parentUuid": "a2b1ae2e_40711004",
+      "revId": "3dd698621458fe6b0a6dd464537963a1c48310c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7a0dafb0_3513f92c",
         "filename": "appengine/chromium_build_stats/gopath/src/compilerproxylog/compiler_proxy_log.go",
         "patchSetId": 4
@@ -122,6 +194,24 @@
     },
     {
       "key": {
+        "uuid": "53f721b7_e538f916",
+        "filename": "appengine/chromium_build_stats/gopath/src/compilerproxylog/compiler_proxy_log.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 341,
+      "author": {
+        "id": 1151126
+      },
+      "writtenOn": "2017-02-15T05:28:00Z",
+      "side": 1,
+      "message": "quick skip is not so effective here.\nI stop to use regexp here.",
+      "parentUuid": "7a0dafb0_3513f92c",
+      "revId": "3dd698621458fe6b0a6dd464537963a1c48310c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f150125d_2132b770",
         "filename": "appengine/chromium_build_stats/gopath/src/compilerproxylog/compiler_proxy_log.go",
         "patchSetId": 4
@@ -133,6 +223,24 @@
       "writtenOn": "2017-02-15T04:45:13Z",
       "side": 1,
       "message": "replyRE.FindStringSubmatch(",
+      "revId": "3dd698621458fe6b0a6dd464537963a1c48310c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f6964b5e_6bb591b4",
+        "filename": "appengine/chromium_build_stats/gopath/src/compilerproxylog/compiler_proxy_log.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 347,
+      "author": {
+        "id": 1151126
+      },
+      "writtenOn": "2017-02-15T05:28:00Z",
+      "side": 1,
+      "message": "quick skip is not so effective here.\nI stop to use regexp here.",
+      "parentUuid": "f150125d_2132b770",
       "revId": "3dd698621458fe6b0a6dd464537963a1c48310c2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
