@@ -5,6 +5,7 @@
 package tricium
 
 import (
+	"fmt"
 	"testing"
 
 	"golang.org/x/net/context"
@@ -186,6 +187,83 @@ func TestSupportsConfig(t *testing.T) {
 		Convey("Unsupported config is not supported", func() {
 			ok := SupportsConfig(a, &Config{Name: "blabla"})
 			So(ok, ShouldBeFalse)
+		})
+	})
+}
+
+func TestLookupImplForPlatform(t *testing.T) {
+	Convey("Test Environment", t, func() {
+		platform := "Linux"
+		a := &Analyzer{Impls: []*Impl{{Platforms: []string{platform}}}}
+		Convey("Impl for known platform is returned", func() {
+			i := LookupImplForPlatform(a, platform)
+			So(i, ShouldNotBeNil)
+		})
+		Convey("Impl for unknown platform returns nil", func() {
+			i := LookupImplForPlatform(a, "blabla")
+			So(i, ShouldBeNil)
+		})
+	})
+}
+
+func TestLookupPlatform(t *testing.T) {
+	Convey("Test Environment", t, func() {
+		platform := "Ubuntu14.04-x86-64"
+		sc := &ServiceConfig{Platforms: []*Platform{{Name: platform}}}
+		Convey("Known platform is returned", func() {
+			p := LookupPlatform(sc, platform)
+			So(p, ShouldNotBeNil)
+		})
+		Convey("Unknown platform returns nil", func() {
+			p := LookupPlatform(sc, "blabla")
+			So(p, ShouldBeNil)
+		})
+	})
+}
+
+func TestGetRecipePackages(t *testing.T) {
+	Convey("Test Environment", t, func() {
+		// TODO(emso): test recipe packages
+	})
+}
+
+func TestGetRecipeCmd(t *testing.T) {
+	Convey("Test Environment", t, func() {
+		linux := "Linux"
+		win := "Windows"
+		sc := &ServiceConfig{
+			Platforms: []*Platform{
+				{
+					Name:       linux,
+					Dimensions: []string{"os:Ubuntu"},
+				},
+				{
+					Name:       win,
+					Dimensions: []string{"os:Winsomething"},
+				},
+			},
+			RecipeCmd: &Cmd{
+				Exec: "kitchen",
+				Args: []string{
+					"cook",
+					"--recipe-engine-path",
+					"recipes-py",
+				},
+			},
+		}
+		Convey("Unknown recipe cmd returns an error", func() {
+			_, err := GetRecipeCmd(&ServiceConfig{}, linux)
+			So(err, ShouldNotBeNil)
+		})
+		Convey("Kitchen command is returned as is for non-windows", func() {
+			cmd, err := GetRecipeCmd(sc, linux)
+			So(err, ShouldBeNil)
+			So(cmd.Exec, ShouldEqual, sc.RecipeCmd.Exec)
+		})
+		Convey("Kitchen command gets a suffix on windows", func() {
+			cmd, err := GetRecipeCmd(sc, win)
+			So(err, ShouldBeNil)
+			So(cmd.Exec, ShouldEqual, fmt.Sprintf("%s.%s", sc.RecipeCmd.Exec, winExecSuffix))
 		})
 	})
 }

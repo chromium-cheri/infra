@@ -1,0 +1,30 @@
+// Copyright 2017 The Chromium Authors. All rights reserved.
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+
+syntax = "proto3";
+
+package tricium;
+
+// Platforms supported by Tricium.
+message Platform {
+  // Enum names of supported platforms.
+  // TODO(emso): Add more descriptive platform names.
+  enum Name {
+    ANY = 0;
+    UBUNTU = 1;
+    MAC = 2;
+    WINDOWS = 3;
+  }
+
+  // Platform details for supported platforms.
+  //
+  // Links platform enum name to Swarming dimensions.
+  message Details {
+    Name name = 1;
+
+    // Swarming dimensions of the form “key:value”, with keys and values mapping
+    // to valid swarming keys/values.
+    repeated string dimensions = 2;
+  }
+}
