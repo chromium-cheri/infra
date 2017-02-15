@@ -33,6 +33,24 @@
       "revId": "4859f432d58c5eab89e9ea64a0d5538291f1586c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "601bf2c5_965c77c0",
+        "filename": "appengine/chromium_build_stats/gopath/src/compilerproxylog/glog.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1151126
+      },
+      "writtenOn": "2017-02-15T06:05:34Z",
+      "side": 1,
+      "message": "There is \u0027*\u0027 after space, so original regexp allows to not have space in restline.",
+      "parentUuid": "3e58e057_7ccbdb5e",
+      "revId": "4859f432d58c5eab89e9ea64a0d5538291f1586c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
