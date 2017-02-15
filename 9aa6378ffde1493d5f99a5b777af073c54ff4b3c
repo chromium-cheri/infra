@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2668405f_1d988dab",
+        "filename": "go/src/infra/tricium/api/v1/config.proto",
+        "patchSetId": 12
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2017-02-15T18:17:52Z",
+      "side": 1,
+      "message": "I think I would have kept \"platforms\", not that I mind much.",
+      "revId": "9aa6378ffde1493d5f99a5b777af073c54ff4b3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "949c41db_11c843bc",
+        "filename": "go/src/infra/tricium/api/v1/config.proto",
+        "patchSetId": 12
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2017-02-15T18:17:52Z",
+      "side": 1,
+      "message": "There\u0027s no need to add .exe on Windows so the comment isn\u0027t relevant, assuming that you remove the one off code as specified earlier.",
+      "revId": "9aa6378ffde1493d5f99a5b777af073c54ff4b3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e28967d4_5c096fb7",
+        "filename": "go/src/infra/tricium/api/v1/config.proto",
+        "patchSetId": 12
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2017-02-15T18:17:52Z",
+      "side": 1,
+      "message": "keep the file spacing internally consistent; you don\u0027t put an empty line after \u0027{\u0027 elsewhere",
+      "revId": "9aa6378ffde1493d5f99a5b777af073c54ff4b3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "44ca3c0b_b4bf163b",
+        "filename": "go/src/infra/tricium/api/v1/config.proto",
+        "patchSetId": 12
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2017-02-15T18:17:52Z",
+      "side": 1,
+      "message": "for \"types\" ? You mean \"analyzer\" ?",
+      "revId": "9aa6378ffde1493d5f99a5b777af073c54ff4b3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9203dd47_fa469896",
+        "filename": "go/src/infra/tricium/api/v1/config.proto",
+        "patchSetId": 12
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2017-02-15T18:17:52Z",
+      "side": 1,
+      "message": "Yes, for example we can provide for OSX, Windows on Ubuntu for clang tidy. But having two Impl instead is probably saner anyway, so then the TODO is not needed.",
+      "revId": "9aa6378ffde1493d5f99a5b777af073c54ff4b3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "13483ea5_fb1d19e4",
+        "filename": "go/src/infra/tricium/api/v1/platform.proto",
+        "patchSetId": 12
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2017-02-15T18:17:52Z",
+      "side": 1,
+      "message": "Maybe OSX? Because what about iOS / Android?\n\nUBUNTU is a bit restrictive, we\u0027ll probably want a bit reserved for Linux derivatives. But maybe it\u0027s not a big deal. In particular, we shouldn\u0027t consider Android a linux derivative, which makes things even more confusing.\n\nMaybe worth adding FUCHSIA right away.\n\nAnd I\u0027d recommend either a second bit or a boolean to state that it is an \"non-self-hosted-OS\", e.g. that the analyzer cannot run on the OS itself. This is the case of Fuchsia, iOS, Android and CHROMEOS.",
+      "revId": "9aa6378ffde1493d5f99a5b777af073c54ff4b3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
