@@ -13,17 +13,59 @@ import (
 	"time"
 )
 
+type skippableRegexp struct {
+	Fastcheck string
+	RE        *regexp.Regexp
+}
+
+func (sr skippableRegexp) FindStringSubmatch(s string) []string {
+	if strings.Contains(s, sr.Fastcheck) {
+		return sr.RE.FindStringSubmatch(s)
+	}
+	return nil
+}
+
 var (
-	gomaRevisionRE  = regexp.MustCompile(`.*goma built revision (.*)`)
-	gomaVersionRE   = regexp.MustCompile(`.*goma version:(.*)`)
-	gomaFlagsRE     = regexp.MustCompile(`.*goma flags:(.*)`)
-	gomaLimitsRE    = regexp.MustCompile(`.*(max incoming:.*)`)
-	crashDumpRE     = regexp.MustCompile(`.* Crash Dump (.*)`)
-	dumpStatsRE     = regexp.MustCompile(`.* Dumping stats...(.*)`)
-	dumpHistogramRE = regexp.MustCompile(`.* Dumping histogram...(.*)`)
-	taskRE          = regexp.MustCompile(`Task:(\d+) (.*)`)
-	startRE         = regexp.MustCompile(`Start (.*)`)
-	replyRE         = regexp.MustCompile(`ReplyResponse: (.*)`)
+	gomaRevisionRE = skippableRegexp{
+		"goma built revision",
+		regexp.MustCompile(`.*goma built revision (.*)`),
+	}
+	gomaVersionRE = skippableRegexp{
+		"goma version",
+		regexp.MustCompile(`.*goma version:(.*)`),
+	}
+	gomaFlagsRE = skippableRegexp{
+		"goma flags",
+		regexp.MustCompile(`.*goma flags:(.*)`),
+	}
+	gomaLimitsRE = skippableRegexp{
+		"max incoming",
+		regexp.MustCompile(`.*(max incoming:.*)`),
+	}
+	crashDumpRE = skippableRegexp{
+		" Crash Dump",
+		regexp.MustCompile(`.* Crash Dump (.*)`),
+	}
+	dumpStatsRE = skippableRegexp{
+		" Dumping stats",
+		regexp.MustCompile(`.* Dumping stats...(.*)`),
+	}
+	dumpHistogramRE = skippableRegexp{
+		" Dumping histogram",
+		regexp.MustCompile(`.* Dumping histogram...(.*)`),
+	}
+	taskRE = skippableRegexp{
+		"Task",
+		regexp.MustCompile(`Task:(\d+) (.*)`),
+	}
+	startRE = skippableRegexp{
+		"Start",
+		regexp.MustCompile(`Start (.*)`),
+	}
+	replyRE = skippableRegexp{
+		"ReplyResponse",
+		regexp.MustCompile(`ReplyResponse: (.*)`),
+	}
 )
 
 // CompileMode is mode of compilation.
@@ -258,11 +300,12 @@ func Parse(fname string, rd io.Reader) (*CompilerProxyLog, error) {
 	cpl.Created = gp.Created
 	cpl.Machine = gp.Machine
 
-	parseSpecial := func(field *string, re *regexp.Regexp, skipFirstLine bool) func([]string) bool {
+	parseSpecial := func(field *string, re skippableRegexp, skipFirstLine bool) func([]string) bool {
 		return func(logtext []string) bool {
 			if *field != "" {
 				return false
 			}
+
 			m := re.FindStringSubmatch(logtext[0])
 			if m != nil {
 				var lines []string
@@ -300,12 +343,14 @@ Lines:
 		if m != nil {
 			t := cpl.taskLog(m[1], log.Timestamp, log)
 			taskLog := m[2]
+
 			m = startRE.FindStringSubmatch(taskLog)
 			if m != nil {
 				t.StartTime = log.Timestamp
 				t.CompileMode, t.Desc = parseStart(m[1])
 				continue Lines
 			}
+
 			m = replyRE.FindStringSubmatch(taskLog)
 			if m != nil {
 				t.EndTime = log.Timestamp
