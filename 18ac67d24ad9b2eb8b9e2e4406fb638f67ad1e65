@@ -22,6 +22,30 @@
       "revId": "18ac67d24ad9b2eb8b9e2e4406fb638f67ad1e65",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f5697849_10c9eefc",
+        "filename": "appengine/monorail/templates/features/cues.ezt",
+        "patchSetId": 1
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2017-02-15T22:26:39Z",
+      "side": 1,
+      "message": "Gone.  This was left over from an earlier version but no longer needed.",
+      "parentUuid": "8aa21b44_9aa9a53b",
+      "range": {
+        "startLine": 77,
+        "startChar": 13,
+        "endLine": 77,
+        "endChar": 28
+      },
+      "revId": "18ac67d24ad9b2eb8b9e2e4406fb638f67ad1e65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
