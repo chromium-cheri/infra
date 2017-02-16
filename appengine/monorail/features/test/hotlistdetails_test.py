@@ -5,6 +5,7 @@
 
 """Unit tests for hotlistdetails page."""
 
+import logging
 import mox
 import unittest
 
@@ -24,9 +25,7 @@ class HotlistDetailsTest(unittest.TestCase):
   def setUp(self):
     services = service_manager.Services(
         features=fake.FeaturesService(), user=fake.UserService())
-    self.servlet = hotlistdetails.HotlistDetails(
-        'req', 'res', services=services)
-    self.hotlist = self.servlet.services.features.TestAddHotlist(
+    self.hotlist = services.features.TestAddHotlist(
         'hotlist', summary='hotlist summary', description='hotlist description',
         owner_ids=[111L], editor_ids=[222L])
     self.request, self.mr = testing_helpers.GetRequestObjects(
@@ -34,6 +33,9 @@ class HotlistDetailsTest(unittest.TestCase):
     self.mr.auth.user_id = 111L
     self.private_hotlist = services.features.TestAddHotlist(
         'private_hotlist', owner_ids=[111L], editor_ids=[222L], is_private=True)
+
+    self.servlet = hotlistdetails.HotlistDetails(
+        'req', 'res', services=services)
     self.mox = mox.Mox()
 
   def tearDown(self):
@@ -100,7 +102,9 @@ class HotlistDetailsTest(unittest.TestCase):
 
   def testProcessFormData_RejectTemplate(self):
     mr = testing_helpers.MakeMonorailRequest(
-        path='/u/111L/hotlists/%s/details' % (self.hotlist.hotlist_id))
+        hotlist=self.hotlist,
+        path='/u/111L/hotlists/%s/details' % self.hotlist.hotlist_id)
+    mr.auth.user_id=111L
     post_data = fake.PostData(
         summary = [''],
         name = [''],
@@ -125,6 +129,7 @@ class HotlistDetailsTest(unittest.TestCase):
         'FirstHotlist', summary='hotlist summary', description='description',
         owner_ids=[111L], editor_ids=[])
     mr = testing_helpers.MakeMonorailRequest(
+        hotlist=self.hotlist,
         path='/u/111L/hotlists/%s/details' % (self.hotlist.hotlist_id))
     mr.auth.user_id = 111L
     post_data = fake.PostData(
@@ -147,6 +152,7 @@ class HotlistDetailsTest(unittest.TestCase):
 
   def testProcessFormData_Bad(self):
     mr = testing_helpers.MakeMonorailRequest(
+        hotlist=self.hotlist,
         path='/u/111L/hotlists/%s/details' % (self.hotlist.hotlist_id))
     post_data = fake.PostData(
         summary = ['hotlist summary'],
