@@ -14,7 +14,7 @@ class TriageResult(ndb.Model):
   user_name = ndb.StringProperty(default=None, indexed=False)
 
   # The time this triage result was determined.
-  triaged_time = ndb.DateTimeProperty(indexed=False, auto_now=True)
+  triaged_time = ndb.DateTimeProperty(indexed=False)
 
   # The result of the analysis as correct or not. If the analysis is not yet
   # completed, then the value should be None. Other traige result codes are up
@@ -45,6 +45,7 @@ class TriagedModel(ndb.Model):
     result.findit_version = appengine_util.GetCurrentVersion()
     result.version_number = version_number
     result.suspect_info = suspect_info
+    result.triaged_time = time_util.GetUTCNow()
     self.triage_history.append(result)
 
   def GetTriageHistory(self):
