@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2bcc5a52_2afa7ba9",
+        "filename": "appengine/monorail/templates/tracker/issue-list-controls-top.ezt",
+        "patchSetId": 2
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2017-02-16T20:40:34Z",
+      "side": 1,
+      "message": "I tried using this feature on your staging instance and somehow it took me to the hotlist creation page. It looks like that demo version does not actually include this CL.",
+      "revId": "b257410d5bcbcbfcd3759bbe4b3f460321299f65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "12352f80_205354f9",
+        "filename": "appengine/monorail/templates/tracker/issue-meta-part.ezt",
+        "patchSetId": 2
+      },
+      "lineNbr": 301,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2017-02-16T20:40:34Z",
+      "side": 1,
+      "message": "Extra whitespace.",
+      "revId": "b257410d5bcbcbfcd3759bbe4b3f460321299f65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0638de03_1ff348aa",
+        "filename": "appengine/monorail/tracker/issueaddtohotlist.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2017-02-16T20:40:34Z",
+      "side": 1,
+      "message": "It would be simpler to avoid the loop and just go straight to \nnum_existing_hotlists \u003d len(self.services.features.GetHotlistsByUserID(\n          mr.cnxn, mr.auth.user_id))\nhotlist_name \u003d \u0027Hotlist-%d\u0027 % (num_existing_hotlists + 1)",
+      "revId": "b257410d5bcbcbfcd3759bbe4b3f460321299f65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
