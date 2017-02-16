@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9da3bdb2_e0183d2d",
+        "filename": "go/src/infra/monitoring/client/client.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1148599
+      },
+      "writtenOn": "2017-02-16T00:02:57Z",
+      "side": 1,
+      "message": "Not sure if this is the best place to do this. I\u0027d do it in TestResults, but then I need a mutex or something :/",
+      "revId": "a718c310f7c816c92271dbbed83bf8e030d1201f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "db2ddbd6_992e2a29",
+        "filename": "go/src/infra/monitoring/client/client.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 442,
+      "author": {
+        "id": 1148599
+      },
+      "writtenOn": "2017-02-16T00:02:57Z",
+      "side": 1,
+      "message": "Small bug fix.",
+      "revId": "a718c310f7c816c92271dbbed83bf8e030d1201f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
