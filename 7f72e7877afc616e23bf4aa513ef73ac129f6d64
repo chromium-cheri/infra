@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0d1cef14_533ec652",
+        "filename": "go/src/infra/monitoring/client/client.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2017-02-16T00:38:37Z",
+      "side": 1,
+      "message": "It makes sense for erroring to not stop execution here though I\u0027m still a bit worried about the case when a request to test-results does fail. I think this function would just return an empty trCache then, then none of the test data would end up getting fetched if I\u0027m following correctly? \n\nPerhaps there should be some sort of indicator that the original request failed, so that a known failure isn\u0027t interpreted as \"no test data\".",
+      "range": {
+        "startLine": 183,
+        "startChar": 2,
+        "endLine": 183,
+        "endChar": 16
+      },
+      "revId": "7f72e7877afc616e23bf4aa513ef73ac129f6d64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "efab6181_1db15d28",
+        "filename": "go/src/infra/monitoring/client/client.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 270,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2017-02-16T00:38:37Z",
+      "side": 1,
+      "message": "Not sure of typical style conventions, but perhaps this should be moved up with the other type declarations?",
+      "range": {
+        "startLine": 270,
+        "startChar": 0,
+        "endLine": 270,
+        "endChar": 43
+      },
+      "revId": "7f72e7877afc616e23bf4aa513ef73ac129f6d64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "26befbc2_ea34e922",
+        "filename": "go/src/infra/monitoring/client/client.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 272,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2017-02-16T00:38:37Z",
+      "side": 1,
+      "message": "This looks fine though I\u0027m a little sad Go doesn\u0027t have this by default.",
+      "range": {
+        "startLine": 272,
+        "startChar": 5,
+        "endLine": 272,
+        "endChar": 13
+      },
+      "revId": "7f72e7877afc616e23bf4aa513ef73ac129f6d64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
