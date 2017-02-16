@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "21f02495_06aecb06",
+        "filename": "go/src/infra/tools/kitchen/cook.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 327,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-02-16T21:08:52Z",
+      "side": 1,
+      "message": "i don\u0027t use subcommands\u0027s ability to fill arg from env because SWARMING_BOT_ID is swarming specific and kitchen CLI is not",
+      "revId": "90c49d5f54f973a007a710ef2174550913de6cf3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
