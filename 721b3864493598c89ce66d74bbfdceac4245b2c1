@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dc200f2e_4824eca9",
+        "filename": "appengine/findit/handlers/try_job_push.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-02-16T02:01:29Z",
+      "side": 1,
+      "message": "Does the TODO mean that for local testing and deploy-test-prod, self.request has different format?",
+      "range": {
+        "startLine": 29,
+        "startChar": 6,
+        "endLine": 29,
+        "endChar": 14
+      },
+      "revId": "721b3864493598c89ce66d74bbfdceac4245b2c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "518fa5b9_1504573a",
+        "filename": "appengine/findit/handlers/try_job_push.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-02-16T02:01:29Z",
+      "side": 1,
+      "message": "Question: build_id is saved at envelope[\u0027message\u0027][\u0027attributes\u0027][\u0027build_id\u0027] and also payload?",
+      "range": {
+        "startLine": 37,
+        "startChar": 9,
+        "endLine": 37,
+        "endChar": 17
+      },
+      "revId": "721b3864493598c89ce66d74bbfdceac4245b2c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "602734a0_47c3f6cd",
+        "filename": "appengine/findit/model/wf_config.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-02-16T02:01:29Z",
+      "side": 1,
+      "message": "Adding new configs , you need to also update the validate function. \n\nFYI: https://chromium-review.googlesource.com/c/442671/",
+      "range": {
+        "startLine": 75,
+        "startChar": 61,
+        "endLine": 75,
+        "endChar": 0
+      },
+      "revId": "721b3864493598c89ce66d74bbfdceac4245b2c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4c38d70d_e2becad3",
+        "filename": "appengine/findit/waterfall/monitor_try_job_pipeline.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 325,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-02-16T02:01:29Z",
+      "side": 1,
+      "message": "since we do nothing with pipeline_id, why do we need to include it in parameters?",
+      "range": {
+        "startLine": 325,
+        "startChar": 6,
+        "endLine": 325,
+        "endChar": 17
+      },
+      "revId": "721b3864493598c89ce66d74bbfdceac4245b2c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
