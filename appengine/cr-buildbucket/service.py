@@ -458,6 +458,14 @@ def peek(buckets, max_builds=None, start_cursor=None):
   _check_search_acls(buckets)
   max_builds = fix_max_builds(max_builds)
 
+  # Prune any buckets that are paused.
+  bucket_states = _get_bucket_states_async(buckets).get_result()
+  buckets = [b for b in buckets if not bucket_states[b].is_paused]
+
+  # Short-circuit: if there are no remaining buckets to query, then we're done.
+  if not buckets:
+    return ([], None)
+
   q = model.Build.query(
     model.Build.status == model.BuildStatus.SCHEDULED,
     model.Build.is_leased == False,
@@ -600,6 +608,62 @@ def start(build_id, lease_key, url=None):
   logging.info('Build %s was started. URL: %s', build.key.id(), url)
   metrics.increment(metrics.START_COUNT, build)
   return build
+
+
+@ndb.tasklet
+def _get_bucket_states_async(buckets):
+  """Returns the list of bucket states for all named buckets.
+
+  Args:
+    buckets (list): A list of bucket name strings. The bucket names are assumed
+        to have already been validated.
+
+  Returns (dict):
+    A map of bucket name to BucketState for that bucket as Future.
+  """
+  # Deduplicate, if necessary.
+  buckets = sorted(set(buckets))
+  states = yield [_get_bucket_state_async(b) for b in buckets]
+  raise ndb.Return(dict(zip(buckets, states)))
+
+
+@ndb.tasklet
+def _get_bucket_state_async(bucket):
+  """Returns the bucket state for a single bucket (tasklet).
+
+  If the datastore doesn't contain an explicit state, this will return an empty
+  (default) BucketState.
+
+  Args:
+    bucket (str): The name of the bucket, assumed to have already been
+        validated.
+
+  Returns (BucketState):
+    The bucket's BucketState instance as Future.
+  """
+  state = yield model.BucketState.get_by_id_async(bucket)
+  if state is None:
+    state = model.BucketState(id=bucket)
+  raise ndb.Return(state)
+
+
+def _get_bucket_state(bucket):
+  """Returns the bucket state for a single bucket.
+
+  If the datastore doesn't contain an explicit state, this will return an empty
+  (default) BucketState.
+
+  Args:
+    bucket (str): The name of the bucket, assumed to have already been
+        validated.
+
+  Returns (BucketState):
+    The bucket's BucketState instance.
+  """
+  state = model.BucketState.get_by_id(id=bucket)
+  if state is None:
+    state = model.BucketState(id=bucket)
+  return state
 
 
 @ndb.tasklet
@@ -903,6 +967,20 @@ def _task_delete_many_builds(bucket, status, tags=None, created_by=None):
   if created_by:
     q = q.filter(model.Build.created_by == created_by)
   q.map(del_if_unchanged, keys_only=True)
+
+
+def pause(bucket, is_paused):
+  if not acl.can_pause_buckets(bucket):
+    raise acl.current_identity_cannot('delete scheduled builds of %s', bucket)
+
+  validate_bucket_name(bucket)
+
+  @ndb.transactional
+  def try_set_pause():
+    state = _get_bucket_state(bucket)
+    state.is_paused = is_paused
+    state.put()
+  try_set_pause()
 
 
 def parse_identity(identity):
