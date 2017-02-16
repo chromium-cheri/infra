@@ -38,7 +38,7 @@ func (*mockConfigProvider) ReadConfigForProject(c context.Context, project strin
 			},
 			{
 				Name:  "Goodbye",
-				Needs: tricium.Data_CLANG_DETAILS,
+				Needs: tricium.Data_CLANG_DETAILS_PLATFORM,
 			},
 		},
 	}, nil

@@ -41,7 +41,7 @@ message Worker {
 
   // List of cipd packages needed on the swarming task use to execute the
   // worker.
-  repeated tricium.CipdPackage cipd_package = 7;
+  repeated tricium.CipdPackage cipd_packages = 7;
 
   // Command use to execute the worker.
   tricium.Cmd cmd = 8;
