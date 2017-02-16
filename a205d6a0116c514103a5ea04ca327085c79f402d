@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "43ae28f5_99f8ad81",
+        "filename": "appengine/chromium_build_stats/gopath/src/compilerproxylog/glog.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1002224
+      },
+      "writtenOn": "2017-02-16T04:56:26Z",
+      "side": 1,
+      "message": "this might change the context.\nunicode.IsSpace covers \"\\t\\n \\v\".",
+      "range": {
+        "startLine": 113,
+        "startChar": 73,
+        "endLine": 113,
+        "endChar": 88
+      },
+      "revId": "a205d6a0116c514103a5ea04ca327085c79f402d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a8131f92_96483cd9",
+        "filename": "appengine/chromium_build_stats/gopath/src/compilerproxylog/glog.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1002224
+      },
+      "writtenOn": "2017-02-16T04:56:26Z",
+      "side": 1,
+      "message": "ditto.",
+      "range": {
+        "startLine": 126,
+        "startChar": 58,
+        "endLine": 126,
+        "endChar": 73
+      },
+      "revId": "a205d6a0116c514103a5ea04ca327085c79f402d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
