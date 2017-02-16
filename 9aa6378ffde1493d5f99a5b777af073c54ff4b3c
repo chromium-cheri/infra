@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "4e1faea5_515b0771",
+        "filename": "go/src/infra/tricium/api/v1/config.proto",
+        "patchSetId": 12
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1159394
+      },
+      "writtenOn": "2017-02-16T14:28:42Z",
+      "side": 1,
+      "message": "Yeah, agree actually. Reverting back.",
+      "parentUuid": "2668405f_1d988dab",
+      "revId": "9aa6378ffde1493d5f99a5b777af073c54ff4b3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "949c41db_11c843bc",
         "filename": "go/src/infra/tricium/api/v1/config.proto",
         "patchSetId": 12
@@ -33,6 +51,24 @@
       "revId": "9aa6378ffde1493d5f99a5b777af073c54ff4b3c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6ab97a75_fbea12fd",
+        "filename": "go/src/infra/tricium/api/v1/config.proto",
+        "patchSetId": 12
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1159394
+      },
+      "writtenOn": "2017-02-16T14:28:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "949c41db_11c843bc",
+      "revId": "9aa6378ffde1493d5f99a5b777af073c54ff4b3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "301d9ba8_90afb36f",
+        "filename": "go/src/infra/tricium/api/v1/config.proto",
+        "patchSetId": 12
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1159394
+      },
+      "writtenOn": "2017-02-16T14:28:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e28967d4_5c096fb7",
+      "revId": "9aa6378ffde1493d5f99a5b777af073c54ff4b3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "44ca3c0b_b4bf163b",
         "filename": "go/src/infra/tricium/api/v1/config.proto",
         "patchSetId": 12
@@ -64,6 +118,24 @@
       "writtenOn": "2017-02-15T18:17:52Z",
       "side": 1,
       "message": "for \"types\" ? You mean \"analyzer\" ?",
+      "revId": "9aa6378ffde1493d5f99a5b777af073c54ff4b3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "22709732_91b1fc4e",
+        "filename": "go/src/infra/tricium/api/v1/config.proto",
+        "patchSetId": 12
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1159394
+      },
+      "writtenOn": "2017-02-16T14:28:42Z",
+      "side": 1,
+      "message": "Badly phrased. Rephrased. I\u0027m trying to say that the fields are not needed when there is no use of platform-specific data types.",
+      "parentUuid": "44ca3c0b_b4bf163b",
       "revId": "9aa6378ffde1493d5f99a5b777af073c54ff4b3c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -87,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "c1f09a35_a31ec73a",
+        "filename": "go/src/infra/tricium/api/v1/config.proto",
+        "patchSetId": 12
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1159394
+      },
+      "writtenOn": "2017-02-16T14:28:42Z",
+      "side": 1,
+      "message": "Removing. We can revisit this if it becomes an issue.",
+      "parentUuid": "9203dd47_fa469896",
+      "revId": "9aa6378ffde1493d5f99a5b777af073c54ff4b3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "13483ea5_fb1d19e4",
         "filename": "go/src/infra/tricium/api/v1/platform.proto",
         "patchSetId": 12
@@ -98,6 +188,24 @@
       "writtenOn": "2017-02-15T18:17:52Z",
       "side": 1,
       "message": "Maybe OSX? Because what about iOS / Android?\n\nUBUNTU is a bit restrictive, we\u0027ll probably want a bit reserved for Linux derivatives. But maybe it\u0027s not a big deal. In particular, we shouldn\u0027t consider Android a linux derivative, which makes things even more confusing.\n\nMaybe worth adding FUCHSIA right away.\n\nAnd I\u0027d recommend either a second bit or a boolean to state that it is an \"non-self-hosted-OS\", e.g. that the analyzer cannot run on the OS itself. This is the case of Fuchsia, iOS, Android and CHROMEOS.",
+      "revId": "9aa6378ffde1493d5f99a5b777af073c54ff4b3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "67132a13_91f64045",
+        "filename": "go/src/infra/tricium/api/v1/platform.proto",
+        "patchSetId": 12
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1159394
+      },
+      "writtenOn": "2017-02-16T14:28:42Z",
+      "side": 1,
+      "message": "OK, makes sense. Added a second boolean. There is a concept of runtime_platform in the implementation that aligns with this property so I named it has_runtime. \n\nRegarding the names, I added some more, grouping them based on kind. Let me now what you think. Also, with this scheme it hits 30 which is close to 32. That is, the int with the bits should maybe be int64 to get some more space. \n\nA different strategy, is to limit the number of possible platforms a but more and support maybe one android config, one ios config, and so on. The version I added now would allows for a handful of config alternatives per platform kind.",
+      "parentUuid": "13483ea5_fb1d19e4",
       "revId": "9aa6378ffde1493d5f99a5b777af073c54ff4b3c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
