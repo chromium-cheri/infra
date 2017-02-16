@@ -1693,15 +1693,21 @@ class FeaturesService(object):
       except KeyError:
         self.hotlists_id_by_issue[item.issue_id] = [hotlist_id]
 
-  def UpdateHotlistItemsRankings(
-      self, cnxn, hotlist_id, relations_to_change, commit=True):
+  def UpdateHotlistItemsFields(
+      self, cnxn, hotlist_id, new_ranks=None, new_notes=None, commit=True):
     hotlist = self.hotlists_by_id.get(hotlist_id)
     if not hotlist:
       raise features_svc.NoSuchHotlistException(
           'Hotlist "%s" not found!' % hotlist_id)
+    if new_ranks is None:
+      new_ranks = {}
+    if new_notes is None:
+      new_notes = {}
     for hotlist_issue in hotlist.iid_rank_pairs:
-      if hotlist_issue.issue_id in relations_to_change:
-        hotlist_issue.rank = relations_to_change[hotlist_issue.issue_id]
+      if hotlist_issue.issue_id in new_ranks:
+        hotlist_issue.rank = new_ranks[hotlist_issue.issue_id]
+      if hotlist_issue.issue_id in new_notes:
+        hotlist_issue.note = new_notes[hotlist_issue.issue_id]
 
   def LookupUserHotlists(self, cnxn, user_ids):
     """Return dict of {user_id: [hotlist_id, hotlist_id...]}."""
