@@ -1,0 +1,147 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "47e5c792_1d4503ef",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-02-16T08:59:44Z",
+      "side": 1,
+      "message": "resume",
+      "range": {
+        "startLine": 9,
+        "startChar": 40,
+        "endLine": 9,
+        "endChar": 47
+      },
+      "revId": "3ee85010737138998d45403e9bff76c1d5ca29ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eb2eeea4_413fede3",
+        "filename": "appengine/cr-buildbucket/api.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-02-16T08:59:44Z",
+      "side": 1,
+      "message": "how does not find out whether a bucket is paused?\n\nconsider adding is_paused here",
+      "revId": "3ee85010737138998d45403e9bff76c1d5ca29ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c553bf50_cbedc3c9",
+        "filename": "appengine/cr-buildbucket/api.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 646,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-02-16T08:59:44Z",
+      "side": 1,
+      "message": "message_types.VoidMessage",
+      "range": {
+        "startLine": 646,
+        "startChar": 6,
+        "endLine": 646,
+        "endChar": 19
+      },
+      "revId": "3ee85010737138998d45403e9bff76c1d5ca29ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7a25358b_1f1a938b",
+        "filename": "appengine/cr-buildbucket/service.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 619,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-02-16T08:59:44Z",
+      "side": 1,
+      "message": "-2 spaces here and in similar places",
+      "range": {
+        "startLine": 619,
+        "startChar": 6,
+        "endLine": 619,
+        "endChar": 8
+      },
+      "revId": "3ee85010737138998d45403e9bff76c1d5ca29ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0057c61f_2ad96eb1",
+        "filename": "appengine/cr-buildbucket/service.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 631,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-02-16T08:59:44Z",
+      "side": 1,
+      "message": "I feel this function superfluous. Most of this function is its documentation.\nPython is slow and an extra tasklet may involve unnecessary async ndb stuff. It is fine to use models directly in this file. \n\nMoreover the only usage of this function would better off using ndb.get_multi. Then any returned Nones could be replaced with default states",
+      "revId": "3ee85010737138998d45403e9bff76c1d5ca29ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6e11c815_02894049",
+        "filename": "appengine/cr-buildbucket/service.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 650,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-02-16T08:59:44Z",
+      "side": 1,
+      "message": "same here. This is essentially\n  model.BucketState.get_by_id(id\u003dbucket) or model.BucketState(id\u003dbucket)\nno need to write 16LOC for that.",
+      "revId": "3ee85010737138998d45403e9bff76c1d5ca29ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "77fb6f01_2480f030",
+        "filename": "appengine/cr-buildbucket/service.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 974,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-02-16T08:59:44Z",
+      "side": 1,
+      "message": "\"pause bucket\"",
+      "range": {
+        "startLine": 974,
+        "startChar": 39,
+        "endLine": 974,
+        "endChar": 65
+      },
+      "revId": "3ee85010737138998d45403e9bff76c1d5ca29ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
