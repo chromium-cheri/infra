@@ -117,24 +117,23 @@
       } else {
         $('#.previous').removeAttr('disabled');
       }
+    });
 
+    $(document).on('click', '.swarming-rerun-status-info', function() {
       $('#swarming-rerun-status-explanation-dialog').dialog({
-        autoOpen: false,
-        modal: true,
-        width: 600,
+          autoOpen: false,
+          modal: true,
+          width: 600,
       });
-      $('.swarming-rerun-status-info').click(function() {
-        $('#swarming-rerun-status-explanation-dialog').dialog('open');
-      });
-
+      $('#swarming-rerun-status-explanation-dialog').dialog('open');
+    });
+    $(document).on('click', '.try-job-status-info', function() {
       $('#try-job-status-explanation-dialog').dialog({
         autoOpen: false,
         modal: true,
         width: 600,
       });
-      $('.try-job-status-info').click(function() {
-        $('#try-job-status-explanation-dialog').dialog('open');
-      });
+      $('#try-job-status-explanation-dialog').dialog('open');
     });
   </script>
 </head>
@@ -244,7 +243,7 @@
     <button class="previous">Previous</button>
     <button class="next">Next</button>
   </div>
-  <div id="swarming-rerun-status-explanation-dialog" title="Build Analysis Status">
+  <div id="swarming-rerun-status-explanation-dialog" title="Build Analysis Status" style="display: none;">
     Swarming tasks are triggered on a series of builds to identify the build that may contain the CL that introduced test flakiness
     <ul>
       <li>Pending: A request for a build-level analysis has been made, however tasks have not yet begun</li>
@@ -253,7 +252,7 @@
       <li>Error: The analysis was halted due to an unexpected error</li>
     </ul>
   </div>
-  <div id="try-job-status-explanation-dialog" title="Culprit Analysis Status">
+  <div id="try-job-status-explanation-dialog" title="Culprit Analysis Status" style="display: none;">
     Try jobs are triggered on the regression range of a build suspected to contain the CL that introduced test flakiness.
     <ul>
       <li>Running: A suspected build number has been identified and try jobs analysis is running</li>
