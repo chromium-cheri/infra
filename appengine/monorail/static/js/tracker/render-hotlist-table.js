@@ -177,7 +177,7 @@ function renderHotlistRow(tableRow, pageSettings) {
     tr.setAttribute('class', 'ifOpened hoverTarget cursor_off drag_item');
   }
 
-  setAttributes(tr, {'data-idx': tableRow['idx'], 'data-id': tableRow['issueID']});
+  setAttributes(tr, {'data-idx': tableRow['idx'], 'data-id': tableRow['issueID'], 'issue-url': tableRow['issueURL']});
   widgets = createWidgets(tableRow, pageSettings['readOnly'],
                           pageSettings['userLoggedIn']);
   tr.appendChild(widgets);
