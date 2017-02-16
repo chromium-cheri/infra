@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "663f8145_5f83b3c1",
+        "filename": "bootstrap/install_cipd_packages.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2017-02-16T05:45:58Z",
+      "side": 1,
+      "message": "leave a note why it is important (because it ends up in front of PATH and gets chosen instead of depot_tools\u0027 one)",
+      "range": {
+        "startLine": 170,
+        "startChar": 16,
+        "endLine": 170,
+        "endChar": 29
+      },
+      "revId": "fdd774658d0ee69e7609bec54875fe7ea1a4beed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
