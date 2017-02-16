@@ -509,7 +509,7 @@ class FeaturesServiceTest(unittest.TestCase):
         self.cnxn, 456, summary='A better one-line summary')
     self.mox.VerifyAll()
 
-  def SetUpUpdateHotlistItemsRankings(self, hotlist_id, relations_to_change):
+  def SetUpUpdateHotlistItemsFields(self, hotlist_id, relations_to_change):
     hotlist_rows = [(hotlist_id, 'hotlist', '', '', True, '')]
     insert_rows = [(345, 11, 112, 333L, 2002), (345, 33, 332, 333L, 2002),
                    (345, 55, 552, 333L, 2002)]
@@ -534,7 +534,7 @@ class FeaturesServiceTest(unittest.TestCase):
     self.SetUpUpdateHotlistItemsRankings(345, relations_to_change)
     self.mox.ReplayAll()
     self.features_service.UpdateHotlistItemsRankings(
-        self.cnxn, 345, relations_to_change)
+        self.cnxn, 345, new_ranks=relations_to_change)
     self.mox.VerifyAll()
 
   def testGetHotlists(self):

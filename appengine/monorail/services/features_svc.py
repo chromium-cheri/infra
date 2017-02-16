@@ -616,34 +616,46 @@ class FeaturesService(object):
     hotlist.items = items
     logging.info(hotlist.items)
 
-  def UpdateHotlistItemsRankings(
-      self, cnxn, hotlist_id, relations_to_change, commit=True):
+  def UpdateHotlistItemsFields(
+      self, cnxn, hotlist_id, new_ranks=None, new_notes=None, commit=True):
     """Updates rankings of hotlistissues.
 
     Args:
       cnxn: connection to SQL database.
       hotlist_id: the ID of the hotlist to update
-      relations_to_change: This should be a dictionary of {issue_id: rank,...}
-        of relations that need to be changed.
+      new_ranks : This should be a dictionary of {issue_id: rank}
+      new_notes: This should be a diciontary of {issue_id: note}
       commit: set to False to skip the DB commit and do it in the caller.
     """
     hotlist = self.GetHotlist(cnxn, hotlist_id, use_cache=False)
     if not hotlist:
       raise NoSuchHotlistException()
+    if new_ranks is None:
+      new_ranks = {}
+    if new_notes is None:
+      new_notes = {}
     issue_ids = []
     insert_rows = []
 
     # Update the hotlist PB in RAM
     for hotlist_item in hotlist.items:
-      if hotlist_item.issue_id in relations_to_change:
+      item_updated = False
+      if hotlist_item.issue_id in new_ranks:
         # Update rank before adding it to insert_rows
-        hotlist_item.rank = relations_to_change[hotlist_item.issue_id]
+        hotlist_item.rank = new_ranks[hotlist_item.issue_id]
+        item_updated = True
+      if hotlist_item.issue_id in new_notes:
+        # Update note before adding it to insert_rows
+        hotlist_item.note = new_notes[hotlist_item.issue_id]
+        item_updated = True
+      if item_updated:
         issue_ids.append(hotlist_item.issue_id)
         insert_rows.append((
             hotlist_id, hotlist_item.issue_id, hotlist_item.rank,
             hotlist_item.adder_id, hotlist_item.date_added))
+    # TODO(jojwang): confirm that sorting hotlist.items is necessary
+    # may be leftover form a previous implementation strategy
     hotlist.items = sorted(hotlist.items, key=lambda item: item.rank)
-    issue_ids = relations_to_change.keys()
     self.hotlist2issue_tbl.Delete(
         cnxn, hotlist_id=hotlist_id, issue_id=issue_ids, commit=False)
 
