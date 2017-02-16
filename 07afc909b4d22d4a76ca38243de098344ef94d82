@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "89253456_bc057e73",
+        "filename": "appengine/cr-buildbucket/test/config_test.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-02-16T22:24:53Z",
+      "side": 1,
+      "message": "will fit prev line",
+      "revId": "07afc909b4d22d4a76ca38243de098344ef94d82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7d1bf8c8_e1c66bff",
+        "filename": "appengine/cr-buildbucket/test/service_test.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-02-16T22:24:53Z",
+      "side": 1,
+      "message": "not checking attr is a bit fragile, but ok for now",
+      "revId": "07afc909b4d22d4a76ca38243de098344ef94d82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "18f64af8_0c153027",
+        "filename": "appengine/cr-buildbucket/test/service_test.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 943,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-02-16T22:24:53Z",
+      "side": 1,
+      "message": "two spaces",
+      "range": {
+        "startLine": 943,
+        "startChar": 30,
+        "endLine": 943,
+        "endChar": 31
+      },
+      "revId": "07afc909b4d22d4a76ca38243de098344ef94d82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
