@@ -16,6 +16,24 @@
       "revId": "3d7672097c07849400e8e4a9fb62de98e048c77a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "678e6bad_5466bc1f",
+        "filename": "infra/services/android_docker/__main__.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1170419
+      },
+      "writtenOn": "2017-02-16T17:46:24Z",
+      "side": 1,
+      "message": "used gooder words",
+      "parentUuid": "7cb68f92_dfc727d2",
+      "revId": "3d7672097c07849400e8e4a9fb62de98e048c77a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
