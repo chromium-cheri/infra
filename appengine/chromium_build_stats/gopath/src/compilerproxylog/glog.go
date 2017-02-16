@@ -11,6 +11,7 @@ import (
 	"io"
 	"strings"
 	"time"
+	"unicode"
 )
 
 const (
@@ -109,8 +110,8 @@ func ParseLogline(line []byte) (Logline, error) {
 	}
 
 	// Parse restline as `(\d+) *(.*)`
-	restline := strings.TrimLeft(string(line[1+len(timestampLayout):]), " ")
-	afterThreadId := strings.TrimLeft(restline, "0123456789")
+	restline := strings.TrimLeftFunc(string(line[1+len(timestampLayout):]), unicode.IsSpace)
+	afterThreadId := strings.TrimLeftFunc(restline, unicode.IsDigit)
 	if afterThreadId == restline {
 		// Not match with `(\d+)'.
 		return Logline{Lines: []string{string(line)}}, nil
@@ -122,7 +123,7 @@ func ParseLogline(line []byte) (Logline, error) {
 		Level:     lv,
 		Timestamp: t,
 		ThreadID:  threadId,
-		Lines:     []string{strings.TrimLeft(afterThreadId, " ")},
+		Lines:     []string{strings.TrimLeftFunc(afterThreadId, unicode.IsSpace)},
 	}, nil
 }
 
