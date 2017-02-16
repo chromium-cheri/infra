@@ -55,8 +55,8 @@ class BuildBucketServiceTest(testing.AppengineTestCase):
     swarming.is_for_swarming_async.return_value = ndb.Future()
     swarming.is_for_swarming_async.return_value.set_result(False)
 
-  def put_many_builds(self):
-    for _ in xrange(100):
+  def put_many_builds(self, count=100):
+    for _ in xrange(count):
       b = model.Build(bucket=self.test_build.bucket)
       b.put()
 
@@ -897,6 +897,50 @@ class BuildBucketServiceTest(testing.AppengineTestCase):
     with self.assertRaises(errors.InvalidInputError):
       service.delete_many_builds(
         self.test_build.bucket, model.BuildStatus.COMPLETED)
+
+  ###########################  LONGEST_PENDING_TIME ############################
+
+  def test_pause_bucket(self):
+    self.test_build.bucket = 'foo'
+    self.put_many_builds(5)
+
+    self.test_build.bucket = 'bar'
+    self.put_many_builds(5)
+
+    service.pause('foo', True)
+    builds, _ = service.peek(['foo','bar'])
+    self.assertEqual(len(builds), 5)
+    self.assertFalse(any(b.bucket == 'foo' for b in builds))
+
+  def test_pause_all_requested_buckets(self):
+    self.test_build.bucket = 'foo'
+    self.put_many_builds(5)
+
+    service.pause('foo', True)
+    builds, _ = service.peek(['foo'])
+    self.assertEqual(len(builds), 0)
+
+  def test_pause_then_unpause(self):
+    self.test_build.bucket = 'foo'
+    self.test_build.put()
+
+    service.pause('foo', True)
+    builds, _ = service.peek(['foo'])
+    self.assertEqual(len(builds), 0)
+
+    service.pause('foo', False)
+    builds, _ = service.peek(['foo'])
+    self.assertEqual(len(builds), 1)
+
+  def test_pause_bucket_invalid_bucket_name(self):
+    with self.assertRaises(errors.InvalidInputError):
+      service.pause('wharbl|gharbl', True)
+
+  def test_pause_bucket_auth_error(self):
+    self.mock_cannot(acl.Action.PAUSE_BUCKET)
+    with self.assertRaises(auth.AuthorizationError):
+      service.pause('test', True)
+
 
   ###########################  LONGEST_PENDING_TIME ############################
 
