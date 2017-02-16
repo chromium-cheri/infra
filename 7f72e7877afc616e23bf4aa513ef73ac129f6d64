@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "0063bbf1_1cb55993",
+        "filename": "go/src/infra/monitoring/client/client.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1148599
+      },
+      "writtenOn": "2017-02-16T01:00:10Z",
+      "side": 1,
+      "message": "I just made this return an error.",
+      "parentUuid": "0d1cef14_533ec652",
+      "range": {
+        "startLine": 183,
+        "startChar": 2,
+        "endLine": 183,
+        "endChar": 16
+      },
+      "revId": "7f72e7877afc616e23bf4aa513ef73ac129f6d64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "efab6181_1db15d28",
         "filename": "go/src/infra/monitoring/client/client.go",
         "patchSetId": 3
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "5d77d089_19940c44",
+        "filename": "go/src/infra/monitoring/client/client.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 270,
+      "author": {
+        "id": 1148599
+      },
+      "writtenOn": "2017-02-16T01:00:10Z",
+      "side": 1,
+      "message": "Moved.",
+      "parentUuid": "efab6181_1db15d28",
+      "range": {
+        "startLine": 270,
+        "startChar": 0,
+        "endLine": 270,
+        "endChar": 43
+      },
+      "revId": "7f72e7877afc616e23bf4aa513ef73ac129f6d64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "26befbc2_ea34e922",
         "filename": "go/src/infra/monitoring/client/client.go",
         "patchSetId": 3
@@ -59,6 +107,30 @@
       "writtenOn": "2017-02-16T00:38:37Z",
       "side": 1,
       "message": "This looks fine though I\u0027m a little sad Go doesn\u0027t have this by default.",
+      "range": {
+        "startLine": 272,
+        "startChar": 5,
+        "endLine": 272,
+        "endChar": 13
+      },
+      "revId": "7f72e7877afc616e23bf4aa513ef73ac129f6d64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0cf80294_e57ec795",
+        "filename": "go/src/infra/monitoring/client/client.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 272,
+      "author": {
+        "id": 1148599
+      },
+      "writtenOn": "2017-02-16T01:00:10Z",
+      "side": 1,
+      "message": "Yup :/",
+      "parentUuid": "26befbc2_ea34e922",
       "range": {
         "startLine": 272,
         "startChar": 5,
