@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "87508ede_ded8a432",
+        "filename": "appengine/findit/model/base_triaged_model.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-02-16T22:54:16Z",
+      "side": 0,
+      "message": "how about change it to auto_now_add?\n\nhttps://cloud.google.com/appengine/docs/python/ndb/entity-property-reference#Date_and_Time\n\n\nI checked another result and triage time seems correct? https://findit-for-me.appspot.com/waterfall/check-flake?key\u003dag9zfmZpbmRpdC1mb3ItbWVynQELEhdNYXN0ZXJGbGFrZUFuYWx5c2lzUm9vdCJnY2hyb21pdW0ubWFjL01hYzEwLjkgVGVzdHMvMzY0MTUvYnJvd3Nlcl90ZXN0cy9VRkJCVUVsT1lVTnNVRTVoUTJ4VVpYTjBMazFsWkdsaFUzUnlaV0Z0UVhWa2FXOVVjbUZqYXc9PQwLEhNNYXN0ZXJGbGFrZUFuYWx5c2lzGAEM",
+      "range": {
+        "startLine": 17,
+        "startChar": 53,
+        "endLine": 17,
+        "endChar": 61
+      },
+      "revId": "2ba95bb006abacae2ee2c95173f4d7d2571a80de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
