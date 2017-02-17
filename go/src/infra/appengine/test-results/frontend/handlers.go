@@ -51,6 +51,8 @@ func init() {
 
 	r.GET("/", getMW, polymerHandler)
 	r.GET("/home", getMW, polymerHandler)
+	r.GET("/results", getMW, polymerHandler)
+	r.GET("/results/*path", getMW, polymerHandler)
 	r.GET("/flakiness", getMW, polymerHandler)
 	r.GET("/flakiness/*path", getMW, polymerHandler)
 
