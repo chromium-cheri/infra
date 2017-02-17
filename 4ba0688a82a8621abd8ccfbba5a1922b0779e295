@@ -16,6 +16,24 @@
       "revId": "4ba0688a82a8621abd8ccfbba5a1922b0779e295",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "07fbea10_5bd5744d",
+        "filename": "appengine/monorail/tracker/issuelist.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2017-02-17T01:17:32Z",
+      "side": 1,
+      "message": "No, we actually don\u0027t retrieve the related issues for sorting. We just sort them by internal ID number, which (almost always) corresponds to the user-visible ID number.  There is a missing case for merged-into that I will add in a separate CL.",
+      "parentUuid": "38d20a49_c53e16f8",
+      "revId": "4ba0688a82a8621abd8ccfbba5a1922b0779e295",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
