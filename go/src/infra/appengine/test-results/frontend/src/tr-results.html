@@ -1,0 +1,93 @@
+<link rel="import" href="../bower_components/iron-ajax/iron-ajax.html">
+<link rel="import" href="../bower_components/iron-jsonp-library/iron-jsonp-library.html">
+<link rel="import" href="../bower_components/polymer/polymer.html">
+
+<dom-module id="tr-results">
+  <template>
+    <style>
+      .loading {
+        text-align: center;
+        margin: 20px 0;
+      }
+      .error {
+        text-align: center;
+        color: red;
+        margin: 20px 0;
+      }
+    </style>
+    <div class="loading" hidden$="[[!_loading]]">Loading data...</div>
+    <div class="error" hidden$="[[!_error]]">[[_formatError(_error)]]</div>
+    <iron-jsonp-library
+        id="buildersLoader"
+        library-url="http://test-results.appspot.com/builders?callback=%%callback%%"
+        library-error-message="{{_error}}"
+        notify-event="loaded">
+    <iron-ajax
+      id="testfileAjax" 
+      handle-as="json"
+      last-error="{{_error}}"
+      loading="{{_loading}}"></iron-ajax>
+  </template>
+  <script>
+    (function() {
+      'use strict';
+      Polymer({
+        is: 'tr-results',
+
+        properties: {
+          _loading: {
+            type: Boolean,
+            value: true,
+          },
+
+          _configs: {
+            type: Array,
+            value: []
+          },
+        },
+
+        listeners: {
+          'buildersLoader.loaded': '_buildersLoaded',
+        },
+
+        _buildersLoaded: function(request, responses) {
+          if (responses.length != 1) {
+            this._error = 'Failed to load list of builders';
+            return;
+          }
+
+          let response = responses[0];
+          this._configs = [];
+          for (let i = 0; i < response.masters.length; i++) {
+            var master = response.masters[i];
+            for (let testName in master.tests) {
+              var test = master.tests[testName];
+              for (let j = 0; j < test.builders.length; j++) {
+                this._configs.push({
+                  master: master.name,
+                  builder: test.builders[j],
+                  test_type: testName,
+                });
+              }
+            }
+          }
+
+          for (let i = 0; i < this._configs.length; i++) {
+            console.log(this._configs[i]);
+          }
+        },
+
+        _formatError: function(errorObj) {
+          if (!errorObj)
+            return;
+
+          if (errorObj.error && typeof errorObj.error == "string")
+            return errorObj.error
+
+          console.error(errorObj);
+          return 'Unknown error';
+        },
+      });
+    })();
+  </script>
+</dom-module>
