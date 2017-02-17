@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "af926414_1e80c482",
+        "filename": "appengine/cr-buildbucket/test/config_test.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-02-17T04:50:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "89253456_bc057e73",
+      "revId": "07afc909b4d22d4a76ca38243de098344ef94d82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7d1bf8c8_e1c66bff",
         "filename": "appengine/cr-buildbucket/test/service_test.py",
         "patchSetId": 4
@@ -30,6 +48,24 @@
       "writtenOn": "2017-02-16T22:24:53Z",
       "side": 1,
       "message": "not checking attr is a bit fragile, but ok for now",
+      "revId": "07afc909b4d22d4a76ca38243de098344ef94d82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "374630aa_5f74486a",
+        "filename": "appengine/cr-buildbucket/test/service_test.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-02-17T04:50:05Z",
+      "side": 1,
+      "message": "Will assert it.",
+      "parentUuid": "7d1bf8c8_e1c66bff",
       "revId": "07afc909b4d22d4a76ca38243de098344ef94d82",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -56,6 +92,30 @@
       "revId": "07afc909b4d22d4a76ca38243de098344ef94d82",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0e6b9815_fbfd9917",
+        "filename": "appengine/cr-buildbucket/test/service_test.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 943,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-02-17T04:50:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "18f64af8_0c153027",
+      "range": {
+        "startLine": 943,
+        "startChar": 30,
+        "endLine": 943,
+        "endChar": 31
+      },
+      "revId": "07afc909b4d22d4a76ca38243de098344ef94d82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
