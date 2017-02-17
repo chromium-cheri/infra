@@ -132,6 +132,7 @@ def _CheckForNewAnalysis(request):
     build_step (BuildStep): a BuildStep instance if a new analysis is needed;
         otherwise None.
   """
+
   previous_request = FlakeAnalysisRequest.GetVersion(key=request.name)
   if not previous_request or (previous_request.bug_id and request.bug_id and
                               previous_request.bug_id != request.bug_id):
