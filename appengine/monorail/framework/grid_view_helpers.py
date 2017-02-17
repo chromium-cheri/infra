@@ -266,6 +266,11 @@ def GetArtifactAttr(
       return [hotlist_issue_context['date_added']]
     else:
       return [framework_constants.NO_VALUES]
+  if attribute_name == 'note':
+    if hotlist_issue_context and hotlist_issue_context['note']:
+      return [hotlist_issue_context['note']]
+    else:
+      return [framework_constants.NO_VALUES]
   if attribute_name == 'reporter':
     return [users_by_id[art.reporter_id].display_name]
   if attribute_name == 'owner':
