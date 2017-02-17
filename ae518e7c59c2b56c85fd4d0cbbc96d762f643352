@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c630e3cb_8da2d994",
+        "filename": "appengine/monorail/services/features_svc.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 660,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2017-02-17T21:32:51Z",
+      "side": 1,
+      "message": "I think that it is still a good idea to update the hotlist in RAM.  Ideally, every caller would not have a reference to the hotlist object or would not use it after calling a service method to update it.  However, if any caller ever violates that, it would be very confusing to debug.",
+      "revId": "ae518e7c59c2b56c85fd4d0cbbc96d762f643352",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
