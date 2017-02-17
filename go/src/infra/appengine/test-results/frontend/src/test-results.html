@@ -12,6 +12,7 @@
 <link rel="import" href="../bower_components/polymer/polymer.html">
 <link rel="import" href="tr-flakiness.html">
 <link rel="import" href="tr-home.html">
+<link rel="import" href="tr-results.html">
 
 <dom-module id="test-results">
   <template>
@@ -104,7 +105,7 @@
     </style>
     <app-location
         route="{{route}}"
-        url-space-regex="^/(home|flakiness.*)?$">
+        url-space-regex="^/(home|flakiness.*|results.*)?$">
     </app-location>
     <app-route
         route="{{route}}"
@@ -125,6 +126,7 @@
               class="drawer-list"
               role="navigation">
             <a name="home" href="/home">Home</a>
+            <a name="results" href="/results">Results</a>
             <a name="flakiness" href="/flakiness">Flakiness</a>
           </iron-selector>
         </div>
@@ -141,6 +143,7 @@
       <iron-pages role="main" selected="[[page]]" attr-for-selected="name">
         <tr-home name="home"></tr-home>
         <tr-flakiness name="flakiness" route="{{subroute}}"></tr-flakiness>
+        <tr-results name="results" route="{{subroute}}"></tr-results>
       </iron-pages>
     </app-drawer-layout>
   </template>
