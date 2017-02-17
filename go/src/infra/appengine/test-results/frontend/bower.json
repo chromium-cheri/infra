@@ -17,15 +17,19 @@
     "tests"
   ],
   "dependencies": {
-    "polymer": "^1.7.0",
     "app-layout": "^0.9.0",
     "app-route": "polymerelements/app-route#^0.9.1",
+    "iron-ajax": "^1.4.3",
     "iron-icons": "^1.1.3",
+    "iron-jsonp-library": "^1.0.4",
     "iron-pages": "^1.0.0",
     "iron-selector": "^1.5.2",
-    "vaadin-combo-box": "^1.1.5",
-    "iron-ajax": "^1.4.3",
-    "paper-tooltip": "^1.1.3"
+    "paper-dropdown-menu": "^1.5.0",
+    "paper-item": "^1.2.1",
+    "paper-listbox": "^1.1.2",
+    "paper-tooltip": "^1.1.3",
+    "polymer": "^1.7.0",
+    "vaadin-combo-box": "^1.1.5"
   },
   "devDependencies": {
     "web-component-tester": "^5.0.0"
