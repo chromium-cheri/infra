@@ -1,0 +1,193 @@
+<link rel="import" href="../bower_components/iron-ajax/iron-ajax.html">
+<link rel="import" href="../bower_components/iron-jsonp-library/iron-jsonp-library.html">
+<link rel="import" href="../bower_components/paper-dropdown-menu/paper-dropdown-menu.html">
+<link rel="import" href="../bower_components/paper-item/paper-item.html">
+<link rel="import" href="../bower_components/paper-listbox/paper-listbox.html">
+<link rel="import" href="../bower_components/polymer/polymer.html">
+
+<dom-module id="tr-results">
+  <template>
+    <style>
+      .center {
+        text-align: center;
+        margin: 20px 0;
+      }
+      .error {
+        text-align: center;
+        color: red;
+        margin: 20px 0;
+      }
+      .selectors {
+        text-align: center;
+      }
+      .selectors .notice {
+        margin: 20px 0;
+      }
+    </style>
+    <div class="center" hidden$="[[!_loading]]">Loading data...</div>
+    <div class="error" hidden$="[[!_error]]">[[_formatError(_error)]]</div>
+
+    <iron-jsonp-library
+        id="buildersLoader"
+        library-url="http://test-results.appspot.com/builders?callback=%%callback%%"
+        library-error-message="{{_error}}"
+        notify-event="loaded">
+
+    <div class="selectors" hidden$="[[_loading]]">
+      <paper-dropdown-menu id="masterSelector" label="Master" value="{{_master}}">
+        <paper-listbox class="dropdown-content">
+          <paper-item>[[_unselected]]</paper-item>
+          <template is="dom-repeat" items="[[_listKinds(_configs, 'master')]]">
+            <paper-item>[[item]]</paper-item>
+          </template>
+        </paper-listbox>
+      </paper-dropdown-menu>
+
+      <paper-dropdown-menu id="builderSelector" label="Builder" value="{{_builder}}">
+        <paper-listbox class="dropdown-content">
+          <paper-item>[[_unselected]]</paper-item>
+          <template is="dom-repeat" items="[[_listKinds(_configs, 'builder')]]">
+            <paper-item>[[item]]</paper-item>
+          </template>
+        </paper-listbox>
+      </paper-dropdown-menu>
+
+      <paper-dropdown-menu id="testTypeSelector" label="Test Type" value="{{_testType}}">
+        <paper-listbox class="dropdown-content">
+          <paper-item>[[_unselected]]</paper-item>
+          <template is="dom-repeat" items="[[_listKinds(_configs, 'testType')]]">
+            <paper-item>[[item]]</paper-item>
+          </template>
+        </paper-listbox>
+      </paper-dropdown-menu>
+
+      <div class="notice" hidden$="[[_selected(_master, _builder, _testType)]]">
+        Please select master, builder and/or test type to see results.
+      </div>
+    </div>
+
+    <div class="center" hidden$="[[!_selected(_master, _builder, _testType)]]">
+      TODO: Results.
+    </div>
+
+    <iron-ajax
+      id="testfileAjax"
+      url="http://test-results.appspot.com/builders"
+      method="GET"
+      handle-as="json"
+      last-error="{{_error}}"
+      last-response="{{_results}}"
+      loading="{{_loading}}"></iron-ajax>
+  </template>
+  <script>
+    (function() {
+      'use strict';
+      Polymer({
+        is: 'tr-results',
+
+        properties: {
+          _loading: {
+            type: Boolean,
+            value: true,
+          },
+          _configs: {
+            type: Array,
+            value: [],
+          },
+          _unselected: {
+            type: String,
+            value: '----------',
+          },
+          _master: {
+            type: String,
+            value: '',
+          },
+          _builder: {
+            type: String,
+            value: '',
+          },
+          _testType: {
+            type: String,
+            value: '',
+          },
+        },
+
+        listeners: {
+          'buildersLoader.loaded': '_buildersLoaded',
+          'masterSelector.iron-select': '_loadResults',
+          'builderSelector.iron-select': '_loadResults',
+          'testTypeSelector.iron-select': '_loadResults',
+        },
+
+        _buildersLoaded: function(request, responses) {
+          this._loading = false;
+          if (responses.length != 1) {
+            this._error = 'Failed to load list of configs';
+            return;
+          }
+
+          let response = responses[0];
+          let configs = [];
+          for (let i = 0; i < response.masters.length; i++) {
+            let master = response.masters[i];
+            for (let testTypeName in master.tests) {
+              var testType = master.tests[testTypeName];
+              for (let j = 0; j < testType.builders.length; j++) {
+                configs.push({
+                  master: master.name,
+                  builder: testType.builders[j],
+                  testType: testTypeName
+                });
+              }
+            }
+          }
+
+          this._configs = configs;
+        },
+
+        _selected: function() {
+          for (let i = 0; i < arguments.length; i++) {
+            if (arguments[i] != '' && arguments[i] != this._unselected)
+              return true;
+          }
+
+          return false;
+        },
+
+        _loadResults: function() {
+          if (!this._selected(this._master, this._builder, this._testType))
+            return;
+
+          this.$.testfileAjax.params = {name: 'results-small.json'};
+          if (this._selected(self._master))
+            this.$.testfileAjax.params['master'] = self._master;
+          if (this._selected(self._builder))
+            this.$.testfileAjax.params['builder'] = self._builder;
+          if (this._selected(this._testType))
+            this.$.testfileAjax.params['testtype'] = self._testType;
+
+          this.$.testfileAjax.generateRequest();
+        },
+
+        _listKinds: function(configs, kindType) {
+          let set = {};
+          for (let i = 0; i < configs.length; i++) {
+            set[configs[i][kindType]] = 1;
+          }
+          return Object.keys(set).sort();
+        },
+
+        _formatError: function(errorObj) {
+          if (!errorObj)
+            return;
+
+          if (errorObj.error && typeof errorObj.error == "string")
+            return errorObj.error
+
+          console.error(errorObj);
+          return 'Unknown error';
+        },
+      });
+    })();
+  </script>
+</dom-module>
