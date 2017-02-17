@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "add6433c_fe39818f",
+        "filename": "appengine/monorail/framework/grid_view_helpers.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2017-02-17T21:27:22Z",
+      "side": 1,
+      "message": "It probably does not make sense to allow note to be a grid attribute since each issue that has a note would normally have a unique string.",
+      "revId": "9b4c442752b62802735a44d1382cfcc9fc86d310",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
