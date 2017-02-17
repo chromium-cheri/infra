@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "3b607a58_c7fba4ef",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2017-02-17T02:41:54Z",
+      "side": 1,
+      "message": "expected to have benchmark for parsing log line, not whole log contents.",
+      "parentUuid": "a74da576_a187c66f",
+      "revId": "a205d6a0116c514103a5ea04ca327085c79f402d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "43ae28f5_99f8ad81",
         "filename": "appengine/chromium_build_stats/gopath/src/compilerproxylog/glog.go",
         "patchSetId": 3
