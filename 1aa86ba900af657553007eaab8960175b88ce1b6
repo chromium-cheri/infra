@@ -1,0 +1,141 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3bb2278a_a63f86bf",
+        "filename": "go/src/infra/tools/kitchen/cook.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-02-18T00:25:45Z",
+      "side": 1,
+      "message": "Warningf may be more appropriate",
+      "range": {
+        "startLine": 223,
+        "startChar": 6,
+        "endLine": 223,
+        "endChar": 11
+      },
+      "revId": "1aa86ba900af657553007eaab8960175b88ce1b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8f80e6b3_26873d3f",
+        "filename": "go/src/infra/tools/kitchen/cook.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-02-18T00:25:45Z",
+      "side": 1,
+      "message": "i think this needs a rebase?",
+      "revId": "1aa86ba900af657553007eaab8960175b88ce1b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3f15a263_44849a31",
+        "filename": "go/src/infra/tools/kitchen/cook.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 293,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-02-18T00:25:45Z",
+      "side": 1,
+      "message": "we can remove this",
+      "revId": "1aa86ba900af657553007eaab8960175b88ce1b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3366d443_e66c2c72",
+        "filename": "go/src/infra/tools/kitchen/recipe.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-02-18T00:25:45Z",
+      "side": 1,
+      "message": "nit: put this before our code because it is external\nhere and in other places",
+      "revId": "1aa86ba900af657553007eaab8960175b88ce1b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9cc9378e_e880bec7",
+        "filename": "go/src/infra/tools/kitchen/recipe.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-02-18T00:25:45Z",
+      "side": 1,
+      "message": "I forgot to remove this sentence. It is not relevant anymore, the recipe engine path is always required",
+      "revId": "1aa86ba900af657553007eaab8960175b88ce1b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "16f8d69c_223ccc3c",
+        "filename": "go/src/infra/tools/kitchen/recipe.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-02-18T00:25:45Z",
+      "side": 1,
+      "message": "let\u0027s remove timestamps field\n\ninitialize opArgs.AnnotationFlags in cmdCook.CommandRun and bind \"timestamps\" flag to opArgs.AnnotationFlags.EmitTimestamp.",
+      "range": {
+        "startLine": 91,
+        "startChar": 7,
+        "endLine": 91,
+        "endChar": 17
+      },
+      "revId": "1aa86ba900af657553007eaab8960175b88ce1b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "db88b610_8521897f",
+        "filename": "go/src/infra/tools/kitchen/util.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-02-18T00:25:45Z",
+      "side": 1,
+      "message": "strictly speaking, this could be because write() failed",
+      "range": {
+        "startLine": 43,
+        "startChar": 38,
+        "endLine": 43,
+        "endChar": 61
+      },
+      "revId": "1aa86ba900af657553007eaab8960175b88ce1b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
