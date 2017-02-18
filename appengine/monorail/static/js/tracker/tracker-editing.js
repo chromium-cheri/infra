@@ -1609,3 +1609,9 @@ function HTL_removeIssues() {
 function setCurrentColSpec() {
   $('current_col_spec').value = TKR_getColspecElement().value;
 }
+
+
+function saveNote(textBox, hotlistID) {
+  newNote = textBox.value;
+  iid = textBox.getAttribute('issueid');
+}

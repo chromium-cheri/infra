@@ -83,6 +83,15 @@ function createIDCell(td, tableRow, isCrossProject) {
   td.appendChild(aLink);
 }
 
+function createNoteCell(td, cell, issueID) {
+  var textBox = document.createElement('input');
+  setAttributes(textBox, {'placeholder': '---', 'class': 'itemnote rowwidgets', 'issueid': issueID})
+  if (cell['values'].length>0) {
+    textBox.value = cell['values'][0]['item'];
+  }
+  td.appendChild(textBox);
+}
+
 
 /**
  * Helper function to set attributes and add Nodes for an Summary cell.
@@ -188,7 +197,9 @@ function renderHotlistRow(tableRow, pageSettings) {
       createIDCell(td, tableRow, (pageSettings['isCrossProject'] == 'True'));
     } else if (cell['type'] == 'summary') {
       createSummaryCell(td, cell);
-    } else{
+    } else if (cell['type'] == 'note') {
+      createNoteCell(td, cell, tableRow['issueID']);
+    }else{
       createAttrAndUnfiltCell(td, cell);
     }
     tr.appendChild(td);
