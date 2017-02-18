@@ -16,6 +16,7 @@ def RunSteps(api):
 
 
 def GenTests(api):
+  raise Exception('it works!')
   yield (
     api.test('luci_py') +
     api.properties.git_scheduled(
