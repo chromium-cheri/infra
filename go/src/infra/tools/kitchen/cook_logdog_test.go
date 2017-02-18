@@ -5,10 +5,8 @@
 package main
 
 import (
-	"os/exec"
 	"testing"
 
-	"github.com/luci/luci-go/common/errors"
 	"github.com/luci/luci-go/common/logging"
 	"github.com/luci/luci-go/common/logging/memlogger"
 	"github.com/luci/luci-go/common/system/environ"
@@ -29,45 +27,28 @@ func TestCookLogDogPrefix(t *testing.T) {
 			p cookLogDogParams
 
 			env = environ.New([]string{
-				"SWARMING_SERVER=https://example.appspot.com",
 				"SWARMING_TASK_ID=1234567890abcdef",
 			})
 		)
 
-		Convey(`Will prefer command-line prefix`, func() {
-			p.prefix = "foo/bar"
+		Convey(`Can resolve templated LogDog URLs`, func() {
+			p.annotationURL = "logdog://example.com/testproject/foo/bar/${swarming_run_id}/+/annotations"
 
-			pfx, err := p.getPrefix(env)
-			So(err, ShouldBeNil)
-			So(pfx, ShouldEqual, types.StreamName("foo/bar"))
-		})
+			Convey(`Can generate a LogDog address`, func() {
+				So(p.setupAndValidate(env), ShouldBeNil)
 
-		Convey(`Can generate a LogDog prefix`, func() {
-			pfx, err := p.getPrefix(env)
-			So(err, ShouldBeNil)
-			So(pfx, ShouldEqual, types.StreamName("swarm/example.appspot.com/1234567890abcdef"))
-		})
+				So(p.annotationAddr, ShouldResemble, &types.StreamAddr{
+					Host:    "example.com",
+					Project: "testproject",
+					Path:    "foo/bar/1234567890abcdef/+/annotations",
+				})
+			})
 
-		Convey(`Can generate a LogDog prefix from a host instead of a server URL`, func() {
-			env.Set("SWARMING_SERVER", "example.appspot.com")
+			Convey(`If Swarming task ID is missing from the environment, will fail.`, func() {
+				env.Set("SWARMING_TASK_ID", "")
 
-			pfx, err := p.getPrefix(env)
-			So(err, ShouldBeNil)
-			So(pfx, ShouldEqual, types.StreamName("swarm/example.appspot.com/1234567890abcdef"))
-		})
-
-		Convey(`If Swarming server is missing from the environment, will fail.`, func() {
-			env.Set("SWARMING_SERVER", "")
-
-			_, err := p.getPrefix(env)
-			So(err, ShouldErrLike, "missing or empty SWARMING_SERVER")
-		})
-
-		Convey(`If Swarming task ID is missing from the environment, will fail.`, func() {
-			env.Set("SWARMING_TASK_ID", "")
-
-			_, err := p.getPrefix(env)
-			So(err, ShouldErrLike, "missing or empty SWARMING_TASK_ID")
+				So(p.setupAndValidate(env), ShouldErrLike, "no Swarming run ID available")
+			})
 		})
 	})
 }
@@ -77,24 +58,17 @@ func TestDisableGRPCLogging(t *testing.T) {
 		var (
 			ctx = context.Background()
 			ml  memlogger.MemLogger
-			cr  cookRun
 		)
 
 		// Install our memory logger.
 		ctx = logging.SetFactory(ctx, func(context.Context) logging.Logger { return &ml })
 
-		// Call "runWithLogdogButler". This should fail, but, more importantly for
+		// Call "runWithLogdogButler". This should panic, but, more importantly for
 		// this test, should also install our gRPC log suppression. Note that this
 		// is GLOBAL, so we cannot run this in parallel.
-		install := func() {
-			_, _ = cr.runWithLogdogButler(ctx, func(context.Context, environ.Env) (*exec.Cmd, error) {
-				return nil, errors.New("not implemented")
-			}, environ.Env{})
-		}
-
 		Convey(`When log level is Info, does not log Prints.`, func() {
 			ctx = logging.SetLevel(ctx, logging.Info)
-			install()
+			disableGRPCLogging(ctx)
 
 			grpclog.Println("TEST!")
 			So(ml.Messages(), ShouldHaveLength, 0)
@@ -102,7 +76,7 @@ func TestDisableGRPCLogging(t *testing.T) {
 
 		Convey(`When log level is Debug, does log Prints.`, func() {
 			ctx = logging.SetLevel(ctx, logging.Debug)
-			install()
+			disableGRPCLogging(ctx)
 
 			grpclog.Println("TEST!")
 			So(ml.Messages(), ShouldHaveLength, 1)
