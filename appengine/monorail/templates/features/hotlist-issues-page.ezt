@@ -91,6 +91,12 @@ runOnLoad(function() {
     });
   }
 
+  var notes = document.getElementsByClassName("itemnote");
+  var count;
+  for(count=0; count<notes.length; count++){
+    notes[[]count].addEventListener("blur", function(e) {saveNote(e.target, "[hotlist_id]")});
+  };
+
 });
 </script>
 

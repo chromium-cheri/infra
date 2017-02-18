@@ -495,6 +495,10 @@ class MonorailRequest(object):
     self.hotlist_ids = self.GetIntListParam('hotlist_ids')
     self.issue_refs = self.GetListParam('issue_refs')
 
+    # For updating a hotlist item's note
+    self.iid = self.GetIntParam('iid')
+    self.new_note = self.GetParam('new_note')
+
   def _ParseFormOverrides(self):
     """Support deep linking by allowing the user to set form fields via QS."""
     allowed_overrides = {
