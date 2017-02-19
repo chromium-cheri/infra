@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "3de62928_76d282ec",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-02-19T07:49:54Z",
+      "side": 1,
+      "message": "Yes. Swarming does I/O timeout, so this is needed.",
+      "parentUuid": "3e9d0704_f64c0806",
+      "revId": "a9b413444287afc26a7c3ee7ef6bda9696ba9fa8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "afd9bb56_d995da8e",
         "filename": "/COMMIT_MSG",
         "patchSetId": 3
@@ -42,6 +60,30 @@
     },
     {
       "key": {
+        "uuid": "0ccdf932_d9eabf1a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-02-19T07:49:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "afd9bb56_d995da8e",
+      "range": {
+        "startLine": 23,
+        "startChar": 0,
+        "endLine": 23,
+        "endChar": 11
+      },
+      "revId": "a9b413444287afc26a7c3ee7ef6bda9696ba9fa8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b26beda9_fc815e33",
         "filename": "go/src/infra/tools/kitchen/cook.go",
         "patchSetId": 3
@@ -53,6 +95,24 @@
       "writtenOn": "2017-02-19T00:28:56Z",
       "side": 1,
       "message": "copy env before mutating",
+      "revId": "a9b413444287afc26a7c3ee7ef6bda9696ba9fa8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "294a55fe_cceadd6d",
+        "filename": "go/src/infra/tools/kitchen/cook.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-02-19T07:49:54Z",
+      "side": 1,
+      "message": "Is that really important here? This is basically a delegate command. For exported functions maybe, but I see no reason do to that here...",
+      "parentUuid": "b26beda9_fc815e33",
       "revId": "a9b413444287afc26a7c3ee7ef6bda9696ba9fa8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -76,6 +136,24 @@
     },
     {
       "key": {
+        "uuid": "1532d253_6c84d339",
+        "filename": "go/src/infra/tools/kitchen/cook_logdog.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-02-19T07:49:54Z",
+      "side": 1,
+      "message": "OK, Done.",
+      "parentUuid": "1a6dcc4c_5f0cba73",
+      "revId": "a9b413444287afc26a7c3ee7ef6bda9696ba9fa8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "44ed906a_81abfddb",
         "filename": "go/src/infra/tools/kitchen/cook_logdog.go",
         "patchSetId": 3
@@ -87,6 +165,24 @@
       "writtenOn": "2017-02-19T00:28:56Z",
       "side": 1,
       "message": "please return an err if params.SwarmingRunID is \"\"\nalternatively include it in D at L119",
+      "revId": "a9b413444287afc26a7c3ee7ef6bda9696ba9fa8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5badf4fa_2bf36a65",
+        "filename": "go/src/infra/tools/kitchen/cook_logdog.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-02-19T07:49:54Z",
+      "side": 1,
+      "message": "If it\u0027s not used in the template, I don\u0027t want to error. Likewise, if it is used in the template, it will error during template resolution. This is good, because it enables local testing or non-templated URLs, for example Kitchen instead of remote_run.",
+      "parentUuid": "44ed906a_81abfddb",
       "revId": "a9b413444287afc26a7c3ee7ef6bda9696ba9fa8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -116,6 +212,30 @@
     },
     {
       "key": {
+        "uuid": "182f0096_16c0663c",
+        "filename": "go/src/infra/tools/kitchen/cook_logdog.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-02-19T07:49:54Z",
+      "side": 1,
+      "message": "Yeah I\u0027ll delete this. I still like \"active()\" from an API perspective.",
+      "parentUuid": "e78a4a96_b6c093c1",
+      "range": {
+        "startLine": 112,
+        "startChar": 20,
+        "endLine": 112,
+        "endChar": 22
+      },
+      "revId": "a9b413444287afc26a7c3ee7ef6bda9696ba9fa8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9f98993e_923ff764",
         "filename": "go/src/infra/tools/kitchen/cook_logdog.go",
         "patchSetId": 3
@@ -130,6 +250,24 @@
       "revId": "a9b413444287afc26a7c3ee7ef6bda9696ba9fa8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3e3ae94d_d70f0879",
+        "filename": "go/src/infra/tools/kitchen/cook_logdog.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-02-19T07:49:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9f98993e_923ff764",
+      "revId": "a9b413444287afc26a7c3ee7ef6bda9696ba9fa8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -162,6 +300,24 @@
       "side": 1,
       "message": "i meant \"do we really need THIS for ....\"",
       "parentUuid": "3c7e2ba8_c9c50847",
+      "revId": "a9b413444287afc26a7c3ee7ef6bda9696ba9fa8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5ed67761_cbb24e67",
+        "filename": "go/src/infra/tools/kitchen/cook_logdog.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-02-19T07:49:54Z",
+      "side": 1,
+      "message": "Yes. Swarming does I/O timeout :(",
+      "parentUuid": "db6b245a_2c340060",
       "revId": "a9b413444287afc26a7c3ee7ef6bda9696ba9fa8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
