@@ -1,0 +1,152 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3e9d0704_f64c0806",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-02-19T00:28:56Z",
+      "side": 1,
+      "message": "do we have to have keep-alives? it would pollute swarming task log and that we (luci-eng) will probably look at when trying to diagnose problems",
+      "revId": "a9b413444287afc26a7c3ee7ef6bda9696ba9fa8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "afd9bb56_d995da8e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-02-19T00:28:56Z",
+      "side": 1,
+      "message": "Swarming",
+      "range": {
+        "startLine": 23,
+        "startChar": 0,
+        "endLine": 23,
+        "endChar": 11
+      },
+      "revId": "a9b413444287afc26a7c3ee7ef6bda9696ba9fa8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b26beda9_fc815e33",
+        "filename": "go/src/infra/tools/kitchen/cook.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-02-19T00:28:56Z",
+      "side": 1,
+      "message": "copy env before mutating",
+      "revId": "a9b413444287afc26a7c3ee7ef6bda9696ba9fa8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1a6dcc4c_5f0cba73",
+        "filename": "go/src/infra/tools/kitchen/cook_logdog.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-02-19T00:28:56Z",
+      "side": 1,
+      "message": "let\u0027s complain if someone passed -logdog-only but not -logdog-annotation-url, not silently ignore it\n\nto make it clear, I\u0027d work with the fields directly here",
+      "revId": "a9b413444287afc26a7c3ee7ef6bda9696ba9fa8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "44ed906a_81abfddb",
+        "filename": "go/src/infra/tools/kitchen/cook_logdog.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-02-19T00:28:56Z",
+      "side": 1,
+      "message": "please return an err if params.SwarmingRunID is \"\"\nalternatively include it in D at L119",
+      "revId": "a9b413444287afc26a7c3ee7ef6bda9696ba9fa8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e78a4a96_b6c093c1",
+        "filename": "go/src/infra/tools/kitchen/cook_logdog.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-02-19T00:28:56Z",
+      "side": 1,
+      "message": "this is constant false\nit would be easier to spot if we worked with fields directly at L103",
+      "range": {
+        "startLine": 112,
+        "startChar": 20,
+        "endLine": 112,
+        "endChar": 22
+      },
+      "revId": "a9b413444287afc26a7c3ee7ef6bda9696ba9fa8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9f98993e_923ff764",
+        "filename": "go/src/infra/tools/kitchen/cook_logdog.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-02-19T00:28:56Z",
+      "side": 1,
+      "message": "why not use logdog:// URL format? it is concise. We could popularize it",
+      "revId": "a9b413444287afc26a7c3ee7ef6bda9696ba9fa8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3c7e2ba8_c9c50847",
+        "filename": "go/src/infra/tools/kitchen/cook_logdog.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-02-19T00:28:56Z",
+      "side": 1,
+      "message": "do we really need for logdog-only mode? it would pollute swarming task log",
+      "revId": "a9b413444287afc26a7c3ee7ef6bda9696ba9fa8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
