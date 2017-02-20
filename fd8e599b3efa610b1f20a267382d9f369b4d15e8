@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1ed8c896_ae8b5f1b",
+        "filename": "appengine/findit/waterfall/flake/lookback_algorithm.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-02-20T20:35:11Z",
+      "side": 1,
+      "message": "nit: It looks like this comment can fit on fewer lines",
+      "range": {
+        "startLine": 86,
+        "startChar": 23,
+        "endLine": 86,
+        "endChar": 24
+      },
+      "revId": "fd8e599b3efa610b1f20a267382d9f369b4d15e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "412b5a37_03e32641",
+        "filename": "appengine/findit/waterfall/flake/recursive_flake_pipeline.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 401,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-02-20T20:35:11Z",
+      "side": 1,
+      "message": "Just a side note, since the format of algorithm_parametes has changed (from a single-level dict to a 2-level dict), this technically wouldn\u0027t work on legacy data since \u0027swarming_rerun\u0027 and \u0027try_job_rerun\u0027 would be undefined. I think this should be fine though since only new tests are impacted which are in the new format and if we rerun old tests they should be saved as new versions with new algorithm_parameters",
+      "range": {
+        "startLine": 401,
+        "startChar": 11,
+        "endLine": 401,
+        "endChar": 31
+      },
+      "revId": "fd8e599b3efa610b1f20a267382d9f369b4d15e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "849e3fd0_0bb282d7",
+        "filename": "appengine/findit/waterfall/flake/recursive_flake_pipeline.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 487,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-02-20T20:35:11Z",
+      "side": 1,
+      "message": "nit: 2 more spaces",
+      "revId": "fd8e599b3efa610b1f20a267382d9f369b4d15e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
