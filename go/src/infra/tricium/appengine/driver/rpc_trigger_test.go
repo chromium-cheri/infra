@@ -36,12 +36,12 @@ func (*mockConfigProvider) ReadConfigForRun(c context.Context, runID int64) (*ad
 			{
 				Name:     "World",
 				Needs:    tricium.Data_GIT_FILE_DETAILS,
-				Provides: tricium.Data_CLANG_DETAILS,
+				Provides: tricium.Data_CLANG_DETAILS_PLATFORM,
 				Next:     []string{"Goodbye"},
 			},
 			{
 				Name:  "Goodbye",
-				Needs: tricium.Data_CLANG_DETAILS,
+				Needs: tricium.Data_CLANG_DETAILS_PLATFORM,
 			},
 		},
 	}, nil
