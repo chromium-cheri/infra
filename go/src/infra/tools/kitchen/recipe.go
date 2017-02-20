@@ -29,7 +29,6 @@ type recipeRemoteRun struct {
 	recipeEnginePath string
 
 	recipe               string
-	timestamps           bool
 	allowGitiles         bool
 	repositoryURL        string
 	revision             string
@@ -75,6 +74,14 @@ func (rr *recipeRemoteRun) normalize() error {
 	}
 
 	return nil
+}
+
+func (rr *recipeRemoteRun) getArguments() recipe_engine.Arguments {
+	return rr.opArgs
+}
+
+func (rr *recipeRemoteRun) setArguments(args recipe_engine.Arguments) {
+	rr.opArgs = args
 }
 
 func (rr *recipeRemoteRun) command(ctx context.Context, tdir string, env environ.Env) (*exec.Cmd, error) {
