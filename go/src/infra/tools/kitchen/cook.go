@@ -161,7 +161,7 @@ func (c *cookRun) remoteRun(ctx context.Context, tdir string, env environ.Env) (
 
 	// Bootstrap through LogDog Butler?
 	if c.logdog.active() {
-		return c.runWithLogdogButler(ctx, &c.rr, tdir, env)
+		return c.logdog.runWithLogdogButler(ctx, &c.rr, tdir, env)
 	}
 
 	recipeCmd, err := c.rr.command(ctx, tdir, env)
