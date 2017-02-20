@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "6e9584fe_103c78fb",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-02-20T15:18:06Z",
+      "side": 1,
+      "message": "I/O timeouts in Swarming are optional https://cs.chromium.org/chromium/infra/luci/appengine/swarming/server/task_request.py?l\u003d466 \nand we don\u0027t use them \nhttps://chrome-internal.googlesource.com/infradata/config/+/master/configs/cr-buildbucket/swarming_task_template.json\nbecause we can control stuff at a lower level",
+      "parentUuid": "3de62928_76d282ec",
+      "revId": "a9b413444287afc26a7c3ee7ef6bda9696ba9fa8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "afd9bb56_d995da8e",
         "filename": "/COMMIT_MSG",
         "patchSetId": 3
@@ -113,6 +131,24 @@
       "side": 1,
       "message": "Is that really important here? This is basically a delegate command. For exported functions maybe, but I see no reason do to that here...",
       "parentUuid": "b26beda9_fc815e33",
+      "revId": "a9b413444287afc26a7c3ee7ef6bda9696ba9fa8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5c8fdbb1_60042331",
+        "filename": "go/src/infra/tools/kitchen/cook.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-02-20T15:18:06Z",
+      "side": 1,
+      "message": "not very important.\n\na better alternative may be to set PYTHONPATH in cookRun.Run though: setting python path is not really remoteRun-specific. You\u0027d no longer have to pass env in remoteRun() and runErr() too. If you do, L159 is unnecessary",
+      "parentUuid": "294a55fe_cceadd6d",
       "revId": "a9b413444287afc26a7c3ee7ef6bda9696ba9fa8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -318,6 +354,24 @@
       "side": 1,
       "message": "Yes. Swarming does I/O timeout :(",
       "parentUuid": "db6b245a_2c340060",
+      "revId": "a9b413444287afc26a7c3ee7ef6bda9696ba9fa8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "021e5f78_1fdbc862",
+        "filename": "go/src/infra/tools/kitchen/cook_logdog.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-02-20T15:18:06Z",
+      "side": 1,
+      "message": "we don\u0027t use them in LUCI, see above",
+      "parentUuid": "5ed67761_cbb24e67",
       "revId": "a9b413444287afc26a7c3ee7ef6bda9696ba9fa8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
