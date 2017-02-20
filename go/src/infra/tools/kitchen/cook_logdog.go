@@ -10,6 +10,7 @@ import (
 	"io"
 	"net/url"
 	"os"
+	"os/exec"
 	"sync"
 	"time"
 
@@ -17,6 +18,7 @@ import (
 	"golang.org/x/net/context"
 
 	"infra/libs/infraenv"
+	"infra/tools/kitchen/proto"
 
 	"github.com/luci/luci-go/common/auth"
 	"github.com/luci/luci-go/common/errors"
@@ -162,6 +164,12 @@ func (p *cookLogDogParams) getPrefix(env environ.Env) (types.StreamName, error) 
 	return types.MakeStreamName("", "swarm", host, taskID)
 }
 
+type recipeRunner interface {
+	getArguments() recipe_engine.Arguments
+	setArguments(recipe_engine.Arguments)
+	command(ctx context.Context, tdir string, env environ.Env) (*exec.Cmd, error)
+}
+
 // runWithLogdogButler rus the supplied command through the a LogDog Butler
 // engine instance. This involves:
 //	- Determine a LogDog Prefix.
@@ -171,21 +179,23 @@ func (p *cookLogDogParams) getPrefix(env environ.Env) (types.StreamName, error) 
 //	  - Optionally, hook its output streams up through an Annotee processor.
 //	  - Otherwise, wait for the process to finish.
 //	- Shut down the Butler instance.
-func (c *cookRun) runWithLogdogButler(ctx context.Context, rr *recipeRemoteRun, tdir string, env environ.Env) (rc int, err error) {
+func (p *cookLogDogParams) runWithLogdogButler(ctx context.Context, rr recipeRunner, tdir string, env environ.Env) (rc int, err error) {
 	// Install a global gRPC logger adapter. This routes gRPC log messages that
 	// are emitted through our logger. We only log gRPC prints if our logger is
 	// configured to log debug-level or lower.
 	disableGRPCLogging(ctx)
 
 	// We need to dump initial properties so our annotation stream includes them.
-	rr.opArgs.AnnotationFlags.EmitInitialProperties = true
+	a := rr.getArguments()
+	a.AnnotationFlags.EmitInitialProperties = true
+	rr.setArguments(a)
 
 	// If env is empty (production code), use the system enviornment.
 	if env.Len() == 0 {
 		env = environ.System()
 	}
 
-	prefix, err := c.logdog.getPrefix(env)
+	prefix, err := p.getPrefix(env)
 	if err != nil {
 		return 0, errors.Annotate(err).Reason("failed to get LogDog prefix").Err()
 	}
@@ -195,8 +205,8 @@ func (c *cookRun) runWithLogdogButler(ctx context.Context, rr *recipeRemoteRun, 
 
 	// Augment our environment with Butler parameters.
 	bsEnv := bootstrap.Environment{
-		Project: cfgtypes.ProjectName(c.logdog.project),
-		Prefix:  c.logdog.prefix,
+		Project: cfgtypes.ProjectName(p.project),
+		Prefix:  p.prefix,
 	}
 	bsEnv.Augment(env)
 
@@ -217,13 +227,13 @@ func (c *cookRun) runWithLogdogButler(ctx context.Context, rr *recipeRemoteRun, 
 
 	// Register and instantiate our LogDog Output.
 	var o output.Output
-	if c.logdog.filePath == "" {
+	if p.filePath == "" {
 		// Set up authentication.
 		authOpts := infraenv.DefaultAuthOptions()
 		authOpts.Scopes = out.Scopes()
 		switch {
-		case c.logdog.serviceAccountJSONPath != "":
-			authOpts.ServiceAccountJSONPath = c.logdog.serviceAccountJSONPath
+		case p.serviceAccountJSONPath != "":
+			authOpts.ServiceAccountJSONPath = p.serviceAccountJSONPath
 			authOpts.Method = auth.ServiceAccountMethod
 
 		case infraenv.OnGCE():
@@ -244,8 +254,8 @@ func (c *cookRun) runWithLogdogButler(ctx context.Context, rr *recipeRemoteRun, 
 
 		ocfg := out.Config{
 			Auth:    authenticator,
-			Host:    c.logdog.host,
-			Project: cfgtypes.ProjectName(c.logdog.project),
+			Host:    p.host,
+			Project: cfgtypes.ProjectName(p.project),
 			Prefix:  prefix,
 			SourceInfo: []string{
 				"Kitchen",
@@ -261,7 +271,7 @@ func (c *cookRun) runWithLogdogButler(ctx context.Context, rr *recipeRemoteRun, 
 	} else {
 		// Debug: Use a file output.
 		ocfg := fileOut.Options{
-			Path: c.logdog.filePath,
+			Path: p.filePath,
 		}
 		o = ocfg.New(ctx)
 	}
@@ -269,12 +279,12 @@ func (c *cookRun) runWithLogdogButler(ctx context.Context, rr *recipeRemoteRun, 
 
 	butlerCfg := butler.Config{
 		Output:       o,
-		Project:      cfgtypes.ProjectName(c.logdog.project),
+		Project:      cfgtypes.ProjectName(p.project),
 		Prefix:       prefix,
 		BufferLogs:   true,
 		MaxBufferAge: butler.DefaultMaxBufferAge,
 	}
-	if !c.logdog.tee {
+	if !p.tee {
 		// If we're not teeing, we need to issue keepalives so Swarming doesn't
 		// kill us due to lack of I/O.
 		butlerCfg.IOKeepAliveInterval = 5 * time.Minute
@@ -286,7 +296,7 @@ func (c *cookRun) runWithLogdogButler(ctx context.Context, rr *recipeRemoteRun, 
 	//
 	// If we're using Annotee, we will configure this in the Annotee setup
 	// directly.
-	if c.logdog.tee && !c.logdog.annotee {
+	if p.tee && !p.annotee {
 		butlerCfg.TeeStdout = os.Stdout
 		butlerCfg.TeeStderr = os.Stderr
 	}
@@ -353,13 +363,13 @@ func (c *cookRun) runWithLogdogButler(ctx context.Context, rr *recipeRemoteRun, 
 		}
 	}()
 
-	if c.logdog.annotee {
+	if p.annotee {
 		annoteeProcessor := annotee.New(ncCtx, annotee.Options{
 			Base:                   "recipes",
 			Client:                 streamclient.NewLocal(b),
 			Execution:              annotation.ProbeExecution(proc.Args, proc.Env, proc.Dir),
-			TeeText:                c.logdog.tee,
-			TeeAnnotations:         c.logdog.tee,
+			TeeText:                p.tee,
+			TeeAnnotations:         p.tee,
 			MetadataUpdateInterval: 30 * time.Second,
 			Offline:                false,
 			CloseSteps:             true,
@@ -369,7 +379,7 @@ func (c *cookRun) runWithLogdogButler(ctx context.Context, rr *recipeRemoteRun, 
 
 			// Dump the annotations on completion, unless we're already dumping them
 			// to a file (debug), in which case this is redundant.
-			if c.logdog.filePath == "" {
+			if p.filePath == "" {
 				log.Infof(ctx, "Annotations finished:\n%s", proto.MarshalTextString(as.RootStep().Proto()))
 			}
 		}()
@@ -383,16 +393,16 @@ func (c *cookRun) runWithLogdogButler(ctx context.Context, rr *recipeRemoteRun, 
 				Reader:           stdout,
 				Name:             annotee.STDOUT,
 				Annotate:         true,
-				StripAnnotations: c.logdog.stripAnnotations,
+				StripAnnotations: p.stripAnnotations,
 			},
 			{
 				Reader:           stderr,
 				Name:             annotee.STDERR,
 				Annotate:         true,
-				StripAnnotations: c.logdog.stripAnnotations,
+				StripAnnotations: p.stripAnnotations,
 			},
 		}
-		if c.logdog.tee {
+		if p.tee {
 			streams[0].Tee = os.Stdout
 			streams[1].Tee = os.Stderr
 		}
@@ -407,7 +417,7 @@ func (c *cookRun) runWithLogdogButler(ctx context.Context, rr *recipeRemoteRun, 
 		// Get our STDOUT / STDERR stream flags. Tailor them to match Annotee.
 		stdoutFlags := annotee.TextStreamFlags(ctx, annotee.STDOUT)
 		stderrFlags := annotee.TextStreamFlags(ctx, annotee.STDERR)
-		if c.logdog.tee {
+		if p.tee {
 			stdoutFlags.Tee = streamproto.TeeStdout
 			stderrFlags.Tee = streamproto.TeeStderr
 		}
