@@ -1,0 +1,279 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "429fe0bf_42ca6079",
+        "filename": "go/src/infra/tools/kitchen/cook_logdog.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-02-20T16:12:35Z",
+      "side": 1,
+      "message": "this is a pointer, so L191 is unnecessary",
+      "range": {
+        "startLine": 190,
+        "startChar": 1,
+        "endLine": 190,
+        "endChar": 18
+      },
+      "revId": "6eca8fab88af4816b4139c56f3bbbc9d325349b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7133b111_c27e749a",
+        "filename": "go/src/infra/tools/kitchen/recipe_local_run.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-02-20T16:12:35Z",
+      "side": 1,
+      "message": "what is \"con\"?",
+      "range": {
+        "startLine": 17,
+        "startChar": 18,
+        "endLine": 17,
+        "endChar": 21
+      },
+      "revId": "6eca8fab88af4816b4139c56f3bbbc9d325349b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1c1724fb_b8e3d951",
+        "filename": "go/src/infra/tools/kitchen/recipe_local_run.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-02-20T16:12:35Z",
+      "side": 1,
+      "message": "not used",
+      "range": {
+        "startLine": 22,
+        "startChar": 1,
+        "endLine": 22,
+        "endChar": 11
+      },
+      "revId": "6eca8fab88af4816b4139c56f3bbbc9d325349b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fbc1f988_ba3989f6",
+        "filename": "go/src/infra/tools/kitchen/reheat.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-02-20T16:12:35Z",
+      "side": 1,
+      "message": "it does not",
+      "range": {
+        "startLine": 27,
+        "startChar": 13,
+        "endLine": 27,
+        "endChar": 36
+      },
+      "revId": "6eca8fab88af4816b4139c56f3bbbc9d325349b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3ac32eb5_c0ddfa27",
+        "filename": "go/src/infra/tools/kitchen/reheat.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-02-20T16:12:35Z",
+      "side": 1,
+      "message": "i think this misses -bundle-path which is required",
+      "range": {
+        "startLine": 29,
+        "startChar": 19,
+        "endLine": 29,
+        "endChar": 20
+      },
+      "revId": "6eca8fab88af4816b4139c56f3bbbc9d325349b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "05a31b85_bdd24366",
+        "filename": "go/src/infra/tools/kitchen/reheat.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-02-20T16:12:35Z",
+      "side": 1,
+      "message": "i know you copied it from cook.go, but since you are editing this code already, let\u0027s call it \"LUCI job\". LUCI will probably outlive swarmbucket\n\nhere, below and in cook.go",
+      "range": {
+        "startLine": 30,
+        "startChar": 26,
+        "endLine": 30,
+        "endChar": 37
+      },
+      "revId": "6eca8fab88af4816b4139c56f3bbbc9d325349b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0d205d20_95a665af",
+        "filename": "go/src/infra/tools/kitchen/reheat.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-02-20T16:12:35Z",
+      "side": 1,
+      "message": "is there a README that explains what is recipe bundle? It would be great to include it right here",
+      "revId": "6eca8fab88af4816b4139c56f3bbbc9d325349b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dd5814ba_ccbba8cf",
+        "filename": "go/src/infra/tools/kitchen/reheat.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-02-20T16:12:35Z",
+      "side": 1,
+      "message": "JSON\n\nI know, you copied it from cook.go :(",
+      "range": {
+        "startLine": 48,
+        "startChar": 6,
+        "endLine": 48,
+        "endChar": 10
+      },
+      "revId": "6eca8fab88af4816b4139c56f3bbbc9d325349b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bd239c59_a5baa636",
+        "filename": "go/src/infra/tools/kitchen/reheat.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-02-20T16:12:35Z",
+      "side": 1,
+      "message": "here too",
+      "range": {
+        "startLine": 50,
+        "startChar": 24,
+        "endLine": 50,
+        "endChar": 28
+      },
+      "revId": "6eca8fab88af4816b4139c56f3bbbc9d325349b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7af09543_8f0d5d5b",
+        "filename": "go/src/infra/tools/kitchen/reheat.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-02-20T16:12:35Z",
+      "side": 1,
+      "message": "to be compatible with this",
+      "range": {
+        "startLine": 55,
+        "startChar": 26,
+        "endLine": 55,
+        "endChar": 30
+      },
+      "revId": "6eca8fab88af4816b4139c56f3bbbc9d325349b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "35d8f2e1_271801f0",
+        "filename": "go/src/infra/tools/kitchen/reheat.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-02-20T16:12:35Z",
+      "side": 1,
+      "message": "consider creating a new struct\n\ntype runRecipeCommandBase struct {\n\tsubcommands.CommandRunBase\n\n\tProperties     string\n\tPropertiesFile string\n\tPythonPaths    stringlistflag.Flag\n\tCacheDir       string\n\tTempDir        string\n\n\tlogdog cookLogDogParams\n}\n\nadd functions to register and validate common flags, set python path, set properties",
+      "revId": "6eca8fab88af4816b4139c56f3bbbc9d325349b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8207637a_3f428b1e",
+        "filename": "go/src/infra/tools/kitchen/reheat.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-02-20T16:12:35Z",
+      "side": 1,
+      "message": "nit: remove?",
+      "revId": "6eca8fab88af4816b4139c56f3bbbc9d325349b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5fe15063_59dead35",
+        "filename": "go/src/infra/tools/kitchen/reheat.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-02-20T16:12:35Z",
+      "side": 1,
+      "message": "when do you plan to enable this reheating feature? this code path will go away when we close crbug.com/692245 that dnj@ is actively working now (which also means he will likely to have to change same code in cook.go and reheat.go)\n\nI am a bit concerned about the amount of code copy-pasta here, but it could be mitigated a bit by dropping support for old cases",
+      "revId": "6eca8fab88af4816b4139c56f3bbbc9d325349b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
