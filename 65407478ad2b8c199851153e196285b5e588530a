@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "69e10813_0bceaf92",
+        "filename": "go/src/infra/tools/kitchen/cook.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-02-21T16:02:22Z",
+      "side": 1,
+      "message": "I don\u0027t see much value cloning here. This is all internal code. I\u0027d prefer just documenting that \"env\" can be modified in the header.",
+      "range": {
+        "startLine": 249,
+        "startChar": 1,
+        "endLine": 249,
+        "endChar": 18
+      },
+      "revId": "65407478ad2b8c199851153e196285b5e588530a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "08f9e5a2_00cf591c",
+        "filename": "go/src/infra/tools/kitchen/cook.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 327,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-02-21T16:02:22Z",
+      "side": 1,
+      "message": "This will be problematic when/if we use Kitchen in place of \"remote_run\". Can we express this better? Maybe have a flag that toggles mode between Swarming and BuildBot? Perhaps this is worthy of a new CL.",
+      "range": {
+        "startLine": 327,
+        "startChar": 22,
+        "endLine": 327,
+        "endChar": 37
+      },
+      "revId": "65407478ad2b8c199851153e196285b5e588530a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
