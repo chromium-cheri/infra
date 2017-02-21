@@ -55,6 +55,24 @@
     },
     {
       "key": {
+        "uuid": "cc9268d7_0312f7cc",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-02-21T16:05:34Z",
+      "side": 1,
+      "message": "This will be necessary for BuildBot Kitchen use. If you are very opposed to using it on Swarming, we can disable it there. I know you say, \"we don\u0027t use them\", but that\u0027s a template, and the template *could* use them. Having Kitchen be compatible with that seems like a good idea.\n\nAdditionally, note that this is *not* new behavior.",
+      "parentUuid": "6e9584fe_103c78fb",
+      "revId": "a9b413444287afc26a7c3ee7ef6bda9696ba9fa8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "afd9bb56_d995da8e",
         "filename": "/COMMIT_MSG",
         "patchSetId": 3
@@ -149,6 +167,24 @@
       "side": 1,
       "message": "not very important.\n\na better alternative may be to set PYTHONPATH in cookRun.Run though: setting python path is not really remoteRun-specific. You\u0027d no longer have to pass env in remoteRun() and runErr() too. If you do, L159 is unnecessary",
       "parentUuid": "294a55fe_cceadd6d",
+      "revId": "a9b413444287afc26a7c3ee7ef6bda9696ba9fa8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "65a11366_f6206f3f",
+        "filename": "go/src/infra/tools/kitchen/cook.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-02-21T16:05:34Z",
+      "side": 1,
+      "message": "(We\u0027ll have to pass env b/c of your new CL and also b/c we hand it to LogDog a few lines later)",
+      "parentUuid": "5c8fdbb1_60042331",
       "revId": "a9b413444287afc26a7c3ee7ef6bda9696ba9fa8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
