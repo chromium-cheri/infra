@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "14318a9a_60b4d0d9",
+        "filename": "go/src/infra/tools/kitchen/cook.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-02-21T20:45:52Z",
+      "side": 1,
+      "message": "documenting is a good idea",
+      "parentUuid": "69e10813_0bceaf92",
+      "range": {
+        "startLine": 249,
+        "startChar": 1,
+        "endLine": 249,
+        "endChar": 18
+      },
+      "revId": "65407478ad2b8c199851153e196285b5e588530a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "08f9e5a2_00cf591c",
         "filename": "go/src/infra/tools/kitchen/cook.go",
         "patchSetId": 5
@@ -36,6 +60,30 @@
       "writtenOn": "2017-02-21T16:02:22Z",
       "side": 1,
       "message": "This will be problematic when/if we use Kitchen in place of \"remote_run\". Can we express this better? Maybe have a flag that toggles mode between Swarming and BuildBot? Perhaps this is worthy of a new CL.",
+      "range": {
+        "startLine": 327,
+        "startChar": 22,
+        "endLine": 327,
+        "endChar": 37
+      },
+      "revId": "65407478ad2b8c199851153e196285b5e588530a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "543c0d0e_b062d8dd",
+        "filename": "go/src/infra/tools/kitchen/cook.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 327,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-02-21T20:45:52Z",
+      "side": 1,
+      "message": "rebased",
+      "parentUuid": "08f9e5a2_00cf591c",
       "range": {
         "startLine": 327,
         "startChar": 22,
