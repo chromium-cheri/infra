@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "33da48f2_24dcd451",
+        "filename": "appengine/findit/handlers/try_job_push.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-02-21T18:18:55Z",
+      "side": 1,
+      "message": "By local testing I meant unit testing. In testing I follow this pattern self.test_app.post(\u0027/pubsub/tryjobpush\u0027, params\u003d{\n        \u0027data\u0027: json.dumps({...\n\nI don\u0027t know how simulate this more closely to what actually happens when pubsub makes a post.",
+      "parentUuid": "dc200f2e_4824eca9",
+      "range": {
+        "startLine": 29,
+        "startChar": 6,
+        "endLine": 29,
+        "endChar": 14
+      },
+      "revId": "721b3864493598c89ce66d74bbfdceac4245b2c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "518fa5b9_1504573a",
         "filename": "appengine/findit/handlers/try_job_push.py",
         "patchSetId": 1
@@ -36,6 +60,30 @@
       "writtenOn": "2017-02-16T02:01:29Z",
       "side": 1,
       "message": "Question: build_id is saved at envelope[\u0027message\u0027][\u0027attributes\u0027][\u0027build_id\u0027] and also payload?",
+      "range": {
+        "startLine": 37,
+        "startChar": 9,
+        "endLine": 37,
+        "endChar": 17
+      },
+      "revId": "721b3864493598c89ce66d74bbfdceac4245b2c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "27987640_61111e14",
+        "filename": "appengine/findit/handlers/try_job_push.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-02-21T18:18:55Z",
+      "side": 1,
+      "message": "Yes. I had to find out experimentally because there was no clear documentation.",
+      "parentUuid": "518fa5b9_1504573a",
       "range": {
         "startLine": 37,
         "startChar": 9,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "05a17d25_730ca9c2",
+        "filename": "appengine/findit/model/wf_config.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-02-21T18:18:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "602734a0_47c3f6cd",
+      "range": {
+        "startLine": 75,
+        "startChar": 61,
+        "endLine": 75,
+        "endChar": 0
+      },
+      "revId": "721b3864493598c89ce66d74bbfdceac4245b2c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4c38d70d_e2becad3",
         "filename": "appengine/findit/waterfall/monitor_try_job_pipeline.py",
         "patchSetId": 1
@@ -82,6 +154,30 @@
       "writtenOn": "2017-02-16T02:01:29Z",
       "side": 1,
       "message": "since we do nothing with pipeline_id, why do we need to include it in parameters?",
+      "range": {
+        "startLine": 325,
+        "startChar": 6,
+        "endLine": 325,
+        "endChar": 17
+      },
+      "revId": "721b3864493598c89ce66d74bbfdceac4245b2c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4337e7b9_05447245",
+        "filename": "appengine/findit/waterfall/monitor_try_job_pipeline.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 325,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-02-21T18:18:55Z",
+      "side": 1,
+      "message": "because pipelines adds it automatically and if we don\u0027t add it to the parameters it breaks with unexpected keyword argument.",
+      "parentUuid": "4c38d70d_e2becad3",
       "range": {
         "startLine": 325,
         "startChar": 6,
