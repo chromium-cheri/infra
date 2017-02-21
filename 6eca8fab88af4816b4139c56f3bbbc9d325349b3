@@ -237,6 +237,30 @@
     },
     {
       "key": {
+        "uuid": "64fa7a48_21a873f4",
+        "filename": "go/src/infra/tools/kitchen/reheat.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-02-21T00:50:07Z",
+      "side": 1,
+      "message": "so it expects a directory ./bundle? I am not sure it is a good idea, I\u0027d remove the default",
+      "parentUuid": "57d429c9_870c8884",
+      "range": {
+        "startLine": 29,
+        "startChar": 19,
+        "endLine": 29,
+        "endChar": 20
+      },
+      "revId": "6eca8fab88af4816b4139c56f3bbbc9d325349b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "05a31b85_bdd24366",
         "filename": "go/src/infra/tools/kitchen/reheat.go",
         "patchSetId": 4
@@ -477,6 +501,24 @@
     },
     {
       "key": {
+        "uuid": "b828cac7_918f4815",
+        "filename": "go/src/infra/tools/kitchen/reheat.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-02-21T00:50:07Z",
+      "side": 1,
+      "message": "what about this?\nsee my previous non-inline comment: the amount of copy-pasta is very concerning.",
+      "parentUuid": "35d8f2e1_271801f0",
+      "revId": "6eca8fab88af4816b4139c56f3bbbc9d325349b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "8207637a_3f428b1e",
         "filename": "go/src/infra/tools/kitchen/reheat.go",
         "patchSetId": 4
@@ -506,6 +548,24 @@
       "side": 1,
       "message": "you mean to remove the annotation? do you want me to remove it from cook too?",
       "parentUuid": "8207637a_3f428b1e",
+      "revId": "6eca8fab88af4816b4139c56f3bbbc9d325349b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a506be17_0b971c13",
+        "filename": "go/src/infra/tools/kitchen/reheat.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-02-21T00:50:07Z",
+      "side": 1,
+      "message": "sorry i meant to remove a blank link. i could not understand the logical blocks it is supposed to separate",
+      "parentUuid": "ab03d9dc_0f950896",
       "revId": "6eca8fab88af4816b4139c56f3bbbc9d325349b3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
