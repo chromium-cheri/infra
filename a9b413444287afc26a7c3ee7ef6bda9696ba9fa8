@@ -73,6 +73,24 @@
     },
     {
       "key": {
+        "uuid": "d7dedcee_7a1a8cb5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-02-21T16:24:57Z",
+      "side": 1,
+      "message": "d\u0027oh, i was under a wrong impression that this is new behavior. This CL LGTM. I am sorry for keeping you waiting.\n\nI understand why we may need keep alives functionality in kitchen: for buildbot use case.\n\nI am opposed to a myriad of keepAlive lines in logdog-only swarming tasks where the task log is supposed to be rather clean: some bootstrap log lines, then maybe some diagnostic, maybe some info per step, and then logging of finalization code, e.g. metrics or something like that. We will be looking at these logs. I don\u0027t want them to be polluted for no reason.\n\nI think we should put keep alives under a flag, false by default, so we pollute logs only when necessary. Perhaps after https://chromium-review.googlesource.com/c/444833/ so Robbie does not rebase again.\n\nIn this case the template would control both io_timeout_sec and the keep alive flag, and there would be no implicit assumptions (that there is no io timeout).",
+      "parentUuid": "cc9268d7_0312f7cc",
+      "revId": "a9b413444287afc26a7c3ee7ef6bda9696ba9fa8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "afd9bb56_d995da8e",
         "filename": "/COMMIT_MSG",
         "patchSetId": 3
