@@ -35,6 +35,7 @@ var application = cli.Application{
 	Commands: []*subcommands.Command{
 		subcommands.CmdHelp,
 		cmdCook,
+		cmdReheat,
 	},
 }
 

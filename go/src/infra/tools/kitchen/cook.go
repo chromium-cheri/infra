@@ -36,8 +36,8 @@ const BootstrapStepName = "recipe bootstrap"
 // cmdCook checks out a repository at a revision and runs a recipe.
 var cmdCook = &subcommands.Command{
 	UsageLine: "cook -repository <repository URL> -revision <revision> -recipe <recipe>",
-	ShortDesc: "bootstraps a swarmbucket job.",
-	LongDesc:  "Bootstraps a swarmbucket job.",
+	ShortDesc: "bootstraps a LUCI job.",
+	LongDesc:  "Bootstraps a LUCI job.",
 	CommandRun: func() subcommands.CommandRun {
 		var c cookRun
 
@@ -70,9 +70,9 @@ var cmdCook = &subcommands.Command{
 			"",
 			`The working directory for recipe execution. It must not exist or be empty. Defaults to "./kitchen-workdir."`)
 		fs.StringVar(&c.Properties, "properties", "",
-			"A json string containing the properties. Mutually exclusive with -properties-file.")
+			"A JSON string containing the properties. Mutually exclusive with -properties-file.")
 		fs.StringVar(&c.PropertiesFile, "properties-file", "",
-			"A file containing a json string of properties. Mutually exclusive with -properties.")
+			"A file containing a JSON string of properties. Mutually exclusive with -properties.")
 		fs.StringVar(
 			&c.rr.outputResultJSONFile,
 			"output-result-json",
@@ -161,7 +161,7 @@ func (c *cookRun) remoteRun(ctx context.Context, tdir string, env environ.Env) (
 
 	// Bootstrap through LogDog Butler?
 	if c.logdog.active() {
-		return c.runWithLogdogButler(ctx, &c.rr, tdir, env)
+		return c.logdog.runWithLogdogButler(ctx, &c.rr, tdir, env)
 	}
 
 	recipeCmd, err := c.rr.command(ctx, tdir, env)
@@ -214,7 +214,6 @@ func (c *cookRun) Run(a subcommands.Application, args []string, env subcommands.
 
 	if err := c.normalizeFlags(sysEnv); err != nil {
 		err = errors.Annotate(err).Reason("failed to normalize flags").Err()
-
 		logAnnotatedErr(ctx, err)
 		c.Flags.Usage()
 		return 1
