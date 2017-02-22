@@ -22,6 +22,30 @@
       "revId": "5af8296e4d6cb368e734ee7b3a8d454cdaa70ebe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2127c62b_a78b364f",
+        "filename": "appengine/monorail/static/js/tracker/ac.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 423,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2017-02-22T22:55:08Z",
+      "side": 1,
+      "message": "I was expecting opt_docStrings to be a dictionary... but... I see your point, maybe thinking that way is python-thinking rather than javascript thinking.    I\u0027ll try to get more in a pure javascript frame of mind when we eventually rewrite the client-side.",
+      "parentUuid": "aa61b1dc_129bde9b",
+      "range": {
+        "startLine": 423,
+        "startChar": 26,
+        "endLine": 423,
+        "endChar": 40
+      },
+      "revId": "5af8296e4d6cb368e734ee7b3a8d454cdaa70ebe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
