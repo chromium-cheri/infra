@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9dcea9c4_5c6791d0",
+        "filename": "recipes/recipe_modules/recipe_autoroller/api.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 287,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2017-02-22T14:38:37Z",
+      "side": 1,
+      "message": "this has to be removed - it\u0027s not necessary for Gerrit",
+      "range": {
+        "startLine": 287,
+        "startChar": 24,
+        "endLine": 287,
+        "endChar": 48
+      },
+      "revId": "26efb49f7eea0694ea8b8a7bae4b338dc3f93d3f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
