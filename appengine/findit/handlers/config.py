@@ -159,6 +159,8 @@ def _ValidateTryJobSettings(settings):
           isinstance(settings.get('server_query_interval_seconds'), int) and
           isinstance(settings.get('job_timeout_hours'), int) and
           isinstance(settings.get('allowed_response_error_times'), int) and
+          isinstance(settings.get('pubsub_token'), basestring) and
+          isinstance(settings.get('pubsub_topic'), basestring) and
           isinstance(settings.get('max_seconds_look_back_for_group'), int))
 
 
@@ -172,6 +174,7 @@ def _ValidateSwarmingSettings(settings):
           isinstance(settings.get('isolated_server'), basestring) and
           isinstance(settings.get('isolated_storage_url'), basestring) and
           isinstance(settings.get('iterations_to_rerun'), int) and
+          isinstance(settings.get('pubsub_swarming_topic'), basestring) and
           isinstance(
               settings.get('get_swarming_task_id_timeout_seconds'), int) and
           isinstance(settings.get('get_swarming_task_id_wait_seconds'), int) and
