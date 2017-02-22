@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "7f228a35_a81814ca",
+        "filename": "go/src/infra/tricium/api/v1/config.proto",
+        "patchSetId": 10
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1159394
+      },
+      "writtenOn": "2017-02-22T15:01:34Z",
+      "side": 1,
+      "message": "I agree and not sure \u0027name\u0027 is used. Changing.",
+      "parentUuid": "37426516_137f4a7e",
+      "revId": "ce15d48d8a705d0d6a96c2f234ee35ff06092db9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3612b0f8_6b954664",
         "filename": "go/src/infra/tricium/api/v1/config_helpers.go",
         "patchSetId": 10
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "6c09c807_d4ca8918",
+        "filename": "go/src/infra/tricium/api/v1/config_helpers.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1159394
+      },
+      "writtenOn": "2017-02-22T15:01:34Z",
+      "side": 1,
+      "message": "OK. Now removed.",
+      "parentUuid": "3612b0f8_6b954664",
+      "revId": "ce15d48d8a705d0d6a96c2f234ee35ff06092db9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1cc59dd6_54c7842d",
         "filename": "go/src/infra/tricium/api/v1/config_helpers.go",
         "patchSetId": 10
@@ -47,6 +83,24 @@
       "writtenOn": "2017-02-10T14:06:18Z",
       "side": 1,
       "message": "Shouldn\u0027t this should be done on the worker side? Also, windows will find the executable just fine, no need to append .exe, so basically this whole exception can go away.",
+      "revId": "ce15d48d8a705d0d6a96c2f234ee35ff06092db9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c9512fa3_b2b1dc11",
+        "filename": "go/src/infra/tricium/api/v1/config_helpers.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1159394
+      },
+      "writtenOn": "2017-02-22T15:01:34Z",
+      "side": 1,
+      "message": "Ok, from reading the swarming template for buildbucket I got the impression this was needed. Removed.",
+      "parentUuid": "1cc59dd6_54c7842d",
       "revId": "ce15d48d8a705d0d6a96c2f234ee35ff06092db9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -100,6 +154,30 @@
     },
     {
       "key": {
+        "uuid": "9b579867_845ae149",
+        "filename": "go/src/infra/tricium/api/v1/data.proto",
+        "patchSetId": 10
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1159394
+      },
+      "writtenOn": "2017-02-22T15:01:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e1e9b250_066bad7a",
+      "range": {
+        "startLine": 17,
+        "startChar": 34,
+        "endLine": 17,
+        "endChar": 39
+      },
+      "revId": "ce15d48d8a705d0d6a96c2f234ee35ff06092db9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b1c0f55c_ec6a9481",
         "filename": "go/src/infra/tricium/appengine/config/rpc_generate_workflow.go",
         "patchSetId": 10
@@ -117,6 +195,24 @@
     },
     {
       "key": {
+        "uuid": "545aa7a2_bc6da339",
+        "filename": "go/src/infra/tricium/appengine/config/rpc_generate_workflow.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1159394
+      },
+      "writtenOn": "2017-02-22T15:01:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b1c0f55c_ec6a9481",
+      "revId": "ce15d48d8a705d0d6a96c2f234ee35ff06092db9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ee4184a3_1dab08cc",
         "filename": "go/src/infra/tricium/appengine/config/rpc_generate_workflow.go",
         "patchSetId": 10
@@ -128,6 +224,24 @@
       "writtenOn": "2017-02-10T14:06:18Z",
       "side": 1,
       "message": "I would have used \"valid\" but I now prefer \"sane\" :)",
+      "revId": "ce15d48d8a705d0d6a96c2f234ee35ff06092db9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dffbbe74_1ed74190",
+        "filename": "go/src/infra/tricium/appengine/config/rpc_generate_workflow.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1159394
+      },
+      "writtenOn": "2017-02-22T15:01:34Z",
+      "side": 1,
+      "message": ":)",
+      "parentUuid": "ee4184a3_1dab08cc",
       "revId": "ce15d48d8a705d0d6a96c2f234ee35ff06092db9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -151,6 +265,24 @@
     },
     {
       "key": {
+        "uuid": "283ced2b_9728c426",
+        "filename": "go/src/infra/tricium/appengine/config/rpc_generate_workflow.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1159394
+      },
+      "writtenOn": "2017-02-22T15:01:34Z",
+      "side": 1,
+      "message": "Yes, good to consider. Adding a TODO for now.",
+      "parentUuid": "d88b660f_327469bc",
+      "revId": "ce15d48d8a705d0d6a96c2f234ee35ff06092db9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "87ba724f_47bbaca9",
         "filename": "go/src/infra/tricium/appengine/config/rpc_generate_workflow.go",
         "patchSetId": 10
@@ -168,6 +300,24 @@
     },
     {
       "key": {
+        "uuid": "ae6c9bd4_958191ac",
+        "filename": "go/src/infra/tricium/appengine/config/rpc_generate_workflow.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1159394
+      },
+      "writtenOn": "2017-02-22T15:01:34Z",
+      "side": 1,
+      "message": "Yes. Adding a TODO to improve.",
+      "parentUuid": "87ba724f_47bbaca9",
+      "revId": "ce15d48d8a705d0d6a96c2f234ee35ff06092db9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "09170400_bd2d4534",
         "filename": "go/src/infra/tricium/appengine/config/rpc_generate_workflow.go",
         "patchSetId": 10
@@ -179,6 +329,30 @@
       "writtenOn": "2017-02-10T14:06:18Z",
       "side": 1,
       "message": "This function is n², we assume the scale of the number of workers will be below 1000?",
+      "range": {
+        "startLine": 223,
+        "startChar": 1,
+        "endLine": 223,
+        "endChar": 4
+      },
+      "revId": "ce15d48d8a705d0d6a96c2f234ee35ff06092db9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7afe630d_558654a5",
+        "filename": "go/src/infra/tricium/appengine/config/rpc_generate_workflow.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1159394
+      },
+      "writtenOn": "2017-02-22T15:01:34Z",
+      "side": 1,
+      "message": "Likely yes, but updated anyways to reduce the complexity.",
+      "parentUuid": "09170400_bd2d4534",
       "range": {
         "startLine": 223,
         "startChar": 1,

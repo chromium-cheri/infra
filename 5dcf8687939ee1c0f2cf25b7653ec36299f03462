@@ -33,6 +33,24 @@
       "revId": "5dcf8687939ee1c0f2cf25b7653ec36299f03462",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7a569f8e_8f255297",
+        "filename": "go/src/infra/tricium/api/v1/platform.proto",
+        "patchSetId": 15
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1159394
+      },
+      "writtenOn": "2017-02-22T15:01:34Z",
+      "side": 1,
+      "message": "Adding some more space. Also extending the platforms field to int64 in data.proto.",
+      "parentUuid": "81027db9_1e99d77c",
+      "revId": "5dcf8687939ee1c0f2cf25b7653ec36299f03462",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
