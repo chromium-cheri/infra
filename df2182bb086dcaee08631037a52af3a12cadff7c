@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "19508699_686e885b",
+        "filename": "infra/tools/send_ts_mon_values/common.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1002224
+      },
+      "writtenOn": "2017-02-22T04:28:20Z",
+      "side": 1,
+      "message": "Then, float value would be invalid value?",
+      "range": {
+        "startLine": 250,
+        "startChar": 19,
+        "endLine": 250,
+        "endChar": 46
+      },
+      "revId": "df2182bb086dcaee08631037a52af3a12cadff7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
