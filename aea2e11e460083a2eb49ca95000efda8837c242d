@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8499a00c_500a0072",
+        "filename": "go/src/infra/appengine/test-results/frontend/handlers.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2017-02-22T16:32:18Z",
+      "side": 1,
+      "message": "dunno why split this",
+      "range": {
+        "startLine": 104,
+        "startChar": 1,
+        "endLine": 104,
+        "endChar": 8
+      },
+      "revId": "aea2e11e460083a2eb49ca95000efda8837c242d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "efb96464_ae7ded91",
+        "filename": "go/src/infra/appengine/test-results/frontend/testflakiness.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2017-02-22T16:32:18Z",
+      "side": 1,
+      "message": "i\u0027d use actual function as interface{} and get it\u0027s name using RTTI.",
+      "range": {
+        "startLine": 126,
+        "startChar": 48,
+        "endLine": 126,
+        "endChar": 63
+      },
+      "revId": "aea2e11e460083a2eb49ca95000efda8837c242d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3846b9fb_e0de4a2c",
+        "filename": "go/src/infra/appengine/test-results/frontend/testflakiness.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 256,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2017-02-22T16:32:18Z",
+      "side": 1,
+      "message": "this is lame copy-pasta. Left a comment, but it\u0027s not for this CL.",
+      "range": {
+        "startLine": 256,
+        "startChar": 24,
+        "endLine": 256,
+        "endChar": 48
+      },
+      "revId": "aea2e11e460083a2eb49ca95000efda8837c242d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
