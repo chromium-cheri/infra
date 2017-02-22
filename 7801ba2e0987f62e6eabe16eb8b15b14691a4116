@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5581e26c_526737f8",
+        "filename": "appengine/findit/handlers/config.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-02-22T06:32:04Z",
+      "side": 1,
+      "message": "There\u0027s no pubsub_swarming_topic but it\u0027s in test?",
+      "range": {
+        "startLine": 163,
+        "startChar": 35,
+        "endLine": 163,
+        "endChar": 47
+      },
+      "revId": "7801ba2e0987f62e6eabe16eb8b15b14691a4116",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9a63b979_112a8b98",
+        "filename": "appengine/findit/handlers/test/config_test.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 1025,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-02-22T06:32:04Z",
+      "side": 1,
+      "message": "Maybe we need to add tests cases for new_parameters?",
+      "range": {
+        "startLine": 1025,
+        "startChar": 9,
+        "endLine": 1025,
+        "endChar": 20
+      },
+      "revId": "7801ba2e0987f62e6eabe16eb8b15b14691a4116",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
