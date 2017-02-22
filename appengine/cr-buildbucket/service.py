@@ -1120,6 +1120,34 @@ def longest_pending_time(bucket, builder):
   return utils.utcnow() - result[0].create_time
 
 
+@ndb.non_transactional
+@ndb.tasklet
+def _verify_tag_index_async(idx):
+  """Removes entries that reference invalid builds."""
+  now = utils.utcnow()
+  long_time_ago = now - datetime.timedelta(hours=1)
+  to_verify = [
+    (i, e)
+    for i, e in enumerate(idx.entries)
+    if e.verification_time is None or e.verification_time < long_time_ago
+  ]
+  to_verify.sort(reverse=True)  # so we can pop entries
+  if not to_verify:
+    return
+  builds = yield ndb.get_multi_async([
+    ndb.Key(model.Build, e.build_id) for _, e in to_verify])
+  removed = 0
+  for b, (i, e) in zip(builds, to_verify):
+    valid = b and idx.key.id() in b.tags
+    if valid:
+      e.verification_time = now
+    else:
+      removed += 1
+      idx.entries.pop(i)
+  logging.warning(
+      'TagIndex(%s) verification: removed %d entries', idx.key.id(), removed)
+
+
 def _add_to_tag_index_async(tag, new_entries):
   """Adds index entries to the tag index."""
   if not new_entries:  # pragma: no cover
@@ -1131,6 +1159,10 @@ def _add_to_tag_index_async(tag, new_entries):
     idx = (yield model.TagIndex.get_by_id_async(tag)) or model.TagIndex(id=tag)
 
     # Avoid going beyond 1Mb entity size limit by limiting the number of entries
+    new_size = len(idx.entries) + len(new_entries)
+    if new_size > 500:
+      yield _verify_tag_index_async(idx)
+
     new_size = len(idx.entries) + len(new_entries)
     if new_size > 1000:
       raise errors.InvalidInputError(

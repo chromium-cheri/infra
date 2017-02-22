@@ -186,6 +186,8 @@ class TagIndexEntry(ndb.Model):
   build_id = ndb.IntegerProperty(indexed=False)
   # Bucket of the build.
   bucket = ndb.StringProperty(indexed=False)
+  # When this entry was verified last time.
+  verification_time = ndb.DateTimeProperty()
 
 
 class TagIndex(ndb.Model):

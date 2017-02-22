@@ -320,6 +320,38 @@ class BuildBucketServiceTest(testing.AppengineTestCase):
     self.assertEqual(len(idx.entries), 2)
     self.assertEqual(idx.entries[0].bucket, 'chromium')
 
+  def test_add_verify_tag_index(self):
+    service.add_many_async([
+      service.BuildRequest(bucket='chromium', tags=['buildset:a']),
+      service.BuildRequest(bucket='chromium', tags=['buildset:a']),
+    ]).get_result()
+
+    idx = model.TagIndex.get_by_id('buildset:a')
+    # Add entries for builds of another buildset
+    new_build_results = service.add_many_async([
+      service.BuildRequest(bucket='chromium', tags=['buildset:b'])
+      for _ in xrange(500)
+    ]).get_result()
+    builds = [b for (b, _) in new_build_results]
+    idx.entries += [
+      model.TagIndexEntry(bucket=b.bucket, build_id=b.key.id())
+      for b in builds
+    ]
+    # Add entries with non-existing builds.
+    idx.entries += [
+      model.TagIndexEntry(bucket='chromium', build_id=i)
+      for i in xrange(1, 501)
+    ]
+    idx.put()
+
+    service.add_many_async([
+       service.BuildRequest(bucket='chromium', tags=['buildset:a']),
+       service.BuildRequest(bucket='chromium', tags=['buildset:a']),
+    ]).get_result()
+
+    idx = model.TagIndex.get_by_id('buildset:a')
+    self.assertEqual(len(idx.entries), 4)
+
   def test_add_too_many(self):
     with self.assertRaises(errors.InvalidInputError):
       service.add_many_async([
