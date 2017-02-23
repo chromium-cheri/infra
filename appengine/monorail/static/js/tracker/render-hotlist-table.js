@@ -28,7 +28,7 @@ function setAttributes(el, attrs) {
  * Helper function for creating a <td> element that contains the widgets of the row.
  * @param {dict} tableRow dictionary {'projectName': 'name', .. } of relevant row info.
  * @param {} readOnly.
- * @param {boolean} ownerEditorPerm does current viewer have owner/editor permissions.
+ * @param {boolean} userLoggedIn is the current user logged in.
  * @return an element containing the widget elements
  */
 function createWidgets(tableRow, readOnly, userLoggedIn) {
@@ -81,6 +81,15 @@ function createIDCell(td, tableRow, isCrossProject) {
   var aLinkContent = (isCrossProject ? (tableRow['projectName'] + ':') : '' ) + tableRow['localID'];
   aLink.textContent = aLinkContent;
   td.appendChild(aLink);
+}
+
+function createEditableNoteCell(td, cell, issueID) {
+  var textBox = document.createElement('input');
+  setAttributes(textBox, {'id': 'itemnote-' + issueID,'placeholder': '---', 'class': 'itemnote rowwidgets', 'issueid': issueID})
+  if (cell['values'].length>0) {
+    textBox.value = cell['values'][0]['item'];
+  }
+  td.appendChild(textBox);
 }
 
 
@@ -188,7 +197,9 @@ function renderHotlistRow(tableRow, pageSettings) {
       createIDCell(td, tableRow, (pageSettings['isCrossProject'] == 'True'));
     } else if (cell['type'] == 'summary') {
       createSummaryCell(td, cell);
-    } else{
+    } else if (cell['type'] == 'note' && (pageSettings['ownerPerm'] || pageSettings['editorPerm'])) {
+      createEditableNoteCell(td, cell, tableRow['issueID']);
+    }else{
       createAttrAndUnfiltCell(td, cell);
     }
     tr.appendChild(td);
