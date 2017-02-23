@@ -1,0 +1,123 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fa09e9c1_155a5c9d",
+        "filename": "appengine/monorail/framework/monorailrequest.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 500,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2017-02-23T17:27:08Z",
+      "side": 1,
+      "message": "Since this is only used in one servlet, let\u0027s just call mr.GetParam(\u0027new_note\u0027) in the servlet rather than make a new field in the request object.",
+      "revId": "c137538cc7c8e59a7bc5b8046fd9f72ec682a7b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "20aaa0bd_7a8c72e4",
+        "filename": "appengine/monorail/static/js/tracker/render-hotlist-table.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2017-02-23T17:27:08Z",
+      "side": 1,
+      "message": "I have a feeling that some users are going to ask for a multiline \u003ctextarea\u003e.  Is that possible?\nIf we stick with one-line \u003cinput\u003e, can we make the Enter key save the value?",
+      "revId": "c137538cc7c8e59a7bc5b8046fd9f72ec682a7b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c8507241_e24f6d9f",
+        "filename": "appengine/monorail/static/js/tracker/render-hotlist-table.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2017-02-23T17:27:08Z",
+      "side": 1,
+      "message": "Line too long and missing space after comma.\nAlso, I think that people will want the note widget to be wider so that they can see longer strings.  You might need to add width\u003d\"100%\" or something like that.",
+      "revId": "c137538cc7c8e59a7bc5b8046fd9f72ec682a7b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "08cd1033_82edbf8c",
+        "filename": "appengine/monorail/static/js/tracker/render-hotlist-table.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2017-02-23T17:27:08Z",
+      "side": 1,
+      "message": "Need spaces around \u003e.",
+      "revId": "c137538cc7c8e59a7bc5b8046fd9f72ec682a7b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "28e09918_029524de",
+        "filename": "appengine/monorail/static/js/tracker/render-hotlist-table.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2017-02-23T17:27:08Z",
+      "side": 1,
+      "message": "For the case where a user is viewing another user\u0027s hotlist and there are long notes, the note text does not wrap so it makes the table very wide.  I think you need to treat it like the summary cells so that long strings can wrap.",
+      "revId": "c137538cc7c8e59a7bc5b8046fd9f72ec682a7b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5b7b061e_abe6f7d6",
+        "filename": "appengine/monorail/static/js/tracker/tracker-editing.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 1616,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2017-02-23T17:27:08Z",
+      "side": 1,
+      "message": "Please replace tabs with spaces. This line and the next line.",
+      "revId": "c137538cc7c8e59a7bc5b8046fd9f72ec682a7b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "099ae990_fc37a2ac",
+        "filename": "appengine/monorail/static/js/tracker/tracker-editing.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 1632,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2017-02-23T17:27:08Z",
+      "side": 1,
+      "message": "Need semicolon.",
+      "revId": "c137538cc7c8e59a7bc5b8046fd9f72ec682a7b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
