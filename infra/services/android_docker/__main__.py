@@ -19,6 +19,32 @@ from infra.services.android_docker import usb_device
 
 _REGISTRY_URL = 'gcr.io'
 
+# This file is placed in /b/ for helpful debugging for those unfamiliar.
+README = """
+# This is a dockered android bot.
+
+You won't find any swarming bot zips or buildbot checkouts running under /b/.
+Instead, this bot should have a handful of docker containers running, one for
+each connected android device. Each container runs a single swarming bot. Their
+bot IDs match the form $(hostname)--device(1..7)
+
+## Maintenance
+List running containers:
+    $ docker ps --all
+
+Opening bash session in a container:
+    $ docker exec -ti $(container_name) /bin/bash
+
+Viewing container logs:
+    $ less /tmp/android_containers.log
+
+## Reference
+https://chromium.googlesource.com/infra/infra/+/master/docker/android_devices/README.md
+
+## Questions
+Email cit-android@google.com
+"""
+
 
 def get_host_uptime():
   """Returns host uptime in minutes."""
@@ -160,6 +186,16 @@ def main():
   logger.addHandler(file_handler)
   stdout_handler = logging.StreamHandler(sys.stdout)
   logger.addHandler(stdout_handler)
+
+  # Drop a README file to help troopers understand what's happening on the host.
+  # Only do this when action is launch, since that gets triggered regulary.
+  readme_path = os.path.join('/', 'b', 'README.md')
+  if args.name == 'launch':
+    try:
+      with open(readme_path, 'w') as f:
+        f.write(README)
+    except (IOError, OSError):
+      logging.exception('Failed to write readme: %s', readme_path)
 
   logging.debug('Running %s on devices: %s', args.name, args.devices or 'all')
 
