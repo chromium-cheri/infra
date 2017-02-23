@@ -136,7 +136,8 @@ message Swarming {
   repeated Builder builders = 4;
 
   // Percentage of builds that should use a canary swarming task template.
-  // A value from 0 to 100.
+  // A value from 1 to 100.
+  // If zero or omitted, default percentage is used.
   optional uint32 task_template_canary_percentage = 5;
 }
 
