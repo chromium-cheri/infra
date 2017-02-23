@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a89bb52e_d03849b4",
+        "filename": "infra/services/android_docker/__main__.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1181690
+      },
+      "writtenOn": "2017-02-23T01:49:35Z",
+      "side": 1,
+      "message": "nit: should this be part of launch(...)?",
+      "revId": "1a30dcc158793fe31035b4e999f6a80d71236fce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
