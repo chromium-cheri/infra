@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "55c05264_7de21c92",
+        "filename": "appengine/monorail/framework/monorailrequest.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 500,
+      "author": {
+        "id": 1167775
+      },
+      "writtenOn": "2017-02-23T20:01:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fa09e9c1_155a5c9d",
+      "revId": "c137538cc7c8e59a7bc5b8046fd9f72ec682a7b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "20aaa0bd_7a8c72e4",
         "filename": "appengine/monorail/static/js/tracker/render-hotlist-table.js",
         "patchSetId": 7
@@ -30,6 +48,24 @@
       "writtenOn": "2017-02-23T17:27:08Z",
       "side": 1,
       "message": "I have a feeling that some users are going to ask for a multiline \u003ctextarea\u003e.  Is that possible?\nIf we stick with one-line \u003cinput\u003e, can we make the Enter key save the value?",
+      "revId": "c137538cc7c8e59a7bc5b8046fd9f72ec682a7b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "652dc344_7c349dd7",
+        "filename": "appengine/monorail/static/js/tracker/render-hotlist-table.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1167775
+      },
+      "writtenOn": "2017-02-23T20:01:07Z",
+      "side": 1,
+      "message": "I made changed it to a multiline \u003ctextarea\u003e. Also added an Enter key listener. But from your comment it sounds like an Enter action to save should only be for the one-line \u003cinput\u003e? If so, why?",
+      "parentUuid": "20aaa0bd_7a8c72e4",
       "revId": "c137538cc7c8e59a7bc5b8046fd9f72ec682a7b4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "50c44b08_2fe4d0e2",
+        "filename": "appengine/monorail/static/js/tracker/render-hotlist-table.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1167775
+      },
+      "writtenOn": "2017-02-23T20:01:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c8507241_e24f6d9f",
+      "revId": "c137538cc7c8e59a7bc5b8046fd9f72ec682a7b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "08cd1033_82edbf8c",
         "filename": "appengine/monorail/static/js/tracker/render-hotlist-table.js",
         "patchSetId": 7
@@ -67,6 +121,24 @@
       "revId": "c137538cc7c8e59a7bc5b8046fd9f72ec682a7b4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "29733805_104304a4",
+        "filename": "appengine/monorail/static/js/tracker/render-hotlist-table.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1167775
+      },
+      "writtenOn": "2017-02-23T20:01:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "08cd1033_82edbf8c",
+      "revId": "c137538cc7c8e59a7bc5b8046fd9f72ec682a7b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -87,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "825eb131_99b5f2a1",
+        "filename": "appengine/monorail/static/js/tracker/render-hotlist-table.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1167775
+      },
+      "writtenOn": "2017-02-23T20:01:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "28e09918_029524de",
+      "revId": "c137538cc7c8e59a7bc5b8046fd9f72ec682a7b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5b7b061e_abe6f7d6",
         "filename": "appengine/monorail/static/js/tracker/tracker-editing.js",
         "patchSetId": 7
@@ -104,6 +194,24 @@
     },
     {
       "key": {
+        "uuid": "417af8f6_37428920",
+        "filename": "appengine/monorail/static/js/tracker/tracker-editing.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 1616,
+      "author": {
+        "id": 1167775
+      },
+      "writtenOn": "2017-02-23T20:01:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5b7b061e_abe6f7d6",
+      "revId": "c137538cc7c8e59a7bc5b8046fd9f72ec682a7b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "099ae990_fc37a2ac",
         "filename": "appengine/monorail/static/js/tracker/tracker-editing.js",
         "patchSetId": 7
@@ -118,6 +226,24 @@
       "revId": "c137538cc7c8e59a7bc5b8046fd9f72ec682a7b4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "42b26893_19b51b4b",
+        "filename": "appengine/monorail/static/js/tracker/tracker-editing.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 1632,
+      "author": {
+        "id": 1167775
+      },
+      "writtenOn": "2017-02-23T20:01:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "099ae990_fc37a2ac",
+      "revId": "c137538cc7c8e59a7bc5b8046fd9f72ec682a7b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
