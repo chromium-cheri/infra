@@ -72,6 +72,24 @@
     },
     {
       "key": {
+        "uuid": "85047cbb_d145bf2d",
+        "filename": "appengine/monorail/static/js/tracker/render-hotlist-table.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2017-02-23T20:29:07Z",
+      "side": 1,
+      "message": "The demo site looks pretty good with \u003ctextarea\u003e now.   Maybe make the \u003ctextarea\u003e a little wider.\n\nHere\u0027s my new idea about saving: listen for blur and do the save immediately. And also, listen for every keystroke, and use the debounce() function in framework-ajax.js to only save once every 2 seconds.  That way users don\u0027t need to do anything special to save.  We might also need onbeforeonload to be 100% sure that every character gets saved.",
+      "parentUuid": "652dc344_7c349dd7",
+      "revId": "c137538cc7c8e59a7bc5b8046fd9f72ec682a7b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c8507241_e24f6d9f",
         "filename": "appengine/monorail/static/js/tracker/render-hotlist-table.js",
         "patchSetId": 7
