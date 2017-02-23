@@ -9,9 +9,9 @@ from crash.crash_match import FrameInfo
 from crash.loglinear.feature import ChangedFile
 from crash.loglinear.feature import Feature
 from crash.loglinear.feature import FeatureValue
-from crash.loglinear.feature import LogLinearlyScaled
-from libs.gitiles.diff import ChangeType
-import libs.math.logarithms as lmath
+from crash.loglinear.feature import LinearlyScaled
+
+_EPSILON = 0
 
 
 class Distance(object):
@@ -181,8 +181,10 @@ class MinDistanceFeature(Feature):
         The ``FeatureValue`` of this feature.
       """
       if not matches:
-        FeatureValue(self.name, lmath.LOG_ZERO,
-                     'No file got touched by the suspect.', None)
+        FeatureValue(name=self.name,
+                     value=0.0,
+                     reason=None,
+                     changed_files=None)
 
       distance = Distance(float('inf'), None)
       touched_file_to_distance = {}
@@ -214,16 +216,22 @@ class MinDistanceFeature(Feature):
         distance.Update(distance_per_file.distance,
                         distance_per_file.frame)
 
-      return FeatureValue(
-          name = self.name,
-          value = LogLinearlyScaled(float(distance.distance),
-                                    float(self._maximum)),
-          reason = ('Minimum distance is %d' % int(distance.distance)
-                    if not math.isinf(distance.distance) else
-                    'Minimum distance is infinity'),
-          changed_files = MinDistanceFeature.ChangedFiles(
+      value = LinearlyScaled(float(distance.distance), float(self._maximum))
+      if value <= _EPSILON:
+        reason = None
+        changed_files = None
+      else:
+        reason = ('Minimum distance is %d' % int(distance.distance)
+                  if not math.isinf(distance.distance) else
+                  'Minimum distance is infinity')
+        changed_files = MinDistanceFeature.ChangedFiles(
               suspect, touched_file_to_distance,
-              report.crashed_version))
+              report.crashed_version)
+
+      return FeatureValue(name=self.name,
+                          value=value,
+                          reason=reason,
+                          changed_files=changed_files)
 
     return FeatureValueGivenReport
 
