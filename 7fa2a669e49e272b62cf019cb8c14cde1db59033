@@ -22,6 +22,30 @@
       "revId": "7fa2a669e49e272b62cf019cb8c14cde1db59033",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "62474d8f_2319b261",
+        "filename": "appengine/findit/handlers/swarming_push.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-02-23T19:28:17Z",
+      "side": 1,
+      "message": "Correct, I will take the feedback from the previous patch (buildbucket pubsub push endpoint) and apply it here.",
+      "parentUuid": "344e0306_76677174",
+      "range": {
+        "startLine": 44,
+        "startChar": 14,
+        "endLine": 44,
+        "endChar": 32
+      },
+      "revId": "7fa2a669e49e272b62cf019cb8c14cde1db59033",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
