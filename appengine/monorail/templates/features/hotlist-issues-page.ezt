@@ -91,6 +91,17 @@ runOnLoad(function() {
     });
   }
 
+  var notes = document.getElementsByClassName("itemnote");
+  if (notes.length > 0) {
+  console.log('wtf');
+    window.addEventListener("beforeunload", function(e) {
+      for(var count=0; count < notes.length; count++) {
+       saveNote(notes[[]count], "[hotlist_id]");
+      }
+      return;
+    });
+  }
+
 });
 </script>
 
