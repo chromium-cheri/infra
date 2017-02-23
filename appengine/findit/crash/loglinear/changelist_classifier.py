@@ -10,6 +10,8 @@ from crash.suspect import Suspect
 from crash.crash_report import CrashReport
 from crash.loglinear.model import UnnormalizedLogLinearModel
 
+_SCORE_THRESHOLD = 0
+
 
 class LogLinearChangelistClassifier(object):
   """A ``LogLinearModel``-based implementation of CL classification."""
@@ -120,7 +122,7 @@ class LogLinearChangelistClassifier(object):
     scored_suspects = []
     for suspect in suspects:
       score = score_given_report(suspect)
-      if self._model.LogZeroish(score):
+      if score <= _SCORE_THRESHOLD:
         logging.debug('Discarding suspect because it has zero probability: %s'
             % str(suspect.ToDict()))
         continue
