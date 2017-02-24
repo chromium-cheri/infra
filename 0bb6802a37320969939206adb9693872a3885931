@@ -22,6 +22,30 @@
       "revId": "0bb6802a37320969939206adb9693872a3885931",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e4727b8a_2f37f993",
+        "filename": "appengine/cr-buildbucket/proto/project_config.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-02-24T16:18:57Z",
+      "side": 1,
+      "message": "Changed the type of the field from number to a message with a number",
+      "parentUuid": "1a8dd649_8fd23f03",
+      "range": {
+        "startLine": 141,
+        "startChar": 2,
+        "endLine": 141,
+        "endChar": 54
+      },
+      "revId": "0bb6802a37320969939206adb9693872a3885931",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
