@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3c1c4938_78af4d31",
+        "filename": "appengine/monorail/static/js/tracker/tracker-editing.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 1632,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2017-02-24T14:22:51Z",
+      "side": 1,
+      "message": "shouldn\u0027t this be .error too? If the user filters console log to just show errors, they won\u0027t see what the xhr status was.",
+      "range": {
+        "startLine": 1632,
+        "startChar": 12,
+        "endLine": 1632,
+        "endChar": 15
+      },
+      "revId": "2418f41fe9fa4f73767b3f01621db00c16e956cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5e8ea157_91e9ff04",
+        "filename": "appengine/monorail/tracker/issuepresubmit.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2017-02-24T14:22:51Z",
+      "side": 1,
+      "message": "ws here and below",
+      "range": {
+        "startLine": 31,
+        "startChar": 2,
+        "endLine": 31,
+        "endChar": 3
+      },
+      "revId": "2418f41fe9fa4f73767b3f01621db00c16e956cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
