@@ -219,9 +219,12 @@ class ProcessBaseSwarmingTaskResultPipelineTest(wf_testcase.WaterfallTestCase):
     analysis.Save()
 
     pipeline = ProcessFlakeSwarmingTaskResultPipeline()
-    step_name, task_info = pipeline.run(
+    pipeline.start_test()
+    pipeline.run(
         self.master_name, self.builder_name, self.build_number, self.step_name,
         'task_id1', self.build_number, self.test_name, 1)
+    pipeline.callback(**pipeline.last_params)
+    step_name, task_info = pipeline.outputs.default.value
     self.assertEqual('abc_tests', task_info)
     self.assertEqual(self.step_name, step_name)
 
@@ -239,9 +242,12 @@ class ProcessBaseSwarmingTaskResultPipelineTest(wf_testcase.WaterfallTestCase):
     task.put()
 
     pipeline = ProcessSwarmingTaskResultPipeline()
-    step_name, task_info = pipeline.run(
+    pipeline.start_test()
+    pipeline.run(
         self.master_name, self.builder_name,
         self.build_number, self.step_name)
+    pipeline.callback(**pipeline.last_params)
+    step_name, task_info = pipeline.outputs.default.value
 
     self.assertEqual(self.step_name, step_name)
     self.assertIsNone(task_info[0])
@@ -264,6 +270,7 @@ class ProcessBaseSwarmingTaskResultPipelineTest(wf_testcase.WaterfallTestCase):
     task.put()
 
     pipeline = ProcessSwarmingTaskResultPipeline()
+    pipeline.start_test()
     pipeline.run(
         self.master_name, self.builder_name, self.build_number, self.step_name)
 
@@ -283,6 +290,7 @@ class ProcessBaseSwarmingTaskResultPipelineTest(wf_testcase.WaterfallTestCase):
     task.put()
 
     pipeline = ProcessSwarmingTaskResultPipeline()
+    pipeline.start_test()
     pipeline.run(
         self.master_name, self.builder_name, self.build_number, self.step_name)
 
@@ -300,6 +308,7 @@ class ProcessBaseSwarmingTaskResultPipelineTest(wf_testcase.WaterfallTestCase):
     task.put()
 
     pipeline = ProcessSwarmingTaskResultPipeline()
+    pipeline.start_test()
     pipeline.run(
         self.master_name, self.builder_name, self.build_number, self.step_name)
 
@@ -316,6 +325,7 @@ class ProcessBaseSwarmingTaskResultPipelineTest(wf_testcase.WaterfallTestCase):
     task.put()
 
     pipeline = ProcessSwarmingTaskResultPipeline()
+    pipeline.start_test()
     pipeline.run(
         self.master_name, self.builder_name, self.build_number, self.step_name)
 
@@ -330,6 +340,7 @@ class ProcessBaseSwarmingTaskResultPipelineTest(wf_testcase.WaterfallTestCase):
     task.put()
 
     pipeline = ProcessSwarmingTaskResultPipeline()
+    pipeline.start_test()
     pipeline.run(
         self.master_name, self.builder_name, self.build_number, self.step_name)
 
@@ -350,6 +361,7 @@ class ProcessBaseSwarmingTaskResultPipelineTest(wf_testcase.WaterfallTestCase):
     task.put()
 
     pipeline = ProcessSwarmingTaskResultPipeline()
+    pipeline.start_test()
     pipeline.run(
         self.master_name, self.builder_name, self.build_number, self.step_name)
 
@@ -372,9 +384,12 @@ class ProcessBaseSwarmingTaskResultPipelineTest(wf_testcase.WaterfallTestCase):
     task.put()
 
     pipeline = ProcessSwarmingTaskResultPipeline()
-    step_name, task_info = pipeline.run(
+    pipeline.start_test()
+    pipeline.run(
         self.master_name, self.builder_name,
         self.build_number, self.step_name)
+    pipeline.callback(**pipeline.last_params)
+    step_name, task_info = pipeline.outputs.default.value
 
     self.assertEqual(self.step_name, step_name)
     self.assertEqual('abc_tests', task_info[0])
