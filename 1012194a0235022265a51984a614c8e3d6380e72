@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0f847c1d_f51f2bfe",
+        "filename": "go/src/infra/tools/kitchen/cook_mode.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-02-24T15:32:52Z",
+      "side": 1,
+      "message": "i think this is safe to generalize to bot_id and put props[\"slavename\"] into it too",
+      "range": {
+        "startLine": 86,
+        "startChar": 8,
+        "endLine": 86,
+        "endChar": 23
+      },
+      "revId": "1012194a0235022265a51984a614c8e3d6380e72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b048dddb_05b304ad",
+        "filename": "go/src/infra/tools/kitchen/cook_mode.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-02-24T15:32:52Z",
+      "side": 1,
+      "message": "this will be json.Number: https://chromium.googlesource.com/infra/infra/+/master/go/src/infra/tools/kitchen/cook.go#346",
+      "range": {
+        "startLine": 118,
+        "startChar": 35,
+        "endLine": 118,
+        "endChar": 38
+      },
+      "revId": "1012194a0235022265a51984a614c8e3d6380e72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
