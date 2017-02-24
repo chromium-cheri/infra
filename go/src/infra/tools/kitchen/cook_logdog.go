@@ -71,7 +71,8 @@ func (p *cookLogDogParams) addFlags(fs *flag.FlagSet) {
 		&p.logDogOnly,
 		"logdog-only",
 		false,
-		"Send all output and annotations through LogDog. By default, output and annotations are tee'd.")
+		"Send all build logs and annotations to LogDog, do not send build logs to stdout. " +
+			"In swarming mode, do not send annotations to stdout too.")
 	fs.BoolVar(
 		&p.logDogSendIOKeepAlives,
 		"logdog-send-io-keepalives",
