@@ -21,7 +21,7 @@ func init() {
 
 	r.POST("/driver/internal/trigger", base, triggerHandler)
 	r.POST("/driver/internal/collect", base, collectHandler)
-	r.POST("/_ah/push-handlers/notify", base, notifyHandler)
+	r.GET("/driver/internal/pull", base, pullHandler)
 
 	// Configure pRPC server.
 	s := common.NewRPCServer()

@@ -14,8 +14,3 @@ handlers:
   script: _go_app
   secure: always
   login: admin
-
-- url: /_ah/push-handlers/notify
-  script: _go_app
-  secure: always
-  login: admin
