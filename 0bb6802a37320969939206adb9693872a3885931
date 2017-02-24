@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1a8dd649_8fd23f03",
+        "filename": "appengine/cr-buildbucket/proto/project_config.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-02-24T01:07:44Z",
+      "side": 1,
+      "message": "I\u0027m not happy that this precludes \"no canary for my bucket\" config. Maybe we should add a \"no_canary\" boolean that preempts it?",
+      "range": {
+        "startLine": 141,
+        "startChar": 2,
+        "endLine": 141,
+        "endChar": 54
+      },
+      "revId": "0bb6802a37320969939206adb9693872a3885931",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
