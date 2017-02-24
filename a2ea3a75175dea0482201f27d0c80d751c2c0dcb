@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0028d735_d155cc13",
+        "filename": "appengine/cr-buildbucket/proto/project_config.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-02-24T16:30:40Z",
+      "side": 1,
+      "message": "WDYT  \"message CanaryConfig\"?",
+      "range": {
+        "startLine": 144,
+        "startChar": 11,
+        "endLine": 144,
+        "endChar": 21
+      },
+      "revId": "a2ea3a75175dea0482201f27d0c80d751c2c0dcb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
