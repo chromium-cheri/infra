@@ -22,6 +22,30 @@
       "revId": "a2ea3a75175dea0482201f27d0c80d751c2c0dcb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "679e67a6_9b9c8e3e",
+        "filename": "appengine/cr-buildbucket/proto/project_config.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-02-24T16:36:03Z",
+      "side": 1,
+      "message": "I considered a generic name: I want to avoid a situation where I want to add new field to the message, and someone wants to have this new field set and default percentage at the same time. The responsibility of this message is specifically \"optional uint32\". I\u0027ve renamed it to OptionalUint32 to clarify it.",
+      "parentUuid": "0028d735_d155cc13",
+      "range": {
+        "startLine": 144,
+        "startChar": 11,
+        "endLine": 144,
+        "endChar": 21
+      },
+      "revId": "a2ea3a75175dea0482201f27d0c80d751c2c0dcb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
