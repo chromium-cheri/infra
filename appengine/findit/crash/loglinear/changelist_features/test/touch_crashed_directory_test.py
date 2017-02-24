@@ -61,8 +61,8 @@ class TouchCrashedDirectoryFeatureTest(PredatorTestCase):
     super(TouchCrashedDirectoryFeatureTest, self).setUp()
     self._feature = TouchCrashedDirectoryFeature()
 
-  def testAreLogOneWhenThereIsMatchedDirectory(self):
-    """Test that feature values are log(0)s when there is no matched file."""
+  def testFeatureValueIsOneWhenThereIsMatchedDirectory(self):
+    """Test that feature value is 1 when there no matched directory."""
     frame1 = StackFrame(0, 'src/', 'func', 'f.cc',
                         'src/f.cc', [2, 3], 'h://repo')
     stack = CallStack(0, frame_list=[frame1])
@@ -75,8 +75,8 @@ class TouchCrashedDirectoryFeatureTest(PredatorTestCase):
     feature_value = self._feature(report)(suspect)
     self.assertEqual(1.0, feature_value.value)
 
-  def testMinDistanceFeatureIsLogZeroWhenNoMatchedDirectory(self):
-    """Test that the feature returns log(1) when the min_distance is 0."""
+  def testFeatureValueIsZeroWhenNoMatchedDirectory(self):
+    """Test that the feature returns 0 when there no matched directory."""
     frame = StackFrame(0, 'src/', 'func', 'dir/f.cc',
                         'src/dir/f.cc', [2, 3], 'h://repo')
     stack = CallStack(0, frame_list=[frame])
