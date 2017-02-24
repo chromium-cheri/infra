@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "987990c4_852a61fc",
+        "filename": "appengine/monorail/static/js/tracker/tracker-editing.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 1632,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2017-02-24T22:00:56Z",
+      "side": 1,
+      "message": "Good point, but I removed it because I was only using it for my debugging, and it wasn\u0027t even that useful since I was always looking at the network tab anyway.",
+      "parentUuid": "3c1c4938_78af4d31",
+      "range": {
+        "startLine": 1632,
+        "startChar": 12,
+        "endLine": 1632,
+        "endChar": 15
+      },
+      "revId": "2418f41fe9fa4f73767b3f01621db00c16e956cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5e8ea157_91e9ff04",
         "filename": "appengine/monorail/tracker/issuepresubmit.py",
         "patchSetId": 1
@@ -45,6 +69,30 @@
       "revId": "2418f41fe9fa4f73767b3f01621db00c16e956cc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aafcf884_7d84f269",
+        "filename": "appengine/monorail/tracker/issuepresubmit.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2017-02-24T22:00:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5e8ea157_91e9ff04",
+      "range": {
+        "startLine": 31,
+        "startChar": 2,
+        "endLine": 31,
+        "endChar": 3
+      },
+      "revId": "2418f41fe9fa4f73767b3f01621db00c16e956cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
