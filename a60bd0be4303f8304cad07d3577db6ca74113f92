@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8e7340d8_5448e249",
+        "filename": "go/src/infra/tricium/appengine/driver/handlers.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2017-02-24T16:13:18Z",
+      "side": 1,
+      "message": "This won\u0027t work on GAE. Despite its name, common/auth is actually only for client-side apps.\n\nOn a server there\u0027s a simpler and more powerful API: https://github.com/luci/luci-go/blob/master/server/auth/client.go\n\nIn particular for cloud.google.com/go/pubsub you\u0027ll need:\n\nsource, err :\u003d auth. GetTokenSource(ctx, auth.AsSelf, auth.WithScopes(...))\n...\nclient, err :\u003d pubsub.NewClient(ctx, project, options.WithTokenSource(source))\ndefer client.Close()\n....\n\n(PubSub client uses gRPC internally, WithHTTPClient doesn\u0027t work with it).",
+      "range": {
+        "startLine": 128,
+        "startChar": 20,
+        "endLine": 128,
+        "endChar": 73
+      },
+      "revId": "a60bd0be4303f8304cad07d3577db6ca74113f92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
