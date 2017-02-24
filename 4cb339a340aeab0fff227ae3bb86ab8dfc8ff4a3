@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "66538900_51c3c536",
+        "filename": "appengine/findit/util_scripts/crash_queries/delta_test/delta_test.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1123509
+      },
+      "writtenOn": "2017-02-24T21:08:27Z",
+      "side": 1,
+      "message": "Nit: \"self._delta_dict_str[\u0027suspected_cl_1\u0027] \u003d (\" and the continuation on the next line seems more readable. Ditto for cl_2.",
+      "revId": "4cb339a340aeab0fff227ae3bb86ab8dfc8ff4a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
