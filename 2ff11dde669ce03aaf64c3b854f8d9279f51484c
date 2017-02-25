@@ -1,0 +1,176 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8572ba8e_e20e0a82",
+        "filename": "appengine/findit/crash/component_classifier.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1123509
+      },
+      "writtenOn": "2017-02-25T00:18:14Z",
+      "side": 1,
+      "message": "Spelling.",
+      "range": {
+        "startLine": 102,
+        "startChar": 7,
+        "endLine": 102,
+        "endChar": 10
+      },
+      "revId": "2ff11dde669ce03aaf64c3b854f8d9279f51484c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "627576cd_ae6eb0a1",
+        "filename": "appengine/findit/crash/crash_match.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1123509
+      },
+      "writtenOn": "2017-02-25T00:18:14Z",
+      "side": 1,
+      "message": "This was a little confusing until I saw the rest of the code that uses this. Could you be a bit more descriptive here?",
+      "range": {
+        "startLine": 15,
+        "startChar": 4,
+        "endLine": 15,
+        "endChar": 46
+      },
+      "revId": "2ff11dde669ce03aaf64c3b854f8d9279f51484c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d70f9f21_e4c8baee",
+        "filename": "appengine/findit/crash/crash_match.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1123509
+      },
+      "writtenOn": "2017-02-25T00:18:14Z",
+      "side": 1,
+      "message": "Nit: index is singular, indices is plural (indexes is also commonly used, I don\u0027t have a preference as to which).",
+      "range": {
+        "startLine": 60,
+        "startChar": 43,
+        "endLine": 60,
+        "endChar": 49
+      },
+      "revId": "2ff11dde669ce03aaf64c3b854f8d9279f51484c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0c0ca407_c470566f",
+        "filename": "appengine/findit/crash/loglinear/changelist_features/touch_crashed_component.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1123509
+      },
+      "writtenOn": "2017-02-25T00:18:14Z",
+      "side": 1,
+      "message": "Nit: remove whitespace.",
+      "range": {
+        "startLine": 25,
+        "startChar": 80,
+        "endLine": 25,
+        "endChar": 1
+      },
+      "revId": "2ff11dde669ce03aaf64c3b854f8d9279f51484c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "187cd83e_b47682d9",
+        "filename": "appengine/findit/crash/loglinear/changelist_features/touch_crashed_component.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1123509
+      },
+      "writtenOn": "2017-02-25T00:18:14Z",
+      "side": 1,
+      "message": "Description seems incorrect.",
+      "revId": "2ff11dde669ce03aaf64c3b854f8d9279f51484c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5212754a_2e15f79a",
+        "filename": "appengine/findit/crash/loglinear/changelist_features/touch_crashed_component.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1123509
+      },
+      "writtenOn": "2017-02-25T00:18:14Z",
+      "side": 1,
+      "message": "Is this actually needed? Seems odd.",
+      "range": {
+        "startLine": 70,
+        "startChar": 45,
+        "endLine": 70,
+        "endChar": 66
+      },
+      "revId": "2ff11dde669ce03aaf64c3b854f8d9279f51484c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "02c5a456_e07ed36c",
+        "filename": "appengine/findit/crash/loglinear/changelist_features/touch_crashed_directory.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1123509
+      },
+      "writtenOn": "2017-02-25T00:18:14Z",
+      "side": 1,
+      "message": "This looks like it\u0027s been a fairly common pattern lately. Would it make sense to add a helper for this? I\u0027m not sure of a clean place for it, and this pattern isn\u0027t particularly troubling, so it\u0027s fine to leave it as-is.",
+      "revId": "2ff11dde669ce03aaf64c3b854f8d9279f51484c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8cdad3ed_bba46000",
+        "filename": "appengine/findit/crash/loglinear/changelist_features/touch_crashed_file_meta.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1123509
+      },
+      "writtenOn": "2017-02-25T00:18:14Z",
+      "side": 1,
+      "message": "Thinking more, CrashedGroup probably isn\u0027t the best name for the base class, either. Something a bit more descriptive would be helpful (think of this from the perspective of someone less familiar with this code).",
+      "range": {
+        "startLine": 29,
+        "startChar": 25,
+        "endLine": 29,
+        "endChar": 30
+      },
+      "revId": "2ff11dde669ce03aaf64c3b854f8d9279f51484c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
