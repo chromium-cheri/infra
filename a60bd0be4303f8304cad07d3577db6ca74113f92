@@ -22,6 +22,30 @@
       "revId": "a60bd0be4303f8304cad07d3577db6ca74113f92",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c1031d0b_e90c0e0d",
+        "filename": "go/src/infra/tricium/appengine/driver/handlers.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1159394
+      },
+      "writtenOn": "2017-02-27T11:00:05Z",
+      "side": 1,
+      "message": "Thanks! Looking at the scheduler example you sent and testing locally, I have gotten to a point where I can trigger and get a pubsub message back via pull. Uploaded updated code (still work in progress).",
+      "parentUuid": "8e7340d8_5448e249",
+      "range": {
+        "startLine": 128,
+        "startChar": 20,
+        "endLine": 128,
+        "endChar": 73
+      },
+      "revId": "a60bd0be4303f8304cad07d3577db6ca74113f92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
