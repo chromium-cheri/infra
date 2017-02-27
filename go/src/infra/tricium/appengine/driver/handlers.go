@@ -6,14 +6,22 @@
 package driver
 
 import (
+	"errors"
+	"fmt"
 	"io/ioutil"
 	"net/http"
 
 	"github.com/golang/protobuf/proto"
 	tq "github.com/luci/gae/service/taskqueue"
 	"github.com/luci/luci-go/common/logging"
+	"github.com/luci/luci-go/server/auth"
 	"github.com/luci/luci-go/server/router"
 
+	"golang.org/x/net/context"
+
+	"google.golang.org/api/googleapi"
+	"google.golang.org/api/pubsub/v1"
+	"google.golang.org/appengine"
 	"google.golang.org/grpc"
 	"google.golang.org/grpc/codes"
 
@@ -81,7 +89,7 @@ func collectHandler(ctx *router.Context) {
 	w.WriteHeader(http.StatusOK)
 }
 
-func notifyHandler(ctx *router.Context) {
+func pubsubPushHandler(ctx *router.Context) {
 	c, w := ctx.Context, ctx.Writer
 	logging.Infof(c, "[driver]: Received notify")
 	// TODO(emso): Extract actual run ID, isolated input hash, and worker name from notification details.
@@ -108,4 +116,131 @@ func notifyHandler(ctx *router.Context) {
 	}
 	logging.Infof(c, "[driver] Successfully completed PubSub notify")
 	w.WriteHeader(http.StatusOK)
+}
+
+func pubsubPullHandler(ctx *router.Context) {
+	c, w := ctx.Context, ctx.Writer
+
+	if !appengine.IsDevAppServer() {
+		logging.Errorf(c, "PubSub pull only supported on devserver")
+		w.WriteHeader(http.StatusInternalServerError)
+		return
+	}
+
+	// TODO(emso): compose from info.AppID(c), always use tricium-dev for devserver.
+	topic := "projects/tricium-dev/topics/worker-completion"
+	sub := "projects/tricium-dev/subscriptions/workstation-subscriber"
+
+	transport, err := auth.GetRPCTransport(c, auth.AsSelf, auth.WithScopes(pubsub.PubsubScope))
+	if err != nil {
+		logging.WithError(err).Errorf(c, "failed to create HTTP transport: %v", err)
+		w.WriteHeader(http.StatusInternalServerError)
+		return
+	}
+	service, err := pubsub.New(&http.Client{Transport: transport})
+	if err != nil {
+		logging.WithError(err).Errorf(c, "failed to create HTTP client: %v", err)
+		w.WriteHeader(http.StatusInternalServerError)
+		return
+	}
+	// ?? service.BasePath = pubSubURL
+
+	// Create the subscription to this topic. Ignore HTTP 409.
+	logging.Infof(c, "[driver] Ensuring subscription %q exists", sub)
+	_, err = service.Projects.Subscriptions.Create(sub, &pubsub.Subscription{
+		Topic:              topic,
+		AckDeadlineSeconds: 70, // GAE request timeout plus some spare time
+		PushConfig: &pubsub.PushConfig{
+			PushEndpoint: "", // if "", the subscription will be pull based
+		},
+	}).Context(c).Do()
+	if err != nil && !isHTTP409(err) {
+		logging.WithError(err).Errorf(c, "failed to check subscription: %v", err)
+		w.WriteHeader(http.StatusInternalServerError)
+		return
+	}
+
+	// Pull one message
+	resp, err := service.Projects.Subscriptions.Pull(sub, &pubsub.PullRequest{
+		ReturnImmediately: true,
+		MaxMessages:       1,
+	}).Context(c).Do()
+	if err != nil {
+		logging.WithError(err).Errorf(c, "failed to pull PubSub message: %v", err)
+		w.WriteHeader(http.StatusInternalServerError)
+		return
+	}
+
+	var msg *pubsub.PubsubMessage
+	var ack func()
+	switch len(resp.ReceivedMessages) {
+	case 0:
+		logging.Infof(c, "found no PubSub messages")
+		w.WriteHeader(http.StatusOK)
+		return
+	case 1:
+		ackID := resp.ReceivedMessages[0].AckId
+		ack = func() {
+			_, err := service.Projects.Subscriptions.Acknowledge(sub, &pubsub.AcknowledgeRequest{
+				AckIds: []string{ackID},
+			}).Context(c).Do()
+			if err != nil {
+				logging.WithError(err).Errorf(c, "failed to acknowledge PubSub message: %v", err)
+			}
+		}
+		msg = resp.ReceivedMessages[0].Message
+		logging.Infof(c, "[driver]: Pulled PubSub message")
+	default:
+		panic(errors.New("received more than one message from PubSub while asking for only one"))
+	}
+
+	if err := handlePubSubMessage(c, msg); err != nil {
+		logging.WithError(err).Errorf(c, "failed to handle PubSub messages: %v", err)
+		w.WriteHeader(http.StatusBadRequest)
+		return
+	}
+	ack()
+	logging.Infof(c, "[driver] Successfully completed PubSub pull")
+	w.WriteHeader(http.StatusOK)
+}
+
+func isHTTP409(err error) bool {
+	apiErr, _ := err.(*googleapi.Error)
+	return apiErr != nil && apiErr.Code == 409
+}
+
+func handlePubSubMessage(c context.Context, msg *pubsub.PubsubMessage) error {
+	logging.Infof(c, "[driver] Received pubsub message, messageId: %q, publishTime: %q, data: %q", msg.MessageId, msg.PublishTime, []byte(msg.Data))
+	tr := &admin.TriggerRequest{}
+	if err := proto.Unmarshal([]byte(msg.Data), tr); err != nil {
+		return fmt.Errorf("failed to unmarshal PubSub message: %v", err)
+	}
+	logging.Infof(c, "[driver] Unmarshalled PubSub data as TriggerRequest: %v", tr)
+	// TODO(emso): trigger collect of results.
+	/*
+		// TODO(emso): Extract actual run ID, isolated input hash, and worker name from notification details.
+		runID := int64(1234567)
+		inputHash := "abcdefg"
+		worker := "Hello_Ubuntu14.04_x86-64"
+		// Enqueue collect request
+		b, err := proto.Marshal(&admin.CollectRequest{
+			RunId:             runID,
+			IsolatedInputHash: inputHash,
+			Worker:            worker,
+		})
+		if err != nil {
+			logging.WithError(err).Errorf(c, "failed to marshal collect request: %v", err)
+			w.WriteHeader(http.StatusBadRequest)
+			return
+		}
+		t := tq.NewPOSTTask("/driver/internal/collect", nil)
+		t.Payload = b
+		if err := tq.Add(c, common.DriverQueue, t); err != nil {
+			logging.WithError(err).Errorf(c, "failed to enqueue collect request: %v", err)
+			w.WriteHeader(http.StatusInternalServerError)
+			return
+		}
+	*/
+
+	return nil
 }
