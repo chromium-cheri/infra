@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f8ee6daa_cf544000",
+        "filename": "appengine/monorail/templates/features/cues.ezt",
+        "patchSetId": 2
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2017-02-27T20:43:48Z",
+      "side": 1,
+      "message": "Please replace tab with spaces on this line and the next.",
+      "revId": "25c4013cf1a8be309318f7d015aca433d5c32011",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c047eade_a519c9ae",
+        "filename": "appengine/monorail/templates/features/cues.ezt",
+        "patchSetId": 2
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2017-02-27T20:43:48Z",
+      "side": 1,
+      "message": "\"userhotlists\" is jargon that users should not need to know.",
+      "revId": "25c4013cf1a8be309318f7d015aca433d5c32011",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
