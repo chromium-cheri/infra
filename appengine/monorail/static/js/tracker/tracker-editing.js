@@ -1055,7 +1055,9 @@ function TKR_handleListActions(actionsMenu) {
       break;
     case 'issuesperpage':
       break;
-
+    case 'deletehotlist':
+      HTL_deleteHotlist();
+      break;
   }
   actionsMenu.value = 'moreactions';
 }
@@ -1659,3 +1661,6 @@ function onPresubmitResponse(event) {
   $('owner_availability').textContent = response.owner_availability;
 }
 
+function HTL_deleteHotlist() {
+
+}

@@ -40,6 +40,7 @@
      <option value="addissues" [if-any add_issues_selected]selected="selected"[end]>Add issues...</option>
      <option value="removeissues">Remove issues...</options>
      <option value="colspec">Change columns...</option>
+     <option vlaue="deletehotlist">Delete hotlist</option>
    [end]
      <option value="addtohotlist">Add to hotlist...</option>
    </select>
