@@ -31,10 +31,18 @@
   <textarea id="description" name="description" rows="20" cols="90" wrap="soft">[initial_description]</textarea>
   <br><br>
 
+  <div>
+    <span>Owner: [logged_in_user.email]</span>
+    <span class="graytext" style="display:block">
+    You will be the owner of this hotlist with permission to add/remove/rank issues, add/remove editors, edit hotlist details</span>
+  </div>
+  <br>
+
   <label for="editors">Editors</label><br>
   <input type="text" id="editors" name="editors" size="75" autocomplete="off"
   value="[initial_editors]">
   <span class="graytext">Example: user@email.com, example@email.com</span>
+  <span class="graytext" style="display:block">Editors will have permission to add/remove/rank issues</span>
   <div class="fielderror">&nbsp;
     <span id="editorsfeedback">
       [if-any errors.editors][errors.editors][end]
