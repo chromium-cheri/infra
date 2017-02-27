@@ -13,6 +13,7 @@ import os
 import sys
 import time
 import urlparse
+import zlib
 
 from infra.libs import git2
 from infra.libs.service_utils import outer_loop
@@ -45,8 +46,10 @@ def get_data(http):
   success = False
   for i in xrange(retry_count):
     DEFAULT_LOGGER.debug('Sending get request %d...', i)
-    resp, content = http.request(DATA_URL,
-                                 headers={'Content-Type':'application/json'})
+    resp, content = http.request(
+        DATA_URL,
+        headers={'Content-Type': 'application/json',
+                 'Accept-Encoding': 'gzip'})
     if resp.status >= 400:
       DEFAULT_LOGGER.warning('Failed to get data in retry %d. Status: %d.',
                       i, resp.status)
@@ -94,8 +97,10 @@ def update_data(http):
   for i in xrange(retry_count):
     DEFAULT_LOGGER.debug('Sending post request %d...', i)
     resp, _ = http.request(
-        DATA_URL, "POST", body=json.dumps({'data_files': data_files}),
-        headers={'Content-Type': 'application/json'})
+        DATA_URL, "POST",
+        body=zlib.compress(json.dumps({'data_files': data_files})),
+        headers={'Content-Type': 'application/json',
+                 'Content-Encoding': 'gzip'})
     if resp.status >= 400:
       DEFAULT_LOGGER.warning('Failed to update data in retry %d. Status: %d.',
                       i, resp.status)
@@ -153,7 +158,7 @@ def main(args):  # pragma: no cover
     DEFAULT_LOGGER.info('Creating data directory.')
     os.makedirs(opts.datadir)
 
-  with open(opts.credentials_db) as data_file:    
+  with open(opts.credentials_db) as data_file:
     creds_data = json.load(data_file)
 
   # Use local json file
@@ -169,7 +174,7 @@ def main(args):  # pragma: no cover
       task=outer_loop_iteration,
       sleep_timeout=lambda: 60.0,
       **loop_opts)
- 
+
   # In case local json file is used, do not upload
   if not opts.configfile:
     if not update_data(_create_http(creds_data)):
