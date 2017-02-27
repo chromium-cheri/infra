@@ -6,6 +6,7 @@
 """Page for showing a user's hotlists."""
 
 from features import features_bizobj
+from features import hotlist_helpers
 from features import hotlist_views
 from framework import framework_views
 from framework import servlet
