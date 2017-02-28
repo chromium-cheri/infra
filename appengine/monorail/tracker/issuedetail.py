@@ -1221,7 +1221,7 @@ class _HotlistFlipper(_Flipper):
     (sorted_issues, _hotlist_issues_context,
      _users) = hotlist_helpers.GetSortedHotlistIssues(
          mr, self.hotlist.items, issues_list, harmonized_config,
-         self.profiler, self.services)
+         self.hotlist.hide_closed_issues, self.profiler, self.services)
 
     (prev_iid, cur_index,
      next_iid) = features_bizobj.DetermineHotlistIssuePosition(
