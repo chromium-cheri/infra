@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a9794c85_98f61234",
+        "filename": "appengine/monorail/static/js/tracker/render-hotlist-table.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2017-02-28T00:26:55Z",
+      "side": 1,
+      "message": "Need space before else.  Also, same problem on next else.",
+      "revId": "e42ad6e5b3262f51674050ab46dc8a3feab60cf8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
