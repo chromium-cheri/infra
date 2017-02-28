@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "7af64d6f_095847bf",
+        "filename": "go/src/infra/tools/kitchen/cook.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1185014
+      },
+      "writtenOn": "2017-02-28T18:41:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "25378a86_d915f5cc",
+      "range": {
+        "startLine": 99,
+        "startChar": 32,
+        "endLine": 99,
+        "endChar": 58
+      },
+      "revId": "c37ea63a6ba16d3f4a6e74ffec42e8806b9c5552",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fda8a6c5_e2c10e9d",
         "filename": "go/src/infra/tools/kitchen/cook.go",
         "patchSetId": 2
@@ -36,6 +60,30 @@
       "writtenOn": "2017-02-28T17:44:00Z",
       "side": 1,
       "message": "nit: errors.Annotate(err).Err() for stack info.\n\nAlso might want to annotate a reason:\nerrors.Annotate(err).Reason(\"failed to create recipe temp dir\").Err()",
+      "range": {
+        "startLine": 201,
+        "startChar": 13,
+        "endLine": 201,
+        "endChar": 17
+      },
+      "revId": "c37ea63a6ba16d3f4a6e74ffec42e8806b9c5552",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7049d022_ac29df7c",
+        "filename": "go/src/infra/tools/kitchen/cook.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1185014
+      },
+      "writtenOn": "2017-02-28T18:41:22Z",
+      "side": 1,
+      "message": "ensureDir already returns an annotated enough error",
+      "parentUuid": "fda8a6c5_e2c10e9d",
       "range": {
         "startLine": 201,
         "startChar": 13,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "1d3c86e8_5f1055e8",
+        "filename": "go/src/infra/tools/kitchen/recipe.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1185014
+      },
+      "writtenOn": "2017-02-28T18:41:22Z",
+      "side": 1,
+      "message": "same",
+      "parentUuid": "bacdd146_23f16b97",
+      "range": {
+        "startLine": 82,
+        "startChar": 14,
+        "endLine": 82,
+        "endChar": 17
+      },
+      "revId": "c37ea63a6ba16d3f4a6e74ffec42e8806b9c5552",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "34dc8024_fbba890b",
         "filename": "go/src/infra/tools/kitchen/recipe.go",
         "patchSetId": 2
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "1276417d_e1c8ec39",
+        "filename": "go/src/infra/tools/kitchen/recipe.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1185014
+      },
+      "writtenOn": "2017-02-28T18:41:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "34dc8024_fbba890b",
+      "range": {
+        "startLine": 103,
+        "startChar": 37,
+        "endLine": 103,
+        "endChar": 45
+      },
+      "revId": "c37ea63a6ba16d3f4a6e74ffec42e8806b9c5552",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "88ad296c_746a94c9",
         "filename": "go/src/infra/tools/kitchen/recipe.go",
         "patchSetId": 2
@@ -105,6 +201,30 @@
       "writtenOn": "2017-02-28T17:44:00Z",
       "side": 1,
       "message": "nit: annotate",
+      "range": {
+        "startLine": 106,
+        "startChar": 14,
+        "endLine": 106,
+        "endChar": 17
+      },
+      "revId": "c37ea63a6ba16d3f4a6e74ffec42e8806b9c5552",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "de367d1b_0d8a7afd",
+        "filename": "go/src/infra/tools/kitchen/recipe.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1185014
+      },
+      "writtenOn": "2017-02-28T18:41:22Z",
+      "side": 1,
+      "message": "same",
+      "parentUuid": "88ad296c_746a94c9",
       "range": {
         "startLine": 106,
         "startChar": 14,
@@ -140,6 +260,30 @@
     },
     {
       "key": {
+        "uuid": "4b5323ef_11cf497c",
+        "filename": "go/src/infra/tools/kitchen/recipe.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1185014
+      },
+      "writtenOn": "2017-02-28T18:41:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7b56eae4_c9969e2e",
+      "range": {
+        "startLine": 152,
+        "startChar": 9,
+        "endLine": 152,
+        "endChar": 19
+      },
+      "revId": "c37ea63a6ba16d3f4a6e74ffec42e8806b9c5552",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "aa7da9a3_33191963",
         "filename": "go/src/infra/tools/kitchen/util.go",
         "patchSetId": 2
@@ -151,6 +295,30 @@
       "writtenOn": "2017-02-28T17:44:00Z",
       "side": 1,
       "message": "I don\u0027t want to rely on umask being correct here. Also not sure how/if umask applies to Windows. We should make this 0755 so we don\u0027t leave other-writable data available on the system.",
+      "range": {
+        "startLine": 32,
+        "startChar": 29,
+        "endLine": 32,
+        "endChar": 33
+      },
+      "revId": "c37ea63a6ba16d3f4a6e74ffec42e8806b9c5552",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3c4322c5_c74392e2",
+        "filename": "go/src/infra/tools/kitchen/util.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1185014
+      },
+      "writtenOn": "2017-02-28T18:41:22Z",
+      "side": 1,
+      "message": "made it 0755",
+      "parentUuid": "aa7da9a3_33191963",
       "range": {
         "startLine": 32,
         "startChar": 29,
