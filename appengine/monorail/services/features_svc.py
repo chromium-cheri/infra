@@ -73,11 +73,12 @@ class HotlistTwoLevelCache(caches.AbstractTwoLevelCache):
 
     for hotlist_row in hotlist_rows:
       (hotlist_id, hotlist_name, summary, description, is_private,
-       default_col_spec) = hotlist_row
+       default_col_spec, hide_closed_issues) = hotlist_row
       hotlist = features_pb2.MakeHotlist(
           hotlist_name, hotlist_id=hotlist_id, summary=summary,
           description=description, is_private=bool(is_private),
-          default_col_spec=default_col_spec)
+          default_col_spec=default_col_spec,
+          hide_closed_issues=hide_closed_issues)
       hotlist_dict[hotlist_id] = hotlist
 
     for (hotlist_id, issue_id, rank, adder_id, added, note) in issue_rows:
@@ -513,7 +514,8 @@ class FeaturesService(object):
     hotlist = features_pb2.MakeHotlist(
         name, hotlist_item_fields=hotlist_item_fields, summary=summary,
         description=description, is_private=is_private, owner_ids=owner_ids,
-        editor_ids=editor_ids, default_col_spec=default_col_spec)
+        editor_ids=editor_ids, default_col_spec=default_col_spec,
+        hide_closed_issues=True)
     hotlist.hotlist_id = self._InsertHotlist(cnxn, hotlist)
     return hotlist
 

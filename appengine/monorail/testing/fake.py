@@ -40,12 +40,14 @@ FOLLOWER_ROLE = 'FOLLOWER_ROLE'
 
 def Hotlist(
     hotlist_name, hotlist_id, hotlist_item_fields=None,
-    is_private=False, owner_ids=None, editor_ids=None, follower_ids=None):
+    is_private=False, owner_ids=None, editor_ids=None, follower_ids=None,
+    hide_closed_issues=True):
   hotlist_id = hotlist_id or hash(hotlist_name)
   return features_pb2.MakeHotlist(
       hotlist_name, hotlist_item_fields=hotlist_item_fields,
       hotlist_id=hotlist_id, is_private=is_private, owner_ids=owner_ids or [],
-      editor_ids=editor_ids or [], follower_ids=follower_ids or [])
+      editor_ids=editor_ids or [], follower_ids=follower_ids or [],
+      hide_closed_issues=hide_closed_issues)
 
 def HotlistItem(issue_id, rank=None, adder_id=None, date_added=None, note=None):
   return features_pb2.MakeHotlistItem(issue_id=issue_id, rank=rank,

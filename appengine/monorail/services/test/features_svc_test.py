@@ -43,8 +43,8 @@ class HotlistTwoLevelCacheTest(unittest.TestCase):
 
   def testDeserializeHotlists(self):
     hotlist_rows = [
-        (123, 'hot1', 'test hot 1', 'test hotlist', False, ''),
-        (234, 'hot2', 'test hot 2', 'test hotlist', False, '')]
+        (123, 'hot1', 'test hot 1', 'test hotlist', False, '', True),
+        (234, 'hot2', 'test hot 2', 'test hotlist', False, '', True)]
 
     ts = 20021111111111
     issue_rows = [
@@ -480,7 +480,7 @@ class FeaturesServiceTest(unittest.TestCase):
       self, hotlist_id, hotlist_rows=None, issue_rows=None, role_rows=None):
     if not hotlist_rows:
       hotlist_rows = [(hotlist_id, 'hotlist2', 'test hotlist 2',
-                       'test hotlist', False, '')]
+                       'test hotlist', False, '', True)]
     if not issue_rows:
       issue_rows=[]
     if not role_rows:
@@ -510,7 +510,7 @@ class FeaturesServiceTest(unittest.TestCase):
     self.mox.VerifyAll()
 
   def SetUpUpdateHotlistItemsFields(self, hotlist_id, issue_ids):
-    hotlist_rows = [(hotlist_id, 'hotlist', '', '', True, '')]
+    hotlist_rows = [(hotlist_id, 'hotlist', '', '', True, '', True)]
     insert_rows = [(345, 11, 112, 333L, 2002, ''),
                    (345, 33, 332, 333L, 2002, ''),
                    (345, 55, 552, 333L, 2002, '')]
@@ -667,7 +667,7 @@ class FeaturesServiceTest(unittest.TestCase):
 
   def SetUpDeleteHotlist(self, cnxn, hotlist_id):
     hotlist_rows = [(hotlist_id, 'hotlist', 'test hotlist',
-                     'test list', False, '')]
+                     'test list', False, '', True)]
     self.SetUpGetHotlists(678, hotlist_rows=hotlist_rows,
                           role_rows=[(hotlist_id, 111L, 'owner', )])
     self.features_service.hotlist2issue_tbl.Delete(
