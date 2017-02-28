@@ -7,7 +7,9 @@ from datetime import time
 from datetime import timedelta
 import json
 
-from common.base_handler import BaseHandler, Permission
+from common.base_handler import BaseHandler
+from common.base_handler import Permission
+from model.flake.flake_try_job_data import FlakeTryJobData
 from model.wf_try_job_data import WfTryJobData
 from libs import time_util
 
@@ -49,6 +51,31 @@ def _PrepareBuildbucketResponseForDisplay(buildbucket_response):
   return new_response
 
 
+def _FormatDisplayData(try_job_data):
+  """Returns information of a WfTryJobData/FlakeTryJobData as a dict."""
+  display_data = try_job_data.to_dict()
+  display_data['start_time'] = time_util.FormatDatetime(
+      display_data['start_time'])
+  display_data['end_time'] = time_util.FormatDatetime(
+      display_data['end_time'])
+  display_data['pending_time'] = _FormatDuration(
+      try_job_data.request_time, try_job_data.start_time)
+  display_data['request_time'] = time_util.FormatDatetime(
+      display_data['request_time'])
+  display_data['last_buildbucket_response'] = json.dumps(
+      _PrepareBuildbucketResponseForDisplay(
+          display_data['last_buildbucket_response']), sort_keys=True)
+
+  if isinstance(try_job_data, FlakeTryJobData):
+    # Flake try job data does not include try_job_type.
+    display_data['try_job_type'] = 'flake'
+
+  # Do not include the try job key in the response.
+  display_data['try_job_key'] = None
+
+  return display_data
+
+
 class TryJobDashboard(BaseHandler):
   PERMISSION_LEVEL = Permission.ANYONE
 
@@ -67,16 +94,21 @@ class TryJobDashboard(BaseHandler):
 
     if start or not end:  # pragma: no branch
       # If a start date is specified, get everything since then.
-      try_job_query = WfTryJobData.query(
+      wf_try_job_query = WfTryJobData.query(
           WfTryJobData.request_time >= start_date,
           WfTryJobData.request_time < end_date)
+      flake_try_job_query = FlakeTryJobData.query(
+          FlakeTryJobData.request_time >= start_date,
+          FlakeTryJobData.request_time < end_date)
     else:  # pragma: no cover
       # If no start date specified, then get everything up until end_date.
       start_date = None
-      try_job_query = WfTryJobData.query(
+      wf_try_job_query = WfTryJobData.query(
           WfTryJobData.request_time < end_date)
+      flake_try_job_query = FlakeTryJobData.query(
+          FlakeTryJobData.request_time < end_date)
 
-    try_job_data_list = try_job_query.fetch()
+    try_job_data_list = wf_try_job_query.fetch() + flake_try_job_query.fetch()
 
     # Sort try job data list by most recent request first.
     try_job_data_list.sort(key=lambda x: x.request_time, reverse=True)
@@ -86,38 +118,28 @@ class TryJobDashboard(BaseHandler):
     successfully_completed_try_jobs = []
 
     for try_job_data in try_job_data_list:
-      try_job_display_data = {
-          'master_name': try_job_data.master_name,
-          'builder_name': try_job_data.builder_name,
-          'build_number': try_job_data.build_number,
-          'try_job_type': try_job_data.try_job_type,
-          'pending_time': _FormatDuration(
-              try_job_data.request_time, try_job_data.start_time),
-          'request_time': time_util.FormatDatetime(try_job_data.request_time),
-          'try_job_url': try_job_data.try_job_url,
-          'last_buildbucket_response': json.dumps(
-              _PrepareBuildbucketResponseForDisplay(
-                  try_job_data.last_buildbucket_response), sort_keys=True)
-      }
+      display_data = _FormatDisplayData(try_job_data)
 
       if not try_job_data.end_time and not try_job_data.error:
-        try_job_display_data['elapsed_time'] = (
+        display_data['elapsed_time'] = (
             _FormatDuration(try_job_data.request_time, time_util.GetUTCNow()) if
             try_job_data.request_time else None)
-        try_job_display_data['status'] = (
+        display_data['status'] = (
             'running' if try_job_data.start_time else 'pending')
-        try_jobs_in_progress.append(try_job_display_data)
+        try_jobs_in_progress.append(display_data)
       elif try_job_data.error:
-        try_job_display_data['error'] = try_job_data.error['message']
+        display_data['error'] = try_job_data.error['message']
         # It is possible end_time is not available if the error was timeout.
-        try_job_display_data['execution_time'] = _FormatDuration(
+        display_data['execution_time'] = _FormatDuration(
             try_job_data.start_time, try_job_data.end_time)
-        try_jobs_with_error.append(try_job_display_data)
+        try_jobs_with_error.append(display_data)
       else:
-        try_job_display_data['culprit_found'] = bool(try_job_data.culprits)
-        try_job_display_data['execution_time'] = _FormatDuration(
+        display_data['culprit_found'] = (
+            bool(try_job_data.culprits) if isinstance(
+                try_job_data, WfTryJobData) else 'N/A')
+        display_data['execution_time'] = _FormatDuration(
             try_job_data.start_time, try_job_data.end_time)
-        successfully_completed_try_jobs.append(try_job_display_data)
+        successfully_completed_try_jobs.append(display_data)
 
     data = {
         'start_date': time_util.FormatDatetime(start_date),
