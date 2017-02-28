@@ -47,13 +47,16 @@ class Hotlist(messages.Message):
   # The default columns to show on hotlist issues page
   default_col_spec = messages.StringField(11, default=features_constants.DEFAULT_COL_SPEC)
 
+  # By default hide closed issues from hotlist
+  hide_closed_issues = messages.BooleanField(12, default=True)
+
 def MakeHotlist(name, hotlist_item_fields=None, **kwargs):
   """Returns a hotlist protocol buffer with the given attributes.
     Args:
       hotlist_item_fields: tuple of (iid, rank, user, date, note)
   kwargs should only include the following:
     hotlist_id, summary, description, is_private, owner_ids, editor_ids,
-    follower_ids, default_col_spec"""
+    follower_ids, default_col_spec, hide_closed_issues"""
   hotlist = Hotlist(name=name, **kwargs)
 
   if hotlist_item_fields is not None:
