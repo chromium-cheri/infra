@@ -139,7 +139,7 @@ class HotlistIssues(servlet.Servlet):
       Dictionary of page data for rendering of the Table View.
     """
     table_data, table_related_dict = hotlist_helpers.CreateHotlistTableData(
-        mr, mr.hotlist.items, self.profiler, self.services)
+        mr, mr.hotlist.items, self.profiler, mr.hotlist, self.services)
     columns = mr.col_spec.split()
     ordered_columns = [template_helpers.EZTItem(col_index=i, name=col)
                        for i, col in enumerate(columns)]
@@ -244,7 +244,7 @@ class HotlistIssues(servlet.Servlet):
         [hotlist_issue.issue_id for hotlist_issue
          in mr.hotlist.items])
     allowed_issues = hotlist_helpers.FilterIssues(
-        mr, issues_list, self.services)
+        mr, issues_list, self.services, mr.hotlist.hide_closed_issues)
     issue_and_hotlist_users = tracker_bizobj.UsersInvolvedInIssues(
         allowed_issues or []).union(features_bizobj.UsersInvolvedInHotlists(
             [mr.hotlist]))
