@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ffc18778_b088bb21",
+        "filename": "appengine/monorail/static/js/tracker/tracker-editing.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 1667,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2017-02-28T17:22:30Z",
+      "side": 1,
+      "message": "Since you have an early return, you don\u0027t need the else and indented block.  Or, you could make the condition if (confirm(...)) { deletion case.. }} and instead of an early return.",
+      "revId": "360c665d082294e88bf7a1910bf7b2b8eeabb72e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
