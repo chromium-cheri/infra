@@ -16,13 +16,14 @@ class FeaturesPb2Test(unittest.TestCase):
     hotlist = features_pb2.MakeHotlist('summer-issues')
     self.assertEqual('summer-issues', hotlist.name)
     self.assertEqual([], hotlist.items)
+    self.assertEqual(True, hotlist.hide_closed_issues)
 
   def testMakeHotlist_Everything(self):
     ts = 20011111111111
     hotlist = features_pb2.MakeHotlist(
         'summer-issues', [(1000, 1, 444L, ts, ''), (1001, 2, 333L, ts, ''),
                           (1009, None, None, ts, '')],
-        description='desc')
+        description='desc', hide_closed_issues=False)
     self.assertEqual('summer-issues', hotlist.name)
     self.assertEqual(
         [features_pb2.MakeHotlistItem(
@@ -33,6 +34,7 @@ class FeaturesPb2Test(unittest.TestCase):
          ],
         hotlist.items)
     self.assertEqual('desc', hotlist.description)
+    self.assertEqual(False, hotlist.hide_closed_issues)
 
   def testMakeHotlistItem(self):
     ts = 20011111111111
