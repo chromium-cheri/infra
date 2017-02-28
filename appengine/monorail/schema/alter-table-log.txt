@@ -1080,3 +1080,9 @@ CREATE TABLE IssueVisitHistory (
 2017-02-16: Add 'note' column to Hotlist2Issue table
 
 ALTER TABLE Hotlist2Issue ADD COLUMN note TEXT;
+
+
+================================================================
+2017-02-28: Add 'hide_closed_issues' column to Hotlist table
+
+ALTER TABLE Hotlist ADD COLUMN hide_closed_issues BOOLEAN DEFAULT TRUE;

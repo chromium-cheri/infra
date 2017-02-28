@@ -73,11 +73,12 @@ class HotlistTwoLevelCache(caches.AbstractTwoLevelCache):
 
     for hotlist_row in hotlist_rows:
       (hotlist_id, hotlist_name, summary, description, is_private,
-       default_col_spec) = hotlist_row
+       default_col_spec, hide_closed_issues) = hotlist_row
       hotlist = features_pb2.MakeHotlist(
           hotlist_name, hotlist_id=hotlist_id, summary=summary,
           description=description, is_private=bool(is_private),
-          default_col_spec=default_col_spec)
+          default_col_spec=default_col_spec,
+          hide_closed_issues=hide_closed_issues)
       hotlist_dict[hotlist_id] = hotlist
 
     for (hotlist_id, issue_id, rank, adder_id, added, note) in issue_rows:
@@ -513,13 +514,14 @@ class FeaturesService(object):
     hotlist = features_pb2.MakeHotlist(
         name, hotlist_item_fields=hotlist_item_fields, summary=summary,
         description=description, is_private=is_private, owner_ids=owner_ids,
-        editor_ids=editor_ids, default_col_spec=default_col_spec)
+        editor_ids=editor_ids, default_col_spec=default_col_spec,
+        hide_closed_issues=True)
     hotlist.hotlist_id = self._InsertHotlist(cnxn, hotlist)
     return hotlist
 
   def UpdateHotlist(
       self, cnxn, hotlist_id, name=None, summary=None, description=None,
-      is_private=None, default_col_spec=None):
+      is_private=None, default_col_spec=None, hide_closed_issues=None):
     """Update the DB with the given hotlist information."""
     # Note: If something is None, it does not get changed to None,
     # it just does not get updated.
@@ -538,6 +540,8 @@ class FeaturesService(object):
       delta['is_private'] = is_private
     if default_col_spec is not None:
       delta['default_col_spec'] = default_col_spec
+    if hide_closed_issues is not None:
+      delta['hide_closed_issues'] = hide_closed_issues
 
     self.hotlist_tbl.Update(cnxn, delta, id=hotlist_id)
 
@@ -556,6 +560,8 @@ class FeaturesService(object):
       hotlist.is_private = is_private
     if default_col_spec is not None:
       hotlist.default_col_spec = default_col_spec
+    if hide_closed_issues is not None:
+      hide_closed_issues = hide_closed_issues
 
   def AddIssuesToHotlists(self, cnxn, hotlist_ids, added_tuples, commit=True):
     """Add the issues given in the added_tuples list to the given hotlists.
