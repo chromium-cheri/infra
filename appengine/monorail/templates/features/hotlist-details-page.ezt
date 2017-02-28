@@ -30,11 +30,19 @@
 <h4>Hotlist defaults</h4>
 
 <div class="section">
-  Default columns shows in list view:<br/>
+  Default columns shown in list view:<br/>
   <input type="text" id="default_col_spec" name="default_col_spec" size="75" value="[initial_default_col_spec]"><br>
   <div class="fielderror">&nbsp;
     <span id="default_col_specfeedback">[if-any errors.default_col][errors.default_col][end]</span>
   </div>
+
+  <select name="hide_closed_issues" id="hide_closed_issues">
+    <option disabled="disabled">Show/hide closed issues...</option>
+    <option value="no" [if-any initial_is_private][else]selected="selected"[end]>Show issues even if they are closed</option>
+    <option value="yes" [if-any initial_is_private]selected="selected"[else][end]>Hide issues when they are closed</option>
+  </select>
+  <p>Individual issues in the list can only be seen by users who can normally see them. The privacy status of an issue is considered when it is being displayed (or not displayed) in a hotlist.</p>
+
 
   [# TODO(jojwang): add default issues per page]
 </div>
