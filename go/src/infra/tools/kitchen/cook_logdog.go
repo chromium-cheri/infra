@@ -15,6 +15,8 @@ import (
 
 	"infra/libs/infraenv"
 
+	"path/filepath"
+
 	"github.com/luci/luci-go/common/auth"
 	"github.com/luci/luci-go/common/errors"
 	log "github.com/luci/luci-go/common/logging"
@@ -151,7 +153,7 @@ func (p *cookLogDogParams) setupAndValidate(mode cookMode, env environ.Env) erro
 //	  - Optionally, hook its output streams up through an Annotee processor.
 //	  - Otherwise, wait for the process to finish.
 //	- Shut down the Butler instance.
-func (c *cookRun) runWithLogdogButler(ctx context.Context, rr *recipeRemoteRun, tdir string, env environ.Env) (rc int, err error) {
+func (c *cookRun) runWithLogdogButler(ctx context.Context, rr *recipeRemoteRun, env environ.Env) (rc int, err error) {
 	log.Infof(ctx, "Using LogDog host: %s", c.logdog.annotationAddr.URL().String())
 
 	// Install a global gRPC logger adapter. This routes gRPC log messages that
@@ -196,7 +198,7 @@ func (c *cookRun) runWithLogdogButler(ctx context.Context, rr *recipeRemoteRun, 
 	procCtx, procCancelFunc := context.WithCancel(ctx)
 	defer procCancelFunc()
 
-	proc, err := rr.command(procCtx, tdir, env)
+	proc, err := rr.command(procCtx, filepath.Join(c.TempDir, "rr"), env)
 	if err != nil {
 		return 0, errors.Annotate(err).Reason("failed to build recipe comamnd").Err()
 	}
