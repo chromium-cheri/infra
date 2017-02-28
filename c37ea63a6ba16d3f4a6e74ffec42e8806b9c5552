@@ -1,0 +1,188 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "25378a86_d915f5cc",
+        "filename": "go/src/infra/tools/kitchen/cook.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-02-28T17:44:00Z",
+      "side": 1,
+      "message": "Reword: \"forward slashes will be converted into OS-native separators.\"\n\n\"can use\" sounds optional, and this isn\u0027t an optional feature.",
+      "range": {
+        "startLine": 99,
+        "startChar": 32,
+        "endLine": 99,
+        "endChar": 58
+      },
+      "revId": "c37ea63a6ba16d3f4a6e74ffec42e8806b9c5552",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fda8a6c5_e2c10e9d",
+        "filename": "go/src/infra/tools/kitchen/cook.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-02-28T17:44:00Z",
+      "side": 1,
+      "message": "nit: errors.Annotate(err).Err() for stack info.\n\nAlso might want to annotate a reason:\nerrors.Annotate(err).Reason(\"failed to create recipe temp dir\").Err()",
+      "range": {
+        "startLine": 201,
+        "startChar": 13,
+        "endLine": 201,
+        "endChar": 17
+      },
+      "revId": "c37ea63a6ba16d3f4a6e74ffec42e8806b9c5552",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bacdd146_23f16b97",
+        "filename": "go/src/infra/tools/kitchen/recipe.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-02-28T17:44:00Z",
+      "side": 1,
+      "message": "nit: annotate",
+      "range": {
+        "startLine": 82,
+        "startChar": 14,
+        "endLine": 82,
+        "endChar": 17
+      },
+      "revId": "c37ea63a6ba16d3f4a6e74ffec42e8806b9c5552",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "34dc8024_fbba890b",
+        "filename": "go/src/infra/tools/kitchen/recipe.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-02-28T17:44:00Z",
+      "side": 1,
+      "message": "WDYT short length, like \"c\"?",
+      "range": {
+        "startLine": 103,
+        "startChar": 37,
+        "endLine": 103,
+        "endChar": 45
+      },
+      "revId": "c37ea63a6ba16d3f4a6e74ffec42e8806b9c5552",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "88ad296c_746a94c9",
+        "filename": "go/src/infra/tools/kitchen/recipe.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-02-28T17:44:00Z",
+      "side": 1,
+      "message": "nit: annotate",
+      "range": {
+        "startLine": 106,
+        "startChar": 14,
+        "endLine": 106,
+        "endChar": 17
+      },
+      "revId": "c37ea63a6ba16d3f4a6e74ffec42e8806b9c5552",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7b56eae4_c9969e2e",
+        "filename": "go/src/infra/tools/kitchen/recipe.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-02-28T17:44:00Z",
+      "side": 1,
+      "message": "nit: errors.New",
+      "range": {
+        "startLine": 152,
+        "startChar": 9,
+        "endLine": 152,
+        "endChar": 19
+      },
+      "revId": "c37ea63a6ba16d3f4a6e74ffec42e8806b9c5552",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aa7da9a3_33191963",
+        "filename": "go/src/infra/tools/kitchen/util.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-02-28T17:44:00Z",
+      "side": 1,
+      "message": "I don\u0027t want to rely on umask being correct here. Also not sure how/if umask applies to Windows. We should make this 0755 so we don\u0027t leave other-writable data available on the system.",
+      "range": {
+        "startLine": 32,
+        "startChar": 29,
+        "endLine": 32,
+        "endChar": 33
+      },
+      "revId": "c37ea63a6ba16d3f4a6e74ffec42e8806b9c5552",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "793fe43e_790bae97",
+        "filename": "go/src/infra/tools/kitchen/util.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-02-28T17:44:00Z",
+      "side": 1,
+      "message": "nit: newline here. Preferred notation is:\n\nerrors.Annotate(err).Reason(...).\n  D(\"foo\", foo).\n  D(\"bar\", bar).\n  Err()",
+      "range": {
+        "startLine": 33,
+        "startChar": 73,
+        "endLine": 33,
+        "endChar": 74
+      },
+      "revId": "c37ea63a6ba16d3f4a6e74ffec42e8806b9c5552",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
