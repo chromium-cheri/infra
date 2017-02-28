@@ -702,6 +702,7 @@ CREATE TABLE Hotlist (
 
   is_private BOOLEAN DEFAULT FALSE,
   default_col_spec TEXT,
+  hide_closed_issues BOOLEAN DEFAULT TRUE,
 
   PRIMARY KEY (id)
 ) ENGINE=INNODB;

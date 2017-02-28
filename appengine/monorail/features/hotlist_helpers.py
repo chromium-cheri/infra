@@ -21,10 +21,11 @@ from tracker import tablecell
 
 
 def GetSortedHotlistIssues(
-    mr, hotlist_issues, issues_list, harmonized_config, profiler, services):
+    mr, hotlist_issues, issues_list, harmonized_config, hide_closed_issues,
+    profiler, services):
   with profiler.Phase('Checking issue permissions and getting ranks'):
 
-    allowed_issues = FilterIssues(mr, issues_list, services)
+    allowed_issues = FilterIssues(mr, issues_list, services, hide_closed_issues)
     allowed_iids = [issue.issue_id for issue in allowed_issues]
     # The values for issues in a hotlist are specific to the hotlist
     # (rank, adder, added) without invalidating the keys, an issue will retain
@@ -79,7 +80,7 @@ def GetSortedHotlistIssues(
     return sorted_issues, hotlist_issues_context, issues_users_by_id
 
 
-def CreateHotlistTableData(mr, hotlist_issues, profiler, services):
+def CreateHotlistTableData(mr, hotlist_issues, profiler, hotlist, services):
   """Creates the table data for the hotlistissues table."""
   with profiler.Phase('getting stars'):
     starred_iid_set = set(services.issue_star.LookupStarredItemIDs(
@@ -101,7 +102,8 @@ def CreateHotlistTableData(mr, hotlist_issues, profiler, services):
 
   (sorted_issues, hotlist_issues_context,
    issues_users_by_id) = GetSortedHotlistIssues(
-       mr, hotlist_issues, issues_list, harmonized_config, profiler, services)
+       mr, hotlist_issues, issues_list, harmonized_config,
+       hotlist.hide_closed_issues, profiler, services)
 
   with profiler.Phase("getting related issues"):
     related_iids = set()
@@ -174,7 +176,7 @@ def _MakeTableData(issues, starred_iid_set, lower_columns,
   return table_data
 
 
-def FilterIssues(mr, issues, services):
+def FilterIssues(mr, issues, services, hide_closed_issues):
   """Return a list of issues that the user is allowed to view."""
   allowed_issues = []
   project_ids = GetAllProjectsOfIssues(issues)
@@ -186,16 +188,17 @@ def FilterIssues(mr, issues, services):
           mr.auth.user_pb, mr.auth.effective_ids, p)
       for pid, p in issue_projects.items()}
   for issue in issues:
-    issue_project = issue_projects[issue.project_id]
-    config = configs_by_project_id[issue.project_id]
-    perms = perms_by_project_id[issue.project_id]
-    granted_perms = tracker_bizobj.GetGrantedPerms(
-        issue, mr.auth.effective_ids, config)
-    permit_view = permissions.CanViewIssue(
-        mr.auth.effective_ids, perms,
-        issue_project, issue, granted_perms=granted_perms)
-    if permit_view:
-      allowed_issues.append(issue)
+    if not hide_closed_issues or not issue.closed_timestamp:
+      issue_project = issue_projects[issue.project_id]
+      config = configs_by_project_id[issue.project_id]
+      perms = perms_by_project_id[issue.project_id]
+      granted_perms = tracker_bizobj.GetGrantedPerms(
+          issue, mr.auth.effective_ids, config)
+      permit_view = permissions.CanViewIssue(
+          mr.auth.effective_ids, perms,
+          issue_project, issue, granted_perms=granted_perms)
+      if permit_view:
+        allowed_issues.append(issue)
 
   return allowed_issues
 

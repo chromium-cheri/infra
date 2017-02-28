@@ -70,7 +70,8 @@ class HotlistTableDataTest(unittest.TestCase):
   def testCreateHotlistTableData(self):
     self.setUpCreateHotlistTableDataTestMR()
     table_data, table_related_dict = hotlist_helpers.CreateHotlistTableData(
-        self.mr, self.hotlist_items_list, profiler.Profiler(), self.services)
+        self.mr, self.hotlist_items_list, profiler.Profiler(),
+        self.test_hotlist, self.services)
     self.assertEqual(len(table_data), 3)
     start_index = 100001
     for row in table_data:
@@ -90,14 +91,16 @@ class HotlistTableDataTest(unittest.TestCase):
     self.setUpCreateHotlistTableDataTestMR(
         hotlist=self.test_hotlist, path='/123?num=2')
     table_data, _ = hotlist_helpers.CreateHotlistTableData(
-        self.mr, self.hotlist_items_list, profiler.Profiler(), self.services)
+        self.mr, self.hotlist_items_list, profiler.Profiler(),
+        self.test_hotlist, self.services)
     self.assertEqual(len(table_data), 2)
 
   def testCreateHotlistTableData_EndPagination(self):
     self.setUpCreateHotlistTableDataTestMR(
         hotlist=self.test_hotlist, path='/123?num=2&start=2')
     table_data, _ = hotlist_helpers.CreateHotlistTableData(
-        self.mr, self.hotlist_items_list, profiler.Profiler(), self.services)
+        self.mr, self.hotlist_items_list, profiler.Profiler(),
+        self.test_hotlist, self.services)
     self.assertEqual(len(table_data), 1)
 
 
@@ -171,14 +174,25 @@ class HelpersUnitTest(unittest.TestCase):
     self.issue3 = fake.MakeTestIssue(
         001, 3, 'issue_summary3', 'New', 222L, project_name='ProjectName')
     self.services.issue.TestAddIssue(self.issue3)
-    self.issues = [self.issue1, self.issue3]
+    self.issue4 = fake.MakeTestIssue(
+        001, 4, 'issue_summary4', 'Fixed', 222L, closed_timestamp=232423,
+        project_name='ProjectName')
+    self.services.issue.TestAddIssue(self.issue4)
+    self.issues = [self.issue1, self.issue3, self.issue4]
     self.mr = testing_helpers.MakeMonorailRequest()
 
   def testFilterIssues(self):
     test_allowed_issues = hotlist_helpers.FilterIssues(
-        self.mr, self.issues, self.services)
+        self.mr, self.issues, self.services, True)
     self.assertEqual(len(test_allowed_issues), 1)
     self.assertEqual(test_allowed_issues[0].local_id, 3)
+
+  def testFilterIssues_ShowClosed(self):
+    test_allowed_issues = hotlist_helpers.FilterIssues(
+        self.mr, self.issues, self.services, False)
+    self.assertEqual(len(test_allowed_issues), 2)
+    self.assertEqual(test_allowed_issues[0].local_id, 3)
+    self.assertEqual(test_allowed_issues[1].local_id, 4)
 
   def testMembersWithoutGivenIDs(self):
     h = features_pb2.Hotlist()
