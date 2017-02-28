@@ -41,8 +41,10 @@ class RerankHotlistIssue(jsonfeed.JsonFeed):
       self.services.features.UpdateHotlistItemsFields(
           mr.cnxn, mr.hotlist_id, new_ranks=relations_to_change)
 
-      hotlist_items = self.services.features.GetHotlist(
-          mr.cnxn, mr.hotlist_id).items
+      hotlist = self.services.features.GetHotlist(
+          mr.cnxn, mr.hotlist_id)
+
+      hotlist_items = hotlist.items
 
       # Note: Cannot use mr.hotlist because hotlist_issues
       # of mr.hotlist is not updated
@@ -50,7 +52,7 @@ class RerankHotlistIssue(jsonfeed.JsonFeed):
       sorting.InvalidateArtValuesKeys(
           mr.cnxn, [hotlist_item.issue_id for hotlist_item in hotlist_items])
       (table_data, _) = hotlist_helpers.CreateHotlistTableData(
-          mr, hotlist_items, self.profiler, self.services)
+          mr, hotlist_items, self.profiler, hotlist, self.services)
 
       json_table_data = [{
           'cells': [{

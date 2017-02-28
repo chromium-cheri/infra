@@ -40,12 +40,14 @@ FOLLOWER_ROLE = 'FOLLOWER_ROLE'
 
 def Hotlist(
     hotlist_name, hotlist_id, hotlist_item_fields=None,
-    is_private=False, owner_ids=None, editor_ids=None, follower_ids=None):
+    is_private=False, owner_ids=None, editor_ids=None, follower_ids=None,
+    hide_closed_issues=True):
   hotlist_id = hotlist_id or hash(hotlist_name)
   return features_pb2.MakeHotlist(
       hotlist_name, hotlist_item_fields=hotlist_item_fields,
       hotlist_id=hotlist_id, is_private=is_private, owner_ids=owner_ids or [],
-      editor_ids=editor_ids or [], follower_ids=follower_ids or [])
+      editor_ids=editor_ids or [], follower_ids=follower_ids or [],
+      hide_closed_issues=hide_closed_issues)
 
 def HotlistItem(issue_id, rank=None, adder_id=None, date_added=None, note=None):
   return features_pb2.MakeHotlistItem(issue_id=issue_id, rank=rank,
@@ -1637,7 +1639,8 @@ class FeaturesService(object):
                                hotlist_item_fields=hotlist_item_fields)
 
   def UpdateHotlist(self, cnxn, hotlist_id, name=None, summary=None,
-                    description=None, is_private=None, default_col_spec=None):
+                    description=None, is_private=None, default_col_spec=None,
+                    hide_closed_issues=None):
     hotlist = self.hotlists_by_id.get(hotlist_id)
     if not hotlist:
       raise features_svc.NoSuchHotlistException(
@@ -1652,6 +1655,8 @@ class FeaturesService(object):
       hotlist.is_private = is_private
     if default_col_spec is not None:
       hotlist.default_col_spec = default_col_spec
+    if hide_closed_issues is not None:
+      hide_closed_issues = hide_closed_issues
 
   def AddIssuesToHotlists(self, cnxn, hotlist_ids, added_tuples, commit=True):
     for hotlist_id in hotlist_ids:
