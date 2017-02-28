@@ -16,6 +16,24 @@
       "revId": "e42ad6e5b3262f51674050ab46dc8a3feab60cf8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1de1ad81_2cfd667a",
+        "filename": "appengine/monorail/static/js/tracker/render-hotlist-table.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1167775
+      },
+      "writtenOn": "2017-02-28T01:06:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a9794c85_98f61234",
+      "revId": "e42ad6e5b3262f51674050ab46dc8a3feab60cf8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
