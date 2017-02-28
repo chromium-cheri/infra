@@ -33,6 +33,7 @@ import (
 // for running a recipe, e.g. fetches a repository.
 const BootstrapStepName = "recipe bootstrap"
 
+
 // cmdCook checks out a repository at a revision and runs a recipe.
 var cmdCook = &subcommands.Command{
 	UsageLine: "cook -repository <repository URL> -revision <revision> -recipe <recipe>",
@@ -140,7 +141,11 @@ func (c *cookRun) normalizeFlags(env environ.Env) error {
 		return fmt.Errorf("only one of -properties or -properties-file is allowed")
 	}
 
+
 	// If LogDog is enabled, all required LogDog flags must be supplied.
+	if c.mode.onlyLogDog() {
+		c.logdog.logDogOnly = true
+	}
 	if err := c.logdog.setupAndValidate(c.mode.cookMode, env); err != nil {
 		return err
 	}
