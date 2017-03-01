@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8e3f168d_0fbb09d3",
+        "filename": "go/src/infra/tools/kitchen/git.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-03-01T16:36:10Z",
+      "side": 1,
+      "message": "We don\u0027t actually use this value, only print it. We should make its success optional:\n\nrenderedWorkDir :\u003d workDir\nif absWorkDir !\u003d \"\" {\n  if absWorkDir, err :\u003d filepath.Abs(workDir); err \u003d\u003d nil {\n    renderedWorkDir \u003d absWorkDir\n  }\n}\nlogging.Infof(..., renderedWorkDir)",
+      "range": {
+        "startLine": 104,
+        "startChar": 2,
+        "endLine": 104,
+        "endChar": 12
+      },
+      "revId": "d088cffae8ee0f1e664bdb3e6c7ed7207ff3c4dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
