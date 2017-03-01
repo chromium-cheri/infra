@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "3f48368e_cfc9a693",
+        "filename": "go/src/infra/tools/kitchen/cook.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1185014
+      },
+      "writtenOn": "2017-03-01T05:21:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "928bc122_5503f645",
+      "range": {
+        "startLine": 53,
+        "startChar": 28,
+        "endLine": 53,
+        "endChar": 32
+      },
+      "revId": "6ea702df0e70c6d1fa26874205e6769ef139be1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a3c0f13e_eeb6434f",
         "filename": "go/src/infra/tools/kitchen/git.go",
         "patchSetId": 6
@@ -45,6 +69,30 @@
       "revId": "6ea702df0e70c6d1fa26874205e6769ef139be1d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3034210f_e7263a4b",
+        "filename": "go/src/infra/tools/kitchen/git.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1185014
+      },
+      "writtenOn": "2017-03-01T05:21:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a3c0f13e_eeb6434f",
+      "range": {
+        "startLine": 57,
+        "startChar": 11,
+        "endLine": 57,
+        "endChar": 21
+      },
+      "revId": "6ea702df0e70c6d1fa26874205e6769ef139be1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "1d184d32_a414497e",
+        "filename": "go/src/infra/tools/kitchen/git_test.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1185014
+      },
+      "writtenOn": "2017-03-01T05:21:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "28a37741_14ba7371",
+      "range": {
+        "startLine": 24,
+        "startChar": 2,
+        "endLine": 24,
+        "endChar": 49
+      },
+      "revId": "6ea702df0e70c6d1fa26874205e6769ef139be1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "21b60d1d_e4d1bb22",
         "filename": "go/src/infra/tools/kitchen/util.go",
         "patchSetId": 6
@@ -91,6 +163,30 @@
       "revId": "6ea702df0e70c6d1fa26874205e6769ef139be1d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "46d6b9c8_854a2ff1",
+        "filename": "go/src/infra/tools/kitchen/util.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1185014
+      },
+      "writtenOn": "2017-03-01T05:21:29Z",
+      "side": 1,
+      "message": "I see not reason for defer this, but whatever",
+      "parentUuid": "21b60d1d_e4d1bb22",
+      "range": {
+        "startLine": 51,
+        "startChar": 1,
+        "endLine": 51,
+        "endChar": 12
+      },
+      "revId": "6ea702df0e70c6d1fa26874205e6769ef139be1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -137,6 +233,54 @@
       "revId": "6ea702df0e70c6d1fa26874205e6769ef139be1d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "abacf30d_0681db01",
+        "filename": "go/src/infra/tools/kitchen/util.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1185014
+      },
+      "writtenOn": "2017-03-01T05:21:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "035b0003_ca1511f3",
+      "range": {
+        "startLine": 52,
+        "startChar": 4,
+        "endLine": 52,
+        "endChar": 14
+      },
+      "revId": "6ea702df0e70c6d1fa26874205e6769ef139be1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9c716de6_7c3b4202",
+        "filename": "go/src/infra/tools/kitchen/util.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1185014
+      },
+      "writtenOn": "2017-03-01T05:21:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6888d3eb_6813f26b",
+      "range": {
+        "startLine": 52,
+        "startChar": 11,
+        "endLine": 52,
+        "endChar": 14
+      },
+      "revId": "6ea702df0e70c6d1fa26874205e6769ef139be1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
