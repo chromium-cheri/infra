@@ -69,7 +69,7 @@ func (rr *recipeRun) command(ctx context.Context, tdir string, env environ.Env) 
 	}
 	recipeCmd.Args = append(recipeCmd.Args, rr.recipeName)
 
-	// Apply our enviornment.
+	// Apply our environment.
 	if env.Len() > 0 {
 		recipeCmd.Env = env.Sorted()
 	}
@@ -100,7 +100,7 @@ func loadRecipesCfg(repoDir string) (*recipe_engine.Package, error) {
 // run.
 func prepareRecipeRunWorkDir(workdir string) (string, error) {
 	if workdir == "" {
-		return "", errors.New("workdir is empty")
+		return "", errors.Reason("workdir is empty").Err()
 	}
 
 	abs, err := filepath.Abs(workdir)
