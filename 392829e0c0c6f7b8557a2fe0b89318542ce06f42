@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "e3df7b9d_4d95ee85",
+        "filename": "go/src/infra/tools/kitchen/cook.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1185014
+      },
+      "writtenOn": "2017-03-01T00:14:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "776ca2f7_500a2524",
+      "range": {
+        "startLine": 57,
+        "startChar": 10,
+        "endLine": 57,
+        "endChar": 27
+      },
+      "revId": "392829e0c0c6f7b8557a2fe0b89318542ce06f42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d3cd4be9_3ed21180",
         "filename": "go/src/infra/tools/kitchen/cook.go",
         "patchSetId": 4
@@ -45,6 +69,30 @@
       "revId": "392829e0c0c6f7b8557a2fe0b89318542ce06f42",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8905d045_11c701ed",
+        "filename": "go/src/infra/tools/kitchen/cook.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1185014
+      },
+      "writtenOn": "2017-03-01T00:14:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d3cd4be9_3ed21180",
+      "range": {
+        "startLine": 98,
+        "startChar": 4,
+        "endLine": 98,
+        "endChar": 24
+      },
+      "revId": "392829e0c0c6f7b8557a2fe0b89318542ce06f42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "f5a7b838_8bef719f",
+        "filename": "go/src/infra/tools/kitchen/cook.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1185014
+      },
+      "writtenOn": "2017-03-01T00:14:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4a9c3ca9_8ee81268",
+      "range": {
+        "startLine": 205,
+        "startChar": 83,
+        "endLine": 205,
+        "endChar": 84
+      },
+      "revId": "392829e0c0c6f7b8557a2fe0b89318542ce06f42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "193342b9_7e55b29f",
         "filename": "go/src/infra/tools/kitchen/cook.go",
         "patchSetId": 4
@@ -82,6 +154,30 @@
       "writtenOn": "2017-02-28T23:46:19Z",
       "side": 1,
       "message": "This will have different slashes in it, right? We\u0027ll need to normalize this to local FS.\n\nhttps://golang.org/pkg/path/filepath/#FromSlash",
+      "range": {
+        "startLine": 220,
+        "startChar": 52,
+        "endLine": 220,
+        "endChar": 67
+      },
+      "revId": "392829e0c0c6f7b8557a2fe0b89318542ce06f42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cd22c6df_a8c07214",
+        "filename": "go/src/infra/tools/kitchen/cook.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1185014
+      },
+      "writtenOn": "2017-03-01T00:14:41Z",
+      "side": 1,
+      "message": "good catch, done",
+      "parentUuid": "193342b9_7e55b29f",
       "range": {
         "startLine": 220,
         "startChar": 52,
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "8fb2ca1e_d3a93700",
+        "filename": "go/src/infra/tools/kitchen/cook.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 436,
+      "author": {
+        "id": 1185014
+      },
+      "writtenOn": "2017-03-01T00:14:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "292d622a_03db3e50",
+      "range": {
+        "startLine": 436,
+        "startChar": 5,
+        "endLine": 436,
+        "endChar": 13
+      },
+      "revId": "392829e0c0c6f7b8557a2fe0b89318542ce06f42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0254d000_9a0d27b1",
         "filename": "go/src/infra/tools/kitchen/git.go",
         "patchSetId": 4
@@ -128,6 +248,30 @@
       "writtenOn": "2017-02-28T23:46:19Z",
       "side": 1,
       "message": "Should do this in \"normalize\"?",
+      "range": {
+        "startLine": 26,
+        "startChar": 1,
+        "endLine": 26,
+        "endChar": 43
+      },
+      "revId": "392829e0c0c6f7b8557a2fe0b89318542ce06f42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fcad44bf_749538c4",
+        "filename": "go/src/infra/tools/kitchen/git.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1185014
+      },
+      "writtenOn": "2017-03-01T00:14:41Z",
+      "side": 1,
+      "message": "we do",
+      "parentUuid": "0254d000_9a0d27b1",
       "range": {
         "startLine": 26,
         "startChar": 1,
@@ -163,6 +307,30 @@
     },
     {
       "key": {
+        "uuid": "3727c25b_970c155a",
+        "filename": "go/src/infra/tools/kitchen/git.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1185014
+      },
+      "writtenOn": "2017-03-01T00:14:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c0bc66da_328b623a",
+      "range": {
+        "startLine": 41,
+        "startChar": 9,
+        "endLine": 41,
+        "endChar": 12
+      },
+      "revId": "392829e0c0c6f7b8557a2fe0b89318542ce06f42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "534d5928_49a813ab",
         "filename": "go/src/infra/tools/kitchen/git.go",
         "patchSetId": 4
@@ -186,6 +354,30 @@
     },
     {
       "key": {
+        "uuid": "10e6ba92_75531805",
+        "filename": "go/src/infra/tools/kitchen/git.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1185014
+      },
+      "writtenOn": "2017-03-01T00:14:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "534d5928_49a813ab",
+      "range": {
+        "startLine": 54,
+        "startChar": 17,
+        "endLine": 54,
+        "endChar": 31
+      },
+      "revId": "392829e0c0c6f7b8557a2fe0b89318542ce06f42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "65c867ad_bc49863d",
         "filename": "go/src/infra/tools/kitchen/git.go",
         "patchSetId": 4
@@ -206,6 +398,30 @@
       "revId": "392829e0c0c6f7b8557a2fe0b89318542ce06f42",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ca4800e8_ad6b7b20",
+        "filename": "go/src/infra/tools/kitchen/git.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1185014
+      },
+      "writtenOn": "2017-03-01T00:14:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "65c867ad_bc49863d",
+      "range": {
+        "startLine": 83,
+        "startChar": 38,
+        "endLine": 83,
+        "endChar": 41
+      },
+      "revId": "392829e0c0c6f7b8557a2fe0b89318542ce06f42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -252,6 +468,54 @@
       "revId": "392829e0c0c6f7b8557a2fe0b89318542ce06f42",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ebb70b8b_1a7ebfb5",
+        "filename": "go/src/infra/tools/kitchen/git.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1185014
+      },
+      "writtenOn": "2017-03-01T00:14:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "220dbf95_1cfb6fb9",
+      "range": {
+        "startLine": 113,
+        "startChar": 65,
+        "endLine": 113,
+        "endChar": 68
+      },
+      "revId": "392829e0c0c6f7b8557a2fe0b89318542ce06f42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e98d48c3_c1c89530",
+        "filename": "go/src/infra/tools/kitchen/git.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1185014
+      },
+      "writtenOn": "2017-03-01T00:14:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1e1ae18a_b69eba50",
+      "range": {
+        "startLine": 113,
+        "startChar": 57,
+        "endLine": 113,
+        "endChar": 58
+      },
+      "revId": "392829e0c0c6f7b8557a2fe0b89318542ce06f42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -321,6 +585,54 @@
       "revId": "392829e0c0c6f7b8557a2fe0b89318542ce06f42",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1581c60e_0ef087ce",
+        "filename": "go/src/infra/tools/kitchen/recipe.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1185014
+      },
+      "writtenOn": "2017-03-01T00:14:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dd36e7a8_f37f3aa4",
+      "range": {
+        "startLine": 116,
+        "startChar": 36,
+        "endLine": 116,
+        "endChar": 40
+      },
+      "revId": "392829e0c0c6f7b8557a2fe0b89318542ce06f42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2165dce1_deb5b7e2",
+        "filename": "go/src/infra/tools/kitchen/recipe.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1185014
+      },
+      "writtenOn": "2017-03-01T00:14:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1091cf7a_e5d25842",
+      "range": {
+        "startLine": 116,
+        "startChar": 18,
+        "endLine": 116,
+        "endChar": 26
+      },
+      "revId": "392829e0c0c6f7b8557a2fe0b89318542ce06f42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
