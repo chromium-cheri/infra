@@ -114,6 +114,29 @@
       "revId": "6ea702df0e70c6d1fa26874205e6769ef139be1d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6888d3eb_6813f26b",
+        "filename": "go/src/infra/tools/kitchen/util.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-03-01T00:50:25Z",
+      "side": 1,
+      "message": "Oh and make sure you annotate the error that you return.",
+      "range": {
+        "startLine": 52,
+        "startChar": 11,
+        "endLine": 52,
+        "endChar": 14
+      },
+      "revId": "6ea702df0e70c6d1fa26874205e6769ef139be1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
