@@ -302,7 +302,7 @@ func (c *cookRun) runWithLogdogButler(ctx context.Context, rr *recipeRun, env en
 	defer stderr.Close()
 
 	// Start our bootstrapped subprocess.
-	printCommand(proc)
+	printCommand(ctx, proc)
 
 	if err = proc.Start(); err != nil {
 		err = errors.Annotate(err).Reason("failed to start command").Err()
