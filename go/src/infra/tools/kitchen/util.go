@@ -38,3 +38,20 @@ func ensureDir(path string) error {
 	}
 	return nil
 }
+
+// dirHashFiles returns true if the directory contains files/subdirectories.
+// If it does not exist, return an os.IsNonExist error.
+func dirHasFiles(path string) (bool, error) {
+	dir, err := os.Open(path)
+	if err != nil {
+		return false, err
+	}
+
+	files, err := dir.Readdir(1)
+	dir.Close()
+	if err != nil {
+		return false, err
+	}
+
+	return len(files) > 0, nil
+}
