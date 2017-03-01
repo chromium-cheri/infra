@@ -332,6 +332,30 @@
     },
     {
       "key": {
+        "uuid": "ea592aff_b3a4ac62",
+        "filename": "go/src/infra/tools/kitchen/git.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-03-01T00:49:47Z",
+      "side": 1,
+      "message": "I don\u0027t think we should do it twice, then.",
+      "parentUuid": "a19da6fb_0ffc0499",
+      "range": {
+        "startLine": 26,
+        "startChar": 1,
+        "endLine": 26,
+        "endChar": 43
+      },
+      "revId": "392829e0c0c6f7b8557a2fe0b89318542ce06f42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c0bc66da_328b623a",
         "filename": "go/src/infra/tools/kitchen/git.go",
         "patchSetId": 4

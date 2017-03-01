@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "928bc122_5503f645",
+        "filename": "go/src/infra/tools/kitchen/cook.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-03-01T00:49:47Z",
+      "side": 1,
+      "message": "Sorry, on second thought also please add, \"must have a recipes configuration at infra/config/recipes.cfg\".",
+      "range": {
+        "startLine": 53,
+        "startChar": 28,
+        "endLine": 53,
+        "endChar": 32
+      },
+      "revId": "6ea702df0e70c6d1fa26874205e6769ef139be1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a3c0f13e_eeb6434f",
+        "filename": "go/src/infra/tools/kitchen/git.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-03-01T00:49:47Z",
+      "side": 1,
+      "message": "nit: errors.Reason().Err() for stack trace",
+      "range": {
+        "startLine": 57,
+        "startChar": 11,
+        "endLine": 57,
+        "endChar": 21
+      },
+      "revId": "6ea702df0e70c6d1fa26874205e6769ef139be1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "28a37741_14ba7371",
+        "filename": "go/src/infra/tools/kitchen/git_test.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-03-01T00:49:47Z",
+      "side": 1,
+      "message": "IMO do this outside of the Convey statement, after \"t.Parallel\". This pretends that the test case is a total no-op if it can\u0027t be run.",
+      "range": {
+        "startLine": 24,
+        "startChar": 2,
+        "endLine": 24,
+        "endChar": 49
+      },
+      "revId": "6ea702df0e70c6d1fa26874205e6769ef139be1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "21b60d1d_e4d1bb22",
+        "filename": "go/src/infra/tools/kitchen/util.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-03-01T00:49:47Z",
+      "side": 1,
+      "message": "Let\u0027s use defer here.",
+      "range": {
+        "startLine": 51,
+        "startChar": 1,
+        "endLine": 51,
+        "endChar": 12
+      },
+      "revId": "6ea702df0e70c6d1fa26874205e6769ef139be1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "035b0003_ca1511f3",
+        "filename": "go/src/infra/tools/kitchen/util.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-03-01T00:49:47Z",
+      "side": 1,
+      "message": "Now that I think about it:\n- Use \"Readdirnames\", since we don\u0027t care about the stats: https://golang.org/pkg/os/#File.Readdirnames\n- Readdir / Readdirnames will both return \"io.EOF\" if they hit the end of the directory. This is totally good and valid. Exclude \"io.EOF\" from the errors set (if err !\u003d nil \u0026\u0026 err !\u003d io.EOF). Otherwise, an empty directory will still return an error :)",
+      "range": {
+        "startLine": 52,
+        "startChar": 4,
+        "endLine": 52,
+        "endChar": 14
+      },
+      "revId": "6ea702df0e70c6d1fa26874205e6769ef139be1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
