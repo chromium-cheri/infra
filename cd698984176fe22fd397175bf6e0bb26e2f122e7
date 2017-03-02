@@ -143,6 +143,54 @@
     },
     {
       "key": {
+        "uuid": "f38928ec_91a4fc13",
+        "filename": "crdx/feedback/feedback.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1115495
+      },
+      "writtenOn": "2017-03-02T19:14:54Z",
+      "side": 1,
+      "message": "how were you testing? on the test page i don\u0027t believe it has a font set, so it\u0027s going to default to a serif font.",
+      "parentUuid": "128a6010_e3ded283",
+      "range": {
+        "startLine": 29,
+        "startChar": 19,
+        "endLine": 29,
+        "endChar": 26
+      },
+      "revId": "cd698984176fe22fd397175bf6e0bb26e2f122e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "218b8baf_a63ffc8e",
+        "filename": "crdx/feedback/feedback.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1115495
+      },
+      "writtenOn": "2017-03-02T19:14:54Z",
+      "side": 1,
+      "message": "Resolved.",
+      "parentUuid": "587de006_a405e830",
+      "range": {
+        "startLine": 25,
+        "startChar": 5,
+        "endLine": 29,
+        "endChar": 27
+      },
+      "revId": "cd698984176fe22fd397175bf6e0bb26e2f122e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "92858ec8_578cb241",
         "filename": "crdx/feedback/feedback.js",
         "patchSetId": 1
@@ -190,6 +238,30 @@
     },
     {
       "key": {
+        "uuid": "6f195454_b47ea647",
+        "filename": "crdx/feedback/feedback.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1115495
+      },
+      "writtenOn": "2017-03-02T19:14:54Z",
+      "side": 1,
+      "message": "it\u0027s fine. you can keep it the way it was.",
+      "parentUuid": "80473d97_c7c037aa",
+      "range": {
+        "startLine": 34,
+        "startChar": 27,
+        "endLine": 34,
+        "endChar": 29
+      },
+      "revId": "cd698984176fe22fd397175bf6e0bb26e2f122e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7505f58d_63165668",
         "filename": "crdx/feedback/feedback.js",
         "patchSetId": 1
@@ -234,6 +306,30 @@
       "revId": "cd698984176fe22fd397175bf6e0bb26e2f122e7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "92ec75c9_7823a0ca",
+        "filename": "crdx/feedback/feedback.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1115495
+      },
+      "writtenOn": "2017-03-02T19:14:54Z",
+      "side": 1,
+      "message": "Plz mark comments as resolved if they are... resolved :)",
+      "parentUuid": "ad31799a_73e9d98f",
+      "range": {
+        "startLine": 36,
+        "startChar": 4,
+        "endLine": 38,
+        "endChar": 5
+      },
+      "revId": "cd698984176fe22fd397175bf6e0bb26e2f122e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
