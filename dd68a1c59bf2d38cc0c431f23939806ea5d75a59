@@ -1,0 +1,165 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bdf6ae52_60d53042",
+        "filename": "appengine/findit/crash/component_classifier.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1169674
+      },
+      "writtenOn": "2017-03-02T20:00:27Z",
+      "side": 1,
+      "message": "I\u0027m curious about using ``partial`` just to get the ``map`` to work, as opposed to switching to list-comprehension syntax. Any particular reason?",
+      "range": {
+        "startLine": 102,
+        "startChar": 43,
+        "endLine": 102,
+        "endChar": 50
+      },
+      "revId": "dd68a1c59bf2d38cc0c431f23939806ea5d75a59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9af48e78_5116ef98",
+        "filename": "appengine/findit/crash/crash_match.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1169674
+      },
+      "writtenOn": "2017-03-02T20:00:27Z",
+      "side": 1,
+      "message": "Turns out we needn\u0027t define this method; cf., crbug.com/697996",
+      "range": {
+        "startLine": 21,
+        "startChar": 6,
+        "endLine": 21,
+        "endChar": 13
+      },
+      "revId": "dd68a1c59bf2d38cc0c431f23939806ea5d75a59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c5f5b3b1_87bc42ed",
+        "filename": "appengine/findit/crash/loglinear/changelist_features/touch_crashed_component.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1169674
+      },
+      "writtenOn": "2017-03-02T20:00:27Z",
+      "side": 1,
+      "message": "This docstring isn\u0027t informative.",
+      "range": {
+        "startLine": 18,
+        "startChar": 5,
+        "endLine": 18,
+        "endChar": 35
+      },
+      "revId": "dd68a1c59bf2d38cc0c431f23939806ea5d75a59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f71b800c_e3d5abb9",
+        "filename": "appengine/findit/crash/loglinear/changelist_features/touch_crashed_directory.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1169674
+      },
+      "writtenOn": "2017-03-02T20:00:27Z",
+      "side": 1,
+      "message": "Docstring is uninformative",
+      "range": {
+        "startLine": 18,
+        "startChar": 5,
+        "endLine": 18,
+        "endChar": 36
+      },
+      "revId": "dd68a1c59bf2d38cc0c431f23939806ea5d75a59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0983b620_01952bbe",
+        "filename": "appengine/findit/crash/loglinear/changelist_features/touch_crashed_file_meta.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1169674
+      },
+      "writtenOn": "2017-03-02T20:00:27Z",
+      "side": 1,
+      "message": "Uninformative docstring.",
+      "range": {
+        "startLine": 30,
+        "startChar": 5,
+        "endLine": 30,
+        "endChar": 31
+      },
+      "revId": "dd68a1c59bf2d38cc0c431f23939806ea5d75a59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "df807ef0_ee062a8b",
+        "filename": "appengine/findit/crash/loglinear/changelist_features/touch_crashed_file_meta.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1169674
+      },
+      "writtenOn": "2017-03-02T20:00:27Z",
+      "side": 1,
+      "message": "s/wrapps/wraps/",
+      "range": {
+        "startLine": 35,
+        "startChar": 22,
+        "endLine": 35,
+        "endChar": 28
+      },
+      "revId": "dd68a1c59bf2d38cc0c431f23939806ea5d75a59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c2b4020e_9d1257e7",
+        "filename": "appengine/findit/libs/meta_object.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1169674
+      },
+      "writtenOn": "2017-03-02T20:00:27Z",
+      "side": 1,
+      "message": "Why would ``deepcopy`` throw this?",
+      "range": {
+        "startLine": 60,
+        "startChar": 4,
+        "endLine": 60,
+        "endChar": 20
+      },
+      "revId": "dd68a1c59bf2d38cc0c431f23939806ea5d75a59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
