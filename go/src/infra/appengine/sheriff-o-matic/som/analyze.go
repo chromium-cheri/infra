@@ -101,6 +101,10 @@ func getAnalyzeHandler(ctx *router.Context) {
 		}
 	}
 
+	// sort alerts.
+	sort.Sort(messages.Alerts(alerts))
+	sort.Stable(bySeverity(alerts))
+
 	if anyErr != nil {
 		// TODO: Deal with partial failures so some errors are tolerated so long
 		// as some analysis succeeded.
