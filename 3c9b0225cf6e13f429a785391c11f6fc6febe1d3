@@ -1,0 +1,211 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5d80c692_662887f2",
+        "filename": "appengine/findit/crash/loglinear/changelist_classifier.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1169674
+      },
+      "writtenOn": "2017-03-02T18:51:43Z",
+      "side": 1,
+      "message": "This is wrong. The effect of this change is to treat all scores [log(0),log(1)] as if they were log(0), aka to discard the suspect entirely as not possibly being the culprit. This does the *opposite* of what you seem to be after in the monorail ticket. In effect, it makes *more* things have score log(0)!\n\nIn addition to being logically wrong, it also breaks the maths behind the model; that is, the overall score is no longer a linear combination of the individual feature scores. This, in turn, will break the code for training the weights, as well as breaking the intuitions guiding setting the weights by hand.\n\nMoreover, this is entirely unnecessary for what you seem to want in the monorail ticket. You can make individual features return values in [log(1),log(e)] ---which will achieve the desired effect of never absolutely rejecting suspects--- without changing anything in this file.",
+      "range": {
+        "startLine": 125,
+        "startChar": 18,
+        "endLine": 125,
+        "endChar": 34
+      },
+      "revId": "3c9b0225cf6e13f429a785391c11f6fc6febe1d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d3683d31_c971b6ea",
+        "filename": "appengine/findit/crash/loglinear/changelist_features/min_distance.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1169674
+      },
+      "writtenOn": "2017-03-02T18:51:43Z",
+      "side": 1,
+      "message": "Just to be clear about what I mean elsewhere: this change is perfectly fine :)\n\nPersonally I think it\u0027d be clearer to spell it as ``lmath.LOG_ONE``, but ymmv",
+      "range": {
+        "startLine": 185,
+        "startChar": 27,
+        "endLine": 185,
+        "endChar": 30
+      },
+      "revId": "3c9b0225cf6e13f429a785391c11f6fc6febe1d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4e3dfa9c_ca065e2e",
+        "filename": "appengine/findit/crash/loglinear/changelist_features/min_distance.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1169674
+      },
+      "writtenOn": "2017-03-02T18:51:43Z",
+      "side": 1,
+      "message": "That is not what \"epsilon\" means. An epsilon is a small amount of deviation (think of epsilon-delta proofs in calculus, or neighborhoods of a point in topology); not a threshold. If used this way, then the variable should be renamed to MINIMUM_VALUE or something like that.\n\nAlso, ``LinearlyScaled`` will never return negative values, so this is operationally the same as checking ``value \u003d\u003d 0.0``, which is effectively the same as checking ``distance.distance \u003d\u003d self._maximum``. I think it\u0027d be cleaner to interpret ``self._maximum`` as inclusive and just remove this test entirely. But if you want ``self._maximum`` to be to be exclusive, then i think it\u0027d be clearer to check for that directly.",
+      "range": {
+        "startLine": 220,
+        "startChar": 18,
+        "endLine": 220,
+        "endChar": 26
+      },
+      "revId": "3c9b0225cf6e13f429a785391c11f6fc6febe1d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "345bb69d_782792b5",
+        "filename": "appengine/findit/crash/loglinear/changelist_features/top_frame_index.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1169674
+      },
+      "writtenOn": "2017-03-02T18:51:43Z",
+      "side": 1,
+      "message": "Again, this particular change is perfectly fine :)\n\n(though again, ``lmath.LOG_ONE`` seems more explicit)",
+      "range": {
+        "startLine": 70,
+        "startChar": 34,
+        "endLine": 70,
+        "endChar": 35
+      },
+      "revId": "3c9b0225cf6e13f429a785391c11f6fc6febe1d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f321da0c_16956c09",
+        "filename": "appengine/findit/crash/loglinear/changelist_features/top_frame_index.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1169674
+      },
+      "writtenOn": "2017-03-02T18:51:43Z",
+      "side": 1,
+      "message": "Ditto what I said before about the name \"epsilon\" and about the fact that ``LinearlyScaled`` never returns negative values.",
+      "range": {
+        "startLine": 82,
+        "startChar": 18,
+        "endLine": 82,
+        "endChar": 26
+      },
+      "revId": "3c9b0225cf6e13f429a785391c11f6fc6febe1d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0d1e4804_d23d5212",
+        "filename": "appengine/findit/crash/loglinear/changelist_features/touch_crashed_directory.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1169674
+      },
+      "writtenOn": "2017-03-02T18:51:43Z",
+      "side": 1,
+      "message": "Again, this one is fine :)",
+      "range": {
+        "startLine": 84,
+        "startChar": 34,
+        "endLine": 84,
+        "endChar": 37
+      },
+      "revId": "3c9b0225cf6e13f429a785391c11f6fc6febe1d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4f5b90d0_c98cae2e",
+        "filename": "appengine/findit/crash/loglinear/changelist_features/touch_crashed_directory.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1169674
+      },
+      "writtenOn": "2017-03-02T18:51:43Z",
+      "side": 1,
+      "message": "Again, this one is fine :)",
+      "range": {
+        "startLine": 109,
+        "startChar": 16,
+        "endLine": 109,
+        "endChar": 19
+      },
+      "revId": "3c9b0225cf6e13f429a785391c11f6fc6febe1d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fe165bd1_91fff4ab",
+        "filename": "appengine/findit/crash/loglinear/changelist_features/touch_crashed_file.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1169674
+      },
+      "writtenOn": "2017-03-02T18:51:43Z",
+      "side": 1,
+      "message": "Is this used anywhere?",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 8
+      },
+      "revId": "3c9b0225cf6e13f429a785391c11f6fc6febe1d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "abd97a8c_ca443917",
+        "filename": "appengine/findit/crash/loglinear/test/changelist_classifier_test.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1169674
+      },
+      "writtenOn": "2017-03-02T18:51:43Z",
+      "side": 1,
+      "message": "I think this is better spelled ``lmath.LOG_ONE``, but ymmv",
+      "range": {
+        "startLine": 178,
+        "startChar": 34,
+        "endLine": 178,
+        "endChar": 37
+      },
+      "revId": "3c9b0225cf6e13f429a785391c11f6fc6febe1d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
