@@ -8,6 +8,7 @@ import (
 	"bytes"
 	"encoding/json"
 	"fmt"
+	"infra/tools/kitchen/proto"
 	"io/ioutil"
 	"os"
 	"os/exec"
@@ -16,8 +17,6 @@ import (
 
 	"github.com/maruel/subcommands"
 	"golang.org/x/net/context"
-
-	"infra/tools/kitchen/proto"
 
 	"github.com/luci/luci-go/common/cli"
 	"github.com/luci/luci-go/common/errors"
@@ -231,12 +230,13 @@ func (c *cookRun) ensureAndRun(ctx context.Context, env environ.Env) (recipeExit
 		if err != nil {
 			return 0, errors.Annotate(err).Reason("could not recipes.cfg").Err()
 		}
-		if cfg.RecipesPath == nil || *cfg.RecipesPath == "" {
-			return 0, errors.New("recipes.cfg in the fetched repository does not specify recipes_path")
+		recipesPath := ""
+		if cfg.RecipesPath != nil || *cfg.RecipesPath == "" {
+			recipesPath = *cfg.RecipesPath
 		}
 		c.rr.cmdPrefix = []string{
 			"python",
-			filepath.Join(c.CheckoutDir, filepath.FromSlash(*cfg.RecipesPath), "recipes.py"),
+			filepath.Join(c.CheckoutDir, filepath.FromSlash(recipesPath), "recipes.py"),
 		}
 	}
 
