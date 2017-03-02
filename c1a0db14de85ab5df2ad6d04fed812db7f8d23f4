@@ -2,6 +2,63 @@
   "comments": [
     {
       "key": {
+        "uuid": "a9da266b_0c327a49",
+        "filename": "go/src/infra/tools/kitchen/cook.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1185014
+      },
+      "writtenOn": "2017-03-02T01:02:44Z",
+      "side": 1,
+      "message": "remove parens",
+      "range": {
+        "startLine": 73,
+        "startChar": 49,
+        "endLine": 73,
+        "endChar": 50
+      },
+      "revId": "c1a0db14de85ab5df2ad6d04fed812db7f8d23f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e6f74d28_16c8cb7f",
+        "filename": "go/src/infra/tools/kitchen/cook.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1185014
+      },
+      "writtenOn": "2017-03-02T01:02:44Z",
+      "side": 1,
+      "message": "this comment and function name are no longer valid",
+      "revId": "c1a0db14de85ab5df2ad6d04fed812db7f8d23f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b3abdc15_994b85b8",
+        "filename": "go/src/infra/tools/kitchen/cook.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1185014
+      },
+      "writtenOn": "2017-03-02T01:02:44Z",
+      "side": 1,
+      "message": "we have 4 cases here. use switch",
+      "revId": "c1a0db14de85ab5df2ad6d04fed812db7f8d23f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "6f01bc02_be68c934",
         "filename": "go/src/infra/tools/kitchen/cook.go",
         "patchSetId": 1
@@ -22,6 +79,23 @@
       "revId": "c1a0db14de85ab5df2ad6d04fed812db7f8d23f4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "34ab09c4_395b3c0d",
+        "filename": "go/src/infra/tools/kitchen/cook.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1185014
+      },
+      "writtenOn": "2017-03-02T01:02:44Z",
+      "side": 1,
+      "message": "this, sort of, not a user error. use errors.Annotate here",
+      "revId": "c1a0db14de85ab5df2ad6d04fed812db7f8d23f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     },
     {
       "key": {
@@ -91,6 +165,23 @@
       "revId": "c1a0db14de85ab5df2ad6d04fed812db7f8d23f4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "00cda6fe_325df885",
+        "filename": "go/src/infra/tools/kitchen/recipe.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1185014
+      },
+      "writtenOn": "2017-03-02T01:02:44Z",
+      "side": 1,
+      "message": "This is a smell that the current abstraction level doesn\u0027t work well anymore. Please repurpose this function from \"prepares a command that runs a recipe\" to \"prepares arguments for a recipe run\". Remove env parameter, return []string. \n\nAt the call site construct a exec.Cmd depending on whether the recipe is bundled or not, and then append the args returned by this function",
+      "revId": "c1a0db14de85ab5df2ad6d04fed812db7f8d23f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
