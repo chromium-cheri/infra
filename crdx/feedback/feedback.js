@@ -16,8 +16,24 @@
       opacity: .4;
       background-image: url('https://storage.googleapis.com/crdx-feedback.appspot.com/icon.png');
       background-size: cover;
+      text-decoration: none;
     }
     .__crdxFeedbackButton:hover {
+      opacity: .75;
+    }
+    .__crdxFeedbackButton::after {
+      font-size: 12px;
+      top: 28px;
+      left: -40%;
+      position: relative;
+      font-family: Verdana;
+      content: "Feedback";
+      color: #707070;
+      text-decoration: none;
+      opacity: 0;
+      transition: opacity .4s;
+    }
+    .__crdxFeedbackButton:hover::after {
       opacity: .75;
     }
   `;
