@@ -50,12 +50,12 @@ var cmdCook = &subcommands.Command{
 			&c.RepositoryURL,
 			"repository",
 			"",
-			"URL of a git repository with the recipe to run. Must have a recipe configuration at infra/config/recipes.cfg")
+			"URL of a git repository with the recipe to run. Must have a recipe configuration at infra/config/recipes.cfg. If unspecified will look for bundled recipes at -checkout-dir.")
 		fs.StringVar(
 			&c.Revision,
 			"revision",
-			"HEAD",
-			"Revison of the recipe to run. It can be HEAD, a commit hash or a fully-qualified ref")
+			"",
+			"Revison of the recipe to run (if -repository is specified). It can be HEAD, a commit hash or a fully-qualified ref. (defaults to HEAD)")
 		fs.StringVar(
 			&c.rr.recipeName,
 			"recipe",
@@ -69,7 +69,7 @@ var cmdCook = &subcommands.Command{
 			&c.CheckoutDir,
 			"checkout-dir",
 			"kitchen-checkout",
-			"The directory to check out the repository to. It must not exist, be empty or be a valid Git repository.")
+			"The directory to check out the repository to (or to look for bundled recipes). It must not exist, be empty or be a valid Git repository.")
 		fs.StringVar(
 			&c.rr.workDir,
 			"workdir",
@@ -157,11 +157,13 @@ func (c *cookRun) normalizeFlags(env environ.Env) error {
 		return userError("-workdir is required")
 	}
 
-	if c.RepositoryURL == "" {
-		return userError("-repository is required")
+	if c.RepositoryURL != "" && c.Revision == "" {
+		c.Revision = "HEAD"
+	} else if c.RepositoryURL == "" && c.Revision != "" {
+		return userError("if -repository is unspecified -revision must also be unspecified.")
 	}
 
-	if !validRevisionRe.MatchString(c.Revision) {
+	if c.RepositoryURL != "" && !validRevisionRe.MatchString(c.Revision) {
 		return fmt.Errorf("invalid revision %q", c.Revision)
 	}
 
@@ -200,24 +202,41 @@ func (c *cookRun) normalizeFlags(env environ.Env) error {
 // remoteRun fetches a remote repository, runs a recipe and returns the exit code.
 // Mutates env.
 func (c *cookRun) remoteRun(ctx context.Context, env environ.Env) (recipeExitCode int, err error) {
-	// Fetch the repo.
-	if err := checkoutRepository(ctx, c.CheckoutDir, c.RepositoryURL, c.Revision); err != nil {
-		return 0, errors.Annotate(err).Reason("could not checkout %(repo)q at %(rev)q to %(path)q").
-			D("repo", c.RepositoryURL).
-			D("rev", c.Revision).
-			D("path", c.CheckoutDir).
-			Err()
-	}
+	if c.RepositoryURL == "" {
+		st, err := os.Stat(c.CheckoutDir)
+		switch {
+		case os.IsNotExist(err):
+			return 0, userError("error statting -checkout-dir and -repository not specified: %s", err)
+		case err != nil:
+			return 0, errors.Annotate(err).Reason("could not stat -checkout-dir").Err()
+		}
+		if !st.IsDir() {
+			return 0, userError("-checkout-dir is not a directory")
+		}
 
-	// Read the path to the recipes.py within the fetched repo.
-	cfg, err := loadRecipesCfg(c.CheckoutDir)
-	if err != nil {
-		return 0, errors.Annotate(err).Reason("could not recipes.cfg").Err()
+		c.rr.recipesExePath, err = exec.LookPath(filepath.Join(c.CheckoutDir, "recipes"))
+		if err != nil {
+			return 0, errors.Annotate(err).Reason("could not find bundled recipes").Err()
+		}
+	} else {
+		// Fetch the repo.
+		if err := checkoutRepository(ctx, c.CheckoutDir, c.RepositoryURL, c.Revision); err != nil {
+			return 0, errors.Annotate(err).Reason("could not checkout %(repo)q at %(rev)q to %(path)q").
+				D("repo", c.RepositoryURL).
+				D("rev", c.Revision).
+				D("path", c.CheckoutDir).
+				Err()
+		}
+		// Read the path to the recipes.py within the fetched repo.
+		cfg, err := loadRecipesCfg(c.CheckoutDir)
+		if err != nil {
+			return 0, errors.Annotate(err).Reason("could not recipes.cfg").Err()
+		}
+		if cfg.RecipesPath == nil || *cfg.RecipesPath == "" {
+			return 0, errors.New("recipes.cfg in the fetched repository does not specify recipes_path")
+		}
+		c.rr.recipesExePath = filepath.Join(filepath.FromSlash(*cfg.RecipesPath), "recipes.py")
 	}
-	if cfg.RecipesPath == nil || *cfg.RecipesPath == "" {
-		return 0, fmt.Errorf("recipes.cfg in the fetched repository does not specify recipes_path")
-	}
-	c.rr.recipesPyPath = filepath.Join(c.CheckoutDir, filepath.FromSlash(*cfg.RecipesPath), "recipes.py")
 
 	// Setup our working directory.
 	c.rr.workDir, err = prepareRecipeRunWorkDir(c.rr.workDir)

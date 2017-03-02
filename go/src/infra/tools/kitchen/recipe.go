@@ -9,6 +9,7 @@ import (
 	"os"
 	"os/exec"
 	"path/filepath"
+	"strings"
 
 	"golang.org/x/net/context"
 
@@ -22,7 +23,7 @@ import (
 
 // localRecipeRun can run a local recipe.
 type recipeRun struct {
-	recipesPyPath        string                  // path to the recipes.py
+	recipesExePath       string                  // path to the recipes executable
 	recipeName           string                  // name of the recipe
 	properties           map[string]interface{}  // input properties
 	opArgs               recipe_engine.Arguments // operational arguments for the recipe engine
@@ -54,15 +55,21 @@ func (rr *recipeRun) command(ctx context.Context, tdir string, env environ.Env) 
 	}
 
 	// Build our command (arguments first).
-	recipeCmd := exec.CommandContext(
-		ctx,
-		"python",
-		rr.recipesPyPath,
+	args := []string{
+		"python", // stripped if rr.recipesExePath is not a .py file
+		rr.recipesExePath,
 		"--operational-args-path", opArgsPath,
 		"run",
 		"--properties-file", propertiesPath,
 		"--workdir", rr.workDir,
-	)
+	}
+	if !strings.HasSuffix(rr.recipesExePath, ".py") {
+		// chop off python from slice; this recipes executable is directly
+		// invokable.
+		args = args[1:]
+	}
+
+	recipeCmd := exec.CommandContext(ctx, args[0], args[1:]...)
 	if rr.outputResultJSONFile != "" {
 		recipeCmd.Args = append(recipeCmd.Args,
 			"--output-result-json", rr.outputResultJSONFile)
