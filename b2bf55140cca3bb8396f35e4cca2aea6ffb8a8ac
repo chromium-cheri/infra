@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a1445ec9_f206f20f",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/analyze.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2017-03-02T21:09:02Z",
+      "side": 1,
+      "message": "wait we already sort them the same way! I\u0027ll revert this if I can\u0027t cancel it.",
+      "revId": "b2bf55140cca3bb8396f35e4cca2aea6ffb8a8ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
