@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6f01bc02_be68c934",
+        "filename": "go/src/infra/tools/kitchen/cook.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-03-02T00:55:46Z",
+      "side": 1,
+      "message": "Use annotated error w/ stack trace here? This isn\u0027t a user error, is it? Maybe only if os.IsNotExist.",
+      "range": {
+        "startLine": 209,
+        "startChar": 13,
+        "endLine": 209,
+        "endChar": 22
+      },
+      "revId": "c1a0db14de85ab5df2ad6d04fed812db7f8d23f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ddaa41a7_36714e3a",
+        "filename": "go/src/infra/tools/kitchen/cook.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-03-02T00:55:46Z",
+      "side": 1,
+      "message": "Consider using \"LookPath\", which uses PATHEXT on Windows?",
+      "range": {
+        "startLine": 215,
+        "startChar": 3,
+        "endLine": 215,
+        "endChar": 11
+      },
+      "revId": "c1a0db14de85ab5df2ad6d04fed812db7f8d23f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d5ae113a_e44a2227",
+        "filename": "go/src/infra/tools/kitchen/cook.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-03-02T00:55:46Z",
+      "side": 1,
+      "message": "Use errors.New",
+      "range": {
+        "startLine": 234,
+        "startChar": 13,
+        "endLine": 234,
+        "endChar": 23
+      },
+      "revId": "c1a0db14de85ab5df2ad6d04fed812db7f8d23f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1ec175cf_4bfce976",
+        "filename": "go/src/infra/tools/kitchen/recipe.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-03-02T00:55:46Z",
+      "side": 1,
+      "message": "Put a comment here saying \"this will be stripped if ExePath doesn\u0027t end in \".py\".",
+      "range": {
+        "startLine": 59,
+        "startChar": 3,
+        "endLine": 59,
+        "endChar": 11
+      },
+      "revId": "c1a0db14de85ab5df2ad6d04fed812db7f8d23f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
