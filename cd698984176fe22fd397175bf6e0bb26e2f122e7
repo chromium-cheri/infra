@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "cf352079_dd157b0b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1115495
+      },
+      "writtenOn": "2017-03-02T16:57:35Z",
+      "side": 1,
+      "message": "Remove this.",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 4
+      },
+      "revId": "cd698984176fe22fd397175bf6e0bb26e2f122e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "584a5f72_ffd2a50d",
         "filename": "crdx/feedback/feedback.js",
         "patchSetId": 1
