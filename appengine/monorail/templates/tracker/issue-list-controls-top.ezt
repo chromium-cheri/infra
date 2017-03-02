@@ -94,6 +94,7 @@
   <input type="hidden" name="token" value="[edit_hotlist_token]">
   <input type="hidden" id="delete" name="deletestate" value="false">
 </form>
+
 [end]
 
 <script type="text/javascript" nonce="[nonce]">
