@@ -99,6 +99,30 @@
     },
     {
       "key": {
+        "uuid": "21121633_4ac08332",
+        "filename": "go/src/infra/tools/kitchen/cook.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2017-03-02T01:05:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6f01bc02_be68c934",
+      "range": {
+        "startLine": 209,
+        "startChar": 13,
+        "endLine": 209,
+        "endChar": 22
+      },
+      "revId": "c1a0db14de85ab5df2ad6d04fed812db7f8d23f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ddaa41a7_36714e3a",
         "filename": "go/src/infra/tools/kitchen/cook.go",
         "patchSetId": 1
@@ -110,6 +134,30 @@
       "writtenOn": "2017-03-02T00:55:46Z",
       "side": 1,
       "message": "Consider using \"LookPath\", which uses PATHEXT on Windows?",
+      "range": {
+        "startLine": 215,
+        "startChar": 3,
+        "endLine": 215,
+        "endChar": 11
+      },
+      "revId": "c1a0db14de85ab5df2ad6d04fed812db7f8d23f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1e57acde_751b772c",
+        "filename": "go/src/infra/tools/kitchen/cook.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2017-03-02T01:05:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ddaa41a7_36714e3a",
       "range": {
         "startLine": 215,
         "startChar": 3,
@@ -145,6 +193,30 @@
     },
     {
       "key": {
+        "uuid": "61b8872a_6a781e92",
+        "filename": "go/src/infra/tools/kitchen/cook.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2017-03-02T01:05:30Z",
+      "side": 1,
+      "message": "not new code, but ok :)",
+      "parentUuid": "d5ae113a_e44a2227",
+      "range": {
+        "startLine": 234,
+        "startChar": 13,
+        "endLine": 234,
+        "endChar": 23
+      },
+      "revId": "c1a0db14de85ab5df2ad6d04fed812db7f8d23f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1ec175cf_4bfce976",
         "filename": "go/src/infra/tools/kitchen/recipe.go",
         "patchSetId": 1
@@ -156,6 +228,30 @@
       "writtenOn": "2017-03-02T00:55:46Z",
       "side": 1,
       "message": "Put a comment here saying \"this will be stripped if ExePath doesn\u0027t end in \".py\".",
+      "range": {
+        "startLine": 59,
+        "startChar": 3,
+        "endLine": 59,
+        "endChar": 11
+      },
+      "revId": "c1a0db14de85ab5df2ad6d04fed812db7f8d23f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bb9bcf7b_118fa590",
+        "filename": "go/src/infra/tools/kitchen/recipe.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2017-03-02T01:05:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1ec175cf_4bfce976",
       "range": {
         "startLine": 59,
         "startChar": 3,
