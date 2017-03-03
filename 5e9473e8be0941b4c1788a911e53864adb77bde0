@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "01f156f0_edf9f849",
+        "filename": "appengine/findit/waterfall/flake/lookback_algorithm.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-03-03T23:40:18Z",
+      "side": 1,
+      "message": "did you rebase? It seems this comment is still the old version",
+      "revId": "5e9473e8be0941b4c1788a911e53864adb77bde0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2492a062_d4667880",
+        "filename": "appengine/findit/waterfall/flake/recursive_flake_pipeline.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 408,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-03-03T23:40:18Z",
+      "side": 1,
+      "message": "Reruned is not a word, how about _RemoveReranBuildDataPoint?",
+      "revId": "5e9473e8be0941b4c1788a911e53864adb77bde0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

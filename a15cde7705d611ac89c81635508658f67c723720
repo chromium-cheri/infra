@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "28e016ed_17f5cec6",
+        "filename": "appengine/findit/waterfall/flake/lookback_algorithm.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-03-03T23:40:18Z",
+      "side": 0,
+      "message": "if these fields are not to be used again, please remove them from config too (and the check in config that ensures they\u0027re there)",
+      "revId": "a15cde7705d611ac89c81635508658f67c723720",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
