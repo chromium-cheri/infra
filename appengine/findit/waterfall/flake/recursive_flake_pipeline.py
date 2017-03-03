@@ -250,10 +250,15 @@ class RecursiveFlakePipeline(BasePipeline):
       return False
 
     dimensions = step_metadata.get('dimensions')
-    available_count = swarming_util.GetAvailableBotsCount(
+    bot_counts = swarming_util.GetSwarmingBotCounts(
         dimensions, HttpClientAppengine())
 
-    return available_count > 0
+    total_count = (bot_counts['count'] if bot_counts.get('count') and
+                   bot_counts['count'] != 0 else -1)
+    available_count = bot_counts.get('available', 0)
+    available_rate = float(available_count) / total_count
+
+    return available_count > 5 and available_rate > 0.1
 
   def _LogUnexpectedAbort(self):
     if not self.was_aborted:
