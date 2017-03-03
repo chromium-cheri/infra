@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "49404afc_4d075b48",
+        "filename": "doc/users/contacting_troopers.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-03-03T21:07:55Z",
+      "side": 1,
+      "message": "Maybe include phrases that people see in bugs, like \"hardware lab\", \"hardware issue\", \"device under test\", etc. Not sure how many troopers would know that hardware issue should follow this advice.",
+      "range": {
+        "startLine": 20,
+        "startChar": 25,
+        "endLine": 20,
+        "endChar": 29
+      },
+      "revId": "0bfc0c61b1a3439066ad57cbb64c5b4310dadcd7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
