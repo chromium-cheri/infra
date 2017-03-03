@@ -2,6 +2,40 @@
   "comments": [
     {
       "key": {
+        "uuid": "9ffa38f1_b615ff04",
+        "filename": "appengine/findit/waterfall/process_base_swarming_task_result_pipeline.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-03-03T23:48:43Z",
+      "side": 1,
+      "message": "this async looks a bit out of place, what is it for? I don\u0027t see any other references to it.",
+      "revId": "7f7881cb6160b16782bdfcbb3e7dba61c98c41a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bdc01ad2_c923b95d",
+        "filename": "appengine/findit/waterfall/process_base_swarming_task_result_pipeline.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-03-03T23:48:43Z",
+      "side": 1,
+      "message": "question: I\u0027ve never seen something like this before, is there a trick to doing _ \u003d task?",
+      "revId": "7f7881cb6160b16782bdfcbb3e7dba61c98c41a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "eed40a7b_3c193730",
         "filename": "appengine/findit/waterfall/process_base_swarming_task_result_pipeline.py",
         "patchSetId": 3
@@ -65,6 +99,23 @@
         "endLine": 163,
         "endChar": 21
       },
+      "revId": "7f7881cb6160b16782bdfcbb3e7dba61c98c41a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4aed78c9_6f0929cf",
+        "filename": "appengine/findit/waterfall/process_base_swarming_task_result_pipeline.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-03-03T23:48:43Z",
+      "side": 1,
+      "message": "nit: comment formatting",
       "revId": "7f7881cb6160b16782bdfcbb3e7dba61c98c41a7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
