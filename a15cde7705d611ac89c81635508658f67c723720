@@ -16,6 +16,24 @@
       "revId": "a15cde7705d611ac89c81635508658f67c723720",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2a0c5487_d1eeb5a0",
+        "filename": "appengine/findit/waterfall/flake/lookback_algorithm.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-03-03T23:55:20Z",
+      "side": 0,
+      "message": "If the change caused some issue and we rolled back to a previous version, I want to make sure that version is working. So I\u0027m thinking I\u0027ll hold the changes on config until I\u0027m sure the change is really working.",
+      "parentUuid": "28e016ed_17f5cec6",
+      "revId": "a15cde7705d611ac89c81635508658f67c723720",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
