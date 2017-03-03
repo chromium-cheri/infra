@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "56ae8539_1f0e9aa8",
+        "filename": "go/src/infra/monitoring/client/memcache.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1148599
+      },
+      "writtenOn": "2017-03-03T23:50:49Z",
+      "side": 1,
+      "message": "Yeah, something like that.",
+      "parentUuid": "ae6d0401_302b36b4",
+      "revId": "6e8e0de3d4960f44df5a25e92fbbce3a631ce432",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ee7a566b_e7d0f230",
         "filename": "go/src/infra/monitoring/client/memcache.go",
         "patchSetId": 3
@@ -30,6 +48,24 @@
       "writtenOn": "2017-03-03T22:17:55Z",
       "side": 1,
       "message": "Should only cache completed builds. Can you check for that first?",
+      "revId": "6e8e0de3d4960f44df5a25e92fbbce3a631ce432",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d6283e1b_3fbf4454",
+        "filename": "go/src/infra/monitoring/client/memcache.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1148599
+      },
+      "writtenOn": "2017-03-03T23:50:49Z",
+      "side": 1,
+      "message": "Good point. Will check and add test.",
+      "parentUuid": "ee7a566b_e7d0f230",
       "revId": "6e8e0de3d4960f44df5a25e92fbbce3a631ce432",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
