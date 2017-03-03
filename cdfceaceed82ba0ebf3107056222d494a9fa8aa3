@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d727367b_0e7d2455",
+        "filename": "appengine/findit/waterfall/monitor_try_job_pipeline.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-03-03T18:40:58Z",
+      "side": 1,
+      "message": "Is the number of values for \u0027error\u0027 limited?\n\nFor ts_mon, we need to limit the number of values for a field.",
+      "range": {
+        "startLine": 117,
+        "startChar": 10,
+        "endLine": 117,
+        "endChar": 56
+      },
+      "revId": "cdfceaceed82ba0ebf3107056222d494a9fa8aa3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
