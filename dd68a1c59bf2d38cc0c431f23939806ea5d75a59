@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "c15488fa_850794f6",
+        "filename": "appengine/findit/crash/component_classifier.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1136109
+      },
+      "writtenOn": "2017-03-03T21:01:25Z",
+      "side": 1,
+      "message": "It\u0027s just to get the ``map`` to work.",
+      "parentUuid": "bdf6ae52_60d53042",
+      "range": {
+        "startLine": 102,
+        "startChar": 43,
+        "endLine": 102,
+        "endChar": 50
+      },
+      "revId": "dd68a1c59bf2d38cc0c431f23939806ea5d75a59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9af48e78_5116ef98",
         "filename": "appengine/findit/crash/crash_match.py",
         "patchSetId": 5
@@ -45,6 +69,30 @@
       "revId": "dd68a1c59bf2d38cc0c431f23939806ea5d75a59",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9e91ae67_53220543",
+        "filename": "appengine/findit/crash/crash_match.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1136109
+      },
+      "writtenOn": "2017-03-03T21:01:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9af48e78_5116ef98",
+      "range": {
+        "startLine": 21,
+        "startChar": 6,
+        "endLine": 21,
+        "endChar": 13
+      },
+      "revId": "dd68a1c59bf2d38cc0c431f23939806ea5d75a59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "a85111c9_524588a5",
+        "filename": "appengine/findit/crash/loglinear/changelist_features/touch_crashed_component.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1136109
+      },
+      "writtenOn": "2017-03-03T21:01:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c5f5b3b1_87bc42ed",
+      "range": {
+        "startLine": 18,
+        "startChar": 5,
+        "endLine": 18,
+        "endChar": 35
+      },
+      "revId": "dd68a1c59bf2d38cc0c431f23939806ea5d75a59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f71b800c_e3d5abb9",
         "filename": "appengine/findit/crash/loglinear/changelist_features/touch_crashed_directory.py",
         "patchSetId": 5
@@ -91,6 +163,30 @@
       "revId": "dd68a1c59bf2d38cc0c431f23939806ea5d75a59",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c285a486_914547bb",
+        "filename": "appengine/findit/crash/loglinear/changelist_features/touch_crashed_directory.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1136109
+      },
+      "writtenOn": "2017-03-03T21:01:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f71b800c_e3d5abb9",
+      "range": {
+        "startLine": 18,
+        "startChar": 5,
+        "endLine": 18,
+        "endChar": 36
+      },
+      "revId": "dd68a1c59bf2d38cc0c431f23939806ea5d75a59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "16782c6a_547ad289",
+        "filename": "appengine/findit/crash/loglinear/changelist_features/touch_crashed_file_meta.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1136109
+      },
+      "writtenOn": "2017-03-03T21:01:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0983b620_01952bbe",
+      "range": {
+        "startLine": 30,
+        "startChar": 5,
+        "endLine": 30,
+        "endChar": 31
+      },
+      "revId": "dd68a1c59bf2d38cc0c431f23939806ea5d75a59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "df807ef0_ee062a8b",
         "filename": "appengine/findit/crash/loglinear/changelist_features/touch_crashed_file_meta.py",
         "patchSetId": 5
@@ -140,6 +260,30 @@
     },
     {
       "key": {
+        "uuid": "0cb1276e_b184e120",
+        "filename": "appengine/findit/crash/loglinear/changelist_features/touch_crashed_file_meta.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1136109
+      },
+      "writtenOn": "2017-03-03T21:01:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "df807ef0_ee062a8b",
+      "range": {
+        "startLine": 35,
+        "startChar": 22,
+        "endLine": 35,
+        "endChar": 28
+      },
+      "revId": "dd68a1c59bf2d38cc0c431f23939806ea5d75a59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c2b4020e_9d1257e7",
         "filename": "appengine/findit/libs/meta_object.py",
         "patchSetId": 5
@@ -151,6 +295,30 @@
       "writtenOn": "2017-03-02T20:00:27Z",
       "side": 1,
       "message": "Why would ``deepcopy`` throw this?",
+      "range": {
+        "startLine": 60,
+        "startChar": 4,
+        "endLine": 60,
+        "endChar": 20
+      },
+      "revId": "dd68a1c59bf2d38cc0c431f23939806ea5d75a59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f47c2f5e_acb38294",
+        "filename": "appengine/findit/libs/meta_object.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1136109
+      },
+      "writtenOn": "2017-03-03T21:01:25Z",
+      "side": 1,
+      "message": "If value contains a object without ``__deepcopy__`` overwritten, it cannot deepcopy that object and will throw TypeError.",
+      "parentUuid": "c2b4020e_9d1257e7",
       "range": {
         "startLine": 60,
         "startChar": 4,
