@@ -17,6 +17,10 @@ If you know your issue is with the physical hardware, or otherwise should be
 handled by the Systems team, please follow their
 [Rules of Engagement](https://docs.google.com/document/d/1Lhki-HAANF8NQzChDKA-ip_GE4D6c9WU1uBXB76XhnU/edit#).
 
+For isses with devices in the Chrome OS hardware lab running HWTest suites
+(i.e. a Device Under Test or DUT), see
+[go/cros-lab-device-repair](http://goto.google.com/cros-lab-device-repair).
+
 ## Bug Templates
 
 For fastest response, please use the provided templates:
