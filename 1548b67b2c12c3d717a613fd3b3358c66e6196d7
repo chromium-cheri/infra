@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7eb08b34_c152cfd9",
+        "filename": "go/src/infra/tools/kitchen/cook.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 236,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-03-03T04:43:51Z",
+      "side": 1,
+      "message": "It could still be empty after this, right? Should we check?",
+      "range": {
+        "startLine": 236,
+        "startChar": 3,
+        "endLine": 236,
+        "endChar": 33
+      },
+      "revId": "1548b67b2c12c3d717a613fd3b3358c66e6196d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
