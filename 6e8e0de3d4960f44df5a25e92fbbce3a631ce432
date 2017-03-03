@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ae6d0401_302b36b4",
+        "filename": "go/src/infra/monitoring/client/memcache.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2017-03-03T22:17:55Z",
+      "side": 1,
+      "message": "what else are you thinking of? encoding/gob? I\u0027ve been meaning to try that out or do a comparison for cases like this where we don\u0027t need to share the data outside our app.",
+      "revId": "6e8e0de3d4960f44df5a25e92fbbce3a631ce432",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ee7a566b_e7d0f230",
+        "filename": "go/src/infra/monitoring/client/memcache.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2017-03-03T22:17:55Z",
+      "side": 1,
+      "message": "Should only cache completed builds. Can you check for that first?",
+      "revId": "6e8e0de3d4960f44df5a25e92fbbce3a631ce432",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
