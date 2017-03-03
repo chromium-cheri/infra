@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "eed40a7b_3c193730",
+        "filename": "appengine/findit/waterfall/process_base_swarming_task_result_pipeline.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-03-03T23:32:10Z",
+      "side": 1,
+      "message": "The function name is a little confusing... \n\nIIUC, this function checks the task\u0027s status and proceeds accordingly. Maybe change the name to something more descriptive?",
+      "range": {
+        "startLine": 108,
+        "startChar": 8,
+        "endLine": 108,
+        "endChar": 21
+      },
+      "revId": "7f7881cb6160b16782bdfcbb3e7dba61c98c41a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e29be500_ed2c9b11",
+        "filename": "appengine/findit/waterfall/process_base_swarming_task_result_pipeline.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-03-03T23:32:10Z",
+      "side": 1,
+      "message": "Should we also check if data is not none?",
+      "range": {
+        "startLine": 110,
+        "startChar": 9,
+        "endLine": 110,
+        "endChar": 23
+      },
+      "revId": "7f7881cb6160b16782bdfcbb3e7dba61c98c41a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4e1df723_8777c2be",
+        "filename": "appengine/findit/waterfall/process_base_swarming_task_result_pipeline.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-03-03T23:32:10Z",
+      "side": 1,
+      "message": "At here data is None, timeout_check may have error",
+      "range": {
+        "startLine": 163,
+        "startChar": 8,
+        "endLine": 163,
+        "endChar": 21
+      },
+      "revId": "7f7881cb6160b16782bdfcbb3e7dba61c98c41a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
