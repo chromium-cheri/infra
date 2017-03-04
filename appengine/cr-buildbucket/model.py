@@ -101,6 +101,9 @@ class Build(ndb.Model):
     parameters (dict): immutable arbitrary build parameters.
     pubsub_callback (PubSubCallback): PubSub message parameters for build status
       change notifications.
+    retry_of (int): id of the original build that this build was derived from.
+    number (int): a monotonically increasing contiguous number, unique within
+      (bucket, builder) space.
     lease_expiration_date (datetime): current lease expiration date.
       The moment the build is leased, |lease_expiration_date| is set to
       (utcnow + lease_duration).
@@ -126,6 +129,7 @@ class Build(ndb.Model):
   parameters = ndb.JsonProperty()
   pubsub_callback = ndb.StructuredProperty(PubSubCallback, indexed=False)
   retry_of = ndb.IntegerProperty()
+  number = ndb.IntegerProperty()
 
   # Lease-time attributes.
   lease_expiration_date = ndb.DateTimeProperty()
@@ -203,6 +207,17 @@ class TagIndex(ndb.Model):
   # It is sorted by build id in descending order.
   entries = ndb.LocalStructuredProperty(
       TagIndexEntry, repeated=True, indexed=False)
+
+
+class NumberSequence(ndb.Model):
+  """A named number sequence.
+
+  Entity key:
+    ID is the name of the sequence.
+    NumberSequence has no parent.
+  """
+  # Next number in the sequence.
+  nextNumber = ndb.IntegerProperty(default=1)
 
 
 def new_build_id():

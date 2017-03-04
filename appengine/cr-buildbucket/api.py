@@ -99,6 +99,7 @@ class BuildMessage(messages.Message):
   status_changed_ts = messages.IntegerField(17)
   utcnow_ts = messages.IntegerField(18, required=True)
   retry_of = messages.IntegerField(19)
+  number = messages.IntegerField(20, variant=messages.Variant.INT32)
 
 
 class BuildResponseMessage(messages.Message):
@@ -139,6 +140,7 @@ def build_to_message(build, include_lease_key=False):
     status_changed_ts=datetime_to_timestamp_safe(build.status_changed_time),
     utcnow_ts=datetime_to_timestamp_safe(utils.utcnow()),
     retry_of=build.retry_of,
+    number=build.number,
   )
   if build.lease_expiration_date is not None:
     msg.lease_expiration_ts = utils.datetime_to_timestamp(
@@ -336,6 +338,7 @@ class BuildBucketApi(remote.Service):
     created_by=messages.StringField(8),
     max_builds=messages.IntegerField(9, variant=messages.Variant.INT32),
     retry_of=messages.IntegerField(10),
+    number=messages.IntegerField(11),
   )
 
   class SearchResponseMessage(messages.Message):
@@ -361,6 +364,7 @@ class BuildBucketApi(remote.Service):
       created_by=request.created_by,
       start_cursor=request.start_cursor,
       retry_of=request.retry_of,
+      number=request.number,
     )
     return self.SearchResponseMessage(
       builds=map(build_to_message, builds),

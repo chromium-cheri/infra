@@ -285,6 +285,7 @@ class ApiTests(object):
       max_builds=None,
       start_cursor=None,
       retry_of=42,
+      number=None,
     )
     self.assertEqual(len(res['builds']), 1)
     self.assertEqual(res['builds'][0]['id'], str(self.test_build.key.id()))
