@@ -280,6 +280,8 @@ def create_task_def_async(project_id, swarming_cfg, builder_cfg, build):
     recipe_revision = builder_cfg.recipe.revision or 'HEAD'
 
     build_properties['buildername'] = builder_cfg.name
+    if build.number is not None:  # pragma: no branch
+      build_properties['buildnumber'] = build.number
 
     changes = params.get(PARAM_CHANGES)
     if changes:  # pragma: no branch
@@ -330,6 +332,8 @@ def create_task_def_async(project_id, swarming_cfg, builder_cfg, build):
     'buildbucket_template_canary:%s' % str(canary).lower(),
     'buildbucket_template_revision:%s' % task_template_rev,
   ])
+  if build.number is not None:  # pragma: no branch
+    _extend_unique(swarming_tags, ['buildnumber:%s' % build.number])
   if is_recipe:  # pragma: no branch
     _extend_unique(swarming_tags, [
       'recipe_repository:%s' % builder_cfg.recipe.repository,
@@ -429,6 +433,8 @@ def create_task_async(build):
   builder_name = build.parameters.get(BUILDER_PARAMETER)
   if not isinstance(builder_name, basestring):
     raise errors.InvalidInputError('Invalid builder name %r' % builder_name)
+  assert build.number
+
   project_id, bucket_cfg = yield config.get_bucket_async(build.bucket)
 
   builder_cfg = None

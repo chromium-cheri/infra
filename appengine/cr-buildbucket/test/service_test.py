@@ -43,7 +43,11 @@ class BuildBucketServiceTest(testing.AppengineTestCase):
       return is_swarming
     config_mock = mock.Mock()
     config_mock.HasField.side_effect = mock_has_field
-    self.mock(config, 'get_bucket', lambda name: ('project', config_mock))
+    self.mock(
+        config,
+        'get_bucket_async',
+        lambda name: future(('project', config_mock)))
+    return config_mock
 
   def setUp(self):
     super(BuildBucketServiceTest, self).setUp()
@@ -319,6 +323,29 @@ class BuildBucketServiceTest(testing.AppengineTestCase):
     idx = model.TagIndex.get_by_id('buildset:a')
     self.assertEqual(len(idx.entries), 2)
     self.assertEqual(idx.entries[0].bucket, 'chromium')
+
+  def test_add_many_with_build_numbers(self):
+    cfg = self.mock_bucket_config()
+    cfg.build_numbers = True
+    req1 = service.BuildRequest(
+        bucket='chromium',
+        parameters={'builder_name': 'release'},
+    )
+    req2 = service.BuildRequest(
+        bucket='chromium',
+        parameters={'builder_name': 'release'},
+    )
+    req3 = service.BuildRequest(
+        bucket='chromium',
+        parameters={'builder_name': 'debug'},
+    )
+    results = service.add_many_async([req1, req2, req3]).get_result()
+    self.assertIsNotNone(results[0][0])
+    self.assertIsNotNone(results[1][0])
+    self.assertIsNotNone(results[2][0])
+    self.assertEqual(results[0][0].number, 1)
+    self.assertEqual(results[1][0].number, 2)
+    self.assertEqual(results[2][0].number, 1)
 
   def test_add_too_many(self):
     with self.assertRaises(errors.InvalidInputError):
