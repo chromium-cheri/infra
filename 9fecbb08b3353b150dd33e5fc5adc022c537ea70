@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cd97a512_47291ca8",
+        "filename": "docker/android_devices/Dockerfile",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1117044
+      },
+      "writtenOn": "2017-03-04T02:46:03Z",
+      "side": 1,
+      "message": "a+x?\n\nAlso I think you will need to set the user bit (setuid) to be able to send signals to PID 1...  setuid /sbin/shutdown unless you\u0027ll be calling this as root.",
+      "revId": "9fecbb08b3353b150dd33e5fc5adc022c537ea70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "041c6d87_a84e4eae",
+        "filename": "docker/android_devices/shutdown.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1117044
+      },
+      "writtenOn": "2017-03-04T02:46:03Z",
+      "side": 1,
+      "message": "Why don\u0027t you use a different signal from SIGTERM (SIGUSR1?) so you can trace this if you ever need to?  SIGABORT SIGQUIT, etc?  Don\u0027t use a default signal?  Then just trap that specific signal in the other script.",
+      "revId": "9fecbb08b3353b150dd33e5fc5adc022c537ea70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7eca7f81_a6ae7524",
+        "filename": "docker/android_devices/start_swarm_bot.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1117044
+      },
+      "writtenOn": "2017-03-04T02:46:03Z",
+      "side": 1,
+      "message": "I think this wont work... since swarming forks so many times it loses its process group or whatever and I think that job might go away.  I could be wrong though.  If that\u0027s the case, it\u0027s going to suck, but you will just have to loop through the ps tree.",
+      "revId": "9fecbb08b3353b150dd33e5fc5adc022c537ea70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
