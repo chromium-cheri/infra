@@ -62,7 +62,13 @@
 <script type="text/javascript" nonce="[nonce]">
 runOnLoad(function() {
   $('deletehotlist').addEventListener('click', function () {
-    HTL_deleteHotlist($('edithotlist'));
+    if (!confirm("Are you sure you want to delete this hotlist? This cannot be undone.")){
+      return;
+    } else {
+      $('delete').value = "true";
+      $('edithotlist').submit();
+    }
+
   });
 });
 </script>

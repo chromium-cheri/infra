@@ -1055,9 +1055,7 @@ function TKR_handleListActions(actionsMenu) {
       break;
     case 'issuesperpage':
       break;
-    case 'deletehotlist':
-      HTL_deleteHotlist($('deletehotlistform'));
-      break;
+
   }
   actionsMenu.value = 'moreactions';
 }
@@ -1165,10 +1163,29 @@ function ShowAddToHotlistDialog() {
   $('add-to-hotlist').style.display = 'block';
 }
 
-function CreateNewHotlistWithIssues(onResponse, opt_SelectedIssueRefs) {
+function CreateNewHotlistWithIssues(opt_SelectedIssueRefs) {
   issueRefs = opt_SelectedIssueRefs || GetSelectedIssues();
   var data = {'issue_refs': issueRefs.join(',')}
-  CS_doPost('/hosting/addToHotlist.do', onResponse, data);
+  CS_doPost('/hosting/addToHotlist.do', onCreateHotlistResponse, data);
+}
+
+function onCreateHotlistResponse(event) {
+  var xhr = event.target;
+  if (xhr.readyState != 4) {
+    return;
+  }
+  if (xhr.status != 200) {
+    console.error('200 page error');
+    // TODO(jojwang): fill this in more
+    console.log(xhr.status);
+    return;
+  }
+  var response = CS_parseJSON(xhr);
+  var message = 'Issues successfully added to new hotlist ' + response['addedHotlistNames'][0];
+  noticeText = $('notice');
+  noticeText.innerText = message;
+  $('add-to-hotlist').style.display = 'none';
+  $('alert-table').style.display = 'table';
 }
 
 function AddIssuesToHotlist(onResponse, opt_SelectedIssueRefs) {
@@ -1183,16 +1200,6 @@ function AddIssuesToHotlist(onResponse, opt_SelectedIssueRefs) {
   } else {
     alert('Please select some hotlists');
   }
-}
-
-function createResponseMessage(response) {
-  var hotlists = response['addedHotlistNames'].join(', ');
-  var message = 'Successfully added to ' + hotlists;
-  if (response['missed'] && response['missed'].length > 0) {
-    missed = ' \n' + response['missed'].join(', ') + ' could not be added.';
-    message = message + missed;
-  }
-  return message;
 }
 
 function onResponseUpdateUI(event) {
@@ -1220,12 +1227,8 @@ function onResponseUpdateUI(event) {
     list.appendChild(hotlistLink);
     list.appendChild(document.createElement('br'));
   }
-  message = createResponseMessage(response);
   $('user-hotlists').style.display = 'block';
   $('add-to-hotlist').style.display = 'none';
-  noticeText = $('notice');
-  $('notice').textContent = message;
-  $('alert-table').style.display = 'table';
 }
 
 function onAddIssuesResponse(event) {
@@ -1240,7 +1243,12 @@ function onAddIssuesResponse(event) {
     return;
   }
   var response = CS_parseJSON(xhr);
-  message = createResponseMessage(response);
+  var hotlists = response['addedHotlistNames'].join(', ');
+  var message = 'Issues successfully added to ' + hotlists;
+  if (response['missed'] && response['missed'].length > 0) {
+    missed = ' \n' + response['missed'].join(', ') + ' could not be added.';
+    message = message + missed;
+  }
   noticeText = $('notice');
   noticeText.textContent = message;
   $('add-to-hotlist').style.display = 'none';
@@ -1651,9 +1659,3 @@ function onPresubmitResponse(event) {
   $('owner_availability').textContent = response.owner_availability;
 }
 
-function HTL_deleteHotlist(form) {
-  if (confirm("Are you sure you want to delete this hotlist? This cannot be undone.")) {
-    $('delete').value = 'true';
-    form.submit();
-  }
-}

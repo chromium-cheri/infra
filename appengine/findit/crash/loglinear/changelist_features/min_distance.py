@@ -221,8 +221,9 @@ class MinDistanceFeature(Feature):
         reason = None
         changed_files = None
       else:
-        reason = ('Distance between changed lines and crashed lines in %s is %d' 
-                  % (distance.frame.file_path, int(distance.distance)))
+        reason = ('Minimum distance is %d' % int(distance.distance)
+                  if not math.isinf(distance.distance) else
+                  'Minimum distance is infinity')
         changed_files = MinDistanceFeature.ChangedFiles(
               suspect, touched_file_to_distance,
               report.crashed_version)
@@ -266,9 +267,9 @@ class MinDistanceFeature(Feature):
       frame_index_to_changed_files[distance.frame.index] = ChangedFile(
               name=file_name,
               blame_url=distance.frame.BlameUrl(crashed_version),
-              reasons=['Distance between touched lines and crashed lines is %d,'
-                       ' in frame #%d' % (distance.distance,
-                                          distance.frame.index)])
+              reasons=['Distance from touched lines and crashed lines is %d, in'
+                       ' frame #%d' % (distance.distance,
+                                       distance.frame.index)])
 
     if not frame_index_to_changed_files: # pragma: no cover
       logging.warning('Found no changed files for suspect: %s', str(suspect))

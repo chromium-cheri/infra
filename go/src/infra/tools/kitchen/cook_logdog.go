@@ -8,7 +8,6 @@ import (
 	"flag"
 	"io"
 	"os"
-	"path/filepath"
 	"time"
 
 	"github.com/golang/protobuf/proto"
@@ -72,7 +71,7 @@ func (p *cookLogDogParams) addFlags(fs *flag.FlagSet) {
 		&p.logDogOnly,
 		"logdog-only",
 		false,
-		"Send all output and annotations through LogDog. Implied by swarming mode.")
+		"Send all output and annotations through LogDog. By default, output and annotations are tee'd.")
 	fs.BoolVar(
 		&p.logDogSendIOKeepAlives,
 		"logdog-send-io-keepalives",
@@ -152,7 +151,7 @@ func (p *cookLogDogParams) setupAndValidate(mode cookMode, env environ.Env) erro
 //	  - Optionally, hook its output streams up through an Annotee processor.
 //	  - Otherwise, wait for the process to finish.
 //	- Shut down the Butler instance.
-func (c *cookRun) runWithLogdogButler(ctx context.Context, rr *recipeRemoteRun, env environ.Env) (rc int, err error) {
+func (c *cookRun) runWithLogdogButler(ctx context.Context, rr *recipeRemoteRun, tdir string, env environ.Env) (rc int, err error) {
 	log.Infof(ctx, "Using LogDog host: %s", c.logdog.annotationAddr.URL().String())
 
 	// Install a global gRPC logger adapter. This routes gRPC log messages that
@@ -197,7 +196,7 @@ func (c *cookRun) runWithLogdogButler(ctx context.Context, rr *recipeRemoteRun, 
 	procCtx, procCancelFunc := context.WithCancel(ctx)
 	defer procCancelFunc()
 
-	proc, err := rr.command(procCtx, filepath.Join(c.TempDir, "rr"), env)
+	proc, err := rr.command(procCtx, tdir, env)
 	if err != nil {
 		return 0, errors.Annotate(err).Reason("failed to build recipe comamnd").Err()
 	}

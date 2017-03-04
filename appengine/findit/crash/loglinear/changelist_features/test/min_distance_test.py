@@ -132,7 +132,7 @@ class MinDistanceTest(PredatorTestCase):
     }
     self.mock(min_distance.MinDistanceFeature,
               'DistanceBetweenTouchedFileAndFrameInfos',
-              lambda *_: min_distance.Distance(0, frame))
+              lambda *_: min_distance.Distance(0, None))
     self.assertEqual(
         1.0,
         min_distance.MinDistanceFeature(self._get_repository, _MAXIMUM)(report)(
@@ -274,6 +274,6 @@ class MinDistanceTest(PredatorTestCase):
                                     (frame.repo_url,
                                      report.crashed_version,
                                      frame.crashed_line_numbers[0])),
-                         reasons=['Distance between touched lines and crashed '
+                         reasons=['Distance from touched lines and crashed '
                                   'lines is %d, in frame #%d' % (
                                       distance, frame.index)])])
