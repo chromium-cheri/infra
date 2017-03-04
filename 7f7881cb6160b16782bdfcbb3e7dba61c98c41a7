@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "8110edec_9974f74b",
+        "filename": "appengine/findit/waterfall/process_base_swarming_task_result_pipeline.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-03-04T00:01:48Z",
+      "side": 1,
+      "message": "https://sookocheff.com/post/appengine/pipelines/asynchronous-pipelines/",
+      "parentUuid": "9ffa38f1_b615ff04",
+      "revId": "7f7881cb6160b16782bdfcbb3e7dba61c98c41a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "bdc01ad2_c923b95d",
         "filename": "appengine/findit/waterfall/process_base_swarming_task_result_pipeline.py",
         "patchSetId": 3
@@ -47,6 +65,30 @@
       "writtenOn": "2017-03-03T23:32:10Z",
       "side": 1,
       "message": "The function name is a little confusing... \n\nIIUC, this function checks the task\u0027s status and proceeds accordingly. Maybe change the name to something more descriptive?",
+      "range": {
+        "startLine": 108,
+        "startChar": 8,
+        "endLine": 108,
+        "endChar": 21
+      },
+      "revId": "7f7881cb6160b16782bdfcbb3e7dba61c98c41a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f986a5bf_1507ac94",
+        "filename": "appengine/findit/waterfall/process_base_swarming_task_result_pipeline.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-03-04T00:01:48Z",
+      "side": 1,
+      "message": "I saw you changed the function mane in https://chromium-review.googlesource.com/c/446735/, please ignore this comment",
+      "parentUuid": "eed40a7b_3c193730",
       "range": {
         "startLine": 108,
         "startChar": 8,
