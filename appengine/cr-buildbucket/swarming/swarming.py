@@ -245,6 +245,7 @@ def create_task_def_async(project_id, swarming_cfg, builder_cfg, build):
     errors.InvalidInputError if build.parameters are invalid.
   """
   assert build.key and build.key.id(), build.key
+  assert build.number
   params = build.parameters or {}
   validate_build_parameters(builder_cfg.name, params)
   swarming_param = params.get(PARAM_SWARMING) or {}
@@ -280,6 +281,7 @@ def create_task_def_async(project_id, swarming_cfg, builder_cfg, build):
     recipe_revision = builder_cfg.recipe.revision or 'HEAD'
 
     build_properties['buildername'] = builder_cfg.name
+    build_properties['buildnumber'] = build.number
 
     changes = params.get(PARAM_CHANGES)
     if changes:  # pragma: no branch
@@ -329,6 +331,7 @@ def create_task_def_async(project_id, swarming_cfg, builder_cfg, build):
     'buildbucket_build_id:%s' % build.key.id(),
     'buildbucket_template_canary:%s' % str(canary).lower(),
     'buildbucket_template_revision:%s' % task_template_rev,
+    'buildnumber:%s' % build.number,
   ])
   if is_recipe:  # pragma: no branch
     _extend_unique(swarming_tags, [
@@ -429,6 +432,8 @@ def create_task_async(build):
   builder_name = build.parameters.get(BUILDER_PARAMETER)
   if not isinstance(builder_name, basestring):
     raise errors.InvalidInputError('Invalid builder name %r' % builder_name)
+  assert build.number
+
   project_id, bucket_cfg = yield config.get_bucket_async(build.bucket)
 
   builder_cfg = None

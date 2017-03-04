@@ -167,6 +167,7 @@ class SwarmingTest(testing.AppengineTestCase):
   def test_is_for_swarming(self):
     build = model.Build(
       id=1,
+      number=1,
       bucket='bucket',
       parameters={'builder_name': 'builder'}
     )
@@ -177,13 +178,14 @@ class SwarmingTest(testing.AppengineTestCase):
     # does not exist.
     self.assertTrue(swarming.is_for_swarming_async(build).get_result())
 
+    build = model.Build(id=1, number=1, bucket='other')
     self.assertFalse(
-        swarming.is_for_swarming_async(model.Build(id=1, bucket='other'))
-          .get_result())
+        swarming.is_for_swarming_async(build).get_result())
 
   def test_is_for_swarming_no_template(self):
     build = model.Build(
         id=1,
+        number=1,
         bucket='bucket',
         parameters={'builder_name': 'builder'}
     )
@@ -221,6 +223,7 @@ class SwarmingTest(testing.AppengineTestCase):
 
     build = model.Build(
         id=1,
+        number=1,
         bucket='bucket',
         parameters={
           'builder_name': 'fast-builder',
@@ -242,6 +245,7 @@ class SwarmingTest(testing.AppengineTestCase):
   def test_create_task_async(self):
     build = model.Build(
       id=1,
+      number=1,
       bucket='bucket',
       tags=['builder:builder'],
       parameters={
@@ -302,6 +306,7 @@ class SwarmingTest(testing.AppengineTestCase):
         'buildbucket_template_revision:template_rev',
         'builder:builder',
         'buildertag:yes',
+        'buildnumber:1',
         'commontag:yes',
         'recipe_name:recipe',
         'recipe_repository:https://example.com/repo',
@@ -323,6 +328,7 @@ class SwarmingTest(testing.AppengineTestCase):
             'a': 'b',
             'blamelist': ['bob@example.com'],
             'buildername': 'builder',
+            'buildnumber': 1,
             'predefined-property': 'x',
             'predefined-property-bool': True,
             'repository': 'https://chromium.googlesource.com/chromium/src',
@@ -388,7 +394,7 @@ class SwarmingTest(testing.AppengineTestCase):
       build.url, 'https://example.com/chromium-swarm.appspot.com/deadbeef')
 
   def test_create_task_async_bad_request(self):
-    build = model.Build(id=1, bucket='bucket')
+    build = model.Build(id=1, number=1, bucket='bucket')
 
     with self.assertRaises(errors.InvalidInputError):
       swarming.create_task_async(build).get_result()
@@ -406,6 +412,7 @@ class SwarmingTest(testing.AppengineTestCase):
   def test_create_task_async_canary_template(self):
     build = model.Build(
         id=1,
+        number=1,
         bucket='bucket',
         parameters={
           'builder_name': 'builder',
@@ -456,6 +463,7 @@ class SwarmingTest(testing.AppengineTestCase):
         'buildbucket_template_revision:template_rev',
         'builder:builder',
         'buildertag:yes',
+        'buildnumber:1',
         'commontag:yes',
         'recipe_name:recipe',
         'recipe_repository:https://example.com/repo',
@@ -475,6 +483,7 @@ class SwarmingTest(testing.AppengineTestCase):
           '-recipe', 'recipe',
           '-properties', json.dumps({
             'buildername': 'builder',
+            'buildnumber': 1,
             'predefined-property': 'x',
             'predefined-property-bool': True,
           }, sort_keys=True),
@@ -540,6 +549,7 @@ class SwarmingTest(testing.AppengineTestCase):
   def test_create_task_async_no_canary_template_explicit(self):
     build = model.Build(
         id=1,
+        number=1,
         bucket='bucket',
         parameters={
           'builder_name': 'builder',
@@ -584,6 +594,7 @@ class SwarmingTest(testing.AppengineTestCase):
 
     build = model.Build(
         id=1,
+        number=1,
         bucket='bucket',
         parameters={'builder_name': 'builder'},
     )
@@ -596,6 +607,7 @@ class SwarmingTest(testing.AppengineTestCase):
   def test_create_task_async_override_cfg(self):
     build = model.Build(
         id=1,
+        number=1,
         bucket='bucket',
         parameters={
           'builder_name': 'builder',
@@ -642,6 +654,7 @@ class SwarmingTest(testing.AppengineTestCase):
   def test_create_task_async_override_cfg_malformed(self):
     build = model.Build(
         id=1,
+        number=1,
         bucket='bucket',
         parameters={
           'builder_name': 'builder',
@@ -655,6 +668,7 @@ class SwarmingTest(testing.AppengineTestCase):
 
     build = model.Build(
         id=1,
+        number=1,
         bucket='bucket',
         parameters={
           'builder_name': 'builder',
@@ -670,6 +684,7 @@ class SwarmingTest(testing.AppengineTestCase):
 
     build = model.Build(
         id=1,
+        number=1,
         bucket='bucket',
         parameters={
           'builder_name': 'builder',
@@ -686,6 +701,7 @@ class SwarmingTest(testing.AppengineTestCase):
     # Remove a required dimension.
     build = model.Build(
         id=1,
+        number=1,
         bucket='bucket',
         parameters={
           'builder_name': 'builder',
@@ -702,6 +718,7 @@ class SwarmingTest(testing.AppengineTestCase):
   def test_create_task_async_on_leased_build(self):
     build = model.Build(
       id=1,
+      number=1,
       bucket='bucket',
       parameters={'builder_name': 'builder'},
       lease_key=12345,
@@ -713,6 +730,7 @@ class SwarmingTest(testing.AppengineTestCase):
     self.json_response = {}
     build = model.Build(
       id=1,
+      number=1,
       bucket='whatever',
       swarming_hostname='chromium-swarm.appspot.com',
       swarming_task_id='deadbeef',
@@ -812,7 +830,7 @@ class SwarmingTest(testing.AppengineTestCase):
     ]
 
     for case in cases:
-      build = model.Build(id=1, bucket='bucket')
+      build = model.Build(id=1, number=1, bucket='bucket')
       build.put()
       swarming._update_build(build, case['task_result'])
       self.assertEqual(build.status, case['status'])
@@ -899,6 +917,7 @@ class SubNotifyTest(testing.AppengineTestCase):
   def test_post(self):
     build = model.Build(
         id=1,
+        number=1,
         bucket='chromium',
         parameters={
           'builder_name': 'release'
@@ -939,6 +958,7 @@ class SubNotifyTest(testing.AppengineTestCase):
   def test_post_with_different_swarming_hostname(self):
     build = model.Build(
         id=1,
+        number=1,
         bucket='chromium',
         parameters={
           'builder_name': 'release'
@@ -971,6 +991,7 @@ class SubNotifyTest(testing.AppengineTestCase):
   def test_post_with_different_task_id(self):
     build = model.Build(
         id=1,
+        number=1,
         bucket='chromium',
         parameters={
           'builder_name': 'release'
@@ -1003,6 +1024,7 @@ class SubNotifyTest(testing.AppengineTestCase):
   def test_post_without_build_id(self):
     build = model.Build(
       id=1,
+      number=1,
       bucket='chromium',
       parameters={
         'builder_name': 'release'
@@ -1121,6 +1143,7 @@ class CronUpdateTest(testing.AppengineTestCase):
     super(CronUpdateTest, self).setUp()
     self.build = model.Build(
       id=1,
+      number=1,
       bucket='bucket',
       parameters={
         'builder_name': 'release',
