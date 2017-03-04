@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bea8c395_ccde68e0",
+        "filename": "infra/services/lkgr_finder/lkgr_lib.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1002080
+      },
+      "writtenOn": "2017-03-04T00:18:20Z",
+      "side": 1,
+      "message": "add LOGGER.debug(...)",
+      "revId": "9b3f6fa1c033ec717280bbca9292cd5758f2a3cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b6f7c65e_ec282dd0",
+        "filename": "infra/services/lkgr_finder/lkgr_lib.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1002080
+      },
+      "writtenOn": "2017-03-04T00:18:20Z",
+      "side": 1,
+      "message": "Add a comment about the jsonp header",
+      "revId": "9b3f6fa1c033ec717280bbca9292cd5758f2a3cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "70f9734f_1459c43d",
+        "filename": "infra/services/lkgr_finder/lkgr_lib.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1002080
+      },
+      "writtenOn": "2017-03-04T00:18:20Z",
+      "side": 1,
+      "message": "Remove 172, 173",
+      "revId": "9b3f6fa1c033ec717280bbca9292cd5758f2a3cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
