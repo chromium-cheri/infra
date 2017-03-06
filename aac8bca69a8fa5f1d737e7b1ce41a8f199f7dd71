@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3d90cb2f_356a6f3d",
+        "filename": "appengine/findit/handlers/test/failure_log_test.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-03-06T23:15:38Z",
+      "side": 1,
+      "message": "Do we need these prints?",
+      "range": {
+        "startLine": 75,
+        "startChar": 4,
+        "endLine": 75,
+        "endChar": 9
+      },
+      "revId": "aac8bca69a8fa5f1d737e7b1ce41a8f199f7dd71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "061c0298_522e8b0c",
+        "filename": "appengine/findit/handlers/test/failure_log_test.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-03-06T23:15:38Z",
+      "side": 1,
+      "message": "Nit: do you mean NonAdminUser?",
+      "range": {
+        "startLine": 120,
+        "startChar": 6,
+        "endLine": 120,
+        "endChar": 33
+      },
+      "revId": "aac8bca69a8fa5f1d737e7b1ce41a8f199f7dd71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
