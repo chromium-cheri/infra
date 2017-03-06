@@ -205,7 +205,7 @@ func NewReader(ctx context.Context) (readerType, error) {
 		trCache: map[string]map[string][]string{},
 	}
 
-	URL := "https://test-results.appspot.com/builders"
+	URL := "https://test-results.appspot.com/data/builders"
 	tmpCache := &model.BuilderData{}
 	code, err := r.hc.getJSON(ctx, URL, tmpCache)
 	if err != nil {
