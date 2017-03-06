@@ -22,6 +22,30 @@
       "revId": "3d8f8c646f59255a91a51f7209c50440717aa8f4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "397a1383_12c5e00e",
+        "filename": "go/src/infra/tools/kitchen/migration/migration.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1185014
+      },
+      "writtenOn": "2017-03-06T20:59:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9ef1d29a_fd7b11f8",
+      "range": {
+        "startLine": 11,
+        "startChar": 5,
+        "endLine": 11,
+        "endChar": 24
+      },
+      "revId": "3d8f8c646f59255a91a51f7209c50440717aa8f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
