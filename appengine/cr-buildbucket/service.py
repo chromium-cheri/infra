@@ -90,7 +90,9 @@ def validate_tags(tags):
     if t[0] == ':':
       raise errors.InvalidInputError('Invalid tag "%s": starts with ":"')
     if t.startswith('buildset:') and len(t) > MAX_BUILDSET_LENGTH:
-      raise errors.InvalidInputError('Buildset tag is too long: %s', t)
+      raise errors.InvalidInputError('Tag "buildset" is too long: %s', t)
+    if t.startswith('build_address:'):
+      raise errors.InvalidInputError('Tag "build_address" is reserved')
 
 
 _BuildRequestBase = collections.namedtuple('_BuildRequestBase', [
@@ -242,8 +244,9 @@ def add_many_async(build_request_list):
   # 2. Check permissions.
   # 3. Look for cached builds.
   # 4. Generate new build ids
-  # 5. Update tag indexes.
-  # 6. Put new builds and update cache.
+  # 5. Generate build numbers if needed.
+  # 6. Update tag indexes.
+  # 7. Put new builds and update cache.
   # Details of each phase are desribed below.
 
   # Preliminary preparations.
@@ -266,7 +269,7 @@ def add_many_async(build_request_list):
   # Make one ACL query per bucket.
   # Raise an exception if at least one request is denied, as opposed to saving
   # the exception in results, for backward compatibility.
-  buckets = set(r.bucket for _, r in pending_reqs() if r)
+  buckets = set(r.bucket for _, r in pending_reqs())
   can_add_futs = {b: acl.can_add_build_async(b) for b in buckets}
   yield can_add_futs.values()
   for b, can_fut in can_add_futs.iteritems():
@@ -304,7 +307,34 @@ def add_many_async(build_request_list):
   # Phase 4: for each pending request, generate a new build id.
   new_build_ids = {i: model.new_build_id() for i, _ in pending_reqs()}
   if new_build_ids:
-    # Phase 5: for each pending request, for each indexed tag, add an entry to a
+    # Phase 5: for each pending request for a bucket where build numbers are
+    # configured, generate a build number.
+    build_numbers = {}  # i -> number, the result of this phase.
+    # Here we rely on stable set iteration order.
+    bucket_configs = dict(zip(
+        buckets, (yield [config.get_bucket_async(b) for b in buckets])))
+    count_per_seq = collections.defaultdict(int)
+    seq_names = {}
+    for i, r in pending_reqs():
+      builder_name = r.parameters and r.parameters.get('builder_name')
+      _, cfg = bucket_configs.get(r.bucket)
+      if cfg and cfg.build_numbers and builder_name:
+        seq_name = '%s/%s' % (r.bucket, builder_name)
+        seq_names[i] = seq_name
+        count_per_seq[seq_name] += 1
+    if count_per_seq:
+      # Here we rely on stable dict iteration order.
+      seq_numbers = dict(zip(count_per_seq, (yield [
+        generate_sequence_numbers_async(seq_name, count)
+        for seq_name, count in count_per_seq.iteritems()
+      ])))
+      for i, seq_name in seq_names.iteritems():
+        build_numbers[i] = seq_numbers[seq_name]
+        address = 'build_address:%s/%s' % (seq_name, build_numbers[i])
+        build_request_list[i].tags.append(address)
+        seq_numbers[seq_name] += 1
+
+    # Phase 6: for each pending request, for each indexed tag, add an entry to a
     # tag index.
     index_entries = collections.defaultdict(list)
     for i, r in pending_reqs():
@@ -317,10 +347,10 @@ def add_many_async(build_request_list):
         for tag, entries in index_entries.iteritems()
       ]
 
-    # Phase 6: for each pending request, put a new build and, if a client
+    # Phase 7: for each pending request, put a new build and, if a client
     # operation id was specified, cache it.
     put_builds = {
-      i: _put_build_async(new_build_ids[i], r)
+      i: _put_build_async(new_build_ids[i], build_numbers.get(i), r)
       for i, r in pending_reqs()
     }
     yield put_builds.values()
@@ -335,11 +365,12 @@ def add_many_async(build_request_list):
 
 
 @ndb.tasklet
-def _put_build_async(build_id, req):
+def _put_build_async(build_id, number, req):
   identity = auth.get_current_identity()
   build = model.Build(
     id=build_id,
     bucket=req.bucket,
+    number=number,
     tags=req.tags,
     parameters=req.parameters,
     status=model.BuildStatus.SCHEDULED,
@@ -1156,4 +1187,46 @@ def _indexed_tags(tags):
   """Returns a list of tags that must be indexed."""
   if not tags:
     return []
-  return sorted(set(t for t in tags if t.startswith('buildset:')))
+  return sorted(set(
+      t for t in tags
+      if t.startswith(('buildset:', 'build_address:'))
+  ))
+
+
+@ndb.tasklet
+def generate_sequence_numbers_async(seq_name, count):
+  """Generates sequence numbers.
+
+  Supports up to 5 QPS. If we need more, we will need to implement something
+  more advanced.
+
+  Args:
+    name: name of the sequence.
+    count: number of sequence numbers to allocate.
+
+  Returns:
+    The generated number. For a returned number i, numbers [i, i+count) can be
+    used by the caller.
+  """
+  @ndb.transactional_tasklet
+  def txn():
+    seq = (
+      (yield model.NumberSequence.get_by_id_async(seq_name))
+      or model.NumberSequence(id=seq_name))
+    result = seq.nextNumber
+    seq.nextNumber += count
+    yield seq.put_async()
+    raise ndb.Return(result)
+
+  started = utils.utcnow()
+  number = yield txn()
+  ellapsed = utils.utcnow() - started
+  if ellapsed.total_seconds() > 1:  # pragma: no cover
+    logging.error(
+        'sequence number generation took > 1s\n'
+        'it took %s\n'
+        'sequence: %s',
+        ellapsed, seq_name)
+  else:
+    logging.info('sequence number generation took %s', ellapsed)
+  raise ndb.Return(number)

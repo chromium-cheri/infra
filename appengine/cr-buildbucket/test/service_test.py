@@ -43,7 +43,11 @@ class BuildBucketServiceTest(testing.AppengineTestCase):
       return is_swarming
     config_mock = mock.Mock()
     config_mock.HasField.side_effect = mock_has_field
-    self.mock(config, 'get_bucket', lambda name: ('project', config_mock))
+    self.mock(
+        config,
+        'get_bucket_async',
+        lambda name: future(('project', config_mock)))
+    return config_mock
 
   def setUp(self):
     super(BuildBucketServiceTest, self).setUp()
@@ -166,6 +170,10 @@ class BuildBucketServiceTest(testing.AppengineTestCase):
   def test_validate_tags_no_colon(self):
     with self.assertRaises(errors.InvalidInputError):
       service.validate_tags(['tag,value'])
+
+  def test_validate_tags_build_address(self):
+    with self.assertRaises(errors.InvalidInputError):
+      service.validate_tags(['build_address:1'])
 
   def normalize_tags(self, tags, parameters):
     req = service.BuildRequest(bucket='a', tags=tags, parameters=parameters)
@@ -319,6 +327,50 @@ class BuildBucketServiceTest(testing.AppengineTestCase):
     idx = model.TagIndex.get_by_id('buildset:a')
     self.assertEqual(len(idx.entries), 2)
     self.assertEqual(idx.entries[0].bucket, 'chromium')
+
+  def test_add_many_with_build_numbers(self):
+    cfg = self.mock_bucket_config()
+    cfg.build_numbers = True
+    req1 = service.BuildRequest(
+        bucket='chromium',
+        parameters={'builder_name': 'release'},
+    )
+    req2 = service.BuildRequest(
+        bucket='chromium',
+        parameters={'builder_name': 'release'},
+    )
+    req3 = service.BuildRequest(
+        bucket='chromium',
+        parameters={'builder_name': 'debug'},
+    )
+    (b1, err1), (b2, err2), (b3, err3) = service.add_many_async(
+        [req1, req2, req3]).get_result()
+    self.assertIsNotNone(b1)
+    self.assertIsNone(err1)
+    self.assertIsNotNone(b2)
+    self.assertIsNone(err2)
+    self.assertIsNotNone(b3)
+    self.assertIsNone(err3)
+
+    self.assertEqual(b1.number, 1)
+    self.assertEqual(b2.number, 2)
+    self.assertEqual(b3.number, 1)
+
+    tag_map = lambda tags: dict(t.split(':', 2) for t in tags)
+    address = lambda b: tag_map(b.tags).get('build_address')
+    self.assertEqual(address(b1), 'chromium/release/1')
+    self.assertEqual(address(b2), 'chromium/release/2')
+    self.assertEqual(address(b3), 'chromium/debug/1')
+
+    def assert_address_index(address, build_id):
+      idx = model.TagIndex.get_by_id('build_address:' + address)
+      self.assertIsNotNone(idx)
+      self.assertEqual(len(idx.entries), 1)
+      self.assertEqual(idx.entries[0].build_id, build_id)
+
+    assert_address_index('chromium/release/1', b1.key.id())
+    assert_address_index('chromium/release/2', b2.key.id())
+    assert_address_index('chromium/debug/1', b3.key.id())
 
   def test_add_too_many(self):
     with self.assertRaises(errors.InvalidInputError):
