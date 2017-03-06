@@ -5,7 +5,10 @@
 import base64
 import json
 
+from google.appengine.api import users
+
 from common.base_handler import BaseHandler, Permission
+from gae_libs.http.http_client_appengine import HttpClientAppengine
 from model.wf_step import WfStep
 from waterfall import buildbot
 
@@ -27,20 +30,25 @@ class FailureLog(BaseHandler):
 
   def HandleGet(self):
     """Fetch the log of a failed step as a JSON result."""
-    url = self.request.get('url', '')
-    step_info = buildbot.ParseStepUrl(url)
-    if not step_info:
+    step = self.request.get('step', '')
+    step_info = step.split('/')
+    if not step_info or len(step_info) != 4:
       return BaseHandler.CreateError(
-          'Url "%s" is not pointing to a step.' % url, 501)
+          'Step "%s" is not pointing to a step.' % step, 501)
     master_name, builder_name, build_number, step_name = step_info
 
-    step = WfStep.Get(master_name, builder_name, build_number,
-                      step_name)
+    if users.is_current_user_admin():
+      step = WfStep.Get(master_name, builder_name, build_number,
+                        step_name)
+      if not step:
+        return BaseHandler.CreateError('No failure log available.', 404)
+      failure_log = self._GetFormattedJsonLogIfSwarming(step)
 
-    if not step:
-      return BaseHandler.CreateError('No failure log available.', 404)
-
-    failure_log = self._GetFormattedJsonLogIfSwarming(step)
+    elif users.GetCurrentUser().email().endswith(
+        '@google.com'):  # pragma: no branch
+      failure_log = buildbot.GetStepLog(
+          master_name, builder_name, build_number, step_name,
+          HttpClientAppengine())
 
     data = {
         'master_name': master_name,
