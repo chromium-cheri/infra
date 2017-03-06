@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "0e89a8a8_1bc894aa",
+        "filename": "docker/android_devices/Dockerfile",
+        "patchSetId": 4
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1170419
+      },
+      "writtenOn": "2017-03-06T20:26:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "32b14cfd_6d44974c",
+      "revId": "abd657db02110c126c2b245df04b5e42eb15f198",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "50605a12_d1c449af",
         "filename": "docker/android_devices/Dockerfile",
         "patchSetId": 4
@@ -30,6 +48,24 @@
       "writtenOn": "2017-03-06T20:00:41Z",
       "side": 1,
       "message": "Also make sure there is a line with #includedir /etc/sudoers.d in /etc/sudoers\n\n(Yes with # leading it).",
+      "revId": "abd657db02110c126c2b245df04b5e42eb15f198",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2df638f1_6e7bfe27",
+        "filename": "docker/android_devices/Dockerfile",
+        "patchSetId": 4
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1170419
+      },
+      "writtenOn": "2017-03-06T20:26:08Z",
+      "side": 1,
+      "message": "Looks like it\u0027s there by default.",
+      "parentUuid": "50605a12_d1c449af",
       "revId": "abd657db02110c126c2b245df04b5e42eb15f198",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
