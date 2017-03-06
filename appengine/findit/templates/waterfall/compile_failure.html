@@ -28,11 +28,7 @@
     {% else %}
       <div class="warning">Last Pass: Unknown!</div>
     {% endif %}
-    {%if show_debug_info %}
-      <a href="/waterfall/failure-log?url=https://luci-milo.appspot.com/buildbot/{{master_name}}/{{builder_name}}/{{build_number}}/steps/compile">compile stdio</a>
-    {% else %}
-      <a href="https://luci-milo.appspot.com/buildbot/{{master_name}}/{{builder_name}}/{{build_number}}/steps/compile">compile stdio</a>
-    {% endif %}
+    <a href="/waterfall/failure-log?step={{master_name}}/{{builder_name}}/{{build_number}}/compile">compile stdio</a>
 {% endblock failure_info %}
 
 {% block try_job_result %}
