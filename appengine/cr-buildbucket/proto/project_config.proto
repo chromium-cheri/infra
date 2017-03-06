@@ -161,6 +161,10 @@ message Bucket {
   repeated string acl_sets = 4;
   // Buildbucket-swarming integration.
   optional Swarming swarming = 3;
+  // If true, generate monotonically increasing contiguous numbers for each
+  // build, unique per (bucket, builder).
+  // If enabled, limits the build creation rate per builder to 5 per second.
+  optional bool build_numbers = 5;
 }
 
 // Schema of buildbucket.cfg file, a project config.
