@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "f39c74a4_b1cd1c7a",
+        "filename": "docker/android_devices/Dockerfile",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1117044
+      },
+      "writtenOn": "2017-03-06T20:00:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "09430530_102cb747",
+      "revId": "9fecbb08b3353b150dd33e5fc5adc022c537ea70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "041c6d87_a84e4eae",
         "filename": "docker/android_devices/shutdown.sh",
         "patchSetId": 1
@@ -72,6 +90,24 @@
     },
     {
       "key": {
+        "uuid": "26808bd7_752a8032",
+        "filename": "docker/android_devices/shutdown.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1117044
+      },
+      "writtenOn": "2017-03-06T20:00:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "17e069d0_d1d37492",
+      "revId": "9fecbb08b3353b150dd33e5fc5adc022c537ea70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7eca7f81_a6ae7524",
         "filename": "docker/android_devices/start_swarm_bot.sh",
         "patchSetId": 1
@@ -104,6 +140,24 @@
       "revId": "9fecbb08b3353b150dd33e5fc5adc022c537ea70",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cef41339_9071c7ae",
+        "filename": "docker/android_devices/start_swarm_bot.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1117044
+      },
+      "writtenOn": "2017-03-06T20:00:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3327bc81_78649bb3",
+      "revId": "9fecbb08b3353b150dd33e5fc5adc022c537ea70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
