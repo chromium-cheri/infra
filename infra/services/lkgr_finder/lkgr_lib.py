@@ -24,6 +24,8 @@ import xml.etree.ElementTree as xml
 
 import requests
 
+from oauth2client.service_account import ServiceAccountCredentials
+
 from infra.libs import git
 
 
@@ -133,7 +135,11 @@ class GitWrapper(object):
 MILO_JSON_ENDPOINT = (
     'https://luci-milo.appspot.com/prpc/milo.Buildbot/GetBuildbotBuildsJSON')
 
-def FetchBuilderJsonFromMilo(master, builder, limit=100): # pragma: no cover
+
+OAUTH_SCOPES = ['https://www.googleapis.com/auth/userinfo.email']
+
+def FetchBuilderJsonFromMilo(master, builder, limit=100,
+                             service_account_file=None): # pragma: no cover
   LOGGER.debug('Fetching buildbot json for %s/%s from milo', master, builder)
   body = {
       'master': master,
@@ -144,6 +150,10 @@ def FetchBuilderJsonFromMilo(master, builder, limit=100): # pragma: no cover
     'Accept': 'application/json',
     'Content-Type': 'application/json',
   }
+  if service_account_file:
+      credentials = ServiceAccountCredentials.from_json_keyfile_name(
+                service_account_file, scopes=OAUTH_SCOPES)
+      credentials.apply(headers)
 
   res = requests.post(
       MILO_JSON_ENDPOINT, headers=headers, data=json.dumps(body), timeout=60)
@@ -168,13 +178,13 @@ def FetchBuilderJson(fetch_q):
   """
   while True:
     try:
-      master_url, builder, output_builds = fetch_q.get(False)
+      master_url, builder, service_account, output_builds = fetch_q.get(False)
     except Queue.Empty:
       return
 
     try:
       builder_history = FetchBuilderJsonFromMilo(GetMasterNameFromURL(
-          master_url), builder)
+          master_url), builder, service_account_file=service_account)
       output_builds[builder] = builder_history
     except requests.exceptions.RequestException as e:
       LOGGER.error(
@@ -183,7 +193,7 @@ def FetchBuilderJson(fetch_q):
       output_builds[builder] = None
 
 
-def FetchBuildData(masters, max_threads=0):  # pragma: no cover
+def FetchBuildData(masters, max_threads=0, service_account=None):  # pragma: no cover
   """Fetch all build data about the builders in the input masters.
 
   Args:
@@ -203,7 +213,7 @@ def FetchBuildData(masters, max_threads=0):  # pragma: no cover
     master_url = master_data['base_url']
     builders = master_data['builders']
     for builder in builders:
-      fetch_q.put((master_url, builder, build_data[master]))
+      fetch_q.put((master_url, builder, service_account, build_data[master]))
   fetch_threads = set()
   if not max_threads:
     max_threads = fetch_q.qsize()
