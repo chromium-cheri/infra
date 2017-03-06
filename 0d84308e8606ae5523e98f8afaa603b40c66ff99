@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "82ed17d7_79db9d35",
+        "filename": "appengine/monorail/templates/features/hotlist-meta-part.ezt",
+        "patchSetId": 7
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2017-03-06T18:15:37Z",
+      "side": 1,
+      "message": "Submitting this form does not retain any changes to colspec or sort.   You can fix it now or track an issue for it.",
+      "revId": "0d84308e8606ae5523e98f8afaa603b40c66ff99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
