@@ -16,6 +16,24 @@
       "revId": "9fd39b8a115e6c596823840dbfa071e5db942de6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c5c37bb2_74bd2337",
+        "filename": "docker/android_devices/Dockerfile",
+        "patchSetId": 3
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1170419
+      },
+      "writtenOn": "2017-03-06T19:27:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "405fd5fd_ee8c3822",
+      "revId": "9fd39b8a115e6c596823840dbfa071e5db942de6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

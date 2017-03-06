@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "09430530_102cb747",
+        "filename": "docker/android_devices/Dockerfile",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1170419
+      },
+      "writtenOn": "2017-03-06T19:27:05Z",
+      "side": 1,
+      "message": "Whoops, you right. Only tested this as root.\n\nIt\u0027ll always be called via sudo, so I added the command to /etc/sudoers",
+      "parentUuid": "cd97a512_47291ca8",
+      "revId": "9fecbb08b3353b150dd33e5fc5adc022c537ea70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "041c6d87_a84e4eae",
         "filename": "docker/android_devices/shutdown.sh",
         "patchSetId": 1
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "17e069d0_d1d37492",
+        "filename": "docker/android_devices/shutdown.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1170419
+      },
+      "writtenOn": "2017-03-06T19:27:05Z",
+      "side": 1,
+      "message": "That makes sense, done.\n\nI just went with sigterm cause if you want to \"kill 1\" that seems like the signal you\u0027d want to use.",
+      "parentUuid": "041c6d87_a84e4eae",
+      "revId": "9fecbb08b3353b150dd33e5fc5adc022c537ea70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7eca7f81_a6ae7524",
         "filename": "docker/android_devices/start_swarm_bot.sh",
         "patchSetId": 1
@@ -47,6 +83,24 @@
       "writtenOn": "2017-03-04T02:46:03Z",
       "side": 1,
       "message": "I think this wont work... since swarming forks so many times it loses its process group or whatever and I think that job might go away.  I could be wrong though.  If that\u0027s the case, it\u0027s going to suck, but you will just have to loop through the ps tree.",
+      "revId": "9fecbb08b3353b150dd33e5fc5adc022c537ea70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3327bc81_78649bb3",
+        "filename": "docker/android_devices/start_swarm_bot.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1170419
+      },
+      "writtenOn": "2017-03-06T19:27:05Z",
+      "side": 1,
+      "message": "Yeah, I\u0027m not super sure how the \"%\" operator in bash works, but it *seems* to work properly even after the swarming bot has done its initial fork dance.\n\nThe only reason it\u0027s there is to pass along the exit code of the swarming bot, which would help a bit when debugging. If it ends up malfunctioning, I could just remove it.",
+      "parentUuid": "7eca7f81_a6ae7524",
       "revId": "9fecbb08b3353b150dd33e5fc5adc022c537ea70",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
