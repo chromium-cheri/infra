@@ -36,13 +36,8 @@
     }
 
     function generateCommonCellsForAllCategories(step_name, category, index, tests, first_failure, last_pass, rowspan) {
-      var stepLogUrl = '';
-      var stepUrl = findit.buildUrl + '/steps/' + step_name;
-      if (findit.showDebugInfo) {
-        stepLogUrl = '/waterfall/failure-log?url=' + stepUrl;
-      } else {
-        stepLogUrl = stepUrl;
-      }
+      var step = '{{master_name}}/{{builder_name}}/{{build_number}}/' + step_name;
+      var stepLogUrl = '/waterfall/failure-log?step=' + step;
       var rowString = '<td rowspan="' + rowspan + '"><a href="' + stepLogUrl + '">' + step_name + '</a></td>';
 
       rowString += '<td rowspan="' + rowspan + '">';
