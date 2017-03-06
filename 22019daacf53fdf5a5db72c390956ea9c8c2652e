@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "620be9c3_1d82de60",
+        "filename": "go/src/infra/appengine/test-results/frontend/handlers.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2017-03-06T15:35:32Z",
+      "side": 1,
+      "message": "maybe s/and/if?",
+      "range": {
+        "startLine": 58,
+        "startChar": 49,
+        "endLine": 58,
+        "endChar": 52
+      },
+      "revId": "22019daacf53fdf5a5db72c390956ea9c8c2652e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
