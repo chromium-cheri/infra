@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ab0a6485_fcc2b08c",
+        "filename": "go/src/infra/monitoring/client/client.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2017-03-06T15:27:43Z",
+      "side": 1,
+      "message": "i think has to be changed. too",
+      "range": {
+        "startLine": 174,
+        "startChar": 51,
+        "endLine": 174,
+        "endChar": 59
+      },
+      "revId": "2800913ca8537cdbb247177dc91b112622b03340",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
