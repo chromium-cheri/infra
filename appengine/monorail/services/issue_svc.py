@@ -734,6 +734,12 @@ class IssueService(object):
                  if pid != issue.project_id or local_id != issue.local_id]
     return locations
 
+  def GetIssuesReportedByUser(self, cnxn, user_id):
+    """Get all issues created by a user"""
+    # TODO: use search pipeline instead?
+    rows = self.issue_tbl.Select(cnxn, cols=['id'], reporter_id=user_id)
+    return [row[0] for row in rows]
+
   def InsertIssue(self, cnxn, issue):
     """Store the given issue in SQL.
 
