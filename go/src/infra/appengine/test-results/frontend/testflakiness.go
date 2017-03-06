@@ -68,8 +68,6 @@ const flakesQuery = `
   LIMIT
     1000;`
 
-const bqProjectID = "test-results-hrd"
-
 // Set 50 second timeout for the BigQuery queries, which leaves 10 seconds for
 // overhead before HTTP timeout. The query will actually continue to run after
 // the timeout and we wait for results in a loop.
@@ -322,6 +320,7 @@ func createBQService(aeCtx context.Context) (*bigquery.Service, error) {
 func executeBQQuery(ctx context.Context, bq *bigquery.Service, query string, params []*bigquery.QueryParameter) ([]*bigquery.TableRow, error) {
 	logging.Infof(ctx, "Executing query `%s` with params %#v", query, params)
 
+	bqProjectID := appengine.AppID(ctx)
 	useLegacySQL := false
 	request := bq.Jobs.Query(bqProjectID, &bigquery.QueryRequest{
 		TimeoutMs:       bqQueryTimeout,
