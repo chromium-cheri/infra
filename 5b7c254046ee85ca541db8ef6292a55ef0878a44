@@ -39,6 +39,23 @@
       "revId": "5b7c254046ee85ca541db8ef6292a55ef0878a44",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7f549ac6_dcd02f27",
+        "filename": "appengine/findit/waterfall/swarming_util.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 603,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2017-03-06T20:58:36Z",
+      "side": 1,
+      "message": "A dict comprehension reduces duplication:\nbot_counts \u003d {\n    k: int(content_data.get(k, 0)) for k in (\u0027busy\u0027, \u0027count\u0027, \u0027dead\u0027, \u0027quarantined\u0027)\n)\nbot_counts[\u0027available\u0027] \u003d ...\nreturn bot_counts",
+      "revId": "5b7c254046ee85ca541db8ef6292a55ef0878a44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
