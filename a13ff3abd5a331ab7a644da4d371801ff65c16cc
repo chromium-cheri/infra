@@ -1,0 +1,123 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ed4cc1fd_338b4c20",
+        "filename": "appengine/monorail/features/banspammer.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2017-03-07T18:34:20Z",
+      "side": 1,
+      "message": "Please add blank line above.",
+      "revId": "a13ff3abd5a331ab7a644da4d371801ff65c16cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "08db244f_d79055bb",
+        "filename": "appengine/monorail/features/banspammer.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2017-03-07T18:34:20Z",
+      "side": 1,
+      "message": "Needed?  Also, check the other imports, like csv.  I typically like to keep logging, even if that one is not used.",
+      "revId": "a13ff3abd5a331ab7a644da4d371801ff65c16cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b777d76c_b2acf854",
+        "filename": "appengine/monorail/features/banspammer.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2017-03-07T18:34:20Z",
+      "side": 1,
+      "message": "Please rename this variable to clarify that it is an ID.",
+      "revId": "a13ff3abd5a331ab7a644da4d371801ff65c16cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a87f9dbd_f47b7468",
+        "filename": "appengine/monorail/features/banspammer.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2017-03-07T18:34:20Z",
+      "side": 1,
+      "message": "This might be better as a subclass of framework/jsonfeed.py InternalTask.  Then you can inherit the CHECK_SECURITY_TOKEN line.",
+      "revId": "a13ff3abd5a331ab7a644da4d371801ff65c16cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "832eca24_560cc666",
+        "filename": "appengine/monorail/services/issue_svc.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 739,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2017-03-07T18:34:20Z",
+      "side": 1,
+      "message": "Trailing whitespace.",
+      "revId": "a13ff3abd5a331ab7a644da4d371801ff65c16cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e33942e5_cc7df8c0",
+        "filename": "appengine/monorail/services/issue_svc.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 743,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2017-03-07T18:34:20Z",
+      "side": 1,
+      "message": "If this is returning IDs, the name and docstring should say \"ID\".",
+      "revId": "a13ff3abd5a331ab7a644da4d371801ff65c16cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b0f28bc2_ed4b80d3",
+        "filename": "appengine/monorail/templates/sitewide/user-profile-page.ezt",
+        "patchSetId": 3
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2017-03-07T18:34:20Z",
+      "side": 1,
+      "message": "To avoid opportunity for mistaken clicks, let\u0027s not serve this form if the viewed user has any role in any project.\n\nAlso, we need at least an \"are you sure?\" dialog for this.",
+      "revId": "a13ff3abd5a331ab7a644da4d371801ff65c16cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
