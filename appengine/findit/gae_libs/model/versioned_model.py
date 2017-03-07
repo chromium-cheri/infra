@@ -15,6 +15,8 @@ from google.appengine.api import datastore_errors
 from google.appengine.ext import ndb
 from google.appengine.runtime import apiproxy_errors
 
+from gae_libs.model.group_model import GroupModel
+
 
 class _GroupRoot(ndb.Model):
   """Root entity of a group to support versioned children."""
@@ -23,7 +25,7 @@ class _GroupRoot(ndb.Model):
   current = ndb.IntegerProperty(indexed=False, default=0)
 
 
-class VersionedModel(ndb.Model):
+class VersionedModel(GroupModel):
   """A model that supports versioning.
 
   Subclasses will automatically be versioned. To create the first instance of a
@@ -42,7 +44,15 @@ class VersionedModel(ndb.Model):
     return self.key.integer_id() or 0 if self.key else 0
 
   @classmethod
-  def Create(cls, key=None):
+  def _RootBaseModel(cls):
+    return _GroupRoot
+
+  @classmethod
+  def _GetRootKey(cls, root_id=None):
+    return ndb.Key(cls._GetRootModel(), root_id if root_id is not None else 1)
+
+  @classmethod
+  def Create(cls, root_id=None, key_id=0):
     """Creates an instance of cls that is to become the first version.
 
     The calling function of Create() should be responsible first for checking
@@ -57,7 +67,7 @@ class VersionedModel(ndb.Model):
         to be committed to the datastore Save() would need to be called on the
         instance returned by this method.
     """
-    return cls(key=ndb.Key(cls, 0, parent=cls._GetRootKey(key)))
+    return cls(key=ndb.Key(cls, key_id, parent=cls._GetRootKey(root_id)))
 
   @classmethod
   def GetVersion(cls, key=None, version=None):
@@ -145,20 +155,3 @@ class VersionedModel(ndb.Model):
           # return that version's key and False indicating this call to Save()
           # was not responsible for creating it.
           return self.key, False
-
-  @classmethod
-  def _GetRootModel(cls):
-    """Returns a root model that can be used for versioned entities."""
-    root_model_name = '%sRoot' % cls.__name__
-
-    class _RootModel(_GroupRoot):
-
-      @classmethod
-      def _get_kind(cls):
-        return root_model_name
-
-    return _RootModel
-
-  @classmethod
-  def _GetRootKey(cls, key=None):
-    return ndb.Key(cls._GetRootModel(), key if key is not None else 1)

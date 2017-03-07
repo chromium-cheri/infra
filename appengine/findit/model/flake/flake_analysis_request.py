@@ -101,7 +101,7 @@ class FlakeAnalysisRequest(VersionedModel):
   # Arguments number differs from overridden method - pylint: disable=W0221
   @classmethod
   def Create(cls, name, is_step, bug_id):
-    instance = super(cls, FlakeAnalysisRequest).Create(key=name)
+    instance = super(cls, FlakeAnalysisRequest).Create(root_id=name)
     instance.name = name
     instance.is_step = is_step
     instance.bug_id = bug_id
