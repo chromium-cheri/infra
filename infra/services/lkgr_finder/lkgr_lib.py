@@ -7,13 +7,14 @@
 # pylint: disable=line-too-long
 # pylint: disable=unused-argument
 
+import Queue
 import ast
 import base64
 import datetime
+import httplib2
 import json
 import logging
 import os
-import Queue
 import re
 import smtplib
 import socket
@@ -21,8 +22,6 @@ import subprocess
 import sys
 import threading
 import xml.etree.ElementTree as xml
-
-import requests
 
 import infra_libs
 from infra.libs import git
@@ -149,14 +148,14 @@ def FetchBuilderJsonFromMilo(master, builder, limit=100,
     'Accept': 'application/json',
     'Content-Type': 'application/json',
   }
+  http = httplib2.Http(timeout=300)
   if service_account_file:
-      credentials = infra_libs.get_signed_jwt_assertion_credentials(
+      creds = infra_libs.get_signed_jwt_assertion_credentials(
                 service_account_file, scope=OAUTH_SCOPES)
-      token = credentials._generate_assertion()
-      headers['Authorization'] = 'Bearer ' + token
+      creds.authorize(http)
 
-  res = requests.post(
-      MILO_JSON_ENDPOINT, headers=headers, data=json.dumps(body), timeout=60)
+  res = http.request(
+      MILO_JSON_ENDPOINT, method='POST', body=json.dumps(body))
   # Strip off jsonp header.
   data = json.loads(res.text[4:])
   return [
