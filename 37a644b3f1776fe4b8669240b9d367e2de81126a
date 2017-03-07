@@ -22,6 +22,30 @@
       "revId": "37a644b3f1776fe4b8669240b9d367e2de81126a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6e424e85_9248d4af",
+        "filename": "appengine/findit/handlers/failure_log.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-03-07T02:19:37Z",
+      "side": 1,
+      "message": "It\u0027s actually the opposite: admin users will see cached log while other users will see buildbot stdio.\n\nI\u0027m fine with show cached log to all users",
+      "parentUuid": "5357b91e_3e53da95",
+      "range": {
+        "startLine": 49,
+        "startChar": 20,
+        "endLine": 49,
+        "endChar": 39
+      },
+      "revId": "37a644b3f1776fe4b8669240b9d367e2de81126a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
