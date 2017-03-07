@@ -73,6 +73,30 @@
     },
     {
       "key": {
+        "uuid": "c1bae772_af9386f5",
+        "filename": "appengine/findit/crash/loglinear/changelist_classifier.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1143925
+      },
+      "writtenOn": "2017-03-07T18:49:57Z",
+      "side": 1,
+      "message": "Changed back to LogZeroish as discussed.",
+      "parentUuid": "6b1f724c_6f539e65",
+      "range": {
+        "startLine": 125,
+        "startChar": 18,
+        "endLine": 125,
+        "endChar": 34
+      },
+      "revId": "3c9b0225cf6e13f429a785391c11f6fc6febe1d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d3683d31_c971b6ea",
         "filename": "appengine/findit/crash/loglinear/changelist_features/min_distance.py",
         "patchSetId": 7
@@ -93,6 +117,30 @@
       "revId": "3c9b0225cf6e13f429a785391c11f6fc6febe1d3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6f483847_42b31383",
+        "filename": "appengine/findit/crash/loglinear/changelist_features/min_distance.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1143925
+      },
+      "writtenOn": "2017-03-07T18:49:57Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "d3683d31_c971b6ea",
+      "range": {
+        "startLine": 185,
+        "startChar": 27,
+        "endLine": 185,
+        "endChar": 30
+      },
+      "revId": "3c9b0225cf6e13f429a785391c11f6fc6febe1d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -142,6 +190,30 @@
     },
     {
       "key": {
+        "uuid": "9c66e370_4aeb8560",
+        "filename": "appengine/findit/crash/loglinear/changelist_features/top_frame_index.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1143925
+      },
+      "writtenOn": "2017-03-07T18:49:57Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "345bb69d_782792b5",
+      "range": {
+        "startLine": 70,
+        "startChar": 34,
+        "endLine": 70,
+        "endChar": 35
+      },
+      "revId": "3c9b0225cf6e13f429a785391c11f6fc6febe1d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f321da0c_16956c09",
         "filename": "appengine/findit/crash/loglinear/changelist_features/top_frame_index.py",
         "patchSetId": 7
@@ -153,6 +225,30 @@
       "writtenOn": "2017-03-02T18:51:43Z",
       "side": 1,
       "message": "Ditto what I said before about the name \"epsilon\" and about the fact that ``LinearlyScaled`` never returns negative values.",
+      "range": {
+        "startLine": 82,
+        "startChar": 18,
+        "endLine": 82,
+        "endChar": 26
+      },
+      "revId": "3c9b0225cf6e13f429a785391c11f6fc6febe1d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c774860d_cf700680",
+        "filename": "appengine/findit/crash/loglinear/changelist_features/top_frame_index.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1143925
+      },
+      "writtenOn": "2017-03-07T18:49:57Z",
+      "side": 1,
+      "message": "It is better way to determine whether value is 0 than \"value \u003d\u003d 0.0\" :)",
+      "parentUuid": "f321da0c_16956c09",
       "range": {
         "startLine": 82,
         "startChar": 18,
@@ -188,6 +284,30 @@
     },
     {
       "key": {
+        "uuid": "49589462_40961d3d",
+        "filename": "appengine/findit/crash/loglinear/changelist_features/touch_crashed_directory.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1143925
+      },
+      "writtenOn": "2017-03-07T18:49:57Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "0d1e4804_d23d5212",
+      "range": {
+        "startLine": 84,
+        "startChar": 34,
+        "endLine": 84,
+        "endChar": 37
+      },
+      "revId": "3c9b0225cf6e13f429a785391c11f6fc6febe1d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4f5b90d0_c98cae2e",
         "filename": "appengine/findit/crash/loglinear/changelist_features/touch_crashed_directory.py",
         "patchSetId": 7
@@ -211,6 +331,30 @@
     },
     {
       "key": {
+        "uuid": "7bb32d98_f4c8eac6",
+        "filename": "appengine/findit/crash/loglinear/changelist_features/touch_crashed_directory.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1143925
+      },
+      "writtenOn": "2017-03-07T18:49:57Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "4f5b90d0_c98cae2e",
+      "range": {
+        "startLine": 109,
+        "startChar": 16,
+        "endLine": 109,
+        "endChar": 19
+      },
+      "revId": "3c9b0225cf6e13f429a785391c11f6fc6febe1d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fe165bd1_91fff4ab",
         "filename": "appengine/findit/crash/loglinear/changelist_features/touch_crashed_file.py",
         "patchSetId": 7
@@ -222,6 +366,30 @@
       "writtenOn": "2017-03-02T18:51:43Z",
       "side": 1,
       "message": "Is this used anywhere?",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 8
+      },
+      "revId": "3c9b0225cf6e13f429a785391c11f6fc6febe1d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "13667445_f708b5cf",
+        "filename": "appengine/findit/crash/loglinear/changelist_features/touch_crashed_file.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1143925
+      },
+      "writtenOn": "2017-03-07T18:49:57Z",
+      "side": 1,
+      "message": "No. Deleted.",
+      "parentUuid": "fe165bd1_91fff4ab",
       "range": {
         "startLine": 11,
         "startChar": 0,
@@ -254,6 +422,30 @@
       "revId": "3c9b0225cf6e13f429a785391c11f6fc6febe1d3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1225bf16_b1785de5",
+        "filename": "appengine/findit/crash/loglinear/test/changelist_classifier_test.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1143925
+      },
+      "writtenOn": "2017-03-07T18:49:57Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "abd97a8c_ca443917",
+      "range": {
+        "startLine": 178,
+        "startChar": 34,
+        "endLine": 178,
+        "endChar": 37
+      },
+      "revId": "3c9b0225cf6e13f429a785391c11f6fc6febe1d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
