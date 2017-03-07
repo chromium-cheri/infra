@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "34bce222_f76df84b",
+        "filename": "go/src/infra/tools/kitchen/cook_logdog.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 423,
+      "author": {
+        "id": 1185014
+      },
+      "writtenOn": "2017-03-07T22:11:45Z",
+      "side": 1,
+      "message": "this sentence looks weird",
+      "revId": "f5cad7fd0e1a0ce33f3ad174582695f130eab70b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "81a89708_56ac20b0",
+        "filename": "go/src/infra/tools/kitchen/cook_logdog_posix.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1185014
+      },
+      "writtenOn": "2017-03-07T22:11:45Z",
+      "side": 1,
+      "message": "this sentence looks weird",
+      "revId": "f5cad7fd0e1a0ce33f3ad174582695f130eab70b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "748119dc_26c5f79a",
+        "filename": "go/src/infra/tools/kitchen/cook_logdog_windows.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1185014
+      },
+      "writtenOn": "2017-03-07T22:11:45Z",
+      "side": 1,
+      "message": "this too",
+      "revId": "f5cad7fd0e1a0ce33f3ad174582695f130eab70b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
