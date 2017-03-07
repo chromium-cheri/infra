@@ -105,6 +105,24 @@
       "revId": "9df7785bebd5deb4e14e296e997b5dd006432cb4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9772400a_ddbad964",
+        "filename": "infra/services/android_docker/containers.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1170419
+      },
+      "writtenOn": "2017-03-07T01:36:04Z",
+      "side": 1,
+      "message": "\u003e What are do you want to get from /etc/chrome-infra exactly? Maybe linking just /etc/chrome-infra/ts-mon.json will be enough?\n\nYeah, I\u0027m pretty sure I just need ts-mon.json. Mounted that file only.\n\n\u003e There\u0027s also machine-service-account.json there:\n\u003e 1. It\u0027s actually not that critical. It is widely deployed everywhere, so nothing really sensitive is using it.\n\u003e 2. It is root-readable only. I don\u0027t know docker, but I assume the processes inside the container won\u0027t be able tor read it.\n\nKk, sounds like I don\u0027t need it. And Docker does have root access, but most everything in it runs as chrome-bot, so it\u0027d be really useless in there.",
+      "parentUuid": "8bd07af1_3b720311",
+      "revId": "9df7785bebd5deb4e14e296e997b5dd006432cb4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
