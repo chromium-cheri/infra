@@ -69,6 +69,24 @@
       "revId": "9df7785bebd5deb4e14e296e997b5dd006432cb4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2943a6e6_8dad6ade",
+        "filename": "infra/services/android_docker/containers.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1117044
+      },
+      "writtenOn": "2017-03-07T00:53:55Z",
+      "side": 1,
+      "message": "ask @vadimsh",
+      "parentUuid": "66784f3a_d074de34",
+      "revId": "9df7785bebd5deb4e14e296e997b5dd006432cb4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
