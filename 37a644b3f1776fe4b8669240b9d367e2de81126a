@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5357b91e_3e53da95",
+        "filename": "appengine/findit/handlers/failure_log.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-03-07T00:56:35Z",
+      "side": 1,
+      "message": "Hm, why not just use those cached within Findit ndb?\nI don\u0027t see a necessity to query logdog here.\n\nIIRC, the link was pointing to the buildbot stdio for admin users; but pointing to /failure-log in Findit for all other users no matter login or not.",
+      "range": {
+        "startLine": 49,
+        "startChar": 20,
+        "endLine": 49,
+        "endChar": 39
+      },
+      "revId": "37a644b3f1776fe4b8669240b9d367e2de81126a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
