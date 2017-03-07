@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3e565903_b5dbcc3a",
+        "filename": "appengine/chromium_try_flakes/templates/index.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2017-03-07T16:15:11Z",
+      "side": 1,
+      "message": "just \"or\" is enough. YOu aren\u0027t supporting \"x AND y\".",
+      "range": {
+        "startLine": 36,
+        "startChar": 48,
+        "endLine": 36,
+        "endChar": 51
+      },
+      "revId": "2d34a238d387a2cf1edd62bf5b6c22dbbb328969",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
