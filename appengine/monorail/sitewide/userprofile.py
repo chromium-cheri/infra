@@ -79,9 +79,13 @@ class UserProfile(servlet.Servlet):
 
     can_ban = permissions.CanBan(mr, self.services)
     ban_token = None
+    ban_spammer_token = None
     if mr.auth.user_id and can_ban:
       form_token_path = mr.request.path + 'ban.do'
       ban_token = xsrf.GenerateToken(mr.auth.user_id, form_token_path)
+      form_token_path = mr.request.path + 'banSpammer.do'
+      ban_spammer_token = xsrf.GenerateToken(mr.auth.user_id, form_token_path)
+
 
     page_data = {
         'user_tab_mode': 'st2',
@@ -114,7 +118,8 @@ class UserProfile(servlet.Servlet):
         'last_bounce_str': last_bounce_str,
         'vacation_message': viewed_user.vacation_message,
         'can_ban': ezt.boolean(can_ban),
-        'ban_token': ban_token
+        'ban_token': ban_token,
+        'ban_spammer_token': ban_spammer_token
         }
 
     settings = framework_helpers.UserSettings.GatherUnifiedSettingsPageData(
