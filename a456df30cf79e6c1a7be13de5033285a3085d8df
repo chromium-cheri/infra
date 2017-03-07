@@ -16,6 +16,24 @@
       "revId": "a456df30cf79e6c1a7be13de5033285a3085d8df",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b92dd4c5_e289635f",
+        "filename": "go/src/infra/monitoring/client/client.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-03-07T15:29:53Z",
+      "side": 1,
+      "message": "Same story here. I\u0027d be glad to do it, but I don\u0027t think I\u0027ll find time for this soon. Can you please file a bug to make sure this is not forgotten?",
+      "parentUuid": "58490a0a_5af4dbde",
+      "revId": "a456df30cf79e6c1a7be13de5033285a3085d8df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
