@@ -6,7 +6,9 @@
 package common
 
 import (
+	"encoding/json"
 	"errors"
+	"fmt"
 	"net/http"
 	"strings"
 
@@ -14,11 +16,15 @@ import (
 
 	"google.golang.org/appengine"
 
+	"github.com/golang/protobuf/jsonpb"
 	"github.com/golang/protobuf/proto"
 	ds "github.com/luci/gae/service/datastore"
 	"github.com/luci/gae/service/info"
+	isolateservice "github.com/luci/luci-go/common/api/isolate/isolateservice/v1"
 	"github.com/luci/luci-go/appengine/gaeauth/server"
 	"github.com/luci/luci-go/appengine/gaemiddleware"
+	"github.com/luci/luci-go/common/isolated"
+	"github.com/luci/luci-go/common/isolatedclient"
 	"github.com/luci/luci-go/common/logging"
 	"github.com/luci/luci-go/grpc/prpc"
 	"github.com/luci/luci-go/server/auth"
@@ -42,6 +48,9 @@ const (
 
 	// TrackerQueue specified the name of the tracker task queue.
 	TrackerQueue = "tracker-queue"
+
+	// IsolateDevServerURL specified the URL to the Isolate dev server.
+	IsolateDevServerURL = "https://isolateserver-dev.appspot.com"
 )
 
 // TODO(emso): Use string IDs every where and use a ID translation scheme between
@@ -338,4 +347,131 @@ func (*LuciConfigProvider) GetProjectConfig(c context.Context, p string) (*trici
 			},
 		},
 	}, nil
+}
+
+// Isolator defines the interface to the isolate server.
+//
+// The interface is tuned to the needs of Tricium and Tricium data.
+type Isolator interface {
+	// IsolateGitFileDetails isolates Git file details based on the corresponding Tricium data type definition.
+	//
+	// The Git file details data type should be isolated with the following path tricium/data/git_file_details.json
+	// and the following data format:
+	// {
+	//   platforms: 0 -- for ANY platform
+	//   repository: gitRepo
+	//   ref: gitRef
+	//   path: paths[0]
+	//   path: paths[1]
+	//   ...
+	// }
+	// Note that this isolate has not command and includes no other isolates.
+	IsolateGitFileDetails(c context.Context, project, gitRepo, gitRef string, paths []string) (string, error)
+
+	// IsolateWorker isolates the provided worker.
+	//
+	// The provided isolated input hash is included in the worker isolate.
+	// The command of the worker is used as the command of the worker isolate.
+	IsolateWorker(c context.Context, worker *admin.Worker, isolatedInput string) (string, error)
+}
+
+// IsolatedServer represents an Isolateserver server instance.
+type IsolateServer struct{}
+
+// IsolateGitFileDetails isolates git file details, see the Isolator interface.
+func (*IsolateServer) IsolateGitFileDetails(c context.Context, project, gitRepo, gitRef string, paths []string) (string, error) {
+	chunks := make([]*isoChunk, 1)
+	mode := 0444
+
+	// Create Git file details chunk.
+	gitDetailsData, err := (&jsonpb.Marshaler{}).MarshalToString(&tricium.Data_GitFileDetails{
+		Platforms:  0,
+		Repository: gitRepo,
+		Ref:        gitRef,
+		Path:       paths,
+	})
+	if err != nil {
+		return "", fmt.Errorf("failed to marshal git file details to JSON: %v", err)
+	}
+	gitDetailsSize := int64(len(gitDetailsData))
+	chunks[0] = &isoChunk{
+		data: []byte(gitDetailsData),
+		isIso: false,
+	}
+	chunks[0].file = &isolated.File{
+		Digest: isolated.HashBytes(chunks[0].data),
+		Mode:   &mode,
+		Size:   &gitDetailsSize,
+	}
+
+	// Create isolate chunk.
+	iso := isolated.New()
+	iso.Files["tricium/data/git_file_details.json"] = *chunks[0].file
+	isoData, err := json.Marshal(iso)
+	if err != nil {
+		return "", fmt.Errorf("failed to marshal git file details isolate: %v", err)
+	}
+	isoSize := int64(len(isoData))
+	chunks[1].data = []byte(isoData)
+	chunks[1].isIso = true
+	chunks[1].file = &isolated.File{
+		Digest: isolated.HashBytes(chunks[1].data),
+		Mode:   &mode,
+		Size:   &isoSize,
+	}
+
+	// Isolate chunks.
+	if err := isolateChunks(c, chunks); err != nil {
+		return "", fmt.Errorf("failed to isolate chunks: %v", err)
+	}
+
+	// Return isolate hash.
+	return string(chunks[1].file.Digest), nil
+}
+
+func IsolateWorker(c context.Context, worker *admin.Worker, isolatedInput string) (string, error) {
+	return "hjsafjhdsak", nil
+}
+
+func isolateChunks(c context.Context, chunks []*isoChunk) error {
+	// Check presence of isolated files.
+	dgsts := make([]*isolateservice.HandlersEndpointsV1Digest, len(chunks))
+	for i, chnk := range chunks {
+		dgsts[i] = &isolateservice.HandlersEndpointsV1Digest{
+			Digest:     string(chnk.file.Digest),
+			Size:       *chnk.file.Size,
+			IsIsolated: chnk.isIso,
+		}
+	}
+	authTransport, err := auth.GetRPCTransport(c, auth.AsSelf)
+	if err != nil {
+		return fmt.Errorf("failed to setup auth transport for isolate client: %v", err)
+	}
+	anonTransport, err := auth.GetRPCTransport(c, auth.NoAuth)
+	if err != nil {
+		return fmt.Errorf("failed to setup anonymous transport for isolate client: %v", err)
+	}
+	// TODO(emso): Add check of devserver/dev instance or prod and select isolate server accordingly.
+	isoClient := isolatedclient.New(&http.Client{Transport: anonTransport}, &http.Client{Transport: authTransport},
+		IsolateDevServerURL, isolatedclient.DefaultNamespace, nil, nil)
+	states, err := isoClient.Contains(c, dgsts)
+	if err != nil {
+		return fmt.Errorf("failed to check isolate contains: %v", err)
+	}
+
+	// Push chunks not already present.
+	for i, st := range states {
+		if st != nil {
+			if err := isoClient.Push(c, st, isolatedclient.NewBytesSource(chunks[i].data)); err != nil {
+				return fmt.Errorf("failed to push isolate: %v", err)
+			}
+		}
+	}
+	return nil
+}
+
+type isoChunk struct {
+	data  []byte
+	isIso bool
+	file  *isolated.File
 }
