@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b2b10663_eab0f39a",
+        "filename": "appengine/findit/handlers/try_job_dashboard.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-03-07T22:45:17Z",
+      "side": 1,
+      "message": "It can be simplified to\nfor k in (\u0027start_time\u0027, \u0027end_time\u0027, \u0027end_time\u0027, \u0027request_time\u0027):\n  display_data[k] \u003d time_util.FormatDatetime(display_data[k])",
+      "range": {
+        "startLine": 57,
+        "startChar": 0,
+        "endLine": 64,
+        "endChar": 35
+      },
+      "revId": "6f4c869ef932805e1a2e1276b3d1d54c90aec9c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
