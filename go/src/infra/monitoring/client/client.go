@@ -636,7 +636,9 @@ func (hc *trackingHTTPClient) getText(ctx context.Context, url string) (ret stri
 		ret = string(b)
 		length = resp.ContentLength
 
-		logging.Infof(ctx, "Fetched(%d) text: %s", resp.StatusCode, url)
+		if resp.StatusCode != 200 {
+			logging.Infof(ctx, "Fetched(%d) text: %s", resp.StatusCode, url)
+		}
 		return length, err
 	})
 	return ret, status, nil
