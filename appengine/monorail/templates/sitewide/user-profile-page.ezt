@@ -259,6 +259,13 @@
   </div>
 
  </form>
+
+ <form action="banSpammer.do" method="POST">
+  <input type="hidden" name="token" value="[ban_spammer_token]">
+  <input type="hidden" name="banned" value="True">
+  <input type="hidden" size="50" name="banned_reason" id="banned_reason" value="Spam">
+  <input type="submit" name="banSpammerButton" value="Ban this user as a spammer">
+ </form>
 [end]
 
 [if-any perms._EditOtherUsers]
