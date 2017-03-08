@@ -8,6 +8,8 @@ import json
 import webapp2
 
 from handlers import try_job_dashboard
+from model.flake.flake_try_job import FlakeTryJob
+from model.flake.flake_try_job_data import FlakeTryJobData
 from model.wf_try_job import WfTryJob
 from model.wf_try_job_data import WfTryJobData
 
@@ -118,6 +120,18 @@ class TryJobDashboardTest(testing.AppengineTestCase):
     }
     try_job_completed.put()
 
+    flake_try_job_completed = FlakeTryJobData.Create(4)
+    flake_try_job_completed.try_job_key = FlakeTryJob.Create(
+        'm', 'b', 's', 't', 'a1b2c3d4').key
+    flake_try_job_completed.start_time = datetime(2016, 5, 4, 0, 0, 1)
+    flake_try_job_completed.request_time = datetime(2016, 5, 4, 0, 0, 0)
+    flake_try_job_completed.end_time = datetime(2016, 5, 4, 0, 0, 2)
+    flake_try_job_completed.try_job_url = 'url4'
+    flake_try_job_completed.last_buildbucket_response = {
+        'status': 'COMPLETED'
+    }
+    flake_try_job_completed.put()
+
     expected_try_job_in_progress_display_data = {
         'master_name': 'm',
         'builder_name': 'b',
@@ -151,6 +165,16 @@ class TryJobDashboardTest(testing.AppengineTestCase):
         'last_buildbucket_response': '{"status": "COMPLETED"}'
     }
 
+    expected_flake_try_job_completed_display_data = {
+        'master_name': 'm',
+        'builder_name': 'b',
+        'try_job_type': 'flake',
+        'request_time': '2016-05-04 00:00:00 UTC',
+        'try_job_url': 'url4',
+        'last_buildbucket_response': '{"status": "COMPLETED"}',
+        'git_hash': 'a1b2c3d4'
+    }
+
     response = self.test_app.get(
         '/try-job-dashboard?format=json&start_date=2016-05-03')
     response_data = response.json_body
@@ -167,5 +191,6 @@ class TryJobDashboardTest(testing.AppengineTestCase):
         [expected_try_job_with_error_display_data],
         try_jobs_with_error)
     self.validateTryJobDisplayData(
-        [expected_try_job_completed_display_data],
+        [expected_try_job_completed_display_data,
+         expected_flake_try_job_completed_display_data],
         successfully_completed_try_jobs)
