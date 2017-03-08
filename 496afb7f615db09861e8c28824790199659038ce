@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "73ebf40b_1490e0c7",
+        "filename": "appengine/findit/waterfall/process_flake_swarming_task_result_pipeline.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-03-08T23:58:58Z",
+      "side": 1,
+      "message": "Yes you\u0027re right.\n\nI have added the docstring.",
+      "parentUuid": "12730476_648d33b3",
+      "range": {
+        "startLine": 24,
+        "startChar": 6,
+        "endLine": 24,
+        "endChar": 32
+      },
+      "revId": "496afb7f615db09861e8c28824790199659038ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e35651a9_aa88d79f",
         "filename": "appengine/findit/waterfall/trigger_base_swarming_task_pipeline.py",
         "patchSetId": 2
@@ -45,6 +69,30 @@
       "revId": "496afb7f615db09861e8c28824790199659038ce",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "042df529_fe1d946a",
+        "filename": "appengine/findit/waterfall/trigger_base_swarming_task_pipeline.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-03-08T23:58:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e35651a9_aa88d79f",
+      "range": {
+        "startLine": 223,
+        "startChar": 14,
+        "endLine": 223,
+        "endChar": 21
+      },
+      "revId": "496afb7f615db09861e8c28824790199659038ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
