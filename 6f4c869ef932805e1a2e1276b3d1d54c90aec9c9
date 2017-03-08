@@ -22,6 +22,30 @@
       "revId": "6f4c869ef932805e1a2e1276b3d1d54c90aec9c9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fd5a8363_793b8f08",
+        "filename": "appengine/findit/handlers/try_job_dashboard.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-03-08T07:55:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b2b10663_eab0f39a",
+      "range": {
+        "startLine": 57,
+        "startChar": 0,
+        "endLine": 64,
+        "endChar": 35
+      },
+      "revId": "6f4c869ef932805e1a2e1276b3d1d54c90aec9c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
