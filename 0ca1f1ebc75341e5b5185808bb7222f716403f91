@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7929a3c1_1f3e0ea6",
+        "filename": "appengine/findit/waterfall/flake/update_flake_bug_pipeline.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-03-08T22:05:10Z",
+      "side": 1,
+      "message": "nit: welcome",
+      "revId": "0ca1f1ebc75341e5b5185808bb7222f716403f91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "acf6a357_2c7ce822",
+        "filename": "appengine/findit/waterfall/flake/update_flake_bug_pipeline.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-03-08T22:05:10Z",
+      "side": 1,
+      "message": "nit: Findit found the flake started in build %s ...\"",
+      "revId": "0ca1f1ebc75341e5b5185808bb7222f716403f91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
