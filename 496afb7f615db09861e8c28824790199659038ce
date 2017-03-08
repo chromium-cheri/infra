@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "12730476_648d33b3",
+        "filename": "appengine/findit/waterfall/process_flake_swarming_task_result_pipeline.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-03-08T23:50:53Z",
+      "side": 1,
+      "message": "Do I understand correctly that nothing change here and the code was simply factored out so that we could call this from the \"missing step clause\"?\n\nIf so, I would just add a one-line docstring or comment saying what this does",
+      "range": {
+        "startLine": 24,
+        "startChar": 6,
+        "endLine": 24,
+        "endChar": 32
+      },
+      "revId": "496afb7f615db09861e8c28824790199659038ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e35651a9_aa88d79f",
+        "filename": "appengine/findit/waterfall/trigger_base_swarming_task_pipeline.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-03-08T23:50:53Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this be declared as a constant somewhere?",
+      "range": {
+        "startLine": 223,
+        "startChar": 14,
+        "endLine": 223,
+        "endChar": 21
+      },
+      "revId": "496afb7f615db09861e8c28824790199659038ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
