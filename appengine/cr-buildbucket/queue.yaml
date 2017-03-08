@@ -3,3 +3,6 @@ queue:
 - name: backend-default
   target: backend
   rate: 100/s
+- name: backfill-tag-index
+  target: backend
+  rate: 100/s
