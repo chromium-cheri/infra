@@ -72,6 +72,21 @@ class ProcessBaseSwarmingTaskResultPipeline(BasePipeline):
   def _MonitorSwarmingTask(self, task_id, *call_args):
     """Monitors the swarming task and waits for it to complete."""
     assert task_id
+
+    step_name_no_platform = None
+    task = self._GetSwarmingTask(*call_args)
+
+    if task_id == 'no_task':  # pragma: no branch
+      # The task is for flake analysis, but the step didn't exist in checked
+      # build, so skip this swarming task.
+      task.task_id = None
+      task.status = analysis_status.SKIPPED
+      task.put()
+      self._UpdateMasterFlakeAnalysis(
+          *call_args, pass_rate=-1, flake_swarming_task=task)
+      print 'here'
+      return step_name_no_platform
+
     timeout_hours = waterfall_config.GetSwarmingSettings().get(
         'task_timeout_hours')
     deadline = time.time() + timeout_hours * 60 * 60
@@ -79,8 +94,6 @@ class ProcessBaseSwarmingTaskResultPipeline(BasePipeline):
         'server_query_interval_seconds')
     task_started = False
     task_completed = False
-    step_name_no_platform = None
-    task = self._GetSwarmingTask(*call_args)
 
     while not task_completed:
       data, error = swarming_util.GetSwarmingTaskResultById(
