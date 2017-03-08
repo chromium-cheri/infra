@@ -38,7 +38,7 @@ func (*trackerServer) WorkerDone(c context.Context, req *admin.WorkerDoneRequest
 }
 
 func workerDone(c context.Context, req *admin.WorkerDoneRequest) error {
-	logging.Infof(c, "[tracker] Worker done (run ID: %s, worker: %s)", req.RunId, req.Worker)
+	logging.Infof(c, "[tracker] Worker done (run ID: %d, worker: %s)", req.RunId, req.Worker)
 	runKey, analyzerKey, workerKey := createKeys(c, req.RunId, req.Worker)
 	// Prepare to update worker state.
 	worker := &track.WorkerInvocation{

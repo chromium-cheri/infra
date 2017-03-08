@@ -47,6 +47,22 @@ func (*mockConfigProvider) ReadConfigForRun(c context.Context, runID int64) (*ad
 	}, nil
 }
 
+type mockSwarmingAPI struct {
+}
+
+func (*mockSwarmingAPI) trigger(c context.Context, worker *admin.Worker, workerIsolate, pubsubUserdata, pubsubTopic string) (string, error) {
+	return "abcdefg", nil
+}
+
+type mockIsolator struct{}
+
+func (*mockIsolator) IsolateGitFileDetails(c context.Context, project, gitRepo, gitRef string, paths []string) (string, error) {
+	return "abcedfg", nil
+}
+func (*mockIsolator) IsolateWorker(c context.Context, worker *admin.Worker, inputIsolate string) (string, error) {
+	return "hkhjfkdshfk", nil
+}
+
 func TestTriggerRequest(t *testing.T) {
 	Convey("Test Environment", t, func() {
 		tt := &trit.Testing{}
@@ -57,7 +73,7 @@ func TestTriggerRequest(t *testing.T) {
 			err := trigger(ctx, &admin.TriggerRequest{
 				RunId:  runID,
 				Worker: "Hello",
-			}, &mockConfigProvider{})
+			}, &mockConfigProvider{}, &mockSwarmingAPI{}, &mockIsolator{})
 			So(err, ShouldBeNil)
 			Convey("Enqueues track request", func() {
 				So(len(tq.GetTestable(ctx).GetScheduledTasks()[common.TrackerQueue]), ShouldEqual, 1)
