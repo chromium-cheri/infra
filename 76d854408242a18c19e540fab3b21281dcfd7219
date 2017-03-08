@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ccc0febd_b9cfff22",
+        "filename": "appengine/cr-buildbucket/service.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 813,
+      "author": {
+        "id": 1185014
+      },
+      "writtenOn": "2017-03-08T23:40:33Z",
+      "side": 1,
+      "message": "buildbot sends at most 25 build ids in a batch",
+      "revId": "76d854408242a18c19e540fab3b21281dcfd7219",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
