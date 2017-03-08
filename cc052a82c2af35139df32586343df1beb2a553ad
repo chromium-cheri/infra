@@ -48,6 +48,29 @@
     },
     {
       "key": {
+        "uuid": "2f0e5731_df56fd78",
+        "filename": "appengine/findit/util_scripts/get_predator_component_config.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1136109
+      },
+      "writtenOn": "2017-03-08T21:54:54Z",
+      "side": 1,
+      "message": "Think it a bit more, defaultdict(lambda: defaultdict(list)) may not be a good idea, we should just use \"defaultdict(dict)\", since only \"dir\" is a list, \u0027component\u0027, \u0027team\u0027, \u0027function\u0027 are just string.",
+      "range": {
+        "startLine": 64,
+        "startChar": 39,
+        "endLine": 64,
+        "endChar": 50
+      },
+      "revId": "cc052a82c2af35139df32586343df1beb2a553ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "79be88b5_e4db5258",
         "filename": "appengine/findit/util_scripts/get_predator_component_config.py",
         "patchSetId": 1
@@ -87,6 +110,98 @@
         "startChar": 4,
         "endLine": 77,
         "endChar": 10
+      },
+      "revId": "cc052a82c2af35139df32586343df1beb2a553ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fec673da_716bd88c",
+        "filename": "appengine/findit/util_scripts/get_predator_component_config.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1136109
+      },
+      "writtenOn": "2017-03-08T21:54:54Z",
+      "side": 1,
+      "message": "We should also handle the format after we update it. \n\nAfter the first update the format will be changed to:\n\n{\n     \"top_n\": 4,\n     \"path_function_component\": [\n          {\u0027dir\u0027: [\"src/third_party/WebKit/Source/core/layout\"],\n           \"component\": \"Blink\u003eLayout\"},\n      ]\n}",
+      "range": {
+        "startLine": 83,
+        "startChar": 9,
+        "endLine": 83,
+        "endChar": 16
+      },
+      "revId": "cc052a82c2af35139df32586343df1beb2a553ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e414e433_3fdbbbb0",
+        "filename": "appengine/findit/util_scripts/get_predator_component_config.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1136109
+      },
+      "writtenOn": "2017-03-08T21:54:54Z",
+      "side": 1,
+      "message": "maybe a better name?",
+      "range": {
+        "startLine": 93,
+        "startChar": 34,
+        "endLine": 93,
+        "endChar": 57
+      },
+      "revId": "cc052a82c2af35139df32586343df1beb2a553ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3c81dc14_8f26710b",
+        "filename": "appengine/findit/util_scripts/get_predator_component_config.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1136109
+      },
+      "writtenOn": "2017-03-08T21:54:54Z",
+      "side": 1,
+      "message": "nit: \u0027dirs\u0027 may be better.",
+      "range": {
+        "startLine": 94,
+        "startChar": 33,
+        "endLine": 94,
+        "endChar": 36
+      },
+      "revId": "cc052a82c2af35139df32586343df1beb2a553ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2d04713d_26942227",
+        "filename": "appengine/findit/util_scripts/get_predator_component_config.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1136109
+      },
+      "writtenOn": "2017-03-08T21:54:54Z",
+      "side": 1,
+      "message": "If function is empty string, we don\u0027t want to insert it, this is why we change from list to a dict.",
+      "range": {
+        "startLine": 95,
+        "startChar": 33,
+        "endLine": 95,
+        "endChar": 41
       },
       "revId": "cc052a82c2af35139df32586343df1beb2a553ad",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
