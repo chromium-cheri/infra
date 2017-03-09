@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ac0f223b_ead7fb6f",
+        "filename": "appengine/findit/waterfall/process_base_swarming_task_result_pipeline.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-03-09T21:18:15Z",
+      "side": 1,
+      "message": "nit: to be safe, use task_id.lower()",
+      "range": {
+        "startLine": 79,
+        "startChar": 7,
+        "endLine": 79,
+        "endChar": 14
+      },
+      "revId": "4316327e201eeb9a68854add594d8f6d98d04a66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6691c07e_eb2fca89",
+        "filename": "appengine/findit/waterfall/test/process_base_swarming_task_result_pipeline_test.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 400,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-03-09T21:18:15Z",
+      "side": 1,
+      "message": "nit: How about import this from trigger_base_swarming_task\u0027s NO_TASK?",
+      "range": {
+        "startLine": 400,
+        "startChar": 15,
+        "endLine": 400,
+        "endChar": 22
+      },
+      "revId": "4316327e201eeb9a68854add594d8f6d98d04a66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a78cd163_6a8eb4f8",
+        "filename": "appengine/findit/waterfall/test/process_base_swarming_task_result_pipeline_test.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 409,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-03-09T21:18:15Z",
+      "side": 1,
+      "message": "nit: add 2 spaces",
+      "revId": "4316327e201eeb9a68854add594d8f6d98d04a66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "065dae16_8c1f9c87",
+        "filename": "appengine/findit/waterfall/test/process_base_swarming_task_result_pipeline_test.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 428,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-03-09T21:18:15Z",
+      "side": 1,
+      "message": "nit: remove extra lines between asserts",
+      "revId": "4316327e201eeb9a68854add594d8f6d98d04a66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
