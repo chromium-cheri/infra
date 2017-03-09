@@ -142,6 +142,30 @@
       "revId": "a8f0ffaed7f8aea5127bc3ed0a8c03a2b76c4aae",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "757d3e93_af6505e6",
+        "filename": "go/src/infra/tools/kitchen/recipe.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1185014
+      },
+      "writtenOn": "2017-03-09T20:33:38Z",
+      "side": 1,
+      "message": "i think that \"if X\u0027s benefit is not considerably more than the cost of X\u0027s existence, X must not exist\". The benefit of dependency on proto is less than the cost of the dep",
+      "parentUuid": "23a5dc55_9ece159e",
+      "range": {
+        "startLine": 86,
+        "startChar": 5,
+        "endLine": 87,
+        "endChar": 40
+      },
+      "revId": "a8f0ffaed7f8aea5127bc3ed0a8c03a2b76c4aae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
