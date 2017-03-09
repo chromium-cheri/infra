@@ -90,7 +90,8 @@ class Build(ndb.Model):
       schema.
 
     The idea is taken from Swarming TaskRequest entity:
-    https://code.google.com/p/swarming/source/browse/appengine/swarming/server/task_request.py#329
+    https://code.google.com/p/swarming/source/browse/appengine/swarming
+    /server/task_request.py#329
 
   Attributes:
     status (BuildStatus): status of the build.
