@@ -16,6 +16,24 @@
       "revId": "c2a9adaea4cad9a4179f35181d714557a3ae80dc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0e51edf7_25cd0d97",
+        "filename": "go/src/infra/tools/kitchen/recipe.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2017-03-09T19:52:03Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "bb7b4d1d_64271a90",
+      "revId": "c2a9adaea4cad9a4179f35181d714557a3ae80dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
