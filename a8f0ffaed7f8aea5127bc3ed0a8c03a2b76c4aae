@@ -94,6 +94,30 @@
       "revId": "a8f0ffaed7f8aea5127bc3ed0a8c03a2b76c4aae",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b2e48aaa_5849b860",
+        "filename": "go/src/infra/tools/kitchen/recipe.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-03-09T20:14:59Z",
+      "side": 1,
+      "message": "Pretty much agree on all points. I still think proto / JSONPB w/ drop is the right thing to do though :P The complexity and cost are basically binary size, and we don\u0027t really care. The unification of \"I\u0027m reading a proto, and here are the flags that I\u0027m using\" is more straightforward in the long run than \"here\u0027s a new struct, and it\u0027s modeled after this other struct, and I\u0027m reading it with \u0027encoding/json\u0027 but you\u0027re reading your version with JSONPB.\"\n\nWRT updating, one advantage here is that searches for the proto will actually include Kitchen. With this mechanism, one would have to search for the specific field to see what is using the proto. Not a major advantage, but not nothing either.\n\nThis feels like we\u0027re micro-optimizing something that doesn\u0027t need micro-optimization at the expense of duplicating a definition. That doesn\u0027t align with my priorities, but, like I said, I don\u0027t care too much :) I just wanted to raise the issue.",
+      "parentUuid": "4c245027_943167bf",
+      "range": {
+        "startLine": 86,
+        "startChar": 5,
+        "endLine": 87,
+        "endChar": 40
+      },
+      "revId": "a8f0ffaed7f8aea5127bc3ed0a8c03a2b76c4aae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
