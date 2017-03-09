@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bb7b4d1d_64271a90",
+        "filename": "go/src/infra/tools/kitchen/recipe.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1185014
+      },
+      "writtenOn": "2017-03-09T19:50:13Z",
+      "side": 1,
+      "message": "i am fine committing this as is, just don\u0027t forget to update README.md when you delete the proto https://chromium.googlesource.com/infra/infra/+/master/go/src/infra/tools/kitchen/proto/README.md",
+      "revId": "c2a9adaea4cad9a4179f35181d714557a3ae80dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
