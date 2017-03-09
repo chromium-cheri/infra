@@ -22,6 +22,30 @@
       "revId": "a8f0ffaed7f8aea5127bc3ed0a8c03a2b76c4aae",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8c65e5c6_4adaee99",
+        "filename": "go/src/infra/tools/kitchen/recipe.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2017-03-09T19:54:29Z",
+      "side": 1,
+      "message": "The whole point is to decouple kitchen from needing to import and use the protobuf, especially since it only needs the one field. The downside of importing and compiling the protobuf for this one field is additional complexity and maintenance with no upside (unless you can think of one?). If kitchen were using more of the json document than this one field (or had plans to), I would agree.",
+      "parentUuid": "c9acdfbf_88289539",
+      "range": {
+        "startLine": 86,
+        "startChar": 5,
+        "endLine": 87,
+        "endChar": 40
+      },
+      "revId": "a8f0ffaed7f8aea5127bc3ed0a8c03a2b76c4aae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
