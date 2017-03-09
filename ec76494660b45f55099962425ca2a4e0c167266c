@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "3a9d0609_a852332e",
+        "filename": "go/src/infra/tools/kitchen/recipe.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2017-03-09T19:46:10Z",
+      "side": 1,
+      "message": "how about that :)",
+      "parentUuid": "c1b4c8f2_9034eaed",
+      "range": {
+        "startLine": 102,
+        "startChar": 9,
+        "endLine": 102,
+        "endChar": 26
+      },
+      "revId": "ec76494660b45f55099962425ca2a4e0c167266c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7233a7bb_7f2b7bef",
         "filename": "go/src/infra/tools/kitchen/recipe.go",
         "patchSetId": 1
@@ -36,6 +60,24 @@
       "writtenOn": "2017-03-09T19:23:05Z",
       "side": 1,
       "message": "please use json.Unmarshal. You have the bytes and the Decoder.Decode ignores any other remaining JSON entities in the reader, which is undesirable here. Also it is shorter",
+      "revId": "ec76494660b45f55099962425ca2a4e0c167266c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "26188328_92c5f550",
+        "filename": "go/src/infra/tools/kitchen/recipe.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2017-03-09T19:46:10Z",
+      "side": 1,
+      "message": "er... I\u0027m not sure what I was thinking.",
+      "parentUuid": "7233a7bb_7f2b7bef",
       "revId": "ec76494660b45f55099962425ca2a4e0c167266c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -56,6 +98,24 @@
       "revId": "ec76494660b45f55099962425ca2a4e0c167266c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c0b6a467_7a1c9109",
+        "filename": "go/src/infra/tools/kitchen/recipe.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2017-03-09T19:46:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "17cdd12b_9a447378",
+      "revId": "ec76494660b45f55099962425ca2a4e0c167266c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
