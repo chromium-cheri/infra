@@ -1,0 +1,244 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f1aa6b41_acef6afe",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1131920
+      },
+      "writtenOn": "2017-03-09T04:23:44Z",
+      "side": 1,
+      "message": "nit: nicer CL description please :)",
+      "revId": "c95cb487d78a1b6bb3367c119a5dc442c9dc2eff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f5c3d5d4_7bd2a448",
+        "filename": "go/src/infra/tools/backup_to_gs/backup_to_gs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1131920
+      },
+      "writtenOn": "2017-03-09T04:23:44Z",
+      "side": 1,
+      "message": "Use LUCI\u0027s logging module:\nhttps://godoc.org/github.com/luci/luci-go/common/logging\n\nYou\u0027ll also need to create a Context and pass it around everywhere.  See https://cs.chromium.org/chromium/infra/go/src/infra/monitoring/sysmon/cmd/sysmon/main.go for an example",
+      "range": {
+        "startLine": 8,
+        "startChar": 2,
+        "endLine": 8,
+        "endChar": 5
+      },
+      "revId": "c95cb487d78a1b6bb3367c119a5dc442c9dc2eff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d5f59785_61cd24f0",
+        "filename": "go/src/infra/tools/backup_to_gs/backup_to_gs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1131920
+      },
+      "writtenOn": "2017-03-09T04:23:44Z",
+      "side": 1,
+      "message": "Put these together in a var block:\n\nvar (\n  dir \u003d ...\n  bucket \u003d ...\n)",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 78
+      },
+      "revId": "c95cb487d78a1b6bb3367c119a5dc442c9dc2eff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d6edb47e_f749a8ca",
+        "filename": "go/src/infra/tools/backup_to_gs/backup_to_gs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1131920
+      },
+      "writtenOn": "2017-03-09T04:23:44Z",
+      "side": 1,
+      "message": "Create this context in main and pass it through to everything that needs it",
+      "revId": "c95cb487d78a1b6bb3367c119a5dc442c9dc2eff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9ac58e51_4ff186bf",
+        "filename": "go/src/infra/tools/backup_to_gs/backup_to_gs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1131920
+      },
+      "writtenOn": "2017-03-09T04:23:44Z",
+      "side": 1,
+      "message": "Where does this get its service account credential from?\nConsider using https://godoc.org/github.com/luci/luci-go/common/auth and https://cs.chromium.org/chromium/infra/go/src/infra/libs/infraenv/creds.go.\n\nYou\u0027ll need to get Puppet to put the service account in /creds/service_accounts/\nAdd it to https://chrome-internal.googlesource.com/infra/puppet/+/master/puppetm/etc/puppet/hieradata/credentials/default.eyaml\nAnd use https://chrome-internal.googlesource.com/infra/puppet/+/master/scripts/service_account.py to generate something you can copy-paste into there.",
+      "revId": "c95cb487d78a1b6bb3367c119a5dc442c9dc2eff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8450c2a9_de512127",
+        "filename": "go/src/infra/tools/backup_to_gs/backup_to_gs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1131920
+      },
+      "writtenOn": "2017-03-09T04:23:44Z",
+      "side": 1,
+      "message": "Please use tsmon as well.  You\u0027ll get a \"presence/up\" metric for free, but also it would be nice to add metrics for number of git directories, total number of unchanged files in each git directory, total time taken for the tar, and an overall boolean success metric that we can alert on.\n\nDocs are here: https://chrome-internal.googlesource.com/infra/infra_internal/+/master/doc/ts_mon.md#Go-CLI-App",
+      "revId": "c95cb487d78a1b6bb3367c119a5dc442c9dc2eff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "88230355_1c676fa3",
+        "filename": "go/src/infra/tools/backup_to_gs/backup_to_gs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1131920
+      },
+      "writtenOn": "2017-03-09T04:23:44Z",
+      "side": 1,
+      "message": "Make findGitDirs a goroutine that sends directories it\u0027s found to a chan string.  Then it can run in parallel with the goroutine below that runs findGitChangedFiles",
+      "range": {
+        "startLine": 36,
+        "startChar": 17,
+        "endLine": 36,
+        "endChar": 28
+      },
+      "revId": "c95cb487d78a1b6bb3367c119a5dc442c9dc2eff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "997a3114_332261e0",
+        "filename": "go/src/infra/tools/backup_to_gs/backup_to_gs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1131920
+      },
+      "writtenOn": "2017-03-09T04:23:44Z",
+      "side": 1,
+      "message": "I\u0027d try to do this with a defer at the top of the function to ensure it\u0027s always closed, even if you add a new codepath and forget to call Close.  Also handle errors from Close and Flush:\n\nvar writerErr error\ndefer func() {\n  if err :\u003d buf.Flush(); err !\u003d nil {\n    log.Errorf(...)\n  }\n  if err :\u003d extraPathsWriter.CloseWithError(writerErr) {\n    log.Errorf(...)\n  }\n}\n\nThen you need to make sure you use \u003d instead of :\u003d on findGitChangedFiles to not redefine writerErr:\n\nvar changed []string\nchanged, writerErr \u003d findGitChangedFiles(...)",
+      "revId": "c95cb487d78a1b6bb3367c119a5dc442c9dc2eff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6bbdfb55_9c40673e",
+        "filename": "go/src/infra/tools/backup_to_gs/backup_to_gs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1131920
+      },
+      "writtenOn": "2017-03-09T04:23:44Z",
+      "side": 1,
+      "message": "Do these on the same line:\n\nif _, err :\u003d buf.WriteString(...); err !\u003d nil {",
+      "range": {
+        "startLine": 54,
+        "startChar": 0,
+        "endLine": 55,
+        "endChar": 19
+      },
+      "revId": "c95cb487d78a1b6bb3367c119a5dc442c9dc2eff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1916b473_88c06661",
+        "filename": "go/src/infra/tools/backup_to_gs/backup_to_gs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1131920
+      },
+      "writtenOn": "2017-03-09T04:23:44Z",
+      "side": 1,
+      "message": "Maybe create this before you start any goroutines",
+      "revId": "c95cb487d78a1b6bb3367c119a5dc442c9dc2eff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3f1ba58d_64b2fd92",
+        "filename": "go/src/infra/tools/backup_to_gs/backup_to_gs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1131920
+      },
+      "writtenOn": "2017-03-09T04:23:44Z",
+      "side": 1,
+      "message": "Have you run gofmt?  I think it\u0027ll vertically align all these comments.",
+      "range": {
+        "startLine": 73,
+        "startChar": 9,
+        "endLine": 73,
+        "endChar": 10
+      },
+      "revId": "c95cb487d78a1b6bb3367c119a5dc442c9dc2eff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fae1dc53_14528722",
+        "filename": "go/src/infra/tools/backup_to_gs/backup_to_gs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1131920
+      },
+      "writtenOn": "2017-03-09T04:23:44Z",
+      "side": 1,
+      "message": "if err :\u003d gswriter.Close(); err !\u003d nil {",
+      "range": {
+        "startLine": 83,
+        "startChar": 0,
+        "endLine": 84,
+        "endChar": 16
+      },
+      "revId": "c95cb487d78a1b6bb3367c119a5dc442c9dc2eff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
