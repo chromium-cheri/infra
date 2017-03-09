@@ -2,6 +2,7 @@
 # Use of this source code is governed by a BSD-style license that can be
 # found in the LICENSE file.
 
+import contextlib
 import datetime
 import json
 import os
@@ -36,6 +37,7 @@ class ApiTests(object):
 
   def setUpTests(self):
     gae_ts_mon.reset_for_unittest(disable=True)
+    auth.disable_process_cache()
 
     self.future_date = utils.utcnow() + datetime.timedelta(minutes=1)
     # future_ts is str because INT64 values are formatted as strings.
@@ -61,7 +63,7 @@ class ApiTests(object):
     msg = api.build_to_message(self.test_build)
     self.assertEqual(msg.lease_expiration_ts, yesterday_timestamp)
 
-  ##################################### GET ####################################
+  ####### GET ##################################################################
 
   def test_get(self):
     self.test_build.lease_expiration_date = self.future_date
@@ -82,7 +84,7 @@ class ApiTests(object):
     self.mock(service, 'get', mock.Mock(return_value=None))
     self.expect_error('get', {'id': 1}, 'BUILD_NOT_FOUND')
 
-  ##################################### PUT ####################################
+  ####### PUT ##################################################################
 
   def test_put(self):
     self.test_build.tags = ['owner:ivan']
@@ -145,7 +147,7 @@ class ApiTests(object):
     }
     self.expect_error('put', req, 'INVALID_INPUT')
 
-  #################################### RETRY ###################################
+  ####### RETRY ################################################################
 
   def test_retry(self):
     build = model.Build(
@@ -188,7 +190,7 @@ class ApiTests(object):
         service, 'retry', mock.Mock(side_effect=errors.BuildNotFoundError))
     self.expect_error('retry', {'id': 42}, 'BUILD_NOT_FOUND')
 
-  ################################## PUT_BATCH #################################
+  ####### PUT_BATCH ############################################################
 
   def test_put_batch(self):
     self.test_build.tags = ['owner:ivan']
@@ -254,7 +256,7 @@ class ApiTests(object):
       'error': {'reason': 'INVALID_INPUT', 'message': 'Just bad'},
     })
 
-  #################################### SEARCH ##################################
+  ####### SEARCH ###############################################################
 
   def test_search(self):
     self.test_build.put()
@@ -290,7 +292,7 @@ class ApiTests(object):
     self.assertEqual(res['builds'][0]['id'], str(self.test_build.key.id()))
     self.assertEqual(res['next_cursor'], 'the cursor')
 
-  ##################################### PEEK ###################################
+  ####### PEEK #################################################################
 
   def test_peek(self):
     self.test_build.put()
@@ -309,7 +311,7 @@ class ApiTests(object):
     self.assertEqual(peeked_build['id'], str(self.test_build.key.id()))
     self.assertEqual(res['next_cursor'], 'the cursor')
 
-  #################################### LEASE ###################################
+  ####### LEASE ################################################################
 
   def test_lease(self):
     self.test_build.lease_expiration_date = self.future_date
@@ -349,7 +351,7 @@ class ApiTests(object):
     }
     self.expect_error('lease', req, 'CANNOT_LEASE_BUILD')
 
-  #################################### RESET ###################################
+  ####### RESET ################################################################
 
   def test_reset(self):
     self.mock(service, 'reset', mock.Mock(return_value=self.test_build))
@@ -362,7 +364,7 @@ class ApiTests(object):
     self.assertEqual(res['build']['id'], str(self.test_build.key.id()))
     self.assertFalse('lease_key' in res['build'])
 
-  #################################### START ###################################
+  ####### START ################################################################
 
   def test_start(self):
     self.test_build.url = 'http://localhost/build/1'
@@ -388,7 +390,7 @@ class ApiTests(object):
     res = self.call_api('start', req).json_body
     self.assertEqual(res['error']['reason'], 'BUILD_IS_COMPLETED')
 
-  #################################### HEATBEAT ################################
+  ####### HEATBEAT #############################################################
 
   def test_heartbeat(self):
     self.test_build.lease_expiration_date = self.future_date
@@ -458,7 +460,7 @@ class ApiTests(object):
     }
     self.call_api('heartbeat_batch', req, status=500)
 
-  ################################## SUCCEED ###################################
+  ####### SUCCEED ##############################################################
 
   def test_succeed(self):
     self.mock(service, 'succeed', mock.Mock(return_value=self.test_build))
@@ -490,7 +492,7 @@ class ApiTests(object):
       res['build']['result_details_json'], req['result_details_json'])
     self.assertIn('bot_id:bot42', res['build']['tags'])
 
-  #################################### FAIL ####################################
+  ####### FAIL #################################################################
 
   def test_infra_failure(self):
     self.test_build.result_details = {'transient_error': True}
@@ -516,7 +518,7 @@ class ApiTests(object):
     self.assertEqual(
       res['build']['result_details_json'], req['result_details_json'])
 
-  #################################### CANCEL ##################################
+  ####### CANCEL ###############################################################
 
   def test_cancel(self):
     self.mock(service, 'cancel', mock.Mock(return_value=self.test_build))
@@ -527,7 +529,7 @@ class ApiTests(object):
     service.cancel.assert_called_once_with(req['id'])
     self.assertEqual(int(res['build']['id']), req['id'])
 
-  ################################# CANCEL_BATCH ###############################
+  ####### CANCEL_BATCH #########################################################
 
   def test_cancel_batch(self):
     self.mock(service, 'cancel', mock.Mock(side_effect=[
@@ -548,7 +550,7 @@ class ApiTests(object):
     self.assertEqual(res1['error']['reason'], 'BUILD_IS_COMPLETED')
     service.cancel.assert_any_call(2)
 
-  ##########################  DELETE_MANY_BUILDS  ##############################
+  ####### DELETE_MANY_BUILDS ###################################################
 
   def test_delete_many_builds(self):
     self.mock(service, 'delete_many_builds', mock.Mock())
@@ -563,7 +565,7 @@ class ApiTests(object):
         'chromium', model.BuildStatus.SCHEDULED, tags=['tag:0'],
         created_by='nodir@google.com')
 
-  ############################# PAUSE ##########################################
+  ####### PAUSE ################################################################
 
   def test_pause(self):
     self.mock(service, 'pause', mock.Mock())
@@ -576,7 +578,7 @@ class ApiTests(object):
     self.assertEqual(res, {})
 
 
-  ##############################  GET_BUCKET  ##################################
+  ####### GET_BUCKET ###########################################################
 
   @mock.patch('config.get_buildbucket_cfg_url', autospec=True)
   def test_get_bucket(self, get_buildbucket_cfg_url):
@@ -625,7 +627,7 @@ class ApiTests(object):
     }
     self.call_api('get_bucket', req, status=403)
 
-  #################################### ERRORS ##################################
+  ####### ERRORS ###############################################################
 
   def error_test(self, error_class, reason):
     self.mock(service, 'get', mock.Mock(side_effect=error_class))
@@ -644,7 +646,7 @@ class ApiTests(object):
     self.mock(service, 'get', mock.Mock(side_effect=auth.AuthorizationError))
     self.call_api('get', {'id': 123}, status=403)
 
-  ############################# LONGEST_PENDING_TIME ###########################
+  ####### LONGEST_PENDING_TIME #################################################
 
   def test_longest_pending_time(self):
     self.mock(
@@ -657,6 +659,34 @@ class ApiTests(object):
     res = self.call_api('longest_pending_time', req).json_body
     self.assertEqual(res['longest_pending_time_sec'], 42)
     service.longest_pending_time.assert_called_once_with('chromium', 'x')
+
+  ####### BACKFILL_TAG_INDEX ###################################################
+
+  def test_backfill_tag_index(self):
+    auth.bootstrap_group(auth.ADMIN_GROUP, [auth.Anonymous])
+    self.mock(api, 'enqueue_task', mock.Mock())
+    req = {
+      'tag': 'buildset',
+      'shards': '64',
+    }
+    self.call_api('backfill_tag_index', req, status=(200, 204))
+    api.enqueue_task.assert_called_once_with(
+      'backfill-tag-index',
+      '/internal/task/buildbucket/backfill-tag-index/tag:buildset-start',
+      utils.encode_to_json({
+        'action': 'start',
+        'tag': 'buildset',
+        'shards': 64,
+      }))
+
+  def test_backfill_tag_index_fails(self):
+    auth.bootstrap_group(auth.ADMIN_GROUP, [auth.Anonymous])
+    self.call_api(
+        'backfill_tag_index', {}, status=400)
+    self.call_api(
+        'backfill_tag_index', {'tag': 'buildset'}, status=400)
+    self.call_api(
+        'backfill_tag_index', {'tag': 'buildset', 'shards': 0}, status=400)
 
 
 class EndpointsApiTest(testing.EndpointsTestCase, ApiTests):
