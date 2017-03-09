@@ -70,6 +70,30 @@
       "revId": "a8f0ffaed7f8aea5127bc3ed0a8c03a2b76c4aae",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4c245027_943167bf",
+        "filename": "go/src/infra/tools/kitchen/recipe.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2017-03-09T20:02:34Z",
+      "side": 1,
+      "message": "The way I see it is that:\n  * jsonpb relies on the field name, but also drags in a whole bunch of proto machinery to do it\n  * this relies on the field name, but is as simple as possible.\n\nIf \u0027recipes_path\u0027 is renamed, then both mechanisms will break, but the proto one is more complex to update (because the dependency here is a single field; if there was more than one or two fields involved, then I would agree with you).\n\nAdditionally, since the jsonproto would have to be read with the \u0027drop unknown fields\u0027, I think using proto it might be tempting to write the message out again (but this would then lose data). With this mechanism the dependency/discrepancy is clear, and there could be no such temptation (if something needed to do that we\u0027d have to use the proto again and formalize the update process of the proto to ensure this doesn\u0027t break).\n\nnodir, wdyt?",
+      "parentUuid": "d3037033_ab03b89b",
+      "range": {
+        "startLine": 86,
+        "startChar": 5,
+        "endLine": 87,
+        "endChar": 40
+      },
+      "revId": "a8f0ffaed7f8aea5127bc3ed0a8c03a2b76c4aae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
