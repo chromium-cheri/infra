@@ -97,6 +97,30 @@
     },
     {
       "key": {
+        "uuid": "c2221f46_5b00d652",
+        "filename": "appengine/findit/crash/loglinear/changelist_classifier.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1169674
+      },
+      "writtenOn": "2017-03-09T00:02:02Z",
+      "side": 1,
+      "message": "As an example of the problem: the thing you\u0027re comparing against is the raw score, which is unnormalized. Thus, by changing the feature weights you can push all the results to one side of the threshold or the other (without changing their order relative to one another). In other words, the choice of which threshold to use to get some desired effect depends on the choice of weights, thereby making it fragile.\n\nYou can remove this dependency by first normalizing the scores to get (log)probabilities. However, that\u0027s very expensive and not something we want to do during inference.",
+      "parentUuid": "608c1d27_6ce53d4a",
+      "range": {
+        "startLine": 125,
+        "startChar": 18,
+        "endLine": 125,
+        "endChar": 34
+      },
+      "revId": "3c9b0225cf6e13f429a785391c11f6fc6febe1d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d3683d31_c971b6ea",
         "filename": "appengine/findit/crash/loglinear/changelist_features/min_distance.py",
         "patchSetId": 7
