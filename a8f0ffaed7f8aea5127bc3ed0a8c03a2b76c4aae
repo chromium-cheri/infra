@@ -46,6 +46,30 @@
       "revId": "a8f0ffaed7f8aea5127bc3ed0a8c03a2b76c4aae",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d3037033_ab03b89b",
+        "filename": "go/src/infra/tools/kitchen/recipe.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-03-09T19:58:04Z",
+      "side": 1,
+      "message": "The point of this, as I see it, is to make it so that Kitchen is forgiving of forward-compatible changes to the protobuf. I don\u0027t think the point is necessarily to remove the need to import.\n\nThe upside would be unification - it\u0027s reading this thing, and this thing is formally defined, and here is the formal definition and its source of truth. We\u0027re using that thing\u0027s own libraries to read it, which ensures that it will be read the same way as every other entity that is reading that thing.\n\nAgree it is wasteful, but I think the stronger the association between data and its schema the better, so I would personally prefer it to use JSONPB and the compiled protobuf. That said, I don\u0027t care enough to make this a blocker, so if you think that overkill is not worth it, I\u0027m fine with that.",
+      "parentUuid": "8c65e5c6_4adaee99",
+      "range": {
+        "startLine": 86,
+        "startChar": 5,
+        "endLine": 87,
+        "endChar": 40
+      },
+      "revId": "a8f0ffaed7f8aea5127bc3ed0a8c03a2b76c4aae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
