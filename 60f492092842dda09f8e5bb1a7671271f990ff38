@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "76fe8b3e_17b5d74f",
+        "filename": "appengine_module/testing_utils/testing.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2017-03-10T00:55:36Z",
+      "side": 1,
+      "message": "why mixin? Why not put it directly into AppengineTestCase class?",
+      "range": {
+        "startLine": 59,
+        "startChar": 42,
+        "endLine": 59,
+        "endChar": 58
+      },
+      "revId": "60f492092842dda09f8e5bb1a7671271f990ff38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
