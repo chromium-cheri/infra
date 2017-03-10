@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "833d6cec_ed2597cd",
+        "filename": "appengine/cr-buildbucket/service.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 948,
+      "author": {
+        "id": 1185014
+      },
+      "writtenOn": "2017-03-10T19:38:30Z",
+      "side": 1,
+      "message": "I\u0027ve added a comment answering your concern",
+      "parentUuid": "fd1a689c_f8847804",
+      "range": {
+        "startLine": 948,
+        "startChar": 10,
+        "endLine": 948,
+        "endChar": 26
+      },
+      "revId": "955c22d96b51c79a61f7138da483e4dabf87cb8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "bfcd9f79_5d152565",
         "filename": "appengine/cr-buildbucket/swarming/swarming.py",
         "patchSetId": 4
@@ -36,6 +60,30 @@
       "writtenOn": "2017-03-10T18:51:58Z",
       "side": 1,
       "message": "oh... I see we pretend to be the creating user all the time",
+      "range": {
+        "startLine": 681,
+        "startChar": 8,
+        "endLine": 681,
+        "endChar": 24
+      },
+      "revId": "955c22d96b51c79a61f7138da483e4dabf87cb8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b2275e6c_7a763d73",
+        "filename": "appengine/cr-buildbucket/swarming/swarming.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 681,
+      "author": {
+        "id": 1185014
+      },
+      "writtenOn": "2017-03-10T19:38:30Z",
+      "side": 1,
+      "message": "added a comment",
+      "parentUuid": "bfcd9f79_5d152565",
       "range": {
         "startLine": 681,
         "startChar": 8,
