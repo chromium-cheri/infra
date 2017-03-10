@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "195a03c6_0b2783ca",
+        "filename": "appengine/findit/waterfall/process_base_swarming_task_result_pipeline.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-03-10T22:22:56Z",
+      "side": 1,
+      "message": "I\u0027ll add a comment",
+      "parentUuid": "8110edec_9974f74b",
+      "revId": "7f7881cb6160b16782bdfcbb3e7dba61c98c41a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "bdc01ad2_c923b95d",
         "filename": "appengine/findit/waterfall/process_base_swarming_task_result_pipeline.py",
         "patchSetId": 3
@@ -48,6 +66,24 @@
       "writtenOn": "2017-03-03T23:48:43Z",
       "side": 1,
       "message": "question: I\u0027ve never seen something like this before, is there a trick to doing _ \u003d task?",
+      "revId": "7f7881cb6160b16782bdfcbb3e7dba61c98c41a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d7220124_d13ebac5",
+        "filename": "appengine/findit/waterfall/process_base_swarming_task_result_pipeline.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-03-10T22:22:56Z",
+      "side": 1,
+      "message": "So, task is a parameter in the method this overrides, but we don\u0027t do anything with it. This assignment to the _ variable basically tells lint and the person reading the code that we don\u0027t do anything with the parameter, and that this is expected and on purpose.",
+      "parentUuid": "bdc01ad2_c923b95d",
       "revId": "7f7881cb6160b16782bdfcbb3e7dba61c98c41a7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -101,6 +137,30 @@
     },
     {
       "key": {
+        "uuid": "8fc88d38_0eb0e6ef",
+        "filename": "appengine/findit/waterfall/process_base_swarming_task_result_pipeline.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-03-10T22:22:56Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "f986a5bf_1507ac94",
+      "range": {
+        "startLine": 108,
+        "startChar": 8,
+        "endLine": 108,
+        "endChar": 21
+      },
+      "revId": "7f7881cb6160b16782bdfcbb3e7dba61c98c41a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e29be500_ed2c9b11",
         "filename": "appengine/findit/waterfall/process_base_swarming_task_result_pipeline.py",
         "patchSetId": 3
@@ -121,6 +181,30 @@
       "revId": "7f7881cb6160b16782bdfcbb3e7dba61c98c41a7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8e429e02_27572b99",
+        "filename": "appengine/findit/waterfall/process_base_swarming_task_result_pipeline.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-03-10T22:22:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e29be500_ed2c9b11",
+      "range": {
+        "startLine": 110,
+        "startChar": 9,
+        "endLine": 110,
+        "endChar": 23
+      },
+      "revId": "7f7881cb6160b16782bdfcbb3e7dba61c98c41a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -147,6 +231,30 @@
     },
     {
       "key": {
+        "uuid": "8f3a9382_3e11b83b",
+        "filename": "appengine/findit/waterfall/process_base_swarming_task_result_pipeline.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-03-10T22:22:56Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "4e1df723_8777c2be",
+      "range": {
+        "startLine": 163,
+        "startChar": 8,
+        "endLine": 163,
+        "endChar": 21
+      },
+      "revId": "7f7881cb6160b16782bdfcbb3e7dba61c98c41a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4aed78c9_6f0929cf",
         "filename": "appengine/findit/waterfall/process_base_swarming_task_result_pipeline.py",
         "patchSetId": 3
@@ -158,6 +266,24 @@
       "writtenOn": "2017-03-03T23:48:43Z",
       "side": 1,
       "message": "nit: comment formatting",
+      "revId": "7f7881cb6160b16782bdfcbb3e7dba61c98c41a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cd581c7c_68598180",
+        "filename": "appengine/findit/waterfall/process_base_swarming_task_result_pipeline.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-03-10T22:22:56Z",
+      "side": 1,
+      "message": "Removed comment as it was confusing.",
+      "parentUuid": "4aed78c9_6f0929cf",
       "revId": "7f7881cb6160b16782bdfcbb3e7dba61c98c41a7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
