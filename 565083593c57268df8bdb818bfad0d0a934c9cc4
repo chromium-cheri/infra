@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6774c1e1_4bebb128",
+        "filename": "appengine/cr-buildbucket/swarming/swarming.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 680,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2017-03-10T20:09:11Z",
+      "side": 1,
+      "message": "no longer correct",
+      "range": {
+        "startLine": 679,
+        "startChar": 4,
+        "endLine": 680,
+        "endChar": 36
+      },
+      "revId": "565083593c57268df8bdb818bfad0d0a934c9cc4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
