@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "d0d1429f_05757b15",
+        "filename": "appengine/findit/crash/loglinear/changelist_classifier.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1143925
+      },
+      "writtenOn": "2017-03-10T01:23:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cdf52697_0604292c",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 16
+      },
+      "revId": "69aab214941d9a214e3f834eb23f55714125c6a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ec686e1c_52079d6a",
         "filename": "appengine/findit/crash/loglinear/changelist_features/min_distance.py",
         "patchSetId": 9
@@ -36,6 +60,30 @@
       "writtenOn": "2017-03-09T00:02:02Z",
       "side": 1,
       "message": "I mentioned about changing the name of this before; that still stands. Should be MINIMUM_FEATURE_VALUE or something like that",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 8
+      },
+      "revId": "69aab214941d9a214e3f834eb23f55714125c6a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "19d1abee_75f5d859",
+        "filename": "appengine/findit/crash/loglinear/changelist_features/min_distance.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1143925
+      },
+      "writtenOn": "2017-03-10T01:23:48Z",
+      "side": 1,
+      "message": "Sorry, missed this comment, didn\u0027t get used to this PolyGerrit yet...",
+      "parentUuid": "ec686e1c_52079d6a",
       "range": {
         "startLine": 14,
         "startChar": 0,
@@ -94,6 +142,30 @@
     },
     {
       "key": {
+        "uuid": "1cc93fdc_3f79eb09",
+        "filename": "appengine/findit/crash/loglinear/changelist_features/top_frame_index.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1143925
+      },
+      "writtenOn": "2017-03-10T01:23:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "55216e30_68a76caf",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 8
+      },
+      "revId": "69aab214941d9a214e3f834eb23f55714125c6a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "eca6f800_d4e6b5eb",
         "filename": "appengine/findit/crash/loglinear/changelist_features/top_frame_index.py",
         "patchSetId": 9
@@ -114,6 +186,30 @@
       "revId": "69aab214941d9a214e3f834eb23f55714125c6a6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "74b6972c_a7c9255c",
+        "filename": "appengine/findit/crash/loglinear/changelist_features/top_frame_index.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1143925
+      },
+      "writtenOn": "2017-03-10T01:23:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eca6f800_d4e6b5eb",
+      "range": {
+        "startLine": 82,
+        "startChar": 6,
+        "endLine": 84,
+        "endChar": 11
+      },
+      "revId": "69aab214941d9a214e3f834eb23f55714125c6a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
