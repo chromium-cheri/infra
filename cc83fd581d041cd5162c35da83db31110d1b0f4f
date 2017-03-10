@@ -16,6 +16,24 @@
       "revId": "cc83fd581d041cd5162c35da83db31110d1b0f4f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d07cbe5a_9c493820",
+        "filename": "infra/services/android_docker/containers.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1170419
+      },
+      "writtenOn": "2017-03-10T02:05:00Z",
+      "side": 1,
+      "message": "Yeah, it\u0027s not super clear, but I think they consider a \"running container\" one that\u0027s not exited/killed/dead. Consequently, one that\u0027s paused doesn\u0027t meet that criteria:\n\n\u003e\u003e\u003e import docker\n\u003e\u003e\u003e client \u003d docker.from_env()\n\u003e\u003e\u003e for c in client.containers.list(all\u003dFalse):\n...       print c.attrs[\u0027State\u0027][\u0027Status\u0027]\n... \npaused\nrunning",
+      "parentUuid": "1f00724d_b8061a55",
+      "revId": "cc83fd581d041cd5162c35da83db31110d1b0f4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
