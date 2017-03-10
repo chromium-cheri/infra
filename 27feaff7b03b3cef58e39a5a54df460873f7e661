@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a97f6f36_3f63640c",
+        "filename": "recipes/recipes/build_gsutil_cipd_pkg.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2017-03-10T22:49:24Z",
+      "side": 1,
+      "message": "I thought we have removed this... I wonder how expectation tests work.",
+      "range": {
+        "startLine": 53,
+        "startChar": 2,
+        "endLine": 53,
+        "endChar": 27
+      },
+      "revId": "27feaff7b03b3cef58e39a5a54df460873f7e661",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8e46e53d_bb835d78",
+        "filename": "recipes/recipes/build_gsutil_cipd_pkg.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2017-03-10T22:49:24Z",
+      "side": 1,
+      "message": "just \u0027infra/tools/gsutil\u0027.\n\ngsutil is crossplatform. At least the zip downloaded below is the same for all platforms.",
+      "range": {
+        "startLine": 54,
+        "startChar": 18,
+        "endLine": 54,
+        "endChar": 69
+      },
+      "revId": "27feaff7b03b3cef58e39a5a54df460873f7e661",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
