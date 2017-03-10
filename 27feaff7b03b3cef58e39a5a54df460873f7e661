@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "9006976c_5e693175",
+        "filename": "recipes/recipes/build_gsutil_cipd_pkg.expected/linux.json",
+        "patchSetId": 2
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2017-03-10T22:59:21Z",
+      "side": 1,
+      "message": "yeah I suspect an old infra.git; this doesn\u0027t exist any more :)",
+      "revId": "27feaff7b03b3cef58e39a5a54df460873f7e661",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a97f6f36_3f63640c",
         "filename": "recipes/recipes/build_gsutil_cipd_pkg.py",
         "patchSetId": 2
@@ -13,6 +30,30 @@
       "writtenOn": "2017-03-10T22:49:24Z",
       "side": 1,
       "message": "I thought we have removed this... I wonder how expectation tests work.",
+      "range": {
+        "startLine": 53,
+        "startChar": 2,
+        "endLine": 53,
+        "endChar": 27
+      },
+      "revId": "27feaff7b03b3cef58e39a5a54df460873f7e661",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "83f0841e_6d12f29e",
+        "filename": "recipes/recipes/build_gsutil_cipd_pkg.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2017-03-10T22:59:21Z",
+      "side": 1,
+      "message": "Uh, we did... I\u0027m not sure. Maybe out of date version of infra/infra?",
+      "parentUuid": "a97f6f36_3f63640c",
       "range": {
         "startLine": 53,
         "startChar": 2,
@@ -42,6 +83,23 @@
         "endLine": 54,
         "endChar": 69
       },
+      "revId": "27feaff7b03b3cef58e39a5a54df460873f7e661",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8bbd93c4_d90f7dc8",
+        "filename": "recipes/recipes/build_gsutil_cipd_pkg.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2017-03-10T22:59:21Z",
+      "side": 1,
+      "message": "shouldn\u0027t this be symlink? Or left blank to pick the platform default? On windows it will degrade to copy, but if it works with symlink, then wouldn\u0027t that be the better choice on !windows?",
       "revId": "27feaff7b03b3cef58e39a5a54df460873f7e661",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
