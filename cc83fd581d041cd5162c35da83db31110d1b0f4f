@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1f00724d_b8061a55",
+        "filename": "infra/services/android_docker/containers.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1181690
+      },
+      "writtenOn": "2017-03-10T01:44:32Z",
+      "side": 1,
+      "message": "All of the documentation I can find says that this only matches running containers. Am I missing something?",
+      "revId": "cc83fd581d041cd5162c35da83db31110d1b0f4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
