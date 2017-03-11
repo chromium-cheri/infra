@@ -3,6 +3,7 @@
 # found in the LICENSE file.
 
 import copy
+import json
 import logging
 import time
 
@@ -11,11 +12,13 @@ from common.waterfall.pubsub_callback import MakeSwarmingPubsubCallback
 from gae_libs.http.http_client_appengine import HttpClientAppengine
 from libs import time_util
 from model import analysis_status
+from waterfall import buildbot
 from waterfall import swarming_util
 from waterfall import waterfall_config
 
 
 NO_TASK = 'no_task'
+NO_TASK_EXCEPTION = 'no_task - exception'
 
 
 class TriggerBaseSwarmingTaskPipeline(BasePipeline):  # pragma: no cover.
@@ -192,6 +195,32 @@ class TriggerBaseSwarmingTaskPipeline(BasePipeline):  # pragma: no cover.
     raise NotImplementedError(
         '_GetIterationsToRerun should be implemented in child class')
 
+  def _ReferedBuildExceptionedOut(
+      self, master_name, builder_name, build_number, http_client):
+    """Checks if the build had exception so not ran the step."""
+    json_data = buildbot.buildbot.GetBuildDataFromBuildMaster(
+      master_name, builder_name, build_number, http_client)
+    if not json_data:
+      logging.error('Failed to get build data for %s, %s, %s' % (
+          master_name, builder_name, build_number))
+      return False
+
+    try:
+      build_data  = json.loads(json_data)
+    except ValueError:
+      logging.error('Failed to decode build data for %s, %s, %s' % (
+        master_name, builder_name, build_number))
+      return False
+
+    texts = build_data.get('text', [])
+    for text in texts:
+      if text.lower() == 'exception':
+        # The step may not run at all on this build because of the exception.
+        # We should go back one build to check if the step exist.
+        return True
+
+    return False
+
   # Arguments number differs from overridden method - pylint: disable=W0221
   def run(self, master_name, builder_name, build_number, step_name, tests,
           iterations_to_rerun=None):
@@ -222,6 +251,9 @@ class TriggerBaseSwarmingTaskPipeline(BasePipeline):  # pragma: no cover.
         master_name, builder_name, build_number, http_client,
         {'stepname': step_name})
     if len(swarming_task_items) < 1:
+      if self._ReferedBuildExceptionedOut(
+          master_name, builder_name, build_number, http_client):
+        return NO_TASK_EXCEPTION
       return NO_TASK
 
     ref_task_id = swarming_task_items[0]['task_id']

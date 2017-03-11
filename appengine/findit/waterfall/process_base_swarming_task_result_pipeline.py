@@ -13,6 +13,7 @@ from model import analysis_status
 from waterfall import swarming_util
 from waterfall import waterfall_config
 from waterfall.trigger_base_swarming_task_pipeline import NO_TASK
+from waterfall.trigger_base_swarming_task_pipeline import NO_TASK_EXCEPTION
 
 
 class ProcessBaseSwarmingTaskResultPipeline(BasePipeline):
@@ -77,14 +78,17 @@ class ProcessBaseSwarmingTaskResultPipeline(BasePipeline):
     step_name_no_platform = None
     task = self._GetSwarmingTask(*call_args)
 
-    if task_id.lower() == NO_TASK:  # pragma: no branch
+    if task_id in (NO_TASK, NO_TASK_EXCEPTION):  # pragma: no branch
       # This situation happens in flake analysis: if the step with flaky test
-      # didn't exist in checked build, we should skip the build.
+      # didn't exist in checked build or the build had exception so the step
+      # with flaky test didn't run at all, we should skip the build.
+      valid_artifact = False if task_id == NO_TASK_EXCEPTION else True
       task.task_id = None
       task.status = analysis_status.SKIPPED
       task.put()
       self._UpdateMasterFlakeAnalysis(
-          *call_args, pass_rate=-1, flake_swarming_task=task)
+          *call_args, pass_rate=-1, flake_swarming_task=task,
+          valid_artifact=valid_artifact)
       return step_name_no_platform
 
     timeout_hours = waterfall_config.GetSwarmingSettings().get(
