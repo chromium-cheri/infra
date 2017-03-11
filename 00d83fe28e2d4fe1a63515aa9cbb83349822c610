@@ -2,6 +2,40 @@
   "comments": [
     {
       "key": {
+        "uuid": "ef24ce5f_43dc7b87",
+        "filename": "appengine/findit/gae_libs/dashboard_util.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-03-11T04:29:06Z",
+      "side": 1,
+      "message": "Add a docstring that this returns by default midnight yesterday/today if not specified",
+      "revId": "00d83fe28e2d4fe1a63515aa9cbb83349822c610",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f5f0f394_859ea8d3",
+        "filename": "appengine/findit/gae_libs/dashboard_util.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-03-11T04:29:06Z",
+      "side": 1,
+      "message": "rename this function GetPagedQueryResults or something",
+      "revId": "00d83fe28e2d4fe1a63515aa9cbb83349822c610",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "efd961b2_09381a8d",
         "filename": "appengine/findit/gae_libs/dashboard_util.py",
         "patchSetId": 5
@@ -19,6 +53,23 @@
         "endLine": 54,
         "endChar": 52
       },
+      "revId": "00d83fe28e2d4fe1a63515aa9cbb83349822c610",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "24c6e85c_9f85a9f2",
+        "filename": "appengine/findit/handlers/flake/list_flakes.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-03-11T04:29:06Z",
+      "side": 1,
+      "message": "Since this function no longer gets the actual analyses, rename it _GetFlakeAnalysisFilterQuery or something similar",
       "revId": "00d83fe28e2d4fe1a63515aa9cbb83349822c610",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
