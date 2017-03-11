@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4f4ad0af_1f507d42",
+        "filename": "appengine/cr-buildbucket/api.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 712,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2017-03-11T01:29:41Z",
+      "side": 1,
+      "message": "1024?",
+      "range": {
+        "startLine": 712,
+        "startChar": 75,
+        "endLine": 712,
+        "endChar": 78
+      },
+      "revId": "5e2ecbe2cb484daf378016fedfeaa5a8ece74846",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "12b95a38_b38589ff",
+        "filename": "appengine/cr-buildbucket/handlers.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2017-03-11T01:29:41Z",
+      "side": 1,
+      "message": "it\u0027s fine to do it sequentially too :) it\u0027s background queue after all",
+      "range": {
+        "startLine": 115,
+        "startChar": 23,
+        "endLine": 115,
+        "endChar": 41
+      },
+      "revId": "5e2ecbe2cb484daf378016fedfeaa5a8ece74846",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a470356d_89c3180b",
+        "filename": "appengine/cr-buildbucket/handlers.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2017-03-11T01:29:41Z",
+      "side": 1,
+      "message": "it is actually 10 min for task queue handlers",
+      "range": {
+        "startLine": 157,
+        "startChar": 22,
+        "endLine": 157,
+        "endChar": 28
+      },
+      "revId": "5e2ecbe2cb484daf378016fedfeaa5a8ece74846",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

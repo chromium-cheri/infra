@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4d359bdb_f2b801ab",
+        "filename": "appengine/cr-buildbucket/handlers.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2017-03-11T01:29:41Z",
+      "side": 1,
+      "message": "probably also +1.\n\nImagine a situation where there\u0027s only single build. space_size will be 0, but should be 1.",
+      "range": {
+        "startLine": 100,
+        "startChar": 17,
+        "endLine": 100,
+        "endChar": 39
+      },
+      "revId": "9d307e536dadc4d938e40ef0509d7c050889bc17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bb33b867_1cf82aa8",
+        "filename": "appengine/cr-buildbucket/handlers.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2017-03-11T01:29:41Z",
+      "side": 1,
+      "message": "while seg_start \u003c\u003d last_id:\n seg_end \u003d min(last_id+1, seg_start + seg_size)\n ...\n seg_start \u003d seg_end\n \n(Assuming segments are [seg_start, seg_end), like in this loop now).\n\nThis is more \"defensive\", guarantees all range will be covered.",
+      "range": {
+        "startLine": 109,
+        "startChar": 4,
+        "endLine": 109,
+        "endChar": 27
+      },
+      "revId": "9d307e536dadc4d938e40ef0509d7c050889bc17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f964be44_23a63626",
+        "filename": "appengine/cr-buildbucket/handlers.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2017-03-11T01:29:41Z",
+      "side": 1,
+      "message": "can do it sequentially, it\u0027s not a big deal\n\nIn general, instead of doing 1000 futures with 1 op each, it\u0027s better to make 1 future with 1000 ops. AddTask has batch mode.",
+      "range": {
+        "startLine": 114,
+        "startChar": 18,
+        "endLine": 114,
+        "endChar": 41
+      },
+      "revId": "9d307e536dadc4d938e40ef0509d7c050889bc17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fdfd4341_a3386239",
+        "filename": "appengine/cr-buildbucket/handlers.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2017-03-11T01:29:41Z",
+      "side": 1,
+      "message": "this can trigger a parallel chain reaction if \"continuation\" task is successfully added, but some \u0027flush\u0027 task isn\u0027t.\n\nException \u003d\u003e retry of the tasks queue task \u003d\u003e two concurrent chains of tasks.",
+      "range": {
+        "startLine": 227,
+        "startChar": 4,
+        "endLine": 227,
+        "endChar": 23
+      },
+      "revId": "9d307e536dadc4d938e40ef0509d7c050889bc17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cc4dce2a_3c233309",
+        "filename": "appengine/cr-buildbucket/handlers.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 265,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2017-03-11T01:29:41Z",
+      "side": 1,
+      "message": "instead of failing the entire \u0027flush\u0027 call, consider retriggering it only was entries that had failed.\n\nAlternatively, you can use datastore as a buffer for \u0027flush\u0027 task payload, and removing successfully updated entries from there before dying with HTTP 500.\n\nThough with 128 entries, it\u0027s probably not a big deal.\n\nBut take into account that on cr-buildbucket (unlike -dev), we have a lot of tag reuse (from CQ). TagIndex will have ~20 enties per tag value.",
+      "range": {
+        "startLine": 265,
+        "startChar": 4,
+        "endLine": 265,
+        "endChar": 23
+      },
+      "revId": "9d307e536dadc4d938e40ef0509d7c050889bc17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "411bf19a_646c7ff4",
+        "filename": "appengine/cr-buildbucket/handlers.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 286,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2017-03-11T01:29:41Z",
+      "side": 1,
+      "message": "might as well use \u0027backfill-tag-index\u0027, since it\u0027s hardcoded in post() anyway.",
+      "range": {
+        "startLine": 286,
+        "startChar": 8,
+        "endLine": 286,
+        "endChar": 53
+      },
+      "revId": "9d307e536dadc4d938e40ef0509d7c050889bc17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
