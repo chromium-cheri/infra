@@ -63,7 +63,7 @@ class MonitorTryJobPipelineTest(wf_testcase.WaterfallTestCase):
     self.assertEqual(try_job_data.error, error_data)
 
   def testUpdateTryJobMetadata(self):
-    try_job_id = '1'
+    try_job_id = 1
     url = 'url'
     build_data = {
         'id': try_job_id,
@@ -116,7 +116,7 @@ class MonitorTryJobPipelineTest(wf_testcase.WaterfallTestCase):
     master_name = 'm'
     builder_name = 'b'
     build_number = 1
-    try_job_id = '1'
+    try_job_id = 1
     regression_range_size = 2
 
     try_job = WfTryJob.Create(master_name, builder_name, build_number)
@@ -127,7 +127,7 @@ class MonitorTryJobPipelineTest(wf_testcase.WaterfallTestCase):
         {
             'report': None,
             'url': 'url',
-            'try_job_id': '1',
+            'try_job_id': 1,
         }
     ]
     try_job.status = analysis_status.RUNNING
@@ -174,7 +174,7 @@ class MonitorTryJobPipelineTest(wf_testcase.WaterfallTestCase):
             }
         },
         'url': 'url',
-        'try_job_id': '1',
+        'try_job_id': 1,
     }
 
     self.assertEqual(expected_compile_result, compile_result)
@@ -191,7 +191,7 @@ class MonitorTryJobPipelineTest(wf_testcase.WaterfallTestCase):
     master_name = 'm'
     builder_name = 'b'
     build_number = 1
-    try_job_id = '3'
+    try_job_id = 3
 
     try_job = WfTryJob.Create(master_name, builder_name, build_number)
     try_job.test_results = [
@@ -302,7 +302,7 @@ class MonitorTryJobPipelineTest(wf_testcase.WaterfallTestCase):
             }
         },
         'url': 'url',
-        'try_job_id': '3',
+        'try_job_id': 3,
     }
     self.assertEqual(expected_test_result, test_result)
 
@@ -315,7 +315,7 @@ class MonitorTryJobPipelineTest(wf_testcase.WaterfallTestCase):
     master_name = 'm'
     builder_name = 'b'
     build_number = 1
-    try_job_id = '3'
+    try_job_id = 3
 
     try_job = WfTryJob.Create(master_name, builder_name, build_number)
     try_job.test_results = [
@@ -429,7 +429,7 @@ class MonitorTryJobPipelineTest(wf_testcase.WaterfallTestCase):
             }
         },
         'url': 'url',
-        'try_job_id': '3',
+        'try_job_id': 3,
     }
     self.assertEqual(expected_test_result, test_result)
 
@@ -444,7 +444,7 @@ class MonitorTryJobPipelineTest(wf_testcase.WaterfallTestCase):
     step_name = 's'
     test_name = 't'
     git_hash = 'a1b2c3d4'
-    try_job_id = '1'
+    try_job_id = 1
 
     try_job = FlakeTryJob.Create(
         master_name, builder_name, step_name, test_name, git_hash)
@@ -452,7 +452,7 @@ class MonitorTryJobPipelineTest(wf_testcase.WaterfallTestCase):
         {
             'report': None,
             'url': 'url',
-            'try_job_id': '1',
+            'try_job_id': 1,
         }
     ]
     try_job.status = analysis_status.RUNNING
@@ -518,7 +518,7 @@ class MonitorTryJobPipelineTest(wf_testcase.WaterfallTestCase):
             }
         },
         'url': 'url',
-        'try_job_id': '1',
+        'try_job_id': 1,
     }
 
     self.assertEqual(expected_flake_result, flake_result)
@@ -535,7 +535,7 @@ class MonitorTryJobPipelineTest(wf_testcase.WaterfallTestCase):
     master_name = 'm'
     builder_name = 'b'
     build_number = 1
-    try_job_id = '3'
+    try_job_id = 3
 
     try_job = WfTryJob.Create(master_name, builder_name, build_number)
     try_job.put()
@@ -553,7 +553,7 @@ class MonitorTryJobPipelineTest(wf_testcase.WaterfallTestCase):
     step_name = 's'
     test_name = 't'
     git_hash = 'a1b2c3d4'
-    try_job_id = '2'
+    try_job_id = 2
     try_job = FlakeTryJob.Create(
         master_name, builder_name, step_name, test_name, git_hash)
     try_job.put()
