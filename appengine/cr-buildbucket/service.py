@@ -1134,9 +1134,13 @@ def longest_pending_time(bucket, builder):
 
 
 def _add_to_tag_index_async(tag, new_entries):
-  """Adds index entries to the tag index."""
+  """Adds index entries to the tag index.
+
+  Returns:
+    True if the index was updated.
+  """
   if not new_entries:  # pragma: no cover
-    return
+    return False
   new_entries.sort(key=lambda e: e.build_id, reverse=True)
 
   @ndb.transactional_tasklet
