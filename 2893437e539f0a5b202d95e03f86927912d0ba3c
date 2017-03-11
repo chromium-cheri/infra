@@ -1,0 +1,188 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "79762082_87d40baa",
+        "filename": "appengine/findit/handlers/crash/cracas_dashboard.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-03-11T04:10:50Z",
+      "side": 1,
+      "message": "Is this needed?\n\nThis could be avoided by a self-review :)",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 26
+      },
+      "revId": "2893437e539f0a5b202d95e03f86927912d0ba3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "662d5c6b_dcc69226",
+        "filename": "appengine/findit/handlers/crash/cracas_dashboard.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-03-11T04:10:50Z",
+      "side": 1,
+      "message": "Same here.\n\nThis could be avoided by a self-review :)",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 22
+      },
+      "revId": "2893437e539f0a5b202d95e03f86927912d0ba3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "96e149d1_5a80e915",
+        "filename": "appengine/findit/handlers/crash/cracas_dashboard.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-03-11T04:10:50Z",
+      "side": 1,
+      "message": "Beware that if deployed to appspot, the page is readable to the world.\n\nSame for all other handlers. You may want to review them, and fix.",
+      "range": {
+        "startLine": 26,
+        "startChar": 32,
+        "endLine": 26,
+        "endChar": 38
+      },
+      "revId": "2893437e539f0a5b202d95e03f86927912d0ba3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "37f8124e_8dddbc84",
+        "filename": "appengine/findit/handlers/crash/cracas_result_feedback.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-03-11T04:10:50Z",
+      "side": 1,
+      "message": "Same here too?\n\nThis could be avoided by a self-review :)",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 16
+      },
+      "revId": "2893437e539f0a5b202d95e03f86927912d0ba3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "50bb34b9_83e2edcd",
+        "filename": "appengine/findit/handlers/crash/dashboard.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-03-11T04:10:50Z",
+      "side": 1,
+      "message": "This could be avoided by a self-review :)",
+      "range": {
+        "startLine": 1,
+        "startChar": 12,
+        "endLine": 1,
+        "endChar": 16
+      },
+      "revId": "2893437e539f0a5b202d95e03f86927912d0ba3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a4248b12_4023a511",
+        "filename": "appengine/findit/handlers/crash/dashboard.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-03-11T04:10:50Z",
+      "side": 1,
+      "message": "Why we need this? Do we display stack trace on the dashboard?\n\nThis could be avoided by a self-review :)",
+      "range": {
+        "startLine": 92,
+        "startChar": 10,
+        "endLine": 92,
+        "endChar": 42
+      },
+      "revId": "2893437e539f0a5b202d95e03f86927912d0ba3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "794e1d18_b9ad40f4",
+        "filename": "appengine/findit/handlers/crash/dashboard.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-03-11T04:10:50Z",
+      "side": 1,
+      "message": "Same here.\n\nThis could be avoided by a self-review :)",
+      "range": {
+        "startLine": 93,
+        "startChar": 11,
+        "endLine": 93,
+        "endChar": 30
+      },
+      "revId": "2893437e539f0a5b202d95e03f86927912d0ba3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5a19934f_0003b239",
+        "filename": "appengine/findit/handlers/crash/result_feedback.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-03-11T04:10:50Z",
+      "side": 1,
+      "message": "This could be avoided by a self-review :)",
+      "range": {
+        "startLine": 1,
+        "startChar": 12,
+        "endLine": 1,
+        "endChar": 16
+      },
+      "revId": "2893437e539f0a5b202d95e03f86927912d0ba3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
