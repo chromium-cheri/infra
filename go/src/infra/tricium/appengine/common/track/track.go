@@ -85,6 +85,7 @@ type AnalyzerInvocation struct {
 // WorkerInvocation tracks the execution of a worker.
 //
 // Stored with 'AnalyzerInvocation' as parent.
+// TODO(emso): Add IsolateServerURL field.
 type WorkerInvocation struct {
 	// LUCI datastore fields.
 	ID     string  `gae:"$id"`

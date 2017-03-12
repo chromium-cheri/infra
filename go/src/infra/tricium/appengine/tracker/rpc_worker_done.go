@@ -38,9 +38,9 @@ func (*trackerServer) WorkerDone(c context.Context, req *admin.WorkerDoneRequest
 }
 
 func workerDone(c context.Context, req *admin.WorkerDoneRequest) error {
-	logging.Infof(c, "[tracker] Worker done (run ID: %s, worker: %s)", req.RunId, req.Worker)
+	logging.Infof(c, "[tracker] Worker done (run ID: %d, worker: %s)", req.RunId, req.Worker)
 	runKey, analyzerKey, workerKey := createKeys(c, req.RunId, req.Worker)
-	// Prepare to update worker state.
+	// Prepare to update worker state and isolated output.
 	worker := &track.WorkerInvocation{
 		ID:     workerKey.StringID(),
 		Parent: workerKey.Parent(),
@@ -122,17 +122,18 @@ func workerDone(c context.Context, req *admin.WorkerDoneRequest) error {
 			}
 		}()
 		go func() {
-			// Update worker state.
+			// Update worker state and isolated output.
 			if err := ds.Get(c, worker); err != nil {
 				done <- fmt.Errorf("failed to retrieve worker: %v", err)
 				return
 			}
 			if worker.State != workerState {
 				worker.State = workerState
-				if err := ds.Put(c, worker); err != nil {
-					done <- fmt.Errorf("failed to mark worker as done-*: %v", err)
-					return
-				}
+			}
+			worker.IsolatedOutput = req.IsolatedOutputHash
+			if err := ds.Put(c, worker); err != nil {
+				done <- fmt.Errorf("failed to mark worker as done-*: %v", err)
+				return
 			}
 			done <- nil
 		}()
