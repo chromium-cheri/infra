@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "4be38635_5f573ec7",
+        "filename": "appengine/cr-buildbucket/handlers.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1185014
+      },
+      "writtenOn": "2017-03-12T08:22:50Z",
+      "side": 1,
+      "message": "good catch, done",
+      "parentUuid": "4d359bdb_f2b801ab",
+      "range": {
+        "startLine": 100,
+        "startChar": 17,
+        "endLine": 100,
+        "endChar": 39
+      },
+      "revId": "9d307e536dadc4d938e40ef0509d7c050889bc17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bb33b867_1cf82aa8",
         "filename": "appengine/cr-buildbucket/handlers.py",
         "patchSetId": 12
@@ -45,6 +69,30 @@
       "revId": "9d307e536dadc4d938e40ef0509d7c050889bc17",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "03d47571_2904d6e3",
+        "filename": "appengine/cr-buildbucket/handlers.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1185014
+      },
+      "writtenOn": "2017-03-12T08:22:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bb33b867_1cf82aa8",
+      "range": {
+        "startLine": 109,
+        "startChar": 4,
+        "endLine": 109,
+        "endChar": 27
+      },
+      "revId": "9d307e536dadc4d938e40ef0509d7c050889bc17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "40da5491_b6673b8f",
+        "filename": "appengine/cr-buildbucket/handlers.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1185014
+      },
+      "writtenOn": "2017-03-12T08:22:50Z",
+      "side": 1,
+      "message": "doing it in a batch now, no async code",
+      "parentUuid": "f964be44_23a63626",
+      "range": {
+        "startLine": 114,
+        "startChar": 18,
+        "endLine": 114,
+        "endChar": 41
+      },
+      "revId": "9d307e536dadc4d938e40ef0509d7c050889bc17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fdfd4341_a3386239",
         "filename": "appengine/cr-buildbucket/handlers.py",
         "patchSetId": 12
@@ -91,6 +163,30 @@
       "revId": "9d307e536dadc4d938e40ef0509d7c050889bc17",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "35bd1a0f_28d82f06",
+        "filename": "appengine/cr-buildbucket/handlers.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 1185014
+      },
+      "writtenOn": "2017-03-12T08:22:50Z",
+      "side": 1,
+      "message": "now doing flush first, then continuation. Also using names for dedup",
+      "parentUuid": "fdfd4341_a3386239",
+      "range": {
+        "startLine": 227,
+        "startChar": 4,
+        "endLine": 227,
+        "endChar": 23
+      },
+      "revId": "9d307e536dadc4d938e40ef0509d7c050889bc17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "b6f95ce4_983b9381",
+        "filename": "appengine/cr-buildbucket/handlers.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 265,
+      "author": {
+        "id": 1185014
+      },
+      "writtenOn": "2017-03-12T08:22:50Z",
+      "side": 1,
+      "message": "\u003e instead of failing the entire \u0027flush\u0027 call, consider retriggering it only was entries that had failed.\n\nDone",
+      "parentUuid": "cc4dce2a_3c233309",
+      "range": {
+        "startLine": 265,
+        "startChar": 4,
+        "endLine": 265,
+        "endChar": 23
+      },
+      "revId": "9d307e536dadc4d938e40ef0509d7c050889bc17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "411bf19a_646c7ff4",
         "filename": "appengine/cr-buildbucket/handlers.py",
         "patchSetId": 12
@@ -137,6 +257,30 @@
       "revId": "9d307e536dadc4d938e40ef0509d7c050889bc17",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ad410281_4eb596ae",
+        "filename": "appengine/cr-buildbucket/handlers.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 286,
+      "author": {
+        "id": 1185014
+      },
+      "writtenOn": "2017-03-12T08:22:50Z",
+      "side": 1,
+      "message": "unhardcoded it",
+      "parentUuid": "411bf19a_646c7ff4",
+      "range": {
+        "startLine": 286,
+        "startChar": 8,
+        "endLine": 286,
+        "endChar": 53
+      },
+      "revId": "9d307e536dadc4d938e40ef0509d7c050889bc17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
