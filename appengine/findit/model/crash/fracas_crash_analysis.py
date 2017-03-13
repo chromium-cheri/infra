@@ -4,9 +4,13 @@
 
 from google.appengine.ext import ndb
 
+from crash.type_enums import CrashClient
 from model.crash.chrome_crash_analysis import ChromeCrashAnalysis
 
 
 class FracasCrashAnalysis(ChromeCrashAnalysis):
   """Represents an analysis of a Chrome crash on Fracas."""
-  pass
+
+  @property
+  def client_id(self):  # pragma: no cover
+    return CrashClient.FRACAS
