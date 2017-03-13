@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c3fb34ca_003805e5",
+        "filename": "bootstrap/cipd/doc/infra/tools/protoc/update.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2017-03-13T19:06:46Z",
+      "side": 1,
+      "message": "does it really work though? Does \"/usr/bin/env python\" resolve to python inside virtual env?",
+      "range": {
+        "startLine": 21,
+        "startChar": 43,
+        "endLine": 21,
+        "endChar": 56
+      },
+      "revId": "a664a30739e3e911fd6ae3bfc51ecf0200cee530",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
