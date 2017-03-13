@@ -119,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "4bb96e97_299d44f3",
+        "filename": "appengine/findit/handlers/crash/cracas_dashboard.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1143925
+      },
+      "writtenOn": "2017-03-13T18:55:37Z",
+      "side": 1,
+      "message": "Will file a bug to review and track this.",
+      "parentUuid": "96e149d1_5a80e915",
+      "range": {
+        "startLine": 26,
+        "startChar": 32,
+        "endLine": 26,
+        "endChar": 38
+      },
+      "revId": "2893437e539f0a5b202d95e03f86927912d0ba3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "37f8124e_8dddbc84",
         "filename": "appengine/findit/handlers/crash/cracas_result_feedback.py",
         "patchSetId": 3
@@ -236,6 +260,30 @@
     },
     {
       "key": {
+        "uuid": "eaa843dc_1399398c",
+        "filename": "appengine/findit/handlers/crash/dashboard.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1143925
+      },
+      "writtenOn": "2017-03-13T18:55:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a4248b12_4023a511",
+      "range": {
+        "startLine": 92,
+        "startChar": 10,
+        "endLine": 92,
+        "endChar": 42
+      },
+      "revId": "2893437e539f0a5b202d95e03f86927912d0ba3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "794e1d18_b9ad40f4",
         "filename": "appengine/findit/handlers/crash/dashboard.py",
         "patchSetId": 3
@@ -247,6 +295,30 @@
       "writtenOn": "2017-03-11T04:10:50Z",
       "side": 1,
       "message": "Same here.\n\nThis could be avoided by a self-review :)",
+      "range": {
+        "startLine": 93,
+        "startChar": 11,
+        "endLine": 93,
+        "endChar": 30
+      },
+      "revId": "2893437e539f0a5b202d95e03f86927912d0ba3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e78972de_9cc21738",
+        "filename": "appengine/findit/handlers/crash/dashboard.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1143925
+      },
+      "writtenOn": "2017-03-13T18:55:37Z",
+      "side": 1,
+      "message": "Oops, sorry",
+      "parentUuid": "794e1d18_b9ad40f4",
       "range": {
         "startLine": 93,
         "startChar": 11,
