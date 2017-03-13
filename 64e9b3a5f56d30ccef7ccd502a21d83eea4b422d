@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f2577aaf_718821eb",
+        "filename": "go/src/infra/monitoring/analyzer/analyzer_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 486,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2017-03-13T23:04:35Z",
+      "side": 1,
+      "message": "FYI, Rietveld is deprecated, and everything is moving to Gerrit. Tests cases don\u0027t necessarily need to reflect that, but this is somewhat misleading.",
+      "range": {
+        "startLine": 486,
+        "startChar": 27,
+        "endLine": 486,
+        "endChar": 64
+      },
+      "revId": "64e9b3a5f56d30ccef7ccd502a21d83eea4b422d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6043fe84_20921587",
+        "filename": "go/src/infra/monitoring/messages/findit.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2017-03-13T23:04:35Z",
+      "side": 1,
+      "message": "Since we\u0027d like to link reverting CLs to alerts that have no FindIt results, we probably want to store this as an Annotation (or somewhere else) instead of a direct property of the SuspectCL.  Otherwise we\u0027ve got multiple, possibly conflicting ways to store this information in SoM.",
+      "revId": "64e9b3a5f56d30ccef7ccd502a21d83eea4b422d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
