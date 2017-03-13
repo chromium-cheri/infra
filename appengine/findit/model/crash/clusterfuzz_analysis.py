@@ -4,6 +4,7 @@
 
 from google.appengine.ext import ndb
 
+from crash.type_enums import CrashClient
 from model.crash.crash_analysis import CrashAnalysis
 
 
@@ -29,3 +30,7 @@ class ClusterfuzzAnalysis(CrashAnalysis):
     self.crashed_address = crash_data.crashed_address
     self.sanitizer = crash_data.sanitizer
     self.job_type = crash_data.job_type
+
+  @property
+  def client_id(self):  # pragma: no cover
+    return CrashClient.CLUSTERFUZZ
