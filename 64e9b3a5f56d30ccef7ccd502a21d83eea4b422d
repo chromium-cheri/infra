@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "760bcbc4_ab2a16a7",
+        "filename": "go/src/infra/monitoring/analyzer/analyzer_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 486,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-03-13T23:52:22Z",
+      "side": 1,
+      "message": "Thank you for reminding us. But we\u0027ll have to use rietveld for now since the migration is not fully done but we need this feature now.",
+      "parentUuid": "f2577aaf_718821eb",
+      "range": {
+        "startLine": 486,
+        "startChar": 27,
+        "endLine": 486,
+        "endChar": 64
+      },
+      "revId": "64e9b3a5f56d30ccef7ccd502a21d83eea4b422d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "6043fe84_20921587",
         "filename": "go/src/infra/monitoring/messages/findit.go",
         "patchSetId": 1
