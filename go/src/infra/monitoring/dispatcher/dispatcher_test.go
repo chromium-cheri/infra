@@ -44,7 +44,7 @@ func TestMainLoop(t *testing.T) {
 			{
 				BuildDB: "chromium.json",
 				Masters: map[messages.MasterLocation][]string{
-					messages.MasterLocation{URL: *urlParse("https://build.chromium.org/p/chromium", t)}: []string{"*"},
+					messages.MasterLocation{URL: *urlParse("https://build.chromium.org/p/chromium", t)}: {"*"},
 				},
 			},
 		}

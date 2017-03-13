@@ -24,6 +24,9 @@
        color: #fff;
      }
      .suspect-cl-results {
+       color: #006600;
+     }
+     .reverting-cl {
        color: #FF8C00;
      }
      .builder a {
@@ -173,6 +176,13 @@
               <a target="_blank" href$=[[extension.findit_url]]>
                 More details...
               </a>
+              <template is="dom-if" if="[[_haveRevertingCL(cl)]]">
+                <strong class="reverting-cl">
+                  Reverting CL
+                  (<a target="_blank" href$=[[cl.reverting_cl_url]]>url</a>)
+                  has been created. PLEASE CHECK.
+                </strong>
+              </template>
               <br>
             </template>
           </template>
