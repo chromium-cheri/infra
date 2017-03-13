@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cdb91c13_1e8a5a11",
+        "filename": "appengine/findit/waterfall/buildbot.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 526,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-03-13T16:49:04Z",
+      "side": 1,
+      "message": "Is it possible to not distinguish stdout and other logs?",
+      "range": {
+        "startLine": 526,
+        "startChar": 7,
+        "endLine": 526,
+        "endChar": 35
+      },
+      "revId": "06b84c1e976e8426b6f1af95d85600a94c008b67",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f77cbf60_2d7e35b7",
+        "filename": "appengine/findit/waterfall/buildbot.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 536,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-03-13T16:49:04Z",
+      "side": 1,
+      "message": "It seems not a good idea to decode the data on the API level. The client code should do that instead.",
+      "range": {
+        "startLine": 536,
+        "startChar": 11,
+        "endLine": 536,
+        "endChar": 27
+      },
+      "revId": "06b84c1e976e8426b6f1af95d85600a94c008b67",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
