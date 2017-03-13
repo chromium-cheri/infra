@@ -135,8 +135,18 @@ def _is_allowed_client_id():
   return True
 
 
-def _is_allowed_email():
-  """Returns True if the AppEngine service account is allowed."""
+def is_allow_email(email):
+  """Returns True if the given email is in the white list."""
+  _, _, _, whitelisted_emails = SecretKey.get_config()
+  if email not in whitelisted_emails:
+    logging.debug('Email account %r not intended for this application.', email)
+    return False
+
+  return True
+
+
+def _is_allowed_oauth_email():
+  """Returns True if the email of the oauth client is allowed."""
   try:
     oauth_user = oauth.get_current_user(EMAIL_SCOPE)
   except oauth.Error as e:
@@ -146,13 +156,7 @@ def _is_allowed_email():
   if not oauth_user:
     return False
 
-  _, _, _, whitelisted_emails = SecretKey.get_config()
-  if oauth_user.email() not in whitelisted_emails:
-    logging.debug('Email account %r not intended for this application.',
-                  oauth_user)
-    return False
-
-  return True
+  return is_allow_email(oauth_user.email())
 
 
 def get_current_rietveld_oauth_user():
@@ -166,7 +170,7 @@ def get_current_rietveld_oauth_user():
         the token is valid, otherwise None.
   """
   # TODO(dhermes): Address local environ here as well.
-  if not _is_allowed_client_id() and not _is_allowed_email():
+  if not _is_allowed_client_id() and not _is_allowed_oauth_email():
     return
 
   try:
