@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d3c6c1ce_f2dc2cba",
+        "filename": "appengine/chromium_rietveld/codereview/auth_utils.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2017-03-13T23:37:14Z",
+      "side": 1,
+      "message": "Please don\u0027t generalize this -- we\u0027d like to have this continue to be a whitelist of oauth2 service account emails. The new name and docstring make it seem like the whitelist could include *anyone*, which we don\u0027t want to encourage.",
+      "revId": "06de927bd5b4c6c369b02816a85592647d4accaf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
