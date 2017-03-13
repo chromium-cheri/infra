@@ -1,0 +1,174 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fffa43b6_5722ce2b",
+        "filename": "appengine/findit/waterfall/flake/lookback_algorithm.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-03-13T16:13:17Z",
+      "side": 1,
+      "message": "nit: The naming of this function sounds like it takes a list and returns a sublist based on some criteria. How about rename it GetCategorizedDataPoints?",
+      "revId": "51f5a373e5c0f1f81d82405d3fb2dbdc55459449",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9de0a1a6_5ebc130a",
+        "filename": "appengine/findit/waterfall/flake/lookback_algorithm.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-03-13T16:13:17Z",
+      "side": 1,
+      "message": "how about\n\nif data_point.valid_artifact:\n  valid_points.append(data_point)\nelse:\n  invalidpoints.append(data_point)",
+      "revId": "51f5a373e5c0f1f81d82405d3fb2dbdc55459449",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "86ab6618_f71ac477",
+        "filename": "appengine/findit/waterfall/flake/lookback_algorithm.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-03-13T16:13:17Z",
+      "side": 1,
+      "message": "nit: use American spelling for neighbor, eg. def _FindNearbyNeighbor(...)",
+      "revId": "51f5a373e5c0f1f81d82405d3fb2dbdc55459449",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "68332aef_f8161982",
+        "filename": "appengine/findit/waterfall/flake/lookback_algorithm.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-03-13T16:13:17Z",
+      "side": 1,
+      "message": "nit: This comment seems misleading: \"Checks if ...\" sounds like it returns a bool, but actually returns a build number. How about reword it to say something more like \"Finds the nearest run point ...\"?",
+      "revId": "51f5a373e5c0f1f81d82405d3fb2dbdc55459449",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "adb961de_c04eb2f6",
+        "filename": "appengine/findit/waterfall/flake/lookback_algorithm.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-03-13T16:13:17Z",
+      "side": 1,
+      "message": "Do we want to introduce a maximum distance to find neighbors?",
+      "revId": "51f5a373e5c0f1f81d82405d3fb2dbdc55459449",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f3a0d7ce_a99689c6",
+        "filename": "appengine/findit/waterfall/flake/lookback_algorithm.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-03-13T16:13:17Z",
+      "side": 1,
+      "message": "nit: use +\u003d 1 here. Also, I think it\u0027d be better to use a separate variable like candidate_run_point \u003d next_run_point and modify candidate_run_point instead of the original input variable itself to make it easier to debug or modify this function in the future",
+      "revId": "51f5a373e5c0f1f81d82405d3fb2dbdc55459449",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b8795409_76f3f064",
+        "filename": "appengine/findit/waterfall/flake/recursive_flake_pipeline.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 423,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-03-13T16:13:17Z",
+      "side": 1,
+      "message": "another way to do this is invalid_points \u003d lookback_algorithm.FilterDataPoints()[1]",
+      "revId": "51f5a373e5c0f1f81d82405d3fb2dbdc55459449",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1d32f628_0daea975",
+        "filename": "appengine/findit/waterfall/process_base_swarming_task_result_pipeline.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-03-13T16:13:17Z",
+      "side": 1,
+      "message": "why not\n\nvalid_artifact \u003d task_id !\u003d NO_TASK_EXCEPTION?",
+      "revId": "51f5a373e5c0f1f81d82405d3fb2dbdc55459449",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8232da9f_95aed38b",
+        "filename": "appengine/findit/waterfall/trigger_base_swarming_task_pipeline.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-03-13T16:13:17Z",
+      "side": 1,
+      "message": "nit: referred?",
+      "revId": "51f5a373e5c0f1f81d82405d3fb2dbdc55459449",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "67fca7a8_bf8ff11f",
+        "filename": "appengine/findit/waterfall/trigger_base_swarming_task_pipeline.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-03-13T16:13:17Z",
+      "side": 1,
+      "message": "nit: ... don\u0027t run the step?",
+      "revId": "51f5a373e5c0f1f81d82405d3fb2dbdc55459449",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
