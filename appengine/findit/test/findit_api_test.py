@@ -865,6 +865,7 @@ class FinditApiTest(testing.EndpointsTestCase):
             'top_score': 5
         }
     }
+    suspected_cl_410.reverting_cl_url = 'reverting_cl_url'
     suspected_cl_410.put()
 
     def confidence_side_effect(_, build_info, first_build_info):
@@ -960,7 +961,8 @@ class FinditApiTest(testing.EndpointsTestCase):
                     'revision': 'r4_10',
                     'commit_position': 410,
                     'analysis_approach': 'TRY_JOB',
-                    'confidence': 100
+                    'confidence': 100,
+                    'reverting_cl_url': 'reverting_cl_url'
                 }
             ],
             'analysis_approach': 'TRY_JOB',

@@ -70,6 +70,9 @@ class WfSuspectedCL(BaseSuspectedCL):
   # the failure_type would be both.
   failure_type = ndb.IntegerProperty(indexed=True, repeated=True)
 
+  # Url of the reverting cl for this suspected cl.
+  reverting_cl_url = ndb.StringProperty(indexed=True)
+
   @classmethod
   def Create(cls, repo_name, revision, commit_position):  # pragma: no cover
     instance = cls(key=cls._CreateKey(repo_name, revision))
