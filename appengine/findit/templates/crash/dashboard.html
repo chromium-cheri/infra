@@ -1,9 +1,20 @@
 <!DOCTYPE html>
 <head>
-  <title>Fracas Dashboard</title>
+  <title>{{client}} dashboard</title>
   <meta charset="utf-8">
   <link rel="stylesheet" href="/common.css">
   <script src="https://ajax.googleapis.com/ajax/libs/jquery/1.11.1/jquery.min.js"></script>
+  <style type="text/css">
+    .previous, .next {
+      color: #0645AD;
+      background: none;
+      border: none;
+      padding: 0;
+      font: inherit;
+      border-bottom:1px solid #0645AD;
+      cursor: pointer;
+    }
+  </style>
   <script>
     function createUrl(base_url, parameters) {
       var params = [];
@@ -20,7 +31,7 @@
       }
     };
 
-    function getFiltersUrl() {
+    function getFiltersParameters() {
       var parameters = {}
       parameters['start_date'] = $('#start_date').val() == 'mm/dd/yyyy' ? undefined : $('#start_date').val();
       parameters['end_date'] = $('#end_date').val() == 'mm/dd/yyyy' ? undefined : $('#end_date').val();
@@ -28,17 +39,38 @@
       parameters['has_regression_range'] = $('#has_regression_range').val() == 'default' ? undefined : $('#has_regression_range').val();
       parameters['suspected_cls_triage_status'] = $('#suspected_cls_triage_status').val() == 'default' ? undefined : $('#suspected_cls_triage_status').val();
       parameters['regression_range_triage_status'] = $('#regression_range_triage_status').val() == 'default' ? undefined : $('#regression_range_triage_status').val();
-      return createUrl('fracas-dashboard', parameters);
+      return parameters;
     };
+
+    function loadPage(obj, client) {
+      parameters = getFiltersParameters();
+      if (obj.attr('class') == 'previous') {
+        parameters['cursor'] = '{{ top_cursor }}';
+        parameters['direction'] = 'previous';
+      } else if (obj.attr('class') == 'next') {
+        parameters['cursor'] = '{{ bottom_cursor }}';
+        parameters['direction'] = 'next';
+      } else {
+        return;
+      }
+      return = createUrl(client + '-dashboard', parameters);
+      //window.location.assign(newUrl);
+    }
+
+    function reloadTable(url):
+      window.location.assign(url);
 
     $(document).ready(function() {
       $('#submit').click(function(e) {
         e.preventDefault();
-        var new_url = getFiltersUrl();
-        $('#dashboard-table').load(new_url + ' #dashboard-table');
-        //Replaces the url of this page with new url without refreshing page.
-        history.pushState({}, null, new_url);
+        var new_url = loadPage($(this), '{{client}}');
+        reloadTable(new_url);
       });
+      $(document).on('click', '.previous, .next', function() {
+        var new_url = loadPage($(this));
+        reloadTable(url);
+      });
+
       if ('{{found_suspects}}' != '-1') {
         $('#found_suspects').val('{{found_suspects}}');
       }
@@ -50,6 +82,21 @@
       }
       if ('{{regression_range_triage_status}}' != '-1') {
         $('#regression_range_triage_status').val('{{regression_range_triage_status}}');
+      }
+
+      if ('{{ cursor }}' == '') {
+        $('.next').attr('disabled', 'disabled');
+        $('.next').addClass('disabled');
+      } else {
+        $('#next-button_bottom').removeAttr('disabled');
+        $('#next-button_top').removeAttr('disabled');
+      }
+
+      if ('{{ prev_cursor }}' == '') {
+        $('.previous').attr('disabled', 'disabled');
+        $('.previous').addClass('disabled');
+      } else {
+        $('.previous').removeAttr('disabled');
       }
     });
   </script>
@@ -110,34 +157,34 @@
         <th>Suspected components</th>
       </tr>
       <tbody>
-        {% for fracas_crash in fracas_crashes %}
+        {% for crash in crashes %}
           <tr>
             <td>
-              <a href="./fracas-result-feedback?key={{fracas_crash.key}}" target="_blank">{{fracas_crash.signature}}</a>
+              <a href="./{{client}}-result-feedback?key={{crash.key}}" target="_blank">{{crash.signature}}</a>
             </td>
             <td>
-              <a href="https://chromium.googlesource.com/chromium/src.git/+/{{fracas_crash.version}}" target="_blank">{{fracas_crash.version}}</a>
+              <a href="https://chromium.googlesource.com/chromium/src.git/+/{{crash.version}}" target="_blank">{{crash.version}}</a>
             </td>
-            <td>{{ fracas_crash.channel }}</td>
-            <td>{{ fracas_crash.platform }}</td>
-            {% if fracas_crash.regression_range %}
-              <td><a href="https://chromium.googlesource.com/chromium/src/+log/{{fracas_crash.regression_range[0]}}..{{fracas_crash.regression_range[1]}}?pretty=fuller">{{fracas_crash.regression_range[0]}} : {{fracas_crash.regression_range[1]}}</td>
+            <td>{{ crash.channel }}</td>
+            <td>{{ crash.platform }}</td>
+            {% if crash.regression_range %}
+              <td><a href="https://chromium.googlesource.com/chromium/src/+log/{{crash.regression_range[0]}}..{{crash.regression_range[1]}}?pretty=fuller">{{crash.regression_range[0]}} : {{crash.regression_range[1]}}</td>
             {% else %}
               <td></td>
             {% endif %}
             <td>
-            {% if fracas_crash.suspected_cls %}
-              {% for suspected_cl in fracas_crash.suspected_cls %}
+            {% if crash.suspected_cls %}
+              {% for suspected_cl in crash.suspected_cls %}
               <li>
                 <a href="{{suspected_cl.url}}">{{suspected_cl.revision}}</a>
               </li>
               {% endfor %}
             {% endif %}
             </td>
-            <td>{{ fracas_crash.suspected_project }}</td>
+            <td>{{ crash.suspected_project }}</td>
             <td>
-            {% if fracas_crash.suspected_components %}
-              {% for component in fracas_crash.suspected_components %}
+            {% if crash.suspected_components %}
+              {% for component in crash.suspected_components %}
               <li>{{component}}</li>
               {% endfor %}
             {% endif %}
@@ -147,4 +194,11 @@
       </tbody>
     </table>
   </div>
+
+  <br>
+  <div>
+    <button class="previous">Previous</button>
+    <button class="next">Next</button>
+  </div>
+
 </body>
