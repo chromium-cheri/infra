@@ -2,6 +2,7 @@
 # Use of this source code is governed by a BSD-style license that can be
 # found in the LICENSE file.
 
+import os
 import textwrap
 
 from testing_utils import testing
@@ -24,8 +25,9 @@ class DummyHttpClient(retry_http_client.RetryHttpClient):
     """Override to avoid sleep."""
     return 0
 
-  def _Get(self, *_):  # pragma: no cover
-    pass
+  def _Get(self, url, _, headers):
+    self.requests.append((url, None, headers))
+    return self.responses.get(url, (404, 'Not Found'))
 
   def _Post(self, url, data, _, headers):
     self.requests.append((url, data, headers))
@@ -108,3 +110,20 @@ class RietveldTest(testing.AppengineTestCase):
     self.http_client.SetResponse(message_publish_url, (429, 'Error'))
     self.assertFalse(self.rietveld.PostMessage(issue_url, 'message'))
     self.assertEqual(1, len(self.http_client.requests))
+
+  def testGetClDetails(self):
+    rietveld_url = 'https://test'
+    issue_number = '123456001'
+    issue_url = '%s/%s' % (rietveld_url, issue_number)
+    response = 200, open(os.path.join(os.path.dirname(__file__),
+                        'testissuedetails.json')).read()
+    self.http_client.SetResponse('%s/api/%s?messages=true' %
+                                 (rietveld_url, issue_number), response)
+    cl_info = self.rietveld.GetClDetails(issue_url)
+    self.assertEqual(
+        {'commits':
+            {u'100001': u'c0ffebabedeadc0dec0ffebabedeadc0dec0ffeb',
+             u'120001': u'deadbeefdeadbeefc001c001c001ce120ce120aa'},
+         'reverts':
+            {u'100001': u'https://codereview.chromium.org/2713613003/'},
+         'closed': True}, cl_info)
