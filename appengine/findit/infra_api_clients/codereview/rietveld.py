@@ -94,3 +94,7 @@ class Rietveld(codereview.CodeReview):
     status_code, content = self.HTTP_CLIENT.Post(
         url, data=body, headers=headers)
     return status_code == 200 and content == 'OK'
+
+  def CreateRevert(self, server_url, change_id, patchset_id=None):
+    # TODO (stgao): implement the api on Rietveld.
+    raise NotImplementedError()
