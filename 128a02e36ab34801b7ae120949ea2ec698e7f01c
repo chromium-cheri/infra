@@ -73,6 +73,30 @@
     },
     {
       "key": {
+        "uuid": "19e9d0e7_19c3f1c5",
+        "filename": "appengine/findit/model/wf_revert_cl_data.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-03-14T15:09:24Z",
+      "side": 1,
+      "message": "I imagine eventually we would want to create revert CLs for flakiness too which will look very similar, maybe rename this class just RevertCLData, or even just RevertCL?\n\nAlso, why not just make this a class within WfSuspectedCL and refer to it as a LocalStructuredProperty? this way we don\u0027t need to manage explicit get/create/computed properties and have to worry about entities being deleted accidentally and orphaned etc (similar comment in your other CL)",
+      "parentUuid": "2d27488f_43858034",
+      "range": {
+        "startLine": 8,
+        "startChar": 6,
+        "endLine": 8,
+        "endChar": 20
+      },
+      "revId": "128a02e36ab34801b7ae120949ea2ec698e7f01c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ac099d78_a56a439b",
         "filename": "appengine/findit/model/wf_revert_cl_data.py",
         "patchSetId": 1
