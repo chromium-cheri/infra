@@ -22,6 +22,30 @@
       "revId": "a664a30739e3e911fd6ae3bfc51ecf0200cee530",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7550e0ef_fc7a5604",
+        "filename": "bootstrap/cipd/doc/infra/tools/protoc/update.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2017-03-14T02:01:38Z",
+      "side": 1,
+      "message": "Yeah if you activate the environment then /usr/bin/env will look in $PATH. Or if you use ENV/bin/python, then the shabang doesn\u0027t matter.",
+      "parentUuid": "c3fb34ca_003805e5",
+      "range": {
+        "startLine": 21,
+        "startChar": 43,
+        "endLine": 21,
+        "endChar": 56
+      },
+      "revId": "a664a30739e3e911fd6ae3bfc51ecf0200cee530",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
