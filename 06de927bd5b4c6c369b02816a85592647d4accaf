@@ -16,6 +16,24 @@
       "revId": "06de927bd5b4c6c369b02816a85592647d4accaf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "66480d7d_0d17489b",
+        "filename": "appengine/chromium_rietveld/codereview/auth_utils.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-03-14T01:23:27Z",
+      "side": 1,
+      "message": "Good point. Was to avoid calling oauth.get_current_user multiple times...",
+      "parentUuid": "d3c6c1ce_f2dc2cba",
+      "revId": "06de927bd5b4c6c369b02816a85592647d4accaf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
