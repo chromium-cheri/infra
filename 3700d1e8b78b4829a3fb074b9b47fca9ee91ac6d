@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "232ce473_bbd542da",
+        "filename": "appengine/findit/gae_libs/dashboard_util.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-03-14T00:42:05Z",
+      "side": 1,
+      "message": "remove more",
+      "range": {
+        "startLine": 50,
+        "startChar": 51,
+        "endLine": 50,
+        "endChar": 55
+      },
+      "revId": "3700d1e8b78b4829a3fb074b9b47fca9ee91ac6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8d69caf2_8656e310",
+        "filename": "appengine/findit/gae_libs/dashboard_util.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-03-14T00:42:05Z",
+      "side": 1,
+      "message": ".lower()?",
+      "range": {
+        "startLine": 71,
+        "startChar": 5,
+        "endLine": 71,
+        "endChar": 14
+      },
+      "revId": "3700d1e8b78b4829a3fb074b9b47fca9ee91ac6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
