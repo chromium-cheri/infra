@@ -26,6 +26,10 @@ class BaseSuspectedCL(ndb.Model):
   # Time when the CL was updated.
   updated_time = ndb.DateTimeProperty(indexed=True)
 
+  # The url of the revert CL of this suspected CL.
+  # The revert Cl can be created by Findit or sheriffs.
+  revert_cl_url = ndb.StringProperty(indexed=True)
+
   @property
   def project_name(self):
     return self.repo_name
