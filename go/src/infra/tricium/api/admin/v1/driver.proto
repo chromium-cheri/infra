@@ -39,6 +39,11 @@ message CollectRequest {
   // Points out which worker to collect results for. This worker name is used to
   // mangle the ID of the swarming task running the worker.
   string worker = 3;
+
+  // The Swarming task ID.
+  //
+  // Used to collect results from the completed swarming worker task.
+  string task_id = 4;
 }
 
 message CollectResponse {
