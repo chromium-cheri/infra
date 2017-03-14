@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "a114d03a_e892ae9b",
+        "filename": "appengine/findit/infra_api_clients/codereview/cl_info.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-03-14T17:29:18Z",
+      "side": 1,
+      "message": "Maybe this explains it?\n\nmy_cl \u003d ClInfo(http://codereview/123)  # \u003c- The cl that was reverted\nmy_cl.reverts[0].reverting_cl  # \u003c-  The cl that reverts 123",
+      "parentUuid": "dcb58a9a_a5d12910",
+      "range": {
+        "startLine": 32,
+        "startChar": 9,
+        "endLine": 32,
+        "endChar": 21
+      },
+      "revId": "08be153146d38f761dbfbf64f6a0749a379a3765",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c7a2d474_1a487df5",
         "filename": "appengine/findit/infra_api_clients/codereview/cl_info.py",
         "patchSetId": 3
@@ -36,6 +60,30 @@
       "writtenOn": "2017-03-14T03:54:23Z",
       "side": 1,
       "message": "author?",
+      "range": {
+        "startLine": 34,
+        "startChar": 9,
+        "endLine": 34,
+        "endChar": 13
+      },
+      "revId": "08be153146d38f761dbfbf64f6a0749a379a3765",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "357260a1_fe5c75f8",
+        "filename": "appengine/findit/infra_api_clients/codereview/cl_info.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-03-14T17:29:18Z",
+      "side": 1,
+      "message": "If I understand this correctly this is the user who clicked the \u0027revert\u0027 button, I think author would be confusing.",
+      "parentUuid": "c7a2d474_1a487df5",
       "range": {
         "startLine": 34,
         "startChar": 9,
@@ -68,6 +116,30 @@
       "revId": "08be153146d38f761dbfbf64f6a0749a379a3765",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "134daf5b_c5444895",
+        "filename": "appengine/findit/infra_api_clients/codereview/rietveld.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-03-14T17:29:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7fa1ef69_631575a7",
+      "range": {
+        "startLine": 110,
+        "startChar": 17,
+        "endLine": 110,
+        "endChar": 22
+      },
+      "revId": "08be153146d38f761dbfbf64f6a0749a379a3765",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

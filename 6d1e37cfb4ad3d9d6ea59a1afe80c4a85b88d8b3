@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "ea12af45_04a55a3a",
+        "filename": "appengine/findit/infra_api_clients/codereview/cl_info.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-03-14T17:29:18Z",
+      "side": 1,
+      "message": "This is the timestamp of the creation of the reverting patch. (More precisely the timestamp of the message that points to the reverting cl being created)\n\nI added a comment to explain that in the source code.",
+      "parentUuid": "76fd1cd3_a41c4dae",
+      "revId": "6d1e37cfb4ad3d9d6ea59a1afe80c4a85b88d8b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "705a2bf4_cf828fae",
         "filename": "appengine/findit/infra_api_clients/codereview/cl_info.py",
         "patchSetId": 5
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "0f1761fc_4131cd7e",
+        "filename": "appengine/findit/infra_api_clients/codereview/cl_info.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-03-14T17:29:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "705a2bf4_cf828fae",
+      "revId": "6d1e37cfb4ad3d9d6ea59a1afe80c4a85b88d8b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1e9613c1_b6dafe34",
         "filename": "appengine/findit/infra_api_clients/codereview/rietveld.py",
         "patchSetId": 5
@@ -50,6 +86,24 @@
       "revId": "6d1e37cfb4ad3d9d6ea59a1afe80c4a85b88d8b3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4062cd18_f440dfba",
+        "filename": "appengine/findit/infra_api_clients/codereview/rietveld.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-03-14T17:29:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1e9613c1_b6dafe34",
+      "revId": "6d1e37cfb4ad3d9d6ea59a1afe80c4a85b88d8b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
