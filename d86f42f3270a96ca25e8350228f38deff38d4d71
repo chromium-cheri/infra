@@ -22,6 +22,30 @@
       "revId": "d86f42f3270a96ca25e8350228f38deff38d4d71",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1d0985b3_3461f12c",
+        "filename": "appengine/findit/infra_api_clients/codereview/cl_info.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-03-14T17:59:46Z",
+      "side": 1,
+      "message": "Yes, unless the CL was manually re-opened.",
+      "parentUuid": "896fd0ab_4ce17e4d",
+      "range": {
+        "startLine": 59,
+        "startChar": 9,
+        "endLine": 59,
+        "endChar": 15
+      },
+      "revId": "d86f42f3270a96ca25e8350228f38deff38d4d71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
