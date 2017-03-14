@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "45946a52_32df9e62",
+        "filename": "appengine/findit/model/base_suspected_cl.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-03-14T21:49:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ddb3a28c_6ad5cc9f",
+      "revId": "5f44dfa3ed94651edbd944df12172eb719a71c9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "04717f4c_4cd64a1b",
         "filename": "appengine/findit/model/revert_cl_data.py",
         "patchSetId": 3
@@ -33,6 +51,24 @@
       "revId": "5f44dfa3ed94651edbd944df12172eb719a71c9d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b7352e54_f70468e9",
+        "filename": "appengine/findit/model/revert_cl_data.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-03-14T21:49:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "04717f4c_4cd64a1b",
+      "revId": "5f44dfa3ed94651edbd944df12172eb719a71c9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "a0290c24_0574f364",
+        "filename": "appengine/findit/model/revert_cl_data.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-03-14T21:49:45Z",
+      "side": 1,
+      "message": "If we save all revert CLs found in script in data store, this revert_accepted seems unnecessary.\n\nFalse positive: Only one revert CL for the culprit, and it\u0027s from Findit, and it\u0027s not committed\nDuplicate: More than one revert CL for the culprit, and one of them is committed and not reverted,\nAccepts, Only one revert Cl, and it\u0027s from Findit, and it\u0027s committed",
+      "parentUuid": "348c50d3_4d489955",
+      "revId": "5f44dfa3ed94651edbd944df12172eb719a71c9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "89ca5e32_cce3ad61",
         "filename": "appengine/findit/waterfall/send_notification_for_culprit_pipeline.py",
         "patchSetId": 3
@@ -67,6 +121,24 @@
       "revId": "5f44dfa3ed94651edbd944df12172eb719a71c9d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3fb5f4b7_3b3a3f80",
+        "filename": "appengine/findit/waterfall/send_notification_for_culprit_pipeline.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-03-14T21:49:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "89ca5e32_cce3ad61",
+      "revId": "5f44dfa3ed94651edbd944df12172eb719a71c9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
