@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c0c6ed54_f910c953",
+        "filename": "appengine/findit/findit_api.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-03-14T15:09:30Z",
+      "side": 1,
+      "message": "Add a docstring as to what additional information is included",
+      "revId": "70d4f447f3f4ad5f68020ab11f51f818864a1534",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bbd0cb2b_396b8bc0",
+        "filename": "appengine/findit/model/wf_suspected_cl.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-03-14T15:09:30Z",
+      "side": 1,
+      "message": "from your other CL in https://chromium-review.googlesource.com/c/454298/ why not make this reverting_cl \u003d ndb.LocalStructuredProperty(WfRevertCLData), that way we don\u0027t need to manage create/get for WfRevertCLData and guarantees a WfRevertCLData is associated with a WfSuspectedCL?\n\nNot a big deal IMO, since we can also pass reverting_cl_url to WfRevertCLData.Get(), but we would need an additional check to make sure WfRevertData was not accidentally deleted and this reverting_cl_url would be orphaned and vice versa",
+      "revId": "70d4f447f3f4ad5f68020ab11f51f818864a1534",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
