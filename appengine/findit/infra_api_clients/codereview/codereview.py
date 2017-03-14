@@ -16,3 +16,16 @@ class CodeReview(object):  # pragma: no cover
       message(str): The message to be posted to the codereview.
     """
     raise NotImplemented()
+
+  def GetClDetails(self, codereview_url):
+    """Retrieves information about commits and reverts for a given CL.
+
+    Args:
+      codereview_url(str): The url to a CL codereview.
+
+    Returns:
+      An object that has a `commits` and a `reverts` properties which are lists
+      of objects that map a patchset to a revision, and a patchset to a revert
+      CL.
+    """
+    raise NotImplemented()
