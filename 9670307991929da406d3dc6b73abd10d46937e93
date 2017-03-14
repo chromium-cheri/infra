@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "d84745bb_e5ed9ed8",
+        "filename": "appengine/findit/infra_api_clients/codereview/codereview.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-03-14T17:44:09Z",
+      "side": 1,
+      "message": "gerrit also has an int for a code review, right? Isn\u0027t there a way to map that to the change id?\n\nIt would be great that we used the same type across both systems.",
+      "range": {
+        "startLine": 21,
+        "startChar": 6,
+        "endLine": 21,
+        "endChar": 15
+      },
+      "revId": "9670307991929da406d3dc6b73abd10d46937e93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3bf8b63c_308940af",
         "filename": "appengine/findit/infra_api_clients/codereview/codereview_util.py",
         "patchSetId": 1
@@ -13,6 +36,30 @@
       "writtenOn": "2017-03-14T17:38:34Z",
       "side": 1,
       "message": "Save to config?",
+      "range": {
+        "startLine": 15,
+        "startChar": 17,
+        "endLine": 15,
+        "endChar": 42
+      },
+      "revId": "9670307991929da406d3dc6b73abd10d46937e93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cb8fd01a_ec4ae502",
+        "filename": "appengine/findit/infra_api_clients/codereview/codereview_util.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-03-14T17:44:09Z",
+      "side": 1,
+      "message": "I would only add, allow for the configuration to have multiple netlocs for each code review class. i.e. if u.netloc in config.get(\u0027rietveld-netlocs\u0027, []):...",
+      "parentUuid": "3bf8b63c_308940af",
       "range": {
         "startLine": 15,
         "startChar": 17,
