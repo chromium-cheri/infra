@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ddb3a28c_6ad5cc9f",
+        "filename": "appengine/findit/model/base_suspected_cl.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-03-14T21:28:12Z",
+      "side": 1,
+      "message": "nit: Add a comment here that the url can be created either by Findit or a sheriff, depending on when Findit detects the suspected CL needs reverting",
+      "revId": "5f44dfa3ed94651edbd944df12172eb719a71c9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "04717f4c_4cd64a1b",
+        "filename": "appengine/findit/model/revert_cl_data.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-03-14T21:28:12Z",
+      "side": 1,
+      "message": "add a field here for findit_created_time \u003d ndb.DateTimeProperty(indexed\u003dTrue) (created_time above can be indexed\u003dFalse with this change).\n\nThis should be the time Findit tries to create the revert CL. However if a revert CL was already created by the sheriff, Findit will still create RevertCLData but give credit to the sheriff. In that case, created_time will be set to the time that the revert CL was created by the sheriff, and findit_created_time will be utc_now().\n\nThis will be used to measure latency behind the sheriff.\n\nIf findit found this CL first, then the times will be equal.",
+      "revId": "5f44dfa3ed94651edbd944df12172eb719a71c9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "348c50d3_4d489955",
+        "filename": "appengine/findit/model/revert_cl_data.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-03-14T21:28:12Z",
+      "side": 1,
+      "message": "To account for the case where the sheriff (or original CL author) reverted a CL that findit already suggested first but did not see, add a bool for revert_accepted \u003d ndb.BoolProperty(indexed\u003dFalse, default\u003dNone).\n\nThe daily cron job will take care of setting revert_accepted.\n\nNone indicates this is a false positive. (committed time will not be set either)\nFalse indicates the sheriff did not use Findit\u0027s revert (which would have been created first in order for this entity to exist), but did not see it or did not understand, etc. (committed time will not be set, since this revert CL eventually was not committed)\nTrue indicates the sheriff accepted Findit\u0027s revert. (committed time will also be set)\n\nThis is used purely to measure adoption rate, and still give credit to Findit for being first.",
+      "revId": "5f44dfa3ed94651edbd944df12172eb719a71c9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "89ca5e32_cce3ad61",
+        "filename": "appengine/findit/waterfall/send_notification_for_culprit_pipeline.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-03-14T21:28:12Z",
+      "side": 1,
+      "message": "remove these prints before committing",
+      "revId": "5f44dfa3ed94651edbd944df12172eb719a71c9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
