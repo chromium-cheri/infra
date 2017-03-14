@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "00279db6_15dddf06",
+        "filename": "appengine/cr-buildbucket/handlers.py",
+        "patchSetId": 17
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1185014
+      },
+      "writtenOn": "2017-03-14T21:28:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4eb71199_66c16cb8",
+      "range": {
+        "startLine": 114,
+        "startChar": 6,
+        "endLine": 114,
+        "endChar": 20
+      },
+      "revId": "e1b910a6cb49b2f205035698d27bb8322cec4320",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6e31dc40_a5ae4030",
         "filename": "appengine/cr-buildbucket/handlers.py",
         "patchSetId": 17
@@ -36,6 +60,30 @@
       "writtenOn": "2017-03-13T19:17:09Z",
       "side": 1,
       "message": "job_id is a queue name currently \u003d\u003e there\u0027s no way to retry the entire procedure from scratch. Consider adding current timestamp to job_id in start(...).",
+      "range": {
+        "startLine": 206,
+        "startChar": 10,
+        "endLine": 206,
+        "endChar": 44
+      },
+      "revId": "e1b910a6cb49b2f205035698d27bb8322cec4320",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6a88a2a3_29867164",
+        "filename": "appengine/cr-buildbucket/handlers.py",
+        "patchSetId": 17
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1185014
+      },
+      "writtenOn": "2017-03-14T21:28:17Z",
+      "side": 1,
+      "message": "talked offline. job_id is a task name, not queue name",
+      "parentUuid": "6e31dc40_a5ae4030",
       "range": {
         "startLine": 206,
         "startChar": 10,
