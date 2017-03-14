@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "76fd1cd3_a41c4dae",
+        "filename": "appengine/findit/infra_api_clients/codereview/cl_info.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-03-14T16:07:57Z",
+      "side": 1,
+      "message": "is this timestamp the created timestamp or the committed timestamp?",
+      "revId": "6d1e37cfb4ad3d9d6ea59a1afe80c4a85b88d8b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "705a2bf4_cf828fae",
+        "filename": "appengine/findit/infra_api_clients/codereview/cl_info.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-03-14T16:07:57Z",
+      "side": 1,
+      "message": "nit: end comments with .",
+      "revId": "6d1e37cfb4ad3d9d6ea59a1afe80c4a85b88d8b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1e9613c1_b6dafe34",
+        "filename": "appengine/findit/infra_api_clients/codereview/rietveld.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-03-14T16:07:57Z",
+      "side": 1,
+      "message": "nit: 4 spaces",
+      "revId": "6d1e37cfb4ad3d9d6ea59a1afe80c4a85b88d8b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
