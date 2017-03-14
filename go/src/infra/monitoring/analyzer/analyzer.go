@@ -971,6 +971,7 @@ func (a *Analyzer) stepFailureAlerts(ctx context.Context, tree string, failures 
 								IsSuspect:        true,
 								AnalysisApproach: cl.AnalysisApproach,
 								Confidence:       cl.Confidence,
+								RevertingCLURL:   cl.RevertingCLURL,
 							}
 							revisionsWithResults = append(revisionsWithResults, revisionWithResult)
 						}

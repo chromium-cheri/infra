@@ -235,6 +235,9 @@ type RevisionWithFinditResult struct {
 	// Used to indicate how Findit finds this CL as a suspect.
 	// Only has a [value when IsSuspect is true.
 	AnalysisApproach string `json:"analysis_approach"`
+
+	// If FindIt has automatically created a reverting CL, include it here.
+	RevertingCLURL string `json:"reverting_cl_url"`
 }
 
 // RevisionSummary summarizes some information about a revision.
