@@ -12,11 +12,13 @@
 # the thing passed for HTTP_CLIENT to be ``callable``, rather than giving
 # a name to the method we use on that object.
 
+import json
 import logging
 import re
 import urlparse
 
 from infra_api_clients.codereview import codereview
+from infra_api_clients.codereview import cl_info
 from gae_libs.http.http_client_appengine import HttpClientAppengine
 
 
@@ -71,6 +73,52 @@ class Rietveld(codereview.CodeReview):
     body = CRLF.join(lines)
     content_type = 'multipart/form-data; boundary=%s' % BOUNDARY
     return content_type, body
+
+  def _ParseClInfo(self, data, cl):
+    patchset_to_revision_regex = re.compile(
+      r'Committed patchset #\d+ \(id:(?P<patchid>\d+)\) as '
+      r'https://.*(?P<revision>[a-f\d]{40})')
+    def patchset_to_revision_func(cl, message):
+      matches = patchset_to_revision_regex.match(message['text'])
+      patchset_id = matches.group('patchid')
+      revision = matches.group('revision')
+      timestamp = message['date']
+      commit = cl_info.Commit(patchset_id, revision, timestamp)
+      cl.commits.append(commit)
+
+    patchset_reverted_to_issue_regex = re.compile(
+      r'A revert of this CL \(patchset #\d+ id:(?P<patchid>\d+)\) has been '
+      r'created in (?P<issueurl>.*) by (?P<reverter>.*)'
+      r'.\n\nThe reason for reverting is: (?P<reason>.*)')
+    def patchset_reverted_to_issue_func(cl, message):
+      matches = patchset_reverted_to_issue_regex.match(message['text'])
+      patchset_id = matches.group('patchid')
+      issue_url = matches.group('issueurl')
+      reverter = matches.group('reverter')
+      timestamp = message['date']
+      revert_cl = self.GetClDetails(issue_url)
+      revert = cl_info.Revert(patchset_id, revert_cl, reverter, timestamp)
+      cl.reverts.append(revert)
+
+    message_regexes_and_funcs = [
+      [patchset_to_revision_regex, patchset_to_revision_func],
+      [patchset_reverted_to_issue_regex, patchset_reverted_to_issue_func]]
+
+    # Assume these come sorted by date
+    for message in data['messages']:
+      for regex, details_func in message_regexes_and_funcs:
+        if regex.match(message['text']):
+          details_func(cl, message)
+    cl.closed = data['closed']
+    return cl
+
+  def GetClDetails(self, issue_url):
+    rietveld_url, issue_number = self._GetRietveldUrlAndIssueNumber(issue_url)
+    url = '%s/api/%s?messages=true' % (rietveld_url, issue_number)
+    status_code, content = self.HTTP_CLIENT.Get(url)
+    if status_code == 200:  # pragma: no branch
+      return self._ParseClInfo(json.loads(content), cl_info.ClInfo(issue_url))
+    return None  # pragma: no cover
 
   def PostMessage(self, issue_url, message):
     rietveld_url, issue_number = self._GetRietveldUrlAndIssueNumber(issue_url)
