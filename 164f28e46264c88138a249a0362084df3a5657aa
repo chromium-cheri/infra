@@ -2,6 +2,75 @@
   "comments": [
     {
       "key": {
+        "uuid": "34dec0eb_d0edaca2",
+        "filename": "appengine/findit/infra_api_clients/codereview/cl_info.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-03-14T19:48:44Z",
+      "side": 1,
+      "message": "nit",
+      "range": {
+        "startLine": 1,
+        "startChar": 12,
+        "endLine": 1,
+        "endChar": 16
+      },
+      "revId": "164f28e46264c88138a249a0362084df3a5657aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6270aef6_503a5196",
+        "filename": "appengine/findit/infra_api_clients/codereview/cl_info.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-03-14T19:48:44Z",
+      "side": 1,
+      "message": "It is not necessarily for reverting only. I\u0027d say just leave it out in the description.",
+      "range": {
+        "startLine": 5,
+        "startChar": 61,
+        "endLine": 5,
+        "endChar": 70
+      },
+      "revId": "164f28e46264c88138a249a0362084df3a5657aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5414d931_e701e35d",
+        "filename": "appengine/findit/infra_api_clients/codereview/cl_info.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-03-14T19:48:44Z",
+      "side": 1,
+      "message": "author_email?",
+      "range": {
+        "startLine": 26,
+        "startChar": 9,
+        "endLine": 26,
+        "endChar": 13
+      },
+      "revId": "164f28e46264c88138a249a0362084df3a5657aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d97d5fb2_9ab9dae2",
         "filename": "infra/config/recipes.cfg",
         "patchSetId": 2
