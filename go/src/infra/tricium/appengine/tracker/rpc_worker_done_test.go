@@ -48,7 +48,7 @@ func TestWorkerDoneRequest(t *testing.T) {
 			RunId:    runID,
 			Worker:   fileIsolator,
 			ExitCode: 0,
-		})
+		}, &common.MockIsolator{})
 		So(err, ShouldBeNil)
 
 		Convey("Marks worker as done", func() {

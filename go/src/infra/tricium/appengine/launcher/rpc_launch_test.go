@@ -47,6 +47,12 @@ func (*mockConfigProvider) ReadConfigForRun(c context.Context, runID int64) (*ad
 	return nil, errors.New("Should not ask for a config using a run ID")
 }
 
+type mockIsolator struct{}
+
+func (*mockIsolator) IsolateGitFileDetails(c context.Context, project, gitRepo, gitRef string, paths []string) (string, error) {
+	return "abcedfg", nil
+}
+
 func TestLaunchRequest(t *testing.T) {
 	Convey("Test Environment", t, func() {
 		tt := &trit.Testing{}
@@ -61,7 +67,7 @@ func TestLaunchRequest(t *testing.T) {
 					"README.md",
 					"README2.md",
 				},
-			}, &mockConfigProvider{})
+			}, &mockConfigProvider{}, &mockIsolator{})
 			So(err, ShouldBeNil)
 
 			Convey("Enqueues track request", func() {
@@ -87,7 +93,7 @@ func TestLaunchRequest(t *testing.T) {
 					"README.md",
 					"README2.md",
 				},
-			}, &mockConfigProvider{})
+			}, &mockConfigProvider{}, &mockIsolator{})
 			So(err, ShouldBeNil)
 
 			Convey("Succeeding launch request for the same run enqueues no track request", func() {
