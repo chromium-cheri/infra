@@ -65,6 +65,30 @@
     },
     {
       "key": {
+        "uuid": "8485ed01_907493da",
+        "filename": "go/src/infra/tools/backup_to_gs/backup_to_gs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1165234
+      },
+      "writtenOn": "2017-03-14T05:21:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d5f59785_61cd24f0",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 78
+      },
+      "revId": "c95cb487d78a1b6bb3367c119a5dc442c9dc2eff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d6edb47e_f749a8ca",
         "filename": "go/src/infra/tools/backup_to_gs/backup_to_gs.go",
         "patchSetId": 3
@@ -79,6 +103,24 @@
       "revId": "c95cb487d78a1b6bb3367c119a5dc442c9dc2eff",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "83695b1f_44c0dbbe",
+        "filename": "go/src/infra/tools/backup_to_gs/backup_to_gs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1165234
+      },
+      "writtenOn": "2017-03-14T05:21:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d6edb47e_f749a8ca",
+      "revId": "c95cb487d78a1b6bb3367c119a5dc442c9dc2eff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -156,6 +198,24 @@
     },
     {
       "key": {
+        "uuid": "2bb89bb1_812129a1",
+        "filename": "go/src/infra/tools/backup_to_gs/backup_to_gs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1165234
+      },
+      "writtenOn": "2017-03-14T05:21:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "997a3114_332261e0",
+      "revId": "c95cb487d78a1b6bb3367c119a5dc442c9dc2eff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6bbdfb55_9c40673e",
         "filename": "go/src/infra/tools/backup_to_gs/backup_to_gs.go",
         "patchSetId": 3
@@ -179,6 +239,30 @@
     },
     {
       "key": {
+        "uuid": "6c73721e_58b08a54",
+        "filename": "go/src/infra/tools/backup_to_gs/backup_to_gs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1165234
+      },
+      "writtenOn": "2017-03-14T05:21:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6bbdfb55_9c40673e",
+      "range": {
+        "startLine": 54,
+        "startChar": 0,
+        "endLine": 55,
+        "endChar": 19
+      },
+      "revId": "c95cb487d78a1b6bb3367c119a5dc442c9dc2eff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1916b473_88c06661",
         "filename": "go/src/infra/tools/backup_to_gs/backup_to_gs.go",
         "patchSetId": 3
@@ -193,6 +277,24 @@
       "revId": "c95cb487d78a1b6bb3367c119a5dc442c9dc2eff",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3ce9e633_da37a388",
+        "filename": "go/src/infra/tools/backup_to_gs/backup_to_gs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1165234
+      },
+      "writtenOn": "2017-03-14T05:21:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1916b473_88c06661",
+      "revId": "c95cb487d78a1b6bb3367c119a5dc442c9dc2eff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -219,6 +321,30 @@
     },
     {
       "key": {
+        "uuid": "6d5067b5_604934da",
+        "filename": "go/src/infra/tools/backup_to_gs/backup_to_gs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1165234
+      },
+      "writtenOn": "2017-03-14T05:21:12Z",
+      "side": 1,
+      "message": "gofmt seems to explicitly _not_ align the comments, at least the version I\u0027m using does.",
+      "parentUuid": "3f1ba58d_64b2fd92",
+      "range": {
+        "startLine": 73,
+        "startChar": 9,
+        "endLine": 73,
+        "endChar": 10
+      },
+      "revId": "c95cb487d78a1b6bb3367c119a5dc442c9dc2eff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fae1dc53_14528722",
         "filename": "go/src/infra/tools/backup_to_gs/backup_to_gs.go",
         "patchSetId": 3
@@ -239,6 +365,30 @@
       "revId": "c95cb487d78a1b6bb3367c119a5dc442c9dc2eff",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "384ca5b9_397c53aa",
+        "filename": "go/src/infra/tools/backup_to_gs/backup_to_gs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1165234
+      },
+      "writtenOn": "2017-03-14T05:21:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fae1dc53_14528722",
+      "range": {
+        "startLine": 83,
+        "startChar": 0,
+        "endLine": 84,
+        "endChar": 16
+      },
+      "revId": "c95cb487d78a1b6bb3367c119a5dc442c9dc2eff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
