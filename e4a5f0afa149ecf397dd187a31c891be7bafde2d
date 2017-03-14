@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6aa612f8_20ea6036",
+        "filename": "infra/libs/buildbot/__init__.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1185014
+      },
+      "writtenOn": "2017-03-14T18:31:24Z",
+      "side": 1,
+      "message": "sort",
+      "range": {
+        "startLine": 7,
+        "startChar": 39,
+        "endLine": 7,
+        "endChar": 47
+      },
+      "revId": "e4a5f0afa149ecf397dd187a31c891be7bafde2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f41e2d64_ed960290",
+        "filename": "infra/libs/buildbot/master.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1185014
+      },
+      "writtenOn": "2017-03-14T18:31:24Z",
+      "side": 1,
+      "message": "a set of (buildername, buildnumber) used to make sense\na set of (buildername, build_count) does not\n\nconsider making it a dict buildername-\u003ebuild_count",
+      "revId": "e4a5f0afa149ecf397dd187a31c891be7bafde2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
