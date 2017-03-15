@@ -1,0 +1,165 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e7d92cd0_f6bf3f15",
+        "filename": "appengine/cr-buildbucket/config.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2017-03-15T22:07:03Z",
+      "side": 1,
+      "message": "CURRENT_BUCKET_SCHEMA_VERSION?\n\nI forgot, if an existing entity doesn\u0027t have this field, will it be None or default?",
+      "range": {
+        "startLine": 155,
+        "startChar": 54,
+        "endLine": 155,
+        "endChar": 55
+      },
+      "revId": "e636b8d0234cb861cac472aafdb67ef1a2eddb1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "24ba521c_50a36601",
+        "filename": "appengine/cr-buildbucket/config.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2017-03-15T22:07:03Z",
+      "side": 1,
+      "message": "defaults",
+      "range": {
+        "startLine": 233,
+        "startChar": 63,
+        "endLine": 233,
+        "endChar": 70
+      },
+      "revId": "e636b8d0234cb861cac472aafdb67ef1a2eddb1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0410f4b9_bbc28f4b",
+        "filename": "appengine/cr-buildbucket/config.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 293,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2017-03-15T22:07:03Z",
+      "side": 1,
+      "message": "also update bucket.entity_schema_version?",
+      "range": {
+        "startLine": 293,
+        "startChar": 10,
+        "endLine": 293,
+        "endChar": 23
+      },
+      "revId": "e636b8d0234cb861cac472aafdb67ef1a2eddb1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9191fe4a_b735f7fc",
+        "filename": "appengine/cr-buildbucket/proto/project_config.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2017-03-15T22:07:03Z",
+      "side": 1,
+      "message": "also recursively?",
+      "range": {
+        "startLine": 95,
+        "startChar": 29,
+        "endLine": 95,
+        "endChar": 63
+      },
+      "revId": "e636b8d0234cb861cac472aafdb67ef1a2eddb1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0e6e5a6e_edb876d6",
+        "filename": "appengine/cr-buildbucket/proto/project_config.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2017-03-15T22:07:03Z",
+      "side": 1,
+      "message": "is it really \"builders { builders {\" ?",
+      "range": {
+        "startLine": 121,
+        "startChar": 12,
+        "endLine": 122,
+        "endChar": 24
+      },
+      "revId": "e636b8d0234cb861cac472aafdb67ef1a2eddb1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "62272d81_debc638b",
+        "filename": "appengine/cr-buildbucket/swarming/swarmingcfg.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2017-03-15T22:07:03Z",
+      "side": 1,
+      "message": "only checks",
+      "range": {
+        "startLine": 188,
+        "startChar": 25,
+        "endLine": 188,
+        "endChar": 30
+      },
+      "revId": "e636b8d0234cb861cac472aafdb67ef1a2eddb1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "20ca30be_f84a1b1c",
+        "filename": "appengine/cr-buildbucket/swarming/test/swarmingcfg_test.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 435,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2017-03-15T22:07:03Z",
+      "side": 1,
+      "message": "is there a test for expanding mixins?\n\nIn particular, what happens if single mixin in specified twice through different routes, e.g A-\u003eB-\u003eC and A-\u003eD-\u003eC. Will C be included into A twice, and if so, how does it look?",
+      "range": {
+        "startLine": 435,
+        "startChar": 6,
+        "endLine": 435,
+        "endChar": 26
+      },
+      "revId": "e636b8d0234cb861cac472aafdb67ef1a2eddb1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
