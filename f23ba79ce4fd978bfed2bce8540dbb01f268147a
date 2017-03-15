@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ed82a3fb_2181f0d1",
+        "filename": "appengine/findit/handlers/culprit.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-03-15T18:05:13Z",
+      "side": 1,
+      "message": "Are those without try-job also included?\n\nI think we\u0027d just include those with try-job runs for now.",
+      "range": {
+        "startLine": 43,
+        "startChar": 55,
+        "endLine": 43,
+        "endChar": 61
+      },
+      "revId": "f23ba79ce4fd978bfed2bce8540dbb01f268147a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b5aa7e92_d92c7238",
+        "filename": "appengine/findit/model/base_suspected_cl.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-03-15T18:05:13Z",
+      "side": 1,
+      "message": "Committed?\n\nFor a revert CL, why we track whether it is reverted or not?\n\nI thought Jeff\u0027s cron job will handle this.",
+      "range": {
+        "startLine": 22,
+        "startChar": 27,
+        "endLine": 22,
+        "endChar": 35
+      },
+      "revId": "f23ba79ce4fd978bfed2bce8540dbb01f268147a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "31f85034_f1c1cc87",
+        "filename": "appengine/findit/model/revert_cl_status.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-03-15T18:05:13Z",
+      "side": 1,
+      "message": "COMMITTED",
+      "range": {
+        "startLine": 6,
+        "startChar": 0,
+        "endLine": 6,
+        "endChar": 8
+      },
+      "revId": "f23ba79ce4fd978bfed2bce8540dbb01f268147a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
