@@ -21,7 +21,7 @@ class SwarmingCfgTest(testing.AppengineTestCase):
     ctx = config_component.validation.Context()
     cfg = project_config_pb2.Swarming()
     protobuf.text_format.Merge(cfg_text, cfg)
-    swarmingcfg.validate_cfg(cfg, ctx)
+    swarmingcfg.validate_cfg(cfg, [], True, ctx)
     self.assertEqual(
         map(config_test.errmsg, expected_errors),
         ctx.result().messages)
@@ -140,7 +140,8 @@ class SwarmingCfgTest(testing.AppengineTestCase):
            'do not specify buildername property; '
            'it is added by swarmbucket automatically'),
           'builder b2: recipe: properties_j #1: duplicate property "x"',
-          'builder b2: recipe: properties_j #2: No JSON object could be decoded',
+          ('builder b2: recipe: properties_j #2: '
+           'No JSON object could be decoded'),
           'builder b2: recipe: properties_j #3: does not have colon',
           'builder b2: priority must be in [0, 200] range; got 300',
         ])
@@ -193,11 +194,40 @@ class SwarmingCfgTest(testing.AppengineTestCase):
            'do not specify buildername property; '
            'it is added by swarmbucket automatically'),
           'builder b2: recipe: properties_j #1: duplicate property "x"',
-          'builder b2: recipe: properties_j #2: No JSON object could be decoded',
+          ('builder b2: recipe: properties_j #2: '
+           'No JSON object could be decoded'),
           'builder b2: recipe: properties_j #3: does not have colon',
           'builder b2: priority must be in [0, 200] range; got 300',
         ])
 
+    self.cfg_test(
+        '''
+          hostname: "https://example.com"
+          builder_defaults {
+            swarming_tags: "a:b"
+          }
+          builders {
+            name: "a"
+            mixins: "m"
+          }
+        ''',
+        [
+          ('builder_defaults: a bucket that uses builder mixins '
+           'cannot define builder_defaults'),
+          'builder a: mixin "m" is not defined',
+        ])
+
+    self.cfg_test(
+        '''
+          hostname: "https://example.com"
+          builder_defaults {
+            mixins: "m"
+          }
+        ''',
+        [
+          'builder_defaults: cannot use mixins',
+          'builder_defaults: mixin "m" is not defined',
+        ])
 
   def test_default_recipe(self):
     self.cfg_test(
@@ -238,3 +268,254 @@ class SwarmingCfgTest(testing.AppengineTestCase):
         [
           'builder_defaults: recipe: properties #1: does not have colon',
         ])
+
+  def test_validate_builder_mixins(self):
+    def test(cfg_text, expected_errors):
+      ctx = config_component.validation.Context()
+      cfg = project_config_pb2.BuildbucketCfg()
+      protobuf.text_format.Merge(cfg_text, cfg)
+      swarmingcfg.validate_builder_mixins(cfg.builder_mixins, ctx)
+      self.assertEqual(
+          map(config_test.errmsg, expected_errors),
+          ctx.result().messages)
+
+    test(
+        """
+          builder_mixins {
+            name: "a"
+            dimensions: "a:b"
+          }
+          builder_mixins {
+            name: "b"
+            mixins: "a"
+            dimensions: "a:b"
+          }
+        """,
+        [])
+
+    test(
+        """
+          builder_mixins {
+            name: "b"
+            mixins: "a"
+          }
+          builder_mixins {
+            name: "a"
+          }
+        """,
+        [])
+
+    test(
+        """
+          builder_mixins {}
+        """,
+        [
+          'builder_mixin #1: name unspecified'
+        ])
+
+    test(
+        """
+          builder_mixins { name: "a" }
+          builder_mixins { name: "a" }
+        """,
+        [
+          'builder_mixin a: duplicate name'
+        ])
+
+    test(
+        """
+          builder_mixins {
+            name: "a"
+            mixins: ""
+          }
+        """,
+        [
+          'builder_mixin a: referenced mixin name is empty'
+        ])
+
+    test(
+        """
+          builder_mixins {
+            name: "a"
+            mixins: "b"
+          }
+        """,
+        [
+          'builder_mixin a: mixin "b" is not defined'
+        ])
+
+    test(
+        """
+          builder_mixins {
+            name: "a"
+            mixins: "a"
+          }
+        """,
+        [
+          'circular mixin chain: a -> a',
+        ])
+
+    test(
+        """
+          builder_mixins {
+            name: "a"
+            mixins: "b"
+          }
+          builder_mixins {
+            name: "b"
+            mixins: "c"
+          }
+          builder_mixins {
+            name: "c"
+            mixins: "a"
+          }
+        """,
+        [
+          'circular mixin chain: a -> b -> c -> a',
+        ])
+
+  def test_builder_with_mixins(self):
+    def test(cfg_text, expected_errors):
+      ctx = config_component.validation.Context()
+      cfg = project_config_pb2.BuildbucketCfg()
+      protobuf.text_format.Merge(cfg_text, cfg)
+      swarmingcfg.validate_builder_mixins(cfg.builder_mixins, ctx)
+      self.assertEqual([], ctx.result().messages)
+      mixins = {m.name: m for m in cfg.builder_mixins}
+      swarmingcfg.validate_cfg(
+          cfg.buckets[0].swarming, mixins, True, ctx)
+      self.assertEqual(
+          map(config_test.errmsg, expected_errors),
+          ctx.result().messages)
+
+    test(
+        """
+          builder_mixins {
+            name: "a"
+
+            dimensions: "cores:8"
+            dimensions: "cpu:x86-64"
+            dimensions: "os:Linux"
+            dimensions: "pool:default"
+            caches {
+              name: "git"
+              path: "git"
+            }
+            recipe {
+              repository: "https://x.com"
+              name: "foo"
+              properties: "a:b'"
+              properties_j: "x:true"
+            }
+          }
+          builder_mixins {
+            name: "b"
+            mixins: "a"
+          }
+          builder_mixins {
+            name: "c"
+            mixins: "a"
+            mixins: "b"
+          }
+          buckets {
+            name: "a"
+            swarming {
+              hostname: "chromium-swarm.appspot.com"
+              builders {
+                name: "release"
+                mixins: "b"
+                mixins: "c"
+              }
+            }
+          }
+        """,
+        []
+    )
+
+  def test_flatten_builder(self):
+    def test(cfg_text, expected_builder_text):
+      cfg = project_config_pb2.BuildbucketCfg()
+      protobuf.text_format.Merge(cfg_text, cfg)
+      builder = cfg.buckets[0].swarming.builders[0]
+      swarmingcfg.flatten_builder(
+          builder,
+          cfg.buckets[0].swarming.builder_defaults,
+          {m.name: m for m in cfg.builder_mixins},
+      )
+
+      expected = project_config_pb2.Builder()
+      protobuf.text_format.Merge(expected_builder_text, expected)
+      self.assertEqual(builder, expected)
+
+    test(
+      """
+        buckets {
+          name: "bucket"
+          swarming {
+            hostname: "chromium-swarm.appspot.com"
+            url_format: "https://example.com/{swarming_hostname}/{task_id}"
+            builder_defaults {
+              swarming_tags: "commontag:yes"
+              dimensions: "cores:8"
+              dimensions: "pool:default"
+              dimensions: "cpu:x86-86"
+              recipe {
+                repository: "https://example.com/repo"
+                name: "recipe"
+              }
+              caches {
+                name: "git_chromium"
+                path: "git_cache"
+              }
+              caches {
+                name: "build_chromium"
+                path: "out"
+              }
+            }
+            builders {
+              name: "builder"
+              swarming_tags: "buildertag:yes"
+              dimensions: "os:Linux"
+              dimensions: "pool:Chrome"
+              dimensions: "cpu:"
+              priority: 108
+              recipe {
+                properties: "predefined-property:x"
+                properties_j: "predefined-property-bool:true"
+              }
+              caches {
+                name: "a"
+                path: "a"
+              }
+            }
+          }
+        }
+      """,
+      """
+        name: "builder"
+        swarming_tags: "buildertag:yes"
+        swarming_tags: "commontag:yes"
+        dimensions: "cores:8"
+        dimensions: "os:Linux"
+        dimensions: "pool:Chrome"
+        priority: 108
+        recipe {
+          repository: "https://example.com/repo"
+          name: "recipe"
+          properties_j: "predefined-property:\\\"x\\\""
+          properties_j: "predefined-property-bool:true"
+        }
+        caches {
+          name: "a"
+          path: "a"
+        }
+        caches {
+          name: "build_chromium"
+          path: "out"
+        }
+        caches {
+          name: "git_chromium"
+          path: "git_cache"
+        }
+      """
+    )
