@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3252c555_13c17fc8",
+        "filename": "appengine/cr-buildbucket/proto/project_config.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2017-03-15T21:40:50Z",
+      "side": 0,
+      "message": "do we need to mark it as \u0027reserved 8;\u0027 now? (i.e do we store this proto in binary encoding anywhere?)",
+      "range": {
+        "startLine": 114,
+        "startChar": 41,
+        "endLine": 114,
+        "endChar": 42
+      },
+      "revId": "4dccc9a0cc5c66f0cd69acb1ee90f9acb8f02e90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
