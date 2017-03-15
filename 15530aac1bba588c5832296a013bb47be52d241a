@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c714c63a_f07474c6",
+        "filename": "appengine/findit/infra_api_clients/codereview/test/rietveld_test.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-03-15T18:58:53Z",
+      "side": 1,
+      "message": "mock the method in time_util directly.\n\nThis mock still requires pytz to load data.",
+      "range": {
+        "startLine": 129,
+        "startChar": 15,
+        "endLine": 129,
+        "endChar": 32
+      },
+      "revId": "15530aac1bba588c5832296a013bb47be52d241a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
