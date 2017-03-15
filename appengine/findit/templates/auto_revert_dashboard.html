@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<head>
+  <link rel="shortcut icon" href="/favicon.ico" type="image/x-icon">
+  <title>Auto-revert Dashboard</title>
+  <meta charset="utf-8">
+  <link rel="stylesheet" href="/common.css">
+  <link rel="stylesheet" href="https://ajax.googleapis.com/ajax/libs/jqueryui/1.11.1/themes/smoothness/jquery-ui.css">
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/1.11.1/jquery.min.js"></script>
+  <script src="https://ajax.googleapis.com/ajax/libs/jqueryui/1.11.1/jquery-ui.min.js"></script>
+</head>
+<body>
+  <b>Date range: </b>{{ start_date }} to {{ end_date }}<br><br>
+  <b>Auto-revert stats:</b><br>
+  <table>
+    <th>Metric</th>
+    <th>Result</th>
+    <tr>
+      <td>Total CLs detected needing revert</td>
+      <td>{{ revert_cls_detected }}</td>
+    </tr>
+    <tr>
+      <td>Revert CLs created by Findit</td>
+      <td>{{ revert_cls_created }}</td>
+    </tr>
+    <tr>
+      <td>Findit Revert CLs sheriffs reverted</td>
+      <td>{{ revert_cls_reverted }}</td>
+    </tr>
+    <tr>
+      <td>False positives</td>
+      <td>{{ false_positives }}</td>
+    </tr>
+    <tr>
+      <td>Findit was faster (and correct)</td>
+      <td>{{ findit_faster }}</td>
+    </tr>
+    <tr>
+      <td>Sheriffs were faster</td>
+      <td>{{ sheriffs_faster }}</td>
+    </tr>
+    <tr>
+      <td>Average latency time Findit behind sheriffs</td>
+      <td>{{ average_latency_behind_sheriffs }}</td>
+    </tr>
+  <table>
+</body>
