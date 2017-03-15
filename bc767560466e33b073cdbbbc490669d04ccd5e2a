@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "a1afbd7d_686d017d",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/elements/som-extension-build-failure/som-extension-build-failure.html",
+        "patchSetId": 3
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-03-15T20:51:39Z",
+      "side": 1,
+      "message": "Move this after the new code below.",
+      "range": {
+        "startLine": 176,
+        "startChar": 14,
+        "endLine": 178,
+        "endChar": 18
+      },
+      "revId": "bc767560466e33b073cdbbbc490669d04ccd5e2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "72ae5614_f81430d0",
         "filename": "go/src/infra/appengine/sheriff-o-matic/elements/som-extension-build-failure/som-extension-build-failure.html",
         "patchSetId": 3
