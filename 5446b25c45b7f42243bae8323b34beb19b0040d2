@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e74718be_b50212c6",
+        "filename": "appengine/findit/infra_api_clients/codereview/test/rietveld_test.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-03-15T18:26:15Z",
+      "side": 1,
+      "message": "file handler is not closed.",
+      "range": {
+        "startLine": 134,
+        "startChar": 20,
+        "endLine": 135,
+        "endChar": 56
+      },
+      "revId": "5446b25c45b7f42243bae8323b34beb19b0040d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ef0f0475_37fd5dc4",
+        "filename": "appengine/findit/infra_api_clients/codereview/test/rietveld_test.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-03-15T18:26:15Z",
+      "side": 1,
+      "message": "same here.\n\nYou may use with statement.",
+      "range": {
+        "startLine": 138,
+        "startChar": 20,
+        "endLine": 138,
+        "endChar": 24
+      },
+      "revId": "5446b25c45b7f42243bae8323b34beb19b0040d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
