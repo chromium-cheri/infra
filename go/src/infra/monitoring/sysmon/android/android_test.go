@@ -5,6 +5,10 @@
 package android
 
 import (
+	"io/ioutil"
+	"os"
+	"path/filepath"
+	"strings"
 	"testing"
 
 	"github.com/luci/luci-go/common/tsmon"
@@ -12,6 +16,35 @@ import (
 
 	. "github.com/smartystreets/goconvey/convey"
 )
+
+func TestFileGlobbing(t *testing.T) {
+	c := context.Background()
+
+	Convey("In a temporary directory", t, func() {
+		path, err := ioutil.TempDir("", "android-devicefile-test")
+		So(err, ShouldBeNil)
+		defer os.RemoveAll(path)
+		err = os.Mkdir(filepath.Join(path, ".android"), 0777)
+		So(err, ShouldBeNil)
+		path = filepath.Join(path, ".android")
+		fileNames := []string{
+			strings.Replace(fileGlob, "*", "file1", 1),
+			strings.Replace(fileGlob, "*", "file2", 1),
+			strings.Replace(fileGlob, "*", "file3", 1),
+		}
+		Convey("loads a number of matching files", func() {
+			getCurrentUserHomeDir = func() (string, error) {
+				return path, nil
+			}
+			for _, fileName := range fileNames {
+				err := ioutil.WriteFile(filepath.Join(path, fileName), []byte(`{}`), 0644)
+				So(err, ShouldBeNil)
+			}
+			err = update(c)
+			So(err, ShouldBeNil)
+		})
+	})
+}
 
 func TestMetrics(t *testing.T) {
 	c := context.Background()
