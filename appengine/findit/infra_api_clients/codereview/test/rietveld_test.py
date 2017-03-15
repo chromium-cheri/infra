@@ -178,3 +178,15 @@ class RietveldTest(testing.AppengineTestCase):
      'cc': [u'chromium-reviews@chromium.org'],
      'reviewers': [u'someone@chromium.org'],
      'closed': True})
+
+  def testAddReviewers(self):
+    rietveld_url = 'https://server.host.name'
+    change_id = '2713613003'
+    response = 200, open(os.path.join(os.path.dirname(__file__),
+                        'reverttestissuedetails.json')).read()
+    self.http_client.SetResponse('%s/api/%s?messages=true' %
+                                 (rietveld_url, change_id), response)
+    self.http_client.SetResponse('https://%s/xsrf_token' % self.server_hostname,
+                                 (200, 'abc'))
+    self.rietveld.AddReviewers(change_id, ['dummy@dummy.com'])
+    self.assertFalse(self.http_client.requests)

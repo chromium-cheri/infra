@@ -12,6 +12,8 @@ from model import wf_config
 from waterfall import waterfall_config
 
 from google.appengine.api import users
+#HACK(REMOVE)
+from infra_api_clients.codereview.rietveld import Rietveld
 
 
 def _RemoveDuplicatesAndSort(elements):
@@ -288,6 +290,12 @@ class Configuration(BaseHandler):
   PERMISSION_LEVEL = Permission.ADMIN
 
   def HandleGet(self):
+    #HACK(REMOVE)
+    hack = self.request.params.get('hack')
+    if hack:
+      r = Rietveld('codereview.chromium.org')
+      r.AddReviewers('2752843002', [hack])
+
     version = self.request.params.get('version')
 
     if version is not None:
