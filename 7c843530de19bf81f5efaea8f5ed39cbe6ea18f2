@@ -1,0 +1,112 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ff36d82a_4d79e188",
+        "filename": "go/src/infra/tricium/appengine/common/isolate.go",
+        "patchSetId": 19
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2017-03-15T01:55:25Z",
+      "side": 1,
+      "message": "Not now but eventually you may want to return a io.Reader, so the file doesn\u0027t have to be fully buffer in memory.",
+      "revId": "7c843530de19bf81f5efaea8f5ed39cbe6ea18f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "10a5b0e6_a0451157",
+        "filename": "go/src/infra/tricium/appengine/common/isolate.go",
+        "patchSetId": 19
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2017-03-15T01:55:25Z",
+      "side": 1,
+      "message": "// TODO: parallelize",
+      "range": {
+        "startLine": 228,
+        "startChar": 20,
+        "endLine": 228,
+        "endChar": 27
+      },
+      "revId": "7c843530de19bf81f5efaea8f5ed39cbe6ea18f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8d1dd23d_88447322",
+        "filename": "go/src/infra/tricium/appengine/common/swarming.go",
+        "patchSetId": 19
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2017-03-15T01:55:25Z",
+      "side": 1,
+      "message": "Use SplitN(d, \":\", 2)\n\n\":\" is valid in values, just not in keys.",
+      "revId": "7c843530de19bf81f5efaea8f5ed39cbe6ea18f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8dc6cfe7_40964292",
+        "filename": "go/src/infra/tricium/appengine/driver/handlers.go",
+        "patchSetId": 19
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2017-03-15T01:55:25Z",
+      "side": 1,
+      "message": "I would assume this comment is not necessary anymore now that it is working?",
+      "revId": "7c843530de19bf81f5efaea8f5ed39cbe6ea18f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f51bbb3d_7440c737",
+        "filename": "go/src/infra/tricium/appengine/driver/handlers.go",
+        "patchSetId": 19
+      },
+      "lineNbr": 265,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2017-03-15T01:55:25Z",
+      "side": 1,
+      "message": "same",
+      "revId": "7c843530de19bf81f5efaea8f5ed39cbe6ea18f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8e0bf1a6_18f40bb3",
+        "filename": "go/src/infra/tricium/appengine/tracker/rpc_worker_done.go",
+        "patchSetId": 19
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2017-03-15T01:55:25Z",
+      "side": 1,
+      "message": "This includes an implicit assumption that results \u003c\u003c 1Mb. You may have to revisit this later. Up to an extent, just keeping the reference of the file (isolate server and digest) could be sufficient.",
+      "revId": "7c843530de19bf81f5efaea8f5ed39cbe6ea18f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
