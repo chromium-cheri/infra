@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "908b590a_fbfdb158",
+        "filename": "appengine/findit/model/base_suspected_cl.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-03-15T06:16:29Z",
+      "side": 1,
+      "message": "nit: . after comment",
+      "revId": "ac4be6b5eb9265b815c4d76444cf9e49a9a54eca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dd748b6b_b89459a1",
+        "filename": "appengine/findit/model/base_suspected_cl.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-03-15T06:16:29Z",
+      "side": 1,
+      "message": "I think we should index indentified_time in order for the cron job to pull suspected CLs found within the last 24 - 48 hours",
+      "revId": "ac4be6b5eb9265b815c4d76444cf9e49a9a54eca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2dcbe51e_748beb3d",
+        "filename": "appengine/findit/model/base_suspected_cl.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-03-15T06:16:29Z",
+      "side": 1,
+      "message": "instead of \"Revert is done by Findit\", how about \"Set only if Findit creates a reverting CL\"?",
+      "revId": "ac4be6b5eb9265b815c4d76444cf9e49a9a54eca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fe6b2e8b_d99a52d7",
+        "filename": "appengine/findit/model/revert_cl_status.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-03-15T06:16:29Z",
+      "side": 1,
+      "message": "is there a reason this is 3 and not 2?",
+      "revId": "ac4be6b5eb9265b815c4d76444cf9e49a9a54eca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
