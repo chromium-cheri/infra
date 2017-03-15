@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a0630c74_c9f53556",
+        "filename": "appengine/findit/infra_api_clients/codereview/rietveld.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-03-15T07:13:29Z",
+      "side": 1,
+      "message": "this could become a parameter dict to pass to http_client.Get",
+      "range": {
+        "startLine": 163,
+        "startChar": 29,
+        "endLine": 163,
+        "endChar": 42
+      },
+      "revId": "46157849533b51e05912f1741ef03a69f86f3e88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ed61dd72_5c41ab74",
+        "filename": "appengine/findit/libs/time_util.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-03-15T07:13:29Z",
+      "side": 1,
+      "message": "Note that if pytz is not mocked, this might cause flaky tests. We had that problem before.",
+      "range": {
+        "startLine": 77,
+        "startChar": 9,
+        "endLine": 77,
+        "endChar": 26
+      },
+      "revId": "46157849533b51e05912f1741ef03a69f86f3e88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
