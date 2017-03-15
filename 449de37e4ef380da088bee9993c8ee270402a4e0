@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9720c681_6fd465a4",
+        "filename": "infra/services/lkgr_finder/lkgr_lib.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2017-03-15T11:08:21Z",
+      "side": 1,
+      "message": "this is now broken. I wonder why Pylint hasn\u0027t noticed it.",
+      "revId": "449de37e4ef380da088bee9993c8ee270402a4e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
