@@ -16,6 +16,24 @@
       "revId": "449de37e4ef380da088bee9993c8ee270402a4e0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "457ba967_be3d2f70",
+        "filename": "infra/services/lkgr_finder/lkgr_lib.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2017-03-15T11:53:27Z",
+      "side": 1,
+      "message": "The lkgr\u0027s are still updating though, so it\u0027s not completely broken. But I couldn\u0027t get to run this locally anymore.",
+      "parentUuid": "9720c681_6fd465a4",
+      "revId": "449de37e4ef380da088bee9993c8ee270402a4e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
