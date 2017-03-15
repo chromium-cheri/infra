@@ -131,12 +131,14 @@ class RietveldTest(testing.AppengineTestCase):
     rietveld_url = 'https://server.host.name'
     change_id = '123456001'
     revert_change_id = '2713613003'
-    response = 200, open(os.path.join(os.path.dirname(__file__),
-                        'testissuedetails.json')).read()
+    with open(os.path.join(os.path.dirname(__file__),
+              'testissuedetails.json')) as f:
+      response = 200, f.read()
     self.http_client.SetResponse('%s/api/%s?messages=true' %
                                  (rietveld_url, change_id), response)
-    response = 200, open(os.path.join(os.path.dirname(__file__),
-                        'reverttestissuedetails.json')).read()
+    with open(os.path.join(os.path.dirname(__file__),
+              'reverttestissuedetails.json')) as f:
+      response = 200, f.read()
     self.http_client.SetResponse('%s/api/%s?messages=true' %
                                  (rietveld_url, revert_change_id), response)
     cl_info = self.rietveld.GetClDetails(change_id)
