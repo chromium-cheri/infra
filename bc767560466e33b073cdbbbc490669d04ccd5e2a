@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "72ae5614_f81430d0",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/elements/som-extension-build-failure/som-extension-build-failure.html",
+        "patchSetId": 3
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2017-03-15T20:40:21Z",
+      "side": 1,
+      "message": "just make this \u003ca\u003e wrap the \"Reverting CL\" text, and omit the \"(url)\" part?",
+      "revId": "bc767560466e33b073cdbbbc490669d04ccd5e2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
