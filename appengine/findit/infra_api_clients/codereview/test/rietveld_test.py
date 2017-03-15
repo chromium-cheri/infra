@@ -178,3 +178,36 @@ class RietveldTest(testing.AppengineTestCase):
      'cc': [u'chromium-reviews@chromium.org'],
      'reviewers': [u'someone@chromium.org'],
      'closed': True})
+
+  def testAddReviewersNewReviewer(self):
+    rietveld_url = 'https://server.host.name'
+    change_id = '2713613003'
+    response = 200, open(os.path.join(os.path.dirname(__file__),
+                        'reverttestissuedetails.json')).read()
+    self.http_client.SetResponse('%s/api/%s?messages=true' %
+                                 (rietveld_url, change_id), response)
+    self.http_client.SetResponse('https://%s/xsrf_token' % self.server_hostname,
+                                 (200, 'abc'))
+    self.rietveld.AddReviewers(change_id, ['dummy@dummy.com'])
+    form = self.http_client.requests[-1][1].split('-F-I-N-D-I-T-M-E-S-S-A-G-E-')
+    reviewer_found = False
+    for field in form:
+      if 'name="reviewers"' in field:
+        self.assertIn('dummy@dummy.com', field)
+        reviewer_found = True
+    self.assertTrue(reviewer_found)
+
+  def testAddReviewersExistingReviewer(self):
+    rietveld_url = 'https://server.host.name'
+    change_id = '2713613003'
+    response = 200, open(os.path.join(os.path.dirname(__file__),
+                        'reverttestissuedetails.json')).read()
+    self.http_client.SetResponse('%s/api/%s?messages=true' %
+                                 (rietveld_url, change_id), response)
+    self.http_client.SetResponse('https://%s/xsrf_token' % self.server_hostname,
+                                 (200, 'abc'))
+    # Should be a no-op because reviewer was already assigned in issue.
+    self.rietveld.AddReviewers(change_id, ['someone@chromium.org'])
+    for request in self.http_client.requests:
+      url, _data, _headers = request
+      self.assertNotIn('publish', url)
