@@ -1,0 +1,372 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e266356c_e8f3ff71",
+        "filename": "appengine/findit/handlers/auto_revert_dashboard.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-03-15T19:21:44Z",
+      "side": 1,
+      "message": "This is not a dashboard, but it is metric. Maybe rename it to auto-revert-metrics",
+      "range": {
+        "startLine": 1,
+        "startChar": 21,
+        "endLine": 1,
+        "endChar": 29
+      },
+      "revId": "38de8704a45b3d9669d5d3174c314e20b0d15a09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "05b0cc7f_dfc3c6d4",
+        "filename": "appengine/findit/handlers/auto_revert_dashboard.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-03-15T19:21:44Z",
+      "side": 1,
+      "message": "committed",
+      "range": {
+        "startLine": 20,
+        "startChar": 2,
+        "endLine": 20,
+        "endChar": 21
+      },
+      "revId": "38de8704a45b3d9669d5d3174c314e20b0d15a09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6b0e2334_7412da6f",
+        "filename": "appengine/findit/handlers/auto_revert_dashboard.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-03-15T19:21:44Z",
+      "side": 1,
+      "message": "As this one includes others below, we\u0027d better make it clear on the UI.",
+      "range": {
+        "startLine": 30,
+        "startChar": 6,
+        "endLine": 30,
+        "endChar": 24
+      },
+      "revId": "38de8704a45b3d9669d5d3174c314e20b0d15a09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "602ac58c_18de577b",
+        "filename": "appengine/findit/handlers/auto_revert_dashboard.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-03-15T19:21:44Z",
+      "side": 1,
+      "message": "committed",
+      "range": {
+        "startLine": 31,
+        "startChar": 46,
+        "endLine": 31,
+        "endChar": 54
+      },
+      "revId": "38de8704a45b3d9669d5d3174c314e20b0d15a09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a4473fad_d6b16d9d",
+        "filename": "appengine/findit/handlers/auto_revert_dashboard.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-03-15T19:21:44Z",
+      "side": 1,
+      "message": "should_be_reverted?",
+      "range": {
+        "startLine": 40,
+        "startChar": 22,
+        "endLine": 40,
+        "endChar": 37
+      },
+      "revId": "38de8704a45b3d9669d5d3174c314e20b0d15a09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "37adad58_d48a7e37",
+        "filename": "appengine/findit/handlers/auto_revert_dashboard.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-03-15T19:21:44Z",
+      "side": 1,
+      "message": "Do we have this one?",
+      "range": {
+        "startLine": 44,
+        "startChar": 54,
+        "endLine": 44,
+        "endChar": 75
+      },
+      "revId": "38de8704a45b3d9669d5d3174c314e20b0d15a09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "07a8fbeb_f741621d",
+        "filename": "appengine/findit/handlers/auto_revert_dashboard.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-03-15T19:21:44Z",
+      "side": 1,
+      "message": "move to top.",
+      "range": {
+        "startLine": 51,
+        "startChar": 4,
+        "endLine": 51,
+        "endChar": 28
+      },
+      "revId": "38de8704a45b3d9669d5d3174c314e20b0d15a09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1963e2f9_b9fded2c",
+        "filename": "appengine/findit/templates/auto_revert_dashboard.html",
+        "patchSetId": 1
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-03-15T19:21:44Z",
+      "side": 1,
+      "message": "metrics",
+      "range": {
+        "startLine": 4,
+        "startChar": 21,
+        "endLine": 4,
+        "endChar": 30
+      },
+      "revId": "38de8704a45b3d9669d5d3174c314e20b0d15a09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ba7f7b27_39602161",
+        "filename": "appengine/findit/templates/auto_revert_dashboard.html",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-03-15T19:21:44Z",
+      "side": 1,
+      "message": "not needed",
+      "range": {
+        "startLine": 7,
+        "startChar": 2,
+        "endLine": 9,
+        "endChar": 96
+      },
+      "revId": "38de8704a45b3d9669d5d3174c314e20b0d15a09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c1befb41_79ef7975",
+        "filename": "appengine/findit/templates/auto_revert_dashboard.html",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-03-15T19:21:44Z",
+      "side": 1,
+      "message": "# of culprits",
+      "range": {
+        "startLine": 18,
+        "startChar": 10,
+        "endLine": 18,
+        "endChar": 43
+      },
+      "revId": "38de8704a45b3d9669d5d3174c314e20b0d15a09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "91215282_9771b12f",
+        "filename": "appengine/findit/templates/auto_revert_dashboard.html",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-03-15T19:21:44Z",
+      "side": 1,
+      "message": "# of reverts by Findit",
+      "range": {
+        "startLine": 22,
+        "startChar": 10,
+        "endLine": 22,
+        "endChar": 38
+      },
+      "revId": "38de8704a45b3d9669d5d3174c314e20b0d15a09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cde70fe7_1cdde057",
+        "filename": "appengine/findit/templates/auto_revert_dashboard.html",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-03-15T19:21:44Z",
+      "side": 1,
+      "message": "It is unclear.\n\n# of reverts same as sheriffs?",
+      "range": {
+        "startLine": 26,
+        "startChar": 10,
+        "endLine": 26,
+        "endChar": 45
+      },
+      "revId": "38de8704a45b3d9669d5d3174c314e20b0d15a09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f6e31c7a_e449fac1",
+        "filename": "appengine/findit/templates/auto_revert_dashboard.html",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-03-15T19:21:44Z",
+      "side": 1,
+      "message": "# of.\n\nAdd title to explain how a false positive is determined. Do the same for other metric.",
+      "range": {
+        "startLine": 30,
+        "startChar": 10,
+        "endLine": 30,
+        "endChar": 25
+      },
+      "revId": "38de8704a45b3d9669d5d3174c314e20b0d15a09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7f0db969_389d1200",
+        "filename": "appengine/findit/templates/auto_revert_dashboard.html",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-03-15T19:21:44Z",
+      "side": 1,
+      "message": "# of reverts faster then sheriffs.",
+      "range": {
+        "startLine": 34,
+        "startChar": 10,
+        "endLine": 34,
+        "endChar": 41
+      },
+      "revId": "38de8704a45b3d9669d5d3174c314e20b0d15a09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "013a9762_2eab33f6",
+        "filename": "appengine/findit/templates/auto_revert_dashboard.html",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-03-15T19:21:44Z",
+      "side": 1,
+      "message": "# of reverts slower than sheriffs.",
+      "range": {
+        "startLine": 38,
+        "startChar": 10,
+        "endLine": 38,
+        "endChar": 30
+      },
+      "revId": "38de8704a45b3d9669d5d3174c314e20b0d15a09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c524b141_996c7afd",
+        "filename": "appengine/findit/templates/auto_revert_dashboard.html",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-03-15T19:21:44Z",
+      "side": 1,
+      "message": "Overall average latency than sheriffs (hh:mm:ss)\n\nMaybe use numpy to do 50%, 70% and 90%. Similar to the spreadsheet I shared instead.",
+      "range": {
+        "startLine": 42,
+        "startChar": 10,
+        "endLine": 42,
+        "endChar": 53
+      },
+      "revId": "38de8704a45b3d9669d5d3174c314e20b0d15a09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
