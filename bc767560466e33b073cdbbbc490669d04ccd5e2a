@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "06068a77_1da8b1eb",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/elements/som-extension-build-failure/som-extension-build-failure.html",
+        "patchSetId": 3
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-03-15T23:31:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a1afbd7d_686d017d",
+      "range": {
+        "startLine": 176,
+        "startChar": 14,
+        "endLine": 178,
+        "endChar": 18
+      },
+      "revId": "bc767560466e33b073cdbbbc490669d04ccd5e2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "72ae5614_f81430d0",
         "filename": "go/src/infra/appengine/sheriff-o-matic/elements/som-extension-build-failure/som-extension-build-failure.html",
         "patchSetId": 3
@@ -39,6 +63,24 @@
       "revId": "bc767560466e33b073cdbbbc490669d04ccd5e2a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1d59fd59_0cf0b4de",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/elements/som-extension-build-failure/som-extension-build-failure.html",
+        "patchSetId": 3
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-03-15T23:31:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "72ae5614_f81430d0",
+      "revId": "bc767560466e33b073cdbbbc490669d04ccd5e2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -62,6 +104,30 @@
       "revId": "bc767560466e33b073cdbbbc490669d04ccd5e2a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "14ca333d_a4e32d45",
+        "filename": "go/src/infra/monitoring/analyzer/analyzer_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 486,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-03-15T23:31:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "709b3e30_773bd168",
+      "range": {
+        "startLine": 486,
+        "startChar": 35,
+        "endLine": 486,
+        "endChar": 58
+      },
+      "revId": "bc767560466e33b073cdbbbc490669d04ccd5e2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
