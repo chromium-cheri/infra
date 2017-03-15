@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5a3206a4_babda0d2",
+        "filename": "appengine/findit/infra_api_clients/codereview/rietveld.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-03-15T22:32:55Z",
+      "side": 1,
+      "message": "What if the message is None?",
+      "range": {
+        "startLine": 199,
+        "startChar": 19,
+        "endLine": 199,
+        "endChar": 26
+      },
+      "revId": "ebb53b92dca2b7e57326403f15ca3c3c8f2c2c5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "290d37f7_0ec7df89",
+        "filename": "appengine/findit/infra_api_clients/codereview/test/rietveld_test.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-03-15T22:32:55Z",
+      "side": 1,
+      "message": "No need now?",
+      "range": {
+        "startLine": 192,
+        "startChar": 4,
+        "endLine": 193,
+        "endChar": 46
+      },
+      "revId": "ebb53b92dca2b7e57326403f15ca3c3c8f2c2c5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8d724086_dd7debf8",
+        "filename": "appengine/findit/infra_api_clients/codereview/test/rietveld_test.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-03-15T22:32:55Z",
+      "side": 1,
+      "message": "Same here.",
+      "range": {
+        "startLine": 218,
+        "startChar": 4,
+        "endLine": 219,
+        "endChar": 46
+      },
+      "revId": "ebb53b92dca2b7e57326403f15ca3c3c8f2c2c5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
