@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "c73cf4c1_ae2cc69c",
+        "filename": "appengine/findit/infra_api_clients/codereview/rietveld.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-03-15T16:47:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a0630c74_c9f53556",
+      "range": {
+        "startLine": 163,
+        "startChar": 29,
+        "endLine": 163,
+        "endChar": 42
+      },
+      "revId": "46157849533b51e05912f1741ef03a69f86f3e88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ed61dd72_5c41ab74",
         "filename": "appengine/findit/libs/time_util.py",
         "patchSetId": 9
@@ -45,6 +69,30 @@
       "revId": "46157849533b51e05912f1741ef03a69f86f3e88",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d7ef487e_865ffa14",
+        "filename": "appengine/findit/libs/time_util.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-03-15T16:47:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ed61dd72_5c41ab74",
+      "range": {
+        "startLine": 77,
+        "startChar": 9,
+        "endLine": 77,
+        "endChar": 26
+      },
+      "revId": "46157849533b51e05912f1741ef03a69f86f3e88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
