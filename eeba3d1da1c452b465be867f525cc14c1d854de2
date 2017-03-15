@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0ea7afdc_56b8b44c",
+        "filename": "appengine/findit/handlers/check_reverted_cls.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-03-15T23:36:05Z",
+      "side": 1,
+      "message": "findit_service_account",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 12
+      },
+      "revId": "eeba3d1da1c452b465be867f525cc14c1d854de2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "758cd4f8_f911d0f4",
+        "filename": "appengine/findit/handlers/check_reverted_cls.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-03-15T23:36:05Z",
+      "side": 1,
+      "message": "wrap the logic below to a separate function so that testing will be much easier",
+      "range": {
+        "startLine": 37,
+        "startChar": 4,
+        "endLine": 37,
+        "endChar": 38
+      },
+      "revId": "eeba3d1da1c452b465be867f525cc14c1d854de2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a21dac00_0040b130",
+        "filename": "appengine/findit/handlers/check_reverted_cls.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-03-15T23:36:05Z",
+      "side": 1,
+      "message": "should",
+      "range": {
+        "startLine": 40,
+        "startChar": 44,
+        "endLine": 40,
+        "endChar": 47
+      },
+      "revId": "eeba3d1da1c452b465be867f525cc14c1d854de2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "280121fe_0620ea73",
+        "filename": "appengine/findit/handlers/check_reverted_cls.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-03-15T23:36:05Z",
+      "side": 1,
+      "message": "what if no review url for those committed manually without any reivew?",
+      "range": {
+        "startLine": 47,
+        "startChar": 6,
+        "endLine": 47,
+        "endChar": 30
+      },
+      "revId": "eeba3d1da1c452b465be867f525cc14c1d854de2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
