@@ -39,6 +39,29 @@
       "revId": "bc767560466e33b073cdbbbc490669d04ccd5e2a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "709b3e30_773bd168",
+        "filename": "go/src/infra/monitoring/analyzer/analyzer_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 486,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-03-15T20:54:12Z",
+      "side": 1,
+      "message": "to be feature-proof for Gerrit and avoid confusion, use a mocked hostname.",
+      "range": {
+        "startLine": 486,
+        "startChar": 35,
+        "endLine": 486,
+        "endChar": 58
+      },
+      "revId": "bc767560466e33b073cdbbbc490669d04ccd5e2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
