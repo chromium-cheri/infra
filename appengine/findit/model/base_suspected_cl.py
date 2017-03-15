@@ -19,7 +19,7 @@ class RevertCL(ndb.Model):
   # Time when the revert CL is committed.
   committed_time = ndb.DateTimeProperty(indexed=False)
 
-  # Status of this revert: REVERTED, DUPLICATE or FALSE_POSITIVE.
+  # Status of this revert: COMMITTED, DUPLICATE or FALSE_POSITIVE.
   status = ndb.IntegerProperty(indexed=False)
 
 
@@ -49,6 +49,11 @@ class BaseSuspectedCL(ndb.Model):
   # A flag to indicate if revet is supposed to be done for this suspected CL.
   # It will be updated to True when Findit tries to revert it.
   can_be_reverted = ndb.BooleanProperty(indexed=True, default=False)
+
+  # The timestamp the sheriff created their own reverting CL. Only set
+  # if Findit tried to revert too but bailed out due to the sheriff already
+  # having taken care of it.
+  sheriff_revert_cl_created_time = ndb.DateTimeProperty(indexed=False)
 
   @property
   def revert_cl_url(self):
