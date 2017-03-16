@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "ebbfe5b2_7bf07f1a",
+        "filename": "go/src/infra/tools/backup_to_gs/backup_to_gs.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1165234
+      },
+      "writtenOn": "2017-03-16T23:37:16Z",
+      "side": 1,
+      "message": "Cool - didn\u0027t know you could declare channel params as write-only",
+      "parentUuid": "b2ab75c3_901c5616",
+      "range": {
+        "startLine": 33,
+        "startChar": 89,
+        "endLine": 33,
+        "endChar": 93
+      },
+      "revId": "76ef2f0217dccc6f732a97d9293808070620fde6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ed2f147b_ab5a8a03",
         "filename": "go/src/infra/tools/backup_to_gs/backup_to_gs.go",
         "patchSetId": 6
@@ -45,6 +69,30 @@
       "revId": "76ef2f0217dccc6f732a97d9293808070620fde6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c83825ca_0dd060cd",
+        "filename": "go/src/infra/tools/backup_to_gs/backup_to_gs.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1165234
+      },
+      "writtenOn": "2017-03-16T23:37:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ed2f147b_ab5a8a03",
+      "range": {
+        "startLine": 35,
+        "startChar": 0,
+        "endLine": 36,
+        "endChar": 20
+      },
+      "revId": "76ef2f0217dccc6f732a97d9293808070620fde6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -88,6 +136,48 @@
     },
     {
       "key": {
+        "uuid": "af4f698c_9a015d95",
+        "filename": "go/src/infra/tools/backup_to_gs/backup_to_gs.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1165234
+      },
+      "writtenOn": "2017-03-16T23:37:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "016001ed_9e1a1cae",
+      "range": {
+        "startLine": 59,
+        "startChar": 60,
+        "endLine": 59,
+        "endChar": 65
+      },
+      "revId": "76ef2f0217dccc6f732a97d9293808070620fde6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1dc669a6_23e19ed2",
+        "filename": "go/src/infra/tools/backup_to_gs/backup_to_gs.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1165234
+      },
+      "writtenOn": "2017-03-16T23:37:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8865acb8_69aa5330",
+      "revId": "76ef2f0217dccc6f732a97d9293808070620fde6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0f1ec448_7a467a90",
         "filename": "go/src/infra/tools/backup_to_gs/backup_to_gs.go",
         "patchSetId": 6
@@ -111,6 +201,30 @@
     },
     {
       "key": {
+        "uuid": "a43162b5_a825f34b",
+        "filename": "go/src/infra/tools/backup_to_gs/backup_to_gs.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1165234
+      },
+      "writtenOn": "2017-03-16T23:37:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0f1ec448_7a467a90",
+      "range": {
+        "startLine": 91,
+        "startChar": 0,
+        "endLine": 91,
+        "endChar": 83
+      },
+      "revId": "76ef2f0217dccc6f732a97d9293808070620fde6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ff7986d6_20c1164d",
         "filename": "go/src/infra/tools/backup_to_gs/backup_to_gs.go",
         "patchSetId": 6
@@ -131,6 +245,30 @@
       "revId": "76ef2f0217dccc6f732a97d9293808070620fde6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "57bf42a7_1360e851",
+        "filename": "go/src/infra/tools/backup_to_gs/backup_to_gs.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1165234
+      },
+      "writtenOn": "2017-03-16T23:37:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ff7986d6_20c1164d",
+      "range": {
+        "startLine": 92,
+        "startChar": 0,
+        "endLine": 92,
+        "endChar": 15
+      },
+      "revId": "76ef2f0217dccc6f732a97d9293808070620fde6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
