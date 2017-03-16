@@ -22,6 +22,30 @@
       "revId": "9116fe3aa56015c86d81f7e1412b66dd44d65419",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "44f1c1df_6557bc46",
+        "filename": "appengine/findit/model/wf_analysis.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-03-16T20:02:06Z",
+      "side": 1,
+      "message": "I don\u0027t think it necessary, because we add a composite index separately.\nBut I could make it indexed if needed.\n\nWhat\u0027s the use case in your mind?",
+      "parentUuid": "98a4f401_583f2bf8",
+      "range": {
+        "startLine": 156,
+        "startChar": 40,
+        "endLine": 156,
+        "endChar": 45
+      },
+      "revId": "9116fe3aa56015c86d81f7e1412b66dd44d65419",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
