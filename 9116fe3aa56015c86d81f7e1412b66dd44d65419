@@ -46,6 +46,30 @@
       "revId": "9116fe3aa56015c86d81f7e1412b66dd44d65419",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c4a64cea_6ea3f037",
+        "filename": "appengine/findit/model/wf_analysis.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-03-16T20:09:02Z",
+      "side": 1,
+      "message": "I don\u0027t know you can do that: set the property unindexed but add a composite index for it. If you\u0027re sure this\u0027ll work, I\u0027m OK with that.",
+      "parentUuid": "44f1c1df_6557bc46",
+      "range": {
+        "startLine": 156,
+        "startChar": 40,
+        "endLine": 156,
+        "endChar": 45
+      },
+      "revId": "9116fe3aa56015c86d81f7e1412b66dd44d65419",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
