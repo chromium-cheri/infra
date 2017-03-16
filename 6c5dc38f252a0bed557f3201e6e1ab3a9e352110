@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2d9105c3_6919038a",
+        "filename": "appengine/findit/waterfall/identify_try_job_culprit_pipeline.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 387,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-03-16T20:28:28Z",
+      "side": 1,
+      "message": "It is possible to yield the pipeline so that everything are connected to the main pipeline line for inspection?\n\nLike the aborted will be set, if this subpipeline failed.",
+      "range": {
+        "startLine": 387,
+        "startChar": 4,
+        "endLine": 387,
+        "endChar": 27
+      },
+      "revId": "6c5dc38f252a0bed557f3201e6e1ab3a9e352110",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
