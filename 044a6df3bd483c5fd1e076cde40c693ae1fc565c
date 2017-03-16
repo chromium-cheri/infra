@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0e0f6ae0_251e1866",
+        "filename": "appengine/findit/waterfall/identify_try_job_culprit_pipeline.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 390,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-03-16T21:42:25Z",
+      "side": 0,
+      "message": "lgtm if the returned result is not used.",
+      "range": {
+        "startLine": 390,
+        "startChar": 4,
+        "endLine": 390,
+        "endChar": 52
+      },
+      "revId": "044a6df3bd483c5fd1e076cde40c693ae1fc565c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
