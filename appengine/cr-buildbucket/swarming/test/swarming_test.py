@@ -69,12 +69,12 @@ class SwarmingTest(testing.AppengineTestCase):
             name: "recipe"
           }
           caches {
-            name: "git_chromium"
-            path: "git_cache"
+            name: "git"
+            path: "git"
           }
           caches {
-            name: "build_chromium"
-            path: "out"
+            name: "chromium_out"
+            path: "chromium_out"
           }
         }
         builders {
@@ -334,8 +334,8 @@ class SwarmingTest(testing.AppengineTestCase):
           {'key': 'pool', 'value': 'Chrome'},
         ]),
         'caches': [
-          {'name': 'build_chromium', 'path': 'out'},
-          {'name': 'git_chromium', 'path': 'git_cache'},
+          {'name': 'chromium_out', 'path': 'cache/chromium_out'},
+          {'name': 'git', 'path': 'cache/git'},
         ],
         'cipd_input': {
           'packages': [
@@ -480,8 +480,8 @@ class SwarmingTest(testing.AppengineTestCase):
           {'key': 'pool', 'value': 'Chrome'},
         ]),
         'caches': [
-          {'name': 'build_chromium', 'path': 'out'},
-          {'name': 'git_chromium', 'path': 'git_cache'},
+          {'name': 'chromium_out', 'path': 'cache/chromium_out'},
+          {'name': 'git', 'path': 'cache/git'},
         ],
         'cipd_input': {
           'packages': [
