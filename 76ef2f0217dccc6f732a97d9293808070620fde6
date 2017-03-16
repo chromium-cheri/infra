@@ -295,6 +295,30 @@
     },
     {
       "key": {
+        "uuid": "55b01ef5_9321a0a8",
+        "filename": "go/src/infra/tools/backup_to_gs/gitutil.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1165234
+      },
+      "writtenOn": "2017-03-16T23:43:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "892b0aba_a334c309",
+      "range": {
+        "startLine": 23,
+        "startChar": 55,
+        "endLine": 23,
+        "endChar": 59
+      },
+      "revId": "76ef2f0217dccc6f732a97d9293808070620fde6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b832eaf6_1a4646f4",
         "filename": "go/src/infra/tools/backup_to_gs/gitutil.go",
         "patchSetId": 6
@@ -312,6 +336,24 @@
     },
     {
       "key": {
+        "uuid": "f276fb14_245d8e07",
+        "filename": "go/src/infra/tools/backup_to_gs/gitutil.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1165234
+      },
+      "writtenOn": "2017-03-16T23:43:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b832eaf6_1a4646f4",
+      "revId": "76ef2f0217dccc6f732a97d9293808070620fde6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8b595b68_833322d0",
         "filename": "go/src/infra/tools/backup_to_gs/gitutil.go",
         "patchSetId": 6
@@ -326,6 +368,24 @@
       "revId": "76ef2f0217dccc6f732a97d9293808070620fde6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a7bcb51d_dd6b1dd4",
+        "filename": "go/src/infra/tools/backup_to_gs/gitutil.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1165234
+      },
+      "writtenOn": "2017-03-16T23:43:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8b595b68_833322d0",
+      "revId": "76ef2f0217dccc6f732a97d9293808070620fde6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -349,6 +409,30 @@
       "revId": "76ef2f0217dccc6f732a97d9293808070620fde6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "232aeff5_e27672ba",
+        "filename": "go/src/infra/tools/backup_to_gs/gitutil.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1165234
+      },
+      "writtenOn": "2017-03-16T23:43:05Z",
+      "side": 1,
+      "message": "Refactored",
+      "parentUuid": "67f3fe49_908f1d2f",
+      "range": {
+        "startLine": 99,
+        "startChar": 0,
+        "endLine": 99,
+        "endChar": 19
+      },
+      "revId": "76ef2f0217dccc6f732a97d9293808070620fde6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
