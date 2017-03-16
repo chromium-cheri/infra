@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "a77846ac_b0f952cb",
+        "filename": "appengine/findit/waterfall/create_revert_cl_pipeline.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-03-16T20:44:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "821a9a01_046e2703",
+      "range": {
+        "startLine": 122,
+        "startChar": 6,
+        "endLine": 122,
+        "endChar": 14
+      },
+      "revId": "de28e1a0660ad7b9cd5729c827423224a2b669cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0b5bd341_f7f08906",
         "filename": "appengine/findit/waterfall/create_revert_cl_pipeline.py",
         "patchSetId": 1
@@ -36,6 +60,30 @@
       "writtenOn": "2017-03-16T20:20:17Z",
       "side": 1,
       "message": "reverting or revert?",
+      "range": {
+        "startLine": 124,
+        "startChar": 37,
+        "endLine": 124,
+        "endChar": 46
+      },
+      "revId": "de28e1a0660ad7b9cd5729c827423224a2b669cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ff80ff2b_b2f0c249",
+        "filename": "appengine/findit/waterfall/create_revert_cl_pipeline.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-03-16T20:44:15Z",
+      "side": 1,
+      "message": "I will do \"reverting CL\" for now to be consistent with SoM UI.",
+      "parentUuid": "0b5bd341_f7f08906",
       "range": {
         "startLine": 124,
         "startChar": 37,
