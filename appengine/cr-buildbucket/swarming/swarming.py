@@ -31,6 +31,7 @@ import datetime
 import hashlib
 import json
 import logging
+import posixpath
 import random
 import string
 
@@ -65,6 +66,11 @@ DEFAULT_URL_FORMAT = 'https://{swarming_hostname}/task?id={task_id}'
 # a strong signal if the canary is broken.
 # If it is, the template must be reverted to a stable version ASAP.
 DEFAULT_CANARY_TEMPLATE_PERCENTAGE = 10
+
+# This is the path, relative to swarming run dir, to the directory that contains
+# symlinks to swarming named caches. When we specify a named cache in swarming,
+# the path is this dir
+CACHE_DIR = 'cache'
 
 
 ################################################################################
@@ -269,6 +275,7 @@ def create_task_def_async(project_id, swarming_cfg, builder_cfg, build):
     raise errors.InvalidInputError(ex.message)
   task_template_params = {
     'bucket': build.bucket,
+    'cache_dir': CACHE_DIR,
     'builder': builder_cfg.name,
     'project': project_id,
     'swarming_hostname': swarming_cfg.hostname,
@@ -382,9 +389,15 @@ def _add_named_caches(builder_cfg, task_properties):
     for c in task_properties.get('caches', [])
   }
   for c in builder_cfg.caches:
+    if c.path.startswith('cache/'):  # pragma: no cover
+      # TODO(nodir): remove this code path onces clients remove "cache/" from
+      # their configs.
+      cache_path = c.path
+    else:
+      cache_path = posixpath.join(CACHE_DIR, c.path)
     task_caches[c.name] = {
       'name': c.name,
-      'path': c.path,
+      'path': cache_path,
     }
   task_properties['caches'] = sorted(
       task_caches.itervalues(),
