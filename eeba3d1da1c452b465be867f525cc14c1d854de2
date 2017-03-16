@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "c3431be6_c6354f29",
+        "filename": "appengine/findit/handlers/check_reverted_cls.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-03-16T05:21:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0ea7afdc_56b8b44c",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 12
+      },
+      "revId": "eeba3d1da1c452b465be867f525cc14c1d854de2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "758cd4f8_f911d0f4",
         "filename": "appengine/findit/handlers/check_reverted_cls.py",
         "patchSetId": 2
@@ -45,6 +69,30 @@
       "revId": "eeba3d1da1c452b465be867f525cc14c1d854de2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a71f9e37_0474a08b",
+        "filename": "appengine/findit/handlers/check_reverted_cls.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-03-16T05:21:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "758cd4f8_f911d0f4",
+      "range": {
+        "startLine": 37,
+        "startChar": 4,
+        "endLine": 37,
+        "endChar": 38
+      },
+      "revId": "eeba3d1da1c452b465be867f525cc14c1d854de2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "e7ead118_a19de300",
+        "filename": "appengine/findit/handlers/check_reverted_cls.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-03-16T05:21:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a21dac00_0040b130",
+      "range": {
+        "startLine": 40,
+        "startChar": 44,
+        "endLine": 40,
+        "endChar": 47
+      },
+      "revId": "eeba3d1da1c452b465be867f525cc14c1d854de2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "280121fe_0620ea73",
         "filename": "appengine/findit/handlers/check_reverted_cls.py",
         "patchSetId": 2
@@ -82,6 +154,30 @@
       "writtenOn": "2017-03-15T23:36:05Z",
       "side": 1,
       "message": "what if no review url for those committed manually without any reivew?",
+      "range": {
+        "startLine": 47,
+        "startChar": 6,
+        "endLine": 47,
+        "endChar": 30
+      },
+      "revId": "eeba3d1da1c452b465be867f525cc14c1d854de2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5851b065_706a1357",
+        "filename": "appengine/findit/handlers/check_reverted_cls.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-03-16T05:21:38Z",
+      "side": 1,
+      "message": "I did not know this case was possible nor how to handle it at this stage. I will add a skip for this case and add a TODO for the initial release.",
+      "parentUuid": "280121fe_0620ea73",
       "range": {
         "startLine": 47,
         "startChar": 6,
@@ -140,6 +236,30 @@
     },
     {
       "key": {
+        "uuid": "c20acd1e_f0fe5807",
+        "filename": "appengine/findit/handlers/check_reverted_cls.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-03-16T05:21:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5bfc98f5_42c6e0b9",
+      "range": {
+        "startLine": 53,
+        "startChar": 6,
+        "endLine": 53,
+        "endChar": 31
+      },
+      "revId": "eeba3d1da1c452b465be867f525cc14c1d854de2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8c6f8e15_a4a5bc14",
         "filename": "appengine/findit/handlers/check_reverted_cls.py",
         "patchSetId": 2
@@ -151,6 +271,30 @@
       "writtenOn": "2017-03-16T00:06:40Z",
       "side": 1,
       "message": "We\u0027d not assume that. During Findit creating the reverting CL, sheriff could have created one already.",
+      "range": {
+        "startLine": 55,
+        "startChar": 21,
+        "endLine": 55,
+        "endChar": 62
+      },
+      "revId": "eeba3d1da1c452b465be867f525cc14c1d854de2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5f4b03ec_63f30316",
+        "filename": "appengine/findit/handlers/check_reverted_cls.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-03-16T05:21:38Z",
+      "side": 1,
+      "message": "comment updated.",
+      "parentUuid": "8c6f8e15_a4a5bc14",
       "range": {
         "startLine": 55,
         "startChar": 21,
@@ -186,6 +330,30 @@
     },
     {
       "key": {
+        "uuid": "9da38f40_c77d089a",
+        "filename": "appengine/findit/handlers/check_reverted_cls.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-03-16T05:21:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fbdb54dc_d5285d05",
+      "range": {
+        "startLine": 59,
+        "startChar": 34,
+        "endLine": 59,
+        "endChar": 62
+      },
+      "revId": "eeba3d1da1c452b465be867f525cc14c1d854de2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fe089e3d_b72a6b7c",
         "filename": "appengine/findit/handlers/check_reverted_cls.py",
         "patchSetId": 2
@@ -206,6 +374,30 @@
       "revId": "eeba3d1da1c452b465be867f525cc14c1d854de2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1b8036cf_adbdbd94",
+        "filename": "appengine/findit/handlers/check_reverted_cls.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-03-16T05:21:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fe089e3d_b72a6b7c",
+      "range": {
+        "startLine": 67,
+        "startChar": 24,
+        "endLine": 67,
+        "endChar": 38
+      },
+      "revId": "eeba3d1da1c452b465be867f525cc14c1d854de2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -232,6 +424,30 @@
     },
     {
       "key": {
+        "uuid": "b9d65ae2_e81e8fdf",
+        "filename": "appengine/findit/handlers/check_reverted_cls.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-03-16T05:21:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e2280198_46f675ba",
+      "range": {
+        "startLine": 73,
+        "startChar": 14,
+        "endLine": 73,
+        "endChar": 59
+      },
+      "revId": "eeba3d1da1c452b465be867f525cc14c1d854de2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c18b7dc8_5b600a62",
         "filename": "appengine/findit/handlers/check_reverted_cls.py",
         "patchSetId": 2
@@ -255,6 +471,30 @@
     },
     {
       "key": {
+        "uuid": "930650bd_7e45e391",
+        "filename": "appengine/findit/handlers/check_reverted_cls.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-03-16T05:21:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c18b7dc8_5b600a62",
+      "range": {
+        "startLine": 77,
+        "startChar": 40,
+        "endLine": 77,
+        "endChar": 55
+      },
+      "revId": "eeba3d1da1c452b465be867f525cc14c1d854de2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "22c07846_ecc0b14f",
         "filename": "appengine/findit/handlers/check_reverted_cls.py",
         "patchSetId": 2
@@ -275,6 +515,30 @@
       "revId": "eeba3d1da1c452b465be867f525cc14c1d854de2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bb63a433_33978370",
+        "filename": "appengine/findit/handlers/check_reverted_cls.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-03-16T05:21:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "22c07846_ecc0b14f",
+      "range": {
+        "startLine": 85,
+        "startChar": 30,
+        "endLine": 85,
+        "endChar": 31
+      },
+      "revId": "eeba3d1da1c452b465be867f525cc14c1d854de2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
