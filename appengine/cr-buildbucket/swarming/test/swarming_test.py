@@ -59,35 +59,32 @@ class SwarmingTest(testing.AppengineTestCase):
       swarming {
         hostname: "chromium-swarm.appspot.com"
         url_format: "https://example.com/{swarming_hostname}/{task_id}"
-        builder_defaults {
+        builders {
+          name: "builder"
+          swarming_tags: "buildertag:yes"
           swarming_tags: "commontag:yes"
           dimensions: "cores:8"
-          dimensions: "pool:default"
-          dimensions: "cpu:x86-6"
+          dimensions: "os:Linux"
+          dimensions: "pool:Chrome"
+          priority: 108
           recipe {
             repository: "https://example.com/repo"
             name: "recipe"
+            properties_j: "predefined-property:\\\"x\\\""
+            properties_j: "predefined-property-bool:true"
           }
           caches {
-            name: "git_chromium"
-            path: "git_cache"
+            name: "a"
+            path: "a"
           }
           caches {
             name: "build_chromium"
             path: "out"
           }
-        }
-        builders {
-          name: "builder"
-          swarming_tags: "buildertag:yes"
-          dimensions: "os:Linux"
-          dimensions: "pool:Chrome"
-          dimensions: "cpu:"
-          recipe {
-            properties: "predefined-property:x"
-            properties_j: "predefined-property-bool:true"
+          caches {
+            name: "git_chromium"
+            path: "git_cache"
           }
-          priority: 108
         }
       }
     '''
@@ -215,8 +212,8 @@ class SwarmingTest(testing.AppengineTestCase):
         swarming.validate_build_parameters(p['builder_name'], p)
 
   def test_execution_timeout(self):
-    self.bucket_cfg.swarming.builder_defaults.execution_timeout_secs = 120
-    builder_cfg = project_config_pb2.Swarming.Builder(name='fast-builder')
+    builder_cfg = project_config_pb2.Builder(
+        name='fast-builder', execution_timeout_secs=120)
 
     build = model.Build(
         id=1,
@@ -334,6 +331,7 @@ class SwarmingTest(testing.AppengineTestCase):
           {'key': 'pool', 'value': 'Chrome'},
         ]),
         'caches': [
+          {'name': 'a', 'path': 'a'},
           {'name': 'build_chromium', 'path': 'out'},
           {'name': 'git_chromium', 'path': 'git_cache'},
         ],
@@ -480,6 +478,7 @@ class SwarmingTest(testing.AppengineTestCase):
           {'key': 'pool', 'value': 'Chrome'},
         ]),
         'caches': [
+          {'name': 'a', 'path': 'a'},
           {'name': 'build_chromium', 'path': 'out'},
           {'name': 'git_chromium', 'path': 'git_cache'},
         ],
@@ -651,6 +650,21 @@ class SwarmingTest(testing.AppengineTestCase):
           'swarming': {
             'override_builder_cfg': {
               'name': 'x',
+            },
+          }
+        },
+    )
+    with self.assertRaises(errors.InvalidInputError):
+      swarming.create_task_async(build).get_result()
+
+    build = model.Build(
+        id=1,
+        bucket='bucket',
+        parameters={
+          'builder_name': 'builder',
+          'swarming': {
+            'override_builder_cfg': {
+              'mixins': ['x'],
             },
           }
         },
