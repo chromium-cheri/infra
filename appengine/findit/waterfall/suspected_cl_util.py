@@ -144,7 +144,6 @@ def GetSuspectedCLConfidenceScoreAndApproach(
 
   return confidence, approach
 
-
 def GetCulpritInfo(repo_name, revision):
   """Returns commit position/time and code-review url of the given revision."""
   # TODO(stgao): get repo url at runtime based on the given repo name.
@@ -154,3 +153,4 @@ def GetCulpritInfo(repo_name, revision):
       'https://chromium.googlesource.com/chromium/src.git')
   change_log = repo.GetChangeLog(revision)
   return change_log.commit_position, change_log.code_review_url
+
