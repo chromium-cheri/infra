@@ -137,6 +137,7 @@ def _RevertCulprit(repo_name, revision):
 
 class CreateRevertCLPipeline(BasePipeline):
   def __init__(self, repo_name, revision):
+    super(CreateRevertCLPipeline, self).__init__(repo_name, revision)
     self.repo_name = repo_name
     self.revision = revision
 
