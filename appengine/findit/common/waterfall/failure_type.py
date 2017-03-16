@@ -3,6 +3,7 @@
 # found in the LICENSE file.
 
 UNKNOWN = 0x00
+INFRA_EXCEPTION = 0x04
 
 # Reliable failures.
 COMPILE = 0x08
@@ -20,5 +21,6 @@ def GetDescriptionForFailureType(failure_type):  # pragma: no cover.
       COMPILE: 'compile',
       TEST: 'test',
       FLAKY_TEST: 'flake',
+      INFRA_EXCEPTION: 'infra-exception,'
   }
   return description.get(failure_type, 'No description for %s' % failure_type)
