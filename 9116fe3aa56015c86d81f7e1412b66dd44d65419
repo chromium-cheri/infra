@@ -70,6 +70,30 @@
       "revId": "9116fe3aa56015c86d81f7e1412b66dd44d65419",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "33cfd0d8_6814865c",
+        "filename": "appengine/findit/model/wf_analysis.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-03-16T20:25:51Z",
+      "side": 1,
+      "message": "I think it should work. One index should not depend on another.",
+      "parentUuid": "c4a64cea_6ea3f037",
+      "range": {
+        "startLine": 156,
+        "startChar": 40,
+        "endLine": 156,
+        "endChar": 45
+      },
+      "revId": "9116fe3aa56015c86d81f7e1412b66dd44d65419",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
