@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "16453ad4_fd261836",
+        "filename": "appengine/findit/waterfall/identify_try_job_culprit_pipeline.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-03-16T17:40:04Z",
+      "side": 1,
+      "message": "why default queue?\n\nShould use the same queue as the main pipeline by not setting the target.",
+      "range": {
+        "startLine": 201,
+        "startChar": 40,
+        "endLine": 201,
+        "endChar": 53
+      },
+      "revId": "37756710942b100bbb700b0b6fe23bb9d7731551",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7042ba34_0dc9bdf0",
+        "filename": "appengine/findit/waterfall/revert_and_notify_culprit_pipeline.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-03-16T17:40:04Z",
+      "side": 1,
+      "message": "As we create a revert even when no heuristic result, let\u0027s send the notification as well without this checking when there is already revert.",
+      "range": {
+        "startLine": 27,
+        "startChar": 8,
+        "endLine": 27,
+        "endChar": 76
+      },
+      "revId": "37756710942b100bbb700b0b6fe23bb9d7731551",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cbb73190_b811d3ec",
+        "filename": "appengine/findit/waterfall/send_notification_for_culprit_pipeline.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-03-16T17:40:04Z",
+      "side": 1,
+      "message": "Remove it, same for below.",
+      "range": {
+        "startLine": 75,
+        "startChar": 6,
+        "endLine": 75,
+        "endChar": 11
+      },
+      "revId": "37756710942b100bbb700b0b6fe23bb9d7731551",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4ae6870a_08a250dd",
+        "filename": "appengine/findit/waterfall/send_notification_for_culprit_pipeline.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-03-16T17:40:04Z",
+      "side": 1,
+      "message": "Findit doesn\u0027t confirm reverting should fix, but confirms it is the culprit.",
+      "range": {
+        "startLine": 75,
+        "startChar": 0,
+        "endLine": 75,
+        "endChar": 73
+      },
+      "revId": "37756710942b100bbb700b0b6fe23bb9d7731551",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8e625be4_9a9827ed",
+        "filename": "appengine/findit/waterfall/test/identify_try_job_culprit_pipeline_test.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 1089,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-03-16T17:40:04Z",
+      "side": 1,
+      "message": "Let\u0027s avoid this.",
+      "range": {
+        "startLine": 1089,
+        "startChar": 8,
+        "endLine": 1089,
+        "endChar": 22
+      },
+      "revId": "37756710942b100bbb700b0b6fe23bb9d7731551",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
