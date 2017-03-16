@@ -143,6 +143,30 @@
     },
     {
       "key": {
+        "uuid": "69a322b7_35e2a9e8",
+        "filename": "appengine/findit/handlers/check_reverted_cls.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-03-16T19:41:41Z",
+      "side": 1,
+      "message": "It seems remain unchanged?",
+      "parentUuid": "674826f1_e915f2b5",
+      "range": {
+        "startLine": 69,
+        "startChar": 10,
+        "endLine": 69,
+        "endChar": 60
+      },
+      "revId": "6c50f448f5c0c6eeeac22208377c128fb67544e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0235b88d_a4786c1d",
         "filename": "appengine/findit/handlers/check_reverted_cls.py",
         "patchSetId": 6
