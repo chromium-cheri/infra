@@ -91,6 +91,190 @@
       "revId": "eeba3d1da1c452b465be867f525cc14c1d854de2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3ad3dfb4_fc39ec18",
+        "filename": "appengine/findit/handlers/check_reverted_cls.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-03-16T00:06:40Z",
+      "side": 1,
+      "message": "For testing purpose, you could use mock.patch to mock out this function with predefined CLInfo object. That should make it easier for testing.",
+      "range": {
+        "startLine": 52,
+        "startChar": 27,
+        "endLine": 52,
+        "endChar": 39
+      },
+      "revId": "eeba3d1da1c452b465be867f525cc14c1d854de2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5bfc98f5_42c6e0b9",
+        "filename": "appengine/findit/handlers/check_reverted_cls.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-03-16T00:06:40Z",
+      "side": 1,
+      "message": "We should check those reverts for the given revision only.\n\nA CL could be committed and reverted multiple times as we discussed in meeting.",
+      "range": {
+        "startLine": 53,
+        "startChar": 6,
+        "endLine": 53,
+        "endChar": 31
+      },
+      "revId": "eeba3d1da1c452b465be867f525cc14c1d854de2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8c6f8e15_a4a5bc14",
+        "filename": "appengine/findit/handlers/check_reverted_cls.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-03-16T00:06:40Z",
+      "side": 1,
+      "message": "We\u0027d not assume that. During Findit creating the reverting CL, sheriff could have created one already.",
+      "range": {
+        "startLine": 55,
+        "startChar": 21,
+        "endLine": 55,
+        "endChar": 62
+      },
+      "revId": "eeba3d1da1c452b465be867f525cc14c1d854de2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fbdb54dc_d5285d05",
+        "filename": "appengine/findit/handlers/check_reverted_cls.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-03-16T00:06:40Z",
+      "side": 1,
+      "message": "It\u0027s better to sort by timestamp.",
+      "range": {
+        "startLine": 59,
+        "startChar": 34,
+        "endLine": 59,
+        "endChar": 62
+      },
+      "revId": "eeba3d1da1c452b465be867f525cc14c1d854de2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fe089e3d_b72a6b7c",
+        "filename": "appengine/findit/handlers/check_reverted_cls.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-03-16T00:06:40Z",
+      "side": 1,
+      "message": "We care more about cq time than commit time. For now, it is fine to use commit time. But please add a TODO to switch over to CQ time, and work with Roberto on that.",
+      "range": {
+        "startLine": 67,
+        "startChar": 24,
+        "endLine": 67,
+        "endChar": 38
+      },
+      "revId": "eeba3d1da1c452b465be867f525cc14c1d854de2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e2280198_46f675ba",
+        "filename": "appengine/findit/handlers/check_reverted_cls.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-03-16T00:06:40Z",
+      "side": 1,
+      "message": "Why not save the timestamp for the one created by the sheriff? So we know how faster we are than sheriff.",
+      "range": {
+        "startLine": 73,
+        "startChar": 14,
+        "endLine": 73,
+        "endChar": 59
+      },
+      "revId": "eeba3d1da1c452b465be867f525cc14c1d854de2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c18b7dc8_5b600a62",
+        "filename": "appengine/findit/handlers/check_reverted_cls.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-03-16T00:06:40Z",
+      "side": 1,
+      "message": "Let\u0027s add a TODO to delete/close the reverting CL, and file a bug for this.",
+      "range": {
+        "startLine": 77,
+        "startChar": 40,
+        "endLine": 77,
+        "endChar": 55
+      },
+      "revId": "eeba3d1da1c452b465be867f525cc14c1d854de2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "22c07846_ecc0b14f",
+        "filename": "appengine/findit/handlers/check_reverted_cls.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-03-16T00:06:40Z",
+      "side": 1,
+      "message": "ending white space",
+      "range": {
+        "startLine": 85,
+        "startChar": 30,
+        "endLine": 85,
+        "endChar": 31
+      },
+      "revId": "eeba3d1da1c452b465be867f525cc14c1d854de2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
