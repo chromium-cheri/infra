@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "a03a327d_33b64609",
+        "filename": "appengine/findit/handlers/auto_revert_dashboard.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-03-16T20:48:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e266356c_e8f3ff71",
+      "range": {
+        "startLine": 1,
+        "startChar": 21,
+        "endLine": 1,
+        "endChar": 29
+      },
+      "revId": "38de8704a45b3d9669d5d3174c314e20b0d15a09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "05b0cc7f_dfc3c6d4",
         "filename": "appengine/findit/handlers/auto_revert_dashboard.py",
         "patchSetId": 1
@@ -45,6 +69,30 @@
       "revId": "38de8704a45b3d9669d5d3174c314e20b0d15a09",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b7ce2f92_b357eca0",
+        "filename": "appengine/findit/handlers/auto_revert_dashboard.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-03-16T20:48:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "05b0cc7f_dfc3c6d4",
+      "range": {
+        "startLine": 20,
+        "startChar": 2,
+        "endLine": 20,
+        "endChar": 21
+      },
+      "revId": "38de8704a45b3d9669d5d3174c314e20b0d15a09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -94,6 +142,30 @@
     },
     {
       "key": {
+        "uuid": "b5dc5742_6c8d6a85",
+        "filename": "appengine/findit/handlers/auto_revert_dashboard.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-03-16T20:48:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "602ac58c_18de577b",
+      "range": {
+        "startLine": 31,
+        "startChar": 46,
+        "endLine": 31,
+        "endChar": 54
+      },
+      "revId": "38de8704a45b3d9669d5d3174c314e20b0d15a09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a4473fad_d6b16d9d",
         "filename": "appengine/findit/handlers/auto_revert_dashboard.py",
         "patchSetId": 1
@@ -114,6 +186,30 @@
       "revId": "38de8704a45b3d9669d5d3174c314e20b0d15a09",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a7c9b5d5_98d6e1ed",
+        "filename": "appengine/findit/handlers/auto_revert_dashboard.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-03-16T20:48:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a4473fad_d6b16d9d",
+      "range": {
+        "startLine": 40,
+        "startChar": 22,
+        "endLine": 40,
+        "endChar": 37
+      },
+      "revId": "38de8704a45b3d9669d5d3174c314e20b0d15a09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -163,6 +259,30 @@
     },
     {
       "key": {
+        "uuid": "d2fc0837_48490965",
+        "filename": "appengine/findit/handlers/auto_revert_dashboard.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-03-16T20:48:53Z",
+      "side": 1,
+      "message": "I added this in my cron job change. Done.",
+      "parentUuid": "e2d7f13b_b5de60b5",
+      "range": {
+        "startLine": 44,
+        "startChar": 54,
+        "endLine": 44,
+        "endChar": 75
+      },
+      "revId": "38de8704a45b3d9669d5d3174c314e20b0d15a09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "07a8fbeb_f741621d",
         "filename": "appengine/findit/handlers/auto_revert_dashboard.py",
         "patchSetId": 1
@@ -183,6 +303,30 @@
       "revId": "38de8704a45b3d9669d5d3174c314e20b0d15a09",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4015e029_a058651d",
+        "filename": "appengine/findit/handlers/auto_revert_dashboard.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-03-16T20:48:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "07a8fbeb_f741621d",
+      "range": {
+        "startLine": 51,
+        "startChar": 4,
+        "endLine": 51,
+        "endChar": 28
+      },
+      "revId": "38de8704a45b3d9669d5d3174c314e20b0d15a09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -209,6 +353,30 @@
     },
     {
       "key": {
+        "uuid": "e3c8750a_0a7b295f",
+        "filename": "appengine/findit/templates/auto_revert_dashboard.html",
+        "patchSetId": 1
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-03-16T20:48:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1963e2f9_b9fded2c",
+      "range": {
+        "startLine": 4,
+        "startChar": 21,
+        "endLine": 4,
+        "endChar": 30
+      },
+      "revId": "38de8704a45b3d9669d5d3174c314e20b0d15a09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ba7f7b27_39602161",
         "filename": "appengine/findit/templates/auto_revert_dashboard.html",
         "patchSetId": 1
@@ -229,6 +397,30 @@
       "revId": "38de8704a45b3d9669d5d3174c314e20b0d15a09",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f99dda1b_ed241e01",
+        "filename": "appengine/findit/templates/auto_revert_dashboard.html",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-03-16T20:48:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ba7f7b27_39602161",
+      "range": {
+        "startLine": 7,
+        "startChar": 2,
+        "endLine": 9,
+        "endChar": 96
+      },
+      "revId": "38de8704a45b3d9669d5d3174c314e20b0d15a09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -278,6 +470,30 @@
     },
     {
       "key": {
+        "uuid": "9fea1d0d_f5afd2ce",
+        "filename": "appengine/findit/templates/auto_revert_dashboard.html",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-03-16T20:48:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "91215282_9771b12f",
+      "range": {
+        "startLine": 22,
+        "startChar": 10,
+        "endLine": 22,
+        "endChar": 38
+      },
+      "revId": "38de8704a45b3d9669d5d3174c314e20b0d15a09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cde70fe7_1cdde057",
         "filename": "appengine/findit/templates/auto_revert_dashboard.html",
         "patchSetId": 1
@@ -289,6 +505,30 @@
       "writtenOn": "2017-03-15T19:21:44Z",
       "side": 1,
       "message": "It is unclear.\n\n# of reverts same as sheriffs?",
+      "range": {
+        "startLine": 26,
+        "startChar": 10,
+        "endLine": 26,
+        "endChar": 45
+      },
+      "revId": "38de8704a45b3d9669d5d3174c314e20b0d15a09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8509a8b2_4b79b59c",
+        "filename": "appengine/findit/templates/auto_revert_dashboard.html",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-03-16T20:48:53Z",
+      "side": 1,
+      "message": "Sorry this should be Findit\u0027s reverts that the sheriff ended up using",
+      "parentUuid": "cde70fe7_1cdde057",
       "range": {
         "startLine": 26,
         "startChar": 10,
@@ -324,6 +564,30 @@
     },
     {
       "key": {
+        "uuid": "1ee6ba4e_35361970",
+        "filename": "appengine/findit/templates/auto_revert_dashboard.html",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-03-16T20:48:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f6e31c7a_e449fac1",
+      "range": {
+        "startLine": 30,
+        "startChar": 10,
+        "endLine": 30,
+        "endChar": 25
+      },
+      "revId": "38de8704a45b3d9669d5d3174c314e20b0d15a09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7f0db969_389d1200",
         "filename": "appengine/findit/templates/auto_revert_dashboard.html",
         "patchSetId": 1
@@ -344,6 +608,30 @@
       "revId": "38de8704a45b3d9669d5d3174c314e20b0d15a09",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f734825d_97f0eb1b",
+        "filename": "appengine/findit/templates/auto_revert_dashboard.html",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-03-16T20:48:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7f0db969_389d1200",
+      "range": {
+        "startLine": 34,
+        "startChar": 10,
+        "endLine": 34,
+        "endChar": 41
+      },
+      "revId": "38de8704a45b3d9669d5d3174c314e20b0d15a09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -370,6 +658,30 @@
     },
     {
       "key": {
+        "uuid": "3fbd46ae_b90bcef1",
+        "filename": "appengine/findit/templates/auto_revert_dashboard.html",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-03-16T20:48:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "013a9762_2eab33f6",
+      "range": {
+        "startLine": 38,
+        "startChar": 10,
+        "endLine": 38,
+        "endChar": 30
+      },
+      "revId": "38de8704a45b3d9669d5d3174c314e20b0d15a09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c524b141_996c7afd",
         "filename": "appengine/findit/templates/auto_revert_dashboard.html",
         "patchSetId": 1
@@ -390,6 +702,30 @@
       "revId": "38de8704a45b3d9669d5d3174c314e20b0d15a09",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4f45a56d_7c8b2a55",
+        "filename": "appengine/findit/templates/auto_revert_dashboard.html",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-03-16T20:48:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c524b141_996c7afd",
+      "range": {
+        "startLine": 42,
+        "startChar": 10,
+        "endLine": 42,
+        "endChar": 53
+      },
+      "revId": "38de8704a45b3d9669d5d3174c314e20b0d15a09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
