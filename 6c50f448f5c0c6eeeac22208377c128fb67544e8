@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "7ab44458_dd6f91da",
+        "filename": "appengine/findit/handlers/check_reverted_cls.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-03-16T19:24:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d4defaaa_01b95d8f",
+      "range": {
+        "startLine": 64,
+        "startChar": 45,
+        "endLine": 64,
+        "endChar": 47
+      },
+      "revId": "6c50f448f5c0c6eeeac22208377c128fb67544e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "91058367_0a526f8e",
         "filename": "appengine/findit/handlers/check_reverted_cls.py",
         "patchSetId": 6
@@ -45,6 +69,30 @@
       "revId": "6c50f448f5c0c6eeeac22208377c128fb67544e8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "674826f1_e915f2b5",
+        "filename": "appengine/findit/handlers/check_reverted_cls.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-03-16T19:24:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "91058367_0a526f8e",
+      "range": {
+        "startLine": 69,
+        "startChar": 10,
+        "endLine": 69,
+        "endChar": 60
+      },
+      "revId": "6c50f448f5c0c6eeeac22208377c128fb67544e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "7991536c_47d55585",
+        "filename": "appengine/findit/handlers/check_reverted_cls.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-03-16T19:24:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0235b88d_a4786c1d",
+      "range": {
+        "startLine": 76,
+        "startChar": 23,
+        "endLine": 76,
+        "endChar": 53
+      },
+      "revId": "6c50f448f5c0c6eeeac22208377c128fb67544e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f1db591a_9e8bd732",
         "filename": "appengine/findit/handlers/check_reverted_cls.py",
         "patchSetId": 6
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "a1ebe8ad_e02b6088",
+        "filename": "appengine/findit/handlers/check_reverted_cls.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-03-16T19:24:34Z",
+      "side": 1,
+      "message": "It seems we can still set values, such as suspected_cl.does_not_exist \u003d 3 and that would still work. In this case the test had it wrong too, and since the same wrong field was set here and checked for in the test it passed",
+      "parentUuid": "f1db591a_9e8bd732",
+      "range": {
+        "startLine": 92,
+        "startChar": 21,
+        "endLine": 92,
+        "endChar": 51
+      },
+      "revId": "6c50f448f5c0c6eeeac22208377c128fb67544e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e921c425_f8390b56",
         "filename": "appengine/findit/model/base_suspected_cl.py",
         "patchSetId": 6
@@ -105,6 +201,30 @@
       "writtenOn": "2017-03-16T18:45:38Z",
       "side": 1,
       "message": "It could be the case that sheriff clicks the commit box of the reverting CL by Findit, right?",
+      "range": {
+        "startLine": 56,
+        "startChar": 30,
+        "endLine": 56,
+        "endChar": 60
+      },
+      "revId": "6c50f448f5c0c6eeeac22208377c128fb67544e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5a795f64_b55d5cbc",
+        "filename": "appengine/findit/model/base_suspected_cl.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-03-16T19:24:34Z",
+      "side": 1,
+      "message": "You are correct, comment updated.",
+      "parentUuid": "e921c425_f8390b56",
       "range": {
         "startLine": 56,
         "startChar": 30,
