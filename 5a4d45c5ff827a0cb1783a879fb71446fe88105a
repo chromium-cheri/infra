@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b11c7463_198d8ecc",
+        "filename": "appengine/findit/handlers/test/auto_revert_metrics_test.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-03-16T22:37:47Z",
+      "side": 1,
+      "message": "nit: this line can be removed.",
+      "range": {
+        "startLine": 94,
+        "startChar": 10,
+        "endLine": 94,
+        "endChar": 17
+      },
+      "revId": "5a4d45c5ff827a0cb1783a879fb71446fe88105a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
