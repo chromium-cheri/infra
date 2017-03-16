@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d4defaaa_01b95d8f",
+        "filename": "appengine/findit/handlers/check_reverted_cls.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-03-16T18:45:38Z",
+      "side": 1,
+      "message": "should be \u003d\u003d.",
+      "range": {
+        "startLine": 64,
+        "startChar": 45,
+        "endLine": 64,
+        "endChar": 47
+      },
+      "revId": "6c50f448f5c0c6eeeac22208377c128fb67544e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "91058367_0a526f8e",
+        "filename": "appengine/findit/handlers/check_reverted_cls.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-03-16T18:45:38Z",
+      "side": 1,
+      "message": "We should capture the sheriff action time so that we know how faster Findit is than sheriffs.",
+      "range": {
+        "startLine": 69,
+        "startChar": 10,
+        "endLine": 69,
+        "endChar": 60
+      },
+      "revId": "6c50f448f5c0c6eeeac22208377c128fb67544e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0235b88d_a4786c1d",
+        "filename": "appengine/findit/handlers/check_reverted_cls.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-03-16T18:45:38Z",
+      "side": 1,
+      "message": "not updated.",
+      "range": {
+        "startLine": 76,
+        "startChar": 23,
+        "endLine": 76,
+        "endChar": 53
+      },
+      "revId": "6c50f448f5c0c6eeeac22208377c128fb67544e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f1db591a_9e8bd732",
+        "filename": "appengine/findit/handlers/check_reverted_cls.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-03-16T18:45:38Z",
+      "side": 1,
+      "message": "not updated.\n\nHow come the test pass with this?",
+      "range": {
+        "startLine": 92,
+        "startChar": 21,
+        "endLine": 92,
+        "endChar": 51
+      },
+      "revId": "6c50f448f5c0c6eeeac22208377c128fb67544e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e921c425_f8390b56",
+        "filename": "appengine/findit/model/base_suspected_cl.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-03-16T18:45:38Z",
+      "side": 1,
+      "message": "It could be the case that sheriff clicks the commit box of the reverting CL by Findit, right?",
+      "range": {
+        "startLine": 56,
+        "startChar": 30,
+        "endLine": 56,
+        "endChar": 60
+      },
+      "revId": "6c50f448f5c0c6eeeac22208377c128fb67544e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
