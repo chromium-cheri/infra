@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "6b88f552_dc045513",
+        "filename": "appengine/cr-buildbucket/config.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1185014
+      },
+      "writtenOn": "2017-03-16T02:20:24Z",
+      "side": 1,
+      "message": "let\u0027s just not use default to avoid these questions",
+      "parentUuid": "e7d92cd0_f6bf3f15",
+      "range": {
+        "startLine": 155,
+        "startChar": 54,
+        "endLine": 155,
+        "endChar": 55
+      },
+      "revId": "e636b8d0234cb861cac472aafdb67ef1a2eddb1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "24ba521c_50a36601",
         "filename": "appengine/cr-buildbucket/config.py",
         "patchSetId": 1
@@ -45,6 +69,30 @@
       "revId": "e636b8d0234cb861cac472aafdb67ef1a2eddb1d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "33d625e4_6be807c5",
+        "filename": "appengine/cr-buildbucket/config.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1185014
+      },
+      "writtenOn": "2017-03-16T02:20:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "24ba521c_50a36601",
+      "range": {
+        "startLine": 233,
+        "startChar": 63,
+        "endLine": 233,
+        "endChar": 70
+      },
+      "revId": "e636b8d0234cb861cac472aafdb67ef1a2eddb1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "7841dd09_6cf138a8",
+        "filename": "appengine/cr-buildbucket/config.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 293,
+      "author": {
+        "id": 1185014
+      },
+      "writtenOn": "2017-03-16T02:20:24Z",
+      "side": 1,
+      "message": "it was not needed, I created a new Bucket which uses default which is latest\n\nBut I\u0027ve removed the default to avoid magic",
+      "parentUuid": "0410f4b9_bbc28f4b",
+      "range": {
+        "startLine": 293,
+        "startChar": 10,
+        "endLine": 293,
+        "endChar": 23
+      },
+      "revId": "e636b8d0234cb861cac472aafdb67ef1a2eddb1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9191fe4a_b735f7fc",
         "filename": "appengine/cr-buildbucket/proto/project_config.proto",
         "patchSetId": 1
@@ -91,6 +163,30 @@
       "revId": "e636b8d0234cb861cac472aafdb67ef1a2eddb1d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5a3794a0_20a692dd",
+        "filename": "appengine/cr-buildbucket/proto/project_config.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1185014
+      },
+      "writtenOn": "2017-03-16T02:20:24Z",
+      "side": 1,
+      "message": "yes, updated comment",
+      "parentUuid": "9191fe4a_b735f7fc",
+      "range": {
+        "startLine": 95,
+        "startChar": 29,
+        "endLine": 95,
+        "endChar": 63
+      },
+      "revId": "e636b8d0234cb861cac472aafdb67ef1a2eddb1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "36366d85_591adf9d",
+        "filename": "appengine/cr-buildbucket/proto/project_config.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1185014
+      },
+      "writtenOn": "2017-03-16T02:20:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0e6e5a6e_edb876d6",
+      "range": {
+        "startLine": 121,
+        "startChar": 12,
+        "endLine": 122,
+        "endChar": 24
+      },
+      "revId": "e636b8d0234cb861cac472aafdb67ef1a2eddb1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3436aac6_ddfc9969",
         "filename": "appengine/cr-buildbucket/proto/project_config.proto",
         "patchSetId": 1
@@ -134,6 +254,24 @@
     },
     {
       "key": {
+        "uuid": "0bb95bc0_264c0e4b",
+        "filename": "appengine/cr-buildbucket/proto/project_config.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1185014
+      },
+      "writtenOn": "2017-03-16T02:20:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3436aac6_ddfc9969",
+      "revId": "e636b8d0234cb861cac472aafdb67ef1a2eddb1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3367ece0_424bcf3f",
         "filename": "appengine/cr-buildbucket/proto/project_config.proto",
         "patchSetId": 1
@@ -148,6 +286,24 @@
       "revId": "e636b8d0234cb861cac472aafdb67ef1a2eddb1d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "352069a4_a39f8706",
+        "filename": "appengine/cr-buildbucket/proto/project_config.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1185014
+      },
+      "writtenOn": "2017-03-16T02:20:24Z",
+      "side": 1,
+      "message": "wrong comment, fixed",
+      "parentUuid": "3367ece0_424bcf3f",
+      "revId": "e636b8d0234cb861cac472aafdb67ef1a2eddb1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -174,6 +330,30 @@
     },
     {
       "key": {
+        "uuid": "6121b8a0_5ec29177",
+        "filename": "appengine/cr-buildbucket/swarming/swarmingcfg.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1185014
+      },
+      "writtenOn": "2017-03-16T02:20:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "62272d81_debc638b",
+      "range": {
+        "startLine": 188,
+        "startChar": 25,
+        "endLine": 188,
+        "endChar": 30
+      },
+      "revId": "e636b8d0234cb861cac472aafdb67ef1a2eddb1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "20ca30be_f84a1b1c",
         "filename": "appengine/cr-buildbucket/swarming/test/swarmingcfg_test.py",
         "patchSetId": 1
@@ -194,6 +374,30 @@
       "revId": "e636b8d0234cb861cac472aafdb67ef1a2eddb1d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8cf5ec92_c072c47b",
+        "filename": "appengine/cr-buildbucket/swarming/test/swarmingcfg_test.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 435,
+      "author": {
+        "id": 1185014
+      },
+      "writtenOn": "2017-03-16T02:20:24Z",
+      "side": 1,
+      "message": "the way it works is simple. If a mixin M must be mixed in, it is flattened first. Then it is mixed in. In your example, you have\n\nA mixes B and D\nB mixes in C\nD mixes in C\n\nit will work as follows\nC is mixed into B\nC is mixed into D\nthen whatever is in B and D is mixed into A in this order\n\nI\u0027ve added a test, though",
+      "parentUuid": "20ca30be_f84a1b1c",
+      "range": {
+        "startLine": 435,
+        "startChar": 6,
+        "endLine": 435,
+        "endChar": 26
+      },
+      "revId": "e636b8d0234cb861cac472aafdb67ef1a2eddb1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
