@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9326fff0_8cb05574",
+        "filename": "appengine/findit/handlers/check_reverted_cls.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-03-17T20:54:31Z",
+      "side": 1,
+      "message": "We should still use commit time here.",
+      "range": {
+        "startLine": 69,
+        "startChar": 37,
+        "endLine": 69,
+        "endChar": 44
+      },
+      "revId": "7404c7f4d3139491943de30665fb977a914d0fe9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d83493ec_ff368403",
+        "filename": "appengine/findit/handlers/check_reverted_cls.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-03-17T20:54:31Z",
+      "side": 1,
+      "message": "This is the expected change.",
+      "range": {
+        "startLine": 71,
+        "startChar": 45,
+        "endLine": 71,
+        "endChar": 52
+      },
+      "revId": "7404c7f4d3139491943de30665fb977a914d0fe9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
