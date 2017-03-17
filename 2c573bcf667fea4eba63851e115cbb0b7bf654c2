@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2049aed4_ce14f91e",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/elements/som-extension-build-failure/som-extension-build-failure.html",
+        "patchSetId": 1
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-03-17T15:35:12Z",
+      "side": 1,
+      "message": "I would have different wordings for the two cases:\n1. When no reverting CL is created: keep wording as is.\n2. When reverting CL is created: not use the existing wording, but use a shorter one for clarification \"Findit has created a \u003ca\u003ereverting CL\u003c/a\u003e for culprit \u003ci\u003eGIT_HASH\u003c/i\u003e. PLEASE REVIEW.\"",
+      "range": {
+        "startLine": 166,
+        "startChar": 14,
+        "endLine": 184,
+        "endChar": 18
+      },
+      "revId": "2c573bcf667fea4eba63851e115cbb0b7bf654c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
