@@ -24,6 +24,11 @@ const (
 	gkTreesURL          = "https://chromium.googlesource.com/chromium/tools/build/+/master/scripts/slave/gatekeeper_trees.json?format=text"
 	gkTreesInternalURL  = "https://chrome-internal.googlesource.com/chrome/tools/build_limited/scripts/slave/+/master/gatekeeper_trees_internal.json?format=text"
 	gkConfigInternalURL = "https://chrome-internal.googlesource.com/chrome/tools/build_limited/scripts/slave/+/master/gatekeeper_internal.json?format=text"
+	gkTreesCrOSURL      = "https://chrome-internal.googlesource.com/chrome/tools/build_limited/scripts/slave/+/master/gatekeeper_trees_chromeos.json?format=text"
+	gkConfigCrOSURL     = "https://chrome-internal.googlesource.com/chrome/tools/build_limited/scripts/slave/+/master/gatekeeper_chromeos.json?format=text"
+
+	//gkTreesCorpURL  = "https://chrome-internal.googlesource.com/chrome/tools/build_limited/scripts/slave/+/master/gatekeeper_trees_internal.json?format=text"
+	//gkConfigCorpURL = "https://chrome-internal.googlesource.com/chrome/tools/build_limited/scripts/slave/+/master/gatekeeper_internal.json?format=text"
 )
 
 // This is what we get from the Data field of the pubsub push request body.
@@ -160,7 +165,7 @@ func getGatekeeperRules(c context.Context) (*analyzer.GatekeeperRules, error) {
 
 func getGatekeeperConfigs(c context.Context) ([]*messages.GatekeeperConfig, error) {
 	ret := []*messages.GatekeeperConfig{}
-	for _, URL := range []string{gkConfigURL, gkConfigInternalURL} {
+	for _, URL := range []string{gkConfigURL, gkConfigInternalURL, gkConfigCrOSURL} {
 		b, err := client.GetGitilesCached(c, URL)
 		if err != nil {
 			return nil, err
@@ -185,6 +190,24 @@ var getGatekeeperTrees = func(c context.Context) (map[string]*messages.TreeMaste
 	}
 
 	ret := make(map[string]*messages.TreeMasterConfig)
+	if err := json.Unmarshal(gkBytes, &ret); err != nil {
+		return nil, err
+	}
+
+	gkBytes, err = client.GetGitilesCached(c, gkTreesInternalURL)
+	if err != nil {
+		return nil, err
+	}
+
+	if err := json.Unmarshal(gkBytes, &ret); err != nil {
+		return nil, err
+	}
+
+	gkBytes, err = client.GetGitilesCached(c, gkTreesCrOSURL)
+	if err != nil {
+		return nil, err
+	}
+
 	if err := json.Unmarshal(gkBytes, &ret); err != nil {
 		return nil, err
 	}

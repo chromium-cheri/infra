@@ -9,11 +9,15 @@ import (
 
 	"golang.org/x/net/context"
 
+	"infra/libs/infraenv"
 	"infra/monitoring/analyzer"
 	"infra/monitoring/client"
 	"infra/monitoring/messages"
 
 	"github.com/luci/gae/service/datastore"
+	"github.com/luci/gae/service/urlfetch"
+	//"github.com/luci/luci-go/appengine/gaemiddleware"
+	"github.com/luci/luci-go/common/auth"
 	"github.com/luci/luci-go/common/clock"
 	"github.com/luci/luci-go/common/logging"
 	"github.com/luci/luci-go/common/tsmon/field"
@@ -66,6 +70,17 @@ func getAnalyzeHandler(ctx *router.Context) {
 	// TODO(seanmccullough): Set a.MasterOnly, BuilderOnly, Build etc based on Params.
 
 	if client.GetReader(c) == nil {
+		//c = gaemiddleware.WithProd(c, ctx.Request)
+		authOptions := infraenv.DefaultAuthOptions()
+		authOptions.Method = auth.ServiceAccountMethod
+		mode := auth.SilentLogin
+
+		transport, err := auth.NewAuthenticator(c, mode, authOptions).Transport()
+		if err != nil {
+			errStatus(c, w, http.StatusInternalServerError, fmt.Sprintf("error getting transport: %v", err))
+			return
+		}
+		c = urlfetch.Set(c, transport)
 		miloReader := client.NewMiloReader(c, "")
 		memcachingReader := client.NewMemcacheReader(miloReader)
 		c = client.WithReader(c, memcachingReader)

@@ -36,6 +36,7 @@ func NewMiloReader(ctx context.Context, host string) readerType {
 	if host == "" {
 		host = miloHost
 	}
+
 	return &miloReader{
 		host: host,
 		reader: reader{
