@@ -22,6 +22,30 @@
       "revId": "517febc64a055a0c662922b94ac0d20a7f6db4c9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "024b090a_327bfd2c",
+        "filename": "appengine/findit/handlers/check_reverted_cls.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-03-17T21:25:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4cd8773f_27fa5554",
+      "range": {
+        "startLine": 63,
+        "startChar": 8,
+        "endLine": 65,
+        "endChar": 46
+      },
+      "revId": "517febc64a055a0c662922b94ac0d20a7f6db4c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
