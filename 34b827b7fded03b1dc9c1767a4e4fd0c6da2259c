@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ad9afbe7_c00ef8db",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/elements/som-extension-build-failure/som-extension-build-failure.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-03-17T19:34:46Z",
+      "side": 1,
+      "message": "I\u0027d not make this a link as said in last comment.\nWe want sheriffs to click on the reverting CL instead of the original commit.",
+      "range": {
+        "startLine": 174,
+        "startChar": 18,
+        "endLine": 176,
+        "endChar": 22
+      },
+      "revId": "34b827b7fded03b1dc9c1767a4e4fd0c6da2259c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
