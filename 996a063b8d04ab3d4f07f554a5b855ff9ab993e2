@@ -1,0 +1,135 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ffef13c6_1e0efecc",
+        "filename": "go/src/infra/tools/backup_to_gs/backup_to_gs.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1131920
+      },
+      "writtenOn": "2017-03-17T00:45:27Z",
+      "side": 1,
+      "message": "nit: delete this empty line",
+      "revId": "996a063b8d04ab3d4f07f554a5b855ff9ab993e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5f37025a_84b32d06",
+        "filename": "go/src/infra/tools/backup_to_gs/backup_to_gs.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1131920
+      },
+      "writtenOn": "2017-03-17T00:45:27Z",
+      "side": 1,
+      "message": "You don\u0027t need to have the flags as global variables any more.  I\u0027d just declare and register them inline here:\n\nvar dir, bucket, dest string\nfs.StringVar(\u0026dir, ...)\n...\n\nOr another common way of doing it is to put them in a struct, and give the struct a Register(fs *flag.FlagSet) method:\n\ntype BackupFlags struct {\n  Dir string\n  ...\n}\n\nfunc (f *BackupFlags) Register(fs *flag.FlagSet) {\n  fs.Register(\u0026f.Dir, ...)\n}",
+      "revId": "996a063b8d04ab3d4f07f554a5b855ff9ab993e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e0712a59_51aefd62",
+        "filename": "go/src/infra/tools/backup_to_gs/backup_to_gs.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1131920
+      },
+      "writtenOn": "2017-03-17T00:45:27Z",
+      "side": 1,
+      "message": "Actually maybe put the dir name in this field, and remove it from the duration, size and success metric fields.",
+      "revId": "996a063b8d04ab3d4f07f554a5b855ff9ab993e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "78e70f14_42eb0761",
+        "filename": "go/src/infra/tools/backup_to_gs/backup_to_gs.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1131920
+      },
+      "writtenOn": "2017-03-17T00:45:27Z",
+      "side": 1,
+      "message": "Use the original ctx here",
+      "range": {
+        "startLine": 149,
+        "startChar": 38,
+        "endLine": 149,
+        "endChar": 58
+      },
+      "revId": "996a063b8d04ab3d4f07f554a5b855ff9ab993e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "878d9353_c3824c3c",
+        "filename": "go/src/infra/tools/backup_to_gs/backup_to_gs.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1131920
+      },
+      "writtenOn": "2017-03-17T00:45:27Z",
+      "side": 1,
+      "message": "Put a return in here then unindent the else block",
+      "revId": "996a063b8d04ab3d4f07f554a5b855ff9ab993e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e94a4e94_760464c9",
+        "filename": "go/src/infra/tools/backup_to_gs/backup_to_gs.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1131920
+      },
+      "writtenOn": "2017-03-17T00:45:27Z",
+      "side": 1,
+      "message": "I wouldn\u0027t bother wrapping this line.  There\u0027s no line length limit in Go, and you\u0027re encouraged to go long where it helps readability.",
+      "revId": "996a063b8d04ab3d4f07f554a5b855ff9ab993e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f61e4710_f397d214",
+        "filename": "go/src/infra/tools/backup_to_gs/backup_to_gs.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1131920
+      },
+      "writtenOn": "2017-03-17T00:45:27Z",
+      "side": 1,
+      "message": "You do a Flush in the defer func as well, don\u0027t need it here",
+      "range": {
+        "startLine": 207,
+        "startChar": 0,
+        "endLine": 209,
+        "endChar": 2
+      },
+      "revId": "996a063b8d04ab3d4f07f554a5b855ff9ab993e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
