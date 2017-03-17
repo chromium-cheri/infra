@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7733da20_6268de51",
+        "filename": "go/src/infra/monitoring/sysmon/android/android.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1131920
+      },
+      "writtenOn": "2017-03-17T02:10:05Z",
+      "side": 1,
+      "message": "Adding a field to this metric will cause problems until the version of sysmon is rolled out *everywhere* and nothing is sending the old metric any more.  That\u0027s harder than you might think - some machines will be broken and aren\u0027t getting puppet updates any more, for example.\nIf that\u0027s ok, then fine, but otherwise consider changing the name of the metric as well.",
+      "revId": "1250e2ad3b36363b518f98bc08ed8b4b18f6303c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2a041c39_91c259aa",
+        "filename": "go/src/infra/monitoring/sysmon/android/android.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1131920
+      },
+      "writtenOn": "2017-03-17T02:10:05Z",
+      "side": 1,
+      "message": "Nasty!  Just make the home dir an argument to func update, give it the real home dir when you call it in Register, and a fake one in the test.",
+      "revId": "1250e2ad3b36363b518f98bc08ed8b4b18f6303c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5dd695c8_8333aa15",
+        "filename": "go/src/infra/monitoring/sysmon/android/android.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1131920
+      },
+      "writtenOn": "2017-03-17T02:10:05Z",
+      "side": 1,
+      "message": "nit: delete blank line",
+      "revId": "1250e2ad3b36363b518f98bc08ed8b4b18f6303c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "922d3642_2d5be7c1",
+        "filename": "go/src/infra/monitoring/sysmon/android/android.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1131920
+      },
+      "writtenOn": "2017-03-17T02:10:05Z",
+      "side": 1,
+      "message": "Handle status \u003d\u003d notFound the same way as before just in case there\u0027s a race, or some other IO failure - i.e. set the read status but don\u0027t set the seconds stale, and don\u0027t call updateFromFile",
+      "revId": "1250e2ad3b36363b518f98bc08ed8b4b18f6303c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
