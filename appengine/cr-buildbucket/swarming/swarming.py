@@ -162,7 +162,7 @@ def validate_build_parameters(builder_name, params):
     override_builder_cfg_data = swarming.pop('override_builder_cfg', None)
     if override_builder_cfg_data is not None:
       assert_object('swarming.override_builder_cfg', override_builder_cfg_data)
-      override_builder_cfg = project_config_pb2.Swarming.Builder()
+      override_builder_cfg = project_config_pb2.Builder()
       try:
         protoutil.merge_dict(
             override_builder_cfg_data, override_builder_cfg)
@@ -170,11 +170,13 @@ def validate_build_parameters(builder_name, params):
         bad('swarming.override_builder_cfg parameter: %s', ex)
       if override_builder_cfg.name:
         bad('swarming.override_builder_cfg cannot override builder name')
+      if override_builder_cfg.mixins:
+        bad('swarming.override_builder_cfg cannot use mixins')
       ctx = validation.Context.raise_on_error(
           exc_type=errors.InvalidInputError,
           prefix='swarming.override_builder_cfg parameter: ')
       swarmingcfg_module.validate_builder_cfg(
-          override_builder_cfg, ctx, final=False)
+          override_builder_cfg, [], False, ctx)
 
     if swarming:
       bad('unrecognized keys in swarming param: %r', swarming.keys())
@@ -211,25 +213,24 @@ def should_use_canary_template(percentage):  # pragma: no cover
   return random.randint(0, 99) < percentage
 
 
-def _prepare_builder_config(swarming_cfg, builder_cfg, swarming_param):
+def _prepare_builder_config(builder_cfg, swarming_param):
   """Returns final version of builder config to use for |build|.
 
   Expects arguments to be valid.
   """
-  # Apply defaults.
-  result = copy.deepcopy(swarming_cfg.builder_defaults)
-  swarmingcfg_module.merge_builder(result, builder_cfg)
+  # Builders are already flattened in the datastore.
+  result = builder_cfg
 
   # Apply overrides in the swarming parameter.
   override_builder_cfg_data = swarming_param.get('override_builder_cfg', {})
   if override_builder_cfg_data:
-    override_builder_cfg = project_config_pb2.Swarming.Builder()
+    override_builder_cfg = project_config_pb2.Builder()
     protoutil.merge_dict(override_builder_cfg_data, result)
     ctx = validation.Context.raise_on_error(
         exc_type=errors.InvalidInputError,
         prefix='swarming.override_buider_cfg parameter: ')
     swarmingcfg_module.merge_builder(result, override_builder_cfg)
-    swarmingcfg_module.validate_builder_cfg(result, ctx)
+    swarmingcfg_module.validate_builder_cfg(result, [], True, ctx)
   return result
 
 
@@ -258,8 +259,7 @@ def create_task_def_async(project_id, swarming_cfg, builder_cfg, build):
       canary_percentage = swarming_cfg.task_template_canary_percentage.value
     canary = should_use_canary_template(canary_percentage)
 
-  builder_cfg = _prepare_builder_config(
-      swarming_cfg, builder_cfg, swarming_param)
+  builder_cfg = _prepare_builder_config(builder_cfg, swarming_param)
 
   # Render task template.
   try:
@@ -348,7 +348,6 @@ def create_task_def_async(project_id, swarming_cfg, builder_cfg, build):
           task_properties.get('dimensions', []),
       ))
 
-  _add_cipd_packages(builder_cfg, task_properties)
   _add_named_caches(builder_cfg, task_properties)
 
   if builder_cfg.execution_timeout_secs > 0:
@@ -374,25 +373,6 @@ def _to_swarming_dimensions(dims):
     for key, value in
     (s.split(':', 1) for s in dims)
   ]
-
-
-def _add_cipd_packages(builder_cfg, task_properties):
-  """Adds/replaces packages defined in the config to the task properties."""
-  cipd_input = task_properties.setdefault('cipd_input', {})
-  task_packages = {
-    p.get('package_name'): p
-    for p in cipd_input.get('packages', [])
-  }
-  for p in builder_cfg.cipd_packages:
-    task_packages[p.package_name] = {
-      'package_name': p.package_name,
-      'path': p.path,
-      'version': p.version,
-    }
-  cipd_input['packages'] = sorted(
-      task_packages.itervalues(),
-      key=lambda p: p.get('package_name')
-  )
 
 
 def _add_named_caches(builder_cfg, task_properties):
