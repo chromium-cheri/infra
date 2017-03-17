@@ -130,8 +130,8 @@ class Rietveld(codereview.CodeReview):
         r'created in (?P<issueurl>.*) by .*'
         r'.\n\nThe reason for reverting is: .*')
     patchset_to_revision_regex = re.compile(
-        r'Committed patchset #\d+ \(id:\d+\) as '
-        r'https://.*/(?P<revision>[a-f\d]{40})')
+        r'Committed patchset #\d+ \(id:\d+\) (manually )?as '
+        r'(https://.*/)?(?P<revision>[a-f\d]{40})\.?')
     def patchset_to_revision_func(cl, message):
       matches = patchset_to_revision_regex.match(message['text'])
       if not matches:
