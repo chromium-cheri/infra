@@ -24,10 +24,10 @@
        color: #fff;
      }
      .suspect-cl-results {
-       color: #006600;
+       color: #FF8C00;
      }
      .reverting-cl {
-       color: #FF8C00;
+       color: #CC0066;
      }
      .builder a {
         font-weight: bold;
@@ -176,7 +176,7 @@
               <template is="dom-if" if="[[_haveRevertingCL(cl)]]">
                 <strong class="reverting-cl">
                   <a target="_blank" href$=[[cl.reverting_cl_url]]>Reverting CL</a>
-                   has been created. PLEASE CHECK.
+                   for [[_textForCL(cl.revision)]] has been created. PLEASE CHECK.
                 </strong>
               </template>
               <a target="_blank" href$=[[extension.findit_url]]>
