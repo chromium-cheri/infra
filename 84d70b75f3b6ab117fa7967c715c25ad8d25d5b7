@@ -72,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "d4a9cce8_2674024b",
+        "filename": "appengine/findit/handlers/build_failure.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 456,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-03-17T00:14:09Z",
+      "side": 1,
+      "message": "But if the failure type is test, and it is a infra failure, we still use compile template, right?",
+      "parentUuid": "7f019d77_da86bb97",
+      "range": {
+        "startLine": 456,
+        "startChar": 33,
+        "endLine": 456,
+        "endChar": 51
+      },
+      "revId": "84d70b75f3b6ab117fa7967c715c25ad8d25d5b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "56f5d138_f41d9efe",
         "filename": "appengine/findit/waterfall/detect_first_failure_pipeline.py",
         "patchSetId": 5
