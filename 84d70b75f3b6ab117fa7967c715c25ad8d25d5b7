@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0c7354df_94b7a818",
+        "filename": "appengine/findit/handlers/build_failure.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 393,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-03-17T00:07:19Z",
+      "side": 1,
+      "message": "Can we go with failure_type instead?",
+      "range": {
+        "startLine": 393,
+        "startChar": 39,
+        "endLine": 393,
+        "endChar": 55
+      },
+      "revId": "84d70b75f3b6ab117fa7967c715c25ad8d25d5b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "72a8fd1a_9b4b21f6",
+        "filename": "appengine/findit/handlers/build_failure.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 456,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-03-17T00:07:19Z",
+      "side": 1,
+      "message": "Why we use compile_failure template for infra failures?\n\n@chanli, why do you think it is better to use that template?",
+      "range": {
+        "startLine": 456,
+        "startChar": 33,
+        "endLine": 456,
+        "endChar": 51
+      },
+      "revId": "84d70b75f3b6ab117fa7967c715c25ad8d25d5b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "56f5d138_f41d9efe",
+        "filename": "appengine/findit/waterfall/detect_first_failure_pipeline.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-03-17T00:07:19Z",
+      "side": 1,
+      "message": "It\u0027s better for this to be in the buildbot.py instead.\n\nWe already has buildbot.EXCEPTION, please use that instead.",
+      "range": {
+        "startLine": 23,
+        "startChar": 0,
+        "endLine": 23,
+        "endChar": 16
+      },
+      "revId": "84d70b75f3b6ab117fa7967c715c25ad8d25d5b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
