@@ -60,15 +60,15 @@ def _CheckRevertStatusOfSuspectedCL(suspected_cl):
       if revert_commits:  # pragma: no branch
         any_revert_committed = True
         revert_commit = revert_commits[0]
+        cq_attempt = revert.reverting_cl.commit_attempts[
+            revert_commit.patchset_id]
+        cq_time = cq_attempt.last_cq_timestamp
 
         if reverting_user == constants.DEFAULT_SERVICE_ACCOUNT:
           # The sheriff used Findit's reverting CL.
-          # TODO(lijeffrey): The timestamp in the commit is based on the message
-          # and not necessarily the CQ time. Once CQ time is extracted use that
-          # for better accuracy.
-          revert_cl.committed_time = revert_commit.timestamp
+          revert_cl.committed_time = cq_time
           revert_cl.status = revert_cl_status.COMMITTED
-          suspected_cl.sheriff_action_time = revert_commit.timestamp
+          suspected_cl.sheriff_action_time = cq_time
           suspected_cl.put()
           break
         else:
