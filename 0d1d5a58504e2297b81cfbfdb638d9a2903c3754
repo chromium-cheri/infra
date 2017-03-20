@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "308719e7_43e3d603",
+        "filename": "go/src/infra/monitoring/client/milo.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2017-03-20T23:42:53Z",
+      "side": 1,
+      "message": "I think you\u0027ll need to update https://chromium.googlesource.com/infra/infra/+/master/go/src/infra/appengine/sheriff-o-matic/som/analyze.go#78 to specify inMemoryCache too.",
+      "revId": "0d1d5a58504e2297b81cfbfdb638d9a2903c3754",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
