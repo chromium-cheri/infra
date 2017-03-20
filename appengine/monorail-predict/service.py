@@ -23,8 +23,10 @@ from flask import Flask, request, render_template
 
 
 # These parameters determine the location of the model files on GCS.
-BUCKET = 'monorail-predict'
-MODEL_TIME = 1473989566
+#BUCKET = 'monorail-predict'
+BUCKET = 'monorail-predict-staging.appspot.com'
+#MODEL_TIME = 1473989566
+MODEL_TIME = 1473288723
 
 
 app = Flask(__name__)
@@ -34,6 +36,8 @@ app = Flask(__name__)
 # to serve requests.
 ready = False
 index_map, vectorizer, tfidf_transformer, clf = None, None, None, None
+component_definition = None
+vectorizer_dir, tfidf_transformer_dir, clf_dir= None, None, None
 
 
 @app.route('/')
@@ -43,16 +47,35 @@ def text_area():
 
 @app.route('/_predict', methods=['POST'])
 def predict():
-  text = request.form['text']
-  text = text.lower().strip()
-  counts = vectorizer.transform([text])
-  tfidf = tfidf_transformer.transform(counts)
-  predictions = clf.predict(tfidf)[0]
-
-  # Translate array of indices into acual list of components
   predictions_path = []
-  for index in np.where(predictions)[0]:
-    predictions_path.append(index_map[index])
+
+  if request.form['comment-form'] == 'Send':
+    text = request.form['text']
+    text = text.lower().strip()
+    counts = vectorizer.transform([text])
+    tfidf = tfidf_transformer.transform(counts)
+    predictions = clf.predict(tfidf)[0]
+
+    # Translate array of indices into acual list of components
+    for index in np.where(predictions)[0]:
+      predictions_path.append(index_map[index])
+
+  elif request.form['comment-form'] == 'Directory-Mapper':
+    dir_paths = request.form['text']
+    dir_paths = dir_paths.split(',')
+    counts_dir = vectorizer_dir.transform(dir_paths)
+    tfidf_dir = tfidf_transformer_dir.transform(counts_dir)
+    prediction_result = clf_dir.predict(tfidf_dir)
+
+    for input_i in range(0, len(prediction_result)):
+      tmp_prediction_index = [input_i for input_i, predict_label_j
+                              in enumerate(prediction_result[input_i])
+                              if predict_label_j == 1]
+      tmp_prediction_component = []
+      for tmp_index in tmp_prediction_index:
+        tmp_prediction_component.append(component_definition[tmp_index])
+
+      predictions_path.append(tmp_prediction_component)
 
   return json.dumps({'components': predictions_path})
 
@@ -161,6 +184,14 @@ def load_data():
   tfidf_transformer = get_model(BUCKET,
                                   'model/{}-transformer.pkl'.format(MODEL_TIME))
   clf = get_model(BUCKET, 'model/{}-classifier.pkl'.format(MODEL_TIME))
+
+  # Load directory component prediction model
+  global ready, component_definition, vectorizer_dir
+  global tfidf_transformer_dir, clf_dir
+  component_definition = get_model(BUCKET, 'dir_model/component_def.pkl')
+  vectorizer_dir = get_model(BUCKET, 'dir_model/vectorizer.pkl')
+  tfidf_transformer_dir = get_model(BUCKET, 'dir_model/transformer.pkl')
+  clf_dir = get_model(BUCKET, 'dir_model/classifier.pkl')
   ready = True
 
 
@@ -173,4 +204,3 @@ if __name__ == '__main__':
   # not have started at all.
   loading_thread.start()
   app.run(host='0.0.0.0', port='5000')
-
