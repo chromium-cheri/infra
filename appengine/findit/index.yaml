@@ -8,13 +8,6 @@ indexes:
   - name: build_start_time
     direction: desc
 
-- kind: WfAnalysis
-  properties:
-  - name: aborted
-    direction: asc
-  - name: build_start_time
-    direction: desc
-
 - kind: WfFailureGroup
   properties:
   - name: build_failure_type
@@ -214,5 +207,125 @@ indexes:
   - name: has_regression_range
   - name: regression_range_triage_status
   - name: suspected_cls_triage_status
+  - name: requested_time
+    direction: desc
+
+- kind: FracasCrashAnalysis
+  properties:
+  - name: suspected_components_triage_status
+  - name: requested_time
+    direction: desc
+
+# For cracas crash dashboard.
+- kind: CracasCrashAnalysis
+  properties:
+  - name: found_suspects
+  - name: requested_time
+    direction: desc
+
+- kind: CracasCrashAnalysis
+  properties:
+  - name: has_regression_range
+  - name: requested_time
+    direction: desc
+
+- kind: CracasCrashAnalysis
+  properties:
+  - name: regression_range_triage_status
+  - name: requested_time
+    direction: desc
+
+- kind: CracasCrashAnalysis
+  properties:
+  - name: suspected_cls_triage_status
+  - name: requested_time
+    direction: desc
+
+- kind: CracasCrashAnalysis
+  properties:
+  - name: found_suspects
+  - name: has_regression_range
+  - name: requested_time
+    direction: desc
+
+- kind: CracasCrashAnalysis
+  properties:
+  - name: found_suspects
+  - name: regression_range_triage_status
+  - name: requested_time
+    direction: desc
+
+- kind: CracasCrashAnalysis
+  properties:
+  - name: found_suspects
+  - name: suspected_cls_triage_status
+  - name: requested_time
+    direction: desc
+
+- kind: CracasCrashAnalysis
+  properties:
+  - name: has_regression_range
+  - name: regression_range_triage_status
+  - name: requested_time
+    direction: desc
+
+- kind: CracasCrashAnalysis
+  properties:
+  - name: has_regression_range
+  - name: suspected_cls_triage_status
+  - name: requested_time
+    direction: desc
+
+- kind: CracasCrashAnalysis
+  properties:
+  - name: regression_range_triage_status
+  - name: suspected_cls_triage_status
+  - name: requested_time
+    direction: desc
+
+- kind: CracasCrashAnalysis
+  properties:
+  - name: found_suspects
+  - name: has_regression_range
+  - name: regression_range_triage_status
+  - name: requested_time
+    direction: desc
+
+- kind: CracasCrashAnalysis
+  properties:
+  - name: found_suspects
+  - name: has_regression_range
+  - name: suspected_cls_triage_status
+  - name: requested_time
+    direction: desc
+
+- kind: CracasCrashAnalysis
+  properties:
+  - name: found_suspects
+  - name: regression_range_triage_status
+  - name: suspected_cls_triage_status
+  - name: requested_time
+    direction: desc
+
+- kind: CracasCrashAnalysis
+  properties:
+  - name: has_regression_range
+  - name: regression_range_triage_status
+  - name: suspected_cls_triage_status
+  - name: requested_time
+    direction: desc
+
+- kind: CracasCrashAnalysis
+  properties:
+  - name: found_suspects
+  - name: has_regression_range
+  - name: regression_range_triage_status
+  - name: suspected_cls_triage_status
+  - name: requested_time
+    direction: desc
+
+- kind: CracasCrashAnalysis
+  properties:
+  - name: suspected_components_triage_status
   - name: requested_time
     direction: desc

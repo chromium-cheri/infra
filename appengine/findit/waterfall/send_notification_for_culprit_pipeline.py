@@ -2,19 +2,21 @@
 # Use of this source code is governed by a BSD-style license that can be
 # found in the LICENSE file.
 
+from datetime import datetime
 import logging
 import textwrap
 
 from google.appengine.ext import ndb
 
 from common.pipeline_wrapper import BasePipeline
-from infra_api_clients.codereview import codereview_util
+from gae_libs.gitiles.cached_gitiles_repository import CachedGitilesRepository
+from gae_libs.http.http_client_appengine import HttpClientAppengine
+from infra_api_clients.codereview.rietveld import Rietveld
 from libs import time_util
 from model import analysis_status as status
-from model.wf_suspected_cl import WfSuspectedCL
+from model.wf_analysis import WfAnalysis
+from model.wf_culprit import WfCulprit
 from waterfall import build_util
-from waterfall import create_revert_cl_pipeline
-from waterfall import suspected_cl_util
 from waterfall import waterfall_config
 
 
@@ -28,12 +30,16 @@ def _AdditionalCriteriaAllPassed(additional_criteria):
 
 @ndb.transactional
 def _ShouldSendNotification(
-    repo_name, revision, build_num_threshold, additional_criteria,
+    master_name, builder_name, build_number, repo_name, revision,
+    commit_position, build_num_threshold, additional_criteria,
     send_notification_right_now):
   """Returns True if a notification for the culprit should be sent."""
-  culprit = WfSuspectedCL.Get(repo_name, revision)
-  assert culprit
+  culprit = (WfCulprit.Get(repo_name, revision) or
+             WfCulprit.Create(repo_name, revision, commit_position))
+  if [master_name, builder_name, build_number] in culprit.builds:
+    return False
 
+  culprit.builds.append([master_name, builder_name, build_number])
   # Send notification only when:
   # 1. It was not processed yet.
   # 2. The culprit is for multiple failures in different builds to avoid false
@@ -54,7 +60,7 @@ def _ShouldSendNotification(
 
 @ndb.transactional
 def _UpdateNotificationStatus(repo_name, revision, new_status):
-  culprit = WfSuspectedCL.Get(repo_name, revision)
+  culprit = WfCulprit.Get(repo_name, revision)
   culprit.cr_notification_status = new_status
   if culprit.cr_notified:
     culprit.cr_notification_time = time_util.GetUTCNow()
@@ -62,30 +68,35 @@ def _UpdateNotificationStatus(repo_name, revision, new_status):
 
 
 def _SendNotificationForCulprit(
-    repo_name, revision, commit_position, code_review_url, revert_status):
-  codereview = codereview_util.GetCodeReviewForReview(code_review_url)
-  change_id = codereview_util.GetChangeIdForReview(code_review_url)
+    repo_name, revision, commit_position, code_review_url):
   sent = False
-  if codereview and change_id:
+  if code_review_url:
     # Occasionally, a commit was not uploaded for code-review.
-    culprit = WfSuspectedCL.Get(repo_name, revision)
-
-    action = 'identified'
-    if revert_status == create_revert_cl_pipeline.CREATED_BY_SHERIFF:
-      action = 'confirmed'
-
+    culprit = WfCulprit.Get(repo_name, revision)
+    rietveld = Rietveld()
     message = textwrap.dedent("""
-    Findit %s this CL at revision %s as the culprit for
+    FYI: Findit identified this CL at revision %s as the culprit for
     failures in the build cycles as shown on:
     https://findit-for-me.appspot.com/waterfall/culprit?key=%s""") % (
-        action, commit_position or revision, culprit.key.urlsafe())
-    sent = codereview.PostMessage(change_id, message)
+        commit_position or revision, culprit.key.urlsafe())
+    sent = rietveld.PostMessage(code_review_url, message)
   else:
     logging.error('No code-review url for %s/%s', repo_name, revision)
 
   _UpdateNotificationStatus(repo_name, revision,
                             status.COMPLETED if sent else status.ERROR)
   return sent
+
+
+def _GetCulpritInfo(repo_name, revision):
+  """Returns commit position/time and code-review url of the given revision."""
+  # TODO(stgao): get repo url at runtime based on the given repo name.
+  # unused arg - pylint: disable=W0612,W0613
+  repo = CachedGitilesRepository(
+      HttpClientAppengine(),
+      'https://chromium.googlesource.com/chromium/src.git')
+  change_log = repo.GetChangeLog(revision)
+  return change_log.commit_position, change_log.code_review_url
 
 
 def _WithinNotificationTimeLimit(build_end_time, latency_limit_minutes):
@@ -99,15 +110,7 @@ class SendNotificationForCulpritPipeline(BasePipeline):
   # Arguments number differs from overridden method - pylint: disable=W0221
   def run(
       self, master_name, builder_name, build_number, repo_name, revision,
-      send_notification_right_now, revert_status=None):
-
-    if revert_status == create_revert_cl_pipeline.CREATED_BY_FINDIT:
-      # Already notified when revert, bail out.
-      return False
-
-    if revert_status == create_revert_cl_pipeline.CREATED_BY_SHERIFF:
-      send_notification_right_now = True
-
+      send_notification_right_now):
     action_settings = waterfall_config.GetActionSettings()
     # Set some impossible default values to prevent notification by default.
     build_num_threshold = action_settings.get(
@@ -115,7 +118,7 @@ class SendNotificationForCulpritPipeline(BasePipeline):
     latency_limit_minutes = action_settings.get(
         'cr_notification_latency_limit_minutes', 1)
 
-    commit_position, code_review_url = suspected_cl_util.GetCulpritInfo(
+    commit_position, code_review_url = _GetCulpritInfo(
         repo_name, revision)
     build_end_time = build_util.GetBuildEndTime(
         master_name, builder_name, build_number)
@@ -131,8 +134,9 @@ class SendNotificationForCulpritPipeline(BasePipeline):
     }
 
     if not _ShouldSendNotification(
-        repo_name, revision, build_num_threshold, additional_criteria,
-        send_notification_right_now):
+      master_name, builder_name, build_number, repo_name,
+      revision, commit_position, build_num_threshold, additional_criteria,
+      send_notification_right_now):
       return False
     return _SendNotificationForCulprit(
-        repo_name, revision, commit_position, code_review_url, revert_status)
+        repo_name, revision, commit_position, code_review_url)

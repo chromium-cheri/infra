@@ -31,7 +31,6 @@
       "GIT_HTTP_LOW_SPEED_TIME": "300",
       "PATH": "%(PATH)s:RECIPE_PACKAGE_REPO[depot_tools]"
     },
-    "infra_step": true,
     "name": "bot_update",
     "~followup_annotations": [
       "@@@STEP_TEXT@Some step text@@@",
@@ -74,7 +73,6 @@
       "Committed patch"
     ],
     "cwd": "[START_DIR]/infra/go/src/github.com/luci/luci-go",
-    "infra_step": true,
     "name": "commit git patch"
   },
   {
@@ -98,7 +96,6 @@
       "go",
       "version"
     ],
-    "infra_step": true,
     "name": "go third parties"
   },
   {

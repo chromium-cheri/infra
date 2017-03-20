@@ -63,12 +63,10 @@ var (
 
 	metricReadStatus = metric.NewString("dev/android_device_metric_read/status",
 		"status of the last metric read",
-		nil,
-		field.String("file_name"))
+		nil)
 	metricSecondsStale = metric.NewFloat("dev/android_device_metric_read/seconds_stale",
 		"seconds since the status file was written",
-		nil,
-		field.String("file_name"))
+		nil)
 
 	portPathRE = regexp.MustCompile(`\d+/\d+`)
 )
@@ -76,42 +74,32 @@ var (
 // Register adds tsmon callbacks to set android metrics.
 func Register() {
 	tsmon.RegisterCallback(func(c context.Context) {
-		usr, err := user.Current()
-		if err != nil {
-			logging.Errorf(c, "Failed to fetch current user: %s", err)
-		} else if err = update(c, usr.HomeDir); err != nil {
+		if err := update(c); err != nil {
 			logging.Errorf(c, "Failed to update Android metrics: %s", err)
 		}
 	})
 }
 
-func update(c context.Context, usrHome string) error {
-	allFiles, err := filepath.Glob(filepath.Join(usrHome, ".android", fileGlob))
+func update(c context.Context) error {
+	usr, err := user.Current()
 	if err != nil {
 		return err
 	}
-	if len(allFiles) == 0 {
-		// Don't log an error message if no files were found - this is the
+
+	file, status, staleness, err := loadFile(c, filepath.Join(usr.HomeDir, fileName))
+	metricReadStatus.Set(c, string(status))
+	if status == notFound {
+		// Don't log an error message if the file wasn't found - this is the
 		// usual case on most machines.
 		return nil
 	}
-	var lastErr error
-	for _, pathToFile := range allFiles {
-		file, status, staleness, err := loadFile(c, pathToFile)
-		baseFileName := filepath.Base(pathToFile)
-		metricReadStatus.Set(c, string(status), baseFileName)
-		if status == notFound {
-			logging.Warningf(c, "Expected status file %s, but did not find it.", pathToFile)
-			continue
-		}
-		metricSecondsStale.Set(c, staleness, baseFileName)
-		if err == nil {
-			updateFromFile(c, file)
-		} else {
-			lastErr = err
-		}
+	metricSecondsStale.Set(c, staleness)
+	if err != nil {
+		return err
 	}
-	return lastErr
+
+	updateFromFile(c, file)
+	return nil
 }
 
 func updateFromFile(c context.Context, f deviceStatusFile) {

@@ -31,7 +31,6 @@ import datetime
 import hashlib
 import json
 import logging
-import posixpath
 import random
 import string
 
@@ -66,11 +65,6 @@ DEFAULT_URL_FORMAT = 'https://{swarming_hostname}/task?id={task_id}'
 # a strong signal if the canary is broken.
 # If it is, the template must be reverted to a stable version ASAP.
 DEFAULT_CANARY_TEMPLATE_PERCENTAGE = 10
-
-# This is the path, relative to swarming run dir, to the directory that contains
-# symlinks to swarming named caches. It will be prepended to paths of caches
-# defined in swarmbucket configs.
-CACHE_DIR = 'cache'
 
 
 ################################################################################
@@ -267,6 +261,7 @@ def create_task_def_async(project_id, swarming_cfg, builder_cfg, build):
   builder_cfg = _prepare_builder_config(
       swarming_cfg, builder_cfg, swarming_param)
 
+  # Render task template.
   try:
     task_template_rev, task_template, canary = yield get_task_template_async(
         canary, canary_required)
@@ -274,9 +269,6 @@ def create_task_def_async(project_id, swarming_cfg, builder_cfg, build):
     raise errors.InvalidInputError(ex.message)
   task_template_params = {
     'bucket': build.bucket,
-    'builder_hash': (
-        hashlib.sha256('%s:%s' % (build.bucket, builder_cfg.name)).hexdigest()),
-    'cache_dir': CACHE_DIR,
     'builder': builder_cfg.name,
     'project': project_id,
     'swarming_hostname': swarming_cfg.hostname,
@@ -319,7 +311,6 @@ def create_task_def_async(project_id, swarming_cfg, builder_cfg, build):
       'properties_json': json.dumps(build_properties, sort_keys=True),
     })
 
-  # Render task template.
   task_template_params = {
     k: v or '' for k, v in task_template_params.iteritems()}
   task = format_obj(task_template, task_template_params)
@@ -357,6 +348,7 @@ def create_task_def_async(project_id, swarming_cfg, builder_cfg, build):
           task_properties.get('dimensions', []),
       ))
 
+  _add_cipd_packages(builder_cfg, task_properties)
   _add_named_caches(builder_cfg, task_properties)
 
   if builder_cfg.execution_timeout_secs > 0:
@@ -384,32 +376,40 @@ def _to_swarming_dimensions(dims):
   ]
 
 
+def _add_cipd_packages(builder_cfg, task_properties):
+  """Adds/replaces packages defined in the config to the task properties."""
+  cipd_input = task_properties.setdefault('cipd_input', {})
+  task_packages = {
+    p.get('package_name'): p
+    for p in cipd_input.get('packages', [])
+  }
+  for p in builder_cfg.cipd_packages:
+    task_packages[p.package_name] = {
+      'package_name': p.package_name,
+      'path': p.path,
+      'version': p.version,
+    }
+  cipd_input['packages'] = sorted(
+      task_packages.itervalues(),
+      key=lambda p: p.get('package_name')
+  )
+
+
 def _add_named_caches(builder_cfg, task_properties):
-  """Adds/replaces named caches to/in the task properties.
-
-  Assumes builder_cfg is valid.
-  """
-  template_caches = task_properties.get('caches', [])
-  task_properties['caches'] = []
-
-  names = set()
-  paths = set()
+  """Adds/replaces named caches defined in the config to the task properties."""
+  task_caches = {
+    c.get('name'): c
+    for c in task_properties.get('caches', [])
+  }
   for c in builder_cfg.caches:
-    if c.path.startswith('cache/'):  # pragma: no cover
-      # TODO(nodir): remove this code path onces clients remove "cache/" from
-      # their configs.
-      cache_path = c.path
-    else:
-      cache_path = posixpath.join(CACHE_DIR, c.path)
-    names.add(c.name)
-    paths.add(cache_path)
-    task_properties['caches'].append({'path': cache_path, 'name': c.name, })
-
-  for c in template_caches:
-    if c.get('path') not in paths and c.get('name') not in names:
-      task_properties['caches'].append(c)
-
-  task_properties['caches'].sort(key=lambda p: p.get('path'))
+    task_caches[c.name] = {
+      'name': c.name,
+      'path': c.path,
+    }
+  task_properties['caches'] = sorted(
+      task_caches.itervalues(),
+      key=lambda p: p.get('name'),
+  )
 
 
 @ndb.tasklet

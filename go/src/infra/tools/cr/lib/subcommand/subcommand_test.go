@@ -58,11 +58,10 @@ func TestInitFlags(t *testing.T) {
 		flags := flag.NewFlagSet("flags", flag.ContinueOnError)
 
 		Convey("nil flag functions work fine", func() {
+			sameflags := flag.NewFlagSet("flags", flag.ContinueOnError)
 			cmd := reg.new("cmd", "short", "long", nil, nil)
 			cmd.InitFlags(flags)
-			flagCount := 0
-			flags.VisitAll(func(f *flag.Flag) { flagCount++ })
-			So(flagCount, ShouldEqual, 0)
+			So(flags, ShouldResemble, sameflags)
 		})
 
 		Convey("if new flags are defined", func() {

@@ -10,7 +10,6 @@
       "ls",
       "gs://chromium-browser-official/"
     ],
-    "infra_step": true,
     "name": "gsutil ls",
     "stdout": "/path/to/tmp/"
   },

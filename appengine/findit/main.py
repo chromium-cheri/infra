@@ -10,18 +10,15 @@ import gae_ts_mon
 from common.pipeline_wrapper import pipeline_handlers
 from common.pipeline_wrapper import pipeline_status_ui
 from findit_api import FindItApi
-from handlers import auto_revert_metrics
 from handlers import build_failure
 from handlers import calculate_confidence_scores
 from handlers import check_duplicate_failures
-from handlers import check_reverted_cls
 from handlers import config
 from handlers import culprit
 from handlers import failure_log
 from handlers import help_triage
 from handlers import list_analyses
 from handlers import monitor_alerts
-from handlers import pipeline_errors_dashboard
 from handlers import process_failure_analysis_requests
 from handlers import process_flake_analysis_request
 from handlers import swarming_push
@@ -36,11 +33,13 @@ from handlers import verify_analysis
 from handlers import version
 from handlers.crash import crash_config
 from handlers.crash import crash_handler
+from handlers.crash import cracas_dashboard
+from handlers.crash import cracas_result_feedback
 from handlers.crash import fracas_dashboard
 from handlers.crash import fracas_result_feedback
-from handlers.crash import triage_fracas_analysis
 from handlers.flake import check_flake
 from handlers.flake import list_flakes
+from handlers.crash import triage_analysis
 from handlers.flake import triage_flake_analysis
 
 
@@ -80,15 +79,12 @@ waterfall_frontend_web_pages_handler_mappings = [
     ('/list-analyses', list_analyses.ListAnalyses),
     ('/pubsub/swarmingpush', swarming_push.SwarmingPush),
     ('/pubsub/tryjobpush', try_job_push.TryJobPush),
-    ('/waterfall/auto-revert-metrics',
-     auto_revert_metrics.AutoRevertMetrics),
     ('/waterfall/build-failure', build_failure.BuildFailure),
     ('/waterfall/calculate-confidence-scores',
      calculate_confidence_scores.CalculateConfidenceScores),
     ('/waterfall/check-duplicate-failures',
      check_duplicate_failures.CheckDuplicateFailures),
     ('/waterfall/check-flake', check_flake.CheckFlake),
-    ('/waterfall/check-reverted-cls', check_reverted_cls.CheckRevertedCLs),
     ('/waterfall/config', config.Configuration),
     ('/waterfall/culprit', culprit.Culprit),
     ('/waterfall/failure', build_failure.BuildFailure),
@@ -98,8 +94,6 @@ waterfall_frontend_web_pages_handler_mappings = [
     ('/waterfall/help-triage', help_triage.HelpTriage),
     ('/waterfall/list-analyses', list_analyses.ListAnalyses),
     ('/waterfall/monitor-alerts', monitor_alerts.MonitorAlerts),
-    ('/waterfall/pipeline-errors-dashboard',
-     pipeline_errors_dashboard.PipelineErrorsDashboard),
     ('/waterfall/swarming-task', swarming_task.SwarmingTask),
     ('/waterfall/triage-analysis', triage_analysis.TriageAnalysis),
     ('/waterfall/triage-flake-analysis',
@@ -130,11 +124,14 @@ gae_ts_mon.initialize(waterfall_backend_web_application)
 # "crash-frontend" module.
 crash_frontend_web_pages_handler_mappings = [
     ('/crash/config', crash_config.CrashConfig),
+    ('/crash/cracas-dashboard', cracas_dashboard.CracasDashBoard),
+    ('/crash/cracas-result-feedback',
+     cracas_result_feedback.CracasResultFeedback),
     ('/crash/fracas-dashboard', fracas_dashboard.FracasDashBoard),
     ('/crash/fracas-result-feedback',
      fracas_result_feedback.FracasResultFeedback),
-    ('/crash/triage-fracas-analysis',
-     triage_fracas_analysis.TriageFracasAnalysis),
+    ('/crash/triage-analysis',
+     triage_analysis.TriageAnalysis),
     ('/_ah/push-handlers/crash/fracas', crash_handler.CrashHandler),
     ('/_ah/push-handlers/crash/cracas', crash_handler.CrashHandler),
     ('/_ah/push-handlers/crash/clusterfuzz', crash_handler.CrashHandler),

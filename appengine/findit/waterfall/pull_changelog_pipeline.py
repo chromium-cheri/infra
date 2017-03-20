@@ -4,7 +4,6 @@
 
 from common.pipeline_wrapper import BasePipeline
 from common.pipeline_wrapper import pipeline
-from common.waterfall import failure_type
 from gae_libs.gitiles.cached_gitiles_repository import CachedGitilesRepository
 from gae_libs.http.http_client_appengine import HttpClientAppengine
 
@@ -33,10 +32,6 @@ class PullChangelogPipeline(BasePipeline):
     change_logs = {}
     if not failure_info['failed'] or not failure_info['chromium_revision']:
       # Bail out if no failed step or no chromium revision.
-      return change_logs
-
-    # Bail out on infra failure
-    if failure_info.get('failure_type') == failure_type.INFRA:
       return change_logs
 
     for build in failure_info.get('builds', {}).values():

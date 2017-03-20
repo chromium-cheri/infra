@@ -4,6 +4,7 @@
 
 from collections import defaultdict
 import copy
+import logging
 
 from google.appengine.ext import ndb
 
@@ -18,8 +19,9 @@ from model.wf_analysis import WfAnalysis
 from model.wf_try_job import WfTryJob
 from model.wf_try_job_data import WfTryJobData
 from waterfall import suspected_cl_util
-from waterfall.revert_and_notify_culprit_pipeline import (
-    RevertAndNotifyCulpritPipeline)
+from waterfall.send_notification_for_culprit_pipeline import (
+    SendNotificationForCulpritPipeline)
+
 
 GIT_REPO = CachedGitilesRepository(
     HttpClientAppengine(), 'https://chromium.googlesource.com/chromium/src.git')
@@ -181,8 +183,44 @@ def _GetSuspectedCLFoundByHeuristicForCompile(analysis):
 def _GetHeuristicSuspectedCLs(analysis):
   """Gets revisions of suspected cls found by heuristic approach."""
   if analysis and analysis.suspected_cls:
-    return [[cl['repo_name'], cl['revision']] for cl in analysis.suspected_cls]
+    return [(cl['repo_name'], cl['revision']) for cl in analysis.suspected_cls]
   return []
+
+
+def _StartSendNotificationPipeline(
+    master_name, builder_name, build_number, repo_name, revision,
+    send_notification_right_now):
+  try:
+    pipeline = SendNotificationForCulpritPipeline(
+        master_name, builder_name, build_number, repo_name, revision,
+        send_notification_right_now)
+    pipeline.start()
+  except Exception:  # pragma: no cover.
+    logging.exception('Failed to notify culprit.')
+
+
+def _NotifyCulprits(master_name, builder_name, build_number, culprits,
+                    heuristic_cls, compile_suspected_cl):
+  """Sends notifications to the identified culprits."""
+
+  if culprits:
+    # There is a try job result, so check if any of the culprits
+    # was also found by heuristic analysis.
+    for culprit in culprits.itervalues():
+      send_notification_right_now = False
+      send_notification_right_now = (
+          culprit['repo_name'], culprit['revision']) in heuristic_cls
+      _StartSendNotificationPipeline(
+          master_name, builder_name, build_number,
+          culprit['repo_name'], culprit['revision'],
+          send_notification_right_now)
+  elif compile_suspected_cl:
+    # A special case where try job didn't find any suspected cls, but
+    # heuristic found a suspected_cl.
+    _StartSendNotificationPipeline(
+        master_name, builder_name, build_number,
+        compile_suspected_cl['repo_name'], compile_suspected_cl['revision'],
+        send_notification_right_now=True)
 
 
 def _GetTestFailureCausedByCL(result):
@@ -300,20 +338,15 @@ class IdentifyTryJobCulpritPipeline(BasePipeline):
     def UpdateTryJobResult():
       try_job_result = WfTryJob.Get(master_name, builder_name, build_number)
       if culprits:
-        results_to_update = (
+        result_to_update = (
             try_job_result.compile_results if
             try_job_type == failure_type.COMPILE else
             try_job_result.test_results)
-        updated = False
-        for result_to_update in results_to_update:
-          if try_job_id == result_to_update['try_job_id']:  # pragma: no branch
-            result_to_update.update(result)
-            updated = True
-            break
-
-        if not updated:  # pragma: no cover
-          results_to_update.append(result)
-
+        if (result_to_update and
+            result_to_update[-1]['try_job_id'] == try_job_id):
+          result_to_update[-1].update(result)
+        else:  # pragma: no cover
+          result_to_update.append(result)
       try_job_result.status = analysis_status.COMPLETED
       try_job_result.put()
 
@@ -371,6 +404,6 @@ class IdentifyTryJobCulpritPipeline(BasePipeline):
     # Updates suspected_cl.
     UpdateSuspectedCLs()
 
-    yield RevertAndNotifyCulpritPipeline(
-        master_name, builder_name, build_number, culprits, heuristic_cls,
-        compile_suspected_cl, try_job_type)
+    _NotifyCulprits(master_name, builder_name, build_number, culprits,
+                    heuristic_cls, compile_suspected_cl)
+    return result.get('culprit') if result else None

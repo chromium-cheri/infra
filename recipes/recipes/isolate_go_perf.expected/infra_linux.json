@@ -23,7 +23,6 @@
       "GIT_HTTP_LOW_SPEED_TIME": "300",
       "PATH": "%(PATH)s:RECIPE_PACKAGE_REPO[depot_tools]"
     },
-    "infra_step": true,
     "name": "bot_update",
     "~followup_annotations": [
       "@@@STEP_TEXT@Some step text@@@",
@@ -134,7 +133,6 @@
       "gs://chrome-dumpfiles/ykffaza5vm",
       "[START_DIR]/infra/go/perf_data/test.isolate"
     ],
-    "infra_step": true,
     "name": "gsutil download test.isolate"
   },
   {
@@ -163,7 +161,6 @@
       "-s"
     ],
     "cwd": "[START_DIR]/infra",
-    "infra_step": true,
     "name": "get commit info",
     "stdout": "/path/to/tmp/"
   },
@@ -199,9 +196,8 @@
     "name": "perf dashboard post",
     "~followup_annotations": [
       "@@@STEP_TEXT@Failed to post to Perf Dashboard. Error response: None@@@",
+      "@@@STEP_LOG_LINE@json.output (invalid)@null@@@",
       "@@@STEP_LOG_END@json.output (invalid)@@@",
-      "@@@STEP_LOG_LINE@json.output (exception)@No JSON object could be decoded@@@",
-      "@@@STEP_LOG_END@json.output (exception)@@@",
       "@@@STEP_LINK@Results Dashboard@https://chromeperf.appspot.com/report?rev=1476374537&masters=chromium.infra&tests=infra%2Fluci%2Fisolate%2Fisolate-client-upload&bots=infra-perf-linux@@@",
       "@@@STEP_WARNINGS@@@"
     ]

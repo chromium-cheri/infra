@@ -199,8 +199,7 @@ def _ValidateActionSettings(settings):
   return (isinstance(settings, dict) and
           isinstance(settings.get('cr_notification_build_threshold'), int) and
           isinstance(
-              settings.get('cr_notification_latency_limit_minutes'), int) and
-          isinstance(settings.get('revert_compile_culprit'), bool))
+              settings.get('cr_notification_latency_limit_minutes'), int))
 
 
 def _ValidateFlakeAnalyzerSwarmingRerunSettings(settings):

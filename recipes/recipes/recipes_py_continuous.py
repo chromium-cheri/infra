@@ -27,14 +27,12 @@ def RunSteps(api, mastername, buildername, buildnumber):
   bot_update_step = api.bot_update.ensure_checkout()
 
   tags = {
-    'buildbot_build' : (
-      '%s/%s/%s' % (mastername, buildername, buildnumber)
-    ).encode('utf-8'),
+    'buildbot_build' : '%s/%s/%s' % (mastername, buildername, buildnumber),
     'git_repository' : api.gclient.c.solutions[0].url,
     'git_revision' : bot_update_step.presentation.properties['got_revision'],
   }
 
-  api.cipd.create_from_yaml(
+  api.cipd.create(
       api.path['checkout'].join('infra', 'cipd', 'recipes-py.yaml'),
       refs=['latest'],
       tags=tags)

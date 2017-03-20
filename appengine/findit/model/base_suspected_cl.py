@@ -7,22 +7,6 @@ from google.appengine.ext import ndb
 from libs import time_util
 
 
-class RevertCL(ndb.Model):
-  """Represents a reverting CL's metadata."""
-
-  # The url of the revert CL created by Findit.
-  revert_cl_url = ndb.StringProperty(indexed=False)
-
-  # Time when the revert CL is created.
-  created_time = ndb.DateTimeProperty(indexed=False)
-
-  # Time when the revert CL is committed.
-  committed_time = ndb.DateTimeProperty(indexed=False)
-
-  # Status of this revert: COMMITTED, DUPLICATE or FALSE_POSITIVE.
-  status = ndb.IntegerProperty(indexed=False)
-
-
 class BaseSuspectedCL(ndb.Model):
   """Represents base information about a suspected cl."""
 
@@ -37,31 +21,10 @@ class BaseSuspectedCL(ndb.Model):
   commit_position = ndb.IntegerProperty(indexed=False)
 
   # Time when the CL was identified as a suspect for the first time.
-  identified_time = ndb.DateTimeProperty(indexed=True)
+  identified_time = ndb.DateTimeProperty(indexed=False)
 
   # Time when the CL was updated.
   updated_time = ndb.DateTimeProperty(indexed=True)
-
-  # The revert CL of this suspected CL.
-  # Set only if Findit creates the reverting CL.
-  revert_cl = ndb.LocalStructuredProperty(RevertCL, compressed=True)
-
-  # A flag to indicate if revet is supposed to be done for this suspected CL.
-  # It will be updated to True when Findit tries to revert it.
-  should_be_reverted = ndb.BooleanProperty(indexed=True, default=False)
-
-  # Status of the process of reverting culprit.
-  revert_status = ndb.IntegerProperty(indexed=False, default=None)
-
-  # The time the sheriff decided to take action on reverting this suspected CL.
-  # If Findit's revert CL was committed, this will be the timestamp the sheriff
-  # commited it. If the sheriff committed their own, this will be the timestamp
-  # their revert CL was created. None if this suspected cl is a false positive.
-  sheriff_action_time = ndb.DateTimeProperty(indexed=False)
-
-  @property
-  def revert_cl_url(self):
-    return self.revert_cl.revert_cl_url if self.revert_cl else None
 
   @property
   def project_name(self):

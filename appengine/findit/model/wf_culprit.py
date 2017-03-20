@@ -8,7 +8,6 @@ from model import analysis_status as status
 from model.base_suspected_cl import BaseSuspectedCL
 
 
-# Deprecated. Just keep it for legacy data. Will be deleted eventually.
 class WfCulprit(BaseSuspectedCL):
   """Represents a culprit that causes a group of failures on Chromium waterfall.
 

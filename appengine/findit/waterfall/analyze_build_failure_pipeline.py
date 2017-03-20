@@ -48,8 +48,7 @@ class AnalyzeBuildFailurePipeline(BasePipeline):
     if not analysis.completed:
       analysis.status = analysis_status.ERROR
       analysis.result_status = None
-    analysis.aborted = True
-    analysis.put()
+      analysis.put()
 
   def finalized(self):
     self._LogUnexpectedAborting(self.was_aborted)

@@ -9,11 +9,6 @@ from datetime import timedelta
 import pytz
 
 
-def GetPSTNow():  # pragma: no cover
-  """Returns datetime.now but in pst timezone. This is to mock for testing."""
-  return datetime.now(pytz.timezone('US/Pacific'))
-
-
 def GetUTCNow():  # pragma: no cover.
   """Returns the datetime.utcnow. This is to mock for testing."""
   return datetime.utcnow()
@@ -36,7 +31,7 @@ def RemoveMicrosecondsFromDelta(delta):
 
 def FormatTimedelta(delta):
   """Returns a string representing the given time delta."""
-  if delta is None:
+  if not delta:
     return None
   hours, remainder = divmod(delta.total_seconds(), 3600)
   minutes, seconds = divmod(remainder, 60)
@@ -71,12 +66,6 @@ def DatetimeFromString(date):
   raise ValueError('%s is not in a known datetime format' % date)
 
 
-def UTCDatetimeFromNaiveString(date):  # pragma: no cover
-  """Same as above, but the resulting datetime is tz aware(utc)."""
-  dt = DatetimeFromString(date)
-  return pytz.utc.localize(dt)
-
-
 def FormatDuration(datetime_start, datetime_end):
   """Returns a string representing the given time duration or None."""
   if not datetime_start or not datetime_end:
@@ -102,13 +91,6 @@ def MicrosecondsToDatetime(microseconds):
   """Returns a datetime given the number of microseconds, or None."""
   if microseconds:
     return datetime.utcfromtimestamp(float(microseconds) / 1000000)
-  return None
-
-
-def SecondsToHMS(seconds):
-  """Converts seconds to HH:MM:SS as a string."""
-  if seconds is not None:
-    return FormatTimedelta(timedelta(seconds=seconds))
   return None
 
 

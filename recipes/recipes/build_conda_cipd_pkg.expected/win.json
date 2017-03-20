@@ -7,7 +7,6 @@
       "rmtree",
       "[START_DIR]\\conda_staging_dir"
     ],
-    "infra_step": true,
     "name": "rmtree cleaning staging dir"
   },
   {
@@ -45,7 +44,6 @@
       "rmtree",
       "[TMP_BASE]\\conda_tmp_1"
     ],
-    "infra_step": true,
     "name": "rmtree remove miniconda installer"
   },
   {
@@ -109,7 +107,7 @@
   },
   {
     "cmd": [
-      "cipd.bat",
+      "cipd",
       "pkg-build",
       "-in",
       "[START_DIR]\\conda_staging_dir",
@@ -135,7 +133,7 @@
   },
   {
     "cmd": [
-      "cipd.bat",
+      "cipd",
       "pkg-register",
       "[START_DIR]\\conda_python.cipd",
       "-json-output",
@@ -184,7 +182,6 @@
       "rmtree",
       "[START_DIR]\\conda_staging_dir"
     ],
-    "infra_step": true,
     "name": "rmtree removing conda"
   },
   {
