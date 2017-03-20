@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "22260bc2_ef6c73e1",
+        "filename": "go/src/infra/monitoring/client/client.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 270,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2017-03-20T21:30:17Z",
+      "side": 1,
+      "message": "make sure the build is finished before caching it?",
+      "revId": "fa914a3d0124c245febcd98f297d884e145c7896",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f60b7b34_fe1f9973",
+        "filename": "go/src/infra/monitoring/client/milo.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2017-03-20T21:30:17Z",
+      "side": 1,
+      "message": "Since this code is used in potentially long-running AppEngine instances for the cron tasks, this really should be an actual cache with an eviction policy. Without one, bCache is a big memory leak.  It was okay for A-D to do this, since it stops and restarts every few minutes.\n\nmemcache should work, though it kinda feels like overkill (not sure if groupcache works on GAE, but that might be another option).",
+      "revId": "fa914a3d0124c245febcd98f297d884e145c7896",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0386fb08_90ade901",
+        "filename": "go/src/infra/monitoring/client/milo.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2017-03-20T21:30:17Z",
+      "side": 1,
+      "message": "same comment re: don\u0027t cache builds that haven\u0027t finished.",
+      "revId": "fa914a3d0124c245febcd98f297d884e145c7896",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
