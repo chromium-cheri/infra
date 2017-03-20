@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "4060cf5c_8d4c56f5",
+        "filename": "appengine/findit/handlers/pipeline_errors_dashboard.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-03-20T18:24:35Z",
+      "side": 1,
+      "message": "So we can just simply see what analysis failed but no further details? I think the dashboard would not be too useful this way (except for cases when checking aborted analysis yesterday)?",
+      "range": {
+        "startLine": 19,
+        "startChar": 4,
+        "endLine": 19,
+        "endChar": 14
+      },
+      "revId": "27febdeba99cbe90dc7cc2e419e86cc9484fc70e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a7c7dd41_9c719fc8",
         "filename": "appengine/findit/handlers/pipeline_errors_dashboard.py",
         "patchSetId": 3
@@ -18,6 +41,29 @@
         "startChar": 18,
         "endLine": 42,
         "endChar": 36
+      },
+      "revId": "27febdeba99cbe90dc7cc2e419e86cc9484fc70e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "90850f2f_28a9ea61",
+        "filename": "appengine/findit/handlers/pipeline_errors_dashboard.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-03-20T18:24:35Z",
+      "side": 1,
+      "message": "start_date is None, so this line should be removed.\n\nBut if there\u0027s no start_date, it\u0027s very possible that this query will query for a large amount of analysis, so paging?",
+      "range": {
+        "startLine": 56,
+        "startChar": 41,
+        "endLine": 56,
+        "endChar": 51
       },
       "revId": "27febdeba99cbe90dc7cc2e419e86cc9484fc70e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
