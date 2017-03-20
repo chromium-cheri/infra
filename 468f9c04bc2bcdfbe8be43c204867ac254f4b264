@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1fbf990b_caea2b5c",
+        "filename": "appengine/findit/handlers/crash/cracas_dashboard.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-03-20T23:27:52Z",
+      "side": 1,
+      "message": "not fixed yet.",
+      "range": {
+        "startLine": 11,
+        "startChar": 32,
+        "endLine": 11,
+        "endChar": 38
+      },
+      "revId": "468f9c04bc2bcdfbe8be43c204867ac254f4b264",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7e991ec5_656e7c00",
+        "filename": "appengine/findit/handlers/crash/fracas_dashboard.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-03-20T23:27:52Z",
+      "side": 1,
+      "message": "same here",
+      "range": {
+        "startLine": 16,
+        "startChar": 32,
+        "endLine": 16,
+        "endChar": 38
+      },
+      "revId": "468f9c04bc2bcdfbe8be43c204867ac254f4b264",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
