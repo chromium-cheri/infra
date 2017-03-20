@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9a0188d9_a137044e",
+        "filename": "appengine/cr-buildbucket/service.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 723,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2017-03-20T23:22:47Z",
+      "side": 1,
+      "message": "nit: this somewhat obscures what\u0027s going on, consider changing to:\n\nif buckets:\n  if e.bucket not in buckets:\n    continue\nelse:\n  assert check_permissions\n  if not has_access(e.bucket):\n    continue\n\nOr even:\n\nif buckets:\n  accept_bucket \u003d lambda b: b in buckets\nelse:\n  accept_bucket \u003d has_access\n\n...\nwhile entry_index \u003e\u003d 0:\n  ...\n  if not accept_bucket(e.bucket):\n    continue",
+      "range": {
+        "startLine": 720,
+        "startChar": 6,
+        "endLine": 723,
+        "endChar": 16
+      },
+      "revId": "f01e225e73fa3ef2872087a286c2e3865117f8cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c2048779_db4cc363",
+        "filename": "appengine/cr-buildbucket/service.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 735,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2017-03-20T23:22:47Z",
+      "side": 1,
+      "message": "maybe log?",
+      "range": {
+        "startLine": 735,
+        "startChar": 8,
+        "endLine": 735,
+        "endChar": 16
+      },
+      "revId": "f01e225e73fa3ef2872087a286c2e3865117f8cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2d21eda8_ffaf0cb1",
+        "filename": "appengine/cr-buildbucket/service.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 740,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2017-03-20T23:22:47Z",
+      "side": 1,
+      "message": "it may be interesting to log how many entries we checked, but skipped",
+      "range": {
+        "startLine": 737,
+        "startChar": 6,
+        "endLine": 740,
+        "endChar": 16
+      },
+      "revId": "f01e225e73fa3ef2872087a286c2e3865117f8cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
