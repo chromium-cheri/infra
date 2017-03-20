@@ -5,9 +5,10 @@
 
 class NormalizedDataPoint():
 
-  def __init__(self, run_point_number, pass_rate):
+  def __init__(self, run_point_number, pass_rate, valid_artifact=True):
     self.run_point_number = run_point_number
     self.pass_rate = pass_rate
+    self.valid_artifact = valid_artifact
 
 
 def _IsStable(pass_rate, lower_flake_threshold, upper_flake_threshold):
@@ -18,7 +19,52 @@ def _TestDoesNotExist(pass_rate):
   return pass_rate < 0
 
 
-def _SequentialSearch(data_points, lower_boundary_index):
+def GetCategorizedDataPoints(data_points):
+  valid_points = []
+  invalid_points = []
+  for data_point in data_points:
+    if data_point.valid_artifact:
+      valid_points.append(data_point)
+    else:
+      invalid_points.append(data_point)
+
+  return valid_points, invalid_points
+
+
+def _FindNeighbor(next_run_point, all_builds, invalid_builds):
+  """Looks for a neighbor to replace or stop the analysis.
+
+  Args:
+    next_run_point (int): The build number with invalid artifact.
+    all_builds (list): A list of build numbers that have been checked.
+    invalid_builds (list): A list of build numbers that cannot be used because
+        the build artifact is invalid.
+
+  Returns:
+    next_run_point (int): New build to check.
+    result (int): The build number with result.
+  """
+  candidate_run_point = next_run_point
+  if (candidate_run_point - 1 in all_builds and
+      candidate_run_point + 1 in all_builds):
+    # Both neighbours has been checked or not valid, analysis stops here.
+    candidate_run_point += 1
+    while candidate_run_point in invalid_builds:
+      # Find the first valid] build as result.
+      candidate_run_point = candidate_run_point + 1
+
+    # If even the first build we check had invalid artifact, no suspects.
+    return (None, candidate_run_point if
+            candidate_run_point not in invalid_builds else None)
+
+  if candidate_run_point - 1 in all_builds:
+    return candidate_run_point + 1, None
+  else:
+    return candidate_run_point - 1, None
+
+
+def _SequentialSearch(
+    data_points, lower_boundary_index, all_builds, invalid_builds):
   """Determines the next run number for sequential search, or the culprit.
 
       Should only be called by GetNextRunPointNumber when sequential search
@@ -29,6 +75,9 @@ def _SequentialSearch(data_points, lower_boundary_index):
         whether sequential search is done or needs to continue.
     lower_boundary_index (int): The index in |data_list| to check whether
         sequential search is already done.
+    all_builds (list): A list of build numbers that have been checked.
+    invalid_builds (list): A list of build numbers that cannot be used because
+        the build artifact is invalid.
 
   Returns:
     next_run_point (int): The next run point in sequential search. Will be None
@@ -47,7 +96,14 @@ def _SequentialSearch(data_points, lower_boundary_index):
     # Sequential search is done, return culprit.
     return None, run_after_lower_boundary, None
 
-  return lower_boundary + 1, None, None
+  next_run_point = lower_boundary + 1
+  result = None
+
+  while next_run_point in invalid_builds:
+    next_run_point, result = _FindNeighbor(
+        next_run_point, all_builds, invalid_builds)
+
+  return next_run_point, result, None
 
 
 def GetNextRunPointNumber(data_points, algorithm_settings,
@@ -83,15 +139,20 @@ def GetNextRunPointNumber(data_points, algorithm_settings,
   flakes_in_a_row = 0
   dives_in_a_row = 0
   next_run_point = None
-  number_of_data_points = len(data_points)
 
-  for i in xrange(number_of_data_points):
-    pass_rate = data_points[i].pass_rate
-    run_point_number = data_points[i].run_point_number
+  valid_points, invalid_points = GetCategorizedDataPoints(data_points)
+  invalid_builds = [ip.run_point_number for ip in invalid_points]
+  all_builds = [dp.run_point_number for dp in data_points]
+
+  number_of_valid_points = len(valid_points)
+
+  for i in xrange(number_of_valid_points):
+    pass_rate = valid_points[i].pass_rate
+    run_point_number = valid_points[i].run_point_number
 
     if _TestDoesNotExist(pass_rate):
       if flakes_in_a_row:
-        return _SequentialSearch(data_points, i)
+        return _SequentialSearch(valid_points, i, all_builds, invalid_points)
       else:
         # No flaky region has been identified, no findings.
         return None, None, None
@@ -110,7 +171,7 @@ def GetNextRunPointNumber(data_points, algorithm_settings,
       if iterations_to_rerun > max_iterations_to_rerun:
         # Cannot increase iterations_to_rerun, need to make a decision.
         if flakes_in_a_row:  # Ready for sequential search.
-          return _SequentialSearch(data_points, i)
+          return _SequentialSearch(valid_points, i,  all_builds, invalid_builds)
         else:  # First build is stable, bail out.
           return None, None, None
 
@@ -129,7 +190,7 @@ def GetNextRunPointNumber(data_points, algorithm_settings,
         # Check for dives. A dive is a sudden drop in pass rate.
         # Check the pass_rate of previous run, if this is the first data_point,
         # consider the virtual previous run is stable.
-        previous_pass_rate = data_points[i - 1].pass_rate if i > 0 else 0
+        previous_pass_rate = valid_points[i - 1].pass_rate if i > 0 else 0
 
         if _IsStable(
             previous_pass_rate, lower_flake_threshold, upper_flake_threshold):
@@ -156,12 +217,19 @@ def GetNextRunPointNumber(data_points, algorithm_settings,
 
         # Dived out.
         # Flake region must have been found, ready for sequential search.
-        return _SequentialSearch(data_points, i - dives_in_a_row + 1)
+        return _SequentialSearch(
+            valid_points, i - dives_in_a_row + 1, all_builds, invalid_builds)
       else:
         step_size = flakes_in_a_row
         next_run_point = run_point_number - step_size
 
-  if next_run_point < lower_bound_run_point_number:
-    return lower_bound_run_point_number, None, None
+  next_run_point = (
+      next_run_point if next_run_point >= lower_bound_run_point_number else
+      lower_bound_run_point_number)
+  result = None
 
-  return next_run_point, None, None
+  while next_run_point in invalid_builds:
+    next_run_point, result = _FindNeighbor(
+        next_run_point, all_builds, invalid_builds)
+
+  return next_run_point, result, None
