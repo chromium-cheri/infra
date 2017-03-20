@@ -72,6 +72,24 @@
     },
     {
       "key": {
+        "uuid": "a687b5fa_b2fa42a5",
+        "filename": "go/src/infra/monitoring/client/milo.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2017-03-20T21:54:59Z",
+      "side": 1,
+      "message": "I see. Could do this with a flag, but auto-detecting (check os.LookupEnv for some GAE telltale sign, e.g.) might be cleaner.",
+      "parentUuid": "fe217031_b7b6df5b",
+      "revId": "fa914a3d0124c245febcd98f297d884e145c7896",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0386fb08_90ade901",
         "filename": "go/src/infra/monitoring/client/milo.go",
         "patchSetId": 1
