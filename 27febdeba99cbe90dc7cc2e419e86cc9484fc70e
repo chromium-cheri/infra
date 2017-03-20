@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a7c7dd41_9c719fc8",
+        "filename": "appengine/findit/handlers/pipeline_errors_dashboard.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-03-20T17:27:55Z",
+      "side": 1,
+      "message": "These defaults may make more sense if used inside the clauses below (line 46 and 51) Having them here makes the code slightly hard to follow",
+      "range": {
+        "startLine": 42,
+        "startChar": 18,
+        "endLine": 42,
+        "endChar": 36
+      },
+      "revId": "27febdeba99cbe90dc7cc2e419e86cc9484fc70e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
