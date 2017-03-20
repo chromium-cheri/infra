@@ -96,6 +96,30 @@
     },
     {
       "key": {
+        "uuid": "3911d72d_acd83815",
+        "filename": "appengine/findit/handlers/pipeline_errors_dashboard.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-03-20T20:59:54Z",
+      "side": 1,
+      "message": "I think having a separate function is good.",
+      "parentUuid": "90335944_800931dd",
+      "range": {
+        "startLine": 42,
+        "startChar": 18,
+        "endLine": 42,
+        "endChar": 36
+      },
+      "revId": "27febdeba99cbe90dc7cc2e419e86cc9484fc70e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "90850f2f_28a9ea61",
         "filename": "appengine/findit/handlers/pipeline_errors_dashboard.py",
         "patchSetId": 3
@@ -131,6 +155,30 @@
       "side": 1,
       "message": "Since this dashboard is only looking at specific date ranges for only a handful of aborts, paging here i think is overkill? Even with a long date range of several months there shouldn\u0027t be that many. Since try job dashboard and list analyses also behave this way a future CL if we have time is to add paging to all of them",
       "parentUuid": "90850f2f_28a9ea61",
+      "range": {
+        "startLine": 56,
+        "startChar": 41,
+        "endLine": 56,
+        "endChar": 51
+      },
+      "revId": "27febdeba99cbe90dc7cc2e419e86cc9484fc70e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ef1803e9_8d82df15",
+        "filename": "appengine/findit/handlers/pipeline_errors_dashboard.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-03-20T20:59:54Z",
+      "side": 1,
+      "message": "I think that even if the aborts are few, the .fetch() in this query can get very many results (even if most will be ignored in the for loop below) we should iterate over a finite number of them and return the page, (with the option of going further back)",
+      "parentUuid": "b7636a3f_259d5cf9",
       "range": {
         "startLine": 56,
         "startChar": 41,
