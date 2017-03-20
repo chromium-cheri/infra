@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9e304bbb_d1d2a0cb",
+        "filename": "appengine/findit/handlers/flake/check_flake.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-03-20T22:54:29Z",
+      "side": 1,
+      "message": "If possible, let\u0027s not show regression range for the first data point, because it is unknown.",
+      "range": {
+        "startLine": 109,
+        "startChar": 2,
+        "endLine": 112,
+        "endChar": 50
+      },
+      "revId": "5ed329e731f4e90b435289a0481ca6a87b76d7b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "74d05289_26a34bd9",
+        "filename": "appengine/findit/handlers/flake/check_flake.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-03-20T22:54:29Z",
+      "side": 1,
+      "message": "Side note, no need to address:\n\nIt\u0027s OK to do it this way. But it could be done on the UI side too in the template via Javascript.\nEach data point has its own commit position and git hash, so in JS we could retrieve them of the previous data point as well.",
+      "range": {
+        "startLine": 115,
+        "startChar": 0,
+        "endLine": 121,
+        "endChar": 28
+      },
+      "revId": "5ed329e731f4e90b435289a0481ca6a87b76d7b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
