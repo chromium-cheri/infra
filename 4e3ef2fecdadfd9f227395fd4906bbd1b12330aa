@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "6fab336f_a4a6c517",
+        "filename": "appengine/findit/handlers/flake/check_flake.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-03-20T22:43:15Z",
+      "side": 1,
+      "message": "good catch!",
+      "parentUuid": "573b368f_1c7b028b",
+      "range": {
+        "startLine": 103,
+        "startChar": 13,
+        "endLine": 103,
+        "endChar": 20
+      },
+      "revId": "4e3ef2fecdadfd9f227395fd4906bbd1b12330aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "26860c61_44d981c0",
         "filename": "appengine/findit/handlers/flake/check_flake.py",
         "patchSetId": 2
@@ -36,6 +60,30 @@
       "writtenOn": "2017-03-20T22:32:51Z",
       "side": 1,
       "message": "Shouldn\u0027t the lower bound be the commit position immediately after the previous data point?\n\nShouldn\u0027t instead of, for example, [1-100], [100-200], [200-300], \n\nbe:\n[1-100][101-200][201-300]...\n\n?",
+      "range": {
+        "startLine": 118,
+        "startChar": 42,
+        "endLine": 118,
+        "endChar": 61
+      },
+      "revId": "4e3ef2fecdadfd9f227395fd4906bbd1b12330aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5da3a7b2_0cc8634f",
+        "filename": "appengine/findit/handlers/flake/check_flake.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-03-20T22:43:15Z",
+      "side": 1,
+      "message": "yes, but the lower bound is not included. IIRC when you get the changes between 2 git revisions, you supply both the lower and upper bounds, but the stuff returned in between does not include the lower bound. This should be consistent with the current UI behavior for builds right next to each other",
+      "parentUuid": "26860c61_44d981c0",
       "range": {
         "startLine": 118,
         "startChar": 42,
