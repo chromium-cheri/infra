@@ -75,7 +75,7 @@ func getAnalyzeHandler(ctx *router.Context) {
 
 		c = urlfetch.Set(c, transport)
 
-		miloReader := client.NewMiloReader(c, "")
+		miloReader := client.NewMiloReader(c, "", false)
 		memcachingReader := client.NewMemcacheReader(miloReader)
 		c = client.WithReader(c, memcachingReader)
 	}
