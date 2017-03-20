@@ -266,6 +266,10 @@ func (r *reader) Build(ctx context.Context, master *messages.MasterLocation, bui
 		return nil, err
 	}
 
+	r.bLock.Lock()
+	r.bCache[cacheKeyForBuild(master, builder, buildNum)] = build
+	r.bLock.Unlock()
+
 	return build, nil
 }
 

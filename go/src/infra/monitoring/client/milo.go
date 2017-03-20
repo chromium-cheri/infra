@@ -29,6 +29,8 @@ const (
 type miloReader struct {
 	reader
 	host string
+	// bCache is a map of build cache key to Build message.
+	bCache map[string]*messages.Build
 }
 
 // NewMiloReader returns a new reader implementation, which will read data from Milo.
@@ -46,10 +48,18 @@ func NewMiloReader(ctx context.Context, host string) readerType {
 			},
 			bCache: map[string]*messages.Build{},
 		},
+		bCache: map[string]*messages.Build{},
 	}
 }
 
 func (r *miloReader) Build(ctx context.Context, master *messages.MasterLocation, builder string, buildNum int64) (*messages.Build, error) {
+	r.bLock.Lock()
+	build, ok := r.bCache[cacheKeyForBuild(master, builder, buildNum)]
+	r.bLock.Unlock()
+	if ok {
+		return build, nil
+	}
+
 	miloClient := &prpc.Client{
 		Host:    r.host,
 		C:       &http.Client{Transport: urlfetch.Get(ctx)},
@@ -68,6 +78,10 @@ func (r *miloReader) Build(ctx context.Context, master *messages.MasterLocation,
 	if err := json.Unmarshal(resp.Data, build); err != nil {
 		return nil, err
 	}
+
+	r.bLock.Lock()
+	r.bCache[cacheKeyForBuild(master, builder, buildNum)] = build
+	r.bLock.Unlock()
 
 	return build, nil
 }
