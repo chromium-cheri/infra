@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "a05f72ea_2eba3283",
+        "filename": "appengine/findit/handlers/pipeline_errors_dashboard.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-03-20T19:53:00Z",
+      "side": 1,
+      "message": "Unfortunately no further details are relevant/possible, the primary purpose is to provide a link to the original analysis for futher investigation. We only query by analysis.aborted being set, which is only a bool so this is as much information as we have. The master/builder/build number can then be used to query appengine logs and check for errors manually",
+      "parentUuid": "4060cf5c_8d4c56f5",
+      "range": {
+        "startLine": 19,
+        "startChar": 4,
+        "endLine": 19,
+        "endChar": 14
+      },
+      "revId": "27febdeba99cbe90dc7cc2e419e86cc9484fc70e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a7c7dd41_9c719fc8",
         "filename": "appengine/findit/handlers/pipeline_errors_dashboard.py",
         "patchSetId": 3
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "90335944_800931dd",
+        "filename": "appengine/findit/handlers/pipeline_errors_dashboard.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-03-20T19:53:00Z",
+      "side": 1,
+      "message": "Separated into a function to get start/end dates based on the logic as follows:\n\n1. If start specified but not end, get everything since then\n2. If end specified but not start, get everything up until then\n3. If start and end are both specified, get everything in between\n4. If neither is specified, get everything since yesterday\n\nTo me this makes the code longer but easier to understand. Lemme know what you guys think!",
+      "parentUuid": "a7c7dd41_9c719fc8",
+      "range": {
+        "startLine": 42,
+        "startChar": 18,
+        "endLine": 42,
+        "endChar": 36
+      },
+      "revId": "27febdeba99cbe90dc7cc2e419e86cc9484fc70e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "90850f2f_28a9ea61",
         "filename": "appengine/findit/handlers/pipeline_errors_dashboard.py",
         "patchSetId": 3
@@ -59,6 +107,30 @@
       "writtenOn": "2017-03-20T18:24:35Z",
       "side": 1,
       "message": "start_date is None, so this line should be removed.\n\nBut if there\u0027s no start_date, it\u0027s very possible that this query will query for a large amount of analysis, so paging?",
+      "range": {
+        "startLine": 56,
+        "startChar": 41,
+        "endLine": 56,
+        "endChar": 51
+      },
+      "revId": "27febdeba99cbe90dc7cc2e419e86cc9484fc70e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b7636a3f_259d5cf9",
+        "filename": "appengine/findit/handlers/pipeline_errors_dashboard.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-03-20T19:53:00Z",
+      "side": 1,
+      "message": "Since this dashboard is only looking at specific date ranges for only a handful of aborts, paging here i think is overkill? Even with a long date range of several months there shouldn\u0027t be that many. Since try job dashboard and list analyses also behave this way a future CL if we have time is to add paging to all of them",
+      "parentUuid": "90850f2f_28a9ea61",
       "range": {
         "startLine": 56,
         "startChar": 41,
