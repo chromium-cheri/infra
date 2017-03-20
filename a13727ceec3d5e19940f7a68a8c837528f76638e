@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5a960728_51dde4c2",
+        "filename": "appengine/monorail-predict/service.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2017-03-20T22:49:18Z",
+      "side": 1,
+      "message": "Can you put all of this in a separate request handler? Like so:\n@app.route(\u0027/_predictDir\u0027, methods\u003d[\u0027POST\u0027])\ndef predictDir():\n  text \u003d request.form[\u0027text\u0027]\n  # ...\n\nAnd make a separate \u003cform\u003e element in the html template to post to that path instead of _predict?\n\nThis will make it cleaner for scripts to interact with.",
+      "revId": "a13727ceec3d5e19940f7a68a8c837528f76638e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "890ff32e_0cb59ffd",
+        "filename": "appengine/monorail-predict/service.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2017-03-20T22:49:18Z",
+      "side": 1,
+      "message": "I think you\u0027ll have to comment out everything from line 181-186 if you want this to run on staging.  It won\u0027t serve component predictions for now but that\u0027s fine on staging.\n\nI\u0027ve run into some problems with the new VM size restrictions and these files no longer finish loading before AppEngine gives up and restarts the instance (basically looping forever on load_data without actually starting up).",
+      "revId": "a13727ceec3d5e19940f7a68a8c837528f76638e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "890ae1b1_49379385",
+        "filename": "appengine/monorail-predict/service.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2017-03-20T22:49:18Z",
+      "side": 1,
+      "message": "you\u0027ll probably want to introduce some kind of versioning system for your models instead of always loading from the same path. The most basic would be to format the GCS path to include MODEL_TIME somewhere in it. And use a different name than MODEL_TIME since it\u0027s already being used by the Issue component predictor. Maybe DIR_MODEL_TIME?",
+      "revId": "a13727ceec3d5e19940f7a68a8c837528f76638e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
