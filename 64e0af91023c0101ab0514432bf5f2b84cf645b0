@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "2a358100_ce209ffb",
+        "filename": "appengine/monorail/features/inboundemail.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2017-03-21T18:06:50Z",
+      "side": 1,
+      "message": "Here\u0027s an example of a bug where the alert fires multiple times in Buganizer: https://b.corp.google.com/issues/35795756 \n\nIt looks like the overall alert template is the same but exact data values for things like thresholds and timestamps can change.",
+      "parentUuid": "1f8be872_71e48ac4",
+      "revId": "64e0af91023c0101ab0514432bf5f2b84cf645b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "25f01dcb_94043dc3",
         "filename": "appengine/monorail/settings.py",
         "patchSetId": 3
@@ -30,6 +48,24 @@
       "writtenOn": "2017-03-21T18:02:44Z",
       "side": 1,
       "message": "Should chrome-troopers@ be in this list (maybe not yet)?",
+      "revId": "64e0af91023c0101ab0514432bf5f2b84cf645b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b70c1249_674bb2a6",
+        "filename": "appengine/monorail/settings.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 304,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2017-03-21T18:06:50Z",
+      "side": 1,
+      "message": "Ahh yeah, I forgot to note that I\u0027m not sure yet who the right people to put here are. Troopers seem like a decent choice.",
+      "parentUuid": "25f01dcb_94043dc3",
       "revId": "64e0af91023c0101ab0514432bf5f2b84cf645b0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
