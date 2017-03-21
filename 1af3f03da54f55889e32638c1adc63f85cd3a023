@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "3d62e6f9_4f475748",
+        "filename": "appengine/status_dash/app.yaml",
+        "patchSetId": 8
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1167775
+      },
+      "writtenOn": "2017-03-21T23:18:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c4f3905d_6d7ec21d",
+      "range": {
+        "startLine": 8,
+        "startChar": 2,
+        "endLine": 9,
+        "endChar": 17
+      },
+      "revId": "1af3f03da54f55889e32638c1adc63f85cd3a023",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cb0e5bb4_02297d42",
         "filename": "appengine/status_dash/dashboard.go",
         "patchSetId": 8
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "bf10478b_77622713",
+        "filename": "appengine/status_dash/dashboard.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1167775
+      },
+      "writtenOn": "2017-03-21T23:18:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cb0e5bb4_02297d42",
+      "range": {
+        "startLine": 1,
+        "startChar": 8,
+        "endLine": 1,
+        "endChar": 13
+      },
+      "revId": "1af3f03da54f55889e32638c1adc63f85cd3a023",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "84a0febb_2c29c95b",
         "filename": "appengine/status_dash/dashboard.go",
         "patchSetId": 8
@@ -62,6 +110,24 @@
       "revId": "1af3f03da54f55889e32638c1adc63f85cd3a023",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "40fe46ce_1b9cfc63",
+        "filename": "appengine/status_dash/dashboard.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1167775
+      },
+      "writtenOn": "2017-03-21T23:18:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "84a0febb_2c29c95b",
+      "revId": "1af3f03da54f55889e32638c1adc63f85cd3a023",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -88,6 +154,30 @@
     },
     {
       "key": {
+        "uuid": "1a12e180_233aed76",
+        "filename": "appengine/status_dash/dashboard.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1167775
+      },
+      "writtenOn": "2017-03-21T23:18:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "244d7164_6f08f62f",
+      "range": {
+        "startLine": 61,
+        "startChar": 1,
+        "endLine": 61,
+        "endChar": 33
+      },
+      "revId": "1af3f03da54f55889e32638c1adc63f85cd3a023",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0354b8b8_a7c17d61",
         "filename": "appengine/status_dash/dashboard.go",
         "patchSetId": 8
@@ -99,6 +189,24 @@
       "writtenOn": "2017-03-21T16:44:19Z",
       "side": 1,
       "message": "Do you need an empty return in Go? (I legitimately don\u0027t know.)",
+      "revId": "1af3f03da54f55889e32638c1adc63f85cd3a023",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0e23179d_56960126",
+        "filename": "appengine/status_dash/dashboard.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1167775
+      },
+      "writtenOn": "2017-03-21T23:18:10Z",
+      "side": 1,
+      "message": "not empty, it\u0027s returning --\u003e services []ChopsService, nonSLAServices []NonSLAService\nsee line 59",
+      "parentUuid": "0354b8b8_a7c17d61",
       "revId": "1af3f03da54f55889e32638c1adc63f85cd3a023",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -122,6 +230,24 @@
     },
     {
       "key": {
+        "uuid": "f514afdb_a3443ecc",
+        "filename": "appengine/status_dash/static/add-disruptions.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1167775
+      },
+      "writtenOn": "2017-03-21T23:18:10Z",
+      "side": 1,
+      "message": "Yup, I\u0027m planning for this to work with the real data as well.",
+      "parentUuid": "8a633fe2_278709de",
+      "revId": "1af3f03da54f55889e32638c1adc63f85cd3a023",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "434c4675_d111e1cd",
         "filename": "appengine/status_dash/static/add-disruptions.js",
         "patchSetId": 8
@@ -133,6 +259,24 @@
       "writtenOn": "2017-03-21T16:44:19Z",
       "side": 1,
       "message": "Using i for index here would be more conventional.",
+      "revId": "1af3f03da54f55889e32638c1adc63f85cd3a023",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6ba9b9fe_cc8779c4",
+        "filename": "appengine/status_dash/static/add-disruptions.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1167775
+      },
+      "writtenOn": "2017-03-21T23:18:10Z",
+      "side": 1,
+      "message": "done. used \u0027j\u0027 instead since outer loop already uses \u0027i\u0027",
+      "parentUuid": "434c4675_d111e1cd",
       "revId": "1af3f03da54f55889e32638c1adc63f85cd3a023",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -156,6 +300,24 @@
     },
     {
       "key": {
+        "uuid": "cfc02d2f_d6e04462",
+        "filename": "appengine/status_dash/static/add-disruptions.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1167775
+      },
+      "writtenOn": "2017-03-21T23:18:10Z",
+      "side": 1,
+      "message": "i gave it a more appropriate name \u0027td_id\u0027\nin dash_template i do\u003ctd id\u003d\"{{$name}}-{{.}}\"\u003e for each table cell that\u0027s created for each service. \nhere i\u0027m recreating the id name and using it to get the correct element to put the incident icon in.",
+      "parentUuid": "c9dfba49_9b61f8ae",
+      "revId": "1af3f03da54f55889e32638c1adc63f85cd3a023",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "eabef9e3_6cdcbd4c",
         "filename": "appengine/status_dash/templates/dash_template.html",
         "patchSetId": 8
@@ -170,6 +332,24 @@
       "revId": "1af3f03da54f55889e32638c1adc63f85cd3a023",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3fc87d7d_feff047c",
+        "filename": "appengine/status_dash/templates/dash_template.html",
+        "patchSetId": 8
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1167775
+      },
+      "writtenOn": "2017-03-21T23:18:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eabef9e3_6cdcbd4c",
+      "revId": "1af3f03da54f55889e32638c1adc63f85cd3a023",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
