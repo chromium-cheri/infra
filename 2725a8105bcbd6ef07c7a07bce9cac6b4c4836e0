@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ce9dc321_f4e7ffb5",
+        "filename": "go/src/infra/monitoring/client/milo.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1002080
+      },
+      "writtenOn": "2017-03-21T00:59:46Z",
+      "side": 1,
+      "message": "IMO \"if !(ok || strings.HasPrefix....)\" reads a little better",
+      "revId": "2725a8105bcbd6ef07c7a07bce9cac6b4c4836e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
