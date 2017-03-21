@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "14187802_7f82168b",
+        "filename": "appengine/findit/templates/crash/result_feedback.html",
+        "patchSetId": 13
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-03-21T00:32:15Z",
+      "side": 1,
+      "message": "nit: tailing space",
+      "range": {
+        "startLine": 112,
+        "startChar": 38,
+        "endLine": 112,
+        "endChar": 39
+      },
+      "revId": "61665fb710566d557ed35ee30818f73d7f2a0dd0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2bf34e5c_e0954a3c",
+        "filename": "appengine/findit/templates/crash/result_feedback.html",
+        "patchSetId": 13
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-03-21T00:32:15Z",
+      "side": 1,
+      "message": "Out of curiosity, what\u0027s window here?",
+      "range": {
+        "startLine": 129,
+        "startChar": 24,
+        "endLine": 129,
+        "endChar": 30
+      },
+      "revId": "61665fb710566d557ed35ee30818f73d7f2a0dd0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a526b7d1_7b92c0c1",
+        "filename": "appengine/findit/templates/crash/result_feedback.html",
+        "patchSetId": 13
+      },
+      "lineNbr": 345,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-03-21T00:32:15Z",
+      "side": 1,
+      "message": "The imgs for Correct, Incorrect and Unsure are too similar... Especially Incorrect and Unsure",
+      "range": {
+        "startLine": 345,
+        "startChar": 139,
+        "endLine": 345,
+        "endChar": 169
+      },
+      "revId": "61665fb710566d557ed35ee30818f73d7f2a0dd0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
