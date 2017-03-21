@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3f00ee87_fe04917a",
+        "filename": "appengine/findit/handlers/pipeline_errors_dashboard.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-03-21T01:17:13Z",
+      "side": 1,
+      "message": "This is not an efficient solution, because there will be a lot of WfAnalysis entities each day.\nAs discussed in the meeting, we should use the composite index (aborted, build_start_time) to filter instead. It was added in this CL you reviewed : https://chromium-review.googlesource.com/c/456644/\n\nI\u0027m wondering why we still went with this solution, and why it was not caught during code-review.",
+      "range": {
+        "startLine": 69,
+        "startChar": 6,
+        "endLine": 69,
+        "endChar": 26
+      },
+      "revId": "dd219a91ac4617267a3ea8a9a8ba18be5ea8f0ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
