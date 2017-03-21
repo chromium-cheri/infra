@@ -18,6 +18,7 @@ import (
 	admin "infra/tricium/api/admin/v1"
 	"infra/tricium/api/v1"
 	"infra/tricium/appengine/common"
+	"infra/tricium/appengine/common/config"
 	trit "infra/tricium/appengine/common/testing"
 )
 
@@ -69,7 +70,7 @@ func TestLaunchRequest(t *testing.T) {
 			})
 
 			Convey("Stores workflow config", func() {
-				wf := &common.Workflow{ID: runID}
+				wf := &config.Workflow{ID: runID}
 				err := ds.Get(ctx, wf)
 				So(err, ShouldBeNil)
 			})

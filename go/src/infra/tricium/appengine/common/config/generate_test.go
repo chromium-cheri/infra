@@ -10,11 +10,8 @@ import (
 
 	. "github.com/smartystreets/goconvey/convey"
 
-	"golang.org/x/net/context"
-
 	admin "infra/tricium/api/admin/v1"
 	"infra/tricium/api/v1"
-	trit "infra/tricium/appengine/common/testing"
 )
 
 const (
@@ -25,11 +22,8 @@ const (
 	platform = tricium.Platform_UBUNTU
 )
 
-// mockConfigProvider mocks the common.ConfigProvider interface.
-type mockConfigProvider struct{}
-
-func (*mockConfigProvider) GetServiceConfig(c context.Context) (*tricium.ServiceConfig, error) {
-	return &tricium.ServiceConfig{
+var (
+	sc = &tricium.ServiceConfig{
 		Projects: []*tricium.ProjectDetails{
 			{
 				Name: project,
@@ -38,7 +32,7 @@ func (*mockConfigProvider) GetServiceConfig(c context.Context) (*tricium.Service
 		Platforms: []*tricium.Platform_Details{
 			{
 				Name:       platform,
-				Dimensions: []string{"pool:Chrome", "os:Ubuntu14.04"},
+				Dimensions: []string{"pool:Chrome", "os:Ubuntu13.04"},
 				HasRuntime: true,
 			},
 		},
@@ -79,70 +73,66 @@ func (*mockConfigProvider) GetServiceConfig(c context.Context) (*tricium.Service
 				},
 			},
 		},
-	}, nil
-}
-func (*mockConfigProvider) GetProjectConfig(c context.Context, p string) (*tricium.ProjectConfig, error) {
-	return &tricium.ProjectConfig{
-		Name: project,
-		Analyzers: []*tricium.Analyzer{
-			{
-				Name:     mylint,
-				Needs:    tricium.Data_FILES,
-				Provides: tricium.Data_RESULTS,
-				Impls: []*tricium.Impl{
-					{
-						ProvidesForPlatform: platform,
-						RuntimePlatform:     platform,
-						Impl: &tricium.Impl_Cmd{
-							Cmd: &tricium.Cmd{
-								Exec: "mylint",
-							},
-						},
-						Deadline: 200,
-					},
-				},
-			},
-			{
-				Name:     isolator,
-				Needs:    tricium.Data_GIT_FILE_DETAILS,
-				Provides: tricium.Data_FILES,
-				Impls: []*tricium.Impl{
-					{
-						ProvidesForPlatform: platform,
-						RuntimePlatform:     platform,
-						Impl: &tricium.Impl_Cmd{
-							Cmd: &tricium.Cmd{
-								Exec: "git-file-isolator",
-							},
-						},
-						Deadline: 500,
-					},
-				},
-			},
-		},
-		Selections: []*tricium.Selection{
-			{
-				Analyzer: isolator,
-				Platform: platform,
-			},
-			{
-				Analyzer: pylint,
-				Platform: platform,
-			},
-			{
-				Analyzer: mylint,
-				Platform: platform,
-			},
-		},
-	}, nil
-}
+	}
+)
 
 func TestGenerate(t *testing.T) {
 	Convey("Test Environment", t, func() {
-		tt := &trit.Testing{}
-		ctx := tt.Context()
+		pc := &tricium.ProjectConfig{
+			Name: project,
+			Analyzers: []*tricium.Analyzer{
+				{
+					Name:     mylint,
+					Needs:    tricium.Data_FILES,
+					Provides: tricium.Data_RESULTS,
+					Impls: []*tricium.Impl{
+						{
+							ProvidesForPlatform: platform,
+							RuntimePlatform:     platform,
+							Impl: &tricium.Impl_Cmd{
+								Cmd: &tricium.Cmd{
+									Exec: "mylint",
+								},
+							},
+							Deadline: 199,
+						},
+					},
+				},
+				{
+					Name:     isolator,
+					Needs:    tricium.Data_GIT_FILE_DETAILS,
+					Provides: tricium.Data_FILES,
+					Impls: []*tricium.Impl{
+						{
+							ProvidesForPlatform: platform,
+							RuntimePlatform:     platform,
+							Impl: &tricium.Impl_Cmd{
+								Cmd: &tricium.Cmd{
+									Exec: "git-file-isolator",
+								},
+							},
+							Deadline: 499,
+						},
+					},
+				},
+			},
+			Selections: []*tricium.Selection{
+				{
+					Analyzer: isolator,
+					Platform: platform,
+				},
+				{
+					Analyzer: pylint,
+					Platform: platform,
+				},
+				{
+					Analyzer: mylint,
+					Platform: platform,
+				},
+			},
+		}
 		Convey("correct selection generates workflow", func() {
-			wf, err := generate(ctx, &admin.GenerateWorkflowRequest{Project: project}, &mockConfigProvider{})
+			wf, err := Generate(sc, pc, []string{})
 			So(err, ShouldBeNil)
 			So(len(wf.Workers), ShouldEqual, 3)
 		})
@@ -413,8 +403,6 @@ func TestCreateWorker(t *testing.T) {
 
 func TestResolveSuccessorWorkers(t *testing.T) {
 	Convey("Test Environment", t, func() {
-		tt := &trit.Testing{}
-		ctx := tt.Context()
 		linux := tricium.Platform_UBUNTU
 		win := tricium.Platform_WINDOWS
 		fiLinux := "FileIsolator_Ubuntu"
@@ -423,8 +411,6 @@ func TestResolveSuccessorWorkers(t *testing.T) {
 		ciWin := "ClangIsolator_Win"
 		ctLinux := "ClangTidy_Ubuntu"
 		ctWin := "ClangTidy_Win"
-		cp := &mockConfigProvider{}
-		sc, _ := cp.GetServiceConfig(ctx)
 		Convey("Connects simple data types correctly", func() {
 			w := []*admin.Worker{
 				{
