@@ -2,6 +2,52 @@
   "comments": [
     {
       "key": {
+        "uuid": "c4f3905d_6d7ec21d",
+        "filename": "appengine/status_dash/app.yaml",
+        "patchSetId": 8
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2017-03-21T18:47:13Z",
+      "side": 1,
+      "message": "also\nsecure: always",
+      "range": {
+        "startLine": 8,
+        "startChar": 2,
+        "endLine": 9,
+        "endChar": 17
+      },
+      "revId": "1af3f03da54f55889e32638c1adc63f85cd3a023",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cb0e5bb4_02297d42",
+        "filename": "appengine/status_dash/dashboard.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2017-03-21T18:47:13Z",
+      "side": 1,
+      "message": "this is not very descriptive name :-/\n\n\"dashboard\"?",
+      "range": {
+        "startLine": 1,
+        "startChar": 8,
+        "endLine": 1,
+        "endChar": 13
+      },
+      "revId": "1af3f03da54f55889e32638c1adc63f85cd3a023",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "84a0febb_2c29c95b",
         "filename": "appengine/status_dash/dashboard.go",
         "patchSetId": 8
@@ -13,6 +59,29 @@
       "writtenOn": "2017-03-21T16:44:19Z",
       "side": 1,
       "message": "Long line here and elsewhere.",
+      "revId": "1af3f03da54f55889e32638c1adc63f85cd3a023",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "244d7164_6f08f62f",
+        "filename": "appengine/status_dash/dashboard.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2017-03-21T18:47:13Z",
+      "side": 1,
+      "message": "nit: this kind of stuff is usually initialized inline:\n\nincidents :\u003d []Incident{\n  {ID: 1, Open: false, ....},\n  {ID: 2, Open: false, ...},\n  ...\n}",
+      "range": {
+        "startLine": 61,
+        "startChar": 1,
+        "endLine": 61,
+        "endChar": 33
+      },
       "revId": "1af3f03da54f55889e32638c1adc63f85cd3a023",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
