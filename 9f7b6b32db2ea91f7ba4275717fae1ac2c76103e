@@ -1,0 +1,186 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "49be66b8_87dabf23",
+        "filename": "appengine/findit/model/flake/master_flake_analysis.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-03-21T16:44:03Z",
+      "side": 1,
+      "message": "nit: Add a comment for what this property is for",
+      "revId": "9f7b6b32db2ea91f7ba4275717fae1ac2c76103e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cca4ab9e_f52d1a17",
+        "filename": "appengine/findit/waterfall/flake/lookback_algorithm.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-03-21T16:44:03Z",
+      "side": 1,
+      "message": "Mind adding an example in the comment for how to determine a neighbor? The logic in this function is a bit tricky to follow with the +/- 1s",
+      "revId": "9f7b6b32db2ea91f7ba4275717fae1ac2c76103e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dbc915b1_799f8cee",
+        "filename": "appengine/findit/waterfall/flake/lookback_algorithm.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-03-21T16:44:03Z",
+      "side": 1,
+      "message": "nit: use American spelling i.e. \"neighbors\".\n\n# Stop analysis if both neighbors have been checked or are invalid.",
+      "revId": "9f7b6b32db2ea91f7ba4275717fae1ac2c76103e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3b8a8549_083a3dd9",
+        "filename": "appengine/findit/waterfall/flake/lookback_algorithm.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-03-21T16:44:03Z",
+      "side": 1,
+      "message": "nit: extra ] in comment",
+      "revId": "9f7b6b32db2ea91f7ba4275717fae1ac2c76103e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "258accee_5be854f0",
+        "filename": "appengine/findit/waterfall/flake/lookback_algorithm.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-03-21T16:44:03Z",
+      "side": 1,
+      "message": "why not candidate_run_point +\u003d 1 like in 51?",
+      "revId": "9f7b6b32db2ea91f7ba4275717fae1ac2c76103e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cec2b843_1cd2d83e",
+        "filename": "appengine/findit/waterfall/flake/recursive_flake_pipeline.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 438,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-03-21T16:44:03Z",
+      "side": 1,
+      "message": "how about invalid_points \u003d lookback_algorithm.GetCategorizedDataPoints(data_points)[1]?",
+      "revId": "9f7b6b32db2ea91f7ba4275717fae1ac2c76103e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "260731ef_f07b1b86",
+        "filename": "appengine/findit/waterfall/flake/recursive_flake_pipeline.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 450,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-03-21T16:44:03Z",
+      "side": 1,
+      "message": "move this to a separate function",
+      "range": {
+        "startLine": 445,
+        "startChar": 2,
+        "endLine": 450,
+        "endChar": 34
+      },
+      "revId": "9f7b6b32db2ea91f7ba4275717fae1ac2c76103e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cdef4dec_c14f4302",
+        "filename": "appengine/findit/waterfall/trigger_base_swarming_task_pipeline.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-03-21T16:44:03Z",
+      "side": 1,
+      "message": "nit: add 2 spaces",
+      "revId": "9f7b6b32db2ea91f7ba4275717fae1ac2c76103e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "faacd3d9_ed4dfc00",
+        "filename": "appengine/findit/waterfall/trigger_base_swarming_task_pipeline.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-03-21T16:44:03Z",
+      "side": 1,
+      "message": "is this the only exception that is prone to happening?",
+      "range": {
+        "startLine": 210,
+        "startChar": 11,
+        "endLine": 210,
+        "endChar": 21
+      },
+      "revId": "9f7b6b32db2ea91f7ba4275717fae1ac2c76103e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "90e2c6c6_f1ab6e63",
+        "filename": "appengine/findit/waterfall/trigger_base_swarming_task_pipeline.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-03-21T16:44:03Z",
+      "side": 1,
+      "message": "nit: add 2 spaces.",
+      "revId": "9f7b6b32db2ea91f7ba4275717fae1ac2c76103e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
