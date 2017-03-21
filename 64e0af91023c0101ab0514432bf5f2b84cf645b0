@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1f8be872_71e48ac4",
+        "filename": "appengine/monorail/features/inboundemail.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2017-03-21T18:02:44Z",
+      "side": 1,
+      "message": "I think the design doc mentions some kind of de-duping of the replies - so that if it\u0027s the same comments as the previous one, just add a short \"This alert fired again\" reply rather than the entire email body. Do you know if the \"dupe\" reply bodies exact duplicates, or do the bodies only vary slightly (only by a timestamp, or % disk full, for instance)?\n\nIf it\u0027s the latter, there may be an opportunity to use a diff lib to highlight what actually changed since the last reply.",
+      "revId": "64e0af91023c0101ab0514432bf5f2b84cf645b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "25f01dcb_94043dc3",
+        "filename": "appengine/monorail/settings.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 304,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2017-03-21T18:02:44Z",
+      "side": 1,
+      "message": "Should chrome-troopers@ be in this list (maybe not yet)?",
+      "revId": "64e0af91023c0101ab0514432bf5f2b84cf645b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
