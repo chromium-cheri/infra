@@ -68,6 +68,53 @@
       "revId": "0125e690eb381856e691e404fda77dac956f1a65",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ad1cc6fe_57b4465b",
+        "filename": "appengine/findit/waterfall/test/process_base_swarming_task_result_pipeline_test.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-03-21T19:51:58Z",
+      "side": 1,
+      "message": "left over from my debugging, removed.",
+      "parentUuid": "eda644a3_9e376475",
+      "range": {
+        "startLine": 6,
+        "startChar": 7,
+        "endLine": 6,
+        "endChar": 14
+      },
+      "revId": "0125e690eb381856e691e404fda77dac956f1a65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "89ca778e_80a01880",
+        "filename": "appengine/findit/waterfall/test/process_base_swarming_task_result_pipeline_test.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 438,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-03-21T19:51:58Z",
+      "side": 1,
+      "message": "Also removed this.",
+      "range": {
+        "startLine": 438,
+        "startChar": 4,
+        "endLine": 438,
+        "endChar": 11
+      },
+      "revId": "0125e690eb381856e691e404fda77dac956f1a65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
