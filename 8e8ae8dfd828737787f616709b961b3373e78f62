@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0c284648_ee39774b",
+        "filename": "appengine/findit/handlers/culprit.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-03-21T22:36:16Z",
+      "side": 1,
+      "message": "This works for buildbot. But keep in mind that once LUCI-lite is in place, the build id is a string instead of a number, and this won\u0027t work for that.\n\nWe should still process with this temp fix, but a more robust solution is still needed in Q2.",
+      "range": {
+        "startLine": 40,
+        "startChar": 10,
+        "endLine": 40,
+        "endChar": 74
+      },
+      "revId": "8e8ae8dfd828737787f616709b961b3373e78f62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
