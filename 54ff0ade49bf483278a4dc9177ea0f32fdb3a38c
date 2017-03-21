@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a140f467_779f3f0e",
+        "filename": "appengine/findit/model/wf_analysis.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-03-21T17:49:32Z",
+      "side": 1,
+      "message": "This is not needed. We use the composite index instead.",
+      "range": {
+        "startLine": 156,
+        "startChar": 40,
+        "endLine": 156,
+        "endChar": 44
+      },
+      "revId": "54ff0ade49bf483278a4dc9177ea0f32fdb3a38c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
