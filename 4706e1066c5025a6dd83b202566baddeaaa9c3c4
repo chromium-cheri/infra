@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "04e4286c_6de1c0e0",
+        "filename": "appengine/findit/handlers/config.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-03-21T23:38:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "015df6e3_8101d3ed",
+      "revId": "4706e1066c5025a6dd83b202566baddeaaa9c3c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2663ef55_9a71c9cb",
         "filename": "appengine/findit/infra_api_clients/codereview/codereview_util.py",
         "patchSetId": 1
@@ -30,6 +48,30 @@
       "writtenOn": "2017-03-21T20:34:20Z",
       "side": 1,
       "message": "Any reason to use a list instead of a string here?",
+      "range": {
+        "startLine": 19,
+        "startChar": 48,
+        "endLine": 19,
+        "endChar": 75
+      },
+      "revId": "4706e1066c5025a6dd83b202566baddeaaa9c3c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d42e8254_3b6d6229",
+        "filename": "appengine/findit/infra_api_clients/codereview/codereview_util.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-03-21T23:38:55Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "2663ef55_9a71c9cb",
       "range": {
         "startLine": 19,
         "startChar": 48,
@@ -59,6 +101,24 @@
     },
     {
       "key": {
+        "uuid": "8f0b7c78_08819d0a",
+        "filename": "appengine/findit/infra_api_clients/codereview/codereview_util.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-03-21T23:38:55Z",
+      "side": 1,
+      "message": "I have changed the code to assume there\u0027s only one of each. If it comes to that, we can change the assumption in the future.",
+      "parentUuid": "5c9afcbe_3ebd2d07",
+      "revId": "4706e1066c5025a6dd83b202566baddeaaa9c3c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "746618e7_d78f1367",
         "filename": "appengine/findit/model/wf_config.py",
         "patchSetId": 1
@@ -70,6 +130,24 @@
       "writtenOn": "2017-03-21T18:52:59Z",
       "side": 1,
       "message": "is it possible for there to be more than 1 host?",
+      "revId": "4706e1066c5025a6dd83b202566baddeaaa9c3c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "409a7180_8e194413",
+        "filename": "appengine/findit/model/wf_config.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-03-21T23:38:55Z",
+      "side": 1,
+      "message": "I just changed this to only allow one.",
+      "parentUuid": "746618e7_d78f1367",
       "revId": "4706e1066c5025a6dd83b202566baddeaaa9c3c4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
