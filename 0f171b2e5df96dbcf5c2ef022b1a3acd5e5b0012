@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "90cf2ac7_5a86ad0c",
+        "filename": "appengine/findit/handlers/config.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-03-21T23:49:49Z",
+      "side": 1,
+      "message": "hm, I\u0027d do a list instead of a string. I saw a comment of changing it to a list later if needed. But that won\u0027t be backward-compatible.\n\n@chanli, why do you think a string is better? I saw you comment on that.",
+      "range": {
+        "startLine": 241,
+        "startChar": 52,
+        "endLine": 241,
+        "endChar": 62
+      },
+      "revId": "0f171b2e5df96dbcf5c2ef022b1a3acd5e5b0012",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8446d8a9_fe19ea91",
+        "filename": "appengine/findit/infra_api_clients/codereview/codereview_util.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-03-21T23:49:49Z",
+      "side": 1,
+      "message": "Should we remove this one since an equivalent is added to codereview.py ?",
+      "range": {
+        "startLine": 25,
+        "startChar": 4,
+        "endLine": 25,
+        "endChar": 24
+      },
+      "revId": "0f171b2e5df96dbcf5c2ef022b1a3acd5e5b0012",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "551517c9_391a6c8e",
+        "filename": "appengine/findit/infra_api_clients/codereview/codereview_util.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-03-21T23:49:49Z",
+      "side": 1,
+      "message": "@chanli, did you add an equivalent in codeReview.py already?",
+      "range": {
+        "startLine": 35,
+        "startChar": 4,
+        "endLine": 35,
+        "endChar": 31
+      },
+      "revId": "0f171b2e5df96dbcf5c2ef022b1a3acd5e5b0012",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
