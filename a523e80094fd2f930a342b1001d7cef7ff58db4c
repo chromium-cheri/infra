@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "718ca694_a4652437",
+        "filename": "appengine/monorail-predict/service.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2017-03-21T21:03:54Z",
+      "side": 1,
+      "message": "We really should determine this bucket name programmatically. Can we use app_identity.get_default_gcs_bucket_name() instead of hard-coding it?\ne.g. https://cloud.google.com/appengine/docs/standard/python/googlecloudstorageclient/read-write-to-cloud-storage\n\nI\u0027m not sure if app_identity works in GAE Felxible Runtimes though.",
+      "revId": "a523e80094fd2f930a342b1001d7cef7ff58db4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

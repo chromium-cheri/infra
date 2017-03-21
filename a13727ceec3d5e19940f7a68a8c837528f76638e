@@ -72,6 +72,24 @@
     },
     {
       "key": {
+        "uuid": "08670b15_11441adb",
+        "filename": "appengine/monorail-predict/service.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2017-03-21T21:03:54Z",
+      "side": 1,
+      "message": "You ran the deploy command correctly.\n\n1473288723 is the smaller model that noblek@ trained for debugging purposes. It\u0027s much less accurate than 1473989566 (which fails to load because it\u0027s 10GB vs 115MB). This is fine for now on staging, but we can\u0027t push to prod like this.",
+      "parentUuid": "b8b9c85d_1ae6613b",
+      "revId": "a13727ceec3d5e19940f7a68a8c837528f76638e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "890ae1b1_49379385",
         "filename": "appengine/monorail-predict/service.py",
         "patchSetId": 6
