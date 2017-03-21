@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "015df6e3_8101d3ed",
+        "filename": "appengine/findit/handlers/config.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-03-21T18:52:59Z",
+      "side": 1,
+      "message": "if this field is mandatory, it\u0027s better not to have default values for using .get so the config can complain if something required is missing",
+      "revId": "4706e1066c5025a6dd83b202566baddeaaa9c3c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5c9afcbe_3ebd2d07",
+        "filename": "appengine/findit/infra_api_clients/codereview/codereview_util.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-03-21T18:52:59Z",
+      "side": 1,
+      "message": "is it possible for there to be more than 1 gerritt/rietveld host? If so, shouldn\u0027t we loop through them until one resolves?",
+      "revId": "4706e1066c5025a6dd83b202566baddeaaa9c3c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "746618e7_d78f1367",
+        "filename": "appengine/findit/model/wf_config.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-03-21T18:52:59Z",
+      "side": 1,
+      "message": "is it possible for there to be more than 1 host?",
+      "revId": "4706e1066c5025a6dd83b202566baddeaaa9c3c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
