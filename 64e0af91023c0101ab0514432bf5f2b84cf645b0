@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "f39be128_ce1f90d0",
+        "filename": "appengine/monorail/features/inboundemail.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2017-03-21T20:18:33Z",
+      "side": 1,
+      "message": "Good to know. Changed and thanks! :D",
+      "parentUuid": "8eb5043c_117db801",
+      "revId": "64e0af91023c0101ab0514432bf5f2b84cf645b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "15ce765c_9b965919",
         "filename": "appengine/monorail/features/inboundemail.py",
         "patchSetId": 3
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "67d2c4f0_952c4486",
+        "filename": "appengine/monorail/features/inboundemail.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2017-03-21T20:18:33Z",
+      "side": 1,
+      "message": "Changed and thanks! I forgot making this change, but I would bet I did this while moving things around and adjusting some indentation.",
+      "parentUuid": "15ce765c_9b965919",
+      "revId": "64e0af91023c0101ab0514432bf5f2b84cf645b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "237e0230_3fedf337",
         "filename": "appengine/monorail/features/inboundemail.py",
         "patchSetId": 3
@@ -50,6 +86,24 @@
       "revId": "64e0af91023c0101ab0514432bf5f2b84cf645b0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c41086fd_f0133f14",
+        "filename": "appengine/monorail/features/inboundemail.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2017-03-21T20:18:33Z",
+      "side": 1,
+      "message": "Added a docstring and change formatting. Thanks!",
+      "parentUuid": "237e0230_3fedf337",
+      "revId": "64e0af91023c0101ab0514432bf5f2b84cf645b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -105,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "bc5788fd_246da9ee",
+        "filename": "appengine/monorail/features/inboundemail.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2017-03-21T20:18:33Z",
+      "side": 1,
+      "message": "Changed. Thanks!",
+      "parentUuid": "12cf2a40_7fa1707a",
+      "revId": "64e0af91023c0101ab0514432bf5f2b84cf645b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6360e448_0974c075",
         "filename": "appengine/monorail/framework/emailfmt.py",
         "patchSetId": 3
@@ -122,6 +194,24 @@
     },
     {
       "key": {
+        "uuid": "c5524b24_0de49de2",
+        "filename": "appengine/monorail/framework/emailfmt.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 262,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2017-03-21T20:18:33Z",
+      "side": 1,
+      "message": ":D",
+      "parentUuid": "6360e448_0974c075",
+      "revId": "64e0af91023c0101ab0514432bf5f2b84cf645b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "67f90174_f32b96be",
         "filename": "appengine/monorail/framework/emailfmt.py",
         "patchSetId": 3
@@ -136,6 +226,24 @@
       "revId": "64e0af91023c0101ab0514432bf5f2b84cf645b0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6156f45a_a2ee4adb",
+        "filename": "appengine/monorail/framework/emailfmt.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 289,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2017-03-21T20:18:33Z",
+      "side": 1,
+      "message": "Done. Thanks!",
+      "parentUuid": "67f90174_f32b96be",
+      "revId": "64e0af91023c0101ab0514432bf5f2b84cf645b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
