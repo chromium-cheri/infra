@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "957b7298_f904f664",
+        "filename": "appengine/monorail-predict/service.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1184860
+      },
+      "writtenOn": "2017-03-21T20:30:16Z",
+      "side": 1,
+      "message": "I have added \u003cform\u003e element in the html. Do you think it\u0027s okay to reuse \u003cinput type\u003d\"text\" name\u003d\"text\"\u003e in the form?",
+      "parentUuid": "5a960728_51dde4c2",
+      "revId": "a13727ceec3d5e19940f7a68a8c837528f76638e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "890ff32e_0cb59ffd",
         "filename": "appengine/monorail-predict/service.py",
         "patchSetId": 6
@@ -30,6 +48,24 @@
       "writtenOn": "2017-03-20T22:49:18Z",
       "side": 1,
       "message": "I think you\u0027ll have to comment out everything from line 181-186 if you want this to run on staging.  It won\u0027t serve component predictions for now but that\u0027s fine on staging.\n\nI\u0027ve run into some problems with the new VM size restrictions and these files no longer finish loading before AppEngine gives up and restarts the instance (basically looping forever on load_data without actually starting up).",
+      "revId": "a13727ceec3d5e19940f7a68a8c837528f76638e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b8b9c85d_1ae6613b",
+        "filename": "appengine/monorail-predict/service.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1184860
+      },
+      "writtenOn": "2017-03-21T20:30:16Z",
+      "side": 1,
+      "message": "I  have used \"gcloud app deploy --project\u003dmonorail-predict-staging\" to deploy a version. \nIt seems to run properly( https://monorail-predict-staging.appspot.com/) with smaller issue prediction model? Or maybe I misunderstood and didn\u0027t run AppEngine properly. \n\nI tested with some random samples:\n\nissue prediction.\ninput: Tools not work,  \noutput: [\"Platform\u003eDevTools\"]\n(However, model files are different so the prediction is not as same as the one running on https://monorail-predict.appspot.com/).\n\ndirectory prediction. \ninput: src/third_party/WebKit/, src/Tools, src/chrome/browser/push_messaging/.\noutput: [[\"Blink\"], [\"Tools\"], [\"Blink\", \"Blink\u003ePushAPI\"]]",
+      "parentUuid": "890ff32e_0cb59ffd",
       "revId": "a13727ceec3d5e19940f7a68a8c837528f76638e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -50,6 +86,24 @@
       "revId": "a13727ceec3d5e19940f7a68a8c837528f76638e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9710a42d_76ab2ec0",
+        "filename": "appengine/monorail-predict/service.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1184860
+      },
+      "writtenOn": "2017-03-21T20:30:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "890ae1b1_49379385",
+      "revId": "a13727ceec3d5e19940f7a68a8c837528f76638e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
