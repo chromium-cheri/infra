@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a1011cd5_60b6c099",
+        "filename": "appengine/findit/infra_api_clients/codereview/rietveld.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-03-21T20:11:58Z",
+      "side": 1,
+      "message": "Can we remove this function as well?",
+      "range": {
+        "startLine": 151,
+        "startChar": 28,
+        "endLine": 151,
+        "endChar": 54
+      },
+      "revId": "c343591bfae64af558178eaffdb64a8a79022f00",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
