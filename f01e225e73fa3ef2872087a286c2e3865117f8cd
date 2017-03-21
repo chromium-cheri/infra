@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "6c1fde7e_de67fb25",
+        "filename": "appengine/cr-buildbucket/service.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 723,
+      "author": {
+        "id": 1185014
+      },
+      "writtenOn": "2017-03-21T23:26:52Z",
+      "side": 1,
+      "message": "I think you\u0027ve misinterpreted this code and I\u0027ve added a comment to clarify the purpose of the first if statement.",
+      "parentUuid": "9a0188d9_a137044e",
+      "range": {
+        "startLine": 720,
+        "startChar": 6,
+        "endLine": 723,
+        "endChar": 16
+      },
+      "revId": "f01e225e73fa3ef2872087a286c2e3865117f8cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c2048779_db4cc363",
         "filename": "appengine/cr-buildbucket/service.py",
         "patchSetId": 4
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "a3a54da2_ee2749d4",
+        "filename": "appengine/cr-buildbucket/service.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 735,
+      "author": {
+        "id": 1185014
+      },
+      "writtenOn": "2017-03-21T23:26:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c2048779_db4cc363",
+      "range": {
+        "startLine": 735,
+        "startChar": 8,
+        "endLine": 735,
+        "endChar": 16
+      },
+      "revId": "f01e225e73fa3ef2872087a286c2e3865117f8cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2d21eda8_ffaf0cb1",
         "filename": "appengine/cr-buildbucket/service.py",
         "patchSetId": 4
@@ -68,6 +116,30 @@
       "revId": "f01e225e73fa3ef2872087a286c2e3865117f8cd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "af3a993b_42fcd93d",
+        "filename": "appengine/cr-buildbucket/service.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 740,
+      "author": {
+        "id": 1185014
+      },
+      "writtenOn": "2017-03-21T23:26:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2d21eda8_ffaf0cb1",
+      "range": {
+        "startLine": 737,
+        "startChar": 6,
+        "endLine": 740,
+        "endChar": 16
+      },
+      "revId": "f01e225e73fa3ef2872087a286c2e3865117f8cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
