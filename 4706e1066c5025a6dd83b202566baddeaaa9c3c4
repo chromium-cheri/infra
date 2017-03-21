@@ -19,6 +19,29 @@
     },
     {
       "key": {
+        "uuid": "2663ef55_9a71c9cb",
+        "filename": "appengine/findit/infra_api_clients/codereview/codereview_util.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-03-21T20:34:20Z",
+      "side": 1,
+      "message": "Any reason to use a list instead of a string here?",
+      "range": {
+        "startLine": 19,
+        "startChar": 48,
+        "endLine": 19,
+        "endChar": 75
+      },
+      "revId": "4706e1066c5025a6dd83b202566baddeaaa9c3c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5c9afcbe_3ebd2d07",
         "filename": "appengine/findit/infra_api_clients/codereview/codereview_util.py",
         "patchSetId": 1
