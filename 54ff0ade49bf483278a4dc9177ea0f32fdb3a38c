@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "8d6864da_8a242e3f",
+        "filename": "appengine/findit/handlers/pipeline_errors_dashboard.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-03-21T18:40:03Z",
+      "side": 1,
+      "message": "Yeah it still complains about it not being indexed, so I\u0027ll keep it indexed\u003dTrue",
+      "parentUuid": "e1251922_758c7c77",
+      "range": {
+        "startLine": 66,
+        "startChar": 12,
+        "endLine": 66,
+        "endChar": 30
+      },
+      "revId": "54ff0ade49bf483278a4dc9177ea0f32fdb3a38c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a140f467_779f3f0e",
         "filename": "appengine/findit/model/wf_analysis.py",
         "patchSetId": 1
