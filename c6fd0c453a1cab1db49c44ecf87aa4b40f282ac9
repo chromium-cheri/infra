@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6719a9fc_85cb2206",
+        "filename": "appengine/findit/waterfall/monitor_try_job_pipeline.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 333,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-03-21T20:47:19Z",
+      "side": 1,
+      "message": "nit: Add a comment that callback_params may have been serialized into a string/json format, or else this code looks confusing why a string is being read as json",
+      "revId": "c6fd0c453a1cab1db49c44ecf87aa4b40f282ac9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "af842558_8e51e97d",
+        "filename": "appengine/findit/waterfall/process_base_swarming_task_result_pipeline.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-03-21T20:47:19Z",
+      "side": 1,
+      "message": "nit: fix spacing for comment",
+      "revId": "c6fd0c453a1cab1db49c44ecf87aa4b40f282ac9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
