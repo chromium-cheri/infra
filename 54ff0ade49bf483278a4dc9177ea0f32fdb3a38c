@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "f1d4b9b2_fb222417",
+        "filename": "appengine/findit/handlers/pipeline_errors_dashboard.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-03-21T19:28:17Z",
+      "side": 1,
+      "message": "OK, thanks. I made a mistake here, but I couldn\u0027t find any doc yet saying each property in the composite index should also be indexed as well. I will share with you guys if I could find any when I have time. That seems a special design compared to relational db.",
+      "parentUuid": "8d6864da_8a242e3f",
+      "range": {
+        "startLine": 66,
+        "startChar": 12,
+        "endLine": 66,
+        "endChar": 30
+      },
+      "revId": "54ff0ade49bf483278a4dc9177ea0f32fdb3a38c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a140f467_779f3f0e",
         "filename": "appengine/findit/model/wf_analysis.py",
         "patchSetId": 1
