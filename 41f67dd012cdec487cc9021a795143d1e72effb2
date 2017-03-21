@@ -22,6 +22,29 @@
       "revId": "41f67dd012cdec487cc9021a795143d1e72effb2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fdfd5d1e_5c8fed20",
+        "filename": "appengine/findit/waterfall/create_revert_cl_pipeline.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-03-21T23:32:22Z",
+      "side": 1,
+      "message": "Corner case: try-job is too slow in analyzing build 100, and the buildbot is green on 101 while red on 102, and currently 102 is the most recent completed build\n\nNot sure how often this could happen, but the code here couldn\u0027t handle that. Leaving a TODO is fine to me.",
+      "range": {
+        "startLine": 50,
+        "startChar": 2,
+        "endLine": 50,
+        "endChar": 21
+      },
+      "revId": "41f67dd012cdec487cc9021a795143d1e72effb2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
