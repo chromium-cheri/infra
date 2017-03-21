@@ -95,6 +95,23 @@ class ProcessBaseSwarmingTaskResultPipeline(BasePipeline):
     """Monitors the swarming task and waits for it to complete."""
     _ = pipeline_id  # We don't do anything with this id.
     assert task_id
+
+    # Coercing non-strings and None-ables in case they come as strings.
+    if isinstance(call_args, basestring):
+      # Example string call_args:
+      # u"(u'chromium.chromiumos', u'Linux ChromiumOS Tests (1)', 35642, \
+      # u'sync_integration_tests', 35642, u'SomeTest.ConflictingFields', 1)"
+      call_args = eval(call_args)
+    assert isinstance(call_args, tuple)
+    deadline = float(deadline)
+    server_query_interval_seconds = int(server_query_interval_seconds)
+    task_started = eval(str(task_started))
+    task_completed = eval(str(task_completed))
+    if step_name == 'None':  # pragma: no cover
+      step_name = None
+    if step_name_no_platform == 'None':
+      step_name_no_platform = None
+
     task = self._GetSwarmingTask(*call_args)
 
     def check_task_completion():

@@ -336,7 +336,8 @@ class MonitorTryJobPipeline(BasePipeline):
     try_job_type = int(try_job_type)
     deadline = float(deadline)
     start_time = None if start_time == 'None' else start_time
-    already_set_started = already_set_started == 'True'
+    # True, 'True' -> True and False, 'False' -> False
+    already_set_started = eval(str(already_set_started))
     error_count = int(error_count)
     max_error_times = int(max_error_times)
     default_pipeline_wait_seconds = int(default_pipeline_wait_seconds)
