@@ -16,6 +16,24 @@
       "revId": "2725a8105bcbd6ef07c7a07bce9cac6b4c4836e0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "babb1fc3_cda64028",
+        "filename": "go/src/infra/monitoring/client/milo.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1148599
+      },
+      "writtenOn": "2017-03-21T01:02:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ce9dc321_f4e7ffb5",
+      "revId": "2725a8105bcbd6ef07c7a07bce9cac6b4c4836e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
