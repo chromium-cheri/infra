@@ -1,0 +1,123 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "84a0febb_2c29c95b",
+        "filename": "appengine/status_dash/dashboard.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-03-21T16:44:19Z",
+      "side": 1,
+      "message": "Long line here and elsewhere.",
+      "revId": "1af3f03da54f55889e32638c1adc63f85cd3a023",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0354b8b8_a7c17d61",
+        "filename": "appengine/status_dash/dashboard.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-03-21T16:44:19Z",
+      "side": 1,
+      "message": "Do you need an empty return in Go? (I legitimately don\u0027t know.)",
+      "revId": "1af3f03da54f55889e32638c1adc63f85cd3a023",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8a633fe2_278709de",
+        "filename": "appengine/status_dash/static/add-disruptions.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-03-21T16:44:19Z",
+      "side": 1,
+      "message": "This works fine given the way you\u0027ve constructed your fake data, but will your real data look this way? I don\u0027t think it\u0027s important for this CL, just something to think about.",
+      "revId": "1af3f03da54f55889e32638c1adc63f85cd3a023",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "434c4675_d111e1cd",
+        "filename": "appengine/status_dash/static/add-disruptions.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-03-21T16:44:19Z",
+      "side": 1,
+      "message": "Using i for index here would be more conventional.",
+      "revId": "1af3f03da54f55889e32638c1adc63f85cd3a023",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c9dfba49_9b61f8ae",
+        "filename": "appengine/status_dash/static/add-disruptions.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-03-21T16:44:19Z",
+      "side": 1,
+      "message": "An Incident has an ID, why not use that?",
+      "revId": "1af3f03da54f55889e32638c1adc63f85cd3a023",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eabef9e3_6cdcbd4c",
+        "filename": "appengine/status_dash/templates/dash_template.html",
+        "patchSetId": 8
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-03-21T16:44:19Z",
+      "side": 1,
+      "message": "Long line here and below. Sometimes this is harder to avoid w/ HTML but do the best you can. Looks like this line can be broken up.",
+      "revId": "1af3f03da54f55889e32638c1adc63f85cd3a023",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cc04e465_5b626584",
+        "filename": "appengine/status_dash/templates/dash_template.html",
+        "patchSetId": 8
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-03-21T16:44:19Z",
+      "side": 1,
+      "message": "Indentation?",
+      "revId": "1af3f03da54f55889e32638c1adc63f85cd3a023",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
