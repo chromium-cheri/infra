@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2d7cfe6d_586b3013",
+        "filename": "appengine/findit/waterfall/monitor_try_job_pipeline.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 340,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-03-21T19:00:18Z",
+      "side": 1,
+      "message": "This is unrelated to the bug, but the code was incorrect, the cast should also accept boolean.",
+      "range": {
+        "startLine": 340,
+        "startChar": 4,
+        "endLine": 340,
+        "endChar": 23
+      },
+      "revId": "0125e690eb381856e691e404fda77dac956f1a65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
