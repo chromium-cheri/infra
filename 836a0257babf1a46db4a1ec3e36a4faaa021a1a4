@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "39181da5_5fbc1679",
+        "filename": "go/src/infra/appengine/dashboard/dashboard.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1167775
+      },
+      "writtenOn": "2017-03-22T18:57:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a4825e2c_06d935b7",
+      "revId": "836a0257babf1a46db4a1ec3e36a4faaa021a1a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1265e87f_480f6bcc",
         "filename": "go/src/infra/appengine/dashboard/dashboard.go",
         "patchSetId": 11
@@ -33,6 +51,24 @@
       "revId": "836a0257babf1a46db4a1ec3e36a4faaa021a1a4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "45b2b622_f1ce0e92",
+        "filename": "go/src/infra/appengine/dashboard/dashboard.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1167775
+      },
+      "writtenOn": "2017-03-22T18:57:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1265e87f_480f6bcc",
+      "revId": "836a0257babf1a46db4a1ec3e36a4faaa021a1a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -70,6 +106,24 @@
     },
     {
       "key": {
+        "uuid": "7c1bc938_e6d66b5e",
+        "filename": "go/src/infra/appengine/dashboard/static/main.css",
+        "patchSetId": 11
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1167775
+      },
+      "writtenOn": "2017-03-22T18:57:57Z",
+      "side": 1,
+      "message": "Do you mean the extra line? if so, deleted. also added extra line between each group of styles.",
+      "parentUuid": "fe94de1e_f22e302a",
+      "revId": "836a0257babf1a46db4a1ec3e36a4faaa021a1a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9fcb6741_dc42241d",
         "filename": "go/src/infra/appengine/dashboard/templates/dash_template.html",
         "patchSetId": 11
@@ -87,6 +141,24 @@
     },
     {
       "key": {
+        "uuid": "9bea0318_654271ba",
+        "filename": "go/src/infra/appengine/dashboard/templates/dash_template.html",
+        "patchSetId": 11
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1167775
+      },
+      "writtenOn": "2017-03-22T18:57:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9fcb6741_dc42241d",
+      "revId": "836a0257babf1a46db4a1ec3e36a4faaa021a1a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f4bcc8ac_61cd9154",
         "filename": "go/src/infra/appengine/dashboard/templates/dash_template.html",
         "patchSetId": 11
@@ -98,6 +170,24 @@
       "writtenOn": "2017-03-22T02:34:08Z",
       "side": 1,
       "message": "Nit: indentation?",
+      "revId": "836a0257babf1a46db4a1ec3e36a4faaa021a1a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "affea92c_157aa9df",
+        "filename": "go/src/infra/appengine/dashboard/templates/dash_template.html",
+        "patchSetId": 11
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1167775
+      },
+      "writtenOn": "2017-03-22T18:57:57Z",
+      "side": 1,
+      "message": "I don\u0027t think this needs to be indented. $dates is defined for the rest of the file. not just for the IF portion.",
+      "parentUuid": "f4bcc8ac_61cd9154",
       "revId": "836a0257babf1a46db4a1ec3e36a4faaa021a1a4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -121,6 +211,24 @@
     },
     {
       "key": {
+        "uuid": "f7364744_8404cb01",
+        "filename": "go/src/infra/appengine/dashboard/templates/dash_template.html",
+        "patchSetId": 11
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1167775
+      },
+      "writtenOn": "2017-03-22T18:57:57Z",
+      "side": 1,
+      "message": "good point, \"summary\"s changed to \"subtext\". \"definition\" is too specific, changed to \"right\". thanks",
+      "parentUuid": "4f8cf4f2_f344c289",
+      "revId": "836a0257babf1a46db4a1ec3e36a4faaa021a1a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c92332a0_b5d0a343",
         "filename": "go/src/infra/appengine/dashboard/templates/dash_template.html",
         "patchSetId": 11
@@ -135,6 +243,24 @@
       "revId": "836a0257babf1a46db4a1ec3e36a4faaa021a1a4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f588b754_69445bdf",
+        "filename": "go/src/infra/appengine/dashboard/templates/dash_template.html",
+        "patchSetId": 11
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1167775
+      },
+      "writtenOn": "2017-03-22T18:57:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c92332a0_b5d0a343",
+      "revId": "836a0257babf1a46db4a1ec3e36a4faaa021a1a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
