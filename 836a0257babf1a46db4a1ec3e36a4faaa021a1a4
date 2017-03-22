@@ -124,6 +124,24 @@
     },
     {
       "key": {
+        "uuid": "24b1a6ee_68a4bf4b",
+        "filename": "go/src/infra/appengine/dashboard/static/main.css",
+        "patchSetId": 11
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-03-22T21:26:24Z",
+      "side": 1,
+      "message": "Yup, looks good.",
+      "parentUuid": "7c1bc938_e6d66b5e",
+      "revId": "836a0257babf1a46db4a1ec3e36a4faaa021a1a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9fcb6741_dc42241d",
         "filename": "go/src/infra/appengine/dashboard/templates/dash_template.html",
         "patchSetId": 11
@@ -188,6 +206,24 @@
       "side": 1,
       "message": "I don\u0027t think this needs to be indented. $dates is defined for the rest of the file. not just for the IF portion.",
       "parentUuid": "f4bcc8ac_61cd9154",
+      "revId": "836a0257babf1a46db4a1ec3e36a4faaa021a1a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "28bda8b6_b6a2fb83",
+        "filename": "go/src/infra/appengine/dashboard/templates/dash_template.html",
+        "patchSetId": 11
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-03-22T21:26:24Z",
+      "side": 1,
+      "message": "Oh sorry, I meant the content of the \"{{ if .ChopsServices }}\" block.",
+      "parentUuid": "affea92c_157aa9df",
       "revId": "836a0257babf1a46db4a1ec3e36a4faaa021a1a4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
