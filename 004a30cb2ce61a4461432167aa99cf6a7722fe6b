@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "4e521d7f_f8c52cc5",
+        "filename": "appengine/findit/infra_api_clients/codereview/codereview_util.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-03-22T23:30:55Z",
+      "side": 1,
+      "message": "SG. Should I do this in an immediate follow up instead of this patch?",
+      "parentUuid": "e1c0a21f_24eeac7b",
+      "range": {
+        "startLine": 22,
+        "startChar": 13,
+        "endLine": 22,
+        "endChar": 54
+      },
+      "revId": "004a30cb2ce61a4461432167aa99cf6a7722fe6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "8f5087f0_32883a5c",
         "filename": "appengine/findit/infra_api_clients/codereview/codereview_util.py",
         "patchSetId": 4
@@ -36,6 +60,30 @@
       "writtenOn": "2017-03-22T22:20:51Z",
       "side": 1,
       "message": "As you add GetChangeIdForReview to review.py, it should be implemented in rietveld.py and gerrit.py. So this function should be removed.",
+      "range": {
+        "startLine": 32,
+        "startChar": 4,
+        "endLine": 32,
+        "endChar": 24
+      },
+      "revId": "004a30cb2ce61a4461432167aa99cf6a7722fe6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f0745294_c084dfe1",
+        "filename": "appengine/findit/infra_api_clients/codereview/codereview_util.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-03-22T23:30:55Z",
+      "side": 1,
+      "message": "Done. I fixed the callers to use the function directly for the codereview implementation returned by the function above.",
+      "parentUuid": "8f5087f0_32883a5c",
       "range": {
         "startLine": 32,
         "startChar": 4,
@@ -68,6 +116,30 @@
       "revId": "004a30cb2ce61a4461432167aa99cf6a7722fe6b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7f508457_d288cb03",
+        "filename": "appengine/findit/infra_api_clients/codereview/codereview_util.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-03-22T23:30:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "10114991_7869fe56",
+      "range": {
+        "startLine": 45,
+        "startChar": 2,
+        "endLine": 48,
+        "endChar": 0
+      },
+      "revId": "004a30cb2ce61a4461432167aa99cf6a7722fe6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
