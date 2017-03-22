@@ -140,6 +140,30 @@
       "revId": "0f171b2e5df96dbcf5c2ef022b1a3acd5e5b0012",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "df8cd779_54878520",
+        "filename": "appengine/findit/infra_api_clients/codereview/codereview_util.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-03-22T22:20:51Z",
+      "side": 1,
+      "message": "codereview.py services as an interface, while rietveld.py or gerrit.py services as the implementation.\nThus duplicate code here.\n\nGetCodeReviewForReview above would return the implementation, and all the rest should use that implementation.",
+      "parentUuid": "dd25c855_ba3dd170",
+      "range": {
+        "startLine": 35,
+        "startChar": 4,
+        "endLine": 35,
+        "endChar": 31
+      },
+      "revId": "0f171b2e5df96dbcf5c2ef022b1a3acd5e5b0012",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

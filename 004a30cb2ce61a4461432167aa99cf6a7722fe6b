@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e1c0a21f_24eeac7b",
+        "filename": "appengine/findit/infra_api_clients/codereview/codereview_util.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-03-22T22:20:51Z",
+      "side": 1,
+      "message": "As we add this, we\u0027d better move this file to findit/common or other location, because this introduces a dependency on findit/model to infra_api_clients/  which is unexpected.",
+      "range": {
+        "startLine": 22,
+        "startChar": 13,
+        "endLine": 22,
+        "endChar": 54
+      },
+      "revId": "004a30cb2ce61a4461432167aa99cf6a7722fe6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8f5087f0_32883a5c",
+        "filename": "appengine/findit/infra_api_clients/codereview/codereview_util.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-03-22T22:20:51Z",
+      "side": 1,
+      "message": "As you add GetChangeIdForReview to review.py, it should be implemented in rietveld.py and gerrit.py. So this function should be removed.",
+      "range": {
+        "startLine": 32,
+        "startChar": 4,
+        "endLine": 32,
+        "endChar": 24
+      },
+      "revId": "004a30cb2ce61a4461432167aa99cf6a7722fe6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "10114991_7869fe56",
+        "filename": "appengine/findit/infra_api_clients/codereview/codereview_util.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-03-22T22:20:51Z",
+      "side": 1,
+      "message": "I feel this is not needed.\n\nFor commit through Rietveld, we could extract the review URL already, the change id could be extracted by GetChangeIdForReview above, and rietveld.py has the function to compose the review url based on the change id.\n\nFor commit through Gerrit, we could extract the review server host with the Review-On, the change id with Change-Id, and your gerrit.py already has a function to compose the review url based on the change id.",
+      "range": {
+        "startLine": 45,
+        "startChar": 2,
+        "endLine": 48,
+        "endChar": 0
+      },
+      "revId": "004a30cb2ce61a4461432167aa99cf6a7722fe6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
