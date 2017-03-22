@@ -103,7 +103,8 @@ class TryJobPushTest(testing.AppengineTestCase):
       })
 
   # Send well formed notification
-  def testTryJobPush(self):
+  @mock.patch('google.appengine.api.taskqueue.add')
+  def testTryJobPush(self, patcher):
     try_job_in_progress = WfTryJobData.Create(12345)
     try_job_in_progress.try_job_key = WfTryJob.Create('m', 'b', 1).key
     try_job_in_progress.try_job_type = 'compile'
@@ -114,6 +115,7 @@ class TryJobPushTest(testing.AppengineTestCase):
     try_job_in_progress.last_buildbucket_response = {'status': 'STARTED'}
     try_job_in_progress.put()
 
+    patcher.start()
     self.test_app.post('/pubsub/tryjobpush', params={
         'data': json.dumps({
             'message':{
@@ -131,6 +133,8 @@ class TryJobPushTest(testing.AppengineTestCase):
         }),
         'format': 'json',
     })
+    patcher.assert_called_once()
+    patcher.stop()
 
   @mock.patch('logging.warning')
   def testTryJobPushMissingCallback(self, logging_mock):

@@ -86,12 +86,14 @@ class SwarmingPushTest(testing.AppengineTestCase):
       })
 
   # Send well formed notification
-  def testSwarmingPush(self):
+  @mock.patch('google.appengine.api.taskqueue.add')
+  def testSwarmingPush(self, patcher):
     task = WfSwarmingTask.Create('m', 'b', 1, 'test')
     task.task_id = '12345'
     task.callback_url = '/callback?pipeline_id=f9f89162ef32c7fb7'
     task.put()
 
+    patcher.start()
     self.test_app.post('/pubsub/swarmingpush', params={
         'data': json.dumps({
             'message':{
@@ -108,6 +110,8 @@ class SwarmingPushTest(testing.AppengineTestCase):
         }),
         'format': 'json',
     })
+    patcher.assert_called_once()
+    patcher.stop()
 
   @mock.patch('logging.warning')
   def testSwarmingPushMissingCallback(self, logging_mock):
