@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "09614b97_15aa04a0",
+        "filename": "appengine/findit/handlers/swarming_push.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-03-22T17:51:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4c669b58_2661ae18",
+      "range": {
+        "startLine": 60,
+        "startChar": 35,
+        "endLine": 60,
+        "endChar": 75
+      },
+      "revId": "2e73d8dac720d7ab4eda0d6f667ba08dcc22702e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "855b72cb_ae41cc9e",
         "filename": "appengine/findit/handlers/test/swarming_push_test.py",
         "patchSetId": 3
@@ -36,6 +60,30 @@
       "writtenOn": "2017-03-22T17:33:28Z",
       "side": 1,
       "message": "Double check: Is this necessary?\n\nIf so, should we do try/finally here.",
+      "range": {
+        "startLine": 96,
+        "startChar": 4,
+        "endLine": 96,
+        "endChar": 17
+      },
+      "revId": "2e73d8dac720d7ab4eda0d6f667ba08dcc22702e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9323e430_16bbd1fc",
+        "filename": "appengine/findit/handlers/test/swarming_push_test.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-03-22T17:51:12Z",
+      "side": 1,
+      "message": "I changed it to a context manager to avoid a problem.",
+      "parentUuid": "855b72cb_ae41cc9e",
       "range": {
         "startLine": 96,
         "startChar": 4,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "6a9ba3c4_87ea41b7",
+        "filename": "appengine/findit/handlers/test/try_job_push_test.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-03-22T17:51:12Z",
+      "side": 1,
+      "message": "changed to context manager.",
+      "parentUuid": "bd579dc9_c4778353",
+      "range": {
+        "startLine": 118,
+        "startChar": 12,
+        "endLine": 118,
+        "endChar": 17
+      },
+      "revId": "2e73d8dac720d7ab4eda0d6f667ba08dcc22702e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "56b766f9_3adae863",
         "filename": "appengine/findit/handlers/try_job_push.py",
         "patchSetId": 3
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "7917b7c3_cb45c5ea",
+        "filename": "appengine/findit/handlers/try_job_push.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-03-22T17:51:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "56b766f9_3adae863",
+      "range": {
+        "startLine": 58,
+        "startChar": 35,
+        "endLine": 58,
+        "endChar": 75
+      },
+      "revId": "2e73d8dac720d7ab4eda0d6f667ba08dcc22702e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "48eb0eb7_e74290c5",
         "filename": "appengine/findit/waterfall/monitor_try_job_pipeline.py",
         "patchSetId": 3
@@ -114,6 +210,30 @@
       "revId": "2e73d8dac720d7ab4eda0d6f667ba08dcc22702e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d11cea4f_f9d61bc1",
+        "filename": "appengine/findit/waterfall/monitor_try_job_pipeline.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 333,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-03-22T17:51:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "48eb0eb7_e74290c5",
+      "range": {
+        "startLine": 333,
+        "startChar": 22,
+        "endLine": 333,
+        "endChar": 62
+      },
+      "revId": "2e73d8dac720d7ab4eda0d6f667ba08dcc22702e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -160,6 +280,54 @@
       "revId": "2e73d8dac720d7ab4eda0d6f667ba08dcc22702e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1832d312_7881d50b",
+        "filename": "appengine/findit/waterfall/process_base_swarming_task_result_pipeline.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-03-22T17:51:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eb7928cb_6c6e3761",
+      "range": {
+        "startLine": 89,
+        "startChar": 22,
+        "endLine": 89,
+        "endChar": 62
+      },
+      "revId": "2e73d8dac720d7ab4eda0d6f667ba08dcc22702e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "48d47853_ea12d787",
+        "filename": "appengine/findit/waterfall/process_base_swarming_task_result_pipeline.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-03-22T17:51:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a8861158_4f25003d",
+      "range": {
+        "startLine": 89,
+        "startChar": 12,
+        "endLine": 89,
+        "endChar": 21
+      },
+      "revId": "2e73d8dac720d7ab4eda0d6f667ba08dcc22702e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
