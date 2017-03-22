@@ -46,6 +46,30 @@
       "revId": "69ea778ab040965073ffb20e025ee9c8675a7f6e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "83d28299_f78ac39f",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/test/som-app-test.html",
+        "patchSetId": 3
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1148599
+      },
+      "writtenOn": "2017-03-22T21:58:45Z",
+      "side": 1,
+      "message": "Sorry, it should read \"f has a bug so it goes between c,d,e (no annotations) and a (snoozed).\"",
+      "parentUuid": "4c172f2a_7c9e6345",
+      "range": {
+        "startLine": 237,
+        "startChar": 0,
+        "endLine": 238,
+        "endChar": 42
+      },
+      "revId": "69ea778ab040965073ffb20e025ee9c8675a7f6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
