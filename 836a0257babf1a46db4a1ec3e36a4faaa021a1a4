@@ -1,0 +1,140 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a4825e2c_06d935b7",
+        "filename": "go/src/infra/appengine/dashboard/dashboard.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-03-22T02:34:08Z",
+      "side": 1,
+      "message": "Nit: These should be complete sentences, e.g. XYZ is a... (https://github.com/golang/go/wiki/CodeReviewComments#comment-sentences)",
+      "revId": "836a0257babf1a46db4a1ec3e36a4faaa021a1a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1265e87f_480f6bcc",
+        "filename": "go/src/infra/appengine/dashboard/dashboard.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-03-22T02:34:08Z",
+      "side": 1,
+      "message": "I think this is another instance of weird wrapping?",
+      "revId": "836a0257babf1a46db4a1ec3e36a4faaa021a1a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1747ebb5_ac6b86ca",
+        "filename": "go/src/infra/appengine/dashboard/dashboard_test.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-03-22T02:34:08Z",
+      "side": 1,
+      "message": ":D",
+      "revId": "836a0257babf1a46db4a1ec3e36a4faaa021a1a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fe94de1e_f22e302a",
+        "filename": "go/src/infra/appengine/dashboard/static/main.css",
+        "patchSetId": 11
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-03-22T02:34:08Z",
+      "side": 1,
+      "message": "Nit: new lines are kinda wonky in this file.",
+      "revId": "836a0257babf1a46db4a1ec3e36a4faaa021a1a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9fcb6741_dc42241d",
+        "filename": "go/src/infra/appengine/dashboard/templates/dash_template.html",
+        "patchSetId": 11
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-03-22T02:34:08Z",
+      "side": 1,
+      "message": "Long line.",
+      "revId": "836a0257babf1a46db4a1ec3e36a4faaa021a1a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f4bcc8ac_61cd9154",
+        "filename": "go/src/infra/appengine/dashboard/templates/dash_template.html",
+        "patchSetId": 11
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-03-22T02:34:08Z",
+      "side": 1,
+      "message": "Nit: indentation?",
+      "revId": "836a0257babf1a46db4a1ec3e36a4faaa021a1a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4f8cf4f2_f344c289",
+        "filename": "go/src/infra/appengine/dashboard/templates/dash_template.html",
+        "patchSetId": 11
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-03-22T02:34:08Z",
+      "side": 1,
+      "message": "It can be nice to use class names that hint at the visual characteristics since they are being used to apply CSS. An example might be \"subtext right\".",
+      "revId": "836a0257babf1a46db4a1ec3e36a4faaa021a1a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c92332a0_b5d0a343",
+        "filename": "go/src/infra/appengine/dashboard/templates/dash_template.html",
+        "patchSetId": 11
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-03-22T02:34:08Z",
+      "side": 1,
+      "message": "Nit: indentation?",
+      "revId": "836a0257babf1a46db4a1ec3e36a4faaa021a1a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
