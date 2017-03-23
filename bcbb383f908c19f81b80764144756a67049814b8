@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "470a8831_6a5a3376",
+        "filename": "go/src/infra/appengine/dashboard/proto/dashboard.pb.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-03-23T21:13:16Z",
+      "side": 1,
+      "message": "Huh, the formatting seems to be wonky here. Did you run go fmt/go lint?",
+      "revId": "bcbb383f908c19f81b80764144756a67049814b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "800aa690_ada18d36",
+        "filename": "go/src/infra/appengine/dashboard/proto/dashboard.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-03-23T21:13:16Z",
+      "side": 1,
+      "message": "Nit: long line",
+      "revId": "bcbb383f908c19f81b80764144756a67049814b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ae6a5e88_3be9b0dd",
+        "filename": "go/src/infra/appengine/dashboard/proto/dashboard.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-03-23T21:13:16Z",
+      "side": 1,
+      "message": "I still don\u0027t think we need Create/UpdateService. We can always add it later if we find a need.",
+      "revId": "bcbb383f908c19f81b80764144756a67049814b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
