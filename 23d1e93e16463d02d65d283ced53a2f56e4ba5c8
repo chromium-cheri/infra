@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "1b63de9f_b197c59b",
+        "filename": "go/src/infra/appengine/dashboard/proto/dashboard.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1167775
+      },
+      "writtenOn": "2017-03-23T18:23:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "69e614b3_7d567816",
+      "revId": "23d1e93e16463d02d65d283ced53a2f56e4ba5c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1649bbdb_bc3fdf76",
         "filename": "go/src/infra/appengine/dashboard/proto/dashboard.proto",
         "patchSetId": 1
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "e7d9ed50_82f0dfd2",
+        "filename": "go/src/infra/appengine/dashboard/proto/dashboard.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1167775
+      },
+      "writtenOn": "2017-03-23T18:23:47Z",
+      "side": 1,
+      "message": "I have no idea. @Vadim?",
+      "parentUuid": "1649bbdb_bc3fdf76",
+      "revId": "23d1e93e16463d02d65d283ced53a2f56e4ba5c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "cedf07b4_2943dce4",
         "filename": "go/src/infra/appengine/dashboard/proto/dashboard.proto",
         "patchSetId": 1
@@ -47,6 +83,24 @@
       "writtenOn": "2017-03-23T18:07:48Z",
       "side": 1,
       "message": "Full sentence? Are these supposed to be full sentences? Either way, it would be good to be consistent.\n\nLikewise, should all fields have comments, or only if you think they need further explanation?",
+      "revId": "23d1e93e16463d02d65d283ced53a2f56e4ba5c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "33862ab4_00fdc153",
+        "filename": "go/src/infra/appengine/dashboard/proto/dashboard.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1167775
+      },
+      "writtenOn": "2017-03-23T18:23:47Z",
+      "side": 1,
+      "message": "https://developers.google.com/protocol-buffers/docs/proto3#adding-comments\nIt looks like it\u0027s not necessary to have \"full sentences\" but should still have a capital first letter and period at the end (which i\u0027ve just taken care of).\n\nComments for fields are optional.",
+      "parentUuid": "cedf07b4_2943dce4",
       "revId": "23d1e93e16463d02d65d283ced53a2f56e4ba5c8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
