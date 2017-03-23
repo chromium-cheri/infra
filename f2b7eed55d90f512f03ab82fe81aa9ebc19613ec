@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f00e222d_ab3146fb",
+        "filename": "recipes/recipes/lkgr_finder.expected/v8.json",
+        "patchSetId": 2
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2017-03-23T13:11:21Z",
+      "side": 1,
+      "message": "It\u0027s an engine \"feature\" to show the simulated content here. In prod there will be the same filename as /path/to/tmp/ above...",
+      "range": {
+        "startLine": 96,
+        "startChar": 6,
+        "endLine": 96,
+        "endChar": 33
+      },
+      "revId": "f2b7eed55d90f512f03ab82fe81aa9ebc19613ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
