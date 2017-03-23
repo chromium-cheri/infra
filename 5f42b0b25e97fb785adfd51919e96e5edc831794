@@ -70,6 +70,30 @@
       "revId": "5f42b0b25e97fb785adfd51919e96e5edc831794",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f8e75b05_ee9220eb",
+        "filename": "appengine/findit/infra_api_clients/codereview/rietveld.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-03-23T18:41:34Z",
+      "side": 0,
+      "message": "Understood. Removed in https://chromium-review.googlesource.com/c/458534/",
+      "parentUuid": "b1e02a6d_93a4db18",
+      "range": {
+        "startLine": 151,
+        "startChar": 28,
+        "endLine": 151,
+        "endChar": 54
+      },
+      "revId": "5f42b0b25e97fb785adfd51919e96e5edc831794",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
