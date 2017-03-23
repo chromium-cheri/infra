@@ -42,6 +42,30 @@
     },
     {
       "key": {
+        "uuid": "cbfd1582_70cebc8f",
+        "filename": "go/src/infra/tools/backup_to_gs/backup_to_gs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1165234
+      },
+      "writtenOn": "2017-03-23T00:51:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f5c3d5d4_7bd2a448",
+      "range": {
+        "startLine": 8,
+        "startChar": 2,
+        "endLine": 8,
+        "endChar": 5
+      },
+      "revId": "c95cb487d78a1b6bb3367c119a5dc442c9dc2eff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d5f59785_61cd24f0",
         "filename": "go/src/infra/tools/backup_to_gs/backup_to_gs.go",
         "patchSetId": 3
@@ -158,6 +182,24 @@
     },
     {
       "key": {
+        "uuid": "2f6a9d47_acc4452d",
+        "filename": "go/src/infra/tools/backup_to_gs/backup_to_gs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1165234
+      },
+      "writtenOn": "2017-03-23T00:51:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8450c2a9_de512127",
+      "revId": "c95cb487d78a1b6bb3367c119a5dc442c9dc2eff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "88230355_1c676fa3",
         "filename": "go/src/infra/tools/backup_to_gs/backup_to_gs.go",
         "patchSetId": 3
@@ -178,6 +220,30 @@
       "revId": "c95cb487d78a1b6bb3367c119a5dc442c9dc2eff",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "24832645_4be44ab5",
+        "filename": "go/src/infra/tools/backup_to_gs/backup_to_gs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1165234
+      },
+      "writtenOn": "2017-03-23T00:51:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "88230355_1c676fa3",
+      "range": {
+        "startLine": 36,
+        "startChar": 17,
+        "endLine": 36,
+        "endChar": 28
+      },
+      "revId": "c95cb487d78a1b6bb3367c119a5dc442c9dc2eff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
