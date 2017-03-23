@@ -1,0 +1,384 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ef1aba50_dd429d54",
+        "filename": "go/src/infra/tricium/appengine/common/config/generate.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2017-03-23T18:00:14Z",
+      "side": 1,
+      "message": "\"we filtered\" -\u003e remove the \"we\"?",
+      "revId": "8e9d501b33626f65d2bf97df3a8dc6dcc5823d51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "440e49ae_69ad5355",
+        "filename": "go/src/infra/tricium/appengine/common/config/generate.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2017-03-23T18:00:14Z",
+      "side": 1,
+      "message": "FYI only; I generally use the form:\nanalyzers :\u003d map[string]*tricium.Analyzer{}",
+      "revId": "8e9d501b33626f65d2bf97df3a8dc6dcc5823d51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b7a4a3f5_078602d7",
+        "filename": "go/src/infra/tricium/appengine/common/config/generate.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2017-03-23T18:00:14Z",
+      "side": 1,
+      "message": "merge inside following line?",
+      "revId": "8e9d501b33626f65d2bf97df3a8dc6dcc5823d51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b64b6624_00a3666d",
+        "filename": "go/src/infra/tricium/appengine/common/config/generate.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2017-03-23T18:00:14Z",
+      "side": 1,
+      "message": "FYI only\nyou can merge this inside the if, the use:\n} else if ok {\n\nbut that\u0027s really just a small change to save two lines, as you prefer.",
+      "revId": "8e9d501b33626f65d2bf97df3a8dc6dcc5823d51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b7562c67_00665440",
+        "filename": "go/src/infra/tricium/appengine/common/config/generate.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2017-03-23T18:00:14Z",
+      "side": 1,
+      "message": "optional note: that\u0027s surprising that resolveSuccessorWorkers() doesn\u0027t also check for flow sanity\noptional: you can merge it inside the if.",
+      "revId": "8e9d501b33626f65d2bf97df3a8dc6dcc5823d51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "255b4434_65f7dcd6",
+        "filename": "go/src/infra/tricium/appengine/common/config/generate.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2017-03-23T18:00:14Z",
+      "side": 1,
+      "message": "shouldn\u0027t that be done before resolveSuccessorWorkers() which sounds like more work for an early return?",
+      "revId": "8e9d501b33626f65d2bf97df3a8dc6dcc5823d51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bdec6e70_e7822cda",
+        "filename": "go/src/infra/tricium/appengine/common/config/generate.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2017-03-23T18:00:14Z",
+      "side": 1,
+      "message": "you mean \"is a DAG\" ?",
+      "revId": "8e9d501b33626f65d2bf97df3a8dc6dcc5823d51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e88bbee5_cfdd3599",
+        "filename": "go/src/infra/tricium/appengine/common/config/generate.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2017-03-23T18:00:14Z",
+      "side": 1,
+      "message": "the fact it follows is not useful, the fact is verifies an assertion is useful information.",
+      "revId": "8e9d501b33626f65d2bf97df3a8dc6dcc5823d51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3a3907ee_7d2b8394",
+        "filename": "go/src/infra/tricium/appengine/common/config/generate.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2017-03-23T18:00:14Z",
+      "side": 1,
+      "message": "merge lines",
+      "range": {
+        "startLine": 95,
+        "startChar": 7,
+        "endLine": 95,
+        "endChar": 8
+      },
+      "revId": "8e9d501b33626f65d2bf97df3a8dc6dcc5823d51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3f393697_6b2c8604",
+        "filename": "go/src/infra/tricium/appengine/common/config/generate.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2017-03-23T18:00:14Z",
+      "side": 1,
+      "message": "(paths \u003d\u003d nil) \u003d\u003d (len(paths) \u003d\u003d 0) so skip the check for nil",
+      "revId": "8e9d501b33626f65d2bf97df3a8dc6dcc5823d51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5f999cc8_845949f1",
+        "filename": "go/src/infra/tricium/appengine/common/config/generate.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2017-03-23T18:00:14Z",
+      "side": 1,
+      "message": "FYI .String() is not needed",
+      "revId": "8e9d501b33626f65d2bf97df3a8dc6dcc5823d51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ac267844_7a9cf9e4",
+        "filename": "go/src/infra/tricium/appengine/common/config/generate.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2017-03-23T18:00:14Z",
+      "side": 1,
+      "message": "please use json.Marshall()instead of hand-rolled generation. Your code is insecure as it doesn\u0027t escape properly.",
+      "revId": "8e9d501b33626f65d2bf97df3a8dc6dcc5823d51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7f0bbdb5_7272ae7a",
+        "filename": "go/src/infra/tricium/appengine/common/config/generate.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2017-03-23T18:00:14Z",
+      "side": 1,
+      "message": "w.Cmd.Args \u003d append(w.Cmd.Args, \"--\" + c.Name, c.Value)\n?",
+      "revId": "8e9d501b33626f65d2bf97df3a8dc6dcc5823d51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5372cdba_4e8949f1",
+        "filename": "go/src/infra/tricium/appengine/common/config/generate.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2017-03-23T18:00:14Z",
+      "side": 1,
+      "message": "I\u0027d personally not put empty line here, especially that the one before is also an error mode.",
+      "revId": "8e9d501b33626f65d2bf97df3a8dc6dcc5823d51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "14703625_f5eb7ed9",
+        "filename": "go/src/infra/tricium/appengine/common/config/generate.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2017-03-23T18:00:14Z",
+      "side": 1,
+      "message": "Could it happen that the same type is there multiple times but with different IsPlatformSpecific values?",
+      "revId": "8e9d501b33626f65d2bf97df3a8dc6dcc5823d51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dbd9a890_935db332",
+        "filename": "go/src/infra/tricium/appengine/common/config/provider.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2017-03-23T18:00:14Z",
+      "side": 1,
+      "message": "Is this function really useful? If so, is there a case where one would be called but not the other? So either you would have only one function in the interface or this function would be unneeded.\n\nEspecially that the function is not parallelized.",
+      "revId": "8e9d501b33626f65d2bf97df3a8dc6dcc5823d51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "537ea061_511e1e3f",
+        "filename": "go/src/infra/tricium/appengine/common/config/provider.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2017-03-23T18:00:14Z",
+      "side": 1,
+      "message": "I think a better pattern would be:\n\nvar LuciConfigProvider luciConfigProvider\n\ntype luciConfigProvider struct {\n...\n}\n\nthen clients do not instantiate LuciConfigProvider, they use the global variable. A good example is binary.LittleEndian and binary.BigEndian\nhttps://golang.org/pkg/encoding/binary/#pkg-variables\n\nI feel this will make the client code more readable.",
+      "revId": "8e9d501b33626f65d2bf97df3a8dc6dcc5823d51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e2b25a70_f19ee51c",
+        "filename": "go/src/infra/tricium/appengine/common/config/validate.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2017-03-23T18:00:14Z",
+      "side": 1,
+      "message": "is the bool useful at all? The sheer fact that an error is not nil is already a valid signal to look for.",
+      "revId": "8e9d501b33626f65d2bf97df3a8dc6dcc5823d51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3bfb1968_3ac8e568",
+        "filename": "go/src/infra/tricium/appengine/common/config/validate.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2017-03-23T18:00:14Z",
+      "side": 1,
+      "message": "s/\\.+/./\n(remove extra dot)",
+      "revId": "8e9d501b33626f65d2bf97df3a8dc6dcc5823d51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4ad6013c_3efed694",
+        "filename": "go/src/infra/tricium/appengine/common/config/validate.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2017-03-23T18:00:14Z",
+      "side": 1,
+      "message": "(analyzer string, sc *tricium.ServiceConfig, sa, pa *tricium.Analyzer)",
+      "revId": "8e9d501b33626f65d2bf97df3a8dc6dcc5823d51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4321209e_2d401989",
+        "filename": "go/src/infra/tricium/appengine/common/config/validate.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2017-03-23T18:00:14Z",
+      "side": 1,
+      "message": "I\u0027d prefer to migrate the checks around line 42 so this function concentrates on merging two items, e.g. line 42 could look like:\n\na :\u003d sca\nif pca !\u003d nil {\n  if sca !\u003d nil {\n    a, err \u003d mergeAnalyzers(s.Analyzer, sc, sca, pca)\n  } else {\n    a \u003d pca\n  }\n} else if sca \u003d\u003d nil {\n  return errors.New(...)\n}",
+      "revId": "8e9d501b33626f65d2bf97df3a8dc6dcc5823d51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f4179e15_7b4663b7",
+        "filename": "go/src/infra/tricium/appengine/common/config/validate.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2017-03-23T18:00:14Z",
+      "side": 1,
+      "message": "just realized you use both form. I don\u0027t mind which but use only one form for maps.",
+      "revId": "8e9d501b33626f65d2bf97df3a8dc6dcc5823d51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
