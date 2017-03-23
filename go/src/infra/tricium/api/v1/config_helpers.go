@@ -23,6 +23,18 @@ func ProjectIsKnown(sc *ServiceConfig, project string) bool {
 	return false
 }
 
+// LookupProjectDetails lookups up the project details entry for the provided project.
+//
+// Unknown projects results in nil.
+func LookupProjectDetails(sc *ServiceConfig, project string) *ProjectDetails {
+	for _, p := range sc.Projects {
+		if p.Name == project {
+			return p
+		}
+	}
+	return nil
+}
+
 // CanRequest checks the current user can make service requests for the project.
 func CanRequest(c context.Context, pc *ProjectConfig) (bool, error) {
 	return checkAcls(c, pc, Acl_REQUESTER)
