@@ -22,6 +22,30 @@
       "revId": "5f42b0b25e97fb785adfd51919e96e5edc831794",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "acaab282_e4800e33",
+        "filename": "appengine/findit/infra_api_clients/codereview/rietveld.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-03-23T17:35:44Z",
+      "side": 0,
+      "message": "I think I\u0027m missing some context, both UTCDatetimeFromNaiveString and DatetimeFromString are still in time_util.py. Are we getting rid of them?",
+      "parentUuid": "be6fa37b_ec71b241",
+      "range": {
+        "startLine": 151,
+        "startChar": 28,
+        "endLine": 151,
+        "endChar": 54
+      },
+      "revId": "5f42b0b25e97fb785adfd51919e96e5edc831794",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
