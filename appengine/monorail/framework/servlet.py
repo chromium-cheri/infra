@@ -267,6 +267,7 @@ class Servlet(webapp2.RequestHandler):
       self.response.headers.add(csp_header,
            ("default-src %(scheme)s ; "
             "script-src"
+            " 'report-sample'"  # Report 40 chars of any inline violation.
             " 'unsafe-inline'"  # Only counts in browsers that lack CSP2.
             " 'strict-dynamic'"  # Allows <script nonce> to load more.
             " https://www.gstatic.com/recaptcha/api2/"
