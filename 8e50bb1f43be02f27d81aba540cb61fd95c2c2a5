@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9f873386_20d75694",
+        "filename": "appengine/findit/infra_api_clients/codereview/codereview_util.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-03-23T00:29:32Z",
+      "side": 1,
+      "message": "we usually add a function in https://chromium.googlesource.com/infra/infra/+/refs/heads/master/appengine/findit/waterfall/waterfall_config.py and then use that function for getting configs.",
+      "range": {
+        "startLine": 22,
+        "startChar": 12,
+        "endLine": 22,
+        "endChar": 54
+      },
+      "revId": "8e50bb1f43be02f27d81aba540cb61fd95c2c2a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9a4b6004_99ee1063",
+        "filename": "appengine/findit/waterfall/create_revert_cl_pipeline.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-03-23T00:29:32Z",
+      "side": 1,
+      "message": "culprit_change_id \u003d codereview.GetChangeIdForReview(\n      culprit_code_review_url) if codereview else None ?",
+      "range": {
+        "startLine": 88,
+        "startChar": 0,
+        "endLine": 91,
+        "endChar": 30
+      },
+      "revId": "8e50bb1f43be02f27d81aba540cb61fd95c2c2a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4a60676f_36099a8c",
+        "filename": "appengine/findit/waterfall/send_notification_for_culprit_pipeline.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-03-23T00:29:32Z",
+      "side": 1,
+      "message": "Same here",
+      "range": {
+        "startLine": 67,
+        "startChar": 0,
+        "endLine": 69,
+        "endChar": 64
+      },
+      "revId": "8e50bb1f43be02f27d81aba540cb61fd95c2c2a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
