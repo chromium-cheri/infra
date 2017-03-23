@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "411ae982_d81c2bea",
+        "filename": "appengine/findit/infra_api_clients/codereview/codereview_util.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-03-23T22:47:12Z",
+      "side": 1,
+      "message": "unused.",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 11
+      },
+      "revId": "445ab5e6542d665104e475c2cb2aae151c001469",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "def44f98_7145c990",
+        "filename": "appengine/findit/infra_api_clients/codereview/test/codereview_util_test.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-03-23T22:47:12Z",
+      "side": 1,
+      "message": "Should we remove? This module is to test codereview_util.py only",
+      "range": {
+        "startLine": 30,
+        "startChar": 2,
+        "endLine": 40,
+        "endChar": 53
+      },
+      "revId": "445ab5e6542d665104e475c2cb2aae151c001469",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
