@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "856dfdc6_7f905dcf",
+        "filename": "appengine/findit/templates/flake/result.html",
+        "patchSetId": 3
+      },
+      "lineNbr": 339,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-03-23T18:37:39Z",
+      "side": 1,
+      "message": "Nit: tailing space",
+      "range": {
+        "startLine": 339,
+        "startChar": 30,
+        "endLine": 339,
+        "endChar": 0
+      },
+      "revId": "c28bf25c56622cb4f6aef51ecda97be768be5d87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
