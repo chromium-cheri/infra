@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "06524340_3d9120e7",
+        "filename": "appengine/findit/model/flake/master_flake_analysis.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-03-23T02:21:31Z",
+      "side": 1,
+      "message": "I think this indentation is correct according to gpylint",
+      "parentUuid": "aea21a2c_16e21b70",
+      "range": {
+        "startLine": 112,
+        "startChar": 0,
+        "endLine": 113,
+        "endChar": 35
+      },
+      "revId": "a68cbef9ab038758eb9536698f7552ca7fd907a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c4d010d3_3846a601",
         "filename": "appengine/findit/templates/flake/result.html",
         "patchSetId": 1
@@ -36,6 +60,30 @@
       "writtenOn": "2017-03-23T00:21:01Z",
       "side": 1,
       "message": "Should it be last_attempted_swarming_task_id?",
+      "range": {
+        "startLine": 333,
+        "startChar": 95,
+        "endLine": 333,
+        "endChar": 127
+      },
+      "revId": "a68cbef9ab038758eb9536698f7552ca7fd907a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d9a004de_f81629fd",
+        "filename": "appengine/findit/templates/flake/result.html",
+        "patchSetId": 1
+      },
+      "lineNbr": 333,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-03-23T02:21:31Z",
+      "side": 1,
+      "message": "good catch!",
+      "parentUuid": "c4d010d3_3846a601",
       "range": {
         "startLine": 333,
         "startChar": 95,
@@ -68,6 +116,30 @@
       "revId": "a68cbef9ab038758eb9536698f7552ca7fd907a6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fb3864f1_4fccc1bc",
+        "filename": "appengine/findit/waterfall/process_flake_swarming_task_result_pipeline.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-03-23T02:21:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "728fcb3e_82f7ad35",
+      "range": {
+        "startLine": 153,
+        "startChar": 6,
+        "endLine": 153,
+        "endChar": 12
+      },
+      "revId": "a68cbef9ab038758eb9536698f7552ca7fd907a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -106,6 +178,30 @@
       "side": 1,
       "message": "We can just use \nmaster_build_number, test_name, version_number \u003d *args\n\nRight?",
       "parentUuid": "88719fab_d34313a8",
+      "range": {
+        "startLine": 154,
+        "startChar": 4,
+        "endLine": 154,
+        "endChar": 15
+      },
+      "revId": "a68cbef9ab038758eb9536698f7552ca7fd907a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "30e85692_cb0f11fa",
+        "filename": "appengine/findit/waterfall/process_flake_swarming_task_result_pipeline.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-03-23T02:21:31Z",
+      "side": 1,
+      "message": "ah yes,\n\nmaster_build_number, test_name, version_number \u003d args\n\nworks",
+      "parentUuid": "b3bcd8f8_2ce52c0b",
       "range": {
         "startLine": 154,
         "startChar": 4,
