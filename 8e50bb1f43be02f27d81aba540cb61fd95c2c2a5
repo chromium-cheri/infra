@@ -2,6 +2,52 @@
   "comments": [
     {
       "key": {
+        "uuid": "2f1c65c2_492120ea",
+        "filename": "appengine/findit/infra_api_clients/codereview/codereview_util.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-03-23T00:30:33Z",
+      "side": 1,
+      "message": "unused",
+      "range": {
+        "startLine": 5,
+        "startChar": 7,
+        "endLine": 5,
+        "endChar": 14
+      },
+      "revId": "8e50bb1f43be02f27d81aba540cb61fd95c2c2a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a72e7ad0_180c4097",
+        "filename": "appengine/findit/infra_api_clients/codereview/codereview_util.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-03-23T00:30:33Z",
+      "side": 1,
+      "message": "unused.",
+      "range": {
+        "startLine": 8,
+        "startChar": 33,
+        "endLine": 8,
+        "endChar": 41
+      },
+      "revId": "8e50bb1f43be02f27d81aba540cb61fd95c2c2a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9f873386_20d75694",
         "filename": "appengine/findit/infra_api_clients/codereview/codereview_util.py",
         "patchSetId": 6
@@ -25,6 +71,52 @@
     },
     {
       "key": {
+        "uuid": "dc9a0a6b_ee543ad0",
+        "filename": "appengine/findit/infra_api_clients/codereview/codereview_util.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-03-23T00:30:33Z",
+      "side": 1,
+      "message": "If not set, it would be None. Thus should add \"or {}\"",
+      "range": {
+        "startLine": 22,
+        "startChar": 34,
+        "endLine": 22,
+        "endChar": 54
+      },
+      "revId": "8e50bb1f43be02f27d81aba540cb61fd95c2c2a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fd4a9eb9_f1ce1b2f",
+        "filename": "appengine/findit/infra_api_clients/codereview/gerrit.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-03-23T00:30:33Z",
+      "side": 1,
+      "message": "Move it close to GerCodeReviewUrl above. Same for the codereview.py",
+      "range": {
+        "startLine": 26,
+        "startChar": 2,
+        "endLine": 27,
+        "endChar": 31
+      },
+      "revId": "8e50bb1f43be02f27d81aba540cb61fd95c2c2a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9a4b6004_99ee1063",
         "filename": "appengine/findit/waterfall/create_revert_cl_pipeline.py",
         "patchSetId": 6
@@ -41,6 +133,29 @@
         "startChar": 0,
         "endLine": 91,
         "endChar": 30
+      },
+      "revId": "8e50bb1f43be02f27d81aba540cb61fd95c2c2a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5fb6a152_4c189f90",
+        "filename": "appengine/findit/waterfall/create_revert_cl_pipeline.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-03-23T00:30:33Z",
+      "side": 1,
+      "message": "This is not needed, as it is checked at #89 already.",
+      "range": {
+        "startLine": 129,
+        "startChar": 5,
+        "endLine": 129,
+        "endChar": 15
       },
       "revId": "8e50bb1f43be02f27d81aba540cb61fd95c2c2a5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
