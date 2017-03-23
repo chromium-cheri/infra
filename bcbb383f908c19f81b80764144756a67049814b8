@@ -86,6 +86,24 @@
       "revId": "bcbb383f908c19f81b80764144756a67049814b8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "badd0322_217c0903",
+        "filename": "go/src/infra/appengine/dashboard/proto/dashboard.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1167775
+      },
+      "writtenOn": "2017-03-23T22:20:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ae6a5e88_3be9b0dd",
+      "revId": "bcbb383f908c19f81b80764144756a67049814b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
