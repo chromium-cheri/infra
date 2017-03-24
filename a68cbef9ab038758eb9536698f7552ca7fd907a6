@@ -119,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "e5fbab1c_cfa1e3c0",
+        "filename": "appengine/findit/waterfall/flake/recursive_flake_pipeline.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 535,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-03-24T00:08:14Z",
+      "side": 1,
+      "message": "In this case I think it should be fine as-is. In this branch try jobs should never have been triggered, so a last-attempted try job should never be set. Just to be safe though, I\u0027ve changed UpdateAnalysisUponCompletion to clear both the last-attempted try job and last-attempted swarming task id.",
+      "parentUuid": "b8921b86_263abcbd",
+      "range": {
+        "startLine": 535,
+        "startChar": 12,
+        "endLine": 535,
+        "endChar": 52
+      },
+      "revId": "a68cbef9ab038758eb9536698f7552ca7fd907a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "728fcb3e_82f7ad35",
         "filename": "appengine/findit/waterfall/process_flake_swarming_task_result_pipeline.py",
         "patchSetId": 1
