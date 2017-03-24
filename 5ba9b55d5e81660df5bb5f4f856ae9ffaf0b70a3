@@ -2,6 +2,144 @@
   "comments": [
     {
       "key": {
+        "uuid": "cb8d1b75_888d1209",
+        "filename": "appengine/findit/libs/gitiles/change_log.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-03-24T20:52:06Z",
+      "side": 1,
+      "message": "Later we could refactor and remove this one, because it is duplicate info if we have the host and change_id",
+      "range": {
+        "startLine": 81,
+        "startChar": 41,
+        "endLine": 81,
+        "endChar": 61
+      },
+      "revId": "5ba9b55d5e81660df5bb5f4f856ae9ffaf0b70a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2568c501_03176f34",
+        "filename": "appengine/findit/libs/gitiles/change_log.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-03-24T20:52:06Z",
+      "side": 1,
+      "message": "review_server_host",
+      "range": {
+        "startLine": 82,
+        "startChar": 38,
+        "endLine": 82,
+        "endChar": 42
+      },
+      "revId": "5ba9b55d5e81660df5bb5f4f856ae9ffaf0b70a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2aa757b0_ab644c08",
+        "filename": "appengine/findit/libs/gitiles/change_log.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-03-24T20:52:06Z",
+      "side": 1,
+      "message": "review_change_id?",
+      "range": {
+        "startLine": 82,
+        "startChar": 49,
+        "endLine": 82,
+        "endChar": 58
+      },
+      "revId": "5ba9b55d5e81660df5bb5f4f856ae9ffaf0b70a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "755e1141_31e3682d",
+        "filename": "appengine/findit/libs/gitiles/commit_util.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-03-24T20:52:06Z",
+      "side": 1,
+      "message": "Wrong, should swap with below.",
+      "range": {
+        "startLine": 32,
+        "startChar": 4,
+        "endLine": 32,
+        "endChar": 12
+      },
+      "revId": "5ba9b55d5e81660df5bb5f4f856ae9ffaf0b70a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ba369de2_1cfdf625",
+        "filename": "appengine/findit/libs/gitiles/commit_util.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-03-24T20:52:06Z",
+      "side": 1,
+      "message": "Wondering whether we should remove this? But at least we should increase it to ~10, because Gerrit includes reviewers at the bottom.",
+      "range": {
+        "startLine": 54,
+        "startChar": 37,
+        "endLine": 54,
+        "endChar": 67
+      },
+      "revId": "5ba9b55d5e81660df5bb5f4f856ae9ffaf0b70a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "71dc9195_fa22bdd0",
+        "filename": "appengine/findit/libs/gitiles/commit_util.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-03-24T20:52:06Z",
+      "side": 1,
+      "message": "rename to RIETVELD_*",
+      "range": {
+        "startLine": 64,
+        "startChar": 14,
+        "endLine": 64,
+        "endChar": 37
+      },
+      "revId": "5ba9b55d5e81660df5bb5f4f856ae9ffaf0b70a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "34982c44_4955815a",
         "filename": "appengine/findit/libs/gitiles/commit_util.py",
         "patchSetId": 2
@@ -41,6 +179,29 @@
         "startChar": 8,
         "endLine": 78,
         "endChar": 36
+      },
+      "revId": "5ba9b55d5e81660df5bb5f4f856ae9ffaf0b70a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "62a68b16_0a6ef2e2",
+        "filename": "appengine/findit/libs/gitiles/commit_util.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-03-24T20:52:06Z",
+      "side": 1,
+      "message": "This won\u0027t work if the change_id is extracted before the host. maybe move it out of the for loop.",
+      "range": {
+        "startLine": 79,
+        "startChar": 23,
+        "endLine": 79,
+        "endChar": 38
       },
       "revId": "5ba9b55d5e81660df5bb5f4f856ae9ffaf0b70a3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
