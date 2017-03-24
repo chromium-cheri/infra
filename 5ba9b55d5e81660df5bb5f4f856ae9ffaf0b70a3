@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "acef3a8b_2b0e82c5",
+        "filename": "appengine/findit/libs/gitiles/change_log.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-03-24T21:38:57Z",
+      "side": 1,
+      "message": "I agree, or we can keep it so we can use it on UI directly.",
+      "parentUuid": "cb8d1b75_888d1209",
+      "range": {
+        "startLine": 81,
+        "startChar": 41,
+        "endLine": 81,
+        "endChar": 61
+      },
+      "revId": "5ba9b55d5e81660df5bb5f4f856ae9ffaf0b70a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2568c501_03176f34",
         "filename": "appengine/findit/libs/gitiles/change_log.py",
         "patchSetId": 2
@@ -71,6 +95,54 @@
     },
     {
       "key": {
+        "uuid": "c5695b3e_72aa3946",
+        "filename": "appengine/findit/libs/gitiles/change_log.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-03-24T21:38:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2568c501_03176f34",
+      "range": {
+        "startLine": 82,
+        "startChar": 38,
+        "endLine": 82,
+        "endChar": 42
+      },
+      "revId": "5ba9b55d5e81660df5bb5f4f856ae9ffaf0b70a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "867b325e_685b9d66",
+        "filename": "appengine/findit/libs/gitiles/change_log.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-03-24T21:38:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2aa757b0_ab644c08",
+      "range": {
+        "startLine": 82,
+        "startChar": 49,
+        "endLine": 82,
+        "endChar": 58
+      },
+      "revId": "5ba9b55d5e81660df5bb5f4f856ae9ffaf0b70a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "57aacd20_e18c083e",
         "filename": "appengine/findit/libs/gitiles/commit_util.py",
         "patchSetId": 2
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "a4a420e3_427853d5",
+        "filename": "appengine/findit/libs/gitiles/commit_util.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-03-24T21:38:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "57aacd20_e18c083e",
+      "range": {
+        "startLine": 8,
+        "startChar": 0,
+        "endLine": 8,
+        "endChar": 23
+      },
+      "revId": "5ba9b55d5e81660df5bb5f4f856ae9ffaf0b70a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "755e1141_31e3682d",
         "filename": "appengine/findit/libs/gitiles/commit_util.py",
         "patchSetId": 2
@@ -105,6 +201,30 @@
       "writtenOn": "2017-03-24T20:52:06Z",
       "side": 1,
       "message": "Wrong, should swap with below.",
+      "range": {
+        "startLine": 32,
+        "startChar": 4,
+        "endLine": 32,
+        "endChar": 12
+      },
+      "revId": "5ba9b55d5e81660df5bb5f4f856ae9ffaf0b70a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aebaa3e7_3981740e",
+        "filename": "appengine/findit/libs/gitiles/commit_util.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-03-24T21:38:57Z",
+      "side": 1,
+      "message": "Oops, done",
+      "parentUuid": "755e1141_31e3682d",
       "range": {
         "startLine": 32,
         "startChar": 4,
@@ -164,6 +284,30 @@
     },
     {
       "key": {
+        "uuid": "ab30e253_920d60c1",
+        "filename": "appengine/findit/libs/gitiles/commit_util.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-03-24T21:38:57Z",
+      "side": 1,
+      "message": "I added a check to early break if get all information.",
+      "parentUuid": "76ad3db7_18cb33fc",
+      "range": {
+        "startLine": 54,
+        "startChar": 37,
+        "endLine": 54,
+        "endChar": 67
+      },
+      "revId": "5ba9b55d5e81660df5bb5f4f856ae9ffaf0b70a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "71dc9195_fa22bdd0",
         "filename": "appengine/findit/libs/gitiles/commit_util.py",
         "patchSetId": 2
@@ -184,6 +328,30 @@
       "revId": "5ba9b55d5e81660df5bb5f4f856ae9ffaf0b70a3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "172b6b1f_ce92743a",
+        "filename": "appengine/findit/libs/gitiles/commit_util.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-03-24T21:38:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "71dc9195_fa22bdd0",
+      "range": {
+        "startLine": 64,
+        "startChar": 14,
+        "endLine": 64,
+        "endChar": 37
+      },
+      "revId": "5ba9b55d5e81660df5bb5f4f856ae9ffaf0b70a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -210,6 +378,30 @@
     },
     {
       "key": {
+        "uuid": "ea4b7ca7_a3dfcd2a",
+        "filename": "appengine/findit/libs/gitiles/commit_util.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-03-24T21:38:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "34982c44_4955815a",
+      "range": {
+        "startLine": 68,
+        "startChar": 35,
+        "endLine": 68,
+        "endChar": 49
+      },
+      "revId": "5ba9b55d5e81660df5bb5f4f856ae9ffaf0b70a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b828c278_ffb688fa",
         "filename": "appengine/findit/libs/gitiles/commit_util.py",
         "patchSetId": 2
@@ -221,6 +413,30 @@
       "writtenOn": "2017-03-24T21:05:42Z",
       "side": 1,
       "message": "A general question, what\u0027s this ``change_id`` for?\n\nIf it\u0027s merely for constructing the code review url, we can directly use the parsed code  review url from match in #71?  or we can parse the ``change_id`` like ``453407`` in https://chromium-review.googlesource.com/453407.",
+      "range": {
+        "startLine": 77,
+        "startChar": 21,
+        "endLine": 77,
+        "endChar": 30
+      },
+      "revId": "5ba9b55d5e81660df5bb5f4f856ae9ffaf0b70a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8e0936d9_002692a2",
+        "filename": "appengine/findit/libs/gitiles/commit_util.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-03-24T21:38:57Z",
+      "side": 1,
+      "message": "453407 is not change_id. The change_id we need in your example is \u0027Ied1d20c627cb5f5b82c7f8adf903a5c0c917f712\u0027",
+      "parentUuid": "b828c278_ffb688fa",
       "range": {
         "startLine": 77,
         "startChar": 21,
@@ -256,6 +472,30 @@
     },
     {
       "key": {
+        "uuid": "84f6a503_84d03225",
+        "filename": "appengine/findit/libs/gitiles/commit_util.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-03-24T21:38:57Z",
+      "side": 1,
+      "message": "Since we\u0027ll directly use host and change_id. I\u0027ll simply save the url in message. WDYT?",
+      "parentUuid": "1bf01ab9_2e845a08",
+      "range": {
+        "startLine": 78,
+        "startChar": 8,
+        "endLine": 78,
+        "endChar": 36
+      },
+      "revId": "5ba9b55d5e81660df5bb5f4f856ae9ffaf0b70a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "62a68b16_0a6ef2e2",
         "filename": "appengine/findit/libs/gitiles/commit_util.py",
         "patchSetId": 2
@@ -276,6 +516,30 @@
       "revId": "5ba9b55d5e81660df5bb5f4f856ae9ffaf0b70a3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3a1b8da0_144b44c1",
+        "filename": "appengine/findit/libs/gitiles/commit_util.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-03-24T21:38:57Z",
+      "side": 1,
+      "message": "Since we\u0027ll directly use host and change_id. I\u0027ll simply save the url in message. WDYT?",
+      "parentUuid": "62a68b16_0a6ef2e2",
+      "range": {
+        "startLine": 79,
+        "startChar": 23,
+        "endLine": 79,
+        "endChar": 38
+      },
+      "revId": "5ba9b55d5e81660df5bb5f4f856ae9ffaf0b70a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
