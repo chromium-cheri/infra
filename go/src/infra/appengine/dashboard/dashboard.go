@@ -8,6 +8,9 @@ import (
 	"html/template"
 	"net/http"
 	"time"
+
+	"google.golang.org/appengine"
+	"google.golang.org/appengine/datastore"
 )
 
 const (
@@ -46,10 +49,30 @@ type PageData struct {
 	Dates          []string
 }
 
+// Ting contains input string to test stuff.
+type Ting struct {
+	Input string
+}
+
 var templates = template.Must(template.ParseGlob("templates/*"))
 
 func init() {
 	http.HandleFunc("/", dashboard)
+	http.HandleFunc("/testing", testing)
+
+}
+
+func testing(w http.ResponseWriter, r *http.Request) {
+	c := appengine.NewContext(r)
+	t := Ting{Input: r.FormValue("dimensions")}
+	key := datastore.NewKey(c, "Ting", "somekey", 0, nil)
+	_, err := datastore.Put(c, key, &t)
+	if err != nil {
+		http.Error(w, err.Error(), http.StatusInternalServerError)
+		return
+	}
+	http.Redirect(w, r, "/", http.StatusFound)
+
 }
 
 func dashboard(w http.ResponseWriter, r *http.Request) {
