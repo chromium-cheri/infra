@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a6d1fcf6_74744efc",
+        "filename": "packages/infra_libs/infra_libs/ts_mon/common/distribution.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2017-03-24T19:03:31Z",
+      "side": 1,
+      "message": "what\u0027s the use case for 0 finite buckets? Does this code works for that case (is there a test)?",
+      "range": {
+        "startLine": 32,
+        "startChar": 52,
+        "endLine": 32,
+        "endChar": 53
+      },
+      "revId": "4dbeb0c3a51ee41b882a0d84d3b0a4f317348428",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "26933979_221485b3",
+        "filename": "packages/infra_libs/infra_libs/ts_mon/common/distribution.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2017-03-24T19:03:31Z",
+      "side": 1,
+      "message": "nit: assert len(self._lower_bounds) \u003d\u003d self.total_buckets - 1?",
+      "range": {
+        "startLine": 45,
+        "startChar": 4,
+        "endLine": 45,
+        "endChar": 22
+      },
+      "revId": "4dbeb0c3a51ee41b882a0d84d3b0a4f317348428",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d0b45720_45557ddd",
+        "filename": "packages/infra_libs/infra_libs/ts_mon/common/distribution.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2017-03-24T19:03:31Z",
+      "side": 1,
+      "message": "please add a dumb tests that just compares output of _generate_lower_bounds to an expected value. Existing assertBoundaries is not trivial and can have bugs itself.",
+      "range": {
+        "startLine": 47,
+        "startChar": 6,
+        "endLine": 47,
+        "endChar": 28
+      },
+      "revId": "4dbeb0c3a51ee41b882a0d84d3b0a4f317348428",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2cbeee05_66888a72",
+        "filename": "packages/infra_libs/infra_libs/ts_mon/common/distribution.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2017-03-24T19:03:31Z",
+      "side": 1,
+      "message": "How about splitting this function into two:\n\ndef _generate_linear_bounds(self):\n  ...\n\ndef _generate_exponential_bounds(self):\n ...\n\nThe current _generate_lower_bounds is a weird mix of both, yet we forbid the case when self.width and self.growth_factor are set at the same time.\n\nTo reduce code duplication, the monotonicity check can be done in __init__, after _lower_bounds are generated.",
+      "range": {
+        "startLine": 48,
+        "startChar": 55,
+        "endLine": 48,
+        "endChar": 58
+      },
+      "revId": "4dbeb0c3a51ee41b882a0d84d3b0a4f317348428",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e00141ac_5c0330ce",
+        "filename": "packages/infra_libs/infra_libs/ts_mon/common/distribution.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2017-03-24T19:03:31Z",
+      "side": 1,
+      "message": "I don\u0027t quite understand this logic. Something\u0027s not right here.\n\nImagine we have linear width\u003d1 bucket with num_finite_buckets \u003d\u003d 2. _generate_lower_bounds will yield: [-Inf, 0, 1, 2]. It means our buckets are: (-Inf, 0), [0, 1), [1, 2), [2, +Inf). Seems good so far.\n\nNow imagine I try to find a bucket for value\u003d10000. I expected it to be overflow bucket (with index 3). But:\n\u003e\u003e\u003e bisect.bisect([float(\u0027-inf\u0027), 1, 2, float(\u0027+inf\u0027)], 10000) - 1\n2\n\n:(\n\nAgain, please add some really dumb tests ala:\n\nself.assertEqual(3, self.bucket_for_value(1000, bounds\u003d[float(\u0027-inf\u0027), 0, 1, 2])",
+      "range": {
+        "startLine": 65,
+        "startChar": 11,
+        "endLine": 65,
+        "endChar": 55
+      },
+      "revId": "4dbeb0c3a51ee41b882a0d84d3b0a4f317348428",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
