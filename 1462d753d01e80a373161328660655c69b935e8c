@@ -69,6 +69,30 @@
       "revId": "1462d753d01e80a373161328660655c69b935e8c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8550e372_1846eb81",
+        "filename": "appengine/findit/infra_api_clients/codereview/gerrit.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-03-24T18:04:43Z",
+      "side": 1,
+      "message": "\u003e The message format of change logs for gerrit and rietveld is different. To make this function work as expected, we need to add support for gerrit changes. \n\u003e \n\u003e BTW, in gerrit change logs, The review url is like https://chromium-review.googlesource.com/12345\n\nWon\u0027t it be easier if we extract the server hostname and the change id from the message in the gitiles_repository.py? And just recompose the url to the /q/ format (this is easy). Or even better just keep them separate from there (this needs some extra work, and could be handled later when Gerrit is fully supported.).\n\nSample commit is https://chromium.googlesource.com/chromium/src.git/+/5102f10abe907b1b4938ad43a9eec7f841b4bcf5",
+      "parentUuid": "54c1bf11_6ac4b47b",
+      "range": {
+        "startLine": 39,
+        "startChar": 25,
+        "endLine": 39,
+        "endChar": 28
+      },
+      "revId": "1462d753d01e80a373161328660655c69b935e8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
