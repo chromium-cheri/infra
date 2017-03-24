@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "78524e48_c5a5da22",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1116017
+      },
+      "writtenOn": "2017-03-24T08:31:02Z",
+      "side": 1,
+      "message": "How about having a tracking bug about this effort? Maybe we want to summarize data somewhere in future.",
+      "revId": "8bce2f218f2f6a3a962ce710a37cd2514bac5ead",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "712553cd_9b278fb5",
+        "filename": "appengine/chromium_build_stats/cmd/ninja_log_trace_viewer/ninja_log_trace_viewer.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1116017
+      },
+      "writtenOn": "2017-03-24T08:31:02Z",
+      "side": 1,
+      "message": "How about `file to write cpu profile`",
+      "range": {
+        "startLine": 40,
+        "startChar": 55,
+        "endLine": 40,
+        "endChar": 80
+      },
+      "revId": "8bce2f218f2f6a3a962ce710a37cd2514bac5ead",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
