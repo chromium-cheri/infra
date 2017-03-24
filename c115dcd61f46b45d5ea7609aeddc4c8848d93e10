@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "f01ae600_93ec4416",
+        "filename": "appengine/findit/handlers/try_job_dashboard.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-03-24T17:08:59Z",
+      "side": 1,
+      "message": "or display_data.pop(\u0027try_job_key\u0027, None)",
+      "range": {
+        "startLine": 73,
+        "startChar": 2,
+        "endLine": 73,
+        "endChar": 36
+      },
+      "revId": "c115dcd61f46b45d5ea7609aeddc4c8848d93e10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "32a79ae8_9d74ad36",
         "filename": "appengine/findit/handlers/try_job_dashboard.py",
         "patchSetId": 3
@@ -13,6 +36,30 @@
       "writtenOn": "2017-03-24T16:16:50Z",
       "side": 1,
       "message": "Move into _GetStartEndDates as well?",
+      "range": {
+        "startLine": 105,
+        "startChar": 4,
+        "endLine": 105,
+        "endChar": 70
+      },
+      "revId": "c115dcd61f46b45d5ea7609aeddc4c8848d93e10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "87c67413_0208ead3",
+        "filename": "appengine/findit/handlers/try_job_dashboard.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-03-24T17:08:59Z",
+      "side": 1,
+      "message": "+1",
+      "parentUuid": "32a79ae8_9d74ad36",
       "range": {
         "startLine": 105,
         "startChar": 4,
