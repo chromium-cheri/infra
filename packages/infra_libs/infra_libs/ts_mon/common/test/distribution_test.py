@@ -14,14 +14,14 @@ class BucketerTestBase(unittest.TestCase):
     self.assertEquals(0, b.underflow_bucket)
     self.assertEquals(expected_total - 1, b.overflow_bucket)
 
-  def assertBoundaries(self, b, expected_finite_upper_boundaries):
+  def assertBoundaries(self, b, expected_lower_bounds):
     self.assertEquals(
-        b.num_finite_buckets, len(expected_finite_upper_boundaries))
+        b.num_finite_buckets, len(expected_lower_bounds) - 1)
 
-    expected_boundaries = [(float('-Inf'), 0)]
+    expected_boundaries = []
 
-    previous = 0
-    for value in expected_finite_upper_boundaries:
+    previous = float('-Inf')
+    for value in expected_lower_bounds:
       expected_boundaries.append((previous, value))
       previous = value
 
@@ -53,13 +53,13 @@ class FixedWidthBucketerTest(BucketerTestBase):
     b = distribution.FixedWidthBucketer(width=10, num_finite_buckets=0)
 
     self.assertBucketCounts(b, 2)
-    self.assertBoundaries(b, [])
+    self.assertBoundaries(b, [0])
 
   def test_one_size(self):
     b = distribution.FixedWidthBucketer(width=10, num_finite_buckets=1)
 
     self.assertBucketCounts(b, 3)
-    self.assertBoundaries(b, [10])
+    self.assertBoundaries(b, [0, 10])
 
 
 class GeometricBucketerTest(BucketerTestBase):
@@ -79,21 +79,19 @@ class GeometricBucketerTest(BucketerTestBase):
     b = distribution.GeometricBucketer(num_finite_buckets=0)
 
     self.assertBucketCounts(b, 2)
-    self.assertBoundaries(b, [])
+    self.assertBoundaries(b, [1])
 
   def test_large_size(self):
     b = distribution.GeometricBucketer(growth_factor=4, num_finite_buckets=4)
 
     self.assertBucketCounts(b, 6)
-    self.assertBoundaries(b, [1, 4, 16, 64])
+    self.assertBoundaries(b, [1, 4, 16, 64, 256])
 
 
 class CustomBucketerTest(BucketerTestBase):
   def test_boundaries(self):
-    b = distribution.Bucketer(width=10, growth_factor=2, num_finite_buckets=4)
-
-    self.assertBucketCounts(b, 6)
-    self.assertBoundaries(b, [11, 22, 34, 48])
+    with self.assertRaises(ValueError):
+      distribution._Bucketer(width=10, growth_factor=2, num_finite_buckets=4)
 
 
 class DistributionTest(unittest.TestCase):
@@ -109,13 +107,13 @@ class DistributionTest(unittest.TestCase):
 
     self.assertEqual(111, d.sum)
     self.assertEqual(3, d.count)
-    self.assertEqual({2: 1, 6: 1, 11: 1}, d.buckets)
+    self.assertEqual({1: 1, 5: 1, 10: 1}, d.buckets)
 
     d.add(50)
 
     self.assertEqual(161, d.sum)
     self.assertEqual(4, d.count)
-    self.assertEqual({2: 1, 6: 1, 10: 1, 11: 1}, d.buckets)
+    self.assertEqual({1: 1, 5: 1, 9: 1, 10: 1}, d.buckets)
 
   def test_add_on_bucket_boundary(self):
     d = distribution.Distribution(distribution.FixedWidthBucketer(width=10))

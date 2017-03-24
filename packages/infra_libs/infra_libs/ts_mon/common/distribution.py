@@ -6,7 +6,7 @@ import bisect
 import collections
 
 
-class Bucketer(object):
+class _Bucketer(object):
   """Bucketing function for histograms recorded by the Distribution class."""
 
   def __init__(self, width, growth_factor, num_finite_buckets):
@@ -31,6 +31,9 @@ class Bucketer(object):
     if num_finite_buckets < 0:
       raise ValueError('num_finite_buckets must be >= 0 (was %d)' %
           num_finite_buckets)
+    if width != 0 and growth_factor != 0:
+      raise ValueError('a Bucketer must be created with either a width or a '
+                       'growth factor, not both')
 
     self.width = width
     self.growth_factor = growth_factor
@@ -42,12 +45,11 @@ class Bucketer(object):
     self._lower_bounds = list(self._generate_lower_bounds())
 
   def _generate_lower_bounds(self):
-    yield float('-Inf')
-    yield 0
+    yield float('-Inf')  # Start of underflow: -Inf to 1.0.
+    previous = float('-Inf')
 
-    previous = 0
-    for i in xrange(self.num_finite_buckets):
-      lower_bound = self.width * (i + 1)
+    for i in xrange(self.num_finite_buckets + 1):  # +1 for the overflow bucket.
+      lower_bound = self.width * i
       if self.growth_factor != 0:
         lower_bound += self.growth_factor ** i
 
@@ -96,13 +98,13 @@ class Bucketer(object):
 
 def FixedWidthBucketer(width, num_finite_buckets=100):
   """Convenience function that returns a fixed width Bucketer."""
-  return Bucketer(width=width, growth_factor=0.0,
+  return _Bucketer(width=width, growth_factor=0.0,
       num_finite_buckets=num_finite_buckets)
 
 
 def GeometricBucketer(growth_factor=10**0.2, num_finite_buckets=100):
   """Convenience function that returns a geometric progression Bucketer."""
-  return Bucketer(width=0, growth_factor=growth_factor,
+  return _Bucketer(width=0, growth_factor=growth_factor,
       num_finite_buckets=num_finite_buckets)
 
 
