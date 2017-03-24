@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1bbad1ac_c1a7851f",
+        "filename": "infra/services/lkgr_finder/lkgr_lib.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1148599
+      },
+      "writtenOn": "2017-03-24T02:20:29Z",
+      "side": 1,
+      "message": "Could you add something here about how you\u0027re trying to fetch less builds?",
+      "range": {
+        "startLine": 205,
+        "startChar": 26,
+        "endLine": 205,
+        "endChar": 38
+      },
+      "revId": "280ccc0b36081ba3a861b1940e09f34618c5d672",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
