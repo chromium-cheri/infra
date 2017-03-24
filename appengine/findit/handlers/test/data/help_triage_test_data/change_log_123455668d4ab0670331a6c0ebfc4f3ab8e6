@@ -15,7 +15,7 @@
     "email": "commit-bot@chromium.org",
     "time": "Thu Aug 13 15:58:34 2015"
   },
-  "message": "Revert of cl3\n\nReason for revert:\nblabla\n\nOriginal issue's description:\n> Mandoline: Support about:blank URL.\n>\n> This CL adds a Fetcher implementation to provide responses for about: URLs.\n\n> BUG=504558\n>\n> Committed: https://crrev.com/3e4aaaa45c528d4ab0670331a6c0ebfc4f3ab8e6\n>\n> Cr-Commit-Position: refs/heads/master@{#341978}\nTBR=test@chromium.org\nNOPRESUBMIT=true\nNOTREECHECKS=true\nNOTRY=true\nBUG=none\n\nReview URL: https://codereview.chromium.org/1280463100\n\nCr-Commit-Position: refs/heads/master@{#332070}\n",
+  "message": "Revert of cl3\n\nReason for revert:\nblabla\n\nOriginal issue's description:\n> Mandoline: Support about:blank URL.\n>\n> This CL adds a Fetcher implementation to provide responses for about: URLs.\n\n> BUG=504558\n>\n> Committed: https://crrev.com/3e4aaaa45c528d4ab0670331a6c0ebfc4f3ab8e6\n>\n> Cr-Commit-Position: refs/heads/master@{#341978}\nTBR=test@chromium.org\nNOPRESUBMIT=true\nNOTREECHECKS=true\nNOTRY=true\nBUG=none\n\nReview URL: https://codereview.chromium.org/1280463100\nCr-Commit-Position: refs/heads/master@{#332070}\n",
   "tree_diff": [
     {
       "type": "modify",

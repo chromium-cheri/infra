@@ -15,7 +15,7 @@
     "email": "commit-bot@chromium.org",
     "time": "Thu Aug 13 15:58:34 2015"
   },
-  "message": "This cl should be reverted in the same build\n\nBUG=516650\n\nReview URL: https://codereview.chromium.org/123579682\n\nCr-Commit-Position: refs/heads/master@{#341970}\n",
+  "message": "This cl should be reverted in the same build\n\nBUG=516650\n\nReview URL: https://codereview.chromium.org/123579682\nCr-Commit-Position: refs/heads/master@{#341970}\n",
   "tree_diff": [
     {
       "type": "modify",

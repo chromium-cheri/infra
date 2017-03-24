@@ -15,7 +15,7 @@
     "email": "commit-bot@chromium.org",
     "time": "Thu Aug 13 15:58:34 2015"
   },
-  "message": "Revert of cl1\n\nReason for revert:\nblabla\n\nOriginal issue's description:\n> Allow only one bookmark to be added for multiple fast starring\n>\n> A quick user might be able to save duplicated bookmarks when he clicks\n> the star button before the bookmark model is loaded yet. This CL forces\n> that only one operation can be done before the model is loaded.\n>\n> BUG=516658\n>\n> Committed: https://crrev.com/584de1b73f811bcdb98eae1fb0d92b2b7df04fc3\n>\n> Cr-Commit-Position: refs/heads/master@{#341976}\n\nTBR=test@chromium.org\nNOPRESUBMIT=true\nNOTREECHECKS=true\nNOTRY=true\nBUG=none\n\nReview URL: https://codereview.chromium.org/1280463003\n\nCr-Commit-Position: refs/heads/master@{#342014}\n",
+  "message": "Revert of cl1\n\nReason for revert:\nblabla\n\nOriginal issue's description:\n> Allow only one bookmark to be added for multiple fast starring\n>\n> A quick user might be able to save duplicated bookmarks when he clicks\n> the star button before the bookmark model is loaded yet. This CL forces\n> that only one operation can be done before the model is loaded.\n>\n> BUG=516658\n>\n> Committed: https://crrev.com/584de1b73f811bcdb98eae1fb0d92b2b7df04fc3\n>\n> Cr-Commit-Position: refs/heads/master@{#341976}\n\nTBR=test@chromium.org\nNOPRESUBMIT=true\nNOTREECHECKS=true\nNOTRY=true\nBUG=none\n\nReview URL: https://codereview.chromium.org/1280463003\nCr-Commit-Position: refs/heads/master@{#342014}\n",
   "tree_diff": [
     {
       "type": "modify",
