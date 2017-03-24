@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9dd50258_e1f9df0e",
+        "filename": "appengine/findit/libs/gitiles/commit_util.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-03-24T21:47:30Z",
+      "side": 1,
+      "message": "hm, I think we\u0027d better follow the one Roberto share: parsing reversely until an empty line or line with only space is hit.",
+      "range": {
+        "startLine": 87,
+        "startChar": 4,
+        "endLine": 88,
+        "endChar": 11
+      },
+      "revId": "8f7e9ae395961f7fb465b5e43499e16c0dd66ffd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8aa15bd8_e94d58f8",
+        "filename": "appengine/findit/libs/gitiles/test/commit_util_test.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-03-24T21:47:30Z",
+      "side": 1,
+      "message": "Should delete",
+      "range": {
+        "startLine": 102,
+        "startChar": 6,
+        "endLine": 102,
+        "endChar": 11
+      },
+      "revId": "8f7e9ae395961f7fb465b5e43499e16c0dd66ffd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "58208c5a_0c08a2f4",
+        "filename": "appengine/findit/libs/gitiles/test/commit_util_test.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-03-24T21:47:30Z",
+      "side": 1,
+      "message": "should do as Sharu suggested.",
+      "range": {
+        "startLine": 104,
+        "startChar": 45,
+        "endLine": 104,
+        "endChar": 49
+      },
+      "revId": "8f7e9ae395961f7fb465b5e43499e16c0dd66ffd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "abefa7eb_5a1e6721",
+        "filename": "appengine/findit/libs/gitiles/test/commit_util_test.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-03-24T21:47:30Z",
+      "side": 1,
+      "message": "Same here and other places below.",
+      "range": {
+        "startLine": 106,
+        "startChar": 45,
+        "endLine": 106,
+        "endChar": 49
+      },
+      "revId": "8f7e9ae395961f7fb465b5e43499e16c0dd66ffd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ff90f629_e3bcb0cc",
+        "filename": "appengine/findit/libs/gitiles/test/gitiles_repository_test.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 426,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-03-24T21:47:30Z",
+      "side": 1,
+      "message": "Should delete",
+      "range": {
+        "startLine": 426,
+        "startChar": 4,
+        "endLine": 426,
+        "endChar": 9
+      },
+      "revId": "8f7e9ae395961f7fb465b5e43499e16c0dd66ffd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
