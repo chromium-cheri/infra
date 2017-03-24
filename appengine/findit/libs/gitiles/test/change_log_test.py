@@ -60,7 +60,9 @@ class ChangeLogTest(unittest.TestCase):
       'message': 'blabla...',
       'commit_url': 'https://chromium.googlesource.com/chromium/src/+/git_hash',
       'code_review_url': 'https://codereview.chromium.org/2222',
-      'reverted_revision': '8d4a4fa6s18raf3re12tg6r'
+      'reverted_revision': '8d4a4fa6s18raf3re12tg6r',
+      'host': 'codereview.chromium.org',
+      'change_id': '2222',
     }
 
     change_log = ChangeLog.FromDict(change_log_dict)

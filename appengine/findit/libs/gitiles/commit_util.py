@@ -3,17 +3,21 @@
 # found in the LICENSE file.
 
 import re
+import urlparse
 
 CODE_REVIEW_URL_PATTERN = re.compile(
-    '^(?:Review URL|Review-Url): (.*\d+).*$', re.IGNORECASE)
+    '^(?:Review URL|Review-Url): (.*/(\d+)).*$', re.IGNORECASE)
 COMMIT_POSITION_PATTERN = re.compile(
     '^Cr-Commit-Position: refs/heads/master@{#(\d+)}$', re.IGNORECASE)
 REVERTED_REVISION_PATTERN = re.compile(
     '^> Committed: https://.+/([0-9a-fA-F]{40})$', re.IGNORECASE)
 START_OF_CR_COMMIT_POSITION = -5
 
+GERRIT_CHANGE_ID_PATTERN = re.compile('^Change-Id: (.*)$', re.IGNORECASE)
+GERRIT_REVIEW_URL_PATTERN =re.compile(
+    '^Reviewed-on: (.*)/\d+.*$', re.IGNORECASE)
 
-def ExtractCommitPositionAndCodeReviewUrl(message):
+def ExtractChangeInfo(message):
   """Returns the commit position and code review url in the commit message.
 
   A "commit position" is something similar to SVN version ids; i.e.,
@@ -24,29 +28,57 @@ def ExtractCommitPositionAndCodeReviewUrl(message):
   only for pretty printing to humans.
 
   Returns:
-    (commit_position, code_review_url)
-  """
-  if not message:
-    return (None, None)
+    change_info (dict): information about a change. For example:
+    Rietveld:
+    {
+        'commit_position': 12345,
+        'code_review_url':
+            'https://chromium-review.googlesource.com/q/Iaa1234567fer890',
+        'host': 'chromium-review.googlesource.com',
+        'change_id': 'Iaa1234567fer890'
+    }
 
-  commit_position = None
-  code_review_url = None
+    Gerrit:
+    {
+        'commit_position': 12345,
+        'code_review_url': 'https://codereview.chromium.org/1234567890',
+        'host': 'codereview.chromium.org',
+        'change_id': '1234567890'
+    }
+  """
+  change_info = {}
+  if not message:
+    return change_info
 
   # Commit position and code review url are in the last 5 lines.
   lines = message.strip().split('\n')[START_OF_CR_COMMIT_POSITION:]
   lines.reverse()
 
   for line in lines:
-    if commit_position is None:
+    if not change_info.get('commit_position'):
       match = COMMIT_POSITION_PATTERN.match(line)
       if match:
-        commit_position = int(match.group(1))
+        change_info['commit_position'] = int(match.group(1))
 
-    if code_review_url is None:
+    if not change_info.get('code_review_url'):
       match = CODE_REVIEW_URL_PATTERN.match(line)
       if match:
-        code_review_url = match.group(1)
-  return (commit_position, code_review_url)
+        change_info['code_review_url'] = match.group(1)
+        change_info['host'] = urlparse.urlparse(match.group(1)).netloc
+        change_info['change_id'] = match.group(2)
+      else:
+        match = GERRIT_REVIEW_URL_PATTERN.match(line)
+        if match:
+          change_info['host'] = urlparse.urlparse(match.group(1)).netloc
+
+    if not change_info.get('change_id'):
+      match = GERRIT_CHANGE_ID_PATTERN.match(line)
+      if match:
+        change_info['change_id'] = match.group(1)
+        if change_info.get('host'):  # pragma: no branch
+          change_info['code_review_url'] = 'https://%s/q/%s' % (
+              change_info['host'], change_info['change_id'])
+  return change_info
 
 
 def NormalizeEmail(email):
