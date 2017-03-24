@@ -165,6 +165,24 @@
     },
     {
       "key": {
+        "uuid": "e97a4b8e_ea49ecb6",
+        "filename": "go/src/infra/tools/backup_to_gs/backup_to_gs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1165234
+      },
+      "writtenOn": "2017-03-24T01:25:06Z",
+      "side": 1,
+      "message": "Using command line option to provide location of credentials file.",
+      "parentUuid": "9ac58e51_4ff186bf",
+      "revId": "c95cb487d78a1b6bb3367c119a5dc442c9dc2eff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8450c2a9_de512127",
         "filename": "go/src/infra/tools/backup_to_gs/backup_to_gs.go",
         "patchSetId": 3
