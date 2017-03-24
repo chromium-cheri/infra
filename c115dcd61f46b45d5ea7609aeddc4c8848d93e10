@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "32a79ae8_9d74ad36",
+        "filename": "appengine/findit/handlers/try_job_dashboard.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-03-24T16:16:50Z",
+      "side": 1,
+      "message": "Move into _GetStartEndDates as well?",
+      "range": {
+        "startLine": 105,
+        "startChar": 4,
+        "endLine": 105,
+        "endChar": 70
+      },
+      "revId": "c115dcd61f46b45d5ea7609aeddc4c8848d93e10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e07242c8_ae1d5d50",
+        "filename": "appengine/findit/templates/try_job_dashboard.html",
+        "patchSetId": 3
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-03-24T16:16:50Z",
+      "side": 1,
+      "message": "Make this one default?",
+      "range": {
+        "startLine": 66,
+        "startChar": 14,
+        "endLine": 66,
+        "endChar": 26
+      },
+      "revId": "c115dcd61f46b45d5ea7609aeddc4c8848d93e10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
