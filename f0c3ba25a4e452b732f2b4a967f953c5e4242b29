@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b94fdef0_a1a2f091",
+        "filename": "appengine/chromium_status/appengine_module/chromium_status/status.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2017-03-24T19:27:57Z",
+      "side": 1,
+      "message": "Don\u0027t use this; chromium-status is accessible by all opoen source contributors but this url isn\u0027t.",
+      "revId": "f0c3ba25a4e452b732f2b4a967f953c5e4242b29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4b8442e8_d30d52a8",
+        "filename": "appengine/chromium_status/appengine_module/chromium_status/status.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2017-03-24T19:27:57Z",
+      "side": 1,
+      "message": "Same here and for v8",
+      "revId": "f0c3ba25a4e452b732f2b4a967f953c5e4242b29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
