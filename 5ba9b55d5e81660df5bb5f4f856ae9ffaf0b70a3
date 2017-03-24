@@ -543,6 +543,30 @@
     },
     {
       "key": {
+        "uuid": "e909daa5_39adfa92",
+        "filename": "appengine/findit/libs/gitiles/commit_util.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1143925
+      },
+      "writtenOn": "2017-03-24T21:46:43Z",
+      "side": 1,
+      "message": "Why do we need to construct it when we can directly parse it from ``GERRIT_REVIEW_URL_PATTERN``  ?_?",
+      "parentUuid": "3a1b8da0_144b44c1",
+      "range": {
+        "startLine": 79,
+        "startChar": 23,
+        "endLine": 79,
+        "endChar": 38
+      },
+      "revId": "5ba9b55d5e81660df5bb5f4f856ae9ffaf0b70a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "03c43718_2ed2fd14",
         "filename": "appengine/findit/libs/gitiles/test/commit_util_test.py",
         "patchSetId": 2
