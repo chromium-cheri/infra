@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "3be2974f_bd3e2c8f",
+        "filename": "appengine/findit/templates/crash/result_feedback.html",
+        "patchSetId": 13
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1143925
+      },
+      "writtenOn": "2017-03-24T18:06:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "14187802_7f82168b",
+      "range": {
+        "startLine": 112,
+        "startChar": 38,
+        "endLine": 112,
+        "endChar": 39
+      },
+      "revId": "61665fb710566d557ed35ee30818f73d7f2a0dd0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2bf34e5c_e0954a3c",
         "filename": "appengine/findit/templates/crash/result_feedback.html",
         "patchSetId": 13
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "b0b87caa_9e01aebb",
+        "filename": "appengine/findit/templates/crash/result_feedback.html",
+        "patchSetId": 13
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1143925
+      },
+      "writtenOn": "2017-03-24T18:06:09Z",
+      "side": 1,
+      "message": "it is like ``globals``",
+      "parentUuid": "2bf34e5c_e0954a3c",
+      "range": {
+        "startLine": 129,
+        "startChar": 24,
+        "endLine": 129,
+        "endChar": 30
+      },
+      "revId": "61665fb710566d557ed35ee30818f73d7f2a0dd0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a526b7d1_7b92c0c1",
         "filename": "appengine/findit/templates/crash/result_feedback.html",
         "patchSetId": 13
@@ -59,6 +107,30 @@
       "writtenOn": "2017-03-21T00:32:15Z",
       "side": 1,
       "message": "The imgs for Correct, Incorrect and Unsure are too similar... Especially Incorrect and Unsure",
+      "range": {
+        "startLine": 345,
+        "startChar": 139,
+        "endLine": 345,
+        "endChar": 169
+      },
+      "revId": "61665fb710566d557ed35ee30818f73d7f2a0dd0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "540a7b83_72e6401a",
+        "filename": "appengine/findit/templates/crash/result_feedback.html",
+        "patchSetId": 13
+      },
+      "lineNbr": 345,
+      "author": {
+        "id": 1143925
+      },
+      "writtenOn": "2017-03-24T18:06:09Z",
+      "side": 1,
+      "message": "Right, but i tend to leave it as it is, since this is not a major concern...",
+      "parentUuid": "a526b7d1_7b92c0c1",
       "range": {
         "startLine": 345,
         "startChar": 139,
