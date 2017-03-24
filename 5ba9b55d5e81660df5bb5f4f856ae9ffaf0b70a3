@@ -71,6 +71,29 @@
     },
     {
       "key": {
+        "uuid": "57aacd20_e18c083e",
+        "filename": "appengine/findit/libs/gitiles/commit_util.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1143925
+      },
+      "writtenOn": "2017-03-24T21:05:42Z",
+      "side": 1,
+      "message": "Should this be RIETVELD_REVIEW_URL_PATTERN?",
+      "range": {
+        "startLine": 8,
+        "startChar": 0,
+        "endLine": 8,
+        "endChar": 23
+      },
+      "revId": "5ba9b55d5e81660df5bb5f4f856ae9ffaf0b70a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "755e1141_31e3682d",
         "filename": "appengine/findit/libs/gitiles/commit_util.py",
         "patchSetId": 2
@@ -163,6 +186,29 @@
     },
     {
       "key": {
+        "uuid": "b828c278_ffb688fa",
+        "filename": "appengine/findit/libs/gitiles/commit_util.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1143925
+      },
+      "writtenOn": "2017-03-24T21:05:42Z",
+      "side": 1,
+      "message": "A general question, what\u0027s this ``change_id`` for?\n\nIf it\u0027s merely for constructing the code review url, we can directly use the parsed code  review url from match in #71?  or we can parse the ``change_id`` like ``453407`` in https://chromium-review.googlesource.com/453407.",
+      "range": {
+        "startLine": 77,
+        "startChar": 21,
+        "endLine": 77,
+        "endChar": 30
+      },
+      "revId": "5ba9b55d5e81660df5bb5f4f856ae9ffaf0b70a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1bf01ab9_2e845a08",
         "filename": "appengine/findit/libs/gitiles/commit_util.py",
         "patchSetId": 2
@@ -202,6 +248,52 @@
         "startChar": 23,
         "endLine": 79,
         "endChar": 38
+      },
+      "revId": "5ba9b55d5e81660df5bb5f4f856ae9ffaf0b70a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "03c43718_2ed2fd14",
+        "filename": "appengine/findit/libs/gitiles/test/commit_util_test.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1143925
+      },
+      "writtenOn": "2017-03-24T21:05:42Z",
+      "side": 1,
+      "message": "nit: delete print.",
+      "range": {
+        "startLine": 105,
+        "startChar": 12,
+        "endLine": 105,
+        "endChar": 23
+      },
+      "revId": "5ba9b55d5e81660df5bb5f4f856ae9ffaf0b70a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "14c32997_493cb6e4",
+        "filename": "appengine/findit/libs/gitiles/test/commit_util_test.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1143925
+      },
+      "writtenOn": "2017-03-24T21:05:42Z",
+      "side": 1,
+      "message": "I think get(\u0027commit_position\u0027) is the same as get(\u0027commit_position\u0027, None)",
+      "range": {
+        "startLine": 107,
+        "startChar": 45,
+        "endLine": 107,
+        "endChar": 49
       },
       "revId": "5ba9b55d5e81660df5bb5f4f856ae9ffaf0b70a3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
