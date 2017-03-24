@@ -8,4 +8,4 @@ go_packages:
 root: ../../go/bin
 data:
   - file: backup_to_gs{exe_suffix}
-  - version_file: .versions/backup_to_gs{exe_suffix}.cipd_version
+  - version_file: .versions/backup_to_gs${exe_suffix}.cipd_version
