@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f463069c_96bb32dc",
+        "filename": "DEPS",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2017-03-24T04:40:29Z",
+      "side": 1,
+      "message": "depends on https://codereview.chromium.org/2776573003/",
+      "range": {
+        "startLine": 14,
+        "startChar": 7,
+        "endLine": 14,
+        "endChar": 45
+      },
+      "revId": "7402f6c6c801745bd6bf0a077a3666e55ea28987",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
