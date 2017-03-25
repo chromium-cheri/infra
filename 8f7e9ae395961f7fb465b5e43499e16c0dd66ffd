@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "b715f8f7_e1594a85",
+        "filename": "appengine/findit/libs/gitiles/commit_util.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-03-25T00:38:14Z",
+      "side": 1,
+      "message": "OK, it seems the format changed a few times. You are right. That won\u0027t work for some old format like https://chromium.googlesource.com/chromium/src/+/062a6f974d7c08d27902060c241149ce193e4dd5\n\nHow about stop parsing when we hit the first non-empty and non-space line which is not in format \"footer-name:value\"?\n\nWith Gerrit, code-reviewer will be added as footers, thus we can\u0027t set a limit on how many tailing lines to check.\nAnd for the heading lines, we don\u0027t want to mishit them if they fit with footer format.",
+      "parentUuid": "f03ee291_8d1fa550",
+      "range": {
+        "startLine": 87,
+        "startChar": 4,
+        "endLine": 88,
+        "endChar": 11
+      },
+      "revId": "8f7e9ae395961f7fb465b5e43499e16c0dd66ffd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "8aa15bd8_e94d58f8",
         "filename": "appengine/findit/libs/gitiles/test/commit_util_test.py",
         "patchSetId": 3
