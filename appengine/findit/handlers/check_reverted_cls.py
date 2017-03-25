@@ -38,16 +38,18 @@ def _CheckRevertStatusOfSuspectedCL(suspected_cl):
 
   repo = suspected_cl.repo_name
   revision = suspected_cl.revision
-  _, original_code_review_url = suspected_cl_util.GetCulpritInfo(repo, revision)
+  culprit_info = suspected_cl_util.GetCulpritInfo(repo, revision)
+  original_code_review_url = culprit_info.get('code_review_url')
+  review_server_host = culprit_info.get('review_server_host')
+  issue_id = culprit_info.get('review_change_id')
 
   if not original_code_review_url:  # pragma: no cover
     # TODO(lijeffrey): Handle cases a patch was committed without review.
     return None
 
-  codereview = codereview_util.GetCodeReviewForReview(original_code_review_url)
+  codereview = codereview_util.GetCodeReviewForReview(review_server_host)
   if not codereview:
     return None
-  issue_id = codereview.GetChangeIdForReview(original_code_review_url)
   cl_info = codereview.GetClDetails(issue_id)
   reverts_to_check = cl_info.GetRevertCLsByRevision(revision)
   reverts_to_check.sort(key=lambda x: x.timestamp)

@@ -18,6 +18,7 @@ GERRIT_CHANGE_ID_PATTERN = re.compile(
     '^Change-Id: (?P<change_id>.*)$', re.IGNORECASE)
 GERRIT_REVIEW_URL_PATTERN =re.compile(
     '^Reviewed-on: (?P<url>.*/\d+).*$', re.IGNORECASE)
+CHANGE_INFO_PATTERN = re.compile('^.*:.*$', re.IGNORECASE)
 
 
 def ExtractChangeInfo(message):
@@ -62,8 +63,12 @@ def ExtractChangeInfo(message):
   lines.reverse()
 
   for line in lines:
-    if line == '' or line.isspace():
+    if (line != '' and not line.isspace() and
+				not CHANGE_INFO_PATTERN.match(line)):
+			# Breaks when hit the first first non-empty and non-space line
+			# which is not in format "footer-name:value".
       break
+
     if not change_info['commit_position']:
       match = COMMIT_POSITION_PATTERN.match(line)
       if match:
@@ -87,6 +92,8 @@ def ExtractChangeInfo(message):
 
   if (not change_info['code_review_url'] and
       change_info['host'] and change_info['change_id']):
+		# For code review urls for Gerrit CLs, we want to unify them in
+		# 'https://host/q/change_id' format. 
     change_info['code_review_url'] = 'https://%s/q/%s' % (
         change_info['host'], change_info['change_id'])
   return change_info

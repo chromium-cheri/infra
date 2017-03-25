@@ -62,10 +62,9 @@ def _UpdateNotificationStatus(repo_name, revision, new_status):
 
 
 def _SendNotificationForCulprit(
-    repo_name, revision, commit_position, code_review_url, revert_status):
-  codereview = codereview_util.GetCodeReviewForReview(code_review_url)
-  change_id = codereview.GetChangeIdForReview(
-      code_review_url) if codereview else None
+    repo_name, revision, commit_position, review_server_host, change_id,
+    revert_status):
+  codereview = codereview_util.GetCodeReviewForReview(review_server_host)
   sent = False
   if codereview and change_id:
     # Occasionally, a commit was not uploaded for code-review.
@@ -116,8 +115,11 @@ class SendNotificationForCulpritPipeline(BasePipeline):
     latency_limit_minutes = action_settings.get(
         'cr_notification_latency_limit_minutes', 1)
 
-    commit_position, code_review_url = suspected_cl_util.GetCulpritInfo(
+    culprit_info = suspected_cl_util.GetCulpritInfo(
         repo_name, revision)
+    commit_position = culprit_info['commit_position']
+    review_server_host = culprit_info['review_server_host']
+    review_change_id = culprit_info['review_change_id']
     build_end_time = build_util.GetBuildEndTime(
         master_name, builder_name, build_number)
     within_time_limit = _WithinNotificationTimeLimit(
@@ -136,4 +138,5 @@ class SendNotificationForCulpritPipeline(BasePipeline):
         send_notification_right_now):
       return False
     return _SendNotificationForCulprit(
-        repo_name, revision, commit_position, code_review_url, revert_status)
+        repo_name, revision, commit_position, review_server_host,
+        review_change_id, revert_status)

@@ -35,6 +35,7 @@ class CodeReviewUtilTest(testing.AppengineTestCase):
                 'BUG=409934\n'
                 '\n'
                 'Review URL: https://codereview.chromium.org/547753003\n'
+                '\n'
                 'Cr-Commit-Position: refs/heads/master@{#293661}',
             'commit_position': 293661,
             'code_review_url': 'https://codereview.chromium.org/547753003',
@@ -43,13 +44,9 @@ class CodeReviewUtilTest(testing.AppengineTestCase):
         },
         {
             'message':
-                'balabala...\n'
-                '\n'
-                'balabala...\n'
-                '\n'
-                'R=test4@chromium.org\n'
                 '\n'
                 'Review URL: https://codereview.chromium.org/469523002\n'
+                '\n'
                 'Cr-Commit-Position: refs/heads/master@{#289120}',
             'commit_position': 289120,
             'code_review_url': 'https://codereview.chromium.org/469523002',
