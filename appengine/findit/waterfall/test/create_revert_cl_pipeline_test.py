@@ -32,9 +32,17 @@ class CreateRevertCLPipelineTest(wf_testcase.WaterfallTestCase):
     super(CreateRevertCLPipelineTest, self).setUp()
     self.culprit_commit_position = 123
     self.culprit_code_review_url = 'https://codereview.chromium.org/12345'
+    self.review_server_host = 'codereview.chromium.org'
+    self.review_change_id = '12345'
 
     def MockGetCulpritInfo(*_):
-      return self.culprit_commit_position, self.culprit_code_review_url
+      culprit_info = {
+          'commit_position': self.culprit_commit_position,
+          'code_review_url': self.culprit_code_review_url,
+          'review_server_host': self.review_server_host,
+          'review_change_id': self.review_change_id
+      }
+      return culprit_info
     self.mock(suspected_cl_util, 'GetCulpritInfo',
               MockGetCulpritInfo)
 

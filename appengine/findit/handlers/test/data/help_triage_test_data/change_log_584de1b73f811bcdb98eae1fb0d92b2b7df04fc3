@@ -15,7 +15,7 @@
     "email": "commit-bot@chromium.org",
     "time": "Thu Aug 13 15:58:34 2015"
   },
-  "message": "Allow only one bookmark to be added for multiple fast starring\n\nA quick user might be able to save duplicated bookmarks when he clicks\nthe star button before the bookmark model is loaded yet. This CL forces\nthat only one operation can be done before the model is loaded.\n\nBUG=516658\n\nReview URL: https://codereview.chromium.org/1263223005\nCr-Commit-Position: refs/heads/master@{#341976}\n",
+  "message": "Allow only one bookmark to be added for multiple fast starring\n\nA quick user might be able to save duplicated bookmarks when he clicks\nthe star button before the bookmark model is loaded yet. This CL forces\nthat only one operation can be done before the model is loaded.\n\nBUG=516658\n\nReview URL: https://codereview.chromium.org/1263223005\n\nCr-Commit-Position: refs/heads/master@{#341976}\n",
   "tree_diff": [
     {
       "type": "modify",

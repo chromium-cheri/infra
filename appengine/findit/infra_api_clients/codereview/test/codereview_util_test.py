@@ -13,28 +13,16 @@ from waterfall.test.wf_testcase import WaterfallTestCase
 class CodeReviewUtilTest(WaterfallTestCase):
 
   def testGetCodeReviewForReviewOnRietveld(self):
-    review_url = 'https://codereview.chromium.org/1234'
-    codereview = codereview_util.GetCodeReviewForReview(review_url)
+    review_host = 'codereview.chromium.org'
+    codereview = codereview_util.GetCodeReviewForReview(review_host)
     self.assertTrue(isinstance(codereview, Rietveld))
     self.assertEqual('codereview.chromium.org', codereview._server_hostname)
 
   def testGetCodeReviewForReviewOnGerrit(self):
-    review_url = 'https://chromium-review.googlesource.com/c/1234'
-    codereview = codereview_util.GetCodeReviewForReview(review_url)
+    review_host = 'chromium-review.googlesource.com'
+    codereview = codereview_util.GetCodeReviewForReview(review_host)
     self.assertIsInstance(codereview, Gerrit)
 
   def testGetCodeReviewForInvalidReviewUrl(self):
     self.assertIsNone(codereview_util.GetCodeReviewForReview(None))
     self.assertIsNone(codereview_util.GetCodeReviewForReview('invalid.com'))
-
-  def testGetChangeIdForReviewOnRietveld(self):
-    review_url = 'https://codereview.chromium.org/1234'
-    codereview = codereview_util.GetCodeReviewForReview(review_url)
-    change_id = codereview.GetChangeIdForReview(review_url)
-    self.assertEqual('1234', change_id)
-
-  def testGetChangeIdForReviewOnGerrit(self):
-    review_url = 'https://chromium-review.googlesource.com/c/1234'
-    with self.assertRaises(NotImplementedError):
-      codereview = codereview_util.GetCodeReviewForReview(review_url)
-      _ = codereview.GetChangeIdForReview(review_url)
