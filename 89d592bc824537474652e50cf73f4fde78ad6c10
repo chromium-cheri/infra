@@ -22,6 +22,30 @@
       "revId": "89d592bc824537474652e50cf73f4fde78ad6c10",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "05331c94_f5a8b793",
+        "filename": "appengine/findit/libs/gitiles/commit_util.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-03-25T04:56:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "31329b9a_6055f3ab",
+      "range": {
+        "startLine": 88,
+        "startChar": 2,
+        "endLine": 89,
+        "endChar": 55
+      },
+      "revId": "89d592bc824537474652e50cf73f4fde78ad6c10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
