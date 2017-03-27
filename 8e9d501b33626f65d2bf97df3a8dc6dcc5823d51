@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "a59d61fd_c02823d9",
+        "filename": "go/src/infra/tricium/appengine/common/config/generate.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1159394
+      },
+      "writtenOn": "2017-03-27T13:19:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ef1aba50_dd429d54",
+      "revId": "8e9d501b33626f65d2bf97df3a8dc6dcc5823d51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "440e49ae_69ad5355",
         "filename": "go/src/infra/tricium/appengine/common/config/generate.go",
         "patchSetId": 8
@@ -33,6 +51,24 @@
       "revId": "8e9d501b33626f65d2bf97df3a8dc6dcc5823d51",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "557a96e1_4194bcc5",
+        "filename": "go/src/infra/tricium/appengine/common/config/generate.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1159394
+      },
+      "writtenOn": "2017-03-27T13:19:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "440e49ae_69ad5355",
+      "revId": "8e9d501b33626f65d2bf97df3a8dc6dcc5823d51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "b241d84f_61c7928a",
+        "filename": "go/src/infra/tricium/appengine/common/config/generate.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1159394
+      },
+      "writtenOn": "2017-03-27T13:19:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b7a4a3f5_078602d7",
+      "revId": "8e9d501b33626f65d2bf97df3a8dc6dcc5823d51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b64b6624_00a3666d",
         "filename": "go/src/infra/tricium/appengine/common/config/generate.go",
         "patchSetId": 8
@@ -67,6 +121,24 @@
       "revId": "8e9d501b33626f65d2bf97df3a8dc6dcc5823d51",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a477526e_fab2537a",
+        "filename": "go/src/infra/tricium/appengine/common/config/generate.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1159394
+      },
+      "writtenOn": "2017-03-27T13:19:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b64b6624_00a3666d",
+      "revId": "8e9d501b33626f65d2bf97df3a8dc6dcc5823d51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -87,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "c5058c92_7aac3704",
+        "filename": "go/src/infra/tricium/appengine/common/config/generate.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1159394
+      },
+      "writtenOn": "2017-03-27T13:19:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b7562c67_00665440",
+      "revId": "8e9d501b33626f65d2bf97df3a8dc6dcc5823d51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "255b4434_65f7dcd6",
         "filename": "go/src/infra/tricium/appengine/common/config/generate.go",
         "patchSetId": 8
@@ -98,6 +188,24 @@
       "writtenOn": "2017-03-23T18:00:14Z",
       "side": 1,
       "message": "shouldn\u0027t that be done before resolveSuccessorWorkers() which sounds like more work for an early return?",
+      "revId": "8e9d501b33626f65d2bf97df3a8dc6dcc5823d51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c6984022_4933e06d",
+        "filename": "go/src/infra/tricium/appengine/common/config/generate.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1159394
+      },
+      "writtenOn": "2017-03-27T13:19:31Z",
+      "side": 1,
+      "message": "Moved this up.",
+      "parentUuid": "255b4434_65f7dcd6",
       "revId": "8e9d501b33626f65d2bf97df3a8dc6dcc5823d51",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -121,6 +229,24 @@
     },
     {
       "key": {
+        "uuid": "4d9f2fd2_6368ed2e",
+        "filename": "go/src/infra/tricium/appengine/common/config/generate.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1159394
+      },
+      "writtenOn": "2017-03-27T13:19:31Z",
+      "side": 1,
+      "message": "No, a tree. There should not be two edges to the same node. Adjusting the comment.",
+      "parentUuid": "bdec6e70_e7822cda",
+      "revId": "8e9d501b33626f65d2bf97df3a8dc6dcc5823d51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e88bbee5_cfdd3599",
         "filename": "go/src/infra/tricium/appengine/common/config/generate.go",
         "patchSetId": 8
@@ -132,6 +258,24 @@
       "writtenOn": "2017-03-23T18:00:14Z",
       "side": 1,
       "message": "the fact it follows is not useful, the fact is verifies an assertion is useful information.",
+      "revId": "8e9d501b33626f65d2bf97df3a8dc6dcc5823d51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c3bdbd99_c5dbee57",
+        "filename": "go/src/infra/tricium/appengine/common/config/generate.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1159394
+      },
+      "writtenOn": "2017-03-27T13:19:31Z",
+      "side": 1,
+      "message": "Updated the name and the comment to better describe the checks it does.",
+      "parentUuid": "e88bbee5_cfdd3599",
       "revId": "8e9d501b33626f65d2bf97df3a8dc6dcc5823d51",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -161,6 +305,30 @@
     },
     {
       "key": {
+        "uuid": "465d0d81_5aa27219",
+        "filename": "go/src/infra/tricium/appengine/common/config/generate.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1159394
+      },
+      "writtenOn": "2017-03-27T13:19:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3a3907ee_7d2b8394",
+      "range": {
+        "startLine": 95,
+        "startChar": 7,
+        "endLine": 95,
+        "endChar": 8
+      },
+      "revId": "8e9d501b33626f65d2bf97df3a8dc6dcc5823d51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3f393697_6b2c8604",
         "filename": "go/src/infra/tricium/appengine/common/config/generate.go",
         "patchSetId": 8
@@ -175,6 +343,24 @@
       "revId": "8e9d501b33626f65d2bf97df3a8dc6dcc5823d51",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "175ce203_6d97415f",
+        "filename": "go/src/infra/tricium/appengine/common/config/generate.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1159394
+      },
+      "writtenOn": "2017-03-27T13:19:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3f393697_6b2c8604",
+      "revId": "8e9d501b33626f65d2bf97df3a8dc6dcc5823d51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -195,6 +381,24 @@
     },
     {
       "key": {
+        "uuid": "b6518257_95362c11",
+        "filename": "go/src/infra/tricium/appengine/common/config/generate.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1159394
+      },
+      "writtenOn": "2017-03-27T13:19:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5f999cc8_845949f1",
+      "revId": "8e9d501b33626f65d2bf97df3a8dc6dcc5823d51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ac267844_7a9cf9e4",
         "filename": "go/src/infra/tricium/appengine/common/config/generate.go",
         "patchSetId": 8
@@ -209,6 +413,24 @@
       "revId": "8e9d501b33626f65d2bf97df3a8dc6dcc5823d51",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7904b894_370ebf02",
+        "filename": "go/src/infra/tricium/appengine/common/config/generate.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1159394
+      },
+      "writtenOn": "2017-03-27T13:19:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ac267844_7a9cf9e4",
+      "revId": "8e9d501b33626f65d2bf97df3a8dc6dcc5823d51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -229,6 +451,24 @@
     },
     {
       "key": {
+        "uuid": "af14c4e0_5350c355",
+        "filename": "go/src/infra/tricium/appengine/common/config/generate.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1159394
+      },
+      "writtenOn": "2017-03-27T13:19:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7f0bbdb5_7272ae7a",
+      "revId": "8e9d501b33626f65d2bf97df3a8dc6dcc5823d51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5372cdba_4e8949f1",
         "filename": "go/src/infra/tricium/appengine/common/config/generate.go",
         "patchSetId": 8
@@ -246,6 +486,24 @@
     },
     {
       "key": {
+        "uuid": "dc914e38_1c72d646",
+        "filename": "go/src/infra/tricium/appengine/common/config/generate.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1159394
+      },
+      "writtenOn": "2017-03-27T13:19:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5372cdba_4e8949f1",
+      "revId": "8e9d501b33626f65d2bf97df3a8dc6dcc5823d51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "14703625_f5eb7ed9",
         "filename": "go/src/infra/tricium/appengine/common/config/generate.go",
         "patchSetId": 8
@@ -257,6 +515,24 @@
       "writtenOn": "2017-03-23T18:00:14Z",
       "side": 1,
       "message": "Could it happen that the same type is there multiple times but with different IsPlatformSpecific values?",
+      "revId": "8e9d501b33626f65d2bf97df3a8dc6dcc5823d51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c88a2982_e995034b",
+        "filename": "go/src/infra/tricium/appengine/common/config/generate.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1159394
+      },
+      "writtenOn": "2017-03-27T13:19:31Z",
+      "side": 1,
+      "message": "that could happen but shouldn\u0027t, adding a check and an error",
+      "parentUuid": "14703625_f5eb7ed9",
       "revId": "8e9d501b33626f65d2bf97df3a8dc6dcc5823d51",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -280,6 +556,24 @@
     },
     {
       "key": {
+        "uuid": "196e18db_b36726b1",
+        "filename": "go/src/infra/tricium/appengine/common/config/provider.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1159394
+      },
+      "writtenOn": "2017-03-27T13:19:31Z",
+      "side": 1,
+      "message": "Removed.",
+      "parentUuid": "dbd9a890_935db332",
+      "revId": "8e9d501b33626f65d2bf97df3a8dc6dcc5823d51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "537ea061_511e1e3f",
         "filename": "go/src/infra/tricium/appengine/common/config/provider.go",
         "patchSetId": 8
@@ -291,6 +585,24 @@
       "writtenOn": "2017-03-23T18:00:14Z",
       "side": 1,
       "message": "I think a better pattern would be:\n\nvar LuciConfigProvider luciConfigProvider\n\ntype luciConfigProvider struct {\n...\n}\n\nthen clients do not instantiate LuciConfigProvider, they use the global variable. A good example is binary.LittleEndian and binary.BigEndian\nhttps://golang.org/pkg/encoding/binary/#pkg-variables\n\nI feel this will make the client code more readable.",
+      "revId": "8e9d501b33626f65d2bf97df3a8dc6dcc5823d51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0f3207f8_e833b354",
+        "filename": "go/src/infra/tricium/appengine/common/config/provider.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1159394
+      },
+      "writtenOn": "2017-03-27T13:19:31Z",
+      "side": 1,
+      "message": "Thanks! Done.",
+      "parentUuid": "537ea061_511e1e3f",
       "revId": "8e9d501b33626f65d2bf97df3a8dc6dcc5823d51",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -314,6 +626,24 @@
     },
     {
       "key": {
+        "uuid": "944940fd_af2e711d",
+        "filename": "go/src/infra/tricium/appengine/common/config/validate.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1159394
+      },
+      "writtenOn": "2017-03-27T13:19:31Z",
+      "side": 1,
+      "message": "Bool can be removed. Fixed.",
+      "parentUuid": "e2b25a70_f19ee51c",
+      "revId": "8e9d501b33626f65d2bf97df3a8dc6dcc5823d51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3bfb1968_3ac8e568",
         "filename": "go/src/infra/tricium/appengine/common/config/validate.go",
         "patchSetId": 8
@@ -328,6 +658,24 @@
       "revId": "8e9d501b33626f65d2bf97df3a8dc6dcc5823d51",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a62ba7b6_d64652de",
+        "filename": "go/src/infra/tricium/appengine/common/config/validate.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1159394
+      },
+      "writtenOn": "2017-03-27T13:19:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3bfb1968_3ac8e568",
+      "revId": "8e9d501b33626f65d2bf97df3a8dc6dcc5823d51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -348,6 +696,24 @@
     },
     {
       "key": {
+        "uuid": "975d52e4_2f308d73",
+        "filename": "go/src/infra/tricium/appengine/common/config/validate.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1159394
+      },
+      "writtenOn": "2017-03-27T13:19:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4ad6013c_3efed694",
+      "revId": "8e9d501b33626f65d2bf97df3a8dc6dcc5823d51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4321209e_2d401989",
         "filename": "go/src/infra/tricium/appengine/common/config/validate.go",
         "patchSetId": 8
@@ -365,6 +731,24 @@
     },
     {
       "key": {
+        "uuid": "905a6188_5984e3ea",
+        "filename": "go/src/infra/tricium/appengine/common/config/validate.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1159394
+      },
+      "writtenOn": "2017-03-27T13:19:31Z",
+      "side": 1,
+      "message": "Adding a TODO.",
+      "parentUuid": "4321209e_2d401989",
+      "revId": "8e9d501b33626f65d2bf97df3a8dc6dcc5823d51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f4179e15_7b4663b7",
         "filename": "go/src/infra/tricium/appengine/common/config/validate.go",
         "patchSetId": 8
@@ -376,6 +760,24 @@
       "writtenOn": "2017-03-23T18:00:14Z",
       "side": 1,
       "message": "just realized you use both form. I don\u0027t mind which but use only one form for maps.",
+      "revId": "8e9d501b33626f65d2bf97df3a8dc6dcc5823d51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7990803a_bbfeee97",
+        "filename": "go/src/infra/tricium/appengine/common/config/validate.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1159394
+      },
+      "writtenOn": "2017-03-27T13:19:31Z",
+      "side": 1,
+      "message": "OK, changed to this version through out.",
+      "parentUuid": "f4179e15_7b4663b7",
       "revId": "8e9d501b33626f65d2bf97df3a8dc6dcc5823d51",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
