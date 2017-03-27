@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "86862f28_18334042",
+        "filename": "appengine/chromium_build_stats/gopath/src/ninjalog/ninjalog_test.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2017-03-27T05:11:51Z",
+      "side": 1,
+      "message": "put a file in testdata directory?",
+      "revId": "e255ddadc1830f3b21766be2b5a9260f02bcc4e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1ade45c9_d5585ba8",
+        "filename": "appengine/chromium_build_stats/gopath/src/ninjalog/ninjalog_test.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 760,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2017-03-27T05:11:51Z",
+      "side": 1,
+      "message": "first iteration runs sort, but later just sort sorted steps?",
+      "revId": "e255ddadc1830f3b21766be2b5a9260f02bcc4e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
