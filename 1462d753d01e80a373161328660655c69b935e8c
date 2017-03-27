@@ -25,6 +25,29 @@
     },
     {
       "key": {
+        "uuid": "346b6ca4_84ceb2a8",
+        "filename": "appengine/findit/infra_api_clients/codereview/gerrit.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-03-27T17:21:16Z",
+      "side": 1,
+      "message": "As Chan\u0027s CL https://chromium-review.googlesource.com/c/459011/ landed, we could assume the format of the review_url is exactly https://\u003cGerrit_host\u003e/q/\u003cchange_id\u003e\n\nWith that, we could avoid the complexity here.",
+      "range": {
+        "startLine": 38,
+        "startChar": 6,
+        "endLine": 38,
+        "endChar": 26
+      },
+      "revId": "1462d753d01e80a373161328660655c69b935e8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7edf13d1_04a4dae7",
         "filename": "appengine/findit/infra_api_clients/codereview/gerrit.py",
         "patchSetId": 1
