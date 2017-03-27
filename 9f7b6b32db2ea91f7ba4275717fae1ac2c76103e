@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "a2da0716_c2b6c9fa",
+        "filename": "appengine/findit/model/flake/master_flake_analysis.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-03-27T20:54:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "49be66b8_87dabf23",
+      "revId": "9f7b6b32db2ea91f7ba4275717fae1ac2c76103e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "096883a0_32c0e228",
         "filename": "appengine/findit/model/flake/master_flake_analysis.py",
         "patchSetId": 3
@@ -30,6 +48,30 @@
       "writtenOn": "2017-03-23T23:05:48Z",
       "side": 1,
       "message": "Assuming that commit positions are monotonically increasing got me in trouble back in my bisect days.\nIt turns out some revisions do not have a commit position (cq was bypassed, or some other strange things happened) If we really need commit positions, can we get them from the commit message?",
+      "range": {
+        "startLine": 90,
+        "startChar": 5,
+        "endLine": 90,
+        "endChar": 54
+      },
+      "revId": "9f7b6b32db2ea91f7ba4275717fae1ac2c76103e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b34df779_b1c7f7bf",
+        "filename": "appengine/findit/model/flake/master_flake_analysis.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-03-27T20:54:11Z",
+      "side": 1,
+      "message": "I don\u0027t remember the details but we had discussion about this and it seemed fine to use this... Shuotao, Jeff, do you remember more about this?",
+      "parentUuid": "096883a0_32c0e228",
       "range": {
         "startLine": 90,
         "startChar": 5,
@@ -65,6 +107,30 @@
     },
     {
       "key": {
+        "uuid": "31375374_00632438",
+        "filename": "appengine/findit/waterfall/flake/lookback_algorithm.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-03-27T20:54:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "40955860_d4c81dbb",
+      "range": {
+        "startLine": 6,
+        "startChar": 25,
+        "endLine": 6,
+        "endChar": 28
+      },
+      "revId": "9f7b6b32db2ea91f7ba4275717fae1ac2c76103e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cca4ab9e_f52d1a17",
         "filename": "appengine/findit/waterfall/flake/lookback_algorithm.py",
         "patchSetId": 3
@@ -76,6 +142,24 @@
       "writtenOn": "2017-03-21T16:44:03Z",
       "side": 1,
       "message": "Mind adding an example in the comment for how to determine a neighbor? The logic in this function is a bit tricky to follow with the +/- 1s",
+      "revId": "9f7b6b32db2ea91f7ba4275717fae1ac2c76103e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "deac5683_40965573",
+        "filename": "appengine/findit/waterfall/flake/lookback_algorithm.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-03-27T20:54:11Z",
+      "side": 1,
+      "message": "I have simplified the function.",
+      "parentUuid": "cca4ab9e_f52d1a17",
       "revId": "9f7b6b32db2ea91f7ba4275717fae1ac2c76103e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -99,6 +183,24 @@
     },
     {
       "key": {
+        "uuid": "00b41a74_8e27d8bd",
+        "filename": "appengine/findit/waterfall/flake/lookback_algorithm.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-03-27T20:54:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dbc915b1_799f8cee",
+      "revId": "9f7b6b32db2ea91f7ba4275717fae1ac2c76103e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3b8a8549_083a3dd9",
         "filename": "appengine/findit/waterfall/flake/lookback_algorithm.py",
         "patchSetId": 3
@@ -113,6 +215,24 @@
       "revId": "9f7b6b32db2ea91f7ba4275717fae1ac2c76103e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2dd069ce_e22453cc",
+        "filename": "appengine/findit/waterfall/flake/lookback_algorithm.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-03-27T20:54:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3b8a8549_083a3dd9",
+      "revId": "9f7b6b32db2ea91f7ba4275717fae1ac2c76103e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -133,6 +253,24 @@
     },
     {
       "key": {
+        "uuid": "80d9f82b_652a1e62",
+        "filename": "appengine/findit/waterfall/flake/lookback_algorithm.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-03-27T20:54:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "258accee_5be854f0",
+      "revId": "9f7b6b32db2ea91f7ba4275717fae1ac2c76103e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cec2b843_1cd2d83e",
         "filename": "appengine/findit/waterfall/flake/recursive_flake_pipeline.py",
         "patchSetId": 3
@@ -144,6 +282,24 @@
       "writtenOn": "2017-03-21T16:44:03Z",
       "side": 1,
       "message": "how about invalid_points \u003d lookback_algorithm.GetCategorizedDataPoints(data_points)[1]?",
+      "revId": "9f7b6b32db2ea91f7ba4275717fae1ac2c76103e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "22a42bfd_2e776336",
+        "filename": "appengine/findit/waterfall/flake/recursive_flake_pipeline.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 438,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-03-27T20:54:11Z",
+      "side": 1,
+      "message": "I think there is no obvious difference for these 2 approaches, so just keep it as is.",
+      "parentUuid": "cec2b843_1cd2d83e",
       "revId": "9f7b6b32db2ea91f7ba4275717fae1ac2c76103e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -173,6 +329,30 @@
     },
     {
       "key": {
+        "uuid": "4890afe3_df42d010",
+        "filename": "appengine/findit/waterfall/flake/recursive_flake_pipeline.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 450,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-03-27T20:54:11Z",
+      "side": 1,
+      "message": "Since this piece of function is not used elsewhere, I\u0027ll keep it as is for now.",
+      "parentUuid": "260731ef_f07b1b86",
+      "range": {
+        "startLine": 445,
+        "startChar": 2,
+        "endLine": 450,
+        "endChar": 34
+      },
+      "revId": "9f7b6b32db2ea91f7ba4275717fae1ac2c76103e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "cdef4dec_c14f4302",
         "filename": "appengine/findit/waterfall/trigger_base_swarming_task_pipeline.py",
         "patchSetId": 3
@@ -187,6 +367,24 @@
       "revId": "9f7b6b32db2ea91f7ba4275717fae1ac2c76103e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "df064558_ae3ac2cc",
+        "filename": "appengine/findit/waterfall/trigger_base_swarming_task_pipeline.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-03-27T20:54:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cdef4dec_c14f4302",
+      "revId": "9f7b6b32db2ea91f7ba4275717fae1ac2c76103e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -254,6 +452,24 @@
     },
     {
       "key": {
+        "uuid": "54f3b2d9_92cd237f",
+        "filename": "appengine/findit/waterfall/trigger_base_swarming_task_pipeline.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-03-27T20:54:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "90e2c6c6_f1ab6e63",
+      "revId": "9f7b6b32db2ea91f7ba4275717fae1ac2c76103e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "eaa331fe_9cac61d0",
         "filename": "appengine/findit/waterfall/trigger_base_swarming_task_pipeline.py",
         "patchSetId": 3
@@ -265,6 +481,30 @@
       "writtenOn": "2017-03-23T23:05:48Z",
       "side": 1,
       "message": "Is this reliable? Shoudln\u0027t we be looking at the numerical result of the run?",
+      "range": {
+        "startLine": 215,
+        "startChar": 12,
+        "endLine": 215,
+        "endChar": 38
+      },
+      "revId": "9f7b6b32db2ea91f7ba4275717fae1ac2c76103e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c8445024_05300a73",
+        "filename": "appengine/findit/waterfall/trigger_base_swarming_task_pipeline.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-03-27T20:54:11Z",
+      "side": 1,
+      "message": "This is my old approach, I\u0027ll change to using result.",
+      "parentUuid": "eaa331fe_9cac61d0",
       "range": {
         "startLine": 215,
         "startChar": 12,
