@@ -2,6 +2,52 @@
   "comments": [
     {
       "key": {
+        "uuid": "ad105edd_c8b59b1b",
+        "filename": "appengine/findit/infra_api_clients/codereview/gerrit.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-03-27T21:58:42Z",
+      "side": 1,
+      "message": "Parameters could be passed over to the HTTP_CLIENT.Get directly. https://cs.chromium.org/chromium/infra/appengine/findit/libs/http/retry_http_client.py?l\u003d91",
+      "range": {
+        "startLine": 29,
+        "startChar": 4,
+        "endLine": 31,
+        "endChar": 49
+      },
+      "revId": "545dcd3e1869abaa110e40623e45576b36b161f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "97a80b1e_11345ecf",
+        "filename": "appengine/findit/infra_api_clients/codereview/gerrit.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-03-27T21:58:42Z",
+      "side": 1,
+      "message": "HttpClientAppengine  already log one, so no need for this.",
+      "range": {
+        "startLine": 38,
+        "startChar": 6,
+        "endLine": 39,
+        "endChar": 50
+      },
+      "revId": "545dcd3e1869abaa110e40623e45576b36b161f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e3700d06_1ffa97a6",
         "filename": "appengine/findit/infra_api_clients/codereview/gerrit.py",
         "patchSetId": 1
@@ -46,6 +92,53 @@
       "revId": "545dcd3e1869abaa110e40623e45576b36b161f8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c9b6df51_cef8a7a2",
+        "filename": "appengine/findit/infra_api_clients/codereview/gerrit.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-03-27T21:58:42Z",
+      "side": 1,
+      "message": "+1 moving this to a separate function would make it easier for testing as well. Since we could mock the change_info directly in the code without setting up for the http request/etc.",
+      "parentUuid": "e3700d06_1ffa97a6",
+      "range": {
+        "startLine": 68,
+        "startChar": 0,
+        "endLine": 111,
+        "endChar": 56
+      },
+      "revId": "545dcd3e1869abaa110e40623e45576b36b161f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5dd6d216_f3ad656b",
+        "filename": "appengine/findit/infra_api_clients/codereview/test/codereview_util_test.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-03-27T21:58:42Z",
+      "side": 1,
+      "message": "Can we remove this one as well, and GetChangeIdForReview from codereveiw.py ?",
+      "range": {
+        "startLine": 30,
+        "startChar": 2,
+        "endLine": 34,
+        "endChar": 39
+      },
+      "revId": "545dcd3e1869abaa110e40623e45576b36b161f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     },
     {
       "key": {
