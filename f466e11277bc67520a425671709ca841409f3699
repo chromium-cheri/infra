@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "307d3713_ce77290d",
+        "filename": "packages/infra_libs/infra_libs/ts_mon/common/helpers.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1116444
+      },
+      "writtenOn": "2017-03-27T19:22:55Z",
+      "side": 1,
+      "message": "I\u0027m sure they could be if units are set in the metric definition (and we can make it required), and if Metric exposes units in its API.",
+      "range": {
+        "startLine": 101,
+        "startChar": 21,
+        "endLine": 101,
+        "endChar": 59
+      },
+      "revId": "f466e11277bc67520a425671709ca841409f3699",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "72192393_4323c26f",
+        "filename": "packages/infra_libs/infra_libs/ts_mon/common/test/helpers_test.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1116444
+      },
+      "writtenOn": "2017-03-27T19:22:55Z",
+      "side": 1,
+      "message": "nit: OR use assertAlmostEqual(). In fact, I\u0027d prefer that for floats over relying on any specific underlying implementation, whenever possible. I understand that \"assert_called_once_with\" will still use \"equal\"...",
+      "range": {
+        "startLine": 71,
+        "startChar": 6,
+        "endLine": 71,
+        "endChar": 39
+      },
+      "revId": "f466e11277bc67520a425671709ca841409f3699",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a75f6d76_5f0f9c8a",
+        "filename": "packages/infra_libs/infra_libs/ts_mon/common/test/helpers_test.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1116444
+      },
+      "writtenOn": "2017-03-27T19:22:55Z",
+      "side": 1,
+      "message": "nit: I\u0027d rather use create_autospec() here and below, if possible. Currently, metric.add.assert_misspell_whatever() will also pass :-)",
+      "range": {
+        "startLine": 84,
+        "startChar": 13,
+        "endLine": 84,
+        "endChar": 22
+      },
+      "revId": "f466e11277bc67520a425671709ca841409f3699",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
