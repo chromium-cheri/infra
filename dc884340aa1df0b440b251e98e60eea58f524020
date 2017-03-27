@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "c44ab853_16a88f5f",
+        "filename": "go/src/infra/tools/git/git.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-03-27T22:55:13Z",
+      "side": 1,
+      "message": "This turns into a Git env var, but there isn\u0027t an env var that this wrapper explicitly responds to.",
+      "parentUuid": "85b6eef0_c226c648",
+      "revId": "dc884340aa1df0b440b251e98e60eea58f524020",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a9b652d3_3c751f96",
         "filename": "go/src/infra/tools/git/git.go",
         "patchSetId": 3
@@ -30,6 +48,24 @@
       "writtenOn": "2017-03-27T18:29:51Z",
       "side": 1,
       "message": "should it be an error if not specified with Retry?",
+      "revId": "dc884340aa1df0b440b251e98e60eea58f524020",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4d5fe626_45bf9d85",
+        "filename": "go/src/infra/tools/git/git.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-03-27T22:55:13Z",
+      "side": 1,
+      "message": "This is all internal/static, so I don\u0027t think it\u0027s worth doing this. It is a valid combination, just a silly one.",
+      "parentUuid": "a9b652d3_3c751f96",
       "revId": "dc884340aa1df0b440b251e98e60eea58f524020",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "24fd2f9c_892cb4cf",
+        "filename": "go/src/infra/tools/git/git.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-03-27T22:55:13Z",
+      "side": 1,
+      "message": "Yeah true. I\u0027ll inline it.",
+      "parentUuid": "f0dbb57c_2ddd680f",
+      "revId": "dc884340aa1df0b440b251e98e60eea58f524020",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "998bf7eb_e1be367f",
         "filename": "go/src/infra/tools/git/git.go",
         "patchSetId": 3
@@ -70,6 +124,24 @@
     },
     {
       "key": {
+        "uuid": "83d867f1_aa2c1526",
+        "filename": "go/src/infra/tools/git/git.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 277,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-03-27T22:55:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "998bf7eb_e1be367f",
+      "revId": "dc884340aa1df0b440b251e98e60eea58f524020",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8e333f88_69a57475",
         "filename": "go/src/infra/tools/git/main.go",
         "patchSetId": 3
@@ -81,6 +153,24 @@
       "writtenOn": "2017-03-27T18:29:51Z",
       "side": 1,
       "message": "what about re-invocations (e.g. calling git from within a script, like git-rebase-update?)",
+      "revId": "dc884340aa1df0b440b251e98e60eea58f524020",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b18fd0ad_586dcbbf",
+        "filename": "go/src/infra/tools/git/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-03-27T22:55:13Z",
+      "side": 1,
+      "message": "Well, *this* tool doesn\u0027t respond to this flag, so that should be fine. This is just a signal to external tooling (specifically, \"git retry\").",
+      "parentUuid": "8e333f88_69a57475",
       "revId": "dc884340aa1df0b440b251e98e60eea58f524020",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -104,6 +194,24 @@
     },
     {
       "key": {
+        "uuid": "762bf62c_b34a5ef3",
+        "filename": "go/src/infra/tools/git/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-03-27T22:55:13Z",
+      "side": 1,
+      "message": "Hmm ... sure, that seems reasonable.",
+      "parentUuid": "9c05000e_2fc8e197",
+      "revId": "dc884340aa1df0b440b251e98e60eea58f524020",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "cdaa160b_e128e248",
         "filename": "go/src/infra/tools/git/main.go",
         "patchSetId": 3
@@ -115,6 +223,24 @@
       "writtenOn": "2017-03-27T18:29:51Z",
       "side": 1,
       "message": "We did just iterate through the whole PATH... wdyt about just looking while we do that instead of mucking with environ and looping through it again via LookPath?",
+      "revId": "dc884340aa1df0b440b251e98e60eea58f524020",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "19b92383_5de99511",
+        "filename": "go/src/infra/tools/git/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-03-27T22:55:13Z",
+      "side": 1,
+      "message": "I like letting \"LookPath\" do the same sort of lookup \"exec.Command\" and shell does (e.g., \".bat\", \".exe\", \".com\", cares about exec flag, etc.) I don\u0027t see any real performance downside to this.",
+      "parentUuid": "cdaa160b_e128e248",
       "revId": "dc884340aa1df0b440b251e98e60eea58f524020",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
