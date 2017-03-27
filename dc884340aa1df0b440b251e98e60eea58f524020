@@ -1,0 +1,123 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "85b6eef0_c226c648",
+        "filename": "go/src/infra/tools/git/git.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2017-03-27T18:29:51Z",
+      "side": 1,
+      "message": "is there an envvar for this?",
+      "revId": "dc884340aa1df0b440b251e98e60eea58f524020",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a9b652d3_3c751f96",
+        "filename": "go/src/infra/tools/git/git.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2017-03-27T18:29:51Z",
+      "side": 1,
+      "message": "should it be an error if not specified with Retry?",
+      "revId": "dc884340aa1df0b440b251e98e60eea58f524020",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f0dbb57c_2ddd680f",
+        "filename": "go/src/infra/tools/git/git.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2017-03-27T18:29:51Z",
+      "side": 1,
+      "message": "I\u0027m not sure if this method is worth it...",
+      "revId": "dc884340aa1df0b440b251e98e60eea58f524020",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "998bf7eb_e1be367f",
+        "filename": "go/src/infra/tools/git/git.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 277,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2017-03-27T18:29:51Z",
+      "side": 1,
+      "message": "wdyt about just compiling all the expressions into a single large regex? I would expect that to be a bunch faster.",
+      "revId": "dc884340aa1df0b440b251e98e60eea58f524020",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8e333f88_69a57475",
+        "filename": "go/src/infra/tools/git/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2017-03-27T18:29:51Z",
+      "side": 1,
+      "message": "what about re-invocations (e.g. calling git from within a script, like git-rebase-update?)",
+      "revId": "dc884340aa1df0b440b251e98e60eea58f524020",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9c05000e_2fc8e197",
+        "filename": "go/src/infra/tools/git/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2017-03-27T18:29:51Z",
+      "side": 1,
+      "message": "shouldn\u0027t we just stat for the file itself, directly, and add the path if we don\u0027t exist in the proposed directory?",
+      "revId": "dc884340aa1df0b440b251e98e60eea58f524020",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cdaa160b_e128e248",
+        "filename": "go/src/infra/tools/git/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2017-03-27T18:29:51Z",
+      "side": 1,
+      "message": "We did just iterate through the whole PATH... wdyt about just looking while we do that instead of mucking with environ and looping through it again via LookPath?",
+      "revId": "dc884340aa1df0b440b251e98e60eea58f524020",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
