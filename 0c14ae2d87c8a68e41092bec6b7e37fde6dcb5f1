@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "731985b4_3c2cbb98",
+        "filename": "appengine/cr-buildbucket/service.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-03-27T17:57:33Z",
+      "side": 1,
+      "message": "moved as is from L349-369",
+      "revId": "0c14ae2d87c8a68e41092bec6b7e37fde6dcb5f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5c6419ae_72c8f68b",
+        "filename": "appengine/cr-buildbucket/service.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 276,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-03-27T17:57:33Z",
+      "side": 1,
+      "message": "this for loop didn\u0027t change, see old L258-263",
+      "revId": "0c14ae2d87c8a68e41092bec6b7e37fde6dcb5f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f07a889c_261964a0",
+        "filename": "appengine/cr-buildbucket/service.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 291,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-03-27T17:57:33Z",
+      "side": 1,
+      "message": "this function body didn\u0027t change, see old L270-274",
+      "revId": "0c14ae2d87c8a68e41092bec6b7e37fde6dcb5f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
