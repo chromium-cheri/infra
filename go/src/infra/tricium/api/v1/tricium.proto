@@ -6,6 +6,8 @@ syntax = "proto3";
 
 package tricium;
 
+import "infra/tricium/api/v1/data.proto";
+
 // Tricium implements the main API of the Tricium service.
 service Tricium {
   // Analyze requests analysis of a list of paths.
@@ -15,7 +17,15 @@ service Tricium {
   // returned.
   rpc Analyze(AnalyzeRequest) returns (AnalyzeResponse);
 
-  // TODO(emso): Add RPC for collection of results.
+  // Progress requests progress information for a run.
+  //
+  // A run corresponds to an analyze request and is identified with a run ID.
+  rpc Progress(ProgressRequest) returns (ProgressResponse);
+
+  // Results requests analysis results from a run.
+  //
+  // A run corresponds to an analyze request and is identified with a run ID.
+  rpc Results(ResultsRequest) returns (ResultsResponse);
 }
 
 // AnalyzeRequest contains the details needed for an analysis request.
@@ -34,6 +44,25 @@ message AnalyzeRequest {
 
 message AnalyzeResponse {
   // ID of the run started for this request. This ID can be used to track
-  // progress and find results.
+  // progress and request results.
   string run_id = 1;
+}
+
+message ProgressRequest {
+  // Run ID returned by an analyze request.
+  string run_id = 1;
+}
+
+message ProgressResponse {
+  // TODO(emso): analyzer state, maybe data dependencies, info from the tracker.
+}
+
+message ResultsRequest {
+  // Run ID returned by an analyze request.
+  string run_id = 1;
+}
+
+message ResultsResponse {
+  // TODO(emso): Support paging of results to deal with large number of results.
+  Data.Results results = 1;
 }
