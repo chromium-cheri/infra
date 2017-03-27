@@ -32,9 +32,3 @@ class CodeReviewUtilTest(WaterfallTestCase):
     codereview = codereview_util.GetCodeReviewForReview(review_url)
     change_id = codereview.GetChangeIdForReview(review_url)
     self.assertEqual('1234', change_id)
-
-  def testGetChangeIdForReviewOnGerrit(self):
-    review_url = 'https://chromium-review.googlesource.com/c/1234'
-    with self.assertRaises(NotImplementedError):
-      codereview = codereview_util.GetCodeReviewForReview(review_url)
-      _ = codereview.GetChangeIdForReview(review_url)
