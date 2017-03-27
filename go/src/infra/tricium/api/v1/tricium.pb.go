@@ -60,7 +60,7 @@ func (m *AnalyzeRequest) GetPaths() []string {
 
 type AnalyzeResponse struct {
 	// ID of the run started for this request. This ID can be used to track
-	// progress and find results.
+	// progress and request results.
 	RunId string `protobuf:"bytes,1,opt,name=run_id,json=runId" json:"run_id,omitempty"`
 }
 
@@ -76,9 +76,70 @@ func (m *AnalyzeResponse) GetRunId() string {
 	return ""
 }
 
+type ProgressRequest struct {
+	RunId string `protobuf:"bytes,1,opt,name=run_id,json=runId" json:"run_id,omitempty"`
+}
+
+func (m *ProgressRequest) Reset()                    { *m = ProgressRequest{} }
+func (m *ProgressRequest) String() string            { return proto.CompactTextString(m) }
+func (*ProgressRequest) ProtoMessage()               {}
+func (*ProgressRequest) Descriptor() ([]byte, []int) { return fileDescriptor3, []int{2} }
+
+func (m *ProgressRequest) GetRunId() string {
+	if m != nil {
+		return m.RunId
+	}
+	return ""
+}
+
+type ProgressResponse struct {
+}
+
+func (m *ProgressResponse) Reset()                    { *m = ProgressResponse{} }
+func (m *ProgressResponse) String() string            { return proto.CompactTextString(m) }
+func (*ProgressResponse) ProtoMessage()               {}
+func (*ProgressResponse) Descriptor() ([]byte, []int) { return fileDescriptor3, []int{3} }
+
+type ResultsRequest struct {
+	RunId string `protobuf:"bytes,1,opt,name=run_id,json=runId" json:"run_id,omitempty"`
+}
+
+func (m *ResultsRequest) Reset()                    { *m = ResultsRequest{} }
+func (m *ResultsRequest) String() string            { return proto.CompactTextString(m) }
+func (*ResultsRequest) ProtoMessage()               {}
+func (*ResultsRequest) Descriptor() ([]byte, []int) { return fileDescriptor3, []int{4} }
+
+func (m *ResultsRequest) GetRunId() string {
+	if m != nil {
+		return m.RunId
+	}
+	return ""
+}
+
+type ResultsResponse struct {
+	// TODO(emso): Support paging of results to deal with large number of results.
+	Results *Data_Results `protobuf:"bytes,1,opt,name=results" json:"results,omitempty"`
+}
+
+func (m *ResultsResponse) Reset()                    { *m = ResultsResponse{} }
+func (m *ResultsResponse) String() string            { return proto.CompactTextString(m) }
+func (*ResultsResponse) ProtoMessage()               {}
+func (*ResultsResponse) Descriptor() ([]byte, []int) { return fileDescriptor3, []int{5} }
+
+func (m *ResultsResponse) GetResults() *Data_Results {
+	if m != nil {
+		return m.Results
+	}
+	return nil
+}
+
 func init() {
 	proto.RegisterType((*AnalyzeRequest)(nil), "tricium.AnalyzeRequest")
 	proto.RegisterType((*AnalyzeResponse)(nil), "tricium.AnalyzeResponse")
+	proto.RegisterType((*ProgressRequest)(nil), "tricium.ProgressRequest")
+	proto.RegisterType((*ProgressResponse)(nil), "tricium.ProgressResponse")
+	proto.RegisterType((*ResultsRequest)(nil), "tricium.ResultsRequest")
+	proto.RegisterType((*ResultsResponse)(nil), "tricium.ResultsResponse")
 }
 
 // Reference imports to suppress errors if they are not otherwise used.
@@ -98,6 +159,14 @@ type TriciumClient interface {
 	// via the Tricium configuration. On success, the ID of the resulting run is
 	// returned.
 	Analyze(ctx context.Context, in *AnalyzeRequest, opts ...grpc.CallOption) (*AnalyzeResponse, error)
+	// Progress requests progress information for a run.
+	//
+	// A run corresponds to an analyze request and is identified with a run ID.
+	Progress(ctx context.Context, in *ProgressRequest, opts ...grpc.CallOption) (*ProgressResponse, error)
+	// Results requests analysis results from a run.
+	//
+	// A run corresponds to an analyze request and is identified with a run ID.
+	Results(ctx context.Context, in *ResultsRequest, opts ...grpc.CallOption) (*ResultsResponse, error)
 }
 type triciumPRPCClient struct {
 	client *prpc.Client
@@ -110,6 +179,24 @@ func NewTriciumPRPCClient(client *prpc.Client) TriciumClient {
 func (c *triciumPRPCClient) Analyze(ctx context.Context, in *AnalyzeRequest, opts ...grpc.CallOption) (*AnalyzeResponse, error) {
 	out := new(AnalyzeResponse)
 	err := c.client.Call(ctx, "tricium.Tricium", "Analyze", in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *triciumPRPCClient) Progress(ctx context.Context, in *ProgressRequest, opts ...grpc.CallOption) (*ProgressResponse, error) {
+	out := new(ProgressResponse)
+	err := c.client.Call(ctx, "tricium.Tricium", "Progress", in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *triciumPRPCClient) Results(ctx context.Context, in *ResultsRequest, opts ...grpc.CallOption) (*ResultsResponse, error) {
+	out := new(ResultsResponse)
+	err := c.client.Call(ctx, "tricium.Tricium", "Results", in, out, opts...)
 	if err != nil {
 		return nil, err
 	}
@@ -133,6 +220,24 @@ func (c *triciumClient) Analyze(ctx context.Context, in *AnalyzeRequest, opts ..
 	return out, nil
 }
 
+func (c *triciumClient) Progress(ctx context.Context, in *ProgressRequest, opts ...grpc.CallOption) (*ProgressResponse, error) {
+	out := new(ProgressResponse)
+	err := grpc.Invoke(ctx, "/tricium.Tricium/Progress", in, out, c.cc, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *triciumClient) Results(ctx context.Context, in *ResultsRequest, opts ...grpc.CallOption) (*ResultsResponse, error) {
+	out := new(ResultsResponse)
+	err := grpc.Invoke(ctx, "/tricium.Tricium/Results", in, out, c.cc, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // Server API for Tricium service
 
 type TriciumServer interface {
@@ -142,6 +247,14 @@ type TriciumServer interface {
 	// via the Tricium configuration. On success, the ID of the resulting run is
 	// returned.
 	Analyze(context.Context, *AnalyzeRequest) (*AnalyzeResponse, error)
+	// Progress requests progress information for a run.
+	//
+	// A run corresponds to an analyze request and is identified with a run ID.
+	Progress(context.Context, *ProgressRequest) (*ProgressResponse, error)
+	// Results requests analysis results from a run.
+	//
+	// A run corresponds to an analyze request and is identified with a run ID.
+	Results(context.Context, *ResultsRequest) (*ResultsResponse, error)
 }
 
 func RegisterTriciumServer(s prpc.Registrar, srv TriciumServer) {
@@ -166,6 +279,42 @@ func _Tricium_Analyze_Handler(srv interface{}, ctx context.Context, dec func(int
 	return interceptor(ctx, in, info, handler)
 }
 
+func _Tricium_Progress_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ProgressRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(TriciumServer).Progress(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: "/tricium.Tricium/Progress",
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(TriciumServer).Progress(ctx, req.(*ProgressRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _Tricium_Results_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ResultsRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(TriciumServer).Results(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: "/tricium.Tricium/Results",
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(TriciumServer).Results(ctx, req.(*ResultsRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 var _Tricium_serviceDesc = grpc.ServiceDesc{
 	ServiceName: "tricium.Tricium",
 	HandlerType: (*TriciumServer)(nil),
@@ -173,6 +322,14 @@ var _Tricium_serviceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "Analyze",
 			Handler:    _Tricium_Analyze_Handler,
+		},
+		{
+			MethodName: "Progress",
+			Handler:    _Tricium_Progress_Handler,
+		},
+		{
+			MethodName: "Results",
+			Handler:    _Tricium_Results_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},
@@ -182,18 +339,24 @@ var _Tricium_serviceDesc = grpc.ServiceDesc{
 func init() { proto.RegisterFile("infra/tricium/api/v1/tricium.proto", fileDescriptor3) }
 
 var fileDescriptor3 = []byte{
-	// 197 bytes of a gzipped FileDescriptorProto
-	0x1f, 0x8b, 0x08, 0x00, 0x00, 0x09, 0x6e, 0x88, 0x02, 0xff, 0xe2, 0x52, 0xca, 0xcc, 0x4b, 0x2b,
-	0x4a, 0xd4, 0x2f, 0x29, 0xca, 0x4c, 0xce, 0x2c, 0xcd, 0xd5, 0x4f, 0x2c, 0xc8, 0xd4, 0x2f, 0x33,
-	0x84, 0x71, 0xf5, 0x0a, 0x8a, 0xf2, 0x4b, 0xf2, 0x85, 0xd8, 0xa1, 0x5c, 0xa5, 0x48, 0x2e, 0x3e,
-	0xc7, 0xbc, 0xc4, 0x9c, 0xca, 0xaa, 0xd4, 0xa0, 0xd4, 0xc2, 0xd2, 0xd4, 0xe2, 0x12, 0x21, 0x09,
-	0x2e, 0xf6, 0x82, 0xa2, 0xfc, 0xac, 0xd4, 0xe4, 0x12, 0x09, 0x46, 0x05, 0x46, 0x0d, 0xce, 0x20,
-	0x18, 0x57, 0x48, 0x9c, 0x8b, 0x3d, 0x3d, 0xb3, 0x24, 0xbe, 0x28, 0x35, 0x4d, 0x82, 0x09, 0x2c,
-	0xc3, 0x96, 0x9e, 0x59, 0x12, 0x94, 0x9a, 0x26, 0x24, 0xc2, 0xc5, 0x5a, 0x90, 0x58, 0x92, 0x51,
-	0x2c, 0xc1, 0xac, 0xc0, 0xac, 0xc1, 0x19, 0x04, 0xe1, 0x28, 0x69, 0x70, 0xf1, 0xc3, 0x8d, 0x2e,
-	0x2e, 0xc8, 0xcf, 0x2b, 0x4e, 0x15, 0x12, 0xe5, 0x62, 0x2b, 0x2a, 0xcd, 0x8b, 0xcf, 0x4c, 0x81,
-	0x1a, 0xcd, 0x5a, 0x54, 0x9a, 0xe7, 0x99, 0x62, 0xe4, 0xce, 0xc5, 0x1e, 0x02, 0x71, 0x8f, 0x90,
-	0x0d, 0x17, 0x3b, 0x54, 0x93, 0x90, 0xb8, 0x1e, 0xcc, 0xcd, 0xa8, 0x2e, 0x94, 0x92, 0xc0, 0x94,
-	0x80, 0x98, 0x9f, 0xc4, 0x06, 0xf6, 0x9d, 0x31, 0x20, 0x00, 0x00, 0xff, 0xff, 0x9c, 0xb6, 0x03,
-	0x47, 0x03, 0x01, 0x00, 0x00,
+	// 294 bytes of a gzipped FileDescriptorProto
+	0x1f, 0x8b, 0x08, 0x00, 0x00, 0x00, 0x00, 0x00, 0x02, 0xff, 0x84, 0x91, 0x3f, 0x4f, 0xc3, 0x30,
+	0x10, 0xc5, 0x15, 0xaa, 0xc6, 0xf4, 0x90, 0x5a, 0x64, 0x51, 0x35, 0x64, 0xa1, 0xca, 0x42, 0xa6,
+	0x46, 0x94, 0xb5, 0x12, 0x02, 0xb1, 0xb0, 0xa1, 0x88, 0x85, 0xa9, 0x32, 0x8d, 0x13, 0x8c, 0x4a,
+	0x12, 0xce, 0x36, 0x12, 0x7c, 0x40, 0x3e, 0x17, 0x6a, 0x6c, 0xa7, 0x7f, 0x28, 0xea, 0xf8, 0x7c,
+	0xbf, 0x7b, 0x77, 0xf7, 0x0c, 0x91, 0x28, 0x73, 0x64, 0x89, 0x42, 0xb1, 0x10, 0xfa, 0x3d, 0x61,
+	0xb5, 0x48, 0x3e, 0xaf, 0x9c, 0x9c, 0xd4, 0x58, 0xa9, 0x8a, 0x12, 0x2b, 0xc3, 0x8b, 0xbd, 0x70,
+	0xc6, 0x14, 0x33, 0x64, 0xf4, 0x0c, 0xfd, 0xdb, 0x92, 0x2d, 0xbf, 0xbe, 0x79, 0xca, 0x3f, 0x34,
+	0x97, 0x8a, 0x06, 0x40, 0x6a, 0xac, 0xde, 0xf8, 0x42, 0x05, 0xde, 0xd8, 0x8b, 0x7b, 0xa9, 0x93,
+	0x74, 0x04, 0xa4, 0x10, 0x6a, 0x8e, 0x3c, 0x0f, 0x8e, 0x9a, 0x8a, 0x5f, 0x08, 0x95, 0xf2, 0x9c,
+	0x9e, 0x41, 0xb7, 0x66, 0xea, 0x55, 0x06, 0x9d, 0x71, 0x27, 0xee, 0xa5, 0x46, 0x44, 0x31, 0x0c,
+	0x5a, 0x6b, 0x59, 0x57, 0xa5, 0xe4, 0x74, 0x08, 0x3e, 0xea, 0x72, 0x2e, 0x32, 0x6b, 0xdd, 0x45,
+	0x5d, 0x3e, 0x64, 0x2b, 0xf2, 0x11, 0xab, 0x02, 0xb9, 0x94, 0x6e, 0x8b, 0x7f, 0x48, 0x0a, 0xa7,
+	0x6b, 0xd2, 0x98, 0x46, 0x97, 0xd0, 0x4f, 0xb9, 0xd4, 0x4b, 0x75, 0xa8, 0xf9, 0x0e, 0x06, 0x2d,
+	0x68, 0x17, 0x4a, 0x80, 0xa0, 0x79, 0x6a, 0xd0, 0x93, 0xe9, 0x70, 0xe2, 0x92, 0xbc, 0x5f, 0x85,
+	0xe4, 0x78, 0x47, 0x4d, 0x7f, 0x3c, 0x20, 0x4f, 0x86, 0xa0, 0x33, 0x20, 0xf6, 0x40, 0x3a, 0x6a,
+	0xdb, 0xb6, 0xd3, 0x0c, 0x83, 0xbf, 0x05, 0x3b, 0xfa, 0x06, 0x8e, 0xdd, 0x29, 0x74, 0x4d, 0xed,
+	0xe4, 0x10, 0x9e, 0xef, 0xa9, 0x58, 0x83, 0x19, 0x10, 0xbb, 0xde, 0xc6, 0xf8, 0xed, 0x24, 0x36,
+	0xc6, 0xef, 0x5c, 0xfe, 0xe2, 0x37, 0xff, 0x7f, 0xfd, 0x1b, 0x00, 0x00, 0xff, 0xff, 0xa4, 0x76,
+	0xcb, 0x60, 0x4f, 0x02, 0x00, 0x00,
 }
