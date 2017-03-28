@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "917851ff_5e9e7642",
+        "filename": "appengine/findit/waterfall/monitor_try_job_pipeline.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-03-28T21:17:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9b6d5398_088e036f",
+      "range": {
+        "startLine": 132,
+        "startChar": 0,
+        "endLine": 135,
+        "endChar": 74
+      },
+      "revId": "473168de620fbfb8610412ed20f8ea581a05e1a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "be5d8074_496a656e",
         "filename": "appengine/findit/waterfall/monitor_try_job_pipeline.py",
         "patchSetId": 2
@@ -36,6 +60,30 @@
       "writtenOn": "2017-03-28T20:47:10Z",
       "side": 1,
       "message": "nit: If we are only getting these from buildbot module to send them back to buildbot module below, doesn\u0027t it make more sense that these are extracted by the buildbot module itself?\n\nThis is not really important, just a little readability",
+      "range": {
+        "startLine": 398,
+        "startChar": 1,
+        "endLine": 399,
+        "endChar": 59
+      },
+      "revId": "473168de620fbfb8610412ed20f8ea581a05e1a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "51d0f4e3_07592104",
+        "filename": "appengine/findit/waterfall/monitor_try_job_pipeline.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 399,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-03-28T21:17:18Z",
+      "side": 1,
+      "message": "This is because for other cases of using  buildbot.GetStepLog, we have master_name, builder_name and build number ready. And for this one we need to use the master_name, builder_name and build number for the try job, and I have to get them from try_job_url.",
+      "parentUuid": "be5d8074_496a656e",
       "range": {
         "startLine": 398,
         "startChar": 1,
