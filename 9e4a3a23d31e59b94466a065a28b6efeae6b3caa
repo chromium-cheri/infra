@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "236f224a_6230f85f",
+        "filename": "appengine/findit/util_scripts/crash_queries/crash_iterator.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1184860
+      },
+      "writtenOn": "2017-03-28T21:47:37Z",
+      "side": 1,
+      "message": "Maybe I have missed some context. May I know why removing descriptions for some parameters? cls seems not in the parameter list. Also, it seems we don\u0027t have a description about projection.",
+      "revId": "9e4a3a23d31e59b94466a065a28b6efeae6b3caa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6c020852_114c682e",
+        "filename": "appengine/findit/util_scripts/crash_queries/crash_iterator.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1184860
+      },
+      "writtenOn": "2017-03-28T21:47:37Z",
+      "side": 1,
+      "message": "Maybe I have missed some context. May I know why removing descriptions for some parameters?",
+      "revId": "9e4a3a23d31e59b94466a065a28b6efeae6b3caa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4d051146_3972471a",
+        "filename": "appengine/findit/util_scripts/iterator.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1184860
+      },
+      "writtenOn": "2017-03-28T21:47:37Z",
+      "side": 1,
+      "message": "description for projection?",
+      "revId": "9e4a3a23d31e59b94466a065a28b6efeae6b3caa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5f6dc855_22280412",
+        "filename": "appengine/findit/util_scripts/script_util.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1184860
+      },
+      "writtenOn": "2017-03-28T21:47:37Z",
+      "side": 1,
+      "message": "description of the function?",
+      "revId": "9e4a3a23d31e59b94466a065a28b6efeae6b3caa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
