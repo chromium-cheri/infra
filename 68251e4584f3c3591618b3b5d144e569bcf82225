@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bac1dbc9_7c77245a",
+        "filename": "appengine/monorail/features/inboundemail.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2017-03-28T20:50:20Z",
+      "side": 1,
+      "message": "This block only needs to be indented two spaces.",
+      "revId": "68251e4584f3c3591618b3b5d144e569bcf82225",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c331c925_3a99ec11",
+        "filename": "appengine/monorail/features/inboundemail.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2017-03-28T20:50:20Z",
+      "side": 1,
+      "message": "Should this add comments to closed issues?",
+      "revId": "68251e4584f3c3591618b3b5d144e569bcf82225",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5ee996c6_f8664d10",
+        "filename": "appengine/monorail/features/inboundemail.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2017-03-28T20:50:20Z",
+      "side": 1,
+      "message": "indent only two spaces starting here and below @258",
+      "revId": "68251e4584f3c3591618b3b5d144e569bcf82225",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
