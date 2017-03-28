@@ -212,6 +212,40 @@
     },
     {
       "key": {
+        "uuid": "bf431a2a_f5d008c9",
+        "filename": "appengine/findit/waterfall/flake/lookback_algorithm.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-03-28T15:47:35Z",
+      "side": 1,
+      "message": "nit: since try job mode doesn\u0027t have the concept of \"builds\", how about rename this something else? On a side note, will invalid_builds contain anything in try job mode? If not then don\u0027t worry about this but leave a comment that this won\u0027t affect try job mode. For try job mode since we\u0027re trying to find the exact culprit using a neighbor might lead to false positives",
+      "revId": "51f5a373e5c0f1f81d82405d3fb2dbdc55459449",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1f8eba79_82157cb5",
+        "filename": "appengine/findit/waterfall/flake/lookback_algorithm.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-03-28T15:47:35Z",
+      "side": 1,
+      "message": "nit: It seems this is the same as line 100. Move it to a separate function?",
+      "revId": "51f5a373e5c0f1f81d82405d3fb2dbdc55459449",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b8795409_76f3f064",
         "filename": "appengine/findit/waterfall/flake/recursive_flake_pipeline.py",
         "patchSetId": 2

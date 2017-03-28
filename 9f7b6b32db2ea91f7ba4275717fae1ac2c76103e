@@ -84,6 +84,30 @@
     },
     {
       "key": {
+        "uuid": "b862a6f8_d82739ea",
+        "filename": "appengine/findit/model/flake/master_flake_analysis.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-03-28T15:47:35Z",
+      "side": 1,
+      "message": "IIRC Shuotao and Robbie confirmed it\u0027s safe to assume commit position is available and monotonically increasing incrementally. For good measure we can also do something similar to 81 where we check the length of the blame list, maybe log an error if len(self.blame_list) !\u003d self.commit_position - self.previous_build_commit_position - 1 or something",
+      "parentUuid": "b34df779_b1c7f7bf",
+      "range": {
+        "startLine": 90,
+        "startChar": 5,
+        "endLine": 90,
+        "endChar": 54
+      },
+      "revId": "9f7b6b32db2ea91f7ba4275717fae1ac2c76103e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "40955860_d4c81dbb",
         "filename": "appengine/findit/waterfall/flake/lookback_algorithm.py",
         "patchSetId": 3
