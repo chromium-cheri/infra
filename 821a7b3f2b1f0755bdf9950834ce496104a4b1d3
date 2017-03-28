@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b3776dba_becf1922",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2017-03-28T02:05:03Z",
+      "side": 1,
+      "message": "This index will always have one entry, since we don\u0027t reuse build numbers for different builds. Do you intend to use is as a consistent \"build number \u003d\u003e Buildbucket ID\" mapping? What\u0027s the overhead of TagIndex mechanism (designed for relatively large indexes) vs something new, tailored only for build number \u003d\u003e Buildbucket ID. I expect we\u0027ll have a lot of \"Build number \u003d\u003e Build ID\" requests, since we are going to use Build numbers in UI layer.",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 70
+      },
+      "revId": "821a7b3f2b1f0755bdf9950834ce496104a4b1d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e5008e7c_8702422a",
+        "filename": "appengine/cr-buildbucket/sequence.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2017-03-28T02:05:03Z",
+      "side": 1,
+      "message": "indexed\u003dFalse",
+      "range": {
+        "startLine": 20,
+        "startChar": 20,
+        "endLine": 20,
+        "endChar": 35
+      },
+      "revId": "821a7b3f2b1f0755bdf9950834ce496104a4b1d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a57a66ab_947bf768",
+        "filename": "appengine/cr-buildbucket/sequence.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2017-03-28T02:05:03Z",
+      "side": 1,
+      "message": "consider converting this into a commulative distribution tsmon metric",
+      "range": {
+        "startLine": 52,
+        "startChar": 4,
+        "endLine": 52,
+        "endChar": 17
+      },
+      "revId": "821a7b3f2b1f0755bdf9950834ce496104a4b1d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0bd6cedb_ca25a580",
+        "filename": "appengine/cr-buildbucket/swarming/swarming.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 449,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2017-03-28T02:05:03Z",
+      "side": 1,
+      "message": "you realize there\u0027ll be gaps :( If swarming task creation fails, or datastore put fails, etc.",
+      "range": {
+        "startLine": 449,
+        "startChar": 19,
+        "endLine": 449,
+        "endChar": 48
+      },
+      "revId": "821a7b3f2b1f0755bdf9950834ce496104a4b1d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
