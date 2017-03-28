@@ -99,6 +99,24 @@
       "revId": "36cc97d18574d69d30cc88e572998e49e7b56ac4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3ef13001_7549745c",
+        "filename": "appengine/chromium_build_stats/gopath/src/ninjalog/ninjalog.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1116017
+      },
+      "writtenOn": "2017-03-28T05:00:14Z",
+      "side": 1,
+      "message": "Hmm, I also confirmed this :\u0027(\nI\u0027m OK if it\u0027s clearly mentioned that we don\u0027t use splitN for performance reason.",
+      "parentUuid": "53424d74_000575a8",
+      "revId": "36cc97d18574d69d30cc88e572998e49e7b56ac4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
