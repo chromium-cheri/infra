@@ -69,6 +69,98 @@ const flakesQuery = `
   LIMIT
     1000;`
 
+// TODO: These queries are too slow and cause request timeouts.
+const flakyBuildsQuery = `
+  SELECT
+    concat('https://luci-milo.appspot.com/buildbot/',
+           regexp_replace(master_name, r'^master.', ''), '/', builder_name, '/',
+           cast(build_number as string)) as milo_url
+  FROM
+    plx.google.chrome_infra.test_results.all tr,
+    unnest(tr.tests) as t
+  WHERE
+    t.test_name = @testname and
+    (
+      (
+        tr.test_type in ('webkit_tests', 'webkit_tests (with patch)') and
+        exists(
+          select
+            a
+          from
+            t.actual a
+          where
+            a in (2 /*PASS*/, 1 /*SKIP*/) or
+            a in unnest(t.expected) or
+            (a in (2 /*PASS*/, 9 /*TEXT*/, 11 /*IMAGE*/, 12 /*IMAGE_TEXT*/, 10 /*AUDIO*/, 6 /*MISSING*/) and
+             (ifnull(14 /*NEEDSREBASELINE*/, t.expected[offset(0)]) in unnest(t.expected) or
+              ifnull(15 /*NEEDSMANUALREBASELINE*/, t.expected[offset(0)]) in unnest(t.expected))) or
+            (a in (9 /*TEXT*/, 11 /*IMAGE*/, 12 /*IMAGE_TEXT*/, 10 /*AUDIO*/) and
+             ifnull(3 /*FAIL*/, t.expected[offset(0)]) in unnest(t.expected)) or
+            (a = 6 /*MISSING*/ and ifnull(13 /*REBASELINE*/, t.expected[offset(0)]) in unnest(t.expected))
+        ) and exists(
+          select
+            a
+          from
+            t.actual a
+          where
+            a not in (2 /*PASS*/, 1 /*SKIP*/) and
+            a not in unnest(t.expected) and
+            (a not in (2 /*PASS*/, 9 /*TEXT*/, 11 /*IMAGE*/, 12 /*IMAGE_TEXT*/, 10 /*AUDIO*/, 6 /*MISSING*/) or
+             (ifnull(14 /*NEEDSREBASELINE*/, t.expected[offset(0)]) not in unnest(t.expected) and
+              ifnull(15 /*NEEDSMANUALREBASELINE*/, t.expected[offset(0)]) not in unnest(t.expected))) and
+            (a not in (9 /*TEXT*/, 11 /*IMAGE*/, 12 /*IMAGE_TEXT*/, 10 /*AUDIO*/) or
+             ifnull(3 /*FAIL*/, t.expected[offset(0)]) not in unnest(t.expected)) and
+            (a != 6 /*MISSING*/ or ifnull(13 /*REBASELINE*/, t.expected[offset(0)]) not in unnest(t.expected))
+        )
+      ) or (
+        tr.test_type not in ('webkit_tests', 'webkit_tests (with patch)') and
+        exists(select a from t.actual a where a in unnest(t.expected)) and
+        exists(select a from t.actual a where a not in unnest(t.expected))
+      )
+    )
+	ORDER BY
+	  usec_since_epoch DESC
+  LIMIT
+    100`
+
+const failedBuildsQuery = `
+  SELECT
+    concat('https://luci-milo.appspot.com/buildbot/',
+           regexp_replace(master_name, r'^master.', ''), '/', builder_name, '/',
+           cast(build_number as string)) as milo_url
+  FROM
+    plx.google.chrome_infra.test_results.all tr,
+    unnest(tr.tests) as t
+  WHERE
+    t.test_name = @testname and
+    (
+      (
+        tr.test_type in ('webkit_tests', 'webkit_tests (with patch)') and
+        not exists(
+          select
+            a
+          from
+            t.actual a
+          where
+            a in (2 /*PASS*/, 1 /*SKIP*/) or
+            a in unnest(t.expected) or
+            (a in (2 /*PASS*/, 9 /*TEXT*/, 11 /*IMAGE*/, 12 /*IMAGE_TEXT*/, 10 /*AUDIO*/, 6 /*MISSING*/) and
+             (ifnull(14 /*NEEDSREBASELINE*/, t.expected[offset(0)]) in unnest(t.expected) or
+              ifnull(15 /*NEEDSMANUALREBASELINE*/, t.expected[offset(0)]) in unnest(t.expected))) or
+            (a in (9 /*TEXT*/, 11 /*IMAGE*/, 12 /*IMAGE_TEXT*/, 10 /*AUDIO*/) and
+             ifnull(3 /*FAIL*/, t.expected[offset(0)]) in unnest(t.expected)) or
+            (a = 6 /*MISSING*/ and ifnull(13 /*REBASELINE*/, t.expected[offset(0)]) in unnest(t.expected))
+        )
+      ) or (
+        tr.test_type not in ('webkit_tests', 'webkit_tests (with patch)') and
+        not exists(select a from t.actual a where a in unnest(t.expected))
+      )
+    )
+	ORDER BY
+	  usec_since_epoch DESC
+  LIMIT
+    100`
+
 // Set 50 second timeout for the BigQuery queries, which leaves 10 seconds for
 // overhead before HTTP timeout. The query will actually continue to run after
 // the timeout and we wait for results in a loop.
@@ -254,9 +346,82 @@ func getFlakinessList(ctx context.Context, bq *bigquery.Service, group Group) ([
 	return data, nil
 }
 
+func getFlakyBuildsForTest(ctx context.Context, bq *bigquery.Service, test string) ([]string, error) {
+	queryParams := []*bigquery.QueryParameter{
+		{
+			Name:           "testname",
+			ParameterType:  &bigquery.QueryParameterType{Type: "STRING"},
+			ParameterValue: &bigquery.QueryParameterValue{Value: test},
+		},
+	}
+
+	rows, err := executeBQQuery(ctx, bq, flakyBuildsQuery, queryParams)
+	if err != nil {
+		return nil, errors.Annotate(err).Reason("failed to execute query").Err()
+	}
+
+	flakyBuilds := make([]string, 0, len(rows))
+	for _, row := range rows {
+		miloURL, ok := row.F[0].V.(string)
+		if !ok {
+			return nil, errors.New("query returned non-string milo_url column")
+		}
+
+		flakyBuilds = append(flakyBuilds, miloURL)
+	}
+
+	return flakyBuilds, nil
+}
+
+func getFailedBuildsForTest(ctx context.Context, bq *bigquery.Service, test string) ([]string, error) {
+	queryParams := []*bigquery.QueryParameter{
+		{
+			Name:           "testname",
+			ParameterType:  &bigquery.QueryParameterType{Type: "STRING"},
+			ParameterValue: &bigquery.QueryParameterValue{Value: test},
+		},
+	}
+
+	rows, err := executeBQQuery(ctx, bq, failedBuildsQuery, queryParams)
+	if err != nil {
+		return nil, errors.Annotate(err).Reason("failed to execute query").Err()
+	}
+
+	failedBuilds := make([]string, 0, len(rows))
+	for _, row := range rows {
+		miloURL, ok := row.F[0].V.(string)
+		if !ok {
+			return nil, errors.New("query returned non-string milo_url column")
+		}
+
+		failedBuilds = append(failedBuilds, miloURL)
+	}
+
+	return failedBuilds, nil
+}
+
 func getFlakinessData(aeCtx context.Context, bq *bigquery.Service, test string) (*FlakyTestDetails, error) {
-	// TODO(sergiyb): Implement this function.
-	return nil, errors.New("Not implemented")
+	var flakyBuilds, failedBuilds []string
+	var g errgroup.Group
+
+	g.Go(func() (err error) {
+		flakyBuilds, err = getFlakyBuildsForTest(aeCtx, bq, test)
+		return
+	})
+
+	g.Go(func() (err error) {
+		failedBuilds, err = getFailedBuildsForTest(aeCtx, bq, test)
+		return
+	})
+
+	if err := g.Wait(); err != nil {
+		return FlakyTestDetails{}, err
+	}
+
+	return FlakyTestDetails{
+		FlakyBuilds:  flakyBuilds,
+		FailedBuilds: failedBuilds,
+	}, nil
 }
 
 func testFlakinessDataHandler(ctx *router.Context) {

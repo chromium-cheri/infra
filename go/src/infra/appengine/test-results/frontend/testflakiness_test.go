@@ -324,3 +324,52 @@ func TestFlakinessList(t *testing.T) {
 		})
 	})
 }
+
+func TestFlakinessData(t *testing.T) {
+	Convey("getFlakinessData", t, func(c C) {
+		handler := fakeBQHandler{
+			C: c,
+			ExpectedRequests: []*expectedRequest{
+				{
+					Query: flakyBuildsQuery,
+					Params: `[{"name":"testname","parameterType":{"type":"STRING"},` +
+						`"parameterValue":{"value":"Foo.Bar"}}]`,
+					Path: "/projects/test-results-hrd/queries",
+					Response: `{"totalRows": "2",
+											"jobReference": {"jobId": "x"},
+											"jobComplete": true,
+											"rows": [
+												{"f": [{"v": "http://milo/url1"}]},
+												{"f": [{"v": "http://milo/url2"}]},
+											]}`,
+				},
+				{
+					Query: failedBuildsQuery,
+					Params: `[{"name":"testname","parameterType":{"type":"STRING"},` +
+						`"parameterValue":{"value":"Foo.Bar"}}]`,
+					Path: "/projects/test-results-hrd/queries",
+					Response: `{"totalRows": "2",
+											"jobReference": {"jobId": "x"},
+											"jobComplete": true,
+											"rows": [
+												{"f": [{"v": "http://milo/url3"}]},
+												{"f": [{"v": "http://milo/url4"}]},
+											]}`,
+				},
+			},
+		}
+
+		server := httptest.NewServer(&handler)
+		bq, err := bigquery.New(&http.Client{})
+		So(err, ShouldBeNil)
+		bq.BasePath = server.URL + "/"
+		ctx := memory.UseWithAppID(context.Background(), "test-results-hrd")
+
+		data, err := getFlakinessData(ctx, bq, "Foo.Bar")
+		So(err, ShouldBeNil)
+		So(data.FlakyBuilds, ShouldResemble,
+			[]string{"http://milo/url1", "http://milo/url2"})
+		So(data.FailedBuilds, ShouldResemble,
+			[]string{"http://milo/url3", "http://milo/url4"})
+	})
+}
