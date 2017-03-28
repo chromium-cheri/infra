@@ -16,6 +16,24 @@
       "revId": "d8bd0c1cb24955de7eac131235d77e30324809ac",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "05e79fdd_5965eddb",
+        "filename": "appengine/monorail/search/ast2select.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2017-03-28T16:07:24Z",
+      "side": 1,
+      "message": "Good question.  I guess I don\u0027t feel that it is needed because this is a private function and the only callers are right here with constant arguments.  Also, I could imagine adding a mergedfrom: search term sometime maybe.",
+      "parentUuid": "3ccb337a_17a0f100",
+      "revId": "d8bd0c1cb24955de7eac131235d77e30324809ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
