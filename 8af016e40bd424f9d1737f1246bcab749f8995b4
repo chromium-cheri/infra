@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5f910df0_167d322e",
+        "filename": "appengine/findit/infra_api_clients/codereview/cl_info.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-03-28T16:07:51Z",
+      "side": 1,
+      "message": "nit: add 1 blank line between each of these",
+      "revId": "8af016e40bd424f9d1737f1246bcab749f8995b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "504ec347_3c48e35d",
+        "filename": "appengine/findit/infra_api_clients/codereview/gerrit.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-03-28T16:07:51Z",
+      "side": 1,
+      "message": "move this to code review settings under config?",
+      "revId": "8af016e40bd424f9d1737f1246bcab749f8995b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8be6f5f3_6ff184fb",
+        "filename": "appengine/findit/infra_api_clients/codereview/gerrit.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-03-28T16:07:51Z",
+      "side": 1,
+      "message": "nit: comments should end with .",
+      "revId": "8af016e40bd424f9d1737f1246bcab749f8995b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7c78b2f1_419b7f5e",
+        "filename": "appengine/findit/infra_api_clients/codereview/rietveld.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-03-28T16:07:51Z",
+      "side": 1,
+      "message": "why no cover all of a sudden?",
+      "revId": "8af016e40bd424f9d1737f1246bcab749f8995b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
