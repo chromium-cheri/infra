@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "02618f18_31e461d4",
+        "filename": "appengine/monorail/features/inboundemail.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2017-03-28T20:53:54Z",
+      "side": 1,
+      "message": "Fixed. Thanks!",
+      "parentUuid": "bac1dbc9_7c77245a",
+      "revId": "68251e4584f3c3591618b3b5d144e569bcf82225",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c331c925_3a99ec11",
         "filename": "appengine/monorail/features/inboundemail.py",
         "patchSetId": 1
@@ -30,6 +48,24 @@
       "writtenOn": "2017-03-28T20:50:20Z",
       "side": 1,
       "message": "Should this add comments to closed issues?",
+      "revId": "68251e4584f3c3591618b3b5d144e569bcf82225",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "67341307_f1e0e638",
+        "filename": "appengine/monorail/features/inboundemail.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2017-03-28T20:53:54Z",
+      "side": 1,
+      "message": "It\u0027s supposed to ignore closed issues. If I understand correctly, the first return argument from GetOpenAndClosedIssues is only open issues and the second one is closed ones?",
+      "parentUuid": "c331c925_3a99ec11",
       "revId": "68251e4584f3c3591618b3b5d144e569bcf82225",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -50,6 +86,24 @@
       "revId": "68251e4584f3c3591618b3b5d144e569bcf82225",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d0a40f11_280bc983",
+        "filename": "appengine/monorail/features/inboundemail.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2017-03-28T20:53:54Z",
+      "side": 1,
+      "message": "Fixed, thanks!",
+      "parentUuid": "5ee996c6_f8664d10",
+      "revId": "68251e4584f3c3591618b3b5d144e569bcf82225",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
