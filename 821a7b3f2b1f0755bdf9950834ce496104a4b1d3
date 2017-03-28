@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "ec0127c7_1809528d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-03-28T17:50:06Z",
+      "side": 1,
+      "message": "\u003e This index will always have one entry, since we don\u0027t reuse build numbers for different builds. Do you intend to use is as a consistent \"build number \u003d\u003e Buildbucket ID\" mapping? \n\nYes. Also, in the past i thought it would be faster.\n\n\u003e What\u0027s the overhead of TagIndex mechanism (designed for relatively large indexes) vs something new, tailored only for build number \u003d\u003e Buildbucket ID. I expect we\u0027ll have a lot of \"Build number \u003d\u003e Build ID\" requests, since we are going to use Build numbers in UI layer.\n\nAn entity designed for build number indexing would like this\n\nclass BuildAddress(ndb.Model):\n  # Entity id is \"\u003cbucket\u003e/\u003cbuilder\u003e/\u003cnumber\u003e\"\n  build_id \u003d ndb.IntegerProperty()\n\nWith TagIndexes:\n1. We spend some time on pickling `[TagIndexEntry(build_id\u003d823423,bucket\u003d\u0027luci.chromium.try\u0027)]` when creating a build, and unpickling it when searching.\n2. _add_to_tag_index_async will NOT sort entries because the TagIndex entity is new. \n\nWith BuildAddress we\u0027d have 3 search implementations, where 2 can share a lot of code.\n\nMaybe we should make TagIndex.entries a StructuredProperty, as opposed to LocalStructuredProperty.\n\n\u003e I expect we\u0027ll have a lot of \"Build number \u003d\u003e Build ID\" requests, since we are going to use Build numbers in UI layer.\nI expect those requests too, but I expect push backs from Robbie and Dan against using build numbers in Milo URLs.",
+      "parentUuid": "b3776dba_becf1922",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 70
+      },
+      "revId": "821a7b3f2b1f0755bdf9950834ce496104a4b1d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e5008e7c_8702422a",
         "filename": "appengine/cr-buildbucket/sequence.py",
         "patchSetId": 1
@@ -45,6 +69,30 @@
       "revId": "821a7b3f2b1f0755bdf9950834ce496104a4b1d3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "31d788dd_e27dd87d",
+        "filename": "appengine/cr-buildbucket/sequence.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-03-28T17:50:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e5008e7c_8702422a",
+      "range": {
+        "startLine": 20,
+        "startChar": 20,
+        "endLine": 20,
+        "endChar": 35
+      },
+      "revId": "821a7b3f2b1f0755bdf9950834ce496104a4b1d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "a1941b54_27ce2fcf",
+        "filename": "appengine/cr-buildbucket/sequence.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-03-28T17:50:06Z",
+      "side": 1,
+      "message": "i\u0027ve added the metric. I like to have logs because they always have more info (since metrics are aggregated)",
+      "parentUuid": "a57a66ab_947bf768",
+      "range": {
+        "startLine": 52,
+        "startChar": 4,
+        "endLine": 52,
+        "endChar": 17
+      },
+      "revId": "821a7b3f2b1f0755bdf9950834ce496104a4b1d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0bd6cedb_ca25a580",
         "filename": "appengine/cr-buildbucket/swarming/swarming.py",
         "patchSetId": 1
@@ -82,6 +154,30 @@
       "writtenOn": "2017-03-28T02:05:03Z",
       "side": 1,
       "message": "you realize there\u0027ll be gaps :( If swarming task creation fails, or datastore put fails, etc.",
+      "range": {
+        "startLine": 449,
+        "startChar": 19,
+        "endLine": 449,
+        "endChar": 48
+      },
+      "revId": "821a7b3f2b1f0755bdf9950834ce496104a4b1d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "67980a6b_39acd81f",
+        "filename": "appengine/cr-buildbucket/swarming/swarming.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 449,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-03-28T17:50:06Z",
+      "side": 1,
+      "message": "gaps are fine, as long as they are small. However, if a bad change is made to a swarming_task_template.json, then all swarming task creation will start failing. If build creation rate is high, then gaps will be big. We had something similar in the past. This is a problem.\n\nWDYT about auto throttling in case of high rate of buildbucket-internal failures when creating builds (unable to create a swarming task is one of them)?",
+      "parentUuid": "0bd6cedb_ca25a580",
       "range": {
         "startLine": 449,
         "startChar": 19,
