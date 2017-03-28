@@ -173,7 +173,18 @@ func Parse(fname string, r io.Reader) (*NinjaLog, error) {
 
 func lineToStep(line string) (Step, error) {
 	var step Step
-	fields := strings.Split(line, "\t")
+	fields := make([]string, 0, 5)
+	for i := 0; i < 5; i += 1 {
+		m := strings.Index(line, "\t")
+		if m < 0 {
+			m = len(line)
+		}
+		fields = append(fields, line[:m])
+		if m < len(line) {
+			line = line[m+1:]
+		}
+	}
+
 	if len(fields) < 5 {
 		return step, fmt.Errorf("few fields:%d", len(fields))
 	}
@@ -246,7 +257,9 @@ func Dedup(steps []Step) []Step {
 // steps in every []Step will not have time overlap.
 // steps will be sorted by start time.
 func Flow(steps []Step) [][]Step {
-	sort.Sort(Steps(steps))
+	if !sort.IsSorted(Steps(steps)) {
+		sort.Sort(Steps(steps))
+	}
 	var threads [][]Step
 
 	for _, s := range steps {
