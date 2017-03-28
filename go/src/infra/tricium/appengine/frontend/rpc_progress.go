@@ -5,6 +5,7 @@
 package frontend
 
 import (
+	ds "github.com/luci/gae/service/datastore"
 	"github.com/luci/luci-go/common/logging"
 
 	"golang.org/x/net/context"
@@ -13,6 +14,7 @@ import (
 	"google.golang.org/grpc/codes"
 
 	"infra/tricium/api/v1"
+	"infra/tricium/appengine/common/track"
 )
 
 // Progress processes one progress request to Tricium.
@@ -30,6 +32,27 @@ func (r *TriciumServer) Progress(c context.Context, req *tricium.ProgressRequest
 }
 
 func progress(c context.Context, req *tricium.ProgressRequest) ([]*tricium.AnalyzerProgress, error) {
-	// TODO(emso): Implement
+	var run *track.Run
+	runKey := ds.NewKey(c, "Run", "", req.RunId, nil)
+	if err := ds.Get(c, runKey, run); err != nil {
+		logging.WithError(err).Errorf(c, "failed to read run entry, run ID: %s", req.RunId)
+		return nil, err
+	}
+	var analyzers []*track.AnalyzerInvocation
+	q := ds.NewQuery("AnalyzerInvocation").Ancestor(runKey)
+	if err := ds.GetAll(c, q, &analyzers); err != nil {
+		logging.WithError(err).Errorf(c, "failed to read analyzer invocations, run ID: %s", req.RunId)
+		return nil, err
+	}
+	var workers []*track.WorkerInvocation
+	q = ds.NewQuery("WorkerInvocation").Ancestor(runKey)
+	if err := ds.GetAll(c, q, &workers); err != nil {
+		logging.WithError(err).Errorf(c, "failed to read worker invocations, run ID: %s", req.RunId)
+		return nil, err
+	}
+
+	// TODO(emso): return run state and analyzer/worker state
+	logging.Infof(c, "[frontend] progress for run: %v, analyzers: %v, workers: %v", run, analyzers, workers)
+
 	return []*tricium.AnalyzerProgress{}, nil
 }
