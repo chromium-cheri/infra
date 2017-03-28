@@ -49,6 +49,23 @@
     },
     {
       "key": {
+        "uuid": "4a80b100_0bb486b5",
+        "filename": "appengine/findit/waterfall/flake/lookback_algorithm.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-03-28T19:06:28Z",
+      "side": 1,
+      "message": "nit: seems this comment is incomplete?",
+      "revId": "76df9955877b6c44f3ea0eedd71574210ba8d3db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "8d5bfff5_b40b7770",
         "filename": "appengine/findit/waterfall/flake/lookback_algorithm.py",
         "patchSetId": 4

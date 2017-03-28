@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6d44b274_17c0c306",
+        "filename": "appengine/findit/model/flake/master_flake_analysis.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-03-28T19:06:28Z",
+      "side": 1,
+      "message": "nit: A flag to indicate whether the checked build has a valid artifact. (valid artifacts?) Also, consider naming this has_valid_artifact to make it more clear that it\u0027s a bool",
+      "revId": "23684d2f0b8a3582b15774ae316b3bff2c60e4f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cf3a09c0_ca185529",
+        "filename": "appengine/findit/waterfall/flake/lookback_algorithm.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-03-28T19:06:28Z",
+      "side": 1,
+      "message": "valid_points is confusing with invalid_builds, how about \"completed_points\" or \"processed_points\" or \"analyzed_points\"?",
+      "revId": "23684d2f0b8a3582b15774ae316b3bff2c60e4f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
