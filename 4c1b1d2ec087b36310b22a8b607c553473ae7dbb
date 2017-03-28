@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "eeb714b2_33183206",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1116017
+      },
+      "writtenOn": "2017-03-28T05:53:49Z",
+      "side": 1,
+      "message": "Since this is not related to code history, so basically it\u0027s better to mention this kind of things in code review comment rather than commie message.",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 0
+      },
+      "revId": "4c1b1d2ec087b36310b22a8b607c553473ae7dbb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
