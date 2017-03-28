@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "11071929_0e625fec",
+        "filename": "appengine/chromium_build_stats/gopath/src/ninjalog/ninjalog.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1116017
+      },
+      "writtenOn": "2017-03-28T06:04:57Z",
+      "side": 1,
+      "message": "Let me have a question. Why is this changed? Does the value exceed int range? (If so, say so in commit message ?)",
+      "range": {
+        "startLine": 194,
+        "startChar": 19,
+        "endLine": 194,
+        "endChar": 28
+      },
+      "revId": "2a09ed152dfd7f2c314aa295078d698a6536fdde",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
