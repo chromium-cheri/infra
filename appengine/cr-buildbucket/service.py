@@ -91,7 +91,9 @@ def validate_tags(tags):
     if t[0] == ':':
       raise errors.InvalidInputError('Invalid tag "%s": starts with ":"')
     if t.startswith('buildset:') and len(t) > MAX_BUILDSET_LENGTH:
-      raise errors.InvalidInputError('Buildset tag is too long: %s', t)
+      raise errors.InvalidInputError('Tag "buildset" is too long: %s', t)
+    if t.startswith('build_address:'):
+      raise errors.InvalidInputError('Tag "build_address" is reserved')
 
 
 _BuildRequestBase = collections.namedtuple('_BuildRequestBase', [
@@ -264,6 +266,7 @@ def add_many_async(build_request_list):
   pending_reqs = lambda: ((i, r) for i, r in enumerate(build_request_list) if r)
   results = [None] * len(build_request_list)  # return value of this function
   identity = auth.get_current_identity()
+  buckets = set(r.bucket for _, r in pending_reqs() if r)
   ctx = ndb.get_context()
   new_builds = {}
 
@@ -287,12 +290,11 @@ def add_many_async(build_request_list):
     Raise an exception if at least one request is denied, as opposed to saving
     the exception in results, for backward compatibility.
     """
-    buckets = set(r.bucket for _, r in pending_reqs())
     can_add_futs = {b: acl.can_add_build_async(b) for b in buckets}
     yield can_add_futs.values()
-    for b, can_fut in can_add_futs.iteritems():
+    for r, can_fut in can_add_futs.iteritems():
       if not can_fut.get_result():
-        raise acl.current_identity_cannot('add builds to bucket %s', b)
+        raise acl.current_identity_cannot('add builds to bucket %s', r)
 
   @ndb.tasklet
   def check_cached_builds_async():
@@ -346,7 +348,6 @@ def add_many_async(build_request_list):
   @ndb.tasklet
   def create_swarming_tasks_async():
     """Creates a swarming task for each new build in a swarming bucket."""
-    buckets = set(b.bucket for b in new_builds.itervalues())
     bucket_cfg_futs = {b: config.get_bucket_async(b) for b in buckets}
     yield bucket_cfg_futs.values()
     create_tasks = []
@@ -383,7 +384,6 @@ def add_many_async(build_request_list):
   def put_and_cache_builds_async():
     """Puts new builds, updates metrics and memcache."""
     yield ndb.put_multi_async(new_builds.values())
-    memcache_sets = []
     for i, b in new_builds.iteritems():
       logging.info(
           'Build %s for bucket %s was created by %s',
@@ -393,9 +393,7 @@ def add_many_async(build_request_list):
 
       r = build_request_list[i]
       if r.client_operation_id:
-        memcache_sets.append(
-            ctx.memcache_set(r._client_op_memcache_key(), b.key.id(), 60))
-    yield memcache_sets
+        yield ctx.memcache_set(r._client_op_memcache_key(), b.key.id(), 60)
 
   validate_and_normalize()
   yield check_access_async()
@@ -411,14 +409,11 @@ def add_many_async(build_request_list):
       yield update_tag_indexes_async()
       yield put_and_cache_builds_async()
     except:  # pragma: no cover
-      # Save exception info before the next try..except.
+      # Save exception info before calling _with_swarming_api_error_converter.
       exi = sys.exc_info()
       # Try to cancel swarming tasks. Best effort.
-      try:
+      with _with_swarming_api_error_converter():
         yield cancel_swarming_tasks_async()
-      except Exception as ex:
-        # Emit an error log entry so we can alert on high rate of these errors.
-        logging.error('could not clean swarming tasks after creation\n%s', ex)
       raise exi[0], exi[1], exi[2]
 
   # Validate and return results.
@@ -1220,4 +1215,7 @@ def _indexed_tags(tags):
   """Returns a list of tags that must be indexed."""
   if not tags:
     return []
-  return sorted(set(t for t in tags if t.startswith('buildset:')))
+  return sorted(set(
+      t for t in tags
+      if t.startswith(('buildset:', 'build_address:'))
+  ))
