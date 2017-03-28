@@ -187,6 +187,30 @@
       "revId": "821a7b3f2b1f0755bdf9950834ce496104a4b1d3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6df9b780_692b93fe",
+        "filename": "appengine/cr-buildbucket/swarming/swarming.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 449,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-03-28T18:11:45Z",
+      "side": 1,
+      "message": "i\u0027ve filed crbug.com/706073",
+      "parentUuid": "67980a6b_39acd81f",
+      "range": {
+        "startLine": 449,
+        "startChar": 19,
+        "endLine": 449,
+        "endChar": 48
+      },
+      "revId": "821a7b3f2b1f0755bdf9950834ce496104a4b1d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
