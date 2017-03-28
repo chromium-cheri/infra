@@ -1,0 +1,234 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "06e49c06_2729051c",
+        "filename": "go/src/infra/appengine/dashboard/dashboard.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1115495
+      },
+      "writtenOn": "2017-03-28T22:07:33Z",
+      "side": 1,
+      "message": "alertYellow represents email alerts.",
+      "range": {
+        "startLine": 19,
+        "startChar": 4,
+        "endLine": 19,
+        "endChar": 44
+      },
+      "revId": "55204d54d46287a57a70ce5e54da82de6ddc357e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7ead2ec6_2ba9cf69",
+        "filename": "go/src/infra/appengine/dashboard/dashboard.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1115495
+      },
+      "writtenOn": "2017-03-28T22:07:33Z",
+      "side": 1,
+      "message": "I thought this was already defined in the proto?",
+      "range": {
+        "startLine": 24,
+        "startChar": 5,
+        "endLine": 24,
+        "endChar": 17
+      },
+      "revId": "55204d54d46287a57a70ce5e54da82de6ddc357e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bfcaeb34_6bc26e70",
+        "filename": "go/src/infra/appengine/dashboard/dashboard.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1115495
+      },
+      "writtenOn": "2017-03-28T22:07:33Z",
+      "side": 1,
+      "message": "move onto previous line?",
+      "range": {
+        "startLine": 72,
+        "startChar": 2,
+        "endLine": 72,
+        "endChar": 41
+      },
+      "revId": "55204d54d46287a57a70ce5e54da82de6ddc357e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4f6e2a44_a82c297b",
+        "filename": "go/src/infra/appengine/dashboard/static/add-incidents.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1115495
+      },
+      "writtenOn": "2017-03-28T22:07:33Z",
+      "side": 1,
+      "message": "2017",
+      "range": {
+        "startLine": 1,
+        "startChar": 13,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "revId": "55204d54d46287a57a70ce5e54da82de6ddc357e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dabb1bf6_69b0c607",
+        "filename": "go/src/infra/appengine/dashboard/static/add-incidents.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1115495
+      },
+      "writtenOn": "2017-03-28T22:07:33Z",
+      "side": 1,
+      "message": "Enums typically are written with all caps as the keys. Also you can use ES6 features since we’re developing for greenfield values.\n\nconst Alert \u003d {\n  RED: 1,\n  YELLOW: 2,\n};",
+      "range": {
+        "startLine": 8,
+        "startChar": 4,
+        "endLine": 8,
+        "endChar": 7
+      },
+      "revId": "55204d54d46287a57a70ce5e54da82de6ddc357e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "692050af_fcb5afb9",
+        "filename": "go/src/infra/appengine/dashboard/static/add-incidents.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1115495
+      },
+      "writtenOn": "2017-03-28T22:07:33Z",
+      "side": 1,
+      "message": "const \u003e let \u003e var.\n\nNever use var. let is what you want.",
+      "range": {
+        "startLine": 18,
+        "startChar": 9,
+        "endLine": 18,
+        "endChar": 12
+      },
+      "revId": "55204d54d46287a57a70ce5e54da82de6ddc357e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "248b4d4d_0db24d9d",
+        "filename": "go/src/infra/appengine/dashboard/static/add-incidents.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1115495
+      },
+      "writtenOn": "2017-03-28T22:07:33Z",
+      "side": 1,
+      "message": "querySelector(\u0027.js-bleh-foo\u0027);",
+      "range": {
+        "startLine": 24,
+        "startChar": 25,
+        "endLine": 24,
+        "endChar": 59
+      },
+      "revId": "55204d54d46287a57a70ce5e54da82de6ddc357e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9d4947d9_546611c6",
+        "filename": "go/src/infra/appengine/dashboard/static/add-incidents.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1115495
+      },
+      "writtenOn": "2017-03-28T22:07:33Z",
+      "side": 1,
+      "message": "Lose this.",
+      "range": {
+        "startLine": 39,
+        "startChar": 1,
+        "endLine": 39,
+        "endChar": 2
+      },
+      "revId": "55204d54d46287a57a70ce5e54da82de6ddc357e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8b5f0514_6d58898b",
+        "filename": "go/src/infra/appengine/dashboard/static/main.css",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1115495
+      },
+      "writtenOn": "2017-03-28T22:07:33Z",
+      "side": 1,
+      "message": "border: 1px solid rgb(205, 223, 250);",
+      "range": {
+        "startLine": 38,
+        "startChar": 10,
+        "endLine": 38,
+        "endChar": 41
+      },
+      "revId": "55204d54d46287a57a70ce5e54da82de6ddc357e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "25a5c02a_56d6364f",
+        "filename": "go/src/infra/appengine/dashboard/templates/dash.tmpl",
+        "patchSetId": 1
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1115495
+      },
+      "writtenOn": "2017-03-28T22:07:33Z",
+      "side": 1,
+      "message": "don\u0027t need this.",
+      "range": {
+        "startLine": 2,
+        "startChar": 0,
+        "endLine": 2,
+        "endChar": 6
+      },
+      "revId": "55204d54d46287a57a70ce5e54da82de6ddc357e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
