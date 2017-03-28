@@ -331,6 +331,30 @@
     },
     {
       "key": {
+        "uuid": "5070d341_61f51959",
+        "filename": "go/src/infra/appengine/dashboard/static/add-incidents.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1115495
+      },
+      "writtenOn": "2017-03-28T23:58:54Z",
+      "side": 1,
+      "message": "Because it ends up exposing errors :)\n\n/ is not a valid CSS class name/selector according to the grammar (https://www.w3.org/TR/CSS21/grammar.html#scanner)",
+      "parentUuid": "5e506bb2_de9a0c50",
+      "range": {
+        "startLine": 24,
+        "startChar": 25,
+        "endLine": 24,
+        "endChar": 59
+      },
+      "revId": "55204d54d46287a57a70ce5e54da82de6ddc357e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9d4947d9_546611c6",
         "filename": "go/src/infra/appengine/dashboard/static/add-incidents.js",
         "patchSetId": 1
