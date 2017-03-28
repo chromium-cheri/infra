@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9b6d5398_088e036f",
+        "filename": "appengine/findit/waterfall/monitor_try_job_pipeline.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-03-28T20:47:10Z",
+      "side": 1,
+      "message": "nit: For readability, since these two default to 0 and None if report is falsy it might be cleaner to use a regular if/else block.",
+      "range": {
+        "startLine": 132,
+        "startChar": 0,
+        "endLine": 135,
+        "endChar": 74
+      },
+      "revId": "473168de620fbfb8610412ed20f8ea581a05e1a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "be5d8074_496a656e",
+        "filename": "appengine/findit/waterfall/monitor_try_job_pipeline.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 399,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-03-28T20:47:10Z",
+      "side": 1,
+      "message": "nit: If we are only getting these from buildbot module to send them back to buildbot module below, doesn\u0027t it make more sense that these are extracted by the buildbot module itself?\n\nThis is not really important, just a little readability",
+      "range": {
+        "startLine": 398,
+        "startChar": 1,
+        "endLine": 399,
+        "endChar": 59
+      },
+      "revId": "473168de620fbfb8610412ed20f8ea581a05e1a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
