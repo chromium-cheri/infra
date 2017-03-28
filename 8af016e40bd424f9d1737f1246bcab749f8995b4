@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "d7a3812a_d071dd06",
+        "filename": "appengine/findit/infra_api_clients/codereview/cl_info.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-03-28T20:33:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5f910df0_167d322e",
+      "revId": "8af016e40bd424f9d1737f1246bcab749f8995b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "504ec347_3c48e35d",
         "filename": "appengine/findit/infra_api_clients/codereview/gerrit.py",
         "patchSetId": 3
@@ -33,6 +51,24 @@
       "revId": "8af016e40bd424f9d1737f1246bcab749f8995b4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "40067484_d19c144e",
+        "filename": "appengine/findit/infra_api_clients/codereview/gerrit.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-03-28T20:33:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "504ec347_3c48e35d",
+      "revId": "8af016e40bd424f9d1737f1246bcab749f8995b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "f198fefb_f211ba64",
+        "filename": "appengine/findit/infra_api_clients/codereview/gerrit.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-03-28T20:33:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8be6f5f3_6ff184fb",
+      "revId": "8af016e40bd424f9d1737f1246bcab749f8995b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7c78b2f1_419b7f5e",
         "filename": "appengine/findit/infra_api_clients/codereview/rietveld.py",
         "patchSetId": 3
@@ -64,6 +118,24 @@
       "writtenOn": "2017-03-28T16:07:51Z",
       "side": 1,
       "message": "why no cover all of a sudden?",
+      "revId": "8af016e40bd424f9d1737f1246bcab749f8995b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6ca08791_933eabd1",
+        "filename": "appengine/findit/infra_api_clients/codereview/rietveld.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-03-28T20:33:21Z",
+      "side": 1,
+      "message": "It seems we don\u0027t use it anymore, since we refactored cl_info to take a host and a change id instead of a url. Maybe we should remove it? Also, adding a test cases for a simple string templating operation seemed like overkill. WDYT?",
+      "parentUuid": "7c78b2f1_419b7f5e",
       "revId": "8af016e40bd424f9d1737f1246bcab749f8995b4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
