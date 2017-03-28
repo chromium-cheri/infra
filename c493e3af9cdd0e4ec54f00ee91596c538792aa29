@@ -22,6 +22,30 @@
       "revId": "c493e3af9cdd0e4ec54f00ee91596c538792aa29",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b81963cc_34c1a048",
+        "filename": "appengine/predator/app/index.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1143925
+      },
+      "writtenOn": "2017-03-28T23:44:45Z",
+      "side": 1,
+      "message": "Deleted all the content and add a TODO. Done.",
+      "parentUuid": "b8b971d6_513c0acd",
+      "range": {
+        "startLine": 3,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 27
+      },
+      "revId": "c493e3af9cdd0e4ec54f00ee91596c538792aa29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
