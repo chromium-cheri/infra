@@ -232,10 +232,14 @@ def cron_update_buckets():
 
   buckets_of_project = {
     pid: set(b.name for b in pcfg.buckets)
-    for pid, (_, pcfg) in config_map.iteritems()
+    for pid, (_, pcfg, _) in config_map.iteritems()
+    if pcfg is not None
   }
-
-  for project_id, (revision, project_cfg) in config_map.iteritems():
+  project_ids_of_broken_configs = set()
+  for project_id, (revision, project_cfg, _) in config_map.iteritems():
+    if project_cfg is None:
+      project_ids_of_broken_configs.add(project_id)
+      continue
     # revision is None in file-system mode. Use SHA1 of the config as revision.
     revision = revision or 'sha1:%s' % hashlib.sha1(
       project_cfg.SerializeToString()).hexdigest()
@@ -316,13 +320,18 @@ def cron_update_buckets():
       update_bucket()
 
   # Delete/unreserve non-existing buckets.
-  all_bucket_keys = Bucket.query().fetch(keys_only=True)
-  existing_bucket_keys = [
-    ndb.Key(Bucket, b)
+  existing_buckets = set(
+    b
     for buckets in buckets_of_project.itervalues()
     for b in buckets
-  ]
-  to_delete = set(all_bucket_keys).difference(existing_bucket_keys)
+  )
+  to_delete = []
+  for b in Bucket.query().fetch():
+    if b.project_id in project_ids_of_broken_configs:
+      continue
+    if b.key.id() in existing_buckets:
+      continue
+    to_delete.append(b.key)
   if to_delete:
     logging.warning(
       'Deleting buckets: %s', ', '.join(k.id() for k in to_delete))
