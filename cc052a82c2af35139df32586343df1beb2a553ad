@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "7150f311_5922392b",
+        "filename": "appengine/findit/util_scripts/get_predator_component_config.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1184860
+      },
+      "writtenOn": "2017-03-28T18:47:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e9b56a73_d9e7b948",
+      "range": {
+        "startLine": 6,
+        "startChar": 3,
+        "endLine": 6,
+        "endChar": 7
+      },
+      "revId": "cc052a82c2af35139df32586343df1beb2a553ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "20ec14c0_0eb819fd",
         "filename": "appengine/findit/util_scripts/get_predator_component_config.py",
         "patchSetId": 1
@@ -45,6 +69,30 @@
       "revId": "cc052a82c2af35139df32586343df1beb2a553ad",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "356ccf40_84578d68",
+        "filename": "appengine/findit/util_scripts/get_predator_component_config.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1184860
+      },
+      "writtenOn": "2017-03-28T18:47:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "20ec14c0_0eb819fd",
+      "range": {
+        "startLine": 39,
+        "startChar": 4,
+        "endLine": 39,
+        "endChar": 17
+      },
+      "revId": "cc052a82c2af35139df32586343df1beb2a553ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "d19e9ea4_f1875eeb",
+        "filename": "appengine/findit/util_scripts/get_predator_component_config.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1184860
+      },
+      "writtenOn": "2017-03-28T18:47:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2f0e5731_df56fd78",
+      "range": {
+        "startLine": 64,
+        "startChar": 39,
+        "endLine": 64,
+        "endChar": 50
+      },
+      "revId": "cc052a82c2af35139df32586343df1beb2a553ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "79be88b5_e4db5258",
         "filename": "appengine/findit/util_scripts/get_predator_component_config.py",
         "patchSetId": 1
@@ -91,6 +163,30 @@
       "revId": "cc052a82c2af35139df32586343df1beb2a553ad",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ac6c37a5_70112ca7",
+        "filename": "appengine/findit/util_scripts/get_predator_component_config.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1184860
+      },
+      "writtenOn": "2017-03-28T18:47:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "79be88b5_e4db5258",
+      "range": {
+        "startLine": 76,
+        "startChar": 9,
+        "endLine": 76,
+        "endChar": 18
+      },
+      "revId": "cc052a82c2af35139df32586343df1beb2a553ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "5aacf8b6_7edfefbb",
+        "filename": "appengine/findit/util_scripts/get_predator_component_config.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1184860
+      },
+      "writtenOn": "2017-03-28T18:47:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "361852ce_c15943aa",
+      "range": {
+        "startLine": 77,
+        "startChar": 4,
+        "endLine": 77,
+        "endChar": 10
+      },
+      "revId": "cc052a82c2af35139df32586343df1beb2a553ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fec673da_716bd88c",
         "filename": "appengine/findit/util_scripts/get_predator_component_config.py",
         "patchSetId": 1
@@ -140,6 +260,30 @@
     },
     {
       "key": {
+        "uuid": "08fd9682_831de90b",
+        "filename": "appengine/findit/util_scripts/get_predator_component_config.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1184860
+      },
+      "writtenOn": "2017-03-28T18:47:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fec673da_716bd88c",
+      "range": {
+        "startLine": 83,
+        "startChar": 9,
+        "endLine": 83,
+        "endChar": 16
+      },
+      "revId": "cc052a82c2af35139df32586343df1beb2a553ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e414e433_3fdbbbb0",
         "filename": "appengine/findit/util_scripts/get_predator_component_config.py",
         "patchSetId": 1
@@ -151,6 +295,30 @@
       "writtenOn": "2017-03-08T21:54:54Z",
       "side": 1,
       "message": "maybe a better name?",
+      "range": {
+        "startLine": 93,
+        "startChar": 34,
+        "endLine": 93,
+        "endChar": 57
+      },
+      "revId": "cc052a82c2af35139df32586343df1beb2a553ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9e1e3ddc_ee730a07",
+        "filename": "appengine/findit/util_scripts/get_predator_component_config.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1184860
+      },
+      "writtenOn": "2017-03-28T18:47:42Z",
+      "side": 1,
+      "message": "component_info?",
+      "parentUuid": "e414e433_3fdbbbb0",
       "range": {
         "startLine": 93,
         "startChar": 34,
@@ -186,6 +354,30 @@
     },
     {
       "key": {
+        "uuid": "1a7b22d5_4994630b",
+        "filename": "appengine/findit/util_scripts/get_predator_component_config.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1184860
+      },
+      "writtenOn": "2017-03-28T18:47:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3c81dc14_8f26710b",
+      "range": {
+        "startLine": 94,
+        "startChar": 33,
+        "endLine": 94,
+        "endChar": 36
+      },
+      "revId": "cc052a82c2af35139df32586343df1beb2a553ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2d04713d_26942227",
         "filename": "appengine/findit/util_scripts/get_predator_component_config.py",
         "patchSetId": 1
@@ -206,6 +398,30 @@
       "revId": "cc052a82c2af35139df32586343df1beb2a553ad",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e75c92fb_d5c073ad",
+        "filename": "appengine/findit/util_scripts/get_predator_component_config.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1184860
+      },
+      "writtenOn": "2017-03-28T18:47:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2d04713d_26942227",
+      "range": {
+        "startLine": 95,
+        "startChar": 33,
+        "endLine": 95,
+        "endChar": 41
+      },
+      "revId": "cc052a82c2af35139df32586343df1beb2a553ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
