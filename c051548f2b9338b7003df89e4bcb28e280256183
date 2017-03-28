@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "59f6fa3f_fccc9c5c",
+        "filename": "appengine/cr-buildbucket/service.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 293,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2017-03-28T00:18:23Z",
+      "side": 1,
+      "message": "nit: b",
+      "range": {
+        "startLine": 293,
+        "startChar": 8,
+        "endLine": 293,
+        "endChar": 9
+      },
+      "revId": "c051548f2b9338b7003df89e4bcb28e280256183",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "722317b5_82d1c2ec",
+        "filename": "appengine/cr-buildbucket/service.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 349,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2017-03-28T00:18:23Z",
+      "side": 1,
+      "message": "this set may contains buckets that we no longer need (because corresponding builds have been processed already at earlier stages). Consider creating a new set from {b.bucket for b in new_builds.itervalues()}.",
+      "range": {
+        "startLine": 349,
+        "startChar": 62,
+        "endLine": 349,
+        "endChar": 69
+      },
+      "revId": "c051548f2b9338b7003df89e4bcb28e280256183",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6f87ce4a_3baaf360",
+        "filename": "appengine/cr-buildbucket/service.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 394,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2017-03-28T00:18:23Z",
+      "side": 1,
+      "message": "do this in parallel?",
+      "range": {
+        "startLine": 394,
+        "startChar": 8,
+        "endLine": 394,
+        "endChar": 75
+      },
+      "revId": "c051548f2b9338b7003df89e4bcb28e280256183",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "80ff5788_811f202e",
+        "filename": "appengine/cr-buildbucket/service.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 414,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2017-03-28T00:18:23Z",
+      "side": 1,
+      "message": "maybe we should ignore errors here?",
+      "range": {
+        "startLine": 414,
+        "startChar": 14,
+        "endLine": 414,
+        "endChar": 43
+      },
+      "revId": "c051548f2b9338b7003df89e4bcb28e280256183",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1bf0c256_9fd7f9cd",
+        "filename": "appengine/cr-buildbucket/swarming/swarming.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 262,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2017-03-28T00:18:23Z",
+      "side": 1,
+      "message": "will it be HTTP 500?",
+      "range": {
+        "startLine": 262,
+        "startChar": 10,
+        "endLine": 262,
+        "endChar": 26
+      },
+      "revId": "c051548f2b9338b7003df89e4bcb28e280256183",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
