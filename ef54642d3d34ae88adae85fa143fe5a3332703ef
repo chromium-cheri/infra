@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2dacec6c_2864096e",
+        "filename": "appengine/findit/util_scripts/crash_queries/delta_test/delta_test.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 257,
+      "author": {
+        "id": 1123509
+      },
+      "writtenOn": "2017-03-28T17:32:54Z",
+      "side": 1,
+      "message": "Nit: \"test set\" for consistency with the other message",
+      "range": {
+        "startLine": 257,
+        "startChar": 32,
+        "endLine": 257,
+        "endChar": 40
+      },
+      "revId": "ef54642d3d34ae88adae85fa143fe5a3332703ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ead08b32_0f1502ce",
+        "filename": "appengine/findit/util_scripts/crash_queries/delta_test/run-delta-test-on-testset.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1123509
+      },
+      "writtenOn": "2017-03-28T17:32:54Z",
+      "side": 1,
+      "message": "Why 7?",
+      "range": {
+        "startLine": 34,
+        "startChar": 28,
+        "endLine": 34,
+        "endChar": 29
+      },
+      "revId": "ef54642d3d34ae88adae85fa143fe5a3332703ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "48cb00cf_db474c95",
+        "filename": "appengine/findit/util_scripts/crash_queries/delta_test/run-delta-test-on-testset.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1123509
+      },
+      "writtenOn": "2017-03-28T17:32:54Z",
+      "side": 1,
+      "message": "Nit: please reword, maybe something like \"Delta test can compare at most two revisions.\"",
+      "revId": "ef54642d3d34ae88adae85fa143fe5a3332703ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
