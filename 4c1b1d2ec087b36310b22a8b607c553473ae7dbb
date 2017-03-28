@@ -22,6 +22,30 @@
       "revId": "4c1b1d2ec087b36310b22a8b607c553473ae7dbb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2483b0c4_cf315fa1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1151126
+      },
+      "writtenOn": "2017-03-28T05:56:05Z",
+      "side": 1,
+      "message": "I removed from follow CL.",
+      "parentUuid": "eeb714b2_33183206",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 0
+      },
+      "revId": "4c1b1d2ec087b36310b22a8b607c553473ae7dbb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
