@@ -39,6 +39,24 @@
       "revId": "36cc97d18574d69d30cc88e572998e49e7b56ac4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "67ce59da_06cedc01",
+        "filename": "appengine/chromium_build_stats/gopath/src/ninjalog/ninjalog.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1116017
+      },
+      "writtenOn": "2017-03-28T02:52:26Z",
+      "side": 1,
+      "message": "(Note: maybe not totally equivalent to SplitN, so I might be wrong)",
+      "parentUuid": "450fdba5_2472803d",
+      "revId": "36cc97d18574d69d30cc88e572998e49e7b56ac4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
