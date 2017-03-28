@@ -6,18 +6,25 @@ package dashboard
 
 import (
 	"testing"
-
-	. "github.com/smartystreets/goconvey/convey"
 )
 
 func TestDataRetrieved(t *testing.T) {
+	services := []ChopsService{
+		{
+			Name: "testService",
+			SLA:  "www.google.com",
+		},
+	}
 
-	s := ChopsService{}
-	Convey("Use Convey/So", t, func() {
+	testService := ChopsService{
+		Name: "testService",
+		SLA:  "www.google.com",
+	}
 
-		s.Name = "testService"
-		s.SLA = "www.google.com"
-		So(s.Name, ShouldEqual, "testService")
-		So(s.SLA, ShouldEqual, "www.google.com")
-	})
+	for _, service := range services {
+		if service.Name != testService.Name {
+			t.Errorf("Service name, %s, does not match expected service name: %s", service.Name, testService.Name)
+			continue
+		}
+	}
 }
