@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8a4896fc_f25125cc",
+        "filename": "appengine/cr-buildbucket/config.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2017-03-28T23:53:12Z",
+      "side": 1,
+      "message": "not sure why luci-py commit was needed if you ignore the exception anyway",
+      "range": {
+        "startLine": 235,
+        "startChar": 21,
+        "endLine": 235,
+        "endChar": 24
+      },
+      "revId": "89586975779661560debe3dcb2923aba4449c160",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c7c02f9a_d514a261",
+        "filename": "appengine/cr-buildbucket/config.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 292,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2017-03-28T23:53:12Z",
+      "side": 1,
+      "message": "there maybe some weird stuff if we have a broken config and a bucket reserved by another projet",
+      "range": {
+        "startLine": 292,
+        "startChar": 32,
+        "endLine": 292,
+        "endChar": 50
+      },
+      "revId": "89586975779661560debe3dcb2923aba4449c160",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8959baa1_cb77c5a9",
+        "filename": "appengine/cr-buildbucket/config.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 323,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2017-03-28T23:53:12Z",
+      "side": 1,
+      "message": "existing_buckets \u003d reduce(operator.__or__, buckets_of_project.itervalues(), set([])\n\n(maybe...)",
+      "range": {
+        "startLine": 323,
+        "startChar": 2,
+        "endLine": 323,
+        "endChar": 18
+      },
+      "revId": "89586975779661560debe3dcb2923aba4449c160",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ea942ad0_c925e362",
+        "filename": "appengine/cr-buildbucket/config.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 331,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2017-03-28T23:53:12Z",
+      "side": 1,
+      "message": "nit: log that we skip this bucket",
+      "range": {
+        "startLine": 331,
+        "startChar": 6,
+        "endLine": 331,
+        "endChar": 14
+      },
+      "revId": "89586975779661560debe3dcb2923aba4449c160",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
