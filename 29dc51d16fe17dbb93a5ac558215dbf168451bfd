@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "34ff0bdc_d317b859",
+        "filename": "go/src/infra/tricium/api/v1/tricium.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2017-03-28T10:26:49Z",
+      "side": 1,
+      "message": "I\u0027d recommended TIMED_OUT, CANCELED right away even if you don\u0027t use them yet.",
+      "revId": "29dc51d16fe17dbb93a5ac558215dbf168451bfd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8246c986_7655ea72",
+        "filename": "go/src/infra/tricium/api/v1/tricium.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2017-03-28T10:26:49Z",
+      "side": 1,
+      "message": "Why LAUNCHED instead of RUNNING? I feel this is less descriptive IMHO.",
+      "revId": "29dc51d16fe17dbb93a5ac558215dbf168451bfd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b2f6debf_35a3b9e0",
+        "filename": "go/src/infra/tricium/api/v1/tricium_helper.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2017-03-28T10:26:49Z",
+      "side": 1,
+      "message": "or a bit mask, which I hadn\u0027t used in Swarming.\n\nI\u0027d recommend a blacklist instead of a whitelist, as if you add more states the function doesn\u0027t have to be updated, e.g.\n\n return s \u003d\u003d PENDING || s \u003d\u003d LAUNCHED\n\nit\u0027s also less code.",
+      "revId": "29dc51d16fe17dbb93a5ac558215dbf168451bfd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9bcce308_55b99758",
+        "filename": "go/src/infra/tricium/appengine/frontend/rpc_progress.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2017-03-28T10:26:49Z",
+      "side": 1,
+      "message": "Unless you think the RPCs will be overly long, if the total LoC is \u003c1000 I\u0027d put all the RPC handlers in a single file. IMHO it\u0027s easier to navigate than having to navigate through multiple files but that\u0027s my style; I know java is the complete other way but I generally use java as an endless source of anti-pattern examples. :D",
+      "revId": "29dc51d16fe17dbb93a5ac558215dbf168451bfd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ed394c80_6ac8eab3",
+        "filename": "go/src/infra/tricium/appengine/frontend/rpc_progress.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2017-03-28T10:26:49Z",
+      "side": 1,
+      "message": "// Progress returns the current progress of one request to Tricium.\n?\n\nKinda sad that it\u0027s documented twice, so another option is:\n// Progress implements ProgressRequest.\n\nwhich, overall, is both shorter and more informative, as unlike in Java there\u0027s no ambiant information about which interface this method implements, and it\u0027s fine to document the purpose at the interface, not at the implementation.",
+      "revId": "29dc51d16fe17dbb93a5ac558215dbf168451bfd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
