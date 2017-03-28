@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "a436aab3_fdd2d4ce",
+        "filename": "appengine/findit/model/flake/master_flake_analysis.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-03-28T17:14:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "42cb9b86_8a6449b1",
+      "range": {
+        "startLine": 53,
+        "startChar": 0,
+        "endLine": 53,
+        "endChar": 1
+      },
+      "revId": "76df9955877b6c44f3ea0eedd71574210ba8d3db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8d5bfff5_b40b7770",
         "filename": "appengine/findit/waterfall/flake/lookback_algorithm.py",
         "patchSetId": 4
@@ -36,6 +60,24 @@
       "writtenOn": "2017-03-28T15:47:35Z",
       "side": 1,
       "message": "similar to my comment in the other patchset, does \"invalid_builds\" exist for try job mode? In any case, is it possible to name this something that isn\u0027t revision or build-specific? This function should be the generic lookback so it doesn\u0027t know about builds or revisions (hence the generic name run_point etc.",
+      "revId": "76df9955877b6c44f3ea0eedd71574210ba8d3db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fb15d6a6_5d8c0959",
+        "filename": "appengine/findit/waterfall/flake/lookback_algorithm.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-03-28T17:14:55Z",
+      "side": 1,
+      "message": "This should only happen at build level. So invalid_builds should be empty for try jobs. I added a comment, is it better?",
+      "parentUuid": "8d5bfff5_b40b7770",
       "revId": "76df9955877b6c44f3ea0eedd71574210ba8d3db",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -62,6 +104,30 @@
       "revId": "76df9955877b6c44f3ea0eedd71574210ba8d3db",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3e133a96_e2a9dfc1",
+        "filename": "appengine/findit/waterfall/trigger_base_swarming_task_pipeline.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-03-28T17:14:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5108e1f8_b1ebd280",
+      "range": {
+        "startLine": 216,
+        "startChar": 0,
+        "endLine": 216,
+        "endChar": 2
+      },
+      "revId": "76df9955877b6c44f3ea0eedd71574210ba8d3db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
