@@ -19,7 +19,7 @@ import (
 )
 
 const (
-	gitCommand = "/usr/bin/git"
+	gitCommand = "git"
 )
 
 var (
