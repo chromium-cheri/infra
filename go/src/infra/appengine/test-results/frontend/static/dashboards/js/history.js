@@ -122,7 +122,8 @@ history.History.prototype = {
     },
     isLayoutTestResults: function()
     {
-        return this.crossDashboardState.testType == 'webkit_tests';
+        return this.crossDashboardState.testType == 'webkit_tests' ||
+            this.crossDashboardState.testType == 'webkit_layout_tests';
     },
     isGPUTestResults: function()
     {
