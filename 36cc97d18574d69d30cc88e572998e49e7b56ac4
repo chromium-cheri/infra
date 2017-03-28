@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "ad0e064f_a3b5ab98",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1151126
+      },
+      "writtenOn": "2017-03-28T04:06:48Z",
+      "side": 1,
+      "message": "Changed.\nI think improvement comes from memory allocation reduction.",
+      "parentUuid": "bc268bfd_ac97d3c9",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 23
+      },
+      "revId": "36cc97d18574d69d30cc88e572998e49e7b56ac4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "450fdba5_2472803d",
         "filename": "appengine/chromium_build_stats/gopath/src/ninjalog/ninjalog.go",
         "patchSetId": 2
@@ -54,6 +78,24 @@
       "side": 1,
       "message": "(Note: maybe not totally equivalent to SplitN, so I might be wrong)",
       "parentUuid": "450fdba5_2472803d",
+      "revId": "36cc97d18574d69d30cc88e572998e49e7b56ac4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "53424d74_000575a8",
+        "filename": "appengine/chromium_build_stats/gopath/src/ninjalog/ninjalog.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1151126
+      },
+      "writtenOn": "2017-03-28T04:06:48Z",
+      "side": 1,
+      "message": "I think that app engine\u0027s go library is not so optimized.\n\nBelow is result, old is this CL, new is using \"fileds :\u003d strings.SplitN(line, \"\\t\", 5)\"\n\nbenchmark                         old ns/op     new ns/op     delta\nBenchmarkParse-48                 292444        395229        +35.15%\nBenchmarkDedup-48                 105785        105391        -0.37%\nBenchmarkFlow-48                  185403        168105        -9.33%\nBenchmarkToTraces-48              109870        113763        +3.54%\nBenchmarkDedupFlowToTraces-48     621117        764239        +23.04%\n\nbenchmark                         old allocs     new allocs     delta\nBenchmarkParse-48                 341            666            +95.31%\nBenchmarkDedup-48                 11             11             +0.00%\nBenchmarkFlow-48                  261            261            +0.00%\nBenchmarkToTraces-48              252            252            +0.00%\nBenchmarkDedupFlowToTraces-48     863            1188           +37.66%\n\nbenchmark                         old bytes     new bytes     delta\nBenchmarkParse-48                 105039        131040        +24.75%\nBenchmarkDedup-48                 52977         52977         +0.00%\nBenchmarkFlow-48                  42384         42384         +0.00%\nBenchmarkToTraces-48              36608         36608         +0.00%\nBenchmarkDedupFlowToTraces-48     202453        228453        +12.84%",
+      "parentUuid": "67ce59da_06cedc01",
       "revId": "36cc97d18574d69d30cc88e572998e49e7b56ac4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
