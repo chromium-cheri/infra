@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bc268bfd_ac97d3c9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1116017
+      },
+      "writtenOn": "2017-03-28T02:49:47Z",
+      "side": 1,
+      "message": "This subject smells badly. Could you say \"Reduce memory allocation\" or something?\nUsing IsSorted() is not memory allocation optimization, though...\nThe main performance improvement comes from memory allocation reduction, right?",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 23
+      },
+      "revId": "36cc97d18574d69d30cc88e572998e49e7b56ac4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "450fdba5_2472803d",
+        "filename": "appengine/chromium_build_stats/gopath/src/ninjalog/ninjalog.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1116017
+      },
+      "writtenOn": "2017-03-28T02:49:47Z",
+      "side": 1,
+      "message": "This is not equivalent to the previous code, but this looks equivalent to SplitN.\nGenerally SplitN is a bit faster than Split because it can allocate enough capacity array.\nhttps://golang.org/src/strings/strings.go?s\u003d6204:6246#L256\n\nQuestion: How bad if using SplitN?",
+      "revId": "36cc97d18574d69d30cc88e572998e49e7b56ac4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
