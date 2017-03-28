@@ -9,6 +9,8 @@ import (
 	"time"
 
 	ds "github.com/luci/gae/service/datastore"
+
+	"infra/tricium/api/v1"
 )
 
 // Run tracks the processing of one analysis request.
@@ -18,7 +20,7 @@ type Run struct {
 	// Time when the corresponding request was received, time recorded in the reporter.
 	Received time.Time
 	// State of this run; received, launched, or done-*, with done indicating success.
-	State RunState
+	State tricium.State
 	// The project of the request.
 	Project string
 }
@@ -40,6 +42,7 @@ type ServiceRequest struct {
 	GitRef string `gae:",noindex"`
 }
 
+/*
 // RunState specifies the state of a run, analyzer, or worker.
 type RunState int8
 
@@ -60,11 +63,7 @@ const (
 	// For an analyzer or workflow, this state is aggregated from underying workers or analyzers.
 	DoneException
 )
-
-// IsDone returns true is state is done regardless the kind of done state.
-func (r RunState) IsDone() bool {
-	return r == DoneSuccess || r == DoneFailure || r == DoneException
-}
+*/
 
 // AnalyzerInvocation tracks the execution of an analyzer.
 //
@@ -79,7 +78,7 @@ type AnalyzerInvocation struct {
 	Name string
 	// State of this analyzer run; launched, or done-*, with done indicating success.
 	// This state is an aggregation of the run state of analyzer workers.
-	State RunState
+	State tricium.State
 }
 
 // WorkerInvocation tracks the execution of a worker.
@@ -92,7 +91,7 @@ type WorkerInvocation struct {
 	// Name of the worker. Same as that used in the workflow configuration.
 	Name string
 	// State of this worker run; launched, or done-*, with done indicating success.
-	State RunState
+	State tricium.State
 	// Name of the platform configuration used for the swarming task of this worker.
 	Platform string
 	// Isolate server URL.
