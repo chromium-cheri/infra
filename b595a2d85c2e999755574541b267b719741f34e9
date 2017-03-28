@@ -22,6 +22,23 @@
       "revId": "b595a2d85c2e999755574541b267b719741f34e9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "215cd455_af22ac38",
+        "filename": "appengine/chromium_build_stats/gopath/src/ninjalog/ninjalog.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2017-03-28T07:32:05Z",
+      "side": 1,
+      "message": "no need to convert \u0027\\t\u0027 to byte?",
+      "revId": "b595a2d85c2e999755574541b267b719741f34e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
