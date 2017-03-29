@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "5003e6ca_d1187c2b",
+        "filename": "appengine/findit/handlers/check_reverted_cls.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-03-29T23:24:11Z",
+      "side": 1,
+      "message": "I have a CL to fully remove this function. I\u0027m waiting for this change to merge so I can upload my change for review.",
+      "parentUuid": "4d2bac92_e1b45cd3",
+      "range": {
+        "startLine": 52,
+        "startChar": 24,
+        "endLine": 52,
+        "endChar": 44
+      },
+      "revId": "6f33f6d2f788de52ef0e081985251a92dd269597",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "19ea7f95_9d945493",
         "filename": "appengine/findit/infra_api_clients/codereview/rietveld.py",
         "patchSetId": 6
