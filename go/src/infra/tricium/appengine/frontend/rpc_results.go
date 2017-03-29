@@ -20,6 +20,11 @@ func (r *TriciumServer) Results(c context.Context, req *tricium.ResultsRequest) 
 	if req.RunId == "" {
 		return nil, grpc.Errorf(codes.InvalidArgument, "missing run ID")
 	}
+	runID, err := strconv.ParseInt(req.RunId, 10, 64)
+	if err != nil {
+		logging.WithError(err).Errorf(c, "failed to parse run ID: %s", req.RunId)
+		return nil, grpc.Errorf(codes.InvalidArgument, "invalid run ID")
+	}
 	results, isMerged, err := results(c, req)
 	if err != nil {
 		logging.WithError(err).Errorf(c, "results failed: %v", err)
@@ -29,7 +34,25 @@ func (r *TriciumServer) Results(c context.Context, req *tricium.ResultsRequest) 
 	return &tricium.ResultsResponse{Results: results, IsMerged: isMerged}, nil
 }
 
-func results(c context.Context, req *tricium.ResultsRequest) (*tricium.Data_Results, bool, error) {
-	// TODO(emso): Implement
-	return &tricium.Data_Results{}, false, nil
+func results(c context.Context, runID int64) (*tricium.Data_Results, bool, error) {
+	run := &track.Run{ID: runID}
+	if err := ds.Get(c, run); err != nil {
+		return tricium.State_PENDING, nil, fmt.Errorf("failed to read run entry: %v", err)
+	}
+	runKey := ds.NewKey(c, "Run", "", runID, nil)
+	var comments []*track.ResultComment
+	q := ds.NewQuery("ResultComment").Ancestor(runKey)
+	if err := ds.GetAll(c, q, &comments); err != nil {
+		return tricium.State_PENDING, nil, fmt.Errorf("failed to read result comments: %v", err)
+	}
+	isMerged = false
+	res := &tricium.Data_Results{}
+	for _, comment := range comments {
+		if comment.Included {
+			res.Comments = append(res.Comments, comment)
+		} else {
+			isMerged = true
+		}
+	}
+	return res, isMerged, nil
 }
