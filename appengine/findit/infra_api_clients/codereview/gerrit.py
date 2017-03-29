@@ -25,6 +25,7 @@ class Gerrit(codereview.CodeReview):  # pragma: no cover
 
   def _HandleResponse(self, status_code, content):
     if status_code != 200:
+      print 'status code', status_code, content
       return None
     # Remove XSSI magic prefix
     if content.startswith(')]}\''):
@@ -32,7 +33,7 @@ class Gerrit(codereview.CodeReview):  # pragma: no cover
     return json.loads(content)
 
   def _AuthenticatedRequest(self, path_parts, payload=None, method='GET',
-                             headers=None):
+                            headers=None):
     # Prepend /a/ to make the request authenticated.
     if path_parts[0] != 'a':
       path_parts = ['a'] + list(path_parts)
@@ -43,8 +44,10 @@ class Gerrit(codereview.CodeReview):  # pragma: no cover
     headers['Accept'] = 'application/json'
     headers.setdefault('Accept', 'application/json')
     if method == 'GET':
+      print method, url
       return self.HTTP_CLIENT.Get(url, params=payload, headers=headers)
     elif method == 'POST':
+      print method, url
       return self.HTTP_CLIENT.Post(url, data=payload, headers=headers)
     raise NotImplementedError()  # pragma: no cover
 
@@ -74,7 +77,32 @@ class Gerrit(codereview.CodeReview):  # pragma: no cover
     raise NotImplementedError()
 
   def AddReviewers(self, change_id, reviewers, message=None):
-    raise NotImplementedError()
+    assert reviewers
+    current_reviewers = self.GetClDetails(change_id).reviewers
+    for reviewer in reviewers:
+      # reviewer must be an email string.
+      assert len(reviewer.split('@')) == 2
+      if reviewer in current_reviewers:
+        # Only add reviewers not currently assinged to the change.
+        continue
+      parts =['changes', change_id, 'reviewers']
+      response = self._Post(parts, body={'reviewer': reviewer})
+      try:
+        reviewers = response['reviewers']
+        if reviewers == []:
+          # This might be okay if a user has more than one email.
+          logging.warning('Reviewer %s already assigned to cl %s under a '
+                          'different email' % (reviewer, change_id))
+          continue
+        new_reviewer = reviewers[0]['email']
+        if new_reviewer != reviewer:
+          # This might be okay if a user has more than one email.
+          logging.warning('Requested to add %s as reviewer to cl %s but '
+                          '%s was added instead.' % (reviewer, change_id,
+                                                     new_reviewer))
+      except (TypeError, KeyError, IndexError):
+        return False
+    return True
 
   def GetClDetails(self, change_id):
     # Create cl info based on the url.
@@ -84,6 +112,7 @@ class Gerrit(codereview.CodeReview):  # pragma: no cover
 
   def _ParseClInfo(self, change_info, change_id):
     if not change_info:
+      print 'Returning none', change_id
       return None
 
     result = cl_info.ClInfo(self._server_hostname, change_id)
