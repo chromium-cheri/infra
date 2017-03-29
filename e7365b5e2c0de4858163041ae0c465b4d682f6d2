@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c97a626b_5c303885",
+        "filename": "appengine/findit/waterfall/monitor_try_job_pipeline.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 422,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-03-29T18:27:11Z",
+      "side": 1,
+      "message": "I would be okay with catching so general an exception if the log entry included some information about the exception. maybe `except Exception, e:` and then `logging.error(\u0027Failed to load ... ... due to exception\u0027 %(... ... e.message))`  ?",
+      "range": {
+        "startLine": 422,
+        "startChar": 13,
+        "endLine": 422,
+        "endChar": 22
+      },
+      "revId": "e7365b5e2c0de4858163041ae0c465b4d682f6d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
