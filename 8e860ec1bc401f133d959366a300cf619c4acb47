@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "09205cea_8a2170e3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-03-29T18:06:07Z",
+      "side": 1,
+      "message": "Nit: capitalize \"move\"",
+      "revId": "8e860ec1bc401f133d959366a300cf619c4acb47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1bf12d4d_05b75fa6",
         "filename": "go/src/infra/appengine/dashboard/frontend/templates/dash.tmpl",
         "patchSetId": 5
