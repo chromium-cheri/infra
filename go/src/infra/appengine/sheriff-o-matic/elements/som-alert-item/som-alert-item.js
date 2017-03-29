@@ -165,6 +165,14 @@
       return alert && alert.links && alert.links.length > 0;
     },
 
+    _hideActions: function(alertType, tree) {
+      return tree != 'trooper' && isTrooperAlertType(alertType);
+    },
+
+    _hideExamine: function(alertType, examining) {
+      return examining || this._hideActions(alertType);
+    },
+
     _removeBug: function(evt) {
       this.fire('annotation-change', {
         type: 'remove',

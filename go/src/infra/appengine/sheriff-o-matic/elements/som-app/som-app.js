@@ -532,11 +532,13 @@
       return alerts.filter(function(alert) {
         if (isTrooperPage) {
           return alert.tree == category;
+        } else if (category == 3) {
+          // Put trooperable alerts into "Infra failures" on sheriff views
+          return isTrooperAlertType(alert.type) || alert.severity == category;
         }
         return alert.severity == category;
       });
     },
-
 
     _computeCategories: function(alerts, isTrooperPage) {
       let categories = [];
@@ -544,6 +546,10 @@
         let cat = alert.severity;
         if (isTrooperPage) {
           cat = alert.tree;
+        } else if (isTrooperAlertType(alert.type)) {
+          // When not on /trooper, collapse all of the trooper alerts into
+          // the "Infra failures" category.
+           cat = 3;
         }
         if (!categories.includes(cat)) {
           categories.push(cat);
@@ -582,6 +588,8 @@
         let cat = alert.severity;
         if (isTrooperPage) {
           cat = alert.tree;
+        } else if (isTrooperAlertType(alert.type)) {
+          cat = 3; // Collapse all of these into "Infra failures".
         }
         if (category == cat) {
           count++;
