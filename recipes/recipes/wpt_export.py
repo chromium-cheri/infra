@@ -39,6 +39,7 @@ def RunSteps(api):
   script = api.path['checkout'].join('third_party', 'WebKit', 'Tools',
                                      'Scripts', 'wpt-export')
   args = [
+    '--dry-run',
     '--github-credentials-json',
     '/creds/github/wpt-export.json',
   ]
