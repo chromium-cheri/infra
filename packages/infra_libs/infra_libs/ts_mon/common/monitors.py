@@ -18,7 +18,6 @@ from infra_libs import httplib2_utils
 from infra_libs.ts_mon.common import interface
 from infra_libs.ts_mon.common import http_metrics
 from infra_libs.ts_mon.common import pb_to_popo
-from infra_libs.ts_mon.protos import metrics_pb2
 try: # pragma: no cover
   from oauth2client import gce
 except ImportError: # pragma: no cover

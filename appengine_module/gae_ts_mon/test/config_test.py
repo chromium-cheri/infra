@@ -16,6 +16,7 @@ import webapp2
 
 from infra_libs.ts_mon import config
 from infra_libs.ts_mon import shared
+from infra_libs.ts_mon import urlfetch_monitor
 from infra_libs.ts_mon.common import http_metrics
 from infra_libs.ts_mon.common import interface
 from infra_libs.ts_mon.common import monitors
@@ -37,7 +38,7 @@ class InitializeTest(testing.AppengineTestCase):
     mock.patch('infra_libs.ts_mon.common.interface.state',
         new=self.mock_state).start()
 
-    mock.patch('infra_libs.ts_mon.common.monitors.HttpsMonitor',
+    mock.patch('infra_libs.ts_mon.urlfetch_monitor.UrlfetchAsyncMonitor',
                autospec=True).start()
 
   def tearDown(self):
@@ -58,12 +59,12 @@ class InitializeTest(testing.AppengineTestCase):
 
     config.initialize(is_local_unittest=False)
 
-    self.assertEquals(1, monitors.HttpsMonitor.call_count)
+    self.assertEquals(1, urlfetch_monitor.UrlfetchAsyncMonitor.call_count)
 
   def test_sets_monitor_dev(self):
     config.initialize(is_local_unittest=False)
 
-    self.assertFalse(monitors.HttpsMonitor.called)
+    self.assertFalse(urlfetch_monitor.UrlfetchAsyncMonitor.called)
     self.assertIsInstance(self.mock_state.global_monitor, monitors.DebugMonitor)
 
   def test_instruments_app(self):
