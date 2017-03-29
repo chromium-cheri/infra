@@ -93,6 +93,30 @@
       "revId": "62bad0268c3869293566703260f0150c59155dd3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1ac74fef_b68ce64c",
+        "filename": "appengine/findit/infra_api_clients/codereview/gerrit.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-03-29T22:57:15Z",
+      "side": 1,
+      "message": "Will notify_details field help?\n\nNot sure if https://gerrit-review.googlesource.com/Documentation/rest-api-changes.html#publish-edit work out, but FYI",
+      "parentUuid": "8edb7a31_5f840d02",
+      "range": {
+        "startLine": 89,
+        "startChar": 6,
+        "endLine": 89,
+        "endChar": 64
+      },
+      "revId": "62bad0268c3869293566703260f0150c59155dd3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

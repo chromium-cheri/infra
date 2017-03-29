@@ -16,6 +16,29 @@
       "revId": "87821fafab3e1fe4bf670fee8cf5295fa8d1e947",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "73532187_13797311",
+        "filename": "appengine/findit/infra_api_clients/codereview/gerrit.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-03-29T22:57:15Z",
+      "side": 1,
+      "message": "If in CC, we should not added either?",
+      "range": {
+        "startLine": 82,
+        "startChar": 9,
+        "endLine": 82,
+        "endChar": 38
+      },
+      "revId": "87821fafab3e1fe4bf670fee8cf5295fa8d1e947",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
