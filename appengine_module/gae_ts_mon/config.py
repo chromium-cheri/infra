@@ -27,6 +27,7 @@ from google.appengine.ext import ndb
 
 from infra_libs.ts_mon import handlers
 from infra_libs.ts_mon import shared
+from infra_libs.ts_mon import urlfetch_monitor
 from infra_libs.ts_mon.common import http_metrics
 from infra_libs.ts_mon.common import interface
 from infra_libs.ts_mon.common import metric_store
@@ -183,9 +184,9 @@ def initialize(app=None, is_enabled_fn=None, cron_module='default',
     logging.info('Using debug monitor')
     interface.state.global_monitor = monitors.DebugMonitor()
   else:
-    logging.info('Using https monitor %s with %s', shared.PRODXMON_ENDPOINT,
+    logging.info('Using urlfetch monitor %s with %s', shared.PRODXMON_ENDPOINT,
                  shared.PRODXMON_SERVICE_ACCOUNT_EMAIL)
-    interface.state.global_monitor = monitors.HttpsMonitor(
+    interface.state.global_monitor = urlfetch_monitor.UrlfetchAsyncMonitor(
         shared.PRODXMON_ENDPOINT,
         monitors.DelegateServiceAccountCredentials(
             shared.PRODXMON_SERVICE_ACCOUNT_EMAIL,
