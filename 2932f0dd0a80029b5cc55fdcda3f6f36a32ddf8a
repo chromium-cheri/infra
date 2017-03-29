@@ -22,6 +22,30 @@
       "revId": "2932f0dd0a80029b5cc55fdcda3f6f36a32ddf8a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "47739db2_c688d8a9",
+        "filename": "go/src/infra/monitoring/analyzer/analyzer.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 762,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-03-29T23:47:16Z",
+      "side": 1,
+      "message": "Sorry I\u0027m used to Python... We want to use result.FirstKnownFailedBuildNumber if it\u0027s not 0. Change.",
+      "parentUuid": "2c6ea87e_146b1f59",
+      "range": {
+        "startLine": 762,
+        "startChar": 30,
+        "endLine": 762,
+        "endChar": 57
+      },
+      "revId": "2932f0dd0a80029b5cc55fdcda3f6f36a32ddf8a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
