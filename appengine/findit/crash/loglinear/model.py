@@ -199,6 +199,21 @@ class UnnormalizedLogLinearModel(object):
     """
     return self._scores(x)
 
+  def FilterReasonWithWeight(self, meta_reason):
+    """Filters reasons with zero weights."""
+    flat_reason = meta_reason.flat_dict
+    flat_weight = self._meta_weight.flat_dict
+
+    print flat_reason
+    print flat_weight
+    filtered_reasons = []
+    for feature_name in flat_weight:
+      if feature_name in flat_reason:
+        filtered_reasons.append(flat_reason[feature_name].value)
+
+    filtered_reasons.sort()
+    return '\n'.join(filtered_reasons)
+
 
 class LogLinearModel(UnnormalizedLogLinearModel):
   """A loglinear probability model.
