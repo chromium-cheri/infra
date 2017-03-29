@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "94cc53d8_ab35d362",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1167775
+      },
+      "writtenOn": "2017-03-29T18:49:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "09205cea_8a2170e3",
+      "revId": "8e860ec1bc401f133d959366a300cf619c4acb47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1bf12d4d_05b75fa6",
         "filename": "go/src/infra/appengine/dashboard/frontend/templates/dash.tmpl",
         "patchSetId": 5
@@ -39,6 +57,30 @@
       "revId": "8e860ec1bc401f133d959366a300cf619c4acb47",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d7d62a5f_611d4f2d",
+        "filename": "go/src/infra/appengine/dashboard/frontend/templates/dash.tmpl",
+        "patchSetId": 5
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1167775
+      },
+      "writtenOn": "2017-03-29T18:49:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1bf12d4d_05b75fa6",
+      "range": {
+        "startLine": 110,
+        "startChar": 30,
+        "endLine": 110,
+        "endChar": 46
+      },
+      "revId": "8e860ec1bc401f133d959366a300cf619c4acb47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
