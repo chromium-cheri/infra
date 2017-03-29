@@ -2,12 +2,15 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-package dashboard
+package frontend
 
 import (
+	"fmt"
 	"html/template"
 	"net/http"
 	"time"
+
+	"google.golang.org/appengine/datastore"
 )
 
 const (
@@ -46,10 +49,16 @@ type PageData struct {
 	Dates          []string
 }
 
-var templates = template.Must(template.ParseGlob("templates/*"))
+var templates = template.Must(template.ParseGlob("../templates/*"))
 
 func init() {
 	http.HandleFunc("/", dashboard)
+	http.HandleFunc("/exp", experiment)
+}
+
+func experiment(w http.ResponseWriter, r *http.Request) {
+	results := datastore.NewQuery("ChopsService").Filter("Name =", "monorail")
+	fmt.Printf("%+v\n", results)
 }
 
 func dashboard(w http.ResponseWriter, r *http.Request) {
@@ -66,7 +75,7 @@ func dashboard(w http.ResponseWriter, r *http.Request) {
 	}
 
 	if err := templates.ExecuteTemplate(
-		w, "dash_template.html", pageData); err != nil {
+		w, "dash_template.tmpl", pageData); err != nil {
 		http.Error(w, err.Error(), http.StatusInternalServerError)
 	}
 }
