@@ -8,6 +8,7 @@ import unittest
 from crash.loglinear import feature
 from crash.loglinear.feature import ChangedFile
 from crash.loglinear.feature import MetaFeatureValue
+from crash.loglinear.feature import ReasonValue
 from crash.loglinear.test.loglinear_testcase import Feature0
 from crash.loglinear.test.loglinear_testcase import Feature1
 from crash.loglinear.test.loglinear_testcase import Feature2
@@ -15,6 +16,7 @@ from crash.loglinear.test.loglinear_testcase import Feature3
 from crash.loglinear.test.loglinear_testcase import Feature4
 from crash.loglinear.test.loglinear_testcase import LoglinearTestCase
 import libs.math.logarithms as lmath
+from libs.meta_object import MetaDict
 
 _MAXIMUM = 50.
 
@@ -70,9 +72,9 @@ class MetaFeatureValueTest(unittest.TestCase):
 
   def testFormatReasons(self):
     """Tests ``FormatReasons`` returnes a list of formated reasons."""
-    self.assertEqual(self.feature.reason,
-                     'Feature0:\nreason0\n\n'
-                     'Feature1:\nreason1\n')
+    self.assertTrue(self.feature.reason ==
+                    MetaDict({'Feature0': ReasonValue('reason0'),
+                              'Feature1': ReasonValue('reason1')}))
     self.assertEqual(self.feature.reason, self.feature._reason)
 
   def testAggregateChangedFilesAggregates(self):

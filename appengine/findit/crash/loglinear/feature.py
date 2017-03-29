@@ -83,6 +83,19 @@ class ChangedFile(namedtuple('ChangedFile',
         % (self.__class__.__name__, self.name, self.blame_url, self.reasons))
 
 
+class ReasonValue(Element):
+
+  def __init__(self, string=''):
+    self._value = string
+
+  @property
+  def value(self):
+    return self._value
+
+  def __eq__(self, other):
+    return self.value == other.value
+
+
 class FeatureValue(Element): # pragma: no cover
   """The result of an feature.
 
@@ -114,8 +127,7 @@ class FeatureValue(Element): # pragma: no cover
 
   @property
   def reason(self):
-    return ('%s:\n%s\n' % (self._name, self._reason)
-            if self._reason else None)
+    return ReasonValue(self._reason) if self._reason else None
 
   @property
   def changed_files(self):
@@ -195,13 +207,12 @@ class MetaFeatureValue(MetaDict):
     if self._reason:
       return self._reason
 
-    formatted_reasons = []
+    reasons = MetaDict({})
     for feature in self.itervalues():
       if feature.reason:
-        formatted_reasons.append(feature.reason)
+        reasons.dict[feature.name] = feature.reason
 
-    formatted_reasons.sort()
-    self._reason = '\n'.join(formatted_reasons)
+    self._reason = reasons
     return self._reason
 
   @property
