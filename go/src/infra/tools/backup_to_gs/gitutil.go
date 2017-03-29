@@ -19,7 +19,7 @@ import (
 )
 
 const (
-	gitCommand = "/usr/bin/git"
+	gitCommand = "git"
 )
 
 var (
@@ -50,7 +50,7 @@ var (
 // findGitDirs walks the directory tree rooted at <dir> and finds
 // directories that contain a directory called ".git", writing them to <out>
 // The procedure terminates immediately upon any error, or if the ctx is closed.
-func findGitDirs(ctx context.Context, dir string, out chan string, errorChan chan<- error) {
+func findGitDirs(ctx context.Context, dir string, excludes []string, out chan string, errorChan chan<- error) {
 	start := time.Now()
 	defer func() {
 		findGitDirsDuration.Set(ctx, time.Since(start).Seconds(), dir)
@@ -65,22 +65,39 @@ func findGitDirs(ctx context.Context, dir string, out chan string, errorChan cha
 	}()
 
 	var gitDirsCount int64
-	err := filepath.Walk(dir, func(dir string, info os.FileInfo, err error) error {
+	err := filepath.Walk(dir, func(path string, info os.FileInfo, err error) error {
 		// Catch "file not found" errors and return nil instead.
 		// File not found is acceptable, it just means the file was deleted
 		// sometime between reading the directory list and getting round to stat-ing the file
 		if os.IsNotExist(err) {
-			logging.Warningf(ctx, "File not found: %s", dir)
+			logging.Warningf(ctx, "File not found: '%s'", path)
 			return nil
 		}
 
+		// The <select> checks whether the Context is Done.
+		// Assuming not, the 'normal' code path is handled as the default case.
 		select {
 		case _ = <-ctx.Done():
 			logging.Warningf(ctx, "Cancelled by context")
 			return ctx.Err()
 		default:
-			if filepath.Base(dir) == ".git" && info.IsDir() {
-				out <- strings.TrimSuffix(dir, ".git")
+			// Check if this is an exclude-able path. If it is, return SkipDir to tell filepath.Walk to skip it.
+			for _, pattern := range excludes {
+				matched, err := filepath.Match(pattern, path)
+				if err != nil {
+					logging.Errorf(ctx, "Illegal pattern provided for exclude pattern: '%s'", pattern)
+					return err // Causes filepath.Walk() to abort.
+				}
+				if matched {
+					logging.Debugf(ctx, "Excluding path '%s' from gitDir search because it matches exclude pattern '%s'", path, pattern)
+					return filepath.SkipDir
+				}
+			}
+			// Check whether path is a git repository
+			if filepath.Base(path) == ".git" && info.IsDir() {
+				path = strings.TrimSuffix(path, ".git")
+				logging.Debugf(ctx, "Found git repository dir: '%s'", path)
+				out <- path
 				gitDirsCount++
 			}
 
@@ -134,11 +151,13 @@ func findGitChangedFiles(ctx context.Context, dir, gitDir string) ([]string, err
 
 		// skip Deleted files
 		if strings.HasPrefix(line, " D ") {
+			logging.Debugf(ctx, "Ignoring 'deleted file': '%s'", line)
 			continue
 		}
 
+		logging.Debugf(ctx, "Found modified file in status line: '%s'", line)
 		// status code and padding is 3 chars long
-		fileName := lines.Text()[3:]
+		fileName := line[3:]
 		changedFiles = append(changedFiles, fileName)
 	}
 
@@ -182,6 +201,7 @@ func streamGitChangedFiles(ctx context.Context, dir string, gitDirsChan chan str
 	}()
 
 	for gitDir := range gitDirsChan {
+		logging.Debugf(ctx, "Looking for changed files in gitDir: '%s'", gitDir)
 		select {
 		case _ = <-ctx.Done():
 			logging.Errorf(ctx, "Cancelled by context")
