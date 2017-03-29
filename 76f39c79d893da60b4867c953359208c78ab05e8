@@ -22,6 +22,29 @@
       "revId": "76f39c79d893da60b4867c953359208c78ab05e8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "af0f4ef5_67421e98",
+        "filename": "appengine/findit/waterfall/monitor_try_job_pipeline.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 424,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-03-29T18:45:12Z",
+      "side": 1,
+      "message": "logging.exception ?",
+      "range": {
+        "startLine": 424,
+        "startChar": 8,
+        "endLine": 424,
+        "endChar": 21
+      },
+      "revId": "76f39c79d893da60b4867c953359208c78ab05e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
