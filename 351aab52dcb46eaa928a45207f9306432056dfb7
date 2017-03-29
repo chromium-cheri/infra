@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "710a8119_1b1d17b5",
+        "filename": "go/src/infra/appengine/dashboard/dashboard.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1115495
+      },
+      "writtenOn": "2017-03-29T00:01:48Z",
+      "side": 1,
+      "message": "If you\u0027re doing this to prep for the protobuf switch then cool. Otherwise the Go style is SLA and ID like you had below.",
+      "range": {
+        "startLine": 26,
+        "startChar": 1,
+        "endLine": 26,
+        "endChar": 4
+      },
+      "revId": "351aab52dcb46eaa928a45207f9306432056dfb7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "00871402_ad9a5e43",
+        "filename": "go/src/infra/appengine/dashboard/static/add-incidents.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1115495
+      },
+      "writtenOn": "2017-03-29T00:01:48Z",
+      "side": 1,
+      "message": "find and replace all instances of var with let",
+      "range": {
+        "startLine": 19,
+        "startChar": 6,
+        "endLine": 19,
+        "endChar": 9
+      },
+      "revId": "351aab52dcb46eaa928a45207f9306432056dfb7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
