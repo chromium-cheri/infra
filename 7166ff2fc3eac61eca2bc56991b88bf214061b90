@@ -68,6 +68,30 @@
       "revId": "7166ff2fc3eac61eca2bc56991b88bf214061b90",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b7a169dd_7696419f",
+        "filename": "luci-deploy.cfg",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-03-29T23:41:03Z",
+      "side": 1,
+      "message": "Goal is to make it so that the initial checkout (which runs \"init_script\") includes the bootstrap setup, both because it is atomic and so that actual individual commands don\u0027t randomly stall.",
+      "parentUuid": "e57523d2_c999cd7e",
+      "range": {
+        "startLine": 29,
+        "startChar": 12,
+        "endLine": 29,
+        "endChar": 24
+      },
+      "revId": "7166ff2fc3eac61eca2bc56991b88bf214061b90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
