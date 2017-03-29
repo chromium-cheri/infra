@@ -16,6 +16,24 @@
       "revId": "9bb42667e269a112724d6c6ba306316009b84a0b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cc45267a_5375ecd7",
+        "filename": "recipes/recipes/recipe_autoroller.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2017-03-29T21:04:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c70f4b83_dc8dcf37",
+      "revId": "9bb42667e269a112724d6c6ba306316009b84a0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
