@@ -22,6 +22,30 @@
       "revId": "12d0b82f21c035317e27332c542be60b81699fc7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "03eb744a_8b5a0d32",
+        "filename": "appengine/findit/waterfall/monitor_try_job_pipeline.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-03-29T04:54:02Z",
+      "side": 1,
+      "message": "As discussed, I intentionally made this check. A comment has been added.",
+      "parentUuid": "58aca555_9518a8eb",
+      "range": {
+        "startLine": 156,
+        "startChar": 58,
+        "endLine": 156,
+        "endChar": 70
+      },
+      "revId": "12d0b82f21c035317e27332c542be60b81699fc7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
