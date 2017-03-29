@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c744489c_2dcc5399",
+        "filename": "go/src/infra/appengine/dashboard/frontend/app.yaml",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2017-03-29T03:31:55Z",
+      "side": 1,
+      "message": "this uploads all *.go files as \"static\" too. I liked previous version with \u0027static/\u0027 dir more. Any particular reason you removed \u0027static\u0027 dir?",
+      "range": {
+        "startLine": 6,
+        "startChar": 2,
+        "endLine": 7,
+        "endChar": 16
+      },
+      "revId": "9dc052c6fc77550c3e8a3b5a8fafd3fff2eb3c43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c8245842_c32f6abd",
+        "filename": "go/src/infra/appengine/dashboard/templates/dash.tmpl",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2017-03-29T03:31:55Z",
+      "side": 1,
+      "message": "I believe this file should also be under \u0027frontend\u0027, otherwise it won\u0027t be uploaded to GAE. So \u0027appengine/dashboard/frontend/templates.dash.tmpl\u0027.",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 15
+      },
+      "revId": "9dc052c6fc77550c3e8a3b5a8fafd3fff2eb3c43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b1644399_32ac8317",
+        "filename": "go/src/infra/appengine/dashboard/templates/dash.tmpl",
+        "patchSetId": 3
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2017-03-29T03:31:55Z",
+      "side": 1,
+      "message": "this looks weird... \u0027frontend\u0027 should not appear in any URL, it\u0027s just a name of the go module.\n\nI suggest to put back static stuff into \u0027static\u0027 dir (\"appengine/dashboard/frontent/static\" to be precice)  and use absolute URL (src\u003d\"/static/chops-logo.png\") to reference them.",
+      "range": {
+        "startLine": 51,
+        "startChar": 30,
+        "endLine": 51,
+        "endChar": 38
+      },
+      "revId": "9dc052c6fc77550c3e8a3b5a8fafd3fff2eb3c43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
