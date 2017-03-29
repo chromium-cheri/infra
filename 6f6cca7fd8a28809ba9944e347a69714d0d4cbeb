@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "6dcc3824_46461c56",
+        "filename": "appengine/findit/infra_api_clients/codereview/gerrit.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-03-29T22:41:41Z",
+      "side": 1,
+      "message": "can this not be tested? same with 37",
+      "revId": "6f6cca7fd8a28809ba9944e347a69714d0d4cbeb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5cafc7c8_7884d8bc",
         "filename": "appengine/findit/infra_api_clients/codereview/gerrit.py",
         "patchSetId": 1
@@ -13,6 +30,30 @@
       "writtenOn": "2017-03-29T22:39:49Z",
       "side": 1,
       "message": "hm, this is hacky. Could \"_patchset_id\u003dNone\" in the signature helps? Or add a pylint disable instead?",
+      "range": {
+        "startLine": 75,
+        "startChar": 4,
+        "endLine": 75,
+        "endChar": 19
+      },
+      "revId": "6f6cca7fd8a28809ba9944e347a69714d0d4cbeb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9a10d32f_db9a4163",
+        "filename": "appengine/findit/infra_api_clients/codereview/gerrit.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-03-29T22:41:41Z",
+      "side": 1,
+      "message": "+1",
+      "parentUuid": "5cafc7c8_7884d8bc",
       "range": {
         "startLine": 75,
         "startChar": 4,
