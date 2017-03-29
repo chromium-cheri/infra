@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "a06c61d0_0bb8134f",
+        "filename": "appengine/findit/infra_api_clients/codereview/gerrit.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-03-29T21:26:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3313913d_6b1c2de6",
+      "range": {
+        "startLine": 79,
+        "startChar": 4,
+        "endLine": 81,
+        "endChar": 34
+      },
+      "revId": "62bad0268c3869293566703260f0150c59155dd3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ea51928d_34072eb5",
         "filename": "appengine/findit/infra_api_clients/codereview/gerrit.py",
         "patchSetId": 1
@@ -36,6 +60,30 @@
       "writtenOn": "2017-03-29T01:16:45Z",
       "side": 1,
       "message": "Would it be possible to do a batch adding like when we click the Reply button?",
+      "range": {
+        "startLine": 89,
+        "startChar": 6,
+        "endLine": 89,
+        "endChar": 64
+      },
+      "revId": "62bad0268c3869293566703260f0150c59155dd3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8edb7a31_5f840d02",
+        "filename": "appengine/findit/infra_api_clients/codereview/gerrit.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-03-29T21:26:14Z",
+      "side": 1,
+      "message": "From the api documentation the only apparent way is to add a group (which doesn\u0027t help us)\n\nFrom the source code for gerrit, I don\u0027t understand much but nothing seems to point to a way to add more than one reviewer.",
+      "parentUuid": "ea51928d_34072eb5",
       "range": {
         "startLine": 89,
         "startChar": 6,
