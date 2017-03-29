@@ -13,7 +13,7 @@ from infra_api_clients.codereview import cl_info
 from libs import time_util
 
 
-class Gerrit(codereview.CodeReview):  # pragma: no cover
+class Gerrit(codereview.CodeReview):
   """Stub for implementing Gerrit support."""
   HTTP_CLIENT = HttpClientAppengine(follow_redirects=False)
 
@@ -27,14 +27,14 @@ class Gerrit(codereview.CodeReview):  # pragma: no cover
     if status_code != 200:
       return None
     # Remove XSSI magic prefix
-    if content.startswith(')]}\''):
+    if content.startswith(')]}\''):  # pragma: no branch
       content = content[4:]
     return json.loads(content)
 
   def _AuthenticatedRequest(self, path_parts, payload=None, method='GET',
                             headers=None):
     # Prepend /a/ to make the request authenticated.
-    if path_parts[0] != 'a':
+    if path_parts[0] != 'a':  # pragma: no branch
       path_parts = ['a'] + list(path_parts)
     url = 'https://%s/%s' % (self._server_hostname, '/'.join(path_parts))
     headers = headers or {}
@@ -55,7 +55,7 @@ class Gerrit(codereview.CodeReview):  # pragma: no cover
 
   def _Post(self, path_parts, body=None, headers=None):
     headers = headers or {}
-    if body:
+    if body:  # pragma: no branch
       headers['Content-Type'] = 'application/json'
       body = json.dumps(body)
     return self._HandleResponse(*self._AuthenticatedRequest(
@@ -71,7 +71,14 @@ class Gerrit(codereview.CodeReview):  # pragma: no cover
     return result is not None  # A successful post will return an empty dict.
 
   def CreateRevert(self, reason, change_id, patchset_id=None):
-    raise NotImplementedError()
+    # On gerrit only the submitted patchset can be reverted.
+    _ = patchset_id
+    parts = ['changes', change_id, 'revert']
+    reverting_change = self._Post(parts, body={'message': reason})
+    try:
+      return reverting_change['change_id']
+    except (TypeError, KeyError):
+      return None
 
   def AddReviewers(self, change_id, reviewers, message=None):
     assert reviewers
@@ -108,7 +115,7 @@ class Gerrit(codereview.CodeReview):  # pragma: no cover
     return self._ParseClInfo(change_info, change_id)
 
   def _ParseClInfo(self, change_info, change_id):
-    if not change_info:
+    if not change_info:  # pragma: no cover
       return None
 
     result = cl_info.ClInfo(self._server_hostname, change_id)
@@ -120,7 +127,7 @@ class Gerrit(codereview.CodeReview):  # pragma: no cover
 
     # If the status is merged, look at the commit details for the current
     # commit.
-    if result.closed:
+    if result.closed:  # pragma: no branch
       current_revision = change_info['current_revision']
       revision_info = change_info['revisions'][current_revision]
       patchset_id = revision_info['_number']
