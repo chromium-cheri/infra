@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2c6ea87e_146b1f59",
+        "filename": "go/src/infra/monitoring/analyzer/analyzer.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 762,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2017-03-29T23:32:45Z",
+      "side": 1,
+      "message": "do you really want to always bitwise OR these numbers? If this is supposed to be set whichever of the two values is non-zero, it\u0027s probably best to be explicit about that and use a conditional instead.\n\n(what if result.FirstKnownFailedBuildNumber and result.BuildNumber are both non-zero?)",
+      "range": {
+        "startLine": 762,
+        "startChar": 30,
+        "endLine": 762,
+        "endChar": 57
+      },
+      "revId": "2932f0dd0a80029b5cc55fdcda3f6f36a32ddf8a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
