@@ -2,12 +2,15 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-package dashboard
+package frontend
 
 import (
+	"fmt"
 	"html/template"
 	"net/http"
 	"time"
+
+	"google.golang.org/appengine/datastore"
 )
 
 const (
@@ -46,10 +49,16 @@ type PageData struct {
 	Dates          []string
 }
 
-var templates = template.Must(template.ParseGlob("templates/*"))
+var templates = template.Must(template.ParseGlob("../templates/*"))
 
 func init() {
 	http.HandleFunc("/", dashboard)
+	http.HandleFunc("/exp", experiment)
+}
+
+func experiment(w http.ResponseWriter, r *http.Request) {
+	results := datastore.NewQuery("ChopsService").Filter("Name =", "monorail")
+	fmt.Printf("%+v\n", results)
 }
 
 func dashboard(w http.ResponseWriter, r *http.Request) {
@@ -66,7 +75,7 @@ func dashboard(w http.ResponseWriter, r *http.Request) {
 	}
 
 	if err := templates.ExecuteTemplate(
-		w, "dash_template.html", pageData); err != nil {
+		w, "dash_template.tmpl", pageData); err != nil {
 		http.Error(w, err.Error(), http.StatusInternalServerError)
 	}
 }
@@ -77,21 +86,21 @@ func makeFakeData() (services []ChopsService, nonSLAServices []NonSLAService) {
 		{
 			ID:        1,
 			Open:      false,
-			StartTime: "03/17/2017",
-			EndTime:   "03/18/2017",
+			StartTime: "03/25/2017",
+			EndTime:   "03/25/2017",
 			Severity:  RED,
 		},
 		{
 			ID:        2,
 			Open:      false,
-			StartTime: "03/19/2017",
-			EndTime:   "03/19/2017",
+			StartTime: "03/26/2017",
+			EndTime:   "03/26/2017",
 			Severity:  YELLOW,
 		},
 		{
 			ID:        3,
 			Open:      true,
-			StartTime: "03/20/2017",
+			StartTime: "03/27/2017",
 			EndTime:   "",
 			Severity:  RED,
 		},
