@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6e9eb9c5_f8237df7",
+        "filename": "go/src/infra/appengine/dashboard/dashboard.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1115495
+      },
+      "writtenOn": "2017-03-29T00:49:20Z",
+      "side": 1,
+      "message": "s/c/ctx",
+      "range": {
+        "startLine": 59,
+        "startChar": 1,
+        "endLine": 59,
+        "endChar": 2
+      },
+      "revId": "e6bfc988066352e979cd069997819c944b2a3b57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2e52082a_06f7e693",
+        "filename": "go/src/infra/appengine/dashboard/dashboard_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1115495
+      },
+      "writtenOn": "2017-03-29T00:49:20Z",
+      "side": 1,
+      "message": "You can say \"service name %q does not match... to get a similar effect. %q surrounds the string in quotes.",
+      "range": {
+        "startLine": 26,
+        "startChar": 25,
+        "endLine": 26,
+        "endChar": 31
+      },
+      "revId": "e6bfc988066352e979cd069997819c944b2a3b57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
