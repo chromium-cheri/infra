@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f3a891d5_8e7b23f7",
+        "filename": "appengine/findit/infra_api_clients/codereview/gerrit.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-03-29T21:37:56Z",
+      "side": 1,
+      "message": "Remove this line if it\u0027s just for debug purpose",
+      "range": {
+        "startLine": 28,
+        "startChar": 6,
+        "endLine": 28,
+        "endChar": 47
+      },
+      "revId": "7f06bddb212d984923d62b298a3416879cefcaa3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "acb16be2_2ce1edaf",
+        "filename": "appengine/findit/infra_api_clients/codereview/test/gerrit_test.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-03-29T21:37:56Z",
+      "side": 1,
+      "message": "Remove print statements",
+      "range": {
+        "startLine": 51,
+        "startChar": 4,
+        "endLine": 51,
+        "endChar": 9
+      },
+      "revId": "7f06bddb212d984923d62b298a3416879cefcaa3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "465c4e83_def21bd6",
+        "filename": "appengine/findit/infra_api_clients/codereview/test/gerrit_test.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-03-29T21:37:56Z",
+      "side": 1,
+      "message": "Same here",
+      "range": {
+        "startLine": 84,
+        "startChar": 6,
+        "endLine": 84,
+        "endChar": 11
+      },
+      "revId": "7f06bddb212d984923d62b298a3416879cefcaa3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
