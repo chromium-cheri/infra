@@ -150,8 +150,11 @@
           <template is="dom-if" if="[[_finditIsRunning(extension)]]">
             <img src="/images/findit.png" alt="findit" title="findit" height="20" width="20">
             <strong class="suspect-cl-results">
-              Findit is Analyzing...
+              Findit is Analyzing.
             </strong>
+            <a target="_blank" href$=[[extension.findit_url]]>
+              More details...
+            </a>
             <br>
           </template>
           <template is="dom-if" if="[[_finditHasNoResult(extension)]]">
