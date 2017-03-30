@@ -22,6 +22,30 @@
       "revId": "425aa59507d5b1d3276df0185362a35cbae0fbb4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4b0724d0_a73e8bc8",
+        "filename": "appengine/findit/waterfall/suspected_cl_util.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-03-30T16:59:08Z",
+      "side": 0,
+      "message": "In test we used MockedChangeLog, and it has change_id instead of review_change_id.",
+      "parentUuid": "aa5414ea_d8b9f3b7",
+      "range": {
+        "startLine": 157,
+        "startChar": 10,
+        "endLine": 157,
+        "endChar": 31
+      },
+      "revId": "425aa59507d5b1d3276df0185362a35cbae0fbb4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
