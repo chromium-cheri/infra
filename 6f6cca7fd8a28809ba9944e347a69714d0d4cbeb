@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "3cfc7e79_a1cda287",
+        "filename": "appengine/findit/infra_api_clients/codereview/gerrit.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-03-30T19:10:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6dcc3824_46461c56",
+      "revId": "6f6cca7fd8a28809ba9944e347a69714d0d4cbeb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5cafc7c8_7884d8bc",
         "filename": "appengine/findit/infra_api_clients/codereview/gerrit.py",
         "patchSetId": 1
@@ -66,6 +84,30 @@
     },
     {
       "key": {
+        "uuid": "b24b6c30_ad2a3488",
+        "filename": "appengine/findit/infra_api_clients/codereview/gerrit.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-03-30T19:10:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9a10d32f_db9a4163",
+      "range": {
+        "startLine": 75,
+        "startChar": 4,
+        "endLine": 75,
+        "endChar": 19
+      },
+      "revId": "6f6cca7fd8a28809ba9944e347a69714d0d4cbeb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3d2349dc_2ccdc2b0",
         "filename": "appengine/findit/infra_api_clients/codereview/test/gerrit_test.py",
         "patchSetId": 1
@@ -77,6 +119,30 @@
       "writtenOn": "2017-03-29T22:39:49Z",
       "side": 1,
       "message": "Do we still need to mock the http response?",
+      "range": {
+        "startLine": 390,
+        "startChar": 4,
+        "endLine": 390,
+        "endChar": 67
+      },
+      "revId": "6f6cca7fd8a28809ba9944e347a69714d0d4cbeb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8e61d892_b0708af6",
+        "filename": "appengine/findit/infra_api_clients/codereview/test/gerrit_test.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 390,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-03-30T19:10:57Z",
+      "side": 1,
+      "message": "We get a 404 by default, and that should be sufficient to trigger the failure code path.",
+      "parentUuid": "3d2349dc_2ccdc2b0",
       "range": {
         "startLine": 390,
         "startChar": 4,
