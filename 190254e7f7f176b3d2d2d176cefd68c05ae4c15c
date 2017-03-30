@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "584f9a8a_e5ded1ba",
+        "filename": "appengine/monorail/templates/tracker/field-create-page.ezt",
+        "patchSetId": 1
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2017-03-30T19:06:58Z",
+      "side": 1,
+      "message": "Applicability still counts.  The templates that loop over the field definitions have:\n[for fields]\n        [if-any fields.applicable]\n           ...\n        [end]\n[end]\n\nSo, only applicable fields are considered.",
+      "parentUuid": "d1892721_cc04e387",
+      "range": {
+        "startLine": 64,
+        "startChar": 75,
+        "endLine": 64,
+        "endChar": 114
+      },
+      "revId": "190254e7f7f176b3d2d2d176cefd68c05ae4c15c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "8492e2a8_f1d520c3",
         "filename": "appengine/monorail/templates/tracker/field-detail-page.ezt",
         "patchSetId": 1
