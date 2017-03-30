@@ -6,7 +6,7 @@
 
   Polymer({
     is: 'som-alert-item',
-    behaviors: [LinkifyBehavior],
+    behaviors: [LinkifyBehavior, AlertTypeBehavior],
 
     /**
      * Fired when an alert requests that the link bug dialog be shown.
@@ -163,6 +163,14 @@
 
     _haveLinks: function(alert) {
       return alert && alert.links && alert.links.length > 0;
+    },
+
+    _hideActions: function(alertType, tree) {
+      return tree != 'trooper' && this.isTrooperAlertType(alertType);
+    },
+
+    _hideExamine: function(alertType, examining) {
+      return examining || this._hideActions(alertType);
     },
 
     _removeBug: function(evt) {
