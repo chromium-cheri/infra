@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7141995a_d82d665f",
+        "filename": "go/src/infra/tricium/appengine/common/track/track.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2017-03-30T11:37:40Z",
+      "side": 1,
+      "message": "Would it be possible to have it in a structure form instead?",
+      "revId": "36f7b6bd73c6347ddf506462702d6047db1ccf45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "63e85a7c_5fca371c",
+        "filename": "go/src/infra/tricium/appengine/common/track/track.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2017-03-30T11:37:40Z",
+      "side": 1,
+      "message": "included",
+      "revId": "36f7b6bd73c6347ddf506462702d6047db1ccf45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "850534b1_b7309830",
+        "filename": "go/src/infra/tricium/appengine/common/track/track.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2017-03-30T11:37:40Z",
+      "side": 1,
+      "message": "int?\nso you can count?\nUnless count is len(NotUsefulIssueURL) then it could be fine.",
+      "revId": "36f7b6bd73c6347ddf506462702d6047db1ccf45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1b9af6ff_ead8612f",
+        "filename": "go/src/infra/tricium/appengine/common/track/track.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2017-03-30T11:37:40Z",
+      "side": 1,
+      "message": "repeated?",
+      "revId": "36f7b6bd73c6347ddf506462702d6047db1ccf45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
