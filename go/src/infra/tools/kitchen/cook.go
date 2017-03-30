@@ -248,6 +248,8 @@ func (c *cookRun) ensureAndRun(ctx context.Context, env environ.Env) (recipeExit
 	}
 
 	env.Set("PYTHONPATH", strings.Join(c.PythonPaths, string(os.PathListSeparator)))
+	env.Set("TEMPDIR", c.TempDir)
+	env.Set("TMPDIR", c.TempDir)
 
 	// Bootstrap through LogDog Butler?
 	if c.logdog.active() {
