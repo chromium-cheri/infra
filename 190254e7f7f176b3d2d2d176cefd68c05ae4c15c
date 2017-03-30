@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d1892721_cc04e387",
+        "filename": "appengine/monorail/templates/tracker/field-create-page.ezt",
+        "patchSetId": 1
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2017-03-30T19:02:23Z",
+      "side": 1,
+      "message": "Not \u0027Always under \"Show all fields\"\u0027? I don\u0027t think \"applicability\" matters at all for niche fields.",
+      "range": {
+        "startLine": 64,
+        "startChar": 75,
+        "endLine": 64,
+        "endChar": 114
+      },
+      "revId": "190254e7f7f176b3d2d2d176cefd68c05ae4c15c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8492e2a8_f1d520c3",
+        "filename": "appengine/monorail/templates/tracker/field-detail-page.ezt",
+        "patchSetId": 1
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2017-03-30T19:02:23Z",
+      "side": 1,
+      "message": "Same here",
+      "range": {
+        "startLine": 73,
+        "startChar": 79,
+        "endLine": 73,
+        "endChar": 118
+      },
+      "revId": "190254e7f7f176b3d2d2d176cefd68c05ae4c15c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "edf212b0_833a222a",
+        "filename": "appengine/monorail/templates/tracker/field-detail-page.ezt",
+        "patchSetId": 1
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2017-03-30T19:02:23Z",
+      "side": 1,
+      "message": "And here",
+      "range": {
+        "startLine": 78,
+        "startChar": 41,
+        "endLine": 78,
+        "endChar": 80
+      },
+      "revId": "190254e7f7f176b3d2d2d176cefd68c05ae4c15c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
