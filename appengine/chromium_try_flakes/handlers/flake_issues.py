@@ -88,6 +88,11 @@ VERY_STALE_FLAKES_MESSAGE_MANY_TIMES = (
     'Reporting to stale-flakes-reports@google.com to investigate why this '
     'issue has been in the appropriate queue %d times or more.' %
     NUM_TIMES_IN_QUEUE_FOR_STALENESS)
+CTF_CAN_FILE_BUGS_TESTS = (
+    'The chromium-try-flakes app is able to file bugs for individual tests '
+    'when the test launcher is uploading results to the Test Results Server. '
+    'If recent flakes above are caused by failing tests and you would like to '
+    'have them filed as invidual bugs, please read more at goo.gl/XXXXXXXX.')
 STALE_FLAKES_ML = 'stale-flakes-reports@google.com'
 MAX_GAP_FOR_FLAKINESS_PERIOD = datetime.timedelta(days=3)
 KNOWN_TROOPER_FLAKE_NAMES = [
@@ -295,6 +300,8 @@ class ProcessIssue(webapp2.RequestHandler):
       if not flake.is_step or not flake_issue.owner:
         flake_issue.labels.append(expected_label)
         suffix = RETURN_TO_QUEUE_SUFFIX % queue_name
+      elif flake.is_step:
+        suffix = CTF_CAN_FILE_BUGS_TESTS
 
     new_flaky_runs_msg = FLAKY_RUNS_TEMPLATE % {
         'name': flake.name,
