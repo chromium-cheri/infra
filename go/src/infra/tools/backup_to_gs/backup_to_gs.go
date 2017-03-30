@@ -1,6 +1,7 @@
 package main
 
 import (
+	"bufio"
 	"context"
 	"flag"
 	"fmt"
@@ -16,28 +17,24 @@ import (
 	"github.com/luci/luci-go/common/logging"
 	"github.com/luci/luci-go/common/logging/gologger"
 	"github.com/luci/luci-go/common/tsmon"
-	"github.com/luci/luci-go/common/tsmon/field"
 	"github.com/luci/luci-go/common/tsmon/metric"
 	"github.com/luci/luci-go/common/tsmon/target"
 	"github.com/luci/luci-go/common/tsmon/types"
 	"google.golang.org/api/option"
 )
 
-const tarCommand = "/bin/tar"
+const tarCommand = "tar"
 
 var (
 	runDuration = metric.NewFloat("backups/duration",
 		"Time taken to run the backups",
-		&types.MetricMetadata{Units: types.Seconds},
-		field.String("dir"))
+		&types.MetricMetadata{Units: types.Seconds})
 	archiveSize = metric.NewInt("backups/archive_size",
 		"Size in bytes of the archive",
-		&types.MetricMetadata{Units: types.Bytes},
-		field.String("dir"))
+		&types.MetricMetadata{Units: types.Bytes})
 	success = metric.NewBool("backups/success",
 		"Whether or not the backup completed successfully",
-		&types.MetricMetadata{},
-		field.String("dir"))
+		&types.MetricMetadata{})
 )
 
 func newGSWriter(ctx context.Context, bucket, name, credsfile string) (*storage.Writer, error) {
@@ -53,9 +50,10 @@ func newGSWriter(ctx context.Context, bucket, name, credsfile string) (*storage.
 	return obj.NewWriter(ctx), nil
 }
 
-func runTar(ctx context.Context, dir string, extraFiles *io.PipeReader, out io.WriteCloser, errorChan chan<- error) {
+func runTar(ctx context.Context, dir string, exclude []string, extraFiles *io.PipeReader, out io.WriteCloser, stderr io.Writer, errorChan chan<- error) {
 	var err error
 
+	// Sends err to <errorChan>, closes <extraFiles> and <out>, and sends final 'nil' to <errorChan>
 	defer func() {
 		if err != nil {
 			errorChan <- err
@@ -80,14 +78,19 @@ func runTar(ctx context.Context, dir string, extraFiles *io.PipeReader, out io.W
 	tarArgs := []string{
 		"-cjv", // create a new archive, bzip2 compression, verbose output
 		"--exclude-tag-all=.git", // ignore directories containing .git
-		"--files-from=-",         // read list of file targets from stdin
-		dir,
 	}
+	for _, e := range exclude {
+		tarArgs = append(tarArgs, "--exclude="+e)
+	}
+	tarArgs = append(tarArgs,
+		"--files-from=-", // read list of file targets from stdin
+		dir,
+	)
 	tarCmd := exec.CommandContext(ctx, tarCommand, tarArgs...)
+	logging.Debugf(ctx, "tar commandline is: '%s'", strings.Join(tarCmd.Args, "' '"))
 	tarCmd.Stdin = extraFiles
 	tarCmd.Stdout = out
-
-	// FIXME capture stderr somehow and get messages from it.
+	tarCmd.Stderr = stderr
 
 	err = tarCmd.Run()
 
@@ -107,14 +110,11 @@ func runTar(ctx context.Context, dir string, extraFiles *io.PipeReader, out io.W
 	}
 }
 
-func backupDir(ctx context.Context, dir, bucket, dest, creds string) {
+func backupDir(ctx context.Context, dir string, excludes []string, bucket, dest, creds string, tarStderr io.Writer) {
 	// Time the duration of this backup run and send to monitoring
 	start := time.Now()
 	defer func() {
 		runDuration.Set(ctx, time.Since(start).Seconds(), dir)
-		if err := tsmon.Flush(ctx); err != nil {
-			logging.Errorf(ctx, "Failed to flush tsmon: %v", err)
-		}
 	}()
 
 	// Make sub-context that will be passed to members of the main backup pipeline
@@ -135,7 +135,7 @@ func backupDir(ctx context.Context, dir, bucket, dest, creds string) {
 			return
 		}
 
-		archiveSize.Set(pipelineCtx, gsWriter.Attrs().Size, dir)
+		archiveSize.Set(pipelineCtx, gsWriter.Attrs().Size)
 		if err := tsmon.Flush(pipelineCtx); err != nil {
 			logging.Errorf(pipelineCtx, "Failed to flush tsmon: %v", err)
 		}
@@ -149,16 +149,16 @@ func backupDir(ctx context.Context, dir, bucket, dest, creds string) {
 
 	// Find git dirs
 	gitDirsOutputChan := make(chan string, 10)
-	go findGitDirs(pipelineCtx, dir, gitDirsOutputChan, errorChan)
+	go findGitDirs(pipelineCtx, dir, excludes, gitDirsOutputChan, errorChan)
 
 	// Find changed files in git dirs
 	extraPathsReader, extraPathsWriter := io.Pipe()
 	go streamGitChangedFiles(pipelineCtx, dir, gitDirsOutputChan, extraPathsWriter, errorChan)
 
 	// tar up everything in dir and send to 'gsWriter'
-	// Exclude .git directories, but include any filepaths read from
-	// 'extraPathsReader'
-	go runTar(pipelineCtx, dir, extraPathsReader, gsWriter, errorChan)
+	// Exclude .git directories, but include any filepaths read from 'extraPathsReader'
+	// Also exclude anything in 'excludes'
+	go runTar(pipelineCtx, dir, excludes, extraPathsReader, gsWriter, tarStderr, errorChan)
 
 	// Wait for completion of all goroutines.
 	// Any errors from any goroutine cause the context to be cancelled.
@@ -176,7 +176,7 @@ func backupDir(ctx context.Context, dir, bucket, dest, creds string) {
 		}
 	}
 
-	success.Set(pipelineCtx, ok, dir)
+	success.Set(pipelineCtx, ok)
 
 	logging.Infof(pipelineCtx, "Finished backup run for dir '%s': Success = %t", dir, ok)
 }
@@ -189,7 +189,7 @@ func main() {
 	flags.Register(fs)
 
 	tsmonFlags := tsmon.NewFlags()
-	tsmonFlags.Flush = tsmon.FlushManual
+	tsmonFlags.Flush = tsmon.FlushAuto
 	tsmonFlags.Target.TargetType = target.TaskType
 	tsmonFlags.Target.TaskServiceName = "backup_to_gs"
 	tsmonFlags.Target.TaskJobName = "backup_to_gs"
@@ -205,14 +205,51 @@ func main() {
 	ctx = loggingConfig.Set(ctx)
 
 	if err := tsmon.InitializeFromFlags(ctx, &tsmonFlags); err != nil {
-		panic(fmt.Sprintf("Failed to initialize tsmon: %v", err))
+		errFmt := "Failed to initialize tsmon: %v"
+		logging.Errorf(ctx, errFmt, err)
+		panic(fmt.Sprintf(errFmt, err))
 	}
 	defer tsmon.Shutdown(ctx)
 
-	for _, dir := range filepath.SplitList(flags.dirs) {
-		dest := filepath.Join(flags.dest, dir)
-		dest = strings.TrimRight(dest, "/")
-		dest += ".tar.bz2"
-		backupDir(ctx, dir, flags.bucket, dest, flags.serviceAccountCreds)
+	var dest string
+	if flags.dest == "" {
+		if flags.dir == "/" {
+			dest = "filesystem_root.tar.bz2" // Potentially clobbers a backup of a directory called "filesystem_root"
+		} else {
+			dest = strings.Trim(flags.dir, "/") + ".tar.bz2"
+		}
+	} else {
+		dest = flags.dest
 	}
+
+	excludes := filepath.SplitList(flags.exclude)
+
+	// Create an io.Writer for tar's stderr (if the relevant flag is set)
+	var tarStderr io.Writer
+	if flags.tarStderr != "" {
+		f, err := os.Create(flags.tarStderr)
+		defer f.Close()
+		if err != nil {
+			errFmt := "Failed to open tarStderr file '%s': %v"
+			logging.Errorf(ctx, errFmt, flags.tarStderr, err)
+			panic(fmt.Sprintf(errFmt, flags.tarStderr, err))
+		}
+		logging.Debugf(ctx, "Sending tar stderr to file %s", f.Name())
+		buf := bufio.NewWriter(f)
+		defer func() {
+			if err := buf.Flush(); err != nil {
+				errFmt := "Failed to flush tarStderr buffer: %v"
+				logging.Errorf(ctx, errFmt, err)
+				panic(fmt.Sprintf(errFmt, err))
+			}
+			if err := f.Close(); err != nil {
+				errFmt := "Failed to close tarStderr file: %v"
+				logging.Errorf(ctx, errFmt, err)
+				panic(fmt.Sprintf(errFmt, err))
+			}
+		}()
+		tarStderr = buf
+	}
+
+	backupDir(ctx, flags.dir, excludes, flags.bucket, dest, flags.serviceAccountCreds, tarStderr)
 }
