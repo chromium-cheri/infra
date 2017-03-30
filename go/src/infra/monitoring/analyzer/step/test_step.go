@@ -105,7 +105,7 @@ func testAnalyzeFailure(ctx context.Context, f *messages.BuildStep) (messages.Re
 		return nil, err
 	}
 
-	if failedTests != nil {
+	if failedTests != nil || suiteName != "" {
 		sortedNames := failedTests
 		sort.Strings(sortedNames)
 		sortedTests := tests(testsWithFinditResults)
@@ -129,6 +129,13 @@ func GetTestSuite(bs *messages.BuildStep) string {
 	s := strings.Split(bs.Step.Name, " ")
 
 	if bs.Master.Name() == "chromium.perf" {
+		// If a step has a swarming.summary log, then we assume it's a test
+		for _, b := range bs.Step.Logs {
+			if b[0] == "swarming.summary" {
+				return s[0]
+			}
+		}
+
 		// Benchmarks on chromium.perf must have a period in the name. That's how we identify
 		// something to be a test (benchmark, but test is the general term) failure on that waterfall.
 		if !(strings.Contains(s[0], ".")) {
@@ -163,7 +170,7 @@ func getTestNames(ctx context.Context, f *messages.BuildStep) (string, []string,
 	if err != nil {
 		// Still want to keep on serving some data, even if test results is down. We can also do something
 		// in this analyzer, even if we have no test results.
-		logging.Debugf(ctx, "got error fetching test results (ignoring): %s", err)
+		logging.Warningf(ctx, "got error fetching test results (ignoring): %s", err)
 		return name, failedTests, nil
 	}
 
