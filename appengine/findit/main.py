@@ -19,6 +19,7 @@ from handlers import config
 from handlers import culprit
 from handlers import failure_log
 from handlers import help_triage
+from handlers import irc
 from handlers import list_analyses
 from handlers import monitor_alerts
 from handlers import pipeline_errors_dashboard
@@ -96,9 +97,10 @@ waterfall_frontend_web_pages_handler_mappings = [
     ('/waterfall/failure', build_failure.BuildFailure),
     ('/waterfall/failure-log', failure_log.FailureLog),
     ('/waterfall/flake', check_flake.CheckFlake),
-    ('/waterfall/list-flakes', list_flakes.ListFlakes),
     ('/waterfall/help-triage', help_triage.HelpTriage),
+    ('/waterfall/irc', irc.IRC),
     ('/waterfall/list-analyses', list_analyses.ListAnalyses),
+    ('/waterfall/list-flakes', list_flakes.ListFlakes),
     ('/waterfall/monitor-alerts', monitor_alerts.MonitorAlerts),
     ('/waterfall/pipeline-errors-dashboard',
      pipeline_errors_dashboard.PipelineErrorsDashboard),
