@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a1bef88f_3db91237",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/elements/som-app/som-app.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 535,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2017-03-30T00:07:02Z",
+      "side": 1,
+      "message": "Perhaps we should store this in constants.js or somewhere else under a name like \"infraAlertCategory\", so it feels a bit less like there are mysterious numbers floating around?",
+      "range": {
+        "startLine": 535,
+        "startChar": 31,
+        "endLine": 535,
+        "endChar": 32
+      },
+      "revId": "ce632ffeb8385b54294a3f60558523060f39c1a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
