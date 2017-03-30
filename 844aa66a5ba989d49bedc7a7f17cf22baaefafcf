@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "159e0871_4859713b",
+        "filename": "appengine/findit/handlers/check_reverted_cls.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-03-30T16:48:44Z",
+      "side": 1,
+      "message": "not used in functional code. Use the host and change_id instead in logging.",
+      "range": {
+        "startLine": 44,
+        "startChar": 2,
+        "endLine": 44,
+        "endChar": 26
+      },
+      "revId": "844aa66a5ba989d49bedc7a7f17cf22baaefafcf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6d4f895b_5733acd9",
+        "filename": "appengine/findit/waterfall/suspected_cl_util.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-03-30T16:48:44Z",
+      "side": 1,
+      "message": "return here instead.",
+      "range": {
+        "startLine": 159,
+        "startChar": 2,
+        "endLine": 159,
+        "endChar": 14
+      },
+      "revId": "844aa66a5ba989d49bedc7a7f17cf22baaefafcf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
