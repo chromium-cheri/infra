@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "7f084846_c2cf9287",
+        "filename": "appengine/cr-buildbucket/config.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-03-30T00:25:13Z",
+      "side": 1,
+      "message": "without the luci-py commit the config_map would not contain entries for invalid configs",
+      "parentUuid": "8a4896fc_f25125cc",
+      "range": {
+        "startLine": 235,
+        "startChar": 21,
+        "endLine": 235,
+        "endChar": 24
+      },
+      "revId": "89586975779661560debe3dcb2923aba4449c160",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c7c02f9a_d514a261",
         "filename": "appengine/cr-buildbucket/config.py",
         "patchSetId": 4
@@ -45,6 +69,30 @@
       "revId": "89586975779661560debe3dcb2923aba4449c160",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "775c65c7_d7b874d3",
+        "filename": "appengine/cr-buildbucket/config.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 292,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-03-30T00:25:13Z",
+      "side": 1,
+      "message": "good catch, done",
+      "parentUuid": "c7c02f9a_d514a261",
+      "range": {
+        "startLine": 292,
+        "startChar": 32,
+        "endLine": 292,
+        "endChar": 50
+      },
+      "revId": "89586975779661560debe3dcb2923aba4449c160",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "cd17c204_cde5f284",
+        "filename": "appengine/cr-buildbucket/config.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 323,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-03-30T00:25:13Z",
+      "side": 1,
+      "message": "got rid of it",
+      "parentUuid": "8959baa1_cb77c5a9",
+      "range": {
+        "startLine": 323,
+        "startChar": 2,
+        "endLine": 323,
+        "endChar": 18
+      },
+      "revId": "89586975779661560debe3dcb2923aba4449c160",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ea942ad0_c925e362",
         "filename": "appengine/cr-buildbucket/config.py",
         "patchSetId": 4
@@ -91,6 +163,30 @@
       "revId": "89586975779661560debe3dcb2923aba4449c160",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f7387d9f_558f48e6",
+        "filename": "appengine/cr-buildbucket/config.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 331,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-03-30T00:25:13Z",
+      "side": 1,
+      "message": "got rid of it",
+      "parentUuid": "ea942ad0_c925e362",
+      "range": {
+        "startLine": 331,
+        "startChar": 6,
+        "endLine": 331,
+        "endChar": 14
+      },
+      "revId": "89586975779661560debe3dcb2923aba4449c160",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
