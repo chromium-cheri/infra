@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "557342cb_2f3bc150",
+        "filename": "appengine/cr-buildbucket/model.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2017-03-30T23:23:05Z",
+      "side": 1,
+      "message": "indexed\u003dFalse\n\nWe already have 54 GB of indexes, no need to double it unnecessarily.",
+      "range": {
+        "startLine": 129,
+        "startChar": 36,
+        "endLine": 129,
+        "endChar": 48
+      },
+      "revId": "db5bf720d11acf9fbbab5b11ce21849085284d4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
