@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "53d4126b_5971c9a9",
+        "filename": "appengine/findit/findit_api.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-03-31T22:09:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "596b5dbf_1ccb6223",
+      "range": {
+        "startLine": 148,
+        "startChar": 41,
+        "endLine": 148,
+        "endChar": 0
+      },
+      "revId": "fc8e65551e1a14d31467fd1d2576853bfa395118",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c4bc6fd4_938777b3",
         "filename": "appengine/findit/findit_api.py",
         "patchSetId": 2
@@ -60,6 +84,30 @@
       "side": 1,
       "message": "This will be dumped to string in _AsyncProcessFailureAnalysisRequests, that\u0027s why I think it needed to be sorted as a precaution.",
       "parentUuid": "c4bc6fd4_938777b3",
+      "range": {
+        "startLine": 547,
+        "startChar": 6,
+        "endLine": 547,
+        "endChar": 29
+      },
+      "revId": "fc8e65551e1a14d31467fd1d2576853bfa395118",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9de04160_8e8df4b0",
+        "filename": "appengine/findit/findit_api.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 547,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-03-31T22:09:22Z",
+      "side": 1,
+      "message": "Two dicts are compared first by their size and then by the smallest key where the values are different. It\u0027s odd, but it works, and it\u0027s expected to be stable, so it should work for our purposes.",
+      "parentUuid": "69991731_e59b2d3d",
       "range": {
         "startLine": 547,
         "startChar": 6,
