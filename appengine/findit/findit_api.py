@@ -27,6 +27,7 @@ from common import constants
 from common.waterfall import failure_type
 from gae_libs.http import auth_util
 from libs import time_util
+from libs.memoize_decorator import memoized
 from model import analysis_approach_type
 from model import analysis_status
 from model.flake.flake_analysis_request import FlakeAnalysisRequest
@@ -140,6 +141,7 @@ class _FlakeAnalysis(messages.Message):
   queued = messages.BooleanField(1, required=True)
 
 
+@memoized()
 def _AsyncProcessFailureAnalysisRequests(builds):
   """Pushes a task on the backend to process requests of failure analysis."""
   target = appengine_util.GetTargetNameForModule(constants.WATERFALL_BACKEND)
