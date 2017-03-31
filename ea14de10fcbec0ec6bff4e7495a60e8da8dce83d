@@ -22,6 +22,30 @@
       "revId": "ea14de10fcbec0ec6bff4e7495a60e8da8dce83d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b26bb36f_b320fbdb",
+        "filename": "appengine/findit/waterfall/test/build_failure_analysis_pipelines_test.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1143925
+      },
+      "writtenOn": "2017-03-31T23:09:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ae339f2d_097116c9",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 55
+      },
+      "revId": "ea14de10fcbec0ec6bff4e7495a60e8da8dce83d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
