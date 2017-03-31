@@ -502,10 +502,15 @@ class BuildBucketApi(remote.Service):
         msg.lease_expiration_ts = utils.datetime_to_timestamp(
             build.lease_expiration_date)
       else:
-        if type(ex) not in ERROR_REASON_MAP:
+        if not isinstance(ex, errors.Error):
           logging.error(ex.message, exc_info=ex)
           raise endpoints.InternalServerErrorException(ex.message)
-        msg.error = exception_to_error_message(ex)
+
+        assert type(ex) in ERROR_REASON_MAP
+        msg.error = ErrorMessage(
+            reason=ERROR_REASON_MAP[type(ex)],
+            message=ex.message,
+        )
 
       return msg
 

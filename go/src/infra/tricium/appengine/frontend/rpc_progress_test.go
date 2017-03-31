@@ -25,7 +25,7 @@ func TestProgress(t *testing.T) {
 		tt := &trit.Testing{}
 		ctx := tt.Context()
 
-		// Add completed run entry.
+		// Add pending run entry.
 		run := &track.Run{
 			State: tricium.State_SUCCESS,
 		}

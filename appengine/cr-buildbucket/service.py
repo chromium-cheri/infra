@@ -6,7 +6,6 @@ import collections
 import contextlib
 import datetime
 import logging
-import re
 import sys
 import urlparse
 
@@ -32,7 +31,6 @@ MAX_RETURN_BUILDS = 100
 MAX_LEASE_DURATION = datetime.timedelta(hours=2)
 DEFAULT_LEASE_DURATION = datetime.timedelta(minutes=1)
 MAX_BUILDSET_LENGTH = 1024
-TAG_INDEX_SEARCH_CURSOR_RE = re.compile('^id>\d+$')
 
 validate_bucket_name = errors.validate_bucket_name
 
@@ -80,23 +78,11 @@ def fix_max_builds(max_builds):
   return min(MAX_RETURN_BUILDS, max_builds)
 
 
-def validate_tags(tags, mode, builder=None):
-  """Validates build tags.
-
-  mode must be a string, one of:
-    'new': tags are for a new build.
-    'append': tags are to be appended to an existing build.
-    'search': tags to search by.
-
-  builder is the value of "builder_name" parameter. If specified, tags
-  "builder:<v>" must have v equal to the builder.
-  """
-  assert mode in ('new', 'append', 'search'), mode
+def validate_tags(tags):
   if tags is None:
     return
   if not isinstance(tags, list):
     raise errors.InvalidInputError('tags must be a list')
-  builder_tag = None
   for t in tags:
     if not isinstance(t, basestring):
       raise errors.InvalidInputError('Invalid tag "%s": must be a string')
@@ -104,25 +90,10 @@ def validate_tags(tags, mode, builder=None):
       raise errors.InvalidInputError('Invalid tag "%s": does not contain ":"')
     if t[0] == ':':
       raise errors.InvalidInputError('Invalid tag "%s": starts with ":"')
-    k, v = t.split(':', 1)
-    if k == 'buildset' and len(t) > MAX_BUILDSET_LENGTH:
+    if t.startswith('buildset:') and len(t) > MAX_BUILDSET_LENGTH:
       raise errors.InvalidInputError('Tag "buildset" is too long: %s', t)
-    if k == 'build_address' and mode != 'search':
+    if t.startswith('build_address:'):
       raise errors.InvalidInputError('Tag "build_address" is reserved')
-    if k == 'builder':
-      if mode == 'append':
-        raise errors.InvalidInputError(
-          'Tag "builder" cannot be added to an existing build')
-      if mode == 'new':  # pragma: no branch
-        if builder is not None and v != builder:
-          raise errors.InvalidInputError(
-              'Tag "%s" conflicts with builder_name parameter "%s"' %
-              (t, builder))
-        if builder_tag is None:
-          builder_tag = t
-        elif t != builder_tag:
-          raise errors.InvalidInputError(
-              'Tag "%s" conflicts with tag "%s"' % (t, builder_tag))
 
 
 _BuildRequestBase = collections.namedtuple('_BuildRequestBase', [
@@ -165,10 +136,7 @@ class BuildRequest(_BuildRequestBase):
     """
     # Validate.
     validate_bucket_name(self.bucket)
-    validate_tags(
-        self.tags, 'new',
-        builder=self.parameters.get('builder_name') if self.parameters else None
-    )
+    validate_tags(self.tags)
     if self.parameters is not None and not isinstance(self.parameters, dict):
       raise errors.InvalidInputError('parameters must be a dict or None')
     validate_lease_expiration_date(self.lease_expiration_date)
@@ -181,11 +149,46 @@ class BuildRequest(_BuildRequestBase):
             'client_operation_id must not contain /')
 
     # Normalize.
-    normalized_tags = sorted(set(self.tags or []))
+    normalized_tags = self._add_builder_tag(self.tags, self.parameters)
+    normalized_tags = sorted(set(normalized_tags))
+
+    if normalized_tags == self.tags:
+      return self
     return BuildRequest(
         self.bucket, normalized_tags, self.parameters,
         self.lease_expiration_date, self.client_operation_id,
         self.pubsub_callback, self.retry_of)
+
+  @staticmethod
+  def _add_builder_tag(tags, parameters):
+    """Returns the tags with an additional builder: tag if necessary.
+
+    If no builder_name parameter is specified, returns the tags unchanged.
+    If the tags contain a builder: tag which conflicts with other pre-specified
+    tags or the calculated tag, raises an error.
+    """
+    if tags is None:
+      tags = []
+
+    prefix = 'builder:'
+    values = list(set(t[len(prefix):] for t in tags if t.startswith(prefix)))
+    if len(values) > 1:
+      raise errors.InvalidInputError(
+          'Invalid builder tags %s: different values' % values)
+
+    if not parameters or 'builder_name' not in parameters:
+      return tags
+
+    builder = parameters.get('builder_name')
+    if len(values) == 0:
+      return tags + [prefix + builder]
+
+    if builder != values[0]:
+      raise errors.InvalidInputError(
+          'Invalid builder tag "%s": conflicts with builder_name parameter "%s"'
+          % (values[0], builder))
+
+    return tags
 
   def _client_op_memcache_key(self, identity=None):
     if self.client_operation_id is None:  # pragma: no cover
@@ -200,7 +203,6 @@ class BuildRequest(_BuildRequestBase):
     build = model.Build(
         id=build_id,
         bucket=self.bucket,
-        initial_tags=self.tags,
         tags=self.tags,
         parameters=self.parameters,
         status=model.BuildStatus.SCHEDULED,
@@ -341,14 +343,7 @@ def add_many_async(build_request_list):
         if build_id not in build_ids:  # pragma: no branch
           break
       build_ids.add(build_id)
-      b = r.create_build(build_id, identity)
-      builder = b.parameters.get('builder_name') if b.parameters else None
-      if builder:
-        builder_tag = 'builder:' + builder
-        if builder_tag not in b.tags:
-          b.tags.append(builder_tag)
-      new_builds[i] = b
-
+      new_builds[i] = r.create_build(build_id, identity)
 
   @ndb.tasklet
   def create_swarming_tasks_async():
@@ -378,7 +373,7 @@ def add_many_async(build_request_list):
     """
     index_entries = collections.defaultdict(list)
     for b in new_builds.itervalues():
-      for t in set(_indexed_tags(b.tags)):
+      for t in _indexed_tags(b.tags):
         index_entries[t].append(model.TagIndexEntry(
             build_id=b.key.id(), bucket=b.bucket))
     return [
@@ -389,8 +384,6 @@ def add_many_async(build_request_list):
   @ndb.tasklet
   def put_and_cache_builds_async():
     """Puts new builds, updates metrics and memcache."""
-    for b in new_builds.itervalues():
-      b.tags = sorted(set(b.tags))
     yield ndb.put_multi_async(new_builds.values())
     memcache_sets = []
     for i, b in new_builds.iteritems():
@@ -471,7 +464,7 @@ def retry(
     raise errors.BuildNotFoundError('Build %s not found' % build_id)
   return add(BuildRequest(
       build.bucket,
-      tags=build.initial_tags if build.initial_tags is not None else build.tags,
+      tags=build.tags,
       parameters=build.parameters,
       lease_expiration_date=lease_expiration_date,
       client_operation_id=client_operation_id,
@@ -535,10 +528,6 @@ def _check_search_acls(buckets):
       raise acl.current_identity_cannot('search builds in bucket %s', bucket)
 
 
-def _log_inconsistent_search_results(error_message):  # pragma: no cover
-  logging.error(error_message)
-
-
 def search(
     buckets=None, tags=None,
     status=None, result=None, failure_reason=None, cancelation_reason=None,
@@ -569,7 +558,7 @@ def search(
   """
   if buckets is not None and not isinstance(buckets, list):
     raise errors.InvalidInputError('Buckets must be a list or None')
-  validate_tags(tags, 'search')
+  validate_tags(tags)
   tags = tags or []
   max_builds = fix_max_builds(max_builds)
   created_by = parse_identity(created_by)
@@ -580,66 +569,19 @@ def search(
       buckets = [retry_of_build.bucket]
   if buckets:
     _check_search_acls(buckets)
-    buckets = set(buckets)
-
-  search_args = (
-    buckets, tags, status, result, failure_reason, cancelation_reason,
-    created_by, max_builds, start_cursor, retry_of)
-
-  is_tag_index_cursor = (
-    start_cursor and TAG_INDEX_SEARCH_CURSOR_RE.match(start_cursor))
-  can_use_tag_index = (
-    _indexed_tags(tags) and (not start_cursor or is_tag_index_cursor))
-  if is_tag_index_cursor and not can_use_tag_index:
-    raise errors.InvalidInputError('invalid cursor')
-  can_use_query_search = not start_cursor or not is_tag_index_cursor
-  assert can_use_tag_index or can_use_query_search
-
-  # Try searching using tag index.
-  if can_use_tag_index:
-    try:
-      search_start_time = utils.utcnow()
-      results = _tag_index_search(*search_args)
-      logging.info(
-          'tag index search took %dms',
-          (utils.utcnow() - search_start_time).total_seconds() * 1000)
-      return results
-    except (errors.InvalidIndexEntryOrder, errors.TagIndexIncomplete) as ex:
-      if isinstance(ex, errors.InvalidIndexEntryOrder):
-        logging.exception('invalid index entry order')
-      if not can_use_query_search:
-        raise
-      logging.info('falling back to querying')
-
-  # Searching using datastore query.
-  assert can_use_query_search
-  search_start_time = utils.utcnow()
-  results = _query_search(*search_args)
-  logging.info(
-      'query search took %dms',
-      (utils.utcnow() - search_start_time).total_seconds() * 1000)
-  return results
-
-
-def _query_search(
-    buckets, tags, status, result, failure_reason, cancelation_reason,
-    created_by, max_builds, start_cursor, retry_of):
-  """Searches for builds using NDB query. For args doc, see search().
-
-  Assumes:
-  - arguments are valid
-  - if bool(buckets), permissions are checked.
-  """
-  if not buckets:
+  else:
     buckets = acl.get_available_buckets()
     if buckets is not None and len(buckets) == 0:
       return [], None
-  # (buckets is None) means the requester has access to all buckets.
+  if buckets:
+    buckets = set(buckets)
   assert buckets is None or buckets
 
   check_buckets_locally = retry_of is not None
   q = model.Build.query()
   for t in tags:
+    if t.startswith('buildset:'):
+      check_buckets_locally = True
     q = q.filter(model.Build.tags == t)
   filter_if = lambda p, v: q if v is None else q.filter(p == v)
   q = filter_if(model.Build.status, status)
@@ -667,153 +609,6 @@ def _query_search(
 
   return _fetch_page(
       q, max_builds, start_cursor, predicate=local_predicate)
-
-
-def _tag_index_search(
-    buckets, tags, status, result, failure_reason, cancelation_reason,
-    created_by, max_builds, start_cursor, retry_of):
-  """Searches for builds using TagIndex entities. For args doc, see search().
-
-  Assumes:
-  - arguments are valid
-  - if bool(buckets), permissions are checked.
-
-  Raises:
-    errors.TagIndexIncomplete if the tag index is complete and cannot be used.
-    errors.InvalidIndexEntryOrder if raised when the tag index entry order is
-      invalid.
-  """
-  assert tags
-  assert not buckets or isinstance(buckets, set)
-
-  # Choose a tag to search by.
-  all_indexed_tags = _indexed_tags(tags)
-  assert all_indexed_tags
-  indexed_tag = all_indexed_tags[0] # choose the most selective tag.
-  indexed_tag_key = indexed_tag.split(':', 1)[0]
-  # Exclude the indexed tag from the tag filter.
-  tags = tags[:]
-  tags.remove(indexed_tag)
-
-  idx = model.TagIndex.get_by_id(indexed_tag)
-  if idx and idx.permanently_incomplete:
-    raise errors.TagIndexIncomplete('TagIndex(%s) is incomplete' % indexed_tag)
-  if not idx or not idx.entries:
-    logging.info('no index/entries for tag %s', indexed_tag)
-    return [], None
-  logging.info(
-      'using TagIndex(%s); last build id = %s',
-      indexed_tag, idx.entries[-1].build_id)
-
-  _check_tag_index_entry_order(idx)
-
-  # If buckets were not specified explicitly, permissions were not checked
-  # earlier. In this case, check permissions for each build.
-  check_permissions = not buckets
-  has_access_cache = {}
-
-  def has_access(bucket):
-    has = has_access_cache.get(bucket)
-    if has is None:
-      has = acl.can_search_builds(bucket)
-      has_access_cache[bucket] = has
-    return has
-
-  # The order of index entries is descending, i.e. the newest builds are in the
-  # end. Start from the end.
-  entry_index = len(idx.entries) - 1
-
-  # Skip entries with build ids that are less or equal to the id in the cursor.
-  if start_cursor:
-    # The cursor is an minimum build id, exclusive. Such cursor is resilient
-    # to duplicates and additions of index entries to beginning or end.
-    assert TAG_INDEX_SEARCH_CURSOR_RE.match(start_cursor)
-    min_id_exclusive = int(start_cursor[len('id>'):])
-    # TODO(nodir): optimization: use binary search.
-    while entry_index >= 0:
-      if idx.entries[entry_index].build_id > min_id_exclusive:
-        break
-      entry_index -= 1
-    if entry_index < 0:
-      # We've skipped everything.
-      return [], None
-
-  # scalar_filters maps a name of a model.Build attribute to a filter value.
-  # Applies only to non-repeated fields.
-  scalar_filters = [
-    ('status', status),
-    ('result', result),
-    ('failure_reason', failure_reason),
-    ('cancelation_reason', cancelation_reason),
-    ('created_by', created_by),
-    ('retry_of', retry_of),
-  ]
-  scalar_filters = [(a, v) for a, v in scalar_filters if v is not None]
-
-  # Find the builds.
-  result = [] # ordered by build id by ascending.
-  last_considered_entry = None
-  skipped_entries = 0
-  inconsistent_entries = 0
-  while len(result) < max_builds and entry_index >= 0:
-    fetch_count = max_builds - len(result)
-    entries_to_fetch = [] # ordered by build id by ascending.
-    while entry_index >= 0:
-      e = idx.entries[entry_index]
-      entry_index -= 1
-      prev = last_considered_entry
-      last_considered_entry = e
-      if prev and prev.build_id == e.build_id:
-        # Tolerate duplicates.
-        continue
-      # If we filter by bucket, check it here without fetching the build.
-      # This is not a security check.
-      if buckets and e.bucket not in buckets:
-        continue
-      if check_permissions and not has_access(e.bucket):
-        continue
-      entries_to_fetch.append(e)
-      if len(entries_to_fetch) >= fetch_count:
-        break
-
-    if not entries_to_fetch:
-      break # EOF
-
-    build_keys = [ndb.Key(model.Build, e.build_id) for e in entries_to_fetch]
-    for e, b in zip(entries_to_fetch, ndb.get_multi(build_keys)):
-      # Check for inconsistent entries.
-      if not (b and b.bucket == e.bucket and idx.key.id() in b.tags):
-        logging.warning('entry with build_id %d is inconsistent', e.build_id)
-        inconsistent_entries += 1
-        continue
-      # Check user-supplied filters.
-      if any(getattr(b, a) != v for a, v in scalar_filters):
-        skipped_entries += 1
-        continue
-      if any(t not in b.tags for t in tags):
-        skipped_entries += 1
-        continue
-      result.append(b)
-  metrics.TAG_INDEX_SEARCH_SKIPPED_BUILDS.add(
-      skipped_entries, fields={metrics.FIELD_TAG: indexed_tag_key})
-  metrics.TAG_INDEX_INCONSISTENT_ENTRIES.add(
-      inconsistent_entries, fields={metrics.FIELD_TAG: indexed_tag_key})
-
-  # Return the results.
-  next_cursor = None
-  if last_considered_entry:  # pragma: no branch
-    next_cursor = 'id>%d' % last_considered_entry.build_id
-  return result, next_cursor
-
-
-def _check_tag_index_entry_order(idx):
-  """Raises errors.InvalidIndexEntryOrder if the order is incorrect."""
-  # The order must be descending.
-  for i in xrange(len(idx.entries) - 1):
-    # Tolerate duplicates.
-    if idx.entries[i].build_id < idx.entries[i+1].build_id:
-      raise errors.InvalidIndexEntryOrder(
-          'invalid entry order in TagIndex(%r)' % idx.key.id())
 
 
 def peek(buckets, max_builds=None, start_cursor=None):
@@ -1088,7 +883,7 @@ def _complete(
   """Marks a build as completed. Used by succeed and fail methods."""
   validate_lease_key(lease_key)
   validate_url(url)
-  validate_tags(new_tags, 'append')
+  validate_tags(new_tags)
   assert result in (model.BuildResult.SUCCESS, model.BuildResult.FAILURE)
 
   @ndb.transactional
@@ -1390,15 +1185,10 @@ def longest_pending_time(bucket, builder):
 
 
 def _add_to_tag_index_async(tag, new_entries):
-  """Adds index entries to the tag index.
-
-  new_entries must not have duplicates.
-  """
+  """Adds index entries to the tag index."""
   if not new_entries:  # pragma: no cover
     return
   new_entries.sort(key=lambda e: e.build_id, reverse=True)
-  for i in xrange(len(new_entries) - 1):
-    assert new_entries[i].build_id != new_entries[i+1].build_id, 'Duplicate!'
 
   @ndb.transactional_tasklet
   def txn_async():
@@ -1429,10 +1219,7 @@ def _add_to_tag_index_async(tag, new_entries):
 
 
 def _indexed_tags(tags):
-  """Returns a list of tags that must be indexed.
-
-  The order of returned tags is from more selective to less selective.
-  """
+  """Returns a list of tags that must be indexed."""
   if not tags:
     return []
   return sorted(set(
