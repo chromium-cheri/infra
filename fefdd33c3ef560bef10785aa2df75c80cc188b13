@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6471ba45_97d6f860",
+        "filename": "appengine/findit/findit_api.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 527,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-03-31T20:54:02Z",
+      "side": 1,
+      "message": "We should sort this step list to avoid missing cache due to random order.",
+      "range": {
+        "startLine": 527,
+        "startChar": 26,
+        "endLine": 527,
+        "endChar": 44
+      },
+      "revId": "fefdd33c3ef560bef10785aa2df75c80cc188b13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
