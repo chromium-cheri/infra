@@ -25,8 +25,10 @@ import gae_ts_mon
 from common import appengine_util
 from common import constants
 from common.waterfall import failure_type
+from gae_libs.caches import PickledMemCache
 from gae_libs.http import auth_util
 from libs import time_util
+from libs.cache_decorator import Cached
 from model import analysis_approach_type
 from model import analysis_status
 from model.flake.flake_analysis_request import FlakeAnalysisRequest
@@ -140,6 +142,8 @@ class _FlakeAnalysis(messages.Message):
   queued = messages.BooleanField(1, required=True)
 
 
+@Cached(PickledMemCache(),  # Since the return values are < 1MB.
+        expire_time=5*60)  # Do not schedule the same analysis for 5 minutes.
 def _AsyncProcessFailureAnalysisRequests(builds):
   """Pushes a task on the backend to process requests of failure analysis."""
   target = appengine_util.GetTargetNameForModule(constants.WATERFALL_BACKEND)
@@ -148,6 +152,8 @@ def _AsyncProcessFailureAnalysisRequests(builds):
       url=constants.WATERFALL_PROCESS_FAILURE_ANALYSIS_REQUESTS_URL,
       payload=payload, target=target,
       queue_name=constants.WATERFALL_FAILURE_ANALYSIS_REQUEST_QUEUE)
+  # Needed for @Cached to work, but ignored by caller.
+  return 'Only semantically None.'
 
 
 def _AsyncProcessFlakeReport(flake_analysis_request, user_email, is_admin):
