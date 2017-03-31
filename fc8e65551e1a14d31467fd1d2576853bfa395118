@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c4bc6fd4_938777b3",
+        "filename": "appengine/findit/findit_api.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 547,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-03-31T21:48:18Z",
+      "side": 1,
+      "message": "curious: how the sort works here? Could two dicts be compared?",
+      "range": {
+        "startLine": 547,
+        "startChar": 6,
+        "endLine": 547,
+        "endChar": 29
+      },
+      "revId": "fc8e65551e1a14d31467fd1d2576853bfa395118",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
