@@ -4,15 +4,18 @@
 
 package dashboard
 
-import dashapi "infra/appengine/dashboard/api/dashboard"
-
 import (
-	"html/template"
+	dashapi "infra/appengine/dashboard/api/dashboard"
 	"net/http"
 	"time"
 
-	"github.com/luci/luci-go/common/logging"
-	"google.golang.org/appengine"
+	"github.com/luci/gae/service/datastore"
+	"github.com/luci/gae/service/info"
+	"github.com/luci/luci-go/appengine/gaeauth/server"
+	"github.com/luci/luci-go/appengine/gaemiddleware"
+	"github.com/luci/luci-go/server/auth"
+	"github.com/luci/luci-go/server/router"
+	"github.com/luci/luci-go/server/templates"
 )
 
 const (
@@ -29,29 +32,40 @@ type PageData struct {
 	Dates          []string
 }
 
-var templates = template.Must(template.ParseGlob("templates/*"))
-
-func init() {
-	http.HandleFunc("/", dashboard)
+var templateBundle = &templates.Bundle{
+	Loader:    templates.FileSystemLoader("templates"),
+	DebugMode: info.IsDevAppServer,
 }
 
-func dashboard(w http.ResponseWriter, r *http.Request) {
-	ctx := appengine.NewContext(r)
+func pageBase() router.MiddlewareChain {
+	return gaemiddleware.BaseProd().Extend(
+		templates.WithTemplates(templateBundle),
+		auth.Use(auth.Authenticator{server.CookieAuth}),
+	)
+}
+
+func init() {
+	r := router.New()
+	gaemiddleware.InstallHandlers(r, pageBase())
+	r.GET("/", pageBase().Extend(auth.Authenticate), dashboard)
+	http.DefaultServeMux.Handle("/", r)
+	//	r.GET("/store", gaemiddleware.BaseProd(), store)
+
+}
+
+func dashboard(ctx *router.Context) {
+	c, w := ctx.Context, ctx.Writer
 	dates := []string{}
 	for i := 0; i < 7; i++ {
 		dates = append(dates, time.Now().AddDate(0, 0, -i).Format("01-02-2006"))
 	}
 	services, nonSLAServices := makeFakeData()
-	pageData := PageData{
-		ChopsServices:  services,
-		NonSLAServices: nonSLAServices,
-		Dates:          dates,
-	}
 
-	if err := templates.ExecuteTemplate(w, "dash.tmpl", pageData); err != nil {
-		logging.Errorf(ctx, "while rendering dashboard: %s", err)
-		return
-	}
+	templates.MustRender(c, w, "dash.tmpl", templates.Args{
+		"ChopsServices":  services,
+		"NonSLAServices": nonSLAServices,
+		"Dates":          dates,
+	})
 }
 
 func makeFakeData() ([]dashapi.ChopsService, []dashapi.ChopsService) {
@@ -98,4 +112,27 @@ func makeFakeData() ([]dashapi.ChopsService, []dashapi.ChopsService) {
 	}
 
 	return services, nonSLAServices
+}
+
+func store(ctx *router.Context) {
+	c, w := ctx.Context, ctx.Writer
+	monorail := dashapi.ChopsService{
+		Name: "Monorail",
+		Sla:  "http://www.google.com",
+	}
+	moKey := datastore.NewKey(c, "ChopsService", "monorail", 0, nil)
+	if err := datastore.Put(c, moKey, &monorail); err != nil {
+		http.Error(w, err.Error(), http.StatusInternalServerError)
+		return
+	}
+
+	som := dashapi.ChopsService{
+		Name: "Sheriff-O-Matic",
+		Sla:  "http://www.google.com",
+	}
+	somKey := datastore.NewKey(c, "ChopsService", "som", 0, nil)
+	if err := datastore.Put(c, somKey, &som); err != nil {
+		http.Error(w, err.Error(), http.StatusInternalServerError)
+		return
+	}
 }
