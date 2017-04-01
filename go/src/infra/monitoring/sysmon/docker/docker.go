@@ -53,6 +53,15 @@ var (
 		"Total bytes of network egress for the container.",
 		&tsmonTypes.MetricMetadata{Units: tsmonTypes.Bytes},
 		field.String("name"))
+
+	allMetrics = []tsmonTypes.Metric{
+		statusMetric,
+		uptimeMetric,
+		memUsedMetric,
+		memTotalMetric,
+		netDownMetric,
+		netUpMetric,
+	}
 )
 
 // The following is a subset of the fields contained in the json blob returned
@@ -160,6 +169,14 @@ func update(ctx context.Context) error {
 // Register adds tsmon callbacks to set docker metrics.
 func Register() {
 	tsmon.RegisterCallback(func(ctx context.Context) {
+		// Reset all metrics so that a container that goes missing doesn't get its
+		// last data points persisted.
+		// TODO(crbug.com/706912): Use a GlobalCallback instead.
+		state := tsmon.GetState(ctx)
+		for _, m := range allMetrics {
+			state.S.Reset(ctx, m)
+		}
+
 		if err := update(ctx); err != nil {
 			logging.Errorf(ctx, "Failed to update Docker metrics: %s", err)
 		}

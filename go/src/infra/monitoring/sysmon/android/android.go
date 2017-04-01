@@ -70,12 +70,35 @@ var (
 		nil,
 		field.String("file_name"))
 
+	allMetrics = []types.Metric{
+		cpuTemp,
+		battTemp,
+		battCharge,
+		devStatus,
+		devType,
+		devOS,
+		devUptime,
+		memFree,
+		memTotal,
+		procCount,
+		metricReadStatus,
+		metricSecondsStale,
+	}
+
 	portPathRE = regexp.MustCompile(`\d+/\d+`)
 )
 
 // Register adds tsmon callbacks to set android metrics.
 func Register() {
 	tsmon.RegisterCallback(func(c context.Context) {
+		// Reset all metrics so that a device that goes missing doesn't get its
+		// last data points persisted.
+		// TODO(crbug.com/706912): Use a GlobalCallback instead.
+		state := tsmon.GetState(c)
+		for _, m := range allMetrics {
+			state.S.Reset(c, m)
+		}
+
 		usr, err := user.Current()
 		if err != nil {
 			logging.Errorf(c, "Failed to fetch current user: %s", err)
