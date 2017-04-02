@@ -7,6 +7,7 @@ package main
 import (
 	"bytes"
 	"context"
+	"fmt"
 	"io/ioutil"
 	"os"
 	"os/exec"
@@ -53,6 +54,7 @@ func gitOutput(c context.Context, workdir string, args ...string) string {
 	cmd := git(c, workdir, args...)
 	buf := &bytes.Buffer{}
 	cmd.Stdout = buf
+	fmt.Println(">>>>>>>>>>>>", cmd.Path, cmd.Args)
 	So(cmd.Run(), ShouldBeNil)
 	return buf.String()
 }
