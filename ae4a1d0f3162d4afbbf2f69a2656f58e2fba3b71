@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "c15c0df9_0b90950f",
+        "filename": "appengine/findit/util_scripts/crash_queries/crash_iterator.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1143925
+      },
+      "writtenOn": "2017-04-03T19:57:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "78b7693b_c745505f",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 6
+      },
+      "revId": "ae4a1d0f3162d4afbbf2f69a2656f58e2fba3b71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "35a110c2_bf385e66",
         "filename": "appengine/findit/util_scripts/crash_queries/crash_printer/print-crash.py",
         "patchSetId": 4
@@ -36,6 +60,30 @@
       "writtenOn": "2017-04-03T19:38:33Z",
       "side": 1,
       "message": "empty line as in testset_updator.py and update-testset? Is this a different kind of lib?",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 11
+      },
+      "revId": "ae4a1d0f3162d4afbbf2f69a2656f58e2fba3b71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c8fd3658_24fb5233",
+        "filename": "appengine/findit/util_scripts/crash_queries/crash_printer/print-crash.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1143925
+      },
+      "writtenOn": "2017-04-03T19:57:00Z",
+      "side": 1,
+      "message": "both testset_updator.py and update-testset have script_util.SetUpSystemPaths(), it is used to insert necessary paths to sys.path to make sure the script run properly.",
+      "parentUuid": "35a110c2_bf385e66",
       "range": {
         "startLine": 16,
         "startChar": 0,
