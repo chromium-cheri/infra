@@ -16,6 +16,24 @@
       "revId": "0f776b44944c9570296746dc3a5b3c3ef244b09b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fe7b5249_030569d0",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/elements/som-extension-build-failure/som-extension-build-failure.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-04-03T21:40:06Z",
+      "side": 1,
+      "message": "chanli@, we should only show messages on Chromium tree if this is not the case yet.\n\nI also updated the bug as well for a more detailed explanation.",
+      "parentUuid": "c8a20fbe_3dd439f0",
+      "revId": "0f776b44944c9570296746dc3a5b3c3ef244b09b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
