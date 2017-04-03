@@ -164,6 +164,13 @@
             </strong>
             <br>
           </template>
+          <template is="dom-if" if="[[_finditNotSupport(extension)]]">
+            <img src="/images/findit.png" alt="findit" title="findit" height="20" width="20">
+            <strong class="suspect-cl-results">
+              Not supported by Findit.
+            </strong>
+            <br>
+          </template>
           <template is="dom-if" if="[[_haveSuspectCLs(extension)]]">
             <template is="dom-repeat" items="[[_suspectedCls]]" as="cl">
               <template is="dom-if" if="[[_haveRevertCL(cl)]]">
