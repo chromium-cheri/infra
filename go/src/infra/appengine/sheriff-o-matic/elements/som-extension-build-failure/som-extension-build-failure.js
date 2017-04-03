@@ -58,11 +58,15 @@
     },
 
     _finditIsRunning: function(extension) {
-      return extension && extension.findit_url && !extension.is_finished && !extension.has_findings;
+      return extension && extension.findit_url && !extension.suspected_cls && !extension.is_finished && !extension.has_findings;
     },
 
     _finditHasNoResult: function(extension) {
-      return extension && extension.is_finished && !extension.has_findings;
+      return extension && !extension.suspected_cls && extension.is_finished && !extension.has_findings;
+    },
+
+    _finditNotSupport: function(extension) {
+      return extension && !extension.suspected_cls && extension.hasOwnProperty('is_supported') && !extension.is_supported;
     },
 
     _finditApproach: function(cl) {
