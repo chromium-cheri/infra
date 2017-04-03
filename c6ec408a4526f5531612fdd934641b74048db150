@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "3e736749_9bd5815c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1167775
+      },
+      "writtenOn": "2017-04-03T21:21:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ad9acc86_f732ec3a",
+      "revId": "c6ec408a4526f5531612fdd934641b74048db150",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "78c72745_560eba0a",
         "filename": "go/src/infra/appengine/dashboard/backend/dataservice.go",
         "patchSetId": 8
@@ -30,6 +48,30 @@
       "writtenOn": "2017-04-03T18:51:43Z",
       "side": 1,
       "message": "Why are you aliasing this? What are the naming conflicts?",
+      "range": {
+        "startLine": 8,
+        "startChar": 1,
+        "endLine": 8,
+        "endChar": 3
+      },
+      "revId": "c6ec408a4526f5531612fdd934641b74048db150",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a2f9a350_a7025b04",
+        "filename": "go/src/infra/appengine/dashboard/backend/dataservice.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1167775
+      },
+      "writtenOn": "2017-04-03T21:21:45Z",
+      "side": 1,
+      "message": "no naming conflict. removed alias here and in dataservice_test.go",
+      "parentUuid": "78c72745_560eba0a",
       "range": {
         "startLine": 8,
         "startChar": 1,
@@ -59,6 +101,24 @@
     },
     {
       "key": {
+        "uuid": "b2605c08_4e8b8f2e",
+        "filename": "go/src/infra/appengine/dashboard/backend/dataservice.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1167775
+      },
+      "writtenOn": "2017-04-03T21:21:45Z",
+      "side": 1,
+      "message": "these were moved from dashboard.go to here. They\u0027re not repeated anywhere else in the code.",
+      "parentUuid": "9ac4479e_70997a03",
+      "revId": "c6ec408a4526f5531612fdd934641b74048db150",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "80a07406_cbed1e04",
         "filename": "go/src/infra/appengine/dashboard/backend/dataservice.go",
         "patchSetId": 8
@@ -70,6 +130,24 @@
       "writtenOn": "2017-04-03T19:18:38Z",
       "side": 1,
       "message": "Long line",
+      "revId": "c6ec408a4526f5531612fdd934641b74048db150",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "71b84fdd_f4757e31",
+        "filename": "go/src/infra/appengine/dashboard/backend/dataservice.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1167775
+      },
+      "writtenOn": "2017-04-03T21:21:45Z",
+      "side": 1,
+      "message": "I\u0027d rather not break this up.",
+      "parentUuid": "80a07406_cbed1e04",
       "revId": "c6ec408a4526f5531612fdd934641b74048db150",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -93,6 +171,24 @@
     },
     {
       "key": {
+        "uuid": "f9c18614_6eadfec2",
+        "filename": "go/src/infra/appengine/dashboard/backend/dataservice.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1167775
+      },
+      "writtenOn": "2017-04-03T21:21:45Z",
+      "side": 1,
+      "message": "returning (incident, err) instead.",
+      "parentUuid": "023bb8c1_c5297d7c",
+      "revId": "c6ec408a4526f5531612fdd934641b74048db150",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "82be4c57_311acda8",
         "filename": "go/src/infra/appengine/dashboard/backend/dataservice.go",
         "patchSetId": 8
@@ -104,6 +200,24 @@
       "writtenOn": "2017-04-03T19:18:38Z",
       "side": 1,
       "message": "Long line",
+      "revId": "c6ec408a4526f5531612fdd934641b74048db150",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3c2f528e_88b0a9de",
+        "filename": "go/src/infra/appengine/dashboard/backend/dataservice.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1167775
+      },
+      "writtenOn": "2017-04-03T21:21:45Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "82be4c57_311acda8",
       "revId": "c6ec408a4526f5531612fdd934641b74048db150",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -133,6 +247,30 @@
     },
     {
       "key": {
+        "uuid": "7b4c468c_1a34cb29",
+        "filename": "go/src/infra/appengine/dashboard/backend/dataservice_test.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1167775
+      },
+      "writtenOn": "2017-04-03T21:21:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f55c388f_219bad58",
+      "range": {
+        "startLine": 39,
+        "startChar": 1,
+        "endLine": 39,
+        "endChar": 8
+      },
+      "revId": "c6ec408a4526f5531612fdd934641b74048db150",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dce74c86_02c7e54e",
         "filename": "go/src/infra/appengine/dashboard/backend/dataservice_test.go",
         "patchSetId": 8
@@ -147,6 +285,24 @@
       "revId": "c6ec408a4526f5531612fdd934641b74048db150",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a9c3806e_93d85abb",
+        "filename": "go/src/infra/appengine/dashboard/backend/dataservice_test.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1167775
+      },
+      "writtenOn": "2017-04-03T21:21:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dce74c86_02c7e54e",
+      "revId": "c6ec408a4526f5531612fdd934641b74048db150",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
