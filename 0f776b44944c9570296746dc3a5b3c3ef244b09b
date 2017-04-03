@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c8a20fbe_3dd439f0",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/elements/som-extension-build-failure/som-extension-build-failure.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2017-04-03T21:29:44Z",
+      "side": 1,
+      "message": "I don\u0027t know it\u0027s good for information density to show this message. Won\u0027t it appear on every alert for some trees, creating lots of visual noise?",
+      "revId": "0f776b44944c9570296746dc3a5b3c3ef244b09b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
