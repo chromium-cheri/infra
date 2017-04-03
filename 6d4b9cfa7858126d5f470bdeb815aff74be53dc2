@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1ef7b958_abb87f2c",
+        "filename": "go/src/infra/tools/kitchen/cook.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2017-04-03T18:13:51Z",
+      "side": 1,
+      "message": "We should also set $MAC_CHROMIUM_TMPDIR on OS X: https://chromiumcodereview.appspot.com/2770753006/#",
+      "revId": "6d4b9cfa7858126d5f470bdeb815aff74be53dc2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
