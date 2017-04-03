@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "0d130d22_6a9aa714",
+        "filename": "appengine/findit/crash/findit_for_chromecrash.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1143925
+      },
+      "writtenOn": "2017-04-03T18:28:22Z",
+      "side": 1,
+      "message": "Yes, I should break it into another cl. Will separate it next time even it\u0027s only one line change.",
+      "parentUuid": "50d9e7f3_767be46b",
+      "revId": "a755cb066690f63704060914afc88b302eff1cde",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a62b8a77_8e18a1a7",
         "filename": "appengine/findit/crash/loglinear/changelist_classifier.py",
         "patchSetId": 2
@@ -30,6 +48,24 @@
       "writtenOn": "2017-03-31T22:10:42Z",
       "side": 1,
       "message": "It\u0027s fine to land the CL regardless, but out of curiosity have you tried any other values here?\n\nEventually I\u0027d like to try to filter out some of the noise more aggressively since I\u0027m not sure how many people are actually looking at the results after the first. If they are, and are making informed decisions based on this, maybe it won\u0027t matter.",
+      "revId": "a755cb066690f63704060914afc88b302eff1cde",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5ca9ce53_eff86fa7",
+        "filename": "appengine/findit/crash/loglinear/changelist_classifier.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1143925
+      },
+      "writtenOn": "2017-04-03T18:28:22Z",
+      "side": 1,
+      "message": "I didn\u0027t try number higher than 0.5, jut tried 0.3, it didn\u0027t play out well. \n\nWe can try other numbers later if the feedback says there is too much noise.",
+      "parentUuid": "a62b8a77_8e18a1a7",
       "revId": "a755cb066690f63704060914afc88b302eff1cde",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "159eec88_e8e957e6",
+        "filename": "appengine/findit/crash/loglinear/feature.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1143925
+      },
+      "writtenOn": "2017-04-03T18:28:22Z",
+      "side": 1,
+      "message": "The purpose is to make the reason as meta dict, so I can filter out the reasons of those 0.0 features. \n\nBut I found out using a plain dict is a better way and we don\u0027t need reason to be a meta dict. Sorry about the confusion, deleted it.",
+      "parentUuid": "edb36e7d_5d5c9465",
+      "revId": "a755cb066690f63704060914afc88b302eff1cde",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f3e557d1_424e6058",
         "filename": "appengine/findit/crash/loglinear/feature.py",
         "patchSetId": 2
@@ -70,6 +124,24 @@
     },
     {
       "key": {
+        "uuid": "d2314bf0_7e437d8d",
+        "filename": "appengine/findit/crash/loglinear/feature.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1143925
+      },
+      "writtenOn": "2017-04-03T18:28:22Z",
+      "side": 1,
+      "message": "Changed back to use string. so this still applies :)",
+      "parentUuid": "f3e557d1_424e6058",
+      "revId": "a755cb066690f63704060914afc88b302eff1cde",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0c4cc880_3fa8f90b",
         "filename": "appengine/findit/crash/loglinear/model.py",
         "patchSetId": 2
@@ -81,6 +153,24 @@
       "writtenOn": "2017-03-31T22:10:42Z",
       "side": 1,
       "message": "Please remove these before landing.",
+      "revId": "a755cb066690f63704060914afc88b302eff1cde",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aca0b1e5_ae01baf0",
+        "filename": "appengine/findit/crash/loglinear/model.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1143925
+      },
+      "writtenOn": "2017-04-03T18:28:22Z",
+      "side": 1,
+      "message": "Oops, done.",
+      "parentUuid": "0c4cc880_3fa8f90b",
       "revId": "a755cb066690f63704060914afc88b302eff1cde",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
