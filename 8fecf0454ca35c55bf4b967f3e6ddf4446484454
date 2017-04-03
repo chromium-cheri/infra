@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b9210aaf_68ac66d2",
+        "filename": "appengine/findit/util_scripts/crash_queries/crash_printer/print-crash.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1184860
+      },
+      "writtenOn": "2017-04-03T20:27:25Z",
+      "side": 1,
+      "message": "nit: shall we add an empty line here before \"from crash_queries.crash_printer import crash_printer\"? Or removes empty lines 17 in testset_updator.py and line 17 in update-testset.py?",
+      "revId": "8fecf0454ca35c55bf4b967f3e6ddf4446484454",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
