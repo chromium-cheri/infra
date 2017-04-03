@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "78c72745_560eba0a",
+        "filename": "go/src/infra/appengine/dashboard/backend/dataservice.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1115495
+      },
+      "writtenOn": "2017-04-03T18:51:43Z",
+      "side": 1,
+      "message": "Why are you aliasing this? What are the naming conflicts?",
+      "range": {
+        "startLine": 8,
+        "startChar": 1,
+        "endLine": 8,
+        "endChar": 3
+      },
+      "revId": "c6ec408a4526f5531612fdd934641b74048db150",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
