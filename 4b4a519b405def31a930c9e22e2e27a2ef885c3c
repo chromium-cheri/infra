@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "5367aeb3_29bf508c",
+        "filename": "go/src/infra/appengine/dashboard/backend/dataservice.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1167775
+      },
+      "writtenOn": "2017-04-03T23:49:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3a3c7e64_759ccf21",
+      "range": {
+        "startLine": 15,
+        "startChar": 1,
+        "endLine": 15,
+        "endChar": 9
+      },
+      "revId": "4b4a519b405def31a930c9e22e2e27a2ef885c3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5362f1cb_b7d725a3",
         "filename": "go/src/infra/appengine/dashboard/backend/dataservice.go",
         "patchSetId": 11
@@ -45,6 +69,30 @@
       "revId": "4b4a519b405def31a930c9e22e2e27a2ef885c3c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f2d4747a_4125f1a7",
+        "filename": "go/src/infra/appengine/dashboard/backend/dataservice.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1167775
+      },
+      "writtenOn": "2017-04-03T23:49:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5362f1cb_b7d725a3",
+      "range": {
+        "startLine": 29,
+        "startChar": 12,
+        "endLine": 29,
+        "endChar": 18
+      },
+      "revId": "4b4a519b405def31a930c9e22e2e27a2ef885c3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "c149613f_6df349a5",
+        "filename": "go/src/infra/appengine/dashboard/backend/dataservice.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1167775
+      },
+      "writtenOn": "2017-04-03T23:49:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "afd92192_13c54d3a",
+      "range": {
+        "startLine": 34,
+        "startChar": 45,
+        "endLine": 34,
+        "endChar": 78
+      },
+      "revId": "4b4a519b405def31a930c9e22e2e27a2ef885c3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8f7f6217_6a670d95",
         "filename": "go/src/infra/appengine/dashboard/backend/dataservice.go",
         "patchSetId": 11
@@ -91,6 +163,30 @@
       "revId": "4b4a519b405def31a930c9e22e2e27a2ef885c3c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "72ed3efd_6f62ca94",
+        "filename": "go/src/infra/appengine/dashboard/backend/dataservice.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1167775
+      },
+      "writtenOn": "2017-04-03T23:49:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8f7f6217_6a670d95",
+      "range": {
+        "startLine": 42,
+        "startChar": 0,
+        "endLine": 42,
+        "endChar": 65
+      },
+      "revId": "4b4a519b405def31a930c9e22e2e27a2ef885c3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "a5b632cf_ca930ebd",
+        "filename": "go/src/infra/appengine/dashboard/backend/dataservice.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1167775
+      },
+      "writtenOn": "2017-04-03T23:49:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7d7372ff_ae2dd3b5",
+      "range": {
+        "startLine": 43,
+        "startChar": 17,
+        "endLine": 43,
+        "endChar": 36
+      },
+      "revId": "4b4a519b405def31a930c9e22e2e27a2ef885c3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2468848b_4e040b84",
         "filename": "go/src/infra/appengine/dashboard/backend/dataservice.go",
         "patchSetId": 11
@@ -137,6 +257,30 @@
       "revId": "4b4a519b405def31a930c9e22e2e27a2ef885c3c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "45f9874d_b9ed6cff",
+        "filename": "go/src/infra/appengine/dashboard/backend/dataservice.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1167775
+      },
+      "writtenOn": "2017-04-03T23:49:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2468848b_4e040b84",
+      "range": {
+        "startLine": 45,
+        "startChar": 1,
+        "endLine": 46,
+        "endChar": 54
+      },
+      "revId": "4b4a519b405def31a930c9e22e2e27a2ef885c3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -163,6 +307,30 @@
     },
     {
       "key": {
+        "uuid": "e78aa32f_36a6de11",
+        "filename": "go/src/infra/appengine/dashboard/backend/dataservice.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1167775
+      },
+      "writtenOn": "2017-04-03T23:49:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c04a438d_81cb52ff",
+      "range": {
+        "startLine": 49,
+        "startChar": 9,
+        "endLine": 49,
+        "endChar": 15
+      },
+      "revId": "4b4a519b405def31a930c9e22e2e27a2ef885c3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e75625d4_ce9c507e",
         "filename": "go/src/infra/appengine/dashboard/backend/dataservice.go",
         "patchSetId": 11
@@ -174,6 +342,30 @@
       "writtenOn": "2017-04-03T22:08:22Z",
       "side": 1,
       "message": "the error handling here is odd. It ignores datastore errors !\u003d ErrNoSuchEntity. There are plenty of such errors (timeouts, \"Internal datastore error\" and so on). They usually should propagate to the top, and result in HTTP 500 reply.",
+      "range": {
+        "startLine": 54,
+        "startChar": 0,
+        "endLine": 61,
+        "endChar": 21
+      },
+      "revId": "4b4a519b405def31a930c9e22e2e27a2ef885c3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8a139483_5e57319a",
+        "filename": "go/src/infra/appengine/dashboard/backend/dataservice.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1167775
+      },
+      "writtenOn": "2017-04-03T23:49:20Z",
+      "side": 1,
+      "message": "It seems like the handling of other errors is addressed in the example code given in the above comment about using NewKey() instead of KeyForObjErr. \n\nWhen you say: \"They usually should propagate to the top, and result in HTTP 500 reply.\", is this an additional thing I have to do or does the above code take care of it by returning the non-ErrNoSuchEntity errors?",
+      "parentUuid": "e75625d4_ce9c507e",
       "range": {
         "startLine": 54,
         "startChar": 0,
@@ -209,6 +401,30 @@
     },
     {
       "key": {
+        "uuid": "36df9b9f_0e9ace99",
+        "filename": "go/src/infra/appengine/dashboard/backend/dataservice.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1167775
+      },
+      "writtenOn": "2017-04-03T23:49:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "27bee34e_013daaed",
+      "range": {
+        "startLine": 65,
+        "startChar": 5,
+        "endLine": 65,
+        "endChar": 15
+      },
+      "revId": "4b4a519b405def31a930c9e22e2e27a2ef885c3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "88cc4f81_73fa5a1a",
         "filename": "go/src/infra/appengine/dashboard/backend/dataservice_test.go",
         "patchSetId": 11
@@ -232,6 +448,30 @@
     },
     {
       "key": {
+        "uuid": "59c4ae48_523e9351",
+        "filename": "go/src/infra/appengine/dashboard/backend/dataservice_test.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1167775
+      },
+      "writtenOn": "2017-04-03T23:49:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "88cc4f81_73fa5a1a",
+      "range": {
+        "startLine": 8,
+        "startChar": 1,
+        "endLine": 8,
+        "endChar": 10
+      },
+      "revId": "4b4a519b405def31a930c9e22e2e27a2ef885c3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "52870ee4_f88cbded",
         "filename": "go/src/infra/appengine/dashboard/backend/dataservice_test.go",
         "patchSetId": 11
@@ -243,6 +483,30 @@
       "writtenOn": "2017-04-03T22:08:22Z",
       "side": 1,
       "message": "note: when your code start to really use this indexes, you\u0027ll need to declare them in frontend/index.yaml file (see https://cloud.google.com/appengine/docs/standard/go/config/indexconfig)",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 4
+      },
+      "revId": "4b4a519b405def31a930c9e22e2e27a2ef885c3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a7d9f7b4_feeeae4e",
+        "filename": "go/src/infra/appengine/dashboard/backend/dataservice_test.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1167775
+      },
+      "writtenOn": "2017-04-03T23:49:20Z",
+      "side": 1,
+      "message": "I created a frontend/index.yaml file with:\n\nindexes:\n\n# AUTOGENERATED \n\nThe docs say that the indexes would get automatically generated and added to index.yaml every time the app queries for a new struct. \nBut it was not clear to me whether or not adding \"# AUTOGENERATED\" is something I should do.",
+      "parentUuid": "52870ee4_f88cbded",
       "range": {
         "startLine": 20,
         "startChar": 0,
@@ -278,6 +542,30 @@
     },
     {
       "key": {
+        "uuid": "f90d56e9_931d7c4a",
+        "filename": "go/src/infra/appengine/dashboard/frontend/dashboard.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1167775
+      },
+      "writtenOn": "2017-04-03T23:49:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fd31be1a_e5df16a6",
+      "range": {
+        "startLine": 8,
+        "startChar": 1,
+        "endLine": 8,
+        "endChar": 36
+      },
+      "revId": "4b4a519b405def31a930c9e22e2e27a2ef885c3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3b9096b6_986081bb",
         "filename": "go/src/infra/appengine/dashboard/frontend/dashboard.go",
         "patchSetId": 11
@@ -289,6 +577,30 @@
       "writtenOn": "2017-04-03T22:08:22Z",
       "side": 1,
       "message": "do we really need authentication? Does dashboard have pages not accessible publicly?",
+      "range": {
+        "startLine": 28,
+        "startChar": 2,
+        "endLine": 28,
+        "endChar": 49
+      },
+      "revId": "4b4a519b405def31a930c9e22e2e27a2ef885c3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "88f762a7_3e34d200",
+        "filename": "go/src/infra/appengine/dashboard/frontend/dashboard.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1167775
+      },
+      "writtenOn": "2017-04-03T23:49:20Z",
+      "side": 1,
+      "message": "Possibly, in the future. I can remove for now.",
+      "parentUuid": "3b9096b6_986081bb",
       "range": {
         "startLine": 28,
         "startChar": 2,
