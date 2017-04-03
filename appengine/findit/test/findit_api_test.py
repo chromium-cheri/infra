@@ -61,22 +61,42 @@ class FinditApiTest(testing.EndpointsTestCase):
     self.assertEqual(expected_results, response.json_body.get('results', []))
 
   def testMasterIsNotSupported(self):
+    master_name = 'm'
+    builder_name = 'b'
+    build_number = 1
+
+    master_url = 'https://build.chromium.org/p/%s' % master_name
     builds = {
         'builds': [
             {
-                'master_url': 'https://build.chromium.org/p/a',
-                'builder_name': 'a',
-                'build_number': 1
+                'master_url': master_url,
+                'builder_name': builder_name,
+                'build_number': build_number,
+                'failed_steps': ['a']
             }
         ]
     }
-    expected_results = []
 
     self._MockMasterIsSupported(supported=False)
 
+    expected_results = [
+        {
+            'master_url': master_url,
+            'builder_name': builder_name,
+            'build_number': build_number,
+            'step_name': 'a',
+            'analysis_approach': 'HEURISTIC',
+            'is_sub_test': False,
+            'is_flaky_test': False,
+            'has_findings': False,
+            'is_finished': True,
+            'is_supported': False,
+        }
+    ]
+
     response = self.call_api('AnalyzeBuildFailures', body=builds)
     self.assertEqual(200, response.status_int)
-    self.assertEqual(expected_results, response.json_body.get('results', []))
+    self.assertEqual(expected_results, response.json_body['results'])
 
   def testNothingIsReturnedWhenNoAnalysisWasRun(self):
     master_name = 'm'
@@ -230,7 +250,8 @@ class FinditApiTest(testing.EndpointsTestCase):
             'try_job_status': 'FINISHED',
             'is_flaky_test': False,
             'has_findings': True,
-            'is_finished': True
+            'is_finished': True,
+            'is_supported': True,
         },
         {
             'master_url': master_url,
@@ -241,7 +262,8 @@ class FinditApiTest(testing.EndpointsTestCase):
             'analysis_approach': 'HEURISTIC',
             'is_flaky_test': False,
             'has_findings': False,
-            'is_finished': False
+            'is_finished': False,
+            'is_supported': True,
         },
     ]
 
@@ -298,7 +320,8 @@ class FinditApiTest(testing.EndpointsTestCase):
             'try_job_status': 'FINISHED',
             'is_flaky_test': False,
             'has_findings': False,
-            'is_finished': True
+            'is_finished': True,
+            'is_supported': True,
         }
     ]
 
@@ -387,7 +410,8 @@ class FinditApiTest(testing.EndpointsTestCase):
             'is_flaky_test': False,
             'try_job_status': 'FINISHED',
             'has_findings': True,
-            'is_finished': True
+            'is_finished': True,
+            'is_supported': True,
         }
     ]
 
@@ -479,7 +503,8 @@ class FinditApiTest(testing.EndpointsTestCase):
             'is_flaky_test': False,
             'try_job_status': 'FINISHED',
             'has_findings': True,
-            'is_finished': True
+            'is_finished': True,
+            'is_supported': True,
         }
     ]
 
@@ -559,7 +584,8 @@ class FinditApiTest(testing.EndpointsTestCase):
             'is_flaky_test': False,
             'try_job_status': 'RUNNING',
             'has_findings': True,
-            'is_finished': False
+            'is_finished': False,
+            'is_supported': True,
         }
     ]
 
@@ -648,7 +674,8 @@ class FinditApiTest(testing.EndpointsTestCase):
             'is_flaky_test': True,
             'try_job_status': 'FINISHED',
             'has_findings': True,
-            'is_finished': True
+            'is_finished': True,
+            'is_supported': True,
         },
         {
             'master_url': master_url,
@@ -662,7 +689,8 @@ class FinditApiTest(testing.EndpointsTestCase):
             'is_flaky_test': True,
             'try_job_status': 'FINISHED',
             'has_findings': True,
-            'is_finished': True
+            'is_finished': True,
+            'is_supported': True,
         }
     ]
 
@@ -904,7 +932,8 @@ class FinditApiTest(testing.EndpointsTestCase):
             'is_flaky_test': False,
             'try_job_status': 'FINISHED',
             'has_findings': True,
-            'is_finished': True
+            'is_finished': True,
+            'is_supported': True,
         },
         {
             'master_url': master_url,
@@ -926,7 +955,8 @@ class FinditApiTest(testing.EndpointsTestCase):
             'is_flaky_test': False,
             'try_job_status': 'FINISHED',
             'has_findings': True,
-            'is_finished': True
+            'is_finished': True,
+            'is_supported': True,
         },
         {
             'master_url': master_url,
@@ -948,7 +978,8 @@ class FinditApiTest(testing.EndpointsTestCase):
             'is_flaky_test': False,
             'try_job_status': 'FINISHED',
             'has_findings': True,
-            'is_finished': True
+            'is_finished': True,
+            'is_supported': True,
         },
         {
             'master_url': master_url,
@@ -972,7 +1003,8 @@ class FinditApiTest(testing.EndpointsTestCase):
             'is_flaky_test': False,
             'try_job_status': 'FINISHED',
             'has_findings': True,
-            'is_finished': True
+            'is_finished': True,
+            'is_supported': True,
         }
     ]
 
@@ -1153,7 +1185,8 @@ class FinditApiTest(testing.EndpointsTestCase):
             'is_sub_test': False,
             'is_flaky_test': False,
             'has_findings': False,
-            'is_finished': False
+            'is_finished': False,
+            'is_supported': True,
         }
     ]
 
