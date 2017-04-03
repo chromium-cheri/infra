@@ -38,7 +38,8 @@
    If you are creating an internal master, you'll need to run
    `build_internal/scripts/tools/mastermap_internal.py` instead.
    Put the chosen ports into `builders.pyl` and regenerate the configuration.
-1. Add your new master to the list of masters in [build/tests/masters_test.py]:
+1. Add your new master to the list of masters in [build/tests/masters_test.py]
+   or [build_internal/tests/internal_masters_cfg.py] if internal:
    `'<master-name>': '<master-class-name>',`,
    so the master is included in presubmit checks.
 1. If you were provided with slaves, update builders.pyl.
