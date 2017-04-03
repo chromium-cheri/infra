@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "5bd70a29_0a29c066",
+        "filename": "appengine/findit/crash/loglinear/changelist_classifier.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1184860
+      },
+      "writtenOn": "2017-04-03T20:50:13Z",
+      "side": 1,
+      "message": "might be better if adding a comment about what is this threshold for?",
+      "revId": "602be16b7a1a41abc87a3cadf1e3479aefc141f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0dbe31c5_60a03f6c",
         "filename": "appengine/findit/crash/loglinear/changelist_features/top_frame_index.py",
         "patchSetId": 3
