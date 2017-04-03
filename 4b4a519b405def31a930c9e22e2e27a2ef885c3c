@@ -1,0 +1,303 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3a3c7e64_759ccf21",
+        "filename": "go/src/infra/appengine/dashboard/backend/dataservice.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2017-04-03T22:08:22Z",
+      "side": 1,
+      "message": "nit: make this symbol exported, since it\u0027s part of the API of this module. Also prefer typed int\u0027s for enum-like constants, i.e.\n\ntype Severity int\n\nconst (\n  SeverityRed    Severity \u003d 1\n  SeverityYellow Severity \u003d 2\n)\n\n(see also http://stackoverflow.com/a/14426447)\n\ntype ServiceIncident struct {\n  ...\n  Severity Severity\n}\n\nThis improves readability (one can tell possible values of Severity field by looking at the code), and compiler will complain if one tries to use \"wrong\" value for severity.",
+      "range": {
+        "startLine": 15,
+        "startChar": 1,
+        "endLine": 15,
+        "endChar": 9
+      },
+      "revId": "4b4a519b405def31a930c9e22e2e27a2ef885c3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5362f1cb_b7d725a3",
+        "filename": "go/src/infra/appengine/dashboard/backend/dataservice.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2017-04-03T22:08:22Z",
+      "side": 1,
+      "message": "use appropriate type (time.Time) and convert it to string only before displaying\n\nThat way we can support timezones, and do datastore queries that use time-ranges.",
+      "range": {
+        "startLine": 29,
+        "startChar": 12,
+        "endLine": 29,
+        "endChar": 18
+      },
+      "revId": "4b4a519b405def31a930c9e22e2e27a2ef885c3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "afd92192_13c54d3a",
+        "filename": "go/src/infra/appengine/dashboard/backend/dataservice.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2017-04-03T22:08:22Z",
+      "side": 1,
+      "message": "this is not correct, Service doesn\u0027t contain the list itself. You may mention that incidents are child entities though.",
+      "range": {
+        "startLine": 34,
+        "startChar": 45,
+        "endLine": 34,
+        "endChar": 78
+      },
+      "revId": "4b4a519b405def31a930c9e22e2e27a2ef885c3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8f7f6217_6a670d95",
+        "filename": "go/src/infra/appengine/dashboard/backend/dataservice.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2017-04-03T22:08:22Z",
+      "side": 1,
+      "message": "clarify what it returns if the incident is not found. One option is to return (nil, nil). So the full comment would be:\n\n// GetIncident gets the specified ServiceIncident from datastore.\n//\n// It returns (incident, nil) on success, (nil, nil) if such incident is not found\n// or (nil, err) on datastore errors.",
+      "range": {
+        "startLine": 42,
+        "startChar": 0,
+        "endLine": 42,
+        "endChar": 65
+      },
+      "revId": "4b4a519b405def31a930c9e22e2e27a2ef885c3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7d7372ff_ae2dd3b5",
+        "filename": "go/src/infra/appengine/dashboard/backend/dataservice.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2017-04-03T22:08:22Z",
+      "side": 1,
+      "message": "this is violation of layering: \u0027backend\u0027 module shouldn\u0027t be concerned with HTTP routing or other HTTP-related stuff (hidden inside router.Context). Make it accept \u0027context.Context\u0027 instead. This function doesn\u0027t use anything in the router.Context anyway:\n\nfunc GetIncident(c context.Context, id, serviceID string) (*ServiceIncident, error) {\n  ....\n}\n\n....\n\nincident, err :\u003d backend.GetIncident(ctx.Context, ....)\n\n(note also that I changed return type to be a pointer, that way it\u0027s easier to return (nil, err) on errors, instead of some unusable ServiceIncident{} struct).",
+      "range": {
+        "startLine": 43,
+        "startChar": 17,
+        "endLine": 43,
+        "endChar": 36
+      },
+      "revId": "4b4a519b405def31a930c9e22e2e27a2ef885c3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2468848b_4e040b84",
+        "filename": "go/src/infra/appengine/dashboard/backend/dataservice.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2017-04-03T22:08:22Z",
+      "side": 1,
+      "message": "use NewKey, it will be simpler: https://godoc.org/github.com/luci/gae/service/datastore#NewKey\n\nincident :\u003d ServiceIncident{\n  ID: id,\n  ServiceKey: datastore.NewKey(c, \"Service\", serviceID, 0, nil),\n}\nswitch err :\u003d datastore.Get(c, \u0026incident); {\n  case err \u003d\u003d nil:\n    return \u0026incident, nil\n  case err \u003d\u003d datastore.ErrNoSuchEntity:\n    return nil, nil\n  default:\n    return nil, err\n}",
+      "range": {
+        "startLine": 45,
+        "startChar": 1,
+        "endLine": 46,
+        "endChar": 54
+      },
+      "revId": "4b4a519b405def31a930c9e22e2e27a2ef885c3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c04a438d_81cb52ff",
+        "filename": "go/src/infra/appengine/dashboard/backend/dataservice.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2017-04-03T22:08:22Z",
+      "side": 1,
+      "message": "Errorf (here, and everywhere where errors are logged)",
+      "range": {
+        "startLine": 49,
+        "startChar": 9,
+        "endLine": 49,
+        "endChar": 15
+      },
+      "revId": "4b4a519b405def31a930c9e22e2e27a2ef885c3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e75625d4_ce9c507e",
+        "filename": "go/src/infra/appengine/dashboard/backend/dataservice.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2017-04-03T22:08:22Z",
+      "side": 1,
+      "message": "the error handling here is odd. It ignores datastore errors !\u003d ErrNoSuchEntity. There are plenty of such errors (timeouts, \"Internal datastore error\" and so on). They usually should propagate to the top, and result in HTTP 500 reply.",
+      "range": {
+        "startLine": 54,
+        "startChar": 0,
+        "endLine": 61,
+        "endChar": 21
+      },
+      "revId": "4b4a519b405def31a930c9e22e2e27a2ef885c3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "27bee34e_013daaed",
+        "filename": "go/src/infra/appengine/dashboard/backend/dataservice.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2017-04-03T22:08:22Z",
+      "side": 1,
+      "message": "same comments apply here",
+      "range": {
+        "startLine": 65,
+        "startChar": 5,
+        "endLine": 65,
+        "endChar": 15
+      },
+      "revId": "4b4a519b405def31a930c9e22e2e27a2ef885c3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "88cc4f81_73fa5a1a",
+        "filename": "go/src/infra/appengine/dashboard/backend/dataservice_test.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2017-04-03T22:08:22Z",
+      "side": 1,
+      "message": "please use \"golang.org/x/net/context\" instead for now (it is drop-in replacement)\n\nGAE doesn\u0027t support \"context\" package yet, so we prefer not to use it yet.",
+      "range": {
+        "startLine": 8,
+        "startChar": 1,
+        "endLine": 8,
+        "endChar": 10
+      },
+      "revId": "4b4a519b405def31a930c9e22e2e27a2ef885c3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "52870ee4_f88cbded",
+        "filename": "go/src/infra/appengine/dashboard/backend/dataservice_test.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2017-04-03T22:08:22Z",
+      "side": 1,
+      "message": "note: when your code start to really use this indexes, you\u0027ll need to declare them in frontend/index.yaml file (see https://cloud.google.com/appengine/docs/standard/go/config/indexconfig)",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 4
+      },
+      "revId": "4b4a519b405def31a930c9e22e2e27a2ef885c3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fd31be1a_e5df16a6",
+        "filename": "go/src/infra/appengine/dashboard/frontend/dashboard.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2017-04-03T22:08:22Z",
+      "side": 1,
+      "message": "nit: move this at the end of the imports list, in a separate block (this is \"local\" import, they are usually grouped together)\n\nimport (\n   \"net/http\"\n   ...\n\n   \"github.com/...\"\n   ...\n\n  \"infra/appengine/dashboard/backend\"\n)",
+      "range": {
+        "startLine": 8,
+        "startChar": 1,
+        "endLine": 8,
+        "endChar": 36
+      },
+      "revId": "4b4a519b405def31a930c9e22e2e27a2ef885c3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3b9096b6_986081bb",
+        "filename": "go/src/infra/appengine/dashboard/frontend/dashboard.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2017-04-03T22:08:22Z",
+      "side": 1,
+      "message": "do we really need authentication? Does dashboard have pages not accessible publicly?",
+      "range": {
+        "startLine": 28,
+        "startChar": 2,
+        "endLine": 28,
+        "endChar": 49
+      },
+      "revId": "4b4a519b405def31a930c9e22e2e27a2ef885c3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
