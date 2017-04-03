@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "59eb0173_0faf9a54",
+        "filename": "go/src/infra/tools/git/git.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2017-04-03T20:03:52Z",
+      "side": 1,
+      "message": "gitflags",
+      "revId": "43727f996ede3d094635a0009fdb8719a304c7ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dd06f45b_44594390",
+        "filename": "go/src/infra/tools/git/git.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2017-04-03T20:03:52Z",
+      "side": 1,
+      "message": "pathological case: what if arg \u003d\u003d \"\"?\n\nnon-pathological case: `git -c user.email\u003dbob@the.frog checkout ...`\n  subcommand will be \"user.email\u003dbob@the.frog\"",
+      "revId": "43727f996ede3d094635a0009fdb8719a304c7ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9dbbf505_99480779",
+        "filename": "go/src/infra/tools/git/git.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2017-04-03T20:03:52Z",
+      "side": 1,
+      "message": "if you get i, you could just set this equal to the rest of the args slice and return immediately",
+      "revId": "43727f996ede3d094635a0009fdb8719a304c7ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "afe3652a_27e0e5b9",
+        "filename": "go/src/infra/tools/git/git.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2017-04-03T20:03:52Z",
+      "side": 1,
+      "message": "PARSED!!!",
+      "revId": "43727f996ede3d094635a0009fdb8719a304c7ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "603f9222_41748316",
+        "filename": "go/src/infra/tools/git/git.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2017-04-03T20:03:52Z",
+      "side": 1,
+      "message": "why not just\n\n  stdoutPM :\u003d \u0026Monitor{gc.RetryList, \u0026trigger}\n  stderrPM :\u003d \u0026Monitor{gc.RetryList, \u0026trigger}\n\n?",
+      "revId": "43727f996ede3d094635a0009fdb8719a304c7ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
