@@ -34,6 +34,24 @@
       "revId": "0f776b44944c9570296746dc3a5b3c3ef244b09b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aa0e12ac_29e35ac2",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/elements/som-extension-build-failure/som-extension-build-failure.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-04-04T23:22:02Z",
+      "side": 1,
+      "message": "I have made changes on Findit API side to make sure No Findit result will be returned for trees except chromium tree.",
+      "parentUuid": "fe7b5249_030569d0",
+      "revId": "0f776b44944c9570296746dc3a5b3c3ef244b09b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
