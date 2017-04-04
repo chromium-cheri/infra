@@ -20,7 +20,7 @@
       },
       _hideNotice: {
         type: Boolean,
-        computed: '_computeHideNotice(_hasStatusApp, _isClosed, _hasError)',
+        computed: '_computeHideNotice(_hasStatusApp, _hasError)',
         value: true,
       },
       _statusApps: {
@@ -30,6 +30,10 @@
           'chromiumos': 'https://chromiumos-status.appspot.com',
           'trooper': 'https://infra-status.appspot.com/',
         },
+      },
+      _statusClass: {
+        type: String,
+        computed: '_computeStatusClass(_isClosed)',
       },
       _statusErrorJson: Object,
       _statusJson: Object,
@@ -65,7 +69,7 @@
       if (!this._hasStatusApp) {
         return;
       }
-      this.$.treeStatus.generateRequest();
+      this.$.treeStatusAjax.generateRequest();
     },
 
     _computeHasError: function(hasStatusApp, json) {
@@ -76,8 +80,12 @@
       return tree in statusApps;
     },
 
-    _computeHideNotice: function(hasStatusApp, isClosed, hasError) {
-      return !hasStatusApp || !isClosed || hasError;
+    _computeStatusClass: function(isClosed) {
+      return isClosed ? 'closed' : 'open';
+    },
+
+    _computeHideNotice: function(hasStatusApp, hasError) {
+      return !hasStatusApp || hasError;
     },
 
     _computeStatusUrl: function(tree, statusApps) {
