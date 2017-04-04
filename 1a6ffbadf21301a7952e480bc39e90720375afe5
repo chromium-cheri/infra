@@ -16,6 +16,24 @@
       "revId": "1a6ffbadf21301a7952e480bc39e90720375afe5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9f00dced_eb426cd4",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/elements/som-tree-status/som-tree-status.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2017-04-04T22:49:35Z",
+      "side": 1,
+      "message": "Great idea! I changed this and also added maintenance. Also, this allowed simplifying things so that instead of having a separate statusClass variable, I can just have CSS classes mapped to the status texts.",
+      "parentUuid": "c7d9eb32_71cefaa0",
+      "revId": "1a6ffbadf21301a7952e480bc39e90720375afe5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
