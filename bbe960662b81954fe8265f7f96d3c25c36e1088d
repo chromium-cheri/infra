@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "7700b5bb_44f3be0c",
+        "filename": "go/src/infra/appengine/dashboard/backend/dataservice.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2017-04-04T17:21:24Z",
+      "side": 1,
+      "message": "just noticed this field now: it isn\u0027t necessary, we should be using datastore ancestor query to grab all ServiceIncident that have given Service as a parent.\n\n(in a separate CL)",
+      "range": {
+        "startLine": 45,
+        "startChar": 1,
+        "endLine": 45,
+        "endChar": 21
+      },
+      "revId": "bbe960662b81954fe8265f7f96d3c25c36e1088d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "6e2c18cb_cc1635e1",
         "filename": "go/src/infra/appengine/dashboard/backend/dataservice.go",
         "patchSetId": 14
