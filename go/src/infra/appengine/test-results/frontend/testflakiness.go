@@ -69,6 +69,24 @@ const flakesQuery = `
   LIMIT
     1000;`
 
+// TODO(sergiyb): Implement logdog_url and change milo_url to build_url.
+const flakyBuildsQuery = `
+  SELECT
+    milo_url,
+    'not-implemented' as logdog_url
+  FROM
+    chrome_infra.recent_flaky_test_failures
+  WHERE
+    test_name = @testname`
+
+// TODO(sergiyb): Implement query.
+const falseRejectionBuildsQuery = `
+  SELECT
+    'passed-milo-url' as passed_milo_url,
+    'passed-logdog-url' as passed_logdog_url,
+    'failed-milo-url' as failed_milo_url,
+    'failed-logdog-url' as failed_logdog_url;`
+
 // Set 50 second timeout for the BigQuery queries, which leaves 10 seconds for
 // overhead before HTTP timeout. The query will actually continue to run after
 // the timeout and we wait for results in a loop.
@@ -118,10 +136,22 @@ type FlakinessListItem struct {
 	CQFalseRejections  uint64  `json:"cq_false_rejections"`
 }
 
+type FlakyBuild struct {
+	BuildURL  string `json:"build_url"`
+	LogDogURL string `json:"logdog_url"`
+}
+
+type FalseRejectionBuild struct {
+	PassedBuildURL  string `json:"passed_build_url"`
+	PassedLogdogURL string `json:"passed_logdog_url"`
+	FailedBuildURL  string `json:"failed_build_url"`
+	FailedLogdogURL string `json:"failed_logdog_url"`
+}
+
 // FlakyTestDetails represents detailed information about a flaky test.
 type FlakyTestDetails struct {
-	FlakyBuilds  []string `json:"flaky_builds"`
-	FailedBuilds []string `json:"failed_builds"`
+	FlakyBuilds          []FlakyBuild          `json:"flaky_builds"`
+	FalseRejectionBuilds []FalseRejectionBuild `json:"failed_builds"`
 }
 
 // Group represents infromation about flakiness of a group of tests.
@@ -254,9 +284,111 @@ func getFlakinessList(ctx context.Context, bq *bigquery.Service, group Group) ([
 	return data, nil
 }
 
+func getFlakyBuildsForTest(ctx context.Context, bq *bigquery.Service, test string) ([]FlakyBuild, error) {
+	queryParams := []*bigquery.QueryParameter{
+		{
+			Name:           "testname",
+			ParameterType:  &bigquery.QueryParameterType{Type: "STRING"},
+			ParameterValue: &bigquery.QueryParameterValue{Value: test},
+		},
+	}
+
+	rows, err := executeBQQuery(ctx, bq, flakyBuildsQuery, queryParams)
+	if err != nil {
+		return nil, errors.Annotate(err).Reason("failed to execute query").Err()
+	}
+
+	flakyBuilds := make([]FlakyBuild, 0, len(rows))
+	for _, row := range rows {
+		miloURL, ok := row.F[0].V.(string)
+		if !ok {
+			return nil, errors.New("query returned non-string milo_url column")
+		}
+
+		logdogURL, ok := row.F[1].V.(string)
+		if !ok {
+			return nil, errors.New("query returned non-string logdog_url column")
+		}
+
+		flakyBuilds = append(flakyBuilds, FlakyBuild{
+			BuildURL:  miloURL,
+			LogDogURL: logdogURL,
+		})
+	}
+
+	return flakyBuilds, nil
+}
+
+func getCQFalseRejectionBuildsForTest(ctx context.Context, bq *bigquery.Service, test string) ([]FalseRejectionBuild, error) {
+	queryParams := []*bigquery.QueryParameter{
+		{
+			Name:           "testname",
+			ParameterType:  &bigquery.QueryParameterType{Type: "STRING"},
+			ParameterValue: &bigquery.QueryParameterValue{Value: test},
+		},
+	}
+
+	rows, err := executeBQQuery(ctx, bq, falseRejectionBuildsQuery, queryParams)
+	if err != nil {
+		return nil, errors.Annotate(err).Reason("failed to execute query").Err()
+	}
+
+	falseRejectionBuilds := make([]FalseRejectionBuild, 0, len(rows))
+	for _, row := range rows {
+		passedMiloURL, ok := row.F[0].V.(string)
+		if !ok {
+			return nil, errors.New("query returned non-string passed_milo_url column")
+		}
+
+		passedLogdogURL, ok := row.F[1].V.(string)
+		if !ok {
+			return nil, errors.New("query returned non-string passed_logdog_url column")
+		}
+
+		failedMiloURL, ok := row.F[2].V.(string)
+		if !ok {
+			return nil, errors.New("query returned non-string failed_milo_url column")
+		}
+
+		failedLogdogURL, ok := row.F[3].V.(string)
+		if !ok {
+			return nil, errors.New("query returned non-string failed_logdog_url column")
+		}
+
+		falseRejectionBuilds = append(falseRejectionBuilds, FalseRejectionBuild{
+			PassedBuildURL:  passedMiloURL,
+			PassedLogdogURL: passedLogdogURL,
+			FailedBuildURL:  failedMiloURL,
+			FailedLogdogURL: failedLogdogURL,
+		})
+	}
+
+	return falseRejectionBuilds, nil
+}
+
 func getFlakinessData(aeCtx context.Context, bq *bigquery.Service, test string) (*FlakyTestDetails, error) {
-	// TODO(sergiyb): Implement this function.
-	return nil, errors.New("Not implemented")
+	var flakyBuilds []FlakyBuild
+	var falseRejectionBuilds []FalseRejectionBuild
+	var g errgroup.Group
+
+	g.Go(func() (err error) {
+		flakyBuilds, err = getFlakyBuildsForTest(aeCtx, bq, test)
+		return
+	})
+
+	g.Go(func() (err error) {
+		falseRejectionBuilds, err = getCQFalseRejectionBuildsForTest(aeCtx, bq, test)
+		return
+	})
+
+	if err := g.Wait(); err != nil {
+		return &FlakyTestDetails{}, err
+	}
+
+	return &FlakyTestDetails{
+		FlakyBuilds:          flakyBuilds,
+		FalseRejectionBuilds: falseRejectionBuilds,
+	}, nil
 }
 
 func testFlakinessDataHandler(ctx *router.Context) {
