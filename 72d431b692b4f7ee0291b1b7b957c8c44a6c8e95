@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "b3379cde_691a0c0f",
+        "filename": "appengine/findit/waterfall/monitor_try_job_pipeline.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-04-04T21:34:19Z",
+      "side": 1,
+      "message": "Oh, right!\n\nI knew I was forgetting something.",
+      "parentUuid": "c08b2c5c_a80e4246",
+      "range": {
+        "startLine": 250,
+        "startChar": 4,
+        "endLine": 250,
+        "endChar": 29
+      },
+      "revId": "72d431b692b4f7ee0291b1b7b957c8c44a6c8e95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "fc93d6d1_f7e49a76",
         "filename": "appengine/findit/waterfall/monitor_try_job_pipeline.py",
         "patchSetId": 1
@@ -72,6 +96,30 @@
     },
     {
       "key": {
+        "uuid": "00b813fa_c73c4136",
+        "filename": "appengine/findit/waterfall/monitor_try_job_pipeline.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 335,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-04-04T21:34:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0145b36f_095eb796",
+      "range": {
+        "startLine": 334,
+        "startChar": 25,
+        "endLine": 335,
+        "endChar": 57
+      },
+      "revId": "72d431b692b4f7ee0291b1b7b957c8c44a6c8e95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0dadeca6_d4d71106",
         "filename": "appengine/findit/waterfall/monitor_try_job_pipeline.py",
         "patchSetId": 1
@@ -92,6 +140,30 @@
       "revId": "72d431b692b4f7ee0291b1b7b957c8c44a6c8e95",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1c962616_bf025ae0",
+        "filename": "appengine/findit/waterfall/monitor_try_job_pipeline.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 340,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-04-04T21:34:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0dadeca6_d4d71106",
+      "range": {
+        "startLine": 340,
+        "startChar": 2,
+        "endLine": 340,
+        "endChar": 38
+      },
+      "revId": "72d431b692b4f7ee0291b1b7b957c8c44a6c8e95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -118,6 +190,30 @@
     },
     {
       "key": {
+        "uuid": "b2569565_3785adc0",
+        "filename": "appengine/findit/waterfall/monitor_try_job_pipeline.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 344,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-04-04T21:34:19Z",
+      "side": 1,
+      "message": "I\u0027d expect the delete to fail with BadTaskStateError, but the documentation is not clear.",
+      "parentUuid": "c3c56fde_782438c5",
+      "range": {
+        "startLine": 343,
+        "startChar": 8,
+        "endLine": 344,
+        "endChar": 31
+      },
+      "revId": "72d431b692b4f7ee0291b1b7b957c8c44a6c8e95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "913b45dc_ec76ebf5",
         "filename": "appengine/findit/waterfall/monitor_try_job_pipeline.py",
         "patchSetId": 1
@@ -129,6 +225,30 @@
       "writtenOn": "2017-04-04T18:42:01Z",
       "side": 1,
       "message": "I think we also need to record here? In case the pipeline succeeds in retry?",
+      "range": {
+        "startLine": 404,
+        "startChar": 8,
+        "endLine": 404,
+        "endChar": 27
+      },
+      "revId": "72d431b692b4f7ee0291b1b7b957c8c44a6c8e95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6f8cc17e_b6a4a709",
+        "filename": "appengine/findit/waterfall/monitor_try_job_pipeline.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 404,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-04-04T21:34:19Z",
+      "side": 1,
+      "message": "These are done a few seconds in the future so these should go away on their own.",
+      "parentUuid": "913b45dc_ec76ebf5",
       "range": {
         "startLine": 404,
         "startChar": 8,
