@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "df5bb215_4c972ea7",
+        "filename": "go/src/infra/appengine/dashboard/backend/dataservice.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2017-04-04T00:12:13Z",
+      "side": 1,
+      "message": "logging this error is not helpful, because it is always ErrNoSuchEntity here. Consider logging \u0027id\u0027 and \u0027serviceID\u0027 instead.",
+      "range": {
+        "startLine": 61,
+        "startChar": 44,
+        "endLine": 61,
+        "endChar": 47
+      },
+      "revId": "971b397191ae5daade9618a03e682885119842c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "44b21366_047a3d6b",
+        "filename": "go/src/infra/appengine/dashboard/backend/dataservice_test.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2017-04-04T00:12:13Z",
+      "side": 1,
+      "message": "this actually looks quite complicated. Considering you have only two test cases, it will be simpler just to write all the checks directly, without using an array of expected outcomes, i.e.\n\ntestService :\u003d \u0026Service{...}\ndatastore.Put(ctx, testService)\n\nservice, err :\u003d GetService(ctx, testService.ID)\nif err !\u003d nil {\n  t.Errorf(....)\n}\nif !reflect.DeepEqual(testService, service) {\n  t.Errorf(...)\n}\n\nservice, err \u003d GetService(ctx, \"ghost\")\nif err !\u003d nil {\n  ...\n} \nif service !\u003d nil {\n  ...\n}\n\n\n----\n\nAnother option that we use almost everywhere is using https://github.com/smartystreets/goconvey library. You test would look like:\n\nfunc TestGetService(t *testing.T) {\n  ctx :\u003d newTestContext()\n\n  testService :\u003d \u0026Service{...}\n  datastore.Put(ctx, testService)\n\n  Convey(\"Existing entity\", t, func() {\n    service, err :\u003d GetService(ctx, testService.ID)\n    So(err, ShouldBeNil)\n    So(service, ShouldResemble, testService)\n  })\n\n  Convey(\"Missing entity\", t, func() {\n    service, err :\u003d GetService(ctx, testService.ID)\n    So(err, ShouldBeNil)\n    So(service, ShouldBeNil)\n  })\n}\n\n(see variety of existing tests for more examples, e.g. https://github.com/luci/luci-go/blob/master/appengine/gaeauth/server/session_test.go)\n\nMuch more readable and concise (though, a bit magical, but it\u0027s fast to get used to).",
+      "range": {
+        "startLine": 81,
+        "startChar": 1,
+        "endLine": 81,
+        "endChar": 38
+      },
+      "revId": "971b397191ae5daade9618a03e682885119842c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
