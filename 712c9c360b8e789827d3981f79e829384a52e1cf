@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7a616b21_c5d6927d",
+        "filename": "appengine/findit/libs/irc_client.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-04-04T18:07:15Z",
+      "side": 1,
+      "message": "As this is used only in Connect, make it private?",
+      "range": {
+        "startLine": 49,
+        "startChar": 6,
+        "endLine": 49,
+        "endChar": 17
+      },
+      "revId": "712c9c360b8e789827d3981f79e829384a52e1cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b64cf37c_d1ff789b",
+        "filename": "appengine/findit/libs/irc_client.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-04-04T18:07:15Z",
+      "side": 1,
+      "message": "Still not quite sure why this is needed? Mind an example?",
+      "range": {
+        "startLine": 65,
+        "startChar": 8,
+        "endLine": 65,
+        "endChar": 55
+      },
+      "revId": "712c9c360b8e789827d3981f79e829384a52e1cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8fceec63_fa16dde4",
+        "filename": "appengine/findit/libs/irc_client.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-04-04T18:07:15Z",
+      "side": 1,
+      "message": "Should this be updated too?",
+      "range": {
+        "startLine": 79,
+        "startChar": 30,
+        "endLine": 79,
+        "endChar": 39
+      },
+      "revId": "712c9c360b8e789827d3981f79e829384a52e1cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
