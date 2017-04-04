@@ -1,0 +1,123 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5adc2865_780b65d4",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/alerts.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2017-04-04T23:57:25Z",
+      "side": 1,
+      "message": "you can do this all on one line (some bad examples elsewhere in this file notwithstanding):\nif err \u003d json.Unmarshal(alertJSON.Contents, \u0026alertsSummary.Alerts[i]); err !\u003d nil {",
+      "revId": "41d15fb05426a7ad0c42837ec3e913ba3ea65564",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "28309101_c5eb563e",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/alerts.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2017-04-04T23:57:25Z",
+      "side": 1,
+      "message": "yeah ok. So you probably want to change this so that you can resolve multiple alerts in a single request.  Add repeated \"AlertID\" property to ResolveRequest struct.",
+      "revId": "41d15fb05426a7ad0c42837ec3e913ba3ea65564",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "26af6e99_90855bb4",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/alerts.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2017-04-04T23:57:25Z",
+      "side": 1,
+      "message": "do this xsrf check before decoding the request body. (I realize this may have been c\u0026p from elsewhere in our code, but we should fix it in those places too.)",
+      "revId": "41d15fb05426a7ad0c42837ec3e913ba3ea65564",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "049b44ef_9df5a23e",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/alerts.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 264,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2017-04-04T23:57:25Z",
+      "side": 1,
+      "message": "and iterate over resolveRequest.AlertIDs array to do this stuff below for each entry.  There may be a way to add all of the IDs to a single datastore query even, then just iterate over the results instead of making a new read query for each.",
+      "revId": "41d15fb05426a7ad0c42837ec3e913ba3ea65564",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b1bc6f8b_548cc76d",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/model.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2017-04-04T23:57:25Z",
+      "side": 1,
+      "message": "The existence of both AlertsJSON and AlertJSON (with identical comments) is confusing.  Can you rename this to something more CrOS-specific (CrOSAlertJSON?) to indicate more clearly when it should be used? We can generalize this for other trees later so that it becomes AlertJSON again, but for now I\u0027d like to keep the two cases more clearly separate.",
+      "revId": "41d15fb05426a7ad0c42837ec3e913ba3ea65564",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fcc67385_2a793197",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/model.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2017-04-04T23:57:25Z",
+      "side": 1,
+      "message": "Similarly, \"Revision\" is used extensively elsewhere in this code to refer to \"git revision\" specifically. Can you use something like CrOSAlertRevisionSummary or something similar?",
+      "revId": "41d15fb05426a7ad0c42837ec3e913ba3ea65564",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1add8b48_8435cb6a",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/model.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2017-04-04T23:57:25Z",
+      "side": 1,
+      "message": "add AlertIDs []string so you can resolve in bulk with a single request/txn",
+      "revId": "41d15fb05426a7ad0c42837ec3e913ba3ea65564",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

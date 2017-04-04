@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bbc767d8_859f7ba7",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/alerts.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2017-04-04T23:57:25Z",
+      "side": 0,
+      "message": "If I\u0027m not mistaken, removing this breaks other trees\u0027 queries.\n\nI\u0027d prefer we leave this function mostly the same, and write a conditional section that does the CrOS-specifics only when tree \u003d\u003d \"chromeos\".",
+      "revId": "d6d192f932c3b3224d1d6305d3ca8b67c19deb46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
