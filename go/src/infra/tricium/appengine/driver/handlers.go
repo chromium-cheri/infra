@@ -127,8 +127,13 @@ func pubsubPullHandler(ctx *router.Context) {
 		return
 	}
 
+	workflow, err := wp.ReadWorkflowForRun(c, req.RunId)
+	if err != nil {
+		return fmt.Errorf("failed to read workflow config: %v", err)
+	}
+
 	// TODO(emso): compose from info.AppID(c), always use tricium-dev for devserver.
-	topic := "projects/tricium-dev/topics/worker-completion"
+	topic := workflow.WorkerTopic
 	sub := "projects/tricium-dev/subscriptions/workstation-subscriber"
 
 	transport, err := auth.GetRPCTransport(c, auth.AsSelf, auth.WithScopes(pubsub.PubsubScope))

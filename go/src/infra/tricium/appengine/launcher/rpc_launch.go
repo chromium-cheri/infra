@@ -6,14 +6,20 @@ package launcher
 
 import (
 	"fmt"
+	"net/http"
+	"os"
 
 	"github.com/golang/protobuf/proto"
 	ds "github.com/luci/gae/service/datastore"
 	tq "github.com/luci/gae/service/taskqueue"
 	"github.com/luci/luci-go/common/logging"
+	"github.com/luci/luci-go/server/auth"
 
 	"golang.org/x/net/context"
 
+	"google.golang.org/api/googleapi"
+	"google.golang.org/api/pubsub/v1"
+	"google.golang.org/appengine"
 	"google.golang.org/grpc"
 	"google.golang.org/grpc/codes"
 
@@ -74,6 +80,12 @@ func launch(c context.Context, req *admin.LaunchRequest, cp config.Provider, iso
 	wf, err := config.Generate(sc, pc, req.Paths)
 	if err != nil {
 		return fmt.Errorf("failed to generate workflow config for project %s: %v", req.Project, err)
+	}
+	// Setup worker completion pubsub topic and subscription.
+	// If devserver, add hostname suffix. The updated topic and subscription is returned.
+	wf.WorkerTopic, wf.WorkerSubscription, err = setupPubsub(c, wf.WorkerTopic, wf.WorkerSubscription)
+	if err != nil {
+		return fmt.Errorf("failed to setup pubsub for workflow: %v", err)
 	}
 	wfb, err := proto.Marshal(wf)
 	if err != nil {
@@ -144,4 +156,54 @@ func launch(c context.Context, req *admin.LaunchRequest, cp config.Provider, iso
 		}
 		return nil
 	}, nil)
+}
+
+func setupPubsub(c context.Context, topic, sub string) (string, string, error) {
+	pushURL := appengine.AppID(c) + ".appspot.com/_ah/push-handlers/notify"
+	if appengine.IsDevAppServer() {
+		hostname, err := os.Hostname()
+		if err != nil {
+			logging.Warningf(c, "failed to get host name, using 'localhost': %v", err)
+			hostname = "localhost"
+		}
+		topic = topic + "-" + hostname
+		sub = sub + "-" + hostname
+		pushURL = "" // "" results in a pull subscription
+	}
+	transport, err := auth.GetRPCTransport(c, auth.AsSelf, auth.WithScopes(pubsub.PubsubScope))
+	if err != nil {
+		logging.WithError(err).Errorf(c, "failed to create HTTP transport: %v", err)
+		return "", "", err
+	}
+	service, err := pubsub.New(&http.Client{Transport: transport})
+	if err != nil {
+		logging.WithError(err).Errorf(c, "failed to create HTTP client: %v", err)
+		return "", "", err
+	}
+	// Create the topic. Ignore HTTP 409 (it means the topic already exists).
+	logging.Infof(c, "[launcher] Ensuring topic %q exists", topic)
+	_, err = service.Projects.Topics.Create(topic, &pubsub.Topic{}).Context(c).Do()
+	if err != nil && !isHTTP409(err) {
+		logging.WithError(err).Errorf(c, "failed to check topic: %v", err)
+		return "", "", err
+	}
+	// Create the subscription to this topic. Ignore HTTP 409 (means the subscription already exists).
+	logging.Infof(c, "[launcher] Ensuring subscription %q exists", sub)
+	_, err = service.Projects.Subscriptions.Create(sub, &pubsub.Subscription{
+		Topic:              topic,
+		AckDeadlineSeconds: 70, // GAE request timeout plus some spare time
+		PushConfig: &pubsub.PushConfig{
+			PushEndpoint: pushURL, // if "", the subscription will be pull based
+		},
+	}).Context(c).Do()
+	if err != nil && !isHTTP409(err) {
+		logging.WithError(err).Errorf(c, "failed to check subscription: %v", err)
+		return "", "", err
+	}
+	return topic, sub, nil
+}
+
+func isHTTP409(err error) bool {
+	apiErr, _ := err.(*googleapi.Error)
+	return apiErr != nil && apiErr.Code == 409
 }
