@@ -15,6 +15,7 @@ import (
 	"testing"
 
 	"github.com/luci/gae/impl/memory"
+	"github.com/luci/luci-go/common/retry"
 	"github.com/luci/luci-go/server/router"
 	. "github.com/smartystreets/goconvey/convey"
 	"golang.org/x/net/context"
@@ -87,15 +88,16 @@ func (h *fakeBQHandler) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 	}
 
 	errMsg := fmt.Sprintf(
-		"Unexpected request: %#v %#v %#v %#v\n", path, query, params, pageToken)
-	detailedMsg := errMsg + "Expected requests:\n"
+		"Unexpected request:\nPath: %v\nQuery: %v\nParams: %v\nPage Token: %v\n\n",
+		path, query, params, pageToken)
+	errMsg += "Expected requests:\n"
 	for _, er := range h.ExpectedRequests {
 		if !er.Processed {
-			detailedMsg += fmt.Sprintf(
-				" - %#v %#v %#v %#v\n", er.Path, er.Query, er.Params, er.PageToken)
+			errMsg += fmt.Sprintf(
+				" - Path: %v\n   Query: %v\n   Params: %v\n   Page Token: %v\n\n",
+				er.Path, er.Query, er.Params, er.PageToken)
 		}
 	}
-	h.C.Print(detailedMsg)
 	h.C.So(errMsg, ShouldBeEmpty)
 }
 
@@ -194,6 +196,8 @@ func TestFlakinessGroups(t *testing.T) {
 }
 
 func TestFlakinessList(t *testing.T) {
+	t.Parallel()
+
 	Convey("getFlakinessList", t, func(c C) {
 		handler := fakeBQHandler{
 			C: c,
@@ -321,6 +325,81 @@ func TestFlakinessList(t *testing.T) {
 			_, err := getFlakinessList(
 				ctx, bq, Group{Name: AllKind, Kind: AllKind})
 			So(err, ShouldBeNil)
+		})
+	})
+}
+
+func TestFlakinessData(t *testing.T) {
+	t.Parallel()
+
+	FocusConvey("getFlakinessData", t, func(c C) {
+		handler := fakeBQHandler{
+			C: c,
+			ExpectedRequests: []*expectedRequest{
+				{
+					Query: flakyBuildsQuery,
+					Params: `[{"name":"testname","parameterType":{"type":"STRING"},` +
+						`"parameterValue":{"value":"Foo.Bar"}}]`,
+					Path: "/projects/test-results-hrd/queries",
+					Response: `{"totalRows": "2",
+											"jobReference": {"jobId": "x"},
+											"jobComplete": true,
+											"rows": [
+												{"f": [{"v": "http://milo/url1"},
+												       {"v": "http://logdog/url1"}]},
+												{"f": [{"v": "http://milo/url2"},
+												       {"v": "http://logdog/url2"}]},
+											]}`,
+				},
+				{
+					Query: falseRejectionBuildsQuery,
+					Params: `[{"name":"testname","parameterType":{"type":"STRING"},` +
+						`"parameterValue":{"value":"Foo.Bar"}}]`,
+					Path: "/projects/test-results-hrd/queries",
+					Response: `{"totalRows": "2",
+											"jobReference": {"jobId": "x"},
+											"jobComplete": true,
+											"rows": [
+												{"f": [{"v": "http://milo/passed-url3"},
+												       {"v": "http://logdog/passed-url3"},
+												       {"v": "http://milo/failed-url3"},
+												       {"v": "http://logdog/failed-url3"}]},
+												{"f": [{"v": "http://milo/passed-url4"},
+												       {"v": "http://logdog/passed-url4"},
+												       {"v": "http://milo/failed-url4"},
+												       {"v": "http://logdog/failed-url4"}]},
+											]}`,
+				},
+			},
+		}
+
+		server := httptest.NewServer(&handler)
+		bq, err := bigquery.New(&http.Client{})
+		So(err, ShouldBeNil)
+		bq.BasePath = server.URL + "/"
+		ctx := memory.UseWithAppID(context.Background(), "test-results-hrd")
+		ctx = context.WithValue(ctx, &retrierKey, retry.Limited{Retries: 0})
+
+		data, err := getFlakinessData(ctx, bq, "Foo.Bar")
+		So(err, ShouldBeNil)
+
+		So(data.FlakyBuilds, ShouldResemble, []FlakyBuild{
+			{"http://milo/url1", "http://logdog/url1"},
+			{"http://milo/url1", "http://logdog/url1"},
+		})
+		So(data.FalseRejectionBuilds, ShouldResemble, []FalseRejectionBuild{
+			{
+				"http://milo/passed-url3",
+				"http://logdog/passed-url3",
+				"http://milo/failed-url3",
+				"http://logdog/failed-url3",
+			},
+			{
+				"http://milo/passed-url4",
+				"http://logdog/passed-url4",
+				"http://milo/failed-url4",
+				"http://logdog/failed-url4",
+			},
 		})
 	})
 }
