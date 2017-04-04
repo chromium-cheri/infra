@@ -8,6 +8,8 @@ import json
 import logging
 import time
 
+from google.appengine.api import taskqueue
+
 from common import constants
 from gae_libs import appengine_util
 from gae_libs.http.http_client_appengine import HttpClientAppengine
@@ -34,6 +36,7 @@ class ProcessBaseSwarmingTaskResultPipeline(BasePipeline):
     super(ProcessBaseSwarmingTaskResultPipeline, self).__init__(*args, **kwargs)
     # This attribute is meant for use by the unittest only.
     self.last_params = {}
+    self._cleanup_task = None
 
   def _CheckTestsRunStatuses(self, output_json, *_):
     """Checks result status for each test run and saves the numbers accordingly.
@@ -87,6 +90,17 @@ class ProcessBaseSwarmingTaskResultPipeline(BasePipeline):
         countdown=countdown, target=target,
         params={'callback_params': json.dumps(callback_params)})
     task.add(queue_name=constants.WATERFALL_ANALYSIS_QUEUE)
+    return task
+
+  def complete(self, *args, **kwargs):
+    try:
+      if self._cleanup_task:
+        taskqueue.Queue(constants.WATERFALL_ANALYSIS_QUEUE).delete_tasks(
+            self._cleanup_task)
+    except taskqueue.BadTaskStateError:
+      pass
+    return super(ProcessBaseSwarmingTaskResultPipeline, self).complete(
+        *args, **kwargs)
 
   def _GetPipelineResult(self, step_name, step_name_no_platform, task):
     # The sub-classes may use properties of the task as part of the result.
@@ -328,7 +342,8 @@ class ProcessBaseSwarmingTaskResultPipeline(BasePipeline):
 
     # Guarantee one callback 10 minutes after the deadline to clean up even if
     # Swarming fails to call us back.
-    self.delay_callback((timeout_hours * 60 + 10) * 60, self.last_params)
+    self._cleanup_task = self.delay_callback(
+        (timeout_hours * 60 + 10) * 60, self.last_params)
 
     # Run immediately in case the task already went from scheduled to started.
     self.callback(callback_params=self.last_params)

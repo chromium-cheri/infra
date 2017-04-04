@@ -6,6 +6,7 @@ import json
 import logging
 import time
 
+from google.appengine.api import taskqueue
 from google.appengine.ext import ndb
 
 from common import constants
@@ -246,6 +247,7 @@ class MonitorTryJobPipeline(BasePipeline):
     # This dictionary needs to be serializable so that the tests can simulate
     # callbacks to this pipeline.
     self.last_params = {}
+    self._cleanup_task = None
 
   # Arguments number differs from overridden method - pylint: disable=W0221
   def run(self, urlsafe_try_job_key, try_job_type, try_job_id):
@@ -329,10 +331,20 @@ class MonitorTryJobPipeline(BasePipeline):
 
     # Guarantee one callback 10 minutes after the deadline to clean up even if
     # buildbucket fails to call us back.
-    self.delay_callback((timeout_hours * 60 + 10) * 60, self.last_params)
+    self._cleanup_task = self.delay_callback(
+        (timeout_hours * 60 + 10) * 60, self.last_params)
 
     # Run immediately in case the job already went from scheduled to started.
     self.callback(callback_params=self.last_params)
+
+  def complete(self, *args, **kwargs):
+    try:
+      if self._cleanup_task:
+        taskqueue.Queue(constants.WATERFALL_ANALYSIS_QUEUE).delete_tasks(
+            self._cleanup_task)
+    except taskqueue.BadTaskStateError:
+      pass
+    return super(MonitorTryJobPipeline, self).complete(*args, **kwargs)
 
   def delay_callback(self, countdown, callback_params):
     target = appengine_util.GetTargetNameForModule(constants.WATERFALL_BACKEND)
@@ -340,6 +352,7 @@ class MonitorTryJobPipeline(BasePipeline):
         countdown=countdown, target=target,
         params={'callback_params': json.dumps(callback_params)})
     task.add(queue_name=constants.WATERFALL_ANALYSIS_QUEUE)
+    return task
 
   # Arguments number differs from overridden method - pylint: disable=W0221
   def callback(self, *args, **kwargs):
