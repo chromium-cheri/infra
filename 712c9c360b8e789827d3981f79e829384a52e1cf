@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "6b17ed6f_1a76160c",
+        "filename": "appengine/findit/libs/irc_client.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-04-04T21:01:36Z",
+      "side": 1,
+      "message": "Part of the user registration process. The standard says USER expects three parameters plus the real name, but only the first one is actually used by most implementation. The common practice is to send the nick_name three times.  https://tools.ietf.org/html/rfc2812#section-3.1",
+      "parentUuid": "e9e3fc0d_e79214a2",
+      "range": {
+        "startLine": 41,
+        "startChar": 23,
+        "endLine": 41,
+        "endChar": 64
+      },
+      "revId": "712c9c360b8e789827d3981f79e829384a52e1cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7a616b21_c5d6927d",
         "filename": "appengine/findit/libs/irc_client.py",
         "patchSetId": 5
@@ -45,6 +69,30 @@
       "revId": "712c9c360b8e789827d3981f79e829384a52e1cf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0de3c644_61c73dd8",
+        "filename": "appengine/findit/libs/irc_client.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-04-04T21:01:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7a616b21_c5d6927d",
+      "range": {
+        "startLine": 49,
+        "startChar": 6,
+        "endLine": 49,
+        "endChar": 17
+      },
+      "revId": "712c9c360b8e789827d3981f79e829384a52e1cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "4eda24ed_bfcdf60a",
+        "filename": "appengine/findit/libs/irc_client.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-04-04T21:01:36Z",
+      "side": 1,
+      "message": "\u0027line one\\n\\rline \u0027\n\u0027two\\n\\r\u0027\n\u0027line tree\\n\\r\u0027\n\nIn this case the match attempts would be:\nline one\nline \nline two\nline two line three\n\nbut never `line three` alone.\n\nI have rephrased this block to make it more readable, ptal",
+      "parentUuid": "b64cf37c_d1ff789b",
+      "range": {
+        "startLine": 65,
+        "startChar": 8,
+        "endLine": 65,
+        "endChar": 55
+      },
+      "revId": "712c9c360b8e789827d3981f79e829384a52e1cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8fceec63_fa16dde4",
         "filename": "appengine/findit/libs/irc_client.py",
         "patchSetId": 5
@@ -91,6 +163,30 @@
       "revId": "712c9c360b8e789827d3981f79e829384a52e1cf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1947b525_bfd4e8ad",
+        "filename": "appengine/findit/libs/irc_client.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-04-04T21:01:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8fceec63_fa16dde4",
+      "range": {
+        "startLine": 79,
+        "startChar": 30,
+        "endLine": 79,
+        "endChar": 39
+      },
+      "revId": "712c9c360b8e789827d3981f79e829384a52e1cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
