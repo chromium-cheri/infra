@@ -69,6 +69,30 @@
       "revId": "971b397191ae5daade9618a03e682885119842c9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3ce87142_e8faf1ba",
+        "filename": "go/src/infra/appengine/dashboard/backend/dataservice_test.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2017-04-04T00:24:41Z",
+      "side": 1,
+      "message": "Fine, it\u0027s a matter of opinion. The opinion that I share is that pure go tests are PITA to write due to high amount of repetition :) But we have no strict requirement for using any particular frameworks in infra go code, so not using convey (or using something else) is fine.",
+      "parentUuid": "a11fd294_04d43b2a",
+      "range": {
+        "startLine": 81,
+        "startChar": 1,
+        "endLine": 81,
+        "endChar": 38
+      },
+      "revId": "971b397191ae5daade9618a03e682885119842c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
