@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "6af69206_4150efb8",
+        "filename": "appengine/findit/waterfall/monitor_try_job_pipeline.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 336,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-04-04T22:40:34Z",
+      "side": 1,
+      "message": "Try job id is not visible to finalized(), and since it is not us calling it directly I don\u0027t know how to pass it.",
+      "parentUuid": "48f57dc5_87c12fc3",
+      "range": {
+        "startLine": 336,
+        "startChar": 8,
+        "endLine": 336,
+        "endChar": 29
+      },
+      "revId": "18b7da1b77f5d06c66261b4fc48d633faadc9d28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "fcb1b94f_3aaa130d",
         "filename": "appengine/findit/waterfall/monitor_try_job_pipeline.py",
         "patchSetId": 2
@@ -71,6 +95,30 @@
     },
     {
       "key": {
+        "uuid": "d9ab8010_0522e533",
+        "filename": "appengine/findit/waterfall/monitor_try_job_pipeline.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 347,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-04-04T22:40:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "098efd66_82227ef8",
+      "range": {
+        "startLine": 347,
+        "startChar": 6,
+        "endLine": 347,
+        "endChar": 10
+      },
+      "revId": "18b7da1b77f5d06c66261b4fc48d633faadc9d28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fe98bf60_eba36cd9",
         "filename": "appengine/findit/waterfall/process_base_swarming_task_result_pipeline.py",
         "patchSetId": 2
@@ -94,6 +142,30 @@
     },
     {
       "key": {
+        "uuid": "c4a055ea_e7d65f2a",
+        "filename": "appengine/findit/waterfall/process_base_swarming_task_result_pipeline.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-04-04T22:40:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fe98bf60_eba36cd9",
+      "range": {
+        "startLine": 101,
+        "startChar": 6,
+        "endLine": 101,
+        "endChar": 10
+      },
+      "revId": "18b7da1b77f5d06c66261b4fc48d633faadc9d28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5f49abf2_2b29b1f8",
         "filename": "appengine/findit/waterfall/process_base_swarming_task_result_pipeline.py",
         "patchSetId": 2
@@ -105,6 +177,30 @@
       "writtenOn": "2017-04-04T21:49:38Z",
       "side": 1,
       "message": "Use task_id?",
+      "range": {
+        "startLine": 346,
+        "startChar": 29,
+        "endLine": 346,
+        "endChar": 45
+      },
+      "revId": "18b7da1b77f5d06c66261b4fc48d633faadc9d28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0b340837_f3e1fdc5",
+        "filename": "appengine/findit/waterfall/process_base_swarming_task_result_pipeline.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 346,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-04-04T22:40:34Z",
+      "side": 1,
+      "message": "It doesn\u0027t seem visible to finalized()",
+      "parentUuid": "5f49abf2_2b29b1f8",
       "range": {
         "startLine": 346,
         "startChar": 29,
