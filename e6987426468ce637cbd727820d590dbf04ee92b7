@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "eb692add_167b035e",
+        "filename": "go/src/infra/tools/git/flagparse.go",
+        "patchSetId": 31
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2017-04-04T18:45:44Z",
+      "side": 1,
+      "message": "--flag value?",
+      "revId": "e6987426468ce637cbd727820d590dbf04ee92b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "304d083c_3327b979",
+        "filename": "go/src/infra/tools/git/state/state.proto",
+        "patchSetId": 31
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2017-04-04T18:45:44Z",
+      "side": 1,
+      "message": "s/current process/current executable",
+      "revId": "e6987426468ce637cbd727820d590dbf04ee92b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

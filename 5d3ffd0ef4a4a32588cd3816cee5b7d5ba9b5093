@@ -107,6 +107,24 @@
     },
     {
       "key": {
+        "uuid": "3d9282d3_44841b8f",
+        "filename": "go/src/infra/tools/git/flagparse.go",
+        "patchSetId": 24
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2017-04-04T18:45:44Z",
+      "side": 1,
+      "message": "I was meaning to document this :)",
+      "parentUuid": "debd30fe_f4543e48",
+      "revId": "5d3ffd0ef4a4a32588cd3816cee5b7d5ba9b5093",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b05a582e_65eaf3fc",
         "filename": "go/src/infra/tools/git/flagparse.go",
         "patchSetId": 24
