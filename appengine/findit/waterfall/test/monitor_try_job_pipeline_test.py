@@ -157,6 +157,7 @@ class MonitorTryJobPipelineTest(wf_testcase.WaterfallTestCase):
 
     # Reload from ID to get all internal properties in sync.
     pipeline = MonitorTryJobPipeline.from_id(pipeline.pipeline_id)
+    pipeline.finalized()
     compile_result = pipeline.outputs.default.value
 
     expected_compile_result = {
@@ -236,6 +237,7 @@ class MonitorTryJobPipelineTest(wf_testcase.WaterfallTestCase):
 
     # Reload from ID to get all internal properties in sync.
     pipeline = MonitorTryJobPipeline.from_id(pipeline.pipeline_id)
+    pipeline.finalized()
     compile_result = pipeline.outputs.default.value
 
     expected_compile_result = {
@@ -357,6 +359,7 @@ class MonitorTryJobPipelineTest(wf_testcase.WaterfallTestCase):
 
     # Reload from ID to get all internal properties in sync.
     pipeline = MonitorTryJobPipeline.from_id(pipeline.pipeline_id)
+    pipeline.finalized()
     test_result = pipeline.outputs.default.value
 
     expected_test_result = {
@@ -485,6 +488,7 @@ class MonitorTryJobPipelineTest(wf_testcase.WaterfallTestCase):
 
     # Reload from ID to get all internal properties in sync.
     pipeline = MonitorTryJobPipeline.from_id(pipeline.pipeline_id)
+    pipeline.finalized()
     test_result = pipeline.outputs.default.value
 
     expected_test_result = {
@@ -574,6 +578,7 @@ class MonitorTryJobPipelineTest(wf_testcase.WaterfallTestCase):
 
     # Reload from ID to get all internal properties in sync.
     pipeline = MonitorTryJobPipeline.from_id(pipeline.pipeline_id)
+    pipeline.finalized()
     flake_result = pipeline.outputs.default.value
 
     expected_flake_result = {
@@ -796,6 +801,7 @@ class MonitorTryJobPipelineTest(wf_testcase.WaterfallTestCase):
 
     # Reload from ID to get all internal properties in sync.
     pipeline = MonitorTryJobPipeline.from_id(pipeline.pipeline_id)
+    pipeline.finalized()
     test_result = pipeline.outputs.default.value
     self.assertIsNone(test_result)
 
@@ -854,6 +860,7 @@ class MonitorTryJobPipelineTest(wf_testcase.WaterfallTestCase):
 
     # Reload from ID to get all internal properties in sync.
     pipeline = MonitorTryJobPipeline.from_id(pipeline.pipeline_id)
+    pipeline.finalized()
     compile_result = pipeline.outputs.default.value
 
     expected_compile_result = {
