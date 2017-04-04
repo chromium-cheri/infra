@@ -1,0 +1,208 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "becb04a0_53058af4",
+        "filename": "go/src/infra/tools/git/flagparse.go",
+        "patchSetId": 24
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2017-04-04T01:23:11Z",
+      "side": 1,
+      "message": "Maybe docs for these?\n\nWhy does TwoArgEquals need to be distinguished from TwoArgs?\n\nedit: after discussion I realized this is for optional-equals (i.e. two-dash) args, NOT for `-c` (which is a regular TwoArg argument; the fact that the value has an equal is irrelevant for the purposes of this parser).",
+      "revId": "5d3ffd0ef4a4a32588cd3816cee5b7d5ba9b5093",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4b831cfa_fdfa4721",
+        "filename": "go/src/infra/tools/git/flagparse.go",
+        "patchSetId": 24
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2017-04-04T01:23:11Z",
+      "side": 1,
+      "message": "NumArgs?",
+      "revId": "5d3ffd0ef4a4a32588cd3816cee5b7d5ba9b5093",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "75427472_6b902bdf",
+        "filename": "go/src/infra/tools/git/flagparse.go",
+        "patchSetId": 24
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2017-04-04T01:23:11Z",
+      "side": 1,
+      "message": "does the string contain the \u0027-\u0027 ? i.e. does this have \u0027-c\u0027 or \u0027c\u0027?",
+      "revId": "5d3ffd0ef4a4a32588cd3816cee5b7d5ba9b5093",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b05a582e_65eaf3fc",
+        "filename": "go/src/infra/tools/git/flagparse.go",
+        "patchSetId": 24
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2017-04-04T01:23:11Z",
+      "side": 1,
+      "message": "nit: Maybe \"Split\"? It happens to do some parsing, but really it\u0027s just splitting args into two sub-slices; there\u0027s no restructuring of `args` that happens (i.e. we\u0027re not extracting structured data for `flags`).",
+      "revId": "5d3ffd0ef4a4a32588cd3816cee5b7d5ba9b5093",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f7274db1_aba2a5a2",
+        "filename": "go/src/infra/tools/git/git.go",
+        "patchSetId": 24
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2017-04-04T01:23:11Z",
+      "side": 1,
+      "message": "would it make sense to have GitFlagParser parse Subcommand out?\n\nActually, this might be kinda spooky if git grows another flag, since extras[0] would be the first unrecognized arg, not the subcommand... maybe we should panic if extras[0] starts with a \u0027-\u0027?",
+      "revId": "5d3ffd0ef4a4a32588cd3816cee5b7d5ba9b5093",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7b6a098e_eadf3ec4",
+        "filename": "go/src/infra/tools/git/git.go",
+        "patchSetId": 24
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2017-04-04T01:23:11Z",
+      "side": 1,
+      "message": "absolute?",
+      "revId": "5d3ffd0ef4a4a32588cd3816cee5b7d5ba9b5093",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a8178f29_f79f0d77",
+        "filename": "go/src/infra/tools/git/git.go",
+        "patchSetId": 24
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2017-04-04T01:23:11Z",
+      "side": 1,
+      "message": "meaning that Cmd.Start() returned? Or does this wait for something from the process?",
+      "revId": "5d3ffd0ef4a4a32588cd3816cee5b7d5ba9b5093",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ee5cdc76_68ed18e9",
+        "filename": "go/src/infra/tools/git/git.go",
+        "patchSetId": 24
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2017-04-04T01:23:11Z",
+      "side": 1,
+      "message": "I would just explicitly mention git-retry in depot_tools. It\u0027s the only thing that exists now and we\u0027re not planning on adding anything else.",
+      "revId": "5d3ffd0ef4a4a32588cd3816cee5b7d5ba9b5093",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "244d01a4_809b2771",
+        "filename": "go/src/infra/tools/git/git.go",
+        "patchSetId": 24
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2017-04-04T01:23:11Z",
+      "side": 1,
+      "message": "does this go to stderr?",
+      "revId": "5d3ffd0ef4a4a32588cd3816cee5b7d5ba9b5093",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c9a1b93e_1b7003a8",
+        "filename": "go/src/infra/tools/git/git.go",
+        "patchSetId": 24
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2017-04-04T01:23:11Z",
+      "side": 1,
+      "message": "wdyt about only doing this in the `\u0027clone\u0027, \u0027fetch\u0027, ...` case?",
+      "revId": "5d3ffd0ef4a4a32588cd3816cee5b7d5ba9b5093",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bed57e16_5f43a23e",
+        "filename": "go/src/infra/tools/git/git.go",
+        "patchSetId": 24
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2017-04-04T01:23:11Z",
+      "side": 1,
+      "message": "I think you also want\n\n\u0027fetch-pack\u0027, \u0027http-fetch\u0027, \u0027http-push\u0027, \u0027push\u0027, \u0027send-pack\u0027, \u0027upload-archive\u0027, \u0027upload-pack\u0027",
+      "revId": "5d3ffd0ef4a4a32588cd3816cee5b7d5ba9b5093",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fd9473ad_7db4e4db",
+        "filename": "go/src/infra/tools/git/main.go",
+        "patchSetId": 24
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2017-04-04T01:23:11Z",
+      "side": 1,
+      "message": "what about using cipd\u0027s version library thingy?",
+      "revId": "5d3ffd0ef4a4a32588cd3816cee5b7d5ba9b5093",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
