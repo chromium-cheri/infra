@@ -48,6 +48,30 @@
     },
     {
       "key": {
+        "uuid": "0145b36f_095eb796",
+        "filename": "appengine/findit/waterfall/monitor_try_job_pipeline.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 335,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-04-04T18:42:01Z",
+      "side": 1,
+      "message": "+1",
+      "parentUuid": "fc93d6d1_f7e49a76",
+      "range": {
+        "startLine": 334,
+        "startChar": 25,
+        "endLine": 335,
+        "endChar": 57
+      },
+      "revId": "72d431b692b4f7ee0291b1b7b957c8c44a6c8e95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0dadeca6_d4d71106",
         "filename": "appengine/findit/waterfall/monitor_try_job_pipeline.py",
         "patchSetId": 1
@@ -87,6 +111,29 @@
         "startChar": 8,
         "endLine": 344,
         "endChar": 31
+      },
+      "revId": "72d431b692b4f7ee0291b1b7b957c8c44a6c8e95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "913b45dc_ec76ebf5",
+        "filename": "appengine/findit/waterfall/monitor_try_job_pipeline.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 404,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-04-04T18:42:01Z",
+      "side": 1,
+      "message": "I think we also need to record here? In case the pipeline succeeds in retry?",
+      "range": {
+        "startLine": 404,
+        "startChar": 8,
+        "endLine": 404,
+        "endChar": 27
       },
       "revId": "72d431b692b4f7ee0291b1b7b957c8c44a6c8e95",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
