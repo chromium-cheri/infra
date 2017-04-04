@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "0f61452e_f596a029",
+        "filename": "go/src/infra/tools/git/git.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-04-04T09:27:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "59eb0173_0faf9a54",
+      "revId": "43727f996ede3d094635a0009fdb8719a304c7ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dd06f45b_44594390",
         "filename": "go/src/infra/tools/git/git.go",
         "patchSetId": 8
@@ -30,6 +48,24 @@
       "writtenOn": "2017-04-03T20:03:52Z",
       "side": 1,
       "message": "pathological case: what if arg \u003d\u003d \"\"?\n\nnon-pathological case: `git -c user.email\u003dbob@the.frog checkout ...`\n  subcommand will be \"user.email\u003dbob@the.frog\"",
+      "revId": "43727f996ede3d094635a0009fdb8719a304c7ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "308087e7_eaf6a03b",
+        "filename": "go/src/infra/tools/git/git.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-04-04T09:27:31Z",
+      "side": 1,
+      "message": "Oh old patch set, N/A",
+      "parentUuid": "dd06f45b_44594390",
       "revId": "43727f996ede3d094635a0009fdb8719a304c7ef",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "f2a93868_c0446b82",
+        "filename": "go/src/infra/tools/git/git.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-04-04T09:27:31Z",
+      "side": 1,
+      "message": "old patch set, N/A",
+      "parentUuid": "9dbbf505_99480779",
+      "revId": "43727f996ede3d094635a0009fdb8719a304c7ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "afe3652a_27e0e5b9",
         "filename": "go/src/infra/tools/git/git.go",
         "patchSetId": 8
@@ -70,6 +124,24 @@
     },
     {
       "key": {
+        "uuid": "4297baf6_53a93c87",
+        "filename": "go/src/infra/tools/git/git.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-04-04T09:27:31Z",
+      "side": 1,
+      "message": "old patch set, N/A",
+      "parentUuid": "afe3652a_27e0e5b9",
+      "revId": "43727f996ede3d094635a0009fdb8719a304c7ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "603f9222_41748316",
         "filename": "go/src/infra/tools/git/git.go",
         "patchSetId": 8
@@ -81,6 +153,24 @@
       "writtenOn": "2017-04-03T20:03:52Z",
       "side": 1,
       "message": "why not just\n\n  stdoutPM :\u003d \u0026Monitor{gc.RetryList, \u0026trigger}\n  stderrPM :\u003d \u0026Monitor{gc.RetryList, \u0026trigger}\n\n?",
+      "revId": "43727f996ede3d094635a0009fdb8719a304c7ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "86372c5c_0dfbca9c",
+        "filename": "go/src/infra/tools/git/git.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-04-04T09:27:31Z",
+      "side": 1,
+      "message": "I like the function method better because it is explicit and also a one-stop site for expansion should Monitor ever gain more members.",
+      "parentUuid": "603f9222_41748316",
       "revId": "43727f996ede3d094635a0009fdb8719a304c7ef",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true

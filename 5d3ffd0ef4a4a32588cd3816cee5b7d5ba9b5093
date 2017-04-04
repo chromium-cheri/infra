@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "03f2c2ed_fa233f2f",
+        "filename": "go/src/infra/tools/git/flagparse.go",
+        "patchSetId": 24
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-04-04T09:27:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "becb04a0_53058af4",
+      "revId": "5d3ffd0ef4a4a32588cd3816cee5b7d5ba9b5093",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4b831cfa_fdfa4721",
         "filename": "go/src/infra/tools/git/flagparse.go",
         "patchSetId": 24
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "b2fa56f4_07cfe2ce",
+        "filename": "go/src/infra/tools/git/flagparse.go",
+        "patchSetId": 24
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-04-04T09:27:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4b831cfa_fdfa4721",
+      "revId": "5d3ffd0ef4a4a32588cd3816cee5b7d5ba9b5093",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "75427472_6b902bdf",
         "filename": "go/src/infra/tools/git/flagparse.go",
         "patchSetId": 24
@@ -47,6 +83,24 @@
       "writtenOn": "2017-04-04T01:23:11Z",
       "side": 1,
       "message": "does the string contain the \u0027-\u0027 ? i.e. does this have \u0027-c\u0027 or \u0027c\u0027?",
+      "revId": "5d3ffd0ef4a4a32588cd3816cee5b7d5ba9b5093",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "debd30fe_f4543e48",
+        "filename": "go/src/infra/tools/git/flagparse.go",
+        "patchSetId": 24
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-04-04T09:27:31Z",
+      "side": 1,
+      "message": "Contains the \"-\".",
+      "parentUuid": "75427472_6b902bdf",
       "revId": "5d3ffd0ef4a4a32588cd3816cee5b7d5ba9b5093",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -70,6 +124,24 @@
     },
     {
       "key": {
+        "uuid": "a6e02071_d69d035a",
+        "filename": "go/src/infra/tools/git/flagparse.go",
+        "patchSetId": 24
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-04-04T09:27:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b05a582e_65eaf3fc",
+      "revId": "5d3ffd0ef4a4a32588cd3816cee5b7d5ba9b5093",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f7274db1_aba2a5a2",
         "filename": "go/src/infra/tools/git/git.go",
         "patchSetId": 24
@@ -81,6 +153,24 @@
       "writtenOn": "2017-04-04T01:23:11Z",
       "side": 1,
       "message": "would it make sense to have GitFlagParser parse Subcommand out?\n\nActually, this might be kinda spooky if git grows another flag, since extras[0] would be the first unrecognized arg, not the subcommand... maybe we should panic if extras[0] starts with a \u0027-\u0027?",
+      "revId": "5d3ffd0ef4a4a32588cd3816cee5b7d5ba9b5093",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "618e0cd0_e205161a",
+        "filename": "go/src/infra/tools/git/git.go",
+        "patchSetId": 24
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-04-04T09:27:31Z",
+      "side": 1,
+      "message": "I actually designed it this way. Since we do string checks against subcommand, we\u0027re tolerant of new flags. The worst case is that we don\u0027t retry if we don\u0027t recognize a flag. If the flag is new, then we need to update, and if the flag was always invalid, Git will reject it in due order.",
+      "parentUuid": "f7274db1_aba2a5a2",
       "revId": "5d3ffd0ef4a4a32588cd3816cee5b7d5ba9b5093",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -104,6 +194,24 @@
     },
     {
       "key": {
+        "uuid": "1827e191_dcc5ac0d",
+        "filename": "go/src/infra/tools/git/git.go",
+        "patchSetId": 24
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-04-04T09:27:31Z",
+      "side": 1,
+      "message": "Changed to using a state.State. Absolute is not a requirement here.",
+      "parentUuid": "7b6a098e_eadf3ec4",
+      "revId": "5d3ffd0ef4a4a32588cd3816cee5b7d5ba9b5093",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a8178f29_f79f0d77",
         "filename": "go/src/infra/tools/git/git.go",
         "patchSetId": 24
@@ -115,6 +223,24 @@
       "writtenOn": "2017-04-04T01:23:11Z",
       "side": 1,
       "message": "meaning that Cmd.Start() returned? Or does this wait for something from the process?",
+      "revId": "5d3ffd0ef4a4a32588cd3816cee5b7d5ba9b5093",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a24bb1fe_b207e144",
+        "filename": "go/src/infra/tools/git/git.go",
+        "patchSetId": 24
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-04-04T09:27:31Z",
+      "side": 1,
+      "message": "Clarified.",
+      "parentUuid": "a8178f29_f79f0d77",
       "revId": "5d3ffd0ef4a4a32588cd3816cee5b7d5ba9b5093",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -138,6 +264,24 @@
     },
     {
       "key": {
+        "uuid": "781e8758_c0137430",
+        "filename": "go/src/infra/tools/git/git.go",
+        "patchSetId": 24
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-04-04T09:27:31Z",
+      "side": 1,
+      "message": "Got rid of this entirely.",
+      "parentUuid": "ee5cdc76_68ed18e9",
+      "revId": "5d3ffd0ef4a4a32588cd3816cee5b7d5ba9b5093",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "244d01a4_809b2771",
         "filename": "go/src/infra/tools/git/git.go",
         "patchSetId": 24
@@ -149,6 +293,24 @@
       "writtenOn": "2017-04-04T01:23:11Z",
       "side": 1,
       "message": "does this go to stderr?",
+      "revId": "5d3ffd0ef4a4a32588cd3816cee5b7d5ba9b5093",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6cf4251e_ed49220a",
+        "filename": "go/src/infra/tools/git/git.go",
+        "patchSetId": 24
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-04-04T09:27:31Z",
+      "side": 1,
+      "message": "Yes, all \"log\" does.",
+      "parentUuid": "244d01a4_809b2771",
       "revId": "5d3ffd0ef4a4a32588cd3816cee5b7d5ba9b5093",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -172,6 +334,24 @@
     },
     {
       "key": {
+        "uuid": "28c18be5_f5ca80c2",
+        "filename": "go/src/infra/tools/git/git.go",
+        "patchSetId": 24
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-04-04T09:27:31Z",
+      "side": 1,
+      "message": "I don\u0027t see any harm in always protecting against network crapping, even for commands that we don\u0027t retry on. The failure case here is largely independent of retries, and is also pretty devastating (e.g., 40+ minute timeouts) when hit.",
+      "parentUuid": "c9a1b93e_1b7003a8",
+      "revId": "5d3ffd0ef4a4a32588cd3816cee5b7d5ba9b5093",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "bed57e16_5f43a23e",
         "filename": "go/src/infra/tools/git/git.go",
         "patchSetId": 24
@@ -189,6 +369,24 @@
     },
     {
       "key": {
+        "uuid": "cf439acd_02e5abe8",
+        "filename": "go/src/infra/tools/git/git.go",
+        "patchSetId": 24
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-04-04T09:27:31Z",
+      "side": 1,
+      "message": "Awesome, thanks! I forgot to revisit this. Done.",
+      "parentUuid": "bed57e16_5f43a23e",
+      "revId": "5d3ffd0ef4a4a32588cd3816cee5b7d5ba9b5093",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "fd9473ad_7db4e4db",
         "filename": "go/src/infra/tools/git/main.go",
         "patchSetId": 24
@@ -200,6 +398,24 @@
       "writtenOn": "2017-04-04T01:23:11Z",
       "side": 1,
       "message": "what about using cipd\u0027s version library thingy?",
+      "revId": "5d3ffd0ef4a4a32588cd3816cee5b7d5ba9b5093",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b064cc58_5e44e4f4",
+        "filename": "go/src/infra/tools/git/main.go",
+        "patchSetId": 24
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-04-04T09:27:31Z",
+      "side": 1,
+      "message": "Awesome, I didn\u0027t know that existed. Done.",
+      "parentUuid": "fd9473ad_7db4e4db",
       "revId": "5d3ffd0ef4a4a32588cd3816cee5b7d5ba9b5093",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
