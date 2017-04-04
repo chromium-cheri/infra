@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "c4e1149f_adc74d82",
+        "filename": "go/src/infra/appengine/dashboard/backend/dataservice.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1167775
+      },
+      "writtenOn": "2017-04-04T00:47:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "df5bb215_4c972ea7",
+      "range": {
+        "startLine": 61,
+        "startChar": 44,
+        "endLine": 61,
+        "endChar": 47
+      },
+      "revId": "971b397191ae5daade9618a03e682885119842c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "44b21366_047a3d6b",
         "filename": "go/src/infra/appengine/dashboard/backend/dataservice_test.go",
         "patchSetId": 12
@@ -93,6 +117,30 @@
       "revId": "971b397191ae5daade9618a03e682885119842c9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ee0c4944_d6e1e8a9",
+        "filename": "go/src/infra/appengine/dashboard/backend/dataservice_test.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1167775
+      },
+      "writtenOn": "2017-04-04T00:47:39Z",
+      "side": 1,
+      "message": "Checking directly.",
+      "parentUuid": "3ce87142_e8faf1ba",
+      "range": {
+        "startLine": 81,
+        "startChar": 1,
+        "endLine": 81,
+        "endChar": 38
+      },
+      "revId": "971b397191ae5daade9618a03e682885119842c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
