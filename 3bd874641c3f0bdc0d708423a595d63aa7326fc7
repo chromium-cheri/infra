@@ -1,0 +1,188 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8089ef61_39a8049f",
+        "filename": "appengine/findit/libs/irc_client.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-04-04T05:21:46Z",
+      "side": 1,
+      "message": "nit: Waits",
+      "range": {
+        "startLine": 48,
+        "startChar": 7,
+        "endLine": 48,
+        "endChar": 11
+      },
+      "revId": "3bd874641c3f0bdc0d708423a595d63aa7326fc7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dbe2c232_05d45a0e",
+        "filename": "appengine/findit/libs/irc_client.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-04-04T05:21:46Z",
+      "side": 1,
+      "message": "What if the size of the buffer truncate the response in the middle of the expected message? Should we keep the last line if it is not empty and merge it with the next read? If the last line match the expected message, we could return though.",
+      "range": {
+        "startLine": 54,
+        "startChar": 6,
+        "endLine": 57,
+        "endChar": 43
+      },
+      "revId": "3bd874641c3f0bdc0d708423a595d63aa7326fc7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0c1aed61_5e82c952",
+        "filename": "appengine/findit/libs/irc_client.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-04-04T05:21:46Z",
+      "side": 1,
+      "message": "Could we use regex to match the message instead?",
+      "range": {
+        "startLine": 58,
+        "startChar": 8,
+        "endLine": 65,
+        "endChar": 18
+      },
+      "revId": "3bd874641c3f0bdc0d708423a595d63aa7326fc7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "72db4760_3aead14c",
+        "filename": "appengine/findit/libs/irc_client.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-04-04T05:21:46Z",
+      "side": 1,
+      "message": "Could we add docstrings for all public methods?",
+      "range": {
+        "startLine": 67,
+        "startChar": 6,
+        "endLine": 67,
+        "endChar": 17
+      },
+      "revId": "3bd874641c3f0bdc0d708423a595d63aa7326fc7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "75ff7ad0_eeca019d",
+        "filename": "appengine/findit/libs/irc_client.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-04-04T05:21:46Z",
+      "side": 1,
+      "message": "Assert joined instead.",
+      "range": {
+        "startLine": 68,
+        "startChar": 4,
+        "endLine": 68,
+        "endChar": 54
+      },
+      "revId": "3bd874641c3f0bdc0d708423a595d63aa7326fc7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "17f8607e_305884fa",
+        "filename": "appengine/findit/libs/irc_client.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-04-04T05:21:46Z",
+      "side": 1,
+      "message": "Add a debug logging here?",
+      "range": {
+        "startLine": 89,
+        "startChar": 8,
+        "endLine": 91,
+        "endChar": 24
+      },
+      "revId": "3bd874641c3f0bdc0d708423a595d63aa7326fc7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "18945f04_f2d479c0",
+        "filename": "appengine/findit/libs/test/irc_client_test.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-04-04T05:21:46Z",
+      "side": 1,
+      "message": "Could unittest.TestCase be sufficient?",
+      "range": {
+        "startLine": 8,
+        "startChar": 0,
+        "endLine": 8,
+        "endChar": 33
+      },
+      "revId": "3bd874641c3f0bdc0d708423a595d63aa7326fc7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bd1b6dce_c553ec73",
+        "filename": "appengine/findit/libs/test/irc_client_test.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-04-04T05:21:46Z",
+      "side": 1,
+      "message": "Do we need a tearDown for this?",
+      "range": {
+        "startLine": 38,
+        "startChar": 9,
+        "endLine": 38,
+        "endChar": 14
+      },
+      "revId": "3bd874641c3f0bdc0d708423a595d63aa7326fc7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
