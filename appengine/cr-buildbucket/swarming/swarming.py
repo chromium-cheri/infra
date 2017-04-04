@@ -542,6 +542,7 @@ def _update_build(build, result):
     'COMPLETED'
   )
   if state in ('PENDING', 'RUNNING'):
+    build.start_time = utils.utcnow()
     build.status = model.BuildStatus.STARTED
   elif state in terminal_states:
     build.status = model.BuildStatus.COMPLETED
