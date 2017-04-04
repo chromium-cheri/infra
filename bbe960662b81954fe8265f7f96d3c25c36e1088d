@@ -60,6 +60,24 @@
     },
     {
       "key": {
+        "uuid": "581fe3ba_533eb146",
+        "filename": "go/src/infra/appengine/dashboard/backend/dataservice.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-04-04T17:25:02Z",
+      "side": 1,
+      "message": "Looks like the next line is long now, although I\u0027m realizing that even with putting each arg on a separate line the line will be long. Do as you please!",
+      "parentUuid": "1799fb7a_8bdc554d",
+      "revId": "bbe960662b81954fe8265f7f96d3c25c36e1088d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ddaef212_e9392664",
         "filename": "go/src/infra/appengine/dashboard/frontend/dashboard.go",
         "patchSetId": 14
