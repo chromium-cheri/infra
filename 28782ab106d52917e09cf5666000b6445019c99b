@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5b5d97c5_9525986a",
+        "filename": "appengine/findit/waterfall/monitor_try_job_pipeline.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-04-04T23:32:21Z",
+      "side": 1,
+      "message": "expand this to be the same as the signature of ``run``, and then record the try-job id here so that it is accessible everywhere.",
+      "range": {
+        "startLine": 245,
+        "startChar": 21,
+        "endLine": 245,
+        "endChar": 36
+      },
+      "revId": "28782ab106d52917e09cf5666000b6445019c99b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f8ce70e6_c4194363",
+        "filename": "appengine/findit/waterfall/monitor_try_job_pipeline.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 332,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-04-04T23:32:21Z",
+      "side": 1,
+      "message": "This won\u0027t work again, because it is set by the ``run`` or ``callback`` but used by ``finalized``.\n\nBut your last patch works.",
+      "range": {
+        "startLine": 332,
+        "startChar": 4,
+        "endLine": 332,
+        "endChar": 58
+      },
+      "revId": "28782ab106d52917e09cf5666000b6445019c99b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
