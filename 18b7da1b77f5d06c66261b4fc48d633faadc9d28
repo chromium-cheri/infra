@@ -73,6 +73,30 @@
     },
     {
       "key": {
+        "uuid": "69ec290e_1d0b2057",
+        "filename": "appengine/findit/waterfall/monitor_try_job_pipeline.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 336,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-04-04T23:26:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "19ed62e4_f804f902",
+      "range": {
+        "startLine": 336,
+        "startChar": 8,
+        "endLine": 336,
+        "endChar": 29
+      },
+      "revId": "18b7da1b77f5d06c66261b4fc48d633faadc9d28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fcb1b94f_3aaa130d",
         "filename": "appengine/findit/waterfall/monitor_try_job_pipeline.py",
         "patchSetId": 2
@@ -93,6 +117,30 @@
       "revId": "18b7da1b77f5d06c66261b4fc48d633faadc9d28",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d214e75f_da504aa9",
+        "filename": "appengine/findit/waterfall/monitor_try_job_pipeline.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 345,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-04-04T23:26:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fcb1b94f_3aaa130d",
+      "range": {
+        "startLine": 345,
+        "startChar": 14,
+        "endLine": 345,
+        "endChar": 30
+      },
+      "revId": "18b7da1b77f5d06c66261b4fc48d633faadc9d28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -234,6 +282,30 @@
       "revId": "18b7da1b77f5d06c66261b4fc48d633faadc9d28",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e63cde2d_08221403",
+        "filename": "appengine/findit/waterfall/process_base_swarming_task_result_pipeline.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 346,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-04-04T23:26:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0b340837_f3e1fdc5",
+      "range": {
+        "startLine": 346,
+        "startChar": 29,
+        "endLine": 346,
+        "endChar": 45
+      },
+      "revId": "18b7da1b77f5d06c66261b4fc48d633faadc9d28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
