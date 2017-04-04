@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5a5bf5b6_c7098582",
+        "filename": "appengine/findit/util_scripts/remote_queries/flake_analysis_errors.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-04-04T21:17:38Z",
+      "side": 1,
+      "message": "If we only want those build numbers at which we went with Swarming tasks, we should filter out those data points we went with try-job by checking the try-job-url, etc.",
+      "range": {
+        "startLine": 38,
+        "startChar": 4,
+        "endLine": 38,
+        "endChar": 60
+      },
+      "revId": "fa26ecc34b24b19e663b4f276de57fbeceb23253",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cca92b54_1b016ea6",
+        "filename": "appengine/findit/util_scripts/remote_queries/flake_analysis_errors.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-04-04T21:17:38Z",
+      "side": 1,
+      "message": "Should we update the status as error and message as \"infinite loop due to a bug that is fixed\" or the like?",
+      "range": {
+        "startLine": 182,
+        "startChar": 12,
+        "endLine": 182,
+        "endChar": 43
+      },
+      "revId": "fa26ecc34b24b19e663b4f276de57fbeceb23253",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "87bfa125_711ab85e",
+        "filename": "appengine/findit/util_scripts/remote_queries/flake_analysis_errors.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-04-04T21:17:38Z",
+      "side": 1,
+      "message": "For this put, if the status is still running, should we set it to ERROR and update the error message accordingly?  Same for other puts.",
+      "range": {
+        "startLine": 202,
+        "startChar": 13,
+        "endLine": 202,
+        "endChar": 30
+      },
+      "revId": "fa26ecc34b24b19e663b4f276de57fbeceb23253",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
