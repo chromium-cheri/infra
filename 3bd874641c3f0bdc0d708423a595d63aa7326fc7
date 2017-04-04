@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "39477ec9_4e01a541",
+        "filename": "appengine/findit/libs/irc_client.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-04-04T17:44:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8089ef61_39a8049f",
+      "range": {
+        "startLine": 48,
+        "startChar": 7,
+        "endLine": 48,
+        "endChar": 11
+      },
+      "revId": "3bd874641c3f0bdc0d708423a595d63aa7326fc7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dbe2c232_05d45a0e",
         "filename": "appengine/findit/libs/irc_client.py",
         "patchSetId": 4
@@ -45,6 +69,30 @@
       "revId": "3bd874641c3f0bdc0d708423a595d63aa7326fc7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "00751b81_cfc5ed30",
+        "filename": "appengine/findit/libs/irc_client.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-04-04T17:44:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dbe2c232_05d45a0e",
+      "range": {
+        "startLine": 54,
+        "startChar": 6,
+        "endLine": 57,
+        "endChar": 43
+      },
+      "revId": "3bd874641c3f0bdc0d708423a595d63aa7326fc7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "82c12267_edd6fda3",
+        "filename": "appengine/findit/libs/irc_client.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-04-04T17:44:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0c1aed61_5e82c952",
+      "range": {
+        "startLine": 58,
+        "startChar": 8,
+        "endLine": 65,
+        "endChar": 18
+      },
+      "revId": "3bd874641c3f0bdc0d708423a595d63aa7326fc7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "72db4760_3aead14c",
         "filename": "appengine/findit/libs/irc_client.py",
         "patchSetId": 4
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "5ab6a8da_255aa13b",
+        "filename": "appengine/findit/libs/irc_client.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-04-04T17:44:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "72db4760_3aead14c",
+      "range": {
+        "startLine": 67,
+        "startChar": 6,
+        "endLine": 67,
+        "endChar": 17
+      },
+      "revId": "3bd874641c3f0bdc0d708423a595d63aa7326fc7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "75ff7ad0_eeca019d",
         "filename": "appengine/findit/libs/irc_client.py",
         "patchSetId": 4
@@ -114,6 +210,30 @@
       "revId": "3bd874641c3f0bdc0d708423a595d63aa7326fc7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0b47d8f2_5f572bde",
+        "filename": "appengine/findit/libs/irc_client.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-04-04T17:44:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "75ff7ad0_eeca019d",
+      "range": {
+        "startLine": 68,
+        "startChar": 4,
+        "endLine": 68,
+        "endChar": 54
+      },
+      "revId": "3bd874641c3f0bdc0d708423a595d63aa7326fc7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -163,6 +283,30 @@
     },
     {
       "key": {
+        "uuid": "49ddaa7b_b9f526bf",
+        "filename": "appengine/findit/libs/test/irc_client_test.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-04-04T17:44:46Z",
+      "side": 1,
+      "message": "I use testing_utils because of the patcher we get for free.",
+      "parentUuid": "18945f04_f2d479c0",
+      "range": {
+        "startLine": 8,
+        "startChar": 0,
+        "endLine": 8,
+        "endChar": 33
+      },
+      "revId": "3bd874641c3f0bdc0d708423a595d63aa7326fc7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "bd1b6dce_c553ec73",
         "filename": "appengine/findit/libs/test/irc_client_test.py",
         "patchSetId": 4
@@ -174,6 +318,30 @@
       "writtenOn": "2017-04-04T05:21:46Z",
       "side": 1,
       "message": "Do we need a tearDown for this?",
+      "range": {
+        "startLine": 38,
+        "startChar": 9,
+        "endLine": 38,
+        "endChar": 14
+      },
+      "revId": "3bd874641c3f0bdc0d708423a595d63aa7326fc7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0de9a81d_65d604f9",
+        "filename": "appengine/findit/libs/test/irc_client_test.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-04-04T17:44:46Z",
+      "side": 1,
+      "message": "AppEngineTestCase and MockPatchMixin take care of this. https://cs.chromium.org/chromium/infra/appengine_module/testing_utils/testing.py?rcl\u003d993fcf231698c3f0dba2c0a20cf6d05806c03aaf\u0026l\u003d59",
+      "parentUuid": "bd1b6dce_c553ec73",
       "range": {
         "startLine": 38,
         "startChar": 9,
