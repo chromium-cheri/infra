@@ -61,18 +61,6 @@ class EventMonUploaderTest(testing.AppengineTestCase):
     return [event_mon.ChromeInfraEvent.FromString(ev.source_extension)
             for ev in log_proto.log_event]
 
-  def test_creates_task_for_upload(self):
-    EventMonUploader.upload('master', 'builder', 123, 'ui_tests')
-
-    tasks = self.taskqueue_stub.get_filtered_tasks()
-    self.assertEqual(len(tasks), 1)
-    self.assertEqual(tasks[0].url, '/internal/monitoring/upload')
-    params = tasks[0].extract_params()
-    self.assertEqual(params['master'], 'master')
-    self.assertEqual(params['builder'], 'builder')
-    self.assertEqual(params['build_number'], '123')
-    self.assertEqual(params['test_type'], 'ui_tests')
-
   def test_creates_event_mon_event_correctly(self):
     TestFile.add_file(
         'master', 'builder', 'ui_tests', 123, 'full_results.json',
