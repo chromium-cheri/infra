@@ -107,6 +107,24 @@
     },
     {
       "key": {
+        "uuid": "f0c83ab2_f43073d6",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/alerts.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1108834
+      },
+      "writtenOn": "2017-04-05T01:16:29Z",
+      "side": 1,
+      "message": "I\u0027m confused by this -- the postRequest contains the XSRF token.  It needs to be decoded to get at the token.  The resolveRequest isn\u0027t decoded until after verification however.",
+      "parentUuid": "da065ede_d8c4d16b",
+      "revId": "41d15fb05426a7ad0c42837ec3e913ba3ea65564",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "049b44ef_9df5a23e",
         "filename": "go/src/infra/appengine/sheriff-o-matic/som/alerts.go",
         "patchSetId": 1
