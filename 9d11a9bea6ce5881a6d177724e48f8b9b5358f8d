@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d8247ea2_25737051",
+        "filename": "appengine/findit/handlers/auto_revert_metrics.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-04-05T15:43:37Z",
+      "side": 1,
+      "message": "We may want to use ``cr_notification_time`` instead. @chanli, what do you think?",
+      "range": {
+        "startLine": 92,
+        "startChar": 32,
+        "endLine": 92,
+        "endChar": 44
+      },
+      "revId": "9d11a9bea6ce5881a6d177724e48f8b9b5358f8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
