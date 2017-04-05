@@ -16,6 +16,24 @@
       "revId": "d6d192f932c3b3224d1d6305d3ca8b67c19deb46",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "28a089e2_501e398d",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/alerts.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1108834
+      },
+      "writtenOn": "2017-04-05T00:51:42Z",
+      "side": 0,
+      "message": "I think this only breaks them until a new dispatch run is done.  I\u0027ve not tested extensively, but I did try it and it seemed to correctly maintain the other trees results. But it does move to a model where alerts need to be explicitly resolved.\n\nThe intention was to not meaningfully change the results (besides auto-resolving), just store them separately.\n\nI could also allow existing calls to postAlertsDispatcher to forcibly replace any existing alerts, maintaining old behaviour completely-ish (there\u0027s still some slight differences with timestamps I believe).",
+      "parentUuid": "bbc767d8_859f7ba7",
+      "revId": "d6d192f932c3b3224d1d6305d3ca8b67c19deb46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
