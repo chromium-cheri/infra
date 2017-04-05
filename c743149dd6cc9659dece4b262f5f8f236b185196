@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "b493b0f2_132767e7",
+        "filename": "go/src/infra/appengine/test-results/frontend/upload.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2017-04-05T15:40:34Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "2c914363_fe93ac58",
+      "range": {
+        "startLine": 118,
+        "startChar": 30,
+        "endLine": 118,
+        "endChar": 42
+      },
+      "revId": "c743149dd6cc9659dece4b262f5f8f236b185196",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5355d23b_cabd5980",
         "filename": "go/src/infra/appengine/test-results/frontend/upload.go",
         "patchSetId": 3
@@ -93,6 +117,30 @@
       "revId": "c743149dd6cc9659dece4b262f5f8f236b185196",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3fbd3665_29229d10",
+        "filename": "go/src/infra/appengine/test-results/frontend/upload.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 352,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2017-04-05T15:40:34Z",
+      "side": 1,
+      "message": "ok, then I think a follow up deleting these comments or adding what you wrote above is in order :)",
+      "parentUuid": "a3f88582_e85ecd5e",
+      "range": {
+        "startLine": 352,
+        "startChar": 3,
+        "endLine": 352,
+        "endChar": 61
+      },
+      "revId": "c743149dd6cc9659dece4b262f5f8f236b185196",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
