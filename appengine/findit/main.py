@@ -44,6 +44,7 @@ from handlers.flake import check_flake
 from handlers.flake import list_flakes
 from handlers.crash import triage_analysis
 from handlers.flake import triage_flake_analysis
+from handlers import gerrit_test_handler
 
 
 # Default module.
@@ -95,6 +96,7 @@ waterfall_frontend_web_pages_handler_mappings = [
     ('/waterfall/culprit', culprit.Culprit),
     ('/waterfall/failure', build_failure.BuildFailure),
     ('/waterfall/failure-log', failure_log.FailureLog),
+    ('/waterfall/gerrit-test', gerrit_test_handler.GerritTest),
     ('/waterfall/flake', check_flake.CheckFlake),
     ('/waterfall/list-flakes', list_flakes.ListFlakes),
     ('/waterfall/help-triage', help_triage.HelpTriage),
