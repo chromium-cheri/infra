@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b8e46771_ab6dbd1e",
+        "filename": "go/src/infra/appengine/test-results/frontend/testflakiness.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2017-04-05T15:51:51Z",
+      "side": 0,
+      "message": "is it actually OK to throw this away? Asking bcz i\u0027m not sure where FlakytestsDetails is actually used.",
+      "range": {
+        "startLine": 124,
+        "startChar": 1,
+        "endLine": 124,
+        "endChar": 13
+      },
+      "revId": "7bf7d06a11e7870240cb8634ac6addefdab6d89d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

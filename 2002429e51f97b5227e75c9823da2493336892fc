@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a0da286e_562d07d1",
+        "filename": "go/src/infra/appengine/test-results/frontend/testflakiness.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2017-04-05T15:51:51Z",
+      "side": 1,
+      "message": "why \u0027buildbot_url\u0027? milo_url is the right name now, IMHo.\n\nupdate after reading more of CL below: perhaps s/buildbot_url/build_url?",
+      "range": {
+        "startLine": 72,
+        "startChar": 27,
+        "endLine": 72,
+        "endChar": 28
+      },
+      "revId": "2002429e51f97b5227e75c9823da2493336892fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "996bbbbd_21de77c4",
+        "filename": "go/src/infra/appengine/test-results/frontend/testflakiness.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 308,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2017-04-05T15:51:51Z",
+      "side": 1,
+      "message": "this is so frequent (6 times in this CL), and to me obscures actual logic. Have you considered possibility of doing so automatically somehow?",
+      "range": {
+        "startLine": 305,
+        "startChar": 2,
+        "endLine": 308,
+        "endChar": 3
+      },
+      "revId": "2002429e51f97b5227e75c9823da2493336892fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8404f464_e59998ba",
+        "filename": "go/src/infra/appengine/test-results/frontend/testflakiness.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 376,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2017-04-05T15:51:51Z",
+      "side": 1,
+      "message": "for my education: does this and below code execute in its own go-routine ?",
+      "range": {
+        "startLine": 376,
+        "startChar": 1,
+        "endLine": 376,
+        "endChar": 26
+      },
+      "revId": "2002429e51f97b5227e75c9823da2493336892fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b287d7db_4a8f9767",
+        "filename": "go/src/infra/appengine/test-results/frontend/testflakiness.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 496,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2017-04-05T15:51:51Z",
+      "side": 1,
+      "message": "ack :)",
+      "range": {
+        "startLine": 496,
+        "startChar": 0,
+        "endLine": 496,
+        "endChar": 32
+      },
+      "revId": "2002429e51f97b5227e75c9823da2493336892fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
