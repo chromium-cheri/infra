@@ -150,13 +150,15 @@ class MonitorTryJobPipelineTest(wf_testcase.WaterfallTestCase):
         (None, buildbucket_client.BuildbucketBuild(build_response))]
     mock_report.return_value = json.dumps(report)
 
-    pipeline = MonitorTryJobPipeline()
+    pipeline = MonitorTryJobPipeline(try_job.key.urlsafe(),
+                                     failure_type.COMPILE, try_job_id)
     pipeline.start_test()
     pipeline.run(try_job.key.urlsafe(), failure_type.COMPILE, try_job_id)
     pipeline.callback(callback_params=pipeline.last_params)
 
     # Reload from ID to get all internal properties in sync.
     pipeline = MonitorTryJobPipeline.from_id(pipeline.pipeline_id)
+    pipeline.finalized()
     compile_result = pipeline.outputs.default.value
 
     expected_compile_result = {
@@ -229,13 +231,15 @@ class MonitorTryJobPipelineTest(wf_testcase.WaterfallTestCase):
         (None, buildbucket_client.BuildbucketBuild(build_response))]
     mock_report.return_value = json.dumps(report)
 
-    pipeline = MonitorTryJobPipeline()
+    pipeline = MonitorTryJobPipeline(
+        try_job.key.urlsafe(), failure_type.COMPILE, try_job_id)
     pipeline.start_test()
     pipeline.run(try_job.key.urlsafe(), failure_type.COMPILE, try_job_id)
     pipeline.callback(callback_params=json.dumps(pipeline.last_params))
 
     # Reload from ID to get all internal properties in sync.
     pipeline = MonitorTryJobPipeline.from_id(pipeline.pipeline_id)
+    pipeline.finalized()
     compile_result = pipeline.outputs.default.value
 
     expected_compile_result = {
@@ -347,7 +351,8 @@ class MonitorTryJobPipelineTest(wf_testcase.WaterfallTestCase):
     mock_buildbucket.GetTryJobs.side_effect = get_tryjobs_responses
     mock_report.return_value = json.dumps(report)
 
-    pipeline = MonitorTryJobPipeline()
+    pipeline = MonitorTryJobPipeline(
+        try_job.key.urlsafe(), failure_type.TEST, try_job_id)
     pipeline.start_test()
     pipeline.run(try_job.key.urlsafe(), failure_type.TEST, try_job_id)
     pipeline.run(try_job.key.urlsafe(), failure_type.TEST, try_job_id)
@@ -357,6 +362,7 @@ class MonitorTryJobPipelineTest(wf_testcase.WaterfallTestCase):
 
     # Reload from ID to get all internal properties in sync.
     pipeline = MonitorTryJobPipeline.from_id(pipeline.pipeline_id)
+    pipeline.finalized()
     test_result = pipeline.outputs.default.value
 
     expected_test_result = {
@@ -475,7 +481,8 @@ class MonitorTryJobPipelineTest(wf_testcase.WaterfallTestCase):
     mock_buildbucket.GetTryJobs.side_effect = get_tryjobs_responses
     mock_report.return_value = json.dumps(report)
 
-    pipeline = MonitorTryJobPipeline()
+    pipeline = MonitorTryJobPipeline(
+        try_job.key.urlsafe(), failure_type.TEST, try_job_id)
     pipeline.start_test()
     pipeline.run(try_job.key.urlsafe(), failure_type.TEST, try_job_id)
     pipeline.run(try_job.key.urlsafe(), failure_type.TEST, try_job_id)
@@ -485,6 +492,7 @@ class MonitorTryJobPipelineTest(wf_testcase.WaterfallTestCase):
 
     # Reload from ID to get all internal properties in sync.
     pipeline = MonitorTryJobPipeline.from_id(pipeline.pipeline_id)
+    pipeline.finalized()
     test_result = pipeline.outputs.default.value
 
     expected_test_result = {
@@ -567,13 +575,15 @@ class MonitorTryJobPipelineTest(wf_testcase.WaterfallTestCase):
         (None, buildbucket_client.BuildbucketBuild(build_response))]
     mock_report.return_value = json.dumps(report)
 
-    pipeline = MonitorTryJobPipeline()
+    pipeline = MonitorTryJobPipeline(
+        try_job.key.urlsafe(), failure_type.FLAKY_TEST, try_job_id)
     pipeline.start_test()
     pipeline.run(try_job.key.urlsafe(), failure_type.FLAKY_TEST, try_job_id)
     pipeline.callback(callback_params=pipeline.last_params)
 
     # Reload from ID to get all internal properties in sync.
     pipeline = MonitorTryJobPipeline.from_id(pipeline.pipeline_id)
+    pipeline.finalized()
     flake_result = pipeline.outputs.default.value
 
     expected_flake_result = {
@@ -789,13 +799,15 @@ class MonitorTryJobPipelineTest(wf_testcase.WaterfallTestCase):
     master_name = 'm'
     builder_name = 'b'
     build_number = 1
-    pipeline = MonitorTryJobPipeline()
+    pipeline = MonitorTryJobPipeline(
+        try_job.key.urlsafe(), failure_type.TEST, None)
     pipeline.start_test()
     try_job = WfTryJob.Create(master_name, builder_name, build_number)
     pipeline.run(try_job.key.urlsafe(), failure_type.TEST, None)
 
     # Reload from ID to get all internal properties in sync.
     pipeline = MonitorTryJobPipeline.from_id(pipeline.pipeline_id)
+    pipeline.finalized()
     test_result = pipeline.outputs.default.value
     self.assertIsNone(test_result)
 
@@ -847,13 +859,15 @@ class MonitorTryJobPipelineTest(wf_testcase.WaterfallTestCase):
         (None, buildbucket_client.BuildbucketBuild(build_response))]
     mock_report.return_value = json.dumps(report)
 
-    pipeline = MonitorTryJobPipeline()
+    pipeline = MonitorTryJobPipeline(
+        try_job.key.urlsafe(), failure_type.COMPILE, try_job_id)
     pipeline.start_test()
     pipeline.run(try_job.key.urlsafe(), failure_type.COMPILE, try_job_id)
     pipeline.callback(**pipeline.last_params)
 
     # Reload from ID to get all internal properties in sync.
     pipeline = MonitorTryJobPipeline.from_id(pipeline.pipeline_id)
+    pipeline.finalized()
     compile_result = pipeline.outputs.default.value
 
     expected_compile_result = {
