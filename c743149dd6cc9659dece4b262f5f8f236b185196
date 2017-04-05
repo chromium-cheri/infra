@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "2c914363_fe93ac58",
+        "filename": "go/src/infra/appengine/test-results/frontend/upload.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-04-05T15:23:36Z",
+      "side": 1,
+      "message": "Yes. The naming is unfortunate, but fixing this would require rewriting all test suites too.",
+      "parentUuid": "edba6b4a_177e8c72",
+      "range": {
+        "startLine": 118,
+        "startChar": 30,
+        "endLine": 118,
+        "endChar": 42
+      },
+      "revId": "c743149dd6cc9659dece4b262f5f8f236b185196",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5355d23b_cabd5980",
         "filename": "go/src/infra/appengine/test-results/frontend/upload.go",
         "patchSetId": 3
@@ -36,6 +60,30 @@
       "writtenOn": "2017-04-05T15:20:26Z",
       "side": 1,
       "message": "outside of this CL, but curious: why are these field commented out and not deleted out right? git stores history...",
+      "range": {
+        "startLine": 352,
+        "startChar": 3,
+        "endLine": 352,
+        "endChar": 61
+      },
+      "revId": "c743149dd6cc9659dece4b262f5f8f236b185196",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a3f88582_e85ecd5e",
+        "filename": "go/src/infra/appengine/test-results/frontend/upload.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 352,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-04-05T15:23:36Z",
+      "side": 1,
+      "message": "I think this is because one day we were hoping to be able to send them over. Originally all data was passed to the task via its parameters, but we\u0027ve quickly learned that some test results are too big for this, so we store it in datastore instead.",
+      "parentUuid": "5355d23b_cabd5980",
       "range": {
         "startLine": 352,
         "startChar": 3,
