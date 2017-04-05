@@ -9,6 +9,7 @@ import (
 
 	"github.com/maruel/subcommands"
 
+	"github.com/luci/luci-go/cipd/version"
 	"github.com/luci/luci-go/client/authcli"
 	"github.com/luci/luci-go/common/cli"
 	"github.com/luci/luci-go/common/data/rand/mathrand"
@@ -44,6 +45,7 @@ var application = cli.Application{
 		authcli.SubcommandInfo(authOptions, "auth-info", false),
 
 		subcommands.CmdHelp,
+		version.SubcommandVersion,
 	},
 }
 
