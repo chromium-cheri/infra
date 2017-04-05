@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3ed4dff8_6769439c",
+        "filename": "go/src/infra/tools/try-recipe/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2017-04-05T20:48:38Z",
+      "side": 1,
+      "message": "these will need to learn to register/parse auth flags too, e.g:\n\nhttps://chromium.googlesource.com/infra/infra/+/master/go/src/infra/tools/cloudtail/cmd/cloudtail/main.go#69\nhttps://chromium.googlesource.com/infra/infra/+/master/go/src/infra/tools/cloudtail/cmd/cloudtail/main.go#99\nhttps://chromium.googlesource.com/infra/infra/+/master/go/src/infra/tools/cloudtail/cmd/cloudtail/main.go#125\n\n(maybe not the best example, but you get the idea)",
+      "range": {
+        "startLine": 39,
+        "startChar": 2,
+        "endLine": 39,
+        "endChar": 18
+      },
+      "revId": "54c08bb6503a195e8992858d9a9bcd8147fd759d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
