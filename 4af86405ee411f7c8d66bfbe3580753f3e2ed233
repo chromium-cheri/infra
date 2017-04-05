@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3cc8bef3_0308aaea",
+        "filename": "go/src/infra/tricium/api/admin/v1/workflow.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2017-04-05T14:01:06Z",
+      "side": 1,
+      "message": "can you add a comment to explain what it means? I have no idea.",
+      "revId": "4af86405ee411f7c8d66bfbe3580753f3e2ed233",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c7dc9216_e6c51274",
+        "filename": "go/src/infra/tricium/api/v1/config.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2017-04-05T14:01:06Z",
+      "side": 1,
+      "message": "same here",
+      "revId": "4af86405ee411f7c8d66bfbe3580753f3e2ed233",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b2b058b5_99b15baf",
+        "filename": "go/src/infra/tricium/appengine/common/pubsub.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2017-04-05T14:01:06Z",
+      "side": 1,
+      "message": "I don\u0027t know if you can leverage https://godoc.org/github.com/luci/luci-go/common/gcloud/pubsub",
+      "revId": "4af86405ee411f7c8d66bfbe3580753f3e2ed233",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "66466fd4_262bcd42",
+        "filename": "go/src/infra/tricium/appengine/driver/handlers.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2017-04-05T14:01:06Z",
+      "side": 1,
+      "message": "\"FormValue calls ParseMultipartForm and ParseForm if necessary and ignores any errors returned by these functions.\"\nhttps://golang.org/pkg/net/http/#Request.FormValue",
+      "revId": "4af86405ee411f7c8d66bfbe3580753f3e2ed233",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
