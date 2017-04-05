@@ -177,6 +177,24 @@
     },
     {
       "key": {
+        "uuid": "6c22b3b5_e3276818",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/model.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2017-04-05T00:58:28Z",
+      "side": 1,
+      "message": "I see. Yes let\u0027s clarify offline.  I\u0027ll go back over your design docs to see if that rings some bells.",
+      "parentUuid": "12d264c1_a3fe1612",
+      "revId": "41d15fb05426a7ad0c42837ec3e913ba3ea65564",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fcc67385_2a793197",
         "filename": "go/src/infra/appengine/sheriff-o-matic/som/model.go",
         "patchSetId": 1
