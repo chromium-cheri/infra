@@ -41,9 +41,11 @@ class Gerrit(codereview.CodeReview):
     # This header tells gerrit to send compact (non-pretty) JSON which is
     # more efficient and encouraged for automated tools.
     headers['Accept'] = 'application/json'
-    headers.setdefault('Accept', 'application/json')
     if method == 'GET':
-      return self.HTTP_CLIENT.Get(url, params=payload, headers=headers)
+      response = self.HTTP_CLIENT.Get(url, params=payload, headers=headers)
+      logging.debug(url)
+      logging.debug(response)
+      return response
     elif method == 'POST':
       return self.HTTP_CLIENT.Post(url, data=payload, headers=headers)
     raise NotImplementedError()  # pragma: no cover
@@ -107,7 +109,7 @@ class Gerrit(codereview.CodeReview):
 
   def GetClDetails(self, change_id):
     # Create cl info based on the url.
-    params = {'o': ['CURRENT_REVISION', 'CURRENT_COMMIT']}
+    params = [('o', 'CURRENT_REVISION'), ('o', 'CURRENT_COMMIT')]
     change_info = self._Get(['changes', change_id, 'detail'], params=params)
     return self._ParseClInfo(change_info, change_id)
 
