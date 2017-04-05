@@ -18,6 +18,7 @@ from handlers import check_reverted_cls
 from handlers import config
 from handlers import culprit
 from handlers import failure_log
+from handlers import gerrit_test
 from handlers import help_triage
 from handlers import list_analyses
 from handlers import monitor_alerts
@@ -95,6 +96,7 @@ waterfall_frontend_web_pages_handler_mappings = [
     ('/waterfall/culprit', culprit.Culprit),
     ('/waterfall/failure', build_failure.BuildFailure),
     ('/waterfall/failure-log', failure_log.FailureLog),
+    ('/waterfall/gerrit-test', gerrit_test.GerritTest),
     ('/waterfall/flake', check_flake.CheckFlake),
     ('/waterfall/list-flakes', list_flakes.ListFlakes),
     ('/waterfall/help-triage', help_triage.HelpTriage),
