@@ -89,8 +89,7 @@ def _GenerateMetrics(suspected_cls):
                       suspected_cl)
         continue
 
-      time_delta = (
-          suspected_cl.identified_time - suspected_cl.sheriff_action_time)
+      time_delta = suspected_cl.updated_time - sheriff_action_time
       slower_than_sheriff_times.append(time_delta.total_seconds())
 
   return {
