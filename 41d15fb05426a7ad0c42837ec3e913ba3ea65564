@@ -125,6 +125,24 @@
     },
     {
       "key": {
+        "uuid": "bf0482e9_a4173bca",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/alerts.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2017-04-05T01:19:32Z",
+      "side": 1,
+      "message": "Oh, so it is! nvm. As you were.",
+      "parentUuid": "f0c83ab2_f43073d6",
+      "revId": "41d15fb05426a7ad0c42837ec3e913ba3ea65564",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "049b44ef_9df5a23e",
         "filename": "go/src/infra/appengine/sheriff-o-matic/som/alerts.go",
         "patchSetId": 1
