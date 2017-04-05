@@ -15,8 +15,9 @@ import "infra/tricium/api/v1/platform.proto";
 // Workflow configurations are typically generated from a Tricium configuration.
 message Workflow {
   string worker_topic = 1;
-  string service_account = 2;
-  repeated Worker workers = 3;
+  string worker_subscription = 2;
+  string service_account = 3;
+  repeated Worker workers = 4;
 }
 
 // A Tricium worker includes the details needed to execute an analyzer on a
