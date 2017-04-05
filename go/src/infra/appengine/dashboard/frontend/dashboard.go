@@ -13,6 +13,7 @@ import (
 	"github.com/luci/luci-go/server/router"
 	"github.com/luci/luci-go/server/templates"
 
+	dashapi "infra/appengine/dashboard/api/dashboard"
 	"infra/appengine/dashboard/backend"
 )
 
@@ -45,13 +46,14 @@ func dashboard(ctx *router.Context) {
 	// TODO(jojwang): not using returned Service entity because
 	// the Start/EndTime fields must be converted to string
 	// before passing info to template.
-	_, err := backend.GetService(c, "monorail")
+	service, err := backend.GetService(c, "monorail")
 	if err != nil {
 		http.Error(w, "Failed to query datastore, see logs", http.StatusInternalServerError)
 		return
 	}
+	chopsService, err := backend.CreateChopsService(c, service)
 
-	services := []backend.Service{}
+	services := []dashapi.ChopsService{*chopsService}
 	nonSLAServices := []backend.Service{}
 
 	templates.MustRender(c, w, "pages/dash.tmpl", templates.Args{
