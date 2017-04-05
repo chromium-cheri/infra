@@ -48,6 +48,54 @@
     },
     {
       "key": {
+        "uuid": "8140c325_c4a49be2",
+        "filename": "appengine/findit/util_scripts/get_predator_component_config.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1184860
+      },
+      "writtenOn": "2017-04-05T17:54:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4d262479_4c416c98",
+      "range": {
+        "startLine": 1,
+        "startChar": 1,
+        "endLine": 1,
+        "endChar": 21
+      },
+      "revId": "1b485b61fc47f5fd4eefef58e62a096d65da5c0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bb395cb4_eac127dd",
+        "filename": "appengine/findit/util_scripts/get_predator_component_config.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1184860
+      },
+      "writtenOn": "2017-04-05T17:54:23Z",
+      "side": 1,
+      "message": "For review purpose, I\u0027ll rename in the last round of review.",
+      "parentUuid": "7304c953_945d7bd0",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 1
+      },
+      "revId": "1b485b61fc47f5fd4eefef58e62a096d65da5c0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "aa0611b5_66927837",
         "filename": "appengine/findit/util_scripts/get_predator_component_config.py",
         "patchSetId": 3
@@ -68,6 +116,30 @@
       "revId": "1b485b61fc47f5fd4eefef58e62a096d65da5c0d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bfcae208_02140cd2",
+        "filename": "appengine/findit/util_scripts/get_predator_component_config.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1184860
+      },
+      "writtenOn": "2017-04-05T17:54:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aa0611b5_66927837",
+      "range": {
+        "startLine": 2,
+        "startChar": 11,
+        "endLine": 2,
+        "endChar": 15
+      },
+      "revId": "1b485b61fc47f5fd4eefef58e62a096d65da5c0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "a3ec9acb_adcc0989",
+        "filename": "appengine/findit/util_scripts/get_predator_component_config.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1184860
+      },
+      "writtenOn": "2017-04-05T17:54:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1c537f15_12bb4783",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 20
+      },
+      "revId": "1b485b61fc47f5fd4eefef58e62a096d65da5c0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d2f08b25_11e4077a",
         "filename": "appengine/findit/util_scripts/get_predator_component_config.py",
         "patchSetId": 3
@@ -105,6 +201,30 @@
       "writtenOn": "2017-04-04T21:10:06Z",
       "side": 1,
       "message": "Btw, I saw \u0027top_n\u0027 is also in this json, do we need that? if not, we can delete that.",
+      "range": {
+        "startLine": 20,
+        "startChar": 50,
+        "endLine": 20,
+        "endChar": 73
+      },
+      "revId": "1b485b61fc47f5fd4eefef58e62a096d65da5c0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "210dcd12_f6a7f235",
+        "filename": "appengine/findit/util_scripts/get_predator_component_config.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1184860
+      },
+      "writtenOn": "2017-04-05T17:54:23Z",
+      "side": 1,
+      "message": "We don\u0027t need it to get mappings. I\u0027ll delete it.",
+      "parentUuid": "d2f08b25_11e4077a",
       "range": {
         "startLine": 20,
         "startChar": 50,
@@ -140,6 +260,30 @@
     },
     {
       "key": {
+        "uuid": "5433aa77_0b2d1e9d",
+        "filename": "appengine/findit/util_scripts/get_predator_component_config.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1184860
+      },
+      "writtenOn": "2017-04-05T17:54:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eb781318_5a55806e",
+      "range": {
+        "startLine": 32,
+        "startChar": 4,
+        "endLine": 32,
+        "endChar": 7
+      },
+      "revId": "1b485b61fc47f5fd4eefef58e62a096d65da5c0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "59bf46da_4ace7754",
         "filename": "appengine/findit/util_scripts/get_predator_component_config.py",
         "patchSetId": 3
@@ -160,6 +304,30 @@
       "revId": "1b485b61fc47f5fd4eefef58e62a096d65da5c0d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "113b6758_ab8db664",
+        "filename": "appengine/findit/util_scripts/get_predator_component_config.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1184860
+      },
+      "writtenOn": "2017-04-05T17:54:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "59bf46da_4ace7754",
+      "range": {
+        "startLine": 35,
+        "startChar": 16,
+        "endLine": 35,
+        "endChar": 39
+      },
+      "revId": "1b485b61fc47f5fd4eefef58e62a096d65da5c0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -186,6 +354,30 @@
     },
     {
       "key": {
+        "uuid": "f5ce15c0_5568fa6c",
+        "filename": "appengine/findit/util_scripts/get_predator_component_config.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1184860
+      },
+      "writtenOn": "2017-04-05T17:54:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b6aa469a_07815567",
+      "range": {
+        "startLine": 43,
+        "startChar": 25,
+        "endLine": 43,
+        "endChar": 30
+      },
+      "revId": "1b485b61fc47f5fd4eefef58e62a096d65da5c0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a23464f5_205a744e",
         "filename": "appengine/findit/util_scripts/get_predator_component_config.py",
         "patchSetId": 3
@@ -206,6 +398,30 @@
       "revId": "1b485b61fc47f5fd4eefef58e62a096d65da5c0d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d42be73b_42031ccc",
+        "filename": "appengine/findit/util_scripts/get_predator_component_config.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1184860
+      },
+      "writtenOn": "2017-04-05T17:54:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a23464f5_205a744e",
+      "range": {
+        "startLine": 46,
+        "startChar": 39,
+        "endLine": 46,
+        "endChar": 46
+      },
+      "revId": "1b485b61fc47f5fd4eefef58e62a096d65da5c0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -232,6 +448,30 @@
     },
     {
       "key": {
+        "uuid": "4e8624e9_7d1d7e19",
+        "filename": "appengine/findit/util_scripts/get_predator_component_config.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1184860
+      },
+      "writtenOn": "2017-04-05T17:54:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d3b4857b_2d3c9943",
+      "range": {
+        "startLine": 61,
+        "startChar": 52,
+        "endLine": 61,
+        "endChar": 56
+      },
+      "revId": "1b485b61fc47f5fd4eefef58e62a096d65da5c0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f7d9bd12_d92d638c",
         "filename": "appengine/findit/util_scripts/get_predator_component_config.py",
         "patchSetId": 3
@@ -243,6 +483,30 @@
       "writtenOn": "2017-04-04T21:10:06Z",
       "side": 1,
       "message": "This is one-time thing, right? after the update, there should be no \u0027path_function_component\u0027 anymore.",
+      "range": {
+        "startLine": 69,
+        "startChar": 52,
+        "endLine": 69,
+        "endChar": 75
+      },
+      "revId": "1b485b61fc47f5fd4eefef58e62a096d65da5c0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "22750158_d18fb2c1",
+        "filename": "appengine/findit/util_scripts/get_predator_component_config.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1184860
+      },
+      "writtenOn": "2017-04-05T17:54:23Z",
+      "side": 1,
+      "message": "I think it might be better to always keep predator unique mappings, and combine mappings from two resources (OWNERS files, predator unique) when update.",
+      "parentUuid": "f7d9bd12_d92d638c",
       "range": {
         "startLine": 69,
         "startChar": 52,
@@ -294,6 +558,54 @@
         "startChar": 64,
         "endLine": 71,
         "endChar": 68
+      },
+      "revId": "1b485b61fc47f5fd4eefef58e62a096d65da5c0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8a1648cc_0f806df7",
+        "filename": "appengine/findit/util_scripts/get_predator_component_config.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1184860
+      },
+      "writtenOn": "2017-04-05T17:54:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "08ae35ba_f7f4db43",
+      "range": {
+        "startLine": 71,
+        "startChar": 64,
+        "endLine": 71,
+        "endChar": 68
+      },
+      "revId": "1b485b61fc47f5fd4eefef58e62a096d65da5c0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fe0c79ab_ea5bba8c",
+        "filename": "appengine/findit/util_scripts/get_predator_component_config.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1184860
+      },
+      "writtenOn": "2017-04-05T17:54:23Z",
+      "side": 1,
+      "message": "when a \"file_component\" add to component_dict, it will always have initialized \u0027component\u0027, \u0027dirs\u0027. So I think this probability should be 0.",
+      "parentUuid": "63bbe1c3_2e80d299",
+      "range": {
+        "startLine": 71,
+        "startChar": 28,
+        "endLine": 71,
+        "endChar": 42
       },
       "revId": "1b485b61fc47f5fd4eefef58e62a096d65da5c0d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
