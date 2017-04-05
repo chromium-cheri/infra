@@ -7,17 +7,23 @@ import (
 
 	"golang.org/x/net/context"
 
+	"github.com/maruel/subcommands"
+
+	"github.com/luci/luci-go/client/authcli"
 	"github.com/luci/luci-go/common/cli"
 	"github.com/luci/luci-go/common/data/rand/mathrand"
 	log "github.com/luci/luci-go/common/logging"
 	"github.com/luci/luci-go/common/logging/gologger"
 
-	"github.com/maruel/subcommands"
+	"infra/libs/infraenv"
 )
 
 var logConfig = log.Config{
 	Level: log.Info,
 }
+
+var authOptions = infraenv.DefaultAuthOptions()
+var authFlags = &authcli.Flags{}
 
 var application = cli.Application{
 	Name:  "try-recipe",
@@ -34,7 +40,9 @@ var application = cli.Application{
 		subcommandLaunch,
 		subcommandExtract,
 
-		// TODO(iannucci): add auth subcommands
+		authcli.SubcommandLogin(authOptions, "auth-login", false),
+		authcli.SubcommandLogout(authOptions, "auth-logout", false),
+		authcli.SubcommandInfo(authOptions, "auth-info", false),
 
 		subcommands.CmdHelp,
 	},
@@ -61,6 +69,7 @@ func main() {
 	mathrand.SeedRandomly()
 
 	logConfig.AddFlags(flag.CommandLine)
+	authFlags.Register(flag.CommandLine, authOptions)
 	flag.Parse()
 
 	os.Exit(subcommands.Run(&application, flag.Args()))
