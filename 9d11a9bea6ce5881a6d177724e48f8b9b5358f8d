@@ -46,6 +46,30 @@
       "revId": "9d11a9bea6ce5881a6d177724e48f8b9b5358f8d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0187e170_bb69b58b",
+        "filename": "appengine/findit/handlers/auto_revert_metrics.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-04-05T16:38:45Z",
+      "side": 1,
+      "message": "What\u0027s the ``updated_time`` for? When it is set?",
+      "parentUuid": "406c55a2_f04abd17",
+      "range": {
+        "startLine": 92,
+        "startChar": 32,
+        "endLine": 92,
+        "endChar": 44
+      },
+      "revId": "9d11a9bea6ce5881a6d177724e48f8b9b5358f8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
