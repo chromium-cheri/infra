@@ -1,0 +1,22 @@
+syntax = "proto3";
+
+package kitchen;
+
+// Result of kitchen cook execution.
+message CookResult {
+  // Contents of the recipe's output file as is.
+  string recipe_result_json = 1;
+  // recipes.py's exit code.
+  OptionalInt32 recipe_engine_exit_code = 2;
+  // A mapping from recipe dep name to revision
+  // read from recipes.cfg.
+  map<string, string> recipeDepRevisions = 3;
+  // Unless this is true, there was an infra failure.
+  bool infra_success = 4;
+}
+
+// An int32 that can be distinguished from absence of the value.
+message OptionalInt32 {
+  int32 value = 1;
+}
+

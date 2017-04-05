@@ -13,11 +13,11 @@ import (
 
 	"golang.org/x/net/context"
 
-	"infra/tools/kitchen/proto"
-
 	"github.com/luci/luci-go/common/errors"
 	log "github.com/luci/luci-go/common/logging"
 	"github.com/luci/luci-go/common/system/environ"
+
+	"infra/tools/kitchen/third_party/recipe_engine"
 )
 
 // localRecipeRun can run a local recipe.

@@ -14,6 +14,7 @@ import (
 	"path/filepath"
 	"strings"
 
+	"github.com/golang/protobuf/jsonpb"
 	"github.com/maruel/subcommands"
 	"golang.org/x/net/context"
 
@@ -27,6 +28,7 @@ import (
 
 	"infra/tools/kitchen/migration"
 	"infra/tools/kitchen/proto"
+	"infra/tools/kitchen/third_party/recipe_engine"
 )
 
 // BootstrapStepName is the name of kitchen's step where it makes preparations
@@ -109,10 +111,10 @@ var cmdCook = &subcommands.Command{
 			"A file containing a JSON string of properties. Mutually exclusive with -properties.")
 
 		fs.StringVar(
-			&c.rr.outputResultJSONFile,
+			&c.OutputResultJSONPath,
 			"output-result-json",
 			"",
-			"The file to write the JSON serialized returned value of the recipe to")
+			"The file to write kitchen's result to as a JSONPB-formatted KitchenResult proto message")
 
 		fs.StringVar(
 			&c.CacheDir,
@@ -164,9 +166,13 @@ type cookRun struct {
 	CacheDir       string
 	TempDir        string
 
+	OutputResultJSONPath string
+
 	mode   cookModeFlag
 	rr     recipeRun
 	logdog cookLogDogParams
+
+	result proto.CookResult
 }
 
 // normalizeFlags validates and normalizes flags.
@@ -441,6 +447,9 @@ func (c *cookRun) Run(a subcommands.Application, args []string, env subcommands.
 		return 1
 	}
 
+	// Write a result file right away in case kitchen crashes.
+	if err := A; c.maybeWriteResult()
+
 	rc, err := getReturnCode(c.runErr(ctx, args, sysEnv))
 	switch {
 	case errors.Unwrap(err) == context.Canceled:
@@ -511,6 +520,8 @@ func (c *cookRun) runErr(ctx context.Context, args []string, env environ.Env) er
 	}
 	c.rr.properties = props
 
+	c.rr.OutputResultJSONPath = filepath.Join(c.TempDir, "recipe-result.json")
+
 	// Run the recipe.
 	recipeExitCode, err := c.ensureAndRun(ctx, env)
 	if err != nil {
@@ -518,6 +529,28 @@ func (c *cookRun) runErr(ctx context.Context, args []string, env environ.Env) er
 		return err
 	}
 	return returnCodeError(recipeExitCode)
+}
+
+// writeResult writes c.result to c.OutputResultJSOPath file
+// if the path is specified.
+func (c *cookRun) maybeWriteResult() (err error) {
+	defer func() {
+		if err != nil {
+			err = errors.Annotate(err).Reason("could not write result file at %(path)s").
+				D("path", c.OutputResultJSONPath).
+				Err()
+		}
+	}()
+	if c.OutputResultJSONPath == "" {
+		return nil
+	}
+
+	f, err := os.Create(c.OutputResultJSONPath)
+	if err != nil {
+		return err
+	}
+	m := jsonpb.Marshaler{EmitDefaults: true}
+	return m.Marshal(f, c.result)
 }
 
 // unmarshalJSONWithNumber unmarshals JSON, where numbers are unmarshaled as
