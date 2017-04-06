@@ -22,6 +22,29 @@
       "revId": "eba60bbcc8c27a98c82c69dddbf9d7d8f13b4d40",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "189d977a_8cc01c05",
+        "filename": "go/src/infra/tools/try-recipe/main.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2017-04-06T21:26:30Z",
+      "side": 1,
+      "message": "Will it require specifying logging flags before subcommand name? i.e. \"try-recipe -log-level\u003ddebug isolate\" works and \"try-recipe isolate -log-level\u003ddebug\" doesn\u0027t? \n\nfwiw, I prefer to do all flag parsing in subcommands (mostly because I didn\u0027t know parsing here works). This also removes some cognitive load on the user (\"where should I put this flag, before of after subcommand?\").",
+      "range": {
+        "startLine": 62,
+        "startChar": 0,
+        "endLine": 63,
+        "endChar": 13
+      },
+      "revId": "eba60bbcc8c27a98c82c69dddbf9d7d8f13b4d40",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
