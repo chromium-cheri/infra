@@ -117,6 +117,30 @@
       "revId": "3845f4e0250e6eafe45b1dcbf3c39ae3318b42f2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9f1fad1e_70b253ae",
+        "filename": "go/src/infra/tools/kitchen/cook.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-04-06T21:12:49Z",
+      "side": 1,
+      "message": "There were 3 places where we make path absolute, so I use filesystem again\n\ni checked. Abs may return an error if cwd cannot be read. It does not depend on the user value, so it is not a user error. I\u0027ve simplified normalizePathSlice.",
+      "parentUuid": "60488929_8b807af1",
+      "range": {
+        "startLine": 239,
+        "startChar": 10,
+        "endLine": 239,
+        "endChar": 13
+      },
+      "revId": "3845f4e0250e6eafe45b1dcbf3c39ae3318b42f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
