@@ -22,6 +22,30 @@
       "revId": "7bf7d06a11e7870240cb8634ac6addefdab6d89d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c6981e1c_7b96f48f",
+        "filename": "go/src/infra/appengine/test-results/frontend/testflakiness.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-04-06T12:56:55Z",
+      "side": 0,
+      "message": "We don\u0027t actually throw it away. It\u0027s just correct name for what I intended to have here. FlakyTestsDetails was only used in the non-implemented function, but once I\u0027ve started implementing it, I\u0027ve realized that we need more than just a string.",
+      "parentUuid": "b8e46771_ab6dbd1e",
+      "range": {
+        "startLine": 124,
+        "startChar": 1,
+        "endLine": 124,
+        "endChar": 13
+      },
+      "revId": "7bf7d06a11e7870240cb8634ac6addefdab6d89d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
