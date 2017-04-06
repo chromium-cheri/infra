@@ -46,6 +46,29 @@
       "revId": "3845f4e0250e6eafe45b1dcbf3c39ae3318b42f2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b46b5e33_0a470952",
+        "filename": "go/src/infra/tools/kitchen/cook.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-04-06T20:51:16Z",
+      "side": 1,
+      "message": "This should be a userError.\n\nThe reason for \"filesystem.AbsPath\" is the in-place modification on success. It replaces:\n\noldPath :\u003d path\npath, err :\u003d filepath.Abs(path)\nif err !\u003d nil {\n  userError(\"make sure you use oldPath here, b/c path is undefined!\")\n}\n\nIf you want to micro-optimize then sure, don\u0027t use it, but I don\u0027t think that not importing a package we version and control is a worthwhile goal.",
+      "range": {
+        "startLine": 239,
+        "startChar": 10,
+        "endLine": 239,
+        "endChar": 13
+      },
+      "revId": "3845f4e0250e6eafe45b1dcbf3c39ae3318b42f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
