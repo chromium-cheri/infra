@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f3720471_62cd0d0a",
+        "filename": "go/src/infra/tools/kitchen/cook.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2017-04-06T19:42:10Z",
+      "side": 1,
+      "message": "I guess for consistency with existing code it\u0027s better to use \n\nif err :\u003d filesystem.AbsPath(\u0026c.TempDir); err !\u003d nil {\n  return userError(\"invalid -temp-dir %q: %s\", p, err)\n}",
+      "range": {
+        "startLine": 237,
+        "startChar": 14,
+        "endLine": 237,
+        "endChar": 26
+      },
+      "revId": "3845f4e0250e6eafe45b1dcbf3c39ae3318b42f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
