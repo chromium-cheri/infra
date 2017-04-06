@@ -23,7 +23,6 @@ import (
 	log "github.com/luci/luci-go/common/logging"
 	"github.com/luci/luci-go/common/system/environ"
 	"github.com/luci/luci-go/common/system/exitcode"
-	"github.com/luci/luci-go/common/system/filesystem"
 
 	"infra/tools/kitchen/migration"
 	"infra/tools/kitchen/proto"
@@ -207,7 +206,8 @@ func (c *cookRun) normalizeFlags(env environ.Env) error {
 		normalized := s[:0]
 		for _, p := range s {
 			p := filepath.FromSlash(p)
-			if err := filesystem.AbsPath(&p); err != nil {
+			var err error
+			if p, err = filepath.Abs(p); err != nil {
 				return userError("invalid %s %q: %s", flag, p, err)
 			}
 
@@ -232,7 +232,14 @@ func (c *cookRun) normalizeFlags(env environ.Env) error {
 		return err
 	}
 
-	c.TempDir = filepath.FromSlash(c.TempDir)
+	if c.TempDir != "" {
+		c.TempDir = filepath.FromSlash(c.TempDir)
+		abs, err := filepath.Abs(c.TempDir)
+		if err != nil {
+			return err
+		}
+		c.TempDir = abs
+	}
 
 	return nil
 }
