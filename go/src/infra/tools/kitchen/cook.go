@@ -183,6 +183,15 @@ func (c *cookRun) normalizeFlags(env environ.Env) error {
 		return fmt.Errorf("empty -checkout-dir")
 	}
 
+	if c.TempDir != "" {
+		c.TempDir = filepath.FromSlash(c.TempDir)
+		abs, err := filepath.Abs(c.TempDir)
+		if err != nil {
+			return err
+		}
+		c.TempDir = abs
+	}
+
 	if c.rr.recipeName == "" {
 		return userError("-recipe is required")
 	}
