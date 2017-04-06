@@ -5,6 +5,7 @@
 package dashboard
 
 import (
+	"html/template"
 	"net/http"
 	"time"
 
@@ -19,6 +20,11 @@ import (
 var templateBundle = &templates.Bundle{
 	Loader:    templates.FileSystemLoader("templates"),
 	DebugMode: info.IsDevAppServer,
+	FuncMap: template.FuncMap{
+		"fmtDate": func(date time.Time) string {
+			return date.Format("01-02-2006")
+		},
+	},
 }
 
 func pageBase() router.MiddlewareChain {
@@ -37,21 +43,20 @@ func init() {
 func dashboard(ctx *router.Context) {
 	c, w := ctx.Context, ctx.Writer
 
-	dates := []string{}
+	dates := []time.Time{}
 	for i := 0; i < 7; i++ {
-		dates = append(dates, time.Now().AddDate(0, 0, -i).Format("01-02-2006"))
+		dates = append(dates, time.Now().AddDate(0, 0, -i))
 	}
 
-	// TODO(jojwang): not using returned Service entity because
-	// the Start/EndTime fields must be converted to string
-	// before passing info to template.
-	_, err := backend.GetService(c, "monorail")
+	// TODO(jojwang): Incident Start/End Times need to be converted to strings
+	// here or in dash.tmpl before it is passed to js.
+	service, err := backend.GetService(c, "monorail")
 	if err != nil {
 		http.Error(w, "Failed to query datastore, see logs", http.StatusInternalServerError)
 		return
 	}
 
-	services := []backend.Service{}
+	services := []backend.Service{*service}
 	nonSLAServices := []backend.Service{}
 
 	templates.MustRender(c, w, "pages/dash.tmpl", templates.Args{
