@@ -232,7 +232,14 @@ func (c *cookRun) normalizeFlags(env environ.Env) error {
 		return err
 	}
 
-	c.TempDir = filepath.FromSlash(c.TempDir)
+	if c.TempDir != "" {
+		c.TempDir = filepath.FromSlash(c.TempDir)
+		abs, err := filepath.Abs(c.TempDir)
+		if err != nil {
+			return err
+		}
+		c.TempDir = abs
+	}
 
 	return nil
 }
