@@ -22,6 +22,30 @@
       "revId": "3845f4e0250e6eafe45b1dcbf3c39ae3318b42f2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2e9cf336_46f0bdb7",
+        "filename": "go/src/infra/tools/kitchen/cook.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-04-06T19:57:25Z",
+      "side": 1,
+      "message": "Adding a package dependency to save on one line of code? I think it is unnecessary complexity for the problem we are trying to solve. I\u0027ve resolved the inconsistency by updating other code.",
+      "parentUuid": "f3720471_62cd0d0a",
+      "range": {
+        "startLine": 237,
+        "startChar": 14,
+        "endLine": 237,
+        "endChar": 26
+      },
+      "revId": "3845f4e0250e6eafe45b1dcbf3c39ae3318b42f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
