@@ -189,6 +189,30 @@
       "revId": "3845f4e0250e6eafe45b1dcbf3c39ae3318b42f2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bf269b2a_05887609",
+        "filename": "go/src/infra/tools/kitchen/cook.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-04-06T21:21:05Z",
+      "side": 1,
+      "message": "I disagree, b/c the standard for user error includes other things that \"users\" don\u0027t specify (e.g., missing -mode, missing -workdir, missing -checkout-dir, etc.). This is inline with that. The way that Kitchen was executed is incorrect due to circumstances in the user\u0027s control.\n\nI am not going to block this CL on that, because I don\u0027t see \"userError\" as a particularly important distinction. I was just pushing for consistency.",
+      "parentUuid": "0e8e4936_7eb8ecf4",
+      "range": {
+        "startLine": 239,
+        "startChar": 10,
+        "endLine": 239,
+        "endChar": 13
+      },
+      "revId": "3845f4e0250e6eafe45b1dcbf3c39ae3318b42f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
