@@ -213,6 +213,30 @@
       "revId": "3845f4e0250e6eafe45b1dcbf3c39ae3318b42f2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b8b60d57_79261c1f",
+        "filename": "go/src/infra/tools/kitchen/cook.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-04-06T21:27:04Z",
+      "side": 1,
+      "message": "not specifying -mode is a user error, they must specify it\nexplicitly specifying -workdir as \"\" is a user error, they must not do that\nexplicitly specifying -checkout-dir as \"\" is a user error, they must not do that\n\nif cwd cannot be resolved, the rel path is NOT bad.\n\nI agree to disagree and going to go on doing my job the way I see it right.",
+      "parentUuid": "bf269b2a_05887609",
+      "range": {
+        "startLine": 239,
+        "startChar": 10,
+        "endLine": 239,
+        "endChar": 13
+      },
+      "revId": "3845f4e0250e6eafe45b1dcbf3c39ae3318b42f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
