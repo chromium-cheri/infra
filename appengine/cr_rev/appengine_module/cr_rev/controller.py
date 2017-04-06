@@ -533,11 +533,17 @@ def fetch_by_number(number, numbering_type, repo=None, project=None, ref=None):
 
 
 RIETVELD_REGEX = re.compile(r'\d{8,39}$')
+GERRIT_REGEX = re.compile(r'[ci]/\d{1,10}$')
 NUMBER_REGEX = re.compile(r'\d{1,8}$')
 SHORT_GIT_SHA = re.compile(r'[a-fA-F0-9]{6,39}$')
 FULL_GIT_SHA = re.compile(r'[a-fA-F0-9]{40}$')
 GIT_LOG_REGEX = re.compile(
   r'([a-fA-F0-9]{1,40})([~\^!@2-9]*[\.]{2,3})([a-fA-F0-9]{1,40})([~\^!@2-9]*)')
+
+GERRIT_HOST_MAP = {
+  'c': 'chromium',
+  'i': 'chrome-internal',
+}
 
 
 def fetch_default_number(number):
@@ -597,6 +603,15 @@ def calculate_redirect(arg):
         redirect_type=models.RedirectType.GIT_FULL,
         redirect_url='https://chromium.googlesource.com/chromium/src/+/%s' % (
           arg,))
+
+  if GERRIT_REGEX.match(arg):
+    short_host, number = arg.lsplit('/', 1)
+    if short_host in GERRIT_HOST_MAP:
+      return models.Redirect(
+        redirect_type=models.RedirectType.GERRIT,
+        redirect_url='https://%s-review.googlesource.com/c/%s' % (
+          GERRIT_HOST_MAP[short_host], number)
+      )
 
   if RIETVELD_REGEX.match(arg):
     return models.Redirect(
