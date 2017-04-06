@@ -15,8 +15,11 @@ import (
 	"github.com/luci/luci-go/luci_config/server/cfgclient"
 	"github.com/luci/luci-go/luci_config/server/cfgclient/textproto"
 
+	"google.golang.org/appengine"
+
 	"infra/tricium/api/admin/v1"
 	"infra/tricium/api/v1"
+	"infra/tricium/appengine/common"
 )
 
 // Provider supplies Tricium service and project configs.
@@ -34,7 +37,12 @@ type luciConfigProvider struct {
 // GetServiceConfig loads the service config from luci-config.
 func (luciConfigProvider) GetServiceConfig(c context.Context) (*tricium.ServiceConfig, error) {
 	ret := &tricium.ServiceConfig{}
-	if err := cfgclient.Get(c, cfgclient.AsService, "services/tricium-dev", "service.cfg", textproto.Message(ret), nil); err != nil {
+	service := common.TriciumDevServer
+	if !appengine.IsDevAppServer() {
+		service = appengine.AppID(c)
+	}
+	if err := cfgclient.Get(c, cfgclient.AsService, cfgtypes.ConfigSet(fmt.Sprintf("services/%s", service)),
+		"service.cfg", textproto.Message(ret), nil); err != nil {
 		return nil, fmt.Errorf("failed to get service config: %v", err)
 	}
 	return ret, nil
@@ -43,7 +51,8 @@ func (luciConfigProvider) GetServiceConfig(c context.Context) (*tricium.ServiceC
 // GetProjectConfig loads the project config for the provided project from luci-config.
 func (luciConfigProvider) GetProjectConfig(c context.Context, p string) (*tricium.ProjectConfig, error) {
 	ret := &tricium.ProjectConfig{}
-	if err := cfgclient.Get(c, cfgclient.AsService, cfgtypes.ConfigSet(fmt.Sprintf("projects/%s", p)), "tricium-dev.cfg", textproto.Message(ret), nil); err != nil {
+	if err := cfgclient.Get(c, cfgclient.AsService, cfgtypes.ConfigSet(fmt.Sprintf("projects/%s", p)),
+		"tricium-dev.cfg", textproto.Message(ret), nil); err != nil {
 		return nil, fmt.Errorf("failed to get project config: %v", err)
 	}
 	return ret, nil
