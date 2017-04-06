@@ -183,6 +183,10 @@ func (c *cookRun) normalizeFlags(env environ.Env) error {
 		return fmt.Errorf("empty -checkout-dir")
 	}
 
+	if c.TempDir != "" {
+		c.TempDir = filepath.FromSlash(c.TempDir)
+	}
+
 	if c.rr.recipeName == "" {
 		return userError("-recipe is required")
 	}
@@ -452,6 +456,12 @@ func (c *cookRun) runErr(ctx context.Context, args []string, env environ.Env) er
 				log.Warningf(ctx, "Failed to clean up temporary directory at [%s]: %s", tdir, rmErr)
 			}
 		}()
+	} else {
+		var err error
+		c.TempDir, err = filepath.Abs(c.TempDir)
+		if err != nil {
+			return err
+		}
 	}
 
 	props, err := c.prepareProperties(env)
