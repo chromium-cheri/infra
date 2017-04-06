@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "8a8198df_1b7dbc7c",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/elements/som-drawer/som-drawer.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2017-04-06T18:36:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c2906ac4_e7d50010",
+      "revId": "c75e11ee5d49b19b352e7a9daf3ec9df6002c783",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e8082fb1_c5bebcb3",
         "filename": "go/src/infra/appengine/sheriff-o-matic/elements/som-drawer/som-drawer.js",
         "patchSetId": 1
@@ -30,6 +48,24 @@
       "writtenOn": "2017-04-06T18:27:50Z",
       "side": 1,
       "message": "Maybe change to \nif (troopers.length \u003e 1) {\n      troopers.slice(1).forEach(function(trooper, i) {\n        troopers[i+1] \u003d trooper + \u0027 (secondary)\u0027;\n      });\n}",
+      "revId": "c75e11ee5d49b19b352e7a9daf3ec9df6002c783",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d9081c0c_fceea147",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/elements/som-drawer/som-drawer.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2017-04-06T18:36:05Z",
+      "side": 1,
+      "message": "I prefer the go practice of returning early, rather than nesting conditional logic.",
+      "parentUuid": "e8082fb1_c5bebcb3",
       "revId": "c75e11ee5d49b19b352e7a9daf3ec9df6002c783",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
