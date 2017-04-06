@@ -84,3 +84,18 @@ func GetService(c context.Context, serviceID string) (*Service, error) {
 		return nil, err
 	}
 }
+
+// AddIncident writes an incident to datastore.
+func AddIncident(c context.Context, id string, serviceID string, severity Severity) error {
+	incident := ServiceIncident{
+		ID:         id,
+		ServiceKey: datastore.NewKey(c, "Service", serviceID, 0, nil),
+		StartTime:  time.Now(),
+		Severity:   severity,
+	}
+	if err := datastore.Put(c, &incident); err != nil {
+		logging.Errorf(c, "Error: %v", err)
+		return err
+	}
+	return nil
+}
