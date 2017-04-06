@@ -1,0 +1,23 @@
+syntax = "proto3";
+
+package kitchen;
+
+import "infra/tools/kitchen/third_party/recipe_engine/result.proto";
+
+// Result of kitchen cook execution.
+message CookResult {
+  // recipes.py's exit code.
+  OptionalInt32 recipe_engine_exit_code = 1;
+  // Results returned by recipe engine.
+  recipe_engine.Result recipe_result = 2;
+  // Unless this is true, there was an infra failure while executing the recipe.
+  bool infra_success = 4;
+  // An error returned by kitchen.
+  string kitchen_error = 5;
+}
+
+// An int32 that can be distinguished from absence of the value.
+message OptionalInt32 {
+  int32 value = 1;
+}
+
