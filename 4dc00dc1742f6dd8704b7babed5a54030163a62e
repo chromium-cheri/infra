@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "674ba7bd_38a1246f",
+        "filename": "go/src/infra/tools/try-recipe/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2017-04-06T21:29:47Z",
+      "side": 1,
+      "message": "are you sure every single subcommand will need auth flags?\n\nAlso \"auth-*\" subcommands now do something weird. They reregister auth flags again.",
+      "range": {
+        "startLine": 71,
+        "startChar": 1,
+        "endLine": 71,
+        "endChar": 50
+      },
+      "revId": "4dc00dc1742f6dd8704b7babed5a54030163a62e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
