@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cfb60b2d_de93f1c3",
+        "filename": "recipes/recipes/publish_tarball.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2017-04-06T17:40:43Z",
+      "side": 1,
+      "message": "this is currently the same as .encode(\u0027ascii\u0027) (until the engine\u0027s default encoding changes). Probably fine here for now.",
+      "revId": "d0a6cf5ac615956f82db8f96f54aad4e09de2899",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
