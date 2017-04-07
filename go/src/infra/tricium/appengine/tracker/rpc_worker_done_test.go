@@ -7,7 +7,6 @@ package tracker
 import (
 	"encoding/json"
 	"errors"
-	"fmt"
 	"testing"
 
 	ds "github.com/luci/gae/service/datastore"
@@ -24,6 +23,10 @@ import (
 
 // MockIsolator mocks the Isolator interface for testing.
 type mockIsolator struct{}
+
+func (*mockIsolator) ServerURL(c context.Context) string {
+	return "mockmockmock"
+}
 
 func (*mockIsolator) IsolateGitFileDetails(c context.Context, d *tricium.Data_GitFileDetails) (string, error) {
 	return "mockmockmock", nil
@@ -46,7 +49,6 @@ func (*mockIsolator) FetchIsolatedResults(c context.Context, isolatedOutput stri
 	if err != nil {
 		return "", errors.New("failed to marshall mock result")
 	}
-	fmt.Printf("marshalled mock: %q", res)
 	return string(res), nil
 }
 

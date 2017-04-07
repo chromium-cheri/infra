@@ -33,19 +33,14 @@ func (*driverServer) Collect(c context.Context, req *admin.CollectRequest) (*adm
 	if req.IsolatedInputHash == "" {
 		return nil, grpc.Errorf(codes.InvalidArgument, "missing isolated input hash")
 	}
-	if err := collect(c, req, config.DatastoreWorkflowProvider,
-		&common.SwarmingServer{
-			SwarmingServerURL: req.SwarmingServerUrl,
-			IsolateServerURL:  req.IsolateServerUrl,
-		},
-		&common.IsolateServer{IsolateServerURL: req.IsolateServerUrl}); err != nil {
+	if err := collect(c, req, config.WorkflowCache, common.SwarmingServer, common.IsolateServer); err != nil {
 		return nil, grpc.Errorf(codes.Internal, "failed to trigger worker: %v", err)
 	}
 	return &admin.CollectResponse{}, nil
 }
 
-func collect(c context.Context, req *admin.CollectRequest, wp config.WorkflowProvider, sw common.SwarmingAPI, isolator common.Isolator) error {
-	wf, err := wp.ReadWorkflowForRun(c, req.RunId)
+func collect(c context.Context, req *admin.CollectRequest, wp config.WorkflowCacheAPI, sw common.SwarmingAPI, isolator common.IsolatorAPI) error {
+	wf, err := wp.GetWorkflow(c, req.RunId)
 	if err != nil {
 		return fmt.Errorf("failed to read workflow config: %v", err)
 	}
