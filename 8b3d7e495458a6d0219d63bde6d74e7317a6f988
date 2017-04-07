@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2ee32e18_7fb76a48",
+        "filename": "appengine/findit/handlers/check_reverted_cls.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-04-07T06:43:30Z",
+      "side": 1,
+      "message": "@transactional?",
+      "range": {
+        "startLine": 23,
+        "startChar": 4,
+        "endLine": 23,
+        "endChar": 22
+      },
+      "revId": "8b3d7e495458a6d0219d63bde6d74e7317a6f988",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7e176072_f992cc6a",
+        "filename": "appengine/findit/handlers/check_reverted_cls.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-04-07T06:43:30Z",
+      "side": 1,
+      "message": "Should we have a limit on how many cls to retrieve and process? I know they arent too many now, but with time they may.",
+      "revId": "8b3d7e495458a6d0219d63bde6d74e7317a6f988",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c85e52e4_4f141d47",
+        "filename": "appengine/findit/handlers/check_reverted_cls.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-04-07T06:43:30Z",
+      "side": 1,
+      "message": "Could the user specify only one of start/end?",
+      "revId": "8b3d7e495458a6d0219d63bde6d74e7317a6f988",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fb5d40fd_123772c2",
+        "filename": "appengine/findit/libs/time_util.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-04-07T06:43:30Z",
+      "side": 1,
+      "message": "This refers to the previous midnight, right? If I were to call this at 23:50, I would get midnight last night rather than midnight tonight.\n\nThe name may be misinterpreted in my opinion.",
+      "range": {
+        "startLine": 111,
+        "startChar": 4,
+        "endLine": 111,
+        "endChar": 20
+      },
+      "revId": "8b3d7e495458a6d0219d63bde6d74e7317a6f988",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
