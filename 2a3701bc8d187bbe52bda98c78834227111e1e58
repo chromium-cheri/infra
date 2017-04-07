@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5efd7f7c_eab68d5b",
+        "filename": "appengine/findit/handlers/check_reverted_cls.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-04-07T18:15:10Z",
+      "side": 1,
+      "message": "This is probably unimportant, but does this block make more sense inside time_util.GetStartEndDates?",
+      "range": {
+        "startLine": 207,
+        "startChar": 6,
+        "endLine": 209,
+        "endChar": 60
+      },
+      "revId": "2a3701bc8d187bbe52bda98c78834227111e1e58",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
