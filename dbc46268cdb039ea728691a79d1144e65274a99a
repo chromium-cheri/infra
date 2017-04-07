@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "aaf6a0a2_9a2eb54a",
+        "filename": "go/src/infra/tricium/appengine/common/pubsub.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1159394
+      },
+      "writtenOn": "2017-04-07T06:58:11Z",
+      "side": 1,
+      "message": "Thanks, fixed.",
+      "parentUuid": "e2e9a1ad_3250a0bd",
+      "range": {
+        "startLine": 133,
+        "startChar": 13,
+        "endLine": 133,
+        "endChar": 20
+      },
+      "revId": "dbc46268cdb039ea728691a79d1144e65274a99a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ff1d9218_261f97af",
         "filename": "go/src/infra/tricium/appengine/common/pubsub.go",
         "patchSetId": 7
@@ -36,6 +60,24 @@
       "writtenOn": "2017-04-07T00:21:13Z",
       "side": 1,
       "message": "if you call this function more than once, maybe create a local cache? Not a big deal I looked the code on linux and it\u0027s not huge but still a few unnecessary kernel calls.",
+      "revId": "dbc46268cdb039ea728691a79d1144e65274a99a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "becbe6e1_9c7d7ec6",
+        "filename": "go/src/infra/tricium/appengine/common/pubsub.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1159394
+      },
+      "writtenOn": "2017-04-07T06:58:11Z",
+      "side": 1,
+      "message": "Added a cache.",
+      "parentUuid": "ff1d9218_261f97af",
       "revId": "dbc46268cdb039ea728691a79d1144e65274a99a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
