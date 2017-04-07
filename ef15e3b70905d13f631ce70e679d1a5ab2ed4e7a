@@ -16,6 +16,24 @@
       "revId": "ef15e3b70905d13f631ce70e679d1a5ab2ed4e7a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1ff64204_476857df",
+        "filename": "appengine/findit/waterfall/send_notification_for_culprit_pipeline.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-04-07T22:09:24Z",
+      "side": 0,
+      "message": "Yeah, I was tempted to do that, but I opted for the KISS/YAGNI principles. I think we\u0027d be better off adding new logic under _ShouldSendNotification where it is less unexpected.",
+      "parentUuid": "169d4560_5e615a17",
+      "revId": "ef15e3b70905d13f631ce70e679d1a5ab2ed4e7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
