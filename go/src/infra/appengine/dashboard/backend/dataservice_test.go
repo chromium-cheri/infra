@@ -80,3 +80,70 @@ func TestGetService(t *testing.T) {
 		t.Errorf("Expected nil service. Found: %v", service)
 	}
 }
+
+func TestAddIncident(t *testing.T) {
+	ctx := newTestContext()
+	testService := &Service{
+		ID:   "testservice",
+		Name: "Test Service",
+		SLA:  "www.google.com",
+	}
+	datastore.Put(ctx, testService)
+	testIncident := &ServiceIncident{
+		ID:       "cqRedAlert",
+		Severity: SeverityRed,
+	}
+	testServiceKey := datastore.NewKey(ctx, "Service", testService.ID, 0, nil)
+	testIncident.ServiceKey = testServiceKey
+	datastore.Put(ctx, testIncident)
+
+	// Test Incident was successfully added to datastore.
+	newIncID = "cqYellowAlert"
+	if err := AddIncident(ctx, newIncID, testService.ID, SeverityRed); err != nil {
+		t.Errorf("Expected no error. Found: %v", err)
+	}
+	incidentKey := datastore.NewKey(ctx, "ServiceIncident", newIncID, 0, testServiceKey)
+	existsResults, err := datastore.Exists(ctx, incidentKey)
+	if err != nil {
+		t.Errorf("Error while checking if Incident was successfully stored: %v", err)
+	}
+	if !existsResults.Any() {
+		t.Errorf("Incident was not found to exist in datastore: %v", existsResults)
+	}
+
+	// Test that a nonexistent Service throws an error.
+	if err = AddIncident(ctx, "monorailRedAlert", "ghostservice", SeverityRed); err == nil {
+		t.Error("Expected error. Found no error")
+	}
+
+	// Test that an Incident already in datastore does not get added again.
+	if err = AddIncident(ctx, testIncident.ID, testService.ID, SeverityRed); err == nil {
+		t.Error("Expected error. Found no error")
+	}
+}
+
+func TestCloseIncident(t *testing.T) {
+	ctx := newTestContext()
+	testService := &Service{
+		ID:   "testservice",
+		Name: "Test Service",
+		SLA:  "www.google.com",
+	}
+	datastore.Put(ctx, testService)
+	testIncident := &ServiceIncident{
+		ID:       "cqRedAlert",
+		Severity: SeverityRed,
+	}
+	testServiceKey := datastore.NewKey(ctx, "Service", testService.ID, 0, nil)
+	testIncident.ServiceKey = testServiceKey
+	datastore.Put(ctx, testIncident)
+
+	// Test an ServiceIncident's EndTime gets correctly filled in.
+	if err := CloseIncident(ctx, testIncident.ID, testService.ID); err != nil {
+		t.Errorf("Expected no error. Found: %v", err)
+	}
+	getIncident := ServiceIncident{ID: testService.ID, ServiceKey: testServiceKey}
+	err = datastore.GetAll(ctx, getIncident)
+
+	// Test that passing a nonexistent ServiceIncident throws an error.
+}
