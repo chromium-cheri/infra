@@ -23,21 +23,24 @@ import (
 	"github.com/luci/luci-go/common/sync/parallel"
 	"github.com/luci/luci-go/server/auth"
 
+	"google.golang.org/appengine"
+
 	"infra/tricium/api/admin/v1"
 	"infra/tricium/api/v1"
 )
 
 const (
-	// IsolateDevServerURL specifies the URL to the Isolate dev server.
-	IsolateDevServerURL = "https://isolateserver-dev.appspot.com"
-	// IsolateProdServerURL specifies the URL to the Isolate production server.
-	IsolateProdServerURL = "https://isolateserver.appspot.com"
+	isolateDevServerURL  = "https://isolateserver-dev.appspot.com"
+	isolateProdServerURL = "https://isolateserver.appspot.com"
 )
 
-// Isolator defines the interface to the isolate server.
+// IsolateAPI defines the interface to the isolate server.
 //
 // The interface is tuned to the needs of Tricium and Tricium data.
-type Isolator interface {
+type IsolateAPI interface {
+	// ServerURL returns the isolate server URL used in the current instance context.
+	ServerURL(c context.Context) string
+
 	// IsolateGitFileDetails isolates Git file details based on the corresponding Tricium data type definition.
 	//
 	// The Git file details data type should be isolated with the following path tricium/data/git_file_details.json
@@ -61,6 +64,7 @@ type Isolator interface {
 
 	// LayerIsolates creates isolates files from the provided isolates input and output.
 	//
+	// Layered isolates are used to communicate data from one worker to its successor workers.
 	// The content of the isolates output is copied and the provided isolated input is
 	// added as an include.
 	LayerIsolates(c context.Context, isolatedInput, isolatedOutput string) (string, error)
@@ -72,13 +76,25 @@ type Isolator interface {
 	FetchIsolatedResults(c context.Context, isolatedOutput string) (string, error)
 }
 
-// IsolateServer represents an Isolateserver server instance.
-type IsolateServer struct {
-	IsolateServerURL string
+// IsolateServer implements the IsolateAPI interface.
+var IsolateServer isolateServer
+
+type isolateServer struct {
 }
 
-// IsolateGitFileDetails isolates git file details, see the Isolator interface.
-func (s *IsolateServer) IsolateGitFileDetails(c context.Context, d *tricium.Data_GitFileDetails) (string, error) {
+// ServerURL implements the IsolateAPI interface.
+func (isolateServer) ServerURL(c context.Context) string {
+	if appengine.IsDevAppServer() {
+		return isolateDevServerURL
+	}
+	if appengine.AppID(c) == TriciumProdServer {
+		return isolateProdServerURL
+	}
+	return isolateDevServerURL
+}
+
+// IsolateGitFileDetails implements the IsolateAPI interface.
+func (s isolateServer) IsolateGitFileDetails(c context.Context, d *tricium.Data_GitFileDetails) (string, error) {
 	chunks := make([]*isoChunk, 2)
 	mode := 0444
 
@@ -129,8 +145,8 @@ func (s *IsolateServer) IsolateGitFileDetails(c context.Context, d *tricium.Data
 	return string(chunks[1].file.Digest), nil
 }
 
-// IsolateWorker isolates the command of the provided worker and includes the provided isolated input.
-func (s *IsolateServer) IsolateWorker(c context.Context, worker *admin.Worker, isolatedInput string) (string, error) {
+// IsolateWorker implements the IsolateAPI interface.
+func (s isolateServer) IsolateWorker(c context.Context, worker *admin.Worker, isolatedInput string) (string, error) {
 	mode := 0444
 	iso := isolated.New()
 	iso.Command = append([]string{worker.Cmd.Exec}, worker.Cmd.Args...)
@@ -155,10 +171,8 @@ func (s *IsolateServer) IsolateWorker(c context.Context, worker *admin.Worker, i
 	return string(chunk.file.Digest), nil
 }
 
-// LayerIsolates copies the provided output isolate to a new isolate that includes the provided input isolate.
-//
-// Layered isolates are used to communicate data from one worker to its successor workers.
-func (s *IsolateServer) LayerIsolates(c context.Context, isolatedInput, isolatedOutput string) (string, error) {
+// LayerIsolates implements the IsolateAPI interface.
+func (s isolateServer) LayerIsolates(c context.Context, isolatedInput, isolatedOutput string) (string, error) {
 	mode := 0444
 	outIso, err := s.fetchIsolated(c, isolatedOutput)
 	if err != nil {
@@ -187,10 +201,8 @@ func (s *IsolateServer) LayerIsolates(c context.Context, isolatedInput, isolated
 	return string(chunk.file.Digest), nil
 }
 
-// FetchIsolatedResults fetches the result file in the provided isolated output.
-//
-// The isolated output is assumed to include a Tricium result file.
-func (s *IsolateServer) FetchIsolatedResults(c context.Context, isolatedOutput string) (string, error) {
+// FetchIsolatedResults implements the IsolateAPI interface.
+func (s isolateServer) FetchIsolatedResults(c context.Context, isolatedOutput string) (string, error) {
 	outIso, err := s.fetchIsolated(c, isolatedOutput)
 	if err != nil {
 		return "", fmt.Errorf("failed to fetch output isolate: %v", err)
@@ -207,7 +219,7 @@ func (s *IsolateServer) FetchIsolatedResults(c context.Context, isolatedOutput s
 	return string(buf.Bytes()), nil
 }
 
-func (s *IsolateServer) isolateChunks(c context.Context, chunks []*isoChunk) error {
+func (s isolateServer) isolateChunks(c context.Context, chunks []*isoChunk) error {
 	// Check presence of isolated files.
 	dgsts := make([]*isolateservice.HandlersEndpointsV1Digest, len(chunks))
 	for i, chnk := range chunks {
@@ -238,7 +250,7 @@ func (s *IsolateServer) isolateChunks(c context.Context, chunks []*isoChunk) err
 	})
 }
 
-func (s *IsolateServer) fetch(c context.Context, digest string, buf *buffer) error {
+func (s isolateServer) fetch(c context.Context, digest string, buf *buffer) error {
 	client, err := s.createIsolateClient(c)
 	if err != nil {
 		return err
@@ -250,7 +262,7 @@ func (s *IsolateServer) fetch(c context.Context, digest string, buf *buffer) err
 	return nil
 }
 
-func (s *IsolateServer) fetchIsolated(c context.Context, digest string) (*isolated.Isolated, error) {
+func (s isolateServer) fetchIsolated(c context.Context, digest string) (*isolated.Isolated, error) {
 	buf := &buffer{}
 	if err := s.fetch(c, digest, buf); err != nil {
 		return nil, fmt.Errorf("failed to fetch isolate: %v", err)
@@ -261,7 +273,7 @@ func (s *IsolateServer) fetchIsolated(c context.Context, digest string) (*isolat
 	return iso, nil
 }
 
-func (s *IsolateServer) createIsolateClient(c context.Context) (*isolatedclient.Client, error) {
+func (s isolateServer) createIsolateClient(c context.Context) (*isolatedclient.Client, error) {
 	authTransport, err := auth.GetRPCTransport(c, auth.AsSelf)
 	if err != nil {
 		return nil, fmt.Errorf("failed to setup auth transport for isolate client: %v", err)
@@ -272,7 +284,7 @@ func (s *IsolateServer) createIsolateClient(c context.Context) (*isolatedclient.
 	}
 	// TODO(emso): Add check of devserver/dev instance or prod and select isolate server accordingly.
 	return isolatedclient.New(&http.Client{Transport: anonTransport}, &http.Client{Transport: authTransport},
-		s.IsolateServerURL, isolatedclient.DefaultNamespace, nil, nil), nil
+		s.ServerURL(c), isolatedclient.DefaultNamespace, nil, nil), nil
 }
 
 type isoChunk struct {
@@ -293,33 +305,42 @@ func (f *buffer) Seek(a int64, b int) (int64, error) {
 	return 0, nil
 }
 
-// MockIsolator mocks the Isolator interface for testing.
-type MockIsolator struct{}
+// MockIsolator mocks the IsolateAPI interface for testing.
+var MockIsolator mockIsolator
+
+type mockIsolator struct{}
+
+// ServerURL is a mock function for MockIsolator.
+//
+// For any testing actually usin the return value, create a new mock.
+func (mockIsolator) ServerURL(c context.Context) string {
+	return "mockmockmock"
+}
 
 // IsolateGitFileDetails is a mock function for MockIsolator.
 //
 // For any testing actually using the return values, create a new mock.
-func (*MockIsolator) IsolateGitFileDetails(c context.Context, d *tricium.Data_GitFileDetails) (string, error) {
+func (mockIsolator) IsolateGitFileDetails(c context.Context, d *tricium.Data_GitFileDetails) (string, error) {
 	return "mockmockmock", nil
 }
 
 // IsolateWorker is a mock function for MockIsolator.
 //
 // For any testing actually using the return values, create a new mock.
-func (*MockIsolator) IsolateWorker(c context.Context, worker *admin.Worker, inputIsolate string) (string, error) {
+func (mockIsolator) IsolateWorker(c context.Context, worker *admin.Worker, inputIsolate string) (string, error) {
 	return "mockmockmock", nil
 }
 
 // LayerIsolates is a mock function for MockIsolator.
 //
 // For any testing actually using the return values, create a new mock.
-func (*MockIsolator) LayerIsolates(c context.Context, isolatedInput, isolatedOutput string) (string, error) {
+func (mockIsolator) LayerIsolates(c context.Context, isolatedInput, isolatedOutput string) (string, error) {
 	return "mockmockmock", nil
 }
 
 // FetchIsolatedResults is mock function for MockIsolator.
 //
 // For any testing using the return value, create a new mock.
-func (*MockIsolator) FetchIsolatedResults(c context.Context, isolatedOutput string) (string, error) {
+func (mockIsolator) FetchIsolatedResults(c context.Context, isolatedOutput string) (string, error) {
 	return "mockmockmock", nil
 }
