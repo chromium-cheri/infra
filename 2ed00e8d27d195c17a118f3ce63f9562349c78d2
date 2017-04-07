@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0a58bb22_08f2ef68",
+        "filename": "go/src/infra/tools/try-recipe/isolate.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2017-04-07T19:40:10Z",
+      "side": 1,
+      "message": "consider reusing https://github.com/luci/luci-go/blob/master/common/isolatedclient/flags.go#L18 for consistency with other isolate clients. It also implements very handy \u0027fake\u0027 server.",
+      "range": {
+        "startLine": 41,
+        "startChar": 3,
+        "endLine": 41,
+        "endChar": 41
+      },
+      "revId": "2ed00e8d27d195c17a118f3ce63f9562349c78d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
