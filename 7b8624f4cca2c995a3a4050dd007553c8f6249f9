@@ -16,6 +16,24 @@
       "revId": "7b8624f4cca2c995a3a4050dd007553c8f6249f9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aad239a7_86e144b8",
+        "filename": "recipes/recipes/infra_repo_trybot.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2017-04-07T22:56:41Z",
+      "side": 1,
+      "message": "~2 min\n\nDoing this when rolling DEPS is fine, added.",
+      "parentUuid": "5884c661_d1523592",
+      "revId": "7b8624f4cca2c995a3a4050dd007553c8f6249f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
