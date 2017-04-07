@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d6d0ae59_ae886230",
+        "filename": "build/build.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2017-04-07T23:16:37Z",
+      "side": 1,
+      "message": "potential cleanup: allow yaml file passed to cipd to contain file content directly as base64",
+      "revId": "d14c251a69d37a4bcafc72756f71a7921cbfd3f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f478ca56_3e1aceb5",
+        "filename": "build/build.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2017-04-07T23:16:37Z",
+      "side": 1,
+      "message": "other potential cleanup: allow cipd to read yaml from stdin",
+      "revId": "d14c251a69d37a4bcafc72756f71a7921cbfd3f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
