@@ -73,6 +73,17 @@ def RunSteps(api):
         'go tests', api.path['checkout'].join('go', 'env.py'),
         ['python', api.path['checkout'].join('go', 'test.py')])
 
+    # Do slow *.cipd packaging tests only when touching build/*. This will build
+    # all registered packages (without uploading them), and run package tests
+    # from build/tests/.
+    if any(f.startswith('build/') for f in files):
+      api.python(
+          'cipd - build packages',
+          api.path['checkout'].join('build', 'build.py'))
+      api.python(
+          'cipd - test packages integrity',
+          api.path['checkout'].join('build', 'test_packages.py'))
+
     if api.platform.is_linux and ('DEPS' in files or
         any(f.startswith('appengine/chromium_rietveld') for f in files)):
       with api.step.context({'cwd': api.path['checkout']}):
@@ -131,15 +142,6 @@ def GenTests(api):
   )
 
   yield (
-    api.test('only_glyco_python') +
-    api.properties.tryserver(
-        mastername='tryserver.chromium.linux',
-        buildername='infra_tester',
-        patch_project='infra') +
-    diff('infra/glyco/stuff.py')
-  )
-
-  yield (
     api.test('infra_internal') +
     api.properties.tryserver(
         mastername='internal.infra',
@@ -184,4 +186,13 @@ def GenTests(api):
         buildername='infra_tester',
         patch_project='infra') +
     diff('DEPS')
+  )
+
+  yield (
+    api.test('only_cipd_build') +
+    api.properties.tryserver(
+        mastername='tryserver.chromium.linux',
+        buildername='infra_tester',
+        patch_project='infra') +
+    diff('build/build.py')
   )
