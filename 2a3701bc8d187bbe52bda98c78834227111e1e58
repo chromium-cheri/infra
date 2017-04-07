@@ -22,6 +22,30 @@
       "revId": "2a3701bc8d187bbe52bda98c78834227111e1e58",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "538cf7fe_605cef26",
+        "filename": "appengine/findit/handlers/check_reverted_cls.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-04-07T20:45:02Z",
+      "side": 1,
+      "message": "Basically moving GetStartEndDates into time_util is so the various Findit pages that use date pickers (try job dashboard, pipeline errors, etc) can be refactored to have the same start/end date logic. Here however is offset further by 1 day back to allow plenty of time for sheriffs/findit/try jobs to complete and we can be certain of false positives/revert outcomes, which for now is specific to checking revert CLs and 1 day at a time. If later we decide we want to run 1 week at a time that\u0027s possible as well, but that I think for now should still live inside check_revert_cls rather than time_util.",
+      "parentUuid": "5efd7f7c_eab68d5b",
+      "range": {
+        "startLine": 207,
+        "startChar": 6,
+        "endLine": 209,
+        "endChar": 60
+      },
+      "revId": "2a3701bc8d187bbe52bda98c78834227111e1e58",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
