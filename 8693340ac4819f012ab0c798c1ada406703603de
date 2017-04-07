@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8cb1991c_786051f9",
+        "filename": "recipes/recipes/infra_repo_trybot.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2017-04-07T21:55:26Z",
+      "side": 1,
+      "message": "or perhaps git always returns \u0027/\u0027 paths, even on Windows?",
+      "range": {
+        "startLine": 44,
+        "startChar": 11,
+        "endLine": 44,
+        "endChar": 39
+      },
+      "revId": "8693340ac4819f012ab0c798c1ada406703603de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
