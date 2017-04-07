@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c088785b_05bde780",
+        "filename": "go/src/infra/tools/try-recipe/main.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2017-04-07T01:43:17Z",
+      "side": 1,
+      "message": "copyright",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 12
+      },
+      "revId": "8abda287d4630528e49a333224c17df05869fd83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "36a341be_434065af",
+        "filename": "go/src/infra/tools/try-recipe/main.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2017-04-07T01:43:17Z",
+      "side": 1,
+      "message": "optionally you can move this to \n\nfunc (r *wrappedCommandRun) ModifyContext(context.Context) context.Context {\n  return r.log.Config.Set(ctx)\n}\n\n(see https://github.com/luci/luci-go/blob/master/common/cli/cli.go#L50)\n\n(then globalConfig doesn\u0027t have to be global anymore, probably)",
+      "range": {
+        "startLine": 81,
+        "startChar": 3,
+        "endLine": 81,
+        "endChar": 31
+      },
+      "revId": "8abda287d4630528e49a333224c17df05869fd83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4abd7459_3cf87c37",
+        "filename": "go/src/infra/tools/try-recipe/main.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2017-04-07T01:43:17Z",
+      "side": 1,
+      "message": "do we really need logging for \u0027help\u0027?",
+      "range": {
+        "startLine": 90,
+        "startChar": 3,
+        "endLine": 90,
+        "endChar": 22
+      },
+      "revId": "8abda287d4630528e49a333224c17df05869fd83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "693fa18d_cb2f4224",
+        "filename": "go/src/infra/tools/try-recipe/main.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2017-04-07T01:43:17Z",
+      "side": 1,
+      "message": "nil\n\nI think it doesn\u0027t something else if it\u0027s not nil...",
+      "range": {
+        "startLine": 94,
+        "startChar": 39,
+        "endLine": 94,
+        "endChar": 50
+      },
+      "revId": "8abda287d4630528e49a333224c17df05869fd83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
