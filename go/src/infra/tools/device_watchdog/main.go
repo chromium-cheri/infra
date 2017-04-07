@@ -22,6 +22,7 @@ import (
 	"fmt"
 	"io/ioutil"
 	"os"
+	"os/exec"
 	"strconv"
 	"strings"
 	"time"
@@ -32,9 +33,26 @@ import (
 )
 
 var (
-	logHeader  = C.CString("CIT_DeviceWatchdog")
-	errTimeout = errors.New("timeout")
+	stateDumpDir = "/data/watchdog/"
+	logHeader    = C.CString("CIT_DeviceWatchdog")
+	errTimeout   = errors.New("timeout")
 )
+
+var stateBody = `USB state:
+%s
+
+Battery state:
+%s
+
+Disk state:
+%s
+
+Disk usage:
+%s
+
+Process dump:
+%s
+`
 
 const (
 	stdInFd  = 0
@@ -67,6 +85,93 @@ func logcatLog(level logLevel, format string, args ...interface{}) {
 	cmsg := C.CString(fmt.Sprintf(format, args...))
 	defer C.free(unsafe.Pointer(cmsg))
 	C.__android_log_write(level.getLogLevel(), logHeader, cmsg)
+}
+
+func getState() string {
+	var usb string
+	out, err := exec.Command("/system/bin/dumpsys", "usb").Output()
+	if err != nil {
+		usb = fmt.Sprintf("Unable to get usb state: %s", err.Error())
+	} else {
+		usb = string(out)
+	}
+
+	var battery string
+	out, err = exec.Command("/system/bin/dumpsys", "battery").Output()
+	if err != nil {
+		battery = fmt.Sprintf("Unable to get battery state: %s", err.Error())
+	} else {
+		battery = string(out)
+	}
+
+	var diskStats string
+	out, err = exec.Command("/system/bin/dumpsys", "diskstats").Output()
+	if err != nil {
+		diskStats = fmt.Sprintf("Unable to get disk stats: %s", err.Error())
+	} else {
+		diskStats = string(out)
+	}
+
+	var diskUsage string
+	out, err = exec.Command("/system/bin/df").Output()
+	if err != nil {
+		diskUsage = fmt.Sprintf("Unable to get disk usage: %s", err.Error())
+	} else {
+		diskUsage = string(out)
+	}
+
+	var ps string
+	out, err = exec.Command("/system/bin/ps").Output()
+	if err != nil {
+		ps = fmt.Sprintf("Unable to get process list: %s", err.Error())
+	} else {
+		ps = string(out)
+	}
+
+	return fmt.Sprintf(stateBody, usb, battery, diskStats, diskUsage, ps)
+}
+
+func dumpState(c chan error) {
+	if _, err := os.Stat(stateDumpDir); os.IsNotExist(err) {
+		if err = os.MkdirAll(stateDumpDir, 0755); err != nil {
+			c <- err
+			return
+		}
+	}
+
+	fileName := time.Now().Format("20060102_150405") + ".log"
+	f, err := os.OpenFile(stateDumpDir+fileName, os.O_WRONLY|os.O_CREATE|os.O_TRUNC, 0644)
+	if err != nil {
+		c <- err
+		return
+	}
+	if _, err := f.WriteString(getState()); err != nil {
+		c <- err
+		return
+	}
+	// Explicitly flush the changes to disk here to avoid the subsequent
+	// reboot from occuring before the system automatically flushes.
+	if err := f.Sync(); err != nil {
+		c <- err
+		return
+	}
+	c <- f.Close()
+}
+
+func dumpStateWithTimeout(timeout time.Duration) error {
+	c := make(chan error)
+
+	timer := time.NewTimer(timeout)
+	defer timer.Stop()
+
+	go dumpState(c)
+
+	select {
+	case err := <-c:
+		return err
+	case <-timer.C:
+		return errTimeout
+	}
 }
 
 type uptimeResult struct {
@@ -128,7 +233,7 @@ func rebootDevice() error {
 	if err != nil {
 		return fmt.Errorf("Can't reboot: %s", err.Error())
 	}
-	return fmt.Errorf("I just rebooted. How am I still alive?!?\n")
+	return fmt.Errorf("I just rebooted. How am I still alive?!?")
 }
 
 func realMain() int {
@@ -178,6 +283,11 @@ func realMain() int {
 		// Add an additional second to the sleep to ensure it doesn't
 		// sleep several times in less than a second.
 		time.Sleep(maxUptime - uptime + time.Second)
+	}
+	// Try to dump state of the device to a file before rebooting for later
+	// investigation. Do so within a timeout to avoid blocking the reboot.
+	if err := dumpStateWithTimeout(10 * time.Second); err != nil {
+		logcatLog(logError, "Unable to dump state to filesystem: %s", err.Error())
 	}
 	if err := rebootDevice(); err != nil {
 		logcatLog(logError, "Failed to reboot device: %s", err.Error())
