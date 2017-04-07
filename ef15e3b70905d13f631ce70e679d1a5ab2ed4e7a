@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "169d4560_5e615a17",
+        "filename": "appengine/findit/waterfall/send_notification_for_culprit_pipeline.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-04-07T20:53:26Z",
+      "side": 0,
+      "message": "so for now it looks like we don\u0027t want to worry about being within a time limit, but in the future will there be other criteria that should be met? such as being over a confidence score, or bailing out for specific platforms for whatever reason such as (making this up) Mac being prone to false positives and we want to disable temporarily? If there might be maybe it\u0027s better to keep this function but pass an empty additional_criteria.\n\nNot a big deal though IMO",
+      "revId": "ef15e3b70905d13f631ce70e679d1a5ab2ed4e7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

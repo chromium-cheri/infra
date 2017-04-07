@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fab59473_84dac34d",
+        "filename": "appengine/findit/waterfall/send_notification_for_culprit_pipeline.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-04-07T20:53:26Z",
+      "side": 1,
+      "message": "nit: remove extra spaces before notifications",
+      "revId": "f7a4e698700df93cc6afcc2b1c9505028a7b7819",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
