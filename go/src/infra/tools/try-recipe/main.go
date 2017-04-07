@@ -11,16 +11,21 @@ import (
 
 	"golang.org/x/net/context"
 
+	"github.com/maruel/subcommands"
+
+	"github.com/luci/luci-go/client/authcli"
+	"github.com/luci/luci-go/common/auth"
 	"github.com/luci/luci-go/common/cli"
 	"github.com/luci/luci-go/common/data/rand/mathrand"
 	log "github.com/luci/luci-go/common/logging"
 	"github.com/luci/luci-go/common/logging/gologger"
 
-	"github.com/maruel/subcommands"
+	"infra/libs/infraenv"
 )
 
 type globalConfig struct {
-	logConfig *log.Config
+	logConfig   *log.Config
+	authOptions *authcli.Flags
 }
 
 type wrappedCommandRun struct {
@@ -36,12 +41,13 @@ func (wr wrappedCommandRun) GetFlags() *flag.FlagSet {
 	return wr.fs
 }
 
-func (g *globalConfig) wrapCommands(s ...*subcommands.Command) []*subcommands.Command {
+func (g *globalConfig) wrapCommands(authDefaults auth.Options, s ...*subcommands.Command) []*subcommands.Command {
 	for i, cmd := range s {
 		cr := cmd.CommandRun()
 		run := cr.Run
 		fs := cr.GetFlags()
 		g.logConfig.AddFlags(fs)
+		g.authOptions.Register(fs, authDefaults)
 
 		s[i].CommandRun = func() subcommands.CommandRun {
 			return wrappedCommandRun{run, fs}
@@ -70,8 +76,11 @@ func handleInterruption(ctx context.Context) context.Context {
 func main() {
 	mathrand.SeedRandomly()
 
+	authDefaults := infraenv.DefaultAuthOptions()
+
 	cfg := globalConfig{
 		&log.Config{Level: log.Info},
+		&authcli.Flags{},
 	}
 
 	var application = cli.Application{
@@ -86,13 +95,15 @@ func main() {
 			return handleInterruption(ctx)
 		},
 
-		Commands: cfg.wrapCommands(
-			subcommandIsolate,
-
-			// TODO(iannucci): add auth subcommands
+		Commands: append(cfg.wrapCommands(authDefaults,
+			subcommandIsolate(&cfg),
+		), []*subcommands.Command{
+			authcli.SubcommandLogin(authDefaults, "auth-login", false),
+			authcli.SubcommandLogout(authDefaults, "auth-logout", false),
+			authcli.SubcommandInfo(authDefaults, "auth-info", false),
 
 			subcommands.CmdHelp,
-		),
+		}...),
 	}
 
 	os.Exit(subcommands.Run(&application, nil))

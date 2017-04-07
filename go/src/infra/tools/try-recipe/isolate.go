@@ -8,11 +8,13 @@ import (
 	"github.com/maruel/subcommands"
 )
 
-var subcommandIsolate = &subcommands.Command{
-	// TODO(iannucci): implement
-	CommandRun: func() subcommands.CommandRun {
-		return &cmdIsolate{}
-	},
+func subcommandIsolate(cfg *globalConfig) *subcommands.Command {
+	return &subcommands.Command{
+		// TODO(iannucci): implement
+		CommandRun: func() subcommands.CommandRun {
+			return &cmdIsolate{}
+		},
+	}
 }
 
 type cmdIsolate struct {
