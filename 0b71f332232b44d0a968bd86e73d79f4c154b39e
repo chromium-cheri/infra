@@ -16,6 +16,24 @@
       "revId": "0b71f332232b44d0a968bd86e73d79f4c154b39e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "422100b0_eb148a22",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/cipd/sheriff-o-matic.yaml",
+        "patchSetId": 3
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2017-04-08T01:55:59Z",
+      "side": 1,
+      "message": "Err.. Nope. Removed.",
+      "parentUuid": "9859a02b_d33d855f",
+      "revId": "0b71f332232b44d0a968bd86e73d79f4c154b39e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
