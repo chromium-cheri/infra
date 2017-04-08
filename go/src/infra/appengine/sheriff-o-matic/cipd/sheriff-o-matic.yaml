@@ -6,7 +6,7 @@ builders:
   # Do not run this on a builder as it requires npm and bower. Use
   # "make bower-cipd" in infra/go/src/infra/appengine/sheriff-o-matic.
   - manual
-root: ../..
+root: ../../../../../../
 data:
   - dir: go/src/infra/appengine/sheriff-o-matic/bower_components
 
