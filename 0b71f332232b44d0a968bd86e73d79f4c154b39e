@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9859a02b_d33d855f",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/cipd/sheriff-o-matic.yaml",
+        "patchSetId": 3
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2017-04-08T01:48:36Z",
+      "side": 1,
+      "message": "do we still need the builders key?",
+      "revId": "0b71f332232b44d0a968bd86e73d79f4c154b39e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
