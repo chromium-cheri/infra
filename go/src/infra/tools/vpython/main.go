@@ -9,9 +9,11 @@ import (
 	"time"
 
 	"github.com/luci/luci-go/hardcoded/chromeinfra"
-	"github.com/luci/luci-go/vpython/api/vpython"
+	"github.com/luci/luci-go/vpython"
+	api "github.com/luci/luci-go/vpython/api/vpython"
 	"github.com/luci/luci-go/vpython/application"
 	"github.com/luci/luci-go/vpython/cipd"
+	"github.com/luci/luci-go/vpython/spec"
 
 	cipdClient "github.com/luci/luci-go/cipd/client/cipd"
 
@@ -25,13 +27,21 @@ var defaultConfig = application.Config{
 			UserAgent:  "vpython",
 		},
 	},
-	VENVPackage: vpython.Spec_Package{
+	VENVPackage: api.Spec_Package{
 		Name:    "infra/python/virtualenv",
 		Version: "version:15.1.0",
 	},
 	PruneThreshold:    7 * 24 * time.Hour, // One week.
 	MaxPrunesPerSweep: 3,
 	MaxScriptPathLen:  127, // Maximum POSIX shebang length.
+
+	Opts: vpython.Options{
+		SpecLoader: spec.Loader{
+			CommonFilesystemBarriers: []string{
+				".gclient",
+			},
+		},
+	},
 }
 
 func main() {
