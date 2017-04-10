@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "04e3f325_c89d3a9d",
+        "filename": "appengine/findit/handlers/crash/component_classfier_config.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1136109
+      },
+      "writtenOn": "2017-04-10T21:07:39Z",
+      "side": 1,
+      "message": "Let\u0027s separate crash_config.py handler and update_component_config.py handler.\ncrash_config handler:\ndisplay config in datastore to crash/config page and update config through that page UI.\n\nupdate_component_coinfig:\nrunning in background and update config in datastore in background through cron job.",
+      "range": {
+        "startLine": 32,
+        "startChar": 6,
+        "endLine": 32,
+        "endChar": 48
+      },
+      "revId": "f7e466b50ec6befcd7a14cfb7c2c1375b6192868",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "984c0bf9_0c28bcb2",
+        "filename": "appengine/findit/handlers/crash/component_classfier_config.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1136109
+      },
+      "writtenOn": "2017-04-10T21:07:39Z",
+      "side": 1,
+      "message": "Rename to ``UpdateComponentConfig`` and file name to ``update_component_config.py`` as well.",
+      "range": {
+        "startLine": 32,
+        "startChar": 17,
+        "endLine": 32,
+        "endChar": 48
+      },
+      "revId": "f7e466b50ec6befcd7a14cfb7c2c1375b6192868",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "990117c8_7c087619",
+        "filename": "appengine/findit/handlers/crash/component_classfier_config.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1136109
+      },
+      "writtenOn": "2017-04-10T21:07:39Z",
+      "side": 1,
+      "message": "This is to display config to crash_config page. But the purpose of this handler it to update config in datastore in backend. We shouldn\u0027t display anything in any page.\n\nJust move the update part of code to this ``HandleGet``",
+      "range": {
+        "startLine": 44,
+        "startChar": 11,
+        "endLine": 44,
+        "endChar": 64
+      },
+      "revId": "f7e466b50ec6befcd7a14cfb7c2c1375b6192868",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "63eb0d5b_57a44411",
+        "filename": "appengine/findit/handlers/crash/component_classfier_config.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1136109
+      },
+      "writtenOn": "2017-04-10T21:07:39Z",
+      "side": 1,
+      "message": "No need to check this. crash_config will take care of this.",
+      "range": {
+        "startLine": 53,
+        "startChar": 4,
+        "endLine": 57,
+        "endChar": 32
+      },
+      "revId": "f7e466b50ec6befcd7a14cfb7c2c1375b6192868",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6a5aa8d4_fa7bc283",
+        "filename": "appengine/findit/handlers/crash/component_classfier_config.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1136109
+      },
+      "writtenOn": "2017-04-10T21:07:39Z",
+      "side": 1,
+      "message": "Make this function to be a stand-alone function, because we don\u0027t even use ``self`` anywhere inside it.",
+      "range": {
+        "startLine": 65,
+        "startChar": 6,
+        "endLine": 65,
+        "endChar": 34
+      },
+      "revId": "f7e466b50ec6befcd7a14cfb7c2c1375b6192868",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8986d940_05219bb7",
+        "filename": "appengine/findit/handlers/crash/component_classfier_config.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1136109
+      },
+      "writtenOn": "2017-04-10T21:07:39Z",
+      "side": 1,
+      "message": "alignment.",
+      "range": {
+        "startLine": 81,
+        "startChar": 11,
+        "endLine": 81,
+        "endChar": 19
+      },
+      "revId": "f7e466b50ec6befcd7a14cfb7c2c1375b6192868",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
