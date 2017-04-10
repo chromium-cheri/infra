@@ -4,6 +4,7 @@
 
 import bisect
 import collections
+import logging
 
 
 class _Bucketer(object):
@@ -122,6 +123,13 @@ class Distribution(object):
     self.buckets = collections.defaultdict(int)
 
   def add(self, value):
-    self.buckets[self.bucketer.bucket_for_value(value)] += 1
+    bucket = self.bucketer.bucket_for_value(value)
+    if bucket < 0 or bucket >= self.bucketer.total_buckets:
+      logging.error('Bucketer returned a bucket (%d) outside the allowed range '
+                    '[0, %d) for value %d' % (
+                        bucket, self.bucketer.total_buckets, value))
+      return
+
+    self.buckets[bucket] += 1
     self.sum += value
     self.count += 1

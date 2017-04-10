@@ -4,6 +4,8 @@
 
 import unittest
 
+import mock
+
 from infra_libs.ts_mon.common import distribution
 
 
@@ -174,3 +176,24 @@ class DistributionTest(unittest.TestCase):
     self.assertEqual(1000100, d.sum)
     self.assertEqual(2, d.count)
     self.assertEqual({11: 2}, d.buckets)
+
+  def test_add_with_negative_bucket(self):
+    bucketer = mock.create_autospec(distribution._Bucketer)
+    bucketer.total_buckets = 100
+    bucketer.bucket_for_value.return_value = -1
+    d = distribution.Distribution(bucketer)
+    d.add(0)
+    self.assertEqual(0, d.sum)
+    self.assertEqual(0, d.count)
+    self.assertEqual({}, d.buckets)
+
+  def test_add_with_too_high_bucket(self):
+    bucketer = mock.create_autospec(distribution._Bucketer)
+    bucketer.total_buckets = 100
+    bucketer.bucket_for_value.return_value = 100
+    d = distribution.Distribution(bucketer)
+    d.add(0)
+    self.assertEqual(0, d.sum)
+    self.assertEqual(0, d.count)
+    self.assertEqual({}, d.buckets)
+
