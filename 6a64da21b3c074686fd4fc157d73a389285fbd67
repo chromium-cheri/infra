@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "87132020_87b52341",
+        "filename": "go/src/infra/tricium/appengine/common/isolate.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1159394
+      },
+      "writtenOn": "2017-04-10T09:24:19Z",
+      "side": 1,
+      "message": "Adjusted to read from config.",
+      "parentUuid": "e7d9ac62_5782a17b",
+      "revId": "6a64da21b3c074686fd4fc157d73a389285fbd67",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f9b35a1a_7509334d",
         "filename": "go/src/infra/tricium/appengine/common/isolate.go",
         "patchSetId": 4
@@ -30,6 +48,24 @@
       "writtenOn": "2017-04-07T14:50:06Z",
       "side": 1,
       "message": "Add a TODO about the fact this won\u0027t be needed once the host is stored in luci-config.",
+      "revId": "6a64da21b3c074686fd4fc157d73a389285fbd67",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fda691c3_a31e591c",
+        "filename": "go/src/infra/tricium/appengine/common/isolate.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1159394
+      },
+      "writtenOn": "2017-04-10T09:24:19Z",
+      "side": 1,
+      "message": "Adjusted to read from the config.",
+      "parentUuid": "f9b35a1a_7509334d",
       "revId": "6a64da21b3c074686fd4fc157d73a389285fbd67",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -56,6 +92,30 @@
       "revId": "6a64da21b3c074686fd4fc157d73a389285fbd67",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b9e28eaf_15b34c66",
+        "filename": "go/src/infra/tricium/appengine/common/swarming.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1159394
+      },
+      "writtenOn": "2017-04-10T09:24:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c5439a9a_c210862d",
+      "range": {
+        "startLine": 27,
+        "startChar": 34,
+        "endLine": 27,
+        "endChar": 42
+      },
+      "revId": "6a64da21b3c074686fd4fc157d73a389285fbd67",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
