@@ -42,6 +42,7 @@ from handlers.crash import fracas_dashboard
 from handlers.crash import fracas_result_feedback
 from handlers.flake import check_flake
 from handlers.flake import list_flakes
+from handlers.crash import metric
 from handlers.crash import triage_analysis
 from handlers.flake import triage_flake_analysis
 
@@ -131,6 +132,7 @@ gae_ts_mon.initialize(waterfall_backend_web_application)
 
 # "crash-frontend" module.
 crash_frontend_web_pages_handler_mappings = [
+    ('/crash/metric', metric.Metric),
     ('/crash/config', crash_config.CrashConfig),
     ('/crash/cracas-dashboard', cracas_dashboard.CracasDashBoard),
     ('/crash/cracas-result-feedback',
