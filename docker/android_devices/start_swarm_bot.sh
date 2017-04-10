@@ -10,10 +10,18 @@ DEPOT_TOOLS_URL="https://chromium.googlesource.com/chromium/tools/depot_tools.gi
 DEPOT_TOOLS_REV="da3a29e13e816459234b0b08ed1059300bae46dd"
 
 # Wait until this container has access to a device before starting the bot.
+start=$(date +%s)
+timeout=60*5
 while [ ! -d /dev/bus/usb ]
 do
-  echo "Waiting for an available usb device..."
-  sleep 10
+  now=$(date +%s)
+  if (((now-start) > timeout)); then
+    >&2 echo "Timed out while waiting for an available device. Quitting early."
+    exit 1
+  else
+    echo "Waiting for an available usb device..."
+    sleep 10
+  fi
 done
 
 # Some chromium tests need depot tools.
