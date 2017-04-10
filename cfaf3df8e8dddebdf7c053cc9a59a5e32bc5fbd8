@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1731068e_87318559",
+        "filename": "docker/android_devices/start_swarm_bot.sh",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1117044
+      },
+      "writtenOn": "2017-04-10T21:41:52Z",
+      "side": 1,
+      "message": "/bin/date\n\nThis is a constant, make it caps?",
+      "revId": "cfaf3df8e8dddebdf7c053cc9a59a5e32bc5fbd8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "afda8c48_630aced2",
+        "filename": "docker/android_devices/start_swarm_bot.sh",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1117044
+      },
+      "writtenOn": "2017-04-10T21:41:52Z",
+      "side": 1,
+      "message": "That wont work.\n\ntimeout\u003d$((60*5))\n\nThis is a constant, make it caps?",
+      "revId": "cfaf3df8e8dddebdf7c053cc9a59a5e32bc5fbd8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "38839d46_9b8543ba",
+        "filename": "docker/android_devices/start_swarm_bot.sh",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1117044
+      },
+      "writtenOn": "2017-04-10T21:41:52Z",
+      "side": 1,
+      "message": "/bin/date",
+      "revId": "cfaf3df8e8dddebdf7c053cc9a59a5e32bc5fbd8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b218465e_419b0218",
+        "filename": "docker/android_devices/start_swarm_bot.sh",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1117044
+      },
+      "writtenOn": "2017-04-10T21:41:52Z",
+      "side": 1,
+      "message": "I think you need $(())  Also -gt not \u003e?  Also [[ ]]?",
+      "revId": "cfaf3df8e8dddebdf7c053cc9a59a5e32bc5fbd8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "af70124c_735ecd75",
+        "filename": "docker/android_devices/start_swarm_bot.sh",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1117044
+      },
+      "writtenOn": "2017-04-10T21:41:52Z",
+      "side": 1,
+      "message": "1\u003e\u00262 at the end, dont begin with \u003e\u00262 echo",
+      "revId": "cfaf3df8e8dddebdf7c053cc9a59a5e32bc5fbd8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
