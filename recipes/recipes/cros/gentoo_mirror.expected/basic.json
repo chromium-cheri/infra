@@ -1,0 +1,47 @@
+[
+  {
+    "cmd": [
+      "cipd",
+      "ensure",
+      "-root",
+      "[START_DIR]/tools",
+      "-ensure-file",
+      "infra/tools/cros/cros_gentoo_mirror/${platform} latest",
+      "-json-output",
+      "/path/to/tmp/json"
+    ],
+    "name": "ensure_installed",
+    "~followup_annotations": [
+      "@@@STEP_LOG_LINE@json.output@{@@@",
+      "@@@STEP_LOG_LINE@json.output@  \"result\": [@@@",
+      "@@@STEP_LOG_LINE@json.output@    {@@@",
+      "@@@STEP_LOG_LINE@json.output@      \"instance_id\": \"resolved-instance_id-of-latest----------\", @@@",
+      "@@@STEP_LOG_LINE@json.output@      \"package\": \"infra/tools/cros/cros_gentoo_mirror/${platform}\"@@@",
+      "@@@STEP_LOG_LINE@json.output@    }@@@",
+      "@@@STEP_LOG_LINE@json.output@  ]@@@",
+      "@@@STEP_LOG_LINE@json.output@}@@@",
+      "@@@STEP_LOG_END@json.output@@@"
+    ]
+  },
+  {
+    "cmd": [
+      "[START_DIR]/tools/cros_gentoo_mirror",
+      "-service-account-json",
+      "/creds/service_accounts/service-account-cros-gentoo-mirror.json",
+      "-gs-path",
+      "gs://chromeos-mirror/gentoo/distfiles",
+      "-url",
+      "http://gentoo.osuosl.org/distfiles",
+      "-mirror-workers",
+      "8",
+      "-scraper-workers",
+      "2"
+    ],
+    "name": "Gentoo Mirror"
+  },
+  {
+    "name": "$result",
+    "recipe_result": null,
+    "status_code": 0
+  }
+]
