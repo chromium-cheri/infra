@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "d47500f0_32e88667",
+        "filename": "docker/android_devices/start_swarm_bot.sh",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1170419
+      },
+      "writtenOn": "2017-04-11T19:07:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1731068e_87318559",
+      "revId": "cfaf3df8e8dddebdf7c053cc9a59a5e32bc5fbd8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "afda8c48_630aced2",
         "filename": "docker/android_devices/start_swarm_bot.sh",
         "patchSetId": 2
@@ -33,6 +51,24 @@
       "revId": "cfaf3df8e8dddebdf7c053cc9a59a5e32bc5fbd8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f2deb2d4_87bfc1d8",
+        "filename": "docker/android_devices/start_swarm_bot.sh",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1170419
+      },
+      "writtenOn": "2017-04-11T19:07:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "afda8c48_630aced2",
+      "revId": "cfaf3df8e8dddebdf7c053cc9a59a5e32bc5fbd8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "2fdf09d8_8e5ba224",
+        "filename": "docker/android_devices/start_swarm_bot.sh",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1170419
+      },
+      "writtenOn": "2017-04-11T19:07:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "38839d46_9b8543ba",
+      "revId": "cfaf3df8e8dddebdf7c053cc9a59a5e32bc5fbd8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b218465e_419b0218",
         "filename": "docker/android_devices/start_swarm_bot.sh",
         "patchSetId": 2
@@ -70,6 +124,24 @@
     },
     {
       "key": {
+        "uuid": "9781f5ed_6b810f8c",
+        "filename": "docker/android_devices/start_swarm_bot.sh",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1170419
+      },
+      "writtenOn": "2017-04-11T19:07:02Z",
+      "side": 1,
+      "message": "Both work I think. Went with your way cause that seems more normal.",
+      "parentUuid": "b218465e_419b0218",
+      "revId": "cfaf3df8e8dddebdf7c053cc9a59a5e32bc5fbd8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "af70124c_735ecd75",
         "filename": "docker/android_devices/start_swarm_bot.sh",
         "patchSetId": 2
@@ -84,6 +156,24 @@
       "revId": "cfaf3df8e8dddebdf7c053cc9a59a5e32bc5fbd8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "390d25f8_b5e9e9df",
+        "filename": "docker/android_devices/start_swarm_bot.sh",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1170419
+      },
+      "writtenOn": "2017-04-11T19:07:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "af70124c_735ecd75",
+      "revId": "cfaf3df8e8dddebdf7c053cc9a59a5e32bc5fbd8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
