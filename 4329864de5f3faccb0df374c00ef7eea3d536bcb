@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ba23f556_e730f952",
+        "filename": "appengine/findit/util_scripts/remote_queries/try_job_latency.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-04-11T20:46:17Z",
+      "side": 1,
+      "message": "To be more accurate, we can\u0027t just use this because notifications to Findit has some latency especially for those legacy data with pulling. It is better to query the start_time from buildbot of the tryjob.\n\nYou may check https://chromium-review.googlesource.com/c/475084/2/appengine/findit/util_scripts/compile_close_finding_time.py#215",
+      "range": {
+        "startLine": 88,
+        "startChar": 27,
+        "endLine": 88,
+        "endChar": 56
+      },
+      "revId": "4329864de5f3faccb0df374c00ef7eea3d536bcb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
