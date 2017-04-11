@@ -48,6 +48,54 @@
     },
     {
       "key": {
+        "uuid": "4c8819fc_18ad322a",
+        "filename": "appengine/findit/handlers/crash/component_classfier_config.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1184860
+      },
+      "writtenOn": "2017-04-11T00:55:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "04e3f325_c89d3a9d",
+      "range": {
+        "startLine": 32,
+        "startChar": 6,
+        "endLine": 32,
+        "endChar": 48
+      },
+      "revId": "f7e466b50ec6befcd7a14cfb7c2c1375b6192868",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1ff52df4_4618b3b6",
+        "filename": "appengine/findit/handlers/crash/component_classfier_config.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1184860
+      },
+      "writtenOn": "2017-04-11T00:55:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "984c0bf9_0c28bcb2",
+      "range": {
+        "startLine": 32,
+        "startChar": 17,
+        "endLine": 32,
+        "endChar": 48
+      },
+      "revId": "f7e466b50ec6befcd7a14cfb7c2c1375b6192868",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "990117c8_7c087619",
         "filename": "appengine/findit/handlers/crash/component_classfier_config.py",
         "patchSetId": 1
@@ -94,6 +142,30 @@
     },
     {
       "key": {
+        "uuid": "a601aebb_69bde81a",
+        "filename": "appengine/findit/handlers/crash/component_classfier_config.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1184860
+      },
+      "writtenOn": "2017-04-11T00:55:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "63eb0d5b_57a44411",
+      "range": {
+        "startLine": 53,
+        "startChar": 4,
+        "endLine": 57,
+        "endChar": 32
+      },
+      "revId": "f7e466b50ec6befcd7a14cfb7c2c1375b6192868",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6a5aa8d4_fa7bc283",
         "filename": "appengine/findit/handlers/crash/component_classfier_config.py",
         "patchSetId": 1
@@ -117,6 +189,30 @@
     },
     {
       "key": {
+        "uuid": "fec21e31_f99d33ac",
+        "filename": "appengine/findit/handlers/crash/component_classfier_config.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1184860
+      },
+      "writtenOn": "2017-04-11T00:55:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6a5aa8d4_fa7bc283",
+      "range": {
+        "startLine": 65,
+        "startChar": 6,
+        "endLine": 65,
+        "endChar": 34
+      },
+      "revId": "f7e466b50ec6befcd7a14cfb7c2c1375b6192868",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8986d940_05219bb7",
         "filename": "appengine/findit/handlers/crash/component_classfier_config.py",
         "patchSetId": 1
@@ -137,6 +233,30 @@
       "revId": "f7e466b50ec6befcd7a14cfb7c2c1375b6192868",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "108bad2b_45986f05",
+        "filename": "appengine/findit/handlers/crash/component_classfier_config.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1184860
+      },
+      "writtenOn": "2017-04-11T00:55:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8986d940_05219bb7",
+      "range": {
+        "startLine": 81,
+        "startChar": 11,
+        "endLine": 81,
+        "endChar": 19
+      },
+      "revId": "f7e466b50ec6befcd7a14cfb7c2c1375b6192868",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
