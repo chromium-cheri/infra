@@ -34,6 +34,7 @@ import logging
 import posixpath
 import random
 import string
+import sys
 
 from components import auth
 from components import config as component_config
@@ -449,24 +450,40 @@ def create_task_async(build):
     seq_name = '%s/%s' % (build.bucket, builder_name)
     build_number = yield sequence.generate_async(seq_name, 1)
     build.tags.append('build_address:%s/%d' % (seq_name, build_number))
+  try:
+    task = yield create_task_def_async(
+        project_id, bucket_cfg.swarming, builder_cfg, build, build_number)
+    res = yield _call_api_async(
+        auth.get_current_identity(),
+        bucket_cfg.swarming.hostname, 'tasks/new', method='POST', payload=task,
+        # Higher timeout than normal because if the task creation request
+        # fails, but the task is actually created, later we will receive a
+        # notification that the task is completed, but we won't have a build
+        # for that task, which results in errors in the log.
+        deadline=30,
+        # This code path is executed by put and put_batch request handlers.
+        # Clients should retry these requests on transient errors, so
+        # do not retry requests to swarming.
+        max_attempts=1)
+    task_id = res['task_id']
+    logging.info('Created a swarming task %s: %r', task_id, res)
+    _update_new_build(build, bucket_cfg, task_id, res.get('request', {}))
+  except:
+    exi = sys.exc_info()
+    if build_number is not None:  # pragma: no branch
+      try:
+        returned = yield sequence.try_return_async(seq_name, build_number)
+        if not returned:  # pragma: no cover
+          # Log an error to alert on high rates of number losses with info
+          # on bucket/builder.
+          logging.error('lost a build number in builder %s', seq_name)
+      except Exception:  # pragma: no cover
+        logging.exception('exception when returning a build number')
+    raise exi[0], exi[1], exi[2]
 
-  task = yield create_task_def_async(
-      project_id, bucket_cfg.swarming, builder_cfg, build, build_number)
-  res = yield _call_api_async(
-      auth.get_current_identity(),
-      bucket_cfg.swarming.hostname, 'tasks/new', method='POST', payload=task,
-      # Higher timeout than normal because if the task creation request
-      # fails, but the task is actually created, later we will receive a
-      # notification that the task is completed, but we won't have a build
-      # for that task, which results in errors in the log.
-      deadline=30,
-      # This code path is executed by put and put_batch request handlers.
-      # Clients should retry these requests on transient errors, so
-      # do not retry requests to swarming.
-      max_attempts=1)
-  task_id = res['task_id']
-  logging.info('Created a swarming task %s: %r', task_id, res)
 
+def _update_new_build(build, bucket_cfg, task_id, task_req):
+  """Mutates a new build before saving to datastore."""
   build.swarming_hostname = bucket_cfg.swarming.hostname
   build.swarming_task_id = task_id
 
@@ -474,19 +491,18 @@ def create_task_async(build):
     'swarming_hostname:%s' % bucket_cfg.swarming.hostname,
     'swarming_task_id:%s' % task_id,
   ])
-  task_req = res.get('request', {})
   for t in task_req.get('tags', []):
     build.tags.append('swarming_tag:%s' % t)
   for d in task_req.get('properties', {}).get('dimensions', []):
     build.tags.append('swarming_dimension:%s:%s' % (d['key'], d['value']))
 
   # Mark the build as leased.
-  assert 'expiration_secs' in task, task
-  # task['expiration_secs'] is max time for the task to be pending
-  task_expiration = datetime.timedelta(seconds=int(task['expiration_secs']))
-  # task['execution_timeout_secs'] is max time for the task to run
+  # task_req['expiration_secs'] is max time for the task to be pending
+  task_expiration = datetime.timedelta(seconds=int(task_req['expiration_secs']))
+  # task_req['properties']['execution_timeout_secs'] is max time for the task
+  # to run
   task_expiration += datetime.timedelta(
-      seconds=int(task['properties']['execution_timeout_secs']))
+      seconds=int(task_req['properties']['execution_timeout_secs']))
   task_expiration += datetime.timedelta(hours=1)
   build.lease_expiration_date = utils.utcnow() + task_expiration
   build.regenerate_lease_key()
@@ -498,7 +514,7 @@ def create_task_async(build):
       swarming_hostname=bucket_cfg.swarming.hostname,
       task_id=task_id,
       bucket=build.bucket,
-      builder=builder_cfg.name)
+      builder=build.parameters['builder_name'])
 
 
 def cancel_task_async(hostname, task_id):

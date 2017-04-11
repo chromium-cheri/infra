@@ -61,3 +61,21 @@ def generate_async(seq_name, count):
   metrics.SEQUENCE_NUMBER_GEN_DURATION_MS.add(
       ellapsed_ms, fields={'sequence': seq_name})
   raise ndb.Return(number)
+
+
+@ndb.transactional_tasklet
+def try_return_async(seq_name, number):
+  """Attempts to return the generated number back to the sequence.
+
+  Returns False if the number wasn't returned and cannot be reused by someone
+  else.
+  """
+  seq = yield NumberSequence.get_by_id_async(seq_name)
+  if not seq:
+    # If there is not sequence entity, the number can be used by someone else.
+    raise ndb.Return(True)
+  if seq.next_number != number + 1:
+    raise ndb.Return(False)
+  seq.next_number = number
+  yield seq.put_async()
+  raise ndb.Return(True)

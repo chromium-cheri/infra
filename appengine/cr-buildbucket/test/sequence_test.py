@@ -16,3 +16,10 @@ class SequenceTest(testing.AppengineTestCase):
     self.assertEqual(gen('a', 2), 2)
     self.assertEqual(gen('b', 1), 1)
     self.assertEqual(gen('a', 1), 4)
+
+  def test_try_return_async(self):
+    self.assertTrue(sequence.try_return_async('a', 1).get_result())
+    self.assertEqual(sequence.generate_async('a', 1).get_result(), 1)
+    self.assertEqual(sequence.generate_async('a', 1).get_result(), 2)
+    self.assertFalse(sequence.try_return_async('a', 1).get_result())
+    self.assertTrue(sequence.try_return_async('a', 2).get_result())

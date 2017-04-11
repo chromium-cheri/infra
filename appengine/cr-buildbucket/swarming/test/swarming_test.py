@@ -230,7 +230,9 @@ class SwarmingTest(testing.AppengineTestCase):
     self.json_response = {
       'task_id': 'deadbeef',
       'request': {
+        'expiration_secs': 3600,
         'properties': {
+          'execution_timeout_secs': 1800,
           'dimensions': [
             {'key': 'cores', 'value': '8'},
             {'key': 'os', 'value': 'Linux'},
@@ -407,7 +409,9 @@ class SwarmingTest(testing.AppengineTestCase):
     self.json_response = {
       'task_id': 'deadbeef',
       'request': {
+        'expiration_secs': 3600,
         'properties': {
+          'execution_timeout_secs': 1800,
           'dimensions': [
             {'key': 'cores', 'value': '8'},
             {'key': 'os', 'value': 'Linux'},
@@ -550,7 +554,9 @@ class SwarmingTest(testing.AppengineTestCase):
     self.json_response = {
       'task_id': 'deadbeef',
       'request': {
+        'expiration_secs': 3600,
         'properties': {
+          'execution_timeout_secs': 1800,
           'dimensions': [
             {'key': 'cores', 'value': '8'},
             {'key': 'os', 'value': 'Linux'},
@@ -601,7 +607,9 @@ class SwarmingTest(testing.AppengineTestCase):
     self.json_response = {
       'task_id': 'deadbeef',
       'request': {
+        'expiration_secs': 3600,
         'properties': {
+          'execution_timeout_secs': 1800,
           'dimensions': [
             {'key': 'cores', 'value': '16'},
             {'key': 'os', 'value': 'Linux'},
