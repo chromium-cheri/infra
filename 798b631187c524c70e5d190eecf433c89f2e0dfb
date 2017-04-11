@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "de7e1625_9ec5fac9",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/elements/som-extension-build-failure/som-extension-build-failure.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2017-04-11T00:07:51Z",
+      "side": 1,
+      "message": "do you really need this? Does `[${builder.count}... not work on the line below?",
+      "revId": "798b631187c524c70e5d190eecf433c89f2e0dfb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
