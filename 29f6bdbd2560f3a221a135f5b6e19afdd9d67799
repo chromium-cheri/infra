@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4877cd66_7f1a0217",
+        "filename": "appengine/findit/util_scripts/compile_compare.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-04-11T20:41:59Z",
+      "side": 1,
+      "message": "This is quite hairy, and needs some manual work.",
+      "range": {
+        "startLine": 171,
+        "startChar": 2,
+        "endLine": 183,
+        "endChar": 52
+      },
+      "revId": "29f6bdbd2560f3a221a135f5b6e19afdd9d67799",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
