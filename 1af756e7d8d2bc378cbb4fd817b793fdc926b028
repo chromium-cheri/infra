@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "88bf6567_0ee64b16",
+        "filename": "go/src/infra/tools/try-recipe/isolate.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2017-04-11T04:20:21Z",
+      "side": 1,
+      "message": "btw, shouldn\u0027t it be \"git.bat\" on Windows?",
+      "range": {
+        "startLine": 124,
+        "startChar": 21,
+        "endLine": 124,
+        "endChar": 24
+      },
+      "revId": "1af756e7d8d2bc378cbb4fd817b793fdc926b028",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cd8f9e23_996b734a",
+        "filename": "go/src/infra/tools/try-recipe/isolate.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2017-04-11T04:20:21Z",
+      "side": 1,
+      "message": "nit: this is kind of racy, in theory :-/ (there\u0027s a retry loop in TempDir for a reason). A better approach is to teach \"recipes.py bundle\" to list the directory and verify that it is indeed empty.",
+      "range": {
+        "startLine": 170,
+        "startChar": 11,
+        "endLine": 170,
+        "endChar": 28
+      },
+      "revId": "1af756e7d8d2bc378cbb4fd817b793fdc926b028",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a09e3557_436ac934",
+        "filename": "go/src/infra/tools/try-recipe/isolate.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2017-04-11T04:20:21Z",
+      "side": 1,
+      "message": "consider moving the logic starting from here into a separate proper function that returns an error.\n\nfunc bundleAndIsolate(c context.Context, recipesPy string, ic *isolatedclient.Client, sc *swarming.Client) error {\n  ...\n}\n\n(perhaps using a struct with arguments instead of passing them separately)",
+      "range": {
+        "startLine": 202,
+        "startChar": 1,
+        "endLine": 202,
+        "endChar": 50
+      },
+      "revId": "1af756e7d8d2bc378cbb4fd817b793fdc926b028",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
