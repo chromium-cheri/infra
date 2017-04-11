@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5138d28c_c3130f4f",
+        "filename": "go/src/infra/tools/try-recipe/isolate.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-04-11T03:41:43Z",
+      "side": 1,
+      "message": "filepath.FromSlash",
+      "range": {
+        "startLine": 145,
+        "startChar": 32,
+        "endLine": 145,
+        "endChar": 46
+      },
+      "revId": "06848f8445e9292eae29b289fcbba1d573312608",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
