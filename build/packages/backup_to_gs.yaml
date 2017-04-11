@@ -1,6 +1,7 @@
 package: infra/tools/backup_to_gs/${platform}
 description: backup_to_gs backs up directories to Google Cloud Storage.
 builders:
+  - infra-continuous-mac-10.9-64
   - infra-continuous-precise-32
   - infra-continuous-precise-64
 go_packages:
