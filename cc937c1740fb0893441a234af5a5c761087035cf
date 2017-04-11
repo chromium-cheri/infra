@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a8227b0d_33eb813d",
+        "filename": "appengine/cr-buildbucket/swarming/swarming.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 479,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-04-11T06:38:13Z",
+      "side": 1,
+      "message": "worst case, this will cause a long ereporter2 email",
+      "range": {
+        "startLine": 479,
+        "startChar": 56,
+        "endLine": 479,
+        "endChar": 58
+      },
+      "revId": "cc937c1740fb0893441a234af5a5c761087035cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
