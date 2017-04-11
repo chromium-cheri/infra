@@ -72,9 +72,9 @@ message UpdateIncidentRequest {
 message Incident {
   string id = 1;
   bool open = 2;
-  string start_time = 3;
-  string end_time = 4;
-  int32 severity = 5;
+  int64 start_time = 3;
+  int64 end_time = 4;
+  Severity severity = 5;
 }
 
 message ChopsService {
@@ -82,3 +82,8 @@ message ChopsService {
   repeated Incident incidents = 2;
   string sla = 3;
 }
+
+enum Severity {
+    RED = 0;
+    YELLOW = 1;
+  }
