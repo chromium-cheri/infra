@@ -19,7 +19,7 @@ import (
 	"github.com/golang/protobuf/proto"
 	"github.com/luci/luci-go/server/router"
 
-	"golang.org/x/build/gerrit"
+	//"golang.org/x/build/gerrit"
 	"golang.org/x/net/context"
 	"golang.org/x/oauth2"
 	"golang.org/x/oauth2/google"
@@ -89,8 +89,137 @@ func (f FileChangesByPath) Len() int           { return len(f) }
 func (f FileChangesByPath) Swap(i, j int)      { f[i], f[j] = f[j], f[i] }
 func (f FileChangesByPath) Less(i, j int) bool { return f[i].Path < f[j].Path }
 
+type ChangeInfo struct {
+	// ID is the ID of the change in the format
+	// "'<project>~<branch>~<Change-Id>'", where 'project',
+	// 'branch' and 'Change-Id' are URL encoded. For 'branch' the
+	// refs/heads/ prefix is omitted.
+	ID           string `json:"id"`
+	ChangeNumber int    `json:"_number"`
+
+	Project string `json:"project"`
+
+	// Branch is the name of the target branch.
+	// The refs/heads/ prefix is omitted.
+	Branch string `json:"branch"`
+
+	ChangeID string `json:"change_id"`
+
+	Subject string `json:"subject"`
+
+	// Status is the status of the change (NEW, SUBMITTED, MERGED,
+	// ABANDONED, DRAFT).
+	Status string `json:"status"`
+
+	Created  TimeStamp `json:"created"`
+	Updated  TimeStamp `json:"updated"`
+	Mergable bool      `json:"mergable"`
+
+	// CurrentRevision is the commit ID of the current patch set
+	// of this change.  This is only set if the current revision
+	// is requested or if all revisions are requested (fields
+	// "CURRENT_REVISION" or "ALL_REVISIONS").
+	CurrentRevision string `json:"current_revision"`
+
+	// Revisions maps a commit ID of the patch set to a
+	// RevisionInfo entity.
+	//
+	// Only set if the current revision is requested (in which
+	// case it will only contain a key for the current revision)
+	// or if all revisions are requested.
+	Revisions map[string]RevisionInfo `json:"revisions"`
+
+	// Owner is the author of the change.
+	// The details are only filled in if field "DETAILED_ACCOUNTS" is requested.
+	Owner *AccountInfo `json:"owner"`
+
+	// Messages are included if field "MESSAGES" is requested.
+	Messages []ChangeMessageInfo `json:"messages"`
+
+	Labels map[string]LabelInfo `json:"labels"`
+
+	// MoreChanges is set on the last change from QueryChanges if
+	// the result set is truncated by an 'n' parameter.
+	MoreChanges bool `json:"_more_changes"`
+}
+
+type LabelInfo struct {
+	// Optional means the label may be set, but it’s neither
+	// necessary for submission nor does it block submission if
+	// set.
+	Optional bool `json:"optional"`
+
+	All []ApprovalInfo `json:"all"`
+}
+
+type TimeStamp time.Time
+
+type CommitInfo struct {
+	Author    GitPersonInfo `json:"author"`
+	Committer GitPersonInfo `json:"committer"`
+	CommitID  string        `json:"commit"`
+	Subject   string        `json:"subject"`
+	Message   string        `json:"message"`
+	Parents   []CommitInfo  `json:"parents"`
+}
+
+type GitPersonInfo struct {
+	Name     string    `json:"name"`
+	Email    string    `json:"Email"`
+	Date     TimeStamp `json:"date"`
+	TZOffset int       `json:"tz"`
+}
+
+type ApprovalInfo struct {
+	AccountInfo
+	Value int       `json:"value"`
+	Date  TimeStamp `json:"date"`
+}
+
+type ChangeMessageInfo struct {
+	ID             string       `json:"id"`
+	Author         *AccountInfo `json:"author"`
+	Time           TimeStamp    `json:"date"`
+	Message        string       `json:"message"`
+	RevisionNumber int          `json:"_revision_number"`
+}
+
+type RevisionInfo struct {
+	Draft          bool                  `json:"draft"`
+	PatchSetNumber int                   `json:"_number"`
+	Created        TimeStamp             `json:"created"`
+	Uploader       *AccountInfo          `json:"uploader"`
+	Ref            string                `json:"ref"`
+	Fetch          map[string]*FetchInfo `json:"fetch"`
+	Commit         *CommitInfo           `json:"commit"`
+	Files          map[string]*FileInfo  `json:"files"`
+}
+
+type AccountInfo struct {
+	NumericID int64  `json:"_account_id"`
+	Name      string `json:"name,omitempty"`
+	Email     string `json:"email,omitempty"`
+	Username  string `json:"username,omitempty"`
+}
+
+type FetchInfo struct {
+	URL      string            `json:"url"`
+	Ref      string            `json:"ref"`
+	Commands map[string]string `json:"commands"`
+}
+
+type FileInfo struct {
+	Status        string `json:"status"`
+	Binary        bool   `json:"binary"`
+	OldPath       string `json:"old_path"`
+	LinesInserted int    `json:"lines_inserted"`
+	LinesDeleted  int    `json:"lines_deleted"`
+}
+
+func (ts TimeStamp) Time() time.Time { return time.Time(ts) }
+
 // byUpdateTime sorts changes based on update timestamps.
-type byUpdatedTime []gerrit.ChangeInfo
+type byUpdatedTime []ChangeInfo
 
 func (c byUpdatedTime) Len() int           { return len(c) }
 func (c byUpdatedTime) Swap(i, j int)      { c[i], c[j] = c[j], c[i] }
@@ -152,7 +281,7 @@ func pollHandler(c *router.Context) {
 	// Query for changes updated since last poll.
 	// Account for the fact that results may be truncated and we may need to send several
 	// queries to get the full list of changes.
-	var changes []gerrit.ChangeInfo
+	var changes []ChangeInfo
 	// Use this counter to skip already seen changes when more than one page
 	// of results is requested.
 	s := 0
@@ -212,8 +341,8 @@ func pollHandler(c *router.Context) {
 // updateTracking updates the tracking of the given Gerrit project based on the list of
 // updated changes. Returns a list of changes where the tracked revision and the current
 // revision differ.
-func updateTracking(ctx context.Context, p *GerritProject, changes []gerrit.ChangeInfo) ([]gerrit.ChangeInfo, error) {
-	var diff []gerrit.ChangeInfo
+func updateTracking(ctx context.Context, p *GerritProject, changes []ChangeInfo) ([]ChangeInfo, error) {
+	var diff []ChangeInfo
 	// Create list of datastore keys.
 	pkey := datastore.NewKey(ctx, "GerritProject", p.ID, 0, nil)
 	keys := make([]*datastore.Key, len(changes))
@@ -305,7 +434,7 @@ func updateTracking(ctx context.Context, p *GerritProject, changes []gerrit.Chan
 }
 
 // convertToChangeDetails converts the given list of changes to change details structs.
-func convertToChangeDetails(p *GerritProject, changes []gerrit.ChangeInfo) []*GerritChangeDetails {
+func convertToChangeDetails(p *GerritProject, changes []ChangeInfo) []*GerritChangeDetails {
 	var tasks []*GerritChangeDetails
 	for _, c := range changes {
 		var fc []FileChangeDetails
@@ -341,8 +470,8 @@ func convertToChangeDetails(p *GerritProject, changes []gerrit.ChangeInfo) []*Ge
 // The result tuple includes a boolean value to indicate of the result was truncated and
 // more queries should be sent to get the full list of changes. For new queries within the same
 // poll, this function should be called again with an increased offset.
-func queryChanges(ctx context.Context, p *GerritProject, offset int) ([]gerrit.ChangeInfo, bool, error) {
-	var changes []gerrit.ChangeInfo
+func queryChanges(ctx context.Context, p *GerritProject, offset int) ([]ChangeInfo, bool, error) {
+	var changes []ChangeInfo
 	// Compose, connect and send.
 	url := composeChangesQueryURL(p, offset)
 	log.Infof(ctx, "Using URL: %s", url)

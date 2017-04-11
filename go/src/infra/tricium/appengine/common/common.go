@@ -78,10 +78,15 @@ func MiddlewareForInternal() router.MiddlewareChain {
 // Anonymous access is still allowed. The handlers should do authorization
 // checks by examining auth.CurrentIdentity(ctx) (it can be identity.Anonymous).
 func MiddlewareForUI() router.MiddlewareChain {
+	authMethods := auth.Authenticator{
+		&server.OAuth2Method{Scopes: []string{server.EmailScope}},
+		server.CookieAuth,
+		&server.InboundAppIDAuthMethod{},
+	}
 	// Configure auth system to use cookies and actually attempt to do the
 	// authentication. Finally, configure templating system.
 	return MiddlewareBase().Extend(
-		auth.Use(auth.Authenticator{server.CookieAuth}),
+		auth.Use(authMethods),
 		auth.Authenticate,
 		templates.WithTemplates(prepareTemplates()),
 	)
