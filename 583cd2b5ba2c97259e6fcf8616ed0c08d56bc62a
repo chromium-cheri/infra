@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6ead4515_ef1f4b89",
+        "filename": "packages/infra_libs/infra_libs/ts_mon/common/helpers.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1116444
+      },
+      "writtenOn": "2017-04-11T17:45:37Z",
+      "side": 1,
+      "message": "nit: I don\u0027t think we can easily add new units, they are defined on the backend. IMHO, these are the only ones we\u0027ll ever need.",
+      "range": {
+        "startLine": 99,
+        "startChar": 6,
+        "endLine": 100,
+        "endChar": 53
+      },
+      "revId": "583cd2b5ba2c97259e6fcf8616ed0c08d56bc62a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6ae14cfd_840931b8",
+        "filename": "packages/infra_libs/infra_libs/ts_mon/common/test/helpers_test.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1116444
+      },
+      "writtenOn": "2017-04-11T17:45:37Z",
+      "side": 1,
+      "message": "Add \", spec_set\u003dTrue\". Yes, it\u0027s that devious...",
+      "range": {
+        "startLine": 78,
+        "startChar": 39,
+        "endLine": 78,
+        "endChar": 75
+      },
+      "revId": "583cd2b5ba2c97259e6fcf8616ed0c08d56bc62a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
