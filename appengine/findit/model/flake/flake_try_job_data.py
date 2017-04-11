@@ -12,6 +12,10 @@ class FlakeTryJobData(BaseTryJobData):
 
   """Represents a flake try job's metadata."""
 
+  # The ndb key to the MasterFlakeAnalysis that triggered the corresponding try
+  # job.
+  flake_analysis_key = ndb.KeyProperty(indexed=False)
+
   @ndb.ComputedProperty
   def master_name(self):
     return FlakeTryJob.GetMasterName(self.try_job_key)
