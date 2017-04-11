@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "8072f368_e0d54f56",
+        "filename": "go/src/infra/tools/try-recipe/isolate.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2017-04-11T07:15:46Z",
+      "side": 1,
+      "message": "Actually golang uses LookPath automagically, so I think this should work.",
+      "parentUuid": "88bf6567_0ee64b16",
+      "range": {
+        "startLine": 124,
+        "startChar": 21,
+        "endLine": 124,
+        "endChar": 24
+      },
+      "revId": "1af756e7d8d2bc378cbb4fd817b793fdc926b028",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "cd8f9e23_996b734a",
         "filename": "go/src/infra/tools/try-recipe/isolate.go",
         "patchSetId": 1
@@ -36,6 +60,30 @@
       "writtenOn": "2017-04-11T04:20:21Z",
       "side": 1,
       "message": "nit: this is kind of racy, in theory :-/ (there\u0027s a retry loop in TempDir for a reason). A better approach is to teach \"recipes.py bundle\" to list the directory and verify that it is indeed empty.",
+      "range": {
+        "startLine": 170,
+        "startChar": 11,
+        "endLine": 170,
+        "endChar": 28
+      },
+      "revId": "1af756e7d8d2bc378cbb4fd817b793fdc926b028",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "70a8c87f_b14759c7",
+        "filename": "go/src/infra/tools/try-recipe/isolate.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2017-04-11T07:15:46Z",
+      "side": 1,
+      "message": "Yeah you\u0027re right. I\u0027ll do that.",
+      "parentUuid": "cd8f9e23_996b734a",
       "range": {
         "startLine": 170,
         "startChar": 11,
@@ -68,6 +116,30 @@
       "revId": "1af756e7d8d2bc378cbb4fd817b793fdc926b028",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8bc7038d_77155956",
+        "filename": "go/src/infra/tools/try-recipe/isolate.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2017-04-11T07:15:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a09e3557_436ac934",
+      "range": {
+        "startLine": 202,
+        "startChar": 1,
+        "endLine": 202,
+        "endChar": 50
+      },
+      "revId": "1af756e7d8d2bc378cbb4fd817b793fdc926b028",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
