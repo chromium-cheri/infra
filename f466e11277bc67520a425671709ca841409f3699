@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "bad17d6f_8bceb881",
+        "filename": "packages/infra_libs/infra_libs/ts_mon/common/helpers.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2017-04-11T14:00:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a3761500_c411005b",
+      "revId": "f466e11277bc67520a425671709ca841409f3699",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "65839e76_836de9a1",
         "filename": "packages/infra_libs/infra_libs/ts_mon/common/helpers.py",
         "patchSetId": 1
@@ -66,6 +84,30 @@
     },
     {
       "key": {
+        "uuid": "10ce030b_d1d34d8e",
+        "filename": "packages/infra_libs/infra_libs/ts_mon/common/helpers.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2017-04-11T14:00:12Z",
+      "side": 1,
+      "message": "I like \"ScopedMeasureTime\".",
+      "parentUuid": "84f1da60_ad5e17d1",
+      "range": {
+        "startLine": 60,
+        "startChar": 6,
+        "endLine": 60,
+        "endChar": 27
+      },
+      "revId": "f466e11277bc67520a425671709ca841409f3699",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8aebd46c_5aa799a3",
         "filename": "packages/infra_libs/infra_libs/ts_mon/common/helpers.py",
         "patchSetId": 1
@@ -77,6 +119,47 @@
       "writtenOn": "2017-03-27T23:30:08Z",
       "side": 1,
       "message": "Can you do this in this CL?  It should be pretty easy.",
+      "revId": "f466e11277bc67520a425671709ca841409f3699",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "042b97a7_38aaf5d7",
+        "filename": "packages/infra_libs/infra_libs/ts_mon/common/helpers.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2017-04-11T14:00:12Z",
+      "side": 1,
+      "message": "suggestions? should I drop this assert?",
+      "range": {
+        "startLine": 100,
+        "startChar": 4,
+        "endLine": 100,
+        "endChar": 78
+      },
+      "revId": "f466e11277bc67520a425671709ca841409f3699",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b61d6723_7e7fcf05",
+        "filename": "packages/infra_libs/infra_libs/ts_mon/common/helpers.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2017-04-11T14:00:12Z",
+      "side": 1,
+      "message": "investigating....",
+      "parentUuid": "8aebd46c_5aa799a3",
       "revId": "f466e11277bc67520a425671709ca841409f3699",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -130,6 +213,53 @@
     },
     {
       "key": {
+        "uuid": "3a11f083_255cf443",
+        "filename": "packages/infra_libs/infra_libs/ts_mon/common/helpers.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2017-04-11T14:00:12Z",
+      "side": 1,
+      "message": "suggestions? should I drop this assert?",
+      "range": {
+        "startLine": 101,
+        "startChar": 4,
+        "endLine": 101,
+        "endChar": 59
+      },
+      "revId": "f466e11277bc67520a425671709ca841409f3699",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fed6c904_a8f83eaf",
+        "filename": "packages/infra_libs/infra_libs/ts_mon/common/helpers.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2017-04-11T14:00:12Z",
+      "side": 1,
+      "message": "ok, i\u0027m investigating how to do this.",
+      "parentUuid": "565919a7_0cef64e1",
+      "range": {
+        "startLine": 101,
+        "startChar": 21,
+        "endLine": 101,
+        "endChar": 59
+      },
+      "revId": "f466e11277bc67520a425671709ca841409f3699",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e1a9290d_94db0914",
         "filename": "packages/infra_libs/infra_libs/ts_mon/common/helpers.py",
         "patchSetId": 1
@@ -144,6 +274,24 @@
       "revId": "f466e11277bc67520a425671709ca841409f3699",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e94a5160_4be8175a",
+        "filename": "packages/infra_libs/infra_libs/ts_mon/common/helpers.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2017-04-11T14:00:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e1a9290d_94db0914",
+      "revId": "f466e11277bc67520a425671709ca841409f3699",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -170,6 +318,30 @@
     },
     {
       "key": {
+        "uuid": "5a6c73a5_d1f076a4",
+        "filename": "packages/infra_libs/infra_libs/ts_mon/common/test/helpers_test.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2017-04-11T14:00:12Z",
+      "side": 1,
+      "message": "yep, equality is exactly why I\u0027m doing this. I\u0027d have used ints, but I want to test correct measurement in different units.",
+      "parentUuid": "72192393_4323c26f",
+      "range": {
+        "startLine": 71,
+        "startChar": 6,
+        "endLine": 71,
+        "endChar": 39
+      },
+      "revId": "f466e11277bc67520a425671709ca841409f3699",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a75f6d76_5f0f9c8a",
         "filename": "packages/infra_libs/infra_libs/ts_mon/common/test/helpers_test.py",
         "patchSetId": 1
@@ -193,6 +365,30 @@
     },
     {
       "key": {
+        "uuid": "e5bbb10f_f4d05a33",
+        "filename": "packages/infra_libs/infra_libs/ts_mon/common/test/helpers_test.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2017-04-11T14:00:12Z",
+      "side": 1,
+      "message": "yep, i forgot autospec\u003dTrue. Moved mocked metric to common class var as well. I\u0027ll update other tests in the test class above as a follow up.",
+      "parentUuid": "a75f6d76_5f0f9c8a",
+      "range": {
+        "startLine": 84,
+        "startChar": 13,
+        "endLine": 84,
+        "endChar": 22
+      },
+      "revId": "f466e11277bc67520a425671709ca841409f3699",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7b1108fb_fa08a34c",
         "filename": "packages/infra_libs/infra_libs/ts_mon/common/test/helpers_test.py",
         "patchSetId": 1
@@ -213,6 +409,30 @@
       "revId": "f466e11277bc67520a425671709ca841409f3699",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "40064a24_c833d649",
+        "filename": "packages/infra_libs/infra_libs/ts_mon/common/test/helpers_test.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2017-04-11T14:00:12Z",
+      "side": 1,
+      "message": "done, and updated tests above.",
+      "parentUuid": "7b1108fb_fa08a34c",
+      "range": {
+        "startLine": 93,
+        "startChar": 14,
+        "endLine": 93,
+        "endChar": 23
+      },
+      "revId": "f466e11277bc67520a425671709ca841409f3699",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
