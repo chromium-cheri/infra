@@ -84,31 +84,6 @@ def _GetSuspectedCLs(analysis, try_job_type, result, culprits):
   return suspected_cls
 
 
-def _GetFailedRevisionFromResultsDict(results_dict):
-  """Finds the failed revision from the given dict of revisions.
-
-  Args:
-    results_dict: (dict) A dict that maps revisions to their results. For
-    example:
-
-    {
-        'rev1': 'passed',
-        'rev2': 'passed',
-        'rev3': 'failed',
-    }
-
-    Note results_dict is expected only to have one failed revision which
-    will be the one to be returned.
-
-  Returns:
-    The revision corresponding to a failed result, if any.
-  """
-  for revision, result in results_dict.iteritems():
-    if result.lower() == 'failed':
-      return revision
-  return None
-
-
 def _GetFailedRevisionFromCompileResult(compile_result):
   """Determines the failed revision given compile_result.
 
@@ -123,6 +98,7 @@ def _GetFailedRevisionFromCompileResult(compile_result):
     return None
 
   report = compile_result.get('report')
+  print report
 
   if not report:
     return None
@@ -130,7 +106,7 @@ def _GetFailedRevisionFromCompileResult(compile_result):
   if report.get('culprit'):
     return report.get('culprit')
 
-  return _GetFailedRevisionFromResultsDict(report.get('result', {}))
+  return None
 
 
 def _GetCulpritsForTestsFromResultsDict(blame_list, test_results):
@@ -279,6 +255,7 @@ class IdentifyTryJobCulpritPipeline(BasePipeline):
         # For compile failures, the try job will stop if one revision fails, so
         # the culprit will be the last revision in the result.
         failed_revision = _GetFailedRevisionFromCompileResult(result)
+        print failed_revision
         failed_revisions = [failed_revision] if failed_revision else []
         culprits = self._GetCulpritInfo(failed_revisions)
         if culprits:
