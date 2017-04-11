@@ -74,7 +74,7 @@ message Incident {
   bool open = 2;
   string start_time = 3;
   string end_time = 4;
-  int32 severity = 5;
+  Severity severity = 5;
 }
 
 message ChopsService {
@@ -82,3 +82,8 @@ message ChopsService {
   repeated Incident incidents = 2;
   string sla = 3;
 }
+
+enum Severity {
+    RED = 0;
+    YELLOW = 1;
+  }
