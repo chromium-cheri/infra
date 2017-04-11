@@ -25,6 +25,53 @@
     },
     {
       "key": {
+        "uuid": "29a193d4_281d622b",
+        "filename": "packages/infra_libs/infra_libs/ts_mon/common/helpers.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2017-04-11T19:46:12Z",
+      "side": 1,
+      "message": "so, I also think these are fine, so I\u0027m removing todo. But please see my comment below - that doc made me think that there are potentially others defined in some giant proto somewhere...",
+      "parentUuid": "6ead4515_ef1f4b89",
+      "range": {
+        "startLine": 99,
+        "startChar": 6,
+        "endLine": 100,
+        "endChar": 53
+      },
+      "revId": "583cd2b5ba2c97259e6fcf8616ed0c08d56bc62a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4dbad84b_aea6551d",
+        "filename": "packages/infra_libs/infra_libs/ts_mon/common/metrics.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2017-04-11T19:46:12Z",
+      "side": 1,
+      "message": "so I actually looked but couldn\u0027t find them defined there.",
+      "range": {
+        "startLine": 81,
+        "startChar": 0,
+        "endLine": 82,
+        "endChar": 42
+      },
+      "revId": "583cd2b5ba2c97259e6fcf8616ed0c08d56bc62a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "6ae14cfd_840931b8",
         "filename": "packages/infra_libs/infra_libs/ts_mon/common/test/helpers_test.py",
         "patchSetId": 3
@@ -45,6 +92,30 @@
       "revId": "583cd2b5ba2c97259e6fcf8616ed0c08d56bc62a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "af7b1462_84fca513",
+        "filename": "packages/infra_libs/infra_libs/ts_mon/common/test/helpers_test.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2017-04-11T19:46:12Z",
+      "side": 1,
+      "message": "hey, awesome! Good to know this.",
+      "parentUuid": "6ae14cfd_840931b8",
+      "range": {
+        "startLine": 78,
+        "startChar": 39,
+        "endLine": 78,
+        "endChar": 75
+      },
+      "revId": "583cd2b5ba2c97259e6fcf8616ed0c08d56bc62a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
