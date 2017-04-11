@@ -7,6 +7,7 @@ package main
 import (
 	"encoding/json"
 	"fmt"
+	"io/ioutil"
 	"os"
 	"os/exec"
 	"path/filepath"
@@ -88,17 +89,13 @@ func (c *cmdIsolate) validateFlags(ctx context.Context) error {
 	return nil
 }
 
-// findRecipesPy locates the current repo's `recipes.py`. It does this by:
-//   * invoking git to find the repo root
-//   * loading the recipes.cfg at infra/config/recipes.cfg
-//   * stat'ing the recipes.py implied by the recipes_path in that cfg file.
-//
-// Failure will return an error.
-//
-// On success, the absolute path to recipes.py is returned.
-func findRecipesPy(ctx context.Context) (string, error) {
-	cmd := exec.CommandContext(ctx, "git", "rev-parse", "--show-toplevel")
-	out, err := cmd.Output()
+func logCmd(ctx context.Context, arg0 string, args ...string) *exec.Cmd {
+	ret := exec.CommandContext(ctx, arg0, args...)
+	logging.Infof(ctx, "Running - %s %v", arg0, args)
+	return ret
+}
+
+func cmdErr(err error, reason string) error {
 	if err != nil {
 		ee, _ := err.(*exec.ExitError)
 		outErr := ""
@@ -108,9 +105,26 @@ func findRecipesPy(ctx context.Context) (string, error) {
 				outErr = outErr[:128] + "..."
 			}
 		}
-		return "", errors.Annotate(err).
-			Reason("finding git root: %(outErr)s").
+		err = errors.Annotate(err).
+			Reason(reason+": %(outErr)s").
 			D("outErr", outErr).Err()
+	}
+	return err
+}
+
+// findRecipesPy locates the current repo's `recipes.py`. It does this by:
+//   * invoking git to find the repo root
+//   * loading the recipes.cfg at infra/config/recipes.cfg
+//   * stat'ing the recipes.py implied by the recipes_path in that cfg file.
+//
+// Failure will return an error.
+//
+// On success, the absolute path to recipes.py is returned.
+func findRecipesPy(ctx context.Context) (string, error) {
+	cmd := logCmd(ctx, "git", "rev-parse", "--show-toplevel")
+	out, err := cmd.Output()
+	if err = cmdErr(err, "finding git repo"); err != nil {
+		return "", err
 	}
 
 	repoRoot := strings.TrimSpace(string(out))
@@ -146,6 +160,28 @@ func findRecipesPy(ctx context.Context) (string, error) {
 		repoRoot, filepath.FromSlash(rj.RecipesPath), "recipes.py"), nil
 }
 
+func prepBundle(ctx context.Context, recipesPy string) (string, error) {
+	retDir, err := ioutil.TempDir("", "try-recipe-bundle")
+	if err != nil {
+		return "", errors.Annotate(err).Reason("generating bundle tempdir").Err()
+	}
+
+	// bundle requires the directory is empty
+	if err := os.Remove(retDir); err != nil {
+		return "", errors.Annotate(err).Reason("prepping bundle tempdir").Err()
+	}
+
+	cmd := logCmd(ctx, "python", recipesPy, "-v", "bundle", "--destination", retDir)
+	cmd.Stdout = os.Stdout
+	cmd.Stderr = os.Stderr
+	if err := cmdErr(cmd.Run(), "creating bundle"); err != nil {
+		os.RemoveAll(retDir)
+		return "", err
+	}
+
+	return retDir, nil
+}
+
 func (c *cmdIsolate) Run(a subcommands.Application, args []string, env subcommands.Env) int {
 	ctx := cli.GetContext(a, c, env)
 	if err := c.validateFlags(ctx); err != nil {
@@ -161,7 +197,16 @@ func (c *cmdIsolate) Run(a subcommands.Application, args []string, env subcomman
 		return 1
 	}
 
-	fmt.Printf("using recipes.py: %q\n", repoRecipesPy)
+	logging.Infof(ctx, "using recipes.py: %q", repoRecipesPy)
+
+	bundlePath, err := prepBundle(ctx, repoRecipesPy)
+	if err != nil {
+		logging.Errorf(ctx, "failed to bundle: %s", err)
+		return 1
+	}
+	//defer os.RemoveAll(bundlePath)
+
+	logging.Infof(ctx, "bundle created at: %q", bundlePath)
 
 	panic("not implemented")
 }
