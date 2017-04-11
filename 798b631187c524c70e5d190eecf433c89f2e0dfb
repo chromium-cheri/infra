@@ -16,6 +16,24 @@
       "revId": "798b631187c524c70e5d190eecf433c89f2e0dfb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "118277db_1c505181",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/elements/som-extension-build-failure/som-extension-build-failure.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1148599
+      },
+      "writtenOn": "2017-04-11T00:18:32Z",
+      "side": 1,
+      "message": "That works. Fixed",
+      "parentUuid": "de7e1625_9ec5fac9",
+      "revId": "798b631187c524c70e5d190eecf433c89f2e0dfb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
