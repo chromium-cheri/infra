@@ -102,7 +102,7 @@ class ClInfo(object):  # pragma: no cover
           patchset_id, committer, timestamp)
     else:
       commit_attempt = self.commit_attempts[patchset_id]
-      if timestamp > commit_attempt.last_cq_timestamp:
+      if timestamp < commit_attempt.last_cq_timestamp:
         commit_attempt.last_cq_timestamp = timestamp
         commit_attempt.committing_user_email = committer
 
