@@ -1,0 +1,10 @@
+package: infra/tools/cros/cros_gentoo_mirror/${platform}
+description: cros_gentoo_mirror mirrors Gentoo to Google Storage.
+builders:
+  - infra-continuous-precise-64
+go_packages:
+  - infra/tools/cros_gentoo_mirror
+root: ../../go/bin
+data:
+  - file: cros_gentoo_mirror${exe_suffix}
+  - version_file: .versions/cros_gentoo_mirror${exe_suffix}.cipd_version
