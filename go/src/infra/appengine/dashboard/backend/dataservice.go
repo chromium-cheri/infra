@@ -5,6 +5,7 @@
 package backend
 
 import (
+	"fmt"
 	"time"
 
 	"golang.org/x/net/context"
@@ -70,7 +71,7 @@ func GetIncident(c context.Context, id string, serviceID string) (*ServiceIncide
 // GetService gets the specified Service from datastore.
 //
 // It returns (service, nil) on success, (nil, nil) if such service is not found
-// or (nil, err) on datstore errors
+// or (nil, err) on datastore errors
 func GetService(c context.Context, serviceID string) (*Service, error) {
 	service := Service{ID: serviceID}
 	switch err := datastore.Get(c, &service); {
@@ -83,4 +84,64 @@ func GetService(c context.Context, serviceID string) (*Service, error) {
 		logging.Errorf(c, "Error getting Service entity: %v", err)
 		return nil, err
 	}
+}
+
+// AddIncident writes an incident to datastore.
+//
+// On success, (nil) is returned. If no Service with the given serviceID is found or if
+// a ServiceIncident with the same ID is found, (err) is returned. If there is a datastore error
+// (err) is returned.
+func AddIncident(c context.Context, id string, serviceID string, severity Severity) error {
+	serviceKey := datastore.NewKey(c, "Service", serviceID, 0, nil)
+	existsResults, err := datastore.Exists(c, serviceKey)
+	if err != nil {
+		logging.Errorf(c, "encountered datastore error: %v", err)
+		return err
+	}
+	if !existsResults.All() {
+		return fmt.Errorf("a Service with ID: %q does not exist in datastore", serviceID)
+	}
+	incidentKey := datastore.NewKey(c, "ServiceIncident", id, 0, serviceKey)
+	existsResults, err = datastore.Exists(c, incidentKey)
+	if err != nil {
+		logging.Errorf(c, "encountered datastore error: %v", err)
+		return err
+	}
+	if existsResults.All() {
+		return fmt.Errorf("an Incident with ID: %q already exists", id)
+	}
+	incident := ServiceIncident{
+		ID:         id,
+		ServiceKey: serviceKey,
+		StartTime:  time.Now().UTC(),
+		Severity:   severity,
+	}
+	if err := datastore.Put(c, &incident); err != nil {
+		logging.Errorf(c, "error writing incident to datastore: %v", err)
+		return err
+	}
+	return nil
+}
+
+// CloseIncident updates an existing ServiceIncident by setting a value for the EndTime to the
+// current time.
+//
+// It returns (nil) on success. If there is an error getting the Incident or updating the Incident,
+// or the Incident was never found, (err) will be returned.
+func CloseIncident(c context.Context, id string, serviceID string) error {
+	incident, err := GetIncident(c, id, serviceID)
+	if incident == nil {
+		if err == nil {
+			return fmt.Errorf(
+				"incident with ServiceID: %v and incident id: %v not found in datastore",
+				serviceID, id)
+		}
+		return err
+	}
+	incident.EndTime = time.Now().UTC()
+	if err := datastore.Put(c, incident); err != nil {
+		logging.Errorf(c, "error writing updated incident to datastore: %v", err)
+		return err
+	}
+	return nil
 }
