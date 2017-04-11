@@ -1,0 +1,188 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c0e3f94d_af8de605",
+        "filename": "go/src/infra/tools/device_watchdog/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-04-11T04:13:39Z",
+      "side": 1,
+      "message": "Consider using a Go text template for this: https://golang.org/pkg/text/template/\n\nIt\u0027s more powerful, and also yields a nicer string:\n\nvar stateTemplate \u003d template.Must(template.New(\"\").Parse(`USB State\n{.USB}\n\nBattery State:\n{.Battery}\n\n...\n`))\n\n...\n\nfd, err :\u003d Create(...)\nif err :\u003d template.Execute(fd, \u0026state); err !\u003d nil { ... }",
+      "range": {
+        "startLine": 41,
+        "startChar": 4,
+        "endLine": 41,
+        "endChar": 13
+      },
+      "revId": "e740ccfe6406770e7e11e23ca35a33bd53cb0e40",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9f84b02d_427386fd",
+        "filename": "go/src/infra/tools/device_watchdog/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-04-11T04:13:39Z",
+      "side": 1,
+      "message": "Consider this alternative to timeout, using a Context. It has the advantage of killing the subprocesses if cancelled.\n\nYou\u0027ll still probably want an absolute timeout timer just in case the file write or other operations hang, but you can use the Context\u0027s \"c.Done()\" for that, and the overall code will probably still be simpler.\n\n1) Making getState take a context.Context\n2) Using \"exec.ContextCommand\" for each command, and supplying the Context.\n3) Setting an absolute \"dump state\" Context deadline externally:\nc, cancelFunc :\u003d context.WithTimeout(30 * time.Second)\ndefer cancelFunc()\nstate :\u003d getState(c)\n\n4) Having an intermediate state struct that gets \"as populated as possible\", and populate it in parallel.\n\nimport \"github.com/luci/luci-go/common/sync/parallel\"\n\ntype rebootState struct {\n  USB string\n  Battery string\n  Disk string\n  DiskUsage string\n  ProcessDump string\n}\n\nfunc getState(c context.Context) (state rebootState) {\n  func runAndPopulate(title string, dst *string, cmd ...string) {\n    var err error\n    if *dst, err \u003d exec.ContextCommand(*c, cmd...); err !\u003d nil {\n      *dst \u003d fmt.Sprintf(\"Unable to get %s: %s\", title, err)\n    }\n  }\n\n  // Safe as long as each parallel routine modifies a different aspect of state.\n  _ \u003d parallel.FanOutIn(func(workC \u003c- func() error) {\n    workC \u003c- func() error {\n      runAndPopulate(\"usb state\", \u0026state.USB, \"/system/bin/dumpsys\", \"usb\")\n      return nil\n    }\n    ...\n  })\n  return\n}\n\n5) Render the state struct outside of getState.\n\nstate :\u003d getState(c)\nst, err :\u003d stateTemplate.Render(state)",
+      "range": {
+        "startLine": 90,
+        "startChar": 0,
+        "endLine": 90,
+        "endChar": 4
+      },
+      "revId": "e740ccfe6406770e7e11e23ca35a33bd53cb0e40",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5a86a2be_4253b803",
+        "filename": "go/src/infra/tools/device_watchdog/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-04-11T04:13:39Z",
+      "side": 1,
+      "message": "You\u0027re not doing anything in parallel here. Just have this function return an error.",
+      "range": {
+        "startLine": 134,
+        "startChar": 5,
+        "endLine": 134,
+        "endChar": 14
+      },
+      "revId": "e740ccfe6406770e7e11e23ca35a33bd53cb0e40",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "37cc84e0_5a39d0b1",
+        "filename": "go/src/infra/tools/device_watchdog/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-04-11T04:13:39Z",
+      "side": 1,
+      "message": "This should be safe even if the directory does exist.",
+      "range": {
+        "startLine": 136,
+        "startChar": 5,
+        "endLine": 136,
+        "endChar": 22
+      },
+      "revId": "e740ccfe6406770e7e11e23ca35a33bd53cb0e40",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9c76ef13_bd9ebee4",
+        "filename": "go/src/infra/tools/device_watchdog/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-04-11T04:13:39Z",
+      "side": 1,
+      "message": "I think os.Create does all of these flags, recommend using it.",
+      "range": {
+        "startLine": 143,
+        "startChar": 14,
+        "endLine": 143,
+        "endChar": 22
+      },
+      "revId": "e740ccfe6406770e7e11e23ca35a33bd53cb0e40",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "835ca07f_93c913d6",
+        "filename": "go/src/infra/tools/device_watchdog/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-04-11T04:13:39Z",
+      "side": 1,
+      "message": "Use \"path/filepath\" and filepath.Join(stateDumpDir, fileName)",
+      "range": {
+        "startLine": 143,
+        "startChar": 23,
+        "endLine": 143,
+        "endChar": 44
+      },
+      "revId": "e740ccfe6406770e7e11e23ca35a33bd53cb0e40",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d46be600_1ffe32b6",
+        "filename": "go/src/infra/tools/device_watchdog/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-04-11T04:13:39Z",
+      "side": 1,
+      "message": "If \"dumpState\" returns an error, this would just be:\n\ngo func() {\n  c \u003c- dumpState(c)\n}()",
+      "range": {
+        "startLine": 167,
+        "startChar": 1,
+        "endLine": 167,
+        "endChar": 16
+      },
+      "revId": "e740ccfe6406770e7e11e23ca35a33bd53cb0e40",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dddca691_e1b18b01",
+        "filename": "go/src/infra/tools/device_watchdog/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 236,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-04-11T04:13:39Z",
+      "side": 1,
+      "message": "No format string, use  \"errors.New\". Also maybe panic?",
+      "range": {
+        "startLine": 236,
+        "startChar": 1,
+        "endLine": 236,
+        "endChar": 18
+      },
+      "revId": "e740ccfe6406770e7e11e23ca35a33bd53cb0e40",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
