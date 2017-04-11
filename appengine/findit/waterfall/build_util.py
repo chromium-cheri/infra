@@ -78,9 +78,8 @@ def GetBuildInfo(master_name, builder_name, build_number):
 
 
 def GetBuildEndTime(master_name, builder_name, build_number):
-  build = DownloadBuildData(master_name, builder_name, build_number)
-  build_info = buildbot.ExtractBuildInfo(
-      master_name, builder_name, build_number, build.data)
+  build_info = GetBuildInfo(
+      master_name, builder_name, build_number)
   return build_info.build_end_time
 
 
