@@ -48,6 +48,29 @@
     },
     {
       "key": {
+        "uuid": "e3f153c8_2a62524b",
+        "filename": "appengine/findit/handlers/crash/component_classfier_config.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1136109
+      },
+      "writtenOn": "2017-04-11T06:52:42Z",
+      "side": 1,
+      "message": "There is no name conflicts, no need to rename it",
+      "range": {
+        "startLine": 18,
+        "startChar": 49,
+        "endLine": 18,
+        "endChar": 68
+      },
+      "revId": "25ef3d01bc7bcdf9cb4eeb458f527d986b39aec6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4f43eb2c_3108ee78",
         "filename": "appengine/findit/handlers/crash/component_classfier_config.py",
         "patchSetId": 2
