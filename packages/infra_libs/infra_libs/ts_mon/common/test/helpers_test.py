@@ -2,12 +2,17 @@
 # Use of this source code is governed by a BSD-style license that can be
 # found in the LICENSE file.
 
+import time
 import unittest
 
 import mock
 
 from infra_libs.ts_mon.common import metrics
 from infra_libs.ts_mon.common import helpers
+
+
+class _CustomException(Exception):
+  pass
 
 
 class ScopedIncrementCounterTest(unittest.TestCase):
@@ -20,9 +25,9 @@ class ScopedIncrementCounterTest(unittest.TestCase):
 
   def test_exception(self):
     counter = mock.Mock(metrics.CounterMetric)
-    with self.assertRaises(Exception):
+    with self.assertRaises(_CustomException):
       with helpers.ScopedIncrementCounter(counter):
-        raise Exception()
+        raise _CustomException()
     counter.increment.assert_called_once_with({'status': 'failure'})
 
   def test_custom_status(self):
@@ -39,10 +44,10 @@ class ScopedIncrementCounterTest(unittest.TestCase):
 
   def test_custom_status_and_exception(self):
     counter = mock.Mock(metrics.CounterMetric)
-    with self.assertRaises(Exception):
+    with self.assertRaises(_CustomException):
       with helpers.ScopedIncrementCounter(counter) as sc:
         sc.set_status('foo')
-        raise Exception()
+        raise _CustomException()
     counter.increment.assert_called_once_with({'status': 'foo'})
 
   def test_multiple_custom_status_calls(self):
@@ -60,7 +65,64 @@ class ScopedIncrementCounterTest(unittest.TestCase):
 
   def test_custom_label_exception(self):
     counter = mock.Mock(metrics.CounterMetric)
-    with self.assertRaises(Exception):
+    with self.assertRaises(_CustomException):
       with helpers.ScopedIncrementCounter(counter, 'a', 'b', 'c'):
-        raise Exception()
+        raise _CustomException()
     counter.increment.assert_called_once_with({'a': 'c'})
+
+
+class ScopedMeasureTimeTest(unittest.TestCase):
+  def setUp(self):
+    # To avoid floating point nightmare, use values which are exact in IEEE754.
+    self.time_fn = mock.Mock(time.time, autospec=True,
+                              side_effect=[0.25, 0.50])
+    self.metric = mock.create_autospec(metrics.CumulativeDistributionMetric)
+
+  def test_success(self):
+    with helpers.ScopedMeasureTime(self.metric, time_fn=self.time_fn):
+      pass
+    self.metric.add.assert_called_once_with(0.25, {'status': 'success'})
+
+  def test_exception(self):
+    with self.assertRaises(_CustomException):
+      with helpers.ScopedMeasureTime(self.metric, time_fn=self.time_fn):
+        raise _CustomException()
+    self.metric.add.assert_called_once_with(0.25, {'status': 'failure'})
+
+  def test_custom_status(self):
+    with helpers.ScopedMeasureTime(self.metric, time_fn=self.time_fn) as sd:
+      sd.set_status('foo')
+    self.metric.add.assert_called_once_with(0.25, {'status': 'foo'})
+
+  def test_set_failure(self):
+    with helpers.ScopedMeasureTime(self.metric, time_fn=self.time_fn) as sd:
+      sd.set_failure()
+    self.metric.add.assert_called_once_with(0.25, {'status': 'failure'})
+
+  def test_custom_status_and_exception(self):
+    with self.assertRaises(_CustomException):
+      with helpers.ScopedMeasureTime(self.metric, time_fn=self.time_fn) as sd:
+        sd.set_status('foo')
+        raise _CustomException()
+    self.metric.add.assert_called_once_with(0.25, {'status': 'foo'})
+
+  def test_multiple_custom_status_calls(self):
+    with helpers.ScopedMeasureTime(self.metric, time_fn=self.time_fn) as sd:
+      sd.set_status('foo')
+      sd.set_status('bar')
+    self.metric.add.assert_called_once_with(0.25, {'status': 'bar'})
+
+  def test_custom_success(self):
+    with helpers.ScopedMeasureTime(self.metric, 'label', 'ok', 'fail',
+                                   units_per_second=1000.0,
+                                   time_fn=self.time_fn):
+      pass
+    self.metric.add.assert_called_once_with(250.0, {'label': 'ok'})
+
+  def test_custom_exception(self):
+    with self.assertRaises(_CustomException):
+      with helpers.ScopedMeasureTime(self.metric, 'label', 'ok', 'fail',
+                                     units_per_second=0.5,
+                                     time_fn=self.time_fn):
+        raise _CustomException()
+    self.metric.add.assert_called_once_with(0.125, {'label': 'fail'})
