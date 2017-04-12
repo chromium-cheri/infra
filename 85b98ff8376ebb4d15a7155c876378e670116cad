@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f2429c36_ba9728c8",
+        "filename": "go/src/infra/tools/try-recipe/isolate.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2017-04-12T01:59:42Z",
+      "side": 1,
+      "message": "please refactor into a gorouting that enumerates files and pushes them to a channel, so that file system code is separate from isolate client code",
+      "range": {
+        "startLine": 100,
+        "startChar": 5,
+        "endLine": 100,
+        "endChar": 21
+      },
+      "revId": "85b98ff8376ebb4d15a7155c876378e670116cad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0ca60881_ca864efa",
+        "filename": "go/src/infra/tools/try-recipe/isolate.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2017-04-12T01:59:42Z",
+      "side": 1,
+      "message": "this means authenticator.Client() below may stuck waiting for user input.\n\nSince you\u0027ve added \"auth-login\" subcommand, consider using SilentLogin. In this mode authenticator.Client() will just return ErrLoginRequired, indicating that user should explicitly run \"auth-login\" first.\n\nSilentLogin mode is safer if this tools is going to be used from other scripts. We don\u0027t want other script to randomly stop and ask user to login.",
+      "range": {
+        "startLine": 193,
+        "startChar": 50,
+        "endLine": 193,
+        "endChar": 66
+      },
+      "revId": "85b98ff8376ebb4d15a7155c876378e670116cad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
