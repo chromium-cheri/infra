@@ -54,6 +54,14 @@
         computed: '_computeTroopers(_trooperRotations)',
         value: null,
       },
+      _treeOpen: {
+        type: Boolean,
+        value: true,
+      },
+      _treeIcon: {
+        type: String,
+        value: 'icons:unfold-less'
+      },
        trees: {
         type: Object,
         notify: true,
@@ -214,6 +222,11 @@
       if (tree && tree in this.trees) {
         this.defaultTree = tree;
       }
+    },
+
+    toggleTree: function() {
+      this._treeOpen = !this._treeOpen;
+      this._treeIcon = this._treeOpen ? 'icons:unfold-less' : 'icons:unfold-more';
     },
   });
 })();
