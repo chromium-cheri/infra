@@ -16,59 +16,53 @@ class _CustomException(Exception):
 
 
 class ScopedIncrementCounterTest(unittest.TestCase):
+  def setUp(self):
+    self.counter = mock.create_autospec(metrics.CounterMetric, spec_set=True)
 
   def test_success(self):
-    counter = mock.Mock(metrics.CounterMetric)
-    with helpers.ScopedIncrementCounter(counter):
+    with helpers.ScopedIncrementCounter(self.counter):
       pass
-    counter.increment.assert_called_once_with({'status': 'success'})
+    self.counter.increment.assert_called_once_with({'status': 'success'})
 
   def test_exception(self):
-    counter = mock.Mock(metrics.CounterMetric)
     with self.assertRaises(_CustomException):
-      with helpers.ScopedIncrementCounter(counter):
+      with helpers.ScopedIncrementCounter(self.counter):
         raise _CustomException()
-    counter.increment.assert_called_once_with({'status': 'failure'})
+    self.counter.increment.assert_called_once_with({'status': 'failure'})
 
   def test_custom_status(self):
-    counter = mock.Mock(metrics.CounterMetric)
-    with helpers.ScopedIncrementCounter(counter) as sc:
+    with helpers.ScopedIncrementCounter(self.counter) as sc:
       sc.set_status('foo')
-    counter.increment.assert_called_once_with({'status': 'foo'})
+    self.counter.increment.assert_called_once_with({'status': 'foo'})
 
   def test_set_failure(self):
-    counter = mock.Mock(metrics.CounterMetric)
-    with helpers.ScopedIncrementCounter(counter) as sc:
+    with helpers.ScopedIncrementCounter(self.counter) as sc:
       sc.set_failure()
-    counter.increment.assert_called_once_with({'status': 'failure'})
+    self.counter.increment.assert_called_once_with({'status': 'failure'})
 
   def test_custom_status_and_exception(self):
-    counter = mock.Mock(metrics.CounterMetric)
     with self.assertRaises(_CustomException):
-      with helpers.ScopedIncrementCounter(counter) as sc:
+      with helpers.ScopedIncrementCounter(self.counter) as sc:
         sc.set_status('foo')
         raise _CustomException()
-    counter.increment.assert_called_once_with({'status': 'foo'})
+    self.counter.increment.assert_called_once_with({'status': 'foo'})
 
   def test_multiple_custom_status_calls(self):
-    counter = mock.Mock(metrics.CounterMetric)
-    with helpers.ScopedIncrementCounter(counter) as sc:
+    with helpers.ScopedIncrementCounter(self.counter) as sc:
       sc.set_status('foo')
       sc.set_status('bar')
-    counter.increment.assert_called_once_with({'status': 'bar'})
+    self.counter.increment.assert_called_once_with({'status': 'bar'})
 
   def test_custom_label_success(self):
-    counter = mock.Mock(metrics.CounterMetric)
-    with helpers.ScopedIncrementCounter(counter, 'a', 'b', 'c'):
+    with helpers.ScopedIncrementCounter(self.counter, 'a', 'b', 'c'):
       pass
-    counter.increment.assert_called_once_with({'a': 'b'})
+    self.counter.increment.assert_called_once_with({'a': 'b'})
 
   def test_custom_label_exception(self):
-    counter = mock.Mock(metrics.CounterMetric)
     with self.assertRaises(_CustomException):
-      with helpers.ScopedIncrementCounter(counter, 'a', 'b', 'c'):
+      with helpers.ScopedIncrementCounter(self.counter, 'a', 'b', 'c'):
         raise _CustomException()
-    counter.increment.assert_called_once_with({'a': 'c'})
+    self.counter.increment.assert_called_once_with({'a': 'c'})
 
 
 class ScopedMeasureTimeTest(unittest.TestCase):

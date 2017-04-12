@@ -66,9 +66,6 @@ class ScopedMeasureTime(object):
   the wrapped code threw an exception. The status field values can be customized
   with constructor kwargs or by calling `set_status`.
 
-  By default, durations are reported in seconds, but it can be customized with
-  units_per_second kwarg.
-
   A new instance of this class should be constructed each time it is used.
 
   Example:
@@ -81,16 +78,14 @@ class ScopedMeasureTime(object):
     with ScopedMeasureTime(mymetric):
       DoStuff()
 
-  To set a custom status units, label and status value:
-
+  To set a custom label and status value:
 
     mymetric = CumulativeDistributionMetric(
       'xxx/durations', 'duration of xxx op'
-      [IntegerField('responce_code')],
+      [IntegerField('response_code')],
       bucketer=ts_mon.GeometricBucketer(10**0.04),
       units=ts_mon.MetricsDataUnits.MILLISECONDS)
-    with ScopedMeasureTime(mymetric, units_per_second=1000.0,
-                               field='response_code') as sd:
+    with ScopedMeasureTime(mymetric, field='response_code') as sd:
       sd.set_status(404)  # This custom status now won't be overwritten
                           # even if exception is raised later.
   """
@@ -105,8 +100,8 @@ class ScopedMeasureTime(object):
   def __init__(self, metric, field='status', success_value='success',
                failure_value='failure', time_fn=time.time):
     assert isinstance(metric, metrics.CumulativeDistributionMetric)
-    assert len([spec for spec in metric.field_spec
-                if spec.name == field]) == 1, 'typo in field name `%s`?' % field
+    assert sum(1 for spec in metric.field_spec if spec.name == field) == 1, (
+        'typo in field name `%s`?' % field)
     assert metric.units in self._UNITS_PER_SECOND, (
         'metric\'s units (%s) is not one of %s' %
         (metric.units, self._UNITS_PER_SECOND.keys()))
