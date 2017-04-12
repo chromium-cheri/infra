@@ -16,6 +16,24 @@
       "revId": "81865827d77307e73efc8c156e73ee3977fc7fef",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6ab36f53_de859d3c",
+        "filename": "go/src/infra/tricium/appengine/common/config/provider.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1159394
+      },
+      "writtenOn": "2017-04-12T13:25:34Z",
+      "side": 1,
+      "message": "Hm, this is not my understanding from looking at https://chromium.googlesource.com/infra/infra/+/infra/config where there is a .cfg file per service (incl. variations for staging and prod).",
+      "parentUuid": "1f52360d_2f0900bc",
+      "revId": "81865827d77307e73efc8c156e73ee3977fc7fef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
