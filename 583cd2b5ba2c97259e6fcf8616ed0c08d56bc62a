@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "e79860b2_42baaea9",
+        "filename": "packages/infra_libs/infra_libs/ts_mon/common/helpers.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1131920
+      },
+      "writtenOn": "2017-04-12T03:04:25Z",
+      "side": 1,
+      "message": "They\u0027re not defined on the backend, there\u0027s no fixed list, it\u0027s just a free-text metric annotation.  http://shortn/_NJ0GSMNRgr\nWe define some in ts_mon to encourage consistency, but nothing enforces that.",
+      "parentUuid": "29a193d4_281d622b",
+      "range": {
+        "startLine": 99,
+        "startChar": 6,
+        "endLine": 100,
+        "endChar": 53
+      },
+      "revId": "583cd2b5ba2c97259e6fcf8616ed0c08d56bc62a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4dbad84b_aea6551d",
         "filename": "packages/infra_libs/infra_libs/ts_mon/common/metrics.py",
         "patchSetId": 3
@@ -60,6 +84,30 @@
       "writtenOn": "2017-04-11T19:46:12Z",
       "side": 1,
       "message": "so I actually looked but couldn\u0027t find them defined there.",
+      "range": {
+        "startLine": 81,
+        "startChar": 0,
+        "endLine": 82,
+        "endChar": 42
+      },
+      "revId": "583cd2b5ba2c97259e6fcf8616ed0c08d56bc62a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f60a40d6_5085f81c",
+        "filename": "packages/infra_libs/infra_libs/ts_mon/common/metrics.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1131920
+      },
+      "writtenOn": "2017-04-12T03:04:25Z",
+      "side": 1,
+      "message": "They\u0027re here now: https://cs.chromium.org/chromium/infra/packages/infra_libs/infra_libs/ts_mon/common/metrics.py?l\u003d527\u0026rcl\u003d7c9464721d9918e6fbc98bdc1ed4a7e2c7c49d1f\n\nAlthough could you just list them all here to make it easier to find.",
+      "parentUuid": "4dbad84b_aea6551d",
       "range": {
         "startLine": 81,
         "startChar": 0,

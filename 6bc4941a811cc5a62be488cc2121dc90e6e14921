@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a46e9697_afed644b",
+        "filename": "packages/infra_libs/infra_libs/ts_mon/common/helpers.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1131920
+      },
+      "writtenOn": "2017-04-12T03:04:25Z",
+      "side": 1,
+      "message": "Docs need updating now :)",
+      "range": {
+        "startLine": 69,
+        "startChar": 0,
+        "endLine": 70,
+        "endChar": 25
+      },
+      "revId": "6bc4941a811cc5a62be488cc2121dc90e6e14921",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fd634284_77c9f8f0",
+        "filename": "packages/infra_libs/infra_libs/ts_mon/common/helpers.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1131920
+      },
+      "writtenOn": "2017-04-12T03:04:25Z",
+      "side": 1,
+      "message": "Update this example too",
+      "range": {
+        "startLine": 84,
+        "startChar": 11,
+        "endLine": 84,
+        "endChar": 30
+      },
+      "revId": "6bc4941a811cc5a62be488cc2121dc90e6e14921",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a10fad1a_699b89e3",
+        "filename": "packages/infra_libs/infra_libs/ts_mon/common/helpers.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1131920
+      },
+      "writtenOn": "2017-04-12T03:04:25Z",
+      "side": 1,
+      "message": "nit: indentation",
+      "range": {
+        "startLine": 93,
+        "startChar": 27,
+        "endLine": 93,
+        "endChar": 31
+      },
+      "revId": "6bc4941a811cc5a62be488cc2121dc90e6e14921",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d52100b2_b33678fe",
+        "filename": "packages/infra_libs/infra_libs/ts_mon/common/helpers.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1131920
+      },
+      "writtenOn": "2017-04-12T03:04:25Z",
+      "side": 1,
+      "message": "Remove the square brackets here so you pass len a generator rather than creating a list from the generator and then passing that to len.",
+      "range": {
+        "startLine": 108,
+        "startChar": 15,
+        "endLine": 108,
+        "endChar": 16
+      },
+      "revId": "6bc4941a811cc5a62be488cc2121dc90e6e14921",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
