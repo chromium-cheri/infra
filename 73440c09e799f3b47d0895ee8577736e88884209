@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "046f413f_49d395aa",
+        "filename": "go/src/infra/appengine/test-results/frontend/testflakiness.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 346,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-04-12T13:36:24Z",
+      "side": 1,
+      "message": "This is probably wrong: I am not sure how to map step.StdoutStream parameters to GetURL parameters.",
+      "revId": "73440c09e799f3b47d0895ee8577736e88884209",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
