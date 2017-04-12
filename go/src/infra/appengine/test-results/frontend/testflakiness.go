@@ -14,9 +14,14 @@ import (
 
 	"github.com/luci/gae/service/info"
 	"github.com/luci/gae/service/memcache"
+	"github.com/luci/gae/service/urlfetch"
 	"github.com/luci/luci-go/common/errors"
 	"github.com/luci/luci-go/common/logging"
+	"github.com/luci/luci-go/common/proto/milo"
 	"github.com/luci/luci-go/common/retry"
+	"github.com/luci/luci-go/grpc/prpc"
+	"github.com/luci/luci-go/logdog/common/viewer"
+	milo_api "github.com/luci/luci-go/milo/api/proto"
 	"github.com/luci/luci-go/server/router"
 	"golang.org/x/net/context"
 	"golang.org/x/oauth2/google"
@@ -286,18 +291,56 @@ func getFlakinessList(ctx context.Context, bq *bigquery.Service, group Group) ([
 	return data, nil
 }
 
-func getBuildURL(master, builder string, buildNumber uint64) string {
+func getBuildURL(ctx context.Context, master, builder string, buildNumber int64) string {
 	return fmt.Sprintf(
 		"https://build.chromium.org/p/%s/builders/%s/builds/%d",
 		strings.TrimPrefix(master, "master."), builder, buildNumber)
 }
 
-func getStdoutLogURL(master, builder string, buildNumber uint64, stepName string) string {
-	// TODO(sergiyb): Query list of logs for a build from Milo using pRPC endpoint
-	// https://luci-milo.appspot.com/rpcexplorer/services/milo.BuildInfo/Get and
-	// format logdog URL for the matching step using GetURL function from package
-	// luci/luci-go/logdog/common/viewer.
-	return "not-implemented"
+func findStep(step *milo.Step, stepName string) *milo.Step {
+	if step.Name == stepName {
+		return step
+	}
+
+	for _, substep := range step.Substep {
+		if childstep, ok := substep.Substep.(*milo.Step_Substep_Step); ok {
+			if detectedStep := findStep(childstep.Step, stepName); detectedStep != nil {
+				return detectedStep
+			}
+		}
+	}
+
+	return nil
+}
+
+func getStdoutLogURL(ctx context.Context, master, builder string, buildNumber int64, stepName string) (string, error) {
+	miloClient := &prpc.Client{
+		Host:    info.DefaultVersionHostname(ctx),
+		C:       &http.Client{Transport: urlfetch.Get(ctx)},
+		Options: prpc.DefaultOptions(),
+	}
+
+	req := milo_api.BuildInfoRequest{
+		Build: &milo_api.BuildInfoRequest_Buildbot{
+			Buildbot: &milo_api.BuildInfoRequest_BuildBot{
+				MasterName:  strings.TrimPrefix(master, "master."),
+				BuilderName: builder,
+				BuildNumber: int64(buildNumber),
+			},
+		},
+	}
+
+	resp := &milo_api.BuildInfoResponse{}
+	if err := miloClient.Call(ctx, "milo.BuildInfo", "Get", req, resp); err != nil {
+		logging.WithError(err).Errorf(ctx, "Failed to retrieve list of logs for a build")
+		return "", err
+	}
+
+	if step := findStep(resp.Step, stepName); step != nil {
+		return viewer.GetURL(step.StdoutStream.Server, step.StdoutStream.Prefix, step.StdoutStream.Name), nil
+	}
+
+	return "", errors.New("Failed to find step")
 }
 
 func getFlakyBuildsForTest(ctx context.Context, bq *bigquery.Service, test string) ([]FlakyBuild, error) {
@@ -331,9 +374,9 @@ func getFlakyBuildsForTest(ctx context.Context, bq *bigquery.Service, test strin
 			return nil, errors.New("query returned non-string build_number column")
 		}
 
-		buildNumber, err := strconv.ParseUint(buildNumberStr, 10, 64)
+		buildNumber, err := strconv.ParseInt(buildNumberStr, 10, 64)
 		if err != nil {
-			return nil, errors.Annotate(err).Reason("Failed to convert build_number value to uint64").Err()
+			return nil, errors.Annotate(err).Reason("Failed to convert build_number value to int64").Err()
 		}
 
 		stepName, ok := row.F[3].V.(string)
@@ -342,8 +385,8 @@ func getFlakyBuildsForTest(ctx context.Context, bq *bigquery.Service, test strin
 		}
 
 		flakyBuilds = append(flakyBuilds, FlakyBuild{
-			BuildURL: getBuildURL(master, builder, buildNumber),
-			LogURL:   getStdoutLogURL(master, builder, buildNumber, stepName),
+			BuildURL: getBuildURL(ctx, master, builder, buildNumber),
+			LogURL:   getStdoutLogURL(ctx, master, builder, buildNumber, stepName),
 		})
 	}
 
@@ -381,9 +424,9 @@ func getCQFalseRejectionBuildsForTest(ctx context.Context, bq *bigquery.Service,
 			return nil, errors.New("query returned non-string passed_build_number column")
 		}
 
-		passedBuildNumber, err := strconv.ParseUint(passedBuildNumberStr, 10, 64)
+		passedBuildNumber, err := strconv.ParseInt(passedBuildNumberStr, 10, 64)
 		if err != nil {
-			return nil, errors.Annotate(err).Reason("Failed to convert passed_build_number value to uint64").Err()
+			return nil, errors.Annotate(err).Reason("Failed to convert passed_build_number value to int64").Err()
 		}
 
 		failedBuildNumberStr, ok := row.F[3].V.(string)
@@ -391,9 +434,9 @@ func getCQFalseRejectionBuildsForTest(ctx context.Context, bq *bigquery.Service,
 			return nil, errors.New("query returned non-string failed_build_number column")
 		}
 
-		failedBuildNumber, err := strconv.ParseUint(failedBuildNumberStr, 10, 64)
+		failedBuildNumber, err := strconv.ParseInt(failedBuildNumberStr, 10, 64)
 		if err != nil {
-			return nil, errors.Annotate(err).Reason("Failed to convert failed_build_number value to uint64").Err()
+			return nil, errors.Annotate(err).Reason("Failed to convert failed_build_number value to int64").Err()
 		}
 
 		stepName, ok := row.F[4].V.(string)
@@ -402,10 +445,10 @@ func getCQFalseRejectionBuildsForTest(ctx context.Context, bq *bigquery.Service,
 		}
 
 		falseRejectionBuilds = append(falseRejectionBuilds, FalseRejectionBuild{
-			PassedBuildURL: getBuildURL(master, builder, passedBuildNumber),
-			PassedLogURL:   getStdoutLogURL(master, builder, passedBuildNumber, stepName),
-			FailedBuildURL: getBuildURL(master, builder, failedBuildNumber),
-			FailedLogURL:   getStdoutLogURL(master, builder, failedBuildNumber, stepName),
+			PassedBuildURL: getBuildURL(ctx, master, builder, passedBuildNumber),
+			PassedLogURL:   getStdoutLogURL(ctx, master, builder, passedBuildNumber, stepName),
+			FailedBuildURL: getBuildURL(ctx, master, builder, failedBuildNumber),
+			FailedLogURL:   getStdoutLogURL(ctx, master, builder, failedBuildNumber, stepName),
 		})
 	}
 
