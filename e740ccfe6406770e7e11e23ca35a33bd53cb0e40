@@ -375,6 +375,30 @@
       "revId": "e740ccfe6406770e7e11e23ca35a33bd53cb0e40",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4add9241_0c298044",
+        "filename": "go/src/infra/tools/device_watchdog/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 236,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-04-12T00:00:09Z",
+      "side": 1,
+      "message": "I don\u0027t see a panic. Doesn\u0027t really matter to me, just a suggestion.",
+      "parentUuid": "0e7ef19c_c2280940",
+      "range": {
+        "startLine": 236,
+        "startChar": 1,
+        "endLine": 236,
+        "endChar": 18
+      },
+      "revId": "e740ccfe6406770e7e11e23ca35a33bd53cb0e40",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "29ae8211_9c3fa251",
+        "filename": "go/src/infra/tools/device_watchdog/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-04-12T00:00:09Z",
+      "side": 1,
+      "message": "I recommend just setting up the Context here:\n\n// Start the timeout timer.\nc, cancelFunc :\u003d context.WithTimeout(timeout)\ndefer cancelFunc()\n\n// Collect the state.\ngo func() {\n  c \u003c- dumpState(c)\n}()\n\n// Reboot regardless of the state.\nselect {\ncase err :\u003d \u003c-c:\n  return err\ncase \u003c-c.Done():\n  return c.Err()\n}\n\n// There, now you don\u0027t need extra timers!",
+      "range": {
+        "startLine": 165,
+        "startChar": 1,
+        "endLine": 165,
+        "endChar": 32
+      },
+      "revId": "edd859583eb67cf27cf2cd3572ee67482f9b9bb4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
