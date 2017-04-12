@@ -1,0 +1,394 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6c28007d_9a90f430",
+        "filename": "go/src/infra/tools/backup_to_gs/backuptogs.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1131920
+      },
+      "writtenOn": "2017-04-12T03:53:52Z",
+      "side": 1,
+      "message": "backed_up I think.  Same below",
+      "range": {
+        "startLine": 23,
+        "startChar": 44,
+        "endLine": 23,
+        "endChar": 58
+      },
+      "revId": "f4557df1f9d25864cd521014b7541d1ad3305f17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bb020b67_2b2dce97",
+        "filename": "go/src/infra/tools/backup_to_gs/backuptogs.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1131920
+      },
+      "writtenOn": "2017-04-12T03:53:52Z",
+      "side": 1,
+      "message": "Units: types.Bytes",
+      "range": {
+        "startLine": 25,
+        "startChar": 23,
+        "endLine": 25,
+        "endChar": 25
+      },
+      "revId": "f4557df1f9d25864cd521014b7541d1ad3305f17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a07262fc_71a318cb",
+        "filename": "go/src/infra/tools/backup_to_gs/backuptogs.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1131920
+      },
+      "writtenOn": "2017-04-12T03:53:52Z",
+      "side": 1,
+      "message": "Units: types.Bytes",
+      "range": {
+        "startLine": 31,
+        "startChar": 23,
+        "endLine": 31,
+        "endChar": 25
+      },
+      "revId": "f4557df1f9d25864cd521014b7541d1ad3305f17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f490a96a_b4de3233",
+        "filename": "go/src/infra/tools/backup_to_gs/backuptogs.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1131920
+      },
+      "writtenOn": "2017-04-12T03:53:52Z",
+      "side": 1,
+      "message": "chnnnannnnel",
+      "range": {
+        "startLine": 35,
+        "startChar": 45,
+        "endLine": 35,
+        "endChar": 53
+      },
+      "revId": "f4557df1f9d25864cd521014b7541d1ad3305f17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "df25edb2_7af1ed0b",
+        "filename": "go/src/infra/tools/backup_to_gs/backuptogs.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1131920
+      },
+      "writtenOn": "2017-04-12T03:53:52Z",
+      "side": 1,
+      "message": "Name this filenameChan",
+      "range": {
+        "startLine": 39,
+        "startChar": 1,
+        "endLine": 39,
+        "endChar": 12
+      },
+      "revId": "f4557df1f9d25864cd521014b7541d1ad3305f17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7150d2f5_2260b042",
+        "filename": "go/src/infra/tools/backup_to_gs/backuptogs.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1131920
+      },
+      "writtenOn": "2017-04-12T03:53:52Z",
+      "side": 1,
+      "message": "nit: remove this blank line",
+      "revId": "f4557df1f9d25864cd521014b7541d1ad3305f17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8167f8c7_925b3c96",
+        "filename": "go/src/infra/tools/backup_to_gs/delfromgs.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1131920
+      },
+      "writtenOn": "2017-04-12T03:53:52Z",
+      "side": 1,
+      "message": "I\u0027d call this filenameChan again here.  You can name it filesToDeleteChan in the function that calls this function.",
+      "range": {
+        "startLine": 25,
+        "startChar": 81,
+        "endLine": 25,
+        "endChar": 98
+      },
+      "revId": "f4557df1f9d25864cd521014b7541d1ad3305f17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aeed444c_7eb5e675",
+        "filename": "go/src/infra/tools/backup_to_gs/filetree/filetree.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1131920
+      },
+      "writtenOn": "2017-04-12T03:53:52Z",
+      "side": 1,
+      "message": "It\u0027ll be useful to include the filename in all 3 of these error statements",
+      "range": {
+        "startLine": 41,
+        "startChar": 38,
+        "endLine": 41,
+        "endChar": 42
+      },
+      "revId": "f4557df1f9d25864cd521014b7541d1ad3305f17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "325d3e4a_3d49641d",
+        "filename": "go/src/infra/tools/backup_to_gs/filetree/filetree.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1131920
+      },
+      "writtenOn": "2017-04-12T03:53:52Z",
+      "side": 1,
+      "message": "I think this should be \"err\" so it gets the err you set in the defer func",
+      "range": {
+        "startLine": 58,
+        "startChar": 13,
+        "endLine": 58,
+        "endChar": 16
+      },
+      "revId": "f4557df1f9d25864cd521014b7541d1ad3305f17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4bc62a8b_5ecf5dc9",
+        "filename": "go/src/infra/tools/backup_to_gs/filetree/filetree.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1131920
+      },
+      "writtenOn": "2017-04-12T03:53:52Z",
+      "side": 1,
+      "message": "this line too",
+      "revId": "f4557df1f9d25864cd521014b7541d1ad3305f17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fe478439_fce3656b",
+        "filename": "go/src/infra/tools/backup_to_gs/filetree/filetree.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1131920
+      },
+      "writtenOn": "2017-04-12T03:53:52Z",
+      "side": 1,
+      "message": "Whether?",
+      "range": {
+        "startLine": 162,
+        "startChar": 22,
+        "endLine": 162,
+        "endChar": 28
+      },
+      "revId": "f4557df1f9d25864cd521014b7541d1ad3305f17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8c3ea59b_22f0402b",
+        "filename": "go/src/infra/tools/backup_to_gs/filetree/filetree.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1131920
+      },
+      "writtenOn": "2017-04-12T03:53:52Z",
+      "side": 1,
+      "message": "string(filepath.Separator)?",
+      "range": {
+        "startLine": 201,
+        "startChar": 33,
+        "endLine": 201,
+        "endChar": 70
+      },
+      "revId": "f4557df1f9d25864cd521014b7541d1ad3305f17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cbfc3ec4_3ad44a24",
+        "filename": "go/src/infra/tools/backup_to_gs/getfs_windows.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1131920
+      },
+      "writtenOn": "2017-04-12T03:53:52Z",
+      "side": 1,
+      "message": "😱",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 32,
+        "endChar": 2
+      },
+      "revId": "f4557df1f9d25864cd521014b7541d1ad3305f17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "63d22629_87afb920",
+        "filename": "go/src/infra/tools/backup_to_gs/gitdirs.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1131920
+      },
+      "writtenOn": "2017-04-12T03:53:52Z",
+      "side": 1,
+      "message": "explicitly",
+      "range": {
+        "startLine": 32,
+        "startChar": 48,
+        "endLine": 32,
+        "endChar": 58
+      },
+      "revId": "f4557df1f9d25864cd521014b7541d1ad3305f17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "26a7363e_ef04f8b3",
+        "filename": "go/src/infra/tools/backup_to_gs/gitdirs.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1131920
+      },
+      "writtenOn": "2017-04-12T03:53:52Z",
+      "side": 1,
+      "message": "Errors should start with a lower-case letter: https://github.com/golang/go/wiki/CodeReviewComments#error-strings",
+      "range": {
+        "startLine": 81,
+        "startChar": 26,
+        "endLine": 81,
+        "endChar": 27
+      },
+      "revId": "f4557df1f9d25864cd521014b7541d1ad3305f17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7c880177_2caee963",
+        "filename": "go/src/infra/tools/backup_to_gs/main.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1131920
+      },
+      "writtenOn": "2017-04-12T03:53:52Z",
+      "side": 1,
+      "message": "Do you actually see this metric?  You might need to tsmon.Flush() before exiting",
+      "revId": "f4557df1f9d25864cd521014b7541d1ad3305f17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e5adc384_fcb6a99c",
+        "filename": "go/src/infra/tools/backup_to_gs/merge.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1131920
+      },
+      "writtenOn": "2017-04-12T03:53:52Z",
+      "side": 1,
+      "message": "Please add a short comment saying what this does",
+      "range": {
+        "startLine": 3,
+        "startChar": 5,
+        "endLine": 3,
+        "endChar": 23
+      },
+      "revId": "f4557df1f9d25864cd521014b7541d1ad3305f17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a815a41e_abad27d4",
+        "filename": "go/src/infra/tools/backup_to_gs/options.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1131920
+      },
+      "writtenOn": "2017-04-12T03:53:52Z",
+      "side": 1,
+      "message": "Maybe this could call fs.Usage()?",
+      "revId": "f4557df1f9d25864cd521014b7541d1ad3305f17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
