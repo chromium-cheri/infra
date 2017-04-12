@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "d3e2b97b_3b9279c9",
+        "filename": "appengine/chromium_try_flakes/status/cq_status.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-04-12T09:50:13Z",
+      "side": 1,
+      "message": "Used to aggregate info about all flakes found in json_data, which is then posted as a single log line by fetch_cq_status function below.",
+      "parentUuid": "2756ab08_2d2850f3",
+      "range": {
+        "startLine": 222,
+        "startChar": 2,
+        "endLine": 222,
+        "endChar": 21
+      },
+      "revId": "424e5a228229232318be5dbafa6d37effdddc525",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1063327d_25be30a2",
         "filename": "appengine/chromium_try_flakes/status/cq_status.py",
         "patchSetId": 1
@@ -36,6 +60,30 @@
       "writtenOn": "2017-04-12T09:30:44Z",
       "side": 1,
       "message": "IMO, this isn\u0027t useful as it is \u003d\u003e there are sevearl states in job_states and several jobs in job_states. Maybe you can add to this log line some ids of job_state and build s.t. subsequent debugging is possible.\nAnd if so, then the same applies to logging.warning below.",
+      "range": {
+        "startLine": 251,
+        "startChar": 10,
+        "endLine": 251,
+        "endChar": 74
+      },
+      "revId": "424e5a228229232318be5dbafa6d37effdddc525",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "59c8ec10_908f11d7",
+        "filename": "appengine/chromium_try_flakes/status/cq_status.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-04-12T09:50:13Z",
+      "side": 1,
+      "message": "We already log the URL we use to query chromium-cq-status - see line 400 below, so we can just look through data returned in by that url to find a broken job.",
+      "parentUuid": "1063327d_25be30a2",
       "range": {
         "startLine": 251,
         "startChar": 10,
