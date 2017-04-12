@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d0254023_1de737b4",
+        "filename": "go/src/infra/tools/try-recipe/cmd_pull_buildbucket.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-04-12T23:19:15Z",
+      "side": 1,
+      "message": "builder-def?",
+      "range": {
+        "startLine": 25,
+        "startChar": 14,
+        "endLine": 25,
+        "endChar": 28
+      },
+      "revId": "2276a8f022a2d18bd60250e3a91a412b922310fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9e9fb64e_0ecbc96a",
+        "filename": "go/src/infra/tools/try-recipe/cmd_pull_buildbucket.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-04-12T23:19:15Z",
+      "side": 1,
+      "message": "i see you allow overriding dimensions. Do you plan to allow overriding/adding property values?",
+      "revId": "2276a8f022a2d18bd60250e3a91a412b922310fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
