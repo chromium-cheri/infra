@@ -22,6 +22,30 @@
       "revId": "d86f1a6d0aa6533dfb1aae67d89ad64bd5e6caa5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ea28a627_a50802d7",
+        "filename": "recipes/recipe_modules/recipe_autoroller/test_api.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2017-04-12T22:52:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b2fdcb0c_529a7c7d",
+      "range": {
+        "startLine": 12,
+        "startChar": 16,
+        "endLine": 12,
+        "endChar": 21
+      },
+      "revId": "d86f1a6d0aa6533dfb1aae67d89ad64bd5e6caa5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
