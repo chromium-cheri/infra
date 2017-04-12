@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "fdf1e038_819caef8",
+        "filename": "packages/infra_libs/infra_libs/ts_mon/common/helpers.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2017-04-12T09:13:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a46e9697_afed644b",
+      "range": {
+        "startLine": 69,
+        "startChar": 0,
+        "endLine": 70,
+        "endChar": 25
+      },
+      "revId": "6bc4941a811cc5a62be488cc2121dc90e6e14921",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fd634284_77c9f8f0",
         "filename": "packages/infra_libs/infra_libs/ts_mon/common/helpers.py",
         "patchSetId": 4
@@ -45,6 +69,30 @@
       "revId": "6bc4941a811cc5a62be488cc2121dc90e6e14921",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "11001fe9_6ebb4769",
+        "filename": "packages/infra_libs/infra_libs/ts_mon/common/helpers.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2017-04-12T09:13:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fd634284_77c9f8f0",
+      "range": {
+        "startLine": 84,
+        "startChar": 11,
+        "endLine": 84,
+        "endChar": 30
+      },
+      "revId": "6bc4941a811cc5a62be488cc2121dc90e6e14921",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "529202b3_bc136605",
+        "filename": "packages/infra_libs/infra_libs/ts_mon/common/helpers.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2017-04-12T09:13:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a10fad1a_699b89e3",
+      "range": {
+        "startLine": 93,
+        "startChar": 27,
+        "endLine": 93,
+        "endChar": 31
+      },
+      "revId": "6bc4941a811cc5a62be488cc2121dc90e6e14921",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d52100b2_b33678fe",
         "filename": "packages/infra_libs/infra_libs/ts_mon/common/helpers.py",
         "patchSetId": 4
@@ -91,6 +163,23 @@
       "revId": "6bc4941a811cc5a62be488cc2121dc90e6e14921",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a6568d51_b0282cd7",
+        "filename": "packages/infra_libs/infra_libs/ts_mon/common/helpers.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2017-04-12T09:13:27Z",
+      "side": 1,
+      "message": "well, len() doesn\u0027t work on generators without __len__ method:\n\u003e\u003e\u003e len(xrange(5))\n5\n\u003e\u003e\u003e len(i for i in xrange(5))\nTraceback (most recent call last):\n  File \"\u003cstdin\u003e\", line 1, in \u003cmodule\u003e\nTypeError: object of type \u0027generator\u0027 has no len()\n\nHowever, sum() works :)",
+      "revId": "6bc4941a811cc5a62be488cc2121dc90e6e14921",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

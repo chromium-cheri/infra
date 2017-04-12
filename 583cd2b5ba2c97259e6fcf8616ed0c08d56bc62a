@@ -73,6 +73,30 @@
     },
     {
       "key": {
+        "uuid": "a0bd6af3_76bef0c7",
+        "filename": "packages/infra_libs/infra_libs/ts_mon/common/helpers.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2017-04-12T09:13:27Z",
+      "side": 1,
+      "message": "got it!",
+      "parentUuid": "e79860b2_42baaea9",
+      "range": {
+        "startLine": 99,
+        "startChar": 6,
+        "endLine": 100,
+        "endChar": 53
+      },
+      "revId": "583cd2b5ba2c97259e6fcf8616ed0c08d56bc62a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4dbad84b_aea6551d",
         "filename": "packages/infra_libs/infra_libs/ts_mon/common/metrics.py",
         "patchSetId": 3
@@ -117,6 +141,30 @@
       "revId": "583cd2b5ba2c97259e6fcf8616ed0c08d56bc62a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a7fc1de1_6131cfd7",
+        "filename": "packages/infra_libs/infra_libs/ts_mon/common/metrics.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2017-04-12T09:13:27Z",
+      "side": 1,
+      "message": "Ah, well, then I did find them. So, I update this doc in a follow up CL.",
+      "parentUuid": "f60a40d6_5085f81c",
+      "range": {
+        "startLine": 81,
+        "startChar": 0,
+        "endLine": 82,
+        "endChar": 42
+      },
+      "revId": "583cd2b5ba2c97259e6fcf8616ed0c08d56bc62a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
