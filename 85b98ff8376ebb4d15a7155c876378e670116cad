@@ -45,6 +45,30 @@
       "revId": "85b98ff8376ebb4d15a7155c876378e670116cad",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f58d5945_c77ed5c3",
+        "filename": "go/src/infra/tools/try-recipe/isolate.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2017-04-12T02:55:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0ca60881_ca864efa",
+      "range": {
+        "startLine": 193,
+        "startChar": 50,
+        "endLine": 193,
+        "endChar": 66
+      },
+      "revId": "85b98ff8376ebb4d15a7155c876378e670116cad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
