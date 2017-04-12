@@ -18,7 +18,7 @@
           return [];
         },
         computed:
-            '_computeAlerts(_alertsData.*, annotations, showInfraFailures, _isTrooperPage)',
+            '_computeAlerts(_alertsData.*, annotations, showInfraFailures, _isTrooperPage, hideAlertsWithBugs)',
       },
       // Map of stream to data, timestamp of latest updated data.
       _alertsData: {
@@ -150,6 +150,10 @@
       },
       user: String,
       useCompactView: Boolean,
+      hideAlertsWithBugs: {
+        type: Boolean,
+        value: false,
+      },
       linkStyle: String,
       xsrfToken: String,
     },
@@ -404,7 +408,7 @@
     },
 
     _computeAlerts: function(
-        alertsData, annotations, showInfraFailures, isTrooperPage) {
+        alertsData, annotations, showInfraFailures, isTrooperPage, hideAlertsWithBugs) {
       if (!alertsData || !alertsData.base) {
         return [];
       }
@@ -416,9 +420,17 @@
         if (!alerts) {
           continue;
         }
+
         if (!isTrooperPage && !showInfraFailures) {
           alerts = alerts.filter(function(alert) {
             return alert.type !== 'infra-failure';
+          });
+        }
+
+        if (hideAlertsWithBugs) {
+          alerts = alerts.filter((alert) => {
+            let ann = this.computeAnnotation(annotations, alert);
+            return !(ann.bugs && ann.bugs.length > 0);
           });
         }
         allAlerts = allAlerts.concat(alerts);

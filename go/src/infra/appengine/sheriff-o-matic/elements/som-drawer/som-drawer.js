@@ -11,6 +11,11 @@
         computed: '_computeIsTrooperPage(tree)',
         value: false,
       },
+      hideAlertsWithBugs: {
+        type: Boolean,
+        notify: true,
+        value: false,
+      },
       path: {
         type: String,
         notify: true,
