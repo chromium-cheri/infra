@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2756ab08_2d2850f3",
+        "filename": "appengine/chromium_try_flakes/status/cq_status.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2017-04-12T09:30:44Z",
+      "side": 1,
+      "message": "what\u0027s this for?",
+      "range": {
+        "startLine": 222,
+        "startChar": 2,
+        "endLine": 222,
+        "endChar": 21
+      },
+      "revId": "424e5a228229232318be5dbafa6d37effdddc525",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1063327d_25be30a2",
+        "filename": "appengine/chromium_try_flakes/status/cq_status.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2017-04-12T09:30:44Z",
+      "side": 1,
+      "message": "IMO, this isn\u0027t useful as it is \u003d\u003e there are sevearl states in job_states and several jobs in job_states. Maybe you can add to this log line some ids of job_state and build s.t. subsequent debugging is possible.\nAnd if so, then the same applies to logging.warning below.",
+      "range": {
+        "startLine": 251,
+        "startChar": 10,
+        "endLine": 251,
+        "endChar": 74
+      },
+      "revId": "424e5a228229232318be5dbafa6d37effdddc525",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
