@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "78aa33d7_12d1c62f",
+        "filename": "go/src/infra/tools/backup_to_gs/backuptogs.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1165234
+      },
+      "writtenOn": "2017-04-12T05:28:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6c28007d_9a90f430",
+      "range": {
+        "startLine": 23,
+        "startChar": 44,
+        "endLine": 23,
+        "endChar": 58
+      },
+      "revId": "f4557df1f9d25864cd521014b7541d1ad3305f17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bb020b67_2b2dce97",
         "filename": "go/src/infra/tools/backup_to_gs/backuptogs.go",
         "patchSetId": 5
@@ -45,6 +69,30 @@
       "revId": "f4557df1f9d25864cd521014b7541d1ad3305f17",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c57e3c82_abadac92",
+        "filename": "go/src/infra/tools/backup_to_gs/backuptogs.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1165234
+      },
+      "writtenOn": "2017-04-12T05:28:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bb020b67_2b2dce97",
+      "range": {
+        "startLine": 25,
+        "startChar": 23,
+        "endLine": 25,
+        "endChar": 25
+      },
+      "revId": "f4557df1f9d25864cd521014b7541d1ad3305f17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "768ac2ed_c2c3f94e",
+        "filename": "go/src/infra/tools/backup_to_gs/backuptogs.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1165234
+      },
+      "writtenOn": "2017-04-12T05:28:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a07262fc_71a318cb",
+      "range": {
+        "startLine": 31,
+        "startChar": 23,
+        "endLine": 31,
+        "endChar": 25
+      },
+      "revId": "f4557df1f9d25864cd521014b7541d1ad3305f17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f490a96a_b4de3233",
         "filename": "go/src/infra/tools/backup_to_gs/backuptogs.go",
         "patchSetId": 5
@@ -91,6 +163,30 @@
       "revId": "f4557df1f9d25864cd521014b7541d1ad3305f17",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f28e373a_1fc71cf3",
+        "filename": "go/src/infra/tools/backup_to_gs/backuptogs.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1165234
+      },
+      "writtenOn": "2017-04-12T05:28:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f490a96a_b4de3233",
+      "range": {
+        "startLine": 35,
+        "startChar": 45,
+        "endLine": 35,
+        "endChar": 53
+      },
+      "revId": "f4557df1f9d25864cd521014b7541d1ad3305f17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "eb0e7237_c19032bd",
+        "filename": "go/src/infra/tools/backup_to_gs/backuptogs.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1165234
+      },
+      "writtenOn": "2017-04-12T05:28:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "df25edb2_7af1ed0b",
+      "range": {
+        "startLine": 39,
+        "startChar": 1,
+        "endLine": 39,
+        "endChar": 12
+      },
+      "revId": "f4557df1f9d25864cd521014b7541d1ad3305f17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7150d2f5_2260b042",
         "filename": "go/src/infra/tools/backup_to_gs/backuptogs.go",
         "patchSetId": 5
@@ -131,6 +251,24 @@
       "revId": "f4557df1f9d25864cd521014b7541d1ad3305f17",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "03502443_f3d0a443",
+        "filename": "go/src/infra/tools/backup_to_gs/backuptogs.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1165234
+      },
+      "writtenOn": "2017-04-12T05:28:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7150d2f5_2260b042",
+      "revId": "f4557df1f9d25864cd521014b7541d1ad3305f17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -157,6 +295,30 @@
     },
     {
       "key": {
+        "uuid": "80b95843_9575e7ff",
+        "filename": "go/src/infra/tools/backup_to_gs/delfromgs.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1165234
+      },
+      "writtenOn": "2017-04-12T05:28:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8167f8c7_925b3c96",
+      "range": {
+        "startLine": 25,
+        "startChar": 81,
+        "endLine": 25,
+        "endChar": 98
+      },
+      "revId": "f4557df1f9d25864cd521014b7541d1ad3305f17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "aeed444c_7eb5e675",
         "filename": "go/src/infra/tools/backup_to_gs/filetree/filetree.go",
         "patchSetId": 5
@@ -180,6 +342,30 @@
     },
     {
       "key": {
+        "uuid": "918bbf76_0689db14",
+        "filename": "go/src/infra/tools/backup_to_gs/filetree/filetree.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1165234
+      },
+      "writtenOn": "2017-04-12T05:28:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aeed444c_7eb5e675",
+      "range": {
+        "startLine": 41,
+        "startChar": 38,
+        "endLine": 41,
+        "endChar": 42
+      },
+      "revId": "f4557df1f9d25864cd521014b7541d1ad3305f17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "325d3e4a_3d49641d",
         "filename": "go/src/infra/tools/backup_to_gs/filetree/filetree.go",
         "patchSetId": 5
@@ -191,6 +377,30 @@
       "writtenOn": "2017-04-12T03:53:52Z",
       "side": 1,
       "message": "I think this should be \"err\" so it gets the err you set in the defer func",
+      "range": {
+        "startLine": 58,
+        "startChar": 13,
+        "endLine": 58,
+        "endChar": 16
+      },
+      "revId": "f4557df1f9d25864cd521014b7541d1ad3305f17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aadbf334_1970b637",
+        "filename": "go/src/infra/tools/backup_to_gs/filetree/filetree.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1165234
+      },
+      "writtenOn": "2017-04-12T05:28:39Z",
+      "side": 1,
+      "message": "The defer will still overwrite the returned nil if necessary  - see https://play.golang.org/p/amzu1YOWKK\n\nAm happy to change it, but I got the impression somewhere that it was better to return an explicit nil when successful. Not sure what the recommended practice is when a defer could still cause failure.\n\nOr, could add a comment saying that the nil might still be changed in the defer?",
+      "parentUuid": "325d3e4a_3d49641d",
       "range": {
         "startLine": 58,
         "startChar": 13,
@@ -220,6 +430,24 @@
     },
     {
       "key": {
+        "uuid": "96d55603_a7a406da",
+        "filename": "go/src/infra/tools/backup_to_gs/filetree/filetree.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1165234
+      },
+      "writtenOn": "2017-04-12T05:28:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4bc62a8b_5ecf5dc9",
+      "revId": "f4557df1f9d25864cd521014b7541d1ad3305f17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fe478439_fce3656b",
         "filename": "go/src/infra/tools/backup_to_gs/filetree/filetree.go",
         "patchSetId": 5
@@ -243,6 +471,30 @@
     },
     {
       "key": {
+        "uuid": "a9265c66_472b7dc4",
+        "filename": "go/src/infra/tools/backup_to_gs/filetree/filetree.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1165234
+      },
+      "writtenOn": "2017-04-12T05:28:39Z",
+      "side": 1,
+      "message": "Like, as in \"wither goest thou\", but apparently that\u0027s got an \"h\" as well",
+      "parentUuid": "fe478439_fce3656b",
+      "range": {
+        "startLine": 162,
+        "startChar": 22,
+        "endLine": 162,
+        "endChar": 28
+      },
+      "revId": "f4557df1f9d25864cd521014b7541d1ad3305f17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8c3ea59b_22f0402b",
         "filename": "go/src/infra/tools/backup_to_gs/filetree/filetree.go",
         "patchSetId": 5
@@ -263,6 +515,30 @@
       "revId": "f4557df1f9d25864cd521014b7541d1ad3305f17",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "acb10359_161d5e4a",
+        "filename": "go/src/infra/tools/backup_to_gs/filetree/filetree.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1165234
+      },
+      "writtenOn": "2017-04-12T05:28:39Z",
+      "side": 1,
+      "message": "oh",
+      "parentUuid": "8c3ea59b_22f0402b",
+      "range": {
+        "startLine": 201,
+        "startChar": 33,
+        "endLine": 201,
+        "endChar": 70
+      },
+      "revId": "f4557df1f9d25864cd521014b7541d1ad3305f17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -312,6 +588,30 @@
     },
     {
       "key": {
+        "uuid": "d1230bf3_5caf537f",
+        "filename": "go/src/infra/tools/backup_to_gs/gitdirs.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1165234
+      },
+      "writtenOn": "2017-04-12T05:28:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "63d22629_87afb920",
+      "range": {
+        "startLine": 32,
+        "startChar": 48,
+        "endLine": 32,
+        "endChar": 58
+      },
+      "revId": "f4557df1f9d25864cd521014b7541d1ad3305f17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "26a7363e_ef04f8b3",
         "filename": "go/src/infra/tools/backup_to_gs/gitdirs.go",
         "patchSetId": 5
@@ -335,6 +635,30 @@
     },
     {
       "key": {
+        "uuid": "d3ca2bb2_5da44fa1",
+        "filename": "go/src/infra/tools/backup_to_gs/gitdirs.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1165234
+      },
+      "writtenOn": "2017-04-12T05:28:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "26a7363e_ef04f8b3",
+      "range": {
+        "startLine": 81,
+        "startChar": 26,
+        "endLine": 81,
+        "endChar": 27
+      },
+      "revId": "f4557df1f9d25864cd521014b7541d1ad3305f17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7c880177_2caee963",
         "filename": "go/src/infra/tools/backup_to_gs/main.go",
         "patchSetId": 5
@@ -349,6 +673,24 @@
       "revId": "f4557df1f9d25864cd521014b7541d1ad3305f17",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4ff92476_76514160",
+        "filename": "go/src/infra/tools/backup_to_gs/main.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1165234
+      },
+      "writtenOn": "2017-04-12T05:28:39Z",
+      "side": 1,
+      "message": "No, don\u0027t see it. Will add flush to defer at line ~65",
+      "parentUuid": "7c880177_2caee963",
+      "revId": "f4557df1f9d25864cd521014b7541d1ad3305f17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -375,6 +717,30 @@
     },
     {
       "key": {
+        "uuid": "9668719a_7b3f0c4c",
+        "filename": "go/src/infra/tools/backup_to_gs/merge.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1165234
+      },
+      "writtenOn": "2017-04-12T05:28:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e5adc384_fcb6a99c",
+      "range": {
+        "startLine": 3,
+        "startChar": 5,
+        "endLine": 3,
+        "endChar": 23
+      },
+      "revId": "f4557df1f9d25864cd521014b7541d1ad3305f17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a815a41e_abad27d4",
         "filename": "go/src/infra/tools/backup_to_gs/options.go",
         "patchSetId": 5
@@ -389,6 +755,24 @@
       "revId": "f4557df1f9d25864cd521014b7541d1ad3305f17",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3f8ad418_decc8a52",
+        "filename": "go/src/infra/tools/backup_to_gs/options.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1165234
+      },
+      "writtenOn": "2017-04-12T05:28:39Z",
+      "side": 1,
+      "message": "Done (flag.PrintDefaults())",
+      "parentUuid": "a815a41e_abad27d4",
+      "revId": "f4557df1f9d25864cd521014b7541d1ad3305f17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
