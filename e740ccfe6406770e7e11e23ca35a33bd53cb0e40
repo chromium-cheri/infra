@@ -399,6 +399,30 @@
       "revId": "e740ccfe6406770e7e11e23ca35a33bd53cb0e40",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2be142fb_82f9a1e3",
+        "filename": "go/src/infra/tools/device_watchdog/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 236,
+      "author": {
+        "id": 1170419
+      },
+      "writtenOn": "2017-04-12T00:30:38Z",
+      "side": 1,
+      "message": "\"Done\" as in \"changed to errors.New\"\n\n\"panic does essentially the same thing\" as in \"not going to panic because it\u0027s functionally identical\"",
+      "parentUuid": "4add9241_0c298044",
+      "range": {
+        "startLine": 236,
+        "startChar": 1,
+        "endLine": 236,
+        "endChar": 18
+      },
+      "revId": "e740ccfe6406770e7e11e23ca35a33bd53cb0e40",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

@@ -22,6 +22,30 @@
       "revId": "edd859583eb67cf27cf2cd3572ee67482f9b9bb4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7a2e5434_c6bc2b9c",
+        "filename": "go/src/infra/tools/device_watchdog/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1170419
+      },
+      "writtenOn": "2017-04-12T00:30:38Z",
+      "side": 1,
+      "message": "sure why not; done",
+      "parentUuid": "29ae8211_9c3fa251",
+      "range": {
+        "startLine": 165,
+        "startChar": 1,
+        "endLine": 165,
+        "endChar": 32
+      },
+      "revId": "edd859583eb67cf27cf2cd3572ee67482f9b9bb4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
