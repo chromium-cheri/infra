@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1f52360d_2f0900bc",
+        "filename": "go/src/infra/tricium/appengine/common/config/provider.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2017-04-12T13:05:34Z",
+      "side": 1,
+      "message": "Generally we put one directory for the app, then put \"settings.cfg\" so I\u0027m confused a bit.",
+      "revId": "81865827d77307e73efc8c156e73ee3977fc7fef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
