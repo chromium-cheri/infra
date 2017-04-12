@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2cd8e744_88e3467d",
+        "filename": "go/src/infra/tools/kitchen/cook.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 272,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2017-04-12T03:47:21Z",
+      "side": 1,
+      "message": "shouldn\u0027t this only return CookResult and require the caller to see if it\u0027s an error? Otherwise there are 2 error conditions to check, right?",
+      "revId": "280f429d7761ba140fa564ede547345745edb098",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b67f900a_6024c461",
+        "filename": "go/src/infra/tools/kitchen/cook.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 338,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2017-04-12T03:47:21Z",
+      "side": 1,
+      "message": "and TMP and TEMP, apparently. Maybe turn this into a []string?",
+      "revId": "280f429d7761ba140fa564ede547345745edb098",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "58949b89_30ac0e35",
+        "filename": "go/src/infra/tools/kitchen/cook.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 343,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2017-04-12T03:47:21Z",
+      "side": 1,
+      "message": "We really need to make this the only supported mode :(. Too many half-deployed things :(",
+      "revId": "280f429d7761ba140fa564ede547345745edb098",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d979f5bb_7c0d4a13",
+        "filename": "go/src/infra/tools/kitchen/cook.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 386,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2017-04-12T03:47:21Z",
+      "side": 1,
+      "message": "not sure if you need to double-check... GetFailure().GetFailure() should be enough, right?\n\n(also that\u0027s ridiculous)",
+      "revId": "280f429d7761ba140fa564ede547345745edb098",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
