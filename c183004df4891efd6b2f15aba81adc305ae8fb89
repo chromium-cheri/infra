@@ -16,6 +16,24 @@
       "revId": "c183004df4891efd6b2f15aba81adc305ae8fb89",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "448b3c25_fb5b9146",
+        "filename": "appengine/cr-buildbucket/config.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-04-12T15:13:57Z",
+      "side": 1,
+      "message": "currently non-swarming and swarming code import each other. It is a bit of mess, but tolerable. I will improve when it is a problem",
+      "parentUuid": "ea44ba3e_25236898",
+      "revId": "c183004df4891efd6b2f15aba81adc305ae8fb89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
