@@ -16,6 +16,24 @@
       "revId": "efda055f79a59165967d813565eac6fb4198b821",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "59d07c4f_940cdc9d",
+        "filename": "packages/infra_libs/infra_libs/event_mon/config.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1131920
+      },
+      "writtenOn": "2017-04-12T05:23:27Z",
+      "side": 1,
+      "message": "I\u0027m a bit scared to just delete them in case I\u0027ve missed something.\nThis code is going to be deleted by Katie soon enough anyway, but I\u0027ve added a TODO.",
+      "parentUuid": "e0bef9cf_fc525685",
+      "revId": "efda055f79a59165967d813565eac6fb4198b821",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
