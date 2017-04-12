@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a3c7580f_be4e97ea",
+        "filename": "build/packages/cros_gentoo_mirror.yaml",
+        "patchSetId": 2
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2017-04-12T19:00:41Z",
+      "side": 1,
+      "message": "any reason to use precise ?  seems like trusty would be fine ?",
+      "revId": "f9fd174767cdcfe53819d795122f131a2801ef92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
