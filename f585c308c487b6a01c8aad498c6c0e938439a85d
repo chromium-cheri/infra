@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "fb71166d_49d27ffe",
+        "filename": "go/src/infra/appengine/dashboard/api/dashboard/dashboard.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1167775
+      },
+      "writtenOn": "2017-04-13T22:32:41Z",
+      "side": 1,
+      "message": "I was planning on closing incidents in here as well. For open incidents in datastore not in the request, close them. For open incidents  in the request but not in datastore, create a new open incident.",
+      "parentUuid": "35cec3c1_99132e65",
+      "range": {
+        "startLine": 18,
+        "startChar": 12,
+        "endLine": 18,
+        "endChar": 16
+      },
+      "revId": "f585c308c487b6a01c8aad498c6c0e938439a85d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7f1b1458_5f25a0f3",
         "filename": "go/src/infra/appengine/dashboard/api/dashboard/dashboard.proto",
         "patchSetId": 4
@@ -39,6 +63,24 @@
       "revId": "f585c308c487b6a01c8aad498c6c0e938439a85d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "99743f16_2c2cce90",
+        "filename": "go/src/infra/appengine/dashboard/api/dashboard/dashboard.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1167775
+      },
+      "writtenOn": "2017-04-13T22:32:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7f1b1458_5f25a0f3",
+      "revId": "f585c308c487b6a01c8aad498c6c0e938439a85d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -62,6 +104,30 @@
       "revId": "f585c308c487b6a01c8aad498c6c0e938439a85d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "870d2592_9351f0e7",
+        "filename": "go/src/infra/appengine/dashboard/frontend/dashboard.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1167775
+      },
+      "writtenOn": "2017-04-13T22:32:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1bb0d7d0_8f6efe85",
+      "range": {
+        "startLine": 40,
+        "startChar": 1,
+        "endLine": 40,
+        "endChar": 67
+      },
+      "revId": "f585c308c487b6a01c8aad498c6c0e938439a85d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
