@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "c7cfdf1d_d180e05f",
+        "filename": "appengine/findit/handlers/crash/component_classfier_config.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1184860
+      },
+      "writtenOn": "2017-04-13T00:32:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "277cc113_370f5ebe",
+      "range": {
+        "startLine": 1,
+        "startChar": 2,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "revId": "25ef3d01bc7bcdf9cb4eeb458f527d986b39aec6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2a86e489_0dff6fe8",
         "filename": "appengine/findit/handlers/crash/component_classfier_config.py",
         "patchSetId": 2
@@ -45,6 +69,30 @@
       "revId": "25ef3d01bc7bcdf9cb4eeb458f527d986b39aec6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cd3d4f56_b3af78b0",
+        "filename": "appengine/findit/handlers/crash/component_classfier_config.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1184860
+      },
+      "writtenOn": "2017-04-13T00:32:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2a86e489_0dff6fe8",
+      "range": {
+        "startLine": 2,
+        "startChar": 2,
+        "endLine": 2,
+        "endChar": 25
+      },
+      "revId": "25ef3d01bc7bcdf9cb4eeb458f527d986b39aec6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "b39f97ad_e73ce3e8",
+        "filename": "appengine/findit/handlers/crash/component_classfier_config.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1184860
+      },
+      "writtenOn": "2017-04-13T00:32:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e3f153c8_2a62524b",
+      "range": {
+        "startLine": 18,
+        "startChar": 49,
+        "endLine": 18,
+        "endChar": 68
+      },
+      "revId": "25ef3d01bc7bcdf9cb4eeb458f527d986b39aec6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4f43eb2c_3108ee78",
         "filename": "appengine/findit/handlers/crash/component_classfier_config.py",
         "patchSetId": 2
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "193329dd_a5fde5be",
+        "filename": "appengine/findit/handlers/crash/component_classfier_config.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1184860
+      },
+      "writtenOn": "2017-04-13T00:32:53Z",
+      "side": 1,
+      "message": "return error message.",
+      "parentUuid": "4f43eb2c_3108ee78",
+      "range": {
+        "startLine": 55,
+        "startChar": 4,
+        "endLine": 55,
+        "endChar": 9
+      },
+      "revId": "25ef3d01bc7bcdf9cb4eeb458f527d986b39aec6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4d99a5a7_6626551b",
         "filename": "appengine/findit/handlers/crash/component_classfier_config.py",
         "patchSetId": 2
@@ -105,6 +201,30 @@
       "writtenOn": "2017-04-11T06:50:27Z",
       "side": 1,
       "message": "Ditto",
+      "range": {
+        "startLine": 72,
+        "startChar": 4,
+        "endLine": 72,
+        "endChar": 9
+      },
+      "revId": "25ef3d01bc7bcdf9cb4eeb458f527d986b39aec6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "80b79aec_c1cf2b04",
+        "filename": "appengine/findit/handlers/crash/component_classfier_config.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1184860
+      },
+      "writtenOn": "2017-04-13T00:32:53Z",
+      "side": 1,
+      "message": "return error message now.",
+      "parentUuid": "4d99a5a7_6626551b",
       "range": {
         "startLine": 72,
         "startChar": 4,
