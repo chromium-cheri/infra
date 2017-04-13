@@ -101,8 +101,9 @@ func validBug(bug string) (string, error) {
 	return "", fmt.Errorf("Invalid bug '%s'", bug)
 }
 
-func (a *Annotation) add(c context.Context, r io.Reader) error {
+func (a *Annotation) add(c context.Context, r io.Reader) (bool, error) {
 	change := &annotationAdd{}
+	needRefresh := false
 
 	err := json.NewDecoder(r).Decode(change)
 	if err != nil {
@@ -125,9 +126,13 @@ func (a *Annotation) add(c context.Context, r io.Reader) error {
 	}
 
 	if change.Bugs != nil {
-		a.Bugs = stringset.NewFromSlice(
-			append(a.Bugs, change.Bugs...)...).ToSlice()
-		modified = true
+		old := stringset.NewFromSlice(a.Bugs...)
+		new := stringset.NewFromSlice(append(a.Bugs, change.Bugs...)...)
+		if old.Difference(new).Len() != 0 {
+			a.Bugs = new.ToSlice()
+			needRefresh = true
+			modified = true
+		}
 	}
 
 	if change.Comments != nil {
@@ -148,10 +153,10 @@ func (a *Annotation) add(c context.Context, r io.Reader) error {
 		a.ModificationTime = clock.Now(c)
 	}
 
-	return nil
+	return needRefresh, nil
 }
 
-func (a *Annotation) remove(c context.Context, r io.Reader) error {
+func (a *Annotation) remove(c context.Context, r io.Reader) (needRefresh, error) {
 	change := &annotationRemove{}
 
 	err := json.NewDecoder(r).Decode(change)
@@ -188,5 +193,5 @@ func (a *Annotation) remove(c context.Context, r io.Reader) error {
 		a.ModificationTime = clock.Now(c)
 	}
 
-	return nil
+	return false, nil
 }
