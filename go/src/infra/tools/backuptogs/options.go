@@ -57,15 +57,15 @@ func (o *options) registerFlags(fs *flag.FlagSet) {
 	o.tsmonFlags = tsmon.NewFlags()
 	o.tsmonFlags.Flush = tsmon.FlushAuto
 	o.tsmonFlags.Target.TargetType = target.TaskType
-	o.tsmonFlags.Target.TaskServiceName = "backup_to_gs"
-	o.tsmonFlags.Target.TaskJobName = "backup_to_gs"
+	o.tsmonFlags.Target.TaskServiceName = "backuptogs"
+	o.tsmonFlags.Target.TaskJobName = "backuptogs"
 	o.tsmonFlags.Register(fs)
 
 	// logging
 	o.loggingConfig.Level = logging.Info
 	o.loggingConfig.AddFlags(fs)
 
-	// backup_to_gs
+	// backuptogs
 	fs.StringVar(&o.exclude, "exclude", "", "List of PATTERNs for paths to exclude from backups, delimited by ':'. Each PATTERN is a shell glob.")
 	fs.StringVar(&o.gitMode, "gitmode", "keep", "Controls handling of git directories encountered within the backup target.\n"+
 		"'keep' means git directories are treated like any other directory and backed up in their entirety.\n"+
