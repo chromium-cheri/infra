@@ -10,6 +10,7 @@ import (
 	"io/ioutil"
 	"net/http"
 	"net/http/httptest"
+	"net/url"
 	"testing"
 
 	"golang.org/x/net/context"
@@ -56,13 +57,18 @@ func TestGetHandler(t *testing.T) {
 			dataKeys[i] = datastore.KeyForObj(ctx, &de)
 		}
 		tf := model.TestFile{
-			ID:       1,
-			DataKeys: dataKeys,
+			Master:      "tryserver.chromium.mac",
+			Builder:     "mac_chromium_rel_ng",
+			BuildNumber: 123,
+			TestType:    "pixel_test (with patch)",
+			ID:          1,
+			DataKeys:    dataKeys,
 		}
 		So(datastore.Put(ctx, &tf), ShouldBeNil)
 
 		withTestingContext := func(c *router.Context, next router.Handler) {
 			c.Context = ctx
+			datastore.GetTestable(ctx).AutoIndex(true)
 			datastore.GetTestable(ctx).CatchupIndexes()
 			next(c)
 		}
@@ -73,14 +79,48 @@ func TestGetHandler(t *testing.T) {
 		client := &http.Client{}
 
 		Convey("respondTestFileData", func() {
-			Convey("succeeds", func() {
-				resp, err := client.Get(srv.URL + "/testfile?key=" + datastore.KeyForObj(ctx, &tf).Encode())
-				So(err, ShouldBeNil)
-				defer resp.Body.Close()
-				b, err := ioutil.ReadAll(resp.Body)
-				So(err, ShouldBeNil)
-				So(string(b), ShouldEqual, "foobarbazqux")
-			})
+			resp, err := client.Get(srv.URL + "/testfile?key=" + datastore.KeyForObj(ctx, &tf).Encode())
+			So(err, ShouldBeNil)
+			defer resp.Body.Close()
+			b, err := ioutil.ReadAll(resp.Body)
+			So(err, ShouldBeNil)
+			So(string(b), ShouldEqual, "foobarbazqux")
+		})
+
+		Convey("respondTestFileDefault", func() {
+			testURL, err := url.Parse(srv.URL)
+			So(err, ShouldBeNil)
+			testURL.Path = "/testfile"
+			testURL.RawQuery = url.Values{
+				"master":      {"trysever.chromium.linux"},
+				"builder":     {"linux_chromium_rel_ng"},
+				"buildnumber": {"123"},
+				"testtype":    {"pixel_test (with patch)"},
+			}.Encode()
+			resp, err := client.Get(testURL.String())
+			So(err, ShouldBeNil)
+			defer resp.Body.Close()
+			b, err := ioutil.ReadAll(resp.Body)
+			So(err, ShouldBeNil)
+			So(string(b), ShouldEqual, "foobarbazqux")
+		})
+
+		Convey("respondTestFileDefault with full step name", func() {
+			testURL, err := url.Parse(srv.URL)
+			So(err, ShouldBeNil)
+			testURL.Path = "/testfile"
+			testURL.RawQuery = url.Values{
+				"master":      {"trysever.chromium.linux"},
+				"builder":     {"linux_chromium_rel_ng"},
+				"buildnumber": {"123"},
+				"testtype":    {"pixel_test on Intel GPU on Mac (with patch)"},
+			}.Encode()
+			resp, err := client.Get(testURL.String())
+			So(err, ShouldBeNil)
+			defer resp.Body.Close()
+			b, err := ioutil.ReadAll(resp.Body)
+			So(err, ShouldBeNil)
+			So(string(b), ShouldEqual, "foobarbazqux")
 		})
 	})
 }
