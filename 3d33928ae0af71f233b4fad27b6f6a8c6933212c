@@ -1,0 +1,251 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "37fc1fc3_8a2879fd",
+        "filename": "appengine/findit/handlers/crash/component_classifier_config.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1136109
+      },
+      "writtenOn": "2017-04-13T20:41:43Z",
+      "side": 1,
+      "message": "A global constant should usually be something like string or hard-corded value, not an class instance.\n\nWe can make ``http_client`` a positional parameter of ``GetComponentClassifierConfig``, and pass ``HttpClientAppengine()`` to it in ``HandleGet``.",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 11
+      },
+      "revId": "3d33928ae0af71f233b4fad27b6f6a8c6933212c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b9e85197_f15e2c83",
+        "filename": "appengine/findit/handlers/crash/component_classifier_config.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1136109
+      },
+      "writtenOn": "2017-04-13T20:41:43Z",
+      "side": 1,
+      "message": "nit: 2 empty lines above.",
+      "range": {
+        "startLine": 29,
+        "startChar": 0,
+        "endLine": 29,
+        "endChar": 3
+      },
+      "revId": "3d33928ae0af71f233b4fad27b6f6a8c6933212c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "21e4e288_0bc69c4e",
+        "filename": "appengine/findit/handlers/crash/component_classifier_config.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1136109
+      },
+      "writtenOn": "2017-04-13T20:41:43Z",
+      "side": 1,
+      "message": "nit: alignment",
+      "range": {
+        "startLine": 53,
+        "startChar": 57,
+        "endLine": 53,
+        "endChar": 76
+      },
+      "revId": "3d33928ae0af71f233b4fad27b6f6a8c6933212c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "99bf8b01_a8b6ccf2",
+        "filename": "appengine/findit/handlers/crash/component_classifier_config.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1136109
+      },
+      "writtenOn": "2017-04-13T20:41:43Z",
+      "side": 1,
+      "message": "We don\u0027t want to update config using \n{\u0027component_info\u0027: {\n        \u0027template\u0027: \u0027error.html\u0027,\n        \u0027data\u0027: {\u0027error_message\u0027: error_message},\n        \u0027return_code\u0027: return_code,\n }}\n\nInstead, we should just return None and check the return value of ``GetComponentClassifierConfig`` in ``HandleGet``, if the value is None, then the handler return\n{\n        \u0027template\u0027: \u0027error.html\u0027,\n        \u0027data\u0027: {\u0027error_message\u0027: error_message},\n        \u0027return_code\u0027: return_code,\n}",
+      "range": {
+        "startLine": 55,
+        "startChar": 4,
+        "endLine": 62,
+        "endChar": 5
+      },
+      "revId": "3d33928ae0af71f233b4fad27b6f6a8c6933212c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3bc91173_73a00070",
+        "filename": "appengine/findit/handlers/crash/component_classifier_config.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1136109
+      },
+      "writtenOn": "2017-04-13T20:41:43Z",
+      "side": 1,
+      "message": "Ditto",
+      "range": {
+        "startLine": 78,
+        "startChar": 4,
+        "endLine": 85,
+        "endChar": 5
+      },
+      "revId": "3d33928ae0af71f233b4fad27b6f6a8c6933212c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b7a47436_c6183ce4",
+        "filename": "appengine/findit/handlers/crash/component_classifier_config.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1136109
+      },
+      "writtenOn": "2017-04-13T20:41:43Z",
+      "side": 1,
+      "message": "Should delete this.",
+      "range": {
+        "startLine": 117,
+        "startChar": 4,
+        "endLine": 117,
+        "endChar": 29
+      },
+      "revId": "3d33928ae0af71f233b4fad27b6f6a8c6933212c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4c7f696f_89edd52c",
+        "filename": "appengine/findit/handlers/crash/test/update_component_config_test.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1136109
+      },
+      "writtenOn": "2017-04-13T20:41:43Z",
+      "side": 1,
+      "message": "nit: delete empty line above.",
+      "range": {
+        "startLine": 55,
+        "startChar": 0,
+        "endLine": 55,
+        "endChar": 3
+      },
+      "revId": "3d33928ae0af71f233b4fad27b6f6a8c6933212c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1184f8cd_dc1f4e14",
+        "filename": "appengine/findit/handlers/crash/test/update_component_config_test.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1136109
+      },
+      "writtenOn": "2017-04-13T20:41:43Z",
+      "side": 1,
+      "message": "Only a handler should return something like this, not a plain function. Should return None instead when there is error.",
+      "range": {
+        "startLine": 77,
+        "startChar": 0,
+        "endLine": 82,
+        "endChar": 0
+      },
+      "revId": "3d33928ae0af71f233b4fad27b6f6a8c6933212c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "40072fb4_99ca6f74",
+        "filename": "appengine/findit/handlers/crash/test/update_component_config_test.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1136109
+      },
+      "writtenOn": "2017-04-13T20:41:43Z",
+      "side": 1,
+      "message": "nit: 2 empty lines between classes",
+      "revId": "3d33928ae0af71f233b4fad27b6f6a8c6933212c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d08fd358_6d6b3a57",
+        "filename": "appengine/findit/handlers/crash/test/update_component_config_test.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1136109
+      },
+      "writtenOn": "2017-04-13T20:41:43Z",
+      "side": 1,
+      "message": "Should return None, and ``self.assertIsNone(component_classifier_config)``.",
+      "range": {
+        "startLine": 124,
+        "startChar": 4,
+        "endLine": 124,
+        "endChar": 73
+      },
+      "revId": "3d33928ae0af71f233b4fad27b6f6a8c6933212c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d2d621f5_8dd60f73",
+        "filename": "appengine/findit/handlers/crash/test/update_component_config_test.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1136109
+      },
+      "writtenOn": "2017-04-13T20:41:43Z",
+      "side": 1,
+      "message": "Ditto",
+      "range": {
+        "startLine": 129,
+        "startChar": 4,
+        "endLine": 129,
+        "endChar": 75
+      },
+      "revId": "3d33928ae0af71f233b4fad27b6f6a8c6933212c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
