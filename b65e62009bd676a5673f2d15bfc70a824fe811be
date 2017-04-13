@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "941e8c6b_fa3e6350",
+        "filename": "appengine/findit/waterfall/trigger_flake_swarming_task_pipeline.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-04-13T21:22:29Z",
+      "side": 1,
+      "message": "Nit: flake_settings.get(\u0027swarming_rerun\u0027, {})",
+      "range": {
+        "startLine": 46,
+        "startChar": 30,
+        "endLine": 46,
+        "endChar": 66
+      },
+      "revId": "b65e62009bd676a5673f2d15bfc70a824fe811be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "6614b377_d572f6ba",
         "filename": "appengine/findit/waterfall/trigger_swarming_task_pipeline.py",
         "patchSetId": 1
