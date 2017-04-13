@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "35cec3c1_99132e65",
+        "filename": "go/src/infra/appengine/dashboard/api/dashboard/dashboard.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2017-04-13T22:08:02Z",
+      "side": 1,
+      "message": "how will we be closing incidents?",
+      "range": {
+        "startLine": 18,
+        "startChar": 12,
+        "endLine": 18,
+        "endChar": 16
+      },
+      "revId": "f585c308c487b6a01c8aad498c6c0e938439a85d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7f1b1458_5f25a0f3",
+        "filename": "go/src/infra/appengine/dashboard/api/dashboard/dashboard.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2017-04-13T22:08:02Z",
+      "side": 1,
+      "message": "nit: enums usually are defined closer to the top of the file. Put this after ChopsServiceStatus, but before UpdateOpenIncidentsRequest",
+      "revId": "f585c308c487b6a01c8aad498c6c0e938439a85d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1bb0d7d0_8f6efe85",
+        "filename": "go/src/infra/appengine/dashboard/frontend/dashboard.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2017-04-13T22:08:02Z",
+      "side": 1,
+      "message": "does this compile? Because dashboardService doesn\u0027t implement ChopsServiceStatusServer interface.\n\nThis one: https://chromium-review.googlesource.com/c/474050/4/go/src/infra/appengine/dashboard/api/dashboard/dashboard.pb.go#618\n\nI suggest you to remove all RPC methods that aren\u0027t being used for now, and add them as needed. \n\nLooks currently you need only UpdateOpenIncidents?",
+      "range": {
+        "startLine": 40,
+        "startChar": 1,
+        "endLine": 40,
+        "endChar": 67
+      },
+      "revId": "f585c308c487b6a01c8aad498c6c0e938439a85d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
