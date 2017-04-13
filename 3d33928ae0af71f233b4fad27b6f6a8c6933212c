@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "df09159b_ec2716e7",
+        "filename": "appengine/findit/handlers/crash/component_classifier_config.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1136109
+      },
+      "writtenOn": "2017-04-13T20:43:20Z",
+      "side": 1,
+      "message": "It seems the name of file didn\u0027t change to ``update_component_config.py`` while the test name has changed :)",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 11
+      },
+      "revId": "3d33928ae0af71f233b4fad27b6f6a8c6933212c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "37fc1fc3_8a2879fd",
         "filename": "appengine/findit/handlers/crash/component_classifier_config.py",
         "patchSetId": 6
