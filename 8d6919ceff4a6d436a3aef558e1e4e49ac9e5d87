@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "fe311dfa_3aad4d4a",
+        "filename": "appengine/findit/handlers/crash/test/update_component_config_test.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1184860
+      },
+      "writtenOn": "2017-04-13T23:32:38Z",
+      "side": 1,
+      "message": "got it. Thx!",
+      "parentUuid": "6c8cf439_6f6bdd36",
+      "range": {
+        "startLine": 121,
+        "startChar": 4,
+        "endLine": 121,
+        "endChar": 55
+      },
+      "revId": "8d6919ceff4a6d436a3aef558e1e4e49ac9e5d87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0f3d011d_ac742d6d",
         "filename": "appengine/findit/handlers/crash/update_component_config.py",
         "patchSetId": 7
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "2b71580a_d636a78c",
+        "filename": "appengine/findit/handlers/crash/update_component_config.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1184860
+      },
+      "writtenOn": "2017-04-13T23:32:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0f3d011d_ac742d6d",
+      "range": {
+        "startLine": 53,
+        "startChar": 15,
+        "endLine": 53,
+        "endChar": 16
+      },
+      "revId": "8d6919ceff4a6d436a3aef558e1e4e49ac9e5d87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9538bf8f_a22560b8",
         "filename": "appengine/findit/handlers/crash/update_component_config.py",
         "patchSetId": 7
@@ -68,6 +116,30 @@
       "revId": "8d6919ceff4a6d436a3aef558e1e4e49ac9e5d87",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c29f073b_fe97fd1e",
+        "filename": "appengine/findit/handlers/crash/update_component_config.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1184860
+      },
+      "writtenOn": "2017-04-13T23:32:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9538bf8f_a22560b8",
+      "range": {
+        "startLine": 69,
+        "startChar": 15,
+        "endLine": 69,
+        "endChar": 16
+      },
+      "revId": "8d6919ceff4a6d436a3aef558e1e4e49ac9e5d87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
