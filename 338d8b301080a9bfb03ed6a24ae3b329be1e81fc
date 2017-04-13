@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "37bafdee_081f8cbc",
+        "filename": "go/src/infra/appengine/test-results/frontend/builders.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 261,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2017-04-13T12:48:50Z",
+      "side": 1,
+      "message": "i\u0027d put in quotes to emphasize that parentheses are part of the string, not the sentence.",
+      "range": {
+        "startLine": 261,
+        "startChar": 12,
+        "endLine": 261,
+        "endChar": 24
+      },
+      "revId": "338d8b301080a9bfb03ed6a24ae3b329be1e81fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
