@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8eef1d30_819f0489",
+        "filename": "appengine/monorail/features/dateaction.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2017-04-13T23:31:16Z",
+      "side": 1,
+      "message": "trailing ws, here and below",
+      "revId": "f248682b54fb3f635fd2bb11ef7a5a91a98d008e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e5c0cd74_2d4871ab",
+        "filename": "appengine/monorail/features/test/dateaction_test.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2017-04-13T23:31:16Z",
+      "side": 1,
+      "message": "ws here and below",
+      "range": {
+        "startLine": 44,
+        "startChar": 0,
+        "endLine": 44,
+        "endChar": 4
+      },
+      "revId": "f248682b54fb3f635fd2bb11ef7a5a91a98d008e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
