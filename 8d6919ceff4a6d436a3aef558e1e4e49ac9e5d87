@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6c8cf439_6f6bdd36",
+        "filename": "appengine/findit/handlers/crash/test/update_component_config_test.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1136109
+      },
+      "writtenOn": "2017-04-13T23:20:36Z",
+      "side": 1,
+      "message": "Nit: can be\n\nself.assertIsNone(component_classifier_config)",
+      "range": {
+        "startLine": 121,
+        "startChar": 4,
+        "endLine": 121,
+        "endChar": 55
+      },
+      "revId": "8d6919ceff4a6d436a3aef558e1e4e49ac9e5d87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0f3d011d_ac742d6d",
+        "filename": "appengine/findit/handlers/crash/update_component_config.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1136109
+      },
+      "writtenOn": "2017-04-13T23:20:36Z",
+      "side": 1,
+      "message": "no need for this.",
+      "range": {
+        "startLine": 53,
+        "startChar": 15,
+        "endLine": 53,
+        "endChar": 16
+      },
+      "revId": "8d6919ceff4a6d436a3aef558e1e4e49ac9e5d87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9538bf8f_a22560b8",
+        "filename": "appengine/findit/handlers/crash/update_component_config.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1136109
+      },
+      "writtenOn": "2017-04-13T23:20:36Z",
+      "side": 1,
+      "message": "no need for this.",
+      "range": {
+        "startLine": 69,
+        "startChar": 15,
+        "endLine": 69,
+        "endChar": 16
+      },
+      "revId": "8d6919ceff4a6d436a3aef558e1e4e49ac9e5d87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a6622da8_08f3924e",
+        "filename": "appengine/findit/handlers/crash/update_component_config.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1136109
+      },
+      "writtenOn": "2017-04-13T23:20:36Z",
+      "side": 1,
+      "message": "Just realize we can replace this with:\nreturn BaseHandler.CreateError(\u0027Component Classifier Config Update Fail\u0027)\n\nwhich is the same thing but cleaner.\n\nAbout test coverage, you can use # pragma: no cover to disable this block\ncheck https://cs.chromium.org/chromium/infra/appengine/findit/handlers/crash/result_feedback.py?q\u003dresult_fe+package:%5Echromium$\u0026l\u003d50",
+      "range": {
+        "startLine": 99,
+        "startChar": 6,
+        "endLine": 103,
+        "endChar": 11
+      },
+      "revId": "8d6919ceff4a6d436a3aef558e1e4e49ac9e5d87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
