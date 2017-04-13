@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1cbe4546_91d3cc2f",
+        "filename": "recipes/recipe_modules/recipe_autoroller/api.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-04-13T21:58:55Z",
+      "side": 1,
+      "message": "nit: commit_info.get(\u0027author_email\u0027) or commit_info[\u0027author\u0027]",
+      "revId": "ec6c716ccdb30747be19b8172dda99bdbb0355dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ecdafdb5_59ce94c5",
+        "filename": "recipes/recipe_modules/recipe_autoroller/api.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-04-13T21:58:55Z",
+      "side": 1,
+      "message": "(same)",
+      "range": {
+        "startLine": 21,
+        "startChar": 2,
+        "endLine": 21,
+        "endChar": 9
+      },
+      "revId": "ec6c716ccdb30747be19b8172dda99bdbb0355dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
