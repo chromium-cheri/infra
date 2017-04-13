@@ -41,6 +41,13 @@ class TriggerFlakeSwarmingTaskPipeline(TriggerBaseSwarmingTaskPipeline):
     swarming_rerun_settings = flake_settings.get('swarming_rerun', {})
     return swarming_rerun_settings.get('iterations_to_rerun', 100)
 
+  def _GetHardTimeoutSeconds(self, iterations_to_rerun):
+    flake_settings = waterfall_config.GetCheckFlakeSettings()
+    flake_swarming_settings = flake_settings.get('swarming_rerun')
+    per_iteration_timeout_seconds = flake_swarming_settings.get(
+        'per_iteration_timeout_seconds', 60)
+    return iterations_to_rerun * per_iteration_timeout_seconds
+
   def _OnTaskTriggered(self):  # pragma: no cover.
     monitoring.swarming_tasks.increment(
         {'operation': 'trigger', 'category': 'identify-regression-range'})

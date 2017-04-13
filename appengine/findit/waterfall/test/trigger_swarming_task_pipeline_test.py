@@ -59,3 +59,11 @@ class TriggerSwarmingTaskPipelineTest(wf_testcase.WaterfallTestCase):
     self.assertEqual(
         expected_iterations,
         TriggerSwarmingTaskPipeline()._GetIterationsToRerun())
+
+  def testGetHardTimeoutSeconds(self):
+    self.UpdateUnitTestConfigSettings(
+        config_property='swarming_settings',
+        override_data={'swarming_task_maximum_timeout_seconds': 600})
+    self.assertEqual(
+        600,
+        TriggerSwarmingTaskPipeline()._GetHardTimeoutSeconds(10))

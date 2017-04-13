@@ -34,13 +34,14 @@ class TriggerBaseSwarmingTaskPipeline(BasePipeline):  # pragma: no cover.
 
   def _CreateNewSwarmingTaskRequest(self, ref_task_id, ref_request, master_name,
                                     builder_name, build_number, step_name,
-                                    tests, iterations):
+                                    tests, iterations, hard_timeout_seconds):
     """Returns a SwarmingTaskRequest instance to run the given tests only."""
     # Make a copy of the referred request and drop or overwrite some fields.
     new_request = copy.deepcopy(ref_request)
     new_request.name = self._GetSwarmingTaskName(ref_task_id)
     new_request.parent_task_id = ''
     new_request.user = ''
+    new_request.execution_timeout_secs = hard_timeout_seconds
 
     _pubsub_callback = MakeSwarmingPubsubCallback()
     new_request.pubsub_topic = _pubsub_callback.get('topic')
@@ -195,11 +196,16 @@ class TriggerBaseSwarmingTaskPipeline(BasePipeline):  # pragma: no cover.
     raise NotImplementedError(
         '_GetIterationsToRerun should be implemented in child class')
 
+  def _GetHardTimeoutSeconds(self, iterations_to_rerun):
+    # How long to set the overall execution timeout on the swarming side.
+    raise NotImplementedError(
+        '_GetHardTimeoutSeconds should be implemented in child class')
+
   def _ReferredBuildExceptionedOut(
       self, master_name, builder_name, build_number, http_client):
     """Checks if the build had exception, if so don't run the step."""
     json_data = buildbot.GetBuildDataFromBuildMaster(
-      	master_name, builder_name, build_number, http_client)
+        master_name, builder_name, build_number, http_client)
     if not json_data:
       logging.error('Failed to get build data for %s, %s, %s' % (
           master_name, builder_name, build_number))
@@ -259,10 +265,11 @@ class TriggerBaseSwarmingTaskPipeline(BasePipeline):  # pragma: no cover.
 
     # 2. Update/Overwrite parameters for the re-run.
     iterations_to_rerun = iterations_to_rerun or self._GetIterationsToRerun()
+    hard_timeout_seconds = self._GetHardTimeoutSeconds(iterations_to_rerun)
 
     new_request = self._CreateNewSwarmingTaskRequest(
         ref_task_id, ref_request, master_name, builder_name, build_number,
-        step_name, tests, iterations_to_rerun)
+        step_name, tests, iterations_to_rerun, hard_timeout_seconds)
 
     # 3. Trigger a new Swarming task to re-run the failed tests.
     task_id, error = swarming_util.TriggerSwarmingTask(new_request, http_client)
