@@ -10,9 +10,12 @@ import (
 
 	"github.com/luci/gae/service/info"
 	"github.com/luci/luci-go/appengine/gaemiddleware"
+	"github.com/luci/luci-go/grpc/discovery"
+	"github.com/luci/luci-go/grpc/prpc"
 	"github.com/luci/luci-go/server/router"
 	"github.com/luci/luci-go/server/templates"
 
+	dashpb "infra/appengine/dashboard/api/dashboard"
 	"infra/appengine/dashboard/backend"
 )
 
@@ -31,6 +34,12 @@ func init() {
 	r := router.New()
 	gaemiddleware.InstallHandlers(r)
 	r.GET("/", pageBase(), dashboard)
+
+	var api prpc.Server
+	dashpb.RegisterChopsServiceStatusServer(&api, &dashboardService{})
+	discovery.Enable(api)
+	api.InstallHandlers(r, gaemiddleware.BaseProd())
+
 	http.DefaultServeMux.Handle("/", r)
 }
 
