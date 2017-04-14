@@ -22,6 +22,30 @@
       "revId": "e186b9380603f0e780707d50027eecd1264f2a58",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f7febc0b_f175424e",
+        "filename": "infra/tools/bbroll/__main__.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-04-14T04:30:28Z",
+      "side": 1,
+      "message": "\u003e where this magic number comes from?\n\ni meant :9. It is a length of a short commit, e.g. used in git log --oneline",
+      "parentUuid": "2e575a9a_3dc12caf",
+      "range": {
+        "startLine": 55,
+        "startChar": 25,
+        "endLine": 55,
+        "endChar": 27
+      },
+      "revId": "e186b9380603f0e780707d50027eecd1264f2a58",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
