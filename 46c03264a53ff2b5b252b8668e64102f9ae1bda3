@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "124aaada_9b936211",
+        "filename": "appengine/findit/handlers/auto_revert_metrics.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-04-14T20:05:43Z",
+      "side": 1,
+      "message": "Don\u0027t have to. Added a comment.",
+      "parentUuid": "b2eca860_70b1365d",
+      "range": {
+        "startLine": 136,
+        "startChar": 22,
+        "endLine": 136,
+        "endChar": 27
+      },
+      "revId": "46c03264a53ff2b5b252b8668e64102f9ae1bda3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4cddbda4_93470867",
         "filename": "appengine/findit/index.yaml",
         "patchSetId": 2
@@ -36,6 +60,24 @@
       "writtenOn": "2017-04-14T19:56:50Z",
       "side": 1,
       "message": "Not sure if you don\u0027t rebase, but in https://chromium-review.googlesource.com/c/477376/3/appengine/findit/index.yaml there is index for tree_name and closed_time",
+      "revId": "46c03264a53ff2b5b252b8668e64102f9ae1bda3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7f445ff5_abc32732",
+        "filename": "appengine/findit/index.yaml",
+        "patchSetId": 2
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-04-14T20:05:43Z",
+      "side": 1,
+      "message": "Thanks for pointing out!\nThe other index is above. I will rebase and land accordingly.",
+      "parentUuid": "4cddbda4_93470867",
       "revId": "46c03264a53ff2b5b252b8668e64102f9ae1bda3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
