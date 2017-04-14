@@ -423,6 +423,8 @@ func init() {
 	r.GET("/alerts", gaemiddleware.BaseProd(), noopHandler)
 	r.POST("/alerts", gaemiddleware.BaseProd(), noopHandler)
 
+	r.GET("/gerrit", gaemiddleware.BaseProd(), testGerritHandler)
+
 	rootRouter := router.New()
 	rootRouter.GET("/*path", basemw, indexPage)
 
@@ -436,6 +438,7 @@ func init() {
 	http.DefaultServeMux.Handle("/logos/", r)
 	http.DefaultServeMux.Handle("/alerts", r)
 	http.DefaultServeMux.Handle("/alertdiff/", r)
+	http.DefaultServeMux.Handle("/gerrit", r)
 
 	http.DefaultServeMux.Handle("/", rootRouter)
 }
