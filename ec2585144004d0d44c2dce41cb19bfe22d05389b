@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "37430e68_aa301d08",
+        "filename": "appengine/findit/cron.yaml",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-04-14T19:05:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e3b8b499_205e79ae",
+      "range": {
+        "startLine": 14,
+        "startChar": 21,
+        "endLine": 14,
+        "endChar": 25
+      },
+      "revId": "ec2585144004d0d44c2dce41cb19bfe22d05389b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a4d94124_e9be8a5f",
         "filename": "appengine/findit/handlers/collect_tree_closures.py",
         "patchSetId": 2
@@ -36,6 +60,30 @@
       "writtenOn": "2017-04-14T18:52:10Z",
       "side": 1,
       "message": "json_data is not a good name for this arg, because it is a dictionary and not a string that can be json.loaded maybe something like tree_status_entry?",
+      "range": {
+        "startLine": 47,
+        "startChar": 22,
+        "endLine": 47,
+        "endChar": 31
+      },
+      "revId": "ec2585144004d0d44c2dce41cb19bfe22d05389b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ebe6db6b_0f79dc9c",
+        "filename": "appengine/findit/handlers/collect_tree_closures.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-04-14T19:05:37Z",
+      "side": 1,
+      "message": "Done. I like the name!",
+      "parentUuid": "a4d94124_e9be8a5f",
       "range": {
         "startLine": 47,
         "startChar": 22,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "57d11b4d_5ad5cf16",
+        "filename": "appengine/findit/handlers/collect_tree_closures.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-04-14T19:05:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b615f7ed_2ca0c017",
+      "range": {
+        "startLine": 67,
+        "startChar": 11,
+        "endLine": 67,
+        "endChar": 18
+      },
+      "revId": "ec2585144004d0d44c2dce41cb19bfe22d05389b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4a5a2261_e08e5eaf",
         "filename": "appengine/findit/handlers/collect_tree_closures.py",
         "patchSetId": 2
@@ -82,6 +154,30 @@
       "writtenOn": "2017-04-14T18:52:10Z",
       "side": 1,
       "message": "do we also care about a tree name in this message, or will that be obvious?",
+      "range": {
+        "startLine": 79,
+        "startChar": 18,
+        "endLine": 79,
+        "endChar": 38
+      },
+      "revId": "ec2585144004d0d44c2dce41cb19bfe22d05389b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "61c6c9fe_e9e3cb17",
+        "filename": "appengine/findit/handlers/collect_tree_closures.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-04-14T19:05:37Z",
+      "side": 1,
+      "message": "added",
+      "parentUuid": "4a5a2261_e08e5eaf",
       "range": {
         "startLine": 79,
         "startChar": 18,
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "c3e1c58b_e467e747",
+        "filename": "appengine/findit/handlers/collect_tree_closures.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-04-14T19:05:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "61e4600c_572fe596",
+      "range": {
+        "startLine": 195,
+        "startChar": 20,
+        "endLine": 195,
+        "endChar": 50
+      },
+      "revId": "ec2585144004d0d44c2dce41cb19bfe22d05389b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "839d563d_625157d1",
         "filename": "appengine/findit/handlers/collect_tree_closures.py",
         "patchSetId": 2
@@ -137,6 +257,30 @@
       "revId": "ec2585144004d0d44c2dce41cb19bfe22d05389b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2ed06e8e_c78e1b46",
+        "filename": "appengine/findit/handlers/collect_tree_closures.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-04-14T19:05:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "839d563d_625157d1",
+      "range": {
+        "startLine": 212,
+        "startChar": 6,
+        "endLine": 212,
+        "endChar": 9
+      },
+      "revId": "ec2585144004d0d44c2dce41cb19bfe22d05389b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -163,6 +307,30 @@
     },
     {
       "key": {
+        "uuid": "1e3a11b7_33aa02fa",
+        "filename": "appengine/findit/model/tree_closure.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-04-14T19:05:37Z",
+      "side": 1,
+      "message": "remove those blank lines in between.",
+      "parentUuid": "14b50700_b769a078",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 46
+      },
+      "revId": "ec2585144004d0d44c2dce41cb19bfe22d05389b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e6ab7fa2_98405f01",
         "filename": "appengine/findit/model/tree_closure.py",
         "patchSetId": 2
@@ -174,6 +342,30 @@
       "writtenOn": "2017-04-14T18:26:39Z",
       "side": 1,
       "message": "Out of curiosity, any reason you didn\u0027t just use comment here?\n\nAnd this description is a little confusing, if i understand correctly, this should be the last status remained open before next closure?",
+      "range": {
+        "startLine": 37,
+        "startChar": 2,
+        "endLine": 37,
+        "endChar": 64
+      },
+      "revId": "ec2585144004d0d44c2dce41cb19bfe22d05389b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "abd88312_5d595da1",
+        "filename": "appengine/findit/model/tree_closure.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-04-14T19:05:37Z",
+      "side": 1,
+      "message": "\u003e Out of curiosity, any reason you didn\u0027t just use comment here?\nI should use comment.\n\n\u003e \n\u003e And this description is a little confusing, if i understand correctly, this should be the last status remained open before next closure?\nUpdated.",
+      "parentUuid": "e6ab7fa2_98405f01",
       "range": {
         "startLine": 37,
         "startChar": 2,
