@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b1cde06d_59fa42fb",
+        "filename": "go/src/infra/tools/vpython/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2017-04-14T19:31:30Z",
+      "side": 1,
+      "message": "Shouldn\u0027t the Options object have a \u0027EnvDefaults()\u0027 method that does this? Otherwise this is kinda leaky.\n\nOr maybe a function to create a pre-populated Options object.",
+      "revId": "7f00e0f699202ef8dce60ae1c551afd25a511511",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "405a132b_a09a41a9",
+        "filename": "go/src/infra/tools/vpython/verification.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2017-04-14T19:31:30Z",
+      "side": 1,
+      "message": "do the XXX need to change?",
+      "revId": "7f00e0f699202ef8dce60ae1c551afd25a511511",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
