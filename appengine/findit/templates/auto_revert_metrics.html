@@ -47,8 +47,31 @@
   <br>
   <b>Auto-revert metrics:</b><br>
   <table>
-    <th>Metric</th>
-    <th>Result</th>
+    <tr>
+      <th>Metric</th>
+      <th>Result</th>
+    </tr>
+    <tr>
+      <td title="Tree closures due to compile failures">
+        # of tree closures
+      </td>
+      <td>
+        <table>
+          <tr>
+            <td>Total</td><td>{{ tree_closures.total }}</td>
+          </tr>
+          <tr>
+            <td>Flakes</td><td>{{ tree_closures.flakes }}</td>
+          </tr>
+          <tr>
+            <td>Reverts</td><td>{{ tree_closures.reverts }}</td>
+          </tr>
+          <tr>
+            <td>Other auto-closed but manually-opened</td><td>{{ tree_closures.other }}</td>
+          </tr>
+        </table>
+      </td>
+    </tr>
     <tr>
       <td title="Total number of culprits Findit found that needed reverting">
         # of culprits
