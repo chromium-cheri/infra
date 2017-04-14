@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "e7e8122b_5428ac89",
+        "filename": "go/src/infra/tools/try-recipe/cmd_pull_buildbucket.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2017-04-14T05:24:31Z",
+      "side": 1,
+      "message": "yeah I like that a lot better. Done.",
+      "parentUuid": "d0254023_1de737b4",
+      "range": {
+        "startLine": 25,
+        "startChar": 14,
+        "endLine": 25,
+        "endChar": 28
+      },
+      "revId": "2276a8f022a2d18bd60250e3a91a412b922310fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9e9fb64e_0ecbc96a",
         "filename": "go/src/infra/tools/try-recipe/cmd_pull_buildbucket.go",
         "patchSetId": 2
@@ -36,6 +60,24 @@
       "writtenOn": "2017-04-12T23:19:15Z",
       "side": 1,
       "message": "i see you allow overriding dimensions. Do you plan to allow overriding/adding property values?",
+      "revId": "2276a8f022a2d18bd60250e3a91a412b922310fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "72359b67_a55bba05",
+        "filename": "go/src/infra/tools/try-recipe/cmd_pull_buildbucket.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2017-04-14T05:24:31Z",
+      "side": 1,
+      "message": "yeah... I\u0027m not /exactly/ sure how this CLI will shake out once I have the basic thing working. I may end up removing this and having a different intermediate command to tweak the definition I get from buildbucket... dunno.",
+      "parentUuid": "9e9fb64e_0ecbc96a",
       "revId": "2276a8f022a2d18bd60250e3a91a412b922310fa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
