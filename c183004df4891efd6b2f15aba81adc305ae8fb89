@@ -81,6 +81,30 @@
       "revId": "c183004df4891efd6b2f15aba81adc305ae8fb89",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fef910e7_238c6e17",
+        "filename": "appengine/cr-buildbucket/swarming/swarmbucket_api.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-04-14T21:38:41Z",
+      "side": 1,
+      "message": "removed",
+      "parentUuid": "882b28fc_5469081c",
+      "range": {
+        "startLine": 67,
+        "startChar": 2,
+        "endLine": 67,
+        "endChar": 10
+      },
+      "revId": "c183004df4891efd6b2f15aba81adc305ae8fb89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
