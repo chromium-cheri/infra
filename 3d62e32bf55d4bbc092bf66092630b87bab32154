@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f0126b94_6b00614e",
+        "filename": "go/src/infra/appengine/dashboard/backend/dataservice.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2017-04-14T20:56:29Z",
+      "side": 1,
+      "message": "it should be just []ServiceIncident (without *).\n\nIn go, []stuff (aka slices) are like pointers already. They point to an underlying array with the actual data.\n\n*[]ServiceIncident is like pointer to pointer. It is needed only if we wish to modify what []ServiceIncident points too. datastore.GetAll(...) does exactly that: it fetches entites and modifies \u0027incidents\u0027 slice to point to them.\n\nI think the clearer way to write this:\n\nfunc GetServiceIncidents(....) ([]ServiceIncident, error) {\n  ...\n  incidents :\u003d []ServiceIncident{}\n  if err :\u003d datastore.GetAll(c, query, \u0026incidents); err !\u003d nil {\n    ...\n  }\n  return incidents, nil\n}",
+      "range": {
+        "startLine": 75,
+        "startChar": 63,
+        "endLine": 75,
+        "endChar": 81
+      },
+      "revId": "3d62e32bf55d4bbc092bf66092630b87bab32154",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d494edfd_01d03dbd",
+        "filename": "go/src/infra/appengine/dashboard/backend/dataservice.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2017-04-14T20:56:29Z",
+      "side": 1,
+      "message": "nit: drop \u0027(\u0027 and \u0027)\u0027, just \u0027nil\u0027 (and same for err below).\n\nWe use \u0027(\u0027 in \u0027(nil, nil)\u0027 to indicate that this is a pair of values returned by the function. When function returns single value, it\u0027s redundant.",
+      "range": {
+        "startLine": 107,
+        "startChar": 15,
+        "endLine": 107,
+        "endChar": 20
+      },
+      "revId": "3d62e32bf55d4bbc092bf66092630b87bab32154",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "632fef8b_3e5530b5",
+        "filename": "go/src/infra/appengine/dashboard/backend/dataservice.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2017-04-14T20:56:29Z",
+      "side": 1,
+      "message": "Strictly speaking, this should be inside a single transaction (see code search for datastore.RunInTransaction), otherwise two concurrent AddIncident calls can stomp on each other feet: both will see that ServiceIncident doesn\u0027t exist, both will attempt to Put it, but only the last one will actually do it. The efforts of the earlier one will be silently overwritten.\n\nWith transactions, one of the calls will successfully commit the state, while the other will fail and be automatically retried, because datastore will notice during commit that the entity checked earlier with Exists() have changed since transaction started. During the retry it will notice that the entity exists now, and will return the proper error.",
+      "range": {
+        "startLine": 120,
+        "startChar": 1,
+        "endLine": 138,
+        "endChar": 2
+      },
+      "revId": "3d62e32bf55d4bbc092bf66092630b87bab32154",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b3e90b3c_4e79b425",
+        "filename": "go/src/infra/appengine/dashboard/backend/dataservice.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2017-04-14T20:56:29Z",
+      "side": 1,
+      "message": "Strictly speaking this also have to be inside a transaction.\n\n(I use \"strictly speaking\" to indicate that in practice nothing horrible will happen if it\u0027s not inside a transaction, because most likely there will be no concurrent updates. But generally, when working with datastore, one has to be careful to perform \"get-update-put\" sequences inside transactions).",
+      "range": {
+        "startLine": 148,
+        "startChar": 1,
+        "endLine": 161,
+        "endChar": 2
+      },
+      "revId": "3d62e32bf55d4bbc092bf66092630b87bab32154",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4b22f989_29eb6798",
+        "filename": "go/src/infra/appengine/dashboard/frontend/service.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2017-04-14T20:56:29Z",
+      "side": 1,
+      "message": "it\u0027s fine to use req.ChopsService and chopsService.Name directly\n\nGetXXX methods are mostly leftovers from previous versions of protobuf library API.",
+      "range": {
+        "startLine": 17,
+        "startChar": 21,
+        "endLine": 17,
+        "endChar": 36
+      },
+      "revId": "3d62e32bf55d4bbc092bf66092630b87bab32154",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
