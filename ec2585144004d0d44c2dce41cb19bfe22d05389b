@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e3b8b499_205e79ae",
+        "filename": "appengine/findit/cron.yaml",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-04-14T18:26:39Z",
+      "side": 1,
+      "message": "day?",
+      "range": {
+        "startLine": 14,
+        "startChar": 21,
+        "endLine": 14,
+        "endChar": 25
+      },
+      "revId": "ec2585144004d0d44c2dce41cb19bfe22d05389b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "61e4600c_572fe596",
+        "filename": "appengine/findit/handlers/collect_tree_closures.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-04-14T18:26:39Z",
+      "side": 1,
+      "message": "Nit: remove when ready to merge.",
+      "range": {
+        "startLine": 195,
+        "startChar": 20,
+        "endLine": 195,
+        "endChar": 50
+      },
+      "revId": "ec2585144004d0d44c2dce41cb19bfe22d05389b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "839d563d_625157d1",
+        "filename": "appengine/findit/handlers/collect_tree_closures.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-04-14T18:26:39Z",
+      "side": 1,
+      "message": "Make this parameter name more descriptive?",
+      "range": {
+        "startLine": 212,
+        "startChar": 6,
+        "endLine": 212,
+        "endChar": 9
+      },
+      "revId": "ec2585144004d0d44c2dce41cb19bfe22d05389b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e6ab7fa2_98405f01",
+        "filename": "appengine/findit/model/tree_closure.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-04-14T18:26:39Z",
+      "side": 1,
+      "message": "Out of curiosity, any reason you didn\u0027t just use comment here?\n\nAnd this description is a little confusing, if i understand correctly, this should be the last status remained open before next closure?",
+      "range": {
+        "startLine": 37,
+        "startChar": 2,
+        "endLine": 37,
+        "endChar": 64
+      },
+      "revId": "ec2585144004d0d44c2dce41cb19bfe22d05389b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
