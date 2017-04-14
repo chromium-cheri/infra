@@ -18,7 +18,7 @@
           return [];
         },
         computed:
-            '_computeAlerts(_alertsData.*, annotations, showInfraFailures, _isTrooperPage)',
+            '_computeAlerts(_alertsData.*, annotations, showInfraFailures, _isTrooperPage, hideAlertsWithBugs)',
       },
       // Map of stream to data, timestamp of latest updated data.
       _alertsData: {
@@ -150,8 +150,38 @@
       },
       user: String,
       useCompactView: Boolean,
+      numberHiddenAlerts: {
+        type: Number,
+        computed: '_computeNumberHiddenAlerts(_alertsData.*, annotations, _tree)',
+      },
+      hideAlertsWithBugs: {
+        type: Boolean,
+        value: false,
+      },
       linkStyle: String,
       xsrfToken: String,
+    },
+
+    _computeNumberHiddenAlerts: function(alertsData, annotations, tree) {
+      if (!alertsData || !alertsData.base) {
+        return [];
+      }
+      alertsData = alertsData.base;
+
+      let treeData = alertsData[tree];
+      if (!treeData) {
+        return 0;
+      }
+
+      let numHidden = 0;
+      treeData.forEach((alert) => {
+          let ann = this.computeAnnotation(annotations, alert);
+          console.log(ann);
+          if (ann.bugs && ann.bugs.length > 0) {
+            numHidden ++;
+          }
+      });
+      return numHidden;
     },
 
     created: function() {
@@ -404,7 +434,7 @@
     },
 
     _computeAlerts: function(
-        alertsData, annotations, showInfraFailures, isTrooperPage) {
+        alertsData, annotations, showInfraFailures, isTrooperPage, hideAlertsWithBugs) {
       if (!alertsData || !alertsData.base) {
         return [];
       }
@@ -416,9 +446,17 @@
         if (!alerts) {
           continue;
         }
+
         if (!isTrooperPage && !showInfraFailures) {
           alerts = alerts.filter(function(alert) {
             return alert.type !== 'infra-failure';
+          });
+        }
+
+        if (hideAlertsWithBugs) {
+          alerts = alerts.filter((alert) => {
+            let ann = this.computeAnnotation(annotations, alert);
+            return !(ann.bugs && ann.bugs.length > 0);
           });
         }
         allAlerts = allAlerts.concat(alerts);
