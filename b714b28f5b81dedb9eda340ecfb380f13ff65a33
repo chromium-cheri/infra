@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fbc10021_3ca84e18",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2017-04-14T23:30:39Z",
+      "side": 1,
+      "message": "started_ts?",
+      "range": {
+        "startLine": 7,
+        "startChar": 17,
+        "endLine": 7,
+        "endChar": 27
+      },
+      "revId": "b714b28f5b81dedb9eda340ecfb380f13ff65a33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c1dd7590_5b9f6a59",
+        "filename": "appengine/cr-buildbucket/service.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 986,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2017-04-14T23:30:39Z",
+      "side": 1,
+      "message": "build.start_time",
+      "range": {
+        "startLine": 986,
+        "startChar": 32,
+        "endLine": 986,
+        "endChar": 46
+      },
+      "revId": "b714b28f5b81dedb9eda340ecfb380f13ff65a33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c2733c16_98df1d7a",
+        "filename": "appengine/cr-buildbucket/swarming/swarming.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 576,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2017-04-14T23:30:39Z",
+      "side": 1,
+      "message": "move this to top and reuse value in both start_time and status_changed_time",
+      "range": {
+        "startLine": 576,
+        "startChar": 2,
+        "endLine": 576,
+        "endChar": 22
+      },
+      "revId": "b714b28f5b81dedb9eda340ecfb380f13ff65a33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
