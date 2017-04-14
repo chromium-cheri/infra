@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2a968b4a_6e866d6a",
+        "filename": "appengine/findit/crash/component.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1123509
+      },
+      "writtenOn": "2017-04-14T23:34:56Z",
+      "side": 1,
+      "message": "Using a tuple here doesn\u0027t feel right to me. Any specific reason for it over list?",
+      "range": {
+        "startLine": 26,
+        "startChar": 29,
+        "endLine": 26,
+        "endChar": 40
+      },
+      "revId": "ddb79f2dd8c6fbadd1a1f876223d81e3c40e9452",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aeed8aa7_d4e57351",
+        "filename": "appengine/findit/crash/component.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1123509
+      },
+      "writtenOn": "2017-04-14T23:34:56Z",
+      "side": 1,
+      "message": "This is brittle. Consider a case like:\n\nsrc/a\nsrc/another_totally_unrelated_directory\n\nFiles in both would be matched if we were checking to see if we started with \"src/a\".We should either assert that directory separators are included in all of the directories, or explicitly manage directory separators here. The latter seems preferable to me, but I don\u0027t have a strong opinion on it if you think this adds too much complexity.",
+      "range": {
+        "startLine": 35,
+        "startChar": 15,
+        "endLine": 35,
+        "endChar": 46
+      },
+      "revId": "ddb79f2dd8c6fbadd1a1f876223d81e3c40e9452",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8b122ea4_7fc8a380",
+        "filename": "appengine/findit/crash/component.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1123509
+      },
+      "writtenOn": "2017-04-14T23:34:56Z",
+      "side": 1,
+      "message": "Ditto.",
+      "range": {
+        "startLine": 40,
+        "startChar": 15,
+        "endLine": 40,
+        "endChar": 46
+      },
+      "revId": "ddb79f2dd8c6fbadd1a1f876223d81e3c40e9452",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
