@@ -48,10 +48,19 @@ class ScheduleTryJobPipeline(BasePipeline):
 
   def _TriggerTryJob(
       self, master_name, builder_name, properties, additional_parameters,
-      try_job_type):
+      try_job_type, force_swarmbucket=False):
 
     tryserver_mastername, tryserver_buildername = self._GetTrybot(
         master_name, builder_name)
+
+    if force_swarmbucket:
+      if tryserver_mastername == 'tryserver.chromium.linux' and (
+          tryserver_buildername == 'linux_chromium_variable'):
+        tryserver_mastername = 'luci.chromium.try'
+        tryserver_buildername = 'LUCI linux_chromium_variable'
+      else:
+        raise pipeline.Abort('%s, %s is not supported on swarmbucket yet.',
+                             master_name, builder_name)
 
     try_job = buildbucket_client.TryJob(
         tryserver_mastername, tryserver_buildername, None, properties, [],

@@ -442,10 +442,12 @@ class BuildFailure(BaseHandler):
                          self.request.get('build_completed') == '1')
       force_try_job = (users.is_current_user_admin() and
                        self.request.get('force_try_job') == '1')
+      force_swarmbucket = (users.is_current_user_admin() and
+                           self.request.get('force_swarmbucket') == '1')
       analysis = build_failure_analysis_pipelines.ScheduleAnalysisIfNeeded(
           master_name, builder_name, build_number,
           build_completed=build_completed, force=force,
-          force_try_job=force_try_job,
+          force_try_job=force_try_job, force_swarmbucket=force_swarmbucket,
           queue_name=constants.WATERFALL_ANALYSIS_QUEUE)
 
     data = self._PrepareCommonDataForFailure(analysis)

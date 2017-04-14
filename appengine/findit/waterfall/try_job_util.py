@@ -306,7 +306,7 @@ def _NeedANewTestTryJob(
 
 def NeedANewWaterfallTryJob(
     master_name, builder_name, build_number, failure_info, signals,
-    heuristic_result, force_try_job=False):
+    heuristic_result, force_try_job=False, force_swarmbucket=False):
 
   tryserver_mastername, tryserver_buildername = (
       waterfall_config.GetWaterfallTrybot(master_name, builder_name))
@@ -315,6 +315,16 @@ def NeedANewWaterfallTryJob(
   if not tryserver_mastername or not tryserver_buildername:
     logging.info('%s, %s is not supported yet.', master_name, builder_name)
     return False, None
+
+  if force_swarmbucket:
+    if tryserver_mastername == 'tryserver.chromium.linux' and (
+        tryserver_buildername == 'linux_chromium_variable'):
+      tryserver_mastername = 'luci.chromium.try'
+      tryserver_buildername = 'LUCI linux_chromium_variable'
+    else:
+      logging.info('%s, %s is not supported on swarmbucket yet.',
+                   master_name, builder_name)
+      return False, None
 
   if not force_try_job:
     build = WfBuild.Get(master_name, builder_name, build_number)

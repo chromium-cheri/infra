@@ -66,7 +66,8 @@ class StartTryJobOnDemandPipeline(BasePipeline):
 
   # Arguments number differs from overridden method - pylint: disable=W0221
   def run(self, master_name, builder_name, build_number, failure_info,
-          signals, heuristic_result, build_completed, force_try_job):
+          signals, heuristic_result, build_completed, force_try_job,
+          force_swarmbucket=False):
     """Starts a try job if one is needed for the given failure."""
 
     if not build_completed:  # Only start try-jobs for completed builds.
@@ -74,7 +75,7 @@ class StartTryJobOnDemandPipeline(BasePipeline):
 
     need_try_job, try_job_key = try_job_util.NeedANewWaterfallTryJob(
         master_name, builder_name, build_number, failure_info, signals,
-        heuristic_result, force_try_job)
+        heuristic_result, force_try_job, force_swarmbucket)
 
     if not need_try_job:
       return
@@ -97,7 +98,7 @@ class StartTryJobOnDemandPipeline(BasePipeline):
           signals, master_name, builder_name)
       try_job_id = yield ScheduleCompileTryJobPipeline(
           master_name, builder_name, build_number, good_revision, bad_revision,
-          try_job_type, compile_targets, suspected_revisions)
+          try_job_type, compile_targets, suspected_revisions, force_swarmbucket)
     else:
       # If try_job_type is other type, the pipeline has returned.
       # So here the try_job_type is failure_type.TEST.

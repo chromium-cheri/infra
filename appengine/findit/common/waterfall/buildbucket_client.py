@@ -28,10 +28,12 @@ def _GetBucketName(master_name):
   Buildbucket uses full master name (master.tryserver.chromium.linux) as bucket
   name, while Findit uses shortened master name (tryserver.chromium.linux).
   """
-  prefix = 'master.'
-  if master_name.startswith(prefix):
+  luci_prefix = 'luci.'
+  buildbot_prefix = 'master.'
+  if (master_name.startswith(buildbot_prefix) or
+      master_name.startswith(luci_prefix)):
     return master_name
-  return '%s%s' % (prefix, master_name)
+  return '%s%s' % (buildbot_prefix, master_name)
 
 
 class TryJob(collections.namedtuple(
