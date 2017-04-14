@@ -22,6 +22,30 @@
       "revId": "9d67076da0f8cb054491ceebfbea4b1f7c237099",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ea688d7c_a68cc658",
+        "filename": "go/src/infra/monitoring/analyzer/step/test_step.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2017-04-14T21:00:53Z",
+      "side": 1,
+      "message": "casting to bool because the value might be set, but still be false.",
+      "parentUuid": "6206bb36_099165e0",
+      "range": {
+        "startLine": 200,
+        "startChar": 63,
+        "endLine": 200,
+        "endChar": 67
+      },
+      "revId": "9d67076da0f8cb054491ceebfbea4b1f7c237099",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
