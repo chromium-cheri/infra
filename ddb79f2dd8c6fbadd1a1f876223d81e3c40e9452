@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "6dd3b098_af9360fb",
+        "filename": "appengine/findit/crash/component.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1136109
+      },
+      "writtenOn": "2017-04-14T23:56:04Z",
+      "side": 1,
+      "message": "This is because namedtuple is immutable, so we always replace list with tuple.",
+      "parentUuid": "2a968b4a_6e866d6a",
+      "range": {
+        "startLine": 26,
+        "startChar": 29,
+        "endLine": 26,
+        "endChar": 40
+      },
+      "revId": "ddb79f2dd8c6fbadd1a1f876223d81e3c40e9452",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "aeed8aa7_d4e57351",
         "filename": "appengine/findit/crash/component.py",
         "patchSetId": 2
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "3f8e2042_d87ed07f",
+        "filename": "appengine/findit/crash/component.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1136109
+      },
+      "writtenOn": "2017-04-14T23:56:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aeed8aa7_d4e57351",
+      "range": {
+        "startLine": 35,
+        "startChar": 15,
+        "endLine": 35,
+        "endChar": 46
+      },
+      "revId": "ddb79f2dd8c6fbadd1a1f876223d81e3c40e9452",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8b122ea4_7fc8a380",
         "filename": "appengine/findit/crash/component.py",
         "patchSetId": 2
@@ -68,6 +116,30 @@
       "revId": "ddb79f2dd8c6fbadd1a1f876223d81e3c40e9452",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b5664cf1_f77be7cb",
+        "filename": "appengine/findit/crash/component.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1136109
+      },
+      "writtenOn": "2017-04-14T23:56:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8b122ea4_7fc8a380",
+      "range": {
+        "startLine": 40,
+        "startChar": 15,
+        "endLine": 40,
+        "endChar": 46
+      },
+      "revId": "ddb79f2dd8c6fbadd1a1f876223d81e3c40e9452",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
