@@ -22,6 +22,30 @@
       "revId": "d4050d889bc116d75d63e9ef8e16db08511a1eb5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a75c2773_f07fabaf",
+        "filename": "appengine/findit/handlers/auto_revert_metrics.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-04-14T19:12:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2b346cb4_f1f366dd",
+      "range": {
+        "startLine": 169,
+        "startChar": 10,
+        "endLine": 169,
+        "endChar": 18
+      },
+      "revId": "d4050d889bc116d75d63e9ef8e16db08511a1eb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
