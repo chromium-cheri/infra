@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1199b639_48643271",
+        "filename": "recipes/recipe_modules/recipe_autoroller/api.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 282,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-04-15T02:50:53Z",
+      "side": 1,
+      "message": "combine on single line?",
+      "range": {
+        "startLine": 281,
+        "startChar": 10,
+        "endLine": 282,
+        "endChar": 27
+      },
+      "revId": "fc89c855c9dc11b909ec5989eb0297f50f737799",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "42678a15_c5e67bfe",
+        "filename": "recipes/recipe_modules/recipe_autoroller/api.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 298,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-04-15T02:50:53Z",
+      "side": 1,
+      "message": "nit: combine on line?",
+      "range": {
+        "startLine": 297,
+        "startChar": 6,
+        "endLine": 298,
+        "endChar": 25
+      },
+      "revId": "fc89c855c9dc11b909ec5989eb0297f50f737799",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
