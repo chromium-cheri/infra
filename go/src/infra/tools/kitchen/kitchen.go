@@ -50,19 +50,17 @@ func main() {
 	os.Exit(subcommands.Run(&application, flag.Args()))
 }
 
+// handleInterruption cancels the context on first SIGTERM and
+// exits the process on a second SIGTERM.
 func handleInterruption(ctx context.Context) context.Context {
 	ctx, cancel := context.WithCancel(ctx)
 	signalC := make(chan os.Signal)
 	signal.Notify(signalC, os.Interrupt)
 	go func() {
-		interrupted := false
-		for range signalC {
-			if interrupted {
-				os.Exit(1)
-			}
-			interrupted = true
-			cancel()
-		}
+		<-signalC
+		cancel()
+		<-signalC
+		os.Exit(1)
 	}()
 	return ctx
 }
@@ -83,14 +81,17 @@ func logAnnotatedErr(ctx context.Context, err error) {
 	log.Errorf(ctx, "Annotated error stack:\n%s", buf.String())
 }
 
-type UserError string
+// InputError indicates an error in the kitchen's input, e.g. command line flag
+// or env variable.
+// It is converted to KitchenError.INVALID_INPUT defined in the result.proto.
+type InputError string
 
-func (e UserError) Error() string { return string(e) }
+func (e InputError) Error() string { return string(e) }
 
-// userError returns an error that will be printed to stderr without a stack
-// trace.
-func userError(format string, args ...interface{}) error {
+// inputError returns an error that will be converted to a KitchenError with
+// type INVALID_INPUT.
+func inputError(format string, args ...interface{}) error {
 	// We don't use D to keep signature of this function simple
 	// and to keep UserError as a leaf.
-	return errors.Annotate(UserError(fmt.Sprintf(format, args...))).Err()
+	return errors.Annotate(InputError(fmt.Sprintf(format, args...))).Err()
 }
