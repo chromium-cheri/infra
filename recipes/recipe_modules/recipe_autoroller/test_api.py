@@ -64,3 +64,27 @@ class RecipeAutorollerTestApi(recipe_test_api.RecipeTestApi):
           self.m.raw_io.stream_output('', stream='stderr')) +
         self.step_data('%s.git cl status' % project,
             self.m.raw_io.stream_output(status)))
+
+  _TBR_EMAILS = ('foo@bar.example.com', 'meep@example.com')
+  _EXTRA_REVIEWERS = ('foo@chromium.org', 'foo@bar.example.com',
+                      'meep@example.com')
+
+  def recipe_cfg(self, project, tbr_emails=_TBR_EMAILS,
+                 extra_reviewers=_EXTRA_REVIEWERS, disable_reason='',
+                 trivial_commit=True, nontrivial_dryrun=True):
+    return self.override_step_data(
+      '%s.read recipes.cfg' % project,
+      self.m.json.output({
+        'autoroll_recipe_options': {
+          'disable_reason': disable_reason,
+          'trivial': {
+            'tbr_emails': list(tbr_emails),
+            'automatic_commit': trivial_commit,
+          },
+          'nontrivial': {
+            'extra_reviewers': list(extra_reviewers),
+            'automatic_commit_dry_run': nontrivial_dryrun,
+          }
+        }
+      })
+    )
