@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "74baed92_b46c6a49",
+        "filename": "recipes/recipe_modules/recipe_autoroller/api.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-04-15T02:53:50Z",
+      "side": 1,
+      "message": "WDYT nest this as \"repo setup\"?",
+      "range": {
+        "startLine": 164,
+        "startChar": 3,
+        "endLine": 176,
+        "endChar": 65
+      },
+      "revId": "e8b609ba5ec33687bf7c9670e43e59ab40ad8a2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cfa885e2_63c5977d",
+        "filename": "recipes/recipe_modules/recipe_autoroller/api.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 296,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-04-15T02:53:50Z",
+      "side": 1,
+      "message": "enumerate?",
+      "range": {
+        "startLine": 296,
+        "startChar": 26,
+        "endLine": 296,
+        "endChar": 53
+      },
+      "revId": "e8b609ba5ec33687bf7c9670e43e59ab40ad8a2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
