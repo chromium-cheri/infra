@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6adde2cf_bf557a3f",
+        "filename": "go/src/infra/tools/git/flagparse.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2017-04-15T02:17:48Z",
+      "side": 1,
+      "message": "when is stopAtUnknown false?",
+      "revId": "96a939634feed6f748a15054089b2007dd214fde",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "489b02d6_70d3173f",
+        "filename": "go/src/infra/tools/git/git.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2017-04-15T02:17:48Z",
+      "side": 1,
+      "message": "this could also be part of the CloneGitArgs... maybe? This seems like a pretty ugly place to put this logic (to me).",
+      "revId": "96a939634feed6f748a15054089b2007dd214fde",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cbfa0557_9961161b",
+        "filename": "go/src/infra/tools/git/git_flag.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2017-04-15T02:17:48Z",
+      "side": 1,
+      "message": "maybe provide an example of why --recurse-submodules is a SolitaryAllowConjoined?",
+      "revId": "96a939634feed6f748a15054089b2007dd214fde",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7cc94906_930aed8f",
+        "filename": "go/src/infra/tools/git/git_flag.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2017-04-15T02:17:48Z",
+      "side": 1,
+      "message": "wdyt about somehow making a CloneArgs have-a GitArgs? Or making GitArgs an interface or something? And then having a single switching function which figures out which subcommand and therefore which GitArgs to handle things (i.e. CloneGitArgs, VersionGitArgs, FetchGitArgs, etc...)\n\nJust so that these sorts of methods don\u0027t all end up on one big struct...",
+      "revId": "96a939634feed6f748a15054089b2007dd214fde",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3c7597f5_082b3f25",
+        "filename": "go/src/infra/tools/git/git_flag_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2017-04-15T02:17:48Z",
+      "side": 1,
+      "message": "yeah this makes me happier (instead of thinking -C\u003dpath is a subcommand)",
+      "revId": "96a939634feed6f748a15054089b2007dd214fde",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
