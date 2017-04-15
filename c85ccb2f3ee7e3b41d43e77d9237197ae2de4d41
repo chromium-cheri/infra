@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4864a764_d35a7181",
+        "filename": "recipes/recipe_modules/recipe_autoroller/test_api.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-04-15T18:42:13Z",
+      "side": 1,
+      "message": "L66 seems to use 4 space indentation for calls?",
+      "range": {
+        "startLine": 76,
+        "startChar": 4,
+        "endLine": 76,
+        "endChar": 6
+      },
+      "revId": "c85ccb2f3ee7e3b41d43e77d9237197ae2de4d41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aad1da83_e74eb707",
+        "filename": "recipes/recipe_modules/recipe_autoroller/test_api.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-04-15T18:42:13Z",
+      "side": 1,
+      "message": "trailing commas",
+      "range": {
+        "startLine": 87,
+        "startChar": 11,
+        "endLine": 87,
+        "endChar": 0
+      },
+      "revId": "c85ccb2f3ee7e3b41d43e77d9237197ae2de4d41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
