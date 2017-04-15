@@ -62,8 +62,6 @@ PROPERTIES = {
 
 
 def RunSteps(api, projects, auth_token, service_account):
-  api.recipe_autoroller.prepare_checkout()
-
   api.luci_config.set_config('basic')
   if not auth_token and service_account:
     auth_token = get_auth_token(api, service_account)

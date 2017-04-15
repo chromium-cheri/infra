@@ -37,7 +37,10 @@ class RecipeAutorollerTestApi(recipe_test_api.RecipeTestApi):
         'rc': 0 if success else 1,
         'output': 'train:\nfoo\nbar\nbaz',
       },
-      'spec': 'api_version: 1\netc: "etc"\n',
+      'spec': {
+        'api_version': 2,
+        'deps': {},
+      },
     }
 
     roll_result = {
