@@ -2,11 +2,14 @@
 # Use of this source code is governed by a BSD-style license that can be
 # found in the LICENSE file.
 
+from datetime import datetime
 import mock
 
 from libs import analysis_status
 from model.flake.flake_swarming_task import FlakeSwarmingTask
+from model.wf_swarming_task import WfSwarmingTask
 from waterfall import swarming_util
+from waterfall import trigger_flake_swarming_task_pipeline
 from waterfall.swarming_task_request import SwarmingTaskRequest
 from waterfall.test import wf_testcase
 from waterfall.trigger_flake_swarming_task_pipeline import (
@@ -64,10 +67,47 @@ class TriggerFlakeSwarmingTaskPipelineTest(wf_testcase.WaterfallTestCase):
     self.UpdateUnitTestConfigSettings(
         config_property='check_flake_settings',
         override_data={'swarming_rerun': {
-                           'iterations_to_rerun': expected_iterations}})
+            'iterations_to_rerun': expected_iterations}})
     self.assertEqual(
         expected_iterations,
         TriggerFlakeSwarmingTaskPipeline()._GetIterationsToRerun())
+
+  @mock.patch.object(trigger_flake_swarming_task_pipeline,
+                     '_IsTaskValid', return_value=False)
+  def testGetHardTimeoutSecondsDefault(self, _):
+    master_name = 'm'
+    builder_name = 'b'
+    build_number = 123
+    step_name = 's'
+
+    self.UpdateUnitTestConfigSettings(
+        config_property='check_flake_settings',
+        override_data={'swarming_rerun': {
+            'per_iteration_timeout_seconds': 60}})
+    self.assertEqual(
+        3 * 60 * 60,
+        TriggerFlakeSwarmingTaskPipeline()._GetHardTimeoutSeconds(
+            master_name, builder_name, build_number, step_name, 100))
+
+  def testGetHardTimeoutSeconds(self):
+    master_name = 'm'
+    builder_name = 'b'
+    build_number = 123
+    step_name = 's'
+    reference_swarming_task = WfSwarmingTask.Create(
+        master_name, builder_name, build_number, step_name)
+    reference_swarming_task.completed_time = datetime(2017, 4, 16, 0, 0, 40)
+    reference_swarming_task.started_time = datetime(2017, 4, 16, 0, 0, 0)
+    reference_swarming_task.tests_statuses = {'1': 1, '2': 1}
+    reference_swarming_task.parameters = {'iterations_to_rerun': 2}
+    reference_swarming_task.put()
+    self.UpdateUnitTestConfigSettings(
+        config_property='check_flake_settings',
+        override_data={'swarming_rerun': {'per_iteration_timeout_seconds': 1}})
+    self.assertEqual(
+        60 * 60,
+        TriggerFlakeSwarmingTaskPipeline()._GetHardTimeoutSeconds(
+            master_name, builder_name, build_number, step_name, 10))
 
   @mock.patch.object(swarming_util, 'ListSwarmingTasksDataByTags',
                      return_value=[{'task_id': '1'}])
@@ -93,33 +133,32 @@ class TriggerFlakeSwarmingTaskPipelineTest(wf_testcase.WaterfallTestCase):
     task.put()
 
     mock_fn.return_value = SwarmingTaskRequest.Deserialize({
-          'expiration_secs': 3600,
-          'name': 'ref_task_request',
-          'parent_task_id': 'pti',
-          'priority': 25,
-          'properties': {
-              'command': 'cmd',
-              'dimensions': [{'key': 'k', 'value': 'v'}],
-              'env': [
-                  {'key': 'a', 'value': '1'},
-                  {'key': 'GTEST_SHARD_INDEX', 'value': '1'},
-                  {'key': 'GTEST_TOTAL_SHARDS', 'value': '5'},
-              ],
-              'execution_timeout_secs': 3600,
-              'extra_args': [
-                  '--flag=value',
-                  '--gtest_filter=d.f',
-                  '--test-launcher-filter-file=path/to/filter/file',
-              ],
-              'grace_period_secs': 30,
-              'idempotent': True,
-              'inputs_ref': {'a': 1},
-              'io_timeout_secs': 1200,
-          },
-          'tags': ['master:m', 'buildername:b', 'name:s'],
-          'user': 'user',
-      })
-
+        'expiration_secs': 60 * 60,
+        'name': 'ref_task_request',
+        'parent_task_id': 'pti',
+        'priority': 25,
+        'properties': {
+            'command': 'cmd',
+            'dimensions': [{'key': 'k', 'value': 'v'}],
+            'env': [
+                {'key': 'a', 'value': '1'},
+                {'key': 'GTEST_SHARD_INDEX', 'value': '1'},
+                {'key': 'GTEST_TOTAL_SHARDS', 'value': '5'},
+            ],
+            'execution_timeout_secs': 60 * 60,
+            'extra_args': [
+                '--flag=value',
+                '--gtest_filter=d.f',
+                '--test-launcher-filter-file=path/to/filter/file',
+            ],
+            'grace_period_secs': 30,
+            'idempotent': True,
+            'inputs_ref': {'a': 1},
+            'io_timeout_secs': 1200,
+        },
+        'tags': ['master:m', 'buildername:b', 'name:s'],
+        'user': 'user',
+    })
 
     new_task_id = flake_pipeline.run(master_name, builder_name, build_number,
                                      step_name, [test_name], iterations)
