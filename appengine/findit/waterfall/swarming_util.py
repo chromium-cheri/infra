@@ -608,3 +608,14 @@ def GetSwarmingBotCounts(dimensions, http_client):
                              bot_counts['dead'] - bot_counts['quarantined'])
 
   return bot_counts
+
+def ParseBuilderTags(task_id, http_client):
+  request = GetSwarmingTaskRequest(task_id, http_client)
+  master, builder = None, None
+  for tag in request.tags:
+    k, v = tag.split(':', 1)
+    if k == 'master':
+      master = v
+    if k == 'builder':
+      builder = v
+  return master, builder, task_id

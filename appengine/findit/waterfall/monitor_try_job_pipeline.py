@@ -24,6 +24,7 @@ from model.flake.flake_try_job_data import FlakeTryJobData
 from model.wf_try_job_data import WfTryJobData
 from waterfall import buildbot
 from waterfall import monitoring
+from waterfall import swarming_util
 from waterfall import waterfall_config
 
 
@@ -432,8 +433,18 @@ class MonitorTryJobPipeline(BasePipeline):
             'Error "%s" occurred. Reason: "%s"' % (error.message,
                                                    error.reason))
     elif build.status == BuildbucketBuild.COMPLETED:
-      try_job_master_name, try_job_builder_name, try_job_build_number = (
-          buildbot.ParseBuildUrl(try_job_data.try_job_url))
+      swarming_task_id = buildbot.GetSwarmingTaskFromUrl(
+          try_job_data.try_job_url)
+
+      if swarming_task_id:
+        # If the try job is swarming backed, get the master and builder from
+        # the swarming task request instead of from the url alone.
+        try_job_master_name, try_job_builder_name, try_job_build_number = (
+            swarming_util.ParseBuilderTags(swarming_task_id,
+                                           HttpClientAppengine()))
+      else:
+        try_job_master_name, try_job_builder_name, try_job_build_number = (
+            buildbot.ParseBuildUrl(try_job_data.try_job_url))
 
       try:
         report = json.loads(buildbot.GetStepLog(

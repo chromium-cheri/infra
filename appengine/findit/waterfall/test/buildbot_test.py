@@ -758,3 +758,12 @@ class BuildBotTest(unittest.TestCase):
     self.assertEqual('log1/nlog2', buildbot.GetStepLog(
         self.master_name, self.builder_name, self.build_number, self.step_name,
         self.http_client))
+
+  def testGetSwarmingTaskFromUrl(self):
+    swarm_url = 'https://luci-milo.appspot.com/swarming/task/3595be5002f4bc10'
+    non_swarm_url = ('https://luci-milo.appspot.com/buildbot/chromium.linux'
+                     '/Linux%20Builder/82087')
+
+    self.assertEqual('3595be5002f4bc10',
+                     buildbot.GetSwarmingTaskFromUrl(swarm_url))
+    self.assertIsNone(buildbot.GetSwarmingTaskFromUrl(non_swarm_url))

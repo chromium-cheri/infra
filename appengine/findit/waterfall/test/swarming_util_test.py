@@ -136,6 +136,66 @@ class SwarmingUtilTest(wf_testcase.WaterfallTestCase):
     self.http_client = SwarmingHttpClient()
     self.logged_http_client = _LoggedHttpClient()
 
+  def testParseBuilderTags(self):
+    task_request_json = {
+        'expiration_secs': 2,
+        'name': 'name',
+        'parent_task_id': 'pti',
+        'priority': 1,
+        'properties': {
+            'command': 'cmd',
+            'dimensions': [{'key': 'd', 'value': 'dv'}],
+            'env': [{'key': 'e', 'value': 'ev'}],
+            'execution_timeout_secs': 4,
+            'extra_args': ['--flag'],
+            'grace_period_secs': 5,
+            'idempotent': True,
+            'inputs_ref': {
+                'isolated': 'i',
+                'isolatedserver': 'is',
+                'namespace': 'ns',
+            },
+            'io_timeout_secs': 3,
+        },
+        'user': 'user',
+        'pubsub_topic': None,
+        'pubsub_auth_token': None,
+        'pubsub_userdata': None,
+        'tags': [
+            'allow_milo:1',
+            'build_address:luci.chromium.try/LUCI linux_chromium_variable/2',
+            'buildbucket_bucket:luci.chromium.try',
+            'buildbucket_build_id:8982050596357305184',
+            'buildbucket_hostname:cr-buildbucket.appspot.com',
+            'buildbucket_template_canary:true',
+            'builder:LUCI linux_chromium_variable',
+            'buildset:patch/rietveld/codereview.chromium.org/2821063002/40001',
+            'cpu:x86-64',
+            'luci_project:chromium',
+            'master:luci.chromium.try',
+            'os:Ubuntu-14.04',
+            'pool:Chrome.LUCI',
+            'priority:30',
+            'recipe_name:chromium_trybot',
+            'recipe_repository:https://repo'
+            'recipe_revision:HEAD',
+            'service_account:none',
+            'user:',
+            'user_agent:cq'
+        ],
+    }
+    task_id = '1'
+    url = ('https://chromium-swarm.appspot.com/'
+           '_ah/api/swarming/v1/task/%s/request' % task_id)
+    self.logged_http_client.SetResponse(
+        'get', url, json.dumps(task_request_json), 200)
+
+    master, builder, build_id = swarming_util.ParseBuilderTags(
+        task_id, self.logged_http_client)
+    self.assertEqual('luci.chromium.try', master)
+    self.assertEqual('LUCI linux_chromium_variable', builder)
+    self.assertEqual('1', build_id)
+
   def testGetSwarmingTaskRequest(self):
     task_request_json = {
         'expiration_secs': 2,

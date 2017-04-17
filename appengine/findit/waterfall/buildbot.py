@@ -18,6 +18,7 @@ import urllib
 import cloudstorage as gcs
 
 from waterfall.build_info import BuildInfo
+from waterfall import swarming_util
 
 import google
 # protobuf and GAE have package name conflict on 'google'.
@@ -36,6 +37,9 @@ _MASTER_URL_PATTERN = re.compile(
 
 _MILO_MASTER_URL_PATTERN = re.compile(
     r'^https?://luci-milo\.appspot\.com/buildbot/([^/]+)(?:/.*)?$')
+
+_MILO_SWARMING_TASK_URL_PATTERN = re.compile(
+    r'^https?://luci-milo\.appspot\.com/swarming/task/([^/]+)(?:/.*)?$')
 
 _BUILD_URL_PATTERN = re.compile(
     r'^%s/([^/]+)/builders/([^/]+)/builds/([\d]+)(?:/.*)?$' %
@@ -159,6 +163,14 @@ def GetMasterNameFromUrl(url):
   if not match:
     return None
   return match.group(1)
+
+
+def GetSwarmingTaskFromUrl(url):
+  swarming_match = _MILO_SWARMING_TASK_URL_PATTERN.match(url)
+  if swarming_match:
+    build_id = swarming_match.groups()[0]
+    return build_id
+  return None
 
 
 def ParseBuildUrl(url):
