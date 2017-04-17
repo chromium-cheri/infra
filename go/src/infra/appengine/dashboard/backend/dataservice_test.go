@@ -59,6 +59,8 @@ var testServiceAnother = &Service{
 	SLA:  "www.another.com",
 }
 
+var now = time.Now().UTC().Truncate(time.Minute)
+
 var testIncs = []ServiceIncident{
 	{
 		ID:       "cqRedAlert",
@@ -67,6 +69,7 @@ var testIncs = []ServiceIncident{
 	{
 		ID:       "cqYellowAlert",
 		Severity: SeverityYellow,
+		EndTime:  now,
 	},
 	{
 		ID:       "monorailRedAlert",
@@ -75,6 +78,7 @@ var testIncs = []ServiceIncident{
 	{
 		ID:       "monorailYellowAlert",
 		Severity: SeverityYellow,
+		EndTime:  now,
 	},
 }
 
@@ -134,26 +138,27 @@ func TestGetServiceIncidents(t *testing.T) {
 
 	datastore.Put(ctx, testServiceAnother)
 
-	// Test with Service that has ServiceIncidents children.
-	want := []ServiceIncident{*testIncOne, *testIncTwo}
-	incidents, err := GetServiceIncidents(ctx, testService.ID)
-	if err != nil {
-		t.Errorf("Expect no errors. Found: %v", err)
+	testCases := []struct {
+		want      []ServiceIncident
+		serviceID string
+		openOnly  bool
+	}{
+		// Test with Service that has ServiceIncidents children.
+		{[]ServiceIncident{*testIncOne, *testIncTwo}, testService.ID, false},
+		// Test with Service that has no ServiceIncidents children.
+		{[]ServiceIncident{}, testServiceAnother.ID, false},
+		// Test with Service for only open ServiceIncidents.
+		{[]ServiceIncident{*testIncOne}, testService.ID, true},
 	}
-	if !reflect.DeepEqual(incidents, want) {
-		t.Errorf("Expected incidents:%v. Found: %v", want, incidents)
+	for i, tc := range testCases {
+		incidents, err := GetServiceIncidents(ctx, tc.serviceID, tc.openOnly)
+		if err != nil {
+			t.Errorf("%d: Expect no errors. Found: %v", i, err)
+		}
+		if !reflect.DeepEqual(incidents, tc.want) {
+			t.Errorf("%d: Expected incidents:%v. Found: %v", i, tc.want, incidents)
+		}
 	}
-
-	// Test with Service that has no ServiceIncidents children.
-	want = []ServiceIncident{}
-	incidents, err = GetServiceIncidents(ctx, testServiceAnother.ID)
-	if err != nil {
-		t.Errorf("Expect no errors. Found: %v", err)
-	}
-	if !reflect.DeepEqual(incidents, want) {
-		t.Errorf("Expected incidents:%v. Found: %v", want, incidents)
-	}
-
 }
 
 func TestGetService(t *testing.T) {
