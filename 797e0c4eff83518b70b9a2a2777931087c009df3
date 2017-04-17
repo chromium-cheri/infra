@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cf330fae_24836f76",
+        "filename": "appengine/findit/crash/findit.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-04-17T18:48:24Z",
+      "side": 0,
+      "message": "If regression is the same, we still start a new analysis?",
+      "range": {
+        "startLine": 210,
+        "startChar": 8,
+        "endLine": 211,
+        "endChar": 76
+      },
+      "revId": "797e0c4eff83518b70b9a2a2777931087c009df3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
