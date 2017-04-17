@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "18d8b6d1_6fd13d8f",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/RELNOTES.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2017-04-17T22:56:36Z",
+      "side": 1,
+      "message": "do you need this section any more? Looks like all of these (except for bugs) are covered in the 2017-04-17 notes.",
+      "revId": "777c4add739a454048765b0a36da1615c58a5db4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
