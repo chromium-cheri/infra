@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "92b9f15a_087f7c86",
+        "filename": "appengine/findit/waterfall/trigger_flake_swarming_task_pipeline.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-04-17T21:23:18Z",
+      "side": 1,
+      "message": "It is indirectly, we use a factor of * 2 since pending_time can fluctuate quite a bit.",
+      "parentUuid": "76186336_295aa891",
+      "range": {
+        "startLine": 60,
+        "startChar": 6,
+        "endLine": 60,
+        "endChar": 15
+      },
+      "revId": "9c3abecaa67248d6d050876bcecd4ce9cc6c95ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "6cae2be0_20ea782e",
         "filename": "appengine/findit/waterfall/trigger_flake_swarming_task_pipeline.py",
         "patchSetId": 2
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "fa0b2685_1dc3cda1",
+        "filename": "appengine/findit/waterfall/trigger_flake_swarming_task_pipeline.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-04-17T21:23:18Z",
+      "side": 1,
+      "message": "we use a factor of * 2 to account for tolerance/pending time. I\u0027ll rename this variable to estimated_execution_time",
+      "parentUuid": "6cae2be0_20ea782e",
+      "range": {
+        "startLine": 66,
+        "startChar": 6,
+        "endLine": 66,
+        "endChar": 27
+      },
+      "revId": "9c3abecaa67248d6d050876bcecd4ce9cc6c95ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d7ce8a47_1f247ac3",
         "filename": "appengine/findit/waterfall/trigger_swarming_task_pipeline.py",
         "patchSetId": 2
@@ -59,6 +107,30 @@
       "writtenOn": "2017-04-17T17:43:24Z",
       "side": 1,
       "message": "Should we move this to config as well?",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 20
+      },
+      "revId": "9c3abecaa67248d6d050876bcecd4ce9cc6c95ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6b16daac_923194f7",
+        "filename": "appengine/findit/waterfall/trigger_swarming_task_pipeline.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-04-17T21:23:18Z",
+      "side": 1,
+      "message": "As discussed in the meeting we want to avoid making this configurable to prevent unintentionally hogging the swarming server.",
+      "parentUuid": "d7ce8a47_1f247ac3",
       "range": {
         "startLine": 12,
         "startChar": 0,
