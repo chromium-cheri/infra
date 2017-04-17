@@ -52,6 +52,24 @@
       "revId": "2206f54700892a760a315def1165d60da7d9ccaf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9ecaa5e2_7259283a",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/elements/som-drawer/som-drawer.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2017-04-17T20:58:28Z",
+      "side": 1,
+      "message": "Done. New demo: https://9147-2d9810f-tainted-zhangtiff-dot-sheriff-o-matic-staging.appspot.com/",
+      "parentUuid": "6ee47ad2_37726b57",
+      "revId": "2206f54700892a760a315def1165d60da7d9ccaf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
