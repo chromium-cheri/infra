@@ -16,6 +16,24 @@
       "revId": "2206f54700892a760a315def1165d60da7d9ccaf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1e17a737_52492582",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/elements/som-drawer/som-drawer.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2017-04-17T20:41:57Z",
+      "side": 1,
+      "message": "Do you mean that the toggle header is a plain cursor? The normal menu items seem to still show as a grabby hand for me. It should b easy for me to add a CSS rule for the header. \n\nUnfortunately, the first click thing is a bug on Polymer\u0027s end. :/ https://github.com/PolymerElements/paper-menu/issues/88\n\nI could try to make a PR to fix this if we want to stick with paper-menus. Or we could do something else. I think this is probably a more annoying bug than the \"selecting the first item in the help menu\" when toggling bug that I originally was trying to get rid of haha.",
+      "parentUuid": "57db482e_9d853fc6",
+      "revId": "2206f54700892a760a315def1165d60da7d9ccaf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
