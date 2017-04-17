@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "e03c6bcd_4aa62573",
+        "filename": "appengine/findit/handlers/test/check_reverted_cls_test.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 329,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-04-17T18:32:08Z",
+      "side": 1,
+      "message": "The invocation of _GetRevertCLData was not tested. We may mock it to return some data as well.",
+      "range": {
+        "startLine": 329,
+        "startChar": 6,
+        "endLine": 329,
+        "endChar": 13
+      },
+      "revId": "86f7d388ec5c3954dd8e8bd1aefcacf2894fe9cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e5160e04_48e73915",
         "filename": "appengine/findit/handlers/test/check_reverted_cls_test.py",
         "patchSetId": 1
