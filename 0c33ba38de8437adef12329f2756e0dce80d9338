@@ -16,6 +16,24 @@
       "revId": "0c33ba38de8437adef12329f2756e0dce80d9338",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ae38334f_d773d7b4",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/cron.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2017-04-17T21:35:11Z",
+      "side": 1,
+      "message": "https://sheriff-o-matic.appspot.com/admin/settings/tree says Android tree has multiple Alert Streams, so IIUC the client will request them separately and merge them client-side. Agree this should probably be done server-side but that\u0027s orthogonal.",
+      "parentUuid": "77c2a1cf_36ba6384",
+      "revId": "0c33ba38de8437adef12329f2756e0dce80d9338",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
