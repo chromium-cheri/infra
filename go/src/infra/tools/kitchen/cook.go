@@ -5,7 +5,6 @@
 package main
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 	"io/ioutil"
@@ -14,6 +13,8 @@ import (
 	"path/filepath"
 	"strings"
 
+	"github.com/golang/protobuf/jsonpb"
+	"github.com/golang/protobuf/proto"
 	"github.com/maruel/subcommands"
 	"golang.org/x/net/context"
 
@@ -27,6 +28,7 @@ import (
 
 	"infra/tools/kitchen/migration"
 	"infra/tools/kitchen/proto"
+	"infra/tools/kitchen/third_party/recipe_engine"
 )
 
 // BootstrapStepName is the name of kitchen's step where it makes preparations
@@ -36,16 +38,14 @@ const BootstrapStepName = "recipe bootstrap"
 // cmdCook checks out a repository at a revision and runs a recipe.
 var cmdCook = &subcommands.Command{
 	UsageLine: "cook -repository <repository URL> -recipe <recipe>",
-	ShortDesc: "bootstraps a swarmbucket job.",
-	LongDesc:  "Bootstraps a swarmbucket job.",
+	ShortDesc: "bootstraps a LUCI job.",
+	LongDesc:  "Bootstraps a LUCI job.",
 	CommandRun: func() subcommands.CommandRun {
 		var c cookRun
 
 		// Initialize our AnnotationFlags operational argument.
 		c.rr.opArgs.AnnotationFlags = &recipe_engine.Arguments_AnnotationFlags{}
-		c.rr.opArgs.EngineFlags = &recipe_engine.Arguments_EngineFlags{
-			UseResultProto: true,
-		}
+		c.rr.opArgs.EngineFlags = &recipe_engine.Arguments_EngineFlags{}
 
 		fs := &c.Flags
 		fs.Var(&c.mode,
@@ -62,7 +62,7 @@ var cmdCook = &subcommands.Command{
 		fs.StringVar(
 			&c.Revision,
 			"revision",
-			"",
+			"HEAD",
 			"Revison of the recipe to run (if -repository is specified). It can be HEAD, a commit hash or a fully-qualified "+
 				"ref. (defaults to HEAD)")
 
@@ -109,10 +109,10 @@ var cmdCook = &subcommands.Command{
 			"A file containing a JSON string of properties. Mutually exclusive with -properties.")
 
 		fs.StringVar(
-			&c.rr.outputResultJSONFile,
+			&c.OutputResultJSONPath,
 			"output-result-json",
 			"",
-			"The file to write the JSON serialized returned value of the recipe to")
+			"The file to write the result to as a JSONPB-formatted CookResult proto message")
 
 		fs.StringVar(
 			&c.CacheDir,
@@ -149,6 +149,8 @@ type cookRun struct {
 	CacheDir       string
 	TempDir        string
 
+	OutputResultJSONPath string
+
 	mode   cookModeFlag
 	rr     recipeRun
 	logdog cookLogDogParams
@@ -157,7 +159,7 @@ type cookRun struct {
 // normalizeFlags validates and normalizes flags.
 func (c *cookRun) normalizeFlags(env environ.Env) error {
 	if c.mode.cookMode == nil {
-		return userError("missing mode (-mode)")
+		return inputError("missing mode (-mode)")
 	}
 
 	// Adjust some flags according to the chosen mode.
@@ -166,29 +168,37 @@ func (c *cookRun) normalizeFlags(env environ.Env) error {
 	}
 
 	if c.rr.workDir == "" {
-		return userError("-workdir is required")
+		return inputError("-workdir is required")
 	}
 
 	if c.RepositoryURL != "" && c.Revision == "" {
 		c.Revision = "HEAD"
 	} else if c.RepositoryURL == "" && c.Revision != "" {
-		return userError("if -repository is unspecified -revision must also be unspecified.")
+		return inputError("if -repository is unspecified -revision must also be unspecified.")
 	}
 
 	if c.RepositoryURL != "" && !validRevisionRe.MatchString(c.Revision) {
-		return fmt.Errorf("invalid revision %q", c.Revision)
+		return inputError("invalid revision %q", c.Revision)
 	}
 
 	if c.CheckoutDir == "" {
-		return fmt.Errorf("empty -checkout-dir")
+		return inputError("empty -checkout-dir")
+	}
+	switch st, err := os.Stat(c.CheckoutDir); {
+	case os.IsNotExist(err) && c.RepositoryURL == "":
+		return inputError("-repository not specified and -checkout-dir doesn't exist")
+	case !os.IsNotExist(err) && err != nil:
+		return err
+	case err == nil && !st.IsDir():
+		return inputError("--checkout-dir is not a directory")
 	}
 
 	if c.rr.recipeName == "" {
-		return userError("-recipe is required")
+		return inputError("-recipe is required")
 	}
 
 	if c.Properties != "" && c.PropertiesFile != "" {
-		return userError("only one of -properties or -properties-file is allowed")
+		return inputError("only one of -properties or -properties-file is allowed")
 	}
 
 	// If LogDog is enabled, all required LogDog flags must be supplied.
@@ -238,57 +248,46 @@ func (c *cookRun) normalizeFlags(env environ.Env) error {
 		}
 	}
 
+	c.OutputResultJSONPath = filepath.FromSlash(c.OutputResultJSONPath)
 	return nil
 }
 
-// ensureAndRun ensures that we have recipes (according to -repository,
-// -revision and -checkout-dir), and then runs them.
-func (c *cookRun) ensureAndRun(ctx context.Context, env environ.Env) (recipeExitCode int, err error) {
-	// Build both exported (env) PATH and local process PATH.
-	if len(c.PrefixPathENV) > 0 {
-		currentPATH, _ := env.Get("PATH")
+// ensureAndRunRecipe ensures that we have the recipe (according to -repository,
+// -revision and -checkout-dir), runs it and returns results.
+func (c *cookRun) ensureAndRunRecipe(ctx context.Context, env environ.Env) *kitchen.CookResult {
+	result := &kitchen.CookResult{}
 
-		allPATH := make([]string, 0, len(c.PrefixPathENV)+1)
-		allPATH = append(allPATH, c.PrefixPathENV...)
-		if len(currentPATH) > 0 {
-			allPATH = append(allPATH, currentPATH)
+	fail := func(err error) *kitchen.CookResult {
+		if err == nil {
+			panic("do not call fail with nil err")
 		}
-
-		fullPATH := strings.Join(allPATH, string(os.PathListSeparator))
-		env.Set("PATH", fullPATH)
-		if err = os.Setenv("PATH", fullPATH); err != nil {
-			return 0, errors.Annotate(err).Reason("failed to update process PATH").Err()
+		if result.KitchenError != nil {
+			panic("bug! forgot to return the result on previous error")
 		}
+		result.KitchenError = kitchenError(err)
+		return result
 	}
 
 	if c.RepositoryURL == "" {
-		switch st, err := os.Stat(c.CheckoutDir); {
-		case os.IsNotExist(err):
-			return 0, userError("-repository not specified and -checkout-dir doesn't exist")
-		case err != nil:
-			return 0, errors.Annotate(err).Reason("could not stat -checkout-dir").Err()
-		case !st.IsDir():
-			return 0, userError("-checkout-dir is not a directory")
-		}
-
+		// The ready-to-run recipe is already present on the file system.
 		recipesPath, err := exec.LookPath(filepath.Join(c.CheckoutDir, "recipes"))
 		if err != nil {
-			return 0, errors.Annotate(err).Reason("could not find bundled recipes").Err()
+			return fail(errors.Annotate(err).Reason("could not find bundled recipes").Err())
 		}
 		c.rr.cmdPrefix = []string{recipesPath}
 	} else {
-		// Fetch the repo.
+		// Fetch the recipe.
 		if err := checkoutRepository(ctx, c.CheckoutDir, c.RepositoryURL, c.Revision); err != nil {
-			return 0, errors.Annotate(err).Reason("could not checkout %(repo)q at %(rev)q to %(path)q").
+			return fail(errors.Annotate(err).Reason("could not checkout %(repo)q at %(rev)q to %(path)q").
 				D("repo", c.RepositoryURL).
 				D("rev", c.Revision).
 				D("path", c.CheckoutDir).
-				Err()
+				Err())
 		}
 		// Read the path to the recipes.py within the fetched repo.
 		recipesPath, err := getRecipesPath(c.CheckoutDir)
 		if err != nil {
-			return 0, errors.Annotate(err).Reason("could not recipes.cfg").Err()
+			return fail(errors.Annotate(err).Reason("could not read recipes.cfg").Err())
 		}
 		c.rr.cmdPrefix = []string{
 			"python",
@@ -297,39 +296,66 @@ func (c *cookRun) ensureAndRun(ctx context.Context, env environ.Env) (recipeExit
 	}
 
 	// Setup our working directory.
+	var err error
 	c.rr.workDir, err = prepareRecipeRunWorkDir(c.rr.workDir)
 	if err != nil {
-		return 0, errors.Annotate(err).Reason("failed to prepare workdir").Err()
+		return fail(errors.Annotate(err).Reason("failed to prepare workdir").Err())
 	}
 
-	env.Set("PYTHONPATH", strings.Join(c.PythonPaths, string(os.PathListSeparator)))
+	// Tell the recipe to write the result protobuf message to a file and read
+	// it below.
+	c.rr.opArgs.EngineFlags.UseResultProto = true
+	c.rr.outputResultJSONFile = filepath.Join(c.TempDir, "recipe-result.json")
 
-	// Tell subproceses to use Kitchen's temp dir.
-	env.Set("TEMPDIR", c.TempDir)
-	env.Set("TMPDIR", c.TempDir)
-	env.Set("MAC_CHROMIUM_TMPDIR", c.TempDir)
-
-	// Bootstrap through LogDog Butler?
+	rv := 0
 	if c.logdog.active() {
-		return c.runWithLogdogButler(ctx, &c.rr, env)
+		rv, result.Build, err = c.runWithLogdogButler(ctx, &c.rr, env)
+		if err != nil {
+			return fail(errors.Annotate(err).Reason("failed to run recipe").Err())
+		}
+	} else {
+		// This code is reachable only in buildbot mode.
+		recipeCmd, err := c.rr.command(ctx, filepath.Join(c.TempDir, "rr"), env)
+		if err != nil {
+			return fail(errors.Annotate(err).Reason("failed to build recipe command").Err())
+		}
+		printCommand(ctx, recipeCmd)
+
+		recipeCmd.Stdout = os.Stdout
+		recipeCmd.Stderr = os.Stderr
+
+		err = recipeCmd.Run()
+		var hasRV bool
+		rv, hasRV = exitcode.Get(err)
+		if !hasRV {
+			return fail(errors.Annotate(err).Reason("failed to run recipe").Err())
+		}
 	}
+	result.RecipeExitCode = &kitchen.OptionalInt32{Value: int32(rv)}
 
-	// This code is reachable only in buildbot mode.
-
-	recipeCmd, err := c.rr.command(ctx, filepath.Join(c.TempDir, "rr"), env)
+	// Now read the recipe result file.
+	recipeResultFile, err := os.Open(c.rr.outputResultJSONFile)
 	if err != nil {
-		return 0, fmt.Errorf("failed to build recipe command: %s", err)
+		// The recipe result file must exist and be readable.
+		// If it is not, it is a fatal error.
+		return fail(errors.Annotate(err).Reason("could not read recipe result file at %(path)q").
+			D("path", c.rr.outputResultJSONFile).
+			Err())
 	}
-	printCommand(ctx, recipeCmd)
-
-	recipeCmd.Stdout = os.Stdout
-	recipeCmd.Stderr = os.Stderr
-
-	err = recipeCmd.Run()
-	if rv, has := exitcode.Get(err); has {
-		return rv, nil
+	defer recipeResultFile.Close()
+	result.RecipeResult = &recipe_engine.Result{}
+	if err := jsonpb.Unmarshal(recipeResultFile, result.RecipeResult); err != nil {
+		return fail(errors.Annotate(err).Reason("could not parse recipe result").Err())
 	}
-	return 0, fmt.Errorf("failed to run recipe: %s", err)
+
+	// TODO(nodir): verify consistency between result.Build and result.RecipeResult.
+
+	if result.RecipeResult.GetFailure() != nil && result.RecipeResult.GetFailure().GetFailure() == nil {
+		// The recipe run has failed and the failure type is not step failure.
+		return fail(fmt.Errorf("recipe infra failure: %s", result.RecipeResult.GetFailure().HumanReason))
+	}
+
+	return result
 }
 
 // pathModuleProperties returns properties for the "recipe_engine/path" module.
@@ -381,7 +407,7 @@ func (c *cookRun) prepareProperties(env environ.Env) (map[string]interface{}, er
 	}
 	for _, p := range rejectProperties {
 		if _, ok := props[p]; ok {
-			return nil, userError("%s property must not be set", p)
+			return nil, inputError("%s property must not be set", p)
 		}
 	}
 
@@ -413,41 +439,59 @@ func (c *cookRun) prepareProperties(env environ.Env) (map[string]interface{}, er
 	return props, nil
 }
 
-func (c *cookRun) Run(a subcommands.Application, args []string, env subcommands.Env) (exitCode int) {
+func (c *cookRun) Run(a subcommands.Application, args []string, env subcommands.Env) int {
+	// The first thing we do is write a result file in case we crash or get killed.
+	// Note that this code is not reachable is subcommands package could not
+	// parse flags.
+	result := &kitchen.CookResult{
+		KitchenError: &kitchen.KitchenError{
+			Type: kitchen.KitchenError_INTERNAL_ERROR,
+			Text: "kitchen crashed or got killed",
+		},
+	}
+	if err := c.flushResult(result); err != nil {
+		fmt.Fprintln(os.Stderr, err)
+		return 1
+	}
 	ctx := cli.GetContext(a, c, env)
 	sysEnv := environ.System()
 
-	// Process flags.
-	if len(args) != 0 {
-		fmt.Fprintf(os.Stderr, "unexpected arguments: %v", args)
-		return 1
-	}
-	if err := c.normalizeFlags(sysEnv); err != nil {
-		fmt.Fprintln(os.Stderr, err.Error())
-		fmt.Fprintln(os.Stderr, "for usage run: kitchen cook -help")
+	result = c.run(ctx, args, sysEnv)
+	fmt.Println(strings.Repeat("-", 35), "RESULTS", strings.Repeat("-", 36))
+	proto.MarshalText(os.Stdout, result)
+	fmt.Println(strings.Repeat("-", 80))
+
+	if err := c.flushResult(result); err != nil {
+		fmt.Fprintf(os.Stderr, "could not flush result to a file: %s\n", err)
 		return 1
 	}
 
-	rc, err := getReturnCode(c.runErr(ctx, args, sysEnv))
-	switch {
-	case errors.Unwrap(err) == context.Canceled:
-		log.Warningf(ctx, "Process was cancelled.")
-	case err != nil:
-		if userError, ok := errors.Unwrap(err).(UserError); ok {
-			fmt.Fprintln(os.Stderr, string(userError))
-		} else {
-			logAnnotatedErr(ctx, err)
-		}
+	if result.KitchenError != nil {
+		fmt.Fprintln(os.Stderr, "run failed because of the kitchen error")
+		return 1
 	}
-	return rc
+	return 0
 }
 
-func (c *cookRun) runErr(ctx context.Context, args []string, env environ.Env) error {
+// run runs the cook subcommmand and returns cook result.
+func (c *cookRun) run(ctx context.Context, args []string, env environ.Env) *kitchen.CookResult {
+	fail := func(err error) *kitchen.CookResult {
+		return &kitchen.CookResult{KitchenError: kitchenError(err)}
+	}
+
+	// Process input.
+	if _, err := os.Getwd(); err != nil {
+		return fail(inputError("failed to resolve CWD: %s", err))
+	}
+	if err := c.normalizeFlags(env); err != nil {
+		return fail(err)
+	}
+
 	// initialize temp dir.
 	if c.TempDir == "" {
 		tdir, err := ioutil.TempDir("", "kitchen")
 		if err != nil {
-			return errors.Annotate(err).Reason("failed to create temporary directory").Err()
+			return fail(errors.Annotate(err).Reason("failed to create temporary directory").Err())
 		}
 		c.TempDir = tdir
 		defer func() {
@@ -457,18 +501,19 @@ func (c *cookRun) runErr(ctx context.Context, args []string, env environ.Env) er
 		}()
 	}
 
-	props, err := c.prepareProperties(env)
-	if err != nil {
-		return err
+	// Prepare recipe properties. Print them too.
+	var err error
+	if c.rr.properties, err = c.prepareProperties(env); err != nil {
+		return fail(err)
 	}
-	propsJSON, err := json.MarshalIndent(props, "", "  ")
+	propsJSON, err := json.MarshalIndent(c.rr.properties, "", "  ")
 	if err != nil {
-		return errors.Annotate(err).Reason("could not marshal properties to JSON").Err()
+		return fail(errors.Annotate(err).Reason("could not marshal properties to JSON").Err())
 	}
 	log.Infof(ctx, "using properties:\n%s", propsJSON)
 
 	// If we're not using LogDog, send out annotations.
-	bootstrapSuccess := true
+	bootstrapSuccess := false
 	if c.logdog.shouldEmitAnnotations() {
 		// This code is reachable only in buildbot mode.
 
@@ -487,104 +532,106 @@ func (c *cookRun) runErr(ctx context.Context, args []string, env environ.Env) er
 			}
 		}()
 
-		for k, v := range props {
+		for k, v := range c.rr.properties {
 			// Order is not stable, but that is okay.
 			jv, err := json.Marshal(v)
 			if err != nil {
-				return errors.Annotate(err).Err()
+				return fail(errors.Annotate(err).Err())
 			}
 			annotate("SET_BUILD_PROPERTY", k, string(jv))
 		}
 	}
-	c.rr.properties = props
+
+	c.updateEnv(env)
+	// Make kitchen use the new $PATH too.
+	// In practice, we do it so that kitchen uses the installed git wrapper.
+	path, _ := env.Get("PATH")
+	if err := os.Setenv("PATH", path); err != nil {
+		return fail(errors.Annotate(err).Reason("failed to update process PATH").Err())
+	}
 
 	// Run the recipe.
-	recipeExitCode, err := c.ensureAndRun(ctx, env)
-	if err != nil {
-		bootstrapSuccess = false
-		return err
-	}
-	return returnCodeError(recipeExitCode)
+	result := c.ensureAndRunRecipe(ctx, env)
+	bootstrapSuccess = result.KitchenError == nil
+	return result
 }
 
-// unmarshalJSONWithNumber unmarshals JSON, where numbers are unmarshaled as
-// json.Number.
-func unmarshalJSONWithNumber(data []byte, dest interface{}) error {
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.UseNumber()
-	return decoder.Decode(dest)
+// flushResult writes the result to c.OutputResultJSOPath file
+// if the path is specified.
+func (c *cookRun) flushResult(result *kitchen.CookResult) (err error) {
+	if c.OutputResultJSONPath == "" {
+		return nil
+	}
+
+	defer func() {
+		if err != nil {
+			err = errors.Annotate(err).Reason("could not write result file at %(path)q").
+				D("path", c.OutputResultJSONPath).
+				Err()
+		}
+	}()
+
+	f, err := os.Create(c.OutputResultJSONPath)
+	if err != nil {
+		return err
+	}
+	defer func() {
+		err = f.Close()
+		if err != nil {
+			err = errors.Annotate(err).Reason("could not close file").Err()
+		}
+	}()
+	m := jsonpb.Marshaler{EmitDefaults: true}
+	return m.Marshal(f, result)
+}
+
+// updateEnv updates $PATH, $PYTHONPATH and temp path env variables in env.
+func (c *cookRun) updateEnv(env environ.Env) {
+	addPaths := func(key string, paths []string) {
+		if len(paths) == 0 {
+			return
+		}
+		cur, _ := env.Get(key)
+		all := make([]string, 0, len(paths)+1)
+		all = append(all, paths...)
+		if len(cur) > 0 {
+			all = append(all, cur)
+		}
+		env.Set(key, strings.Join(all, string(os.PathListSeparator)))
+	}
+
+	addPaths("PATH", c.PrefixPathENV)
+	addPaths("PYTHONPATH", c.PythonPaths)
+
+	// Tell subprocesses to use Kitchen's temp dir.
+	if c.TempDir == "" {
+		// It should have been initialized in c.run.
+		panic("TempDir was not initialzied earlier")
+	}
+	for _, v := range []string{"TEMPDIR", "TMPDIR", "TEMP", "TMP", "MAC_CHROMIUM_TMPDIR"} {
+		env.Set(v, c.TempDir)
+	}
 }
 
 func parseProperties(properties, propertiesFile string) (result map[string]interface{}, err error) {
 	if properties != "" {
 		err = unmarshalJSONWithNumber([]byte(properties), &result)
 		if err != nil {
-			err = userError("could not parse properties %s\n%s", properties, err)
+			err = inputError("could not parse properties %s\n%s", properties, err)
 		}
 		return
 	}
 	if propertiesFile != "" {
 		b, err := ioutil.ReadFile(propertiesFile)
 		if err != nil {
-			err = userError("could not read properties file %s\n%s", propertiesFile, err)
+			err = inputError("could not read properties file %s\n%s", propertiesFile, err)
 			return nil, err
 		}
 		err = unmarshalJSONWithNumber(b, &result)
 		if err != nil {
-			err = userError("could not parse JSON from file %s\n%s\n%s",
+			err = inputError("could not parse JSON from file %s\n%s\n%s",
 				propertiesFile, b, err)
 		}
 	}
 	return
-}
-
-// printCommand prints cmd description to stdout and that it will be ran.
-// panics if cannot read current directory or cannot make a command's current
-// directory absolute.
-func printCommand(ctx context.Context, cmd *exec.Cmd) {
-	log.Infof(ctx, "running %q", cmd.Args)
-	log.Infof(ctx, "command path: %s", cmd.Path)
-
-	cd := cmd.Dir
-	if cd == "" {
-		var err error
-		cd, err = os.Getwd()
-		if err != nil {
-			fmt.Fprintf(os.Stderr, "could not read working directory: %s\n", err)
-			cd = ""
-		}
-	}
-	if cd != "" {
-		abs, err := filepath.Abs(cd)
-		if err != nil {
-			fmt.Fprintf(os.Stderr, "could not make path %q absolute: %s\n", cd, err)
-		} else {
-			log.Infof(ctx, "current directory: %s", abs)
-		}
-	}
-
-	log.Infof(ctx, "env:\n%s", strings.Join(cmd.Env, "\n"))
-}
-
-// returnCodeError is a special error type that contains a process return code.
-type returnCodeError int
-
-func (err returnCodeError) Error() string { return fmt.Sprintf("return code: %d", err) }
-
-// getReturnCode returns a return code value for a given error. It handles the
-// returnCodeError type specially, returning its integer value verbatim.
-//
-// The error returned by getReturnCode is the same as the input error, unless
-// the input error was a zero return code, in which case it will be nil.
-func getReturnCode(err error) (int, error) {
-	if err == nil {
-		return 0, nil
-	}
-	if rc, ok := errors.Unwrap(err).(returnCodeError); ok {
-		if rc == 0 {
-			return 0, nil
-		}
-		return int(rc), err
-	}
-	return 1, err
 }
