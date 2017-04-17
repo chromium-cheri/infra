@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "763a207a_574038a7",
+        "filename": "go/src/infra/tools/kitchen/cook.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 272,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-04-17T22:53:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2cd8e744_88e3467d",
+      "revId": "280f429d7761ba140fa564ede547345745edb098",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b67f900a_6024c461",
         "filename": "go/src/infra/tools/kitchen/cook.go",
         "patchSetId": 6
@@ -33,6 +51,24 @@
       "revId": "280f429d7761ba140fa564ede547345745edb098",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e376d6a1_afc34d65",
+        "filename": "go/src/infra/tools/kitchen/cook.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 338,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-04-17T22:53:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b67f900a_6024c461",
+      "revId": "280f429d7761ba140fa564ede547345745edb098",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "3a468893_8d646180",
+        "filename": "go/src/infra/tools/kitchen/cook.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 343,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-04-17T22:53:33Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "58949b89_30ac0e35",
+      "revId": "280f429d7761ba140fa564ede547345745edb098",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d979f5bb_7c0d4a13",
         "filename": "go/src/infra/tools/kitchen/cook.go",
         "patchSetId": 6
@@ -64,6 +118,24 @@
       "writtenOn": "2017-04-12T03:47:21Z",
       "side": 1,
       "message": "not sure if you need to double-check... GetFailure().GetFailure() should be enough, right?\n\n(also that\u0027s ridiculous)",
+      "revId": "280f429d7761ba140fa564ede547345745edb098",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b157de85_9a3e65de",
+        "filename": "go/src/infra/tools/kitchen/cook.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 386,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-04-17T22:53:33Z",
+      "side": 1,
+      "message": "i need two cases here\n1) it is a success\n2) it is a failure of type step_failure.\nThus ||. I am not sure what you suggest would cover both cases",
+      "parentUuid": "d979f5bb_7c0d4a13",
       "revId": "280f429d7761ba140fa564ede547345745edb098",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
