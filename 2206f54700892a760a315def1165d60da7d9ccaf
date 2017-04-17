@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "57db482e_9d853fc6",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/elements/som-drawer/som-drawer.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1148599
+      },
+      "writtenOn": "2017-04-17T20:34:20Z",
+      "side": 1,
+      "message": "The cursor is just a plain cursor on the menu right now, which is somewhat of a regression. It\u0027s kinda ok, but I\u0027d prefer to have it be a grabby hand.\n\nAlso, The expand/collapse icon is bugged out on the first click.",
+      "revId": "2206f54700892a760a315def1165d60da7d9ccaf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
