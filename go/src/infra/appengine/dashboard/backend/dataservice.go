@@ -19,9 +19,9 @@ type Severity int
 
 const (
 	// SeverityRed represents paging alerts.
-	SeverityRed Severity = 1
+	SeverityRed Severity = 0
 	// SeverityYellow represents email alerts.
-	SeverityYellow Severity = 2
+	SeverityYellow Severity = 1
 )
 
 var (
@@ -72,9 +72,12 @@ func GetIncident(c context.Context, id string, serviceID string) (*ServiceIncide
 //
 // It returns (incidents, nil) on success or (nil, err) on datastore errors.
 // If no incidents for the service were found, incidents will be empty.
-func GetServiceIncidents(c context.Context, serviceID string) ([]ServiceIncident, error) {
+func GetServiceIncidents(c context.Context, serviceID string, openOnly bool) ([]ServiceIncident, error) {
 	serviceKey := datastore.NewKey(c, "Service", serviceID, 0, nil)
 	query := datastore.NewQuery("ServiceIncident").Ancestor(serviceKey)
+	if openOnly {
+		query = query.Eq("EndTime", time.Time{})
+	}
 	incidents := []ServiceIncident{}
 	if err := datastore.GetAll(c, query, &incidents); err != nil {
 		logging.Errorf(
