@@ -46,6 +46,30 @@
       "revId": "f329312b87fe34e31aef54b2ce59a26e1ab8ecb1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3dae273f_379b086e",
+        "filename": "appengine/findit/waterfall/trigger_flake_swarming_task_pipeline.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-04-17T22:32:53Z",
+      "side": 1,
+      "message": "Can you point me to the code that set and read iterations_to_rerun from the Swarming tasks on Waterfall?\n\nBy \"Swarming tasks on Waterfall\", I meant those triggered and run by the Waterfall buildbots (the reference_task above), not those Swarming reruns by Findit to deflake Waterfall test failures.\n\n+chanli what do you think on this?",
+      "parentUuid": "5e6a8e9a_741391c3",
+      "range": {
+        "startLine": 68,
+        "startChar": 56,
+        "endLine": 68,
+        "endChar": 75
+      },
+      "revId": "f329312b87fe34e31aef54b2ce59a26e1ab8ecb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
