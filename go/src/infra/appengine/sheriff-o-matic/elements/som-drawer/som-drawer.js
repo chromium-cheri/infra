@@ -54,10 +54,6 @@
         computed: '_computeTroopers(_trooperRotations)',
         value: null,
       },
-      _treeOpen: {
-        type: Boolean,
-        value: true,
-      },
       _treeIcon: {
         type: String,
         value: 'icons:unfold-less'
@@ -225,13 +221,8 @@
     },
 
     toggleTree: function() {
-      this._treeOpen = !this._treeOpen;
-      this._treeIcon = this._treeOpen ? 'icons:unfold-less' : 'icons:unfold-more';
-      // FIXME: There's a bug where toggling the tree list focuses the next item
-      // in the help menu. I can't figure out how to non-hackily make that
-      // happen. You could do something like
-      // this.$.menu.children[0].children[2].removeAttribute('focused')
-      // but that seems hacky to me :/
+      let opened = this.$.treeMenu.opened;
+      this._treeIcon = opened ? 'icons:unfold-more' : 'icons:unfold-less';
     },
   });
 })();
