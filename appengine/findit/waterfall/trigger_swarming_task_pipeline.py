@@ -9,6 +9,9 @@ from waterfall.trigger_base_swarming_task_pipeline import (
     TriggerBaseSwarmingTaskPipeline)
 
 
+_MAX_TIMEOUT_SECONDS = 60 * 60  # 1 hour.
+
+
 class TriggerSwarmingTaskPipeline(TriggerBaseSwarmingTaskPipeline):
   """A pipeline to trigger a Swarming task to re-run selected tests of a step.
 
@@ -33,6 +36,9 @@ class TriggerSwarmingTaskPipeline(TriggerBaseSwarmingTaskPipeline):
 
   def _GetIterationsToRerun(self):
     return waterfall_config.GetSwarmingSettings().get('iterations_to_rerun')
+
+  def _GetHardTimeoutSeconds(self, *_):
+    return _MAX_TIMEOUT_SECONDS
 
   def _OnTaskTriggered(self):  # pragma: no cover.
     monitoring.swarming_tasks.increment(

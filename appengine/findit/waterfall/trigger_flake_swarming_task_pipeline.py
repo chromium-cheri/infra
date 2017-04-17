@@ -3,10 +3,17 @@
 # found in the LICENSE file.
 
 from model.flake.flake_swarming_task import FlakeSwarmingTask
+from model.wf_swarming_task import WfSwarmingTask
 from waterfall import monitoring
 from waterfall import waterfall_config
 from waterfall.trigger_base_swarming_task_pipeline import(
     TriggerBaseSwarmingTaskPipeline)
+
+
+def _IsTaskValid(swarming_task):
+  return (swarming_task and not swarming_task.error and
+          swarming_task.started_time and swarming_task.completed_time and
+          swarming_task.tests_statuses)
 
 
 class TriggerFlakeSwarmingTaskPipeline(TriggerBaseSwarmingTaskPipeline):
@@ -40,6 +47,30 @@ class TriggerFlakeSwarmingTaskPipeline(TriggerBaseSwarmingTaskPipeline):
     flake_settings = waterfall_config.GetCheckFlakeSettings()
     swarming_rerun_settings = flake_settings.get('swarming_rerun', {})
     return swarming_rerun_settings.get('iterations_to_rerun', 100)
+
+  def _GetHardTimeoutSeconds(self, master_name, builder_name, build_number,
+                             step_name, iterations_to_rerun):
+    flake_settings = waterfall_config.GetCheckFlakeSettings()
+    flake_swarming_settings = flake_settings.get('swarming_rerun', {})
+    max_timeout_hours = flake_swarming_settings.get('max_timeout_hours', 2)
+    reference_task = WfSwarmingTask.Get(
+        master_name, builder_name, build_number, step_name)
+
+    if _IsTaskValid(reference_task):
+      timedelta = reference_task.completed_time - reference_task.started_time
+      execution_time = timedelta.total_seconds()
+      number_of_tests = len(reference_task.tests_statuses)
+      number_of_iterations = reference_task.parameters['iterations_to_rerun']
+      time_per_test_per_iteration = (
+          execution_time / (number_of_iterations * number_of_tests))
+      estimated_time_needed = time_per_test_per_iteration * iterations_to_rerun
+    else:
+      # Use default settings if the reference task is unavailable or malformed.
+      estimated_time_needed = flake_swarming_settings.get(
+          'default_per_iteration_timeout_seconds', 60) * iterations_to_rerun
+
+    return min(max(estimated_time_needed * 2, 60 * 60),
+               60 * 60 * max_timeout_hours)
 
   def _OnTaskTriggered(self):  # pragma: no cover.
     monitoring.swarming_tasks.increment(
