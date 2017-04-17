@@ -20,12 +20,14 @@ import (
 	"infra/appengine/dashboard/backend"
 )
 
+var serviceIDs = []string{"monorail"}
+
 var templateBundle = &templates.Bundle{
 	Loader:    templates.FileSystemLoader("templates"),
 	DebugMode: info.IsDevAppServer,
 	FuncMap: template.FuncMap{
 		"fmtDate": func(date time.Time) string {
-			return date.Format("01-02-2006")
+			return date.Format("1-02-2006")
 		},
 	},
 }
@@ -51,7 +53,7 @@ func init() {
 // TemplateService bundles a backend.Service with its backend.ServiceIncident children.
 type TemplateService struct {
 	Service   *backend.Service
-	Incidents *[]backend.ServiceIncident
+	Incidents []backend.ServiceIncident
 }
 
 func dashboard(ctx *router.Context) {
@@ -61,23 +63,30 @@ func dashboard(ctx *router.Context) {
 	for i := 0; i < 7; i++ {
 		dates = append(dates, time.Now().AddDate(0, 0, -i))
 	}
-
-	monorail, err := backend.GetService(c, "monorail")
-	if err != nil {
-		http.Error(w, "Failed to query datastore, see logs", http.StatusInternalServerError)
-		return
+	var Services []TemplateService
+	var NonSLAServices []TemplateService
+	for _, id := range serviceIDs {
+		service, err := backend.GetService(c, id)
+		if err != nil {
+			http.Error(w, "Failed to query datastore for service, see logs", http.StatusInternalServerError)
+			return
+		}
+		incidents, err := backend.GetServiceIncidents(c, id)
+		if err != nil {
+			http.Error(w, "Failed to query datastore for incidents, see logs", http.StatusInternalServerError)
+			return
+		}
+		templateService := TemplateService{service, incidents}
+		if service.SLA == "" {
+			NonSLAServices = append(NonSLAServices, templateService)
+		} else {
+			Services = append(Services, templateService)
+		}
 	}
-
-	// TODO(jojwang): Once backend.GetServiceIncidents is added, use it
-	// to get incidents.
-	Services := []TemplateService{
-		{Service: monorail},
-	}
-	NonSLAServices := []TemplateService{}
 
 	templates.MustRender(c, w, "pages/dash.tmpl", templates.Args{
-		"ChopsServices":  &Services,
-		"NonSLAServices": &NonSLAServices,
+		"ChopsServices":  Services,
+		"NonSLAServices": NonSLAServices,
 		"Dates":          dates,
 	})
 }
