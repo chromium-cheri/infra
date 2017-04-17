@@ -173,7 +173,6 @@ def _GetRevertCLData(start_date, end_date):
         _DEFAULT_PAGE_SIZE, start_cursor=cursor)
     all_suspected_cls.extend(suspected_cls)
 
-
   for suspected_cl in all_suspected_cls:
     processed, review_url, outcome = _CheckRevertStatusOfSuspectedCL(
         suspected_cl)
@@ -198,8 +197,7 @@ class CheckRevertedCLs(BaseHandler):
 
   PERMISSION_LEVEL = Permission.ADMIN
 
-  def HandleGet(self):  # pragma: no cover
-
+  def HandleGet(self):
     start = self.request.get('start_date')
     end = self.request.get('end_date')
 
