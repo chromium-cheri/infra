@@ -22,6 +22,30 @@
       "revId": "f329312b87fe34e31aef54b2ce59a26e1ab8ecb1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5e6a8e9a_741391c3",
+        "filename": "appengine/findit/waterfall/trigger_flake_swarming_task_pipeline.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-04-17T22:27:10Z",
+      "side": 1,
+      "message": "This should be there for both flake and waterfall swarming tasks as part of the swarming task request, but in code there are cases it\u0027s possible to set this as None. Looking at historical data I haven\u0027t encountered a swarming task without this set, but to be safe I\u0027ll move it to _IsTaskValid (renamed _CanEstimateExecutionTimeFromReferenceSwarmingTask) so bail out and use the fallback timeout if it\u0027s not there.",
+      "parentUuid": "d4fa267b_ea1d3f3c",
+      "range": {
+        "startLine": 68,
+        "startChar": 56,
+        "endLine": 68,
+        "endChar": 75
+      },
+      "revId": "f329312b87fe34e31aef54b2ce59a26e1ab8ecb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
