@@ -22,6 +22,30 @@
       "revId": "037aa997cbb71e0da51782d2e7a6e0595d8fcca7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5ee1663b_07106ca3",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/elements/som-drawer/som-drawer.html",
+        "patchSetId": 3
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2017-04-17T21:22:06Z",
+      "side": 1,
+      "message": "Thanks! I missed that.",
+      "parentUuid": "26b18178_fd6354ba",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 7
+      },
+      "revId": "037aa997cbb71e0da51782d2e7a6e0595d8fcca7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
