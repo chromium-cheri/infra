@@ -70,6 +70,30 @@
       "revId": "f329312b87fe34e31aef54b2ce59a26e1ab8ecb1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "89739104_03a93ef3",
+        "filename": "appengine/findit/waterfall/trigger_flake_swarming_task_pipeline.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-04-17T23:26:30Z",
+      "side": 1,
+      "message": "trigger_base_swarming_task.py\u0027s run method defaults iterations_to_rerun to None, though the value is eventually overwritten by iterations_to_rerun \u003d iterations_to_rerun or self._GetIterationsToRerun() which will read from config.\n\nIn either case, reference_task is always the task triggered by an analysis of a main waterfall failure. In case it\u0027s unavailable, e.g. a request from chromium-try-flakes, then use the default behavior (e.g. _IsTaskValid will return False since the equivalent main waterfall task doesn\u0027t exist)",
+      "parentUuid": "3dae273f_379b086e",
+      "range": {
+        "startLine": 68,
+        "startChar": 56,
+        "endLine": 68,
+        "endChar": 75
+      },
+      "revId": "f329312b87fe34e31aef54b2ce59a26e1ab8ecb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
