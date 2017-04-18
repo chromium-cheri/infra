@@ -142,6 +142,30 @@
       "revId": "f329312b87fe34e31aef54b2ce59a26e1ab8ecb1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0052e51f_ddc7f64f",
+        "filename": "appengine/findit/waterfall/trigger_flake_swarming_task_pipeline.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-04-18T20:00:41Z",
+      "side": 1,
+      "message": "I moved the logic to recursive_flake_pipeline which can derive the reference task and calculate a timeout as needed",
+      "parentUuid": "1408b745_08060732",
+      "range": {
+        "startLine": 68,
+        "startChar": 56,
+        "endLine": 68,
+        "endChar": 75
+      },
+      "revId": "f329312b87fe34e31aef54b2ce59a26e1ab8ecb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
