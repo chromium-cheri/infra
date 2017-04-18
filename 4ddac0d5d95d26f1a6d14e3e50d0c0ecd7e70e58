@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cc9f94d3_cc2aee58",
+        "filename": "appengine/cr-buildbucket/swarming/swarming.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 374,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2017-04-18T22:54:29Z",
+      "side": 1,
+      "message": "this is really weird indentation",
+      "range": {
+        "startLine": 370,
+        "startChar": 4,
+        "endLine": 374,
+        "endChar": 20
+      },
+      "revId": "4ddac0d5d95d26f1a6d14e3e50d0c0ecd7e70e58",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
