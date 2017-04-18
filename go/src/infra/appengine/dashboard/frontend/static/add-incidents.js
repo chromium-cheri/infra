@@ -5,8 +5,8 @@
   'use strict';
 
   const Alert = {
-    RED: 1,
-    YELLOW: 2
+    RED: 0,
+    YELLOW: 1
   };
 
   function addIncidents(pageData) {
@@ -20,20 +20,29 @@
       let serviceName = service['Service']['Name'];
       for (let j = 0; j < service['Incidents'].length; j++) {
 	let incident = service['Incidents'][j];
+	let img = getIncidentImg(incident['Severity'])
+	if incident['Open'] {
+	  let statusCell = document.querySelector('.js-' + serviceName)
+	  statusCell.appendChild(img)
+	}
 	let prettyDate = fmtDate(incident['StartTime']);
 	let tdClass = '.js-' + serviceName + '-' + prettyDate;
 	let dateCell = document.querySelector(tdClass);
-	let img = document.createElement('img');
-	img.className = 'light';
-	if (incident['Severity'] == Alert.RED) {
-          img.src = 'static/red.png';
-	}
-	if (incident['Severity'] == Alert.YELLOW) {
-          img.src = 'static/yellow.png';
-	}
 	dateCell.appendChild(img);
       }
     }
+  }
+
+  function getIncidentImg(severity) {
+    let img = document.createElement('img');
+    img.className = 'light';
+    if (severity == Alert.RED) {
+      img.src = 'static/red.png';
+    }
+    if (severity == Alert.YELLOW) {
+      img.src = 'static/yellow.png';
+    }
+    return img
   }
 
   function fmtDate(rawDate) {
