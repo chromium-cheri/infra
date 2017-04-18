@@ -1,0 +1,234 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "260e0bea_717de00d",
+        "filename": "go/src/infra/appengine/dashboard/backend/dataservice.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2017-04-18T00:14:30Z",
+      "side": 1,
+      "message": "this looks odd.\n\nIf \u0027open\u0027 is true, it will return only open incidents.\nIf \u0027open\u0027 is false, it will return both open and closed incidents.\n\nIf this is intended, please rename \u0027open\u0027 to \u0027onlyOpen\u0027 and document that if it is false, the function returns both open and closed incidents.",
+      "range": {
+        "startLine": 78,
+        "startChar": 1,
+        "endLine": 80,
+        "endChar": 2
+      },
+      "revId": "ba2cb6d8103eb6dd0b663fe9ff52184ad42ea444",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d758d52d_c857f037",
+        "filename": "go/src/infra/appengine/dashboard/backend/dataservice_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2017-04-18T00:14:30Z",
+      "side": 1,
+      "message": "drop unnecessary \u0027(\u0027 ... \u0027)\u0027",
+      "range": {
+        "startLine": 239,
+        "startChar": 4,
+        "endLine": 239,
+        "endChar": 40
+      },
+      "revId": "ba2cb6d8103eb6dd0b663fe9ff52184ad42ea444",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a3448042_2b17b926",
+        "filename": "go/src/infra/appengine/dashboard/backend/dataservice_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2017-04-18T00:14:30Z",
+      "side": 1,
+      "message": "just \nif newIncident.Open {\n ...\n}",
+      "range": {
+        "startLine": 242,
+        "startChar": 4,
+        "endLine": 242,
+        "endChar": 28
+      },
+      "revId": "ba2cb6d8103eb6dd0b663fe9ff52184ad42ea444",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "606022eb_928d2d56",
+        "filename": "go/src/infra/appengine/dashboard/frontend/service.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2017-04-18T00:14:30Z",
+      "side": 1,
+      "message": "sorry, I missed it earlier. \n\ngRPC handlers MUST return special gRPC errors:  https://godoc.org/google.golang.org/grpc#Errorf \nIn particular, \u0027code\u0027 is important. It gets converted into HTTP status code.\n\nSo this error will be\ngrpc.Errorf(codes.InvalidArgument, \"ChopsService field was empty\")",
+      "range": {
+        "startLine": 19,
+        "startChar": 14,
+        "endLine": 19,
+        "endChar": 75
+      },
+      "revId": "ba2cb6d8103eb6dd0b663fe9ff52184ad42ea444",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "273eb560_239f123e",
+        "filename": "go/src/infra/appengine/dashboard/frontend/service.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2017-04-18T00:14:30Z",
+      "side": 1,
+      "message": "nit: specify the capacity, since you know it in advance\n\nmake(map[string]dashpb.Incident, len(req.ChopsService.Incidents))",
+      "range": {
+        "startLine": 26,
+        "startChar": 18,
+        "endLine": 26,
+        "endChar": 50
+      },
+      "revId": "ba2cb6d8103eb6dd0b663fe9ff52184ad42ea444",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b4123055_4ea264e5",
+        "filename": "go/src/infra/appengine/dashboard/frontend/service.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2017-04-18T00:14:30Z",
+      "side": 1,
+      "message": "grpc.Errorf(codes.Internal, \"error getting ServiceIncidents from datastore - %s\", err)\n\n1. Errors messages in go start with lowercase, since they are often chained together.\n2. Use %s for formatting errors, not %v.",
+      "range": {
+        "startLine": 33,
+        "startChar": 14,
+        "endLine": 33,
+        "endChar": 82
+      },
+      "revId": "ba2cb6d8103eb6dd0b663fe9ff52184ad42ea444",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "14fe8ffb_ff9dbe39",
+        "filename": "go/src/infra/appengine/dashboard/frontend/service.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2017-04-18T00:14:30Z",
+      "side": 1,
+      "message": "this looks really weird. Are you testing for presence of \u0027id\u0027 in the map?\n\nif _, exists :\u003d incidentsByID[id]; !exists {\n  backend.CloseIncident(...)\n} else {\n  ...\n}",
+      "range": {
+        "startLine": 37,
+        "startChar": 5,
+        "endLine": 37,
+        "endChar": 45
+      },
+      "revId": "ba2cb6d8103eb6dd0b663fe9ff52184ad42ea444",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "15337f56_2c2d9beb",
+        "filename": "go/src/infra/appengine/dashboard/frontend/service.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2017-04-18T00:14:30Z",
+      "side": 1,
+      "message": "strictly speaking, this should be batch operation (one transaction that closes N incidents at once, instead of N small transactions). \n\nDatastore is very slow when it comes to writes. The rule of thumb is \"1 write transaction per second per entity group\".\n\nIn this particular case it probably doesn\u0027t matter since we don\u0027t expect hundreds of incidents to be closed at once.",
+      "range": {
+        "startLine": 38,
+        "startChar": 3,
+        "endLine": 38,
+        "endChar": 24
+      },
+      "revId": "ba2cb6d8103eb6dd0b663fe9ff52184ad42ea444",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "58a8ef86_ff3aceff",
+        "filename": "go/src/infra/appengine/dashboard/frontend/service.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2017-04-18T00:14:30Z",
+      "side": 1,
+      "message": "same here, it could have been a batch operation that adds a bunch of incidents at once",
+      "range": {
+        "startLine": 46,
+        "startChar": 9,
+        "endLine": 46,
+        "endChar": 28
+      },
+      "revId": "ba2cb6d8103eb6dd0b663fe9ff52184ad42ea444",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3700c5e6_90e1443b",
+        "filename": "go/src/infra/appengine/dashboard/frontend/service.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2017-04-18T00:14:30Z",
+      "side": 1,
+      "message": "grpc.Errorf(codes.Internal, \"error storing .... %s\", err)",
+      "range": {
+        "startLine": 48,
+        "startChar": 15,
+        "endLine": 48,
+        "endChar": 76
+      },
+      "revId": "ba2cb6d8103eb6dd0b663fe9ff52184ad42ea444",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
