@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "799b5b72_a04b7ce1",
+        "filename": "appengine/findit/common/logdog_util.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-04-18T01:08:45Z",
+      "side": 1,
+      "message": "is this possible to do using python\u0027s with statement to handle closing for you?\n\ne.g. with sio as cStringIO.StringIO():\n  for log in logs:\n     ...",
+      "revId": "555c2fe19173ad03880835d0ad639c830b9a890a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c661c43d_e802d14c",
         "filename": "appengine/findit/common/logdog_util.py",
         "patchSetId": 2
@@ -42,6 +59,80 @@
         "endLine": 137,
         "endChar": 41
       },
+      "revId": "555c2fe19173ad03880835d0ad639c830b9a890a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d3bed3e6_0b6ee970",
+        "filename": "appengine/findit/common/rpc_util.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-04-18T01:08:45Z",
+      "side": 1,
+      "message": "nit: 2 empty lines between functions?",
+      "revId": "555c2fe19173ad03880835d0ad639c830b9a890a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "40577ea9_2dbec4b7",
+        "filename": "appengine/findit/waterfall/buildbot.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-04-18T01:08:45Z",
+      "side": 1,
+      "message": "nit: rename GetSwarmingTaskIdFromUrl to make it clear that it\u0027s the task id, not the task itself (wf_swarming_task/flake_swarming_task)",
+      "revId": "555c2fe19173ad03880835d0ad639c830b9a890a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e268c897_7d3ff759",
+        "filename": "appengine/findit/waterfall/buildbot.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-04-18T01:08:45Z",
+      "side": 1,
+      "message": "nit: should this be build_id or task_id?",
+      "range": {
+        "startLine": 135,
+        "startChar": 4,
+        "endLine": 135,
+        "endChar": 12
+      },
+      "revId": "555c2fe19173ad03880835d0ad639c830b9a890a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "89f9f679_c0ae15e9",
+        "filename": "appengine/findit/waterfall/monitor_try_job_pipeline.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 461,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-04-18T01:08:45Z",
+      "side": 1,
+      "message": "do we want to set an error too in these exception cases to be passed to _UpdateTryJobMetadata",
       "revId": "555c2fe19173ad03880835d0ad639c830b9a890a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
