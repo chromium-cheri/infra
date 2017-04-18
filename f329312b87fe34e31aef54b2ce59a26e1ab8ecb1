@@ -118,6 +118,30 @@
       "revId": "f329312b87fe34e31aef54b2ce59a26e1ab8ecb1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1408b745_08060732",
+        "filename": "appengine/findit/waterfall/trigger_flake_swarming_task_pipeline.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-04-18T07:34:42Z",
+      "side": 1,
+      "message": "Sorry, I might misunderstood the code here, but I still have a concern.\n\nThe ``build_number`` here changes as we look back at different builds, right?\nIf so, only the first build (MasterFlakeAnalysis) has the WfSwarmingTask entity, and as a result we have ``iterations_to_rerun`` set. But for all remaining build points, we don\u0027t have the corresponding WfSwarmingTask entities.\n\nHow could we handle the timeout issue across different build points (not just the first one)?",
+      "parentUuid": "83028f35_b503f983",
+      "range": {
+        "startLine": 68,
+        "startChar": 56,
+        "endLine": 68,
+        "endChar": 75
+      },
+      "revId": "f329312b87fe34e31aef54b2ce59a26e1ab8ecb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
