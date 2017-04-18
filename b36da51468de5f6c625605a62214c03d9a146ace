@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "df9e6732_3812d84d",
+        "filename": "recipes/recipe_modules/recipe_autoroller/api.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 314,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-04-18T01:22:05Z",
+      "side": 1,
+      "message": "Is this is actually an option?",
+      "range": {
+        "startLine": 314,
+        "startChar": 26,
+        "endLine": 314,
+        "endChar": 37
+      },
+      "revId": "b36da51468de5f6c625605a62214c03d9a146ace",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "babf7377_f9ba5d56",
+        "filename": "recipes/recipe_modules/recipe_autoroller/api.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 321,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-04-18T01:22:05Z",
+      "side": 1,
+      "message": "nit: itervalues",
+      "range": {
+        "startLine": 321,
+        "startChar": 70,
+        "endLine": 321,
+        "endChar": 71
+      },
+      "revId": "b36da51468de5f6c625605a62214c03d9a146ace",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "41a32dbe_5672ac6f",
+        "filename": "recipes/recipe_modules/recipe_autoroller/api.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 324,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-04-18T01:22:05Z",
+      "side": 1,
+      "message": "Should we refrain from CC\u0027ing someone who\u0027s been R\u0027d or TBR\u0027d? Or is \"git cl upload\" already doing that for us?",
+      "range": {
+        "startLine": 324,
+        "startChar": 0,
+        "endLine": 324,
+        "endChar": 31
+      },
+      "revId": "b36da51468de5f6c625605a62214c03d9a146ace",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
