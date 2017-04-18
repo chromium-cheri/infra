@@ -1,0 +1,144 @@
+# Copyright 2017 The Chromium Authors. All rights reserved.
+# Use of this source code is governed by a BSD-style license that can be
+# found in the LICENSE file.
+
+# Dockerfile to build a Python wheel building Docker image starting from a
+# dockcross image.
+
+FROM ${dockcross_base}
+
+# Fix a bug in "dockcross" on some platforms where "cpp" points to an invalid
+# path (see #132).
+#
+# We create a symlink from the declared CPP to its real thingy (CPP-4.9).
+RUN /bin/bash -c "\
+  if [ ! -e $$CPP ]; then  \
+    ln -s $$CPP-4.9 $$CPP; \
+  fi"
+
+# Install missing packages for system Python modules.
+#
+# For CentOS, "dockcross" currently uses CentOS 5.11, which is end-of-life. We
+# have to update its repositories to point to the CentOS vault in order for
+# "yum" to work.
+RUN /bin/bash -c "\
+  if [ -x /usr/bin/apt-get ]; then                \
+    apt-get install -y zlib1g-dev libbz2-dev;     \
+  elif [ -x /usr/bin/yum ]; then                  \
+    yum install -y zlib-devel bzip2-devel;        \
+  else                                            \
+    echo \"UKNOWN package platform.\";            \
+    exit 1;                                       \
+  fi"
+
+ENV local_PREFIX /usr/local
+
+# Retain our "dockcross" cross-compile enviornment, but switch our immediate
+# environment to defaults.
+ENV CROSS_AS=$$AS CROSS_AR=$$AR CROSS_CC=$$CC CROSS_CPP=$$CPP CROSS_CXX=$$CXX \
+    CROSS_LD=$$LD \
+    AS= AR= CC= CPP= CXX= LD=
+
+# Build system Perl into "$local_PREFIX}".
+#
+# We unset all of these environment variables because the default state of the
+# environment is to cross-compile.
+#
+# This is needed by the "cryptography" package, since the PERL on some of the
+# dockcross images does not meet minimum version requirements.
+ADD ${perl5_relpath} /opt/setup/perl
+WORKDIR /opt/setup/perl
+RUN ./Configure \
+      -des \
+      "-Dprefix=$${local_PREFIX}" \
+      && \
+    make install -j$$(nproc)
+
+# Build system Python into "$local_PREFIX}".
+#
+# We unset all of these environment variables because the default state of the
+# environment is to cross-compile.
+#
+# The "--enable-unicode" is compatible with the Python that is installed on our
+# builders, and causes "cp27mu" packages to be created.
+ADD ${python27_relpath} /opt/setup/python
+WORKDIR /opt/setup/python
+RUN ./configure \
+      --prefix=$${local_PREFIX} \
+      --enable-unicode=ucs4 \
+      && \
+    make install -j$$(nproc)
+
+# Install host "pip", needed to build wheels via "setup.py".
+ADD ${get_pip_relpath} /opt/setup
+RUN /usr/local/bin/python /opt/setup/get-pip.py --prefix $$local_PREFIX
+
+ENV PATH $$local_PREFIX:$$PATH
+
+# Setup cross-compile parameters.
+#
+# Link "lib64" to "lib" in our cross-compile enviornment so we only have to care
+# about one "lib" path.
+ENV cross_PREFIX /usr/cross
+RUN mkdir -p $${cross_PREFIX}/lib
+RUN ln -s $${cross_PREFIX}/lib $${cross_PREFIX}/lib64
+
+# Revert to our cross-compile environment.
+ENV AS=$$CROSS_AS AR=$$CROSS_AR CC=$$CROSS_CC CPP=$$CROSS_CPP CXX=$$CROSS_CXX \
+    LD=$$CROSS_LD
+
+# Install cross-compiled version of "libffi".
+ADD ${libffi_relpath} /opt/setup/libffi
+WORKDIR /opt/setup/libffi
+RUN ./configure --prefix=$${cross_PREFIX} --host=$${CROSS_TRIPLE} && \
+    make install -j$$(nproc)
+
+# Build cross-compiled Python (default environment).
+#
+# Since we re-use Python source, we need to clean out the build from the system
+# Python earlier.
+WORKDIR /opt/setup/python
+RUN make distclean && \
+    ./configure \
+      --prefix=$${cross_PREFIX} \
+      --host=$${CROSS_TRIPLE} \
+      --build=$${CROSS_TRIPLE} \
+      --enable-unicode=ucs4 \
+      && \
+    make install -j$$(nproc)
+
+# Part of Python's binary distribution directly calls "cc", ignoring the
+# enviornment variable overrides. We will use the alternatives system to set
+# this to be the cross-compiling CC by default.
+RUN update-alternatives --install /usr/bin/cc cc $$CC 100 && \
+    update-alternatives --install /usr/bin/gcc gcc $$CC 100
+
+# Note:
+#
+# libffi_lib_dir will look something like: "libffi-<version>".
+ADD ${cffi_relpath} /opt/setup/cffi
+WORKDIR /opt/setup/cffi
+RUN PKG_CONFIG_PATH=$${cross_PREFIX} \
+    PYTHONPATH=$${cross_PREFIX}/lib/python2.7/site-packages \
+    CFLAGS="-I$${cross_PREFIX}/lib/${libffi_lib_dir}/include -I$${cross_PREFIX}/include/python2.7" \
+    LDFLAGS="-L$${cross_PREFIX}/lib" \
+    python setup.py install --prefix=$${cross_PREFIX}
+
+###
+# CLEANUP
+#
+# We're done with /opt/setup (imported files), so clean up the image.
+###
+WORKDIR /
+RUN rm -rf /opt/setup
+
+# Install auxiliary "pip" wheels.
+RUN pip install virtualenv distutilscross cffi auditwheel
+
+# Configure our cross-compile environment.
+ENV CFLAGS "-I/work/openssl/include -I/usr/cross/include/python2.7 -I/usr/cross/lib/${libffi_lib_dir}/include $CFLAGS"
+ENV LDFLAGS "-L/work/openssl/lib -L/usr/cross/lib $LDFLAGS"
+ENV PYTHONPATH "/usr/local/lib/python2.7/site-packages"
+
+# Set the default Docker image value for the "dockcross" script.
+ENV DEFAULT_DOCKCROSS_IMAGE ${image_tag}

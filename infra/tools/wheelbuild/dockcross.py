@@ -1,0 +1,134 @@
+# Copyright 2017 The Chromium Authors. All rights reserved.
+# Use of this source code is governed by a BSD-style license that can be
+# found in the LICENSE file.
+
+import collections
+import contextlib
+import os
+import stat
+import string
+
+from . import source
+from . import util
+
+
+class Builder(object):
+
+  # _Template contains the template parameters used in the "Dockerfile.template"
+  # resource.
+  _Template = collections.namedtuple('_Template', (
+      'dockcross_base', 'python27_relpath', 'perl5_relpath',
+      'get_pip_relpath', 'libffi_relpath', 'libffi_lib_dir', 'cffi_relpath',
+      'image_tag'))
+
+
+  def __init__(self, system, root):
+    self._system = system
+    self._root = root
+
+  @staticmethod
+  def _gen_dockerfile(template):
+    with open(util.resource_path('Dockerfile.template'), 'r') as fd:
+      dockerfile = string.Template(fd.read())
+    return dockerfile.safe_substitute(template._asdict())
+
+  def _generic_template(self, dx):
+    """Unpack our sources in the expected Docker system layout. Populate our
+    Docker template with the result.
+
+    Since all of our Dockerfiles use the same build enviornment, we only need
+    to do this once per bulk build.
+    """
+    repo = self._system.repo
+
+    # Install the sources that we use.
+    src_dir = util.ensure_directory(self._root, 'sources')
+    python = repo.ensure(source.SOURCES['python']['2.7.13'], src_dir)
+    perl = repo.ensure(source.SOURCES['perl']['5.24.1'], src_dir)
+    libffi_src = source.SOURCES['libffi']['3.2.1']
+    libffi = repo.ensure(libffi_src, src_dir)
+    cffi = repo.ensure(source.SOURCES['cffi']['1.10.0'], src_dir)
+    get_pip = repo.ensure(source.SOURCES['get-pip'][None], src_dir)
+
+    def rp(p):
+      return os.path.relpath(p, self._root)
+    return self._Template(
+        dockcross_base=None,
+        python27_relpath=rp(python),
+        perl5_relpath=rp(perl),
+        get_pip_relpath=rp(get_pip),
+        libffi_relpath=rp(libffi),
+        libffi_lib_dir='libffi-%s' % (libffi_src.version,),
+        cffi_relpath=os.path.relpath(cffi, self._root),
+        image_tag=dx.image_tag,
+    )
+
+  def build(self, plat, rebuild=False):
+    dx = Image(
+        system=self._system,
+        platform=plat,
+        bin=os.path.join(self._system.bin_dir,
+                         'dockcross-%s' % (plat.name,)),
+        image_tag=plat.dockcross_image_tag,
+    )
+
+    # Generate our Dockerfile for this platform.
+    regenerated = False
+    if rebuild or not dx.exists():
+      dt = self._generic_template(dx)._replace(
+          dockcross_base=plat.dockcross_base_image,
+      )
+
+      dockerfile = os.path.join(self._root, 'Dockerfile.%s' % (plat.name,))
+      with open(dockerfile, 'w') as fd:
+        fd.write(self._gen_dockerfile(dt))
+
+      # Get the latest version of the Docker image.
+      self._system.docker([
+        'pull',
+        '%s:latest' % (plat.dockcross_base_image,),
+      ], retcodes=[0])
+
+      # Build the Docker image.
+      self._system.docker([
+        'build',
+        '-t', dx.image_tag,
+        '-f', dockerfile,
+        self._root,
+      ], retcodes=[0])
+      regenerated = True
+
+    # Generate the "dockcross" script.
+    if regenerated or not os.path.exists(dx.bin):
+      with open(dx.bin, 'w') as fd:
+        self._system.docker([
+            'run',
+            '--rm',
+            dx.image_tag,
+        ], stdout=fd)
+
+        # Make the generated script executable.
+        st = os.stat(dx.bin)
+        os.chmod(dx.bin, st.st_mode | stat.S_IEXEC)
+
+    return dx
+
+
+_Image = collections.namedtuple('_Image', (
+    'system', 'platform', 'bin', 'image_tag'))
+class Image(_Image):
+
+  def exists(self):
+    rc, _, = self.system.docker(['image', 'inspect', self.image_tag])
+    return rc == 0
+
+  def run(self, cwd, cmd, **kwargs):
+    return self.system.run(
+        [
+          self.bin,
+        ] + cmd,
+        cwd=cwd,
+        **kwargs)
+
+  def check_run(self, cwd, cmd):
+    return self.run(cwd, cmd, retcodes=[0])
