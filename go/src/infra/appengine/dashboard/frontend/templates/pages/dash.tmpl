@@ -94,7 +94,7 @@
         </tr>
         {{range .NonSLAServices}}
           <tr>
-            <td>
+            <td class="js-{{$name}}">
               {{.Service.Name}}
             </td>
             {{$name := .Service.Name}}
