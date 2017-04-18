@@ -95,7 +95,6 @@ func dashboard(ctx *router.Context) {
 			http.StatusInternalServerError)
 		return
 	}
-
 	templates.MustRender(c, w, "pages/dash.tmpl", templates.Args{
 		"ChopsServices":  sla,
 		"NonSLAServices": nonSLA,
