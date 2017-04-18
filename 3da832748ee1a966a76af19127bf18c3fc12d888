@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1c22e0c4_519c7786",
+        "filename": "appengine/findit/waterfall/flake/recursive_flake_pipeline.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-04-18T20:08:02Z",
+      "side": 1,
+      "message": "This is fine for now. But it would be better to get the average execution time of just the flaky test itself, because execution time of other tests could impact the average.\n\nAnother question is whether take the average or the maximum.\n\nIf we want to take a different approach from the current code, it\u0027s better to be in a separate CL.",
+      "range": {
+        "startLine": 248,
+        "startChar": 4,
+        "endLine": 249,
+        "endChar": 66
+      },
+      "revId": "3da832748ee1a966a76af19127bf18c3fc12d888",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
