@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "c4a8dc5b_1be769e0",
+        "filename": "appengine/findit/common/logdog_util.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-04-18T07:25:11Z",
+      "side": 1,
+      "message": "Move this file to findit/infra_client_apis/?",
+      "range": {
+        "startLine": 1,
+        "startChar": 2,
+        "endLine": 1,
+        "endChar": 11
+      },
+      "revId": "555c2fe19173ad03880835d0ad639c830b9a890a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "799b5b72_a04b7ce1",
         "filename": "appengine/findit/common/logdog_util.py",
         "patchSetId": 2
@@ -115,6 +138,29 @@
         "startChar": 4,
         "endLine": 135,
         "endChar": 12
+      },
+      "revId": "555c2fe19173ad03880835d0ad639c830b9a890a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a2041214_1a2442cb",
+        "filename": "appengine/findit/waterfall/monitor_try_job_pipeline.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 446,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-04-18T07:25:11Z",
+      "side": 1,
+      "message": "nit: over 80 chars.",
+      "range": {
+        "startLine": 446,
+        "startChar": 81,
+        "endLine": 446,
+        "endChar": 82
       },
       "revId": "555c2fe19173ad03880835d0ad639c830b9a890a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
