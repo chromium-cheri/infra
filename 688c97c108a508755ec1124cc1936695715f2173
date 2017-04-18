@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7f215cc3_f19cd7b1",
+        "filename": "appengine/findit/waterfall/buildbot.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-04-18T00:57:36Z",
+      "side": 1,
+      "message": "Since we get build_id here, how about changing the function name to GetBuildIdFromSwarmingTaskUrl or something?",
+      "range": {
+        "startLine": 168,
+        "startChar": 4,
+        "endLine": 168,
+        "endChar": 26
+      },
+      "revId": "688c97c108a508755ec1124cc1936695715f2173",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d866426c_427b8380",
+        "filename": "appengine/findit/waterfall/swarming_util.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 621,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-04-18T00:57:36Z",
+      "side": 1,
+      "message": "Why return task_id?",
+      "range": {
+        "startLine": 621,
+        "startChar": 26,
+        "endLine": 621,
+        "endChar": 33
+      },
+      "revId": "688c97c108a508755ec1124cc1936695715f2173",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
