@@ -2,6 +2,161 @@
   "comments": [
     {
       "key": {
+        "uuid": "07c46fbf_d4f177be",
+        "filename": "go/src/infra/appengine/test-results/frontend/testflakiness.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 296,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-04-18T18:40:29Z",
+      "side": 1,
+      "message": "Why does this take a Context now?",
+      "range": {
+        "startLine": 296,
+        "startChar": 0,
+        "endLine": 296,
+        "endChar": 37
+      },
+      "revId": "73440c09e799f3b47d0895ee8577736e88884209",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "29ae97c8_0b2d1968",
+        "filename": "go/src/infra/appengine/test-results/frontend/testflakiness.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 308,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-04-18T18:40:29Z",
+      "side": 1,
+      "message": "Consider using:\n\nif cs :\u003d substep.GetStep(); cs !\u003d nil\n\nThis lets you avoid the type casting in your own code.",
+      "range": {
+        "startLine": 308,
+        "startChar": 22,
+        "endLine": 308,
+        "endChar": 29
+      },
+      "revId": "73440c09e799f3b47d0895ee8577736e88884209",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "da5471ec_3bad41dd",
+        "filename": "go/src/infra/appengine/test-results/frontend/testflakiness.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 321,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-04-18T18:40:29Z",
+      "side": 1,
+      "message": "You should use the \"auth\" library to actually authenticate your app in this request.",
+      "range": {
+        "startLine": 321,
+        "startChar": 11,
+        "endLine": 321,
+        "endChar": 53
+      },
+      "revId": "73440c09e799f3b47d0895ee8577736e88884209",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9d96eeb3_1d9714a5",
+        "filename": "go/src/infra/appengine/test-results/frontend/testflakiness.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 321,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-04-18T18:40:29Z",
+      "side": 1,
+      "message": "Note that default \"urlfetch\" has a timeout of 5 seconds. If you want to increase this (you probably should), use:\n\nctx, cancelFunc :\u003d context.WithTimeout(ctx, 30*time.Second)\ndefer cancelFunc()\n\n// Now when you use \"ctx\" for urlfetch, you will have a 30 second timeout.",
+      "revId": "73440c09e799f3b47d0895ee8577736e88884209",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fa1bc41c_3ac79720",
+        "filename": "go/src/infra/appengine/test-results/frontend/testflakiness.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 336,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-04-18T18:40:29Z",
+      "side": 1,
+      "message": "Use NewBuildInfoClient: https://github.com/luci/luci-go/blob/8fa48d3f67e1f8ffc6ae315bfa3742dd6d901acd/milo/api/proto/buildinfo.pb.go#L303\n\nThen call \"Get\" on it.",
+      "range": {
+        "startLine": 336,
+        "startChar": 11,
+        "endLine": 336,
+        "endChar": 21
+      },
+      "revId": "73440c09e799f3b47d0895ee8577736e88884209",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "701fcbd2_6e33025c",
+        "filename": "go/src/infra/appengine/test-results/frontend/testflakiness.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 344,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-04-18T18:40:29Z",
+      "side": 1,
+      "message": "The Prefix !\u003d the project name. Use the \"Project\" field in the BuildInfoResponse: https://github.com/luci/luci-go/blob/8fa48d3f67e1f8ffc6ae315bfa3742dd6d901acd/milo/api/proto/buildinfo.pb.go#L226\n\n( I pointed this out earlier, sorry if I was unclear ).",
+      "range": {
+        "startLine": 344,
+        "startChar": 12,
+        "endLine": 344,
+        "endChar": 23
+      },
+      "revId": "73440c09e799f3b47d0895ee8577736e88884209",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0a207da5_a3d520e4",
+        "filename": "go/src/infra/appengine/test-results/frontend/testflakiness.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 345,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-04-18T18:40:29Z",
+      "side": 1,
+      "message": "You can\u0027t just convert the name to the path. The path is a unified PREFIX/+/NAME, so you will want to do:\n\ntypes.StreamName(resp.AnnotationStream.Prefix).Join(types.StreamName(step.StdoutStream.Name)",
+      "range": {
+        "startLine": 345,
+        "startChar": 9,
+        "endLine": 345,
+        "endChar": 19
+      },
+      "revId": "73440c09e799f3b47d0895ee8577736e88884209",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "046f413f_49d395aa",
         "filename": "go/src/infra/appengine/test-results/frontend/testflakiness.go",
         "patchSetId": 3
@@ -13,6 +168,29 @@
       "writtenOn": "2017-04-12T13:36:24Z",
       "side": 1,
       "message": "This is probably wrong: I am not sure how to map step.StdoutStream parameters to GetURL parameters.",
+      "revId": "73440c09e799f3b47d0895ee8577736e88884209",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6b392b76_7978843a",
+        "filename": "go/src/infra/appengine/test-results/frontend/testflakiness.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 349,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-04-18T18:40:29Z",
+      "side": 1,
+      "message": "Can we invert this? Make it so findStep returning nil returns this error, then finish the function in the main indentation.",
+      "range": {
+        "startLine": 349,
+        "startChar": 12,
+        "endLine": 349,
+        "endChar": 45
+      },
       "revId": "73440c09e799f3b47d0895ee8577736e88884209",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
