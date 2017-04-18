@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d8e4fda9_0c4f3b94",
+        "filename": "appengine/monorail/features/test/hotlist_helpers_test.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2017-04-18T16:49:57Z",
+      "side": 1,
+      "message": "There should be no spaces around \u003d for keyword arguments.",
+      "revId": "8db5644029ddc48dd049e34793da90b1713124cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dd2286f4_6457c789",
+        "filename": "appengine/monorail/framework/paginate.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2017-04-18T16:49:57Z",
+      "side": 1,
+      "message": "Nice.  This is a real improvement because it make the code in the framework directory more generic rather than tied into any specific feature.",
+      "revId": "8db5644029ddc48dd049e34793da90b1713124cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
