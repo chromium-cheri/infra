@@ -94,6 +94,30 @@
       "revId": "f329312b87fe34e31aef54b2ce59a26e1ab8ecb1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "83028f35_b503f983",
+        "filename": "appengine/findit/waterfall/trigger_flake_swarming_task_pipeline.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-04-18T00:06:39Z",
+      "side": 1,
+      "message": "That\u0027s what I expected since the reference_task is from WfSwarmingTask.",
+      "parentUuid": "89739104_03a93ef3",
+      "range": {
+        "startLine": 68,
+        "startChar": 56,
+        "endLine": 68,
+        "endChar": 75
+      },
+      "revId": "f329312b87fe34e31aef54b2ce59a26e1ab8ecb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
