@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "62ec63af_f328fb3c",
+        "filename": "recipes/recipe_modules/recipe_autoroller/api.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-04-18T01:17:59Z",
+      "side": 1,
+      "message": "This could be empty, could not add \"R\" if it is.",
+      "range": {
+        "startLine": 133,
+        "startChar": 4,
+        "endLine": 135,
+        "endChar": 6
+      },
+      "revId": "e944d5f07a5a200a6b7264803e311b1127a6b768",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fafe6ceb_1eba615d",
+        "filename": "recipes/recipe_modules/recipe_autoroller/api.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-04-18T01:17:59Z",
+      "side": 1,
+      "message": "If there are no TBRs, this will say \"TBR\u003d\", which is ... odd and probably not what you want.",
+      "range": {
+        "startLine": 138,
+        "startChar": 16,
+        "endLine": 138,
+        "endChar": 19
+      },
+      "revId": "e944d5f07a5a200a6b7264803e311b1127a6b768",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
