@@ -24,10 +24,6 @@ const (
 	SeverityYellow Severity = 1
 )
 
-var (
-	serviceIDs = []string{"monorail", "som"}
-)
-
 // ServiceIncident contains incident details and its parent service key.
 type ServiceIncident struct {
 	ID         string         `gae:"$id"`
@@ -43,6 +39,14 @@ type Service struct {
 	ID   string `gae:"$id"` // eg. "monorail", "som"
 	Name string // eg. "Monorail", "Sheriff-O-Matic"
 	SLA  string
+}
+
+// QueryOptions contains maps for additional query options that indicate interface{} value
+// the fields should match.
+type QueryOptions struct {
+	Eq  map[string]interface{}
+	Gte map[string]interface{}
+	Lte map[string]interface{}
 }
 
 // GetIncident gets the specified ServiceIncident from datastore.
@@ -74,11 +78,19 @@ func GetIncident(c context.Context, id string, serviceID string) (*ServiceIncide
 //
 // It returns (incidents, nil) on success or (nil, err) on datastore errors.
 // If no incidents for the service were found, incidents will be empty.
-func GetServiceIncidents(c context.Context, serviceID string, onlyOpen bool) ([]ServiceIncident, error) {
+func GetServiceIncidents(c context.Context, serviceID string, queryOpts *QueryOptions) ([]ServiceIncident, error) {
 	serviceKey := datastore.NewKey(c, "Service", serviceID, 0, nil)
 	query := datastore.NewQuery("ServiceIncident").Ancestor(serviceKey)
-	if onlyOpen {
-		query = query.Eq("Open", true)
+	if queryOpts != nil {
+		for field, value := range queryOpts.Eq {
+			query = query.Eq(field, value)
+		}
+		for field, value := range queryOpts.Lte {
+			query = query.Lte(field, value)
+		}
+		for field, value := range queryOpts.Gte {
+			query = query.Gte(field, value)
+		}
 	}
 	incidents := []ServiceIncident{}
 	if err := datastore.GetAll(c, query, &incidents); err != nil {

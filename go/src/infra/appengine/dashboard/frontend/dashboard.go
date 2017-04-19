@@ -57,20 +57,23 @@ type TemplateService struct {
 	Incidents []backend.ServiceIncident
 }
 
-func createServicesPageData(c context.Context) (sla []TemplateService, nonSLA []TemplateService, err error) {
+func createServicesPageData(c context.Context, closedQueryOpts *backend.QueryOptions) (sla []TemplateService, nonSLA []TemplateService, err error) {
 	services, e := backend.GetAllServices(c)
 	if e != nil {
-		logging.Errorf(c, "Error getting Service entities %v", e)
+		logging.Errorf(c, "error getting Service entities %s", e)
 		return nil, nil, e
 	}
 
 	for _, service := range services {
-		incidents, e := backend.GetServiceIncidents(c, service.ID, false)
+		closedQueryOpts.Eq = map[string]interface{}{"Open": false}
+		closedIncidents, e := backend.GetServiceIncidents(c, service.ID, closedQueryOpts)
 		if err != nil {
-			logging.Errorf(c, "Error getting ServiceIncident entities %v", e)
+			logging.Errorf(c, "error getting ServiceIncident entities %s", e)
 			return nil, nil, e
 		}
-		templateService := TemplateService{service, incidents}
+		openQueryOpts := &backend.QueryOptions{Eq: map[string]interface{}{"Open": true}}
+		openIncidents, e := backend.GetServiceIncidents(c, service.ID, openQueryOpts)
+		templateService := TemplateService{service, append(openIncidents, closedIncidents...)}
 		if service.SLA == "" {
 			nonSLA = append(nonSLA, templateService)
 		} else {
@@ -82,16 +85,37 @@ func createServicesPageData(c context.Context) (sla []TemplateService, nonSLA []
 }
 
 func dashboard(ctx *router.Context) {
-	c, w := ctx.Context, ctx.Writer
-
+	c, w, r := ctx.Context, ctx.Writer, ctx.Request
+	err := r.ParseForm()
+	if err != nil {
+		http.Error(w, "Failed to parse form",
+			http.StatusInternalServerError)
+		return
+	}
+	upto := ctx.Request.Form.Get("upto")
+	var lastDate time.Time
+	if upto != "" {
+		lastDate, err = time.Parse("1-02-2006", upto)
+		if err != nil {
+			http.Error(w, "failed to parse \"upto\" date paramater",
+				http.StatusInternalServerError)
+			return
+		}
+	} else {
+		lastDate = time.Now()
+	}
 	dates := []time.Time{}
 	for i := 0; i < 7; i++ {
-		dates = append(dates, time.Now().AddDate(0, 0, -i))
+		dates = append(dates, lastDate.AddDate(0, 0, -i))
+	}
+	closedQueryOpts := &backend.QueryOptions{
+		Lte: map[string]interface{}{"StartTime": lastDate},
+		Gte: map[string]interface{}{"StartTime": dates[6]},
 	}
 
-	sla, nonSLA, err := createServicesPageData(c)
+	sla, nonSLA, err := createServicesPageData(c, closedQueryOpts)
 	if err != nil {
-		http.Error(w, "Failed to create Services page data, see logs",
+		http.Error(w, "failed to create Services page data, see logs",
 			http.StatusInternalServerError)
 		return
 	}
