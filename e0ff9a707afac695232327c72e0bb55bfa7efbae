@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f2385c24_716bee37",
+        "filename": "go/src/infra/appengine/dashboard/frontend/static/add-incidents.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1115495
+      },
+      "writtenOn": "2017-04-19T00:28:59Z",
+      "side": 1,
+      "message": "place a trailing comma here. mostly so that you can add new entries without having to worry about it.",
+      "revId": "e0ff9a707afac695232327c72e0bb55bfa7efbae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6e3bbb62_3e9b4209",
+        "filename": "go/src/infra/appengine/dashboard/frontend/static/add-incidents.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1115495
+      },
+      "writtenOn": "2017-04-19T00:28:59Z",
+      "side": 1,
+      "message": "Typically it\u0027s best to use img.classList.add. Mostly because if you set the className later, it will overwrite it. classList allows you to add/remove class names with ease.",
+      "range": {
+        "startLine": 39,
+        "startChar": 8,
+        "endLine": 39,
+        "endChar": 17
+      },
+      "revId": "e0ff9a707afac695232327c72e0bb55bfa7efbae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7bd6ae45_ae628bc1",
+        "filename": "go/src/infra/appengine/dashboard/frontend/static/add-incidents.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1115495
+      },
+      "writtenOn": "2017-04-19T00:28:59Z",
+      "side": 1,
+      "message": "You could also create a map of severity -\u003e src locations.",
+      "range": {
+        "startLine": 40,
+        "startChar": 0,
+        "endLine": 45,
+        "endChar": 5
+      },
+      "revId": "e0ff9a707afac695232327c72e0bb55bfa7efbae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e55e863f_0ee23a75",
+        "filename": "go/src/infra/appengine/dashboard/frontend/static/add-incidents.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1115495
+      },
+      "writtenOn": "2017-04-19T00:28:59Z",
+      "side": 1,
+      "message": "missing semicolon",
+      "revId": "e0ff9a707afac695232327c72e0bb55bfa7efbae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
