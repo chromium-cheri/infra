@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "04093270_6a4b908f",
+        "filename": "go/src/infra/appengine/dashboard/frontend/static/add-incidents.js",
+        "patchSetId": 9
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1115495
+      },
+      "writtenOn": "2017-04-19T00:59:28Z",
+      "side": 1,
+      "message": "let",
+      "range": {
+        "startLine": 12,
+        "startChar": 2,
+        "endLine": 12,
+        "endChar": 5
+      },
+      "revId": "dcf51ae061ebc9b325fe78b5b46f9876c52dbf0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "85c83e2e_bb4baed3",
+        "filename": "go/src/infra/appengine/dashboard/frontend/static/add-incidents.js",
+        "patchSetId": 9
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1115495
+      },
+      "writtenOn": "2017-04-19T00:59:28Z",
+      "side": 1,
+      "message": "Oh I just meant alertImgs \u003d { ... }; totally forgot about Map() :). Doesn\u0027t matter to me whether you change or not.",
+      "range": {
+        "startLine": 12,
+        "startChar": 21,
+        "endLine": 12,
+        "endChar": 31
+      },
+      "revId": "dcf51ae061ebc9b325fe78b5b46f9876c52dbf0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
