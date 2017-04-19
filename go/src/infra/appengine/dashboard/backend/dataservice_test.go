@@ -35,6 +35,14 @@ var (
 				Property:   "ID",
 				Descending: true,
 			},
+			{
+				Property:   "StartTime",
+				Descending: true,
+			},
+			{
+				Property:   "Open",
+				Descending: true,
+			},
 		},
 	}
 
@@ -60,29 +68,34 @@ var testServiceAnother = Service{
 }
 
 var now = time.Now().UTC().Truncate(time.Minute)
+var baseDate = time.Date(2017, time.April, 11, 23, 0, 0, 0, time.UTC)
 
 var testIncs = []ServiceIncident{
 	{
-		ID:       "cqRedAlert",
-		Severity: SeverityRed,
-		Open:     true,
+		ID:        "cqRedAlert",
+		Severity:  SeverityRed,
+		StartTime: baseDate.AddDate(0, 0, 5),
+		Open:      true,
 	},
 	{
-		ID:       "cqYellowAlert",
-		Severity: SeverityYellow,
-		EndTime:  now,
-		Open:     false,
+		ID:        "cqYellowAlert",
+		Severity:  SeverityYellow,
+		StartTime: baseDate.AddDate(0, 0, -1),
+		EndTime:   now,
+		Open:      false,
 	},
 	{
-		ID:       "monorailRedAlert",
-		Severity: SeverityRed,
-		Open:     true,
+		ID:        "monorailRedAlert",
+		Severity:  SeverityRed,
+		StartTime: baseDate,
+		Open:      true,
 	},
 	{
-		ID:       "monorailYellowAlert",
-		Severity: SeverityYellow,
-		EndTime:  now,
-		Open:     false,
+		ID:        "monorailYellowAlert",
+		Severity:  SeverityYellow,
+		StartTime: baseDate,
+		EndTime:   now,
+		Open:      false,
 	},
 }
 
@@ -145,17 +158,18 @@ func TestGetServiceIncidents(t *testing.T) {
 	testCases := []struct {
 		want      []ServiceIncident
 		serviceID string
-		openOnly  bool
+		queryOpts *QueryOptions
 	}{
 		// Test with Service that has ServiceIncidents children.
-		{[]ServiceIncident{*testIncOne, *testIncTwo}, testService.ID, false},
+		{[]ServiceIncident{*testIncOne, *testIncTwo}, testService.ID, nil},
 		// Test with Service that has no ServiceIncidents children.
-		{[]ServiceIncident{}, testServiceAnother.ID, false},
+		{[]ServiceIncident{}, testServiceAnother.ID, nil},
 		// Test with Service for only open ServiceIncidents.
-		{[]ServiceIncident{*testIncOne}, testService.ID, true},
+		{[]ServiceIncident{*testIncOne}, testService.ID, &QueryOptions{Eq: map[string]interface{}{"Open": true}}},
+		{[]ServiceIncident{*testIncTwo}, testService.ID, &QueryOptions{Lte: map[string]interface{}{"StartTime": baseDate}}},
 	}
 	for i, tc := range testCases {
-		incidents, err := GetServiceIncidents(ctx, tc.serviceID, tc.openOnly)
+		incidents, err := GetServiceIncidents(ctx, tc.serviceID, tc.queryOpts)
 		if err != nil {
 			t.Errorf("%d: Expect no errors. Found: %v", i, err)
 		}

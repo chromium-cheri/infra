@@ -7,6 +7,7 @@ package dashboard
 import (
 	"reflect"
 	"testing"
+	"time"
 
 	"golang.org/x/net/context"
 
@@ -42,14 +43,26 @@ var (
 	indexes = []*datastore.IndexDefinition{&serviceIdx, &incidentIdx}
 )
 
+var baseDate = time.Date(2017, time.April, 11, 23, 0, 0, 0, time.UTC)
+
 var testService = backend.Service{
 	ID:   "testservice",
 	Name: "Test Service",
 	SLA:  "www.google.com",
 }
-var testIncident = backend.ServiceIncident{
-	ID:       "cqRedAlert",
-	Severity: backend.SeverityRed,
+var testOpenIncident = backend.ServiceIncident{
+	ID:        "cqRedAlert",
+	Severity:  backend.SeverityRed,
+	Open:      true,
+	StartTime: baseDate,
+}
+
+var testCloseIncident = backend.ServiceIncident{
+	ID:        "cqYellowAlert",
+	Severity:  backend.SeverityYellow,
+	Open:      false,
+	StartTime: baseDate.AddDate(0, 0, -3),
+	EndTime:   baseDate.AddDate(0, 0, -2),
 }
 
 var testServiceAnother = backend.Service{
@@ -68,19 +81,25 @@ func newTestContext() context.Context {
 func TestCreateServicesPageData(t *testing.T) {
 	ctx := newTestContext()
 	datastore.Put(ctx, &testService)
-	testInc := testIncident
-	testInc.ServiceKey = datastore.NewKey(ctx, "Service", testService.ID, 0, nil)
-	datastore.Put(ctx, &testInc)
+	testOpenInc := testOpenIncident
+	testOpenInc.ServiceKey = datastore.NewKey(ctx, "Service", testService.ID, 0, nil)
+	datastore.Put(ctx, &testOpenInc)
+
+	testCloseInc := testCloseIncident
+	testCloseInc.ServiceKey = datastore.NewKey(ctx, "Service", testService.ID, 0, nil)
+	datastore.Put(ctx, &testCloseInc)
+
 	datastore.Put(ctx, &testServiceAnother)
 
 	wantSLA := []TemplateService{
-		{testService, []backend.ServiceIncident{testInc}},
+		{testService, []backend.ServiceIncident{testOpenInc, testCloseInc}},
 	}
 	wantNonSLA := []TemplateService{
 		{testServiceAnother, []backend.ServiceIncident{}},
 	}
-
-	sla, nonSLA, err := createServicesPageData(ctx)
+	queryOpts := &backend.QueryOptions{Gte: map[string]interface{}{"StartTime": baseDate.AddDate(0, 0, -1)}}
+	queryOpts := &backend.QueryOptions{}
+	sla, nonSLA, err := createServicesPageData(ctx, queryOpts)
 	if err != nil {
 		t.Errorf("did not expect error, found %v", err)
 	}
