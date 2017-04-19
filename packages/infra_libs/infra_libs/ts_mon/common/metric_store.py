@@ -114,14 +114,6 @@ class MetricStore(object):
     """
     raise NotImplementedError
 
-  def modify_multi(self, modifications):
-    """Modifies multiple metrics in one go.
-
-    Args:
-      modifications: an iterable of Modification objects.
-    """
-    raise NotImplementedError
-
   def reset_for_unittest(self, name=None):
     """Clears the values metrics.  Useful in unittests.
 
@@ -285,11 +277,6 @@ class InProcessMetricStore(MetricStore):
     with self._thread_lock:
       self._entry(name).set_value(fields, target_fields, modify_fn(
           self.get(name, fields, target_fields, 0), delta))
-
-  def modify_multi(self, modifications):
-    # This is only used by DeferredMetricStore on top of MemcacheMetricStore,
-    # but could be implemented here if required in the future.
-    raise NotImplementedError
 
   def reset_for_unittest(self, name=None):
     if name is not None:
