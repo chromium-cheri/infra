@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b30795c6_26f90d73",
+        "filename": "appengine/monorail/features/hotlist_views.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2017-04-19T21:43:55Z",
+      "side": 1,
+      "message": "That looks good.  You could also delete the same code on lines 50-51 above.",
+      "revId": "5b67725bcaaeac5bf709e89fca819d60b84f0b43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1cf04f18_edc95458",
+        "filename": "appengine/monorail/features/test/hotlist_views_test.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2017-04-19T21:43:55Z",
+      "side": 1,
+      "message": "Please add space after #.",
+      "revId": "5b67725bcaaeac5bf709e89fca819d60b84f0b43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
