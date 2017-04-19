@@ -17,7 +17,9 @@ import remote_api
 from model.wf_config import FinditConfig
 
 
-BUILDER_URL_TEMPLATE = 'http://build.chromium.org/p/%s/json/builders'
+#_BUILDER_URL_TEMPLATE = 'http://build.chromium.org/p/%s/json/builders'
+_BUILDER_URL_TEMPLATE = ('http://chrome-build-extract.appspot.com/get_master/%s'
+                         '?&json=1')
 NOT_AVAILABLE = 'N/A'
 
 
@@ -42,10 +44,12 @@ if __name__ == '__main__':
       print
       continue
 
-    json_url = BUILDER_URL_TEMPLATE % master
+    json_url = _BUILDER_URL_TEMPLATE % master
     try:
       result = urlfetch.fetch(json_url, deadline=60)
-      main_waterfall_builders = json.loads(result.content).keys()
+      content = result.content
+      json_content = json.loads(content)
+      main_waterfall_builders = json_content.get('builders', {}).keys()
     except Exception:
       print 'Data could not be retrieved from %s. Skipping.' % json_url
       print
@@ -66,7 +70,7 @@ if __name__ == '__main__':
       # deprecated.
       tryserver = trybots[master][builder]['mastername']
       tryservers.add(tryserver)
-      variable_builder = trybots[master][builder]['buildername']
+      variable_builder = trybots[master][builder]['waterfall_trybot']
       variable_builders_cache[variable_builder].append(
           {
               'master': master,
@@ -108,16 +112,19 @@ if __name__ == '__main__':
   variable_builders_in_config = set()
   for master, builders in trybots.iteritems():
     for builder_info in builders.values():
-      variable_builder = builder_info['buildername']
+      variable_builder = builder_info['waterfall_trybot']
       variable_builders_in_config.add(variable_builder)
 
   for tryserver in tryservers:
     print 'Tryserver: %s' % tryserver
 
-    json_url = BUILDER_URL_TEMPLATE % tryserver
+    json_url = _BUILDER_URL_TEMPLATE % tryserver
+
     try:
-      result = urlfetch.fetch(json_url, deadline=60)
-      tryserver_builders = json.loads(result.content).keys()
+      result = urlfetch.fetch(json_url)
+      content = result.content
+      json_content = json.loads(content)
+      tryserver_builders = json_content.get('builders', {}).keys()
     except Exception:
       print 'Data could not be retrieved from %s' % json_url
       print
