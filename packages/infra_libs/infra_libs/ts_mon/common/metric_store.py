@@ -131,14 +131,6 @@ class MetricStore(object):
     """
     raise NotImplementedError
 
-  def initialize_context(self):
-    """Opens a request-local context for deferring metric updates."""
-    pass  # pragma: no cover
-
-  def finalize_context(self):
-    """Closes a request-local context opened by initialize_context."""
-    pass  # pragma: no cover
-
   def _start_time(self, name):
     if name in self._state.metrics:
       ret = self._state.metrics[name].start_time
