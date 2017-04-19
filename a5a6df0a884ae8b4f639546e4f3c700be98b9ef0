@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e8453e70_0ef9b3bc",
+        "filename": "infra/services/android_docker/__main__.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1181690
+      },
+      "writtenOn": "2017-04-19T23:35:07Z",
+      "side": 1,
+      "message": "nit: we should probably close this before killing the process.",
+      "revId": "a5a6df0a884ae8b4f639546e4f3c700be98b9ef0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
