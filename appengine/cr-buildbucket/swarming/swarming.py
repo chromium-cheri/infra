@@ -349,6 +349,7 @@ def _create_task_def_async(
   task_template_params = {
     k: v or '' for k, v in task_template_params.iteritems()}
   task = format_obj(task_template, task_template_params)
+  task.pop('__comment__', None)
 
   if builder_cfg.priority > 0:  # pragma: no branch
     # Swarming accepts priority as a string
