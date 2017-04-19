@@ -45,6 +45,30 @@
       "revId": "5f89b370607291a14ab1804b04a65e00d99da6f3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5fe5feaf_cb5f0a57",
+        "filename": "appengine/findit/util_scripts/remote_queries/check_trybot_mapping.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-04-19T20:13:12Z",
+      "side": 1,
+      "message": "Why not use milo?\n\nmilo has an API GetCompressedMasterJSON. I think we can get all builders from it as well? We now get all recent builds from this API. So you may change the method a little and extract that part of getting master data to a new function.",
+      "parentUuid": "73cc1ff2_faac5e09",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 36
+      },
+      "revId": "5f89b370607291a14ab1804b04a65e00d99da6f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
