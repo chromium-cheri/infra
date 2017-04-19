@@ -145,17 +145,17 @@ func TestGetServiceIncidents(t *testing.T) {
 	testCases := []struct {
 		want      []ServiceIncident
 		serviceID string
-		openOnly  bool
+		queryOpts *QueryOptions
 	}{
 		// Test with Service that has ServiceIncidents children.
-		{[]ServiceIncident{*testIncOne, *testIncTwo}, testService.ID, false},
+		{[]ServiceIncident{*testIncOne, *testIncTwo}, testService.ID, nil},
 		// Test with Service that has no ServiceIncidents children.
-		{[]ServiceIncident{}, testServiceAnother.ID, false},
+		{[]ServiceIncident{}, testServiceAnother.ID, nil},
 		// Test with Service for only open ServiceIncidents.
-		{[]ServiceIncident{*testIncOne}, testService.ID, true},
+		{[]ServiceIncident{*testIncOne}, testService.ID, &QueryOptions{Eq: map[string]interface{}{"Open": true}}},
 	}
 	for i, tc := range testCases {
-		incidents, err := GetServiceIncidents(ctx, tc.serviceID, tc.openOnly)
+		incidents, err := GetServiceIncidents(ctx, tc.serviceID, tc.queryOpts)
 		if err != nil {
 			t.Errorf("%d: Expect no errors. Found: %v", i, err)
 		}
