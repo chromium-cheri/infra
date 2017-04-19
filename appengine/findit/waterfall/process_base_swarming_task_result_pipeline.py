@@ -85,6 +85,7 @@ class ProcessBaseSwarmingTaskResultPipeline(BasePipeline):
 
   def delay_callback(self, countdown, callback_params, name=None):
     target = appengine_util.GetTargetNameForModule(constants.WATERFALL_BACKEND)
+    print 'delay_callback name: ', name
     task = self.get_callback_task(
         countdown=countdown, target=target,
         params={'callback_params': json.dumps(callback_params)},
