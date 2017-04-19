@@ -42,7 +42,7 @@ func pageBase() router.MiddlewareChain {
 func init() {
 	r := router.New()
 	gaemiddleware.InstallHandlers(r)
-	r.GET("/", pageBase(), dashboard)
+	r.GET("/:firstday", pageBase(), dashboard)
 	http.DefaultServeMux.Handle("/", r)
 
 	var api prpc.Server
@@ -65,7 +65,7 @@ func createServicesPageData(c context.Context) (sla []TemplateService, nonSLA []
 	}
 
 	for _, service := range services {
-		incidents, e := backend.GetServiceIncidents(c, service.ID, false)
+		incidents, e := backend.GetServiceIncidents(c, service.ID, nil)
 		if err != nil {
 			logging.Errorf(c, "Error getting ServiceIncident entities %v", e)
 			return nil, nil, e
@@ -82,8 +82,8 @@ func createServicesPageData(c context.Context) (sla []TemplateService, nonSLA []
 }
 
 func dashboard(ctx *router.Context) {
-	c, w := ctx.Context, ctx.Writer
-
+	c, w, p := ctx.Context, ctx.Writer, ctx.Params
+	logging.Infof(c, "lkjlkjlkj%v %v", ctx, p)
 	dates := []time.Time{}
 	for i := 0; i < 7; i++ {
 		dates = append(dates, time.Now().AddDate(0, 0, -i))
