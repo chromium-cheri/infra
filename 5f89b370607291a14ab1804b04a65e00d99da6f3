@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d1b7fd19_d299d92a",
+        "filename": "appengine/findit/util_scripts/remote_queries/check_trybot_mapping.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-04-19T06:55:53Z",
+      "side": 1,
+      "message": "Remove?",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 71
+      },
+      "revId": "5f89b370607291a14ab1804b04a65e00d99da6f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "73cc1ff2_faac5e09",
+        "filename": "appengine/findit/util_scripts/remote_queries/check_trybot_mapping.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-04-19T06:55:53Z",
+      "side": 1,
+      "message": "Just curious: CBE keeps records of all historical builds, will it return builders that existed before but deleted from the Waterfall?",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 36
+      },
+      "revId": "5f89b370607291a14ab1804b04a65e00d99da6f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
