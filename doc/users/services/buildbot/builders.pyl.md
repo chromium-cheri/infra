@@ -35,7 +35,7 @@ of configuration:
 1.  overall per-master
 2.  per-builder
 3.  per-scheduler
-4.  per-bot
+4.  per-bot/bot pool
 
 The keys in the dict should follow that order; within each section, all
 required keys should appear first (sorted alphabetically), then all
@@ -84,7 +84,6 @@ Here's a simple file containing all of the required fields:
   "bot_pools": {
     "linux_precise": {
       "bot_data": {
-        "bits": 64,
         "os": "linux",
         "version": "precise",
       },
@@ -93,6 +92,7 @@ Here's a simple file containing all of the required fields:
   },
 }
 ```
+
 
 ## Top-level keys
 
@@ -194,6 +194,23 @@ By convention, the value is "service-account-\<project\>.json".
 The <project> field is usually "luci-milo" for most masters.  If not
 set, it defaults to None.
 
+### builder_defaults
+
+This is an *optional* field and may be set to a dict of keys and values.
+The values in this dict will be treated as a mixin (see below) that is
+applied to every builder, prior to any other mixins.
+
+### mixins
+
+This is an *optional* field and may be set to a dict of keys and values;
+each value must itself be a dictionary of keys and values. These dicts
+may then be referenced in the builder dicts, in which case the values
+from each mixin will be applied in left-to-right order as if they had
+been specified directly in the builder dict. If the dict contains a
+'mixins' key itself, the evaluation process will recursively apply the
+sub-mixins specified before applying the values listed in the mixin
+directly.
+
 ### builders
 
 This is a *required* field and must be a dict of builder names and their
@@ -210,12 +227,15 @@ but it must be present even in that case.
 
 ### bot_pools
 
-This is a *required* field and must be a dict of pool names and
-properties, as described below.
+This is a *optional* field and must be a dict of pool names and
+properties, as described below. If this field is missing, every builder
+must specify bots directly inline in their definitions.
 
 ## Per-builder configurations
 
-Each builder is described by a dict that contains three or four fields:
+Each builder is described by a dict that may contain multiple fields, as
+follows. Most of these fields may also be specified in the builder_defaults
+and mixins keys, so that they may be applied to multiple builders.
 
 ### recipe
 
@@ -237,10 +257,28 @@ A builder that has a scheduler specified may also potentially be
 scheduled via buildbucket, but that doing so would be unusual (builders
 should normally only have one purpose).
 
+### os
+
+This is an *optional* field that may be used alongside `bots` to configure
+a builder inline instead of via a `bot_pool`.
+
+### version
+
+This is an *optional* field that may be used alongside `bots` to configure
+a builder inline instead of via a `bot_pool`.
+
+### bots
+
+This is an *optional* field that can be used to specify a list of
+bots for the builder directly, rather than specifying a bot_pool. If
+this field is present, `os` and `version` must also be present, and
+`bot_pools` must *not* be present.
+
 ### bot_pools
 
-This is a *required* field that specifies one or more pools of bots
-that can be builders.
+This is an *optional* field that specifies one or more pools of bots
+that can be builders. Either this field, or the `os`, `version`, and `bots`
+fields must be present in the builder entry.
 
 ### mergeRequests
 
@@ -386,14 +424,14 @@ would expand them. So, for example, `vm{1..3}-m1` would expand to `vm1-m1`,
 
 ## Per-bot configurations
 
-The bot-data dict provides a bare description of the physical
+The `bot_data` dict provides a bare description of the physical
 characteristics of each machine: operating system name, version, and
 architecture, with the following keys:
 
 ### bits
 
-This is a *required* field and must have either the value 32 or 64 (as
-numbers, not strings).
+This is a *optional* field and must have either the value 32 or 64 (as
+numbers, not strings). If not specified, this defaults to 64.
 
 ### os
 
@@ -402,13 +440,14 @@ This is a *required* field that must have one of the following values:
 
 ### version
 
-This is a *required* field and must have one of the following values:
+This is a *required* field and may have one of the following values (other
+values may also be valid depending on what chrome-infra is supporting):
 
 os       | Valid values
 ---------|-------------
-`"mac"`  | `"10.6"`, `"10.7"`, `"10.8"`, `"10.9"`, `"10.10"`, `"10.11"`
-`"linux"`| `"precise"`, `"trusty"`, `"xenial"`
-`"win"`  | `"xp"`, `"vista"`, `"win7"`, `"win8"`, `"win10"`, `"2008"`
+`"mac"`  | `"10.9"`, `"10.10"`, `"10.11"`, `"10.12"`
+`"linux"`| `"trusty"`, `"xenial"`
+`"win"`  | `"win7"`, `"win10"`, `"2008"`
 
 ## Feedback
 
