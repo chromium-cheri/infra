@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6555651f_b80c7647",
+        "filename": "packages/infra_libs/infra_libs/ts_mon/common/test/metric_store_test.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1116444
+      },
+      "writtenOn": "2017-04-19T21:50:43Z",
+      "side": 1,
+      "message": "nit: this makes me sad, but I don\u0027t really have good and easy-to-implement suggestions...  One idea could be to use an explicit round-robin token that threads would pass around and block if it\u0027s not their turn. This way, all threads will execute in a controlled parallel fashion, and the test can be bound by the number of iterations. But of course, this doesn\u0027t test for preempting in the middle of a non-atomic Python operator... Oh well.",
+      "range": {
+        "startLine": 238,
+        "startChar": 4,
+        "endLine": 238,
+        "endChar": 17
+      },
+      "revId": "489e900027da700f6fe2f467672eba4c4c20bacb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
