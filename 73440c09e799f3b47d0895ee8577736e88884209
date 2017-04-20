@@ -178,6 +178,30 @@
     },
     {
       "key": {
+        "uuid": "a781a918_1ecdc670",
+        "filename": "go/src/infra/appengine/test-results/frontend/testflakiness.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 321,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-04-20T15:35:24Z",
+      "side": 1,
+      "message": "You can look at the Milo code base:\nhttps://github.com/luci/luci-go/blob/ab1ded87f863007f23e60e56036a4585dd74fb79/milo/appengine/swarming/build.go#L61\n\nYou use the GAE auth library to get a Transport (instead of \u0026http.Client), which is really a urlfetch wrapped in a wrapper that augments requests with auth tokens.",
+      "parentUuid": "82afe5a3_13960543",
+      "range": {
+        "startLine": 321,
+        "startChar": 11,
+        "endLine": 321,
+        "endChar": 53
+      },
+      "revId": "73440c09e799f3b47d0895ee8577736e88884209",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "fa1bc41c_3ac79720",
         "filename": "go/src/infra/appengine/test-results/frontend/testflakiness.go",
         "patchSetId": 3
@@ -213,6 +237,30 @@
       "side": 1,
       "message": "To call NewBuildInfoClient, I\u0027ll need grpc.ClientConn - where do I get that?",
       "parentUuid": "fa1bc41c_3ac79720",
+      "range": {
+        "startLine": 336,
+        "startChar": 11,
+        "endLine": 336,
+        "endChar": 21
+      },
+      "revId": "73440c09e799f3b47d0895ee8577736e88884209",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b23511ff_df61305d",
+        "filename": "go/src/infra/appengine/test-results/frontend/testflakiness.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 336,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-04-20T15:35:24Z",
+      "side": 1,
+      "message": "Sorry, meant to link the pRPC version: https://github.com/luci/luci-go/blob/8fa48d3f67e1f8ffc6ae315bfa3742dd6d901acd/milo/api/proto/buildinfo.pb.go#L286\n\nTo use that, all you need is the pRPC client that you created.",
+      "parentUuid": "0c9e7cad_b2e3460b",
       "range": {
         "startLine": 336,
         "startChar": 11,
@@ -389,6 +437,30 @@
       "side": 1,
       "message": "Done, but I find it annoying that in this case I have to declarly step explicitly because its scope is limited to the if-statement. Is there a better way to do this?",
       "parentUuid": "6b392b76_7978843a",
+      "range": {
+        "startLine": 349,
+        "startChar": 12,
+        "endLine": 349,
+        "endChar": 45
+      },
+      "revId": "73440c09e799f3b47d0895ee8577736e88884209",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3d85c866_33f3d98a",
+        "filename": "go/src/infra/appengine/test-results/frontend/testflakiness.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 349,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-04-20T15:35:24Z",
+      "side": 1,
+      "message": "Just do\nstep :\u003d findStep(...)\nif step !\u003d nil {...}\n\nInlining the declaration in the \"if\" statement is optional and occasionally useful, but not so useful here.",
+      "parentUuid": "b5989e20_776575f2",
       "range": {
         "startLine": 349,
         "startChar": 12,
