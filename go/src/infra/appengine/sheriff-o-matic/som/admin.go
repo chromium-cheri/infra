@@ -56,6 +56,18 @@ func (settingsUIPage) Fields(c context.Context) ([]settings.UIField, error) {
 			Type:  settings.UIFieldText,
 			Help:  "A link to help documentation for this tree. ie. a playbook",
 		})
+		fields = append(fields, settings.UIField{
+			ID:    fmt.Sprintf("GerritProject-%s", t.Name),
+			Title: fmt.Sprintf("%s Gerrit Project", t.DisplayName),
+			Type:  settings.UIFieldText,
+			Help:  "The Gerrit project for this tree.",
+		})
+		fields = append(fields, settings.UIField{
+			ID:    fmt.Sprintf("GitCookie-%s", t.Name),
+			Title: fmt.Sprintf("%s Git Cookie", t.DisplayName),
+			Type:  settings.UIFieldText,
+			Help:  "A git cookie for a service account",
+		})
 	}
 
 	return fields, nil
@@ -76,6 +88,8 @@ func (settingsUIPage) ReadSettings(c context.Context) (map[string]string, error)
 
 		values[fmt.Sprintf("AlertStreams-%s", t.Name)] = strings.Join(t.AlertStreams, ",")
 		values[fmt.Sprintf("HelpLink-%s", t.Name)] = t.HelpLink
+		values[fmt.Sprintf("GerritProject-%s", t.Name)] = t.GerritProject
+		values[fmt.Sprintf("GitCookie-%s", t.Name)] = t.GitCookie
 	}
 
 	values["Trees"] = strings.Join(trees, ",")
@@ -183,6 +197,14 @@ func writeAllValues(c context.Context, values map[string]string) error {
 
 		if helpLink, ok := values[fmt.Sprintf("HelpLink-%s", t.Name)]; ok {
 			t.HelpLink = helpLink
+		}
+
+		if gerritProject, ok := values[fmt.Sprintf("GerritProject-%s", t.Name)]; ok {
+			t.GerritProject = gerritProject
+		}
+
+		if gitCookie, ok := values[fmt.Sprintf("GitCookie-%s", t.Name)]; ok {
+			t.GitCookie = gitCookie
 		}
 
 		// Try to do only write per tree each save.
