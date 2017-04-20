@@ -46,6 +46,30 @@
       "revId": "09c847ba721f08f540f5c14f78bb5cf8bc766d4d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2bd6d316_77d6c22a",
+        "filename": "appengine/chromium_try_flakes/status/cq_status.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-04-20T15:12:42Z",
+      "side": 1,
+      "message": "Also key is technically same as name. To be consistent, change the other location to flake.key as well.",
+      "parentUuid": "8d4087df_3e989cd5",
+      "range": {
+        "startLine": 157,
+        "startChar": 52,
+        "endLine": 157,
+        "endChar": 61
+      },
+      "revId": "09c847ba721f08f540f5c14f78bb5cf8bc766d4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

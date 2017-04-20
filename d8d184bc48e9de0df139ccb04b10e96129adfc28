@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "0b7833d9_9b564517",
+        "filename": "appengine/chromium_try_flakes/handlers/flake_issues.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 400,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-04-20T15:12:42Z",
+      "side": 1,
+      "message": "After some more thought, I\u0027ve realized it may be difficult to find what was the value when the handler was running since Flaky entity may be updated by the time I\u0027ll be reading logs. Therefore added numbers to the log.",
+      "parentUuid": "15038bb8_15b5739f",
+      "range": {
+        "startLine": 400,
+        "startChar": 13,
+        "endLine": 400,
+        "endChar": 36
+      },
+      "revId": "d8d184bc48e9de0df139ccb04b10e96129adfc28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "475c5861_b41d980a",
         "filename": "appengine/chromium_try_flakes/handlers/flake_issues.py",
         "patchSetId": 3
