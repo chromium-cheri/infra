@@ -82,8 +82,10 @@ func createServicesPageData(c context.Context) (sla []TemplateService, nonSLA []
 }
 
 func dashboard(ctx *router.Context) {
-	c, w := ctx.Context, ctx.Writer
+	c, w, r := ctx.Context, ctx.Writer, ctx.Request
 
+	_ = r.ParseForm()
+	logging.Infof(c, "upto = %s", r.Form.Get("upto"))
 	dates := []time.Time{}
 	for i := 0; i < 7; i++ {
 		dates = append(dates, time.Now().AddDate(0, 0, -i))
@@ -100,5 +102,6 @@ func dashboard(ctx *router.Context) {
 		"ChopsServices":  sla,
 		"NonSLAServices": nonSLA,
 		"Dates":          dates,
+		"OlderDate":      dates[0].AddDate(0, 0, -1).Unix(),
 	})
 }
