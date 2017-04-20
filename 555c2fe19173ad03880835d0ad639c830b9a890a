@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "175bdd11_4a4d1a56",
+        "filename": "appengine/findit/common/logdog_util.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-04-20T22:05:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c4a8dc5b_1be769e0",
+      "range": {
+        "startLine": 1,
+        "startChar": 2,
+        "endLine": 1,
+        "endChar": 11
+      },
+      "revId": "555c2fe19173ad03880835d0ad639c830b9a890a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "799b5b72_a04b7ce1",
         "filename": "appengine/findit/common/logdog_util.py",
         "patchSetId": 2
@@ -36,6 +60,24 @@
       "writtenOn": "2017-04-18T01:08:45Z",
       "side": 1,
       "message": "is this possible to do using python\u0027s with statement to handle closing for you?\n\ne.g. with sio as cStringIO.StringIO():\n  for log in logs:\n     ...",
+      "revId": "555c2fe19173ad03880835d0ad639c830b9a890a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c6c053d4_64c7ed88",
+        "filename": "appengine/findit/common/logdog_util.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-04-20T22:05:05Z",
+      "side": 1,
+      "message": "I tried it but I get this:\n  File \"/usr/local/google/home/robertocn/infra/infra/appengine/findit/infra_api_clients/logdog_util.py\", line 80, in _GetLogForPath\n    with cStringIO.StringIO() as sio:\nAttributeError: __exit__\n\nIt seems it doesn\u0027t define the methods required for a context manager.",
+      "parentUuid": "799b5b72_a04b7ce1",
       "revId": "555c2fe19173ad03880835d0ad639c830b9a890a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -65,6 +107,30 @@
     },
     {
       "key": {
+        "uuid": "e7635132_c755039a",
+        "filename": "appengine/findit/common/logdog_util.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-04-20T22:05:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c661c43d_e802d14c",
+      "range": {
+        "startLine": 125,
+        "startChar": 34,
+        "endLine": 125,
+        "endChar": 37
+      },
+      "revId": "555c2fe19173ad03880835d0ad639c830b9a890a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "895c7d2f_d4717e7e",
         "filename": "appengine/findit/common/logdog_util.py",
         "patchSetId": 2
@@ -88,6 +154,30 @@
     },
     {
       "key": {
+        "uuid": "bcf0d829_7d1d22ac",
+        "filename": "appengine/findit/common/logdog_util.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-04-20T22:05:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "895c7d2f_d4717e7e",
+      "range": {
+        "startLine": 137,
+        "startChar": 37,
+        "endLine": 137,
+        "endChar": 41
+      },
+      "revId": "555c2fe19173ad03880835d0ad639c830b9a890a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d3bed3e6_0b6ee970",
         "filename": "appengine/findit/common/rpc_util.py",
         "patchSetId": 2
@@ -105,6 +195,24 @@
     },
     {
       "key": {
+        "uuid": "e991099d_38586fbc",
+        "filename": "appengine/findit/common/rpc_util.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-04-20T22:05:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d3bed3e6_0b6ee970",
+      "revId": "555c2fe19173ad03880835d0ad639c830b9a890a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "40577ea9_2dbec4b7",
         "filename": "appengine/findit/waterfall/buildbot.py",
         "patchSetId": 2
@@ -119,6 +227,24 @@
       "revId": "555c2fe19173ad03880835d0ad639c830b9a890a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f0d6b938_5aa126ab",
+        "filename": "appengine/findit/waterfall/buildbot.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-04-20T22:05:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "40577ea9_2dbec4b7",
+      "revId": "555c2fe19173ad03880835d0ad639c830b9a890a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -145,6 +271,30 @@
     },
     {
       "key": {
+        "uuid": "ec17723a_5b1285b0",
+        "filename": "appengine/findit/waterfall/buildbot.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-04-20T22:05:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e268c897_7d3ff759",
+      "range": {
+        "startLine": 135,
+        "startChar": 4,
+        "endLine": 135,
+        "endChar": 12
+      },
+      "revId": "555c2fe19173ad03880835d0ad639c830b9a890a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a2041214_1a2442cb",
         "filename": "appengine/findit/waterfall/monitor_try_job_pipeline.py",
         "patchSetId": 2
@@ -168,6 +318,30 @@
     },
     {
       "key": {
+        "uuid": "138b5332_de6f012d",
+        "filename": "appengine/findit/waterfall/monitor_try_job_pipeline.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 446,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-04-20T22:05:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a2041214_1a2442cb",
+      "range": {
+        "startLine": 446,
+        "startChar": 81,
+        "endLine": 446,
+        "endChar": 82
+      },
+      "revId": "555c2fe19173ad03880835d0ad639c830b9a890a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "89f9f679_c0ae15e9",
         "filename": "appengine/findit/waterfall/monitor_try_job_pipeline.py",
         "patchSetId": 2
@@ -179,6 +353,24 @@
       "writtenOn": "2017-04-18T01:08:45Z",
       "side": 1,
       "message": "do we want to set an error too in these exception cases to be passed to _UpdateTryJobMetadata",
+      "revId": "555c2fe19173ad03880835d0ad639c830b9a890a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "10277fac_2ad937cb",
+        "filename": "appengine/findit/waterfall/monitor_try_job_pipeline.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 461,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-04-20T22:05:05Z",
+      "side": 1,
+      "message": "Maybe but at this time it seems to me that TryJobMetadata is only expecting buildbucket errors or time outs. If at all, we should add the appropriate error blocks for these in a separate change.",
+      "parentUuid": "89f9f679_c0ae15e9",
       "revId": "555c2fe19173ad03880835d0ad639c830b9a890a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
