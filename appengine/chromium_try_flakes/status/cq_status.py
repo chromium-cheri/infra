@@ -154,6 +154,7 @@ def update_issue_tracker():
   # the last 24 hours.
   for flake in Flake.query(Flake.count_day >= MIN_REQUIRED_FLAKY_RUNS,
                            projection=[Flake.count_day]):
+    logging.info('Created processing task for %s' % flake.key)
     taskqueue.add(queue_name='issue-updates',
                   url='/issues/process/%s' % flake.key.urlsafe())
 
