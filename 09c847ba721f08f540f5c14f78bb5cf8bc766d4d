@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bfa7cc18_7347fa95",
+        "filename": "appengine/chromium_try_flakes/status/cq_status.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2017-04-20T13:46:35Z",
+      "side": 1,
+      "message": "Will key give you much? Are you planning to use that value for direct DB queries? You used flake.name in the other file.",
+      "range": {
+        "startLine": 157,
+        "startChar": 52,
+        "endLine": 157,
+        "endChar": 61
+      },
+      "revId": "09c847ba721f08f540f5c14f78bb5cf8bc766d4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
