@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "e222c4cb_82c549da",
+        "filename": "go/src/infra/appengine/test-results/frontend/testflakiness.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 296,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-04-20T12:03:35Z",
+      "side": 1,
+      "message": "Mostly for consistency with getStdoutLogURL below, but I don\u0027t feel strong about it, so removed.",
+      "parentUuid": "07c46fbf_d4f177be",
+      "range": {
+        "startLine": 296,
+        "startChar": 0,
+        "endLine": 296,
+        "endChar": 37
+      },
+      "revId": "73440c09e799f3b47d0895ee8577736e88884209",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "29ae97c8_0b2d1968",
         "filename": "go/src/infra/appengine/test-results/frontend/testflakiness.go",
         "patchSetId": 3
@@ -36,6 +60,30 @@
       "writtenOn": "2017-04-18T18:40:29Z",
       "side": 1,
       "message": "Consider using:\n\nif cs :\u003d substep.GetStep(); cs !\u003d nil\n\nThis lets you avoid the type casting in your own code.",
+      "range": {
+        "startLine": 308,
+        "startChar": 22,
+        "endLine": 308,
+        "endChar": 29
+      },
+      "revId": "73440c09e799f3b47d0895ee8577736e88884209",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1a776862_dcdd2b6c",
+        "filename": "go/src/infra/appengine/test-results/frontend/testflakiness.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 308,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-04-20T12:03:35Z",
+      "side": 1,
+      "message": "Neat. done.",
+      "parentUuid": "29ae97c8_0b2d1968",
       "range": {
         "startLine": 308,
         "startChar": 22,
@@ -88,6 +136,48 @@
     },
     {
       "key": {
+        "uuid": "34e91123_29381f01",
+        "filename": "go/src/infra/appengine/test-results/frontend/testflakiness.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 321,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-04-20T12:03:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9d96eeb3_1d9714a5",
+      "revId": "73440c09e799f3b47d0895ee8577736e88884209",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "82afe5a3_13960543",
+        "filename": "go/src/infra/appengine/test-results/frontend/testflakiness.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 321,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-04-20T12:03:35Z",
+      "side": 1,
+      "message": "Do you have an example code on how to do that?",
+      "parentUuid": "da5471ec_3bad41dd",
+      "range": {
+        "startLine": 321,
+        "startChar": 11,
+        "endLine": 321,
+        "endChar": 53
+      },
+      "revId": "73440c09e799f3b47d0895ee8577736e88884209",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "fa1bc41c_3ac79720",
         "filename": "go/src/infra/appengine/test-results/frontend/testflakiness.go",
         "patchSetId": 3
@@ -108,6 +198,30 @@
       "revId": "73440c09e799f3b47d0895ee8577736e88884209",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0c9e7cad_b2e3460b",
+        "filename": "go/src/infra/appengine/test-results/frontend/testflakiness.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 336,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-04-20T12:03:35Z",
+      "side": 1,
+      "message": "To call NewBuildInfoClient, I\u0027ll need grpc.ClientConn - where do I get that?",
+      "parentUuid": "fa1bc41c_3ac79720",
+      "range": {
+        "startLine": 336,
+        "startChar": 11,
+        "endLine": 336,
+        "endChar": 21
+      },
+      "revId": "73440c09e799f3b47d0895ee8577736e88884209",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -134,6 +248,30 @@
     },
     {
       "key": {
+        "uuid": "0b1da79e_af7337d3",
+        "filename": "go/src/infra/appengine/test-results/frontend/testflakiness.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 344,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-04-20T12:03:35Z",
+      "side": 1,
+      "message": "Done. You were probably clear enough, but I am still very new to all this... in this CL I touch a lot of new libraries in LUCI and so probably I missed your suggestions among many other things.",
+      "parentUuid": "701fcbd2_6e33025c",
+      "range": {
+        "startLine": 344,
+        "startChar": 12,
+        "endLine": 344,
+        "endChar": 23
+      },
+      "revId": "73440c09e799f3b47d0895ee8577736e88884209",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0a207da5_a3d520e4",
         "filename": "go/src/infra/appengine/test-results/frontend/testflakiness.go",
         "patchSetId": 3
@@ -157,6 +295,30 @@
     },
     {
       "key": {
+        "uuid": "4661bead_5db251c0",
+        "filename": "go/src/infra/appengine/test-results/frontend/testflakiness.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 345,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-04-20T12:03:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0a207da5_a3d520e4",
+      "range": {
+        "startLine": 345,
+        "startChar": 9,
+        "endLine": 345,
+        "endChar": 19
+      },
+      "revId": "73440c09e799f3b47d0895ee8577736e88884209",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "046f413f_49d395aa",
         "filename": "go/src/infra/appengine/test-results/frontend/testflakiness.go",
         "patchSetId": 3
@@ -174,6 +336,24 @@
     },
     {
       "key": {
+        "uuid": "83051863_b5446158",
+        "filename": "go/src/infra/appengine/test-results/frontend/testflakiness.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 346,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-04-20T12:03:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "046f413f_49d395aa",
+      "revId": "73440c09e799f3b47d0895ee8577736e88884209",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6b392b76_7978843a",
         "filename": "go/src/infra/appengine/test-results/frontend/testflakiness.go",
         "patchSetId": 3
@@ -185,6 +365,30 @@
       "writtenOn": "2017-04-18T18:40:29Z",
       "side": 1,
       "message": "Can we invert this? Make it so findStep returning nil returns this error, then finish the function in the main indentation.",
+      "range": {
+        "startLine": 349,
+        "startChar": 12,
+        "endLine": 349,
+        "endChar": 45
+      },
+      "revId": "73440c09e799f3b47d0895ee8577736e88884209",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b5989e20_776575f2",
+        "filename": "go/src/infra/appengine/test-results/frontend/testflakiness.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 349,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-04-20T12:03:35Z",
+      "side": 1,
+      "message": "Done, but I find it annoying that in this case I have to declarly step explicitly because its scope is limited to the if-statement. Is there a better way to do this?",
+      "parentUuid": "6b392b76_7978843a",
       "range": {
         "startLine": 349,
         "startChar": 12,
