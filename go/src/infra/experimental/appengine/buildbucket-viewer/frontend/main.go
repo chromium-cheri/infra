@@ -27,12 +27,9 @@ func init() {
 	gaemiddleware.InstallHandlers(r)
 
 	viewMW := gaemiddleware.BaseProd().Extend(
-		auth.Use(auth.Authenticator{
-			&authServer.OAuth2Method{Scopes: []string{authServer.EmailScope}},
-			authServer.CookieAuth,
-			&authServer.InboundAppIDAuthMethod{},
-		}),
-		auth.Authenticate,
+		auth.Authenticate(&authServer.OAuth2Method{Scopes: []string{authServer.EmailScope}}),
+		auth.Authenticate(authServer.CookieAuth),
+		auth.Authenticate(&authServer.InboundAppIDAuthMethod{}),
 		withTemplates())
 
 	// User-facing templates.

@@ -332,18 +332,14 @@ var getOAuthClient = func(c context.Context) (*http.Client, error) {
 
 // base is the root of the middleware chain.
 func base(includeCookie bool) router.MiddlewareChain {
-	methods := []auth.Method{
-		&server.OAuth2Method{Scopes: []string{server.EmailScope}},
-		&server.InboundAppIDAuthMethod{},
-	}
-	if includeCookie {
-		methods = append(methods, server.CookieAuth)
-	}
-
-	return gaemiddleware.BaseProd().Extend(
-		auth.Use(methods),
-		auth.Authenticate,
+	mw := gaemiddleware.BaseProd().Extend(
+		auth.Authenticate(&server.OAuth2Method{Scopes: []string{server.EmailScope}}),
+		auth.Authenticate(&server.InboundAppIDAuthMethod{}),
 	)
+	if includeCookie {
+		mw = mw.Extend(auth.Authenticate(server.CookieAuth))
+	}
+	return mw
 }
 
 func requireGoogler(c *router.Context, next router.Handler) {
