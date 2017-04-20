@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3eeef028_43d5dd70",
+        "filename": "go/src/infra/appengine/test-results/frontend/testflakiness_test.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 344,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-04-20T12:18:46Z",
+      "side": 1,
+      "message": "Here I am trying to mock Milo responses. Are there some helper classes in Luci that I can use for that? Is there example code using them?",
+      "revId": "55887c1d77393645a31b48127c807e7a1a0a7a1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
