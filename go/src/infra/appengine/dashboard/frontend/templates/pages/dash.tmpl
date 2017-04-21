@@ -11,6 +11,10 @@
     padding-left: 10px;
     text-align: center;
   }
+  .footer {
+    background-color: rgb(205, 223, 250);
+    height: 20px;
+  }
   header {
     background-color: rgb(205, 223, 250);
     font-size: 2em;
@@ -26,6 +30,9 @@
   .logo {
     height: 95px;
     width: 95px;
+  }
+  .navigation-link {
+  text-align: right;
   }
   .right {
     text-align: right;
@@ -60,6 +67,7 @@
       Check this page any time to view the current status of the services listed below.
     </p>
     {{$dates := .Dates}}
+    {{$older := .OlderDate}}
     {{if .ChopsServices}}
       <p class="subtext">Projects covered by a Service Level Agreement</p>
       <table>
@@ -80,6 +88,13 @@
             {{end}}
           </tr>
         {{end}}
+        <tr class="footer">
+          <td colspan="8">
+            <div class="navigation-link">
+              <a href="?upto={{$older}}">Older</a>
+            </div>
+          </td>
+        </tr>
       </table>
     {{end}}
 
