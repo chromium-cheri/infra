@@ -22,6 +22,30 @@
       "revId": "c4e753e1d5c5b2dc11e47e84d2b46e3dffb3771d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "17c0ddc9_4d92bc78",
+        "filename": "go/src/infra/tools/backuptogs/options.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1165234
+      },
+      "writtenOn": "2017-04-21T03:35:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "55cf673e_97f422c2",
+      "range": {
+        "startLine": 130,
+        "startChar": 0,
+        "endLine": 131,
+        "endChar": 13
+      },
+      "revId": "c4e753e1d5c5b2dc11e47e84d2b46e3dffb3771d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
