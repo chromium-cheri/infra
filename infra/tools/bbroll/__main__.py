@@ -281,6 +281,12 @@ def main(argv):
     os.chdir(args.config_dir)
     print 'entering %s' % args.config_dir
 
+  if not os.path.isfile(CANARY_TEMPLATE_FILENAME):
+    print(
+        './%s is not found. Are you running this in the config directory?' %
+        CANARY_TEMPLATE_FILENAME)
+    return 1
+
   # Check current directory:
   # - must be a git repo
   # - the work tree must be clean
