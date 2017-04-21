@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "465f57e9_617c89f7",
+        "filename": "appengine/findit/util_scripts/remote_queries/check_trybot_mapping.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-04-21T22:45:04Z",
+      "side": 1,
+      "message": "I suggest to move this logic to buildbot.py.\n\nmy suggestion was to modify buildbot.GetRecentCompletedBuilds to extract the part of getting master_data into one separate function then write a new function to get builders.",
+      "range": {
+        "startLine": 57,
+        "startChar": 4,
+        "endLine": 57,
+        "endChar": 19
+      },
+      "revId": "37651e0b2b0cf59d8d0fa304aceaca740ada78e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
