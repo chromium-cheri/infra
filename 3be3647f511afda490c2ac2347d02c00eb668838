@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "94d8e40d_0d1e1857",
+        "filename": "appengine/findit/templates/home.html",
+        "patchSetId": 1
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-04-21T01:42:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c5de9b14_be60ba10",
+      "range": {
+        "startLine": 97,
+        "startChar": 0,
+        "endLine": 97,
+        "endChar": 65
+      },
+      "revId": "3be3647f511afda490c2ac2347d02c00eb668838",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1fbafd7c_f8a660b8",
         "filename": "appengine/findit/templates/home.html",
         "patchSetId": 1
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "8910a32c_bd31c5af",
+        "filename": "appengine/findit/templates/home.html",
+        "patchSetId": 1
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-04-21T01:42:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1fbafd7c_f8a660b8",
+      "range": {
+        "startLine": 102,
+        "startChar": 29,
+        "endLine": 102,
+        "endChar": 86
+      },
+      "revId": "3be3647f511afda490c2ac2347d02c00eb668838",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8a390851_776ef13b",
         "filename": "appengine/findit/templates/home.html",
         "patchSetId": 1
@@ -59,6 +107,30 @@
       "writtenOn": "2017-04-20T23:59:51Z",
       "side": 1,
       "message": "Looks like the test log urls have been replace to logdog url even on buildbot: https://build.chromium.org/p/chromium.linux/builders/Linux%20Tests/builds/55208\n\nSo either we support new url format, or remove this?",
+      "range": {
+        "startLine": 110,
+        "startChar": 44,
+        "endLine": 110,
+        "endChar": 143
+      },
+      "revId": "3be3647f511afda490c2ac2347d02c00eb668838",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "97c10419_a9fd3c08",
+        "filename": "appengine/findit/templates/home.html",
+        "patchSetId": 1
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-04-21T01:42:34Z",
+      "side": 1,
+      "message": "Removed. It is impossible to derive such info from logdog url.\n\nWill add links on Milo/buildbot side later.",
+      "parentUuid": "8a390851_776ef13b",
       "range": {
         "startLine": 110,
         "startChar": 44,
