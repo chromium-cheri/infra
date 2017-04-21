@@ -16,6 +16,24 @@
       "revId": "d7d5a7b95c141ca316b2a717ae8d811d5c9f66e3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6b40809b_20bdc3e1",
+        "filename": "doc/users/services/buildbot/builders.pyl.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 277,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-04-21T21:38:48Z",
+      "side": 1,
+      "message": "ah, it is implemented in https://chromium-review.googlesource.com/c/480441/5/scripts/common/chromium_utils.py",
+      "parentUuid": "ccb18078_2c7c9aab",
+      "revId": "d7d5a7b95c141ca316b2a717ae8d811d5c9f66e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
