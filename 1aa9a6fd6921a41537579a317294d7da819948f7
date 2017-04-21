@@ -46,6 +46,30 @@
       "revId": "1aa9a6fd6921a41537579a317294d7da819948f7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "17552ef4_84c707a5",
+        "filename": "go/src/infra/appengine/dashboard/frontend/templates/pages/dash.tmpl",
+        "patchSetId": 3
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1167775
+      },
+      "writtenOn": "2017-04-21T15:28:05Z",
+      "side": 1,
+      "message": "The last row is empty except for the last cell where I have the navigation links. Is adding a bunch of empty \u003ctd\u003e elements to match the table headers the best way to fill this row in.",
+      "parentUuid": "709cfd9b_5617e4ab",
+      "range": {
+        "startLine": 90,
+        "startChar": 12,
+        "endLine": 90,
+        "endChar": 21
+      },
+      "revId": "1aa9a6fd6921a41537579a317294d7da819948f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
