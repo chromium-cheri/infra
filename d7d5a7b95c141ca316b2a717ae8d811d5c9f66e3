@@ -34,6 +34,24 @@
       "revId": "d7d5a7b95c141ca316b2a717ae8d811d5c9f66e3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8b6a8679_730f32da",
+        "filename": "doc/users/services/buildbot/builders.pyl.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 277,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-04-21T21:40:47Z",
+      "side": 1,
+      "message": "I find bot_pool unnecessary because bot_pools is almost the same thing, but I am not strongly opposed to this",
+      "parentUuid": "6b40809b_20bdc3e1",
+      "revId": "d7d5a7b95c141ca316b2a717ae8d811d5c9f66e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
