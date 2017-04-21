@@ -70,6 +70,30 @@
       "revId": "1aa9a6fd6921a41537579a317294d7da819948f7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9d3d1186_4d6d6201",
+        "filename": "go/src/infra/appengine/dashboard/frontend/templates/pages/dash.tmpl",
+        "patchSetId": 3
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1115495
+      },
+      "writtenOn": "2017-04-21T20:59:07Z",
+      "side": 1,
+      "message": "Google for “table row spanning multiple columns“ :)",
+      "parentUuid": "17552ef4_84c707a5",
+      "range": {
+        "startLine": 90,
+        "startChar": 12,
+        "endLine": 90,
+        "endChar": 21
+      },
+      "revId": "1aa9a6fd6921a41537579a317294d7da819948f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
