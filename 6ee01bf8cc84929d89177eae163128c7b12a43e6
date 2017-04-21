@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "2204ca27_1a04bf30",
+        "filename": "recipes/recipes/third_party_packages.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-04-21T23:09:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "053aaec6_189cd8a7",
+      "revId": "6ee01bf8cc84929d89177eae163128c7b12a43e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bf06fecf_fd874430",
         "filename": "recipes/recipes/third_party_packages.py",
         "patchSetId": 7
@@ -30,6 +48,24 @@
       "writtenOn": "2017-04-21T22:23:32Z",
       "side": 1,
       "message": "does this run the bat script that the self extracting archive runs? That\u0027s important to ensure a proper package.",
+      "revId": "6ee01bf8cc84929d89177eae163128c7b12a43e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fd302462_8805ecfe",
+        "filename": "recipes/recipes/third_party_packages.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-04-21T23:09:05Z",
+      "side": 1,
+      "message": "idk. idk what sfx runs. I didn\u0027t understand your concern. the cmdline just extracts whatever in the package\n\nthe sfx @ v2.12.2.2 does not work from command line, so I don\u0027t really know what it is doing.",
+      "parentUuid": "bf06fecf_fd874430",
       "revId": "6ee01bf8cc84929d89177eae163128c7b12a43e6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "07c715ce_f0585656",
+        "filename": "recipes/recipes/third_party_packages.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-04-21T23:09:05Z",
+      "side": 1,
+      "message": "because this will happen only if all releases are deleted from the project or the project is deleted.\nThis is defensive programming with a nice error messages, but I don\u0027t want to pay with more tests for this rare case :(",
+      "parentUuid": "a5a1f34a_a5db6f56",
+      "revId": "6ee01bf8cc84929d89177eae163128c7b12a43e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "77d97123_98381b67",
         "filename": "recipes/recipes/third_party_packages.py",
         "patchSetId": 7
@@ -70,6 +124,24 @@
     },
     {
       "key": {
+        "uuid": "5a033ebd_e4a3084b",
+        "filename": "recipes/recipes/third_party_packages.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-04-21T23:09:05Z",
+      "side": 1,
+      "message": "resolved",
+      "parentUuid": "77d97123_98381b67",
+      "revId": "6ee01bf8cc84929d89177eae163128c7b12a43e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3d554ff0_944b539e",
         "filename": "recipes/recipes/third_party_packages.py",
         "patchSetId": 7
@@ -84,6 +156,24 @@
       "revId": "6ee01bf8cc84929d89177eae163128c7b12a43e6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "57741e85_ab566e76",
+        "filename": "recipes/recipes/third_party_packages.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-04-21T23:09:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3d554ff0_944b539e",
+      "revId": "6ee01bf8cc84929d89177eae163128c7b12a43e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
