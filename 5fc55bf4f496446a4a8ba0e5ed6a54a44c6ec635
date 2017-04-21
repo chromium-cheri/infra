@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "8fb8d6d8_6545b496",
+        "filename": "go/src/infra/tools/git/git.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 325,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2017-04-21T18:25:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4fa0f001_07875937",
+      "range": {
+        "startLine": 325,
+        "startChar": 7,
+        "endLine": 325,
+        "endChar": 15
+      },
+      "revId": "5fc55bf4f496446a4a8ba0e5ed6a54a44c6ec635",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "54374e76_5f3fd6f2",
         "filename": "go/src/infra/tools/git/git.go",
         "patchSetId": 1
@@ -45,6 +69,30 @@
       "revId": "5fc55bf4f496446a4a8ba0e5ed6a54a44c6ec635",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3a9dc11c_3e202f67",
+        "filename": "go/src/infra/tools/git/git.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 333,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2017-04-21T18:25:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "54374e76_5f3fd6f2",
+      "range": {
+        "startLine": 333,
+        "startChar": 48,
+        "endLine": 333,
+        "endChar": 64
+      },
+      "revId": "5fc55bf4f496446a4a8ba0e5ed6a54a44c6ec635",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
