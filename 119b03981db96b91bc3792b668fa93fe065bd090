@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "00cff303_c6f04009",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/gerrit.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2017-04-21T17:51:30Z",
+      "side": 1,
+      "message": "vestigial - this isn\u0027t even used here any more (using instanceURL param below instead).\n\nThis may be something we want to configure on a per-tree basis just like we do for gerrit project names. Though it is conceivable that in the future we\u0027d want to create CLs on multiple instances per tree, I\u0027m just thinking about layout test expectations and chromium/src for now.",
+      "parentUuid": "06a8cfc6_9dd33016",
+      "range": {
+        "startLine": 14,
+        "startChar": 1,
+        "endLine": 14,
+        "endChar": 15
+      },
+      "revId": "119b03981db96b91bc3792b668fa93fe065bd090",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "cc78decc_c995a272",
         "filename": "go/src/infra/appengine/sheriff-o-matic/som/gerrit.go",
         "patchSetId": 2
@@ -65,6 +89,48 @@
     },
     {
       "key": {
+        "uuid": "688c4f42_5cda6312",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/gerrit.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2017-04-21T17:51:30Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "cc78decc_c995a272",
+      "revId": "119b03981db96b91bc3792b668fa93fe065bd090",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1594b439_0cfc626e",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/gerrit.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2017-04-21T17:51:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3897b400_e2d256e7",
+      "range": {
+        "startLine": 36,
+        "startChar": 102,
+        "endLine": 36,
+        "endChar": 107
+      },
+      "revId": "119b03981db96b91bc3792b668fa93fe065bd090",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e6cd4496_04d1da69",
         "filename": "go/src/infra/appengine/sheriff-o-matic/som/gerrit.go",
         "patchSetId": 2
@@ -82,6 +148,24 @@
     },
     {
       "key": {
+        "uuid": "56240769_7a12ef16",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/gerrit.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2017-04-21T17:51:30Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "e6cd4496_04d1da69",
+      "revId": "119b03981db96b91bc3792b668fa93fe065bd090",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "21697721_b1a94f45",
         "filename": "go/src/infra/appengine/sheriff-o-matic/som/gerrit.go",
         "patchSetId": 2
@@ -93,6 +177,24 @@
       "writtenOn": "2017-04-21T17:42:55Z",
       "side": 1,
       "message": "Eventually yeah. For now it doesn\u0027t matter, because you haven\u0027t set any reviewers, so the message wouldn\u0027t be going to anyone anyway.",
+      "revId": "119b03981db96b91bc3792b668fa93fe065bd090",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4915255e_39e3c2e1",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/gerrit.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2017-04-21T17:51:30Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "21697721_b1a94f45",
       "revId": "119b03981db96b91bc3792b668fa93fe065bd090",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
