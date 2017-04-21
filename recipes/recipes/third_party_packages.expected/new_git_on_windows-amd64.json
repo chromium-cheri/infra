@@ -1,0 +1,196 @@
+[
+  {
+    "cmd": [],
+    "name": "python"
+  },
+  {
+    "cmd": [
+      "python",
+      "-u",
+      "RECIPE_MODULE[depot_tools::gitiles]\\resources\\gerrit_client.py",
+      "--json-file",
+      "/path/to/tmp/json",
+      "--url",
+      "https://chromium.googlesource.com/external/github.com/python/cpython/+refs",
+      "--format",
+      "json"
+    ],
+    "name": "python.refs",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@1@@@",
+      "@@@STEP_LOG_LINE@json.output@{@@@",
+      "@@@STEP_LOG_LINE@json.output@  \"HEAD\": null, @@@",
+      "@@@STEP_LOG_LINE@json.output@  \"refs/heads/master\": null, @@@",
+      "@@@STEP_LOG_LINE@json.output@  \"refs/tags/not-a-version\": null, @@@",
+      "@@@STEP_LOG_LINE@json.output@  \"refs/tags/v2.1.1\": null, @@@",
+      "@@@STEP_LOG_LINE@json.output@  \"refs/tags/v2.1.2\": null, @@@",
+      "@@@STEP_LOG_LINE@json.output@  \"refs/tags/v2.1.3rc1\": null, @@@",
+      "@@@STEP_LOG_LINE@json.output@  \"refs/tags/v3.0.0\": null@@@",
+      "@@@STEP_LOG_LINE@json.output@}@@@",
+      "@@@STEP_LOG_END@json.output@@@",
+      "@@@STEP_LOG_LINE@refs@HEAD@@@",
+      "@@@STEP_LOG_LINE@refs@refs/heads/master@@@",
+      "@@@STEP_LOG_LINE@refs@refs/tags/not-a-version@@@",
+      "@@@STEP_LOG_LINE@refs@refs/tags/v2.1.1@@@",
+      "@@@STEP_LOG_LINE@refs@refs/tags/v2.1.2@@@",
+      "@@@STEP_LOG_LINE@refs@refs/tags/v2.1.3rc1@@@",
+      "@@@STEP_LOG_LINE@refs@refs/tags/v3.0.0@@@",
+      "@@@STEP_LOG_END@refs@@@"
+    ]
+  },
+  {
+    "cmd": [
+      "cipd.bat",
+      "search",
+      "infra/python/cpython/windows-amd64",
+      "-tag",
+      "version:2.1.2",
+      "-json-output",
+      "/path/to/tmp/json"
+    ],
+    "name": "python.cipd search infra/python/cpython/windows-amd64 version:2.1.2",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@1@@@",
+      "@@@STEP_LOG_LINE@json.output@{@@@",
+      "@@@STEP_LOG_LINE@json.output@  \"result\": [@@@",
+      "@@@STEP_LOG_LINE@json.output@    {@@@",
+      "@@@STEP_LOG_LINE@json.output@      \"instance_id\": \"resolved-instance_id-of-instance_id_1---\", @@@",
+      "@@@STEP_LOG_LINE@json.output@      \"package\": \"infra/python/cpython/windows-amd64\"@@@",
+      "@@@STEP_LOG_LINE@json.output@    }@@@",
+      "@@@STEP_LOG_LINE@json.output@  ]@@@",
+      "@@@STEP_LOG_LINE@json.output@}@@@",
+      "@@@STEP_LOG_END@json.output@@@"
+    ]
+  },
+  {
+    "cmd": [
+      "python",
+      "-u",
+      "import sys; sys.exit(0)"
+    ],
+    "name": "python.Synced",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@1@@@",
+      "@@@STEP_TEXT@Package is up to date.@@@"
+    ]
+  },
+  {
+    "cmd": [],
+    "name": "git"
+  },
+  {
+    "cmd": [
+      "python",
+      "-u",
+      "RECIPE_MODULE[depot_tools::url]\\resources\\pycurl.py",
+      "https://api.github.com/repos/git-on-windows/git/releases/latest",
+      "--outfile",
+      "/path/to/tmp/"
+    ],
+    "name": "git.get latest release",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@1@@@"
+    ]
+  },
+  {
+    "cmd": [
+      "cipd.bat",
+      "search",
+      "infra/git/windows-amd64",
+      "-tag",
+      "version:2.12.2.2",
+      "-json-output",
+      "/path/to/tmp/json"
+    ],
+    "name": "git.cipd search infra/git/windows-amd64 version:2.12.2.2",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@1@@@",
+      "@@@STEP_LOG_LINE@json.output@{@@@",
+      "@@@STEP_LOG_LINE@json.output@  \"result\": []@@@",
+      "@@@STEP_LOG_LINE@json.output@}@@@",
+      "@@@STEP_LOG_END@json.output@@@"
+    ]
+  },
+  {
+    "cmd": [
+      "python",
+      "-u",
+      "RECIPE_MODULE[depot_tools::url]\\resources\\pycurl.py",
+      "https://api.github.com/repos/git-for-windows/git/releases/assets/3580732",
+      "--outfile",
+      "[START_DIR]\\git\\archive.sfx",
+      "--headers-json",
+      "{\"Accept\": \"application/octet-stream\"}"
+    ],
+    "name": "git.fetch archive",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@1@@@"
+    ]
+  },
+  {
+    "cmd": [
+      "cipd.bat",
+      "ensure",
+      "-root",
+      "[START_DIR]\\git\\7z",
+      "-ensure-file",
+      "infra/7z/windows-amd64 version:9.20",
+      "-json-output",
+      "/path/to/tmp/json"
+    ],
+    "name": "git.ensure_installed",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@1@@@",
+      "@@@STEP_LOG_LINE@json.output@{@@@",
+      "@@@STEP_LOG_LINE@json.output@  \"result\": [@@@",
+      "@@@STEP_LOG_LINE@json.output@    {@@@",
+      "@@@STEP_LOG_LINE@json.output@      \"instance_id\": \"resolved-instance_id-of-version:9.20----\", @@@",
+      "@@@STEP_LOG_LINE@json.output@      \"package\": \"infra/7z/windows-amd64\"@@@",
+      "@@@STEP_LOG_LINE@json.output@    }@@@",
+      "@@@STEP_LOG_LINE@json.output@  ]@@@",
+      "@@@STEP_LOG_LINE@json.output@}@@@",
+      "@@@STEP_LOG_END@json.output@@@"
+    ]
+  },
+  {
+    "cmd": [
+      "[START_DIR]\\git\\7z\\7z.exe",
+      "x",
+      "[START_DIR]\\git\\archive.sfx",
+      "-o[START_DIR]\\git\\package"
+    ],
+    "name": "git.extract archive",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@1@@@"
+    ]
+  },
+  {
+    "cmd": [
+      "cipd.bat",
+      "create",
+      "-pkg-def",
+      "{\"data\": [], \"install_mode\": \"\", \"package\": \"infra/git/windows-amd64\", \"root\": \"[START_DIR]\\\\git\\\\package\"}",
+      "-json-output",
+      "/path/to/tmp/json",
+      "-tag",
+      "version:2.12.2.2"
+    ],
+    "name": "git.create infra/git/windows-amd64",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@1@@@",
+      "@@@STEP_TEXT@</br>pkg: infra/git/windows-amd64</br>id: 40-chars-fake-of-the-package-instance_id@@@",
+      "@@@STEP_LOG_LINE@json.output@{@@@",
+      "@@@STEP_LOG_LINE@json.output@  \"result\": {@@@",
+      "@@@STEP_LOG_LINE@json.output@    \"instance_id\": \"40-chars-fake-of-the-package-instance_id\", @@@",
+      "@@@STEP_LOG_LINE@json.output@    \"package\": \"infra/git/windows-amd64\"@@@",
+      "@@@STEP_LOG_LINE@json.output@  }@@@",
+      "@@@STEP_LOG_LINE@json.output@}@@@",
+      "@@@STEP_LOG_END@json.output@@@"
+    ]
+  },
+  {
+    "name": "$result",
+    "recipe_result": null,
+    "status_code": 0
+  }
+]
