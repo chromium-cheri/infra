@@ -1,0 +1,242 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "35d16da4_68f9cba7",
+        "filename": "appengine/monorail/features/hotlist_helpers.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 277,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2017-04-21T04:55:55Z",
+      "side": 1,
+      "message": "Style nit: please use two spaces before # for comments on a line of code.",
+      "revId": "a2c68e3b5f67f210e8dda2d7d3a87de9e3e10d0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "29b82546_ecfa4931",
+        "filename": "appengine/monorail/features/hotlist_helpers.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 278,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2017-04-21T04:55:55Z",
+      "side": 1,
+      "message": "Style nit: please use single-quotes unless there is a reason to use double quotes.   We use single quotes in .py and .js files, but double quotes in .html files (even for javascript code in .html files).\n\nAlso, in logging statements, I always use %r for everything.  It works with all types of objects, and it can let you see the difference between things that have the same string representation. E.g., the integer 5 and the string with one character \u00275\u0027 are distinguishable with %r.",
+      "revId": "a2c68e3b5f67f210e8dda2d7d3a87de9e3e10d0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "65d6484b_b11dadfa",
+        "filename": "appengine/monorail/features/hotlist_helpers.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2017-04-21T04:55:55Z",
+      "side": 1,
+      "message": "Please use single quotes here too.",
+      "revId": "a2c68e3b5f67f210e8dda2d7d3a87de9e3e10d0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "04a1edec_262a4343",
+        "filename": "appengine/monorail/features/hotlist_views.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2017-04-21T04:55:55Z",
+      "side": 1,
+      "message": "Same style nits here: two spaces before #, use single quotes, use %r rather than str().",
+      "revId": "a2c68e3b5f67f210e8dda2d7d3a87de9e3e10d0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "624b314f_2b9305b9",
+        "filename": "appengine/monorail/features/hotlist_views.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2017-04-21T04:55:55Z",
+      "side": 1,
+      "message": "I think that if we return early without setting self.url, then it would just cause an error in the template that tries to access that URL.  So, you could set a special value here, such as an empty string.  So, the return would be replaced with two lines of code:\nself.url \u003d \u0027\u0027\nreturn\n\nThat will also give you a value to test for in the unit test.",
+      "revId": "a2c68e3b5f67f210e8dda2d7d3a87de9e3e10d0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "efb098f0_d0d13e64",
+        "filename": "appengine/monorail/features/hotlistpeople.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2017-04-21T04:55:55Z",
+      "side": 1,
+      "message": "Thanks for catching this case.  Now that I see this code, I realize that this is a case that I would want to work even if there is no old owner so that we could use this feature through the UI to add an owner.  I think you could make that work by doing something like:\nold_and_new_owner_ids \u003d [new_owner_id].extend(mr.hotlist.owner_ids)\n(_, editor_ids, follower_ids) \u003d hotlist_helpers.MembersWithoutGivenIDs(\n          mr.hotlist, old_and_new_owner_ids)\nif remain_as_editor and mr.hotlist.owner_ids:\n  editor_ids.append(mr.hotlist.owner_ids[0])",
+      "revId": "a2c68e3b5f67f210e8dda2d7d3a87de9e3e10d0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b4d611c9_e2f496c3",
+        "filename": "appengine/monorail/features/test/hotlist_helpers_test.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2017-04-21T04:55:55Z",
+      "side": 1,
+      "message": "This is neat.  I didn\u0027t know about LogCapture().  However, I think it would be a more maintainable test if it verified attribute values instead.  People tend to change logging and assume that it is only for humans reading the log.  Checking just the url is better.",
+      "revId": "a2c68e3b5f67f210e8dda2d7d3a87de9e3e10d0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8d02e424_55330927",
+        "filename": "appengine/monorail/features/test/hotlist_views_test.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2017-04-21T04:55:55Z",
+      "side": 1,
+      "message": "Let\u0027s not use LogCapture(), Instead, if you use my suggested code change to set self.url \u003d \u0027\u0027, then here you could simply verify it with:\nview \u003d HotlistView(hotlist, self.user_auth, 1, self.users_by_id)\nself.assertEqual(\u0027\u0027, view.url)",
+      "revId": "a2c68e3b5f67f210e8dda2d7d3a87de9e3e10d0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "81e347ee_fafd92e1",
+        "filename": "appengine/monorail/features/test/hotlistpeople_test.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2017-04-21T04:55:55Z",
+      "side": 1,
+      "message": "With my suggested code change above, I think that this case would actually set the hotlist\u0027s owner_ids to [333L].  So, you could verify that with self.assertEquals([333L], mr.hotlist.owner_ids).",
+      "revId": "a2c68e3b5f67f210e8dda2d7d3a87de9e3e10d0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aea80f87_1126e985",
+        "filename": "appengine/monorail/services/features_svc.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 509,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2017-04-21T04:55:55Z",
+      "side": 1,
+      "message": "Same style nits.",
+      "revId": "a2c68e3b5f67f210e8dda2d7d3a87de9e3e10d0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a152ac3a_0f96b859",
+        "filename": "appengine/monorail/services/features_svc.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 549,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2017-04-21T04:55:55Z",
+      "side": 1,
+      "message": "I think that this is another case where we would want it to actually work in the no-owner case so that we could use this code to recover from that situation.  A simple way to make it work would be to use a for-loop that is normally executed once, but could be executed zero or even multiple times if we ever allow multiple owners in the future:\nfor owner_id in hotlist.owner_ids:\n  self.hotlist_names_owner_to_ids.InvalidateKeys(cnxn, (hotlist.name, owner_ids))",
+      "revId": "a2c68e3b5f67f210e8dda2d7d3a87de9e3e10d0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ecaae24c_ddb3ff58",
+        "filename": "appengine/monorail/services/features_svc.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 856,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2017-04-21T04:55:55Z",
+      "side": 1,
+      "message": "Same for-loop could be used here.",
+      "revId": "a2c68e3b5f67f210e8dda2d7d3a87de9e3e10d0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9c7ebdc9_99db2aeb",
+        "filename": "appengine/monorail/services/features_svc.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 874,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2017-04-21T04:55:55Z",
+      "side": 1,
+      "message": "Style nit: please use two blank lines before top-level class and function definitions (but only one blank line before a method in a class).",
+      "revId": "a2c68e3b5f67f210e8dda2d7d3a87de9e3e10d0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "81b36f1c_e76deef6",
+        "filename": "appengine/monorail/testing/fake.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 1773,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2017-04-21T04:55:55Z",
+      "side": 1,
+      "message": "Same style nits.  You are consistent, which is good :).  I know you are learning a lot of new code and technology and the style stuff is is actually a lot of detail too, so it\u0027s totally expected that your early CLs will get some coding style comments.",
+      "revId": "a2c68e3b5f67f210e8dda2d7d3a87de9e3e10d0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
