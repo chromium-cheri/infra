@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "84a77e46_3ade4535",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/elements/som-annotations/som-annotations.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 500,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2017-04-21T18:27:47Z",
+      "side": 1,
+      "message": "Neat!",
+      "revId": "d1f4adec4b148c94d0ceb1bfca6d4a9e336c7b3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "aa112e4f_aa9d8847",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/elements/som-app/som-app.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 766,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2017-04-21T18:27:47Z",
+      "side": 1,
+      "message": "Rename this to _alertItemsWithCategory (otherwise the collapse all button in the compact view doesn\u0027t work anymore)",
+      "range": {
+        "startLine": 766,
+        "startChar": 14,
+        "endLine": 766,
+        "endChar": 32
+      },
+      "revId": "d1f4adec4b148c94d0ceb1bfca6d4a9e336c7b3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d0179620_649e9d53",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/elements/som-app/som-app.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 781,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2017-04-21T18:27:47Z",
+      "side": 1,
+      "message": "Don\u0027t forget to rename this one too. :D",
+      "range": {
+        "startLine": 781,
+        "startChar": 13,
+        "endLine": 781,
+        "endChar": 31
+      },
+      "revId": "d1f4adec4b148c94d0ceb1bfca6d4a9e336c7b3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
