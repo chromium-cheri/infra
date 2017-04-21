@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "96327b25_afbb61c0",
+        "filename": "recipes/recipes/master_manager_config.expected/master_manager_config.json",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2017-04-21T13:05:45Z",
+      "side": 0,
+      "message": "This goes away because the test_api for the manifest is also dumb. It only outputs whatever is in the got_revision_mapping. In prod it\u0027ll output everything in the deps file.",
+      "range": {
+        "startLine": 43,
+        "startChar": 40,
+        "endLine": 46,
+        "endChar": 105
+      },
+      "revId": "61d24fef9309c903933e7338a78cc82239a32099",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
