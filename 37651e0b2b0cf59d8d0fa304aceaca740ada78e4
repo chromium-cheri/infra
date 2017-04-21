@@ -22,6 +22,30 @@
       "revId": "37651e0b2b0cf59d8d0fa304aceaca740ada78e4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4cd95ee4_4149d818",
+        "filename": "appengine/findit/util_scripts/remote_queries/check_trybot_mapping.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-04-21T23:05:39Z",
+      "side": 1,
+      "message": "Per discussion offline, this script will be deprecated very soon. Will update buildbot.py to make this change in a separate CL, since that one will involve converting this script into a handler and can have unit tests",
+      "parentUuid": "465f57e9_617c89f7",
+      "range": {
+        "startLine": 57,
+        "startChar": 4,
+        "endLine": 57,
+        "endChar": 19
+      },
+      "revId": "37651e0b2b0cf59d8d0fa304aceaca740ada78e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
