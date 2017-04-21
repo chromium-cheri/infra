@@ -6,6 +6,7 @@
 """Unit tests for helpers module."""
 
 import unittest
+from testfixtures import LogCapture
 
 from features import hotlist_helpers
 from features import features_constants
@@ -274,3 +275,12 @@ class HelpersUnitTest(unittest.TestCase):
     url = hotlist_helpers.GetURLOfHotlist(
         cnxn, hotlist1, self.services.user)
     self.assertEqual('/u/432/hotlists/hotlist1', url)
+
+    # Test that a Hotlist without an owner has an empty URL.
+    with LogCapture() as l:
+      hotlist_unowned = self.services.features.TestAddHotlist('hotlist2',
+          hotlist_id=234, owner_ids=[])
+      url = hotlist_helpers.GetURLOfHotlist(cnxn, hotlist_unowned,
+          self.services.user)
+      self.assertFalse(url)
+      l.check(("root", "ERROR", "Unowned Hotlist: id:234, name:hotlist2"))

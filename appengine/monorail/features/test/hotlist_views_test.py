@@ -6,6 +6,7 @@
 """Unit tests for hotlist_views classes."""
 
 import unittest
+from testfixtures import LogCapture
 
 from features import hotlist_views
 from framework import monorailrequest
@@ -58,6 +59,13 @@ class HotlistViewTest(unittest.TestCase):
     self.user_auth.user_id = 3
     self.users_by_id = {1: self.user1_view, 2: self.user2_view,
         3: self.user3_view, 4: self.user4_view}
+
+  def testNoOwner(self):
+    hotlist = fake.Hotlist('unowned', 500, owner_ids=[])
+    with LogCapture() as l:
+      hotlist_views.HotlistView(hotlist, self.user_auth, 1,
+                                               self.users_by_id)
+      l.check(('root', 'ERROR', "Unowned Hotlist: id:500, name:unowned"))
 
   def testBanned(self):
     # With a banned user

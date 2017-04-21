@@ -133,6 +133,10 @@ class HotlistPeopleList(servlet.Servlet):
           mr, initial_new_owner_username=post_data.get('changeowners'),
           open_dialog=ezt.boolean(True))
     else:
+      if not mr.hotlist.owner_ids: # Should never happen.
+        logging.error("Unowned Hotlist: id:%s, name:%s",
+                      str(mr.hotlist.hotlist_id), mr.hotlist.name)
+        return
       (_, editor_ids, follower_ids) = hotlist_helpers.MembersWithoutGivenIDs(
           mr.hotlist, [mr.hotlist.owner_ids[0], new_owner_id])
       if remain_as_editor:

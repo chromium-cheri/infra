@@ -8,6 +8,7 @@
 import mox
 import unittest
 import logging
+from testfixtures import LogCapture
 
 from third_party import ezt
 
@@ -145,6 +146,24 @@ class HotlistPeopleListTest(unittest.TestCase):
     self.assertTrue('/u/333/hotlists/HotlistName/people' in url)
     self.assertEqual(hotlist.owner_ids, [333L])
     self.assertEqual(hotlist.editor_ids, [222L, 111L])
+
+  def testProcessChangeOwnership_UnownedHotlist(self):
+    hotlist = self.servlet.services.features.TestAddHotlist(
+        'unowned', 'unowned hotlist', [], [222L])
+    mr = testing_helpers.MakeMonorailRequest(
+        path='/u/buzbuz@gmail.com/hotlists/unowned/people',
+        hotlist=hotlist)
+    mr.hotlist_id = hotlist.hotlist_id
+    post_data = fake.PostData(
+        changeowners = ['who-dis@gmail.com'],
+        becomeeditor = ['on'])
+    with LogCapture() as l:
+      self.servlet.ProcessChangeOwnership(mr, post_data)
+      l.check(
+          ("root", "WARNING", "Unowned Hotlist: id:{0}, name:{1}".format(
+            hotlist.hotlist_id, "unowned")),
+          ("root", "ERROR", "Unowned Hotlist: id:{0}, name:{1}".format(
+            hotlist.hotlist_id, "unowned")),)
 
   def testProcessChangeOwnership_BadEmail(self):
     hotlist = self.servlet.services.features.TestAddHotlist(
