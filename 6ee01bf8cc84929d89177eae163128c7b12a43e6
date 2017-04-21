@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "053aaec6_189cd8a7",
+        "filename": "recipes/recipes/third_party_packages.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2017-04-21T22:23:32Z",
+      "side": 1,
+      "message": "maybe move this up to RunSteps? Or move the nest statements down into the Package* functions. Right now the UI around nested steps isn\u0027t so awesome, so there would be no way to see that the windows/python step is actually doing nothing without clicking on the expando button.",
+      "revId": "6ee01bf8cc84929d89177eae163128c7b12a43e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bf06fecf_fd874430",
+        "filename": "recipes/recipes/third_party_packages.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2017-04-21T22:23:32Z",
+      "side": 1,
+      "message": "does this run the bat script that the self extracting archive runs? That\u0027s important to ensure a proper package.",
+      "revId": "6ee01bf8cc84929d89177eae163128c7b12a43e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a5a1f34a_a5db6f56",
+        "filename": "recipes/recipes/third_party_packages.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2017-04-21T22:23:32Z",
+      "side": 1,
+      "message": "why not have tests for these?",
+      "revId": "6ee01bf8cc84929d89177eae163128c7b12a43e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "77d97123_98381b67",
+        "filename": "recipes/recipes/third_party_packages.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2017-04-21T22:23:32Z",
+      "side": 1,
+      "message": ":( I thought I fixed this api to return just the JSON portion and not the whole step result :(",
+      "revId": "6ee01bf8cc84929d89177eae163128c7b12a43e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3d554ff0_944b539e",
+        "filename": "recipes/recipes/third_party_packages.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2017-04-21T22:23:32Z",
+      "side": 1,
+      "message": "this is the only place that this function is called, and GetLatestReleaseTags is very short, maybe inline it?",
+      "revId": "6ee01bf8cc84929d89177eae163128c7b12a43e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
