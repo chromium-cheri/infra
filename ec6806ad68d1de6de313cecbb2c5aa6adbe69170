@@ -22,6 +22,30 @@
       "revId": "ec6806ad68d1de6de313cecbb2c5aa6adbe69170",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f64542da_613c3cb3",
+        "filename": "appengine/findit/handlers/crash/update_component_config.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1136109
+      },
+      "writtenOn": "2017-04-21T23:27:35Z",
+      "side": 0,
+      "message": "Right, but usually when we specify this, that means the retrieved content is already json loaded. In order to differentiate this two, I think I\u0027d better remove it.",
+      "parentUuid": "18870e51_0a2e6619",
+      "range": {
+        "startLine": 51,
+        "startChar": 48,
+        "endLine": 51,
+        "endChar": 66
+      },
+      "revId": "ec6806ad68d1de6de313cecbb2c5aa6adbe69170",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
