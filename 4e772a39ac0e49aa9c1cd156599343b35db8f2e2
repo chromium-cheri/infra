@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b145cd41_52fb1746",
+        "filename": "appengine/monorail/features/hotlistpeople.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2017-04-22T04:37:40Z",
+      "side": 1,
+      "message": "Let\u0027s use mr.errors.addmembers.  There is already a line in the template that will display an error message if there is one. See:\nhttps://chromium.googlesource.com/infra/infra/+/master/appengine/monorail/templates/project/people-add-members-form.ezt#21",
+      "revId": "4e772a39ac0e49aa9c1cd156599343b35db8f2e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "54f076c8_9561f0d0",
+        "filename": "appengine/monorail/features/hotlistpeople.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2017-04-22T04:37:40Z",
+      "side": 1,
+      "message": "Let\u0027s use \"hotlist\" with a lower case \"h\".",
+      "revId": "4e772a39ac0e49aa9c1cd156599343b35db8f2e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d3283165_b2e9c699",
+        "filename": "appengine/monorail/features/test/hotlistpeople_test.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2017-04-22T04:37:40Z",
+      "side": 1,
+      "message": "This all looks good, you would just need mr.errors.addmembers, and the lowercase \"hotlists\" here too.",
+      "revId": "4e772a39ac0e49aa9c1cd156599343b35db8f2e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
