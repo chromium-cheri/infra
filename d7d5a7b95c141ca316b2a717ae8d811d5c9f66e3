@@ -52,6 +52,24 @@
       "revId": "d7d5a7b95c141ca316b2a717ae8d811d5c9f66e3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "297ce243_51fd5e95",
+        "filename": "doc/users/services/buildbot/builders.pyl.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 277,
+      "author": {
+        "id": 1003232
+      },
+      "writtenOn": "2017-04-22T02:32:07Z",
+      "side": 1,
+      "message": "Yes, it\u0027s syntactic sugar, and not actually very much sugar at that.\n\nOn the other hand, I don\u0027t know that we actually have any builders that live in multiple pools, and arguably we shouldn\u0027t have any, so maybe *bot_pools* is the one that should go.",
+      "parentUuid": "8b6a8679_730f32da",
+      "revId": "d7d5a7b95c141ca316b2a717ae8d811d5c9f66e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
