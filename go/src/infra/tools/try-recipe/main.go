@@ -59,6 +59,7 @@ func main() {
 		Commands: []*subcommands.Command{
 			isolateCmd(authDefaults),
 			builderDefinitionCmd(authDefaults),
+			editCmd(authDefaults),
 
 			authcli.SubcommandLogin(authDefaults, "auth-login", false),
 			authcli.SubcommandLogout(authDefaults, "auth-logout", false),
