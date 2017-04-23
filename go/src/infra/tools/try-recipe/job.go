@@ -9,6 +9,7 @@ import (
 	"strings"
 
 	swarming "github.com/luci/luci-go/common/api/swarming/swarming/v1"
+	"github.com/luci/luci-go/common/flag/stringmapflag"
 )
 
 const recipePropertiesJSON = "$RECIPE_PROPERTIES_JSON"
@@ -90,4 +91,86 @@ func JobDefinitionFromNewTaskRequest(r *NewTaskRequest) (*JobDefinition, error) 
 	}
 
 	return ret, nil
+}
+
+func delEntry(dims *[]*swarming.SwarmingRpcsStringPair, key string) {
+	for i, d := range *dims {
+		if d.Key == key {
+			(*dims)[i] = (*dims)[len(*dims)-1]
+			(*dims)[len(*dims)-1] = nil
+			(*dims) = (*dims)[:len(*dims)-1]
+			return
+		}
+	}
+}
+
+func setEntry(dims *[]*swarming.SwarmingRpcsStringPair, key, value string) {
+	for _, d := range *dims {
+		if d.Key == key {
+			d.Value = value
+			return
+		}
+	}
+
+	*dims = append(*dims, &swarming.SwarmingRpcsStringPair{Key: key, Value: value})
+}
+
+func dupPairSlice(slc []*swarming.SwarmingRpcsStringPair) []*swarming.SwarmingRpcsStringPair {
+	ret := make([]*swarming.SwarmingRpcsStringPair, len(slc))
+	copy(ret, slc)
+	return ret
+}
+
+func updateMap(updates stringmapflag.Value, slc *[]*swarming.SwarmingRpcsStringPair) {
+	*slc = dupPairSlice(*slc)
+	for key, value := range updates {
+		if value == "" {
+			delEntry(slc, key)
+		} else {
+			setEntry(slc, key, value)
+		}
+	}
+}
+
+func (jd *JobDefinition) Edit(dims, props, env stringmapflag.Value, recipe string) (*JobDefinition, error) {
+	if len(dims) == 0 && len(props) == 0 && len(env) == 0 && recipe == "" {
+		return jd, nil
+	}
+
+	ret := *jd
+	ret.SwarmingTask = &(*jd.SwarmingTask)
+
+	if recipe != "" {
+		ret.RecipeIsolatedHash = recipe
+	}
+
+	if len(dims) > 0 || len(env) > 0 {
+		ret.SwarmingTask.Properties = &(*jd.SwarmingTask.Properties)
+		if len(dims) > 0 {
+			updateMap(dims, &ret.SwarmingTask.Properties.Dimensions)
+		}
+		if len(env) > 0 {
+			updateMap(env, &ret.SwarmingTask.Properties.Env)
+		}
+	}
+
+	if len(props) > 0 {
+		ret.RecipeProperties = make(map[string]interface{}, len(jd.RecipeProperties))
+		for k, v := range jd.RecipeProperties {
+			ret.RecipeProperties[k] = v
+		}
+		for k, v := range props {
+			if v == "" {
+				delete(ret.RecipeProperties, k)
+			} else {
+				var obj interface{}
+				if err := json.NewDecoder(strings.NewReader(v)).Decode(&obj); err != nil {
+					return nil, err
+				}
+				ret.RecipeProperties[k] = obj
+			}
+		}
+	}
+
+	return &ret, nil
 }
