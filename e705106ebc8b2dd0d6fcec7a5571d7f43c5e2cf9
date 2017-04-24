@@ -1,0 +1,158 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "20e06ba1_af66520b",
+        "filename": "go/src/infra/tools/try-recipe/bot_definition.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-04-24T15:04:58Z",
+      "side": 1,
+      "message": "bypass cloud endpoints by removing _ah component",
+      "range": {
+        "startLine": 25,
+        "startChar": 36,
+        "endLine": 25,
+        "endChar": 40
+      },
+      "revId": "e705106ebc8b2dd0d6fcec7a5571d7f43c5e2cf9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "81aa12c6_abe55f63",
+        "filename": "go/src/infra/tools/try-recipe/bot_definition.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-04-24T15:04:58Z",
+      "side": 1,
+      "message": "probably worth to wrap this error. It may fail since RPC",
+      "revId": "e705106ebc8b2dd0d6fcec7a5571d7f43c5e2cf9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d05c57ed_b9609da9",
+        "filename": "go/src/infra/tools/try-recipe/job.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-04-24T15:04:58Z",
+      "side": 1,
+      "message": "any reason not to embed it?",
+      "range": {
+        "startLine": 18,
+        "startChar": 14,
+        "endLine": 18,
+        "endChar": 15
+      },
+      "revId": "e705106ebc8b2dd0d6fcec7a5571d7f43c5e2cf9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bea6e1eb_c2414c32",
+        "filename": "go/src/infra/tools/try-recipe/job.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-04-24T15:04:58Z",
+      "side": 1,
+      "message": "also, possibly more importantly, this task won\u0027t be auto-retried on transient (BOT_DIED) errors",
+      "revId": "e705106ebc8b2dd0d6fcec7a5571d7f43c5e2cf9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4d2acc78_646c16f8",
+        "filename": "go/src/infra/tools/try-recipe/job.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-04-24T15:04:58Z",
+      "side": 1,
+      "message": "FWIU, Vadim is going to replace a token with an email",
+      "revId": "e705106ebc8b2dd0d6fcec7a5571d7f43c5e2cf9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ef3ecf84_5d5ecb01",
+        "filename": "go/src/infra/tools/try-recipe/job.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-04-24T15:04:58Z",
+      "side": 1,
+      "message": "any reason not to embed it?",
+      "range": {
+        "startLine": 54,
+        "startChar": 12,
+        "endLine": 54,
+        "endChar": 13
+      },
+      "revId": "e705106ebc8b2dd0d6fcec7a5571d7f43c5e2cf9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2d829057_a924cdf5",
+        "filename": "go/src/infra/tools/try-recipe/job.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-04-24T15:04:58Z",
+      "side": 1,
+      "message": "how incompatible it is?",
+      "revId": "e705106ebc8b2dd0d6fcec7a5571d7f43c5e2cf9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a7ff0435_e374f370",
+        "filename": "go/src/infra/tools/try-recipe/job.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-04-24T15:04:58Z",
+      "side": 1,
+      "message": "please check that i+1 exists",
+      "revId": "e705106ebc8b2dd0d6fcec7a5571d7f43c5e2cf9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
