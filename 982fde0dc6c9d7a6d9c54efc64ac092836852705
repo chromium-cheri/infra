@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e00e8662_f282a221",
+        "filename": "WHITESPACE",
+        "patchSetId": 7
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2017-04-24T19:08:08Z",
+      "side": 1,
+      "message": "This is a useless comment. Hopefully it won\u0027t get sent when I start a CQ dry run.",
+      "range": {
+        "startLine": 8,
+        "startChar": 6,
+        "endLine": 8,
+        "endChar": 7
+      },
+      "revId": "982fde0dc6c9d7a6d9c54efc64ac092836852705",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
