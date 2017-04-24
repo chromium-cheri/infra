@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d16664a9_c8175a0b",
+        "filename": "doc/users/services/buildbot/builders.pyl.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-04-24T21:15:02Z",
+      "side": 1,
+      "message": "strictly speaking, this is not correct. The tool works in the old mode if the slave_port is specified",
+      "range": {
+        "startLine": 51,
+        "startChar": 55,
+        "endLine": 52,
+        "endChar": 36
+      },
+      "revId": "844300b03569ebe3cb29426fcb009a2a4cdb4d93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e432ce9d_a5e8eace",
+        "filename": "doc/users/services/buildbot/builders.pyl.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 364,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-04-24T21:15:02Z",
+      "side": 1,
+      "message": "`[0, 60)` should do the job and present it nicely",
+      "range": {
+        "startLine": 364,
+        "startChar": 46,
+        "endLine": 364,
+        "endChar": 54
+      },
+      "revId": "844300b03569ebe3cb29426fcb009a2a4cdb4d93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
