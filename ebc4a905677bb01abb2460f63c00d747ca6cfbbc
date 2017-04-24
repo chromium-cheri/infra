@@ -1,0 +1,181 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7b2efc0e_e7312250",
+        "filename": "go/src/infra/tools/try-recipe/cmd_edit.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-04-24T15:31:50Z",
+      "side": 1,
+      "message": "possibly, not a good example. It looks like an array, but it is a string",
+      "range": {
+        "startLine": 26,
+        "startChar": 44,
+        "endLine": 26,
+        "endChar": 51
+      },
+      "revId": "ebc4a905677bb01abb2460f63c00d747ca6cfbbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a0aedd8c_5c7cdbc1",
+        "filename": "go/src/infra/tools/try-recipe/cmd_edit.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-04-24T15:31:50Z",
+      "side": 1,
+      "message": "typo",
+      "range": {
+        "startLine": 50,
+        "startChar": 8,
+        "endLine": 50,
+        "endChar": 10
+      },
+      "revId": "ebc4a905677bb01abb2460f63c00d747ca6cfbbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cc314291_8b29f6ba",
+        "filename": "go/src/infra/tools/try-recipe/cmd_edit.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-04-24T15:31:50Z",
+      "side": 1,
+      "message": "explain that it is equals-separated key-value pair",
+      "revId": "ebc4a905677bb01abb2460f63c00d747ca6cfbbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c71b21c0_4eae5326",
+        "filename": "go/src/infra/tools/try-recipe/cmd_edit.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-04-24T15:31:50Z",
+      "side": 1,
+      "message": "here too\nalso explain that the RHS of \u003d must be valid JSON",
+      "revId": "ebc4a905677bb01abb2460f63c00d747ca6cfbbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "530caea2_73046cf4",
+        "filename": "go/src/infra/tools/try-recipe/job.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-04-24T15:31:50Z",
+      "side": 1,
+      "message": "this algorithm appears more comprehensive-complex and time-complex than\n\n1) allocate new slice\n2) loop over slc and copy items that are not in updates\n3) copy items in the updates to the new slice, except value\u003d\"\"\n\n--\n\njust read the algorithm that updates recipe properties. You could do that here too, it is almost the same",
+      "revId": "ebc4a905677bb01abb2460f63c00d747ca6cfbbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c0ab8cd0_1b3bfc2a",
+        "filename": "go/src/infra/tools/try-recipe/job.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-04-24T15:31:50Z",
+      "side": 1,
+      "message": "no reason for stringmapflag dep here. You can accept map[string]string",
+      "range": {
+        "startLine": 135,
+        "startChar": 47,
+        "endLine": 135,
+        "endChar": 66
+      },
+      "revId": "ebc4a905677bb01abb2460f63c00d747ca6cfbbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "80202881_d3f55756",
+        "filename": "go/src/infra/tools/try-recipe/job.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-04-24T15:31:50Z",
+      "side": 1,
+      "message": "move the if statement into the updateMap?",
+      "revId": "ebc4a905677bb01abb2460f63c00d747ca6cfbbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7d1756aa_30e4fef9",
+        "filename": "go/src/infra/tools/try-recipe/job.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-04-24T15:31:50Z",
+      "side": 1,
+      "message": "+len(props)\n?",
+      "range": {
+        "startLine": 158,
+        "startChar": 77,
+        "endLine": 158,
+        "endChar": 78
+      },
+      "revId": "ebc4a905677bb01abb2460f63c00d747ca6cfbbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2add1ed4_acaa3ff1",
+        "filename": "go/src/infra/tools/try-recipe/job.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-04-24T15:31:50Z",
+      "side": 1,
+      "message": "consider not adding a key that you will later remove. it is O(1)",
+      "revId": "ebc4a905677bb01abb2460f63c00d747ca6cfbbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
