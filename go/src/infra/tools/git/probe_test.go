@@ -25,17 +25,8 @@ import (
 )
 
 // TestFindSystemGit tests the ability to locate the "git" command in PATH.
-//
-// This test is NOT parallel-safe, as it modifies the process-global PATH
-// environment variable.
 func TestSystemProbe(t *testing.T) {
-	// Protect absolutely against PATH modifications in this test.
-	origPATH := os.Getenv("PATH")
-	defer func() {
-		if err := os.Setenv("PATH", origPATH); err != nil {
-			t.Fatalf("Failed to restore PATH: %s", err)
-		}
-	}()
+	t.Parallel()
 
 	var selfEXESuffix, otherEXESuffix string
 	if runtime.GOOS == "windows" {
