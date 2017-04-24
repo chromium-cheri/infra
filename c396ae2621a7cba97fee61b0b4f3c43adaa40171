@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "65ca93a1_375c5c7e",
+        "filename": "recipes/recipes/luci_go_continuous.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-04-24T22:42:44Z",
+      "side": 1,
+      "message": "meant?",
+      "range": {
+        "startLine": 6,
+        "startChar": 19,
+        "endLine": 6,
+        "endChar": 20
+      },
+      "revId": "c396ae2621a7cba97fee61b0b4f3c43adaa40171",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9f946deb_203995cd",
+        "filename": "recipes/recipes/luci_go_continuous.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-04-24T22:42:44Z",
+      "side": 1,
+      "message": "return hashlib.sha256(content).hexdiget()",
+      "revId": "c396ae2621a7cba97fee61b0b4f3c43adaa40171",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "06bcf884_58f8e753",
+        "filename": "recipes/recipes/luci_go_continuous.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-04-24T22:42:44Z",
+      "side": 1,
+      "message": "this does not add the content_path to the package. I made the same mistake.\nyou have to call add_dir, or you can use separate calls api.cipd.build followed by api.cipd.register",
+      "revId": "c396ae2621a7cba97fee61b0b4f3c43adaa40171",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "441964fb_3f760d23",
+        "filename": "recipes/recipes/luci_go_continuous.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-04-24T22:42:44Z",
+      "side": 1,
+      "message": "trailing space",
+      "revId": "c396ae2621a7cba97fee61b0b4f3c43adaa40171",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
