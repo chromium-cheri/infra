@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "07953471_7dd3abb1",
+        "filename": "go/src/infra/tools/try-recipe/bot_definition.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2017-04-24T23:38:27Z",
+      "side": 1,
+      "message": "awesome :)",
+      "parentUuid": "20e06ba1_af66520b",
+      "range": {
+        "startLine": 25,
+        "startChar": 36,
+        "endLine": 25,
+        "endChar": 40
+      },
+      "revId": "e705106ebc8b2dd0d6fcec7a5571d7f43c5e2cf9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "81aa12c6_abe55f63",
         "filename": "go/src/infra/tools/try-recipe/bot_definition.go",
         "patchSetId": 2
@@ -42,6 +66,24 @@
     },
     {
       "key": {
+        "uuid": "ae64e538_9b363ec4",
+        "filename": "go/src/infra/tools/try-recipe/bot_definition.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2017-04-24T23:38:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "81aa12c6_abe55f63",
+      "revId": "e705106ebc8b2dd0d6fcec7a5571d7f43c5e2cf9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d05c57ed_b9609da9",
         "filename": "go/src/infra/tools/try-recipe/job.go",
         "patchSetId": 2
@@ -53,6 +95,30 @@
       "writtenOn": "2017-04-24T15:04:58Z",
       "side": 1,
       "message": "any reason not to embed it?",
+      "range": {
+        "startLine": 18,
+        "startChar": 14,
+        "endLine": 18,
+        "endChar": 15
+      },
+      "revId": "e705106ebc8b2dd0d6fcec7a5571d7f43c5e2cf9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "01d8871c_315951bd",
+        "filename": "go/src/infra/tools/try-recipe/job.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2017-04-24T23:38:27Z",
+      "side": 1,
+      "message": "This will make it easier to generate a real swarmingtaskproperty later",
+      "parentUuid": "d05c57ed_b9609da9",
       "range": {
         "startLine": 18,
         "startChar": 14,
@@ -82,6 +148,24 @@
     },
     {
       "key": {
+        "uuid": "dac7434c_33a305c7",
+        "filename": "go/src/infra/tools/try-recipe/job.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2017-04-24T23:38:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bea6e1eb_c2414c32",
+      "revId": "e705106ebc8b2dd0d6fcec7a5571d7f43c5e2cf9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4d2acc78_646c16f8",
         "filename": "go/src/infra/tools/try-recipe/job.go",
         "patchSetId": 2
@@ -96,6 +180,24 @@
       "revId": "e705106ebc8b2dd0d6fcec7a5571d7f43c5e2cf9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "718cd8e4_9ec68e92",
+        "filename": "go/src/infra/tools/try-recipe/job.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2017-04-24T23:38:27Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "4d2acc78_646c16f8",
+      "revId": "e705106ebc8b2dd0d6fcec7a5571d7f43c5e2cf9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -122,6 +224,30 @@
     },
     {
       "key": {
+        "uuid": "45358e96_8ab0c10d",
+        "filename": "go/src/infra/tools/try-recipe/job.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2017-04-24T23:38:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ef3ecf84_5d5ecb01",
+      "range": {
+        "startLine": 54,
+        "startChar": 12,
+        "endLine": 54,
+        "endChar": 13
+      },
+      "revId": "e705106ebc8b2dd0d6fcec7a5571d7f43c5e2cf9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2d829057_a924cdf5",
         "filename": "go/src/infra/tools/try-recipe/job.go",
         "patchSetId": 2
@@ -133,6 +259,24 @@
       "writtenOn": "2017-04-24T15:04:58Z",
       "side": 1,
       "message": "how incompatible it is?",
+      "revId": "e705106ebc8b2dd0d6fcec7a5571d7f43c5e2cf9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e152873f_9f7400e3",
+        "filename": "go/src/infra/tools/try-recipe/job.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2017-04-24T23:38:27Z",
+      "side": 1,
+      "message": "json decoding error; it marks e.g. ExecutionTimeoutSecs as \u0027,string\u0027 (but buildbucket returns it as a real number), which causes encoding/json to fail :(",
+      "parentUuid": "2d829057_a924cdf5",
       "revId": "e705106ebc8b2dd0d6fcec7a5571d7f43c5e2cf9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -153,6 +297,24 @@
       "revId": "e705106ebc8b2dd0d6fcec7a5571d7f43c5e2cf9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "98027789_5b7b7741",
+        "filename": "go/src/infra/tools/try-recipe/job.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2017-04-24T23:38:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a7ff0435_e374f370",
+      "revId": "e705106ebc8b2dd0d6fcec7a5571d7f43c5e2cf9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
