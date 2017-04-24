@@ -72,6 +72,24 @@
     },
     {
       "key": {
+        "uuid": "771a8906_efead733",
+        "filename": "recipes/recipes/third_party_packages.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-04-24T18:52:39Z",
+      "side": 1,
+      "message": "I\u0027ve added execution of post-install.bat. I didn\u0027t extract the command line, see the comment for the reason.\n\nRunning this on vm412-m1 resulted in a built infra/git/windows-amd64 package. I\u0027ve installed it and successfully cloned depot_tools, viewed its log and made a local commit.",
+      "parentUuid": "fd302462_8805ecfe",
+      "revId": "6ee01bf8cc84929d89177eae163128c7b12a43e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a5a1f34a_a5db6f56",
         "filename": "recipes/recipes/third_party_packages.py",
         "patchSetId": 7
