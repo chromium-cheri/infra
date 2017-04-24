@@ -209,8 +209,6 @@ def delete_old_flake_occurrences():
 
 
 def get_int_value(properties, key):
-  if not key in properties:
-    raise ValueError('key not found')
   value = properties[key]
   if type(value) == type(list()):
     value = value[0]
