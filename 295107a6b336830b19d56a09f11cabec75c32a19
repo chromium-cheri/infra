@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e9835699_aa765334",
+        "filename": "appengine/monorail/tracker/issuedetail.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 236,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2017-04-25T22:11:55Z",
+      "side": 1,
+      "message": "Let\u0027s not initially display hotlists from people who simply commented on the issue.  Anyone can comment on an issue.",
+      "revId": "295107a6b336830b19d56a09f11cabec75c32a19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b8d3942c_256b3584",
+        "filename": "appengine/monorail/tracker/issuedetail.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 337,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2017-04-25T22:11:55Z",
+      "side": 1,
+      "message": "There is an existing problem here in that these loops have O(N^2) time complexity, so they could get very slow if an issue had a very long list of hotlists that all belonged in one category.  It would be better to do it as a single O(N) loop with an if-else chain inside of it.  E.g.:\nuser_issue_hotlist_views \u003d []\ninvolved_users_issue_hotlist_views \u003d []\nremaining_issue_hotlist_views \u003d []\nfor view in visible_issue_hotlist_views:\n  if view.role_name\u003d\u003d\u0027owner\u0027 or view.role_name\u003d\u003d\u0027editor\u0027:\n    user_issue_hotlist_views.append(view)\n  elif view.owner_ids[0] in users_involved_in_issue:\n    involved_users_issue_hotlist_views.append(view):\n  else:\n    remaining_issue_hotlist_views.append(view)",
+      "revId": "295107a6b336830b19d56a09f11cabec75c32a19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
