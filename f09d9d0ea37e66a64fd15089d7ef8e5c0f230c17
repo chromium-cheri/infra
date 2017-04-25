@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "9cfa59c9_0a111300",
+        "filename": "go/src/infra/appengine/dashboard/backend/dataservice.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2017-04-25T20:34:00Z",
+      "side": 1,
+      "message": "err.. I meant \"iota\" not \"itoa\". (This language construct is weird, but it is standard way for writing enums in go). I encourage you to actually read its spec, if you haven\u0027t already: https://golang.org/ref/spec#Iota",
+      "parentUuid": "00e9f51d_399b916a",
+      "range": {
+        "startLine": 32,
+        "startChar": 1,
+        "endLine": 32,
+        "endChar": 22
+      },
+      "revId": "f09d9d0ea37e66a64fd15089d7ef8e5c0f230c17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "62c5a55c_b408b80d",
         "filename": "go/src/infra/appengine/dashboard/frontend/dashboard.go",
         "patchSetId": 9
