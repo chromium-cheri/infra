@@ -16,6 +16,24 @@
       "revId": "e64becf1afcf703b538903eb9bfe4662822cdf72",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7b079d73_e7b811f7",
+        "filename": "appengine/monorail/features/dateaction.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2017-04-25T18:10:04Z",
+      "side": 1,
+      "message": "I changed it to info().  I\u0027ll keep this logging statement in the program for now because this is new code and this info could be helpful if/when we need to debug problems.",
+      "parentUuid": "89a2ac12_19739970",
+      "revId": "e64becf1afcf703b538903eb9bfe4662822cdf72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
