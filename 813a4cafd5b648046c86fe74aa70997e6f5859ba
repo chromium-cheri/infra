@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "69e18a93_f37c0fe6",
+        "filename": "go/src/infra/appengine/dashboard/frontend/templates/pages/dash.tmpl",
+        "patchSetId": 6
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1167775
+      },
+      "writtenOn": "2017-04-25T19:53:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "53569cc3_6d950308",
+      "range": {
+        "startLine": 14,
+        "startChar": 3,
+        "endLine": 14,
+        "endChar": 9
+      },
+      "revId": "813a4cafd5b648046c86fe74aa70997e6f5859ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e6c8b92c_72c43f79",
         "filename": "go/src/infra/appengine/dashboard/frontend/templates/pages/dash.tmpl",
         "patchSetId": 6
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "062b7a7e_2c3ea805",
+        "filename": "go/src/infra/appengine/dashboard/frontend/templates/pages/dash.tmpl",
+        "patchSetId": 6
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1167775
+      },
+      "writtenOn": "2017-04-25T19:53:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e6c8b92c_72c43f79",
+      "range": {
+        "startLine": 15,
+        "startChar": 4,
+        "endLine": 15,
+        "endChar": 41
+      },
+      "revId": "813a4cafd5b648046c86fe74aa70997e6f5859ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8c8ce250_15c48664",
         "filename": "go/src/infra/appengine/dashboard/frontend/templates/pages/dash.tmpl",
         "patchSetId": 6
@@ -68,6 +116,30 @@
       "revId": "813a4cafd5b648046c86fe74aa70997e6f5859ba",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "926d3eab_588fad4c",
+        "filename": "go/src/infra/appengine/dashboard/frontend/templates/pages/dash.tmpl",
+        "patchSetId": 6
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1167775
+      },
+      "writtenOn": "2017-04-25T19:53:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8c8ce250_15c48664",
+      "range": {
+        "startLine": 35,
+        "startChar": 2,
+        "endLine": 35,
+        "endChar": 20
+      },
+      "revId": "813a4cafd5b648046c86fe74aa70997e6f5859ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
