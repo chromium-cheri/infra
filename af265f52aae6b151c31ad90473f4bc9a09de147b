@@ -1,0 +1,165 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "67972f3f_2fc5c940",
+        "filename": "appengine/chromium_try_flakes/handlers/lemur_test.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-04-25T13:19:17Z",
+      "side": 1,
+      "message": "This is not necessary. Just create a new FlakyType and add it to the list of types in Issue entity like this:\n\n    flake_type\u003dFlakeType(...)\n    issue\u003dIssue(...)\n    issue.flake_types.append(flake_type)",
+      "range": {
+        "startLine": 77,
+        "startChar": 4,
+        "endLine": 77,
+        "endChar": 29
+      },
+      "revId": "af265f52aae6b151c31ad90473f4bc9a09de147b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4954ef37_c1411eff",
+        "filename": "appengine/chromium_try_flakes/handlers/lemur_test.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-04-25T13:19:17Z",
+      "side": 1,
+      "message": "Please use combination of all 4 parameters of flake type instead. Don\u0027t create entities in datastore just for this purpose.",
+      "range": {
+        "startLine": 109,
+        "startChar": 52,
+        "endLine": 109,
+        "endChar": 56
+      },
+      "revId": "af265f52aae6b151c31ad90473f4bc9a09de147b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "69a13b0d_bb176b62",
+        "filename": "appengine/chromium_try_flakes/handlers/lemur_test.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-04-25T13:19:17Z",
+      "side": 1,
+      "message": "This is a slow operation and may add up to a lot if there are many flakes types. Please run all these queries in parallel or if it\u0027s possible create a query that returns Issue entities that match any flake_type from a list.",
+      "range": {
+        "startLine": 125,
+        "startChar": 13,
+        "endLine": 125,
+        "endChar": 39
+      },
+      "revId": "af265f52aae6b151c31ad90473f4bc9a09de147b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c315e92b_18fcb1f1",
+        "filename": "appengine/chromium_try_flakes/handlers/lemur_test.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-04-25T13:19:17Z",
+      "side": 1,
+      "message": "Use latest returned flake datetime.",
+      "range": {
+        "startLine": 149,
+        "startChar": 23,
+        "endLine": 149,
+        "endChar": 46
+      },
+      "revId": "af265f52aae6b151c31ad90473f4bc9a09de147b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d404ba77_ef60d91d",
+        "filename": "appengine/chromium_try_flakes/handlers/lemur_test.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-04-25T13:19:17Z",
+      "side": 1,
+      "message": "This should be done after Monorail issue is created. You\u0027ll also know issue ID by then.",
+      "range": {
+        "startLine": 154,
+        "startChar": 2,
+        "endLine": 154,
+        "endChar": 13
+      },
+      "revId": "af265f52aae6b151c31ad90473f4bc9a09de147b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "22f70496_ef92ef2b",
+        "filename": "appengine/chromium_try_flakes/model/flake.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-04-25T13:19:17Z",
+      "side": 1,
+      "message": "should not be required - to be able to handle step-flakes",
+      "range": {
+        "startLine": 87,
+        "startChar": 33,
+        "endLine": 87,
+        "endChar": 46
+      },
+      "revId": "af265f52aae6b151c31ad90473f4bc9a09de147b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5e50692a_01459ed7",
+        "filename": "appengine/chromium_try_flakes/model/flake.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-04-25T13:19:17Z",
+      "side": 1,
+      "message": "This must be required.",
+      "range": {
+        "startLine": 100,
+        "startChar": 33,
+        "endLine": 100,
+        "endChar": 42
+      },
+      "revId": "af265f52aae6b151c31ad90473f4bc9a09de147b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
