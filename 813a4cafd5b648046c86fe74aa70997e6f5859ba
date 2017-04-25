@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "53569cc3_6d950308",
+        "filename": "go/src/infra/appengine/dashboard/frontend/templates/pages/dash.tmpl",
+        "patchSetId": 6
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1115495
+      },
+      "writtenOn": "2017-04-25T18:15:29Z",
+      "side": 1,
+      "message": ".table-footer seems more appropriate since this is not the actual footer of the page, which should be a \u003cfooter\u003e element.",
+      "range": {
+        "startLine": 14,
+        "startChar": 3,
+        "endLine": 14,
+        "endChar": 9
+      },
+      "revId": "813a4cafd5b648046c86fe74aa70997e6f5859ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e6c8b92c_72c43f79",
+        "filename": "go/src/infra/appengine/dashboard/frontend/templates/pages/dash.tmpl",
+        "patchSetId": 6
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1115495
+      },
+      "writtenOn": "2017-04-25T18:15:29Z",
+      "side": 1,
+      "message": ".footer and header have this same background-color. consolidate them.\n\n.footer,\nheader {\n  background-color: ...;\n}",
+      "range": {
+        "startLine": 15,
+        "startChar": 4,
+        "endLine": 15,
+        "endChar": 41
+      },
+      "revId": "813a4cafd5b648046c86fe74aa70997e6f5859ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8c8ce250_15c48664",
+        "filename": "go/src/infra/appengine/dashboard/frontend/templates/pages/dash.tmpl",
+        "patchSetId": 6
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1115495
+      },
+      "writtenOn": "2017-04-25T18:15:29Z",
+      "side": 1,
+      "message": "Indentation",
+      "range": {
+        "startLine": 35,
+        "startChar": 2,
+        "endLine": 35,
+        "endChar": 20
+      },
+      "revId": "813a4cafd5b648046c86fe74aa70997e6f5859ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
