@@ -84,6 +84,23 @@
     },
     {
       "key": {
+        "uuid": "913f4ae5_d18ded67",
+        "filename": "recipes/recipes/luci_go_continuous.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2017-04-25T16:40:31Z",
+      "side": 1,
+      "message": "is there a way to capture this dependency inside the source instead of the recipe, in case there\u0027s some incompatible metadata when installing on X but using on Y?",
+      "revId": "c396ae2621a7cba97fee61b0b4f3c43adaa40171",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "06bcf884_58f8e753",
         "filename": "recipes/recipes/luci_go_continuous.py",
         "patchSetId": 1
@@ -113,6 +130,41 @@
       "side": 1,
       "message": "Oh wow, good to know. Fixed.",
       "parentUuid": "06bcf884_58f8e753",
+      "revId": "c396ae2621a7cba97fee61b0b4f3c43adaa40171",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "63c8cbe1_61e107c0",
+        "filename": "recipes/recipes/luci_go_continuous.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2017-04-25T16:40:31Z",
+      "side": 1,
+      "message": "Is that too unclear in the docs? PackageDefinition is new (I added it). The problem is that if you automatically add content_path as a directory then the whole thing is pretty useless (since the point is to be able to whitelist subdirs and files and stuff under content_path) :D.\n\nMaybe there should be a FullDirectoryPackage shortcut or something? Or do you think this is just something to learn.",
+      "parentUuid": "ecc675a5_962ec08d",
+      "revId": "c396ae2621a7cba97fee61b0b4f3c43adaa40171",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dae4f6a7_926c7b9f",
+        "filename": "recipes/recipes/luci_go_continuous.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2017-04-25T16:40:31Z",
+      "side": 1,
+      "message": "maybe _hash_content(name) so that they don\u0027t look the same?",
       "revId": "c396ae2621a7cba97fee61b0b4f3c43adaa40171",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
