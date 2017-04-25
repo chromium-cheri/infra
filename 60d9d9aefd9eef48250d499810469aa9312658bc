@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a094e936_09f2fb1a",
+        "filename": "appengine/findit/handlers/check_trybot_mapping.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-04-25T17:54:10Z",
+      "side": 1,
+      "message": "Is this description accurate? This seems to list main waterfall builders that are covered by tryserver builders, but does not map them. i.e. you cannot get the name of the tryserver buider that covers a given waterfall builder from the result of this function.",
+      "range": {
+        "startLine": 30,
+        "startChar": 20,
+        "endLine": 30,
+        "endChar": 73
+      },
+      "revId": "60d9d9aefd9eef48250d499810469aa9312658bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "11610f42_b5771fc5",
+        "filename": "appengine/findit/handlers/check_trybot_mapping.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-04-25T17:54:10Z",
+      "side": 1,
+      "message": "Is the reverse also true? (All bots that have variable in the name are findit\u0027s)",
+      "range": {
+        "startLine": 65,
+        "startChar": 10,
+        "endLine": 65,
+        "endChar": 58
+      },
+      "revId": "60d9d9aefd9eef48250d499810469aa9312658bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6f765279_32d93d61",
+        "filename": "appengine/findit/waterfall/buildbot.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-04-25T17:54:10Z",
+      "side": 1,
+      "message": "nit: Would it be against the style guide to have this in one line? I would even inline it on the call below, But I think putting it on a single line would be good enough.",
+      "range": {
+        "startLine": 94,
+        "startChar": 2,
+        "endLine": 96,
+        "endChar": 3
+      },
+      "revId": "60d9d9aefd9eef48250d499810469aa9312658bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
