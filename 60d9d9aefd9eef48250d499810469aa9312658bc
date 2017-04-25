@@ -25,6 +25,53 @@
     },
     {
       "key": {
+        "uuid": "5240290e_6accef53",
+        "filename": "appengine/findit/handlers/check_trybot_mapping.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-04-25T18:38:17Z",
+      "side": 1,
+      "message": "+1",
+      "parentUuid": "a094e936_09f2fb1a",
+      "range": {
+        "startLine": 30,
+        "startChar": 20,
+        "endLine": 30,
+        "endChar": 73
+      },
+      "revId": "60d9d9aefd9eef48250d499810469aa9312658bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3c91f93d_e0a8efee",
+        "filename": "appengine/findit/handlers/check_trybot_mapping.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-04-25T18:38:17Z",
+      "side": 1,
+      "message": "list(set(builders) - set(trybots_2_builders)) should do the trick",
+      "range": {
+        "startLine": 42,
+        "startChar": 0,
+        "endLine": 44,
+        "endChar": 39
+      },
+      "revId": "60d9d9aefd9eef48250d499810469aa9312658bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "11610f42_b5771fc5",
         "filename": "appengine/findit/handlers/check_trybot_mapping.py",
         "patchSetId": 4
@@ -48,6 +95,69 @@
     },
     {
       "key": {
+        "uuid": "d289da9d_294d1e72",
+        "filename": "appengine/findit/handlers/check_trybot_mapping.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-04-25T18:38:17Z",
+      "side": 1,
+      "message": "as above, you can use list(set(builders)-set(all_config_builders))",
+      "range": {
+        "startLine": 90,
+        "startChar": 0,
+        "endLine": 94,
+        "endChar": 59
+      },
+      "revId": "60d9d9aefd9eef48250d499810469aa9312658bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "96774fc0_128dcdc4",
+        "filename": "appengine/findit/handlers/check_trybot_mapping.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-04-25T18:38:17Z",
+      "side": 1,
+      "message": "The docstring is not what the handler is for",
+      "range": {
+        "startLine": 100,
+        "startChar": 5,
+        "endLine": 100,
+        "endChar": 74
+      },
+      "revId": "60d9d9aefd9eef48250d499810469aa9312658bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "292e5b62_39af4153",
+        "filename": "appengine/findit/templates/check_trybot_mapping.html",
+        "patchSetId": 4
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-04-25T18:38:17Z",
+      "side": 1,
+      "message": "Could you add headers for each section to easily understand the data on page?",
+      "revId": "60d9d9aefd9eef48250d499810469aa9312658bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "6f765279_32d93d61",
         "filename": "appengine/findit/waterfall/buildbot.py",
         "patchSetId": 4
@@ -64,6 +174,29 @@
         "startChar": 2,
         "endLine": 96,
         "endChar": 3
+      },
+      "revId": "60d9d9aefd9eef48250d499810469aa9312658bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "011b3d4b_0b8f2a2c",
+        "filename": "appengine/findit/waterfall/buildbot.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-04-25T18:38:17Z",
+      "side": 1,
+      "message": "It seems this part can be moved to _GetMasterJsonData as well?",
+      "range": {
+        "startLine": 119,
+        "startChar": 0,
+        "endLine": 122,
+        "endChar": 44
       },
       "revId": "60d9d9aefd9eef48250d499810469aa9312658bc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
