@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "af7cad91_5872fec7",
+        "filename": "go/src/infra/tools/try-recipe/cmd_edit.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2017-04-25T00:25:33Z",
+      "side": 1,
+      "message": "Oh, because of the positioning of the quotes it looks like an array; I was doing this with bash syntax in mind, in which case thee entire token turns into `something\u003d[100]` (so its an array).\n\nAnyway, removed quotes.",
+      "parentUuid": "7b2efc0e_e7312250",
+      "range": {
+        "startLine": 26,
+        "startChar": 44,
+        "endLine": 26,
+        "endChar": 51
+      },
+      "revId": "ebc4a905677bb01abb2460f63c00d747ca6cfbbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a0aedd8c_5c7cdbc1",
         "filename": "go/src/infra/tools/try-recipe/cmd_edit.go",
         "patchSetId": 4
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "b11f7422_786582db",
+        "filename": "go/src/infra/tools/try-recipe/cmd_edit.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2017-04-25T00:25:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a0aedd8c_5c7cdbc1",
+      "range": {
+        "startLine": 50,
+        "startChar": 8,
+        "endLine": 50,
+        "endChar": 10
+      },
+      "revId": "ebc4a905677bb01abb2460f63c00d747ca6cfbbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cc314291_8b29f6ba",
         "filename": "go/src/infra/tools/try-recipe/cmd_edit.go",
         "patchSetId": 4
@@ -62,6 +110,24 @@
       "revId": "ebc4a905677bb01abb2460f63c00d747ca6cfbbc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2f528fe2_2b4e0c2d",
+        "filename": "go/src/infra/tools/try-recipe/cmd_edit.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2017-04-25T00:25:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cc314291_8b29f6ba",
+      "revId": "ebc4a905677bb01abb2460f63c00d747ca6cfbbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -82,6 +148,24 @@
     },
     {
       "key": {
+        "uuid": "05843900_3e593753",
+        "filename": "go/src/infra/tools/try-recipe/cmd_edit.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2017-04-25T00:25:33Z",
+      "side": 1,
+      "message": "I think you meant for p above re: json, but I\u0027ll also explain here. Done.",
+      "parentUuid": "c71b21c0_4eae5326",
+      "revId": "ebc4a905677bb01abb2460f63c00d747ca6cfbbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "530caea2_73046cf4",
         "filename": "go/src/infra/tools/try-recipe/job.go",
         "patchSetId": 4
@@ -96,6 +180,24 @@
       "revId": "ebc4a905677bb01abb2460f63c00d747ca6cfbbc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9a0c58fc_17ec61e8",
+        "filename": "go/src/infra/tools/try-recipe/job.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2017-04-25T00:25:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "530caea2_73046cf4",
+      "revId": "ebc4a905677bb01abb2460f63c00d747ca6cfbbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -122,6 +224,30 @@
     },
     {
       "key": {
+        "uuid": "96754199_75fd494e",
+        "filename": "go/src/infra/tools/try-recipe/job.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2017-04-25T00:25:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c0ab8cd0_1b3bfc2a",
+      "range": {
+        "startLine": 135,
+        "startChar": 47,
+        "endLine": 135,
+        "endChar": 66
+      },
+      "revId": "ebc4a905677bb01abb2460f63c00d747ca6cfbbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "80202881_d3f55756",
         "filename": "go/src/infra/tools/try-recipe/job.go",
         "patchSetId": 4
@@ -136,6 +262,24 @@
       "revId": "ebc4a905677bb01abb2460f63c00d747ca6cfbbc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "87d02ee4_cb111fbb",
+        "filename": "go/src/infra/tools/try-recipe/job.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2017-04-25T00:25:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "80202881_d3f55756",
+      "revId": "ebc4a905677bb01abb2460f63c00d747ca6cfbbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -162,6 +306,30 @@
     },
     {
       "key": {
+        "uuid": "4b1292f8_9c5cfd31",
+        "filename": "go/src/infra/tools/try-recipe/job.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2017-04-25T00:25:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7d1756aa_30e4fef9",
+      "range": {
+        "startLine": 158,
+        "startChar": 77,
+        "endLine": 158,
+        "endChar": 78
+      },
+      "revId": "ebc4a905677bb01abb2460f63c00d747ca6cfbbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2add1ed4_acaa3ff1",
         "filename": "go/src/infra/tools/try-recipe/job.go",
         "patchSetId": 4
@@ -176,6 +344,24 @@
       "revId": "ebc4a905677bb01abb2460f63c00d747ca6cfbbc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7fe5742a_4e5b3bd4",
+        "filename": "go/src/infra/tools/try-recipe/job.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2017-04-25T00:25:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2add1ed4_acaa3ff1",
+      "revId": "ebc4a905677bb01abb2460f63c00d747ca6cfbbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
