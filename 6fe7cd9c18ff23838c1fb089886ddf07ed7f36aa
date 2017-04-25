@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "8564546b_f577649a",
+        "filename": "go/src/infra/appengine/dashboard/backend/dataservice.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1167775
+      },
+      "writtenOn": "2017-04-25T19:46:20Z",
+      "side": 1,
+      "message": "Done.\nAt some point I want to take into consideration the EndTime of an Incident. \nIn the end, the Incidents of the dashboard should not be dots. They should be long ovals that extend from the start time to the end time.\nAn incident may have started in week 1 and ended at some point in week 2. With the current setup someone may be viewing week 2 but the later half of the incident would not show up at all because I am querying based on start times. \n\nI haven\u0027t decided how to do this yet but I know I can\u0027t have inequality filters in one query on more than one property so I\u0027ll probably have to add a second query later on that filters by EndTime and combine the results of the two queries.",
+      "parentUuid": "d0bfa2e9_eb99e472",
+      "range": {
+        "startLine": 47,
+        "startChar": 1,
+        "endLine": 49,
+        "endChar": 27
+      },
+      "revId": "6fe7cd9c18ff23838c1fb089886ddf07ed7f36aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4f89cd4e_153bed3b",
         "filename": "go/src/infra/appengine/dashboard/frontend/dashboard.go",
         "patchSetId": 8
@@ -36,6 +60,30 @@
       "writtenOn": "2017-04-25T16:35:25Z",
       "side": 1,
       "message": "modifying function arguments passed by pointer is generally bad because it introduces \"unexpected\" data flows through arguments (as opposed to expected one, through return values). \n\nFor (hypothetical) example,\n\nopts :\u003d QueryOptions{...} // specifies time range\n\n// Get all closed issues. Works.\n... \u003d getClosedIncidents(c, \u0026opts) \n\n// Get  open issues.\n//\n// Doesn\u0027t work because \u0027opts\u0027 is now secretly includes \"Open: false\".\n... \u003d getOpenIncidents(c, \u0026opts)\n\n---\n\nThe common solutions:\n1. Pass arguments by value. Be careful with map[...] and arrays, since they are actually pointers.\n2. Make copy of an argument passed by pointer before modifying it  (again, being careful with maps and arrays).\n3. Document it very-very explicitly that function modifies its argument and it is desirable expected side effect.\n\nSince QueryOptions currently uses maps, it is actually complicated to copy it (you\u0027ll need to copy each map separately too, just copying the struct will not be sufficient because a copy will have maps that point to same data).\n\nThat\u0027s another reason to modify QueryOptions to be simpler struct that contains only elementary fields, and pass it by value.\n\n---\n\nAnother solution for this particular case is just to modify createServicesPageData to accept time range dates as separate arguments, and make it constructs QueryOptions internally.",
+      "range": {
+        "startLine": 68,
+        "startChar": 2,
+        "endLine": 68,
+        "endChar": 20
+      },
+      "revId": "6fe7cd9c18ff23838c1fb089886ddf07ed7f36aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "48348f54_b990d92a",
+        "filename": "go/src/infra/appengine/dashboard/frontend/dashboard.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1167775
+      },
+      "writtenOn": "2017-04-25T19:46:20Z",
+      "side": 1,
+      "message": "\u003e Another solution for this particular case is just to modify createServicesPageData to accept time range dates as separate arguments, and make it constructs QueryOptions internally.\n\nWent with this solution.",
+      "parentUuid": "4f89cd4e_153bed3b",
       "range": {
         "startLine": 68,
         "startChar": 2,
@@ -68,6 +116,30 @@
       "revId": "6fe7cd9c18ff23838c1fb089886ddf07ed7f36aa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d810e6a2_f282dafb",
+        "filename": "go/src/infra/appengine/dashboard/frontend/dashboard.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1167775
+      },
+      "writtenOn": "2017-04-25T19:46:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bc5a2325_d86b4bc3",
+      "range": {
+        "startLine": 101,
+        "startChar": 4,
+        "endLine": 101,
+        "endChar": 34
+      },
+      "revId": "6fe7cd9c18ff23838c1fb089886ddf07ed7f36aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
