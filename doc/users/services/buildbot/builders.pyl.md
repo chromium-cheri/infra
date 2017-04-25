@@ -22,31 +22,35 @@ commas are allowed.
 
 Each builders.pyl describes a single *waterfall*, which is a collection
 of buildbot *builders* that talk to a single buildbot *master*. Each
-builder may be implemented by multiple *slaves*; you can think of a
-slave as a single VM.
+builder may be implemented by multiple *bots*; you can think of a
+bot as a single VM or machine.
 
 Each master has one or more builders. A builder is basically a single
 configuration running a single series of steps, collected together into
 a [recipe](recipes.md). Each builder may have per-builder properties
 set for it (to control the logic the recipe executes), and each builder
-may also pass along properties from the slave, so there are four types
+may also pass along properties from the bot, so there are four types
 of configuration:
 
 1.  overall per-master
 2.  per-builder
 3.  per-scheduler
-4.  per-slave
+4.  per-bot/bot pool
 
-The keys in the dict should follow that order; within each section, all
-required keys should appear first (sorted alphabetically), then all
-optional keys (sorted alphabetically).
+The keys in the dict should follow that order; within each section,
+required keys should generally preced alternate keys, but things should
+be ordered in the way that reads best.
 
-Slaves are usually collected into *pools*, so that they can be load
-balanced. Every slave in the pool has the same configuration.
+Bots are usually collected into *pools*, so that they can be load
+balanced. Every bot in the pool has the same configuration.
 
 *** aside
-Side note: the "master"/"slave" terminology is buildbot's; we don't
-like it, but use it to avoid confusion.
+Side note: buildbot used to call things "slaves" instead of "bots", and
+lots of Chromium docs still use "slave".
+
+For compatibility with older versions of builders.pyl, any field named
+"bot_X" can also be called "slave_X". Once all of the builders.pyl files
+have been updated, this support will be dropped.
 ***
 
 ## Example
@@ -58,15 +62,16 @@ Here's a simple file containing all of the required fields:
   "master_base_class": "Master1",
   "master_port": 20100,
   "master_port_alt": 40100,
-  "slave_port": 30100,
   "templates": ["../master.chromium/templates"],
+  "bot_port": 30100,
 
   "builders": {
-     "Chromium Mojo Linux": {
-       "recipe": "chromium_mojo",
+     "Linux": {
+       "recipe": "chromium",
        "scheduler": "chromium_src_commits",
-       "slave_pools": ["linux_precise"],
-       "category": "0builders",
+       "os": "linux",
+       "version": "precise",
+       "bot": "vm1-m1",
      },
   },
 
@@ -74,17 +79,6 @@ Here's a simple file containing all of the required fields:
     "chromium_src_commits": {
       "type": "git_poller",
       "git_repo_url": "https://chromium.googlesource.com/chromium/src.git",
-    },
-  },
-
-  "slave_pools": {
-    "linux_precise": {
-      "slave_data": {
-        "bits": 64,
-        "os": "linux",
-        "version": "precise",
-      },
-      "slaves": ["vm46-m1"],
     },
   },
 }
@@ -117,10 +111,10 @@ This is a *required* field. It must be set to the alternate IP port that
 the buildbot master instance runs on. You should set this to the port
 obtained from the admins.
 
-### slave_port
+### bot_port
 
 This is a *required* field. It must be set to the port that the buildbot
-slaves will attempt to connect to on the master.
+bots will attempt to connect to on the master.
 
 ### templates
 
@@ -159,6 +153,20 @@ For example, if the builders.pyl file was in
 [masters/master.client.crashpad](https://chromium.googlesource.com/chromium/tools/build/+/master/masters/master.client.crashpad/builders.pyl),
 the master-classname would default to ClientCrashpad.
 
+### pubsub_service_account_file
+
+Similar to service_account_file, this is also an *optional* field but
+must be present if the builders on the master are intended to send build data
+to pubsub.
+
+If set, it should point to the filename in the credentials directory on
+the bot machine (i.e., just the basename + extension, no directory
+part), that contains the [OAuth service account
+info](../master_auth.md) the bot will use to connect to pubsub.
+By convention, the value is "service-account-\<project\>.json".
+The <project> field is usually "luci-milo" for most masters.  If not
+set, it defaults to None.
+
 ### service_account_file
 
 This is an *optional* field but must be present if the builders on the
@@ -170,25 +178,28 @@ equivalently, if any of the builders have their scheduler set to `None`,
 this field must be present.
 
 If set, it should point to the filename in the credentials directory on
-the slave machine (i.e., just the basename + extension, no directory
+the bot machine (i.e., just the basename + extension, no directory
 part), that contains the [OAuth service account
-info](../master_auth.md) the slave will use to connect to buildbucket.
+info](../master_auth.md) the bot will use to connect to buildbucket.
 By convention, the value is "service-account-\<project\>.json". If not
 set, it defaults to None.
 
-### pubsub_service_account_file
+### builder_defaults
 
-Similar to service_account_file, this is also an *optional* field but
-must be present if the builders on the master are intended to send build data
-to pubsub.
+This is an *optional* field and may be set to a dict of keys and values.
+The values in this dict will be treated as a mixin (see below) that is
+applied to every builder, prior to any other mixins.
 
-If set, it should point to the filename in the credentials directory on
-the slave machine (i.e., just the basename + extension, no directory
-part), that contains the [OAuth service account
-info](../master_auth.md) the slave will use to connect to pubsub.
-By convention, the value is "service-account-\<project\>.json".
-The <project> field is usually "luci-milo" for most masters.  If not
-set, it defaults to None.
+### mixins
+
+This is an *optional* field and may be set to a dict of keys and values;
+each value must itself be a dictionary of keys and values. These dicts
+may then be referenced in the builder dicts, in which case the values
+from each mixin will be applied in left-to-right order as if they had
+been specified directly in the builder dict. If the dict contains a
+'mixins' key itself, the evaluation process will recursively apply the
+sub-mixins specified before applying the values listed in the mixin
+directly.
 
 ### builders
 
@@ -204,14 +215,17 @@ are described in the per-scheduler configurations section, below. The
 dict may be empty, if there are no scheduled builders, only tryservers,
 but it must be present even in that case.
 
-### slave_pools
+### bot_pools
 
-This is a *required* field and must be a dict of pool names and
-properties, as described below.
+This is a *optional* field and must be a dict of pool names and
+properties, as described below. If this field is missing, every builder
+must specify bots directly inline in their definitions.
 
 ## Per-builder configurations
 
-Each builder is described by a dict that contains three or four fields:
+Each builder is described by a dict that may contain multiple fields, as
+follows. Most of these fields may also be specified in the builder_defaults
+and mixins keys, so that they may be applied to multiple builders.
 
 ### recipe
 
@@ -233,10 +247,46 @@ A builder that has a scheduler specified may also potentially be
 scheduled via buildbucket, but that doing so would be unusual (builders
 should normally only have one purpose).
 
-### slave_pools
+### os
 
-This is a *required* field that specifies one or more pools of slaves
-that can be builders.
+This is an *optional* field that may be used alongside `bot` or `bots` to
+configure a builder inline instead of via a `bot_pool`. See the per-builder
+`bot_pools` entry for additional restrictions.
+
+### version
+
+This is an *optional* field that may be used alongside `bot` or `bots` to
+configure a builder inline instead of via a `bot_pool`. See the per-builder
+`bot_pools` entry for additional restrictions.
+
+### bot
+
+This is an *optional* field that can be used to specify a single bot.
+It is equivalent to `bots` except that it cannot be a list, it must be a
+single string, and it cannot use hostname expansion wildcards. See the
+per-builder `bot_pools` entry for additional restrictions.
+
+### bots
+
+This is an *optional* field that can be used to specify bots for the
+builder directly, rather than specifying a bot_pool. The value may be
+a single string representing either a single bot, or a wildcarded list
+of bots, or a list of either of those two things. See the per-builder
+`bot_pools` entry for additional restrictions.
+
+### bot_pool
+
+This is an *optional* field. If specified, it must be a string that
+is a key into the top-level bot_pools dict.
+
+### bot_pools
+
+This is an *optional* field that specifies a list of one or more pools of bots
+that can be builders; Each entry in the list must be a key in the top-level
+bot_pools dict.
+
+Either this field, or bot_pool, or the triple of either `os`, `version`,
+and either `bot` or `bots` keys must be present in the builder entry.
 
 ### mergeRequests
 
@@ -259,7 +309,7 @@ reboot after each build. If not specified, it defaults to `True`.
 This is an *optional* field that is a dict of settings that will be
 passed to the [recipe](recipes.md) as key/value properties.
 
-### slavebuilddir
+### botbuilddir
 
 This is an *optional* field; if it is not set, it defaults to the
 builder name. This field can be used to share a single build directory
@@ -344,7 +394,7 @@ This field and the `minute` field control when cron jobs are scheduled
 on the builder.
 
 The field may have a value of either `"*"`, an integer, or a list of
-integers, where integers must be in the range [0, 23). The value `"*"`
+integers, where integers must be in the range \[0, 23). The value `"*"`
 is equivalent to specifying a list containing every value in the range.
 This matches the syntax used for the `Nightly` scheduler in buildbot.
 
@@ -357,36 +407,39 @@ This field and the `hour` field control when cron jobs are scheduled on
 the builder.
 
 The field may have a value of either `"*"`, an integer, or a list of
-integers, where integers must be in the range [0, 60). The value `"*"`
+integers, where integers must be in the range \[0, 60). The value `"*"`
 is equivalent to specifying a list containing every value in the range.
 This matches the syntax used for the `Nightly` scheduler in buildbot.
 
 ## Per-pool configurations
 
-Each pool (or group) of slaves consists of a set of machines that all
+Each pool (or group) of bots consists of a set of machines that all
 have the same characteristics. The pool is described by a dict that
 contains two fields
 
-### slave_data
+### bot_data
 
 This is a *required* field that contains a dict describing the
-configuration of every slaves in the pool, as described below.
+configuration of every bot in the pool, as described below.
 
-### slaves
+### bots
 
-This is a *required* field that contains list of individual hostnames,
-one for each VM (do not specify the domain, just the basename).
+This is a *required* field that contains list of either individual hostnames,
+one for each VM (do not specify the domain, just the basename), or a
+string that can specify a range of hostnames, expanded as the bash shell
+would expand them. So, for example, `vm{1..3}-m1` would expand to `vm1-m1`,
+`vm2-m1`, `vm3-m1`.
 
-## Per-slave configurations
+## Per-bot configurations
 
-The slave-data dict provides a bare description of the physical
+The `bot_data` dict provides a bare description of the physical
 characteristics of each machine: operating system name, version, and
 architecture, with the following keys:
 
 ### bits
 
-This is a *required* field and must have either the value 32 or 64 (as
-numbers, not strings).
+This is a *optional* field and must have either the value 32 or 64 (as
+numbers, not strings). If not specified, this defaults to 64.
 
 ### os
 
@@ -395,13 +448,14 @@ This is a *required* field that must have one of the following values:
 
 ### version
 
-This is a *required* field and must have one of the following values:
+This is a *required* field and may have one of the following values (other
+values may also be valid depending on what chrome-infra is supporting):
 
 os       | Valid values
 ---------|-------------
-`"mac"`  | `"10.6"`, `"10.7"`, `"10.8"`, `"10.9"`, `"10.10"`, `"10.11"`
-`"linux"`| `"precise"`, `"trusty"`, `"xenial"`
-`"win"`  | `"xp"`, `"vista"`, `"win7"`, `"win8"`, `"win10"`, `"2008"`
+`"mac"`  | `"10.9"`, `"10.10"`, `"10.11"`, `"10.12"`
+`"linux"`| `"trusty"`, `"xenial"`
+`"win"`  | `"win7"`, `"win10"`, `"2008"`
 
 ## Feedback
 
