@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d0bfa2e9_eb99e472",
+        "filename": "go/src/infra/appengine/dashboard/backend/dataservice.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2017-04-25T16:35:25Z",
+      "side": 1,
+      "message": "do you anticipate many possible combinations of these? Note that each combination will need a predeclared index, so you\u0027ll need to know them in advance anyhow.\n\nConsider de-generalizing, like:\n\ntype QueryOptions struct {\n  After time.Time{}  // if non-zero, a start of time range to fetch\n  Before time.Time{} // if non-zero, an end of time range to fetch\n  OnlyOpen bool      // if true - only open incidents, else both open and closed\n}\n\nThis will also make calling code a bit simpler.",
+      "range": {
+        "startLine": 47,
+        "startChar": 1,
+        "endLine": 49,
+        "endChar": 27
+      },
+      "revId": "6fe7cd9c18ff23838c1fb089886ddf07ed7f36aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4f89cd4e_153bed3b",
+        "filename": "go/src/infra/appengine/dashboard/frontend/dashboard.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2017-04-25T16:35:25Z",
+      "side": 1,
+      "message": "modifying function arguments passed by pointer is generally bad because it introduces \"unexpected\" data flows through arguments (as opposed to expected one, through return values). \n\nFor (hypothetical) example,\n\nopts :\u003d QueryOptions{...} // specifies time range\n\n// Get all closed issues. Works.\n... \u003d getClosedIncidents(c, \u0026opts) \n\n// Get  open issues.\n//\n// Doesn\u0027t work because \u0027opts\u0027 is now secretly includes \"Open: false\".\n... \u003d getOpenIncidents(c, \u0026opts)\n\n---\n\nThe common solutions:\n1. Pass arguments by value. Be careful with map[...] and arrays, since they are actually pointers.\n2. Make copy of an argument passed by pointer before modifying it  (again, being careful with maps and arrays).\n3. Document it very-very explicitly that function modifies its argument and it is desirable expected side effect.\n\nSince QueryOptions currently uses maps, it is actually complicated to copy it (you\u0027ll need to copy each map separately too, just copying the struct will not be sufficient because a copy will have maps that point to same data).\n\nThat\u0027s another reason to modify QueryOptions to be simpler struct that contains only elementary fields, and pass it by value.\n\n---\n\nAnother solution for this particular case is just to modify createServicesPageData to accept time range dates as separate arguments, and make it constructs QueryOptions internally.",
+      "range": {
+        "startLine": 68,
+        "startChar": 2,
+        "endLine": 68,
+        "endChar": 20
+      },
+      "revId": "6fe7cd9c18ff23838c1fb089886ddf07ed7f36aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bc5a2325_d86b4bc3",
+        "filename": "go/src/infra/appengine/dashboard/frontend/dashboard.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2017-04-25T16:35:25Z",
+      "side": 1,
+      "message": "nit: http.StatusBadRequest, because unparsable date in the request is \"bad request\"",
+      "range": {
+        "startLine": 101,
+        "startChar": 4,
+        "endLine": 101,
+        "endChar": 34
+      },
+      "revId": "6fe7cd9c18ff23838c1fb089886ddf07ed7f36aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
