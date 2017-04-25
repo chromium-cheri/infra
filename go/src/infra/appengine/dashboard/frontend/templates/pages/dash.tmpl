@@ -13,6 +13,8 @@
   }
   .table-footer {
     height: 20px;
+    font-size: .7em;
+    text-align: right;
   }
   .table-footer,
   header {
@@ -32,9 +34,6 @@
   .logo {
     height: 95px;
     width: 95px;
-  }
-  .navigation-link {
-    text-align: right;
   }
   .right {
     text-align: right;
@@ -70,6 +69,7 @@
     </p>
     {{$dates := .Dates}}
     {{$older := .OlderDate}}
+    {{$newer := .NewerDate}}
     {{if .ChopsServices}}
       <p class="subtext">Projects covered by a Service Level Agreement</p>
       <table>
@@ -92,9 +92,16 @@
         {{end}}
         <tr class="table-footer">
           <td colspan="8">
-            <div class="navigation-link">
+            <span>
               <a href="?upto={{$older}}">Older</a>
-            </div>
+            </span>
+            <span>
+              {{if $newer}}
+                <a href="?upto={{$newer}}">Newer</a>
+              {{else}}
+                Newer
+              {{end}}
+            </span>
           </td>
         </tr>
       </table>
