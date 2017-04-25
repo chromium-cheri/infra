@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "00e9f51d_399b916a",
+        "filename": "go/src/infra/appengine/dashboard/backend/dataservice.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2017-04-25T20:31:59Z",
+      "side": 1,
+      "message": "const (\n  IncidentStatusAny IncidentStatus \u003d itoa\n  IncidentStatusOpen\n  IncidentStatusClosed\n)\n\nSee http://stackoverflow.com/questions/14426366/what-is-an-idiomatic-way-of-representing-enums-in-go",
+      "range": {
+        "startLine": 32,
+        "startChar": 1,
+        "endLine": 32,
+        "endChar": 22
+      },
+      "revId": "f09d9d0ea37e66a64fd15089d7ef8e5c0f230c17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "62c5a55c_b408b80d",
+        "filename": "go/src/infra/appengine/dashboard/frontend/dashboard.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2017-04-25T20:31:59Z",
+      "side": 1,
+      "message": "no time range here is intentional? To always display open incidents?",
+      "range": {
+        "startLine": 78,
+        "startChar": 2,
+        "endLine": 80,
+        "endChar": 3
+      },
+      "revId": "f09d9d0ea37e66a64fd15089d7ef8e5c0f230c17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
