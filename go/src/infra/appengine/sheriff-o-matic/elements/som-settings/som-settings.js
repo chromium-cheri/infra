@@ -13,10 +13,6 @@
         type: Boolean,
         notify: true,
       },
-      useCompactView: {
-        type: Boolean,
-        notify: true,
-      },
       linkStyle: {
         type: String,
         notify: true,

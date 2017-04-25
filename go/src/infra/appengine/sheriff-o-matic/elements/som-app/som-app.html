@@ -191,7 +191,6 @@
             show-infra-failures="{{showInfraFailures}}"
             link-style="{{linkStyle}}"
             trees="{{_trees}}"
-            use-compact-view="{{useCompactView}}"
             ></som-drawer>
       </paper-header-panel>
       <paper-header-panel main id="mainHeaderPanel">
@@ -259,17 +258,15 @@
                     </span>
                     (<a href="/help-som" target="_blank">Help?</a>)
                   </span>
-                  <template is="dom-if" if="[[useCompactView]]">
-                    <div class="self-center end section-buttons">
-                      <span class="collapse-button" on-tap="collapseAll">
-                        Collapse all
-                      </span>
-                      /
-                      <span class="collapse-button" on-tap="expandAll">
-                        Expand all
-                      </span>
-                    </div>
-                  </template>
+                  <div class="self-center end section-buttons">
+                    <span class="collapse-button" on-tap="collapseAll">
+                      Collapse all
+                    </span>
+                    /
+                    <span class="collapse-button" on-tap="expandAll">
+                      Expand all
+                    </span>
+                  </div>
                 </h2>
                 <template is="dom-repeat" items="[[_alertItemsWithCategory(_alerts, annotations, cat, _isTrooperPage)]]" as="alert">
                   <som-alert-item
@@ -288,7 +285,6 @@
                       on-ungroup="_handleUngroup"
                       on-resolve="_handleResolve"
                       on-opened-change="_handleOpenedChange"
-                      use-compact-view="[[useCompactView]]"
                   ></som-alert-item>
                 </template>
               </template>

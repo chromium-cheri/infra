@@ -92,7 +92,6 @@
           return this.$.groupName;
         }
       },
-      useCompactView: Boolean,
     },
 
     _bugLabel: function(bug) {
@@ -308,14 +307,6 @@
       }
 
       this.fire('opened-change', {value: !this.annotation.opened});
-    },
-
-    _isHidden: function(opened, useCompactView) {
-      if (!useCompactView) {
-        return false;
-      }
-
-      return !opened;
     },
   });
 })();

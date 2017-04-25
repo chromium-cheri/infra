@@ -149,7 +149,6 @@
         computed: '_computeExaminedAlertKey(_path)',
       },
       user: String,
-      useCompactView: Boolean,
       linkStyle: String,
       xsrfToken: String,
     },
@@ -758,12 +757,8 @@
     ////////////////////// Annotations ///////////////////////////
 
     collapseAll: function(evt) {
-      if (!this.useCompactView) {
-        return;
-      }
-
       this.mutateLocalState((newState) => {
-        let cat = evt.model.dataHost.dataHost.cat;
+        let cat = evt.model.get('cat');
         this._alertItemsWithCategory(this._alerts, this.annotations,
                                      cat, this._isTrooperPage)
             .forEach((alr) => {
@@ -774,13 +769,9 @@
     },
 
     expandAll: function(evt) {
-      if (!this.useCompactView) {
-        return;
-      }
-
       this.mutateLocalState((newState) => {
-        let cat = evt.model.dataHost.dataHost.cat;
-        this._alertItemsWithCategory(this._alerts, this.annotations, 
+        let cat = evt.model.get('cat');
+        this._alertItemsWithCategory(this._alerts, this.annotations,
                                      cat, this._isTrooperPage)
             .forEach((alr) => {
               newState[alr.key] =

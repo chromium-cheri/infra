@@ -68,10 +68,6 @@
         notify: true,
         computed: '_computeTrees(_treeList)',
       },
-      useCompactView: {
-        type: Boolean,
-        notify: true,
-      },
       linkStyle: {
         type: String,
         notify: true,
@@ -226,7 +222,7 @@
     },
 
     toggleTree: function() {
-      // Unfortunately, there's a Polymer bug that makes toggling the menu take 
+      // Unfortunately, there's a Polymer bug that makes toggling the menu take
       // two clicks the first time:
       // https://github.com/PolymerElements/paper-menu/issues/88
       let opened = this.$.treeMenu.opened;
