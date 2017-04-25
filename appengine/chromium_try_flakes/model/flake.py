@@ -79,3 +79,25 @@ class FlakeUpdateSingleton(ndb.Model):
 
 class FlakeUpdate(ndb.Model):
   time_updated = ndb.DateTimeProperty(auto_now_add=True)
+
+
+class FlakeType(ndb.Model):
+  project = ndb.StringProperty(required=True)
+  normalized_step_name = ndb.StringProperty(required=True)
+  test_name = ndb.StringProperty(required=True)
+  config = ndb.IntegerProperty()
+
+
+class FlakeInfo(ndb.Model):
+  """This is a class to hold the results of the query in a structured way.
+  It's not stored on the Datastore. Maybe it doesn't need to be a ndb.Model,
+  and a regular class would suffice."""
+  master_name = ndb.StringProperty(required=True)
+  flake_type = ndb.StructuredProperty(FlakeType, required=True)
+
+
+class Issue(ndb.Model):
+  issue_id = ndb.IntegerProperty(default=0)
+  last_updated = ndb.DateTimeProperty()
+  flake_types = ndb.StructuredProperty(FlakeType, repeated=True)
+  is_closed = ndb.BooleanProperty(default=False)
