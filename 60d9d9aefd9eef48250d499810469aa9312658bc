@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "d7815141_2b2ea0e2",
+        "filename": "appengine/findit/handlers/check_trybot_mapping.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-04-25T19:26:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a094e936_09f2fb1a",
+      "range": {
+        "startLine": 30,
+        "startChar": 20,
+        "endLine": 30,
+        "endChar": 73
+      },
+      "revId": "60d9d9aefd9eef48250d499810469aa9312658bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3c91f93d_e0a8efee",
         "filename": "appengine/findit/handlers/check_trybot_mapping.py",
         "patchSetId": 4
@@ -95,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "21c527c2_9582be7e",
+        "filename": "appengine/findit/handlers/check_trybot_mapping.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-04-25T19:26:58Z",
+      "side": 1,
+      "message": "Yes, that is indeed the case.",
+      "parentUuid": "11610f42_b5771fc5",
+      "range": {
+        "startLine": 65,
+        "startChar": 10,
+        "endLine": 65,
+        "endChar": 58
+      },
+      "revId": "60d9d9aefd9eef48250d499810469aa9312658bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d289da9d_294d1e72",
         "filename": "appengine/findit/handlers/check_trybot_mapping.py",
         "patchSetId": 4
@@ -118,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "9e0be720_b765728f",
+        "filename": "appengine/findit/handlers/check_trybot_mapping.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-04-25T19:26:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d289da9d_294d1e72",
+      "range": {
+        "startLine": 90,
+        "startChar": 0,
+        "endLine": 94,
+        "endChar": 59
+      },
+      "revId": "60d9d9aefd9eef48250d499810469aa9312658bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "96774fc0_128dcdc4",
         "filename": "appengine/findit/handlers/check_trybot_mapping.py",
         "patchSetId": 4
@@ -129,6 +201,30 @@
       "writtenOn": "2017-04-25T18:38:17Z",
       "side": 1,
       "message": "The docstring is not what the handler is for",
+      "range": {
+        "startLine": 100,
+        "startChar": 5,
+        "endLine": 100,
+        "endChar": 74
+      },
+      "revId": "60d9d9aefd9eef48250d499810469aa9312658bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bf378120_65731314",
+        "filename": "appengine/findit/handlers/check_trybot_mapping.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-04-25T19:26:58Z",
+      "side": 1,
+      "message": "Copy paste fail :)",
+      "parentUuid": "96774fc0_128dcdc4",
       "range": {
         "startLine": 100,
         "startChar": 5,
@@ -158,6 +254,24 @@
     },
     {
       "key": {
+        "uuid": "562b0fbf_2b6f4a4b",
+        "filename": "appengine/findit/templates/check_trybot_mapping.html",
+        "patchSetId": 4
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-04-25T19:26:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "292e5b62_39af4153",
+      "revId": "60d9d9aefd9eef48250d499810469aa9312658bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6f765279_32d93d61",
         "filename": "appengine/findit/waterfall/buildbot.py",
         "patchSetId": 4
@@ -181,6 +295,30 @@
     },
     {
       "key": {
+        "uuid": "dc532f4c_2301bd27",
+        "filename": "appengine/findit/waterfall/buildbot.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-04-25T19:26:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6f765279_32d93d61",
+      "range": {
+        "startLine": 94,
+        "startChar": 2,
+        "endLine": 96,
+        "endChar": 3
+      },
+      "revId": "60d9d9aefd9eef48250d499810469aa9312658bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "011b3d4b_0b8f2a2c",
         "filename": "appengine/findit/waterfall/buildbot.py",
         "patchSetId": 4
@@ -192,6 +330,30 @@
       "writtenOn": "2017-04-25T18:38:17Z",
       "side": 1,
       "message": "It seems this part can be moved to _GetMasterJsonData as well?",
+      "range": {
+        "startLine": 119,
+        "startChar": 0,
+        "endLine": 122,
+        "endChar": 44
+      },
+      "revId": "60d9d9aefd9eef48250d499810469aa9312658bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b122b873_75f5e5ce",
+        "filename": "appengine/findit/waterfall/buildbot.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-04-25T19:26:58Z",
+      "side": 1,
+      "message": "I think it\u0027s better to keep this as it is, since master_data_json returning None means something went wrong and we just so happen to want to return [] in the cases that use it in this file",
+      "parentUuid": "011b3d4b_0b8f2a2c",
       "range": {
         "startLine": 119,
         "startChar": 0,
