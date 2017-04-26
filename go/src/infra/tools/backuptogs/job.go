@@ -50,10 +50,12 @@ func (j *job) run(ctx context.Context) (*filetree.Dir, error) {
 		return nil, err
 	}
 
-	logging.Debugf(ctx, "Starting deletion pipeline")
-	// delete files from GCS
-	if err = j.delFiles(ctx); err != nil {
-		return nil, err
+	if j.prevState != nil {
+		logging.Debugf(ctx, "Starting deletion pipeline")
+		// delete files from GCS
+		if err = j.delFiles(ctx); err != nil {
+			return nil, err
+		}
 	}
 
 	return newState, nil
@@ -75,7 +77,7 @@ func (j *job) backupFiles(ctx context.Context) (*filetree.Dir, error) {
 	// The result channels are passed to subsequent stages of the processing pipeline
 	// The result channels are closed when a goroutine has finished all work.
 	skipGit := j.gitMode == gitModeChanged || j.gitMode == gitModeSkip
-	filesSeenChan, gitDirsChan := walkFilesystem(pipelineCtx, j.root, j.exclusions, skipGit, j.oneFs, errorChan)
+	filesSeenChan, gitDirsChan := walkFilesystem(pipelineCtx, j.root, j.exclusions, j.oneFs, skipGit, errorChan)
 
 	findGitChanged := j.gitMode == gitModeChanged
 	gitFilesChan := processGitDirs(pipelineCtx, gitDirsChan, findGitChanged, errorChan)
