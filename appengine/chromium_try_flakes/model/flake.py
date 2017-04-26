@@ -79,3 +79,23 @@ class FlakeUpdateSingleton(ndb.Model):
 
 class FlakeUpdate(ndb.Model):
   time_updated = ndb.DateTimeProperty(auto_now_add=True)
+
+
+class FlakeType(ndb.Model):
+  project = ndb.StringProperty(required=True)
+  normalized_step_name = ndb.StringProperty(required=True)
+  test_name = ndb.StringProperty(required=True)
+  config = ndb.IntegerProperty()
+
+
+class FlakeInfo(ndb.Model):
+  flake_type = ndb.StructuredProperty(FlakeType, required=True)
+  master_name = ndb.StringProperty(required=True)
+  builder_name = ndb.StringProperty(required=True)
+  failure_utc_msec = ndb.DateTimeProperty(required=True)
+
+
+class Issue(ndb.Model):
+  issue_id = ndb.IntegerProperty(required=True)
+  last_updated = ndb.DateTimeProperty(auto_now_add=True)
+  flake_types = ndb.StructuredProperty(FlakeType, repeated=True)
