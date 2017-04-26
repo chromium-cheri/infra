@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1b64d8cf_79c70c4c",
+        "filename": "go/src/infra/appengine/dashboard/frontend/dashboard.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2017-04-26T01:32:53Z",
+      "side": 1,
+      "message": "I\u0027ve just realized that all dates we show on the page are in UTC (because that\u0027s the timezone used by GAE). E.g. right now your staging URL shows Apr 26 already (https://screenshot.googleplex.com/qMx6unoZRC5.png), even though it is still Apr 25 by my clock.\n\nConsider at least mentioning on the page that all dates are in UTC. Maybe later we can improve it to show dates in local timezone (this is not essential for now).",
+      "range": {
+        "startLine": 113,
+        "startChar": 13,
+        "endLine": 113,
+        "endChar": 23
+      },
+      "revId": "a0ed09299061742d416297cb444004c515462300",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2aa605da_50e68146",
+        "filename": "go/src/infra/appengine/dashboard/frontend/dashboard.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2017-04-26T01:32:53Z",
+      "side": 1,
+      "message": "nit: this is a bit sloppy, since it is O(N^2) algorithm (do you see why?) where O(N) is enough. It\u0027s not a big deal in this particular case because N is very small, but sloppy it is nevertheless.\n\nI think this will do the same thing:\n\nfor i :\u003d 6; i \u003e\u003d 0; i-- {\n  dates \u003d append(dates, lastDate.AddDate(0, 0, -i));\n}",
+      "range": {
+        "startLine": 130,
+        "startChar": 1,
+        "endLine": 133,
+        "endChar": 2
+      },
+      "revId": "a0ed09299061742d416297cb444004c515462300",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
