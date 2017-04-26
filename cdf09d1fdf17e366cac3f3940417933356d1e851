@@ -22,6 +22,30 @@
       "revId": "cdf09d1fdf17e366cac3f3940417933356d1e851",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "78da938a_31bdc615",
+        "filename": "go/src/infra/tricium/api/v1/tricium.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1159394
+      },
+      "writtenOn": "2017-04-26T12:58:53Z",
+      "side": 0,
+      "message": "Yes, this is true in general, but in this case they are not stored (just returned from the pRPC service and consumed by humans (only me so far)) and the API is still under development.",
+      "parentUuid": "84eee1c8_c1659c0b",
+      "range": {
+        "startLine": 106,
+        "startChar": 30,
+        "endLine": 106,
+        "endChar": 31
+      },
+      "revId": "cdf09d1fdf17e366cac3f3940417933356d1e851",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
