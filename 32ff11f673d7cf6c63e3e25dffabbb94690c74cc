@@ -2,6 +2,431 @@
   "comments": [
     {
       "key": {
+        "uuid": "6b13acf6_06eca724",
+        "filename": "appengine/chromium_try_flakes/common/data_interface.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-04-26T19:52:22Z",
+      "side": 1,
+      "message": "We should get name of the app dynamically to make sure this works on staging instance. See get_application_id in https://cloud.google.com/appengine/docs/standard/python/appidentity/.",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 37
+      },
+      "revId": "32ff11f673d7cf6c63e3e25dffabbb94690c74cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e34c3c35_11706cce",
+        "filename": "appengine/chromium_try_flakes/common/data_interface.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-04-26T19:52:22Z",
+      "side": 1,
+      "message": "nit: Please use 2 spaces indent.",
+      "range": {
+        "startLine": 29,
+        "startChar": 5,
+        "endLine": 29,
+        "endChar": 6
+      },
+      "revId": "32ff11f673d7cf6c63e3e25dffabbb94690c74cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6c5c61f2_ad0de7b7",
+        "filename": "appengine/chromium_try_flakes/common/data_interface.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-04-26T19:52:22Z",
+      "side": 1,
+      "message": "As discussed, please change this to step_name here and below.",
+      "range": {
+        "startLine": 30,
+        "startChar": 6,
+        "endLine": 30,
+        "endChar": 26
+      },
+      "revId": "32ff11f673d7cf6c63e3e25dffabbb94690c74cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "abd120a8_d13caa90",
+        "filename": "appengine/chromium_try_flakes/common/data_interface.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-04-26T19:52:22Z",
+      "side": 1,
+      "message": "Get everything, cache the results and filter them afterwards based on Issue entity\u0027s last_updated field.",
+      "range": {
+        "startLine": 49,
+        "startChar": 0,
+        "endLine": 51,
+        "endChar": 64
+      },
+      "revId": "32ff11f673d7cf6c63e3e25dffabbb94690c74cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "067ef6a9_31324030",
+        "filename": "appengine/chromium_try_flakes/common/data_interface.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-04-26T19:52:22Z",
+      "side": 1,
+      "message": "nit: remove",
+      "range": {
+        "startLine": 111,
+        "startChar": 27,
+        "endLine": 111,
+        "endChar": 70
+      },
+      "revId": "32ff11f673d7cf6c63e3e25dffabbb94690c74cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2989da90_c692bccd",
+        "filename": "appengine/chromium_try_flakes/common/data_interface.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-04-26T19:52:22Z",
+      "side": 1,
+      "message": "nit: remove",
+      "range": {
+        "startLine": 111,
+        "startChar": 12,
+        "endLine": 111,
+        "endChar": 13
+      },
+      "revId": "32ff11f673d7cf6c63e3e25dffabbb94690c74cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6597b027_9ae0e1c9",
+        "filename": "appengine/chromium_try_flakes/common/data_interface.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-04-26T19:52:22Z",
+      "side": 1,
+      "message": "Please change to flakes_cache_slice here and below.",
+      "range": {
+        "startLine": 153,
+        "startChar": 35,
+        "endLine": 153,
+        "endChar": 38
+      },
+      "revId": "32ff11f673d7cf6c63e3e25dffabbb94690c74cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "004e3f01_8de45c08",
+        "filename": "appengine/chromium_try_flakes/common/data_interface.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-04-26T19:52:22Z",
+      "side": 1,
+      "message": "please use math.ceil: https://docs.python.org/2/library/math.html#math.ceil",
+      "range": {
+        "startLine": 164,
+        "startChar": 15,
+        "endLine": 164,
+        "endChar": 52
+      },
+      "revId": "32ff11f673d7cf6c63e3e25dffabbb94690c74cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d3c6af32_5d80b3c3",
+        "filename": "appengine/chromium_try_flakes/common/data_interface.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-04-26T19:52:22Z",
+      "side": 1,
+      "message": "add a comment at the end of the line: \"column 4 contains list of flakes\"",
+      "range": {
+        "startLine": 181,
+        "startChar": 22,
+        "endLine": 181,
+        "endChar": 28
+      },
+      "revId": "32ff11f673d7cf6c63e3e25dffabbb94690c74cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "93db5e8d_f3e2bbb7",
+        "filename": "appengine/chromium_try_flakes/common/data_interface.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-04-26T19:52:22Z",
+      "side": 1,
+      "message": "I\u0027d suggest to use list of named tuples (https://docs.python.org/2/library/collections.html#collections.namedtuple) instead. Two lists have a chance of having different size and may be modified by the caller, calling for hard-to-debug bugs.",
+      "range": {
+        "startLine": 182,
+        "startChar": 9,
+        "endLine": 182,
+        "endChar": 34
+      },
+      "revId": "32ff11f673d7cf6c63e3e25dffabbb94690c74cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "972ab163_bdfa744f",
+        "filename": "appengine/chromium_try_flakes/handlers/lemur_test.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-04-26T19:52:22Z",
+      "side": 1,
+      "message": "replace with\n\n  from issue tracker import IssueTrackerAPI, Issue as MonorailIssue\n\nand use them directly.",
+      "revId": "32ff11f673d7cf6c63e3e25dffabbb94690c74cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cc39f295_5097f626",
+        "filename": "appengine/chromium_try_flakes/handlers/lemur_test.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-04-26T19:52:22Z",
+      "side": 1,
+      "message": "Add a TODO somewhere above to make sure we do not forget to change this in production version of the app.",
+      "range": {
+        "startLine": 42,
+        "startChar": 59,
+        "endLine": 43,
+        "endChar": 74
+      },
+      "revId": "32ff11f673d7cf6c63e3e25dffabbb94690c74cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c37f552e_4f45c01a",
+        "filename": "appengine/chromium_try_flakes/handlers/lemur_test.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-04-26T19:52:22Z",
+      "side": 1,
+      "message": "quote parameters to this template using urllib.quote_plus",
+      "revId": "32ff11f673d7cf6c63e3e25dffabbb94690c74cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b666f401_89e207d8",
+        "filename": "appengine/chromium_try_flakes/handlers/lemur_test.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-04-26T19:52:22Z",
+      "side": 1,
+      "message": "This should be counted separately for each flake type.",
+      "range": {
+        "startLine": 75,
+        "startChar": 6,
+        "endLine": 75,
+        "endChar": 39
+      },
+      "revId": "32ff11f673d7cf6c63e3e25dffabbb94690c74cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "005f0000_87b783ad",
+        "filename": "appengine/chromium_try_flakes/handlers/lemur_test.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-04-26T19:52:22Z",
+      "side": 1,
+      "message": "Project reported by CQ (also known as cq_name) is not always going to be same as project on Monorail. Please use a hard-coded config for this:\n\n  PROJECT_CONFIG \u003d {\n    \u0027chromium\u0027: {\n      \u0027monorail_project\u0027: \u0027chromium\u0027,\n      \u0027label\u0027: \u0027Sheriff-Chromium\u0027,\n    },\n    \u0027webrtc\u0027: {\n      \u0027monorail_project\u0027: \u0027webrtc\u0027,\n      \u0027label\u0027: \u0027Sheriff-WebRTC\u0027,\n    },\n  }",
+      "range": {
+        "startLine": 95,
+        "startChar": 42,
+        "endLine": 95,
+        "endChar": 64
+      },
+      "revId": "32ff11f673d7cf6c63e3e25dffabbb94690c74cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ff1b57d6_9c38e6ed",
+        "filename": "appengine/chromium_try_flakes/handlers/lemur_test.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-04-26T19:52:22Z",
+      "side": 1,
+      "message": "use failure_utc_msec from most recent flake",
+      "range": {
+        "startLine": 113,
+        "startChar": 23,
+        "endLine": 113,
+        "endChar": 46
+      },
+      "revId": "32ff11f673d7cf6c63e3e25dffabbb94690c74cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1473e769_a90f9cb1",
+        "filename": "appengine/chromium_try_flakes/handlers/lemur_test.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-04-26T19:52:22Z",
+      "side": 1,
+      "message": "this should be issue_entity",
+      "range": {
+        "startLine": 138,
+        "startChar": 20,
+        "endLine": 138,
+        "endChar": 25
+      },
+      "revId": "32ff11f673d7cf6c63e3e25dffabbb94690c74cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9318ef89_93f944b0",
+        "filename": "appengine/chromium_try_flakes/handlers/lemur_test.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-04-26T19:52:22Z",
+      "side": 1,
+      "message": "please also post a message explaining that new issue is now used for tracking flaky failures and list the flake types, but do that after the following if... we should only update open issues",
+      "range": {
+        "startLine": 141,
+        "startChar": 2,
+        "endLine": 141,
+        "endChar": 34
+      },
+      "revId": "32ff11f673d7cf6c63e3e25dffabbb94690c74cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dac269a8_f1a451fd",
+        "filename": "appengine/chromium_try_flakes/handlers/lemur_test.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-04-26T19:52:22Z",
+      "side": 1,
+      "message": "use failure_utc_msec from most recent flake",
+      "range": {
+        "startLine": 156,
+        "startChar": 30,
+        "endLine": 156,
+        "endChar": 33
+      },
+      "revId": "32ff11f673d7cf6c63e3e25dffabbb94690c74cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3067d34a_73fc24bd",
         "filename": "appengine/chromium_try_flakes/handlers/lemur_test.py",
         "patchSetId": 4
@@ -18,6 +443,98 @@
         "startChar": 2,
         "endLine": 170,
         "endChar": 16
+      },
+      "revId": "32ff11f673d7cf6c63e3e25dffabbb94690c74cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6f0fd005_5e1ae1c6",
+        "filename": "appengine/chromium_try_flakes/handlers/lemur_test.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-04-26T19:52:22Z",
+      "side": 1,
+      "message": "I don\u0027t see a reason to limit the number of results here. Please remove NDB_FETCH_LIMIT argument, so the default value is used, which implies no limit.",
+      "range": {
+        "startLine": 171,
+        "startChar": 63,
+        "endLine": 171,
+        "endChar": 78
+      },
+      "revId": "32ff11f673d7cf6c63e3e25dffabbb94690c74cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7192d8f5_cc64f6b9",
+        "filename": "appengine/chromium_try_flakes/issue_tracker/issue_tracker_api.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-04-26T19:52:22Z",
+      "side": 1,
+      "message": "This should not be necessary anymore after https://chrome-internal-review.googlesource.com/c/362468/ lands and is deployed to prod.",
+      "range": {
+        "startLine": 32,
+        "startChar": 4,
+        "endLine": 32,
+        "endChar": 46
+      },
+      "revId": "32ff11f673d7cf6c63e3e25dffabbb94690c74cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "499d266b_4e94af9e",
+        "filename": "appengine/chromium_try_flakes/model/flake.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-04-26T19:52:22Z",
+      "side": 1,
+      "message": "remove",
+      "range": {
+        "startLine": 90,
+        "startChar": 0,
+        "endLine": 95,
+        "endChar": 56
+      },
+      "revId": "32ff11f673d7cf6c63e3e25dffabbb94690c74cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "857841d1_334fcc0b",
+        "filename": "appengine/chromium_try_flakes/model/flake.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-04-26T19:52:22Z",
+      "side": 1,
+      "message": "That should be initialized with failure_utc_msec of the newest reported flake, therefore I\u0027d replace this with required\u003dTrue and make sure you initialize this correctly when creating the entity.",
+      "range": {
+        "startLine": 100,
+        "startChar": 38,
+        "endLine": 100,
+        "endChar": 55
       },
       "revId": "32ff11f673d7cf6c63e3e25dffabbb94690c74cc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
