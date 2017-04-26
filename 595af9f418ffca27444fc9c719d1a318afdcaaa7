@@ -25,6 +25,29 @@
     },
     {
       "key": {
+        "uuid": "5e0b9376_679d014f",
+        "filename": "appengine/findit/util_scripts/remote_queries/detection_rate_at_step_level.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-04-26T17:26:54Z",
+      "side": 1,
+      "message": "set in the __init__ below?",
+      "range": {
+        "startLine": 38,
+        "startChar": 2,
+        "endLine": 45,
+        "endChar": 19
+      },
+      "revId": "595af9f418ffca27444fc9c719d1a318afdcaaa7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e09ee97d_eff88aa3",
         "filename": "appengine/findit/util_scripts/remote_queries/detection_rate_at_step_level.py",
         "patchSetId": 1
@@ -59,6 +82,75 @@
     },
     {
       "key": {
+        "uuid": "7ea365be_9b22d0c0",
+        "filename": "appengine/findit/util_scripts/remote_queries/detection_rate_at_step_level.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-04-26T17:26:54Z",
+      "side": 1,
+      "message": "do we need to check this as well?",
+      "range": {
+        "startLine": 95,
+        "startChar": 5,
+        "endLine": 95,
+        "endChar": 23
+      },
+      "revId": "595af9f418ffca27444fc9c719d1a318afdcaaa7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "24646502_9c2451e7",
+        "filename": "appengine/findit/util_scripts/remote_queries/detection_rate_at_step_level.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-04-26T17:26:54Z",
+      "side": 1,
+      "message": "typo?",
+      "range": {
+        "startLine": 95,
+        "startChar": 24,
+        "endLine": 95,
+        "endChar": 53
+      },
+      "revId": "595af9f418ffca27444fc9c719d1a318afdcaaa7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b035da50_8aabb590",
+        "filename": "appengine/findit/util_scripts/remote_queries/detection_rate_at_step_level.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-04-26T17:26:54Z",
+      "side": 1,
+      "message": "not needed?",
+      "range": {
+        "startLine": 114,
+        "startChar": 5,
+        "endLine": 114,
+        "endChar": 26
+      },
+      "revId": "595af9f418ffca27444fc9c719d1a318afdcaaa7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ae17591e_b64f4741",
         "filename": "appengine/findit/util_scripts/remote_queries/detection_rate_at_step_level.py",
         "patchSetId": 1
@@ -70,6 +162,29 @@
       "writtenOn": "2017-04-26T00:20:39Z",
       "side": 1,
       "message": "nit: 1 more empty line",
+      "revId": "595af9f418ffca27444fc9c719d1a318afdcaaa7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "56232224_4780708e",
+        "filename": "appengine/findit/util_scripts/remote_queries/detection_rate_at_step_level.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-04-26T17:26:54Z",
+      "side": 1,
+      "message": "func name is misleading",
+      "range": {
+        "startLine": 161,
+        "startChar": 2,
+        "endLine": 161,
+        "endChar": 16
+      },
       "revId": "595af9f418ffca27444fc9c719d1a318afdcaaa7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -92,6 +207,52 @@
         "startChar": 3,
         "endLine": 185,
         "endChar": 18
+      },
+      "revId": "595af9f418ffca27444fc9c719d1a318afdcaaa7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6646d6a5_23fe1ed7",
+        "filename": "appengine/findit/util_scripts/remote_queries/detection_rate_at_step_level.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-04-26T17:26:54Z",
+      "side": 1,
+      "message": "Will this work for the case that some test failures are first-time while others in the same step are not?",
+      "range": {
+        "startLine": 199,
+        "startChar": 8,
+        "endLine": 201,
+        "endChar": 18
+      },
+      "revId": "595af9f418ffca27444fc9c719d1a318afdcaaa7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b6af3509_d64bd9ed",
+        "filename": "appengine/findit/util_scripts/remote_queries/detection_rate_at_step_level.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-04-26T17:26:54Z",
+      "side": 1,
+      "message": "just curious, do we want to distinguish findings by these two approaches? It might not be necessary, but I\u0027d raise the question here.",
+      "range": {
+        "startLine": 226,
+        "startChar": 12,
+        "endLine": 231,
+        "endChar": 66
       },
       "revId": "595af9f418ffca27444fc9c719d1a318afdcaaa7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
