@@ -93,6 +93,30 @@
       "revId": "a0ed09299061742d416297cb444004c515462300",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b2dc0ca9_717d5061",
+        "filename": "go/src/infra/appengine/dashboard/frontend/dashboard.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1167775
+      },
+      "writtenOn": "2017-04-26T02:13:17Z",
+      "side": 1,
+      "message": "IOW, I knew it was O(N^2) but I still did the prepending because I missed the obvious solution. :/",
+      "parentUuid": "3fbc6212_f01f9991",
+      "range": {
+        "startLine": 130,
+        "startChar": 1,
+        "endLine": 133,
+        "endChar": 2
+      },
+      "revId": "a0ed09299061742d416297cb444004c515462300",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
