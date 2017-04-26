@@ -65,7 +65,7 @@ class AnalyzeBuildFailurePipelineTest(wf_testcase.WaterfallTestCase):
         'try_job_result',
         expected_args=[
             master_name, builder_name, build_number, 'failure_info', 'signals',
-            'heuristic_result', False, False],
+            'heuristic_result', False, False, False],
         expected_kwargs={})
 
     root_pipeline = AnalyzeBuildFailurePipeline(master_name,

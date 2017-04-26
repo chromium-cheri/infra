@@ -72,6 +72,8 @@ EXIT_CODE_DESCRIPTIONS = {
     TASK_FAILED: 'Swarming task failed',
 }
 
+# Which dimensions of the original request to copy to a swarmbucket job.
+_TRYJOB_DIMENSIONS = ['cpu', 'os']
 
 def _GetBackoffSeconds(retry_backoff, tries, maximum_retry_interval):
   """Returns how many seconds to wait before next retry.
@@ -634,3 +636,18 @@ def GetStepLog(swarming_task_id, full_step_name, http_client,
     return json.loads(data) if data else None
 
   return data
+
+def GetDimensionsForTryjob(master, builder, build_number, http_client):
+  task_items = ListSwarmingTasksDataByTags(master, builder, build_number,
+                                           http_client)
+  # TODO(robertocn): Return a default findit pool.
+  if not task_items:
+    return waterfall_config.GetTrybotDimensions(master, builder)
+
+  results = []
+  tags = task_items[0]['tags']
+  for tag in tags:
+    key = tag.split(':', 1)[0]
+    if key in _TRYJOB_DIMENSIONS:
+      results.append(tag)
+  return results
