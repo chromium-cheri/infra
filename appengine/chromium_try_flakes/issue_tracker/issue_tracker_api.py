@@ -28,6 +28,9 @@ class IssueTrackerAPI(object):
     else:
       discovery_url = DISCOVERY_URL % '-prod'
 
+    # Just to make extra sure I'm running things on staging
+    discovery_url = DISCOVERY_URL % '-staging'
+
     self.client = endpoints.build_client('monorail', 'v1', discovery_url)
 
   def create(self, issue, send_email=True):
