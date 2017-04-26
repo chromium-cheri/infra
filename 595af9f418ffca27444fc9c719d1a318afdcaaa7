@@ -1,0 +1,101 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4f57762f_27cfdc60",
+        "filename": "appengine/findit/util_scripts/remote_queries/detection_rate_at_step_level.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-04-26T00:20:39Z",
+      "side": 1,
+      "message": "overall I think this is a good idea, but should it be eventually be made into a cron job/result page that we can query similar to how we do auto revert metrics/etc?",
+      "range": {
+        "startLine": 5,
+        "startChar": 14,
+        "endLine": 5,
+        "endChar": 23
+      },
+      "revId": "595af9f418ffca27444fc9c719d1a318afdcaaa7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e09ee97d_eff88aa3",
+        "filename": "appengine/findit/util_scripts/remote_queries/detection_rate_at_step_level.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-04-26T00:20:39Z",
+      "side": 1,
+      "message": "so what\u0027s returned if task is None or something?",
+      "revId": "595af9f418ffca27444fc9c719d1a318afdcaaa7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "66a45f1c_2d32af04",
+        "filename": "appengine/findit/util_scripts/remote_queries/detection_rate_at_step_level.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-04-26T00:20:39Z",
+      "side": 1,
+      "message": "how about merging this with result\u0027s init?",
+      "revId": "595af9f418ffca27444fc9c719d1a318afdcaaa7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ae17591e_b64f4741",
+        "filename": "appengine/findit/util_scripts/remote_queries/detection_rate_at_step_level.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-04-26T00:20:39Z",
+      "side": 1,
+      "message": "nit: 1 more empty line",
+      "revId": "595af9f418ffca27444fc9c719d1a318afdcaaa7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b822652e_7d467440",
+        "filename": "appengine/findit/util_scripts/remote_queries/detection_rate_at_step_level.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-04-26T00:20:39Z",
+      "side": 1,
+      "message": "remove?",
+      "range": {
+        "startLine": 185,
+        "startChar": 3,
+        "endLine": 185,
+        "endChar": 18
+      },
+      "revId": "595af9f418ffca27444fc9c719d1a318afdcaaa7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
