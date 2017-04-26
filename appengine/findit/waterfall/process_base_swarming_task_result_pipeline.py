@@ -59,6 +59,9 @@ class ProcessBaseSwarmingTaskResultPipeline(BasePipeline):
 
     return tests_statuses
 
+  def _UpdateAnalysisWithFlakeInfo(self, *args, **kwargs):
+    pass
+
   def _GetSwarmingTask(self):
     # Get the appropriate kind of Swarming Task (Wf or Flake).
     # Should be overwritten by subclass.
@@ -140,7 +143,6 @@ class ProcessBaseSwarmingTaskResultPipeline(BasePipeline):
     task_started = callback_params['task_started']
     task_completed = callback_params['task_completed']
     step_name_no_platform = callback_params['step_name_no_platform']
-
     task = self._GetSwarmingTask(*call_args)
 
     def check_task_completion():
@@ -152,6 +154,7 @@ class ProcessBaseSwarmingTaskResultPipeline(BasePipeline):
         task.completed_time = (task.completed_time or
                                self._ConvertDateTime(data.get('completed_ts')))
         task.put()
+        self._UpdateAnalysisWithFlakeInfo(*call_args, task=task)
         pipeline_result = self._GetPipelineResult(
             step_name, step_name_no_platform, task)
         self.complete(pipeline_result)
