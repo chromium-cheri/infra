@@ -48,6 +48,57 @@
     },
     {
       "key": {
+        "uuid": "57c25c1d_139a0158",
+        "filename": "appengine/findit/waterfall/flake/schedule_flake_try_job_pipeline.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-04-26T22:19:18Z",
+      "side": 1,
+      "message": "this seems like a hack apparently only to allow for this to be done on linux for now. Better is to modify config to enable linux only",
+      "revId": "6379657c6c684a92c0d6d4296461f8749ffbab54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b7d5a5e4_0d5d9e18",
+        "filename": "appengine/findit/waterfall/flake/schedule_flake_try_job_pipeline.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-04-26T22:19:18Z",
+      "side": 1,
+      "message": "can you clarify what the need for build_number is specifically for flake try jobs? Since they\u0027re run at specific revisions this value might not be useful",
+      "revId": "6379657c6c684a92c0d6d4296461f8749ffbab54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "86173813_fb44ef82",
+        "filename": "appengine/findit/waterfall/schedule_try_job_pipeline.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-04-26T22:19:18Z",
+      "side": 1,
+      "message": "same here, make a function that takes master_name. builder_name and determines whether or not this is supported, and add support information to config",
+      "revId": "6379657c6c684a92c0d6d4296461f8749ffbab54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "839538f6_943bdba0",
         "filename": "appengine/findit/waterfall/schedule_try_job_pipeline.py",
         "patchSetId": 3
