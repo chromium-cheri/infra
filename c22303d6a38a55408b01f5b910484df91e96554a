@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0015c74a_721f2209",
+        "filename": "go/src/infra/appengine/dashboard/frontend/dashboard.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1115495
+      },
+      "writtenOn": "2017-04-26T18:09:20Z",
+      "side": 1,
+      "message": "I’m assuming you’re doing this because https://golang.org/pkg/time/#Time.Equal has too granular of equality. If so, I would put a comment clarifying why time.Equal was not chosen.",
+      "revId": "c22303d6a38a55408b01f5b910484df91e96554a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
