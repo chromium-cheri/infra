@@ -438,6 +438,8 @@ class BuildFailure(BaseHandler):
       # Only allow admin to force a re-run and set the build_completed.
       force = (users.is_current_user_admin() and
                self.request.get('force') == '1')
+      force_swarmbucket = (users.is_current_user_admin() and
+                           self.request.get('force_swarmbucket') == '1')
 
       build = build_util.GetBuildInfo(master_name, builder_name, build_number)
       if not build:
@@ -454,6 +456,7 @@ class BuildFailure(BaseHandler):
       analysis = build_failure_analysis_pipelines.ScheduleAnalysisIfNeeded(
           master_name, builder_name, build_number,
           build_completed=build_completed, force=force,
+          force_swarmbucket=force_swarmbucket,
           queue_name=constants.WATERFALL_ANALYSIS_QUEUE)
 
     data = self._PrepareCommonDataForFailure(analysis)

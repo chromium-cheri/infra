@@ -68,6 +68,7 @@ class TryJob(BaseHandler):
 
       try_jobs = []
       for revision in revisions:
+        # TODO(robertocn): Modify this page to trigger TryJobs on swarmbucket
         try_job = buildbucket_client.TryJob(
             master_name, builder_name, revision, properties, tags)
         try_jobs.append(try_job)

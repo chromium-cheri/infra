@@ -78,6 +78,7 @@ def ScheduleAnalysisIfNeeded(master_name, builder_name, build_number,
                              failed_steps=None,
                              build_completed=False,
                              force=False,
+                             force_swarmbucket=False,
                              queue_name=constants.DEFAULT_QUEUE):
   """Schedules an analysis if needed and returns the build analysis.
 
@@ -92,6 +93,8 @@ def ScheduleAnalysisIfNeeded(master_name, builder_name, build_number,
     build_completed (bool): Indicate whether the build is completed.
     force (bool): If True, a fresh new analysis will be triggered even when an
         old one was completed already; otherwise bail out.
+    force_swarmbucket (bool): Trigger the try-job part of the analysis using
+        a swarming backed builder.
     queue_name (str): The task queue to be used for pipeline tasks.
 
   Returns:
@@ -101,7 +104,8 @@ def ScheduleAnalysisIfNeeded(master_name, builder_name, build_number,
       master_name, builder_name, build_number, failed_steps,
       build_completed, force):
     pipeline_job = AnalyzeBuildFailurePipeline(
-        master_name, builder_name, build_number, build_completed, force)
+        master_name, builder_name, build_number, build_completed, force,
+        force_swarmbucket=force_swarmbucket)
     # Explicitly run analysis in the backend module "waterfall-backend".
     # Note: Just setting the target in queue.yaml does NOT work for pipeline
     # when deployed to App Engine, but it does work in dev-server locally.

@@ -5,6 +5,7 @@
 from google.appengine.ext import ndb
 
 from common.waterfall import failure_type
+from gae_libs.pipeline_wrapper import pipeline
 from model.flake.flake_try_job import FlakeTryJob
 from model.flake.flake_try_job_data import FlakeTryJobData
 from waterfall import waterfall_config
@@ -34,9 +35,19 @@ class ScheduleFlakeTryJobPipeline(ScheduleTryJobPipeline):
         }
     }
 
-  def _GetTrybot(self, master_name, builder_name):
+  def _GetTrybot(self, master_name, builder_name, force_swarmbucket=False):
     """Overrides the base method to get a dedicated flake trybot instead."""
-    return waterfall_config.GetFlakeTrybot(master_name, builder_name)
+    try_master, try_builder = waterfall_config.GetFlakeTrybot(
+        master_name, builder_name)
+    if force_swarmbucket:  # pragma: no cover
+      if try_master == 'tryserver.chromium.linux' and (
+          try_builder == 'linux_chromium_variable_deflake'):
+        try_master = 'luci.chromium.try'
+        try_builder = 'LUCI linux_chromium_variable'
+      else:
+        raise pipeline.Abort('%s, %s is not supported on swarmbucket yet.',
+                             master_name, builder_name)
+    return try_master, try_builder
 
   @ndb.transactional
   def _CreateTryJobData(self, build_id, try_job_key, urlsafe_analysis_key):
@@ -46,8 +57,9 @@ class ScheduleFlakeTryJobPipeline(ScheduleTryJobPipeline):
     try_job_data.put()
 
   # Arguments number differs from overridden method - pylint: disable=W0221
-  def run(self, master_name, builder_name, canonical_step_name, test_name,
-          git_hash, urlsafe_analysis_key, iterations_to_rerun=None):
+  def run(self, master_name, builder_name, build_number, canonical_step_name,
+          test_name, git_hash, urlsafe_analysis_key, iterations_to_rerun=None,
+          force_swarmbucket=False):
     """Triggers a flake try job.
 
     Args:
@@ -68,8 +80,9 @@ class ScheduleFlakeTryJobPipeline(ScheduleTryJobPipeline):
         master_name, builder_name, canonical_step_name, test_name, git_hash,
         iterations_to_rerun)
     build_id = self._TriggerTryJob(
-        master_name, builder_name, properties, {},
-        failure_type.GetDescriptionForFailureType(failure_type.FLAKY_TEST))
+        master_name, builder_name, build_number, properties, {},
+        failure_type.GetDescriptionForFailureType(failure_type.FLAKY_TEST),
+        force_swarmbucket)
 
     try_job = FlakeTryJob.Get(
         master_name, builder_name, canonical_step_name, test_name, git_hash)
