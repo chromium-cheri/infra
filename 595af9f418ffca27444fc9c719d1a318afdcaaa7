@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "ba8c2632_a3bad421",
+        "filename": "appengine/findit/util_scripts/remote_queries/detection_rate_at_step_level.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-04-26T22:03:11Z",
+      "side": 1,
+      "message": "Yes, that\u0027s in plan.",
+      "parentUuid": "4f57762f_27cfdc60",
+      "range": {
+        "startLine": 5,
+        "startChar": 14,
+        "endLine": 5,
+        "endChar": 23
+      },
+      "revId": "595af9f418ffca27444fc9c719d1a318afdcaaa7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5e0b9376_679d014f",
         "filename": "appengine/findit/util_scripts/remote_queries/detection_rate_at_step_level.py",
         "patchSetId": 1
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "7d109efe_e8cb40db",
+        "filename": "appengine/findit/util_scripts/remote_queries/detection_rate_at_step_level.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-04-26T22:03:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5e0b9376_679d014f",
+      "range": {
+        "startLine": 38,
+        "startChar": 2,
+        "endLine": 45,
+        "endChar": 19
+      },
+      "revId": "595af9f418ffca27444fc9c719d1a318afdcaaa7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e09ee97d_eff88aa3",
         "filename": "appengine/findit/util_scripts/remote_queries/detection_rate_at_step_level.py",
         "patchSetId": 1
@@ -65,6 +113,24 @@
     },
     {
       "key": {
+        "uuid": "1df7914b_e5c74859",
+        "filename": "appengine/findit/util_scripts/remote_queries/detection_rate_at_step_level.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-04-26T22:03:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e09ee97d_eff88aa3",
+      "revId": "595af9f418ffca27444fc9c719d1a318afdcaaa7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "66a45f1c_2d32af04",
         "filename": "appengine/findit/util_scripts/remote_queries/detection_rate_at_step_level.py",
         "patchSetId": 1
@@ -79,6 +145,24 @@
       "revId": "595af9f418ffca27444fc9c719d1a318afdcaaa7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "104e4442_9731976c",
+        "filename": "appengine/findit/util_scripts/remote_queries/detection_rate_at_step_level.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-04-26T22:03:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "66a45f1c_2d32af04",
+      "revId": "595af9f418ffca27444fc9c719d1a318afdcaaa7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -128,6 +212,54 @@
     },
     {
       "key": {
+        "uuid": "eb360904_4143e8db",
+        "filename": "appengine/findit/util_scripts/remote_queries/detection_rate_at_step_level.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-04-26T22:03:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7ea365be_9b22d0c0",
+      "range": {
+        "startLine": 95,
+        "startChar": 5,
+        "endLine": 95,
+        "endChar": 23
+      },
+      "revId": "595af9f418ffca27444fc9c719d1a318afdcaaa7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a891c349_084cab79",
+        "filename": "appengine/findit/util_scripts/remote_queries/detection_rate_at_step_level.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-04-26T22:03:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "24646502_9c2451e7",
+      "range": {
+        "startLine": 95,
+        "startChar": 24,
+        "endLine": 95,
+        "endChar": 53
+      },
+      "revId": "595af9f418ffca27444fc9c719d1a318afdcaaa7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b035da50_8aabb590",
         "filename": "appengine/findit/util_scripts/remote_queries/detection_rate_at_step_level.py",
         "patchSetId": 1
@@ -151,6 +283,30 @@
     },
     {
       "key": {
+        "uuid": "cd3a80e9_fd6ee2d7",
+        "filename": "appengine/findit/util_scripts/remote_queries/detection_rate_at_step_level.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-04-26T22:03:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b035da50_8aabb590",
+      "range": {
+        "startLine": 114,
+        "startChar": 5,
+        "endLine": 114,
+        "endChar": 26
+      },
+      "revId": "595af9f418ffca27444fc9c719d1a318afdcaaa7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ae17591e_b64f4741",
         "filename": "appengine/findit/util_scripts/remote_queries/detection_rate_at_step_level.py",
         "patchSetId": 1
@@ -165,6 +321,24 @@
       "revId": "595af9f418ffca27444fc9c719d1a318afdcaaa7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "781978c8_d2430aa4",
+        "filename": "appengine/findit/util_scripts/remote_queries/detection_rate_at_step_level.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-04-26T22:03:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ae17591e_b64f4741",
+      "revId": "595af9f418ffca27444fc9c719d1a318afdcaaa7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -191,6 +365,30 @@
     },
     {
       "key": {
+        "uuid": "12a1996b_18dd9c10",
+        "filename": "appengine/findit/util_scripts/remote_queries/detection_rate_at_step_level.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-04-26T22:03:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "56232224_4780708e",
+      "range": {
+        "startLine": 161,
+        "startChar": 2,
+        "endLine": 161,
+        "endChar": 16
+      },
+      "revId": "595af9f418ffca27444fc9c719d1a318afdcaaa7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b822652e_7d467440",
         "filename": "appengine/findit/util_scripts/remote_queries/detection_rate_at_step_level.py",
         "patchSetId": 1
@@ -211,6 +409,30 @@
       "revId": "595af9f418ffca27444fc9c719d1a318afdcaaa7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "89501c15_9618bf13",
+        "filename": "appengine/findit/util_scripts/remote_queries/detection_rate_at_step_level.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-04-26T22:03:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b822652e_7d467440",
+      "range": {
+        "startLine": 185,
+        "startChar": 3,
+        "endLine": 185,
+        "endChar": 18
+      },
+      "revId": "595af9f418ffca27444fc9c719d1a318afdcaaa7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -237,6 +459,30 @@
     },
     {
       "key": {
+        "uuid": "3aa2e72c_d0534ad7",
+        "filename": "appengine/findit/util_scripts/remote_queries/detection_rate_at_step_level.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-04-26T22:03:11Z",
+      "side": 1,
+      "message": "Right... Good catch!",
+      "parentUuid": "6646d6a5_23fe1ed7",
+      "range": {
+        "startLine": 199,
+        "startChar": 8,
+        "endLine": 201,
+        "endChar": 18
+      },
+      "revId": "595af9f418ffca27444fc9c719d1a318afdcaaa7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b6af3509_d64bd9ed",
         "filename": "appengine/findit/util_scripts/remote_queries/detection_rate_at_step_level.py",
         "patchSetId": 1
@@ -248,6 +494,30 @@
       "writtenOn": "2017-04-26T17:26:54Z",
       "side": 1,
       "message": "just curious, do we want to distinguish findings by these two approaches? It might not be necessary, but I\u0027d raise the question here.",
+      "range": {
+        "startLine": 226,
+        "startChar": 12,
+        "endLine": 231,
+        "endChar": 66
+      },
+      "revId": "595af9f418ffca27444fc9c719d1a318afdcaaa7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3cbd9f63_44eb0e90",
+        "filename": "appengine/findit/util_scripts/remote_queries/detection_rate_at_step_level.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-04-26T22:03:11Z",
+      "side": 1,
+      "message": "I don\u0027t think it\u0027s very necessary when calculating detection rate. WDYT?",
+      "parentUuid": "b6af3509_d64bd9ed",
       "range": {
         "startLine": 226,
         "startChar": 12,
