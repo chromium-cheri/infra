@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "7615bd8a_799486de",
+        "filename": "go/src/infra/appengine/dashboard/frontend/dashboard.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1167775
+      },
+      "writtenOn": "2017-04-26T02:02:21Z",
+      "side": 1,
+      "message": "Note added in dash.tmpl\nyeah I remember you saying GAE uses UTC so I was planning on converting the dates to local times in a future CL because this was not something I wanted to tackle in this current CL.\nI don\u0027t intend for the finished dashboard to be displaying UTC times.",
+      "parentUuid": "1b64d8cf_79c70c4c",
+      "range": {
+        "startLine": 113,
+        "startChar": 13,
+        "endLine": 113,
+        "endChar": 23
+      },
+      "revId": "a0ed09299061742d416297cb444004c515462300",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2aa605da_50e68146",
         "filename": "go/src/infra/appengine/dashboard/frontend/dashboard.go",
         "patchSetId": 4
@@ -45,6 +69,30 @@
       "revId": "a0ed09299061742d416297cb444004c515462300",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3fbc6212_f01f9991",
+        "filename": "go/src/infra/appengine/dashboard/frontend/dashboard.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1167775
+      },
+      "writtenOn": "2017-04-26T02:02:21Z",
+      "side": 1,
+      "message": "whoops I completely forgot about i-- .\nYes, at the time I was thinking the O(N^2) complexity was unavoidable.\nDone.",
+      "parentUuid": "2aa605da_50e68146",
+      "range": {
+        "startLine": 130,
+        "startChar": 1,
+        "endLine": 133,
+        "endChar": 2
+      },
+      "revId": "a0ed09299061742d416297cb444004c515462300",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
