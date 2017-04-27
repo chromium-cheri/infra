@@ -15,6 +15,8 @@ import (
 	"testing"
 
 	"github.com/luci/gae/impl/memory"
+	"github.com/luci/gae/service/urlfetch"
+	"github.com/luci/luci-go/common/errors"
 	"github.com/luci/luci-go/server/router"
 	. "github.com/smartystreets/goconvey/convey"
 	"golang.org/x/net/context"
@@ -334,6 +336,13 @@ func TestFlakinessList(t *testing.T) {
 	})
 }
 
+type fakeMiloRoundTripper struct{}
+
+func (*fakeMiloRoundTripper) RoundTrip(r *http.Request) (*http.Response, error) {
+	fmt.Printf("%v\n", r)
+	return nil, errors.New("unimplemented")
+}
+
 func TestFlakinessData(t *testing.T) {
 	t.Parallel()
 
@@ -389,6 +398,7 @@ func TestFlakinessData(t *testing.T) {
 		So(err, ShouldBeNil)
 		bq.BasePath = server.URL + "/"
 		ctx := memory.UseWithAppID(context.Background(), "test-results-hrd")
+		ctx = urlfetch.Set(ctx, &fakeMiloRoundTripper{})
 
 		data, err := getFlakinessData(ctx, bq, "Foo.Bar")
 		So(err, ShouldBeNil)
