@@ -7,6 +7,7 @@ import (
 
 	"github.com/luci/luci-go/common/logging"
 	"github.com/luci/luci-go/common/logging/gologger"
+	"github.com/luci/luci-go/common/logging/teelogger"
 	"github.com/luci/luci-go/common/tsmon"
 	"github.com/luci/luci-go/common/tsmon/metric"
 	"github.com/luci/luci-go/common/tsmon/types"
@@ -37,6 +38,7 @@ var (
 // error codes returned by the process
 const (
 	optionsError int = iota
+	logfileError
 	tsmonError
 	jobError
 	backupError
@@ -53,8 +55,26 @@ func main() {
 		os.Exit(optionsError)
 	}
 
+	ctx, cancelContext := context.WithTimeout(ctx, opts.timeout)
+	defer cancelContext()
+
 	// Init Logging
-	ctx = gologger.StdConfig.Use(ctx)
+
+	ctx = gologger.StdConfig.Use(ctx) // Stdout logger
+	if opts.logfile != "" {
+		f, err := os.Create(opts.logfile)
+		if err != nil {
+			fmt.Printf("Failed to open logfile '%s' for append: %v\n", opts.logfile, err)
+			os.Exit(logfileError)
+		}
+		defer func() {
+			if err := f.Close(); err != nil {
+				fmt.Printf("Failed to close logfile '%s': %v\n", opts.logfile, err)
+			}
+		}()
+		fileLogger := gologger.LoggerConfig{Out: f}
+		ctx = teelogger.Use(ctx, fileLogger.NewLogger)
+	}
 	ctx = opts.loggingConfig.Set(ctx)
 
 	// Init Tsmon
