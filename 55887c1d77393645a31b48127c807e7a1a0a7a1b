@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "4d2fdc93_838ae74f",
+        "filename": "go/src/infra/appengine/test-results/frontend/testflakiness.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 298,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-04-27T15:44:15Z",
+      "side": 1,
+      "message": "I was not sure if every Buildbot has a mirror in Milo yet, so chose to use Buildbot for now. Note that this is not limited CQ builder since any test launcher can upload results to the Test Result Server. Can I expect every build to be mirrored in Milo or at least redirected to from a Milo URL?",
+      "parentUuid": "4223b109_5e87b8a2",
+      "range": {
+        "startLine": 298,
+        "startChar": 2,
+        "endLine": 298,
+        "endChar": 57
+      },
+      "revId": "55887c1d77393645a31b48127c807e7a1a0a7a1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3eeef028_43d5dd70",
         "filename": "go/src/infra/appengine/test-results/frontend/testflakiness_test.go",
         "patchSetId": 6
@@ -36,6 +60,24 @@
       "writtenOn": "2017-04-20T12:18:46Z",
       "side": 1,
       "message": "Here I am trying to mock Milo responses. Are there some helper classes in Luci that I can use for that? Is there example code using them?",
+      "revId": "55887c1d77393645a31b48127c807e7a1a0a7a1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9e333547_e00d8eff",
+        "filename": "go/src/infra/appengine/test-results/frontend/testflakiness_test.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 344,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-04-27T15:44:15Z",
+      "side": 1,
+      "message": "Ryan, can you please comment on this?",
+      "parentUuid": "3eeef028_43d5dd70",
       "revId": "55887c1d77393645a31b48127c807e7a1a0a7a1b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
