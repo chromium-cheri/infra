@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "43184b13_3d432739",
+        "filename": "go/src/infra/appengine/test-results/frontend/testflakiness.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 321,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-04-27T15:55:59Z",
+      "side": 1,
+      "message": "Note that \"AsSelf\" means that you are authenticating to LogDog as this app. What\u0027s the information flow between this call site and the ultimate users? Is this executed on behalf of a user (e.g., user request), or is this a background process? I\u0027m concerned that an unprivileged user could hit an endpoint and access privileged data using this app\u0027s credentials.",
+      "range": {
+        "startLine": 321,
+        "startChar": 23,
+        "endLine": 321,
+        "endChar": 27
+      },
+      "revId": "6780737a0908413be346aadf3cd9cea084f3c305",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0c7aad37_61f26f72",
+        "filename": "go/src/infra/appengine/test-results/frontend/testflakiness.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 355,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-04-27T15:55:59Z",
+      "side": 1,
+      "message": "Since you\u0027re deriving this from RPCs and potentially hitting it multiple times, perhaps you should cache this in memcache?",
+      "range": {
+        "startLine": 351,
+        "startChar": 1,
+        "endLine": 355,
+        "endChar": 7
+      },
+      "revId": "6780737a0908413be346aadf3cd9cea084f3c305",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4e0cf92e_03f48fbc",
+        "filename": "go/src/infra/appengine/test-results/frontend/testflakiness.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 389,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-04-27T15:55:59Z",
+      "side": 1,
+      "message": "I think you should still parse this as a Uint. Otherwise, negative build numbers will be valid here. You can convert it to an int64 later for the protobuf, but this is input validation.",
+      "range": {
+        "startLine": 389,
+        "startChar": 35,
+        "endLine": 389,
+        "endChar": 36
+      },
+      "revId": "6780737a0908413be346aadf3cd9cea084f3c305",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
