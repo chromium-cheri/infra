@@ -48,6 +48,52 @@
     },
     {
       "key": {
+        "uuid": "a2e2a48d_c0ee5798",
+        "filename": "appengine/findit/handlers/try_job.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-04-27T01:19:12Z",
+      "side": 1,
+      "message": "As we could do the same in a local script via remote api, I plan to remove this one. It was for testing purpose only.",
+      "range": {
+        "startLine": 71,
+        "startChar": 8,
+        "endLine": 71,
+        "endChar": 77
+      },
+      "revId": "6379657c6c684a92c0d6d4296461f8749ffbab54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "892343ff_ed7b2a03",
+        "filename": "appengine/findit/waterfall/flake/schedule_flake_try_job_pipeline.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-04-27T01:19:12Z",
+      "side": 1,
+      "message": "How about checking against the given master_name and builder_name instead?\n\nBut the best is to move over to config as we discussed.",
+      "range": {
+        "startLine": 43,
+        "startChar": 6,
+        "endLine": 44,
+        "endChar": 59
+      },
+      "revId": "6379657c6c684a92c0d6d4296461f8749ffbab54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "57c25c1d_139a0158",
         "filename": "appengine/findit/waterfall/flake/schedule_flake_try_job_pipeline.py",
         "patchSetId": 3
@@ -82,6 +128,29 @@
     },
     {
       "key": {
+        "uuid": "e5be5d7b_dbf563c6",
+        "filename": "appengine/findit/waterfall/schedule_compile_try_job_pipeline.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-04-27T01:19:12Z",
+      "side": 1,
+      "message": "Why build_number is needed here?",
+      "range": {
+        "startLine": 62,
+        "startChar": 35,
+        "endLine": 62,
+        "endChar": 47
+      },
+      "revId": "6379657c6c684a92c0d6d4296461f8749ffbab54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "86173813_fb44ef82",
         "filename": "appengine/findit/waterfall/schedule_try_job_pipeline.py",
         "patchSetId": 3
@@ -93,6 +162,24 @@
       "writtenOn": "2017-04-26T22:19:18Z",
       "side": 1,
       "message": "same here, make a function that takes master_name. builder_name and determines whether or not this is supported, and add support information to config",
+      "revId": "6379657c6c684a92c0d6d4296461f8749ffbab54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5e6f3aef_5cdf279e",
+        "filename": "appengine/findit/waterfall/schedule_try_job_pipeline.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-04-27T01:19:12Z",
+      "side": 1,
+      "message": "Same as the other comment above.",
+      "parentUuid": "86173813_fb44ef82",
       "revId": "6379657c6c684a92c0d6d4296461f8749ffbab54",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -115,6 +202,75 @@
         "startChar": 10,
         "endLine": 72,
         "endChar": 22
+      },
+      "revId": "6379657c6c684a92c0d6d4296461f8749ffbab54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ff380ea5_a5bf8079",
+        "filename": "appengine/findit/waterfall/schedule_try_job_pipeline.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-04-27T01:19:12Z",
+      "side": 1,
+      "message": "It seems better to encapsulate these info to the buildbot.py so that later we just swap it out to a luci equivalent. That said, it seems better to pass it over through pipeline like the \u0027force_swarmingbucket\u0027 parameter.\n\nIs there some other consideration for not do it that way?",
+      "range": {
+        "startLine": 75,
+        "startChar": 6,
+        "endLine": 78,
+        "endChar": 46
+      },
+      "revId": "6379657c6c684a92c0d6d4296461f8749ffbab54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "75e8b3c7_6b8eda10",
+        "filename": "appengine/findit/waterfall/swarming_util.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 641,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-04-27T01:19:12Z",
+      "side": 1,
+      "message": "If the master/builder refers to a tester on Waterfall like \"Mac10.9 Tests\", this will return the dimension as mac 10.9 instead of the 10.12 as for \"Mac Builder\".",
+      "range": {
+        "startLine": 641,
+        "startChar": 15,
+        "endLine": 641,
+        "endChar": 42
+      },
+      "revId": "6379657c6c684a92c0d6d4296461f8749ffbab54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "be1b6649_1ecf8fd6",
+        "filename": "appengine/findit/waterfall/swarming_util.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 651,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-04-27T01:19:12Z",
+      "side": 1,
+      "message": "A dimension might be more than os and cpu. Is this sufficient for the testing purpose?\n\nIf so, it\u0027s fine as is but a comment or TODO is better.",
+      "range": {
+        "startLine": 651,
+        "startChar": 14,
+        "endLine": 651,
+        "endChar": 32
       },
       "revId": "6379657c6c684a92c0d6d4296461f8749ffbab54",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
