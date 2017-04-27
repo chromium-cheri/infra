@@ -1,0 +1,95 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "071055b0_f1565007",
+        "filename": "go/src/infra/tools/bqhelper/bqhelper.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1174915
+      },
+      "writtenOn": "2017-04-27T23:08:04Z",
+      "side": 1,
+      "message": "I\u0027d call this file table_store.go",
+      "revId": "b65df634a5ff97394cbcf33610399e39c3cd4364",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fc5c4e4e_11a59e99",
+        "filename": "go/src/infra/tools/bqhelper/bqhelper.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1174915
+      },
+      "writtenOn": "2017-04-27T23:08:04Z",
+      "side": 1,
+      "message": "I don\u0027t think this needs to live in a separate package from the code that uses it.",
+      "range": {
+        "startLine": 6,
+        "startChar": 0,
+        "endLine": 6,
+        "endChar": 7
+      },
+      "revId": "b65df634a5ff97394cbcf33610399e39c3cd4364",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "045a258f_377df735",
+        "filename": "go/src/infra/tools/bqhelper/bqhelper.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1174915
+      },
+      "writtenOn": "2017-04-27T23:08:04Z",
+      "side": 1,
+      "message": "I think it\u0027s a bit confusing to define a type in terms of another pointer type. In any case I think there are reasons to make it a struct; see below.",
+      "revId": "b65df634a5ff97394cbcf33610399e39c3cd4364",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0374465e_eb42da37",
+        "filename": "go/src/infra/tools/bqhelper/bqhelper.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1174915
+      },
+      "writtenOn": "2017-04-27T23:08:04Z",
+      "side": 1,
+      "message": "Is this complete?  It doesn\u0027t do anything with md.\n\nIn any case, I think it belongs with the rest of the code that uses tableStore, rather than here.",
+      "revId": "b65df634a5ff97394cbcf33610399e39c3cd4364",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "18e74831_ded7a9bd",
+        "filename": "go/src/infra/tools/bqhelper/bqhelper_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1174915
+      },
+      "writtenOn": "2017-04-27T23:08:04Z",
+      "side": 1,
+      "message": "what is bq?  I think you mean ts[key]",
+      "revId": "b65df634a5ff97394cbcf33610399e39c3cd4364",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
