@@ -169,6 +169,24 @@ def GetFlakeTrybot(wf_mastername, wf_buildername):
   return bot_dict.get('mastername'), bot_dict.get('flake_trybot')
 
 
+def GetTrybotDimensions(wf_mastername, wf_buildername):
+  """Returns dimensions for a tryjob via swarmbucket.
+
+  Args:
+    wf_mastername: The mastername of a waterfall builder.
+    wf_buildername: The buildername of a waterfall builder.
+
+  Returns:
+    (list of str)
+    Colon-separated pairs of key:value identifying the swarming dimensions
+    required to match the configuration of the main waterfall builer.
+  """
+  trybot_config = _ConvertOldTrybotFormatToNew(
+      FinditConfig.Get().builders_to_trybots)
+  bot_dict = trybot_config.get(wf_mastername, {}).get(wf_buildername, {})
+  return bot_dict.get('dimensions')
+
+
 def GetWaterfallTrybot(wf_mastername, wf_buildername):
   """Returns tryserver master and builder for running reliable failure try jobs.
 

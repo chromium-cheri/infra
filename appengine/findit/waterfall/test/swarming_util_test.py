@@ -140,6 +140,9 @@ class SwarmingUtilTest(wf_testcase.WaterfallTestCase):
     self.step_name = 'browser_tests on platform'
 
   def testGetSwarmingTaskRequest(self):
+    task_id = '1'
+    url = ('https://chromium-swarm.appspot.com/'
+           '_ah/api/swarming/v1/task/%s/request' % task_id)
     task_request_json = {
         'expiration_secs': 2,
         'name': 'name',
@@ -166,9 +169,6 @@ class SwarmingUtilTest(wf_testcase.WaterfallTestCase):
         'pubsub_auth_token': None,
         'pubsub_userdata': None,
     }
-    task_id = '1'
-    url = ('https://chromium-swarm.appspot.com/'
-           '_ah/api/swarming/v1/task/%s/request' % task_id)
     self.logged_http_client.SetResponse(
         'get', url, json.dumps(task_request_json), 200)
 
@@ -805,3 +805,23 @@ class SwarmingUtilTest(wf_testcase.WaterfallTestCase):
   def testGetStepLogStdio(self, *_):
     self.assertEqual('log1/nlog2', swarming_util.GetStepLog(
         self.task_id, self.step_name, self.http_client))
+
+  def testGetDimensionsForTryJobFromConfig(self, *_):
+    master_name = 'm'
+    builder_name = 'b'
+    build_number = 223
+    dimensions = swarming_util.GetDimensionsForTryjob(
+        master_name, builder_name, build_number, self.http_client)
+    self.assertIn('os:Mac-10.9', dimensions)
+    self.assertIn('cpu:x86-64', dimensions)
+
+  def testGetDimensionsForTryJobFromSwarmingTask(self, *_):
+    master_name = 'm'
+    builder_name = 'b'
+    build_number = 223
+    self.http_client._SetResponseForGetRequestSwarmingList(
+        master_name, builder_name, build_number)
+    dimensions = swarming_util.GetDimensionsForTryjob(
+        master_name, builder_name, build_number, self.http_client)
+    self.assertIn('cpu:x86-32', dimensions)
+    self.assertIn('os:Windows-XP-SP3', dimensions)

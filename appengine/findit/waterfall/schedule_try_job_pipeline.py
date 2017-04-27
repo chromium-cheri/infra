@@ -2,12 +2,17 @@
 # Use of this source code is governed by a BSD-style license that can be
 # found in the LICENSE file.
 
+import hashlib
+
 from common.waterfall import buildbucket_client
 from common.waterfall import failure_type
+from gae_libs.http.http_client_appengine import HttpClientAppengine
 from gae_libs.pipeline_wrapper import BasePipeline
 from gae_libs.pipeline_wrapper import pipeline
+from model.wf_build import WfBuild
 from waterfall import buildbot
 from waterfall import monitoring
+from waterfall import swarming_util
 from waterfall import waterfall_config
 
 
@@ -43,19 +48,40 @@ class ScheduleTryJobPipeline(BasePipeline):
         })
 
   def _GetTrybot(self, master_name, builder_name):  # pragma: no cover.
-    """Returns the master and builder on the tryserver to run the try job."""
+    """Returns the master and builder on the tryserver to run the try job. """
     return waterfall_config.GetWaterfallTrybot(master_name, builder_name)
 
+  def _GetCacheName(self, master, builder, build_number, try_job_type):
+    def GetHashPortion(master, builder):
+      return hashlib.sha256('%s:%s' % (master, builder)).hexdigest()
+
+    cache_master = master
+    cache_builder = builder
+    original_build = WfBuild.Get(master, builder, build_number)
+    if try_job_type != failure_type.GetDescriptionForFailureType(
+        failure_type.COMPILE):
+      cache_master = original_build.data['properties'].get(
+          'parent_mastername', cache_master)
+      cache_builder = original_build.data['properties'].get(
+          'parent_buildername', cache_builder)
+    return 'builder_' + GetHashPortion(cache_master, cache_builder)
+
   def _TriggerTryJob(
-      self, master_name, builder_name, properties, additional_parameters,
-      try_job_type):
+      self, master_name, builder_name, build_number, properties,
+      additional_parameters, try_job_type):
 
     tryserver_mastername, tryserver_buildername = self._GetTrybot(
         master_name, builder_name)
 
+    dimensions = swarming_util.GetDimensionsForTryjob(
+        master_name, builder_name, build_number, HttpClientAppengine())
+
+    cache_name = self._GetCacheName(
+        master_name, builder_name, build_number, try_job_type)
+
     try_job = buildbucket_client.TryJob(
         tryserver_mastername, tryserver_buildername, None, properties, [],
-        additional_parameters)
+        additional_parameters, cache_name, dimensions)
     error, build = buildbucket_client.TriggerTryJobs([try_job])[0]
 
     self._OnTryJobTriggered(try_job_type, master_name, builder_name)

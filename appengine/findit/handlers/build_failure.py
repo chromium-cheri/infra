@@ -438,7 +438,6 @@ class BuildFailure(BaseHandler):
       # Only allow admin to force a re-run and set the build_completed.
       force = (users.is_current_user_admin() and
                self.request.get('force') == '1')
-
       build = build_util.GetBuildInfo(master_name, builder_name, build_number)
       if not build:
         return BaseHandler.CreateError(
