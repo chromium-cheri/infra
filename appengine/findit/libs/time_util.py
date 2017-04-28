@@ -4,15 +4,31 @@
 
 import calendar
 from datetime import datetime
-from datetime import time
+from datetime import time as datetime_time
 from datetime import timedelta
+import time
 
 import pytz
 
 
-def GetPSTNow():  # pragma: no cover
-  """Returns datetime.now but in pst timezone. This is to mock for testing."""
-  return datetime.now(pytz.timezone('US/Pacific'))
+def _IsDaylightSavings():
+  return bool(time.localtime().tm_isdst)
+
+
+def _GetPSTNow():
+  utc_now = GetUTCNow()
+  if _IsDaylightSavings():
+    return utc_now - timedelta(hours=7)
+  else:
+    return utc_now - timedelta(hours=8)
+
+
+def GetPSTNow():
+  try:
+    pst = GetDatetimeInTimezone('US/Pacific', GetUTCNowWithTimezone())
+  except pytz.UnknownTimeZoneError:
+    pst = _GetPSTNow()
+  return pst
 
 
 def GetUTCNow():  # pragma: no cover.
@@ -115,7 +131,7 @@ def SecondsToHMS(seconds):
 
 
 def GetMostRecentUTCMidnight():
-  return datetime.combine(GetUTCNow(), time.min)
+  return datetime.combine(GetUTCNow(), datetime_time.min)
 
 
 def GetStartEndDates(start, end):

@@ -2,12 +2,13 @@
 # Use of this source code is governed by a BSD-style license that can be
 # found in the LICENSE file.
 
+from datetime import datetime
+from datetime import timedelta
 import mock
+import pytz
 import unittest
 
 from libs import time_util
-from datetime import datetime
-from datetime import timedelta
 
 
 class TimeUtilTest(unittest.TestCase):
@@ -115,3 +116,39 @@ class TimeUtilTest(unittest.TestCase):
     self.assertEqual(
         (datetime(2017, 3, 15, 0, 0, 0), datetime(2017, 3, 16, 0, 0, 0)),
         time_util.GetStartEndDates('2017-03-15', '2017-03-16'))
+
+  def testIsDaylightSavings(self):
+    self.assertTrue(
+        isinstance(time_util._IsDaylightSavings(), bool))
+
+  @mock.patch.object(time_util, 'GetUTCNow',
+                     return_value=datetime(2017, 4, 27, 8, 0, 0))
+  @mock.patch.object(time_util, '_IsDaylightSavings', return_value=True)
+  def testGetPSTNowDaylightSavings(self, *_):
+    self.assertEqual(datetime(2017, 4, 27, 1, 0, 0),
+                     time_util._GetPSTNow())
+
+  @mock.patch.object(time_util, 'GetUTCNow',
+                     return_value=datetime(2017, 4, 27, 8, 0, 0))
+  @mock.patch.object(time_util, '_IsDaylightSavings', return_value=False)
+  def testGetPSTNowNotDaylightSavings(self, *_):
+    self.assertEqual(datetime(2017, 4, 27, 0, 0, 0),
+                     time_util._GetPSTNow())
+
+  @mock.patch.object(time_util, 'GetDatetimeInTimezone',
+                     return_value=datetime(2017, 4, 27, 0, 0, 0))
+  @mock.patch.object(time_util, 'GetUTCNowWithTimezone',
+                     return_value=datetime(2017, 4, 27, 8, 0, 0))
+  def testGetPSTNow(self, *_):
+    self.assertEqual(datetime(2017, 4, 27, 0, 0, 0),
+                     time_util.GetPSTNow())
+
+  @mock.patch.object(pytz, 'timezone')
+  @mock.patch.object(time_util, '_GetPSTNow',
+                     return_value=datetime(2017, 4, 27, 0, 0, 0))
+  def testGetPSTNowException(self, _, mocked_fn):
+    mocked_fn.side_effect = pytz.UnknownTimeZoneError()
+    self.assertEqual(datetime(2017, 4, 27, 0, 0, 0),
+                     time_util.GetPSTNow())
+
+
