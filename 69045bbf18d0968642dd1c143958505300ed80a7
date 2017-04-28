@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "3f546cb6_dfbed7ec",
+        "filename": "appengine/findit/waterfall/identify_try_job_culprit_pipeline.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-04-28T22:51:00Z",
+      "side": 1,
+      "message": "It should be fine. Romoved it to be safe",
+      "parentUuid": "87d77b84_d33741f7",
+      "revId": "69045bbf18d0968642dd1c143958505300ed80a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "993a5b01_477b594a",
         "filename": "appengine/findit/waterfall/identify_try_job_culprit_pipeline.py",
         "patchSetId": 2
@@ -30,6 +48,24 @@
       "writtenOn": "2017-04-28T22:30:59Z",
       "side": 1,
       "message": "nit: name is misleading since this function actually returns 2 things",
+      "revId": "69045bbf18d0968642dd1c143958505300ed80a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fbd8738c_45e6d67d",
+        "filename": "appengine/findit/waterfall/identify_try_job_culprit_pipeline.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-04-28T22:51:00Z",
+      "side": 1,
+      "message": "I cannot think any good names, do you have suggestions?",
+      "parentUuid": "993a5b01_477b594a",
       "revId": "69045bbf18d0968642dd1c143958505300ed80a7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -59,6 +95,30 @@
     },
     {
       "key": {
+        "uuid": "b5c9f22c_f7deb33e",
+        "filename": "appengine/findit/waterfall/identify_try_job_culprit_pipeline.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-04-28T22:51:00Z",
+      "side": 1,
+      "message": "Flaky failures identified by try jobs is saved in WfAnalysis in UpdateWfAnalysisWithTryJobResult.\n\nI will make changes to trigger a flake analysis in a following CL.",
+      "parentUuid": "9162ad53_551f3790",
+      "range": {
+        "startLine": 180,
+        "startChar": 23,
+        "endLine": 180,
+        "endChar": 37
+      },
+      "revId": "69045bbf18d0968642dd1c143958505300ed80a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5c56e2e9_bb641152",
         "filename": "appengine/findit/waterfall/swarming_util.py",
         "patchSetId": 2
@@ -70,6 +130,30 @@
       "writtenOn": "2017-04-28T22:30:59Z",
       "side": 1,
       "message": "does this function actually update the wf_analysis?",
+      "range": {
+        "startLine": 641,
+        "startChar": 13,
+        "endLine": 641,
+        "endChar": 23
+      },
+      "revId": "69045bbf18d0968642dd1c143958505300ed80a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0b1f5a21_a850ec7e",
+        "filename": "appengine/findit/waterfall/swarming_util.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 641,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-04-28T22:51:00Z",
+      "side": 1,
+      "message": "It does the real update, but put() is in elsewhere.",
+      "parentUuid": "5c56e2e9_bb641152",
       "range": {
         "startLine": 641,
         "startChar": 13,
