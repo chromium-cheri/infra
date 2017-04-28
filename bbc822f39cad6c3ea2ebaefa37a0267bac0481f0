@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "308592a1_360ed0c6",
+        "filename": "appengine/findit/waterfall/process_swarming_task_result_pipeline.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-04-28T23:35:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "04c13a0d_0b70a7c1",
+      "range": {
+        "startLine": 5,
+        "startChar": 1,
+        "endLine": 8,
+        "endChar": 40
+      },
+      "revId": "bbc822f39cad6c3ea2ebaefa37a0267bac0481f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "26e04802_4f286590",
         "filename": "appengine/findit/waterfall/process_swarming_task_result_pipeline.py",
         "patchSetId": 2
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "11954ed8_948abd3e",
+        "filename": "appengine/findit/waterfall/process_swarming_task_result_pipeline.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-04-28T23:35:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "26e04802_4f286590",
+      "range": {
+        "startLine": 34,
+        "startChar": 11,
+        "endLine": 34,
+        "endChar": 12
+      },
+      "revId": "bbc822f39cad6c3ea2ebaefa37a0267bac0481f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9991e9d2_565dc679",
         "filename": "appengine/findit/waterfall/schedule_test_try_job_pipeline.py",
         "patchSetId": 2
@@ -65,6 +113,24 @@
     },
     {
       "key": {
+        "uuid": "474a753d_089480b1",
+        "filename": "appengine/findit/waterfall/schedule_test_try_job_pipeline.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-04-28T23:35:58Z",
+      "side": 1,
+      "message": "Yes. Before we only need reliable failed tests but now we also need flaky tests. So the result of process_swarming_task_result_pipeline is extended.",
+      "parentUuid": "9991e9d2_565dc679",
+      "revId": "bbc822f39cad6c3ea2ebaefa37a0267bac0481f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a4c2d023_1c420107",
         "filename": "appengine/findit/waterfall/update_analysis_with_flake_info_pipeline.py",
         "patchSetId": 2
@@ -76,6 +142,30 @@
       "writtenOn": "2017-04-28T23:31:04Z",
       "side": 1,
       "message": "just to make sure, later I can use analysis.result[\u0027failures\u0027] to see which step_name/test_name was flaky, and trigger flake analysis later right?",
+      "range": {
+        "startLine": 41,
+        "startChar": 15,
+        "endLine": 41,
+        "endChar": 16
+      },
+      "revId": "bbc822f39cad6c3ea2ebaefa37a0267bac0481f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4c9863de_d53e7282",
+        "filename": "appengine/findit/waterfall/update_analysis_with_flake_info_pipeline.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-04-28T23:35:58Z",
+      "side": 1,
+      "message": "Yes. But noted that now we also have flaky compiles in record so you also need to check the failure type.",
+      "parentUuid": "a4c2d023_1c420107",
       "range": {
         "startLine": 41,
         "startChar": 15,
@@ -108,6 +198,30 @@
       "revId": "bbc822f39cad6c3ea2ebaefa37a0267bac0481f0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3353d6ea_23ca5825",
+        "filename": "appengine/findit/waterfall/update_analysis_with_flake_info_pipeline.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-04-28T23:35:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "007e105f_00c1bfe3",
+      "range": {
+        "startLine": 69,
+        "startChar": 4,
+        "endLine": 69,
+        "endChar": 9
+      },
+      "revId": "bbc822f39cad6c3ea2ebaefa37a0267bac0481f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
