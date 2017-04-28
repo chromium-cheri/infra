@@ -66,6 +66,30 @@
     },
     {
       "key": {
+        "uuid": "686b5113_671f36e0",
+        "filename": "appengine/findit/waterfall/identify_try_job_culprit_pipeline.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-04-28T22:33:34Z",
+      "side": 1,
+      "message": "I see, then you probably want sum(sub_ranges, [])",
+      "parentUuid": "fce68562_7ac3fe2f",
+      "range": {
+        "startLine": 143,
+        "startChar": 0,
+        "endLine": 146,
+        "endChar": 18
+      },
+      "revId": "45f62697503c54e54dd3773618606167e16745bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9fd2e512_05a9c7da",
         "filename": "appengine/findit/waterfall/identify_try_job_culprit_pipeline.py",
         "patchSetId": 1
@@ -172,6 +196,30 @@
       "side": 1,
       "message": "I agree this might not be the best location for this function. It is supposed to use when we handle results of swarming tasks and also try jobs... Do you have any idea where should be a better place for it? Maybe a new analysis_util.py?",
       "parentUuid": "5f5dc69c_0377604e",
+      "range": {
+        "startLine": 640,
+        "startChar": 4,
+        "endLine": 640,
+        "endChar": 24
+      },
+      "revId": "45f62697503c54e54dd3773618606167e16745bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b8a7a3a3_ede34692",
+        "filename": "appengine/findit/waterfall/swarming_util.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 640,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-04-28T22:33:34Z",
+      "side": 1,
+      "message": "analysis_util sounds good, if not, there\u0027s  wf_analysis itself.",
+      "parentUuid": "e48380fa_a962b42e",
       "range": {
         "startLine": 640,
         "startChar": 4,
