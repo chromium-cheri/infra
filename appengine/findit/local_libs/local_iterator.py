@@ -5,7 +5,7 @@
 """Fetches entities and iterate over and process them."""
 
 from libs import iterator
-import remote_api  # pylint: disable=W
+from local_libs import remote_api  # pylint: disable=W
 
 
 def ScriptIterate(query,
