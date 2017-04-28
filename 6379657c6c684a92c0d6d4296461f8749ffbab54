@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "bf6a020c_99c3f62b",
+        "filename": "appengine/findit/common/waterfall/buildbucket_client.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-04-28T22:16:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c21cfd0a_877e6ba1",
+      "range": {
+        "startLine": 63,
+        "startChar": 10,
+        "endLine": 63,
+        "endChar": 12
+      },
+      "revId": "6379657c6c684a92c0d6d4296461f8749ffbab54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c0193e8c_f1e75884",
         "filename": "appengine/findit/common/waterfall/buildbucket_client.py",
         "patchSetId": 3
@@ -45,6 +69,30 @@
       "revId": "6379657c6c684a92c0d6d4296461f8749ffbab54",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4a9fae1e_49b47296",
+        "filename": "appengine/findit/common/waterfall/buildbucket_client.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-04-28T22:16:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c0193e8c_f1e75884",
+      "range": {
+        "startLine": 65,
+        "startChar": 11,
+        "endLine": 65,
+        "endChar": 21
+      },
+      "revId": "6379657c6c684a92c0d6d4296461f8749ffbab54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "82bd4a65_63a420b2",
+        "filename": "appengine/findit/handlers/try_job.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-04-28T22:16:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a2e2a48d_c0ee5798",
+      "range": {
+        "startLine": 71,
+        "startChar": 8,
+        "endLine": 71,
+        "endChar": 77
+      },
+      "revId": "6379657c6c684a92c0d6d4296461f8749ffbab54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "892343ff_ed7b2a03",
         "filename": "appengine/findit/waterfall/flake/schedule_flake_try_job_pipeline.py",
         "patchSetId": 3
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "eee663b0_7f980049",
+        "filename": "appengine/findit/waterfall/flake/schedule_flake_try_job_pipeline.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-04-28T22:16:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "892343ff_ed7b2a03",
+      "range": {
+        "startLine": 43,
+        "startChar": 6,
+        "endLine": 44,
+        "endChar": 59
+      },
+      "revId": "6379657c6c684a92c0d6d4296461f8749ffbab54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "57c25c1d_139a0158",
         "filename": "appengine/findit/waterfall/flake/schedule_flake_try_job_pipeline.py",
         "patchSetId": 3
@@ -108,6 +204,24 @@
       "revId": "6379657c6c684a92c0d6d4296461f8749ffbab54",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "abc676b0_43422956",
+        "filename": "appengine/findit/waterfall/flake/schedule_flake_try_job_pipeline.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-04-28T22:16:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "57c25c1d_139a0158",
+      "revId": "6379657c6c684a92c0d6d4296461f8749ffbab54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -139,6 +253,30 @@
       "writtenOn": "2017-04-27T01:19:12Z",
       "side": 1,
       "message": "Why build_number is needed here?",
+      "range": {
+        "startLine": 62,
+        "startChar": 35,
+        "endLine": 62,
+        "endChar": 47
+      },
+      "revId": "6379657c6c684a92c0d6d4296461f8749ffbab54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c3c706c2_e7746c28",
+        "filename": "appengine/findit/waterfall/schedule_compile_try_job_pipeline.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-04-28T22:16:54Z",
+      "side": 1,
+      "message": "I thought to get the parent builder name and parent master from to build the cache name from the WfBuild, but I will instead I will compute the cache name higher up and pipe it down to where it\u0027s needed as suggested in other comment.",
+      "parentUuid": "e5be5d7b_dbf563c6",
       "range": {
         "startLine": 62,
         "startChar": 35,
@@ -186,6 +324,24 @@
     },
     {
       "key": {
+        "uuid": "8d634560_eab7f640",
+        "filename": "appengine/findit/waterfall/schedule_try_job_pipeline.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-04-28T22:16:54Z",
+      "side": 1,
+      "message": "Done, removed",
+      "parentUuid": "5e6f3aef_5cdf279e",
+      "revId": "6379657c6c684a92c0d6d4296461f8749ffbab54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "839538f6_943bdba0",
         "filename": "appengine/findit/waterfall/schedule_try_job_pipeline.py",
         "patchSetId": 3
@@ -209,6 +365,30 @@
     },
     {
       "key": {
+        "uuid": "58a6f45b_c6dd5a3c",
+        "filename": "appengine/findit/waterfall/schedule_try_job_pipeline.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-04-28T22:16:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "839538f6_943bdba0",
+      "range": {
+        "startLine": 72,
+        "startChar": 10,
+        "endLine": 72,
+        "endChar": 22
+      },
+      "revId": "6379657c6c684a92c0d6d4296461f8749ffbab54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ff380ea5_a5bf8079",
         "filename": "appengine/findit/waterfall/schedule_try_job_pipeline.py",
         "patchSetId": 3
@@ -220,6 +400,30 @@
       "writtenOn": "2017-04-27T01:19:12Z",
       "side": 1,
       "message": "It seems better to encapsulate these info to the buildbot.py so that later we just swap it out to a luci equivalent. That said, it seems better to pass it over through pipeline like the \u0027force_swarmingbucket\u0027 parameter.\n\nIs there some other consideration for not do it that way?",
+      "range": {
+        "startLine": 75,
+        "startChar": 6,
+        "endLine": 78,
+        "endChar": 46
+      },
+      "revId": "6379657c6c684a92c0d6d4296461f8749ffbab54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d9f0ea99_0c13acb5",
+        "filename": "appengine/findit/waterfall/schedule_try_job_pipeline.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-04-28T22:16:54Z",
+      "side": 1,
+      "message": "No, I\u0027ll do it that way.",
+      "parentUuid": "ff380ea5_a5bf8079",
       "range": {
         "startLine": 75,
         "startChar": 6,
@@ -255,6 +459,30 @@
     },
     {
       "key": {
+        "uuid": "d0c33319_b7c509c3",
+        "filename": "appengine/findit/waterfall/swarming_util.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 641,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-04-28T22:16:54Z",
+      "side": 1,
+      "message": "I will remove this method and instead rely on the dimensions set on the configuration.",
+      "parentUuid": "75e8b3c7_6b8eda10",
+      "range": {
+        "startLine": 641,
+        "startChar": 15,
+        "endLine": 641,
+        "endChar": 42
+      },
+      "revId": "6379657c6c684a92c0d6d4296461f8749ffbab54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "be1b6649_1ecf8fd6",
         "filename": "appengine/findit/waterfall/swarming_util.py",
         "patchSetId": 3
@@ -275,6 +503,30 @@
       "revId": "6379657c6c684a92c0d6d4296461f8749ffbab54",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7476ea45_c60dfef5",
+        "filename": "appengine/findit/waterfall/swarming_util.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 651,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-04-28T22:16:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "be1b6649_1ecf8fd6",
+      "range": {
+        "startLine": 651,
+        "startChar": 14,
+        "endLine": 651,
+        "endChar": 32
+      },
+      "revId": "6379657c6c684a92c0d6d4296461f8749ffbab54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
