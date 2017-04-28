@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "416697ac_fbce7ebd",
+        "filename": "appengine/findit/waterfall/identify_try_job_culprit_pipeline.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-04-28T21:38:42Z",
+      "side": 1,
+      "message": "How is this different from:\n`return [x for x in sub_ranges]` ?\n\nAnd what is sub_ranges that we can\u0027t simply cast to a list? or use .keys()?",
+      "range": {
+        "startLine": 143,
+        "startChar": 0,
+        "endLine": 146,
+        "endChar": 18
+      },
+      "revId": "45f62697503c54e54dd3773618606167e16745bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9fd2e512_05a9c7da",
+        "filename": "appengine/findit/waterfall/identify_try_job_culprit_pipeline.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-04-28T21:38:42Z",
+      "side": 1,
+      "message": "Such long if clause is very hard to follow, why not:\n\nresult \u003d result or {}\nreport \u003d result.get(\u0027report\u0027, {})\nculprit \u003d report.get(\u0027culprit\u0027)\nsub_ranges \u003d report.get(\u0027metadata\u0027, {}).get(\u0027sub_ranges\u0027)\nreport_result \u003d report.get(\u0027result\u0027)\nhas_failed \u003d report_result and \u0027failed\u0027 in report_result.values()\n\nif culprit or not result or not has_failed or not sub_ranges:\n  return False\n\n# And reuse the above variables below.",
+      "range": {
+        "startLine": 150,
+        "startChar": 2,
+        "endLine": 154,
+        "endChar": 16
+      },
+      "revId": "45f62697503c54e54dd3773618606167e16745bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5f5dc69c_0377604e",
+        "filename": "appengine/findit/waterfall/swarming_util.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 640,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-04-28T21:38:42Z",
+      "side": 1,
+      "message": "I am not exactly sure why this belongs in swarming util, and it\u0027s hard to tell from the name that it applies only to flake.\n\nMaybe adding a docstring would help?",
+      "range": {
+        "startLine": 640,
+        "startChar": 4,
+        "endLine": 640,
+        "endChar": 24
+      },
+      "revId": "45f62697503c54e54dd3773618606167e16745bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4f3cdd35_cff82b3d",
+        "filename": "appengine/findit/waterfall/test/identify_try_job_culprit_pipeline_test.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 614,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-04-28T21:38:42Z",
+      "side": 1,
+      "message": "Not related to this CL but this block or, very similar blocks are repeated over several of our tests, maybe we should refactor.",
+      "range": {
+        "startLine": 608,
+        "startChar": 0,
+        "endLine": 614,
+        "endChar": 22
+      },
+      "revId": "45f62697503c54e54dd3773618606167e16745bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
