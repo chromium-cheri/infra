@@ -12,7 +12,10 @@ import unittest
 
 import settings
 from proto import features_pb2
+from features import hotlist_views
 from features import notify
+from framework import framework_views
+from framework import monorailrequest
 from framework import permissions
 from framework import profiler
 from framework import template_helpers
@@ -741,3 +744,76 @@ class FlipperTest(unittest.TestCase):
     self.assertFalse(no_show_hotlist_flipper.show)
 
   # TODO(jojwang): Test other flipper functions
+
+class ModuleFunctionsTest(unittest.TestCase):
+
+  def setUp(self):
+    self.services = service_manager.Services(
+        issue=fake.IssueService(),
+        user=fake.UserService(),
+        usergroup=fake.UserGroupService(),
+        project=fake.ProjectService(),
+        features=fake.FeaturesService())
+    self.cnxn = fake.MonorailConnection()
+
+    # Set up for testing getBinnedHotlistViews.
+    # Project p1; issue i1 in p1; user u1 owns i1; ui1 is an *involved* user.
+    self.services.user.TestAddUser('u1', 101L)
+    project = self.services.project.TestAddProject('p1')
+    issue_local_id = self.services.issue.CreateIssue(
+        self.cnxn, self.services, project_id=project.project_id,
+        summary='summary', status='Open', owner_id=101L, cc_ids=[], labels=[],
+        field_values=[], component_ids=[], reporter_id=101L,
+        marked_description='marked description')
+    # Hotlist h1; user u1 owns h1.
+    hotlist_h1 = self.services.features.CreateHotlist(
+        self.cnxn, hotlist_name='h1', summary='owners_hotlist',
+        description='as in summary', owner_ids=[101L], editor_ids=[],
+        issue_ids=[self.services.issue.LookupIssueID(
+          self.cnxn, project_id=project.project_id, local_id=issue_local_id)])
+    # Hotlist h2; user ul1 owns h2; ul1 is a *logged in* user.
+    self.services.user.TestAddUser('ul1', 201L)
+    hotlist_h2 = self.services.features.CreateHotlist(
+        self.cnxn, hotlist_name='h2', summary='logged_in_users_hotlist',
+        description='as in summary', owner_ids=[201L], editor_ids=[],
+        issue_ids=[self.services.issue.LookupIssueID(
+          self.cnxn, project_id=project.project_id, local_id=issue_local_id)])
+    # Hotlist h3; user uo1 owns h3; uo3 is an *other* user.
+    self.services.user.TestAddUser('uo1', 301L)
+    hotlist_h3 = self.services.features.CreateHotlist(
+        self.cnxn, hotlist_name='h3', summary='other_users_hotlist',
+        description='as in summary', owner_ids=[301L], editor_ids=[],
+        issue_ids=[self.services.issue.LookupIssueID(
+          self.cnxn, project_id=project.project_id, local_id=issue_local_id)])
+
+    users_by_id = self.services.user.GetUsersByIDs(self.cnxn,
+                                                  [101L, 201L, 202L, 301L])
+    userviews_by_id = {k: framework_views.UserView(v)
+        for k, v in users_by_id.items()}
+
+    user_auth = monorailrequest.AuthData.FromEmail(
+        self.cnxn, 'ul1', self.services)
+    h1_view = hotlist_views.HotlistView(
+        hotlist_h1, viewed_user_id=201L, user_auth=user_auth,
+        users_by_id=userviews_by_id)
+    h2_view = hotlist_views.HotlistView(
+        hotlist_h2, viewed_user_id=201L, user_auth=user_auth,
+        users_by_id=userviews_by_id)
+    h3_view = hotlist_views.HotlistView(
+        hotlist_h3, viewed_user_id=201L, user_auth=user_auth,
+        users_by_id=userviews_by_id)
+    self.bins = [[h2_view], [h1_view], [h3_view]]
+
+
+  def testGetBinnedHotlistViews(self):
+    def cover_binning(bins, result, accum, involved_users):
+      if bins:
+        cover_binning(bins[1:], result + [[]], accum, involved_users)
+        cover_binning(bins[1:], result + [bins[0]], bins[0] + accum,
+                      involved_users)
+      else:
+        self.assertEquals(
+            result,
+            list(issuedetail.getBinnedHotlistViews(accum, involved_users)))
+
+    cover_binning(bins=self.bins, result=[], accum=[], involved_users=[101L])
