@@ -2,6 +2,52 @@
   "comments": [
     {
       "key": {
+        "uuid": "a5ab9b2d_130ba665",
+        "filename": "appengine/findit/libs/test/time_util_test.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-04-28T00:44:40Z",
+      "side": 1,
+      "message": "This could cause flakes in CQ as well.",
+      "range": {
+        "startLine": 8,
+        "startChar": 7,
+        "endLine": 8,
+        "endChar": 11
+      },
+      "revId": "f40ba506cc1bff32e339a8cf68a4aa437061aa24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9371ab5f_71511f80",
+        "filename": "appengine/findit/libs/time_util.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-04-28T00:44:40Z",
+      "side": 1,
+      "message": "How about just removing pytz?\n\nFor the peak working hour, we don\u0027t have to be very accurate. If it is 11am-6pm, we could even do 10am-7pm.",
+      "range": {
+        "startLine": 11,
+        "startChar": 7,
+        "endLine": 11,
+        "endChar": 11
+      },
+      "revId": "f40ba506cc1bff32e339a8cf68a4aa437061aa24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1443c44e_5be8504a",
         "filename": "appengine/findit/waterfall/flake/recursive_flake_pipeline.py",
         "patchSetId": 1
