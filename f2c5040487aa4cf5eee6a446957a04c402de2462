@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4a9cc585_70e354ef",
+        "filename": "appengine/findit/waterfall/waterfall_config.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-04-28T21:02:19Z",
+      "side": 1,
+      "message": "Not directly related to this CL, but this 3 lines of code are used 3 times, so we may want to write a separate function.",
+      "range": {
+        "startLine": 184,
+        "startChar": 0,
+        "endLine": 186,
+        "endChar": 73
+      },
+      "revId": "f2c5040487aa4cf5eee6a446957a04c402de2462",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
