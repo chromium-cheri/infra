@@ -2,6 +2,10 @@
 # Use of this source code is governed by a BSD-style license that can be
 # found in the LICENSE file.
 
+from google.appengine.ext import ndb
+
+from model import result_status
+from model.wf_analysis import WfAnalysis
 from model.wf_swarming_task import WfSwarmingTask
 from waterfall.process_base_swarming_task_result_pipeline import (
     ProcessBaseSwarmingTaskResultPipeline)
@@ -27,4 +31,5 @@ class ProcessSwarmingTaskResultPipeline(ProcessBaseSwarmingTaskResultPipeline):
                               step_name)
 
   def _GetPipelineResult(self, step_name, step_name_no_platform, task):
-    return step_name, (step_name_no_platform, task.reliable_tests)
+    return (step_name, (
+                step_name_no_platform, task.reliable_tests, task.flaky_tests))
