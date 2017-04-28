@@ -48,6 +48,30 @@
     },
     {
       "key": {
+        "uuid": "6b00f995_e8df5aa9",
+        "filename": "appengine/findit/libs/time_util.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-04-28T22:46:39Z",
+      "side": 1,
+      "message": "+1\n\nIt seems that our \"fallback\" logic is identical to what would happen if the timezone is defined.\n\nAnd on a pedantic note:\n  PST is always UTC-8, PDT is always UTC-7 and it is PT that changes between PST and PDT according to the DST dates.\n\nMy vote is let\u0027s keep PST only to avoid complexity.",
+      "parentUuid": "9371ab5f_71511f80",
+      "range": {
+        "startLine": 11,
+        "startChar": 7,
+        "endLine": 11,
+        "endChar": 11
+      },
+      "revId": "f40ba506cc1bff32e339a8cf68a4aa437061aa24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1443c44e_5be8504a",
         "filename": "appengine/findit/waterfall/flake/recursive_flake_pipeline.py",
         "patchSetId": 1
