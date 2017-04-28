@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b2b65c2b_37f1773f",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/elements/som-alert-item/som-alert-item.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1148599
+      },
+      "writtenOn": "2017-04-28T23:28:16Z",
+      "side": 0,
+      "message": "why\u0027d this go away?",
+      "revId": "687c32fdd368160520c3573de224bd4f80d68373",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5e04bc14_652ae4f1",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/elements/som-app/som-app.html",
+        "patchSetId": 1
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 1148599
+      },
+      "writtenOn": "2017-04-28T23:28:16Z",
+      "side": 0,
+      "message": "The collapse and expand buttons don\u0027t look like buttons anymore to me. I think they should have some sort of outline, since most of the other buttons in SOM have borders.",
+      "revId": "687c32fdd368160520c3573de224bd4f80d68373",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
