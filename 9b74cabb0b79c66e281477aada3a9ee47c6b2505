@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "edf7c645_79faaecc",
+        "filename": "go/src/infra/tools/try-recipe/isolate.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-04-28T23:46:14Z",
+      "side": 1,
+      "message": "just path? this code is not tied to recipe bundles",
+      "range": {
+        "startLine": 168,
+        "startChar": 34,
+        "endLine": 168,
+        "endChar": 40
+      },
+      "revId": "9b74cabb0b79c66e281477aada3a9ee47c6b2505",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
