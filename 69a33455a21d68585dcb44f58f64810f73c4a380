@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "65cbe472_42f36c76",
+        "filename": "appengine/monorail/tracker/issuedetail.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 236,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2017-04-28T22:23:26Z",
+      "side": 1,
+      "message": "Whoops, my mistake.  Please, skip this comment.  I thought you were adding this because it is rendered in green, but you are actually just introducing a new variable and these users are needed in users_by_id so that the comments on the issue detail page render.",
+      "parentUuid": "42bc9080_2f769699",
+      "revId": "69a33455a21d68585dcb44f58f64810f73c4a380",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f86cc497_796613a6",
         "filename": "appengine/monorail/tracker/issuedetail.py",
         "patchSetId": 3
