@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "04c13a0d_0b70a7c1",
+        "filename": "appengine/findit/waterfall/process_swarming_task_result_pipeline.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-04-28T23:19:59Z",
+      "side": 1,
+      "message": "This is not used, right?",
+      "range": {
+        "startLine": 5,
+        "startChar": 1,
+        "endLine": 8,
+        "endChar": 40
+      },
+      "revId": "bbc822f39cad6c3ea2ebaefa37a0267bac0481f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "26e04802_4f286590",
+        "filename": "appengine/findit/waterfall/process_swarming_task_result_pipeline.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-04-28T23:19:59Z",
+      "side": 1,
+      "message": "This parens level is not necessary.",
+      "range": {
+        "startLine": 34,
+        "startChar": 11,
+        "endLine": 34,
+        "endChar": 12
+      },
+      "revId": "bbc822f39cad6c3ea2ebaefa37a0267bac0481f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "007e105f_00c1bfe3",
+        "filename": "appengine/findit/waterfall/update_analysis_with_flake_info_pipeline.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-04-28T23:19:59Z",
+      "side": 1,
+      "message": "remove",
+      "range": {
+        "startLine": 69,
+        "startChar": 4,
+        "endLine": 69,
+        "endChar": 9
+      },
+      "revId": "bbc822f39cad6c3ea2ebaefa37a0267bac0481f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
