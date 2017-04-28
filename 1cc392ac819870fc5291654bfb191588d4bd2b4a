@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "02ca8baa_73ab6960",
+        "filename": "appengine/findit/model/result_status.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-04-28T01:00:13Z",
+      "side": 1,
+      "message": "It also includes flaky compiles.\n\nFor test failures, only when all steps/tests are flaky the analysis will be marked as FLAKY",
+      "parentUuid": "7f7fe102_3baf7f8c",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 5
+      },
+      "revId": "1cc392ac819870fc5291654bfb191588d4bd2b4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "140f2d1b_1f88787c",
         "filename": "appengine/findit/waterfall/process_base_swarming_task_result_pipeline.py",
         "patchSetId": 1
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "cdad81e9_062b6533",
+        "filename": "appengine/findit/waterfall/process_base_swarming_task_result_pipeline.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-04-28T01:00:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "140f2d1b_1f88787c",
+      "range": {
+        "startLine": 157,
+        "startChar": 8,
+        "endLine": 157,
+        "endChar": 64
+      },
+      "revId": "1cc392ac819870fc5291654bfb191588d4bd2b4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "30745323_39b0899b",
         "filename": "appengine/findit/waterfall/process_swarming_task_result_pipeline.py",
         "patchSetId": 1
@@ -59,6 +107,30 @@
       "writtenOn": "2017-04-27T01:30:11Z",
       "side": 1,
       "message": "Why not return here instead of adding a flag? An explanation will be helpful.",
+      "range": {
+        "startLine": 62,
+        "startChar": 12,
+        "endLine": 62,
+        "endChar": 36
+      },
+      "revId": "1cc392ac819870fc5291654bfb191588d4bd2b4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b7810a5a_038e2e83",
+        "filename": "appengine/findit/waterfall/process_swarming_task_result_pipeline.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-04-28T01:00:13Z",
+      "side": 1,
+      "message": "Removed the flag",
+      "parentUuid": "30745323_39b0899b",
       "range": {
         "startLine": 62,
         "startChar": 12,
@@ -91,6 +163,30 @@
       "revId": "1cc392ac819870fc5291654bfb191588d4bd2b4a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "02f4e42f_36db6271",
+        "filename": "appengine/findit/waterfall/process_swarming_task_result_pipeline.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-04-28T01:00:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "90094cee_32a66998",
+      "range": {
+        "startLine": 71,
+        "startChar": 10,
+        "endLine": 71,
+        "endChar": 25
+      },
+      "revId": "1cc392ac819870fc5291654bfb191588d4bd2b4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
