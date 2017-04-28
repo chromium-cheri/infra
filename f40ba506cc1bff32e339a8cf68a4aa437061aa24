@@ -72,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "0ff86771_b9acd0c6",
+        "filename": "appengine/findit/libs/time_util.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-04-28T22:58:42Z",
+      "side": 1,
+      "message": "And if that\u0027s the case, we don\u0027t need the _GetPSTNow function any more, we can just change the if condition in recursive_flake_pipeline.",
+      "parentUuid": "6b00f995_e8df5aa9",
+      "range": {
+        "startLine": 11,
+        "startChar": 7,
+        "endLine": 11,
+        "endChar": 11
+      },
+      "revId": "f40ba506cc1bff32e339a8cf68a4aa437061aa24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1443c44e_5be8504a",
         "filename": "appengine/findit/waterfall/flake/recursive_flake_pipeline.py",
         "patchSetId": 1
