@@ -34,6 +34,40 @@
       "revId": "5c2101a2e6083de895456de441243221c4793447",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dde1388e_b6ddb3fb",
+        "filename": "appengine/cr-buildbucket/swarming/swarmbucket_api.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2017-04-29T08:56:38Z",
+      "side": 1,
+      "message": "does it make sense to explicitly check for the builder_name key and call that out as a particular error, too?",
+      "revId": "5c2101a2e6083de895456de441243221c4793447",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ad52faac_c1ff401f",
+        "filename": "appengine/cr-buildbucket/swarming/test/swarmbucket_api_test.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2017-04-29T08:56:38Z",
+      "side": 1,
+      "message": "the issue I actually hit was I DID give parameters_json, but it had buildername, not builder_name.",
+      "revId": "5c2101a2e6083de895456de441243221c4793447",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
