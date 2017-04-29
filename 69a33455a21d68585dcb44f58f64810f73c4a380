@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "fe813317_3d7ad854",
+        "filename": "appengine/monorail/tracker/issuedetail.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 236,
+      "author": {
+        "id": 1004426
+      },
+      "writtenOn": "2017-04-29T00:11:11Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "65cbe472_42f36c76",
+      "revId": "69a33455a21d68585dcb44f58f64810f73c4a380",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f86cc497_796613a6",
         "filename": "appengine/monorail/tracker/issuedetail.py",
         "patchSetId": 3
@@ -51,6 +69,24 @@
       "revId": "69a33455a21d68585dcb44f58f64810f73c4a380",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "892d7c1f_cf4cf233",
+        "filename": "appengine/monorail/tracker/issuedetail.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 1484,
+      "author": {
+        "id": 1004426
+      },
+      "writtenOn": "2017-04-29T00:11:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f86cc497_796613a6",
+      "revId": "69a33455a21d68585dcb44f58f64810f73c4a380",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +107,24 @@
     },
     {
       "key": {
+        "uuid": "5058db1f_54a86e54",
+        "filename": "appengine/monorail/tracker/test/issuedetail_test.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 760,
+      "author": {
+        "id": 1004426
+      },
+      "writtenOn": "2017-04-29T00:11:11Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "91a21762_60657e99",
+      "revId": "69a33455a21d68585dcb44f58f64810f73c4a380",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3a461ca7_25ae5da7",
         "filename": "appengine/monorail/tracker/test/issuedetail_test.py",
         "patchSetId": 3
@@ -88,6 +142,24 @@
     },
     {
       "key": {
+        "uuid": "795c66af_8895d75d",
+        "filename": "appengine/monorail/tracker/test/issuedetail_test.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 761,
+      "author": {
+        "id": 1004426
+      },
+      "writtenOn": "2017-04-29T00:11:11Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "3a461ca7_25ae5da7",
+      "revId": "69a33455a21d68585dcb44f58f64810f73c4a380",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5da5f590_e0191fa5",
         "filename": "appengine/monorail/tracker/test/issuedetail_test.py",
         "patchSetId": 3
@@ -99,6 +171,24 @@
       "writtenOn": "2017-04-28T04:48:10Z",
       "side": 1,
       "message": "This data-driven approach to generating test data is probably too clever.  I know that you can understand this test code, but when writing test code you need to keep in mind the next person who needs to debug a failing unit test case will likely do that under time pressure and without being 100% familiar with this code.  The product code has some unavoidable complexity, so we try to keep the test code as simple as possible.  Ideally, the test code would be so simple that the engineer immediately recognizes that the test code is correct and can focus his/her attention on the product code without any doubt that the defect might actually be in the test code.\n\nWhen a unit test fails, the main clues that engineer debugging it gets are an error message with the name of the failing test method and the line number of the failed assertion.  When debugging a failed test case, the engineer will start at that line number and look just at the nearby lines first.    So, that makes us write test code that is generally straight-line code rather than being data-driven.  And, we explicitly name test cases the various boundary conditions being tested so that the engineer debugging a failing test has an idea of what to look for.\n\nYou have the right idea about the boundary conditions and decisions to test.  If you write those in straight-line code it would look something like:\n\ndef __init__(self):\n  ... set up the project and issue.  Maybe specify the issue\u0027s issue_id so that you can just use the same integer later without  calling LookupIssueID().\n  ... set up the userviews_by_id and auth_data as self.auth_data so that all test methods can access them.\n\ndef testGetBinnerHostlistViews_IssueOwnerHasAHotlist(self):\n  \"\"\"User u1 owns h1, so h1 is put in the \"involved\" bin.\"\"\"\n  ... create hotlist_h1 as a local variable, call GetBinnedHotlistViews(), and assert the actual results match the expected results\n\ndef testGetBinnerHostlistViews_SignedInUserHasAHotlist(self):\n  \"\"\"user ul1 owns h2; ul1 is a *logged in* user, so h2 is put in the \"user\" bin.\"\"\"\n  ... create hotlist_h2 as a local variable, call GetBinnedHotlistViews(), and assert the actual results match the expected results\n\ndef testGetBinnerHostlistViews_OtherUserHasAHotlist(self):\n  \"\"\"user uo1 owns h3; uo3 is an *other* user, so h3 is put in the \"remaining\" bin.\"\"\"\n  ... create hotlist_h3 as a local variable, call GetBinnedHotlistViews(), and assert the actual results match the expected results\n\ndef testGetBinnerHostlistViews_Empty(self):\n  \"\"\"When the issue is not in any hotlist, all returned hotlist bins are empty.\"\"\"\n  ... don\u0027t create any hotlists as a local variable, call GetBinnedHotlistViews(), and assert the actual results are all empty.\n\ndef testGetBinnerHostlistViews_Multiple(self):\n  \"\"\"When the issue is in multiple hotlists, each hotlist gets returned in the right bin.\"\"\"\n  ... create hotlists h1 and h2 and h3 as a local variables (even though this might duplicate some other lines of other unit tests), call GetBinnedHotlistViews(), and assert the actual results match the expected results.",
+      "revId": "69a33455a21d68585dcb44f58f64810f73c4a380",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8c1d0d03_c9f83e01",
+        "filename": "appengine/monorail/tracker/test/issuedetail_test.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 809,
+      "author": {
+        "id": 1004426
+      },
+      "writtenOn": "2017-04-29T00:11:11Z",
+      "side": 1,
+      "message": "Done, with one modification: the binning function doesn\u0027t know or care about whether an issue is in a hotlist or not; it simply bins the given hotlist_views into categories. So I\u0027ve modified that (and the \u0027multiple\u0027) case accordingly.",
+      "parentUuid": "5da5f590_e0191fa5",
       "revId": "69a33455a21d68585dcb44f58f64810f73c4a380",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
