@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "06b1ac5a_a1a346bb",
+        "filename": "recipes/recipes/infra_repo_trybot.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2017-04-29T08:54:53Z",
+      "side": 1,
+      "message": "but why keep bits \u003d\u003d 64?\n\nAlso I would replace the TODO with \"make this also run on windows\".",
+      "revId": "2a8977e2e9ddc398508a6fa19ca087c9ccd9b021",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
