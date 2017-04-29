@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "03b9aef9_473678c1",
+        "filename": "go/src/infra/tools/vpython/pep425.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2017-04-29T17:28:48Z",
+      "side": 1,
+      "message": "opf? :)",
+      "range": {
+        "startLine": 200,
+        "startChar": 35,
+        "endLine": 200,
+        "endChar": 38
+      },
+      "revId": "fd220191b3bb3b6416d1a5a7721fd39a62d9b16f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "85691112_6a432799",
+        "filename": "go/src/infra/tools/vpython/verification.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2017-04-29T17:28:48Z",
+      "side": 1,
+      "message": "can we fix this now that we probe the vanilla python environment and calculate platform substitutions ourselves??",
+      "revId": "fd220191b3bb3b6416d1a5a7721fd39a62d9b16f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
