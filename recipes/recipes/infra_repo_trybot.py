@@ -52,7 +52,7 @@ def RunSteps(api):
 
     if not internal:
       # TODO(phajdan.jr): should we make recipe tests run on other platforms?
-      if api.platform.is_linux and api.platform.bits == 64:
+      if not api.platform.is_win and api.platform.bits == 64:
         api.python(
             'recipe test',
             api.path['checkout'].join('recipes', 'recipes.py'),
