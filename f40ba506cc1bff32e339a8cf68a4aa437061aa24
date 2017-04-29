@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "c9286353_6fdc88ad",
+        "filename": "appengine/findit/libs/test/time_util_test.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-04-29T06:27:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a5ab9b2d_130ba665",
+      "range": {
+        "startLine": 8,
+        "startChar": 7,
+        "endLine": 8,
+        "endChar": 11
+      },
+      "revId": "f40ba506cc1bff32e339a8cf68a4aa437061aa24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9371ab5f_71511f80",
         "filename": "appengine/findit/libs/time_util.py",
         "patchSetId": 1
@@ -96,6 +120,30 @@
     },
     {
       "key": {
+        "uuid": "82bc628b_415ec7a1",
+        "filename": "appengine/findit/libs/time_util.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-04-29T06:27:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0ff86771_b9acd0c6",
+      "range": {
+        "startLine": 11,
+        "startChar": 7,
+        "endLine": 11,
+        "endChar": 11
+      },
+      "revId": "f40ba506cc1bff32e339a8cf68a4aa437061aa24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1443c44e_5be8504a",
         "filename": "appengine/findit/waterfall/flake/recursive_flake_pipeline.py",
         "patchSetId": 1
@@ -107,6 +155,30 @@
       "writtenOn": "2017-04-28T00:31:26Z",
       "side": 1,
       "message": "If we only use the PST time here, we can actually change the condition at line 97 to directly use UTC equivalents of PST work hours.",
+      "range": {
+        "startLine": 93,
+        "startChar": 2,
+        "endLine": 93,
+        "endChar": 12
+      },
+      "revId": "f40ba506cc1bff32e339a8cf68a4aa437061aa24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b7d93980_fdd4c0c7",
+        "filename": "appengine/findit/waterfall/flake/recursive_flake_pipeline.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-04-29T06:27:36Z",
+      "side": 1,
+      "message": "Per discussion in person this change should not affect existing functionality, GetPSTNow() is just a wrapper around the old function call",
+      "parentUuid": "1443c44e_5be8504a",
       "range": {
         "startLine": 93,
         "startChar": 2,
