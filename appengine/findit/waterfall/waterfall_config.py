@@ -203,7 +203,14 @@ def GetWaterfallTrybot(wf_mastername, wf_buildername):
     is returned.
   """
   bot_dict = _GetTrybotConfig(wf_mastername, wf_buildername)
-  return bot_dict.get('mastername'), bot_dict.get('waterfall_trybot')
+  trymaster = bot_dict.get('mastername')
+  trybuilder = bot_dict.get('waterfall_trybot')
+  # HACK, do not commit!
+  if trymaster == 'tryserver.chromium.linux' and (
+      trybuilder == 'linux_chromium_variable'):
+    return 'luci.chromium.try', 'LUCI linux_chromium_variable'
+  # HACK ends here.
+  return trymaster, trybuilder
 
 
 def EnableStrictRegexForCompileLinkFailures(wf_mastername, wf_buildername):
