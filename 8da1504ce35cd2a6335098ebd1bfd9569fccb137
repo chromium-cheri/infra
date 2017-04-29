@@ -22,6 +22,30 @@
       "revId": "8da1504ce35cd2a6335098ebd1bfd9569fccb137",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3a207258_7ac29333",
+        "filename": "appengine/findit/util_scripts/crash_queries/predator_results/output",
+        "patchSetId": 2
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1136109
+      },
+      "writtenOn": "2017-04-29T05:52:35Z",
+      "side": 1,
+      "message": "No, accidentally got in. Deleted.",
+      "parentUuid": "713aa853_2602fbb8",
+      "range": {
+        "startLine": 2,
+        "startChar": 0,
+        "endLine": 3,
+        "endChar": 2
+      },
+      "revId": "8da1504ce35cd2a6335098ebd1bfd9569fccb137",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
