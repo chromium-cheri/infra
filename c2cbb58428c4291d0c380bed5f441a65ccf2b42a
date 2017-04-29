@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b03d161c_c37c6343",
+        "filename": "appengine/findit/model/wf_build.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-04-29T04:25:46Z",
+      "side": 1,
+      "message": "this seems testable, it should be easy to mock a WfBuild and write a testcase for this",
+      "revId": "c2cbb58428c4291d0c380bed5f441a65ccf2b42a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
