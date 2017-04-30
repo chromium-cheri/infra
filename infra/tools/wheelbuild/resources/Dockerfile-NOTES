@@ -1,0 +1,24 @@
+Can compile "lapack" and "atlas" for "scipy":
+
+# Compile libblas / liblapack (scipy).
+ADD ${lapack_relpath} /opt/setup/liblapack
+WORKDIR /opt/setup/liblapack-build
+RUN \
+  cmake \
+    -DCMAKE_Fortran_FLAGS_RELEASE="-fPIC -O3" \
+    /opt/setup/liblapack \
+    && \
+  make -j$$(nproc) && \
+  mv /opt/setup/liblapack-build/lib/*.a ${cross_PREFIX}/lib/
+
+# Compile ATLAS library (scipy).
+ADD ${atlas_relpath} /opt/setup/atlas
+WORKDIR /opt/setup/atlas
+RUN \
+  ./configure \
+    -Fa alg \
+    -fPIC \
+    --with-netlib-lapack=${cross_PREFIX}/lib/liblapack.a \
+    && \
+  make -j$$(nproc)
+
