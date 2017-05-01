@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e5c6a19f_efc5acd2",
+        "filename": "bootstrap/ingest_pypi_wheels.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-05-01T23:16:00Z",
+      "side": 1,
+      "message": ":( Which scripts are getting confused?",
+      "range": {
+        "startLine": 70,
+        "startChar": 52,
+        "endLine": 71,
+        "endChar": 12
+      },
+      "revId": "ef5ed488538673d49f1bf4b3dad87dae9c8c2ea9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
