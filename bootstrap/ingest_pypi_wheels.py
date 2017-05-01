@@ -67,6 +67,11 @@ def main():
   pkg = o.package
   version = o.version
 
+  # '-' is used in wheel names as a separator. Some scripts are getting confused
+  # is '-' is used in package names. Use '_' instead. PyPI understand this:
+  # "a-b-c" and "a_b_c" are names of the exact same package.
+  pkg = pkg.replace('-', '_')
+
   info = query_pypi(pkg, version)
   releases = sorted(info['releases'][version])
 
@@ -121,24 +126,25 @@ def main():
       continue
     wheels.append(r)
 
-  print 'Going to ingest following source distribution:'
+  print 'Going to ingest the following source distribution:'
   print '  * %s (%d downloads)' % (source['filename'], source['downloads'])
   print
 
-  print 'Going to ingest the following wheels:'
-  for r in wheels:
-    print '  * %s (%d downloads)' % (r['filename'], r['downloads'])
-  print
+  if wheels:
+    print 'Going to ingest the following wheels:'
+    for r in wheels:
+      print '  * %s (%d downloads)' % (r['filename'], r['downloads'])
+    print
 
-  if 'any' in only_on:
-    only_on = []
-    print 'This will make the package available on all platforms.'
-  else:
-    only_on = sorted(only_on)
-    print 'This will make the package available on:'
-    for p in only_on:
-      print '  * %s' % p
-  print
+    if 'any' in only_on:
+      only_on = []
+      print 'This will make the package available on all platforms.'
+    else:
+      only_on = sorted(only_on)
+      print 'This will make the package available on:'
+      for p in only_on:
+        print '  * %s' % p
+    print
 
   if raw_input('Continue? [Y] ') not in ('', 'y', 'Y'):
     return 2
