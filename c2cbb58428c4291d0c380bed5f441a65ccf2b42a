@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "3130bf32_30da04b8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-05-01T06:42:10Z",
+      "side": 1,
+      "message": "Is it still true?",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 21
+      },
+      "revId": "c2cbb58428c4291d0c380bed5f441a65ccf2b42a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b03d161c_c37c6343",
         "filename": "appengine/findit/model/wf_build.py",
         "patchSetId": 5
@@ -13,6 +36,75 @@
       "writtenOn": "2017-04-29T04:25:46Z",
       "side": 1,
       "message": "this seems testable, it should be easy to mock a WfBuild and write a testcase for this",
+      "revId": "c2cbb58428c4291d0c380bed5f441a65ccf2b42a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "67b41dd7_818f7e4a",
+        "filename": "appengine/findit/model/wf_build.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-05-01T06:42:10Z",
+      "side": 1,
+      "message": "It would be great if we don\u0027t have to duplicate the logic here and in buildbot.py.\nBest is to put them just in buildbot.py",
+      "range": {
+        "startLine": 43,
+        "startChar": 6,
+        "endLine": 45,
+        "endChar": 31
+      },
+      "revId": "c2cbb58428c4291d0c380bed5f441a65ccf2b42a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "44bd3d89_ac1ad5e1",
+        "filename": "appengine/findit/waterfall/schedule_try_job_pipeline.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-05-01T06:42:10Z",
+      "side": 1,
+      "message": "the diff is not needed any more?",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 35
+      },
+      "revId": "c2cbb58428c4291d0c380bed5f441a65ccf2b42a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6fba30a7_1151be26",
+        "filename": "appengine/findit/waterfall/start_try_job_on_demand_pipeline.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-05-01T06:42:10Z",
+      "side": 1,
+      "message": "On waterfall, some tester is combined together with the builder. So they don\u0027t have parent_mastername/parent_buildername.",
+      "range": {
+        "startLine": 125,
+        "startChar": 10,
+        "endLine": 125,
+        "endChar": 79
+      },
       "revId": "c2cbb58428c4291d0c380bed5f441a65ccf2b42a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
