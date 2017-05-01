@@ -22,6 +22,30 @@
       "revId": "dd88b4f1804de5e302dd625c78a15825ccd34041",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "14ceac01_d40e63f3",
+        "filename": "appengine/findit/libs/time_util.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-05-01T17:26:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f920c4e5_3e69c4a2",
+      "range": {
+        "startLine": 12,
+        "startChar": 4,
+        "endLine": 12,
+        "endChar": 13
+      },
+      "revId": "dd88b4f1804de5e302dd625c78a15825ccd34041",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
