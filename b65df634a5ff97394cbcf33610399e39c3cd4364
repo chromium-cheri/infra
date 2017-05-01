@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "811ef4b0_e26dbbcc",
+        "filename": "go/src/infra/tools/bqhelper/bqhelper.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-05-01T19:48:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "071055b0_f1565007",
+      "revId": "b65df634a5ff97394cbcf33610399e39c3cd4364",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fc5c4e4e_11a59e99",
         "filename": "go/src/infra/tools/bqhelper/bqhelper.go",
         "patchSetId": 1
@@ -30,6 +48,30 @@
       "writtenOn": "2017-04-27T23:08:04Z",
       "side": 1,
       "message": "I don\u0027t think this needs to live in a separate package from the code that uses it.",
+      "range": {
+        "startLine": 6,
+        "startChar": 0,
+        "endLine": 6,
+        "endChar": 7
+      },
+      "revId": "b65df634a5ff97394cbcf33610399e39c3cd4364",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b14ba333_9ba6b9f8",
+        "filename": "go/src/infra/tools/bqhelper/bqhelper.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-05-01T19:48:00Z",
+      "side": 1,
+      "message": "Yup. The plan is to add the tool that adds and updates the schema to this package.",
+      "parentUuid": "fc5c4e4e_11a59e99",
       "range": {
         "startLine": 6,
         "startChar": 0,
@@ -59,6 +101,24 @@
     },
     {
       "key": {
+        "uuid": "e74a8edf_846d6c22",
+        "filename": "go/src/infra/tools/bqhelper/bqhelper.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-05-01T19:48:00Z",
+      "side": 1,
+      "message": "I had made it a struct initially. I\u0027ll change it back. :)",
+      "parentUuid": "045a258f_377df735",
+      "revId": "b65df634a5ff97394cbcf33610399e39c3cd4364",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0374465e_eb42da37",
         "filename": "go/src/infra/tools/bqhelper/bqhelper.go",
         "patchSetId": 1
@@ -70,6 +130,24 @@
       "writtenOn": "2017-04-27T23:08:04Z",
       "side": 1,
       "message": "Is this complete?  It doesn\u0027t do anything with md.\n\nIn any case, I think it belongs with the rest of the code that uses tableStore, rather than here.",
+      "revId": "b65df634a5ff97394cbcf33610399e39c3cd4364",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "834a0ac9_f35790e5",
+        "filename": "go/src/infra/tools/bqhelper/bqhelper.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-05-01T19:48:00Z",
+      "side": 1,
+      "message": "Makes sense! I\u0027ll remove it for now.",
+      "parentUuid": "0374465e_eb42da37",
       "revId": "b65df634a5ff97394cbcf33610399e39c3cd4364",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -90,6 +168,24 @@
       "revId": "b65df634a5ff97394cbcf33610399e39c3cd4364",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eccc69f8_a4e1167e",
+        "filename": "go/src/infra/tools/bqhelper/bqhelper_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-05-01T19:48:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "18e74831_ded7a9bd",
+      "revId": "b65df634a5ff97394cbcf33610399e39c3cd4364",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
