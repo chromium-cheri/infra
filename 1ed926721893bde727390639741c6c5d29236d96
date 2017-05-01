@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0ae085cd_cd54ba31",
+        "filename": "appengine/monorail/static/js/tracker/tracker-editing.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 1154,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2017-05-01T23:55:45Z",
+      "side": 1,
+      "message": "Now that you have GetSelectedIssueRefs(), you could call that here, then just convert each object into a project and ID string.",
+      "revId": "1ed926721893bde727390639741c6c5d29236d96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7e91818a_41d66fa9",
+        "filename": "appengine/monorail/static/js/tracker/tracker-editing.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 1161,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2017-05-01T23:55:45Z",
+      "side": 1,
+      "message": "Style: This should have spaces around the + signs.  That was an existing problem that you can fix now.",
+      "revId": "1ed926721893bde727390639741c6c5d29236d96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
