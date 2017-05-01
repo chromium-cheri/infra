@@ -176,13 +176,6 @@ class LogDogUtilTest(unittest.TestCase):
       self.http_client)
     self.assertIsNone(step)
 
-  @mock.patch.object(rpc_util, 'DownloadJsonData',
-                     return_value=json.dumps({'a': 'a'}))
-  def testGetAnnotationsProtoNoLogsSwarming(self, _):
-    step = logdog_util.GetAnnotationsProtoForSwarmedBuild(
-      self.task_id, self.http_client)
-    self.assertIsNone(step)
-
   @mock.patch.object(rpc_util, 'DownloadJsonData')
   def testGetAnnotationsProtoNoAnnotationsB64(self, mock_fn):
     data = {
@@ -214,3 +207,20 @@ class LogDogUtilTest(unittest.TestCase):
       self.master_name, self.builder_name, self.build_number,
       self.http_client)
     self.assertIsNone(step)
+
+  def testGetLogLocationFromBuildbucketBuild(self):
+    build = {
+        'tags': [
+            'build_type:test',
+            'swarming_tag:log_location:logdog://logdog.com/project/path'],
+        'result_details_json': json.dumps(
+            {'swarming': {'task_result':{'run_id': 'some_run_id'}}}),
+    }
+    run_id, path = logdog_util.GetLogLocationFromBuildbucketBuild(build)
+    self.assertEqual('some_run_id', run_id)
+    self.assertEqual('path', path)
+
+  def testGetLogLocationFromBuildbucketBuildNone(self):
+    run_id, path = logdog_util.GetLogLocationFromBuildbucketBuild({})
+    self.assertIsNone(run_id)
+    self.assertIsNone(path)

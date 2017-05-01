@@ -87,7 +87,7 @@ def _GetLogForPath(path, http_client):
   return data
 
 
-def _GetAnnotationsProtoForPath(path, http_client):
+def GetAnnotationsProtoForPath(path, http_client):
   base_error_log = 'Error when load annotations protobuf: %s'
 
   data = {
@@ -138,15 +138,7 @@ def GetAnnotationsProtoForBuild(master_name, builder_name, build_number,
   path = _BUILDBOT_LOGDOG_REQUEST_PATH % (
       master_name, _ProcessStringForLogDog(builder_name), build_number,
       'recipes/annotations')
-  return _GetAnnotationsProtoForPath(path, http_client)
-
-
-def GetAnnotationsProtoForSwarmedBuild(task_id, http_client):
-  """Gets annotations message for a swarmed build."""
-  path = _SWARMING_LOGDOG_REQUEST_PATH % (
-      task_id, 'annotations')
-  return _GetAnnotationsProtoForPath(path, http_client)
-
+  return GetAnnotationsProtoForPath(path, http_client)
 
 def GetStreamForStep(step_name, data, log_type='stdout'):
   for substep in data.substep:
@@ -182,3 +174,26 @@ def GetLogForSwarmedBuild(task_id, logdog_stream, http_client):
   path = _SWARMING_LOGDOG_REQUEST_PATH % (
       task_id, logdog_stream)
   return _GetLogForPath(path, http_client)
+
+
+def GetLogLocationFromBuildbucketBuild(buildbucket_build):
+  """Gets the run_id and the path to the logdog annotations.
+
+  Args:
+    buildbucket_build (dict): The build as retrieved by the buildbucket client.
+  Returns:
+    A pair (run_id, annotations_path).
+  """
+  for tag in buildbucket_build.get('tags', []):
+    if tag.startswith('swarming_tag:log_location:logdog:'):
+      log_location = tag.split(':', 2)[2]
+      _logdog, _, _host, _project, path = log_location.split('/', 4)
+  # 0.1. Get run_id from Buildbucket
+  result_details = json.loads(buildbucket_build.get('result_details_json',
+                                                    '{}'))
+  run_id = result_details.get('swarming', {}).get('task_result', {}).get(
+      'run_id')
+  if run_id and path:
+    annotations_path = path.replace('${swarming_run_id}', run_id)
+    return run_id, annotations_path
+  return None, None
