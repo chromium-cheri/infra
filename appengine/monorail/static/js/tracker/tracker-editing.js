@@ -1253,12 +1253,10 @@ function onAddIssuesResponse(event) {
  */
 // TODO(jrobbins): cross-project bulk edit
 function TKR_HandleBulkEdit() {
+  var selectedIssueRefs = GetSelectedIssues();
   var selectedLocalIDs = [];
-  for (var i = 0; i < issueRefs.length; i++) {
-    var checkbox = document.getElementById('cb_' + issueRefs[i]['id']);
-    if (checkbox && checkbox.checked) {
-      selectedLocalIDs.push(issueRefs[i]['id']);
-    }
+  for(var i = 0; i < selectedIssueRefs.length; i++) {
+    selectedLocalIDs.push(selectedIssueRefs[i]['id']);
   }
   if (selectedLocalIDs.length > 0) {
     var selectedLocalIDString = selectedLocalIDs.join(',');
