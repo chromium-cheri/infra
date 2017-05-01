@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f920c4e5_3e69c4a2",
+        "filename": "appengine/findit/libs/time_util.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-05-01T05:57:54Z",
+      "side": 1,
+      "message": "Add a comment to say that: for simplicity, we assume PST \u003d UTC - 8h\n\nSame for below",
+      "range": {
+        "startLine": 12,
+        "startChar": 4,
+        "endLine": 12,
+        "endChar": 13
+      },
+      "revId": "dd88b4f1804de5e302dd625c78a15825ccd34041",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
