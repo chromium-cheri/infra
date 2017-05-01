@@ -22,6 +22,30 @@
       "revId": "ef5ed488538673d49f1bf4b3dad87dae9c8c2ea9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "60c4694c_de7a2335",
+        "filename": "bootstrap/ingest_pypi_wheels.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2017-05-01T23:54:25Z",
+      "side": 1,
+      "message": "bootstrap.py: https://chromium.googlesource.com/infra/infra/+/master/bootstrap/bootstrap.py#94\n\nit searches for files \"a-b-c-\u003cstuff\u003e\", but wheelhouse has \"a_b_c-\u003cstuff\u003e\" (due to PEP 0425).",
+      "parentUuid": "e5c6a19f_efc5acd2",
+      "range": {
+        "startLine": 70,
+        "startChar": 52,
+        "endLine": 71,
+        "endChar": 12
+      },
+      "revId": "ef5ed488538673d49f1bf4b3dad87dae9c8c2ea9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
