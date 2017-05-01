@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ccb6f041_662503b8",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/elements/som-extension-trooper-failure/som-extension-trooper-failure.html",
+        "patchSetId": 6
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1115852
+      },
+      "writtenOn": "2017-05-01T23:35:01Z",
+      "side": 1,
+      "message": "FYI, this link is broken because go/ links are not https.  You need to switch this to http:// or to https://g.co/",
+      "revId": "3bc1f7f3424754c9a1c1b0da0610efea0c9f2157",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
