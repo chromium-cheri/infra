@@ -184,8 +184,8 @@ if __name__ == '__main__':
   # Set up the Remote API to use services on the live App Engine.
   remote_api.EnableRemoteApi(app_id='findit-for-me')
 
-  start = datetime.datetime(2017, 4, 25, 0, 0, 0)
-  end = datetime.datetime(2017, 4, 27, 0, 0, 0)
+  start = datetime.datetime(2017, 4, 10, 0, 0, 0)
+  end = datetime.datetime(2017, 4, 20, 0, 0, 0)
   cursor = None
   more = True
 
@@ -197,7 +197,6 @@ if __name__ == '__main__':
         WfAnalysis.build_start_time >= start,
         WfAnalysis.build_start_time < end)).fetch_page(
             100, start_cursor=cursor)
-
     for analysis in analyses:
       if not analysis.completed or not analysis.result:
         continue
