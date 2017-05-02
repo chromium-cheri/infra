@@ -25,6 +25,29 @@
     },
     {
       "key": {
+        "uuid": "1d3e3f03_8a0b5d46",
+        "filename": "appengine/findit/infra_api_clients/logdog_util.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-05-02T17:45:43Z",
+      "side": 1,
+      "message": "This function is only useful for builds on swarm bucket, right?\n\nI checked a buildbot build(https://apis-explorer.appspot.com/apis-explorer/?base\u003dhttps://cr-buildbucket.appspot.com/_ah/api#p/buildbucket/v1/buildbucket.get?id\u003d8980755614387791008\u0026_h\u003d1\u0026), it seems we can get the annotations path directly for them as well. Not sure if we should make the same change for buildbot builds as well.",
+      "range": {
+        "startLine": 179,
+        "startChar": 4,
+        "endLine": 179,
+        "endChar": 38
+      },
+      "revId": "f7e9be26d4a87501d7fdf87eee3507ec469af9f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4820e410_278c4c6c",
         "filename": "appengine/findit/infra_api_clients/logdog_util.py",
         "patchSetId": 1
@@ -64,6 +87,29 @@
         "startChar": 52,
         "endLine": 622,
         "endChar": 57
+      },
+      "revId": "f7e9be26d4a87501d7fdf87eee3507ec469af9f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eebe7fd6_f984e4ea",
+        "filename": "appengine/findit/waterfall/swarming_util.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 627,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-05-02T17:45:43Z",
+      "side": 1,
+      "message": "Should we fall back the old fashioned way to try to generate the path?",
+      "range": {
+        "startLine": 627,
+        "startChar": 2,
+        "endLine": 627,
+        "endChar": 40
       },
       "revId": "f7e9be26d4a87501d7fdf87eee3507ec469af9f1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
