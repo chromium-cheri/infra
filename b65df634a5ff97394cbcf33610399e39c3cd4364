@@ -84,6 +84,30 @@
     },
     {
       "key": {
+        "uuid": "60d6c06b_341f1879",
+        "filename": "go/src/infra/tools/bqhelper/bqhelper.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1174915
+      },
+      "writtenOn": "2017-05-02T01:11:59Z",
+      "side": 1,
+      "message": "OK, but should the directory name also be changed from \"bqhelper\" to something else?",
+      "parentUuid": "b14ba333_9ba6b9f8",
+      "range": {
+        "startLine": 6,
+        "startChar": 0,
+        "endLine": 6,
+        "endChar": 7
+      },
+      "revId": "b65df634a5ff97394cbcf33610399e39c3cd4364",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "045a258f_377df735",
         "filename": "go/src/infra/tools/bqhelper/bqhelper.go",
         "patchSetId": 1

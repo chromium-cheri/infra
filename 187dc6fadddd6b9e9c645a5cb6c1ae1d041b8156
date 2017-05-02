@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ae4d33f8_4941719c",
+        "filename": "go/src/infra/tools/bqhelper/local_table_store.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1174915
+      },
+      "writtenOn": "2017-05-02T01:11:59Z",
+      "side": 1,
+      "message": "optional.ToString(toUpdate.Description)",
+      "range": {
+        "startLine": 43,
+        "startChar": 19,
+        "endLine": 43,
+        "endChar": 48
+      },
+      "revId": "187dc6fadddd6b9e9c645a5cb6c1ae1d041b8156",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3696f605_28c17e3b",
+        "filename": "go/src/infra/tools/bqhelper/local_table_store.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1174915
+      },
+      "writtenOn": "2017-05-02T01:11:59Z",
+      "side": 1,
+      "message": "optional.ToString(toUpdate.Name)",
+      "revId": "187dc6fadddd6b9e9c645a5cb6c1ae1d041b8156",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a2168916_524fe8a6",
+        "filename": "go/src/infra/tools/bqhelper/table_store.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1174915
+      },
+      "writtenOn": "2017-05-02T01:11:59Z",
+      "side": 1,
+      "message": "I\u0027d call this \"ts\"; \"bq\" makes me think that this is a bigquery.Client",
+      "range": {
+        "startLine": 37,
+        "startChar": 6,
+        "endLine": 37,
+        "endChar": 8
+      },
+      "revId": "187dc6fadddd6b9e9c645a5cb6c1ae1d041b8156",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f9ec4562_4d21066f",
+        "filename": "go/src/infra/tools/bqhelper/table_store.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1174915
+      },
+      "writtenOn": "2017-05-02T01:11:59Z",
+      "side": 1,
+      "message": "You need to pass through the CreateTableOptions too.  Note: bigquery.Schema implements bigquery.CreateTableOption; it\u0027s fine if you want to make it a separate parameter like this in your createTable method, but you\u0027ll need to add it to the list of options so that you can pass it through to Create as it variadic options parameter.  Concretely:\n\nfunc (bq bqTableStore) createTable(ctx context.Context, datasetID, tableID string, s bigquery.Schema, option ...bigquery.CreateTableOption) error {\n  t :\u003d bq.c.Dataset(datasetID).Table(tableID)\n  opts :\u003d append([]bigquery.CreateTableOption{s}, option...)\n  return t.Create(ctx, opts...)\n}\n\n\nAlternatively, you can avoid the separate Schema parameter:\n\nfunc (bq bqTableStore) createTable(ctx context.Context, datasetID, tableID string, option ...bigquery.CreateTableOption) error {\n  t :\u003d bq.c.Dataset(datasetID).Table(tableID)\n  return t.Create(ctx, option...)\n}",
+      "revId": "187dc6fadddd6b9e9c645a5cb6c1ae1d041b8156",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
