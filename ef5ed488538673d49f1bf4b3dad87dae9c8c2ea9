@@ -46,6 +46,53 @@
       "revId": "ef5ed488538673d49f1bf4b3dad87dae9c8c2ea9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9427090a_f0cfe4b3",
+        "filename": "bootstrap/ingest_pypi_wheels.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-05-02T03:17:57Z",
+      "side": 1,
+      "message": "Maybe it would be better to update bootstrap to scan backwards for the last \"n\" components and pick off the suffix?\n\n\u0027my-thing-py-cp27-cp27mu-linux_x86_64.whl\u0027.rsplit(\u0027-\u0027, 3)\n\nAlternatively, if we need to transform this, we could do it closer to the JSON construction site?",
+      "parentUuid": "60c4694c_de7a2335",
+      "range": {
+        "startLine": 70,
+        "startChar": 52,
+        "endLine": 71,
+        "endChar": 12
+      },
+      "revId": "ef5ed488538673d49f1bf4b3dad87dae9c8c2ea9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9f6cf255_e17a3832",
+        "filename": "bootstrap/ingest_pypi_wheels.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-05-02T03:17:57Z",
+      "side": 1,
+      "message": "Will \"pkg\" underscore substitution hurt this part?",
+      "range": {
+        "startLine": 114,
+        "startChar": 20,
+        "endLine": 114,
+        "endChar": 23
+      },
+      "revId": "ef5ed488538673d49f1bf4b3dad87dae9c8c2ea9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
