@@ -16,6 +16,24 @@
       "revId": "4119d39c48d77dbf7a3b04ba5bd8176133fdc271",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "96120bb6_74fd2164",
+        "filename": "go/src/infra/tools/kitchen/cook.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-05-02T19:27:35Z",
+      "side": 0,
+      "message": "no, it is not the default. I\u0027ve moved this code to the place where it is used. Otherwise it is unclear why we are doing this here",
+      "parentUuid": "6f161329_7c9b4e99",
+      "revId": "4119d39c48d77dbf7a3b04ba5bd8176133fdc271",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

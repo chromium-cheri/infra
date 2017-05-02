@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "50c8313c_198c07a1",
+        "filename": "go/src/infra/tools/kitchen/cook.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 336,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-05-02T19:27:35Z",
+      "side": 1,
+      "message": "\u003e We have to be careful that this error doesn\u0027t mask the real error; I\u0027ve gotten a lot of bugs where folks see the \"failed to read recipe result file\" error and assume it\u0027s a recipe engine bug when it\u0027s some other crash :/. Not sure if that can happen here?\n\nCan we change the recipe engine so it produces a result file even if a recipe crashes? See what I do in L447\n\nIn general, it would be great if recipe engine was less vulnerable to recipe crashes (but I realize that recipe can do sys.exit(1))\n\n\u003e \n\u003e I suppose that theoretically the recipe engine should always write a json file, no matter what, but I\u0027ve seen the engine fail to start because something passes it bad arguments, etc.\n\nRecipe engine\u0027s input is what kitchen provides. Most of it is kitchen-controlled data (should be valid), but there is user-supplied data too, such as property values. I hope that recipe engine cannot crash because of that. In general, programs should validate its input if they plan to interpret it. However, I think ATM it is not a big deal because if recipe engine crashes, we will see it in kitchen output (which will end up in swarming task log) and will be able to analyze the crash.\n\n--\n\n(this comment is currently unresolved)",
+      "parentUuid": "2ec5b1d7_7fcb78fa",
+      "revId": "5a04eb0983600fb98ed9273fd9111047ee667d91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c25a2bde_629e9a6f",
         "filename": "go/src/infra/tools/kitchen/cook.go",
         "patchSetId": 13
@@ -33,6 +51,24 @@
       "revId": "5a04eb0983600fb98ed9273fd9111047ee667d91",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6306e2f4_1884dba5",
+        "filename": "go/src/infra/tools/kitchen/cook.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 353,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-05-02T19:27:35Z",
+      "side": 1,
+      "message": "(GetFailure().GetFailure() \u003d\u003d nil) !\u003d (result.RecipeResult.GetFailure() !\u003d nil \u0026\u0026 result.RecipeResult.GetFailure().GetFailure() \u003d\u003d nil)\n\nthe values are different if GetFailure() !\u003d nil and GetFailure().GetFailure() !\u003d nil",
+      "parentUuid": "c25a2bde_629e9a6f",
+      "revId": "5a04eb0983600fb98ed9273fd9111047ee667d91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "adacb6c6_d57b79ec",
+        "filename": "go/src/infra/tools/kitchen/cook.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 449,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-05-02T19:27:35Z",
+      "side": 1,
+      "message": "oh, indeed.  but yeah, it is a bummer",
+      "parentUuid": "90646a55_f222311a",
+      "revId": "5a04eb0983600fb98ed9273fd9111047ee667d91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b3c6aa19_f0a619ad",
         "filename": "go/src/infra/tools/kitchen/cook.go",
         "patchSetId": 13
@@ -64,6 +118,24 @@
       "writtenOn": "2017-05-02T17:33:41Z",
       "side": 1,
       "message": "this may not do what you want; this will annotate all errors that this function returns (including the error from the second deferred function below). It might be clearer to combine them into a single defer? Or to make an anonymous function (scope) for the json Marshal to avoid defers altogether?",
+      "revId": "5a04eb0983600fb98ed9273fd9111047ee667d91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4bd2212b_0b5b7927",
+        "filename": "go/src/infra/tools/kitchen/cook.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 572,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-05-02T19:27:35Z",
+      "side": 1,
+      "message": "yeah, intended to annotate the error with the path even if the file could not be closed (which should be rare).\nI didn\u0027t understand what ddi you mean by \"anonymous function (scope) for the json Marshal to avoid defers altogether\"",
+      "parentUuid": "b3c6aa19_f0a619ad",
       "revId": "5a04eb0983600fb98ed9273fd9111047ee667d91",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -87,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "6d109f3d_1c857ce9",
+        "filename": "go/src/infra/tools/kitchen/kitchen.infra_testing",
+        "patchSetId": 13
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-05-02T19:27:35Z",
+      "side": 1,
+      "message": "resolved",
+      "parentUuid": "22e9c171_9d520d99",
+      "revId": "5a04eb0983600fb98ed9273fd9111047ee667d91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1d0159f9_4852e3c3",
         "filename": "go/src/infra/tools/kitchen/testdata/recipe_repo/infra/config/recipes.cfg",
         "patchSetId": 13
@@ -101,6 +191,24 @@
       "revId": "5a04eb0983600fb98ed9273fd9111047ee667d91",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bb7a312f_aa3d6a1d",
+        "filename": "go/src/infra/tools/kitchen/testdata/recipe_repo/infra/config/recipes.cfg",
+        "patchSetId": 13
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-05-02T19:27:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1d0159f9_4852e3c3",
+      "revId": "5a04eb0983600fb98ed9273fd9111047ee667d91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
