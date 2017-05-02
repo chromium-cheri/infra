@@ -42,6 +42,200 @@
     },
     {
       "key": {
+        "uuid": "8617efa8_d7073001",
+        "filename": "go/src/infra/tools/bqhelper/local_table_store_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1174915
+      },
+      "writtenOn": "2017-05-02T01:51:14Z",
+      "side": 1,
+      "message": "t.Log followed by t.Fail is equivalent to t.Error.\n\nFor some of these you want t.Fatal, though.",
+      "range": {
+        "startLine": 24,
+        "startChar": 2,
+        "endLine": 25,
+        "endChar": 10
+      },
+      "revId": "187dc6fadddd6b9e9c645a5cb6c1ae1d041b8156",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c2667821_40bc0f1e",
+        "filename": "go/src/infra/tools/bqhelper/local_table_store_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1174915
+      },
+      "writtenOn": "2017-05-02T01:51:14Z",
+      "side": 1,
+      "message": "Standard practice in Go tests it to call this \"got\".  Sometimes there it\u0027s justifiable to use a more meaningful name, but in that case it\u0027s still common to use \"got\" and \"want\" in the if block that tests that you got what you wanted, e.g.:\n\nif got :\u003d md; !reflect.DeepEqual(got, want) {\n  t.Logf(\"got: %v; want: %v\", got, want)\n}",
+      "range": {
+        "startLine": 43,
+        "startChar": 2,
+        "endLine": 43,
+        "endChar": 4
+      },
+      "revId": "187dc6fadddd6b9e9c645a5cb6c1ae1d041b8156",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eb089416_c4b38c53",
+        "filename": "go/src/infra/tools/bqhelper/local_table_store_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1174915
+      },
+      "writtenOn": "2017-05-02T01:51:14Z",
+      "side": 1,
+      "message": "s/Have/got/",
+      "range": {
+        "startLine": 49,
+        "startChar": 11,
+        "endLine": 49,
+        "endChar": 15
+      },
+      "revId": "187dc6fadddd6b9e9c645a5cb6c1ae1d041b8156",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "899c6dbf_0f50da70",
+        "filename": "go/src/infra/tools/bqhelper/local_table_store_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1174915
+      },
+      "writtenOn": "2017-05-02T01:51:14Z",
+      "side": 1,
+      "message": "This type is specific to TestUpdateTable, so you can move it into that function (just before line 133).",
+      "revId": "187dc6fadddd6b9e9c645a5cb6c1ae1d041b8156",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3b08c0ff_dc65110d",
+        "filename": "go/src/infra/tools/bqhelper/local_table_store_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1174915
+      },
+      "writtenOn": "2017-05-02T01:51:14Z",
+      "side": 1,
+      "message": "I would combine this with TestUpdateTable by adding a field to updateTestCase:\n\n  wantErr error\n\nand then, on line 175 do:\n\nif got :\u003d err; got !\u003d c.wantErr {\n  t.Errorf(\"Unexpected error from getTableMetadata: got: %v; want: %v\", got, c.wantErr)\n}\n\nNote: the default value for an error is nil, so you will only have to set this field in testCase when you actually expect an error.",
+      "revId": "187dc6fadddd6b9e9c645a5cb6c1ae1d041b8156",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cf83484d_f95ceb53",
+        "filename": "go/src/infra/tools/bqhelper/local_table_store_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1174915
+      },
+      "writtenOn": "2017-05-02T01:51:14Z",
+      "side": 1,
+      "message": "Note: you don\u0027t really need to do this type assertion, as the test for equality for interfaces includes a check that the dynamic types are the same (https://golang.org/ref/spec#Comparison_operators).\n\nSo this is equivalent to just doing:\n\nif err !\u003d want {\n  // blah.\n}",
+      "revId": "187dc6fadddd6b9e9c645a5cb6c1ae1d041b8156",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dd6766f0_0fa20286",
+        "filename": "go/src/infra/tools/bqhelper/local_table_store_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1174915
+      },
+      "writtenOn": "2017-05-02T01:51:14Z",
+      "side": 1,
+      "message": "\"tc\" (or sometimes \"tt\") is idiomatic.",
+      "range": {
+        "startLine": 163,
+        "startChar": 8,
+        "endLine": 163,
+        "endChar": 9
+      },
+      "revId": "187dc6fadddd6b9e9c645a5cb6c1ae1d041b8156",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "22890719_77db3b08",
+        "filename": "go/src/infra/tools/bqhelper/local_table_store_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1174915
+      },
+      "writtenOn": "2017-05-02T01:51:14Z",
+      "side": 1,
+      "message": "I would do:\nif err :\u003d ts.createTable(ctx, datasetID, c.tableID, s) {\n  // blah \n}",
+      "revId": "187dc6fadddd6b9e9c645a5cb6c1ae1d041b8156",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "56ff582e_0e4094c7",
+        "filename": "go/src/infra/tools/bqhelper/local_table_store_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1174915
+      },
+      "writtenOn": "2017-05-02T01:51:14Z",
+      "side": 1,
+      "message": "You don\u0027t need to call Error when printing errors. That\u0027s done automatically, so just pass err.\n\n(See point 4 under https://golang.org/pkg/fmt/#hdr-Printing)",
+      "revId": "187dc6fadddd6b9e9c645a5cb6c1ae1d041b8156",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cb89e654_8ca59e30",
+        "filename": "go/src/infra/tools/bqhelper/local_table_store_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1174915
+      },
+      "writtenOn": "2017-05-02T01:51:14Z",
+      "side": 1,
+      "message": "Combine lines 180 and 181.",
+      "revId": "187dc6fadddd6b9e9c645a5cb6c1ae1d041b8156",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a2168916_524fe8a6",
         "filename": "go/src/infra/tools/bqhelper/table_store.go",
         "patchSetId": 2
