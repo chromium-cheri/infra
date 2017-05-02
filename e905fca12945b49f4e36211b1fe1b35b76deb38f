@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "61bf0136_5f5d36d6",
+        "filename": "infra/tools/bot_setup/start/swarming.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1000325
+      },
+      "writtenOn": "2017-05-02T19:16:02Z",
+      "side": 1,
+      "message": "The instances are currently named \u0027swarm-cros\u003cN\u003e\u0027.\n\nI think I like this better anyway, so I\u0027ll rename them to match.",
+      "revId": "e905fca12945b49f4e36211b1fe1b35b76deb38f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
