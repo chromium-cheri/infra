@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "d4596f05_c346fca6",
+        "filename": "appengine/findit/infra_api_clients/logdog_util.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-05-02T23:59:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "953a06f8_0c514f16",
+      "range": {
+        "startLine": 171,
+        "startChar": 4,
+        "endLine": 171,
+        "endChar": 25
+      },
+      "revId": "f7e9be26d4a87501d7fdf87eee3507ec469af9f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1d3e3f03_8a0b5d46",
         "filename": "appengine/findit/infra_api_clients/logdog_util.py",
         "patchSetId": 1
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "53530216_c4f0cc4e",
+        "filename": "appengine/findit/infra_api_clients/logdog_util.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-05-02T23:59:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1d3e3f03_8a0b5d46",
+      "range": {
+        "startLine": 179,
+        "startChar": 4,
+        "endLine": 179,
+        "endChar": 38
+      },
+      "revId": "f7e9be26d4a87501d7fdf87eee3507ec469af9f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4820e410_278c4c6c",
         "filename": "appengine/findit/infra_api_clients/logdog_util.py",
         "patchSetId": 1
@@ -59,6 +107,30 @@
       "writtenOn": "2017-05-02T06:14:54Z",
       "side": 1,
       "message": "What if this doesn\u0027t exist?",
+      "range": {
+        "startLine": 188,
+        "startChar": 22,
+        "endLine": 188,
+        "endChar": 57
+      },
+      "revId": "f7e9be26d4a87501d7fdf87eee3507ec469af9f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "63432e97_8a64dc1b",
+        "filename": "appengine/findit/infra_api_clients/logdog_util.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-05-02T23:59:16Z",
+      "side": 1,
+      "message": "It should exist for all swarmbucket jobs.",
+      "parentUuid": "4820e410_278c4c6c",
       "range": {
         "startLine": 188,
         "startChar": 22,
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "7f9425a1_7eccf6e2",
+        "filename": "appengine/findit/waterfall/swarming_util.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 622,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-05-02T23:59:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b8cf8823_8abfc059",
+      "range": {
+        "startLine": 622,
+        "startChar": 52,
+        "endLine": 622,
+        "endChar": 57
+      },
+      "revId": "f7e9be26d4a87501d7fdf87eee3507ec469af9f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "eebe7fd6_f984e4ea",
         "filename": "appengine/findit/waterfall/swarming_util.py",
         "patchSetId": 1
@@ -105,6 +201,30 @@
       "writtenOn": "2017-05-02T17:45:43Z",
       "side": 1,
       "message": "Should we fall back the old fashioned way to try to generate the path?",
+      "range": {
+        "startLine": 627,
+        "startChar": 2,
+        "endLine": 627,
+        "endChar": 40
+      },
+      "revId": "f7e9be26d4a87501d7fdf87eee3507ec469af9f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dbf96727_8048676d",
+        "filename": "appengine/findit/waterfall/swarming_util.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 627,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-05-02T23:59:16Z",
+      "side": 1,
+      "message": "I think we shouldn\u0027t. At least not for swarmbucket builds.",
+      "parentUuid": "eebe7fd6_f984e4ea",
       "range": {
         "startLine": 627,
         "startChar": 2,
