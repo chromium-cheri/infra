@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2ec5b1d7_7fcb78fa",
+        "filename": "go/src/infra/tools/kitchen/cook.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 336,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2017-05-02T17:33:41Z",
+      "side": 1,
+      "message": "We have to be careful that this error doesn\u0027t mask the real error; I\u0027ve gotten a lot of bugs where folks see the \"failed to read recipe result file\" error and assume it\u0027s a recipe engine bug when it\u0027s some other crash :/. Not sure if that can happen here?\n\nI suppose that theoretically the recipe engine should always write a json file, no matter what, but I\u0027ve seen the engine fail to start because something passes it bad arguments, etc.",
+      "revId": "5a04eb0983600fb98ed9273fd9111047ee667d91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c25a2bde_629e9a6f",
+        "filename": "go/src/infra/tools/kitchen/cook.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 353,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2017-05-02T17:33:41Z",
+      "side": 1,
+      "message": "I think you can just do GetFailure().GetFailure() directly. The GetXXX() methods behave well with a nil receiver (i.e. they\u0027ll return nil). They\u0027re generated that way to avoid the need for checks like this.",
+      "revId": "5a04eb0983600fb98ed9273fd9111047ee667d91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "90646a55_f222311a",
+        "filename": "go/src/infra/tools/kitchen/cook.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 449,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2017-05-02T17:33:41Z",
+      "side": 1,
+      "message": "That\u0027s a bummer :(. I suppose we always need to know where to write the result though, so we can\u0027t really do anything else about it :(",
+      "revId": "5a04eb0983600fb98ed9273fd9111047ee667d91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b3c6aa19_f0a619ad",
+        "filename": "go/src/infra/tools/kitchen/cook.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 572,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2017-05-02T17:33:41Z",
+      "side": 1,
+      "message": "this may not do what you want; this will annotate all errors that this function returns (including the error from the second deferred function below). It might be clearer to combine them into a single defer? Or to make an anonymous function (scope) for the json Marshal to avoid defers altogether?",
+      "revId": "5a04eb0983600fb98ed9273fd9111047ee667d91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "22e9c171_9d520d99",
+        "filename": "go/src/infra/tools/kitchen/kitchen.infra_testing",
+        "patchSetId": 13
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2017-05-02T17:33:41Z",
+      "side": 1,
+      "message": ":)",
+      "revId": "5a04eb0983600fb98ed9273fd9111047ee667d91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1d0159f9_4852e3c3",
+        "filename": "go/src/infra/tools/kitchen/testdata/recipe_repo/infra/config/recipes.cfg",
+        "patchSetId": 13
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2017-05-02T17:33:41Z",
+      "side": 1,
+      "message": "fyi, we\u0027ve moved to api_version 2 now, where deps is a map:\n\n  \"deps\": {\n    \"depot_tools\": {...},\n    \"recipe_engine\": {...},\n  },\n\nI believe that all repos are using this now (but maybe not fuchsia, I have to check on them). Currently the recipe engine supports version 1 and 2, but probably will stop supporting 1 in the next couple weeks.\n\nedit: fuchsia will use version 2 after https://fuchsia-review.googlesource.com/c/29011/",
+      "revId": "5a04eb0983600fb98ed9273fd9111047ee667d91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
