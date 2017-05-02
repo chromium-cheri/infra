@@ -100,6 +100,11 @@ def _RevertCulprit(
     logging.error('Failed to get cl_info for %s/%s' % (repo_name, revision))
     return ERROR
 
+  # Checks if the culprit is a revert created by Findit. If yes, bail out.
+  if culprit_cl_info.owner_email == constants.DEFAULT_SERVICE_ACCOUNT:
+    _UpdateCulprit(repo_name, revision, status.SKIPPED)
+    return SKIPPED
+
   # 1. Checks if a revert CL by sheriff has been created.
   reverts = culprit_cl_info.GetRevertCLsByRevision(revision)
 
