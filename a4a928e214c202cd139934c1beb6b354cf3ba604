@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9750f53f_66a57a46",
+        "filename": "go/src/infra/tools/kitchen/cook.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 436,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-05-02T16:25:12Z",
+      "side": 1,
+      "message": "nit: can do \"if c.rr.properties, err \u003d ...; err !\u003d nil {...} now",
+      "range": {
+        "startLine": 436,
+        "startChar": 1,
+        "endLine": 436,
+        "endChar": 23
+      },
+      "revId": "a4a928e214c202cd139934c1beb6b354cf3ba604",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
