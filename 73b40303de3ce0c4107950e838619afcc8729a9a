@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "62682498_bc9e8f4f",
+        "filename": "appengine/findit/waterfall/create_revert_cl_pipeline.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-05-03T00:11:34Z",
+      "side": 1,
+      "message": "nit: I would move this check to a function\n\ndef _IsOwnerFindit(culprit_cl_info):\n  return culprit_cl_info.owner_email \u003d\u003d constants.DEFAULT_SERVICE_ACCOUNT\n\nor something",
+      "range": {
+        "startLine": 104,
+        "startChar": 34,
+        "endLine": 104,
+        "endChar": 35
+      },
+      "revId": "73b40303de3ce0c4107950e838619afcc8729a9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
