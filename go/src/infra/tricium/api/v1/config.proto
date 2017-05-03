@@ -63,6 +63,10 @@ message ProjectDetails {
   // Details of the repository connected to the project. This should be the
   // repository hosting the files that should be analyzed for this project.
   RepoDetails repo_details = 4;
+
+  // Optional field included if the project has a Gerrit host that should
+  // trigger analysis and received progress and results.
+  GerritDetails gerrit_details = 5;
 }
 
 // Tricium project configuration.
@@ -105,6 +109,15 @@ message GitRepoDetails {
 
   // Default ref to use to get files to analyze.
   string ref = 2;
+}
+
+// Gerrit details for a project.
+message GerritDetails {
+  // The Gerrit host to connect to.
+  string host = 1;
+
+  // Gerrit project name.
+  string project = 2;
 }
 
 // Access control rules.
