@@ -73,6 +73,30 @@
     },
     {
       "key": {
+        "uuid": "69e40d22_1597bfec",
+        "filename": "bootstrap/ingest_pypi_wheels.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2017-05-03T19:20:38Z",
+      "side": 1,
+      "message": "\u003e Maybe it would be better to update bootstrap to scan backwards for the last \"n\" components and pick off the suffix?\n\u003e \n\u003e \u0027my-thing-py-cp27-cp27mu-linux_x86_64.whl\u0027.rsplit(\u0027-\u0027, 3)\n\u003e \n\nNo, wheels are not supposed to have \u0027-\u0027 in package name portion.\n\nHere\u0027s random example from PyPI: https://pypi.python.org/pypi/opensesame-plugin-psychopy/\nNotice how *.tar.gz uses \"opensesame-plugin-psychopy\", but wheel is using \"opensesame_plugin_psychopy\". This is consequence of PEP 0425.\n\n\u003e Alternatively, if we need to transform this, we could do it closer to the JSON construction site?\n\nI did it here because we need names with \u0027_\u0027 on line 114 too.",
+      "parentUuid": "9427090a_f0cfe4b3",
+      "range": {
+        "startLine": 70,
+        "startChar": 52,
+        "endLine": 71,
+        "endChar": 12
+      },
+      "revId": "ef5ed488538673d49f1bf4b3dad87dae9c8c2ea9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9f6cf255_e17a3832",
         "filename": "bootstrap/ingest_pypi_wheels.py",
         "patchSetId": 3
@@ -93,6 +117,30 @@
       "revId": "ef5ed488538673d49f1bf4b3dad87dae9c8c2ea9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e73086ea_4f1ffa5c",
+        "filename": "bootstrap/ingest_pypi_wheels.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2017-05-03T19:20:38Z",
+      "side": 1,
+      "message": "It will fix it :) chunks[0] here always uses \u0027_\u0027.",
+      "parentUuid": "9f6cf255_e17a3832",
+      "range": {
+        "startLine": 114,
+        "startChar": 20,
+        "endLine": 114,
+        "endChar": 23
+      },
+      "revId": "ef5ed488538673d49f1bf4b3dad87dae9c8c2ea9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
