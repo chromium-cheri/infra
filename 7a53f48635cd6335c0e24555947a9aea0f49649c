@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f4613b76_8837bdc6",
+        "filename": "go/src/infra/tricium/api/v1/config.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2017-05-03T12:46:47Z",
+      "side": 1,
+      "message": "Should we generalize this to ChangeSource? That\u0027s how Buildbot interpreted it, it\u0027s much more generic. In practice it boils down to gerrit for our use case but I\u0027m wondering about future proofing without early generalization, e.g. likely not worth yet.",
+      "revId": "7a53f48635cd6335c0e24555947a9aea0f49649c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "53750e44_58f86850",
+        "filename": "go/src/infra/tricium/api/v1/config.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2017-05-03T12:46:47Z",
+      "side": 1,
+      "message": "what would be other options?",
+      "range": {
+        "startLine": 69,
+        "startChar": 49,
+        "endLine": 69,
+        "endChar": 51
+      },
+      "revId": "7a53f48635cd6335c0e24555947a9aea0f49649c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
