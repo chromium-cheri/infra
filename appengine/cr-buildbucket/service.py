@@ -23,9 +23,9 @@ from components import utils
 import acl
 import config
 import errors
+import events
 import metrics
 import model
-import notifications
 import swarming
 
 MAX_RETURN_BUILDS = 100
@@ -399,10 +399,7 @@ def add_many_async(build_request_list):
     yield ndb.put_multi_async(new_builds.values())
     memcache_sets = []
     for i, b in new_builds.iteritems():
-      logging.info(
-          'Build %s for bucket %s was created by %s',
-          b.key.id(), b.bucket, identity.to_bytes())
-      metrics.increment(metrics.CREATE_COUNT, b)
+      events.on_build_created(b)
       results[i] = (b, None)
 
       r = build_request_list[i]
@@ -800,9 +797,9 @@ def _tag_index_search(
         continue
       result.append(b)
   metrics.TAG_INDEX_SEARCH_SKIPPED_BUILDS.add(
-      skipped_entries, fields={metrics.FIELD_TAG: indexed_tag_key})
+      skipped_entries, fields={'tag': indexed_tag_key})
   metrics.TAG_INDEX_INCONSISTENT_ENTRIES.add(
-      inconsistent_entries, fields={metrics.FIELD_TAG: indexed_tag_key})
+      inconsistent_entries, fields={'tag': indexed_tag_key})
 
   # Return the results.
   next_cursor = None
@@ -917,12 +914,10 @@ def lease(build_id, lease_expiration_date=None):
     build.put()
     return True, build
 
-  leased, build = try_lease()
-  if leased:
-    logging.info(
-        'Build %s was leased by %s', build.key.id(), build.leasee.to_bytes())
-    metrics.increment(metrics.LEASE_COUNT, build)
-  return leased, build
+  updated, build = try_lease()
+  if updated:
+    events.on_build_leased(build)
+  return updated, build
 
 
 def _check_lease(build, lease_key):
@@ -932,7 +927,6 @@ def _check_lease(build, lease_key):
         build.key.id())
 
 
-@ndb.transactional
 def reset(build_id):
   """Forcibly unleases the build and resets its state. Idempotent.
 
@@ -941,20 +935,23 @@ def reset(build_id):
   Returns:
     The reset Build.
   """
-  build = _get_leasable_build(build_id)
-  if not acl.can_reset_build(build):
-    raise acl.current_identity_cannot('reset build %s', build.key.id())
-  if build.status == model.BuildStatus.COMPLETED:
-    raise errors.BuildIsCompletedError('Cannot reset a completed build')
-  build.status = model.BuildStatus.SCHEDULED
-  build.status_changed_time = utils.utcnow()
-  build.clear_lease()
-  build.url = None
-  build.put()
-  notifications.enqueue_callback_task_if_needed(build)
-  logging.info(
-      'Build %s was reset by %s',
-      build.key.id(), auth.get_current_identity().to_bytes())
+  @ndb.transactional
+  def txn():
+    build = _get_leasable_build(build_id)
+    if not acl.can_reset_build(build):
+      raise acl.current_identity_cannot('reset build %s', build.key.id())
+    if build.status == model.BuildStatus.COMPLETED:
+      raise errors.BuildIsCompletedError('Cannot reset a completed build')
+    build.status = model.BuildStatus.SCHEDULED
+    build.status_changed_time = utils.utcnow()
+    build.clear_lease()
+    build.url = None
+    build.put()
+    events.on_build_resetting(build)
+    return build
+
+  build = txn()
+  events.on_build_reset(build)
   return build
 
 
@@ -977,12 +974,15 @@ def start(build_id, lease_key, url=None):
     build = _get_leasable_build(build_id)
 
     if build.status == model.BuildStatus.STARTED:
-      if build.url != url:
-        build.url = url
-        build.put()
-      return build
-    elif build.status == model.BuildStatus.COMPLETED:
+      if build.url == url:
+        return False, build
+      build.url = url
+      build.put()
+      return True, build
+
+    if build.status == model.BuildStatus.COMPLETED:
       raise errors.BuildIsCompletedError('Cannot start a completed build')
+
     assert build.status == model.BuildStatus.SCHEDULED
     _check_lease(build, lease_key)
 
@@ -991,12 +991,12 @@ def start(build_id, lease_key, url=None):
     build.status_changed_time = build.start_time
     build.url = url
     build.put()
-    notifications.enqueue_callback_task_if_needed(build)
-    return build
+    events.on_build_starting(build)
+    return True, build
 
-  build = txn()
-  logging.info('Build %s was started. URL: %s', build.key.id(), url)
-  metrics.increment(metrics.START_COUNT, build)
+  updated, build = txn()
+  if updated:
+    events.on_build_started(build)
   return build
 
 
@@ -1052,8 +1052,7 @@ def heartbeat_async(build_id, lease_key, lease_expiration_date):
   try:
     build = yield txn()
   except Exception as ex:
-    logging.warning('Heartbeat for build %s failed: %s', build_id, ex)
-    metrics.increment(metrics.HEARTBEAT_COUNT, build, status='FAILURE')
+    events.on_heartbeat_failure(build_id, build, ex)
     raise
   raise ndb.Return(build)
 
@@ -1106,7 +1105,7 @@ def _complete(
           build.failure_reason == failure_reason and
           build.result_details == result_details and
           build.url == url):
-        return build
+        return False, build
       raise errors.BuildIsCompletedError(
           'Build %s has already completed' % build_id)
     _check_lease(build, lease_key)
@@ -1124,14 +1123,12 @@ def _complete(
       build.tags = sorted(set(build.tags))
     build.clear_lease()
     build.put()
-    notifications.enqueue_callback_task_if_needed(build)
-    return build
+    events.on_build_completing(build)
+    return True, build
 
-  build = txn()
-  logging.info(
-      'Build %s was completed. Status: %s. Result: %s',
-      build.key.id(), build.status, build.result)
-  metrics.increment_complete_count(build)
+  updated, build = txn()
+  if updated:
+    events.on_build_completed(build)
   return build
 
 
@@ -1193,7 +1190,7 @@ def cancel(build_id):
       raise acl.current_identity_cannot('cancel build %s', build.key.id())
     if build.status == model.BuildStatus.COMPLETED:
       if build.result == model.BuildResult.CANCELED:
-        return build
+        return False, build
       raise errors.BuildIsCompletedError('Cannot cancel a completed build')
     now = utils.utcnow()
     build.status = model.BuildStatus.COMPLETED
@@ -1203,7 +1200,7 @@ def cancel(build_id):
     build.complete_time = now
     build.clear_lease()
     build.put()
-    notifications.enqueue_callback_task_if_needed(build)
+    events.on_build_completing(build)
     if build.swarming_hostname and build.swarming_task_id is not None:
       deferred.defer(
           swarming.cancel_task,
@@ -1211,56 +1208,60 @@ def cancel(build_id):
           build.swarming_hostname,
           build.swarming_task_id,
           _transactional=True)
-    return build
+    return True, build
 
-  build = txn()
-  logging.info(
-      'Build %s was cancelled by %s', build.key.id(),
-      auth.get_current_identity().to_bytes())
-  metrics.increment_complete_count(build)
+  updated, build = txn()
+  if updated:
+    events.on_build_completed(build)
   return build
 
 
 @ndb.tasklet
 def _reset_expired_build_async(build_id):
   @ndb.transactional_tasklet
-  def txn():
+  def txn_async():
     build = yield model.Build.get_by_id_async(build_id)
     if not build or build.lease_expiration_date is None:  # pragma: no cover
-      return
+      raise ndb.Return(False, build)
     is_expired = build.lease_expiration_date <= utils.utcnow()
     if not is_expired:  # pragma: no cover
-      return
+      raise ndb.Return(False, build)
 
     assert build.status != model.BuildStatus.COMPLETED, (
-      'Completed build is leased')
+        'Completed build is leased')
     build.clear_lease()
     build.status = model.BuildStatus.SCHEDULED
     build.status_changed_time = utils.utcnow()
     build.url = None
     yield build.put_async()
-    raise ndb.Return(build)
+    raise ndb.Return(True, build)
 
-  build = yield txn()
-  logging.info('Expired build %s was reset', build_id)
-  metrics.increment(metrics.LEASE_EXPIRATION_COUNT, build)
+  updated, build = yield txn_async()
+  if updated:  # pragma: no branch
+    events.on_expired_build_reset(build)
 
 
-@ndb.transactional_tasklet
+@ndb.tasklet
 def _timeout_async(build_id):
-  build = yield model.Build.get_by_id_async(build_id)
-  if not build or build.status == model.BuildStatus.COMPLETED:
-    return  # pragma: no cover
 
-  build.clear_lease()
-  build.status = model.BuildStatus.COMPLETED
-  build.status_changed_time = utils.utcnow()
-  build.result = model.BuildResult.CANCELED
-  build.cancelation_reason = model.CancelationReason.TIMEOUT
-  yield build.put_async()
-  logging.info('Build %s: timeout', build_id)
-  yield notifications.enqueue_callback_task_if_needed_async(build)
-  metrics.increment_complete_count(build)
+  @ndb.transactional_tasklet
+  def txn_async():
+    build = yield model.Build.get_by_id_async(build_id)
+    if not build or build.status == model.BuildStatus.COMPLETED:
+      raise ndb.Return(False, build)  # pragma: no cover
+
+    build.clear_lease()
+    build.status = model.BuildStatus.COMPLETED
+    build.status_changed_time = utils.utcnow()
+    build.result = model.BuildResult.CANCELED
+    build.cancelation_reason = model.CancelationReason.TIMEOUT
+    yield build.put_async()
+    raise ndb.Return(True, build)
+
+  # This is the only yield in this function, but it is not performance-critical.
+  updated, build = yield txn_async()
+  if updated :  # pragma: no branch
+    events.on_build_completed(build)
 
 
 def reset_expired_builds():
