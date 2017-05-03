@@ -81,6 +81,30 @@
       "revId": "7a53f48635cd6335c0e24555947a9aea0f49649c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f946d2d1_04f65e7c",
+        "filename": "go/src/infra/tricium/api/v1/config.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2017-05-03T13:02:31Z",
+      "side": 1,
+      "message": "I was more thinking about PubSub. I would consider this a \"sink\" too.",
+      "parentUuid": "9a0b90d4_feeed8ad",
+      "range": {
+        "startLine": 69,
+        "startChar": 49,
+        "endLine": 69,
+        "endChar": 51
+      },
+      "revId": "7a53f48635cd6335c0e24555947a9aea0f49649c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
