@@ -141,8 +141,8 @@ func workerDone(c context.Context, req *admin.WorkerDoneRequest, isolator common
 		}
 	}
 	return ds.RunInTransaction(c, func(c context.Context) (err error) {
-		// Run the below four operations in parallel, make room for three errors.
-		errors := 3
+		// Run the below five operations in parallel, make room for three errors.
+		errors := 4
 		done := make(chan error, errors)
 		defer func() {
 			for i := 0; i < errors; i++ {
@@ -152,15 +152,25 @@ func workerDone(c context.Context, req *admin.WorkerDoneRequest, isolator common
 				}
 			}
 		}()
+		// Notify reporter.
 		go func() {
-			// Add result comments.
+			switch run.Reporter {
+			case tricium.Reporter_GERRIT:
+				// TOOD(emso): push notification to the Gerrit reporter
+			default:
+				// Do nothing.
+			}
+			done <- nil
+		}()
+		// Add result comments.
+		go func() {
 			if err := ds.Put(c, comments); err != nil {
 				done <- fmt.Errorf("failed to add result comments: %v", err)
 			}
 			done <- nil
 		}()
+		// Update worker state, isolated output, and number of result comments.
 		go func() {
-			// Update worker state, isolated output, and number of result comments.
 			if err := ds.Get(c, worker); err != nil {
 				done <- fmt.Errorf("failed to retrieve worker: %v", err)
 				return
@@ -177,8 +187,8 @@ func workerDone(c context.Context, req *admin.WorkerDoneRequest, isolator common
 			}
 			done <- nil
 		}()
+		// Update analyzer state.
 		go func() {
-			// Update analyzer state.
 			if err := ds.Get(c, analyzer); err != nil {
 				done <- fmt.Errorf("failed to retrieve analyzer: %v", err)
 				return
