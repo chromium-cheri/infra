@@ -1,0 +1,165 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "72837f23_da3142fd",
+        "filename": "appengine/cr-buildbucket/metrics.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2017-05-03T23:55:37Z",
+      "side": 1,
+      "message": "nit: _metric_incrementer (or something), because it doesn\u0027t return a metric",
+      "range": {
+        "startLine": 55,
+        "startChar": 4,
+        "endLine": 55,
+        "endChar": 19
+      },
+      "revId": "f9df563d0b0df76a2f71528c7c96458af5faf9e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9f974a45_a4f2aa8c",
+        "filename": "appengine/cr-buildbucket/metrics.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2017-05-03T23:55:37Z",
+      "side": 1,
+      "message": "nit: new line between this, to separate callbacks from real metrics",
+      "range": {
+        "startLine": 94,
+        "startChar": 0,
+        "endLine": 94,
+        "endChar": 2
+      },
+      "revId": "f9df563d0b0df76a2f71528c7c96458af5faf9e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4b2dbc20_f1980e24",
+        "filename": "appengine/cr-buildbucket/service.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 402,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2017-05-03T23:55:37Z",
+      "side": 1,
+      "message": "this API is kind of inconsistent\nI expected to see \"yield events.on_build_created_async(b)\" here, because it is a tasklet.",
+      "range": {
+        "startLine": 402,
+        "startChar": 6,
+        "endLine": 402,
+        "endChar": 29
+      },
+      "revId": "f9df563d0b0df76a2f71528c7c96458af5faf9e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "03feb2d4_98f8a6df",
+        "filename": "appengine/cr-buildbucket/service.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 931,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2017-05-03T23:55:37Z",
+      "side": 1,
+      "message": "this means all on_build_* callbacks must be idempotent too (they are not), or called only when a change actually happens, i.e. we should skip calling on_build_resetting and on_build_reset if build is not leased.",
+      "range": {
+        "startLine": 931,
+        "startChar": 55,
+        "endLine": 931,
+        "endChar": 66
+      },
+      "revId": "f9df563d0b0df76a2f71528c7c96458af5faf9e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5ca7ff0d_d5113673",
+        "filename": "appengine/cr-buildbucket/service.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 1205,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2017-05-03T23:55:37Z",
+      "side": 1,
+      "message": "why do we use both deferred module and hand-rolled task queue handlers?",
+      "range": {
+        "startLine": 1205,
+        "startChar": 6,
+        "endLine": 1205,
+        "endChar": 20
+      },
+      "revId": "f9df563d0b0df76a2f71528c7c96458af5faf9e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5f8a3ad9_1b1857b4",
+        "filename": "appengine/cr-buildbucket/swarming/swarming.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 607,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2017-05-03T23:55:37Z",
+      "side": 1,
+      "message": "did this ever happen?",
+      "range": {
+        "startLine": 607,
+        "startChar": 2,
+        "endLine": 607,
+        "endChar": 18
+      },
+      "revId": "f9df563d0b0df76a2f71528c7c96458af5faf9e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ca84d63e_a8b2ffe5",
+        "filename": "appengine/cr-buildbucket/swarming/swarming.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 676,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2017-05-03T23:55:37Z",
+      "side": 1,
+      "message": "what if the build was already in STARTED state before _sync_build_in_memory call? Swarming PubSub notifications can be duplicated, _sync_build_async must be idempotent (and shouldn\u0027t call on_build_starting/on_build_started multiple times).",
+      "range": {
+        "startLine": 676,
+        "startChar": 4,
+        "endLine": 676,
+        "endChar": 18
+      },
+      "revId": "f9df563d0b0df76a2f71528c7c96458af5faf9e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
