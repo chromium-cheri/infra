@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2e99a827_33efc909",
+        "filename": "appengine/findit/infra_api_clients/codereview/codereview.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-05-03T23:34:51Z",
+      "side": 1,
+      "message": "I know the canonical form is \u0027True\u0027, but wouldn\u0027t it be useful to also support \u0027TRUE\u0027 and \u0027true\u0027?",
+      "range": {
+        "startLine": 6,
+        "startChar": 35,
+        "endLine": 6,
+        "endChar": 39
+      },
+      "revId": "144935d231e5a6369ec4569726d7e7e0f611fa69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
