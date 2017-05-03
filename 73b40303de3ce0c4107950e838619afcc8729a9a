@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "e1d7785e_046eb284",
+        "filename": "appengine/findit/waterfall/create_revert_cl_pipeline.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-05-03T18:34:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "62682498_bc9e8f4f",
+      "range": {
+        "startLine": 104,
+        "startChar": 34,
+        "endLine": 104,
+        "endChar": 35
+      },
+      "revId": "73b40303de3ce0c4107950e838619afcc8729a9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "de695d06_7450609e",
         "filename": "appengine/findit/waterfall/create_revert_cl_pipeline.py",
         "patchSetId": 2
@@ -36,6 +60,30 @@
       "writtenOn": "2017-05-03T07:02:18Z",
       "side": 1,
       "message": "Should we have a different value to indicate that manual action needed as last revert by Findit caused new breakage when posting a confirmation message to the code-review?",
+      "range": {
+        "startLine": 106,
+        "startChar": 11,
+        "endLine": 106,
+        "endChar": 18
+      },
+      "revId": "73b40303de3ce0c4107950e838619afcc8729a9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "871df31d_6dc17c05",
+        "filename": "appengine/findit/waterfall/create_revert_cl_pipeline.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-05-03T18:34:38Z",
+      "side": 1,
+      "message": "I added a new filed in culprit for skip revert reason.",
+      "parentUuid": "de695d06_7450609e",
       "range": {
         "startLine": 106,
         "startChar": 11,
