@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "6c1317a5_ec7c052d",
+        "filename": "go/src/infra/tools/bqhelper/local_table_store.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-05-03T16:51:39Z",
+      "side": 1,
+      "message": "Discussed offline. Keeping because optional is an internal package.",
+      "parentUuid": "ae4d33f8_4941719c",
+      "range": {
+        "startLine": 43,
+        "startChar": 19,
+        "endLine": 43,
+        "endChar": 48
+      },
+      "revId": "187dc6fadddd6b9e9c645a5cb6c1ae1d041b8156",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3696f605_28c17e3b",
         "filename": "go/src/infra/tools/bqhelper/local_table_store.go",
         "patchSetId": 2
@@ -42,6 +66,24 @@
     },
     {
       "key": {
+        "uuid": "800b81fc_2c8d7dbb",
+        "filename": "go/src/infra/tools/bqhelper/local_table_store.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-05-03T16:51:39Z",
+      "side": 1,
+      "message": "Discussed offline. Keeping because optional is an internal package.",
+      "parentUuid": "3696f605_28c17e3b",
+      "revId": "187dc6fadddd6b9e9c645a5cb6c1ae1d041b8156",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "8617efa8_d7073001",
         "filename": "go/src/infra/tools/bqhelper/local_table_store_test.go",
         "patchSetId": 2
@@ -53,6 +95,30 @@
       "writtenOn": "2017-05-02T01:51:14Z",
       "side": 1,
       "message": "t.Log followed by t.Fail is equivalent to t.Error.\n\nFor some of these you want t.Fatal, though.",
+      "range": {
+        "startLine": 24,
+        "startChar": 2,
+        "endLine": 25,
+        "endChar": 10
+      },
+      "revId": "187dc6fadddd6b9e9c645a5cb6c1ae1d041b8156",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8f6dae89_cb850676",
+        "filename": "go/src/infra/tools/bqhelper/local_table_store_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-05-03T16:51:39Z",
+      "side": 1,
+      "message": "Oh good point, thank you.",
+      "parentUuid": "8617efa8_d7073001",
       "range": {
         "startLine": 24,
         "startChar": 2,
@@ -88,6 +154,30 @@
     },
     {
       "key": {
+        "uuid": "7db1aa4b_fed1da48",
+        "filename": "go/src/infra/tools/bqhelper/local_table_store_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-05-03T16:51:39Z",
+      "side": 1,
+      "message": "Oh yeah, I definitely read about that and forgot. :(\n\nI think using got is fine for all of my cases.",
+      "parentUuid": "c2667821_40bc0f1e",
+      "range": {
+        "startLine": 43,
+        "startChar": 2,
+        "endLine": 43,
+        "endChar": 4
+      },
+      "revId": "187dc6fadddd6b9e9c645a5cb6c1ae1d041b8156",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "eb089416_c4b38c53",
         "filename": "go/src/infra/tools/bqhelper/local_table_store_test.go",
         "patchSetId": 2
@@ -111,6 +201,30 @@
     },
     {
       "key": {
+        "uuid": "9ed6694c_3ddb1d1e",
+        "filename": "go/src/infra/tools/bqhelper/local_table_store_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-05-03T16:51:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eb089416_c4b38c53",
+      "range": {
+        "startLine": 49,
+        "startChar": 11,
+        "endLine": 49,
+        "endChar": 15
+      },
+      "revId": "187dc6fadddd6b9e9c645a5cb6c1ae1d041b8156",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "899c6dbf_0f50da70",
         "filename": "go/src/infra/tools/bqhelper/local_table_store_test.go",
         "patchSetId": 2
@@ -125,6 +239,24 @@
       "revId": "187dc6fadddd6b9e9c645a5cb6c1ae1d041b8156",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d35d0617_6783966c",
+        "filename": "go/src/infra/tools/bqhelper/local_table_store_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-05-03T16:51:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "899c6dbf_0f50da70",
+      "revId": "187dc6fadddd6b9e9c645a5cb6c1ae1d041b8156",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -145,6 +277,24 @@
     },
     {
       "key": {
+        "uuid": "444aea6f_83501d3c",
+        "filename": "go/src/infra/tools/bqhelper/local_table_store_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-05-03T16:51:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3b08c0ff_dc65110d",
+      "revId": "187dc6fadddd6b9e9c645a5cb6c1ae1d041b8156",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cf83484d_f95ceb53",
         "filename": "go/src/infra/tools/bqhelper/local_table_store_test.go",
         "patchSetId": 2
@@ -159,6 +309,24 @@
       "revId": "187dc6fadddd6b9e9c645a5cb6c1ae1d041b8156",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1c09b09a_85b3e437",
+        "filename": "go/src/infra/tools/bqhelper/local_table_store_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-05-03T16:51:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cf83484d_f95ceb53",
+      "revId": "187dc6fadddd6b9e9c645a5cb6c1ae1d041b8156",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -185,6 +353,30 @@
     },
     {
       "key": {
+        "uuid": "da9814f4_a215e1c4",
+        "filename": "go/src/infra/tools/bqhelper/local_table_store_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-05-03T16:51:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dd6766f0_0fa20286",
+      "range": {
+        "startLine": 163,
+        "startChar": 8,
+        "endLine": 163,
+        "endChar": 9
+      },
+      "revId": "187dc6fadddd6b9e9c645a5cb6c1ae1d041b8156",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "22890719_77db3b08",
         "filename": "go/src/infra/tools/bqhelper/local_table_store_test.go",
         "patchSetId": 2
@@ -196,6 +388,24 @@
       "writtenOn": "2017-05-02T01:51:14Z",
       "side": 1,
       "message": "I would do:\nif err :\u003d ts.createTable(ctx, datasetID, c.tableID, s) {\n  // blah \n}",
+      "revId": "187dc6fadddd6b9e9c645a5cb6c1ae1d041b8156",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5fe52388_1165dffb",
+        "filename": "go/src/infra/tools/bqhelper/local_table_store_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-05-03T16:51:39Z",
+      "side": 1,
+      "message": "hmm... go doesn\u0027t like that:\n\nexpected boolean expression, found simple statement (missing parentheses around composite literal?)",
+      "parentUuid": "22890719_77db3b08",
       "revId": "187dc6fadddd6b9e9c645a5cb6c1ae1d041b8156",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -219,6 +429,24 @@
     },
     {
       "key": {
+        "uuid": "2ea2e8b7_28b145a3",
+        "filename": "go/src/infra/tools/bqhelper/local_table_store_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-05-03T16:51:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "56ff582e_0e4094c7",
+      "revId": "187dc6fadddd6b9e9c645a5cb6c1ae1d041b8156",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cb89e654_8ca59e30",
         "filename": "go/src/infra/tools/bqhelper/local_table_store_test.go",
         "patchSetId": 2
@@ -233,6 +461,24 @@
       "revId": "187dc6fadddd6b9e9c645a5cb6c1ae1d041b8156",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "92edad76_950677ec",
+        "filename": "go/src/infra/tools/bqhelper/local_table_store_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-05-03T16:51:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cb89e654_8ca59e30",
+      "revId": "187dc6fadddd6b9e9c645a5cb6c1ae1d041b8156",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -256,6 +502,30 @@
       "revId": "187dc6fadddd6b9e9c645a5cb6c1ae1d041b8156",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2defb95c_2ccea6bf",
+        "filename": "go/src/infra/tools/bqhelper/table_store.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-05-03T16:51:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a2168916_524fe8a6",
+      "range": {
+        "startLine": 37,
+        "startChar": 6,
+        "endLine": 37,
+        "endChar": 8
+      },
+      "revId": "187dc6fadddd6b9e9c645a5cb6c1ae1d041b8156",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
