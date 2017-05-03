@@ -8,6 +8,10 @@ from infra_api_clients.codereview.gerrit import Gerrit
 
 HTTP_CLIENT = HttpClientAppengine()
 
+
+_AUTO_REVERT_OFF = 'AUTO_REVERT_OFF=True'
+
+
 def GetCodeReviewForReview(review_server_host, code_review_settings=None):
   """Returns an instance of CodeReview implementation or None if unknown."""
   if not review_server_host:

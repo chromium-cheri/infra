@@ -114,7 +114,6 @@ class Gerrit(codereview.CodeReview):
   def _ParseClInfo(self, change_info, change_id):
     if not change_info:  # pragma: no cover
       return None
-
     result = cl_info.ClInfo(self._server_hostname, change_id)
 
     result.reviewers = [x['email'] for x in change_info['reviewers'].get(
@@ -126,6 +125,7 @@ class Gerrit(codereview.CodeReview):
     # If the status is merged, look at the commit details for the current
     # commit.
     if result.closed:  # pragma: no branch
+
       current_revision = change_info['current_revision']
       revision_info = change_info['revisions'][current_revision]
       patchset_id = revision_info['_number']
@@ -137,6 +137,10 @@ class Gerrit(codereview.CodeReview):
       committer = revision_info['commit']['committer']['email']
       if committer not in self.commit_bot_emails:
         result.AddCqAttempt(patchset_id, committer, commit_timestamp)
+
+      # Checks for if the culprit owner has turned off auto revert.
+      result.auto_revert_off = revision_info['commit']['message'].find(
+          codereview.AUTO_REVERT_OFF) > -1
 
     # TO FIND COMMIT ATTEMPTS:
     # In messages look for "Patch Set 1: Commit-Queue+2"
