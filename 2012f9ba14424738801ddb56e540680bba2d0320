@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "bf54e35f_69675bf1",
+        "filename": "go/src/infra/tricium/api/v1/tricium.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1159394
+      },
+      "writtenOn": "2017-05-03T13:13:46Z",
+      "side": 1,
+      "message": "Hm, I\u0027m thinking if this like the way to report progress and results, in the thing that is doing the reporting, and not so much the recipient, or the thing consuming the information. However, I\u0027m biased by how Tricorder is setup.",
+      "parentUuid": "1901bae9_0e00a717",
+      "range": {
+        "startLine": 45,
+        "startChar": 5,
+        "endLine": 45,
+        "endChar": 13
+      },
+      "revId": "2012f9ba14424738801ddb56e540680bba2d0320",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "14578b78_af2960a5",
         "filename": "go/src/infra/tricium/api/v1/tricium.proto",
         "patchSetId": 3
@@ -36,6 +60,24 @@
       "writtenOn": "2017-05-03T12:43:39Z",
       "side": 1,
       "message": "What other option you would think about? PubSub? \u003cInternal test result service\u003e-like? Do you think this could need an URL eventually?",
+      "revId": "2012f9ba14424738801ddb56e540680bba2d0320",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1516aaf1_505e3457",
+        "filename": "go/src/infra/tricium/api/v1/tricium.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1159394
+      },
+      "writtenOn": "2017-05-03T13:13:46Z",
+      "side": 1,
+      "message": "Future-proofing a little, but one other option is code search (for analysis of submitted code). Other ideas (more speculation) could be tools with a specific purpose of looking at security, performance etc. System where push notification makes sense and there is analysis of code. Regarding the URL, the ideas it to tie this to a message (not obvious in the comment - will fix), for instance, a Gerrit reporter requires GerritDetails in the ProjectDetails message.",
+      "parentUuid": "14578b78_af2960a5",
       "revId": "2012f9ba14424738801ddb56e540680bba2d0320",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -59,6 +101,24 @@
     },
     {
       "key": {
+        "uuid": "17ce5840_2e32ad9a",
+        "filename": "go/src/infra/tricium/appengine/common/track/track.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1159394
+      },
+      "writtenOn": "2017-05-03T13:13:46Z",
+      "side": 1,
+      "message": "See previous comment about \u0027reporter\u0027. This is not meant as the consumer but rather the thing doing the reporting, or the thing that knows how to talk to Gerrit.",
+      "parentUuid": "4ed2e92a_5705fce5",
+      "revId": "2012f9ba14424738801ddb56e540680bba2d0320",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c188ef9a_6b3fa507",
         "filename": "go/src/infra/tricium/appengine/tracker/rpc_worker_done.go",
         "patchSetId": 3
@@ -70,6 +130,30 @@
       "writtenOn": "2017-05-03T12:43:39Z",
       "side": 1,
       "message": "When it becomes unwieldy, you can switch pattern:\n\nops :\u003d []func() error {\n  func() error {\n    ...\n  },\n  func() error {\n    ...\n  },\n  ...\n}\n\nerrs :\u003d make(chan error, len(ops))\nfor _, f :\u003d range ops {\n   go func(j func()) { errs \u003c- j() }(f)\n}\nvar err error\nfor i :\u003d 0; i \u003c len(ops); i++ {\n  if err2 :\u003d \u003c- errs; err2 !\u003d nil {\n    err \u003d err2\n  }\n}\nreturn err\n\nthen no need for a named return value. Since I see this pattern in rpc_worker_launched.go and rpc_workflow_launched.go too, you may do a small utility function:\n\n// runParallel runs all the ops in parallel and returns one of the error found if any.\nfunc runParallel(ops []func error) error {\n  ... code above\n}",
+      "range": {
+        "startLine": 144,
+        "startChar": 9,
+        "endLine": 144,
+        "endChar": 12
+      },
+      "revId": "2012f9ba14424738801ddb56e540680bba2d0320",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c78a20dd_6fb7471a",
+        "filename": "go/src/infra/tricium/appengine/tracker/rpc_worker_done.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1159394
+      },
+      "writtenOn": "2017-05-03T13:13:46Z",
+      "side": 1,
+      "message": "Ah :) thanks! I\u0027ll refactor.",
+      "parentUuid": "c188ef9a_6b3fa507",
       "range": {
         "startLine": 144,
         "startChar": 9,
