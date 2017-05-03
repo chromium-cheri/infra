@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "b7a33410_14c32aa0",
+        "filename": "go/src/infra/tricium/api/v1/config.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1159394
+      },
+      "writtenOn": "2017-05-03T13:00:17Z",
+      "side": 1,
+      "message": "Yes, thinking about roughly the same things, I came to the same conclusion. To keep it simple I went with just Gerrit details here for now.",
+      "parentUuid": "f4613b76_8837bdc6",
+      "revId": "7a53f48635cd6335c0e24555947a9aea0f49649c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "53750e44_58f86850",
         "filename": "go/src/infra/tricium/api/v1/config.proto",
         "patchSetId": 2
@@ -30,6 +48,30 @@
       "writtenOn": "2017-05-03T12:46:47Z",
       "side": 1,
       "message": "what would be other options?",
+      "range": {
+        "startLine": 69,
+        "startChar": 49,
+        "endLine": 69,
+        "endChar": 51
+      },
+      "revId": "7a53f48635cd6335c0e24555947a9aea0f49649c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9a0b90d4_feeed8ad",
+        "filename": "go/src/infra/tricium/api/v1/config.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1159394
+      },
+      "writtenOn": "2017-05-03T13:00:17Z",
+      "side": 1,
+      "message": "The other option would be to not have a Gerrit host (or have one but not want to use it for this purpose). With no Gerrit reporter present, requests would have to use the default way of getting progress/results, that is, poll the Tricium service API.",
+      "parentUuid": "53750e44_58f86850",
       "range": {
         "startLine": 69,
         "startChar": 49,
