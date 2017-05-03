@@ -18,8 +18,8 @@ import re
 import urlparse
 
 from libs import time_util
-from infra_api_clients.codereview import codereview
 from infra_api_clients.codereview import cl_info
+from infra_api_clients.codereview import codereview
 from gae_libs.http.http_client_appengine import HttpClientAppengine
 
 
@@ -196,6 +196,8 @@ class Rietveld(codereview.CodeReview):
     cl.closed = data['closed']
     cl.cc = data['cc']
     cl.reviewers = data['reviewers']
+    cl.auto_revert_off = data['description'].find(
+        codereview.AUTO_REVERT_OFF) > -1
     cl.owner_email = data['owner_email']
     return cl
 
