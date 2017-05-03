@@ -3,6 +3,9 @@
 # found in the LICENSE file.
 
 
+AUTO_REVERT_OFF = 'AUTO_REVERT_OFF=True'
+
+
 class CodeReview(object):  # pragma: no cover.
   """Abstract class to interact with code review."""
 
