@@ -250,7 +250,6 @@ class NextCommitPositionPipeline(BasePipeline):
     if try_job_data.error:
       UpdateAnalysisUponCompletion(
           flake_analysis, None, analysis_status.ERROR, try_job_data.error)
-      yield UpdateFlakeBugPipeline(flake_analysis.key.urlsafe())
       return
 
     suspected_build_data_point = flake_analysis.GetDataPointOfSuspectedBuild()

@@ -535,7 +535,6 @@ class NextBuildNumberPipeline(BasePipeline):
       _UpdateAnalysisStatusUponCompletion(
           analysis, None, analysis_status.ERROR, error)
       logging.error('Error in Swarming task')
-      yield UpdateFlakeBugPipeline(analysis.key.urlsafe())
       return
 
     if not analysis.algorithm_parameters:
@@ -626,7 +625,10 @@ class NextBuildNumberPipeline(BasePipeline):
           UpdateAnalysisUponCompletion(
               analysis, None, analysis_status.ERROR, error)
 
-      yield UpdateFlakeBugPipeline(analysis.key.urlsafe())
+      if (analysis.suspected_flake_build_number is not None and
+          (analysis.confidence_in_suspected_build >=
+           minimum_confidence_score_to_run_tryjobs)):
+        yield UpdateFlakeBugPipeline(analysis.key.urlsafe())
       return
 
     pipeline_job = RecursiveFlakePipeline(

@@ -101,6 +101,8 @@ class UpdateFlakeToBugPipelineTest(wf_testcase.WaterfallTestCase):
         'm', 'b', 1, 's', 't')
     analysis_config_not_to_update.status = analysis_status.COMPLETED
     analysis_config_not_to_update.bug_id = 123
+    analysis_config_not_to_update.data_points = [
+        DataPoint(), DataPoint(), DataPoint()]
     analysis_config_not_to_update.algorithm_parameters = {
         'update_monorail_bug': False,
     }
@@ -114,6 +116,7 @@ class UpdateFlakeToBugPipelineTest(wf_testcase.WaterfallTestCase):
     analysis_without_enough_data_points.data_points = [DataPoint()]
 
     analyses = [
+        analysis_not_completed,
         analysis_without_bug,
         analysis_config_not_to_update,
         analysis_without_enough_data_points
