@@ -25,6 +25,9 @@ from waterfall.test import wf_testcase
 from waterfall.test.wf_testcase import DEFAULT_CONFIG_DATA
 
 
+_DEFAULT_CACHE_NAME = swarming_util.GetCacheName(None, None)
+
+
 class RecursiveFlakePipelineTest(wf_testcase.WaterfallTestCase):
   app_module = pipeline_handlers._APP
 
@@ -756,7 +759,8 @@ class RecursiveFlakePipelineTest(wf_testcase.WaterfallTestCase):
                       expected_kwargs={})
     self.MockPipeline(recursive_flake_pipeline.RecursiveFlakeTryJobPipeline,
                       '',
-                      expected_args=[analysis.key.urlsafe(), 9, 'r2', 8],
+                      expected_args=[analysis.key.urlsafe(), 9, 'r2', 8,
+                                     _DEFAULT_CACHE_NAME, None ],
                       expected_kwargs={})
 
     pipeline = NextBuildNumberPipeline(
@@ -1038,7 +1042,8 @@ class RecursiveFlakePipelineTest(wf_testcase.WaterfallTestCase):
                       expected_kwargs={})
     self.MockPipeline(recursive_flake_pipeline.RecursiveFlakeTryJobPipeline,
                       '',
-                      expected_args=[analysis.key.urlsafe(), 9, 'r2', 7],
+                      expected_args=[analysis.key.urlsafe(), 9, 'r2', 7,
+                                     _DEFAULT_CACHE_NAME, None],
                       expected_kwargs={})
 
     pipeline = NextBuildNumberPipeline(
@@ -1107,7 +1112,8 @@ class RecursiveFlakePipelineTest(wf_testcase.WaterfallTestCase):
                       expected_kwargs={})
     self.MockPipeline(recursive_flake_pipeline.RecursiveFlakeTryJobPipeline,
                       '',
-                      expected_args=[analysis.key.urlsafe(), 5, 'r5', 5],
+                      expected_args=[analysis.key.urlsafe(), 5, 'r5', 5,
+                                     _DEFAULT_CACHE_NAME, None],
                       expected_kwargs={})
 
     pipeline = NextBuildNumberPipeline(

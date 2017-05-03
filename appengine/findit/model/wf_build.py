@@ -35,3 +35,13 @@ class WfBuild(BaseBuildModel):
   completed = ndb.BooleanProperty(default=False, indexed=False)
   result = ndb.IntegerProperty(indexed=False)
   data_source = ndb.StringProperty(indexed=False)
+
+  @staticmethod
+  def GetParents(master_name, builder_name, build_number):  # pragma: no cover
+    build = WfBuild.Get(master_name, builder_name, build_number)
+    if build:
+      parent_master = build.data.get('properties', {}).get('parent_mastername')
+      parent_builder = build.data.get('properties', {}).get(
+          'parent_buildername')
+      return parent_master, parent_builder
+    return None, None
