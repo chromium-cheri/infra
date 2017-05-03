@@ -93,6 +93,30 @@
       "revId": "73b40303de3ce0c4107950e838619afcc8729a9a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9e22de12_37cdf6e4",
+        "filename": "appengine/findit/waterfall/create_revert_cl_pipeline.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-05-03T20:11:34Z",
+      "side": 1,
+      "message": "My comment is more for a different message for Findit to post to the code-review of the reverting CL (created by findit). Currently, we just say that the reverting CL caused some failure. But in this case, we also need to mention that the reverted CL caused other failures.\n\nWe need to make it more explicit for sheriffs to know that more work is needed than just another revert.",
+      "parentUuid": "871df31d_6dc17c05",
+      "range": {
+        "startLine": 106,
+        "startChar": 11,
+        "endLine": 106,
+        "endChar": 18
+      },
+      "revId": "73b40303de3ce0c4107950e838619afcc8729a9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
