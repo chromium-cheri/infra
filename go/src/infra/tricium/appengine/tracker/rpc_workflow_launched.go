@@ -50,15 +50,29 @@ func workflowLaunched(c context.Context, req *admin.WorkflowLaunchedRequest, wp 
 		if err := ds.Get(c, run); err != nil {
 			return fmt.Errorf("failed to retrieve run entry (run ID: %d): %v", run.ID, err)
 		}
-		// Run the below operations in parallel.
-		done := make(chan error)
+		// Run the below three operations in parallel.
+		errors := 2
+		done := make(chan error, errors)
 		defer func() {
-			if err2 := <-done; err2 != nil {
-				err = err2
+			for i := 0; i < errors; i++ {
+				if err2 := <-done; err2 != nil {
+					err = err2
+					break // stop after the first error.
+				}
 			}
 		}()
+		// Notify reporter.
 		go func() {
-			// Update Run state to launched.
+			switch run.Reporter {
+			case tricium.Reporter_GERRIT:
+				// TOOD(emso): push notification to the Gerrit reporter
+			default:
+				// do nothing
+			}
+			done <- nil
+		}()
+		// Update Run state to launched.
+		go func() {
 			run.State = tricium.State_RUNNING
 			if err := ds.Put(c, run); err != nil {
 				done <- fmt.Errorf("failed to mark workflow as launched: %v", err)

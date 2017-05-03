@@ -49,14 +49,33 @@ func workerLaunched(c context.Context, req *admin.WorkerLaunchedRequest) error {
 	logging.Infof(c, "[tracker] Worker launched (run ID: %d, worker: %s, taskID: %s, IsolatedInput: %s)", req.RunId, req.Worker, req.TaskId, req.IsolatedInputHash)
 	_, analyzerKey, workerKey := createKeys(c, req.RunId, req.Worker)
 	logging.Infof(c, "[tracker] Looking up worker, key: %s", workerKey)
+	run := &track.Run{ID: req.RunId}
+	if err := ds.Get(c, run); err != nil {
+		return fmt.Errorf("failed to retrieve run entry (run ID: %d): %v", run.ID, err)
+	}
 	return ds.RunInTransaction(c, func(c context.Context) (err error) {
-		done := make(chan error)
+		// Run the below three operations in parallel.
+		errors := 2
+		done := make(chan error, errors)
 		defer func() {
-			if err2 := <-done; err == nil {
-				err = err2
+			for i := 0; i < errors; i++ {
+				if err2 := <-done; err2 != nil {
+					err = err2
+					break // stop after the first error.
+				}
 			}
 		}()
-		// Update worker state, set to launched.
+		// Notify reporter.
+		go func() {
+			switch run.Reporter {
+			case tricium.Reporter_GERRIT:
+				// TOOD(emso): push notification to the Gerrit reporter
+			default:
+				// Do nothing.
+			}
+			done <- nil
+		}()
+		// Update worker state to launched.
 		go func() {
 			w := &track.WorkerInvocation{
 				ID:     workerKey.StringID(),
@@ -77,7 +96,7 @@ func workerLaunched(c context.Context, req *admin.WorkerLaunchedRequest) error {
 			}
 			done <- nil
 		}()
-		// Maybe update analyzer state, set to launched.
+		// Maybe update analyzer state to launched.
 		a := &track.AnalyzerInvocation{
 			ID:     analyzerKey.StringID(),
 			Parent: analyzerKey.Parent(),

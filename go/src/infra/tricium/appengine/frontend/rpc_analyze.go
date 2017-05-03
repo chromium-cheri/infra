@@ -76,6 +76,7 @@ func analyze(c context.Context, req *tricium.AnalyzeRequest, cp config.ProviderA
 		Received: clock.Now(c).UTC(),
 		State:    tricium.State_PENDING,
 		Project:  req.Project,
+		Reporter: req.Reporter,
 	}
 	sr := &track.ServiceRequest{
 		Project: req.Project,
