@@ -402,7 +402,7 @@ def add_many_async(build_request_list):
       logging.info(
           'Build %s for bucket %s was created by %s',
           b.key.id(), b.bucket, identity.to_bytes())
-      metrics.increment(metrics.CREATE_COUNT, b)
+      metrics.on_build_created(b)
       results[i] = (b, None)
 
       r = build_request_list[i]
@@ -800,9 +800,9 @@ def _tag_index_search(
         continue
       result.append(b)
   metrics.TAG_INDEX_SEARCH_SKIPPED_BUILDS.add(
-      skipped_entries, fields={metrics.FIELD_TAG: indexed_tag_key})
+      skipped_entries, fields={'tag': indexed_tag_key})
   metrics.TAG_INDEX_INCONSISTENT_ENTRIES.add(
-      inconsistent_entries, fields={metrics.FIELD_TAG: indexed_tag_key})
+      inconsistent_entries, fields={'tag': indexed_tag_key})
 
   # Return the results.
   next_cursor = None
@@ -921,7 +921,7 @@ def lease(build_id, lease_expiration_date=None):
   if leased:
     logging.info(
         'Build %s was leased by %s', build.key.id(), build.leasee.to_bytes())
-    metrics.increment(metrics.LEASE_COUNT, build)
+    metrics.on_build_leased(build)
   return leased, build
 
 
@@ -996,7 +996,7 @@ def start(build_id, lease_key, url=None):
 
   build = txn()
   logging.info('Build %s was started. URL: %s', build.key.id(), url)
-  metrics.increment(metrics.START_COUNT, build)
+  metrics.on_build_started(build)
   return build
 
 
@@ -1053,7 +1053,7 @@ def heartbeat_async(build_id, lease_key, lease_expiration_date):
     build = yield txn()
   except Exception as ex:
     logging.warning('Heartbeat for build %s failed: %s', build_id, ex)
-    metrics.increment(metrics.HEARTBEAT_COUNT, build, status='FAILURE')
+    metrics.on_heartbeat_failure(build)
     raise
   raise ndb.Return(build)
 
@@ -1131,7 +1131,7 @@ def _complete(
   logging.info(
       'Build %s was completed. Status: %s. Result: %s',
       build.key.id(), build.status, build.result)
-  metrics.increment_complete_count(build)
+  metrics.on_build_completed(build)
   return build
 
 
@@ -1217,7 +1217,7 @@ def cancel(build_id):
   logging.info(
       'Build %s was cancelled by %s', build.key.id(),
       auth.get_current_identity().to_bytes())
-  metrics.increment_complete_count(build)
+  metrics.on_build_completed(build)
   return build
 
 
@@ -1243,7 +1243,7 @@ def _reset_expired_build_async(build_id):
 
   build = yield txn()
   logging.info('Expired build %s was reset', build_id)
-  metrics.increment(metrics.LEASE_EXPIRATION_COUNT, build)
+  metrics.on_build_leased(build)
 
 
 @ndb.transactional_tasklet
@@ -1260,7 +1260,7 @@ def _timeout_async(build_id):
   yield build.put_async()
   logging.info('Build %s: timeout', build_id)
   yield notifications.enqueue_callback_task_if_needed_async(build)
-  metrics.increment_complete_count(build)
+  metrics.on_build_completed(build)
 
 
 def reset_expired_builds():
