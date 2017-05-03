@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "a7e4ff4c_edbf0942",
+        "filename": "go/src/infra/tricium/api/v1/tricium.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2017-05-03T17:18:46Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "bf54e35f_69675bf1",
+      "range": {
+        "startLine": 45,
+        "startChar": 5,
+        "endLine": 45,
+        "endChar": 13
+      },
+      "revId": "2012f9ba14424738801ddb56e540680bba2d0320",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "14578b78_af2960a5",
         "filename": "go/src/infra/tricium/api/v1/tricium.proto",
         "patchSetId": 3
@@ -81,6 +105,24 @@
       "revId": "2012f9ba14424738801ddb56e540680bba2d0320",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c796c1f6_efb391de",
+        "filename": "go/src/infra/tricium/api/v1/tricium.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2017-05-03T17:18:46Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "1516aaf1_505e3457",
+      "revId": "2012f9ba14424738801ddb56e540680bba2d0320",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -154,6 +196,30 @@
       "side": 1,
       "message": "Ah :) thanks! I\u0027ll refactor.",
       "parentUuid": "c188ef9a_6b3fa507",
+      "range": {
+        "startLine": 144,
+        "startChar": 9,
+        "endLine": 144,
+        "endChar": 12
+      },
+      "revId": "2012f9ba14424738801ddb56e540680bba2d0320",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c83b3448_cbacd181",
+        "filename": "go/src/infra/tricium/appengine/tracker/rpc_worker_done.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2017-05-03T17:18:46Z",
+      "side": 1,
+      "message": "Ok waiting for new patchset.",
+      "parentUuid": "c78a20dd_6fb7471a",
       "range": {
         "startLine": 144,
         "startChar": 9,
