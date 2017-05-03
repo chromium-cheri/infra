@@ -806,6 +806,13 @@ class SwarmingTest(testing.AppengineTestCase):
   def test_update_build_success(self):
     cases = [
       {
+        'task_result': None,
+        'status': model.BuildStatus.COMPLETED,
+        'result': model.BuildResult.FAILURE,
+        'failure_reason': model.FailureReason.INFRA_FAILURE,
+      },
+
+      {
         'task_result': {
           'state': 'PENDING',
         },
@@ -888,7 +895,9 @@ class SwarmingTest(testing.AppengineTestCase):
     for case in cases:
       build = model.Build(id=1, bucket='bucket')
       build.put()
-      swarming._update_build(build, case['task_result'])
+      swarming._sync_build_async(
+          build.key.id(), case['task_result']).get_result()
+      build = build.key.get()
       self.assertEqual(build.status, case['status'])
       self.assertEqual(build.result, case.get('result'))
       self.assertEqual(build.failure_reason, case.get('failure_reason'))
@@ -1077,20 +1086,25 @@ class SubNotifyTest(testing.AppengineTestCase):
     with self.assert_bad_message(expect_redelivery=False):
       self.handler.post()
 
-  @mock.patch('swarming.swarming._load_task_result_async', autospec=True)
-  def test_post_without_build_id(self, load_task_result_async):
-    build = model.Build(
-      id=1,
-      bucket='chromium',
-      parameters={
-        'builder_name': 'release'
-      },
-      status=model.BuildStatus.SCHEDULED,
-      swarming_hostname='chromium-swarm.appspot.com',
-      swarming_task_id='deadbeef',
-    )
-    build.put()
+  def test_post_without_task_id(self):
+    self.handler.request = mock.Mock(json={
+      'message': {
+        'attributes': {
+          'auth_token': swarming.TaskToken.generate(),
+        },
+        'data': b64json({
+          'userdata': json.dumps({
+            'build_id': 1,
+            'created_ts': 1448841600000000,
+            'swarming_hostname': 'chromium-swarm.appspot.com',
+          })
+        })
+      }
+    })
+    with self.assert_bad_message(expect_redelivery=False):
+      self.handler.post()
 
+  def test_post_without_build_id(self):
     self.handler.request = mock.Mock(json={
       'message': {
         'attributes': {
@@ -1105,16 +1119,9 @@ class SubNotifyTest(testing.AppengineTestCase):
         })
       }
     })
-    load_task_result_async.return_value = future({
-      'task_id': 'deadbeef',
-      'state': 'COMPLETED',
-    })
 
-    self.handler.post()
-
-    build = build.key.get()
-    self.assertEqual(build.status, model.BuildStatus.COMPLETED)
-    self.assertEqual(build.result, model.BuildResult.SUCCESS)
+    with self.assert_bad_message(expect_redelivery=False):
+      self.handler.post()
 
   def test_post_without_valid_auth_token(self):
     self.handler.request = mock.Mock(json={
@@ -1158,32 +1165,6 @@ class SubNotifyTest(testing.AppengineTestCase):
     with self.assert_bad_message(expect_redelivery=False):
       self.handler.post()
 
-  def test_post_without_build_id_without_build(self):
-    userdata = {
-      'created_ts': 1448841600000000,
-      'swarming_hostname': 'chromium-swarm.appspot.com',
-    }
-    msg_data = {
-      'task_id': 'deadbeef',
-      'userdata': json.dumps(userdata)
-    }
-    self.handler.request = mock.Mock(json={
-      'message': {
-        'attributes': {
-          'auth_token': swarming.TaskToken.generate(),
-        },
-        'data': b64json(msg_data)
-      }
-    })
-    with self.assert_bad_message(expect_redelivery=True):
-      self.handler.post()
-
-    userdata['created_ts'] = 1438841600000000
-    msg_data['userdata'] = json.dumps(userdata)
-    self.handler.request.json['message']['data'] = b64json(msg_data)
-    with self.assert_bad_message(expect_redelivery=False):
-      self.handler.post()
-
   @contextlib.contextmanager
   def assert_bad_message(self, expect_redelivery=False):
     self.handler.bad_message = False
@@ -1204,7 +1185,7 @@ class CronUpdateTest(testing.AppengineTestCase):
       },
       swarming_hostname='chromium-swarm.appsot.com',
       swarming_task_id='deadeef',
-      status=model.BuildStatus.STARTED,
+      status=model.BuildStatus.SCHEDULED,
       lease_key=123,
       lease_expiration_date=utils.utcnow() + datetime.timedelta(minutes=5),
       leasee=auth.Anonymous,
@@ -1212,13 +1193,17 @@ class CronUpdateTest(testing.AppengineTestCase):
     self.build.put()
 
   @mock.patch('swarming.swarming._load_task_result_async', autospec=True)
-  def test_update_build_async(self, load_task_result_async):
+  def test_sync_build_async(self, load_task_result_async):
+    build = self.build
+    cron = swarming.CronUpdateBuilds()
+    sync = lambda: cron.update_build_async(build).get_result()
+
+    self.assertEqual(build.status, model.BuildStatus.SCHEDULED)
     load_task_result_async.return_value = future({
       'state': 'RUNNING',
     })
-
-    build = self.build
-    swarming.CronUpdateBuilds().update_build_async(build).get_result()
+    sync()
+    sync()
     build = build.key.get()
     self.assertEqual(build.status, model.BuildStatus.STARTED)
     self.assertIsNotNone(build.lease_key)
@@ -1227,8 +1212,8 @@ class CronUpdateTest(testing.AppengineTestCase):
     load_task_result_async.return_value = future({
       'state': 'COMPLETED',
     })
-
-    swarming.CronUpdateBuilds().update_build_async(build).get_result()
+    sync()
+    sync()
     build = build.key.get()
     self.assertEqual(build.status, model.BuildStatus.COMPLETED)
     self.assertEqual(build.result, model.BuildResult.SUCCESS)
@@ -1236,7 +1221,7 @@ class CronUpdateTest(testing.AppengineTestCase):
     self.assertIsNotNone(build.complete_time)
 
   @mock.patch('swarming.swarming._load_task_result_async', autospec=True)
-  def test_update_build_async_no_task(self, load_task_result_async):
+  def test_sync_build_async_no_task(self, load_task_result_async):
     load_task_result_async.return_value = future(None)
 
     build = self.build
