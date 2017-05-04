@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "890484ca_323b724f",
+        "filename": "recipes/recipes/third_party_packages.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2017-05-04T04:48:15Z",
+      "side": 1,
+      "message": "We currently have both anyway; I\u0027m trying to aim for correctness first.\n\nThat said, running post-install.bat has different behaviors depending on the system architecture I think.",
+      "parentUuid": "9bbad2af_d7e84263",
+      "range": {
+        "startLine": 226,
+        "startChar": 34,
+        "endLine": 226,
+        "endChar": 51
+      },
+      "revId": "26be52c5bc766f09c90879fd69de33ed3348dc11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "21b6e98e_52fa4c66",
         "filename": "recipes/recipes/third_party_packages.resources/profile.d.python.sh",
         "patchSetId": 1
