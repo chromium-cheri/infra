@@ -31,8 +31,10 @@ GIT_REPO_URL = (
 GIT_PACKAGE_PREFIX = 'infra/git/'
 # A regex for a name of the release asset to package, available at
 # https://github.com/git-for-windows/git/releases
-GIT_FOR_WINDOWS_ASSET_RE = re.compile(
-    r'^PortableGit-(\d+(\.\d+)*)-32-bit\.7z\.exe$')
+GIT_FOR_WINDOWS_ASSET_RES = {
+  32: re.compile(r'^PortableGit-(\d+(\.\d+)*)-32-bit\.7z\.exe$'),
+  64: re.compile(r'^PortableGit-(\d+(\.\d+)*)-64-bit\.7z\.exe$'),
+}
 
 
 def RunSteps(api):
@@ -178,6 +180,30 @@ def PackageGitForWindows(api, workdir):
       # BUG: https://github.com/git-for-windows/git/issues/1147
       ok_ret=(1,))
 
+    # Change the package gitconfig defaults to match what chromium expects, and
+    # enable various performance tweaks.
+    settings = [
+      ('core.autocrlf', 'false'),
+      ('core.filemode', 'false'),
+      ('core.preloadindex', 'true'),
+      ('core.fscache', 'true'),
+    ]
+    # e.g. mingw32/etc/gitconfig
+    unpacked_gitconfig = package_dir.join(
+      'mingw%d' % api.platform.bits, 'etc', 'gitconfig')
+    for setting, value in settings:
+      api.git(
+        'config',
+        '-f', unpacked_gitconfig,
+        setting, value,
+        name='tweak %s' % setting,
+      )
+
+    api.file.copy(
+      'install etc/profile.d/python.sh',
+      api.resource('profile.d.python.sh'),
+      package_dir.join('etc', 'profile.d', 'python.sh'))
+
   CreatePackage(api, package_name, workdir, package_dir, version)
 
 
@@ -197,7 +223,7 @@ def GetLatestGitForWindowsRelease(api):
   asset = None
   version = None
   for a in latest_release['assets']:
-    m = GIT_FOR_WINDOWS_ASSET_RE.match(str(a['name']))
+    m = GIT_FOR_WINDOWS_ASSET_RES[api.platform.bits].match(str(a['name']))
     if not m:
       continue
     if asset is not None:  # pragma: no cover

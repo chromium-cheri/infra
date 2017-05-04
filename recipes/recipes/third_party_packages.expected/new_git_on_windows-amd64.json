@@ -80,7 +80,7 @@
       "python",
       "-u",
       "RECIPE_MODULE[depot_tools::url]\\resources\\pycurl.py",
-      "https://api.github.com/repos/git-for-windows/git/releases/assets/3580732",
+      "https://api.github.com/repos/git-for-windows/git/releases/assets/3580733",
       "--outfile",
       "[START_DIR]\\git\\archive.sfx",
       "--headers-json",
@@ -141,6 +141,99 @@
     ],
     "cwd": "[START_DIR]\\git\\package",
     "name": "git.post-install",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@1@@@"
+    ]
+  },
+  {
+    "cmd": [
+      "python",
+      "-u",
+      "RECIPE_PACKAGE_REPO[depot_tools]\\bootstrap\\win\\git_bootstrap.py",
+      "--verbose"
+    ],
+    "cwd": "RECIPE_PACKAGE_REPO[depot_tools]",
+    "infra_step": true,
+    "name": "git.ensure git tooling on windows",
+    "timeout": 300,
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@1@@@"
+    ]
+  },
+  {
+    "cmd": [
+      "RECIPE_PACKAGE_REPO[depot_tools]\\git.bat",
+      "config",
+      "-f",
+      "[START_DIR]\\git\\package\\mingw64\\etc\\gitconfig",
+      "core.autocrlf",
+      "false"
+    ],
+    "cwd": "[START_DIR]\\git\\package",
+    "infra_step": true,
+    "name": "git.tweak core.autocrlf",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@1@@@"
+    ]
+  },
+  {
+    "cmd": [
+      "RECIPE_PACKAGE_REPO[depot_tools]\\git.bat",
+      "config",
+      "-f",
+      "[START_DIR]\\git\\package\\mingw64\\etc\\gitconfig",
+      "core.filemode",
+      "false"
+    ],
+    "cwd": "[START_DIR]\\git\\package",
+    "infra_step": true,
+    "name": "git.tweak core.filemode",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@1@@@"
+    ]
+  },
+  {
+    "cmd": [
+      "RECIPE_PACKAGE_REPO[depot_tools]\\git.bat",
+      "config",
+      "-f",
+      "[START_DIR]\\git\\package\\mingw64\\etc\\gitconfig",
+      "core.preloadindex",
+      "true"
+    ],
+    "cwd": "[START_DIR]\\git\\package",
+    "infra_step": true,
+    "name": "git.tweak core.preloadindex",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@1@@@"
+    ]
+  },
+  {
+    "cmd": [
+      "RECIPE_PACKAGE_REPO[depot_tools]\\git.bat",
+      "config",
+      "-f",
+      "[START_DIR]\\git\\package\\mingw64\\etc\\gitconfig",
+      "core.fscache",
+      "true"
+    ],
+    "cwd": "[START_DIR]\\git\\package",
+    "infra_step": true,
+    "name": "git.tweak core.fscache",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@1@@@"
+    ]
+  },
+  {
+    "cmd": [
+      "python",
+      "-u",
+      "\nimport shutil\nimport sys\nshutil.copy(sys.argv[1], sys.argv[2])\n",
+      "RECIPE[infra::third_party_packages].resources\\profile.d.python.sh",
+      "[START_DIR]\\git\\package\\etc\\profile.d\\python.sh"
+    ],
+    "cwd": "[START_DIR]\\git\\package",
+    "name": "git.install etc/profile.d/python.sh",
     "~followup_annotations": [
       "@@@STEP_NEST_LEVEL@1@@@"
     ]
