@@ -19,6 +19,23 @@
     },
     {
       "key": {
+        "uuid": "c74c3698_cd003f78",
+        "filename": "recipes/recipes/third_party_packages.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-05-04T06:58:42Z",
+      "side": 1,
+      "message": "this seems unnecessary\nhttps://git.kernel.org/pub/scm/git/git.git/tree/Documentation/RelNotes/2.1.0.txt says it is default\nbut i am not sure about windows :/",
+      "revId": "26be52c5bc766f09c90879fd69de33ed3348dc11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "22b3051c_0413d026",
         "filename": "recipes/recipes/third_party_packages.py",
         "patchSetId": 1
