@@ -45,6 +45,30 @@
       "revId": "25e5c1e8dafe67d1ddd5df2f5329f4376fb349c3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "05ccb8ca_9ed9bb28",
+        "filename": "appengine/findit/infra_api_clients/codereview/codereview.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-05-04T18:18:42Z",
+      "side": 1,
+      "message": "Done. If other flags are upper class only, we should do the same?",
+      "parentUuid": "77892116_a52c52ec",
+      "range": {
+        "startLine": 15,
+        "startChar": 17,
+        "endLine": 15,
+        "endChar": 24
+      },
+      "revId": "25e5c1e8dafe67d1ddd5df2f5329f4376fb349c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
