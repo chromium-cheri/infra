@@ -201,24 +201,33 @@ func readUptime() (time.Duration, error) {
 	return time.Duration(uptime * float64(time.Second)), nil
 }
 
-func getUptime(requestQueue chan<- chan<- uptimeResult, timeoutPeriod time.Duration) (time.Duration, error) {
+// Stats the staleness file and returns the time since last modified.
+func readStaleness(pathToStalenessFile string) (time.Duration, error) {
+	stats, err := os.Stat(pathToStalenessFile)
+	if err != nil {
+		return 0, fmt.Errorf("unable to stat %s: %s", pathToStalenessFile, err.Error())
+	}
+	return time.Since(stats.ModTime()), nil
+}
+
+func dispatchRequest(requestQueue chan<- chan<- uptimeResult, timeoutPeriod time.Duration) (time.Duration, error) {
 	request := make(chan uptimeResult, 1)
 	defer close(request)
 
-	timer := time.NewTimer(timeoutPeriod)
-	defer timer.Stop()
+	ctx, cancelFunc := context.WithTimeout(context.Background(), timeoutPeriod)
+	defer cancelFunc()
 
 	select {
 	case requestQueue <- request:
 		break
-	case <-timer.C:
+	case <-ctx.Done():
 		return 0, errTimeout
 	}
 
 	select {
 	case resp := <-request:
 		return resp.Uptime, resp.Err
-	case <-timer.C:
+	case <-ctx.Done():
 		return 0, errTimeout
 	}
 }
@@ -242,22 +251,46 @@ func realMain() int {
 	godaemon.MakeDaemon(&godaemon.DaemonAttr{})
 
 	maxUptimeFlag := flag.Int("max-uptime", 120, "Maximum uptime in minutes before a reboot is triggered.")
+	maxStalenessFlag := flag.Int("max-staleness", 120, "Maximum time since the staleness-file was last modified in minutes before a reboot is triggered.")
+	stalenessFile := flag.String("staleness-file", "", "Path to staleness file.")
 	flag.Parse()
 
-	requestQueue := make(chan chan<- uptimeResult)
+	uptimeRequestQueue := make(chan chan<- uptimeResult)
+	stalenessRequestQueue := make(chan chan<- uptimeResult)
 	go func() {
-		for request := range requestQueue {
-			uptime, err := readUptime()
-			request <- uptimeResult{Uptime: uptime, Err: err}
+		for {
+			select {
+			case request := <-uptimeRequestQueue:
+				uptime, err := readUptime()
+				request <- uptimeResult{Uptime: uptime, Err: err}
+			case request := <-stalenessRequestQueue:
+				staleness, err := readStaleness(*stalenessFile)
+				request <- uptimeResult{Uptime: staleness, Err: err}
+			}
 		}
 	}()
-	defer close(requestQueue)
+	defer close(uptimeRequestQueue)
+	defer close(stalenessRequestQueue)
 
 	maxUptime := time.Duration(*maxUptimeFlag) * time.Minute
+	maxStaleness := time.Duration(*maxStalenessFlag) * time.Minute
 	consecutiveTimeouts := 0
 	const maxTimeouts = 5
 	for {
-		uptime, err := getUptime(requestQueue, 5*time.Second)
+		var staleness, uptime time.Duration
+		var err error
+		var useUptime = true
+		if *stalenessFile != "" {
+			staleness, err = dispatchRequest(stalenessRequestQueue, 5*time.Second)
+			if err == nil {
+				useUptime = false
+			} else {
+				logcatLog(logWarning, "Failed to read staleness file. Falling back to uptime: %s", err.Error())
+				uptime, err = dispatchRequest(uptimeRequestQueue, 5*time.Second)
+			}
+		} else {
+			uptime, err = dispatchRequest(uptimeRequestQueue, 5*time.Second)
+		}
 		switch err {
 		case nil:
 			consecutiveTimeouts = 0
@@ -277,14 +310,27 @@ func realMain() int {
 			continue
 		}
 
-		if uptime > maxUptime {
-			logcatLog(logInfo, "Max uptime exceeded: (%s > %s)\n", uptime, maxUptime)
-			break
+		var sleepDuration time.Duration
+		if useUptime {
+			if uptime > maxUptime {
+				logcatLog(logInfo, "Max uptime exceeded: (%s > %s)\n", uptime, maxUptime)
+				break
+			} else {
+				logcatLog(logInfo, "No need to reboot, uptime < max_uptime: (%s < %s)\n", uptime, maxUptime)
+				sleepDuration = maxUptime - uptime
+			}
+		} else {
+			if staleness > maxStaleness {
+				logcatLog(logInfo, "Max staleness exceeded: (%s > %s)\n", staleness, maxStaleness)
+				break
+			} else {
+				logcatLog(logInfo, "No need to reboot, staleness < max_staleness: (%s < %s)\n", staleness, maxStaleness)
+				sleepDuration = maxStaleness - staleness
+			}
 		}
-		logcatLog(logInfo, "No need to reboot, uptime < max_uptime: (%s < %s)\n", uptime, maxUptime)
 		// Add an additional second to the sleep to ensure it doesn't
 		// sleep several times in less than a second.
-		time.Sleep(maxUptime - uptime + time.Second)
+		time.Sleep(sleepDuration + time.Second)
 	}
 	// Try to dump state of the device to a file before rebooting for later
 	// investigation. Do so within a timeout to avoid blocking the reboot.
