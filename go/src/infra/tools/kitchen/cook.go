@@ -77,12 +77,18 @@ var cmdCook = &subcommands.Command{
 			"Python path to include. Can be specified multiple times.")
 
 		fs.Var(
-			&c.PrefixPathENV,
-			"prefix-path-env",
+			&c.AddPathENV,
+			"add-path-env",
 			"Add this forward-slash-delimited filesystem path to the beginning of the PATH "+
 				"environment. The path value will be made absolute relative to the current working directory. "+
 				"Can be specified multiple times, in which case values will appear at the beginning "+
 				"of PATH in the order that they are supplied.")
+
+		fs.Var(
+			&c.PrefixPathENV,
+			"prefix-path-env",
+			"Like -add-path-env, but additionally passed to the recipe engine as a property that "+
+				"instructs it to prepend this to the PATH of all executed commands.")
 
 		fs.StringVar(
 			&c.CheckoutDir,
@@ -144,6 +150,7 @@ type cookRun struct {
 	Properties     string
 	PropertiesFile string
 	PythonPaths    stringlistflag.Flag
+	AddPathENV     stringlistflag.Flag
 	PrefixPathENV  stringlistflag.Flag
 	CacheDir       string
 	TempDir        string
@@ -233,6 +240,11 @@ func (c *cookRun) normalizeFlags(env environ.Env) error {
 		return err
 	}
 
+	// Normalize c.AddPathENV
+	if err := normalizePathSlice(&c.AddPathENV); err != nil {
+		return err
+	}
+
 	// Normalize c.PrefixPathENV
 	if err := normalizePathSlice(&c.PrefixPathENV); err != nil {
 		return err
@@ -307,6 +319,23 @@ func (c *cookRun) ensureAndRunRecipe(ctx context.Context, env environ.Env) (reci
 	return 0, fmt.Errorf("failed to run recipe: %s", err)
 }
 
+// stepModuleProperties are constructed properties for the "recipe_engine/step"
+// recipe module.
+type stepModuleProperties struct {
+	PrefixPATH []string `json:"prefix_path,omitempty"`
+}
+
+// stepModuleProperties returns properties for the "recipe_engine/step" module.
+func (c *cookRun) stepModuleProperties() *stepModuleProperties {
+	if len(c.PrefixPathENV) == 0 {
+		return nil
+	}
+
+	return &stepModuleProperties{
+		PrefixPATH: []string(c.PrefixPathENV),
+	}
+}
+
 // pathModuleProperties returns properties for the "recipe_engine/path" module.
 func (c *cookRun) pathModuleProperties() (map[string]string, error) {
 	recipeTempDir := filepath.Join(c.TempDir, "rt")
@@ -349,6 +378,7 @@ func (c *cookRun) prepareProperties(env environ.Env) (map[string]interface{}, er
 	// Reject reserved properties.
 	rejectProperties := []string{
 		"$recipe_engine/path",
+		"$recipe_engine/step",
 		"bot_id",
 		// not specifying path_config means that all paths must be passed
 		// explicitly. We do that below.
@@ -366,6 +396,10 @@ func (c *cookRun) prepareProperties(env environ.Env) (map[string]interface{}, er
 		return nil, err
 	}
 	props["$recipe_engine/path"] = pathProps
+
+	if p := c.stepModuleProperties(); p != nil {
+		props["$recipe_engine/step"] = p
+	}
 
 	// Use "generic" infra path config. See
 	// https://chromium.googlesource.com/chromium/tools/depot_tools/+/master/recipes/recipe_modules/infra_paths/
@@ -504,7 +538,12 @@ func (c *cookRun) updateEnv(env environ.Env) {
 		env.Set(key, strings.Join(all, string(os.PathListSeparator)))
 	}
 
-	addPaths("PATH", c.PrefixPathENV)
+	// Combine PrefixPathENV and AddPathENV and write it to PATH.
+	allPATH := make([]string, 0, len(c.PrefixPathENV)+len(c.AddPathENV))
+	allPATH = append(allPATH, c.PrefixPathENV...)
+	allPATH = append(allPATH, c.AddPathENV...)
+	addPaths("PATH", allPATH)
+
 	addPaths("PYTHONPATH", c.PythonPaths)
 
 	// Tell subprocesses to use Kitchen's temp dir.
