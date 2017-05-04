@@ -47,19 +47,20 @@ class HotlistView(template_helpers.PBProxy):
 
     self.visible = permissions.CanViewHotlist(
         user_auth.effective_ids, hotlist_pb)
-    if not self.visible:
-      return
 
     self.access_is_private = ezt.boolean(hotlist_pb.is_private)
     owner_id = hotlist_pb.owner_ids[0]  # only one owner allowed
     owner = users_by_id[owner_id]
-    if owner.obscure_email:
+    if owner.obscure_email or not self.visible:
       self.url = (
           '/u/%d/hotlists/%s' % (owner_id, hotlist_pb.name))
     else:
       self.url = (
           '/u/%s/hotlists/%s' % (
               owner.email, hotlist_pb.name))
+
+    if not self.visible:
+      return
 
     self.role_name = ''
     if viewed_user_id in hotlist_pb.owner_ids:
