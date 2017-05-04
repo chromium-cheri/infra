@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "a5778540_a3ebed52",
+        "filename": "go/src/infra/tools/device_watchdog/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 1170419
+      },
+      "writtenOn": "2017-05-04T02:44:39Z",
+      "side": 1,
+      "message": "\u003e You have two paths here that do much the same thing. This sounds like the job for an interface.\n\u003e \n\u003e type uptimeChecker interface {\n\u003e   name() string\n\u003e   timeout() time.Duration\n\u003e   max() time.Duration\n\u003e   probe() (time.Duration, error)\n\u003e }\n\u003e \n\u003e type systemUptimeChecker struct{\n\u003e   maxValue time.Duration\n\u003e }\n\u003e \n\u003e ...\n\u003e \n\u003e type stalenessUptimeChecker struct {\n\u003e   path string\n\u003e   maxValue time.Duration\n\u003e }\n\u003e \n\u003e func (uc *stalenessUptimeChecker) name() string { return \"staleness\" }\n\u003e func (uc *stalenessUptimeChecker) timeout() time.Duration { return 5 * time.Second }\n\u003e func (uc *stalenessUptimeChecker) max() time.Duration { return uc.maxValue }\n\u003e \n\u003e func (uc *stalenessUptimeChecker) probe() (time.Duration, error) {\n\u003e   // Contents of readStaleness, using \"uc.path\".\n\u003e }\n\u003e \n\u003e ////////\n\u003e \n\u003e Now, below, you can pick your checker and use the same queue.\n\u003e \n\u003e for {\n\u003e   var uc uptimeChecker \u003d systemUptimeChecker{maxUptime}\n\u003e   if *stalenessFile !\u003d \"\" {\n\u003e     // check..\n\u003e     uc \u003d \u0026stalenessUptimeChecker{*stalenessFile, maxStaleness}\n\u003e   }\n\u003e \n\u003e   uptime, err :\u003d dispatchRequest(uc)\n\u003e   ...\n\u003e }\n\u003e \n\u003e /////////\n\nI need to fallback to checking uptime if checking staleness fails. So I need to determine what type of checker I\u0027m using when checking, which makes treating them as a unified interface rather pointless.\n\n\u003e I\u0027d also recommend consolidating your goroutine and \"dispatchRequest\". Since you\u0027re using Contexts elsewhere, you can get rid of your timer, too! Delete \"errTimeout\" and use \"context.DeadlineExceeded\" instead.\n\u003e \n\u003e func dispatchRequest(uc uptimeChecker) (time.Duration, error) {\n\u003e   resultC :\u003d make(chan *uptimeResult, 1)\n\u003e \n\u003e   ctx, cancelFunc :\u003d context.WithTimeout(context.Background(), uc.timeout())\n\u003e   defer cancelFunc()\n\u003e \n\u003e   go func() {\n\u003e     v, err :\u003d uc.probe()\n\u003e     resultC \u003c- \u0026uptimeResult{v, err}\n\u003e   }()\n\u003e \n\u003e   switch {\n\u003e   case resp :\u003d \u003c-resultC:\n\u003e     return resp.Uptime, resp.Err\n\u003e   case \u003c-ctx.Done():\n\u003e     return 0, ctx.Err()\n\u003e   }\n\u003e }\n\u003e \n\u003e Note that this will remove your ability to enqueue multiple requests at the same time, but since you can only process one at a time and your \"for\" loop already blocks on a response, I don\u0027t think this is a big deal.\n\nDone, but I need to determine if it was a timeout or not when dispatchRequest returns an error.",
+      "parentUuid": "dc984fa6_a87fe9d7",
+      "range": {
+        "startLine": 263,
+        "startChar": 3,
+        "endLine": 263,
+        "endChar": 39
+      },
+      "revId": "18665056e6d0c5ef8fc2d53fe605a8000bf8a361",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b4b20bfd_97581ef5",
         "filename": "go/src/infra/tools/device_watchdog/main.go",
         "patchSetId": 1
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "54012151_9142b7c8",
+        "filename": "go/src/infra/tools/device_watchdog/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 1170419
+      },
+      "writtenOn": "2017-05-04T02:44:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b4b20bfd_97581ef5",
+      "range": {
+        "startLine": 280,
+        "startChar": 6,
+        "endLine": 280,
+        "endChar": 15
+      },
+      "revId": "18665056e6d0c5ef8fc2d53fe605a8000bf8a361",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9794f3b1_d3ad3c0b",
         "filename": "go/src/infra/tools/device_watchdog/main.go",
         "patchSetId": 1
@@ -59,6 +107,30 @@
       "writtenOn": "2017-05-04T01:12:40Z",
       "side": 1,
       "message": "If you go with my scheme above, you can make this a single:\n\nif uptime \u003e uc.max() {\n  logcatLog(loginfo, \"Max %s exceeded: (%s \u003e %s)\\n\", uc.name(), uptime, uc.max())\n} else {\n  ...\n}",
+      "range": {
+        "startLine": 316,
+        "startChar": 6,
+        "endLine": 316,
+        "endChar": 12
+      },
+      "revId": "18665056e6d0c5ef8fc2d53fe605a8000bf8a361",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9a00b40a_2b04e7f5",
+        "filename": "go/src/infra/tools/device_watchdog/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 316,
+      "author": {
+        "id": 1170419
+      },
+      "writtenOn": "2017-05-04T02:44:39Z",
+      "side": 1,
+      "message": "This would prevent me from adding other non uptime-related checks, which I may do in the future. Easier to enumerate them than try to conjure an interface that satisfies them all.",
+      "parentUuid": "9794f3b1_d3ad3c0b",
       "range": {
         "startLine": 316,
         "startChar": 6,
