@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6c870c02_ef59c7cc",
+        "filename": "appengine/findit/waterfall/flake/recursive_flake_pipeline.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 630,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-05-04T16:38:12Z",
+      "side": 1,
+      "message": "Should be be part of the UpdateFlakeBugPipeline to make the decision whether to update or not?",
+      "range": {
+        "startLine": 629,
+        "startChar": 11,
+        "endLine": 630,
+        "endChar": 50
+      },
+      "revId": "77f4b0ef92c348b95c0cf60c85e909f1a4b418ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "378bcc38_4dbb8a1a",
+        "filename": "appengine/findit/waterfall/flake/update_flake_bug_pipeline.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-05-04T16:38:12Z",
+      "side": 1,
+      "message": "It might be fine to update each time, but later we might want an aggregated view of results to avoid spamming the bug.",
+      "range": {
+        "startLine": 147,
+        "startChar": 4,
+        "endLine": 149,
+        "endChar": 56
+      },
+      "revId": "77f4b0ef92c348b95c0cf60c85e909f1a4b418ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
