@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c14ee954_7143f4dc",
+        "filename": "go/src/infra/libs/testexpectations/expectations.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2017-05-04T16:00:16Z",
+      "side": 1,
+      "message": "Doing ~10 fetches from gitiles seems like an ideal case for Go\u0027s renowned asynchronicity.",
+      "range": {
+        "startLine": 51,
+        "startChar": 1,
+        "endLine": 51,
+        "endChar": 47
+      },
+      "revId": "9d2dda7c2c69e65ed91e4e1f3acc4dbeda6fddca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8748614b_80b48dc1",
+        "filename": "go/src/infra/libs/testexpectations/expectations.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2017-05-04T16:00:16Z",
+      "side": 1,
+      "message": "Why isn\u0027t this included in the statement object returned by Parse()?",
+      "range": {
+        "startLine": 67,
+        "startChar": 3,
+        "endLine": 67,
+        "endChar": 23
+      },
+      "revId": "9d2dda7c2c69e65ed91e4e1f3acc4dbeda6fddca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bc7bd94f_873a9e29",
+        "filename": "go/src/infra/libs/testexpectations/expectations.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2017-05-04T16:00:16Z",
+      "side": 1,
+      "message": "Would it be worth allocating stmts to have the same capacity as lines, so go never has to reallocate in the middle of an append?",
+      "range": {
+        "startLine": 68,
+        "startChar": 3,
+        "endLine": 68,
+        "endChar": 30
+      },
+      "revId": "9d2dda7c2c69e65ed91e4e1f3acc4dbeda6fddca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8b6ec9a6_30df7363",
+        "filename": "go/src/infra/libs/testexpectations/expectations.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2017-05-04T16:00:16Z",
+      "side": 1,
+      "message": "Pre-calculating the files that mention the test makes this take twice as long as it would if you modified expectations in place as you iterated through files the first time.",
+      "range": {
+        "startLine": 84,
+        "startChar": 1,
+        "endLine": 84,
+        "endChar": 41
+      },
+      "revId": "9d2dda7c2c69e65ed91e4e1f3acc4dbeda6fddca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ab68a4c5_65d2dc30",
+        "filename": "go/src/infra/libs/testexpectations/expectations.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2017-05-04T16:00:16Z",
+      "side": 1,
+      "message": "Might be worth considering storing an actual dirty bit on the File object.",
+      "range": {
+        "startLine": 116,
+        "startChar": 3,
+        "endLine": 116,
+        "endChar": 55
+      },
+      "revId": "9d2dda7c2c69e65ed91e4e1f3acc4dbeda6fddca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
