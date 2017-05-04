@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "207c3e1e_9d35a53d",
+        "filename": "appengine/findit/handlers/build_failure.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 362,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-05-04T21:14:16Z",
+      "side": 1,
+      "message": "Only triage part needs user email, right? Should we limit to triage_suspected_cl?",
+      "revId": "0fbf17b46a08e0d2e7c02cf13143404baa8cffce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "38e48e52_dd59222d",
+        "filename": "appengine/findit/templates/build_failure.html",
+        "patchSetId": 1
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-05-04T21:14:16Z",
+      "side": 1,
+      "message": "nit: maybe reword to: Your feedback (and email) has been recorded. Thank you!",
+      "range": {
+        "startLine": 177,
+        "startChar": 67,
+        "endLine": 177,
+        "endChar": 0
+      },
+      "revId": "0fbf17b46a08e0d2e7c02cf13143404baa8cffce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b298ecaf_493f4505",
+        "filename": "appengine/findit/templates/flake/result.html",
+        "patchSetId": 1
+      },
+      "lineNbr": 431,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-05-04T21:14:16Z",
+      "side": 1,
+      "message": "Nit: same here. maybe reword to: Your feedback (and email) has been recorded. Thank you!",
+      "revId": "0fbf17b46a08e0d2e7c02cf13143404baa8cffce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
