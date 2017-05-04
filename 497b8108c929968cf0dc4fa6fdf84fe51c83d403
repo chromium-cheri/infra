@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "2b7432c6_d52fddca",
+        "filename": "appengine/findit/templates/build_failure.html",
+        "patchSetId": 3
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-05-04T18:06:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d14d45d5_53023064",
+      "revId": "497b8108c929968cf0dc4fa6fdf84fe51c83d403",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e9f8a7b1_2b9c3725",
         "filename": "appengine/findit/templates/build_failure.html",
         "patchSetId": 3
@@ -33,6 +51,24 @@
       "revId": "497b8108c929968cf0dc4fa6fdf84fe51c83d403",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bb3b26c6_8168c774",
+        "filename": "appengine/findit/templates/build_failure.html",
+        "patchSetId": 3
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-05-04T18:06:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e9f8a7b1_2b9c3725",
+      "revId": "497b8108c929968cf0dc4fa6fdf84fe51c83d403",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -56,6 +92,30 @@
       "revId": "497b8108c929968cf0dc4fa6fdf84fe51c83d403",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9b9542ce_d26bec6d",
+        "filename": "appengine/findit/templates/build_failure.html",
+        "patchSetId": 3
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-05-04T18:06:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d334a84e_60afa336",
+      "range": {
+        "startLine": 203,
+        "startChar": 63,
+        "endLine": 203,
+        "endChar": 70
+      },
+      "revId": "497b8108c929968cf0dc4fa6fdf84fe51c83d403",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
