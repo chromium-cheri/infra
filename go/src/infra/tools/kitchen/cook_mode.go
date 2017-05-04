@@ -10,7 +10,6 @@ import (
 
 	"github.com/luci/luci-go/common/flag/flagenum"
 	"github.com/luci/luci-go/common/system/environ"
-	"github.com/luci/luci-go/swarming/tasktemplate"
 )
 
 type cookModeFlag struct {
@@ -38,14 +37,13 @@ func (m *cookModeFlag) Set(v string) error {
 }
 
 const (
-	// PropertyBotId must be added by cookMode.addProperties.
-	PropertyBotId = "bot_id"
+	// PropertyBotID must be added by cookMode.addProperties.
+	PropertyBotID = "bot_id"
 )
 
 // cookMode integrates environment-specific behaviors into Kitchen's "cook"
 // command.
 type cookMode interface {
-	fillTemplateParams(env environ.Env, params *tasktemplate.Params) error
 	needsIOKeepAlive() bool
 	alwaysForwardAnnotations() bool
 
@@ -59,42 +57,25 @@ type cookMode interface {
 
 type swarmingCookMode struct{}
 
-func (m swarmingCookMode) readSwarmingEnv(env environ.Env) (botId, runId string, err error) {
-	var ok bool
-	botId, ok = env.Get("SWARMING_BOT_ID")
-	if !ok {
-		err = inputError("no Swarming bot ID in $SWARMING_BOT_ID")
-		return
-	}
-
-	if runId, ok = env.Get("SWARMING_TASK_ID"); !ok {
-		err = inputError("no Swarming run ID in $SWARMING_TASK_ID")
-		return
-	}
-	return
-}
-
-func (m swarmingCookMode) fillTemplateParams(env environ.Env, params *tasktemplate.Params) error {
-	_, runId, err := m.readSwarmingEnv(env)
-	if err != nil {
-		return err
-	}
-	params.SwarmingRunID = runId
-	return nil
-}
-
 func (m swarmingCookMode) needsIOKeepAlive() bool         { return false }
 func (m swarmingCookMode) alwaysForwardAnnotations() bool { return false }
 
 func (m swarmingCookMode) addProperties(props map[string]interface{}, env environ.Env) error {
-	botId, runId, err := m.readSwarmingEnv(env)
-	if err != nil {
-		return err
+	botID, ok := env.Get("SWARMING_BOT_ID")
+	if !ok {
+		return inputError("no Swarming bot ID in $SWARMING_BOT_ID")
 	}
-	props[PropertyBotId] = botId
-	props["swarming_run_id"] = runId
+
+	runID, ok := env.Get("SWARMING_TASK_ID")
+	if !ok {
+		return inputError("no Swarming run ID in $SWARMING_TASK_ID")
+	}
+
+	props[PropertyBotID] = botID
+	props["swarming_run_id"] = runID
 	return nil
 }
+
 func (m swarmingCookMode) shouldEmitLogDogLinks() bool { return false }
 func (m swarmingCookMode) onlyLogDog() bool            { return true }
 func (m swarmingCookMode) addLogDogGlobalTags(tags map[string]string, props map[string]interface{},
@@ -119,10 +100,6 @@ func (m swarmingCookMode) addLogDogGlobalTags(tags map[string]string, props map[
 
 type buildBotCookMode struct{}
 
-func (m buildBotCookMode) fillTemplateParams(env environ.Env, params *tasktemplate.Params) error {
-	return nil
-}
-
 func (m buildBotCookMode) needsIOKeepAlive() bool         { return true }
 func (m buildBotCookMode) alwaysForwardAnnotations() bool { return true }
 
@@ -131,7 +108,7 @@ func (m buildBotCookMode) addProperties(props map[string]interface{}, env enviro
 	if !ok {
 		return inputError("no slave name in $BUILDBOT_SLAVENAME")
 	}
-	props[PropertyBotId] = botID
+	props[PropertyBotID] = botID
 	return nil
 }
 

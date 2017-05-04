@@ -33,7 +33,6 @@ import (
 	"github.com/luci/luci-go/logdog/client/butler/streamserver/localclient"
 	"github.com/luci/luci-go/logdog/client/butlerlib/streamproto"
 	"github.com/luci/luci-go/logdog/common/types"
-	"github.com/luci/luci-go/swarming/tasktemplate"
 )
 
 const (
@@ -129,21 +128,10 @@ func (p *cookLogDogParams) setupAndValidate(mode cookMode, env environ.Env) erro
 		return inputError("-logdog-debug-out-file requires -logdog-annotation-url")
 	}
 
-	// Resolve templating parameters.
-	var params tasktemplate.Params
-	if err := mode.fillTemplateParams(env, &params); err != nil {
-		return errors.Annotate(err).Reason("failed to populate template parameters").Err()
-	}
-
-	// Parse/resolve annotation URL.
-	annotationURL, err := params.Resolve(p.annotationURL)
-	if err != nil {
-		return errors.Annotate(err).Reason("failed to resolve LogDog annotation URL (-logdog-annotation-url)").
-			D("value", p.annotationURL).
-			Err()
-	}
-	if p.annotationAddr, err = types.ParseURL(annotationURL); err != nil {
-		return inputError("invalid LogDog annotation URL (-logdog-annotation-url) %q: %s", annotationURL, err)
+	// Parse annotation URL.
+	var err error
+	if p.annotationAddr, err = types.ParseURL(p.annotationURL); err != nil {
+		return inputError("invalid LogDog annotation URL (-logdog-annotation-url) %q: %s", p.annotationURL, err)
 	}
 
 	return nil

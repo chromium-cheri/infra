@@ -381,9 +381,9 @@ func (c *cookRun) prepareProperties(env environ.Env) (map[string]interface{}, er
 	if err := c.mode.addProperties(props, env); err != nil {
 		return nil, errors.Annotate(err).Reason("chosen mode could not add properties").Err()
 	}
-	if _, ok := props[PropertyBotId]; !ok {
+	if _, ok := props[PropertyBotID]; !ok {
 		return nil, errors.Reason("chosen mode didn't add %(p)s property").
-			D("p", PropertyBotId).
+			D("p", PropertyBotID).
 			Err()
 	}
 
