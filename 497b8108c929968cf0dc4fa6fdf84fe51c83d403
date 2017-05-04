@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d14d45d5_53023064",
+        "filename": "appengine/findit/templates/build_failure.html",
+        "patchSetId": 3
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-05-04T16:24:55Z",
+      "side": 1,
+      "message": "nit: hidden?",
+      "revId": "497b8108c929968cf0dc4fa6fdf84fe51c83d403",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e9f8a7b1_2b9c3725",
+        "filename": "appengine/findit/templates/build_failure.html",
+        "patchSetId": 3
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-05-04T16:24:55Z",
+      "side": 1,
+      "message": "nit: Please refresh the page and try again",
+      "revId": "497b8108c929968cf0dc4fa6fdf84fe51c83d403",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d334a84e_60afa336",
+        "filename": "appengine/findit/templates/build_failure.html",
+        "patchSetId": 3
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-05-04T16:24:55Z",
+      "side": 1,
+      "message": "nit: remove \"because\"",
+      "range": {
+        "startLine": 203,
+        "startChar": 63,
+        "endLine": 203,
+        "endChar": 70
+      },
+      "revId": "497b8108c929968cf0dc4fa6fdf84fe51c83d403",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
