@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "21b6e98e_52fa4c66",
+        "filename": "recipes/recipes/third_party_packages.resources/profile.d.python.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2017-05-04T03:53:06Z",
+      "side": 1,
+      "message": "This file is roughly imported from https://chromium.googlesource.com/chromium/tools/depot_tools/+/master/bootstrap/win/profile.d.python.sh",
+      "revId": "26be52c5bc766f09c90879fd69de33ed3348dc11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
