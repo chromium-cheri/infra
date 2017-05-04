@@ -285,7 +285,6 @@ func (p *Parser) Parse() (*ExpectationStatement, error) {
 	}
 
 	tok, lit = p.scanIgnoreWhitespace()
-
 	if tok != tokLB && tok != tokIDENT && tok != tokWS {
 		return nil, fmt.Errorf("expected tokLB, tokIDENT or tokWS but found %q", lit)
 	}
