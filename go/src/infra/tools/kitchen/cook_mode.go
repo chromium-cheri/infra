@@ -6,7 +6,9 @@ package main
 
 import (
 	"encoding/json"
+	"fmt"
 	"net/url"
+	"unicode/utf8"
 
 	"github.com/luci/luci-go/common/flag/flagenum"
 	"github.com/luci/luci-go/common/system/environ"
@@ -38,8 +40,12 @@ func (m *cookModeFlag) Set(v string) error {
 }
 
 const (
-	// PropertyBotId must be added by cookMode.addProperties.
-	PropertyBotId = "bot_id"
+	// PropertyBotID must be added by cookMode.addProperties.
+	PropertyBotID = "bot_id"
+
+	// logDogViewerURLTag is a special LogDog tag that is recognized by the LogDog
+	// viewer as a link to the log stream's build page.
+	logDogViewerURLTag = "logdog.viewer_url"
 )
 
 // cookMode integrates environment-specific behaviors into Kitchen's "cook"
@@ -49,7 +55,7 @@ type cookMode interface {
 	needsIOKeepAlive() bool
 	alwaysForwardAnnotations() bool
 
-	// addProperties adds builtin properties. Must add PropertyBotId.
+	// addProperties adds builtin properties. Must add PropertyBotID.
 	addProperties(props map[string]interface{}, env environ.Env) error
 
 	shouldEmitLogDogLinks() bool
@@ -59,15 +65,15 @@ type cookMode interface {
 
 type swarmingCookMode struct{}
 
-func (m swarmingCookMode) readSwarmingEnv(env environ.Env) (botId, runId string, err error) {
+func (m swarmingCookMode) readSwarmingEnv(env environ.Env) (botID, runID string, err error) {
 	var ok bool
-	botId, ok = env.Get("SWARMING_BOT_ID")
+	botID, ok = env.Get("SWARMING_BOT_ID")
 	if !ok {
 		err = inputError("no Swarming bot ID in $SWARMING_BOT_ID")
 		return
 	}
 
-	if runId, ok = env.Get("SWARMING_TASK_ID"); !ok {
+	if runID, ok = env.Get("SWARMING_TASK_ID"); !ok {
 		err = inputError("no Swarming run ID in $SWARMING_TASK_ID")
 		return
 	}
@@ -75,11 +81,11 @@ func (m swarmingCookMode) readSwarmingEnv(env environ.Env) (botId, runId string,
 }
 
 func (m swarmingCookMode) fillTemplateParams(env environ.Env, params *tasktemplate.Params) error {
-	_, runId, err := m.readSwarmingEnv(env)
+	_, runID, err := m.readSwarmingEnv(env)
 	if err != nil {
 		return err
 	}
-	params.SwarmingRunID = runId
+	params.SwarmingRunID = runID
 	return nil
 }
 
@@ -87,12 +93,12 @@ func (m swarmingCookMode) needsIOKeepAlive() bool         { return false }
 func (m swarmingCookMode) alwaysForwardAnnotations() bool { return false }
 
 func (m swarmingCookMode) addProperties(props map[string]interface{}, env environ.Env) error {
-	botId, runId, err := m.readSwarmingEnv(env)
+	botID, runID, err := m.readSwarmingEnv(env)
 	if err != nil {
 		return err
 	}
-	props[PropertyBotId] = botId
-	props["swarming_run_id"] = runId
+	props[PropertyBotID] = botID
+	props["swarming_run_id"] = runID
 	return nil
 }
 func (m swarmingCookMode) shouldEmitLogDogLinks() bool { return false }
@@ -102,16 +108,31 @@ func (m swarmingCookMode) addLogDogGlobalTags(tags map[string]string, props map[
 
 	// SWARMING_SERVER is the full URL: https://example.com
 	// We want just the hostname.
+	var host, runID string
 	if v, ok := env.Get("SWARMING_SERVER"); ok {
 		if u, err := url.Parse(v); err == nil && u.Host != "" {
-			tags["swarming.host"] = u.Host
+			host = u.Host
+			tags["swarming.host"] = host
 		}
 	}
 	if v, ok := env.Get("SWARMING_TASK_ID"); ok {
+		runID = v
 		tags["swarming.run_id"] = v
 	}
 	if v, ok := env.Get("SWARMING_BOT_ID"); ok {
-		tags["bot_id"] = v
+		tags[PropertyBotID] = v
+	}
+
+	miloHost := ""
+	switch host {
+	case "chromium-swarm.appspot.com":
+		miloHost = "luci-milo.appspot.com"
+
+	case "chromium-swarm-dev.appspot.com":
+		miloHost = "luci-milo-dev.appspot.com"
+	}
+	if miloHost != "" && runID != "" {
+		tags[logDogViewerURLTag] = fmt.Sprintf("https://%s/swarming/task/%s", miloHost, swarmingTaskIDFromRunID(runID))
 	}
 
 	return nil
@@ -131,7 +152,7 @@ func (m buildBotCookMode) addProperties(props map[string]interface{}, env enviro
 	if !ok {
 		return inputError("no slave name in $BUILDBOT_SLAVENAME")
 	}
-	props[PropertyBotId] = botID
+	props[PropertyBotID] = botID
 	return nil
 }
 
@@ -140,19 +161,46 @@ func (m buildBotCookMode) shouldEmitLogDogLinks() bool { return true }
 func (m buildBotCookMode) addLogDogGlobalTags(tags map[string]string, props map[string]interface{},
 	env environ.Env) error {
 
+	var (
+		masterName, builderName string
+		buildNumber             int64
+	)
+
 	if v, ok := props["mastername"].(string); ok && v != "" {
-		tags["buildbot.master"] = v
+		masterName = v
+		tags["buildbot.master"] = masterName
 	}
 	if v, ok := props["buildername"].(string); ok && v != "" {
-		tags["buildbot.builder"] = v
+		builderName = v
+		tags["buildbot.builder"] = builderName
 	}
 	if v, ok := props["buildnumber"].(json.Number); ok && v != "" {
-		tags["buildbot.buildnumber"] = string(v)
+		buildNumber, _ = v.Int64()
+		tags["buildbot.buildnumber"] = v.String()
 	}
 
 	if v, ok := props["slavename"].(string); ok && v != "" {
-		tags["bot_id"] = v
+		tags[PropertyBotID] = v
+	}
+
+	if masterName != "" && builderName != "" {
+		tags[logDogViewerURLTag] = fmt.Sprintf("https://luci-milo.appspot.com/buildbot/%s/%s/%d",
+			masterName, builderName, buildNumber)
 	}
 
 	return nil
+}
+
+// swarmingTaskIDFromRunID returns the Swarming Task ID given a Swarming Run ID.
+//
+// The Task ID is the ID for the overall task. Each individual run gets a run
+// ID, which is a permutation of the Task ID. The last character of the Task ID
+// is a "0", which is then OR'd with a run number to form the Run ID. We revert
+// this to a Task ID by replacing the last character with a 0 again.
+func swarmingTaskIDFromRunID(v string) string {
+	r, size := utf8.DecodeLastRuneInString(v)
+	if r == utf8.RuneError {
+		return v
+	}
+	return v[:len(v)-size] + "0"
 }
