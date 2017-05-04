@@ -502,6 +502,24 @@
     },
     {
       "key": {
+        "uuid": "f3348262_2449f039",
+        "filename": "go/src/infra/tools/bqhelper/local_table_store_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1174915
+      },
+      "writtenOn": "2017-05-04T00:35:04Z",
+      "side": 1,
+      "message": "Oops, I meant to write\n\nif err :\u003d ts.createTable(ctx, datasetID, c.tableID, s); err !\u003d nil {\n  // blah \n}",
+      "parentUuid": "5fe52388_1165dffb",
+      "revId": "187dc6fadddd6b9e9c645a5cb6c1ae1d041b8156",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "56ff582e_0e4094c7",
         "filename": "go/src/infra/tools/bqhelper/local_table_store_test.go",
         "patchSetId": 2

@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0627417d_132517ac",
+        "filename": "go/src/infra/tools/bqhelper/local_table_store.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1174915
+      },
+      "writtenOn": "2017-05-04T00:35:04Z",
+      "side": 1,
+      "message": "You don\u0027t know which (if any) option will be the schema.\n\nSo you need to range over options and do a \"comma ok\" type assertion.",
+      "revId": "c5c0676700f9339c314da721329dfc2a1424d794",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4eb646bf_45349a8c",
+        "filename": "go/src/infra/tools/bqhelper/local_table_store_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1174915
+      },
+      "writtenOn": "2017-05-04T00:35:04Z",
+      "side": 1,
+      "message": "\"e\" is not commonly used; I\u0027d stick with err unless you have a reason not to.",
+      "range": {
+        "startLine": 36,
+        "startChar": 5,
+        "endLine": 36,
+        "endChar": 6
+      },
+      "revId": "c5c0676700f9339c314da721329dfc2a1424d794",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "40a4aeb6_6f82e106",
+        "filename": "go/src/infra/tools/bqhelper/local_table_store_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1174915
+      },
+      "writtenOn": "2017-05-04T00:35:04Z",
+      "side": 1,
+      "message": "Sorry, I didn\u0027t notice that you were going to need to this extra logic to prevent the table from being created in this case. It\u0027s not really clear unless you study the test cases why this if statement is here.  It\u0027s also not clear from looking at just the test cases why the \"table_dne\" case should have a different outcome to the \"table_noop\" case (the inputs are effectively the same, and the reason that they differ is that one of the expected outputs (wantErr) is effective being used as an input here.\n\nSo, there are a few options for making this clearer:\n\n1. Restore the TestUpdateTableThatDoesNotExist function.  I\u0027d be fine with this; sorry for asking you to get rid of it.\n2. Distinguish in testCase between the ID to use when creating vs updating the table.  In the table_dne case, use a different ID for creating and updating, and in the other cases, use the same ID for both.\n3. Like #2, but to avoid having duplicate table IDs in every test case, use a default tableID to create each table, creating a new localTableStore each time around the for loop so they don\u0027t conflict.  Then, in the testCase, replace \"tableID\" with \"updateTableID\", with godoc: // the ID of the table to update; if unset, the default table ID is used. \nThen you only need to set a table ID for the \"does not exist\" case.\n\nI think #1 is simplest, but I\u0027ve mentioned the other options to give you ideas for how to deal with similar situations in the future: when doing table-driven-tests like this, it\u0027s best to make the test logic (the bit in the for loop body) as simple as possible; if there\u0027s any conditional behaviour required, try to avoid it by adding fields to the test case which have the same effect (e.g. having a separate create vs update table id, so you don\u0027t decide whether to create a table or not in the test body).  One other alternative would be to have a field in testCase called \"createTable bool\", and use that to decide whether to create the table; that would still be preferable to using wantErr in this way.",
+      "revId": "c5c0676700f9339c314da721329dfc2a1424d794",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
