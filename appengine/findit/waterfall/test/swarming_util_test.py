@@ -795,9 +795,11 @@ class SwarmingUtilTest(wf_testcase.WaterfallTestCase):
       self.buildbucket_id, self.step_name, self.http_client, 'step_metadata')
     self.assertEqual(step_metadata, wf_testcase.SAMPLE_STEP_METADATA)
 
+  @mock.patch.object(
+      buildbucket_client, 'GetTryJobs', return_value=MOCK_BUILDS)
   @mock.patch.object(logdog_util, '_GetAnnotationsProtoForPath',
                      return_value=None)
-  def testGetStepMetadataStepNone(self, _):
+  def testGetStepMetadataStepNone(self, *_):
     step_metadata = swarming_util.GetStepLog(
       self.buildbucket_id, self.step_name, self.http_client, 'step_metadata')
     self.assertIsNone(step_metadata)
