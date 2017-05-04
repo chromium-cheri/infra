@@ -42,6 +42,30 @@
     },
     {
       "key": {
+        "uuid": "7be3d83f_62a59e67",
+        "filename": "appengine/findit/templates/build_failure.html",
+        "patchSetId": 1
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-05-04T21:19:12Z",
+      "side": 1,
+      "message": "how about just \"Your feedback and email have been recorded. Thank you!\"",
+      "parentUuid": "38e48e52_dd59222d",
+      "range": {
+        "startLine": 177,
+        "startChar": 67,
+        "endLine": 177,
+        "endChar": 0
+      },
+      "revId": "0fbf17b46a08e0d2e7c02cf13143404baa8cffce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b298ecaf_493f4505",
         "filename": "appengine/findit/templates/flake/result.html",
         "patchSetId": 1
@@ -53,6 +77,24 @@
       "writtenOn": "2017-05-04T21:14:16Z",
       "side": 1,
       "message": "Nit: same here. maybe reword to: Your feedback (and email) has been recorded. Thank you!",
+      "revId": "0fbf17b46a08e0d2e7c02cf13143404baa8cffce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "36b79724_37aae6d2",
+        "filename": "appengine/findit/templates/flake/result.html",
+        "patchSetId": 1
+      },
+      "lineNbr": 431,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-05-04T21:19:12Z",
+      "side": 1,
+      "message": "maybe get rid of the parenthesis around \"and email\"",
+      "parentUuid": "b298ecaf_493f4505",
       "revId": "0fbf17b46a08e0d2e7c02cf13143404baa8cffce",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
