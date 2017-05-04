@@ -51,6 +51,7 @@ def _GetLogForPath(host, project, path, http_client):
       'project': project,
       'path': path
   }
+  logging.info(data)
 
   response_json = rpc_util.DownloadJsonData(
       _LOGDOG_GET_ENDPOINT % host, data, http_client)
@@ -94,6 +95,7 @@ def _GetAnnotationsProtoForPath(host, project, path, http_client):
       'project': project,
       'path': path
   }
+  logging.info(data)
 
   response_json = rpc_util.DownloadJsonData(
       _LOGDOG_TAIL_ENDPOINT % host, data, http_client)
