@@ -22,6 +22,30 @@
       "revId": "144935d231e5a6369ec4569726d7e7e0f611fa69",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fa1823bf_d227b103",
+        "filename": "appengine/findit/infra_api_clients/codereview/codereview.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-05-04T00:32:06Z",
+      "side": 1,
+      "message": "I have changed the check to regex and support case insensitive.",
+      "parentUuid": "2e99a827_33efc909",
+      "range": {
+        "startLine": 6,
+        "startChar": 35,
+        "endLine": 6,
+        "endChar": 39
+      },
+      "revId": "144935d231e5a6369ec4569726d7e7e0f611fa69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
