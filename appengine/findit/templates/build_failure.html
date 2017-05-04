@@ -170,9 +170,12 @@
   {% if analysis_completed %}
   <br>
   <div>
-    <div id="triage_cls">
+    <div>
       {% if suspected_cls %}
-        <b>Feedback on Findit result:</b>
+        <b>Feedback appreciated:</b>
+        {% if user_email %}
+          (if provided, it connects to your email {{ user_email }})
+        {% endif %}
         <table>
           <tr><th>CL</th><th>Confidence</th><th>Feedback</th></tr>
           {% for suspected_cl in suspected_cls %}
