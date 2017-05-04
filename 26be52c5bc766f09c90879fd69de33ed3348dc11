@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "9bbad2af_d7e84263",
+        "filename": "recipes/recipes/third_party_packages.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-05-04T04:08:39Z",
+      "side": 1,
+      "message": "This requires us to run a win32 and win64 builder for this, right? Why not just have a win64 builder package both?",
+      "range": {
+        "startLine": 226,
+        "startChar": 34,
+        "endLine": 226,
+        "endChar": 51
+      },
+      "revId": "26be52c5bc766f09c90879fd69de33ed3348dc11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "21b6e98e_52fa4c66",
         "filename": "recipes/recipes/third_party_packages.resources/profile.d.python.sh",
         "patchSetId": 1
