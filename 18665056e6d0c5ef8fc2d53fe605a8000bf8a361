@@ -73,6 +73,30 @@
     },
     {
       "key": {
+        "uuid": "9b4ad829_7016ff62",
+        "filename": "go/src/infra/tools/device_watchdog/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-05-04T19:49:04Z",
+      "side": 1,
+      "message": "WRT your comment, if you don\u0027t want to define an interface, you can do this:\n\ntype uptimeResult struct {\n  name string\n  value time.Duration\n  threshold time.Duration\n}\n\nfunc dispatchRequest(probe func() (*uptimeResult, error), timeout time.Duration) (*uptimeResult, error) {\n  (see above, runs \"probe\").\n}\n\nfunc checkUptime() (*uptimeResult, error) {\n  if *stalenessFile !\u003d \"\" {\n    // Try staleness file check, ignore error and fall back if fails.\n    if ur, err :\u003d dispatchRequest(checkStalenessFile, 5 * time.Second); err \u003d\u003d nil {\n      return ur, nil\n    }\n  }\n\n  return dispatchRequest(checkSystemUptime, 5 * time.Second)\n}\n\nThen, your \"for\" loop can just call \"checkUptime\" repeatedly and use \"ur.value\", \"ur.threshold\", and \"ur.name\" in your response. WDYT?\"",
+      "parentUuid": "138e746a_346e9d73",
+      "range": {
+        "startLine": 263,
+        "startChar": 3,
+        "endLine": 263,
+        "endChar": 39
+      },
+      "revId": "18665056e6d0c5ef8fc2d53fe605a8000bf8a361",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b4b20bfd_97581ef5",
         "filename": "go/src/infra/tools/device_watchdog/main.go",
         "patchSetId": 1
