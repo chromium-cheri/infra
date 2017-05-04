@@ -98,7 +98,7 @@ def validate_buildbucket_cfg(cfg, ctx):
   bucket_names = set()
 
   for i, bucket in enumerate(cfg.buckets):
-    with ctx.prefix('Bucket %s: ', bucket.name or ('#%d' % (i + 1))):
+    with ctx.prefix('Bucket %s: ', bucket.name or '#%d' % (i + 1)):
       try:
         errors.validate_bucket_name(bucket.name, project_id=ctx.project_id)
       except errors.InvalidInputError as ex:
@@ -354,3 +354,8 @@ def get_buildbucket_cfg_url(project_id):
         'Not a valid Gitiles URL %r of project %s', config_url, project_id)
     return None
   return str(loc.join(cfg_path()))
+
+
+def ascii(s):
+  """Converts a string to ascii str ignoring non-ascii characters."""
+  return (s or '').encode('ascii', 'ignore')
