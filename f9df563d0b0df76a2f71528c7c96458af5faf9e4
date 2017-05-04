@@ -71,6 +71,30 @@
     },
     {
       "key": {
+        "uuid": "3bf36603_39c7bd45",
+        "filename": "appengine/cr-buildbucket/service.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 402,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-05-04T08:39:26Z",
+      "side": 1,
+      "message": "yeah, so *ing functions put a push task and that\u0027s why they are async. The *ed functions just log an event and update metrics. I am not sure I want to make a function async even though there are no async calls.",
+      "parentUuid": "4b2dbc20_f1980e24",
+      "range": {
+        "startLine": 402,
+        "startChar": 6,
+        "endLine": 402,
+        "endChar": 29
+      },
+      "revId": "f9df563d0b0df76a2f71528c7c96458af5faf9e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "03feb2d4_98f8a6df",
         "filename": "appengine/cr-buildbucket/service.py",
         "patchSetId": 5
@@ -82,6 +106,30 @@
       "writtenOn": "2017-05-03T23:55:37Z",
       "side": 1,
       "message": "this means all on_build_* callbacks must be idempotent too (they are not), or called only when a change actually happens, i.e. we should skip calling on_build_resetting and on_build_reset if build is not leased.",
+      "range": {
+        "startLine": 931,
+        "startChar": 55,
+        "endLine": 931,
+        "endChar": 66
+      },
+      "revId": "f9df563d0b0df76a2f71528c7c96458af5faf9e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2582544c_dc97be3e",
+        "filename": "appengine/cr-buildbucket/service.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 931,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-05-04T08:39:26Z",
+      "side": 1,
+      "message": "i can either remove the word \"idempotent\" or add a big IF statement that compares field values.\nSince no one uses this API in practice, I will just remove the word idempotent",
+      "parentUuid": "03feb2d4_98f8a6df",
       "range": {
         "startLine": 931,
         "startChar": 55,
@@ -117,6 +165,30 @@
     },
     {
       "key": {
+        "uuid": "d4cf1248_65dc27f9",
+        "filename": "appengine/cr-buildbucket/service.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 1205,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-05-04T08:39:26Z",
+      "side": 1,
+      "message": "you mean, why do we mix hand-rolled tasks and deferred module in one app? I don\u0027t see a harm in using both in one app. Using deferred does the job for this particular case and I don\u0027t see what a push task would gain here",
+      "parentUuid": "5ca7ff0d_d5113673",
+      "range": {
+        "startLine": 1205,
+        "startChar": 6,
+        "endLine": 1205,
+        "endChar": 20
+      },
+      "revId": "f9df563d0b0df76a2f71528c7c96458af5faf9e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5f8a3ad9_1b1857b4",
         "filename": "appengine/cr-buildbucket/swarming/swarming.py",
         "patchSetId": 5
@@ -140,6 +212,30 @@
     },
     {
       "key": {
+        "uuid": "7bc0623b_0a25b68e",
+        "filename": "appengine/cr-buildbucket/swarming/swarming.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 607,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-05-04T08:39:26Z",
+      "side": 1,
+      "message": "i don\u0027t know because this code was there from the beginning (it moved), so I never saw a crash\nto be clear: this handles the case when a cron job tries to sync a build, but the associated task does not exist",
+      "parentUuid": "5f8a3ad9_1b1857b4",
+      "range": {
+        "startLine": 607,
+        "startChar": 2,
+        "endLine": 607,
+        "endChar": 18
+      },
+      "revId": "f9df563d0b0df76a2f71528c7c96458af5faf9e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ca84d63e_a8b2ffe5",
         "filename": "appengine/cr-buildbucket/swarming/swarming.py",
         "patchSetId": 5
@@ -151,6 +247,30 @@
       "writtenOn": "2017-05-03T23:55:37Z",
       "side": 1,
       "message": "what if the build was already in STARTED state before _sync_build_in_memory call? Swarming PubSub notifications can be duplicated, _sync_build_async must be idempotent (and shouldn\u0027t call on_build_starting/on_build_started multiple times).",
+      "range": {
+        "startLine": 676,
+        "startChar": 4,
+        "endLine": 676,
+        "endChar": 18
+      },
+      "revId": "f9df563d0b0df76a2f71528c7c96458af5faf9e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "470d1092_caa81ca9",
+        "filename": "appengine/cr-buildbucket/swarming/swarming.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 676,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-05-04T08:39:26Z",
+      "side": 1,
+      "message": "if result[\u0027state\u0027] \u003d\u003d \u0027RUNNING\u0027 and build was already in STARTED state, then _sync_build_in_memory would return False because of L648",
+      "parentUuid": "ca84d63e_a8b2ffe5",
       "range": {
         "startLine": 676,
         "startChar": 4,
