@@ -626,6 +626,7 @@ class NextBuildNumberPipeline(BasePipeline):
           UpdateAnalysisUponCompletion(
               analysis, None, analysis_status.ERROR, error)
 
+
       yield UpdateFlakeBugPipeline(analysis.key.urlsafe())
       return
 
