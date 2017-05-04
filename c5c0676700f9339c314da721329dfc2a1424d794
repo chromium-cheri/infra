@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "f2224e68_0bcbe054",
+        "filename": "go/src/infra/tools/bqhelper/local_table_store.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-05-04T18:52:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0627417d_132517ac",
+      "revId": "c5c0676700f9339c314da721329dfc2a1424d794",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4eb646bf_45349a8c",
         "filename": "go/src/infra/tools/bqhelper/local_table_store_test.go",
         "patchSetId": 4
@@ -42,6 +60,30 @@
     },
     {
       "key": {
+        "uuid": "d43c6d7e_13a61dd2",
+        "filename": "go/src/infra/tools/bqhelper/local_table_store_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-05-04T18:52:12Z",
+      "side": 1,
+      "message": "The long lines in go bug me, but I can live with it. :)",
+      "parentUuid": "4eb646bf_45349a8c",
+      "range": {
+        "startLine": 36,
+        "startChar": 5,
+        "endLine": 36,
+        "endChar": 6
+      },
+      "revId": "c5c0676700f9339c314da721329dfc2a1424d794",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "40a4aeb6_6f82e106",
         "filename": "go/src/infra/tools/bqhelper/local_table_store_test.go",
         "patchSetId": 4
@@ -56,6 +98,24 @@
       "revId": "c5c0676700f9339c314da721329dfc2a1424d794",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9b469dd4_6e2bc623",
+        "filename": "go/src/infra/tools/bqhelper/local_table_store_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-05-04T18:52:12Z",
+      "side": 1,
+      "message": "Ok, thanks for the explanation. This didn\u0027t seem great when I did, so I\u0027m glad you called it out.",
+      "parentUuid": "40a4aeb6_6f82e106",
+      "revId": "c5c0676700f9339c314da721329dfc2a1424d794",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
