@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "3c03c9f4_1408d638",
+        "filename": "recipes/recipes/third_party_packages.expected/new_git_on_windows-386.json",
+        "patchSetId": 1
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2017-05-04T21:05:16Z",
+      "side": 1,
+      "message": "Oh, probably because I used api.git. I\u0027ll change it to use the just-unpacked git.exe instead to avoid a circular dependency.",
+      "parentUuid": "2f0e54c9_a4959b44",
+      "revId": "26be52c5bc766f09c90879fd69de33ed3348dc11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c74c3698_cd003f78",
         "filename": "recipes/recipes/third_party_packages.py",
         "patchSetId": 1
