@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "175ac6e9_2cc4630f",
+        "filename": "go/src/infra/tools/bqschemaupdater/local_table_store.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1174915
+      },
+      "writtenOn": "2017-05-04T22:58:07Z",
+      "side": 1,
+      "message": "FYI: this works, but rather it\u0027s a bit indirect and requires extra scrutiny so see what it\u0027s doing.\n\nI would explicitly store the schema somewhere when ok \u003d\u003d true, like this:\n\nmd :\u003d \u0026bigquery.TableMetadata{}\nfor _, o :\u003d range option {\n  if s, ok :\u003d o.(bigquery.Schema); ok {\n    md.Schema \u003d s\n    break\n  }\n}\n\nthen use md on line 40.\n\nIt also means you don\u0027t need to explicitly declare ok above.",
+      "revId": "ca248e7f00316400ecc949a41a76e51ab4f50202",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
