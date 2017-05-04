@@ -108,6 +108,46 @@ func newTestContext() context.Context {
 	return ctx
 }
 
+func TestBuildQuery(t *testing.T) {
+	baseQuery := datastore.NewQuery("ServiceIncident")
+
+	// BuildQuery correctly builds query with just only Status field.
+	wantQuery := baseQuery.Eq("Open", true)
+	queryOpts := QueryOptions{
+		Status: IncidentStatusOpen,
+	}
+	query, err := queryOpts.BuildQuery(baseQuery)
+	if err != nil {
+		t.Errorf("expected no errors, found: %s", err)
+	}
+	if !reflect.DeepEqual(query, wantQuery) {
+		t.Errorf("expected query: %v, found: %v", wantQuery, query)
+	}
+
+	// BuildQuery correctly builds query with all QueryOptions fields defined.
+	before := time.Now()
+	after := before.AddDate(0, 0, -2)
+	wantQuery = baseQuery.Eq("Open", false).Gte("StartTime", after).Lte("StartTime", before)
+	queryOpts = QueryOptions{
+		After:  after,
+		Before: before,
+		Status: IncidentStatusClosed,
+	}
+	query, err = queryOpts.BuildQuery(baseQuery, "StartTime")
+	if err != nil {
+		t.Errorf("expected no errors, found: %s", err)
+	}
+	if !reflect.DeepEqual(query, wantQuery) {
+		t.Errorf("expected query: %v, found: %v", wantQuery, query)
+	}
+
+	// queryOpts with Before/After defined but no timeField given should throw error.
+	query, err = queryOpts.BuildQuery(baseQuery)
+	if err == nil {
+		t.Error("timeField was not given, expected error, found none")
+	}
+}
+
 func TestGetIncident(t *testing.T) {
 	ctx := newTestContext()
 	datastore.Put(ctx, &testService)

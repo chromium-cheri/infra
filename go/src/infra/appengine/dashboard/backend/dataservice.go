@@ -61,6 +61,34 @@ type QueryOptions struct {
 	Status IncidentStatus // indicates the status the fetched incidents should have
 }
 
+// BuildQuery builds a datastore Query from the values of this QueryOptions.
+//
+// It returns (query, nil) on success or (nil, err) if the timeField provided is not
+// consistent with the needs of this QueryOptions' fields.
+func (q *QueryOptions) BuildQuery(query *datastore.Query, timeField ...string) (*datastore.Query, error) {
+	switch statusType := q.Status; statusType {
+	case IncidentStatusOpen:
+		query = query.Eq("Open", true)
+	case IncidentStatusClosed:
+		query = query.Eq("Open", false)
+	}
+	if !q.After.IsZero() {
+		if len(timeField) > 0 {
+			query = query.Gte(timeField[0], q.After)
+		} else {
+			return nil, fmt.Errorf("%v QueryOption's After field is specified while the timeField parameter to query by is empty", q)
+		}
+	}
+	if !q.Before.IsZero() {
+		if len(timeField) > 0 {
+			query = query.Lte(timeField[0], q.Before)
+		} else {
+			return nil, fmt.Errorf("%v QueryOption's Before field is specified while the timeField parameter to query by is empty", q)
+		}
+	}
+	return query, nil
+}
+
 // GetIncident gets the specified ServiceIncident from datastore.
 //
 // It returns (incident, nil) on success, (nil, nil) if such incident is not found
@@ -94,18 +122,20 @@ func GetServiceIncidents(c context.Context, serviceID string, queryOpts *QueryOp
 	serviceKey := datastore.NewKey(c, "Service", serviceID, 0, nil)
 	query := datastore.NewQuery("ServiceIncident").Ancestor(serviceKey)
 	if queryOpts != nil {
-		switch statusType := queryOpts.Status; statusType {
-		case IncidentStatusOpen:
-			query = query.Eq("Open", true)
-		case IncidentStatusClosed:
-			query = query.Eq("Open", false)
-		}
-
-		if !queryOpts.After.IsZero() {
-			query = query.Gte("StartTime", queryOpts.After)
-		}
-		if !queryOpts.Before.IsZero() {
-			query = query.Lte("StartTime", queryOpts.Before)
+		var err error
+		if !queryOpts.After.IsZero() || !queryOpts.Before.IsZero() {
+			query, err = queryOpts.BuildQuery(query, "StartTime")
+			if err != nil {
+				logging.Errorf(c, "error building query from queryOpts: %s", err)
+				return nil, err
+			}
+			// TODO(jojwang): create another query with "EndTime" and consolidate
+			// the incidents returned by the two queries
+		} else {
+			query, err = queryOpts.BuildQuery(query)
+			if err != nil {
+				logging.Errorf(c, "error building query from queryOpts: %s", err)
+			}
 		}
 	}
 	incidents := []ServiceIncident{}
