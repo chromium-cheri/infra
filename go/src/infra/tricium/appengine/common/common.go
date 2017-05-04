@@ -162,3 +162,21 @@ func prepareTemplates() *templates.Bundle {
 		},
 	}
 }
+
+// RunInParallel runs all the provided functions in parallel.
+//
+// The first error, of any, is returned.
+func RunInParallel(ops []func() error) error {
+	errs := make(chan error, len(ops))
+	for _, f := range ops {
+		go func(j func() error) { errs <- j() }(f)
+	}
+	var err error
+	for i := 0; i < len(ops); i++ {
+		if err2 := <-errs; err2 != nil {
+			err = err2
+			break // stop after first error
+		}
+	}
+	return err
+}
