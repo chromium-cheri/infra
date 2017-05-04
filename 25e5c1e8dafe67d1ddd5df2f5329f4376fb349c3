@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "2e770412_cfead01e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-05-04T16:23:21Z",
+      "side": 1,
+      "message": "Needs updating as well.",
+      "range": {
+        "startLine": 9,
+        "startChar": 24,
+        "endLine": 9,
+        "endChar": 46
+      },
+      "revId": "25e5c1e8dafe67d1ddd5df2f5329f4376fb349c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "77892116_a52c52ec",
         "filename": "appengine/findit/infra_api_clients/codereview/codereview.py",
         "patchSetId": 4
