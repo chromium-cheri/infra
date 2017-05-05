@@ -22,6 +22,30 @@
       "revId": "d7f3e3b263e3763cddf710e761ff148534695fba",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cbac8744_ac23e8c6",
+        "filename": "bootstrap/cipd/doc/infra/nodejs/nodejs/build.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-05-05T18:20:37Z",
+      "side": 1,
+      "message": "I suppose the URL is consistent so far. Might as well.",
+      "parentUuid": "0495e848_4a06d114",
+      "range": {
+        "startLine": 42,
+        "startChar": 35,
+        "endLine": 42,
+        "endChar": 42
+      },
+      "revId": "d7f3e3b263e3763cddf710e761ff148534695fba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
