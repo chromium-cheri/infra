@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "c8db7a0e_79e4a9b0",
+        "filename": "appengine/findit/handlers/build_failure.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 362,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-05-05T06:44:15Z",
+      "side": 1,
+      "message": "I don\u0027t quite understand your suggestion. Mind some more explanation?\n\nThe goal here is: before logged-in users give feedback, tell them that email will be collected if they give feedback.",
+      "parentUuid": "207c3e1e_9d35a53d",
+      "revId": "0fbf17b46a08e0d2e7c02cf13143404baa8cffce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "38e48e52_dd59222d",
         "filename": "appengine/findit/templates/build_failure.html",
         "patchSetId": 1
@@ -66,6 +84,30 @@
     },
     {
       "key": {
+        "uuid": "d179730e_28448fc1",
+        "filename": "appengine/findit/templates/build_failure.html",
+        "patchSetId": 1
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-05-05T06:44:15Z",
+      "side": 1,
+      "message": "I think you refer to line #56 after feedback is recorded.\n\nThe message here is even before sheriffs give feedback.",
+      "parentUuid": "7be3d83f_62a59e67",
+      "range": {
+        "startLine": 177,
+        "startChar": 67,
+        "endLine": 177,
+        "endChar": 0
+      },
+      "revId": "0fbf17b46a08e0d2e7c02cf13143404baa8cffce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b298ecaf_493f4505",
         "filename": "appengine/findit/templates/flake/result.html",
         "patchSetId": 1
@@ -95,6 +137,24 @@
       "side": 1,
       "message": "maybe get rid of the parenthesis around \"and email\"",
       "parentUuid": "b298ecaf_493f4505",
+      "revId": "0fbf17b46a08e0d2e7c02cf13143404baa8cffce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5d29dc8a_5a5d7343",
+        "filename": "appengine/findit/templates/flake/result.html",
+        "patchSetId": 1
+      },
+      "lineNbr": 431,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-05-05T06:44:15Z",
+      "side": 1,
+      "message": "Same as above.",
+      "parentUuid": "36b79724_37aae6d2",
       "revId": "0fbf17b46a08e0d2e7c02cf13143404baa8cffce",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
