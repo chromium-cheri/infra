@@ -22,6 +22,30 @@
       "revId": "ae91e59e227abc0c2138c0f9eafbfb7d86da1ff7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5f3b4114_3fd42d74",
+        "filename": "go/src/infra/monitoring/sysmon/system/fs_darwin.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1165234
+      },
+      "writtenOn": "2017-05-05T05:55:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1e918acd_26b51ee0",
+      "range": {
+        "startLine": 8,
+        "startChar": 1,
+        "endLine": 8,
+        "endChar": 36
+      },
+      "revId": "ae91e59e227abc0c2138c0f9eafbfb7d86da1ff7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
