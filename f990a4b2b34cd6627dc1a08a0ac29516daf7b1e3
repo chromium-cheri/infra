@@ -22,6 +22,30 @@
       "revId": "f990a4b2b34cd6627dc1a08a0ac29516daf7b1e3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a26d2d7c_502a5e5a",
+        "filename": "appengine/chromium_rietveld/static/script.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 580,
+      "author": {
+        "id": 1002115
+      },
+      "writtenOn": "2017-05-05T17:29:42Z",
+      "side": 1,
+      "message": "https://developer.mozilla.org/en-US/docs/Web/API/Window/event\n\ni prefaced with \"this is dirty\" ;)\n\ni can change how the event listeners are rigged up (not to be inline in the HTML), but that\u0027s a bigger change.",
+      "parentUuid": "68d665d2_1c56095f",
+      "range": {
+        "startLine": 580,
+        "startChar": 2,
+        "endLine": 580,
+        "endChar": 7
+      },
+      "revId": "f990a4b2b34cd6627dc1a08a0ac29516daf7b1e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
