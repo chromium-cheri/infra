@@ -4,8 +4,18 @@
 
 package system
 
+var (
+	fstypeBlacklist = map[string]struct{}{
+		"devfs":  {},
+		"nfs":    {},
+		"vmhgfs": {},
+		"autofs": {},
+	}
+)
+
 func isBlacklistedFstype(fstype string) bool {
-	return false
+	_, ok := fstypeBlacklist[fstype]
+	return ok
 }
 
 func removeDiskDevices(names []string) []string {
