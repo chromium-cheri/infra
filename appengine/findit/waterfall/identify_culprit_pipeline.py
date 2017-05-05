@@ -25,11 +25,16 @@ def _GetResultAnalysisStatus(analysis_result):
   if not analysis_result or not analysis_result['failures']:
     return None
 
+  all_unsupported = True
   for failure in analysis_result['failures']:
     if failure['suspected_cls']:
       return result_status.FOUND_UNTRIAGED
 
-  return result_status.NOT_FOUND_UNTRIAGED
+    if failure['supported']:
+      all_unsupported = False
+
+  return (result_status.UNSUPPORTED if all_unsupported else
+          result_status.NOT_FOUND_UNTRIAGED)
 
 
 def _SaveSuspectedCLs(
