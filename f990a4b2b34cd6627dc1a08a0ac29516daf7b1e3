@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "68d665d2_1c56095f",
+        "filename": "appengine/chromium_rietveld/static/script.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 580,
+      "author": {
+        "id": 1115495
+      },
+      "writtenOn": "2017-05-05T17:03:57Z",
+      "side": 1,
+      "message": "Where is event defined?",
+      "range": {
+        "startLine": 580,
+        "startChar": 2,
+        "endLine": 580,
+        "endChar": 7
+      },
+      "revId": "f990a4b2b34cd6627dc1a08a0ac29516daf7b1e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
