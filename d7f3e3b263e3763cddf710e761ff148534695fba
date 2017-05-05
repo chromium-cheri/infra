@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0495e848_4a06d114",
+        "filename": "bootstrap/cipd/doc/infra/nodejs/nodejs/build.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1002080
+      },
+      "writtenOn": "2017-05-05T17:56:48Z",
+      "side": 1,
+      "message": "%s and then insert NODE_VERSION?",
+      "range": {
+        "startLine": 42,
+        "startChar": 35,
+        "endLine": 42,
+        "endChar": 42
+      },
+      "revId": "d7f3e3b263e3763cddf710e761ff148534695fba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
