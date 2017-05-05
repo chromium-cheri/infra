@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0b286fa6_96b40eb3",
+        "filename": "appengine/findit/templates/flake/result.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 358,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-05-05T21:53:36Z",
+      "side": 1,
+      "message": "Any plan to fix the legacy data? or change the else to elif last_attempted_swarming_task.build_number?",
+      "range": {
+        "startLine": 358,
+        "startChar": 235,
+        "endLine": 358,
+        "endChar": 247
+      },
+      "revId": "213e6a402f8511943676c7576682377b009f124a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
