@@ -137,7 +137,7 @@ class CheckFlakeTest(wf_testcase.WaterfallTestCase):
         'show_debug_info': False,
         'culprit': {},
         'try_job_status': None,
-        'last_attempted_swarming_task_id': None,
+        'last_attempted_swarming_task': {},
         'last_attempted_try_job': {}
     }
 
@@ -240,7 +240,7 @@ class CheckFlakeTest(wf_testcase.WaterfallTestCase):
         'show_debug_info': False,
         'culprit': {},
         'try_job_status': None,
-        'last_attempted_swarming_task_id': None,
+        'last_attempted_swarming_task': {},
         'last_attempted_try_job': {}
     }
 
@@ -443,6 +443,19 @@ class CheckFlakeTest(wf_testcase.WaterfallTestCase):
     data_points = [data_point1, data_point2]
     self.assertEqual((1, 1),
                      check_flake._GetNumbersOfDataPointGroups(data_points))
+
+  def testGetLastAttemptedSwarmingTask(self):
+    analysis = MasterFlakeAnalysis.Create('m', 'b', 123, 's', 't')
+    analysis.last_attempted_swarming_task_id = 'a1b2c3d4'
+    analysis.last_attempted_build_number = 122
+    expected_result = {
+        'show_url': True,
+        'task_id': 'a1b2c3d4',
+        'build_number': 122
+    }
+    self.assertEqual(
+        expected_result,
+        check_flake._GetLastAttemptedSwarmingTaskDetails(analysis))
 
   def testGetLastAttemptedTryJobDetailsNoRevision(self):
     analysis = MasterFlakeAnalysis.Create('m', 'b', 123, 's', 't')

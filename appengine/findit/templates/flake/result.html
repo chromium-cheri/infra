@@ -350,9 +350,14 @@
     <b>Analysis Result:</b><br>
     Regression range analysis:  {{ analysis_status }}<br>
 
-    {% if last_attempted_swarming_task_id %}
+    {% if last_attempted_swarming_task %}
       <br>
-      Last-attempted swarming task: <a href="https://chromium-swarm.appspot.com/task?id={{ last_attempted_swarming_task_id }}" target="_blank">{{ last_attempted_swarming_task_id }}</a>
+      Last-attempted swarming task:
+      {% if last_attempted_swarming_task.show_url %}
+        <a href="https://chromium-swarm.appspot.com/task?id={{ last_attempted_swarming_task.task_id }}" target="_blank">{{ last_attempted_swarming_task.build_number }}</a>
+      {% else %}
+        {{ last_attempted_swarming_task.build_number }} - {{ last_attempted_swarming_task.task_id }}
+      {% endif %}
       <br>
     {% endif %}
     {% if suspected_flake.commit_position and suspected_flake.git_hash %}
