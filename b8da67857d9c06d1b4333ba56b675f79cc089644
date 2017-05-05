@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "f76fa14f_f3ae7f0f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-05-05T17:02:39Z",
+      "side": 1,
+      "message": "Ah then name it something more like \"Filter unsupported failures on dashboard\" or something, since a separate page sounds like it\u0027ll open in a separate page",
+      "parentUuid": "80538fdc_43d0ebf3",
+      "range": {
+        "startLine": 7,
+        "startChar": 24,
+        "endLine": 7,
+        "endChar": 28
+      },
+      "revId": "b8da67857d9c06d1b4333ba56b675f79cc089644",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3c57c6a5_813d6564",
         "filename": "appengine/findit/waterfall/identify_culprit_pipeline.py",
         "patchSetId": 1
@@ -78,6 +102,24 @@
       "side": 1,
       "message": "Only when all steps are unsupported, the result_status will be set to UNSUPPORTED. It cannot be done if using all_supported.",
       "parentUuid": "3c57c6a5_813d6564",
+      "revId": "b8da67857d9c06d1b4333ba56b675f79cc089644",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "82ced44c_77e3206e",
+        "filename": "appengine/findit/waterfall/identify_culprit_pipeline.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-05-05T17:02:39Z",
+      "side": 1,
+      "message": "how about\n\nany_supported \u003d False\n\nfor failure in analysis...:\n  ...\n  if failure[\u0027supported\u0027]:\n    any_supported \u003d True\n\nreturn (result_status.UNSUPPORTED if not any_supported else ...)?",
+      "parentUuid": "0cb30216_29e9ed47",
       "revId": "b8da67857d9c06d1b4333ba56b675f79cc089644",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
