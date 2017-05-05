@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "57dbde60_221ab7dd",
+        "filename": "appengine/findit/handlers/flake/check_flake.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-05-05T19:27:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "79ad88a6_030d0153",
+      "range": {
+        "startLine": 146,
+        "startChar": 2,
+        "endLine": 147,
+        "endChar": 75
+      },
+      "revId": "de178a1825e64bc2e66d0d2d20099deff40f2aeb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fb5f6672_4bf68a20",
         "filename": "appengine/findit/templates/flake/result.html",
         "patchSetId": 1
@@ -36,6 +60,30 @@
       "writtenOn": "2017-05-05T18:11:23Z",
       "side": 1,
       "message": "What\u0027s the consideration to show the build number instead of the Swarming task id?",
+      "range": {
+        "startLine": 357,
+        "startChar": 120,
+        "endLine": 357,
+        "endChar": 167
+      },
+      "revId": "de178a1825e64bc2e66d0d2d20099deff40f2aeb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c4103440_17ba75a6",
+        "filename": "appengine/findit/templates/flake/result.html",
+        "patchSetId": 1
+      },
+      "lineNbr": 357,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-05-05T19:27:00Z",
+      "side": 1,
+      "message": "This is to make it easier to see where in the graph the flake analyzer was trying to update. The build number information is available in the swarming task page but needs to be searched for. Changing to show both",
+      "parentUuid": "fb5f6672_4bf68a20",
       "range": {
         "startLine": 357,
         "startChar": 120,
