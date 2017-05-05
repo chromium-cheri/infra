@@ -55,6 +55,24 @@
     },
     {
       "key": {
+        "uuid": "ee6ebe8c_50b59ce1",
+        "filename": "appengine/findit/handlers/build_failure.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 362,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-05-05T17:22:47Z",
+      "side": 1,
+      "message": "Sorry, still confused.\n\nWe don\u0027t record user emails when they open the result pages. But on result pages above the feedback buttons, this change is to show \"Feedback appreciated: (if provided, it connects to your email xxxx@google.com)\".\n\nhttps://stgao-dot-findit-for-me.appspot.com/waterfall/failure?url\u003dhttps://luci-milo.appspot.com/buildbot/chromium.linux/Android%20Clang%20Builder%20(dbg)/97308",
+      "parentUuid": "9538ba5f_31859cdd",
+      "revId": "0fbf17b46a08e0d2e7c02cf13143404baa8cffce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "38e48e52_dd59222d",
         "filename": "appengine/findit/templates/build_failure.html",
         "patchSetId": 1
