@@ -114,6 +114,7 @@ func TestCook(t *testing.T) {
 					"-logdog-annotation-url", "logdog://logdog.example.com/chromium/prefix/+/annotations",
 					"-logdog-debug-out-file", logdogFilePath,
 					"-output-result-json", resultFilePath,
+					"-recipe-result-byte-limit", "500000",
 				}
 
 				// Cook.
@@ -180,6 +181,7 @@ func TestCook(t *testing.T) {
 					So(result, ShouldResemble, &kitchen.CookResult{
 						RecipeExitCode: &kitchen.OptionalInt32{Value: 0},
 						RecipeResult:   recipeResult,
+						BuildProtoUrl:  "logdog://logdog.example.com/chromium/prefix/+/annotations",
 					})
 				})
 				Convey("recipe step failed", func() {
@@ -200,6 +202,7 @@ func TestCook(t *testing.T) {
 					So(result, ShouldResemble, &kitchen.CookResult{
 						RecipeExitCode: &kitchen.OptionalInt32{Value: 1},
 						RecipeResult:   recipeResult,
+						BuildProtoUrl:  "logdog://logdog.example.com/chromium/prefix/+/annotations",
 					})
 				})
 			}
