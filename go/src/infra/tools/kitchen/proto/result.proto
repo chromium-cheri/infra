@@ -18,6 +18,9 @@ message CookResult {
   recipe_engine.Result recipe_result = 3;
   // Final state of the build.
   milo.Step build = 5;
+  // URL where the build proto (above) can be fetched from.
+  // In practice, a LogDog URL.
+  string build_proto_url = 6;
 }
 
 // An int32 that can be distinguished from absence of the value.
