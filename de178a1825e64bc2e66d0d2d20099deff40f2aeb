@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "79ad88a6_030d0153",
+        "filename": "appengine/findit/handlers/flake/check_flake.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-05-05T18:11:23Z",
+      "side": 1,
+      "message": "How about setting the task id to None instead and check for that on the UI?",
+      "range": {
+        "startLine": 146,
+        "startChar": 2,
+        "endLine": 147,
+        "endChar": 75
+      },
+      "revId": "de178a1825e64bc2e66d0d2d20099deff40f2aeb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fb5f6672_4bf68a20",
+        "filename": "appengine/findit/templates/flake/result.html",
+        "patchSetId": 1
+      },
+      "lineNbr": 357,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-05-05T18:11:23Z",
+      "side": 1,
+      "message": "What\u0027s the consideration to show the build number instead of the Swarming task id?",
+      "range": {
+        "startLine": 357,
+        "startChar": 120,
+        "endLine": 357,
+        "endChar": 167
+      },
+      "revId": "de178a1825e64bc2e66d0d2d20099deff40f2aeb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
