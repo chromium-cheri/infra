@@ -7,19 +7,27 @@
 .green {
   background-color: green;
 }
+.incident {
+  display: table;
+  position: relative;
+}
 .red {
   background-color: red;
 }
 .center,
 .right,
 .left {
-  display: inline-block;
+  display: table-cell;
   height: 12px;
-  width: 6px;
 }
 .right {
   border-bottom-right-radius: 12px;
   border-top-right-radius: 12px;
+}
+.center,
+.right,
+.left {
+    width: 6px;
 }
 .left {
   border-bottom-left-radius: 12px;
