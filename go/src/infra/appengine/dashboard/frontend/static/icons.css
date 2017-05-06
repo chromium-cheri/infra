@@ -1,3 +1,6 @@
+.center {
+    width: 5px;
+}
 .circle {
   border-radius: 50%;
   display: inline-block;
@@ -5,7 +8,12 @@
   width: 12px;
 }
 .green {
-  background-color: green;
+    background-color: green;
+    display: block;
+}
+.incident {
+    display: table;
+    position: relative;
 }
 .red {
   background-color: red;
@@ -13,13 +21,17 @@
 .center,
 .right,
 .left {
-  display: inline-block;
+  position: relative;
+  display: table-cell;
   height: 12px;
-  width: 6px;
 }
 .right {
   border-bottom-right-radius: 12px;
   border-top-right-radius: 12px;
+}
+.right,
+.left {
+    width: 6px;
 }
 .left {
   border-bottom-left-radius: 12px;
