@@ -118,6 +118,8 @@ def _AppendTriageHistoryRecord(
   if not analysis.triage_history:
     analysis.triage_history = []
   analysis.triage_history.append(triage_record)
+  analysis.triage_history_obscured = False
+  analysis.triage_history_last_edit = time_util.GetUTCNow()
 
   analysis.put()
 
