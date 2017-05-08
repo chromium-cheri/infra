@@ -1,6 +1,7 @@
 package som
 
 import (
+	//	"fmt"
 	"net/http"
 
 	"golang.org/x/net/context"
@@ -45,7 +46,7 @@ func createCL(client *gerrit.Client, project, branch, subject string, fileConten
 
 	// Add the changes to the new CL. Woulc be nice if Gerrit API had a bulk op for this.
 	for path, contents := range fileContents {
-		_, err = client.Changes.ChangeFileContentInChangeEdit(change.ChangeID, path, contents)
+		_, err := client.Changes.ChangeFileContentInChangeEdit(change.ChangeID, path, contents)
 		if err != nil {
 			return "", err
 		}
@@ -58,5 +59,5 @@ func createCL(client *gerrit.Client, project, branch, subject string, fileConten
 		return "", err
 	}
 
-	return change.ChangeID, nil
+	return change.ID, nil
 }
