@@ -22,6 +22,30 @@
       "revId": "213e6a402f8511943676c7576682377b009f124a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9ee222dd_954ea884",
+        "filename": "appengine/findit/templates/flake/result.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 358,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-05-08T07:39:20Z",
+      "side": 1,
+      "message": "Changed always to show swarming task id if available and build number when available. this way both legacy data and new data should be compatible.",
+      "parentUuid": "0b286fa6_96b40eb3",
+      "range": {
+        "startLine": 358,
+        "startChar": 235,
+        "endLine": 358,
+        "endChar": 247
+      },
+      "revId": "213e6a402f8511943676c7576682377b009f124a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
