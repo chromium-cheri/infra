@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "e6bc9e1c_f0ed371b",
+        "filename": "go/src/infra/libs/testexpectations/expectations.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2017-05-08T19:35:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c14ee954_7143f4dc",
+      "range": {
+        "startLine": 51,
+        "startChar": 1,
+        "endLine": 51,
+        "endChar": 47
+      },
+      "revId": "9d2dda7c2c69e65ed91e4e1f3acc4dbeda6fddca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8748614b_80b48dc1",
         "filename": "go/src/infra/libs/testexpectations/expectations.go",
         "patchSetId": 1
@@ -36,6 +60,30 @@
       "writtenOn": "2017-05-04T16:00:16Z",
       "side": 1,
       "message": "Why isn\u0027t this included in the statement object returned by Parse()?",
+      "range": {
+        "startLine": 67,
+        "startChar": 3,
+        "endLine": 67,
+        "endChar": 23
+      },
+      "revId": "9d2dda7c2c69e65ed91e4e1f3acc4dbeda6fddca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "38a868c2_9339a242",
+        "filename": "go/src/infra/libs/testexpectations/expectations.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2017-05-08T19:35:43Z",
+      "side": 1,
+      "message": "Done. had to change the constructor a bit but I think that\u0027s reasonable.",
+      "parentUuid": "8748614b_80b48dc1",
       "range": {
         "startLine": 67,
         "startChar": 3,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "fede1050_42061f96",
+        "filename": "go/src/infra/libs/testexpectations/expectations.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2017-05-08T19:35:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bc7bd94f_873a9e29",
+      "range": {
+        "startLine": 68,
+        "startChar": 3,
+        "endLine": 68,
+        "endChar": 30
+      },
+      "revId": "9d2dda7c2c69e65ed91e4e1f3acc4dbeda6fddca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8b6ec9a6_30df7363",
         "filename": "go/src/infra/libs/testexpectations/expectations.go",
         "patchSetId": 1
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "40bf4872_53e396db",
+        "filename": "go/src/infra/libs/testexpectations/expectations.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2017-05-08T19:35:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8b6ec9a6_30df7363",
+      "range": {
+        "startLine": 84,
+        "startChar": 1,
+        "endLine": 84,
+        "endChar": 41
+      },
+      "revId": "9d2dda7c2c69e65ed91e4e1f3acc4dbeda6fddca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ab68a4c5_65d2dc30",
         "filename": "go/src/infra/libs/testexpectations/expectations.go",
         "patchSetId": 1
@@ -114,6 +210,30 @@
       "revId": "9d2dda7c2c69e65ed91e4e1f3acc4dbeda6fddca",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7bfaa21b_c6e4e269",
+        "filename": "go/src/infra/libs/testexpectations/expectations.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2017-05-08T19:35:43Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "ab68a4c5_65d2dc30",
+      "range": {
+        "startLine": 116,
+        "startChar": 3,
+        "endLine": 116,
+        "endChar": 55
+      },
+      "revId": "9d2dda7c2c69e65ed91e4e1f3acc4dbeda6fddca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
