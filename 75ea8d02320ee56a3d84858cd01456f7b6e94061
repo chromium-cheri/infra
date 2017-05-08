@@ -22,6 +22,30 @@
       "revId": "75ea8d02320ee56a3d84858cd01456f7b6e94061",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "86a1db91_9b9e880a",
+        "filename": "infra/libs/gerrit_api/gerrit_api.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 452,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2017-05-08T08:28:49Z",
+      "side": 1,
+      "message": "i meant name of reviewer",
+      "parentUuid": "1ec00a40_2f4ede30",
+      "range": {
+        "startLine": 452,
+        "startChar": 57,
+        "endLine": 452,
+        "endChar": 69
+      },
+      "revId": "75ea8d02320ee56a3d84858cd01456f7b6e94061",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
