@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "708cb4c5_28a4ba41",
+        "filename": "appengine/findit/model/base_triaged_model.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-05-08T17:50:31Z",
+      "side": 1,
+      "message": "Only email will be obscured, right?",
+      "range": {
+        "startLine": 44,
+        "startChar": 2,
+        "endLine": 44,
+        "endChar": 25
+      },
+      "revId": "039cbe1093380c13488606232fc448cf966b5908",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "98179560_147a8b61",
+        "filename": "appengine/findit/model/base_triaged_model.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-05-08T17:50:31Z",
+      "side": 1,
+      "message": "This name makes me feel that when obscuring the user email, we should update it as well since it\u0027s also an editing. If we should update this only when adding new records, maybe rename it?",
+      "range": {
+        "startLine": 46,
+        "startChar": 2,
+        "endLine": 46,
+        "endChar": 26
+      },
+      "revId": "039cbe1093380c13488606232fc448cf966b5908",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c6d49edd_914d4706",
+        "filename": "appengine/findit/model/flake/flake_analysis_request.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-05-08T17:50:31Z",
+      "side": 1,
+      "message": "Similar to other models, if this value will not be updated when obscuring user emails, maybe should rename it.",
+      "range": {
+        "startLine": 98,
+        "startChar": 2,
+        "endLine": 98,
+        "endChar": 23
+      },
+      "revId": "039cbe1093380c13488606232fc448cf966b5908",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
