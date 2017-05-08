@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "be8acd18_50a4e5b3",
+        "filename": "appengine/findit/waterfall/waterfall_config.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-05-08T23:02:49Z",
+      "side": 1,
+      "message": "Do we need to update handler/config.py to verify this new field?",
+      "range": {
+        "startLine": 206,
+        "startChar": 29,
+        "endLine": 206,
+        "endChar": 51
+      },
+      "revId": "bb8e6e58702b36d74307efefd0b94949da51e9fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cc3ab26a_5601fee9",
+        "filename": "appengine/findit/waterfall/waterfall_config.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-05-08T23:02:49Z",
+      "side": 1,
+      "message": "What if one of swarmbucket_mastername or swarmbucket_trybot is missing?",
+      "range": {
+        "startLine": 208,
+        "startChar": 25,
+        "endLine": 208,
+        "endChar": 43
+      },
+      "revId": "bb8e6e58702b36d74307efefd0b94949da51e9fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
