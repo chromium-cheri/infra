@@ -28,6 +28,9 @@ class IssueTrackerAPI(object):
     else:
       discovery_url = DISCOVERY_URL % '-prod'
 
+    # Just to make extra sure I'm running things on staging
+    discovery_url = DISCOVERY_URL % '-staging'
+
     self.client = endpoints.build_client('monorail', 'v1', discovery_url)
 
   def create(self, issue, send_email=True):
@@ -118,9 +121,10 @@ class IssueTrackerAPI(object):
 
     return rtn
 
-  def getIssue(self, issue_id):
+  def getIssue(self, issue_id, project_id=None):
     """Retrieve a set of issues in a project."""
-    request = self.client.issues().get(
-        projectId=self.project_name, issueId=issue_id)
+    if project_id is None:
+      project_id = self.project_name
+    request = self.client.issues().get(projectId=project_id, issueId=issue_id)
     entry = endpoints.retry_request(request)
     return Issue(entry)
