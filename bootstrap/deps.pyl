@@ -20,6 +20,11 @@
     'rev': 'a88dcaae3132003ae123d39a2cd9924113b8f985',
     'implicit': True,  # Required by expect_tests
   },
+  "avro": {
+    "build": "0",
+    "gs": "e1f36a7f8c542cb18df0c1b0970e25a0943a6ffe.tar.gz",
+    "version": "1.8.1"
+  },
   'backports.ssl_match_hostname': {
     'build': '0',
     'gs': '0567c136707a5f53b95aa793b79cc8d5c61d8e22.tar.gz',
@@ -32,6 +37,11 @@
     'repo': 'external/code.launchpad.net/beautifulsoup',
     'rev': '372c827cb1d38e418163d6b3fa5f550bdc5a8ec7',
     'implicit': True,  # Required by WebTest
+  },
+  "cachetools": {
+    "build": "0",
+    "gs": "3efa164096089b0c88652788fada938775229129.tar.gz",
+    "version": "2.0.0"
   },
   'cffi': {
     'version': '1.7.0',
@@ -46,12 +56,22 @@
     'rev': '4e2faeead034005cda1bcb096afde921527a748f',
     'implicit': True,  # Required by expect_tests
   },
+  "crcmod": {
+    "build": "0",
+    "gs": "61d9fea169099b87c2e36ce572d2d25e0fd2de59.tar.gz",
+    "version": "1.7"
+  },
   'cryptography': {
     'version': '1.4',
     'build': '0',
     'repo': 'external/github.com/pyca/cryptography',
     'rev': '69365ce2041081fe6b109496bbb9c56f86ccb7b5',
     'implicit': True,  # Required by pyOpenSSL
+  },
+  "dill": {
+    "build": "0",
+    "gs": "98ae6835db2bd5f1b7f1bc420275c1e9709f1a64.zip",
+    "version": "0.2.6"
   },
   'docker': {
     'version': '2.0.1',
@@ -77,11 +97,56 @@
     'repo': 'infra/testing/expect_tests',
     'rev': 'cb7238ec2ca715f95479c9863a12dd58e488a705',
   },
+  "funcsigs": {
+    "build": "0",
+    "gs": "d09f1a17d4b7323f815e27c1baabfa1f4dd2d9fe.tar.gz",
+    "version": "1.0.2"
+  },
   'google_api_python_client': {
     'version': '1.4.2',
     'build': '0',
     'repo': 'external/github.com/google/google-api-python-client',
     'rev': 'd83246e69b22f084d1ae92da5897572a4a4eb03d',
+  },
+  "google_apitools": {
+    "build": "0",
+    "gs": "02e632a0b7cfe566738279ec9ee23bceb7220e45.tar.gz",
+    "version": "0.5.11"
+  },
+  "google_auth": {
+    "build": "0",
+    "gs": "d2e44427f82b37fca41487cd00793a770be65989.tar.gz",
+    "version": "1.0.1"
+  },
+  "google_auth_httplib2": {
+    "build": "0",
+    "gs": "b3f99b951e2340c10b370104439086babe0cef4f.tar.gz",
+    "version": "0.0.2"
+  },
+  "google_cloud_bigquery": {
+    "build": "0",
+    "gs": "5d7dfb0a1e7bd2b70d2e6f6fe43a9d24b82c612a.tar.gz",
+    "version": "0.22.1"
+  },
+  "google_cloud_core": {
+    "build": "0",
+    "gs": "85aefbe0700d64bdc48c0c072db6d0cf7145a0e0.tar.gz",
+    "version": "0.22.1"
+  },
+  'google_cloud_dataflow': {
+    'build': '0',
+    'gs': '7a02d1b6ff41c655f6bd1332c2e8fd350a1358bf.tar.gz',
+    'version': '0.6.0'
+  },
+  "googleapis_common_protos": {
+    "build": "0",
+    "gs": "c7ce97beeadceebb1eb10b4dbcd52c0fc664c686.tar.gz",
+    "version": "1.5.2"
+  },
+  "googledatastore": {
+    "build": "0",
+    "gs": "e2c455fe58f60c1d346918056f923b6026e82966.tar.gz",
+    "version": "7.0.0"
   },
   'httplib2': {
     'version': '0.9',
@@ -151,11 +216,21 @@
     'repo': 'external/github.com/google/oauth2client',
     'rev': 'f46290a33418bd18308af27e519db95a51b0136c',
   },
+  "pbr": {
+    "build": "0",
+    "gs": "b9db064c793e3b2a924af8252c37dcadfd4f0c0c.tar.gz",
+    "version": "3.0.0"
+  },
   'pyOpenSSL': {
     'version': '0.14',
     'build': '0',
     'repo': 'external/github.com/pyca/pyopenssl',
     'rev': '496f40dca9a47c0f1dfe0cd841256485708c8442',
+  },
+  "proto_google_cloud_datastore_v1": {
+    "build": "0",
+    "gs": "be321dc05479b0f2fd2ed1544cf443a67fb7788b.tar.gz",
+    "version": "0.90.0"
   },
   'protobuf': {
     'version': '2.6.0',
@@ -295,5 +370,10 @@
     'repo': 'external/github.com/Pylons/webob',
     'rev': 'ec67aba9d62d0e32dc5154c940a2214441bf0a9e',
     # 'implicit': True,  # Required by webtest
+  },
+  "wsgiref": {
+    "build": "0",
+    "gs": "80b7e9b039e40a2f8419e00b393a6516d80cf8de.zip",
+    "version": "0.1.2"
   },
 }
