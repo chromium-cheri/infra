@@ -48,6 +48,30 @@
     },
     {
       "key": {
+        "uuid": "52083034_f823fd9f",
+        "filename": "go/src/infra/appengine/dashboard/frontend/static/add-incidents.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1167775
+      },
+      "writtenOn": "2017-05-08T18:24:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b5b3168d_8db05496",
+      "range": {
+        "startLine": 24,
+        "startChar": 8,
+        "endLine": 24,
+        "endChar": 17
+      },
+      "revId": "65fa07d276b78eb346bd84ba55cc2a80aed6f42d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "20aa8116_a6ae4491",
         "filename": "go/src/infra/appengine/dashboard/frontend/static/add-incidents.js",
         "patchSetId": 6
@@ -59,6 +83,30 @@
       "writtenOn": "2017-05-08T18:03:35Z",
       "side": 1,
       "message": "this is no longer a span.",
+      "range": {
+        "startLine": 93,
+        "startChar": 24,
+        "endLine": 93,
+        "endChar": 28
+      },
+      "revId": "65fa07d276b78eb346bd84ba55cc2a80aed6f42d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4a0f9bdc_3c0561e9",
+        "filename": "go/src/infra/appengine/dashboard/frontend/static/add-incidents.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1167775
+      },
+      "writtenOn": "2017-05-08T18:24:35Z",
+      "side": 1,
+      "message": "changed to buildIncidentIcon",
+      "parentUuid": "20aa8116_a6ae4491",
       "range": {
         "startLine": 93,
         "startChar": 24,
@@ -94,6 +142,30 @@
     },
     {
       "key": {
+        "uuid": "a5a88ec4_50ae4f50",
+        "filename": "go/src/infra/appengine/dashboard/frontend/static/add-incidents.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1167775
+      },
+      "writtenOn": "2017-05-08T18:24:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5f5533c6_ab5704d0",
+      "range": {
+        "startLine": 97,
+        "startChar": 32,
+        "endLine": 97,
+        "endChar": 33
+      },
+      "revId": "65fa07d276b78eb346bd84ba55cc2a80aed6f42d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6ce9a998_f64b6f3b",
         "filename": "go/src/infra/appengine/dashboard/frontend/static/add-incidents.js",
         "patchSetId": 6
@@ -105,6 +177,30 @@
       "writtenOn": "2017-05-08T18:03:35Z",
       "side": 1,
       "message": "Why do you use a span here but not up in buildIncidentSpan?",
+      "range": {
+        "startLine": 116,
+        "startChar": 39,
+        "endLine": 116,
+        "endChar": 43
+      },
+      "revId": "65fa07d276b78eb346bd84ba55cc2a80aed6f42d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0394ba5e_f2640815",
+        "filename": "go/src/infra/appengine/dashboard/frontend/static/add-incidents.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1167775
+      },
+      "writtenOn": "2017-05-08T18:24:35Z",
+      "side": 1,
+      "message": "I thought using span would change the way the incidents were positioned. An Icon element is positioned the same so I\u0027m using \u0027i\u0027 again.",
+      "parentUuid": "6ce9a998_f64b6f3b",
       "range": {
         "startLine": 116,
         "startChar": 39,
