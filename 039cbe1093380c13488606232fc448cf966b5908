@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "dee3686e_bc7302b9",
+        "filename": "appengine/findit/model/base_triaged_model.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-05-08T18:36:37Z",
+      "side": 1,
+      "message": "renamed to make it more specific.",
+      "parentUuid": "708cb4c5_28a4ba41",
+      "range": {
+        "startLine": 44,
+        "startChar": 2,
+        "endLine": 44,
+        "endChar": 25
+      },
+      "revId": "039cbe1093380c13488606232fc448cf966b5908",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "98179560_147a8b61",
         "filename": "appengine/findit/model/base_triaged_model.py",
         "patchSetId": 3
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "6176bf1f_b180f7ce",
+        "filename": "appengine/findit/model/base_triaged_model.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-05-08T18:36:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "98179560_147a8b61",
+      "range": {
+        "startLine": 46,
+        "startChar": 2,
+        "endLine": 46,
+        "endChar": 26
+      },
+      "revId": "039cbe1093380c13488606232fc448cf966b5908",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c6d49edd_914d4706",
         "filename": "appengine/findit/model/flake/flake_analysis_request.py",
         "patchSetId": 3
@@ -68,6 +116,30 @@
       "revId": "039cbe1093380c13488606232fc448cf966b5908",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dc48f449_ba8e7f64",
+        "filename": "appengine/findit/model/flake/flake_analysis_request.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-05-08T18:36:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c6d49edd_914d4706",
+      "range": {
+        "startLine": 98,
+        "startChar": 2,
+        "endLine": 98,
+        "endChar": 23
+      },
+      "revId": "039cbe1093380c13488606232fc448cf966b5908",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
