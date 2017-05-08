@@ -22,6 +22,63 @@
       "revId": "128b0570ef4abf6da89c868f7302258d3c06837d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "98c2c7e9_dc360452",
+        "filename": "appengine/findit/handlers/obscure_emails.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-05-08T18:58:22Z",
+      "side": 1,
+      "message": "nit: since there can be multiple records how about _ObscureTriageRecordsInWfAnalysis()? same with flake analysis",
+      "revId": "128b0570ef4abf6da89c868f7302258d3c06837d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "405bb69d_b15e6a0f",
+        "filename": "appengine/findit/handlers/obscure_emails.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-05-08T18:58:22Z",
+      "side": 1,
+      "message": "since this page can be run as a cron job and manually by loading the page, would it make sense to check if entity.triage_history_obscured \u003d\u003d False first before calling into email_util.obscureEmails?",
+      "range": {
+        "startLine": 43,
+        "startChar": 13,
+        "endLine": 43,
+        "endChar": 36
+      },
+      "revId": "128b0570ef4abf6da89c868f7302258d3c06837d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fd8f079c_9b54fb41",
+        "filename": "appengine/findit/handlers/obscure_emails.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-05-08T18:58:22Z",
+      "side": 1,
+      "message": "if the suggestion is taken for skipping those that are already obscured, do we want to track # updated vs count separately? Not a big deal though IMO",
+      "revId": "128b0570ef4abf6da89c868f7302258d3c06837d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
