@@ -134,12 +134,14 @@ func dashboard(ctx *router.Context) {
 		dates = append(dates, lastDate.AddDate(0, 0, -i))
 	}
 
-	sla, nonSLA, err := createServicesPageData(c, dates[0], lastDate)
-	if err != nil {
-		http.Error(w, "failed to create Services page data, see logs",
-			http.StatusInternalServerError)
-		return
-	}
+	//	sla, nonSLA, err := createServicesPageData(c, dates[0], lastDate)
+	//	if err != nil {
+	//		http.Error(w, "failed to create Services page data, see logs",
+	//			http.StatusInternalServerError)
+	//		return
+	//	}
+	sla := []TemplateService{}
+	nonSLA := []TemplateService{}
 
 	templates.MustRender(c, w, "pages/dash.tmpl", templates.Args{
 		"ChopsServices":  sla,
