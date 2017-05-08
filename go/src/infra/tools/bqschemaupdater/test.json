@@ -1,0 +1,18 @@
+[
+	{
+		"datasetID": "test_dataset",
+		"tableID": "test_table",
+		"fields": [
+			{
+				"name": "field1",
+				"type": "STRING",
+				"description": "test field"
+			},
+			{
+				"name": "field2",
+				"type": "INTEGER",
+				"description": "test field 2"
+			}
+		]
+	}
+]
