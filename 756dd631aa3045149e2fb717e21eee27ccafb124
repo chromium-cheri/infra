@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "5be45c2a_bb036392",
+        "filename": "recipes/recipes/luci_gae.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2017-05-08T15:15:30Z",
+      "side": 1,
+      "message": "hm, for easier editing later? \n\nLUCI_GAE_PATH_IN_INFRA \u003d  \u0027infra/go/src/github.com/luci/gae\u0027",
+      "parentUuid": "6f51eae5_c2d080a0",
+      "range": {
+        "startLine": 58,
+        "startChar": 13,
+        "endLine": 58,
+        "endChar": 47
+      },
+      "revId": "756dd631aa3045149e2fb717e21eee27ccafb124",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "fb4c8f47_73554fe4",
         "filename": "recipes/recipes/luci_go.py",
         "patchSetId": 1
