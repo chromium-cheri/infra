@@ -7,13 +7,16 @@ package migration
 import (
 	"net/http"
 	"strings"
+	"time"
 
 	"golang.org/x/net/context"
 
 	"github.com/luci/gae/service/info"
 	"github.com/luci/luci-go/appengine/gaeauth/server"
 	"github.com/luci/luci-go/appengine/gaemiddleware"
+	"github.com/luci/luci-go/common/clock"
 	"github.com/luci/luci-go/common/data/rand/mathrand"
+	"github.com/luci/luci-go/common/logging"
 	"github.com/luci/luci-go/server/auth"
 	"github.com/luci/luci-go/server/auth/xsrf"
 	"github.com/luci/luci-go/server/router"
@@ -59,6 +62,18 @@ func indexPage(c *router.Context) {
 	templates.MustRender(c.Context, c.Writer, "pages/index.html", nil)
 }
 
+func cronDiscoverBuilders(c *router.Context) {
+	c.Context, _ = context.WithDeadline(c.Context, clock.Now(c.Context).Add(9*time.Minute))
+	d := newBuilderDiscovery(c.Context)
+	err := d.discoverNewBuilders(c.Context)
+	if err != nil {
+		internalServerError(c, err)
+		return
+	}
+
+	ok(c)
+}
+
 func init() {
 	// Dev server likes to restart a lot, and upon a restart math/rand seed is
 	// always set to 1, resulting in lots of presumably "random" IDs not being
@@ -71,6 +86,7 @@ func init() {
 	r := router.New()
 
 	gaemiddleware.InstallHandlersWithMiddleware(r, base)
+	r.GET("/internal/cron/discover-builders", base, cronDiscoverBuilders)
 
 	m := base.Extend(
 		templates.WithTemplates(prepareTemplates()),
@@ -80,4 +96,13 @@ func init() {
 	r.GET("/", m, indexPage)
 
 	http.DefaultServeMux.Handle("/", r)
+}
+
+func internalServerError(c *router.Context, err error) {
+	logging.Errorf(c.Context, "Internal server error: %s", err.Error())
+	http.Error(c.Writer, "Internal server error", http.StatusInternalServerError)
+}
+
+func ok(c *router.Context) {
+	c.Writer.Write([]byte("OK"))
 }
