@@ -34,9 +34,10 @@ PROPERTIES = {
 
 
 def _run_presubmit(api, patch_root, bot_update_step):
+  got_revision_properties = api.bot_update.get_project_revision_properties(
+      'infra/go/src/github.com/luci/luci-go')
   upstream = bot_update_step.json.output['properties'].get(
-      api.gclient.c.got_revision_mapping[
-      'infra/go/src/github.com/luci/luci-go'])
+      got_revision_properties[0])
   # The presubmit must be run with proper Go environment.
   # infra/go/env.py takes care of this.
   presubmit_cmd = [
@@ -71,10 +72,7 @@ def _commit_change(api, patch_root):
 def RunSteps(api, presubmit, GOARCH):
   api.gclient.set_config('luci_go')
   # patch_root must match the luci-go repo, not infra checkout.
-  for path in api.gclient.c.got_revision_mapping:
-    if 'luci-go' in path:
-      patch_root = path
-      break
+  patch_root='infra/go/src/github.com/luci/luci-go'
   bot_update_step = api.bot_update.ensure_checkout(patch_root=patch_root)
 
   if presubmit:
