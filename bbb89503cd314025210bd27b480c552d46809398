@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "f7b27a49_d35ceb0e",
+        "filename": "appengine/cr-buildbucket/swarming/swarmbucket_api.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-05-09T23:00:32Z",
+      "side": 1,
+      "message": "because the default is to provide the link and if the parameter is not specified, it is None, in which case I want to provide the link",
+      "parentUuid": "d58f1575_c64d9d5d",
+      "revId": "bbb89503cd314025210bd27b480c552d46809398",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5fdc29ca_f689a41c",
         "filename": "appengine/cr-buildbucket/swarming/swarmbucket_api.py",
         "patchSetId": 1
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "c65e01ab_9cc58339",
+        "filename": "appengine/cr-buildbucket/swarming/swarmbucket_api.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-05-09T23:00:32Z",
+      "side": 1,
+      "message": "looks like it is 1,000,000/day",
+      "parentUuid": "5fdc29ca_f689a41c",
+      "revId": "bbb89503cd314025210bd27b480c552d46809398",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0e71ecf8_ca63922a",
         "filename": "appengine/cr-buildbucket/swarming/swarmbucket_api.py",
         "patchSetId": 1
@@ -50,6 +86,24 @@
       "revId": "bbb89503cd314025210bd27b480c552d46809398",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f86a0a44_4dd920a7",
+        "filename": "appengine/cr-buildbucket/swarming/swarmbucket_api.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-05-09T23:00:32Z",
+      "side": 1,
+      "message": "the shortener API does not dedup links. It make sense because there is statistics for a short link",
+      "parentUuid": "0e71ecf8_ca63922a",
+      "revId": "bbb89503cd314025210bd27b480c552d46809398",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
