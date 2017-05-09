@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "c257d643_0f604799",
+        "filename": "appengine/findit/handlers/config.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-05-09T21:06:25Z",
+      "side": 1,
+      "message": "d\u0027oh. yeah. Done.",
+      "parentUuid": "ed4e60a1_1451a680",
+      "range": {
+        "startLine": 138,
+        "startChar": 10,
+        "endLine": 141,
+        "endChar": 53
+      },
+      "revId": "ab0327301095435483866d923f9960cd72c3859e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f135a62c_29e58eb2",
         "filename": "appengine/findit/handlers/config.py",
         "patchSetId": 4
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "379af5b5_e4b6c576",
+        "filename": "appengine/findit/handlers/config.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-05-09T21:06:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f135a62c_29e58eb2",
+      "range": {
+        "startLine": 143,
+        "startChar": 9,
+        "endLine": 147,
+        "endChar": 38
+      },
+      "revId": "ab0327301095435483866d923f9960cd72c3859e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4e7a9c13_0ca3552c",
         "filename": "appengine/findit/handlers/config.py",
         "patchSetId": 4
@@ -68,6 +116,30 @@
       "revId": "ab0327301095435483866d923f9960cd72c3859e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "314b47fc_43817c28",
+        "filename": "appengine/findit/handlers/config.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-05-09T21:06:25Z",
+      "side": 1,
+      "message": "Cleaned up and added comment.",
+      "parentUuid": "4e7a9c13_0ca3552c",
+      "range": {
+        "startLine": 149,
+        "startChar": 9,
+        "endLine": 149,
+        "endChar": 56
+      },
+      "revId": "ab0327301095435483866d923f9960cd72c3859e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
