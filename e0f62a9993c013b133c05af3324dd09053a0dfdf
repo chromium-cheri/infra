@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "240ec4e3_3b6299dc",
+        "filename": "go/src/infra/tools/bqschemaupdater/bqschemaupdater.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1174915
+      },
+      "writtenOn": "2017-05-09T06:00:53Z",
+      "side": 1,
+      "message": "It\u0027s up to you, but I would normally express this as\n\nvar defs []tableDef\n\n(Note: it\u0027s fine for the first argument to append to be nil).",
+      "revId": "e0f62a9993c013b133c05af3324dd09053a0dfdf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "415780f9_ed77a503",
+        "filename": "go/src/infra/tools/bqschemaupdater/bqschemaupdater.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1174915
+      },
+      "writtenOn": "2017-05-09T06:00:53Z",
+      "side": 1,
+      "message": "Rather than pass a filename here, you should pass an io.Reader.  This makes it easier to test, as you can construct a Reader from a string using e.g. strings.NewReader.  You won\u0027t need the test.json file.  You can use the passed-in reader with a json.Decoder.",
+      "revId": "e0f62a9993c013b133c05af3324dd09053a0dfdf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ce29334e_15baaf02",
+        "filename": "go/src/infra/tools/bqschemaupdater/bqschemaupdater.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1174915
+      },
+      "writtenOn": "2017-05-09T06:00:53Z",
+      "side": 1,
+      "message": "This recursion feels a bit dangerous; if there were a bug which caused table creation to silently fail, you would end up with infinite recursion here.  Although that\u0027s somewhat unlikely, I also don\u0027t see the need for the recursion in the first place.  You can omit this line, and just update the table on line 89. If the table does not exist for some reason, then you will return an error. I think this is a better way to fail than getting into an infinite recursive loop.",
+      "revId": "e0f62a9993c013b133c05af3324dd09053a0dfdf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "59cc2127_687866b7",
+        "filename": "go/src/infra/tools/bqschemaupdater/bqschemaupdater.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1174915
+      },
+      "writtenOn": "2017-05-09T06:00:53Z",
+      "side": 1,
+      "message": "I would encourage you to incorporate a dry-run mode from the early stages of this tool.  One way of doing this might be to create a DryRunTablestore which wraps a regular table store, and also stores a reference to an io.Writer where it logs the operations that is performing, and only forwards on non-mutating operations to the underlying TableStore.",
+      "revId": "e0f62a9993c013b133c05af3324dd09053a0dfdf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "510187d3_19c9ebf1",
+        "filename": "go/src/infra/tools/bqschemaupdater/bqschemaupdater.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1174915
+      },
+      "writtenOn": "2017-05-09T06:00:53Z",
+      "side": 1,
+      "message": "BTW: in case you are not aware of it, but I\u0027ll mention it in case it\u0027s relevant to your design: BigQuery only lets you add columns to a table, not remove them.",
+      "revId": "e0f62a9993c013b133c05af3324dd09053a0dfdf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
