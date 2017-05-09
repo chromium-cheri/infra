@@ -530,7 +530,7 @@ func (c *cookRun) Run(a subcommands.Application, args []string, env subcommands.
 		fmt.Fprintln(os.Stderr, "run failed because of the kitchen error")
 		return 1
 	}
-	return 0
+	return result.RecipeExitCode
 }
 
 // run runs the cook subcommmand and returns cook result.
