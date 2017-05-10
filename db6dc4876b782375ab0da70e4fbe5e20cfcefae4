@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1ff43a76_9427320f",
+        "filename": "go/src/infra/tricium/appengine/tracker/rpc_workflow_launched.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2017-05-10T18:51:57Z",
+      "side": 1,
+      "message": "small nit, I think I\u0027d prefer this function to be extracted. Use of long local functions makes my head and double-nested local function makes me sad.",
+      "revId": "db6dc4876b782375ab0da70e4fbe5e20cfcefae4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
