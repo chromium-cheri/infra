@@ -10,6 +10,7 @@
 .incident {
   display: table;
   position: relative;
+  padding: 5px 0px;
 }
 .red {
   background-color: red;
