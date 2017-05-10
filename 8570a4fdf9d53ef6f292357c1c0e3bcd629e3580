@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "110cac6b_2a310b00",
+        "filename": "appengine/monorail/services/caches.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 264,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2017-05-10T21:22:01Z",
+      "side": 1,
+      "message": "can delete_multi raise an exception?",
+      "revId": "8570a4fdf9d53ef6f292357c1c0e3bcd629e3580",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
