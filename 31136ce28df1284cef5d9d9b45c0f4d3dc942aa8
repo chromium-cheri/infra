@@ -1,0 +1,205 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "397eccac_4997c928",
+        "filename": "go/src/infra/appengine/luci-migration/bugs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-05-10T22:21:14Z",
+      "side": 1,
+      "message": "nit: maybe %q to quote builder name? I think this will look better in the summary.",
+      "range": {
+        "startLine": 72,
+        "startChar": 37,
+        "endLine": 72,
+        "endChar": 39
+      },
+      "revId": "31136ce28df1284cef5d9d9b45c0f4d3dc942aa8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3b7e1bea_a259a795",
+        "filename": "go/src/infra/appengine/luci-migration/builders.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-05-10T22:21:14Z",
+      "side": 1,
+      "message": "More elegant to use:\nv, ok :\u003d p.Value().(string)",
+      "range": {
+        "startLine": 39,
+        "startChar": 16,
+        "endLine": 39,
+        "endChar": 25
+      },
+      "revId": "31136ce28df1284cef5d9d9b45c0f4d3dc942aa8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3a63e600_30957ac9",
+        "filename": "go/src/infra/appengine/luci-migration/builders.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-05-10T22:21:14Z",
+      "side": 1,
+      "message": "nit: Use \"errors.Reason()\", maybe attach string as data?",
+      "range": {
+        "startLine": 44,
+        "startChar": 9,
+        "endLine": 44,
+        "endChar": 12
+      },
+      "revId": "31136ce28df1284cef5d9d9b45c0f4d3dc942aa8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aa09684a_46f2b9b9",
+        "filename": "go/src/infra/appengine/luci-migration/builders.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-05-10T22:21:14Z",
+      "side": 1,
+      "message": "Maybe \"unknown\" instead of \"invalid\"? Up to you.",
+      "range": {
+        "startLine": 86,
+        "startChar": 22,
+        "endLine": 86,
+        "endChar": 33
+      },
+      "revId": "31136ce28df1284cef5d9d9b45c0f4d3dc942aa8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3f8169a1_9de9ae6d",
+        "filename": "go/src/infra/appengine/luci-migration/discovery.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-05-10T22:21:14Z",
+      "side": 1,
+      "message": "Nit: separate block for luci/gae",
+      "range": {
+        "startLine": 18,
+        "startChar": 15,
+        "endLine": 18,
+        "endChar": 21
+      },
+      "revId": "31136ce28df1284cef5d9d9b45c0f4d3dc942aa8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d36f3cf0_73c18549",
+        "filename": "go/src/infra/appengine/luci-migration/discovery.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-05-10T22:21:14Z",
+      "side": 1,
+      "message": "Is this worth putting in luci-config? Probably not, but figured I\u0027d pose the question.",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 30
+      },
+      "revId": "31136ce28df1284cef5d9d9b45c0f4d3dc942aa8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fbab1256_efc83260",
+        "filename": "go/src/infra/appengine/luci-migration/discovery.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-05-10T22:21:14Z",
+      "side": 1,
+      "message": "Note: This will execute a single Get RPC against datastore. This RPC may have an upper bound, and this call may hit that upper bound if we have too many builders. Not sure what that limit is, but just keep that in mind.\n\nIf so, we can implement a Batcher layer for Get/Exists:\nhttps://godoc.org/github.com/luci/gae/service/datastore#Batcher",
+      "range": {
+        "startLine": 92,
+        "startChar": 16,
+        "endLine": 92,
+        "endChar": 32
+      },
+      "revId": "31136ce28df1284cef5d9d9b45c0f4d3dc942aa8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "740d73bf_b0f77aff",
+        "filename": "go/src/infra/appengine/luci-migration/discovery.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-05-10T22:21:14Z",
+      "side": 1,
+      "message": "You might want to run these in parallel via parallel.FanOutIn?",
+      "range": {
+        "startLine": 105,
+        "startChar": 13,
+        "endLine": 105,
+        "endChar": 30
+      },
+      "revId": "31136ce28df1284cef5d9d9b45c0f4d3dc942aa8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7ac83c03_1bbb21dc",
+        "filename": "go/src/infra/appengine/luci-migration/discovery.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-05-10T22:21:14Z",
+      "side": 1,
+      "message": "nit: Empty line?",
+      "revId": "31136ce28df1284cef5d9d9b45c0f4d3dc942aa8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
