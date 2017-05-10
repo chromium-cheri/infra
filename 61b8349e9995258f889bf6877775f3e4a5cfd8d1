@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "aff51f9f_ac860f30",
+        "filename": "go/src/infra/tricium/appengine/common/common.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1159394
+      },
+      "writtenOn": "2017-05-10T18:46:19Z",
+      "side": 1,
+      "message": "OK, removing.",
+      "parentUuid": "45dbe56b_70af6f09",
+      "revId": "61b8349e9995258f889bf6877775f3e4a5cfd8d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "64fe2b28_4d1ed22d",
         "filename": "go/src/infra/tricium/appengine/tracker/rpc_worker_done.go",
         "patchSetId": 4
@@ -30,6 +48,24 @@
       "writtenOn": "2017-05-10T17:13:35Z",
       "side": 1,
       "message": "?",
+      "revId": "61b8349e9995258f889bf6877775f3e4a5cfd8d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "88fac3b9_76cd5cd5",
+        "filename": "go/src/infra/tricium/appengine/tracker/rpc_worker_done.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1159394
+      },
+      "writtenOn": "2017-05-10T18:46:19Z",
+      "side": 1,
+      "message": "Arg, missed that. Removed.",
+      "parentUuid": "64fe2b28_4d1ed22d",
       "revId": "61b8349e9995258f889bf6877775f3e4a5cfd8d1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
