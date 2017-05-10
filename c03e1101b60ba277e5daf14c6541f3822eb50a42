@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "7019bd87_f35a5a57",
+        "filename": "appengine/cr-buildbucket/api.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 605,
+      "author": {
+        "id": 1118354
+      },
+      "writtenOn": "2017-05-10T19:55:55Z",
+      "side": 1,
+      "message": "Done, checked for dict type in service.cancel(), and also in service._complete(), since there was no check previously.",
+      "parentUuid": "029d4188_1e3b664e",
+      "revId": "c03e1101b60ba277e5daf14c6541f3822eb50a42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0f7d8c93_0b567ff3",
         "filename": "appengine/cr-buildbucket/service.py",
         "patchSetId": 3
@@ -51,6 +69,24 @@
       "revId": "c03e1101b60ba277e5daf14c6541f3822eb50a42",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3d4cf86e_c9e166fb",
+        "filename": "appengine/cr-buildbucket/service.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 1185,
+      "author": {
+        "id": 1118354
+      },
+      "writtenOn": "2017-05-10T19:55:55Z",
+      "side": 1,
+      "message": "Done, here and _complete()",
+      "parentUuid": "0f7d8c93_0b567ff3",
+      "revId": "c03e1101b60ba277e5daf14c6541f3822eb50a42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
