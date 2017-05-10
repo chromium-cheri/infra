@@ -14,6 +14,11 @@ handlers:
 - url: /_ah/spi/.*
   script: apps.endpoints
 
+# Enforce login:admin on PubSub handlers.
+- url: /_ah/push-handlers/.*
+  secure: always
+  login: admin
+
 - url: /.*
   script: apps.html
   secure: always
