@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5a7deb41_1987a289",
+        "filename": "go/src/infra/tools/bqschemaupdater/bqschemaupdater.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1174915
+      },
+      "writtenOn": "2017-05-10T06:57:18Z",
+      "side": 1,
+      "message": "ts :\u003d bqTableStore{c}\nif *dry {\n  ts \u003d dryRunTableStore{ts: ts, w: os.Stdout}\n}",
+      "revId": "b7e7f03a6d738f9d6dee24586de3459d91bb66cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
