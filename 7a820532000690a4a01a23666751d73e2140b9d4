@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a147a142_09e1623a",
+        "filename": "appengine/monorail/features/autolink.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1004426
+      },
+      "writtenOn": "2017-05-10T22:44:24Z",
+      "side": 1,
+      "message": "Though not related to this CL, this second field isn\u0027t specified in the structure description above.",
+      "range": {
+        "startLine": 18,
+        "startChar": 6,
+        "endLine": 18,
+        "endChar": 31
+      },
+      "revId": "7a820532000690a4a01a23666751d73e2140b9d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c97934f6_b74e45ab",
+        "filename": "appengine/monorail/features/autolink.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1004426
+      },
+      "writtenOn": "2017-05-10T22:44:24Z",
+      "side": 1,
+      "message": "FYI: the _LINKIFY_SCHEMES are now inside two sets of parentheses. This doesn\u0027t cause any problems in the code currently, because only the entire match is ever looked up using match.group(0), but it does mean that match.group(1) and match.group(2) are always identical. This may also (possibly) confuse someone later.",
+      "range": {
+        "startLine": 48,
+        "startChar": 31,
+        "endLine": 48,
+        "endChar": 35
+      },
+      "revId": "7a820532000690a4a01a23666751d73e2140b9d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0197ad6a_1c92e3fd",
+        "filename": "appengine/monorail/features/autolink.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1004426
+      },
+      "writtenOn": "2017-05-10T22:44:24Z",
+      "side": 1,
+      "message": "Same FYI.",
+      "range": {
+        "startLine": 51,
+        "startChar": 8,
+        "endLine": 51,
+        "endChar": 12
+      },
+      "revId": "7a820532000690a4a01a23666751d73e2140b9d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
