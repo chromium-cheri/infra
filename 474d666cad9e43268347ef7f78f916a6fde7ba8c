@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1fadbe8b_ce99c24f",
+        "filename": "appengine/findit/model/wf_try_bot_cache.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-05-10T00:56:19Z",
+      "side": 1,
+      "message": "ascending order?",
+      "range": {
+        "startLine": 17,
+        "startChar": 48,
+        "endLine": 17,
+        "endChar": 54
+      },
+      "revId": "474d666cad9e43268347ef7f78f916a6fde7ba8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "082c6fd3_b9517301",
+        "filename": "appengine/findit/model/wf_try_bot_cache.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-05-10T00:56:19Z",
+      "side": 1,
+      "message": "What\u0027s the data structure inside the json? Should we use StructuredProperty instead?",
+      "range": {
+        "startLine": 24,
+        "startChar": 2,
+        "endLine": 25,
+        "endChar": 69
+      },
+      "revId": "474d666cad9e43268347ef7f78f916a6fde7ba8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1efe6fbc_9140b458",
+        "filename": "appengine/findit/model/wf_try_bot_cache.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-05-10T00:56:19Z",
+      "side": 1,
+      "message": "nit: Adds",
+      "range": {
+        "startLine": 41,
+        "startChar": 7,
+        "endLine": 41,
+        "endChar": 10
+      },
+      "revId": "474d666cad9e43268347ef7f78f916a6fde7ba8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
