@@ -40,7 +40,6 @@ from components import config as component_config
 from components import decorators
 from components import net
 from components import utils
-from components.auth import tokens
 from components.config import validation
 from google.appengine.api import app_identity
 from google.appengine.ext import ndb
@@ -399,7 +398,6 @@ def _create_task_def_async(
     task['pubsub_topic'] = (
       'projects/%s/topics/%s' %
       (app_identity.get_application_id(), PUBSUB_TOPIC))
-    task['pubsub_auth_token'] = TaskToken.generate()
     task['pubsub_userdata'] = json.dumps({
       'build_id': build.key.id(),
       'created_ts': utils.datetime_to_timestamp(utils.utcnow()),
@@ -695,13 +693,6 @@ class SubNotify(webapp2.RequestHandler):
     msg = (self.request.json or {}).get('message', {})
     logging.info('Received message: %r', msg)
 
-    # Check auth token.
-    try:
-      auth_token = msg.get('attributes', {}).get('auth_token', '')
-      TaskToken.validate(auth_token)
-    except tokens.InvalidTokenError as ex:
-      self.stop('invalid auth_token: %s', ex.message)
-
     hostname, created_time, task_id, build_id = self.unpack_msg(msg)
     task_url = '%s/task?id=%s' % (hostname, task_id)
     # Load build.
@@ -848,7 +839,7 @@ def get_routes():  # pragma: no cover
         r'/internal/cron/swarming/update_builds',
         CronUpdateBuilds),
     webapp2.Route(
-        r'/swarming/notify',
+        r'/_ah/push-handlers/swarming/notify',
         SubNotify),
   ]
 
@@ -910,9 +901,3 @@ def _extend_unique(target, items):
   for x in items:
     if x not in target:  # pragma: no branch
       target.append(x)
-
-
-class TaskToken(tokens.TokenKind):
-  expiration_sec = 60 * 60 * 24  # 24 hours.
-  secret_key = auth.SecretKey('swarming_task_token', scope='local')
-  version = 1
