@@ -18,17 +18,22 @@ import (
 // JSONSchema is used for loading the necessary information for constructing a
 // bigquery.Schema from JSON schema files
 type JSONSchema struct {
-	DatasetID string      `json:"datasetID"`
-	TableID   string      `json:"tableID"`
-	Fields    []JSONField `json:"fields"`
+	DatasetID   string      `json:"datasetID"`
+	TableID     string      `json:"tableID"`
+	Name        string      `json:"name"`
+	Description string      `json:"description"`
+	Fields      []JSONField `json:"fields"`
 }
 
 // JSONField is used for loading the necessary information for constructing a
 // bigquery.FieldSchema from JSON schema files
 type JSONField struct {
-	Name        string `json:"name"`
-	Type        string `json:"type"`
-	Description string `json:"description"`
+	Name        string      `json:"name"`
+	Type        string      `json:"type"`
+	Description string      `json:"description"`
+	Repeated    bool        `json:"repeated"`
+	Required    bool        `json:"required"`
+	Schema      []JSONField `json:"schema"`
 }
 
 type tableDef struct {
@@ -44,7 +49,9 @@ func tableDefs(schemas []JSONSchema) []tableDef {
 			datasetID: s.DatasetID,
 			tableID:   s.TableID,
 			toUpdate: bigquery.TableMetadataToUpdate{
-				Schema: bqSchema(s.Fields),
+				Name:        s.Name,
+				Description: s.Description,
+				Schema:      bqSchema(s.Fields),
 			},
 		}
 		defs = append(defs, def)
@@ -61,11 +68,21 @@ func bqSchema(fields []JSONField) bigquery.Schema {
 }
 
 func bqField(f JSONField) *bigquery.FieldSchema {
-	return &bigquery.FieldSchema{
+	t := bigquery.FieldType(f.Type)
+	fs := &bigquery.FieldSchema{
 		Name:        f.Name,
 		Description: f.Description,
-		Type:        bigquery.FieldType(f.Type),
+		Type:        t,
+		Repeated:    f.Repeated,
 	}
+	if t == bigquery.RecordFieldType {
+		var s []*bigquery.FieldSchema
+		for _, f := range f.Schema {
+			s = append(s, bqField(f))
+		}
+		fs.Schema = bigquery.Schema(s)
+	}
+	return fs
 }
 
 func jsonSchemas(r io.Reader) []JSONSchema {

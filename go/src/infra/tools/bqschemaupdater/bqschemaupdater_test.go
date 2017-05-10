@@ -24,6 +24,7 @@ func TestTableDefs(t *testing.T) {
 					Name:        "test_field",
 					Description: "test description",
 					Type:        "STRING",
+					Repeated:    true,
 				},
 			},
 		},
@@ -35,10 +36,11 @@ func TestTableDefs(t *testing.T) {
 			tableID:   "test_table",
 			toUpdate: bigquery.TableMetadataToUpdate{
 				Schema: bigquery.Schema{
-					&bigquery.FieldSchema{
+					{
 						Name:        "test_field",
 						Description: "test description",
 						Type:        bigquery.StringFieldType,
+						Repeated:    true,
 					},
 				},
 			},
@@ -55,6 +57,7 @@ func TestBQSchema(t *testing.T) {
 			Name:        "test_field",
 			Description: "test description",
 			Type:        "STRING",
+			Repeated:    true,
 		},
 	}
 	got := bqSchema(f)
@@ -63,6 +66,7 @@ func TestBQSchema(t *testing.T) {
 			Name:        "test_field",
 			Description: "test description",
 			Type:        bigquery.StringFieldType,
+			Repeated:    true,
 		},
 	}
 	if !(reflect.DeepEqual(got, want)) {
@@ -74,13 +78,29 @@ func TestBQField(t *testing.T) {
 	f := JSONField{
 		Name:        "test_field",
 		Description: "test description",
-		Type:        "STRING",
+		Type:        "RECORD",
+		Repeated:    true,
+		Schema: []JSONField{
+			{
+				Name:        "nested_field",
+				Description: "i am nested",
+				Type:        "STRING",
+			},
+		},
 	}
 	got := bqField(f)
 	want := &bigquery.FieldSchema{
 		Name:        "test_field",
 		Description: "test description",
-		Type:        bigquery.StringFieldType,
+		Type:        bigquery.RecordFieldType,
+		Repeated:    true,
+		Schema: []*bigquery.FieldSchema{
+			{
+				Name:        "nested_field",
+				Description: "i am nested",
+				Type:        "STRING",
+			},
+		},
 	}
 	if !(reflect.DeepEqual(got, want)) {
 		t.Errorf("got: %v; want: %v", got, want)
@@ -95,8 +115,15 @@ func TestSchemasFromFile(t *testing.T) {
 			Fields: []JSONField{
 				{
 					Name:        "field1",
-					Type:        "STRING",
+					Type:        "RECORD",
 					Description: "test field",
+					Schema: []JSONField{
+						{
+							Name:        "nestedfield1",
+							Type:        "STRING",
+							Description: "nested field",
+						},
+					},
 				},
 				{
 					Name:        "field2",
