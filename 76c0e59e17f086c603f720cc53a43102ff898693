@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ba384306_0d040e8c",
+        "filename": "appengine/cr-buildbucket/service.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 1124,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-05-10T20:01:53Z",
+      "side": 1,
+      "message": "all argument validation happens in the beginning of _complete. Please move result_details validation there. Then this part of code can be same as in patch3",
+      "revId": "76c0e59e17f086c603f720cc53a43102ff898693",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6227ae43_a2e0bd00",
+        "filename": "appengine/cr-buildbucket/service.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 1221,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-05-10T20:01:53Z",
+      "side": 1,
+      "message": "same here",
+      "revId": "76c0e59e17f086c603f720cc53a43102ff898693",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
