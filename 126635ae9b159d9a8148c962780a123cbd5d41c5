@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cc3ad937_95dbc70d",
+        "filename": "go/src/infra/appengine/luci-migration/discovery.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-05-10T23:50:36Z",
+      "side": 1,
+      "message": "Note: this will return a MultiError now. Just pointing this out in case you hadn\u0027t considered.",
+      "range": {
+        "startLine": 105,
+        "startChar": 8,
+        "endLine": 105,
+        "endChar": 16
+      },
+      "revId": "126635ae9b159d9a8148c962780a123cbd5d41c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

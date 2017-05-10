@@ -96,6 +96,30 @@
     },
     {
       "key": {
+        "uuid": "b138b9bb_4d87aea5",
+        "filename": "go/src/infra/appengine/luci-migration/builders.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-05-10T23:50:36Z",
+      "side": 1,
+      "message": "TBH that probably was written before Value worked :)",
+      "parentUuid": "8b1226bd_dd561823",
+      "range": {
+        "startLine": 39,
+        "startChar": 16,
+        "endLine": 39,
+        "endChar": 25
+      },
+      "revId": "31136ce28df1284cef5d9d9b45c0f4d3dc942aa8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3a63e600_30957ac9",
         "filename": "go/src/infra/appengine/luci-migration/builders.go",
         "patchSetId": 1
@@ -178,6 +202,30 @@
       "side": 1,
       "message": "it is invalid. It should never happen\nan alternative is to panic",
       "parentUuid": "aa09684a_46f2b9b9",
+      "range": {
+        "startLine": 86,
+        "startChar": 22,
+        "endLine": 86,
+        "endChar": 33
+      },
+      "revId": "31136ce28df1284cef5d9d9b45c0f4d3dc942aa8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4d3d8cc4_65cedb86",
+        "filename": "go/src/infra/appengine/luci-migration/builders.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-05-10T23:50:36Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "4f87bb6d_a8440bc0",
       "range": {
         "startLine": 86,
         "startChar": 22,
@@ -331,6 +379,30 @@
     },
     {
       "key": {
+        "uuid": "d00bd8c7_8e5d3c53",
+        "filename": "go/src/infra/appengine/luci-migration/discovery.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-05-10T23:50:36Z",
+      "side": 1,
+      "message": "Please add a comment, to the extent:\n\n// NOTE: There is probably an upper-bound (~500) to the number of items we can Get.\n// Right now, luci/gae won\u0027t help us here. If we ever hit a master with enough builders\n// to hit this upper-bound, we must fix this.\n\nI only ask this b/c it is pretty obscure when it does hit, and a note like this will help future-us remember :)",
+      "parentUuid": "12e59a83_2a501d2d",
+      "range": {
+        "startLine": 92,
+        "startChar": 16,
+        "endLine": 92,
+        "endChar": 32
+      },
+      "revId": "31136ce28df1284cef5d9d9b45c0f4d3dc942aa8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "740d73bf_b0f77aff",
         "filename": "go/src/infra/appengine/luci-migration/discovery.go",
         "patchSetId": 1
@@ -366,6 +438,30 @@
       "side": 1,
       "message": "It will make logs hard to read, but ok\n\nUsing WorkPool to limit # of RPCs to monorail and datastore at a time",
       "parentUuid": "740d73bf_b0f77aff",
+      "range": {
+        "startLine": 105,
+        "startChar": 13,
+        "endLine": 105,
+        "endChar": 30
+      },
+      "revId": "31136ce28df1284cef5d9d9b45c0f4d3dc942aa8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9af046ad_841c78f9",
+        "filename": "go/src/infra/appengine/luci-migration/discovery.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-05-10T23:50:36Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "732b2a31_9f052313",
       "range": {
         "startLine": 105,
         "startChar": 13,
