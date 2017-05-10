@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "be73a7a8_95b43c4f",
+        "filename": "appengine/cr-buildbucket/api.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 605,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-05-10T18:01:50Z",
+      "side": 1,
+      "message": "parse it before loop",
+      "revId": "c03e1101b60ba277e5daf14c6541f3822eb50a42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0f7d8c93_0b567ff3",
+        "filename": "appengine/cr-buildbucket/service.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 1185,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-05-10T18:01:50Z",
+      "side": 1,
+      "message": "please raise errors.InvalidInputError if it is not a dict",
+      "revId": "c03e1101b60ba277e5daf14c6541f3822eb50a42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
