@@ -17,13 +17,16 @@ import (
 func TestTableDefs(t *testing.T) {
 	s := []JSONSchema{
 		{
-			DatasetID: "test_dataset",
-			TableID:   "test_table",
+			DatasetID:   "test_dataset",
+			TableID:     "test_table",
+			Name:        "test table",
+			Description: "for testing",
 			Fields: []JSONField{
 				{
 					Name:        "test_field",
 					Description: "test description",
 					Type:        "STRING",
+					Repeated:    true,
 				},
 			},
 		},
@@ -34,18 +37,21 @@ func TestTableDefs(t *testing.T) {
 			datasetID: "test_dataset",
 			tableID:   "test_table",
 			toUpdate: bigquery.TableMetadataToUpdate{
+				Name:        "test table",
+				Description: "for testing",
 				Schema: bigquery.Schema{
-					&bigquery.FieldSchema{
+					{
 						Name:        "test_field",
 						Description: "test description",
 						Type:        bigquery.StringFieldType,
+						Repeated:    true,
 					},
 				},
 			},
 		},
 	}
 	if !(reflect.DeepEqual(got, want)) {
-		t.Errorf("got: %v; want: %v", got, want)
+		t.Errorf("got: %+v; want: %+v", got, want)
 	}
 }
 
@@ -55,6 +61,7 @@ func TestBQSchema(t *testing.T) {
 			Name:        "test_field",
 			Description: "test description",
 			Type:        "STRING",
+			Repeated:    true,
 		},
 	}
 	got := bqSchema(f)
@@ -63,6 +70,7 @@ func TestBQSchema(t *testing.T) {
 			Name:        "test_field",
 			Description: "test description",
 			Type:        bigquery.StringFieldType,
+			Repeated:    true,
 		},
 	}
 	if !(reflect.DeepEqual(got, want)) {
@@ -74,13 +82,29 @@ func TestBQField(t *testing.T) {
 	f := JSONField{
 		Name:        "test_field",
 		Description: "test description",
-		Type:        "STRING",
+		Type:        "RECORD",
+		Repeated:    true,
+		Schema: []JSONField{
+			{
+				Name:        "nested_field",
+				Description: "i am nested",
+				Type:        "STRING",
+			},
+		},
 	}
 	got := bqField(f)
 	want := &bigquery.FieldSchema{
 		Name:        "test_field",
 		Description: "test description",
-		Type:        bigquery.StringFieldType,
+		Type:        bigquery.RecordFieldType,
+		Repeated:    true,
+		Schema: []*bigquery.FieldSchema{
+			{
+				Name:        "nested_field",
+				Description: "i am nested",
+				Type:        "STRING",
+			},
+		},
 	}
 	if !(reflect.DeepEqual(got, want)) {
 		t.Errorf("got: %v; want: %v", got, want)
@@ -95,8 +119,15 @@ func TestSchemasFromFile(t *testing.T) {
 			Fields: []JSONField{
 				{
 					Name:        "field1",
-					Type:        "STRING",
+					Type:        "RECORD",
 					Description: "test field",
+					Schema: []JSONField{
+						{
+							Name:        "nested",
+							Type:        "STRING",
+							Description: "nested",
+						},
+					},
 				},
 				{
 					Name:        "field2",
