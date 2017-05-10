@@ -6,6 +6,7 @@ from recipe_engine.recipe_api import Property
 from recipe_engine.types import freeze
 
 DEPS = [
+  'build/gitiles',
   'depot_tools/bot_update',
   'depot_tools/gclient',
   'depot_tools/gsutil',
@@ -27,6 +28,8 @@ BUILDERS = freeze({
     'project': 'v8',
     'allowed_lag': 4,
     'lkgr_status_gs_path': 'chromium-v8/lkgr-status',
+    'repo': 'https://chromium.googlesource.com/v8/v8',
+    'ref': 'refs/heads/lkgr',
   },
 })
 
@@ -49,10 +52,16 @@ def RunSteps(api, buildername):
     '--post',
   ]
 
-  # Forcing builds with a revision property set is used to manually override
-  # the lkgr.
-  if api.properties.get('revision'):
-    args.append('--manual=%s' % api.properties['revision'])
+  if botconfig.get('ref'):
+    lkgr_from_ref = api.gitiles.commit_log(
+        botconfig['repo'], botconfig['ref'])['commit']
+    lkgr_from_app = api.url.fetch(
+        'https://%s-status.appspot.com/lkgr' % botconfig['project'],
+    )
+    commits, _ = api.gitiles.log(
+        botconfig['repo'], '%s..%s' % (lkgr_from_app, lkgr_from_ref))
+    if commits:
+      args.append('--manual=%s' % lkgr_from_ref)
 
   if botconfig.get('allowed_lag') is not None:
     args.append('--allowed-lag=%d' % botconfig['allowed_lag'])
