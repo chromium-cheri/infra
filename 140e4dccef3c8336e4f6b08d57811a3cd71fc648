@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "41550bf3_e0b8b7d0",
+        "filename": "recipes/recipes/lkgr_finder.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2017-05-10T11:34:29Z",
+      "side": 1,
+      "message": "Makes use of https://cs.chromium.org/chromium/infra/infra/services/lkgr_finder/__main__.py?l\u003d88",
+      "range": {
+        "startLine": 54,
+        "startChar": 4,
+        "endLine": 54,
+        "endChar": 59
+      },
+      "revId": "140e4dccef3c8336e4f6b08d57811a3cd71fc648",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
