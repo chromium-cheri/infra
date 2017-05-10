@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "05b8e030_e333fdc8",
+        "filename": "appengine/findit/handlers/flake/analyze_regression_range.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-05-10T20:57:27Z",
+      "side": 1,
+      "message": "lower_bound, upper_bound \u003d (lower_bound or upper_bound), (upper_bound or lower_bound)\nreturn min(lower_bound, upper_bound), max(lower_bound, upper_bound)",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 33
+      },
+      "revId": "721d0acac25245b9d93ed219aff2b9239904b659",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "21f8a4a0_c73d1a33",
+        "filename": "appengine/findit/handlers/flake/analyze_regression_range.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-05-10T20:57:27Z",
+      "side": 1,
+      "message": "Do we really need to check the type after the cast? I thought the canonical way in python was to cast and catch an exception.",
+      "range": {
+        "startLine": 31,
+        "startChar": 13,
+        "endLine": 31,
+        "endChar": 23
+      },
+      "revId": "721d0acac25245b9d93ed219aff2b9239904b659",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9ad2cc95_0ca89bd3",
+        "filename": "appengine/findit/handlers/flake/test/analyze_regression_range_test.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-05-10T20:57:27Z",
+      "side": 1,
+      "message": "1, 2, 100\n2, 1, 100",
+      "range": {
+        "startLine": 23,
+        "startChar": 48,
+        "endLine": 23,
+        "endChar": 65
+      },
+      "revId": "721d0acac25245b9d93ed219aff2b9239904b659",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "21452f9b_5a976625",
+        "filename": "appengine/findit/handlers/flake/test/analyze_regression_range_test.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-05-10T20:57:27Z",
+      "side": 1,
+      "message": "same here?",
+      "range": {
+        "startLine": 36,
+        "startChar": 70,
+        "endLine": 36,
+        "endChar": 76
+      },
+      "revId": "721d0acac25245b9d93ed219aff2b9239904b659",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
