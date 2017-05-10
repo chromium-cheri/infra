@@ -560,19 +560,27 @@ class BuildBucketApi(remote.Service):
 
   ####### CANCEL ###############################################################
 
+  class CancelRequestBodyMessage(messages.Message):
+    result_details_json = messages.StringField(1)
+
   @buildbucket_api_method(
-      id_resource_container(), BuildResponseMessage,
+      id_resource_container(CancelRequestBodyMessage), BuildResponseMessage,
       path='builds/{id}/cancel', http_method='POST')
   @auth.public
   def cancel(self, request):
     """Cancels a build."""
-    build = service.cancel(request.id)
+    build = service.cancel(
+        request.id,
+        result_details=parse_json(
+            request.result_details_json, 'result_details_json'),
+    )
     return build_to_response_message(build)
 
   ####### CANCEL_BATCH #########################################################
 
   class CancelBatchRequestMessage(messages.Message):
     build_ids = messages.IntegerField(1, repeated=True)
+    result_details_json = messages.StringField(2)
 
   class CancelBatchResponseMessage(messages.Message):
     class OneResult(messages.Message):
@@ -592,7 +600,11 @@ class BuildBucketApi(remote.Service):
     for build_id in request.build_ids:
       one_res = res.OneResult(build_id=build_id)
       try:
-        build = service.cancel(build_id)
+        build = service.cancel(
+            build_id,
+            result_details=parse_json(
+                request.result_details_json, 'result_details_json'),
+        )
         one_res.build = build_to_message(build)
       except errors.Error as ex:
         one_res.error = exception_to_error_message(ex)
