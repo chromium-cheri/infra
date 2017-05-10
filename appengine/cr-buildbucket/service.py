@@ -1091,7 +1091,11 @@ def heartbeat_batch(heartbeats):
 def _complete(
     build_id, lease_key, result, result_details, failure_reason=None,
     url=None, new_tags=None):
-  """Marks a build as completed. Used by succeed and fail methods."""
+  """Marks a build as completed. Used by succeed and fail methods.
+
+  Raises:
+    errors.InvalidInputError if arguments are invalid.
+  """
   validate_lease_key(lease_key)
   validate_url(url)
   validate_tags(new_tags, 'append')
@@ -1117,7 +1121,12 @@ def _complete(
     build.result = result
     if url is not None:  # pragma: no branch
       build.url = url
-    build.result_details = result_details
+    if result_details is not None:
+      if not isinstance(result_details, dict):
+        raise errors.InvalidInputError(
+            'result_details should be a dict, not %s' % (
+                type(result_details).__name__))
+      build.result_details = result_details
     build.failure_reason = failure_reason
     if new_tags:
       build.tags.extend(new_tags)
@@ -1146,6 +1155,9 @@ def succeed(build_id, lease_key, result_details=None, url=None, new_tags=None):
 
   Returns:
     The succeeded Build.
+
+  Raises:
+    errors.InvalidInputError if arguments are invalid.
   """
   return _complete(
       build_id, lease_key, model.BuildResult.SUCCESS, result_details, url=url,
@@ -1174,14 +1186,21 @@ def fail(
       failure_reason, url=url, new_tags=new_tags)
 
 
-def cancel(build_id):
+def cancel(build_id, result_details=None):
   """Cancels build. Does not require a lease key.
 
   The current user has to have a permission to cancel a build in the
   bucket.
 
+  Args:
+    build_id: id of the build to cancel.
+    result_details (dict): build result description.
+
   Returns:
     Canceled Build.
+
+  Raises:
+    errors.InvalidInputError if arguments are invalid.
   """
 
   @ndb.transactional
@@ -1199,6 +1218,12 @@ def cancel(build_id):
     build.status = model.BuildStatus.COMPLETED
     build.status_changed_time = now
     build.result = model.BuildResult.CANCELED
+    if result_details is not None:
+      if not isinstance(result_details, dict):
+        raise errors.InvalidInputError(
+            'result_details should be a dict, not %s' % (
+                type(result_details).__name__))
+      build.result_details = result_details
     build.cancelation_reason = model.CancelationReason.CANCELED_EXPLICITLY
     build.complete_time = now
     build.clear_lease()

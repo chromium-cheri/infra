@@ -503,6 +503,11 @@ class BuildBucketServiceTest(testing.AppengineTestCase):
         'deadbeef',
         _transactional=True)
 
+  def test_cancel_bad_result_details(self):
+    self.test_build.put()
+    with self.assertRaises(errors.InvalidInputError):
+      service.cancel(self.test_build.key.id(), result_details=['no', 'lists'])
+
   #################################### SEARCH ##################################
 
   def test_search(self):
