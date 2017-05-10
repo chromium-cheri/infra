@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "39a7055f_4d37e656",
+        "filename": "appengine/findit/handlers/flake/analyze_regression_range.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-05-10T21:06:09Z",
+      "side": 1,
+      "message": "Should this be invalid input?",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 35
+      },
+      "revId": "721d0acac25245b9d93ed219aff2b9239904b659",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "05b8e030_e333fdc8",
         "filename": "appengine/findit/handlers/flake/analyze_regression_range.py",
         "patchSetId": 4
@@ -25,6 +48,52 @@
     },
     {
       "key": {
+        "uuid": "dfc69485_51688e7b",
+        "filename": "appengine/findit/handlers/flake/analyze_regression_range.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-05-10T21:06:09Z",
+      "side": 1,
+      "message": "How about change it to (if lower_bound is always smaller than upper_bound when both exist):\n\nlower_bound \u003d lower_bound if lower_bound is not None else upper_bound  // In case lower_bound is 0.\nupper_bound \u003d upper_bound or lower_bound\nreturn lower_bound, upper_bound",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 33
+      },
+      "revId": "721d0acac25245b9d93ed219aff2b9239904b659",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3102f325_8cbacbaa",
+        "filename": "appengine/findit/handlers/flake/analyze_regression_range.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-05-10T21:06:09Z",
+      "side": 1,
+      "message": "It\u0027s OK that only one value is available?\n\nBecause in the help dialog, \"To specify a single point, enter the same commit position for both\"",
+      "range": {
+        "startLine": 25,
+        "startChar": 42,
+        "endLine": 25,
+        "endChar": 45
+      },
+      "revId": "721d0acac25245b9d93ed219aff2b9239904b659",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "21f8a4a0_c73d1a33",
         "filename": "appengine/findit/handlers/flake/analyze_regression_range.py",
         "patchSetId": 4
@@ -41,6 +110,29 @@
         "startChar": 13,
         "endLine": 31,
         "endChar": 23
+      },
+      "revId": "721d0acac25245b9d93ed219aff2b9239904b659",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "58f347e9_075972f0",
+        "filename": "appengine/findit/handlers/flake/analyze_regression_range.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-05-10T21:06:09Z",
+      "side": 1,
+      "message": "lower_bound_commit_position is casted to int, so there is no need to check type, right?",
+      "range": {
+        "startLine": 31,
+        "startChar": 13,
+        "endLine": 31,
+        "endChar": 62
       },
       "revId": "721d0acac25245b9d93ed219aff2b9239904b659",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
@@ -87,6 +179,75 @@
         "startChar": 70,
         "endLine": 36,
         "endChar": 76
+      },
+      "revId": "721d0acac25245b9d93ed219aff2b9239904b659",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1eef3ffe_ecaf8bbd",
+        "filename": "appengine/findit/templates/flake/result.html",
+        "patchSetId": 4
+      },
+      "lineNbr": 451,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-05-10T21:06:09Z",
+      "side": 1,
+      "message": "Maybe use \u0027?\u0027 instead of \u0027help\u0027?",
+      "range": {
+        "startLine": 451,
+        "startChar": 93,
+        "endLine": 451,
+        "endChar": 97
+      },
+      "revId": "721d0acac25245b9d93ed219aff2b9239904b659",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aa66d807_e15725d0",
+        "filename": "appengine/findit/templates/flake/result.html",
+        "patchSetId": 4
+      },
+      "lineNbr": 452,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-05-10T21:06:09Z",
+      "side": 1,
+      "message": "Move this after lower and upper bounds since it\u0027s optional?",
+      "range": {
+        "startLine": 452,
+        "startChar": 10,
+        "endLine": 452,
+        "endChar": 116
+      },
+      "revId": "721d0acac25245b9d93ed219aff2b9239904b659",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "69a7b378_33a48ea3",
+        "filename": "appengine/findit/templates/home.html",
+        "patchSetId": 4
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-05-10T21:06:09Z",
+      "side": 1,
+      "message": "Maybe a new \u003ctr\u003e?",
+      "range": {
+        "startLine": 71,
+        "startChar": 13,
+        "endLine": 71,
+        "endChar": 65
       },
       "revId": "721d0acac25245b9d93ed219aff2b9239904b659",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
