@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "bbdcfee0_f7375a68",
+        "filename": "go/src/infra/tools/bqschemaupdater/bqschemaupdater.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-05-10T15:22:15Z",
+      "side": 1,
+      "message": "Makes sense. I\u0027ll do that in a separate CL this morning/afternoon. Thanks!",
+      "parentUuid": "2dda3342_69f154a9",
+      "revId": "b7e7f03a6d738f9d6dee24586de3459d91bb66cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5a7deb41_1987a289",
         "filename": "go/src/infra/tools/bqschemaupdater/bqschemaupdater.go",
         "patchSetId": 8
@@ -33,6 +51,24 @@
       "revId": "b7e7f03a6d738f9d6dee24586de3459d91bb66cc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "597e0513_618a45af",
+        "filename": "go/src/infra/tools/bqschemaupdater/bqschemaupdater.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-05-10T15:22:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5a7deb41_1987a289",
+      "revId": "b7e7f03a6d738f9d6dee24586de3459d91bb66cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
