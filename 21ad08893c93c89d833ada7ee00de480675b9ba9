@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2822ec22_5e6c673f",
+        "filename": "appengine/findit/handlers/auto_revert_metrics.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-05-10T18:05:08Z",
+      "side": 1,
+      "message": "Can we add a comment before the import?",
+      "range": {
+        "startLine": 20,
+        "startChar": 14,
+        "endLine": 20,
+        "endChar": 0
+      },
+      "revId": "21ad08893c93c89d833ada7ee00de480675b9ba9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
