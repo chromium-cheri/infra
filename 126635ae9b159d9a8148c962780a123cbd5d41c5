@@ -22,6 +22,30 @@
       "revId": "126635ae9b159d9a8148c962780a123cbd5d41c5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8e385da5_71130ab2",
+        "filename": "go/src/infra/appengine/luci-migration/discovery.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-05-11T02:11:08Z",
+      "side": 1,
+      "message": "ack. discoverNewBuilderOf comment does not promise anything particular about the returned error",
+      "parentUuid": "cc3ad937_95dbc70d",
+      "range": {
+        "startLine": 105,
+        "startChar": 8,
+        "endLine": 105,
+        "endChar": 16
+      },
+      "revId": "126635ae9b159d9a8148c962780a123cbd5d41c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

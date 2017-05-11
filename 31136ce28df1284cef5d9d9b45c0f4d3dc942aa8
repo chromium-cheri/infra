@@ -403,6 +403,30 @@
     },
     {
       "key": {
+        "uuid": "5540a255_f187d87f",
+        "filename": "go/src/infra/appengine/luci-migration/discovery.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-05-11T02:11:08Z",
+      "side": 1,
+      "message": "yeah, totally. Also, if someone else reads this code, this comment answers this question.",
+      "parentUuid": "d00bd8c7_8e5d3c53",
+      "range": {
+        "startLine": 92,
+        "startChar": 16,
+        "endLine": 92,
+        "endChar": 32
+      },
+      "revId": "31136ce28df1284cef5d9d9b45c0f4d3dc942aa8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "740d73bf_b0f77aff",
         "filename": "go/src/infra/appengine/luci-migration/discovery.go",
         "patchSetId": 1
