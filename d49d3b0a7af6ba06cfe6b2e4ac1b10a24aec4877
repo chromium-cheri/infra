@@ -281,6 +281,30 @@
       "revId": "d49d3b0a7af6ba06cfe6b2e4ac1b10a24aec4877",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4e8d8ca4_76fe69bf",
+        "filename": "appengine/chromium_try_flakes/model/flake.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-05-11T13:59:27Z",
+      "side": 1,
+      "message": "Moved this comment to the latest patchset.",
+      "parentUuid": "f64df6f9_7a890994",
+      "range": {
+        "startLine": 92,
+        "startChar": 6,
+        "endLine": 92,
+        "endChar": 15
+      },
+      "revId": "d49d3b0a7af6ba06cfe6b2e4ac1b10a24aec4877",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

@@ -1,0 +1,256 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "62172b41_7fa70b62",
+        "filename": "appengine/chromium_try_flakes/common/data_interface.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-05-11T13:59:27Z",
+      "side": 1,
+      "message": "You can just add keys_only\u003dTrue here and it will returns keys instead of entities:\n\n  ndb.delete_multi(Cache.query(ancestor\u003dancestor_key, keys_only\u003dTrue).fetch())\n\nThis is faster since NDB does not need to fetch the blob and idx fields.",
+      "range": {
+        "startLine": 171,
+        "startChar": 40,
+        "endLine": 171,
+        "endChar": 63
+      },
+      "revId": "0ca46da0e627fc57bcefccbf5b6d2bd9bb3032a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "559defcf_93b4d0e2",
+        "filename": "appengine/chromium_try_flakes/common/monorail_interface.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-05-11T13:59:27Z",
+      "side": 1,
+      "message": "typo: updated",
+      "range": {
+        "startLine": 31,
+        "startChar": 6,
+        "endLine": 31,
+        "endChar": 13
+      },
+      "revId": "0ca46da0e627fc57bcefccbf5b6d2bd9bb3032a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3d35e19f_e2188137",
+        "filename": "appengine/chromium_try_flakes/common/monorail_interface.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-05-11T13:59:27Z",
+      "side": 1,
+      "message": "This shares a lot of duplicated code with recreate_issue above. Is there a way to move that duplicated code into a helper function?",
+      "revId": "0ca46da0e627fc57bcefccbf5b6d2bd9bb3032a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "945db36d_0993c32b",
+        "filename": "appengine/chromium_try_flakes/common/monorail_interface.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-05-11T13:59:27Z",
+      "side": 1,
+      "message": "this can also be replaced with api.post_comment(",
+      "range": {
+        "startLine": 202,
+        "startChar": 2,
+        "endLine": 202,
+        "endChar": 35
+      },
+      "revId": "0ca46da0e627fc57bcefccbf5b6d2bd9bb3032a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3e964fda_a06b6556",
+        "filename": "appengine/chromium_try_flakes/handlers/lemur_test.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-05-11T13:59:27Z",
+      "side": 1,
+      "message": "Use logging.debug for these.",
+      "revId": "0ca46da0e627fc57bcefccbf5b6d2bd9bb3032a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f0f33530_1d8e4fb0",
+        "filename": "appengine/chromium_try_flakes/handlers/lemur_test.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-05-11T13:59:27Z",
+      "side": 1,
+      "message": "I\u0027d add a helper function:\n\n  def _get_flake_timestamp(flake):\n    return datetime.datetime.utcfromtimestamp(float(flake[5]) / 1000)\n\nand reuse it here and below on line 69. If we ever change index of the timestamp field or the type of timestamp (e.g. millisecs to microsecs), we\u0027ll only need to update one place. It also serves as a comment explaining what we are doing here.",
+      "range": {
+        "startLine": 42,
+        "startChar": 54,
+        "endLine": 42,
+        "endChar": 76
+      },
+      "revId": "0ca46da0e627fc57bcefccbf5b6d2bd9bb3032a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c99f228c_19836242",
+        "filename": "appengine/chromium_try_flakes/handlers/lemur_test.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-05-11T13:59:27Z",
+      "side": 1,
+      "message": "I\u0027d just use \"flakes\" here. List is implied by the \"s\" suffix.",
+      "range": {
+        "startLine": 52,
+        "startChar": 24,
+        "endLine": 52,
+        "endChar": 35
+      },
+      "revId": "0ca46da0e627fc57bcefccbf5b6d2bd9bb3032a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d07c7c84_f4a900fc",
+        "filename": "appengine/chromium_try_flakes/handlers/lemur_test.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-05-11T13:59:27Z",
+      "side": 1,
+      "message": "IHMO reusing last_updated also a \"new\" flag is not a good design choice. Instead, we should move the logic from _get_or_create_flake_type into this function directly, which will allow us to process new flakes differently from existing flakes.",
+      "range": {
+        "startLine": 62,
+        "startChar": 4,
+        "endLine": 62,
+        "endChar": 56
+      },
+      "revId": "0ca46da0e627fc57bcefccbf5b6d2bd9bb3032a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7982a771_c19669bc",
+        "filename": "appengine/chromium_try_flakes/handlers/lemur_test.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-05-11T13:59:27Z",
+      "side": 1,
+      "message": "Are you sure that the first flake in the list will always have the latest timestamp?",
+      "range": {
+        "startLine": 70,
+        "startChar": 14,
+        "endLine": 70,
+        "endChar": 31
+      },
+      "revId": "0ca46da0e627fc57bcefccbf5b6d2bd9bb3032a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a0d734ad_8b133978",
+        "filename": "appengine/chromium_try_flakes/handlers/update_issues.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-05-11T13:59:27Z",
+      "side": 1,
+      "message": "I am concerned that this updates all issues that we are tracking. According to https://bugs.chromium.org/p/chromium/issues/list?can\u003d2\u0026q\u003dVia-TryFlakes, we are currently tracking 239 issues and this number will grow over time. Eventually, we\u0027ll hit the timeout while trying to fetch/update all issues in a single cron job.\n\nIf you will only update issues that have new flakes, then it will be done in the same cron job that discovers new flakes, which will be limited to update X issues a day. We\u0027ll keep X low enough that we won\u0027t hit the timeout even if running in a single cron job.",
+      "revId": "0ca46da0e627fc57bcefccbf5b6d2bd9bb3032a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ae59e54b_33f0f99a",
+        "filename": "appengine/chromium_try_flakes/issue_tracker/issue_tracker_api.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-05-11T13:59:27Z",
+      "side": 1,
+      "message": "This can now be removed.",
+      "revId": "0ca46da0e627fc57bcefccbf5b6d2bd9bb3032a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c64edd8e_afcb2c59",
+        "filename": "appengine/chromium_try_flakes/model/flake.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-05-11T13:59:27Z",
+      "side": 1,
+      "message": "Since this class does not represent any actual entity, it should not be modeled like ndb.Model and should be define outside of this module.",
+      "range": {
+        "startLine": 90,
+        "startChar": 0,
+        "endLine": 94,
+        "endChar": 50
+      },
+      "revId": "0ca46da0e627fc57bcefccbf5b6d2bd9bb3032a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
