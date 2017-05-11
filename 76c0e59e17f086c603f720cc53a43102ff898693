@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "a671ae18_c9131c0d",
+        "filename": "appengine/cr-buildbucket/service.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 1124,
+      "author": {
+        "id": 1118354
+      },
+      "writtenOn": "2017-05-11T12:08:17Z",
+      "side": 1,
+      "message": "No longer needed, since this is done in api.parse_json_object.",
+      "parentUuid": "ba384306_0d040e8c",
+      "revId": "76c0e59e17f086c603f720cc53a43102ff898693",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "6227ae43_a2e0bd00",
         "filename": "appengine/cr-buildbucket/service.py",
         "patchSetId": 4
@@ -30,6 +48,24 @@
       "writtenOn": "2017-05-10T20:01:53Z",
       "side": 1,
       "message": "same here",
+      "revId": "76c0e59e17f086c603f720cc53a43102ff898693",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ac78c0c2_d08c7bff",
+        "filename": "appengine/cr-buildbucket/service.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 1221,
+      "author": {
+        "id": 1118354
+      },
+      "writtenOn": "2017-05-11T12:08:17Z",
+      "side": 1,
+      "message": "No longer needed, since this is done in api.parse_json_object.",
+      "parentUuid": "6227ae43_a2e0bd00",
       "revId": "76c0e59e17f086c603f720cc53a43102ff898693",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
