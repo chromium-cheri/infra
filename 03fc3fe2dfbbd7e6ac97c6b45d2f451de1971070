@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fe9386ef_979e76b3",
+        "filename": "go/src/infra/tools/kitchen/cook.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-05-11T17:55:48Z",
+      "side": 1,
+      "message": "maybe wrap to mention the flag name",
+      "range": {
+        "startLine": 280,
+        "startChar": 10,
+        "endLine": 280,
+        "endChar": 13
+      },
+      "revId": "03fc3fe2dfbbd7e6ac97c6b45d2f451de1971070",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b6d18565_c2a8839c",
+        "filename": "go/src/infra/tools/kitchen/cook.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 696,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-05-11T17:55:48Z",
+      "side": 1,
+      "message": "not sure this comment is needed. this whole function is about augmenting env",
+      "revId": "03fc3fe2dfbbd7e6ac97c6b45d2f451de1971070",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
