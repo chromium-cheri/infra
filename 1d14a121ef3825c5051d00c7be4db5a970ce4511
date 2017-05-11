@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "cef1517d_1e8e2790",
+        "filename": "go/src/infra/appengine/dashboard/frontend/static/add-incidents.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1167775
+      },
+      "writtenOn": "2017-05-11T19:39:41Z",
+      "side": 1,
+      "message": "One line now. Left over from when the function took 7 arguments and I did this for readability.",
+      "parentUuid": "b3f9b5b2_357572e6",
+      "range": {
+        "startLine": 33,
+        "startChar": 6,
+        "endLine": 35,
+        "endChar": 16
+      },
+      "revId": "1d14a121ef3825c5051d00c7be4db5a970ce4511",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c69bef71_d3e67411",
         "filename": "go/src/infra/appengine/dashboard/frontend/static/add-incidents.js",
         "patchSetId": 2
@@ -45,6 +69,30 @@
       "revId": "1d14a121ef3825c5051d00c7be4db5a970ce4511",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eb1ec746_2c857ecb",
+        "filename": "go/src/infra/appengine/dashboard/frontend/static/add-incidents.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1167775
+      },
+      "writtenOn": "2017-05-11T19:39:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c69bef71_d3e67411",
+      "range": {
+        "startLine": 39,
+        "startChar": 6,
+        "endLine": 41,
+        "endChar": 23
+      },
+      "revId": "1d14a121ef3825c5051d00c7be4db5a970ce4511",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
