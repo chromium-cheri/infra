@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "9f6a712b_0a6ae0e6",
+        "filename": "appengine/findit/handlers/flake/analyze_regression_range.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-05-11T00:15:59Z",
+      "side": 1,
+      "message": "I think it\u0027s probably more user friendly to put them in order for the user in case they make a mistake",
+      "parentUuid": "39a7055f_4d37e656",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 35
+      },
+      "revId": "721d0acac25245b9d93ed219aff2b9239904b659",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "05b8e030_e333fdc8",
         "filename": "appengine/findit/handlers/flake/analyze_regression_range.py",
         "patchSetId": 4
@@ -71,6 +95,30 @@
     },
     {
       "key": {
+        "uuid": "4895a614_8e6b49b5",
+        "filename": "appengine/findit/handlers/flake/analyze_regression_range.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-05-11T00:15:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dfc69485_51688e7b",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 33
+      },
+      "revId": "721d0acac25245b9d93ed219aff2b9239904b659",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3102f325_8cbacbaa",
         "filename": "appengine/findit/handlers/flake/analyze_regression_range.py",
         "patchSetId": 4
@@ -82,6 +130,30 @@
       "writtenOn": "2017-05-10T21:06:09Z",
       "side": 1,
       "message": "It\u0027s OK that only one value is available?\n\nBecause in the help dialog, \"To specify a single point, enter the same commit position for both\"",
+      "range": {
+        "startLine": 25,
+        "startChar": 42,
+        "endLine": 25,
+        "endChar": 45
+      },
+      "revId": "721d0acac25245b9d93ed219aff2b9239904b659",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "51030436_bb021e5e",
+        "filename": "appengine/findit/handlers/flake/analyze_regression_range.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-05-11T00:15:59Z",
+      "side": 1,
+      "message": "help dialog updated",
+      "parentUuid": "3102f325_8cbacbaa",
       "range": {
         "startLine": 25,
         "startChar": 42,
@@ -140,6 +212,54 @@
     },
     {
       "key": {
+        "uuid": "cef8bb53_0d112dbd",
+        "filename": "appengine/findit/handlers/flake/analyze_regression_range.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-05-11T00:15:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "58f347e9_075972f0",
+      "range": {
+        "startLine": 31,
+        "startChar": 13,
+        "endLine": 31,
+        "endChar": 62
+      },
+      "revId": "721d0acac25245b9d93ed219aff2b9239904b659",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1d7e23eb_8e1b9494",
+        "filename": "appengine/findit/handlers/flake/analyze_regression_range.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-05-11T00:15:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "21f8a4a0_c73d1a33",
+      "range": {
+        "startLine": 31,
+        "startChar": 13,
+        "endLine": 31,
+        "endChar": 23
+      },
+      "revId": "721d0acac25245b9d93ed219aff2b9239904b659",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9ad2cc95_0ca89bd3",
         "filename": "appengine/findit/handlers/flake/test/analyze_regression_range_test.py",
         "patchSetId": 4
@@ -160,6 +280,30 @@
       "revId": "721d0acac25245b9d93ed219aff2b9239904b659",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1db427ed_325f7f12",
+        "filename": "appengine/findit/handlers/flake/test/analyze_regression_range_test.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-05-11T00:15:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9ad2cc95_0ca89bd3",
+      "range": {
+        "startLine": 23,
+        "startChar": 48,
+        "endLine": 23,
+        "endChar": 65
+      },
+      "revId": "721d0acac25245b9d93ed219aff2b9239904b659",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -186,6 +330,30 @@
     },
     {
       "key": {
+        "uuid": "60d4e1a9_f1af5f28",
+        "filename": "appengine/findit/handlers/flake/test/analyze_regression_range_test.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-05-11T00:15:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "21452f9b_5a976625",
+      "range": {
+        "startLine": 36,
+        "startChar": 70,
+        "endLine": 36,
+        "endChar": 76
+      },
+      "revId": "721d0acac25245b9d93ed219aff2b9239904b659",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1eef3ffe_ecaf8bbd",
         "filename": "appengine/findit/templates/flake/result.html",
         "patchSetId": 4
@@ -206,6 +374,30 @@
       "revId": "721d0acac25245b9d93ed219aff2b9239904b659",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dcacf3c0_adcff146",
+        "filename": "appengine/findit/templates/flake/result.html",
+        "patchSetId": 4
+      },
+      "lineNbr": 451,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-05-11T00:15:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1eef3ffe_ecaf8bbd",
+      "range": {
+        "startLine": 451,
+        "startChar": 93,
+        "endLine": 451,
+        "endChar": 97
+      },
+      "revId": "721d0acac25245b9d93ed219aff2b9239904b659",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -232,6 +424,30 @@
     },
     {
       "key": {
+        "uuid": "4e4a17a5_72954c6e",
+        "filename": "appengine/findit/templates/flake/result.html",
+        "patchSetId": 4
+      },
+      "lineNbr": 452,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-05-11T00:15:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aa66d807_e15725d0",
+      "range": {
+        "startLine": 452,
+        "startChar": 10,
+        "endLine": 452,
+        "endChar": 116
+      },
+      "revId": "721d0acac25245b9d93ed219aff2b9239904b659",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "69a7b378_33a48ea3",
         "filename": "appengine/findit/templates/home.html",
         "patchSetId": 4
@@ -243,6 +459,30 @@
       "writtenOn": "2017-05-10T21:06:09Z",
       "side": 1,
       "message": "Maybe a new \u003ctr\u003e?",
+      "range": {
+        "startLine": 71,
+        "startChar": 13,
+        "endLine": 71,
+        "endChar": 65
+      },
+      "revId": "721d0acac25245b9d93ed219aff2b9239904b659",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "93ce4181_b0056812",
+        "filename": "appengine/findit/templates/home.html",
+        "patchSetId": 4
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-05-11T00:15:59Z",
+      "side": 1,
+      "message": "I don\u0027t think i changed this file intentionally? I put this line back to where it was",
+      "parentUuid": "69a7b378_33a48ea3",
       "range": {
         "startLine": 71,
         "startChar": 13,
