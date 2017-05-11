@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "15146041_a9feab39",
+        "filename": "recipes/recipes/lkgr_finder.expected/v8_manual.json",
+        "patchSetId": 4
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2017-05-11T14:04:31Z",
+      "side": 1,
+      "message": "my guess is that you\u0027d get a lot of more lines here in practice if lkgr finder bot got stuck and manual push is actually executed. On the other hand, this is rare enough to not matter.",
+      "range": {
+        "startLine": 129,
+        "startChar": 4,
+        "endLine": 129,
+        "endChar": 30
+      },
+      "revId": "87ffa5e83eefcd0364ba92996ccf29290d9eb47f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
