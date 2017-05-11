@@ -1,0 +1,118 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "995fc850_37e53590",
+        "filename": "go/src/infra/tools/bqschemaupdater/bqschemaupdater.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1174915
+      },
+      "writtenOn": "2017-05-11T01:37:27Z",
+      "side": 1,
+      "message": "TableDef contains all information needed to create a BigQuery table.  It is designed to be populated from a JSON config.",
+      "revId": "bfe531a4c253239a072cbb2fa6f10e256edbe999",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "af45e15c_c0cbbfa7",
+        "filename": "go/src/infra/tools/bqschemaupdater/bqschemaupdater.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1174915
+      },
+      "writtenOn": "2017-05-11T01:37:27Z",
+      "side": 1,
+      "message": "Please terminate sentences in comments with a period :).",
+      "range": {
+        "startLine": 19,
+        "startChar": 40,
+        "endLine": 19,
+        "endChar": 41
+      },
+      "revId": "bfe531a4c253239a072cbb2fa6f10e256edbe999",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6c82a0a7_5a0e2d0c",
+        "filename": "go/src/infra/tools/bqschemaupdater/bqschemaupdater.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1174915
+      },
+      "writtenOn": "2017-05-11T01:37:27Z",
+      "side": 1,
+      "message": "here too.",
+      "range": {
+        "startLine": 29,
+        "startChar": 51,
+        "endLine": 29,
+        "endChar": 52
+      },
+      "revId": "bfe531a4c253239a072cbb2fa6f10e256edbe999",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6c72b2e6_12891dfd",
+        "filename": "go/src/infra/tools/bqschemaupdater/bqschemaupdater.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1174915
+      },
+      "writtenOn": "2017-05-11T01:37:27Z",
+      "side": 1,
+      "message": "FYI, this can be:\n\nvar s bigquery.Schema\nfor _, f :\u003d range fields {\n  s \u003d append(s, bqField(f))\n}\nreturn s",
+      "revId": "bfe531a4c253239a072cbb2fa6f10e256edbe999",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "80af1976_b05505cc",
+        "filename": "go/src/infra/tools/bqschemaupdater/bqschemaupdater.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1174915
+      },
+      "writtenOn": "2017-05-11T01:37:27Z",
+      "side": 1,
+      "message": "nit:\n\nI\u0027d just do this inline, so on line 52:\n\nType: bigquery.FieldType(f.Type),\n\nand then on line 56:\n\nif fs.t \u003d\u003d bigquery.RecordFieldType {",
+      "revId": "bfe531a4c253239a072cbb2fa6f10e256edbe999",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "26d4add2_3b1dd349",
+        "filename": "go/src/infra/tools/bqschemaupdater/bqschemaupdater.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1174915
+      },
+      "writtenOn": "2017-05-11T01:37:27Z",
+      "side": 1,
+      "message": "Hmm, I wrote a comment here in my previous pass, but it got dropped somehow.\n\nThis for loop is used to convert a []FieldSchema to a bigquery.Schema.  You can replace this with a call to your bqSchema function.",
+      "revId": "bfe531a4c253239a072cbb2fa6f10e256edbe999",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
