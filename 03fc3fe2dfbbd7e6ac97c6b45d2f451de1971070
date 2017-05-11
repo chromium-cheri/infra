@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "78e2bedc_74cfc6a8",
+        "filename": "go/src/infra/tools/kitchen/cook.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-05-11T17:58:39Z",
+      "side": 1,
+      "message": "Talked offline, no need.",
+      "parentUuid": "fe9386ef_979e76b3",
+      "range": {
+        "startLine": 280,
+        "startChar": 10,
+        "endLine": 280,
+        "endChar": 13
+      },
+      "revId": "03fc3fe2dfbbd7e6ac97c6b45d2f451de1971070",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b6d18565_c2a8839c",
         "filename": "go/src/infra/tools/kitchen/cook.go",
         "patchSetId": 1
@@ -39,6 +63,24 @@
       "revId": "03fc3fe2dfbbd7e6ac97c6b45d2f451de1971070",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7ec5255c_79299b36",
+        "filename": "go/src/infra/tools/kitchen/cook.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 696,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-05-11T17:58:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b6d18565_c2a8839c",
+      "revId": "03fc3fe2dfbbd7e6ac97c6b45d2f451de1971070",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
