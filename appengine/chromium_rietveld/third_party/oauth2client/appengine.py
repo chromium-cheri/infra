@@ -641,7 +641,8 @@ class OAuth2Decorator(object):
       # Don't use @login_decorator as this could be used in a POST request.
       if not user:
         request_handler.redirect(users.create_login_url(
-            request_handler.request.uri))
+            request_handler.request.uri).replace(
+                'passive=true', 'passive=false'))
         return
 
       self._create_flow(request_handler)
@@ -704,7 +705,8 @@ class OAuth2Decorator(object):
       # Don't use @login_decorator as this could be used in a POST request.
       if not user:
         request_handler.redirect(users.create_login_url(
-            request_handler.request.uri))
+            request_handler.request.uri).replace(
+                'passive=true', 'passive=false'))
         return
 
       self._create_flow(request_handler)
