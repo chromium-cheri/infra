@@ -1,0 +1,336 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "30ccefe5_bcc21092",
+        "filename": "appengine/chromium_try_flakes/common/data_interface.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-05-11T10:36:10Z",
+      "side": 1,
+      "message": "This should be split into 3 sections: stdlib imports, third-party imports and local imports. So please rewrite this as:\n\n  from collections import namedtuple\n  import datetime\n  import httplib2\n  import math\n  import zlib\n\n  from google.appengine.api import app_identity\n  from google.appengine.ext import ndb\n\n  import apiclient.discovery\n  import oauth2client.appengine\n  from model.flake import Cache, CacheAncestor\n\nLines inside each section should be sorted alphabetically, but ignoring the first import/from.",
+      "range": {
+        "startLine": 8,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 44
+      },
+      "revId": "7438a76836aa2bdb0bfc89ac0c61c8890ad147bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cf0880ec_8b589580",
+        "filename": "appengine/chromium_try_flakes/common/data_interface.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-05-11T10:36:10Z",
+      "side": 1,
+      "message": "IMHO this can simply be called\n\n  def _split_list(list, position):\n\nThen you don\u0027t need detailed description since name speaks for itself.",
+      "range": {
+        "startLine": 157,
+        "startChar": 4,
+        "endLine": 157,
+        "endChar": 27
+      },
+      "revId": "7438a76836aa2bdb0bfc89ac0c61c8890ad147bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "19fead3e_7ac706fb",
+        "filename": "appengine/chromium_try_flakes/common/data_interface.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-05-11T10:36:10Z",
+      "side": 1,
+      "message": "Would this work if the data is really small? Please make sure to test on empty string and string containing fewer characters than N_SLICES.",
+      "range": {
+        "startLine": 193,
+        "startChar": 34,
+        "endLine": 193,
+        "endChar": 54
+      },
+      "revId": "7438a76836aa2bdb0bfc89ac0c61c8890ad147bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aef206cc_752d2564",
+        "filename": "appengine/chromium_try_flakes/common/data_interface.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-05-11T10:36:10Z",
+      "side": 1,
+      "message": "You\u0027ll want both of these to be in a single transaction to make sure that users won\u0027t see empty list. You can achieve this by moving logic from _flush_cache into _update_cache:\n\n  @ndb.transactional\n  def _update_cache(data, slice_size):\n    ancestor_key \u003d _get_cache_ancestor_key()\n    ndb.delete_multi(Cache.query(ancestor\u003dancestor_key).fetch())\n    slices \u003d [\n        Cache(idx\u003dslice_index, data\u003ddata[i:i+slice_size],\n    ...",
+      "range": {
+        "startLine": 208,
+        "startChar": 0,
+        "endLine": 209,
+        "endChar": 41
+      },
+      "revId": "7438a76836aa2bdb0bfc89ac0c61c8890ad147bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fefa1fa7_7e46fd0c",
+        "filename": "appengine/chromium_try_flakes/common/data_interface.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-05-11T10:36:10Z",
+      "side": 1,
+      "message": "This is very risky. You can use json.dumps and json.loads instead or repr/eval here and above.",
+      "range": {
+        "startLine": 218,
+        "startChar": 9,
+        "endLine": 218,
+        "endChar": 13
+      },
+      "revId": "7438a76836aa2bdb0bfc89ac0c61c8890ad147bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "60ba12c2_aa107e94",
+        "filename": "appengine/chromium_try_flakes/common/monorail_interface.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-05-11T10:36:10Z",
+      "side": 1,
+      "message": "When new flakes are added, the link will remain the same and thus wrong set flakes would be highlighted. To properly implement this, we\u0027d need to pass number of flakes to highlight and somehow ID the last flake to be highlighted.",
+      "revId": "7438a76836aa2bdb0bfc89ac0c61c8890ad147bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "46c30253_5c59721e",
+        "filename": "appengine/chromium_try_flakes/common/monorail_interface.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-05-11T10:36:10Z",
+      "side": 1,
+      "message": "Please rename to flake_infos? It\u0027s easier to see if something is an array if it ends with -s or -es suffix.",
+      "range": {
+        "startLine": 97,
+        "startChar": 32,
+        "endLine": 97,
+        "endChar": 43
+      },
+      "revId": "7438a76836aa2bdb0bfc89ac0c61c8890ad147bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "99b7e699_4c86a416",
+        "filename": "appengine/chromium_try_flakes/common/monorail_interface.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-05-11T10:36:10Z",
+      "side": 1,
+      "message": "re-add",
+      "range": {
+        "startLine": 159,
+        "startChar": 36,
+        "endLine": 159,
+        "endChar": 40
+      },
+      "revId": "7438a76836aa2bdb0bfc89ac0c61c8890ad147bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3c7eb17c_be0e2ccf",
+        "filename": "appengine/chromium_try_flakes/common/monorail_interface.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-05-11T10:36:10Z",
+      "side": 1,
+      "message": "It feels wasteful to make an extra request just to create an Issue object from which only the ID issued. Please add a new method to IssueTrackerAPI and use it instead:\n\n  def post_comment(self, issue_id, comment, send_email\u003dTrue):\n    request \u003d self.client.issues().comments().insert(\n      projectId\u003dself.project_name, issueId\u003dissue_id, sendEmail\u003dsend_email,\n      body\u003d{\u0027content\u0027: comment})\n    endpoints.retry_request(request)",
+      "range": {
+        "startLine": 165,
+        "startChar": 2,
+        "endLine": 165,
+        "endChar": 35
+      },
+      "revId": "7438a76836aa2bdb0bfc89ac0c61c8890ad147bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f2ca8ff5_4b1a3c21",
+        "filename": "appengine/chromium_try_flakes/common/monorail_interface.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-05-11T10:36:10Z",
+      "side": 1,
+      "message": "This shares a lot of duplicated code with recreate_issue above. Is there a way to move that duplicated code into a helper function?",
+      "revId": "7438a76836aa2bdb0bfc89ac0c61c8890ad147bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "86bbca7f_aa551448",
+        "filename": "appengine/chromium_try_flakes/common/monorail_interface.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-05-11T10:36:10Z",
+      "side": 1,
+      "message": "re-add",
+      "range": {
+        "startLine": 194,
+        "startChar": 36,
+        "endLine": 194,
+        "endChar": 40
+      },
+      "revId": "7438a76836aa2bdb0bfc89ac0c61c8890ad147bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7ba47892_cf87cbdf",
+        "filename": "appengine/chromium_try_flakes/handlers/update_issues.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-05-11T10:36:10Z",
+      "side": 1,
+      "message": "Why not put these functions as methods into UpdateIssueIDs class below?",
+      "revId": "7438a76836aa2bdb0bfc89ac0c61c8890ad147bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "538ec996_a6f2f2f4",
+        "filename": "appengine/chromium_try_flakes/handlers/update_issues.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-05-11T10:36:10Z",
+      "side": 1,
+      "message": "This can be moved into if-statement below and you can directly use new_project and new_issue_id in the next line. This way you don\u0027t override the newly created object in the else statement.",
+      "range": {
+        "startLine": 21,
+        "startChar": 2,
+        "endLine": 21,
+        "endChar": 63
+      },
+      "revId": "7438a76836aa2bdb0bfc89ac0c61c8890ad147bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "49242d38_b5bd6492",
+        "filename": "appengine/chromium_try_flakes/handlers/update_issues.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-05-11T10:36:10Z",
+      "side": 1,
+      "message": "This for-loop and line before it can be replaced with\n\n  new_issue.flake_types \u003d list(set(issue.flake_types + new_flake_types))",
+      "revId": "7438a76836aa2bdb0bfc89ac0c61c8890ad147bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "52d59f9d_631dfbee",
+        "filename": "appengine/chromium_try_flakes/handlers/update_issues.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-05-11T10:36:10Z",
+      "side": 1,
+      "message": "I am concerned that this updates all issues that we are tracking. According to https://bugs.chromium.org/p/chromium/issues/list?can\u003d2\u0026q\u003dVia-TryFlakes, we are currently tracking 239 issues and this number will grow over time. Eventually, we\u0027ll hit the timeout while trying to fetch/update all issues in a single cron job.\n\nDo we really need to update all issues? Can we only update those issues that have new flakes to be reported? If we do, then we\u0027d need to update each issue in its own task queue task like we did in the old system.",
+      "revId": "7438a76836aa2bdb0bfc89ac0c61c8890ad147bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "139527a5_5ca71bf4",
+        "filename": "appengine/chromium_try_flakes/issue_tracker/issue_tracker_api.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-05-11T10:36:10Z",
+      "side": 1,
+      "message": "Nice! Thanks for the improvements to this module.",
+      "revId": "7438a76836aa2bdb0bfc89ac0c61c8890ad147bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
