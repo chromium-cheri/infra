@@ -16,6 +16,24 @@
       "revId": "11ba251dc5a7e80f95d7838d45f6142c6a8a8804",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bea60444_b4799c40",
+        "filename": "appengine/chromium_rietveld/codereview/decorators.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2017-05-11T01:08:21Z",
+      "side": 1,
+      "message": "Done, PTAL",
+      "parentUuid": "f6c095cc_a363bd58",
+      "revId": "11ba251dc5a7e80f95d7838d45f6142c6a8a8804",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
