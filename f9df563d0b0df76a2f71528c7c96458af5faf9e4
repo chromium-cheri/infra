@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "67fb46ea_405a1bf4",
+        "filename": "appengine/cr-buildbucket/metrics.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-05-11T02:50:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "72837f23_da3142fd",
+      "range": {
+        "startLine": 55,
+        "startChar": 4,
+        "endLine": 55,
+        "endChar": 19
+      },
+      "revId": "f9df563d0b0df76a2f71528c7c96458af5faf9e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9f974a45_a4f2aa8c",
         "filename": "appengine/cr-buildbucket/metrics.py",
         "patchSetId": 5
@@ -45,6 +69,30 @@
       "revId": "f9df563d0b0df76a2f71528c7c96458af5faf9e4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "344123c2_91313920",
+        "filename": "appengine/cr-buildbucket/metrics.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-05-11T02:50:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9f974a45_a4f2aa8c",
+      "range": {
+        "startLine": 94,
+        "startChar": 0,
+        "endLine": 94,
+        "endChar": 2
+      },
+      "revId": "f9df563d0b0df76a2f71528c7c96458af5faf9e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
