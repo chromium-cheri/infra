@@ -22,6 +22,30 @@
       "revId": "8a8517eb476e6a934a35d728019362240d2c179a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bc1d1064_a953d8b3",
+        "filename": "appengine/findit/handlers/flake/analyze_regression_range.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-05-11T14:07:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5e905f32_687e58c7",
+      "range": {
+        "startLine": 16,
+        "startChar": 2,
+        "endLine": 16,
+        "endChar": 42
+      },
+      "revId": "8a8517eb476e6a934a35d728019362240d2c179a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
