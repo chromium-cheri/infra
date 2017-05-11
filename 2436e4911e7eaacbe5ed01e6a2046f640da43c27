@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "168f439b_c00c45b0",
+        "filename": "infra/services/android_docker/third_party/README.infra",
+        "patchSetId": 3
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1181690
+      },
+      "writtenOn": "2017-05-11T23:47:39Z",
+      "side": 1,
+      "message": "How do you plan on updating this? Manually copying it over now and then?",
+      "revId": "2436e4911e7eaacbe5ed01e6a2046f640da43c27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1a5951b7_761d13a7",
+        "filename": "infra/services/android_docker/third_party/README.infra",
+        "patchSetId": 3
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1181690
+      },
+      "writtenOn": "2017-05-11T23:47:39Z",
+      "side": 1,
+      "message": "devil/android seems to be in here, too.\n\nAlso, we make no guarantees about devil being usable in this partial state (even if it is now).",
+      "revId": "2436e4911e7eaacbe5ed01e6a2046f640da43c27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
