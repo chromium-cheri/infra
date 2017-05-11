@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "6d860666_85d232ca",
+        "filename": "go/src/infra/tools/bqschemaupdater/bqschemaupdater.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-05-11T17:05:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "995fc850_37e53590",
+      "revId": "bfe531a4c253239a072cbb2fa6f10e256edbe999",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "af45e15c_c0cbbfa7",
         "filename": "go/src/infra/tools/bqschemaupdater/bqschemaupdater.go",
         "patchSetId": 4
@@ -39,6 +57,30 @@
       "revId": "bfe531a4c253239a072cbb2fa6f10e256edbe999",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "405ed526_d886e1c3",
+        "filename": "go/src/infra/tools/bqschemaupdater/bqschemaupdater.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-05-11T17:05:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "af45e15c_c0cbbfa7",
+      "range": {
+        "startLine": 19,
+        "startChar": 40,
+        "endLine": 19,
+        "endChar": 41
+      },
+      "revId": "bfe531a4c253239a072cbb2fa6f10e256edbe999",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -65,6 +107,30 @@
     },
     {
       "key": {
+        "uuid": "8be2eda4_af5113fd",
+        "filename": "go/src/infra/tools/bqschemaupdater/bqschemaupdater.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-05-11T17:05:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6c82a0a7_5a0e2d0c",
+      "range": {
+        "startLine": 29,
+        "startChar": 51,
+        "endLine": 29,
+        "endChar": 52
+      },
+      "revId": "bfe531a4c253239a072cbb2fa6f10e256edbe999",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6c72b2e6_12891dfd",
         "filename": "go/src/infra/tools/bqschemaupdater/bqschemaupdater.go",
         "patchSetId": 4
@@ -79,6 +145,24 @@
       "revId": "bfe531a4c253239a072cbb2fa6f10e256edbe999",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3f75092a_8bba00f0",
+        "filename": "go/src/infra/tools/bqschemaupdater/bqschemaupdater.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-05-11T17:05:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6c72b2e6_12891dfd",
+      "revId": "bfe531a4c253239a072cbb2fa6f10e256edbe999",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -99,6 +183,24 @@
     },
     {
       "key": {
+        "uuid": "1dde946a_7a10af64",
+        "filename": "go/src/infra/tools/bqschemaupdater/bqschemaupdater.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-05-11T17:05:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "80af1976_b05505cc",
+      "revId": "bfe531a4c253239a072cbb2fa6f10e256edbe999",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "26d4add2_3b1dd349",
         "filename": "go/src/infra/tools/bqschemaupdater/bqschemaupdater.go",
         "patchSetId": 4
@@ -113,6 +215,24 @@
       "revId": "bfe531a4c253239a072cbb2fa6f10e256edbe999",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "04870ea7_da9fddf0",
+        "filename": "go/src/infra/tools/bqschemaupdater/bqschemaupdater.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-05-11T17:05:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "26d4add2_3b1dd349",
+      "revId": "bfe531a4c253239a072cbb2fa6f10e256edbe999",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
