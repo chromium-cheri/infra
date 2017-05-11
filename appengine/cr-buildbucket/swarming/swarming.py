@@ -49,8 +49,8 @@ from proto import project_config_pb2
 from . import swarmingcfg as swarmingcfg_module
 import config
 import errors
+import events
 import model
-import notifications
 import protoutil
 import sequence
 
@@ -673,11 +673,18 @@ def _sync_build_async(build_id, result):
       raise ndb.Return(None)
 
     build.put()
-    if build.status == model.BuildStatus.COMPLETED:  # pragma: no branch
-      notifications.enqueue_callback_task_if_needed(build)
+    if build.status == model.BuildStatus.STARTED:
+      events.on_build_starting(build)
+    elif build.status == model.BuildStatus.COMPLETED:  # pragma: no branch
+      yield events.on_build_completing_async(build)
     raise ndb.Return(build)
 
-  yield txn_async()
+  build = yield txn_async()
+  if build:
+    if build.status == model.BuildStatus.STARTED:
+      events.on_build_started(build)
+    elif build.status == model.BuildStatus.COMPLETED:  # pragma: no branch
+      events.on_build_completed(build)
 
 
 class SubNotify(webapp2.RequestHandler):
