@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "dfff44a3_44c9b2eb",
+        "filename": "appengine/chromium_try_flakes/common/data_interface.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2017-05-11T15:52:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "62172b41_7fa70b62",
+      "range": {
+        "startLine": 171,
+        "startChar": 40,
+        "endLine": 171,
+        "endChar": 63
+      },
+      "revId": "0ca46da0e627fc57bcefccbf5b6d2bd9bb3032a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "559defcf_93b4d0e2",
         "filename": "appengine/chromium_try_flakes/common/monorail_interface.py",
         "patchSetId": 7
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "ad6e9995_af18f4de",
+        "filename": "appengine/chromium_try_flakes/common/monorail_interface.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2017-05-11T15:52:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "559defcf_93b4d0e2",
+      "range": {
+        "startLine": 31,
+        "startChar": 6,
+        "endLine": 31,
+        "endChar": 13
+      },
+      "revId": "0ca46da0e627fc57bcefccbf5b6d2bd9bb3032a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a097486e_27750a56",
         "filename": "appengine/chromium_try_flakes/common/monorail_interface.py",
         "patchSetId": 7
@@ -65,6 +113,24 @@
     },
     {
       "key": {
+        "uuid": "3cbeff1c_c7f30129",
+        "filename": "appengine/chromium_try_flakes/common/monorail_interface.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2017-05-11T15:52:56Z",
+      "side": 1,
+      "message": "quote replaces spaces with %20, so I don\u0027t think it\u0027s necessary.\nAlso, urllib2 doesn\u0027t seem to have quote_plus",
+      "parentUuid": "a097486e_27750a56",
+      "revId": "0ca46da0e627fc57bcefccbf5b6d2bd9bb3032a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3d35e19f_e2188137",
         "filename": "appengine/chromium_try_flakes/common/monorail_interface.py",
         "patchSetId": 7
@@ -76,6 +142,24 @@
       "writtenOn": "2017-05-11T13:59:27Z",
       "side": 1,
       "message": "This shares a lot of duplicated code with recreate_issue above. Is there a way to move that duplicated code into a helper function?",
+      "revId": "0ca46da0e627fc57bcefccbf5b6d2bd9bb3032a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "53daca6a_60369776",
+        "filename": "appengine/chromium_try_flakes/common/monorail_interface.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2017-05-11T15:52:56Z",
+      "side": 1,
+      "message": "Maybe.\nWhen we create a new issue, we list the new flakes.\nWhen we re-create an issue, I think we should list the existing flake types instead. And then, possibly in another comment, the new flake types found.\nWhat do you think?",
+      "parentUuid": "3d35e19f_e2188137",
       "revId": "0ca46da0e627fc57bcefccbf5b6d2bd9bb3032a9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -105,6 +189,30 @@
     },
     {
       "key": {
+        "uuid": "a9dd4d18_090c294f",
+        "filename": "appengine/chromium_try_flakes/common/monorail_interface.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2017-05-11T15:52:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "945db36d_0993c32b",
+      "range": {
+        "startLine": 202,
+        "startChar": 2,
+        "endLine": 202,
+        "endChar": 35
+      },
+      "revId": "0ca46da0e627fc57bcefccbf5b6d2bd9bb3032a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3e964fda_a06b6556",
         "filename": "appengine/chromium_try_flakes/handlers/lemur_test.py",
         "patchSetId": 7
@@ -116,6 +224,24 @@
       "writtenOn": "2017-05-11T13:59:27Z",
       "side": 1,
       "message": "Use logging.debug for these.",
+      "revId": "0ca46da0e627fc57bcefccbf5b6d2bd9bb3032a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "08171aca_8a07bd3f",
+        "filename": "appengine/chromium_try_flakes/handlers/lemur_test.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2017-05-11T15:52:56Z",
+      "side": 1,
+      "message": "I\u0027ll add logging later.",
+      "parentUuid": "3e964fda_a06b6556",
       "revId": "0ca46da0e627fc57bcefccbf5b6d2bd9bb3032a9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -145,6 +271,30 @@
     },
     {
       "key": {
+        "uuid": "17e7e1cd_ed6daaf9",
+        "filename": "appengine/chromium_try_flakes/handlers/lemur_test.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2017-05-11T15:52:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f0f33530_1d8e4fb0",
+      "range": {
+        "startLine": 42,
+        "startChar": 54,
+        "endLine": 42,
+        "endChar": 76
+      },
+      "revId": "0ca46da0e627fc57bcefccbf5b6d2bd9bb3032a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c99f228c_19836242",
         "filename": "appengine/chromium_try_flakes/handlers/lemur_test.py",
         "patchSetId": 7
@@ -165,6 +315,30 @@
       "revId": "0ca46da0e627fc57bcefccbf5b6d2bd9bb3032a9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "39846fd5_e4437609",
+        "filename": "appengine/chromium_try_flakes/handlers/lemur_test.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2017-05-11T15:52:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c99f228c_19836242",
+      "range": {
+        "startLine": 52,
+        "startChar": 24,
+        "endLine": 52,
+        "endChar": 35
+      },
+      "revId": "0ca46da0e627fc57bcefccbf5b6d2bd9bb3032a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -191,6 +365,30 @@
     },
     {
       "key": {
+        "uuid": "c128fca1_28b41ce7",
+        "filename": "appengine/chromium_try_flakes/handlers/lemur_test.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2017-05-11T15:52:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d07c7c84_f4a900fc",
+      "range": {
+        "startLine": 62,
+        "startChar": 4,
+        "endLine": 62,
+        "endChar": 56
+      },
+      "revId": "0ca46da0e627fc57bcefccbf5b6d2bd9bb3032a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7982a771_c19669bc",
         "filename": "appengine/chromium_try_flakes/handlers/lemur_test.py",
         "patchSetId": 7
@@ -214,6 +412,47 @@
     },
     {
       "key": {
+        "uuid": "e9f7b899_dc81e822",
+        "filename": "appengine/chromium_try_flakes/handlers/lemur_test.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2017-05-11T15:52:56Z",
+      "side": 1,
+      "message": "Yes, in the query I ORDER BY failure_utc_msec DESC, and I don\u0027t modify the order afterwards.\nWe should write a test for this, though",
+      "parentUuid": "7982a771_c19669bc",
+      "range": {
+        "startLine": 70,
+        "startChar": 14,
+        "endLine": 70,
+        "endChar": 31
+      },
+      "revId": "0ca46da0e627fc57bcefccbf5b6d2bd9bb3032a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d1eb1b96_cc0bc76f",
+        "filename": "appengine/chromium_try_flakes/handlers/update_issues.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2017-05-11T15:52:56Z",
+      "side": 1,
+      "message": "Not really tested.\nI\u0027ve just made sure that it works when nothing needs to be done.",
+      "revId": "0ca46da0e627fc57bcefccbf5b6d2bd9bb3032a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a0d734ad_8b133978",
         "filename": "appengine/chromium_try_flakes/handlers/update_issues.py",
         "patchSetId": 7
@@ -225,6 +464,24 @@
       "writtenOn": "2017-05-11T13:59:27Z",
       "side": 1,
       "message": "I am concerned that this updates all issues that we are tracking. According to https://bugs.chromium.org/p/chromium/issues/list?can\u003d2\u0026q\u003dVia-TryFlakes, we are currently tracking 239 issues and this number will grow over time. Eventually, we\u0027ll hit the timeout while trying to fetch/update all issues in a single cron job.\n\nIf you will only update issues that have new flakes, then it will be done in the same cron job that discovers new flakes, which will be limited to update X issues a day. We\u0027ll keep X low enough that we won\u0027t hit the timeout even if running in a single cron job.",
+      "revId": "0ca46da0e627fc57bcefccbf5b6d2bd9bb3032a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "18a83302_431b0a7e",
+        "filename": "appengine/chromium_try_flakes/handlers/update_issues.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2017-05-11T15:52:56Z",
+      "side": 1,
+      "message": "Yes, this should only update the issues that have new flakes.",
+      "parentUuid": "a0d734ad_8b133978",
       "revId": "0ca46da0e627fc57bcefccbf5b6d2bd9bb3032a9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -248,6 +505,24 @@
     },
     {
       "key": {
+        "uuid": "606609e4_01c06d0f",
+        "filename": "appengine/chromium_try_flakes/issue_tracker/issue_tracker_api.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2017-05-11T15:52:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ae59e54b_33f0f99a",
+      "revId": "0ca46da0e627fc57bcefccbf5b6d2bd9bb3032a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c64edd8e_afcb2c59",
         "filename": "appengine/chromium_try_flakes/model/flake.py",
         "patchSetId": 7
@@ -268,6 +543,30 @@
       "revId": "0ca46da0e627fc57bcefccbf5b6d2bd9bb3032a9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c417b3e2_a3009a01",
+        "filename": "appengine/chromium_try_flakes/model/flake.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2017-05-11T15:52:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c64edd8e_afcb2c59",
+      "range": {
+        "startLine": 90,
+        "startChar": 0,
+        "endLine": 94,
+        "endChar": 50
+      },
+      "revId": "0ca46da0e627fc57bcefccbf5b6d2bd9bb3032a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
