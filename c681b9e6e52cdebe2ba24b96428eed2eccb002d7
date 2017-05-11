@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "62a64b38_3a8817df",
+        "filename": "go/src/infra/tools/bqschemaupdater/bqschemaupdater.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1174915
+      },
+      "writtenOn": "2017-05-11T00:29:26Z",
+      "side": 1,
+      "message": "Unless you have a good reason not to, I would put these fields in the same order as they appear in bigquery.FieldSchema, to make it easier to see that they are the same thing.",
+      "revId": "c681b9e6e52cdebe2ba24b96428eed2eccb002d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c7f0099c_8914fd07",
+        "filename": "go/src/infra/tools/bqschemaupdater/bqschemaupdater.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1174915
+      },
+      "writtenOn": "2017-05-11T00:29:26Z",
+      "side": 1,
+      "message": "Now that you have Name and Description fields in JSONSchema (renamed to JSONTableDef in your other CL) I don\u0027t think you need this separate tableDef type (or the tableDefs function).  you should be able just use JSONTableDef as-is.  Probably, however, it should just be called TableDef.",
+      "revId": "c681b9e6e52cdebe2ba24b96428eed2eccb002d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "49cf3f82_bfa8c87a",
+        "filename": "go/src/infra/tools/bqschemaupdater/bqschemaupdater.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1174915
+      },
+      "writtenOn": "2017-05-11T00:29:26Z",
+      "side": 1,
+      "message": "Don\u0027t forget about Required.",
+      "revId": "c681b9e6e52cdebe2ba24b96428eed2eccb002d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b2b29b91_50d4ca29",
+        "filename": "go/src/infra/tools/bqschemaupdater/dry_run_table_store.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1174915
+      },
+      "writtenOn": "2017-05-11T00:29:26Z",
+      "side": 1,
+      "message": "It\u0027s a bit odd to make this a method on dryRunTableStore -- it shouldn\u0027t really care about printing things. The only reason that it is a method here is that you wan\u0027t access to ts.w.  So instead, you could just define a regular function that took a writer as its first parameter.",
+      "revId": "c681b9e6e52cdebe2ba24b96428eed2eccb002d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
