@@ -42,14 +42,18 @@ from tracker import tracker_helpers
 
 _CLOSING_TAG_RE = re.compile('</[a-z0-9]+>$', re.IGNORECASE)
 
-_LINKIFY_SCHEMES = r'(https?://|ftp://|mailto:)'
+_LINKIFY_SCHEMES = r'https?://|ftp://|mailto:'
 # Also count a start-tag '<' as a url delimeter, since the autolinker
 # is sometimes run against html fragments.
 _IS_A_LINK_RE = re.compile(r'\b(%s)([^\s<]+)' % _LINKIFY_SCHEMES, re.UNICODE)
 
 _IS_A_SHORT_LINK_RE = re.compile(
-    r'\b(%s)?\b(%s)/([^\s<]+)' % (
+    r'\b(%s)?(%s)/([^\s<]+)' % (
         _LINKIFY_SCHEMES, '|'.join(settings.autolink_shorthand_hosts)),
+    re.UNICODE)
+
+_IS_IMPLIED_LINK_RE = re.compile(
+    r'\b[a-z]((-|\.)?[a-z0-9])+\.(com|net|org|edu)\b(/[^\s<]*)?',
     re.UNICODE)
 
 # These are allowed in links, but if any of closing delimiters appear
@@ -68,14 +72,15 @@ _LINK_TRAILING_CHARS = [
     ]
 
 
-def _Linkify(autolink_regex_match, shorthand=False):
+def Linkify(_mr, autolink_regex_match, _component_ref_artifacts):
   """Examine a textual reference and replace it with a hyperlink or not.
 
   This is a callback for use with the autolink feature.
 
   Args:
+    _mr: unused information parsed from the HTTP request.
     autolink_regex_match: regex match for the textual reference.
-    shorthand: Set to True to allow shorthand links without "http".
+    _component_ref_artifacts: unused result of call to GetReferencedIssues.
 
   Returns:
     A list of TextRuns with tag=a for all matched ftp, http, https and mailto
@@ -96,7 +101,7 @@ def _Linkify(autolink_regex_match, shorthand=False):
     hyperlink = hyperlink[:tag_match.start(0)]
 
   href = hyperlink
-  if shorthand and not href.lower().startswith('http'):
+  if not href.lower().startswith(('http', 'ftp')):
     # We use http because redirects for https are not all set up.
     href = 'http://' + href
 
@@ -109,16 +114,6 @@ def _Linkify(autolink_regex_match, shorthand=False):
     result.append(template_helpers.TextRun(trailing))
 
   return result
-
-
-def LinkifyFullLink(_mr, autolink_regex_match, _component_ref_artifacts):
-  """Consider linking a fully-specified URL. E.g., http://google.com/."""
-  return _Linkify(autolink_regex_match)
-
-
-def LinkifyShortLink(_mr, autolink_regex_match, _component_ref_artifacts):
-  """Consider linking a shorthand URL. E.g., go/monorail."""
-  return _Linkify(autolink_regex_match, shorthand=True)
 
 
 # Regular expression to detect git hashes.
@@ -518,8 +513,9 @@ def RegisterAutolink(services):
       '02-linkify',
       lambda request, mr: None,
       lambda mr, match: None,
-      {_IS_A_LINK_RE: LinkifyFullLink,
-       _IS_A_SHORT_LINK_RE: LinkifyShortLink,
+      {_IS_A_LINK_RE: Linkify,
+       _IS_A_SHORT_LINK_RE: Linkify,
+       _IS_IMPLIED_LINK_RE: Linkify,
        })
 
   services.autolink.RegisterComponent(
