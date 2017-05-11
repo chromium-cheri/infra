@@ -79,7 +79,7 @@ deps = {
   "infra/appengine/third_party/catapult":
     ("https://chromium.googlesource.com/external/github.com/catapult-project/"
      "catapult.git"
-     "@506457cbd726324f327b80ae11f46c1dfeb8710d"),
+     "@b8a441daccc8d76c07e9a9374220695f2aba24bc"),
 
   "infra/appengine/third_party/gae-pytz":
     ("https://chromium.googlesource.com/external/code.google.com/p/gae-pytz/"
