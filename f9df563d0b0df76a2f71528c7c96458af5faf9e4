@@ -143,6 +143,30 @@
     },
     {
       "key": {
+        "uuid": "b1ed6fea_161e746d",
+        "filename": "appengine/cr-buildbucket/service.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 402,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-05-11T22:06:04Z",
+      "side": 1,
+      "message": "so, all *ing functions are async and all *ed functions are not. Functions are consistent within its own group (ing/ed). I don\u0027t know how to make it better. I\u0027d like to avoid artificially making non-async functions look like async.  I don\u0027t know how to make it better without rewriting in Go.",
+      "parentUuid": "3bf36603_39c7bd45",
+      "range": {
+        "startLine": 402,
+        "startChar": 6,
+        "endLine": 402,
+        "endChar": 29
+      },
+      "revId": "f9df563d0b0df76a2f71528c7c96458af5faf9e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "03feb2d4_98f8a6df",
         "filename": "appengine/cr-buildbucket/service.py",
         "patchSetId": 5
@@ -187,6 +211,30 @@
       "revId": "f9df563d0b0df76a2f71528c7c96458af5faf9e4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "da4f20fa_11dd9ed9",
+        "filename": "appengine/cr-buildbucket/service.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 931,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-05-11T22:06:04Z",
+      "side": 1,
+      "message": "removed \"Idempotent\". It was never idempotent actually",
+      "parentUuid": "2582544c_dc97be3e",
+      "range": {
+        "startLine": 931,
+        "startChar": 55,
+        "endLine": 931,
+        "endChar": 66
+      },
+      "revId": "f9df563d0b0df76a2f71528c7c96458af5faf9e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
