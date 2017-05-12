@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3c046914_36894c0a",
+        "filename": "go/src/infra/tools/kitchen/kitchen.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2017-05-12T01:05:44Z",
+      "side": 1,
+      "message": "This removes a golint bug because LoggerConfigs have a sync.Mutex in them, copying a Mutex is sadface.",
+      "revId": "dfd1428e66190694dfea2d8260f1ef4201c183da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
