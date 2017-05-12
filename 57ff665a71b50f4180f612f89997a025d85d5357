@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "9bb9a0c4_9d0b1b1c",
+        "filename": "infra/services/android_docker/__init__.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1170419
+      },
+      "writtenOn": "2017-05-12T20:49:50Z",
+      "side": 1,
+      "message": "\u003e nit: Does this need to be added here? Could we add it only in usb_device?\n\nIt and usb_device_test.py. Also, I may start importing other useful things in devil around the place. Smarter to just add this here the one time.\n\n\u003e also, does it need to be at the beginning of sys.path?\n\nAh no. Pushed to the end.",
+      "parentUuid": "d2fc1278_1d958701",
+      "revId": "57ff665a71b50f4180f612f89997a025d85d5357",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "83be3e73_8c386fb5",
         "filename": "infra/services/android_docker/usb_device.py",
         "patchSetId": 1
@@ -30,6 +48,24 @@
       "writtenOn": "2017-05-12T20:26:23Z",
       "side": 1,
       "message": "https://codesearch.chromium.org/chromium/infra/infra/services/android_docker/third_party/devil/utils/parallelizer.py?rcl\u003d4f1b5ee820ee695fc2d5ba2c397208190aa93ce5\u0026l\u003d154 is available if you decide to do this.",
+      "revId": "57ff665a71b50f4180f612f89997a025d85d5357",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "edd0cd1d_93f5fee7",
+        "filename": "infra/services/android_docker/usb_device.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1170419
+      },
+      "writtenOn": "2017-05-12T20:49:50Z",
+      "side": 1,
+      "message": "Yeah, now that devil\u0027s vendored in here, there\u0027s a lot of I can start using in there.",
+      "parentUuid": "83be3e73_8c386fb5",
       "revId": "57ff665a71b50f4180f612f89997a025d85d5357",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
