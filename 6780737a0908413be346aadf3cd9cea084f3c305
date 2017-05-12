@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "9d6a7295_f09da559",
+        "filename": "go/src/infra/appengine/test-results/frontend/testflakiness.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 321,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-05-12T13:02:02Z",
+      "side": 1,
+      "message": "Changed to AsUser. Currently this app only accesses public data that should be accessible publicly.",
+      "parentUuid": "43184b13_3d432739",
+      "range": {
+        "startLine": 321,
+        "startChar": 23,
+        "endLine": 321,
+        "endChar": 27
+      },
+      "revId": "6780737a0908413be346aadf3cd9cea084f3c305",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0c7aad37_61f26f72",
         "filename": "go/src/infra/appengine/test-results/frontend/testflakiness.go",
         "patchSetId": 11
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "1f59f0fc_a19c0283",
+        "filename": "go/src/infra/appengine/test-results/frontend/testflakiness.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 355,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-05-12T13:02:02Z",
+      "side": 1,
+      "message": "I\u0027ll do optimization in a follow up CL. This CL is about adding an endpoint that works, but it is not used in the UI yet.",
+      "parentUuid": "0c7aad37_61f26f72",
+      "range": {
+        "startLine": 351,
+        "startChar": 1,
+        "endLine": 355,
+        "endChar": 7
+      },
+      "revId": "6780737a0908413be346aadf3cd9cea084f3c305",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4e0cf92e_03f48fbc",
         "filename": "go/src/infra/appengine/test-results/frontend/testflakiness.go",
         "patchSetId": 11
@@ -68,6 +116,30 @@
       "revId": "6780737a0908413be346aadf3cd9cea084f3c305",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c60ae188_99d6a6a3",
+        "filename": "go/src/infra/appengine/test-results/frontend/testflakiness.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 389,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-05-12T13:02:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4e0cf92e_03f48fbc",
+      "range": {
+        "startLine": 389,
+        "startChar": 35,
+        "endLine": 389,
+        "endChar": 36
+      },
+      "revId": "6780737a0908413be346aadf3cd9cea084f3c305",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
