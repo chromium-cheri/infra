@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "79a05191_c890635b",
+        "filename": "appengine/cr-buildbucket/swarming/swarming.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 671,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2017-05-12T20:37:32Z",
+      "side": 1,
+      "message": "a return value of this function is ignored, better not to return anything:\n\nif build is not None and _sync_build_in_memory(...):\n  yield build.put_async()\n  if build.status \u003d\u003d ...:\n     notifications.enqueue_callback_task_if_needed(build)",
+      "range": {
+        "startLine": 671,
+        "startChar": 6,
+        "endLine": 671,
+        "endChar": 28
+      },
+      "revId": "6120dfffbc882a7c123d7d15e000ea6261be6cf4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0144ac58_134cef9c",
+        "filename": "appengine/cr-buildbucket/swarming/swarming.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 673,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2017-05-12T20:37:32Z",
+      "side": 1,
+      "message": "yield build.put_async() ?",
+      "range": {
+        "startLine": 673,
+        "startChar": 4,
+        "endLine": 673,
+        "endChar": 14
+      },
+      "revId": "6120dfffbc882a7c123d7d15e000ea6261be6cf4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
