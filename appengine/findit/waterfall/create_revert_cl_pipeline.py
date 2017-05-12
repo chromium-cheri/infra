@@ -6,10 +6,12 @@ import json
 import logging
 import textwrap
 
+from google.appengine.api import taskqueue
 from google.appengine.ext import ndb
 
 from common import constants
 from common import rotations
+from gae_libs import appengine_util
 from gae_libs.http.http_client_appengine import HttpClientAppengine
 from gae_libs.pipeline_wrapper import BasePipeline
 from infra_api_clients.codereview import codereview_util
@@ -26,6 +28,7 @@ CREATED_BY_FINDIT = 0
 CREATED_BY_SHERIFF = 1
 ERROR = 2
 SKIPPED = 3
+READY_TO_REVERT = 4
 
 
 NEWEST_BUILD_GREEN = 'Newest build is green.'
@@ -83,21 +86,22 @@ def _IsOwnerFindit(owner_email):
   return owner_email == constants.DEFAULT_SERVICE_ACCOUNT
 
 
-def _RevertCulprit(
-    master_name, builder_name, build_number, repo_name, revision):
+def _GetCulpritInfo(repo_name, revision):
+  culprit_info = (
+      suspected_cl_util.GetCulpritInfo(repo_name, revision))
 
+  return (culprit_info['commit_position'],
+          culprit_info['review_change_id'], culprit_info['review_server_host'])
+
+
+def _PreRevert(master_name, builder_name, build_number, repo_name, revision):
   culprit = _UpdateCulprit(repo_name, revision)
 
   if culprit.revert_cl and culprit.revert_status == status.COMPLETED:
     return CREATED_BY_FINDIT
 
   # 0. Gets information about this culprit.
-  culprit_info = (
-      suspected_cl_util.GetCulpritInfo(repo_name, revision))
-
-  culprit_commit_position = culprit_info['commit_position']
-  culprit_change_id = culprit_info['review_change_id']
-  culprit_host = culprit_info['review_server_host']
+  _, culprit_change_id, culprit_host = _GetCulpritInfo(repo_name, revision)
 
   codereview = codereview_util.GetCodeReviewForReview(culprit_host)
 
@@ -121,6 +125,22 @@ def _RevertCulprit(
                    skip_revert_reason=AUTO_REVERT_OFF)
     return SKIPPED
 
+  if not _LatestBuildFailed(master_name, builder_name, build_number):
+    # The latest build didn't fail, skip.
+    _UpdateCulprit(repo_name, revision, status.SKIPPED,
+                   skip_revert_reason=NEWEST_BUILD_GREEN)
+    return SKIPPED
+
+  return READY_TO_REVERT
+
+
+def _RevertCulprit(repo_name, revision):
+  culprit = WfSuspectedCL.Get(repo_name, revision)
+
+  culprit_commit_position, culprit_change_id, culprit_host = _GetCulpritInfo(
+      repo_name, revision)
+  codereview = codereview_util.GetCodeReviewForReview(culprit_host)
+  culprit_cl_info = codereview.GetClDetails(culprit_change_id)
   # 1. Checks if a revert CL by sheriff has been created.
   reverts = culprit_cl_info.GetRevertCLsByRevision(revision)
 
@@ -142,18 +162,10 @@ def _RevertCulprit(
     return CREATED_BY_SHERIFF
 
   # 2. Reverts the culprit.
-  if not _LatestBuildFailed(master_name, builder_name, build_number):
-    # The latest build didn't fail, skip.
-    _UpdateCulprit(repo_name, revision, status.SKIPPED,
-                   skip_revert_reason=NEWEST_BUILD_GREEN)
-    return SKIPPED
-
   revert_change_id = None
   if findit_revert:
     revert_change_id = findit_revert.reverting_cl.change_id
 
-  # TODO (chanli): Better handle cases where 2 analyses are trying to revert
-  # at the same time.
   if not revert_change_id:
     _UpdateCulprit(repo_name, revision, status.RUNNING)
     revert_reason = textwrap.dedent("""
@@ -169,7 +181,6 @@ def _RevertCulprit(
     if not revert_change_id:  # pragma: no cover
       _UpdateCulprit(repo_name, revision, status.ERROR)
       logging.error('Revert for culprit %s/%s failed.' % (repo_name, revision))
-      culprit.put()
       return ERROR
 
   # Save revert CL info and notification info to culprit.
@@ -204,6 +215,8 @@ def _RevertCulprit(
 
 
 class CreateRevertCLPipeline(BasePipeline):
+  async = True
+
   def __init__(
       self, master_name, builder_name, build_number, repo_name, revision):
     super(CreateRevertCLPipeline, self).__init__(
@@ -232,6 +245,27 @@ class CreateRevertCLPipeline(BasePipeline):
   def run(self, master_name, builder_name, build_number, repo_name, revision):
     if waterfall_config.GetActionSettings().get(
         'revert_compile_culprit', False):
-      return _RevertCulprit(
+      revert_status = _PreRevert(
           master_name, builder_name, build_number, repo_name, revision)
-    return None
+      if revert_status != READY_TO_REVERT:
+        self.complete(revert_status)
+        return
+
+      # Uses a named task to create revert.
+      target = appengine_util.GetTargetNameForModule(
+        constants.WATERFALL_BACKEND, 'chanli')
+      task_name = '%s-%s' % (repo_name, revision)
+      task = self.get_callback_task(target=target, name=task_name)
+      try:
+        task.add(constants.WATERFALL_REVERT_REQUEST_QUEUE)
+      except (taskqueue.TombstonedTaskError,
+              taskqueue.TaskAlreadyExistsError):
+        # Same revert task exists.
+        logging.info('Trying to revert the same culprit %s' % task_name)
+    self.complete(None)
+
+  def callback(self):
+    repo_name = self.args[3]
+    revision = self.args[4]
+    revert_status = _RevertCulprit(repo_name, revision)
+    self.complete(revert_status)
