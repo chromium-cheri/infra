@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d2fc1278_1d958701",
+        "filename": "infra/services/android_docker/__init__.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1181690
+      },
+      "writtenOn": "2017-05-12T20:26:23Z",
+      "side": 1,
+      "message": "nit: Does this need to be added here? Could we add it only in usb_device?\n\nalso, does it need to be at the beginning of sys.path?",
+      "revId": "57ff665a71b50f4180f612f89997a025d85d5357",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "83be3e73_8c386fb5",
+        "filename": "infra/services/android_docker/usb_device.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1181690
+      },
+      "writtenOn": "2017-05-12T20:26:23Z",
+      "side": 1,
+      "message": "https://codesearch.chromium.org/chromium/infra/infra/services/android_docker/third_party/devil/utils/parallelizer.py?rcl\u003d4f1b5ee820ee695fc2d5ba2c397208190aa93ce5\u0026l\u003d154 is available if you decide to do this.",
+      "revId": "57ff665a71b50f4180f612f89997a025d85d5357",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
