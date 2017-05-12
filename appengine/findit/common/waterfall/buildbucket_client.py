@@ -12,6 +12,7 @@ from gae_libs.http import auth_util
 from gae_libs.http.http_client_appengine import HttpClientAppengine
 
 from common.waterfall.pubsub_callback import MakeTryJobPubsubCallback
+from model.wf_try_bot_cache import WfTryBotCache
 
 
 # TODO: save these settings in datastore and create a role account.
@@ -83,9 +84,10 @@ class TryJob(collections.namedtuple(
     tags = self.tags[:]
     tags.append('user_agent:findit')
 
-    bucket = _GetBucketName(self.master_name)
-    if bucket.startswith(_LUCI_PREFIX):
+    if self.is_swarmbucket_build:
       self._AddSwarmbucketOverrides(parameters_json)
+
+    bucket = _GetBucketName(self.master_name)
 
     return {
         'bucket': bucket,
@@ -93,6 +95,12 @@ class TryJob(collections.namedtuple(
         'tags': tags,
         'pubsub_callback': MakeTryJobPubsubCallback(),
     }
+
+  @property
+  def is_swarmbucket_build(self):
+    bucket = _GetBucketName(self.master_name)
+    return bucket.startswith(_LUCI_PREFIX)
+
 # Make the last two members optional.
 TryJob.__new__.__defaults__ = (None, None)
 
@@ -174,7 +182,8 @@ def TriggerTryJobs(try_jobs):
   for try_job in try_jobs:
     status_code, content = HttpClientAppengine().Put(
         _BUILDBUCKET_PUT_GET_ENDPOINT,
-        json.dumps(try_job.ToBuildbucketRequest()), headers=headers)
+        json.dumps(try_job.ToBuildbucketRequest()),
+        headers=headers)
     if status_code == 200:  # pragma: no cover
       json_results.append(json.loads(content))
     else:
