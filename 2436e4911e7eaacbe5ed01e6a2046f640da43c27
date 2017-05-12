@@ -69,6 +69,24 @@
       "revId": "2436e4911e7eaacbe5ed01e6a2046f640da43c27",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6a52080c_c5188df4",
+        "filename": "infra/services/android_docker/third_party/README.infra",
+        "patchSetId": 3
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1181690
+      },
+      "writtenOn": "2017-05-12T00:05:14Z",
+      "side": 1,
+      "message": "Sure. Just want to be clear that you may indeed come across that bridge.",
+      "parentUuid": "6f2bc65e_2aa0fcab",
+      "revId": "2436e4911e7eaacbe5ed01e6a2046f640da43c27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
