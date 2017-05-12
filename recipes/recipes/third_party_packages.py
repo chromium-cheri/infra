@@ -7,6 +7,8 @@
 import json
 import re
 
+from recipe_engine import recipe_api
+
 
 DEPS = [
   'depot_tools/cipd',
@@ -44,13 +46,15 @@ GIT_PACKAGE_VERSION_SUFFIX = '.chromium2'
 def RunSteps(api):
   api.cipd.set_service_account_credentials(
       api.cipd.default_bot_service_account_credentials)
-  if not api.platform.is_win:
-    with api.step.nest('python'):
-      PackagePythonForUnix(api)
-  with api.step.nest('git'):
-    PackageGit(api)
+  with api.step.defer_results():
+    if not api.platform.is_win:
+      with api.step.nest('python'):
+        PackagePythonForUnix(api)
+    with api.step.nest('git'):
+      PackageGit(api)
 
 
+@recipe_api.composite_step
 def PackagePythonForUnix(api):
   """Builds Python for Unix and uploads it to CIPD."""
 
@@ -74,6 +78,7 @@ def PackagePythonForUnix(api):
   )
 
 
+@recipe_api.composite_step
 def PackageGit(api):
   workdir = api.path['start_dir'].join('git')
   api.file.rmtree('rmtree workdir', workdir)
