@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "181e0c27_0dd3da96",
+        "filename": "appengine/cr-buildbucket/service.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 994,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2017-05-12T20:49:26Z",
+      "side": 1,
+      "message": "wait_all doesn\u0027t check results (ignores errors), use get_result instead\n\nfut \u003d [build.put_async(), events.on_build_starting_async(build)]\nfor f in fut:\n  f.get_result() # raises exception in case of errors",
+      "range": {
+        "startLine": 994,
+        "startChar": 4,
+        "endLine": 994,
+        "endChar": 23
+      },
+      "revId": "7d0f35885e72310e0b8462a80bb8555a608dcde7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "50fc0334_54bda957",
+        "filename": "appengine/cr-buildbucket/swarming/swarming.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 682,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2017-05-12T20:49:26Z",
+      "side": 1,
+      "message": "\u0027yield futures\u0027\n\nwait_all is blocking API, but this code is in side a tasklet",
+      "range": {
+        "startLine": 682,
+        "startChar": 4,
+        "endLine": 682,
+        "endChar": 23
+      },
+      "revId": "7d0f35885e72310e0b8462a80bb8555a608dcde7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
