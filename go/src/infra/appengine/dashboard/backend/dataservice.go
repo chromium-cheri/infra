@@ -127,13 +127,20 @@ func GetServiceIncidents(c context.Context, serviceID string, queryOpts *QueryOp
 				logging.Errorf(c, "error building query from queryOpts: %s", err)
 				return nil, err
 			}
-			// TODO(jojwang): create another query with "EndTime" and consolidate
-			// the incidents returned by the two queries
-		} else {
-			query, err = queryOpts.BuildQuery(query, "")
+			byEndTime := queryOpts.BuildQuery(query, "EndTime")
 			if err != nil {
 				logging.Errorf(c, "error building query from queryOpts: %s", err)
+				return nil, err
 			}
+			incidents, err := consolidateQueryResults(byStartTime, byEndTime)
+			if err != nil {
+				return nil, err
+			}
+			return incidents, nil
+		}
+		query, err = queryOpts.BuildQuery(query)
+		if err != nil {
+			logging.Errorf(c, "error building query from queryOpts: %s", err)
 		}
 	}
 	incidents := []ServiceIncident{}
@@ -142,6 +149,29 @@ func GetServiceIncidents(c context.Context, serviceID string, queryOpts *QueryOp
 		return nil, err
 	}
 	return incidents, nil
+}
+
+func consolidateQueryResults(queryOne, queryTwo datastore.Query) ([]ServiceIncident, error) {
+	results := []ServiceIncident{}
+	if err := datastore.GetAll(c, queryOne, &results); err != nil {
+		logging.Errorf(c, "Error getting ServiceIncident entities: %s", err)
+		return nil, err
+	}
+	resultsTwo := []ServiceIncident{}
+	if err = datastore.GetAll(c, queryTwo, &resultsTwo); err != nil {
+		logging.Errorf(c, "Error getting ServiceIncident entities: %s", err)
+		return nil, err
+	}
+	resultsByID := make(map[string]bool, len(results))
+	for _, inc := range results {
+		resultsByID[inc.Id] = true
+	}
+	for _, inc = range resultsTwo {
+		if _, exists := resultsByID[inc.Id]; !exists {
+			results = append(results, inc)
+		}
+	}
+	return results, nil
 }
 
 // GetService gets the specified Service from datastore.
