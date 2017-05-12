@@ -202,7 +202,7 @@ func (c *cookRun) normalizeFlags(env environ.Env) error {
 
 	if c.RepositoryURL != "" && c.Revision == "" {
 		c.Revision = "HEAD"
-	} else if c.RepositoryURL == "" && c.Revision != "" {
+	} else if c.RepositoryURL == "" && c.Revision != "HEAD" { // HEAD is default
 		return inputError("if -repository is unspecified -revision must also be unspecified.")
 	}
 
