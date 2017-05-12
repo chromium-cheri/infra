@@ -261,7 +261,7 @@ def _ReviveOrCreateTryJobEntity(
 
 
 def _NeedANewCompileTryJob(
-    master_name, builder_name, build_number, failure_info):
+    master_name, builder_name, build_number, failure_info, force_try_job):
 
   compile_failure = failure_info['failed_steps'].get('compile', {})
   if compile_failure:
@@ -270,7 +270,8 @@ def _NeedANewCompileTryJob(
         master_name, builder_name, compile_failure['first_failure'])
     analysis.put()
 
-    if compile_failure['first_failure'] == compile_failure['current_failure']:
+    if force_try_job or (compile_failure['first_failure'] ==
+                         compile_failure['current_failure']):
       return True
 
   return False
@@ -326,7 +327,7 @@ def NeedANewWaterfallTryJob(
 
   if try_job_type == failure_type.COMPILE:
     need_new_try_job = _NeedANewCompileTryJob(
-        master_name, builder_name, build_number, failure_info)
+        master_name, builder_name, build_number, failure_info, force_try_job)
   else:
     need_new_try_job = _NeedANewTestTryJob(
         master_name, builder_name, build_number, failure_info, force_try_job)
