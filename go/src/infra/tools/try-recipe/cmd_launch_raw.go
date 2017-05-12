@@ -14,7 +14,6 @@ import (
 	"github.com/maruel/subcommands"
 
 	"github.com/luci/luci-go/client/authcli"
-	swarming "github.com/luci/luci-go/common/api/swarming/swarming/v1"
 	"github.com/luci/luci-go/common/auth"
 	"github.com/luci/luci-go/common/cli"
 	"github.com/luci/luci-go/common/errors"
@@ -85,18 +84,11 @@ func (c *cmdLaunchRaw) Run(a subcommands.Application, args []string, env subcomm
 		return 1
 	}
 
-	authenticator := auth.NewAuthenticator(ctx, auth.SilentLogin, authOpts)
-	authClient, err := authenticator.Client()
+	authClient, swarm, err := newSwarmClient(ctx, authOpts, c.swarmingServer)
 	if err != nil {
 		logging.Errorf(ctx, "fatal error: %s", err)
 		return 1
 	}
-	swarm, err := swarming.New(authClient)
-	if err != nil {
-		logging.Errorf(ctx, "fatal error: %s", err)
-		return 1
-	}
-	swarm.BasePath = c.swarmingServer + "/api/swarming/v1/"
 
 	arc := mkArchiver(ctx, c.isolatedFlags, authClient)
 

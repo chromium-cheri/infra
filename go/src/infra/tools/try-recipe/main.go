@@ -65,7 +65,7 @@ func main() {
 
 			// commands to obtain JobDescriptions. These all begin with `get`.
 			// TODO(iannucci): `get` to scrape from any URL
-			// TODO(iannucci): `get-swarming` to scrape from swarming
+			getSwarmCmd(authDefaults),
 			// TODO(iannucci): `get-milo` to scrape from milo
 			getBuilderCmd(authDefaults),
 
