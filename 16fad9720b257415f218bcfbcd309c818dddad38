@@ -1,0 +1,251 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e1c43c5c_b2cdfaa4",
+        "filename": "go/src/infra/appengine/dashboard/frontend/static/tree-status.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1115495
+      },
+      "writtenOn": "2017-05-12T22:12:39Z",
+      "side": 1,
+      "message": "STATUS_URL",
+      "range": {
+        "startLine": 5,
+        "startChar": 8,
+        "endLine": 5,
+        "endChar": 17
+      },
+      "revId": "16fad9720b257415f218bcfbcd309c818dddad38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4cbb3e09_3451318e",
+        "filename": "go/src/infra/appengine/dashboard/frontend/static/tree-status.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1115495
+      },
+      "writtenOn": "2017-05-12T22:12:39Z",
+      "side": 1,
+      "message": "You name this as a constant but use let.",
+      "range": {
+        "startLine": 11,
+        "startChar": 6,
+        "endLine": 11,
+        "endChar": 25
+      },
+      "revId": "16fad9720b257415f218bcfbcd309c818dddad38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "40017121_adbaecb4",
+        "filename": "go/src/infra/appengine/dashboard/frontend/static/tree-status.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1115495
+      },
+      "writtenOn": "2017-05-12T22:12:39Z",
+      "side": 1,
+      "message": "remove extra line.",
+      "revId": "16fad9720b257415f218bcfbcd309c818dddad38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c4b5e419_70700257",
+        "filename": "go/src/infra/appengine/dashboard/frontend/static/tree-status.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1115495
+      },
+      "writtenOn": "2017-05-12T22:12:39Z",
+      "side": 1,
+      "message": "{ return; }",
+      "range": {
+        "startLine": 33,
+        "startChar": 22,
+        "endLine": 33,
+        "endChar": 28
+      },
+      "revId": "16fad9720b257415f218bcfbcd309c818dddad38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0eaf74a4_77aab952",
+        "filename": "go/src/infra/appengine/dashboard/frontend/static/tree-status.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1115495
+      },
+      "writtenOn": "2017-05-12T22:12:39Z",
+      "side": 1,
+      "message": "use fetch, not XMLHttpRequest. The API is cleaner for what you’re trying to do.",
+      "range": {
+        "startLine": 36,
+        "startChar": 4,
+        "endLine": 36,
+        "endChar": 40
+      },
+      "revId": "16fad9720b257415f218bcfbcd309c818dddad38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4c1a815b_d9d0a616",
+        "filename": "go/src/infra/appengine/dashboard/frontend/static/tree-status.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1115495
+      },
+      "writtenOn": "2017-05-12T22:12:39Z",
+      "side": 1,
+      "message": "use an arrow function",
+      "range": {
+        "startLine": 37,
+        "startChar": 4,
+        "endLine": 37,
+        "endChar": 20
+      },
+      "revId": "16fad9720b257415f218bcfbcd309c818dddad38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a4b701ee_545fab6c",
+        "filename": "go/src/infra/appengine/dashboard/frontend/static/tree-status.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1115495
+      },
+      "writtenOn": "2017-05-12T22:12:39Z",
+      "side": 1,
+      "message": "declare a constant for this.",
+      "range": {
+        "startLine": 39,
+        "startChar": 29,
+        "endLine": 39,
+        "endChar": 30
+      },
+      "revId": "16fad9720b257415f218bcfbcd309c818dddad38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "03d2f4cc_34c9c28d",
+        "filename": "go/src/infra/appengine/dashboard/frontend/static/tree-status.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1115495
+      },
+      "writtenOn": "2017-05-12T22:12:39Z",
+      "side": 1,
+      "message": "\u003d\u003d\u003d. here and everywhere.",
+      "range": {
+        "startLine": 39,
+        "startChar": 26,
+        "endLine": 39,
+        "endChar": 28
+      },
+      "revId": "16fad9720b257415f218bcfbcd309c818dddad38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "37ca0470_d41943af",
+        "filename": "go/src/infra/appengine/dashboard/frontend/static/tree-status.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1115495
+      },
+      "writtenOn": "2017-05-12T22:12:39Z",
+      "side": 1,
+      "message": "do you want this?",
+      "range": {
+        "startLine": 40,
+        "startChar": 1,
+        "endLine": 40,
+        "endChar": 40
+      },
+      "revId": "16fad9720b257415f218bcfbcd309c818dddad38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3347110a_aa1ba633",
+        "filename": "go/src/infra/appengine/dashboard/frontend/static/tree-status.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1115495
+      },
+      "writtenOn": "2017-05-12T22:12:39Z",
+      "side": 1,
+      "message": "use classList. it can take multiple params.",
+      "range": {
+        "startLine": 98,
+        "startChar": 19,
+        "endLine": 98,
+        "endChar": 28
+      },
+      "revId": "16fad9720b257415f218bcfbcd309c818dddad38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2c336f37_6b6bbafe",
+        "filename": "go/src/infra/appengine/dashboard/frontend/templates/pages/dash.tmpl",
+        "patchSetId": 4
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1115495
+      },
+      "writtenOn": "2017-05-12T22:12:39Z",
+      "side": 1,
+      "message": "give this a bit of padding",
+      "range": {
+        "startLine": 77,
+        "startChar": 4,
+        "endLine": 77,
+        "endChar": 25
+      },
+      "revId": "16fad9720b257415f218bcfbcd309c818dddad38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
