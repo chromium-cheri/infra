@@ -16,6 +16,24 @@
       "revId": "590644e9181b0dee7edfb45d9c5c0fdf9629e409",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "21d8a085_072e4bf1",
+        "filename": "recipes/recipes/infra_continuous.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-05-12T16:10:05Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "d16f92b6_01321fc1",
+      "revId": "590644e9181b0dee7edfb45d9c5c0fdf9629e409",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
