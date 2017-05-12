@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "6711f400_cb091c71",
+        "filename": "appengine/cr-buildbucket/swarming/swarming.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 671,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-05-12T23:35:29Z",
+      "side": 1,
+      "message": "the return value is used in the next patchset. Removed from this one.",
+      "parentUuid": "79a05191_c890635b",
+      "range": {
+        "startLine": 671,
+        "startChar": 6,
+        "endLine": 671,
+        "endChar": 28
+      },
+      "revId": "6120dfffbc882a7c123d7d15e000ea6261be6cf4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0144ac58_134cef9c",
         "filename": "appengine/cr-buildbucket/swarming/swarming.py",
         "patchSetId": 3
@@ -45,6 +69,30 @@
       "revId": "6120dfffbc882a7c123d7d15e000ea6261be6cf4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4adfc270_96caf322",
+        "filename": "appengine/cr-buildbucket/swarming/swarming.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 673,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-05-12T23:35:29Z",
+      "side": 1,
+      "message": "good catch, thanks. done",
+      "parentUuid": "0144ac58_134cef9c",
+      "range": {
+        "startLine": 673,
+        "startChar": 4,
+        "endLine": 673,
+        "endChar": 14
+      },
+      "revId": "6120dfffbc882a7c123d7d15e000ea6261be6cf4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
