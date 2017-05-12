@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "ffe13303_6dace113",
+        "filename": "recipes/recipes/wpt_run_chrome.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2017-05-12T07:46:32Z",
+      "side": 1,
+      "message": "Good questions. Let\u0027s work on this tomorrow?\n\nUsing apt would be hard without creating a chroot; apt installs packages to the system, which means you\u0027d be making these jobs non-hermetic (which is always fraught with peril).",
+      "parentUuid": "3a12929a_b388a312",
+      "revId": "f690ba764afa01276ec85ebf1067ca194403c867",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "26d461a9_12027014",
         "filename": "recipes/recipes/wpt_run_chrome.py",
         "patchSetId": 2
@@ -30,6 +48,24 @@
       "writtenOn": "2017-05-09T18:39:06Z",
       "side": 1,
       "message": "Is gsutil included on bots? (this will be run on swarming)",
+      "revId": "f690ba764afa01276ec85ebf1067ca194403c867",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "09e62e5f_ac8481ef",
+        "filename": "recipes/recipes/wpt_run_chrome.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2017-05-12T07:46:32Z",
+      "side": 1,
+      "message": "gsutil is available by importing the \"depot_tools/gsutil\" module: https://chromium.googlesource.com/chromium/tools/depot_tools/+/master/recipes/recipe_modules/gsutil/api.py",
+      "parentUuid": "26d461a9_12027014",
       "revId": "f690ba764afa01276ec85ebf1067ca194403c867",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "032cde8b_028d7464",
+        "filename": "recipes/recipes/wpt_run_chrome.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2017-05-12T07:46:32Z",
+      "side": 1,
+      "message": "That\u0027s in the gsutil module as well. However, we\u0027ll need to provision the machine(s) which run this recipe with the proper credentials via puppet. Do you know if there\u0027s a dedicated service account for this project?",
+      "parentUuid": "4f67c2de_010fbae9",
+      "revId": "f690ba764afa01276ec85ebf1067ca194403c867",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "15b48ce4_36b3d721",
         "filename": "recipes/recipes/wpt_run_chrome.py",
         "patchSetId": 2
@@ -64,6 +118,41 @@
       "writtenOn": "2017-05-09T18:39:06Z",
       "side": 1,
       "message": "Is it better to have this the runner wrapper script or as a separate recipe step?",
+      "revId": "f690ba764afa01276ec85ebf1067ca194403c867",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2ee8fa8a_745a4f95",
+        "filename": "recipes/recipes/wpt_run_chrome.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2017-05-12T07:46:32Z",
+      "side": 1,
+      "message": "There are some recipes that do both.",
+      "parentUuid": "15b48ce4_36b3d721",
+      "revId": "f690ba764afa01276ec85ebf1067ca194403c867",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f6b067a7_c536187a",
+        "filename": "recipes/recipes/wpt_run_chrome.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2017-05-12T07:46:32Z",
+      "side": 1,
+      "message": "where will wpt_path come from?",
       "revId": "f690ba764afa01276ec85ebf1067ca194403c867",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
