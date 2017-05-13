@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "755805be_f9fc5c8b",
+        "filename": "recipes/recipes/publish_tarball.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 271,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2017-05-13T02:38:27Z",
+      "side": 1,
+      "message": "this should probably actually live at the callsite; the reason to do this is so that users of the module don\u0027t have to mock every single (internal) step with fakey data. The url module probably needs to grow a test_data kwarg of the appropriate type (str, jsonish) and then internally fake the data using it\u0027s own test_api.",
+      "revId": "793fe6b8f1d9086956b0daf3b8488176f8903400",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
