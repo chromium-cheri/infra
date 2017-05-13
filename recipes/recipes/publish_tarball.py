@@ -23,6 +23,7 @@ DEPS = [
   'recipe_engine/python',
   'recipe_engine/raw_io',
   'recipe_engine/step',
+  'recipe_engine/url',
   'omahaproxy',
 ]
 
@@ -266,5 +267,13 @@ def GenTests(api):
     api.test('trigger') +
     api.properties.generic() +
     api.platform('linux', 64) +
-    api.step_data('gsutil ls', stdout=api.raw_io.output(''))
+    api.step_data('gsutil ls', stdout=api.raw_io.output('')) +
+    api.url.text('GET https://omahaproxy.appspot.com/history',
+        """os,channel,version,timestamp
+        linux,stable,48.0.2564.109,2016-02-09 19:07:05.198510
+        mac,canary,44.0.2376.0,2015-04-20 19:42:48.990730
+        ios,stable,43.0.2357.56,2015-06-09 13:28:01.245850
+        win,canary,41.0.2270.0,2015-01-08 19:48:09.982040
+        linux,dev,41.0.2267.0,2015-01-06 19:58:10.377100
+        mac,beta,36.0.1985.49,2014-06-04 17:40:47.808350""")
   )

@@ -24,6 +24,7 @@ DEPS = [
   'recipe_engine/path',
   'recipe_engine/platform',
   'recipe_engine/properties',
+  'recipe_engine/url',
 ]
 
 
@@ -75,15 +76,18 @@ def GenTests(api):
   yield (
     api.test('linux') +
     api.platform.name('linux') +
-    api.properties.generic(path_config='kitchen')
+    api.properties.generic(path_config='kitchen') +
+    api.url.text('fetch miniconda installer', 'DATA')
   )
   yield (
     api.test('mac') +
     api.platform.name('mac') +
-    api.properties.generic(path_config='kitchen')
+    api.properties.generic(path_config='kitchen') +
+    api.url.text('fetch miniconda installer', 'DATA')
   )
   yield (
     api.test('win') +
     api.platform.name('win') +
-    api.properties.generic(path_config='kitchen')
+    api.properties.generic(path_config='kitchen') +
+    api.url.text('fetch miniconda installer', 'DATA')
   )
