@@ -64,6 +64,7 @@ def _enqueue_callback_task_if_needed_async(build):
 
 def on_build_created(build):  # pragma: no cover
   assert not ndb.in_transaction()
+  assert build.create_time
   logging.info(
       'Build %s for bucket %s was created by %s',
       build.key.id(), build.bucket, auth.get_current_identity().to_bytes())
@@ -92,6 +93,11 @@ def on_build_completed(build):  # pragma: no cover
       auth.get_current_identity().to_bytes(),
       build.status, build.result)
   metrics.inc_completed_builds(build)
+  metrics.add_build_cycle_duration(
+      build, build.complete_time - build.create_time)
+  if build.start_time:
+    metrics.add_build_run_duration(
+        build, build.complete_time - build.start_time)
 
 
 def on_heartbeat_failure(build_id, build, ex):  # pragma: no cover
