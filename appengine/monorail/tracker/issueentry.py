@@ -5,6 +5,8 @@
 
 """Servlet that implements the entry of new issues."""
 
+import ast
+import collections
 import difflib
 import logging
 import string
@@ -21,6 +23,7 @@ from framework import permissions
 from framework import servlet
 from framework import template_helpers
 from framework import urls
+from services import user_svc
 from tracker import field_helpers
 from tracker import tracker_bizobj
 from tracker import tracker_constants
@@ -29,6 +32,11 @@ from tracker import tracker_views
 
 PLACEHOLDER_SUMMARY = 'Enter one-line summary'
 
+# Constant to keep this consistent to prevent information leakage.
+_INVALID_HOTLISTS_FMTSTR = 'Invalid hotlist(s) specified: %s'
+
+# Type to hold a HotlistRef
+HotlistRef = collections.namedtuple('HotlistRef', 'user_id, hotlist_name')
 
 class IssueEntry(servlet.Servlet):
   """IssueEntry shows a page with a simple form to enter a new issue."""
@@ -162,6 +170,7 @@ class IssueEntry(servlet.Servlet):
         'initial_cc': '',
         'initial_blocked_on': '',
         'initial_blocking': '',
+        'initial_hotlists': '',
         'labels': labels,
         'fields': field_views,
 
@@ -258,6 +267,38 @@ class IssueEntry(servlet.Servlet):
     field_helpers.ValidateCustomFields(
         mr, self.services, field_values, config, mr.errors)
 
+    # Process the Hotlists field.
+    try:
+      hotlist_user_emails = {ref.user_email
+          for ref in parsed.hotlists.hotlist_refs}
+      ambiguous_refs = None in hotlist_user_emails
+      if ambiguous_refs:
+        hotlist_user_emails.discard(None)
+        hotlist_user_emails.add(
+            self.services.user.LookupUserEmail(mr.cnxn, mr.auth.user_id))
+      hotlist_emails_to_uids = self.services.user.LookupUserIDs(
+          mr.cnxn, hotlist_user_emails)
+      if ambiguous_refs:
+        hotlist_emails_to_uids[None] = mr.auth.user_id
+      hotlist_refs = []
+      for ref in parsed.hotlists.hotlist_refs:
+        hotlist_refs.append(
+            HotlistRef(hotlist_emails_to_uids[ref.user_email],
+                       ref.hotlist_name))
+      if ambiguous_refs:
+        del hotlist_emails_to_uids[None]
+
+      hotlist_uids_to_emails = {v: k
+                                for k,v in hotlist_emails_to_uids.iteritems()}
+      hotlist_names_by_uid = _BinHotlistNamesByUID(hotlist_refs)
+      hotlist_pbs = _HotlistNamesByUIDToHotlistPBs(
+          mr, hotlist_names_by_uid, hotlist_uids_to_emails, self.services)
+      _CheckHotlistPermissions(mr, hotlist_pbs, hotlist_uids_to_emails)
+    except user_svc.NoSuchUserException as e:
+      mr.errors.hotlists = ('Invalid hotlist owner(s): %s' %
+          ', '.join(ast.literal_eval(str(e))))
+
+
     new_local_id = None
 
     if not mr.errors.AnyErrors():
@@ -294,6 +335,8 @@ class IssueEntry(servlet.Servlet):
           self.services.issue_star.SetStar(
               mr.cnxn, self.services, config, issue.issue_id, reporter_id, True)
 
+      # TODO(aneeshm): Everything passes; add the issue to the hotlists given.
+
       except tracker_helpers.OverAttachmentQuota:
         mr.errors.attachments = 'Project attachment quota exceeded.'
 
@@ -315,6 +358,7 @@ class IssueEntry(servlet.Servlet):
           fields=bounce_fields,
           initial_blocked_on=parsed.blocked_on.entered_str,
           initial_blocking=parsed.blocking.entered_str,
+          initial_hotlists=parsed.hotlists.entered_str,
           component_required=ezt.boolean(component_required))
       return
 
@@ -432,3 +476,65 @@ def _SelectTemplate(requested_template_name, config, is_member):
 
   # If it was not found, just go with a template that we know exists.
   return config.templates[0]
+
+
+def _BinHotlistNamesByUID(hotlist_refs):
+  # Implicitly ignore multiple correct refs to a single
+  # hotlist.
+  binned_hotlist_names = collections.defaultdict(list)
+  for ref in hotlist_refs:
+    binned_hotlist_names[ref.user_id].append(ref.hotlist_name)
+  return binned_hotlist_names
+
+
+def _HotlistNamesByUIDToHotlistPBs(mr, binned_hotlist_names,
+                                   uids_to_emails, services):
+  # uid_to_hotlist_pbs_by_name is a
+  # dict of dicts: {uid: {hotlist_name: hotlist_pb, ...},
+  #                 uid: ...}
+  uid_to_hotlist_pbs_by_name = collections.defaultdict(dict)
+  for uid in binned_hotlist_names.keys():
+    for hotlist_pb in services.features.GetHotlistsByUserID(mr.cnxn, uid):
+      uid_to_hotlist_pbs_by_name[uid][hotlist_pb.name] = hotlist_pb
+  # Validate that all the specified lists actually exist in that
+  # user's hotlists.
+  hotlist_pbs = []
+  invalid_hotlists = []
+  for uid, hotlist_names in binned_hotlist_names.iteritems():
+    for hname in hotlist_names:
+      if hname not in uid_to_hotlist_pbs_by_name[uid].keys():
+        invalid_hotlists.append('%s:%s' % (uids_to_emails[uid], hname))
+      else:
+        hotlist_pbs.append(uid_to_hotlist_pbs_by_name[uid][hname])
+  # There is a question of permissions here; we presumably don't
+  # want to leak information about whether user U has an hotlist H
+  # if H is hidden to the logged-in user. So the error message specifying
+  # that H does not exist has to be identical to the one saying that the
+  # logged-in user doesn't have permission to view H; any difference would
+  # allow an attacker to know H exists, and belongs to U.
+  if invalid_hotlists:
+    mr.errors.hotlists = _INVALID_HOTLISTS_FMTSTR % ', '.join(invalid_hotlists)
+    return []
+  return hotlist_pbs
+
+
+def _CheckHotlistPermissions(mr, hotlist_pbs, uids_to_emails):
+  cannot_see = []
+  cannot_edit = []
+  for hotlist in hotlist_pbs:
+    if not permissions.CanEditHotlist(mr.auth.effective_ids, hotlist):
+      if not permissions.CanViewHotlist(mr.auth.effective_ids, hotlist):
+        cannot_see.append('%s:%s' %
+            (uids_to_emails[hotlist.owner_ids[0]], hotlist.name))
+      else:
+        cannot_edit.append('%s:%s' %
+            (uids_to_emails[hotlist.owner_ids[0]], hotlist.name))
+  if cannot_edit:
+    mr.errors.hotlists = (
+        'You cannot edit the following hotlist(s): %s' % ', '.join(cannot_edit))
+  if cannot_see:
+    errstr = _INVALID_HOTLISTS_FMTSTR % ', '.join(cannot_see)
+    if cannot_edit:
+      mr.errors.hotlists = '%s; %s' % (mr.errors.hotlists, errstr)
+    else:
+      mr.errors.hotlists = errstr
