@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "37a46ece_2a39f69f",
+        "filename": "go/src/infra/appengine/dashboard/backend/dataservice.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2017-05-13T00:03:48Z",
+      "side": 1,
+      "message": "general question: what is EndTime of an open incident? Is it set? Maybe we should skip this query completely if queryOps.Status \u003d\u003d IncidentStatusOpen?",
+      "range": {
+        "startLine": 130,
+        "startChar": 3,
+        "endLine": 130,
+        "endChar": 59
+      },
+      "revId": "786e0620aa8b28436fed951f9452555476936641",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "16147a37_200506d0",
+        "filename": "go/src/infra/appengine/dashboard/backend/dataservice.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2017-05-13T00:03:48Z",
+      "side": 1,
+      "message": "this chunk of code is duplicated 3 times, and on different \"levels\" of the stack.\n\nIt\u0027ll be cleaner to make queries only from consolidateQueryResults, but teach it to accept multiple queries (possibly just one).\n\nfunc consolidateQueryResults(c context.Context, queries []*datastore.Query) (....) {}\n\nand then in GetServiceIncidents:\n\nbase :\u003d datastore.NewQuery(\"ServiceIncident\").Ancestor(serviceKey)\nvar queries []*datastore.Query{}\nswitch {\n  case queryOpts \u003d\u003d nil:\n    queries \u003d []*datastore.Query{base}\n  case !queryOpts.After.IsZero() || !queryOpts.Before.IsZero():\n    byStartTime, err :\u003d ...\n    ...\n    byEndTime, err :\u003d ...\n    ...\n    queries \u003d []*datastore.Query{byStartTime, byEndTime}\n  default: // no After or Before\n    query, err \u003d queryOpts.BuildQuery(query, \"\")\n    queries \u003d []*datastore.Query{query}\n}\nreturn consolidateQueryResults(c, queries)\n\n(switch is very useful in go to flatten nested code, it reads simpler when it is flat)",
+      "range": {
+        "startLine": 147,
+        "startChar": 11,
+        "endLine": 147,
+        "endChar": 49
+      },
+      "revId": "786e0620aa8b28436fed951f9452555476936641",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "953fb504_f83acabf",
+        "filename": "go/src/infra/appengine/dashboard/backend/dataservice.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2017-05-13T00:03:48Z",
+      "side": 1,
+      "message": "This should be done in parallel (will be twice as fast). You\u0027ll need to use goroutines and sync.WaitGroup. The WaitGroup example is pretty close to what you need: https://golang.org/pkg/sync/#WaitGroup\n\nthe outer structure of the code would be\n\ntype incidentsOrError struct {\n  incidents []ServiceIncident\n  err error\n}\n\nresults :\u003d make([]incidentsOrError, len(queries))\nwg :\u003d sync.WaitGroup{}\nfor i, q :\u003d range queries {\n  wg.Add(1)\n  go func(i int, q *datastore.Query) {\n    defer wg.Done()\n    ...\n    results[i] \u003d incidentsOrError{incidents: ..., err: ...}\n  }(i, q)\n}\nwg.Wait()\n\n// process \u0027results\u0027\n\nSee https://github.com/golang/go/wiki/CommonMistakes#using-goroutines-on-loop-iterator-variables for reason why goroutine uses arguments.",
+      "range": {
+        "startLine": 155,
+        "startChar": 1,
+        "endLine": 164,
+        "endChar": 2
+      },
+      "revId": "786e0620aa8b28436fed951f9452555476936641",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
