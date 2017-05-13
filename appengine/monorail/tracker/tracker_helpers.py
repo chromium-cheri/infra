@@ -88,10 +88,14 @@ ParsedUsers = collections.namedtuple(
     'cc_usernames_remove, cc_ids, cc_ids_remove')
 ParsedBlockers = collections.namedtuple(
     'ParsedBlockers', 'entered_str, iids, dangling_refs')
+ParsedHotlistRef = collections.namedtuple(
+    'ParsedHotlistRef', 'user_email, hotlist_name')
+ParsedHotlists = collections.namedtuple(
+    'ParsedHotlists', 'entered_str, hotlist_refs')
 ParsedIssue = collections.namedtuple(
     'ParsedIssue', 'summary, comment, is_description, status, users, labels, '
     'labels_remove, components, fields, template_name, attachments, '
-    'kept_attachments, blocked_on, blocking')
+    'kept_attachments, blocked_on, blocking, hotlists')
 
 
 def ParseIssueRequest(cnxn, post_data, services, errors, default_project_name):
@@ -131,11 +135,13 @@ def ParseIssueRequest(cnxn, post_data, services, errors, default_project_name):
       cnxn, post_data, services, errors, default_project_name, BLOCKED_ON)
   parsed_blocking = _ParseBlockers(
       cnxn, post_data, services, errors, default_project_name, BLOCKING)
+  parsed_hotlists = _ParseHotlists(post_data)
 
   parsed_issue = ParsedIssue(
       summary, comment, is_description, status, parsed_users, labels,
       labels_remove, parsed_components, parsed_fields, template_name,
-      attachments, kept_attachments, parsed_blocked_on, parsed_blocking)
+      attachments, kept_attachments, parsed_blocked_on, parsed_blocking,
+      parsed_hotlists)
   return parsed_issue
 
 
@@ -146,6 +152,19 @@ def _ClassifyPlusMinusItems(add_remove_list):
   remove_strs = [s[1:] for s in add_remove_set if s[1:] and s.startswith('-')]
   return add_strs, remove_strs
 
+
+def _ParseHotlists(post_data):
+  entered_str = post_data.get('hotlists', '').strip()
+  hotlist_refs = []
+  for ref in re.split('[,;\s]+', entered_str):
+    if ':' in ref:
+      # Unambiguous reference
+      hotlist_refs.append(ParsedHotlistRef(*ref.split(':', 1)))
+    else:
+      # Potentially ambiguous reference.
+      hotlist_refs.append(ParsedHotlistRef(None, ref))
+  parsed_hotlists = ParsedHotlists(entered_str, hotlist_refs)
+  return parsed_hotlists
 
 def _ParseIssueRequestFields(post_data):
   """Iterate over post_data and return custom field values found in it."""
