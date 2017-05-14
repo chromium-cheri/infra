@@ -13,21 +13,23 @@ import (
 
 	"github.com/luci/luci-go/common/cli"
 	"github.com/luci/luci-go/common/errors"
+	"github.com/luci/luci-go/common/flag/stringlistflag"
 	"github.com/luci/luci-go/common/flag/stringmapflag"
-	"github.com/luci/luci-go/common/isolated"
 	"github.com/luci/luci-go/common/logging"
 )
 
 func editCmd() *subcommands.Command {
 	return &subcommands.Command{
 		UsageLine: "edit [options]",
-		ShortDesc: "Consumes a JobDescription on stdin, edits it, and emits it on stdout.",
-		LongDesc: `Allows common manipulations to a JobDescription. Example:
+		ShortDesc: "edits a JobDescription",
+		LongDesc: `Allows common manipulations to a JobDescription.
 
-		try-recipe builder-def ... |
-			try-recipe edit -d os=Linux -p something=[100] |
-			try-recipe launch
-		`,
+Example:
+
+try-recipe get-builder ... |
+  try-recipe edit -d os=Linux -p something=[100] |
+  try-recipe launch
+`,
 
 		CommandRun: func() subcommands.CommandRun {
 			ret := &cmdEdit{}
@@ -49,44 +51,66 @@ type cmdEdit struct {
 }
 
 type editFlags struct {
-	recipeIsolate isolated.HexDigest
-	dimensions    stringmapflag.Value
-	properties    stringmapflag.Value
-	environment   stringmapflag.Value
-	cipdPackages  stringmapflag.Value
-	recipeName    string
+	recipeIsolate  string
+	recipeURL      string
+	recipeRevision string
+	dimensions     stringmapflag.Value
+	properties     stringmapflag.Value
+	environment    stringmapflag.Value
+	cipdPackages   stringmapflag.Value
+	prefixPathEnv  stringlistflag.Flag
+	recipeName     string
+
+	swarmingServer string
 }
 
 func (e *editFlags) register(fs *flag.FlagSet) {
-	fs.Var(&e.dimensions, "d", "shorthand for 'dimension'")
-	fs.Var(&e.dimensions, "dimension",
-		("override a dimension. This takes a parameter of dimension=value. " +
-			"Providing an empty value will remove that dimension."))
+	fs.Var(&e.dimensions, "d",
+		"(repeatable) override a dimension. This takes a parameter of `dimension=value`. "+
+			"Providing an empty value will remove that dimension.")
 
-	fs.Var(&e.properties, "p", "shorthand for 'property'")
-	fs.Var(&e.properties, "property",
-		("override a recipe property. This takes a parameter of property_name=json_value. " +
-			"Providing an empty json_value will remove that property."))
+	fs.Var(&e.properties, "p",
+		"(repeatable) override a recipe property. This takes a parameter of `property_name=json_value`. "+
+			"Providing an empty json_value will remove that property.")
 
-	fs.Var(&e.environment, "e", "shorthand for 'env'")
-	fs.Var(&e.environment, "env",
-		("override an environment. This takes a parameter of env_var=value. " +
-			"Providing an empty value will remove that envvar."))
+	fs.Var(&e.environment, "e",
+		"(repeatable) override an environment variable. This takes a parameter of `env_var=value`. "+
+			"Providing an empty value will remove that envvar.")
 
-	fs.Var(&e.cipdPackages, "cp", "shorthand for 'cipd-pkg'")
-	fs.Var(&e.cipdPackages, "cipd-pkg",
-		("override a cipd package. This takes a parameter of subdir:pkgname=version."))
+	fs.Var(&e.cipdPackages, "cp",
+		"(repeatable) override a cipd package. This takes a parameter of `subdir:pkgname=version`. "+
+			"Using an empty version will remove the package.")
 
-	fs.StringVar((*string)(&e.recipeIsolate), "b", "", "shorthand for 'bundle-hash'")
-	fs.StringVar((*string)(&e.recipeIsolate), "bundle-hash", "", "override the recipe bundle hash. See also `isolate` with -edit-mode.")
+	fs.Var(&e.prefixPathEnv, "ppe",
+		"(repeatable) override a -prefix-path-env entry. Using a value like '!value' will remove a path entry.")
 
-	fs.StringVar(&e.recipeName, "r", "", "shorthand for 'recipe'")
-	fs.StringVar(&e.recipeName, "recipe", "", "override the recipe to run.")
+	fs.StringVar(&e.recipeIsolate, "rbh", "",
+		"override the recipe bundle `hash` (such as you might get from the isolate command).")
+
+	fs.StringVar(&e.recipeURL, "ru", "",
+		"override the recipe repo `url` (if not using a bundle).")
+
+	fs.StringVar(&e.recipeRevision, "rr", "",
+		"override the recipe repo `revision` (if not using a bundle).")
+
+	fs.StringVar(&e.recipeName, "r", "",
+		"override the `recipe` to run.")
+
+	fs.StringVar(&e.swarmingServer, "S", "",
+		"override the swarming `server` to launch the task on.")
 }
 
 func (e *editFlags) Edit(jd *JobDefinition) (*JobDefinition, error) {
-	return jd.Edit(e.dimensions, e.properties, e.environment, e.cipdPackages,
-		e.recipeIsolate, e.recipeName)
+	ejd := jd.Edit()
+	ejd.RecipeSource(e.recipeIsolate, e.recipeURL, e.recipeRevision)
+	ejd.Recipe(e.recipeName)
+	ejd.Dimensions(e.dimensions)
+	ejd.Env(e.environment)
+	ejd.Properties(e.properties)
+	ejd.CipdPkgs(e.cipdPackages)
+	ejd.SwarmingServer(e.swarmingServer)
+	ejd.PrefixPathEnv(e.prefixPathEnv)
+	return ejd.Finalize()
 }
 
 func editMode(cb func(jd *JobDefinition) (*JobDefinition, error)) error {

@@ -22,6 +22,41 @@ const recipePropertiesJSON = "$RECIPE_PROPERTIES_JSON"
 const recipeName = "$RECIPE_NAME"
 const recipeCheckoutDir = "recipe-checkout-dir"
 
+// RecipeIsolatedSource instructs the JobDefinition to obtain its recipe from an
+// isolated recipe bundle.
+type RecipeIsolatedSource struct {
+	Isolated string `json:"isolated"`
+}
+
+// AddToTask adjusts the swarming task to include the isolated recipe source.
+func (r *RecipeIsolatedSource) AddToTask(tsk *swarming.SwarmingRpcsNewTaskRequest) {
+	if r == nil {
+		return
+	}
+	tsk.Properties.Command = append(tsk.Properties.Command,
+		"-checkout-dir", recipeCheckoutDir,
+	)
+	tsk.Properties.InputsRef.Isolated = string(r.Isolated)
+}
+
+// RecipeProdSource instructs the JobDefinition to obtain its recipes from
+// a production (i.e. published in a repo) location.
+type RecipeProdSource struct {
+	Repo     string `json:"repo"`
+	Revision string `json:"revision"`
+}
+
+// AddToTask adjusts the swarming task to include the isolated recipe source.
+func (r *RecipeProdSource) AddToTask(tsk *swarming.SwarmingRpcsNewTaskRequest) {
+	if r == nil {
+		return
+	}
+	tsk.Properties.Command = append(tsk.Properties.Command,
+		"-repository", r.Repo,
+		"-revision", r.Revision,
+	)
+}
+
 // JobDefinition defines a 'try-recipe' job. It's like a normal Swarming
 // NewTaskRequest, but with some recipe-specific extras.
 //
@@ -31,16 +66,27 @@ const recipeCheckoutDir = "recipe-checkout-dir"
 // Additionally, RecipeProperties will replace any args in the swarming task's
 // command which are the string $RECIPE_PROPERTIES_JSON.
 type JobDefinition struct {
-	RecipeIsolatedHash isolated.HexDigest `json:"recipe_isolated_hash"`
+	SwarmingServer string `json:"swarming_server"`
+
+	// Only one source may be defined at a time.
+	RecipeIsolatedSource *RecipeIsolatedSource `json:"recipe_isolated_source"`
+	RecipeProdSource     *RecipeProdSource     `json:"recipe_prod_source"`
 
 	RecipeName       string                 `json:"recipe_name"`
 	RecipeProperties map[string]interface{} `json:"recipe_properties"`
+
+	PrefixPathEnvs []string
 
 	// TODO(iannucci):
 	// this should really be a swarming.SwarmingRpcsNewTaskRequest, but the way
 	// that buildbucket sends it is incompatible with the go endpoints generated
 	// struct. Hooray...  *rollseyes*.
 	SwarmingTask *swarming.SwarmingRpcsNewTaskRequest `json:"swarming_task"`
+}
+
+type EditJobDefinition struct {
+	jd  JobDefinition
+	err error
 }
 
 func JobDefinitionFromNewTaskRequest(r *swarming.SwarmingRpcsNewTaskRequest) (*JobDefinition, error) {
@@ -76,11 +122,25 @@ func JobDefinitionFromNewTaskRequest(r *swarming.SwarmingRpcsNewTaskRequest) (*J
 		"-checkout-dir": deleteFn,
 
 		"-repository": func(value string) ([]string, error) {
-			return []string{"-checkout-dir", recipeCheckoutDir}, nil
+			if ret.RecipeProdSource == nil {
+				ret.RecipeProdSource = &RecipeProdSource{}
+			}
+			ret.RecipeProdSource.Repo = value
+			return nil, nil
 		},
 
-		// this is meaningless with a bundled recipe.
-		"-revision": deleteFn,
+		"-revision": func(value string) ([]string, error) {
+			if ret.RecipeProdSource == nil {
+				ret.RecipeProdSource = &RecipeProdSource{}
+			}
+			ret.RecipeProdSource.Revision = value
+			return nil, nil
+		},
+
+		"-prefix-path-env": func(value string) ([]string, error) {
+			ret.PrefixPathEnvs = append(ret.PrefixPathEnvs, value)
+			return nil, nil
+		},
 
 		"-logdog-annotation-url": func(value string) ([]string, error) {
 			parsed, err := logdog_types.ParseURL(value)
@@ -215,46 +275,147 @@ func updateCipdPks(updates map[string]string, slc *[]*swarming.SwarmingRpcsCipdP
 	*slc = newSlice
 }
 
-func (jd *JobDefinition) Edit(dims, props, env, cipdPkgs map[string]string, bundleIso isolated.HexDigest, recipe string) (*JobDefinition, error) {
-	if len(dims) == 0 && len(props) == 0 && len(env) == 0 && len(cipdPkgs) == 0 && bundleIso == "" && recipe == "" {
-		return jd, nil
+func (jd *JobDefinition) Edit() *EditJobDefinition {
+	return &EditJobDefinition{*jd, nil}
+}
+
+func (ejd *EditJobDefinition) Finalize() (*JobDefinition, error) {
+	if ejd.err != nil {
+		return nil, ejd.err
 	}
+	return &ejd.jd, nil
+}
 
-	ret := *jd
-	ret.SwarmingTask = &(*jd.SwarmingTask)
-
-	if bundleIso != "" {
-		ret.RecipeIsolatedHash = bundleIso
+func (ejd *EditJobDefinition) tweak(fn func(*EditJobDefinition) error) {
+	if ejd.err == nil {
+		fn(ejd)
 	}
+}
 
-	if recipe != "" {
-		ret.RecipeName = recipe
+func (ejd *EditJobDefinition) Recipe(recipe string) {
+	if recipe == "" {
+		return
 	}
+	ejd.tweak(func(ejd *EditJobDefinition) error {
+		ejd.jd.RecipeName = recipe
+		return nil
+	})
+}
 
-	updateMap(dims, &ret.SwarmingTask.Properties.Dimensions)
-	updateMap(env, &ret.SwarmingTask.Properties.Env)
-	updateCipdPks(cipdPkgs, &ret.SwarmingTask.Properties.CipdInput.Packages)
+func (ejd *EditJobDefinition) RecipeSource(isolated, repo, revision string) {
+	if isolated == "" && repo == "" && revision == "" {
+		return
+	}
+	ejd.tweak(func(ejd *EditJobDefinition) error {
+		if isolated != "" && (repo != "" || revision != "") {
+			return errors.New("specify either isolated or (repo||revision), but not both")
+		}
+		if isolated != "" {
+			ejd.jd.RecipeProdSource = nil
+			ejd.jd.RecipeIsolatedSource = &RecipeIsolatedSource{isolated}
+		} else {
+			ejd.jd.RecipeIsolatedSource = nil
+			if ejd.jd.RecipeProdSource == nil {
+				ejd.jd.RecipeProdSource = &RecipeProdSource{}
+			}
+			if repo != "" {
+				ejd.jd.RecipeProdSource.Repo = repo
+			}
+			if revision != "" {
+				ejd.jd.RecipeProdSource.Revision = revision
+			}
+		}
+		return nil
+	})
+}
 
-	if len(props) > 0 {
-		ret.RecipeProperties = make(map[string]interface{}, len(jd.RecipeProperties)+len(props))
+// Dimensions edits the swarming definitions.
+func (ejd *EditJobDefinition) Dimensions(dims map[string]string) {
+	if len(dims) == 0 {
+		return
+	}
+	ejd.tweak(func(ejd *EditJobDefinition) error {
+		updateMap(dims, &ejd.jd.SwarmingTask.Properties.Dimensions)
+		return nil
+	})
+}
+
+// Env edits the swarming definitions.
+func (ejd *EditJobDefinition) Env(env map[string]string) {
+	if len(env) == 0 {
+		return
+	}
+	ejd.tweak(func(ejd *EditJobDefinition) error {
+		updateMap(env, &ejd.jd.SwarmingTask.Properties.Env)
+		return nil
+	})
+}
+
+// Properties edits the recipe properties.
+func (ejd *EditJobDefinition) Properties(props map[string]string) {
+	if len(props) == 0 {
+		return
+	}
+	ejd.tweak(func(ejd *EditJobDefinition) error {
 		for k, v := range props {
-			if v != "" {
+			if v == "" {
+				delete(ejd.jd.RecipeProperties, v)
+			} else {
 				var obj interface{}
 				if err := json.NewDecoder(strings.NewReader(v)).Decode(&obj); err != nil {
-					return nil, err
+					return err
 				}
-				ret.RecipeProperties[k] = obj
+				ejd.jd.RecipeProperties[k] = obj
 			}
 		}
-		for k, v := range jd.RecipeProperties {
-			if new, ok := props[k]; ok && new == "" {
-				continue
-			}
-			ret.RecipeProperties[k] = v
-		}
-	}
+		return nil
+	})
+}
 
-	return &ret, nil
+func (ejd *EditJobDefinition) CipdPkgs(cipdPkgs map[string]string) {
+	if len(cipdPkgs) == 0 {
+		return
+	}
+	ejd.tweak(func(ejd *EditJobDefinition) error {
+		updateCipdPks(cipdPkgs, &ejd.jd.SwarmingTask.Properties.CipdInput.Packages)
+		return nil
+	})
+}
+
+func (ejd *EditJobDefinition) SwarmingServer(host string) {
+	if host == "" {
+		return
+	}
+	ejd.tweak(func(ejd *EditJobDefinition) error {
+		ejd.jd.SwarmingServer = host
+		return nil
+	})
+}
+
+func (ejd *EditJobDefinition) PrefixPathEnv(values []string) {
+	if len(values) == 0 {
+		return
+	}
+	ejd.tweak(func(ejd *EditJobDefinition) error {
+		for _, v := range values {
+			if strings.HasPrefix(v, "!") {
+				var toCut []int
+				for i, cur := range ejd.jd.PrefixPathEnvs {
+					if cur == v[1:] {
+						toCut = append(toCut, i)
+					}
+				}
+				for _, i := range toCut {
+					ejd.jd.PrefixPathEnvs = append(
+						ejd.jd.PrefixPathEnvs[:i],
+						ejd.jd.PrefixPathEnvs[i+1:]...)
+				}
+			} else {
+				ejd.jd.PrefixPathEnvs = append(ejd.jd.PrefixPathEnvs, v)
+			}
+		}
+		return nil
+	})
 }
 
 // GetSwarmingNewTask builds a usable SwarmingRpcsNewTaskRequest from the
@@ -299,24 +460,34 @@ func (jd *JobDefinition) GetSwarmingNewTask(ctx context.Context, arc *archiver.A
 		st.Tags[i] = strings.Replace(t, "${swarming_hostname}", swarmingHost, -1)
 	}
 
+	toCombine := isolated.HexDigests{}
+	if st.Properties.InputsRef != nil {
+		toCombine = append(toCombine, isolated.HexDigest(st.Properties.InputsRef.Isolated))
+	}
+
+	if jd.RecipeIsolatedSource != nil {
+		toCombine = append(toCombine, isolated.HexDigest(jd.RecipeIsolatedSource.Isolated))
+	}
+
 	// Inject the recipe bundle, or combine it with the existing isolate, if
 	// necessary.
-	if st.Properties.InputsRef != nil {
-		toCombine := isolated.HexDigests{
-			jd.RecipeIsolatedHash,
-			isolated.HexDigest(st.Properties.InputsRef.Isolated),
-		}
-		newHash, err := combineIsolates(ctx, arc, toCombine...)
-		if err != nil {
-			return nil, err
-		}
+	newHash, err := combineIsolates(ctx, arc, toCombine...)
+	if err != nil {
+		return nil, err
+	}
+	if newHash != "" {
 		st.Properties.InputsRef = &swarming.SwarmingRpcsFilesRef{
 			Isolated: string(newHash),
 		}
-	} else {
-		st.Properties.InputsRef = &swarming.SwarmingRpcsFilesRef{
-			Isolated: string(jd.RecipeIsolatedHash),
-		}
+	}
+
+	// these are safe to call with nil recievers
+	jd.RecipeIsolatedSource.AddToTask(&st)
+	jd.RecipeProdSource.AddToTask(&st)
+
+	for _, itm := range jd.PrefixPathEnvs {
+		st.Properties.Command = append(st.Properties.Command,
+			"-prefix-path-env", itm)
 	}
 
 	return &st, nil
