@@ -17,11 +17,8 @@ import (
 	"github.com/luci/luci-go/common/auth"
 	"github.com/luci/luci-go/common/cli"
 	"github.com/luci/luci-go/common/errors"
-	"github.com/luci/luci-go/common/isolatedclient"
 	"github.com/luci/luci-go/common/logging"
 )
-
-const defaultSwarmingServer = "https://chromium-swarm.appspot.com"
 
 func launchRawCmd(authOpts auth.Options) *subcommands.Command {
 	return &subcommands.Command{
@@ -34,10 +31,6 @@ func launchRawCmd(authOpts auth.Options) *subcommands.Command {
 
 			ret.logCfg.AddFlags(&ret.Flags)
 			ret.authFlags.Register(&ret.Flags, authOpts)
-			ret.isolatedFlags.Init(&ret.Flags)
-
-			ret.Flags.StringVar(&ret.swarmingServer, "S", defaultSwarmingServer,
-				"The swarming server to launch the task on.")
 
 			return ret
 		},
@@ -47,22 +40,13 @@ func launchRawCmd(authOpts auth.Options) *subcommands.Command {
 type cmdLaunchRaw struct {
 	subcommands.CommandRunBase
 
-	logCfg         logging.Config
-	authFlags      authcli.Flags
-	isolatedFlags  isolatedclient.Flags
-	swarmingServer string
+	logCfg    logging.Config
+	authFlags authcli.Flags
 }
 
 func (c *cmdLaunchRaw) validateFlags(ctx context.Context, args []string) (authOpts auth.Options, err error) {
 	if len(args) > 0 {
 		err = errors.Reason("unexpected positional arguments: %(args)q").D("args", args).Err()
-		return
-	}
-	if c.isolatedFlags.ServerURL == "" {
-		c.isolatedFlags.ServerURL = defaultIsolateServer
-	}
-	if err = c.isolatedFlags.Parse(); err != nil {
-		err = errors.Annotate(err).Reason("bad isolate flags").Err()
 		return
 	}
 	return c.authFlags.Options()
@@ -84,16 +68,16 @@ func (c *cmdLaunchRaw) Run(a subcommands.Application, args []string, env subcomm
 		return 1
 	}
 
-	authClient, swarm, err := newSwarmClient(ctx, authOpts, c.swarmingServer)
+	authClient, swarm, err := newSwarmClient(ctx, authOpts, jd.SwarmingServer)
 	if err != nil {
 		logging.Errorf(ctx, "fatal error: %s", err)
 		return 1
 	}
 
-	arc := mkArchiver(ctx, c.isolatedFlags, authClient)
+	arc := mkArchiver(ctx, getIsolatedFlagsForJobDef(jd), authClient)
 
 	logging.Infof(ctx, "building swarming task")
-	st, err := jd.GetSwarmingNewTask(ctx, arc, c.swarmingServer)
+	st, err := jd.GetSwarmingNewTask(ctx, arc, jd.SwarmingServer)
 	if err != nil {
 		logging.Errorf(ctx, "fatal error: %s", err)
 		return 1
@@ -109,6 +93,6 @@ func (c *cmdLaunchRaw) Run(a subcommands.Application, args []string, env subcomm
 	logging.Infof(ctx, "launching swarming task: done")
 
 	logging.Infof(ctx, "Launched swarming task: %s/task?id=%s",
-		c.swarmingServer, req.TaskId)
+		jd.SwarmingServer, req.TaskId)
 	return 0
 }
