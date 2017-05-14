@@ -18,52 +18,42 @@ import (
 	"github.com/luci/luci-go/common/cli"
 	"github.com/luci/luci-go/common/errors"
 	"github.com/luci/luci-go/common/flag/stringmapflag"
-	"github.com/luci/luci-go/common/isolatedclient"
 	"github.com/luci/luci-go/common/logging"
 )
 
-const defaultIsolateServer = "https://isolateserver.appspot.com"
-
-func isolateCmd(authOpts auth.Options) *subcommands.Command {
+func recipeIsolateCmd(authOpts auth.Options) *subcommands.Command {
 	return &subcommands.Command{
-		UsageLine: "isolate [-O project_id=/path/to/local/repo]*",
+		UsageLine: "recipe-isolate [-O project_id=/path/to/local/repo]*",
 		ShortDesc: "Isolates a bundle of recipes from the current working directory.",
 		LongDesc: `Takes recipes from the current repo (based on cwd), along with
-		any supplied overrides, and pushes them to the isolate service.`,
+		any supplied overrides, and pushes them to the isolate service. This reads
+		a JobDefinition on stdin and writes a new one, with the isolated recipes
+		on stdout.`,
 
 		CommandRun: func() subcommands.CommandRun {
-			ret := &cmdIsolate{}
+			ret := &cmdRecipeIsolate{}
 			ret.logCfg.Level = logging.Info
 
 			ret.logCfg.AddFlags(&ret.Flags)
 			ret.authFlags.Register(&ret.Flags, authOpts)
-			ret.isolatedFlags.Init(&ret.Flags)
 
 			ret.Flags.Var(&ret.overrides, "O",
 				"override a repo dependency. Must be in the form of project_id=/path/to/local/repo. May be specified multiple times.")
-
-			ret.Flags.BoolVar(&ret.editMode, "em", false, "alias for `edit-mode`")
-			ret.Flags.BoolVar(&ret.editMode, "edit-mode", false,
-				("enables `edit mode`. This causes the command to read a JobDescription on stdin, add the isolate hash and print the " +
-					"new JobDescription to stdout."))
 			return ret
 		},
 	}
 }
 
-type cmdIsolate struct {
+type cmdRecipeIsolate struct {
 	subcommands.CommandRunBase
 
-	logCfg        logging.Config
-	authFlags     authcli.Flags
-	isolatedFlags isolatedclient.Flags
+	logCfg    logging.Config
+	authFlags authcli.Flags
 
 	overrides stringmapflag.Value
-
-	editMode bool
 }
 
-func (c *cmdIsolate) validateFlags(ctx context.Context, args []string) (authOpts auth.Options, err error) {
+func (c *cmdRecipeIsolate) validateFlags(ctx context.Context, args []string) (authOpts auth.Options, err error) {
 	if len(args) > 0 {
 		err = errors.Reason("unexpected positional arguments: %(args)q").D("args", args).Err()
 		return
@@ -96,18 +86,10 @@ func (c *cmdIsolate) validateFlags(ctx context.Context, args []string) (authOpts
 		}
 	}
 
-	if c.isolatedFlags.ServerURL == "" {
-		c.isolatedFlags.ServerURL = defaultIsolateServer
-	}
-	if err = c.isolatedFlags.Parse(); err != nil {
-		err = errors.Annotate(err).Reason("bad isolate flags").Err()
-		return
-	}
-
 	return c.authFlags.Options()
 }
 
-func (c *cmdIsolate) Run(a subcommands.Application, args []string, env subcommands.Env) int {
+func (c *cmdRecipeIsolate) Run(a subcommands.Application, args []string, env subcommands.Env) int {
 	ctx := c.logCfg.Set(cli.GetContext(a, c, env))
 	authOpts, err := c.validateFlags(ctx, args)
 	if err != nil {
@@ -126,28 +108,22 @@ func (c *cmdIsolate) Run(a subcommands.Application, args []string, env subcomman
 	defer os.RemoveAll(bundlePath)
 	logging.Infof(ctx, "bundling recipes: done")
 
-	logging.Infof(ctx, "isolating recipes")
-	hash, err := isolate(ctx, bundlePath, c.isolatedFlags, authOpts)
-	if err != nil {
-		logging.Errorf(ctx, "fatal error: %s", err)
-		return 1
-	}
-	logging.Infof(ctx, "isolating recipes: done")
-
-	if c.editMode {
-		err := editMode(func(jd *JobDefinition) (*JobDefinition, error) {
-			ret := &(*jd)
-			ret.RecipeIsolatedHash = hash
-			return ret, nil
-		})
+	err = editMode(func(jd *JobDefinition) (*JobDefinition, error) {
+		logging.Infof(ctx, "isolating recipes")
+		hash, err := isolate(ctx, bundlePath, getIsolatedFlagsForJobDef(jd), authOpts)
 		if err != nil {
-			logging.WithError(err).Errorf(ctx, "fatal")
-			return 1
+			return nil, err
 		}
-	} else {
-		logging.Infof(ctx, "isolated: %q", hash)
-		logging.Infof(ctx, "URL: %s/browse?namespace=%s&hash=%s",
-			c.isolatedFlags.ServerURL, c.isolatedFlags.Namespace, hash)
+
+		ret := &(*jd)
+		ret.RecipeProdSource = nil
+		ret.RecipeIsolatedSource = &RecipeIsolatedSource{string(hash)}
+		logging.Infof(ctx, "isolating recipes: done")
+		return ret, nil
+	})
+	if err != nil {
+		logging.WithError(err).Errorf(ctx, "fatal")
+		return 1
 	}
 
 	return 0
