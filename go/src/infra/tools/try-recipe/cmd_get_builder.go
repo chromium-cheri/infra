@@ -25,9 +25,8 @@ const bbServerDefault = "https://cr-buildbucket.appspot.com"
 func getBuilderCmd(authOpts auth.Options) *subcommands.Command {
 	return &subcommands.Command{
 		UsageLine: "get-builder -B bucket_name -builder builder_name",
-		ShortDesc: "Pulls a builder definition from buildbucket and prints a swarming task definition.",
-		LongDesc: `Obtains the builder definition from buildbucket and prints a modified
-		version of it as a JobDefinition.`,
+		ShortDesc: "obtain a JobDefinition from a buildbucket builder",
+		LongDesc:  `Obtains the builder definition from buildbucket and produce a JobDefinition.`,
 
 		CommandRun: func() subcommands.CommandRun {
 			ret := &cmdGetBuilder{}
