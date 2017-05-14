@@ -13,18 +13,18 @@ import (
 
 	"github.com/luci/luci-go/common/cli"
 	"github.com/luci/luci-go/common/errors"
+	"github.com/luci/luci-go/common/flag/stringlistflag"
 	"github.com/luci/luci-go/common/flag/stringmapflag"
-	"github.com/luci/luci-go/common/isolated"
 	"github.com/luci/luci-go/common/logging"
 )
 
 func editCmd() *subcommands.Command {
 	return &subcommands.Command{
 		UsageLine: "edit [options]",
-		ShortDesc: "Consumes a JobDescription on stdin, edits it, and emits it on stdout.",
+		ShortDesc: "edits a JobDescription",
 		LongDesc: `Allows common manipulations to a JobDescription. Example:
 
-		try-recipe builder-def ... |
+		try-recipe get-builder ... |
 			try-recipe edit -d os=Linux -p something=[100] |
 			try-recipe launch
 		`,
@@ -49,12 +49,17 @@ type cmdEdit struct {
 }
 
 type editFlags struct {
-	recipeIsolate isolated.HexDigest
-	dimensions    stringmapflag.Value
-	properties    stringmapflag.Value
-	environment   stringmapflag.Value
-	cipdPackages  stringmapflag.Value
-	recipeName    string
+	recipeIsolate  string
+	recipeURL      string
+	recipeRevision string
+	dimensions     stringmapflag.Value
+	properties     stringmapflag.Value
+	environment    stringmapflag.Value
+	cipdPackages   stringmapflag.Value
+	prefixPathEnv  stringlistflag.Flag
+	recipeName     string
+
+	swarmingServer string
 }
 
 func (e *editFlags) register(fs *flag.FlagSet) {
@@ -77,16 +82,37 @@ func (e *editFlags) register(fs *flag.FlagSet) {
 	fs.Var(&e.cipdPackages, "cipd-pkg",
 		("override a cipd package. This takes a parameter of subdir:pkgname=version."))
 
-	fs.StringVar((*string)(&e.recipeIsolate), "b", "", "shorthand for 'bundle-hash'")
-	fs.StringVar((*string)(&e.recipeIsolate), "bundle-hash", "", "override the recipe bundle hash. See also `isolate` with -edit-mode.")
+	fs.Var(&e.prefixPathEnv, "ppe", "shorthand for 'prefix-path-env'")
+	fs.Var(&e.prefixPathEnv, "prefix-path-env",
+		"Add -prefix-path-env entries. Use a value of `!value` to remove a path entry.")
+
+	fs.StringVar(&e.recipeIsolate, "rbh", "", "shorthand for 'recipe-bundle-hash'")
+	fs.StringVar(&e.recipeIsolate, "recipe-bundle-hash", "", "override the recipe bundle hash. See also `recipe-isolate`.")
+
+	fs.StringVar(&e.recipeURL, "ru", "", "shorthand for 'recipe-url'")
+	fs.StringVar(&e.recipeURL, "recipe-url", "", "override the recipe repo (if not using a bundle).")
+
+	fs.StringVar(&e.recipeRevision, "rr", "", "shorthand for 'recipe-revision'")
+	fs.StringVar(&e.recipeRevision, "recipe-revision", "", "override the recipe repo revision (if not using a bundle).")
 
 	fs.StringVar(&e.recipeName, "r", "", "shorthand for 'recipe'")
 	fs.StringVar(&e.recipeName, "recipe", "", "override the recipe to run.")
+
+	fs.StringVar(&e.swarmingServer, "S", "", "shorthand for 'swarm-server'")
+	fs.StringVar(&e.swarmingServer, "swarm-server", "", "The swarming server to launch the task on.")
 }
 
 func (e *editFlags) Edit(jd *JobDefinition) (*JobDefinition, error) {
-	return jd.Edit(e.dimensions, e.properties, e.environment, e.cipdPackages,
-		e.recipeIsolate, e.recipeName)
+	ejd := jd.Edit()
+	ejd.RecipeSource(e.recipeIsolate, e.recipeURL, e.recipeRevision)
+	ejd.Recipe(e.recipeName)
+	ejd.Dimensions(e.dimensions)
+	ejd.Env(e.environment)
+	ejd.Properties(e.properties)
+	ejd.CipdPkgs(e.cipdPackages)
+	ejd.SwarmingServer(e.swarmingServer)
+	ejd.PrefixPathEnv(e.prefixPathEnv)
+	return ejd.Finalize()
 }
 
 func editMode(cb func(jd *JobDefinition) (*JobDefinition, error)) error {

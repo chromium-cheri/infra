@@ -24,7 +24,7 @@ import (
 func getSwarmCmd(authOpts auth.Options) *subcommands.Command {
 	return &subcommands.Command{
 		UsageLine: "get-swarm <swarm task id>",
-		ShortDesc: "Pulls a task definition from swarming and prints a swarming task definition.",
+		ShortDesc: "obtain a JobDefinition from a swarming task",
 		LongDesc: `Obtains the task definition from swarming and prints a modified
 		version of it as a JobDefinition.`,
 
@@ -35,7 +35,10 @@ func getSwarmCmd(authOpts auth.Options) *subcommands.Command {
 			ret.logCfg.AddFlags(&ret.Flags)
 			ret.authFlags.Register(&ret.Flags, authOpts)
 
+			defaultSwarmingServer := "https://chromium-swarm.appspot.com"
 			ret.Flags.StringVar(&ret.swarmingServer, "S", defaultSwarmingServer,
+				"shorthand for 'swarm-server'")
+			ret.Flags.StringVar(&ret.swarmingServer, "swarm-server", defaultSwarmingServer,
 				"The swarming server to launch the task on.")
 			return ret
 		},
@@ -99,6 +102,7 @@ func (c *cmdGetSwarm) Run(a subcommands.Application, args []string, env subcomma
 		logging.Errorf(ctx, "fatal error: %s", err)
 		return 1
 	}
+	jd.SwarmingServer = c.swarmingServer
 
 	logging.Infof(ctx, "getting task definition: done")
 

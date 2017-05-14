@@ -102,6 +102,13 @@ func prepBundle(ctx context.Context, recipesPy, subdir string, overrides map[str
 }
 
 func combineIsolates(ctx context.Context, arc *archiver.Archiver, isoHashes ...isolated.HexDigest) (isolated.HexDigest, error) {
+	if len(isoHashes) == 1 {
+		return isoHashes[0], nil
+	}
+	if len(isoHashes) == 0 {
+		return "", nil
+	}
+
 	iso := isolated.New()
 	iso.Includes = isoHashes
 	isolated, err := json.Marshal(iso)

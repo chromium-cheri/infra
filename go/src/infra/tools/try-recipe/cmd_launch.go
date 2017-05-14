@@ -17,58 +17,42 @@ import (
 	"github.com/luci/luci-go/common/auth"
 	"github.com/luci/luci-go/common/cli"
 	"github.com/luci/luci-go/common/errors"
-	"github.com/luci/luci-go/common/isolatedclient"
 	"github.com/luci/luci-go/common/logging"
 )
 
-const defaultSwarmingServer = "https://chromium-swarm.appspot.com"
-
-func launchRawCmd(authOpts auth.Options) *subcommands.Command {
+func launchCmd(authOpts auth.Options) *subcommands.Command {
 	return &subcommands.Command{
-		UsageLine: "launch-raw",
-		ShortDesc: "Reads a builder definition from stdin and launches it on swarming.",
+		UsageLine: "launch",
+		ShortDesc: "launches a JobDefinition on swarming",
 
 		CommandRun: func() subcommands.CommandRun {
-			ret := &cmdLaunchRaw{}
+			ret := &cmdLaunch{}
 			ret.logCfg.Level = logging.Info
 
 			ret.logCfg.AddFlags(&ret.Flags)
 			ret.authFlags.Register(&ret.Flags, authOpts)
-			ret.isolatedFlags.Init(&ret.Flags)
-
-			ret.Flags.StringVar(&ret.swarmingServer, "S", defaultSwarmingServer,
-				"The swarming server to launch the task on.")
 
 			return ret
 		},
 	}
 }
 
-type cmdLaunchRaw struct {
+type cmdLaunch struct {
 	subcommands.CommandRunBase
 
-	logCfg         logging.Config
-	authFlags      authcli.Flags
-	isolatedFlags  isolatedclient.Flags
-	swarmingServer string
+	logCfg    logging.Config
+	authFlags authcli.Flags
 }
 
-func (c *cmdLaunchRaw) validateFlags(ctx context.Context, args []string) (authOpts auth.Options, err error) {
+func (c *cmdLaunch) validateFlags(ctx context.Context, args []string) (authOpts auth.Options, err error) {
 	if len(args) > 0 {
 		err = errors.Reason("unexpected positional arguments: %(args)q").D("args", args).Err()
-		return
-	}
-	if c.isolatedFlags.ServerURL == "" {
-		c.isolatedFlags.ServerURL = defaultIsolateServer
-	}
-	if err = c.isolatedFlags.Parse(); err != nil {
-		err = errors.Annotate(err).Reason("bad isolate flags").Err()
 		return
 	}
 	return c.authFlags.Options()
 }
 
-func (c *cmdLaunchRaw) Run(a subcommands.Application, args []string, env subcommands.Env) int {
+func (c *cmdLaunch) Run(a subcommands.Application, args []string, env subcommands.Env) int {
 	ctx := c.logCfg.Set(cli.GetContext(a, c, env))
 	authOpts, err := c.validateFlags(ctx, args)
 	if err != nil {
@@ -84,16 +68,16 @@ func (c *cmdLaunchRaw) Run(a subcommands.Application, args []string, env subcomm
 		return 1
 	}
 
-	authClient, swarm, err := newSwarmClient(ctx, authOpts, c.swarmingServer)
+	authClient, swarm, err := newSwarmClient(ctx, authOpts, jd.SwarmingServer)
 	if err != nil {
 		logging.Errorf(ctx, "fatal error: %s", err)
 		return 1
 	}
 
-	arc := mkArchiver(ctx, c.isolatedFlags, authClient)
+	arc := mkArchiver(ctx, getIsolatedFlagsForJobDef(jd), authClient)
 
 	logging.Infof(ctx, "building swarming task")
-	st, err := jd.GetSwarmingNewTask(ctx, arc, c.swarmingServer)
+	st, err := jd.GetSwarmingNewTask(ctx, arc, jd.SwarmingServer)
 	if err != nil {
 		logging.Errorf(ctx, "fatal error: %s", err)
 		return 1
@@ -109,6 +93,6 @@ func (c *cmdLaunchRaw) Run(a subcommands.Application, args []string, env subcomm
 	logging.Infof(ctx, "launching swarming task: done")
 
 	logging.Infof(ctx, "Launched swarming task: %s/task?id=%s",
-		c.swarmingServer, req.TaskId)
+		jd.SwarmingServer, req.TaskId)
 	return 0
 }
