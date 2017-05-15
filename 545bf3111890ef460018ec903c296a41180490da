@@ -39,6 +39,29 @@
       "revId": "545bf3111890ef460018ec903c296a41180490da",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a24265f8_59798c52",
+        "filename": "appengine/cr-buildbucket/metrics.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2017-05-15T17:59:42Z",
+      "side": 1,
+      "message": "I fail to see a branch here, are you sure it\u0027s required?",
+      "range": {
+        "startLine": 129,
+        "startChar": 36,
+        "endLine": 129,
+        "endChar": 55
+      },
+      "revId": "545bf3111890ef460018ec903c296a41180490da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
