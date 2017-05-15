@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "452acb7d_7c3b4364",
+        "filename": "infra/services/android_docker/__main__.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 1170419
+      },
+      "writtenOn": "2017-05-15T19:42:38Z",
+      "side": 1,
+      "message": "Looks like that file imports \"dependency_manager\" which I don\u0027t think I copied over into infra. I\u0027d rather keep the surface area of what gets imported from catapult as small as possible, if you catch my drift.",
+      "parentUuid": "64c105ef_2404f515",
+      "revId": "5d90fae97422e1d3fa378faa5f9c8eb6346384fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "6ebca37c_40110e22",
         "filename": "infra/services/android_docker/containers.py",
         "patchSetId": 4
@@ -30,6 +48,24 @@
       "writtenOn": "2017-05-15T19:18:02Z",
       "side": 1,
       "message": "If we raise an OSError in this case, should the exception text be different?",
+      "revId": "5d90fae97422e1d3fa378faa5f9c8eb6346384fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6e7fae77_a6c73df4",
+        "filename": "infra/services/android_docker/containers.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 1170419
+      },
+      "writtenOn": "2017-05-15T19:42:38Z",
+      "side": 1,
+      "message": "It doesn\u0027t raise the exception, just returns",
+      "parentUuid": "6ebca37c_40110e22",
       "revId": "5d90fae97422e1d3fa378faa5f9c8eb6346384fc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -50,6 +86,24 @@
       "revId": "5d90fae97422e1d3fa378faa5f9c8eb6346384fc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4ef059aa_a1a67f00",
+        "filename": "infra/services/android_docker/containers.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 278,
+      "author": {
+        "id": 1170419
+      },
+      "writtenOn": "2017-05-15T19:42:38Z",
+      "side": 1,
+      "message": "ye; I split it up.",
+      "parentUuid": "3542319e_2b0b82bb",
+      "revId": "5d90fae97422e1d3fa378faa5f9c8eb6346384fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
