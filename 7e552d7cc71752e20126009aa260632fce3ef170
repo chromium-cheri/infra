@@ -1,0 +1,118 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8e78e2a1_2af85c81",
+        "filename": "infra/tools/bbroll/__main__.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-05-15T22:15:21Z",
+      "side": 1,
+      "message": "parse templates only once",
+      "revId": "7e552d7cc71752e20126009aa260632fce3ef170",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5297e3de_9bc9411f",
+        "filename": "infra/tools/bbroll/__main__.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 276,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-05-15T22:15:21Z",
+      "side": 1,
+      "message": "this was using semantic linefeeds intentionally http://rhodesmill.org/brandon/2012/one-sentence-per-line/",
+      "revId": "7e552d7cc71752e20126009aa260632fce3ef170",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a58c5f62_23ffdaa4",
+        "filename": "infra/tools/bbroll/__main__.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 297,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-05-15T22:15:21Z",
+      "side": 1,
+      "message": "lines L292 and L297 are unnecessary if mkdtemp is called before try statement",
+      "revId": "7e552d7cc71752e20126009aa260632fce3ef170",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "41eb7bc1_c7684435",
+        "filename": "infra/tools/bbroll/__main__.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 302,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-05-15T22:15:21Z",
+      "side": 1,
+      "message": "this is not accurate anymore",
+      "range": {
+        "startLine": 302,
+        "startChar": 13,
+        "endLine": 302,
+        "endChar": 24
+      },
+      "revId": "7e552d7cc71752e20126009aa260632fce3ef170",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "230143a9_15b68bdd",
+        "filename": "infra/tools/bbroll/__main__.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 319,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-05-15T22:15:21Z",
+      "side": 1,
+      "message": "result contains an entry for a package even if an instance is not found. In that case the object has \"error\" property\n\nexample:\n\n{\n  \"result\": {\n    \"\": [\n      {\n        \"package\": \"infra/git/linux-386\",\n        \"error\": \"package \\\"infra/git/linux-386\\\" doesn\u0027t have instance with version \\\"version:2.12.2\\\"\"\n      },\n      {\n        \"package\": \"infra/git/linux-amd64\",\n        \"pin\": {\n          \"package\": \"infra/git/linux-amd64\",\n          \"instance_id\": \"646ed0b17cc4f32bd481127a88095ec7099f244e\"\n        }\n      },\n      {\n        \"package\": \"infra/git/windows-386\",\n        \"error\": \"package \\\"infra/git/windows-386\\\" doesn\u0027t have instance with version \\\"version:2.12.2\\\"\"\n      },\n      {\n        \"package\": \"infra/git/windows-amd64\",\n        \"error\": \"package \\\"infra/git/windows-amd64\\\" doesn\u0027t have instance with version \\\"version:2.12.2\\\"\"\n      }\n    ]\n  }\n}",
+      "revId": "7e552d7cc71752e20126009aa260632fce3ef170",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b17f996a_ca831043",
+        "filename": "infra/tools/bbroll/__main__.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 326,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-05-15T22:15:21Z",
+      "side": 1,
+      "message": "i think you intended to put a comma there, otherwise parens around the call are unnecessary",
+      "range": {
+        "startLine": 326,
+        "startChar": 65,
+        "endLine": 326,
+        "endChar": 66
+      },
+      "revId": "7e552d7cc71752e20126009aa260632fce3ef170",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
