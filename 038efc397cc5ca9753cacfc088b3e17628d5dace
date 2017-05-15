@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3fafb62b_878577e4",
+        "filename": "appengine/findit/waterfall/flake/regression_range_analysis.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-05-15T22:44:28Z",
+      "side": 1,
+      "message": "Update the doc string",
+      "range": {
+        "startLine": 56,
+        "startChar": 5,
+        "endLine": 56,
+        "endChar": 71
+      },
+      "revId": "038efc397cc5ca9753cacfc088b3e17628d5dace",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f8c2960e_92d0ab2d",
+        "filename": "appengine/findit/waterfall/flake/regression_range_analysis.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-05-15T22:44:28Z",
+      "side": 1,
+      "message": "This check should always be true since the sorting earlier.",
+      "range": {
+        "startLine": 83,
+        "startChar": 0,
+        "endLine": 84,
+        "endChar": 53
+      },
+      "revId": "038efc397cc5ca9753cacfc088b3e17628d5dace",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0634dd38_f97c03da",
+        "filename": "appengine/findit/waterfall/flake/regression_range_analysis.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-05-15T22:44:28Z",
+      "side": 1,
+      "message": "How about get latest build for the builder and use that as ceiling?",
+      "revId": "038efc397cc5ca9753cacfc088b3e17628d5dace",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "673bf6b8_26e2087b",
+        "filename": "appengine/findit/waterfall/flake/regression_range_analysis.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-05-15T22:44:28Z",
+      "side": 1,
+      "message": "nit: GetNearestBuildNumber?",
+      "range": {
+        "startLine": 178,
+        "startChar": 4,
+        "endLine": 178,
+        "endChar": 26
+      },
+      "revId": "038efc397cc5ca9753cacfc088b3e17628d5dace",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
