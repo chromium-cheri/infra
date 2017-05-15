@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1de22f55_639d2dba",
+        "filename": "infra/services/android_docker/containers.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 305,
+      "author": {
+        "id": 1181690
+      },
+      "writtenOn": "2017-05-15T22:24:51Z",
+      "side": 1,
+      "message": "nit: could use pipes.quote here",
+      "revId": "5f3de95c1e815f747ea55d6acb237c64b21ce853",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
