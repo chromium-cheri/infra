@@ -16,6 +16,24 @@
       "revId": "0efc48c86376001a5845ca76ec6eb1656819f304",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "357e2242_172cf36f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-05-15T18:47:33Z",
+      "side": 1,
+      "message": "Ah, because the package name exists so it knows to check for it. This is still a good change b/c it checks against *explicitly* the versions we care about (e.g., if I upload an infra/git/solaris-amd64, it won\u0027t balk). I\u0027ll update the commit message.",
+      "parentUuid": "edc90e96_4bbb0016",
+      "revId": "0efc48c86376001a5845ca76ec6eb1656819f304",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
