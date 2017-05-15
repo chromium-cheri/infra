@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "aa395151_eaed6400",
+        "filename": "go/src/infra/appengine/dashboard/frontend/static/tree-status.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1167775
+      },
+      "writtenOn": "2017-05-15T04:33:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e1c43c5c_b2cdfaa4",
+      "range": {
+        "startLine": 5,
+        "startChar": 8,
+        "endLine": 5,
+        "endChar": 17
+      },
+      "revId": "16fad9720b257415f218bcfbcd309c818dddad38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4cbb3e09_3451318e",
         "filename": "go/src/infra/appengine/dashboard/frontend/static/tree-status.js",
         "patchSetId": 4
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "8e5b332c_829d83a9",
+        "filename": "go/src/infra/appengine/dashboard/frontend/static/tree-status.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1167775
+      },
+      "writtenOn": "2017-05-15T04:33:42Z",
+      "side": 1,
+      "message": "changed to const",
+      "parentUuid": "4cbb3e09_3451318e",
+      "range": {
+        "startLine": 11,
+        "startChar": 6,
+        "endLine": 11,
+        "endChar": 25
+      },
+      "revId": "16fad9720b257415f218bcfbcd309c818dddad38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "40017121_adbaecb4",
         "filename": "go/src/infra/appengine/dashboard/frontend/static/tree-status.js",
         "patchSetId": 4
@@ -62,6 +110,24 @@
       "revId": "16fad9720b257415f218bcfbcd309c818dddad38",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "84bf159e_3b61caa5",
+        "filename": "go/src/infra/appengine/dashboard/frontend/static/tree-status.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1167775
+      },
+      "writtenOn": "2017-05-15T04:33:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "40017121_adbaecb4",
+      "revId": "16fad9720b257415f218bcfbcd309c818dddad38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -88,6 +154,30 @@
     },
     {
       "key": {
+        "uuid": "a2228a32_f7824414",
+        "filename": "go/src/infra/appengine/dashboard/frontend/static/tree-status.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1167775
+      },
+      "writtenOn": "2017-05-15T04:33:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c4b5e419_70700257",
+      "range": {
+        "startLine": 33,
+        "startChar": 22,
+        "endLine": 33,
+        "endChar": 28
+      },
+      "revId": "16fad9720b257415f218bcfbcd309c818dddad38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0eaf74a4_77aab952",
         "filename": "go/src/infra/appengine/dashboard/frontend/static/tree-status.js",
         "patchSetId": 4
@@ -111,6 +201,30 @@
     },
     {
       "key": {
+        "uuid": "e4de1929_01f83ff4",
+        "filename": "go/src/infra/appengine/dashboard/frontend/static/tree-status.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1167775
+      },
+      "writtenOn": "2017-05-15T04:33:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0eaf74a4_77aab952",
+      "range": {
+        "startLine": 36,
+        "startChar": 4,
+        "endLine": 36,
+        "endChar": 40
+      },
+      "revId": "16fad9720b257415f218bcfbcd309c818dddad38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4c1a815b_d9d0a616",
         "filename": "go/src/infra/appengine/dashboard/frontend/static/tree-status.js",
         "patchSetId": 4
@@ -131,6 +245,30 @@
       "revId": "16fad9720b257415f218bcfbcd309c818dddad38",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e5348c67_714a32a3",
+        "filename": "go/src/infra/appengine/dashboard/frontend/static/tree-status.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1167775
+      },
+      "writtenOn": "2017-05-15T04:33:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4c1a815b_d9d0a616",
+      "range": {
+        "startLine": 37,
+        "startChar": 4,
+        "endLine": 37,
+        "endChar": 20
+      },
+      "revId": "16fad9720b257415f218bcfbcd309c818dddad38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -180,6 +318,54 @@
     },
     {
       "key": {
+        "uuid": "9e565eed_e89229e2",
+        "filename": "go/src/infra/appengine/dashboard/frontend/static/tree-status.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1167775
+      },
+      "writtenOn": "2017-05-15T04:33:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "03d2f4cc_34c9c28d",
+      "range": {
+        "startLine": 39,
+        "startChar": 26,
+        "endLine": 39,
+        "endChar": 28
+      },
+      "revId": "16fad9720b257415f218bcfbcd309c818dddad38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ead776d6_b3d07ce4",
+        "filename": "go/src/infra/appengine/dashboard/frontend/static/tree-status.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1167775
+      },
+      "writtenOn": "2017-05-15T04:33:42Z",
+      "side": 1,
+      "message": "done for the 200 request status",
+      "parentUuid": "a4b701ee_545fab6c",
+      "range": {
+        "startLine": 39,
+        "startChar": 29,
+        "endLine": 39,
+        "endChar": 30
+      },
+      "revId": "16fad9720b257415f218bcfbcd309c818dddad38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "37ca0470_d41943af",
         "filename": "go/src/infra/appengine/dashboard/frontend/static/tree-status.js",
         "patchSetId": 4
@@ -203,6 +389,30 @@
     },
     {
       "key": {
+        "uuid": "37d81e5f_98c7c595",
+        "filename": "go/src/infra/appengine/dashboard/frontend/static/tree-status.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1167775
+      },
+      "writtenOn": "2017-05-15T04:33:42Z",
+      "side": 1,
+      "message": "deleted",
+      "parentUuid": "37ca0470_d41943af",
+      "range": {
+        "startLine": 40,
+        "startChar": 1,
+        "endLine": 40,
+        "endChar": 40
+      },
+      "revId": "16fad9720b257415f218bcfbcd309c818dddad38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3347110a_aa1ba633",
         "filename": "go/src/infra/appengine/dashboard/frontend/static/tree-status.js",
         "patchSetId": 4
@@ -214,6 +424,30 @@
       "writtenOn": "2017-05-12T22:12:39Z",
       "side": 1,
       "message": "use classList. it can take multiple params.",
+      "range": {
+        "startLine": 98,
+        "startChar": 19,
+        "endLine": 98,
+        "endChar": 28
+      },
+      "revId": "16fad9720b257415f218bcfbcd309c818dddad38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b7a30d5e_f0b7aaf9",
+        "filename": "go/src/infra/appengine/dashboard/frontend/static/tree-status.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1167775
+      },
+      "writtenOn": "2017-05-15T04:33:42Z",
+      "side": 1,
+      "message": "\u0027tree-open\u0027 is already in the class list. I was using className because the element may have previously had \u0027tree-closed\u0027 added to the class list. In this situation I want to overwrite the previous class otherwise the class list could contain both tree-open and tree-closed and the background color would not be correct.\n\nI\u0027m using classList.remove() now.",
+      "parentUuid": "3347110a_aa1ba633",
       "range": {
         "startLine": 98,
         "startChar": 19,
@@ -246,6 +480,30 @@
       "revId": "16fad9720b257415f218bcfbcd309c818dddad38",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "48396123_0e4dd900",
+        "filename": "go/src/infra/appengine/dashboard/frontend/templates/pages/dash.tmpl",
+        "patchSetId": 4
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1167775
+      },
+      "writtenOn": "2017-05-15T04:33:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2c336f37_6b6bbafe",
+      "range": {
+        "startLine": 77,
+        "startChar": 4,
+        "endLine": 77,
+        "endChar": 25
+      },
+      "revId": "16fad9720b257415f218bcfbcd309c818dddad38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
