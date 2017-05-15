@@ -15,6 +15,7 @@ DEPS = [
   'depot_tools/git',
   'depot_tools/gitiles',
   'depot_tools/url',
+  'build/autoconf',
   'build/file',
   'recipe_engine/context',
   'recipe_engine/json',
@@ -95,18 +96,19 @@ def PackageGitForUnix(api, workdir):
   def install(target_dir):
     # cwd is source checkout
 
-    # Note on OS X:
-    # `make configure` requires autoconf in $PATH, which is not available on
-    # OS X out of box.Unfortunately autoconf is not easy to make portable, so
-    # we cannot package it. However, `make install` requires XCode to be
-    # present on the machine, so this installation is not hermetic anyway.
-    # We treat the dependency on autoconf the same way as the dependency
-    # on XCode.
+    autoconf_dir = workdir.join('autoconf')
+    api.autoconf.install(autoconf_dir)
 
-    # Set NO_INSTALL_HARDLINKS to avoid hard links in
-    # <target_dir>/libexec/git-core/git-*
-    # because CIPD does not support them. Use symlinks instead.
-    with api.context(env={'NO_INSTALL_HARDLINKS': 'VAR_PRESENT'}):
+    env = {
+      # Add NO_INSTALL_HARDLINKS to avoid hard links in
+      # <target_dir>/libexec/git-core/git-*
+      # because CIPD does not support them. Use symlinks instead.
+      'NO_INSTALL_HARDLINKS': 'VAR_PRESENT',
+      # Use installed autoconf.
+      'PATH': api.path.pathsep.join([
+          str(autoconf_dir.join('bin')), '%(PATH)s']),
+    }
+    with api.context(env=env):
       api.step('make configure', ['make', 'configure'])
       api.step('configure', ['./configure'])
       api.step('make install', ['make', 'install', 'prefix=%s' % target_dir])
