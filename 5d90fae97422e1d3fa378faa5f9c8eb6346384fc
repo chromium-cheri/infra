@@ -125,6 +125,24 @@
     },
     {
       "key": {
+        "uuid": "1cf901fe_d206e7fd",
+        "filename": "infra/services/android_docker/containers.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 1170419
+      },
+      "writtenOn": "2017-05-15T20:57:29Z",
+      "side": 1,
+      "message": "Ah, I see what you mean. Changed it to be a bit more generic. I don\u0027t think both writes need their own handling.",
+      "parentUuid": "102add16_7e94dbe2",
+      "revId": "5d90fae97422e1d3fa378faa5f9c8eb6346384fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3542319e_2b0b82bb",
         "filename": "infra/services/android_docker/containers.py",
         "patchSetId": 4
