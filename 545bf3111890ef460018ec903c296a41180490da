@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f7ac3672_5732978b",
+        "filename": "appengine/cr-buildbucket/metrics.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2017-05-15T17:42:30Z",
+      "side": 1,
+      "message": "extra the",
+      "range": {
+        "startLine": 86,
+        "startChar": 68,
+        "endLine": 86,
+        "endChar": 71
+      },
+      "revId": "545bf3111890ef460018ec903c296a41180490da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bfe72e03_27185a9a",
+        "filename": "appengine/cr-buildbucket/metrics.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2017-05-15T17:42:30Z",
+      "side": 1,
+      "message": "this has a bunch of closures going on... it seems like the only benefit of _adder is to precompute the fields to add? What would be bad about making these normal functions?",
+      "revId": "545bf3111890ef460018ec903c296a41180490da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
