@@ -66,10 +66,9 @@ class CreateRevertCLPipelineTest(wf_testcase.WaterfallTestCase):
     WfSuspectedCL.Create(repo_name, revision, 123).put()
     pipeline = CreateRevertCLPipeline(
         'm', 'b', 123, repo_name, revision)
-    revert_status = pipeline.run('m', 'b', 123, repo_name, revision)
-
-    self.assertEquals(
-        revert_status, create_revert_cl_pipeline.CREATED_BY_FINDIT)
+    pipeline.start_test()
+    pipeline.run('m', 'b', 123, repo_name, revision)
+    pipeline.callback()
 
     culprit = WfSuspectedCL.Get(repo_name, revision)
     self.assertEqual(culprit.revert_status, status.COMPLETED)
@@ -95,10 +94,9 @@ class CreateRevertCLPipelineTest(wf_testcase.WaterfallTestCase):
     WfSuspectedCL.Create(repo_name, revision, 123).put()
 
     pipeline = CreateRevertCLPipeline('m', 'b', 123, repo_name, revision)
-    revert_status = pipeline.run('m', 'b', 123, repo_name, revision)
-
-    self.assertEquals(
-      revert_status, create_revert_cl_pipeline.CREATED_BY_SHERIFF)
+    pipeline.start_test()
+    pipeline.run('m', 'b', 123, repo_name, revision)
+    pipeline.callback()
 
     culprit = WfSuspectedCL.Get(repo_name, revision)
     self.assertIsNone(culprit.revert_status, status.COMPLETED)
@@ -127,10 +125,9 @@ class CreateRevertCLPipelineTest(wf_testcase.WaterfallTestCase):
 
     WfSuspectedCL.Create(repo_name, revision, 123).put()
     pipeline = CreateRevertCLPipeline('m', 'b', 123, repo_name, revision)
-    revert_status = pipeline.run('m', 'b', 123, repo_name, revision)
-
-    self.assertEquals(
-        revert_status, create_revert_cl_pipeline.CREATED_BY_FINDIT)
+    pipeline.start_test()
+    pipeline.run('m', 'b', 123, repo_name, revision)
+    pipeline.callback()
 
     culprit = WfSuspectedCL.Get(repo_name, revision)
     self.assertEqual(culprit.revert_status, status.COMPLETED)
@@ -166,10 +163,9 @@ class CreateRevertCLPipelineTest(wf_testcase.WaterfallTestCase):
     culprit.revert_status = status.RUNNING
     culprit.put()
     pipeline = CreateRevertCLPipeline('m', 'b', 123, repo_name, revision)
-    revert_status = pipeline.run('m', 'b', 123, repo_name, revision)
-
-    self.assertEquals(
-        revert_status, create_revert_cl_pipeline.CREATED_BY_FINDIT)
+    pipeline.start_test()
+    pipeline.run('m', 'b', 123, repo_name, revision)
+    pipeline.callback()
 
     culprit = WfSuspectedCL.Get(repo_name, revision)
     self.assertEqual(culprit.revert_status, status.COMPLETED)
@@ -203,10 +199,8 @@ class CreateRevertCLPipelineTest(wf_testcase.WaterfallTestCase):
     culprit.revert_status = status.RUNNING
     culprit.put()
     pipeline = CreateRevertCLPipeline('m', 'b', 123, repo_name, revision)
-    revert_status = pipeline.run('m', 'b', 123, repo_name, revision)
-
-    self.assertEquals(
-        revert_status, create_revert_cl_pipeline.SKIPPED)
+    pipeline.start_test()
+    pipeline.run('m', 'b', 123, repo_name, revision)
 
     culprit = WfSuspectedCL.Get(repo_name, revision)
     self.assertEqual(culprit.revert_status, status.SKIPPED)
@@ -230,10 +224,8 @@ class CreateRevertCLPipelineTest(wf_testcase.WaterfallTestCase):
     culprit = WfSuspectedCL.Create(repo_name, revision, 123)
     culprit.put()
     pipeline = CreateRevertCLPipeline('m', 'b', 123, repo_name, revision)
-    revert_status = pipeline.run('m', 'b', 123, repo_name, revision)
-
-    self.assertEquals(
-        revert_status, create_revert_cl_pipeline.SKIPPED)
+    pipeline.start_test()
+    pipeline.run('m', 'b', 123, repo_name, revision)
 
     culprit = WfSuspectedCL.Get(repo_name, revision)
     self.assertEqual(culprit.revert_status, status.SKIPPED)
@@ -257,10 +249,8 @@ class CreateRevertCLPipelineTest(wf_testcase.WaterfallTestCase):
     culprit = WfSuspectedCL.Create(repo_name, revision, 123)
     culprit.put()
     pipeline = CreateRevertCLPipeline('m', 'b', 123, repo_name, revision)
-    revert_status = pipeline.run('m', 'b', 123, repo_name, revision)
-
-    self.assertEquals(
-        revert_status, create_revert_cl_pipeline.SKIPPED)
+    pipeline.start_test()
+    pipeline.run('m', 'b', 123, repo_name, revision)
 
     culprit = WfSuspectedCL.Get(repo_name, revision)
     self.assertEqual(culprit.revert_status, status.SKIPPED)
@@ -275,9 +265,8 @@ class CreateRevertCLPipelineTest(wf_testcase.WaterfallTestCase):
     revision = 'rev1'
 
     pipeline = CreateRevertCLPipeline('m', 'b', 123, repo_name, revision)
-    revert_status = pipeline.run('m', 'b', 123, repo_name, revision)
-
-    self.assertIsNone(revert_status)
+    pipeline.start_test()
+    pipeline.run('m', 'b', 123, repo_name, revision)
 
   def testRevertHasCompleted(self):
     repo_name = 'chromium'
@@ -289,10 +278,8 @@ class CreateRevertCLPipelineTest(wf_testcase.WaterfallTestCase):
     culprit.put()
 
     pipeline = CreateRevertCLPipeline('m', 'b', 123, repo_name, revision)
-    revert_status = pipeline.run('m', 'b', 123, repo_name, revision)
-
-    self.assertEquals(
-      revert_status, create_revert_cl_pipeline.CREATED_BY_FINDIT)
+    pipeline.start_test()
+    pipeline.run('m', 'b', 123, repo_name, revision)
 
   def testLogUnexpectedAborting(self):
     repo_name = 'chromium'
@@ -333,3 +320,21 @@ class CreateRevertCLPipelineTest(wf_testcase.WaterfallTestCase):
     mock_fn.side_effect = [buildbot.FAILURE, buildbot.SUCCESS]
     self.assertFalse(
         create_revert_cl_pipeline._LatestBuildFailed('m', 'b', 123))
+
+
+  @mock.patch.object(create_revert_cl_pipeline, '_PreRevert',
+                     return_value=create_revert_cl_pipeline.READY_TO_REVERT)
+  @mock.patch.object(create_revert_cl_pipeline.logging, 'info')
+  def testNoDoubleRevert(self, mock_logging, _):
+    repo_name = 'chromium'
+    revision = 'rev1'
+
+    culprit = WfSuspectedCL.Create(repo_name, revision, 123)
+    culprit.put()
+    pipeline1 = CreateRevertCLPipeline('m1', 'b1', 123, repo_name, revision)
+    pipeline1.start_test()
+    pipeline1.run('m', 'b', 123, repo_name, revision)
+    pipeline2 = CreateRevertCLPipeline('m2', 'b2', 123, repo_name, revision)
+    pipeline2.start_test()
+    pipeline2.run('m', 'b', 123, repo_name, revision)
+    self.assertTrue(mock_logging.called)
