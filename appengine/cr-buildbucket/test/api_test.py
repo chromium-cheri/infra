@@ -16,7 +16,6 @@ sys.path.insert(0, os.path.join(
 from components import auth
 from components import utils
 from components.test_support import test_case
-from google.appengine.ext import ndb
 from testing_utils import testing
 import mock
 import gae_ts_mon
@@ -39,12 +38,15 @@ class ApiTests(object):
     gae_ts_mon.reset_for_unittest(disable=True)
     auth.disable_process_cache()
 
-    self.future_date = utils.utcnow() + datetime.timedelta(minutes=1)
+    self.patch(
+        'components.utils.utcnow', return_value=datetime.datetime(2017, 1, 1))
+    self.future_date = utils.utcnow() + datetime.timedelta(days=1)
     # future_ts is str because INT64 values are formatted as strings.
     self.future_ts = str(utils.datetime_to_timestamp(self.future_date))
     self.test_build = model.Build(
       id=1,
       bucket='chromium',
+      create_time=datetime.datetime(2017, 1, 1),
       parameters={
         'buildername': 'linux_rel',
       },
@@ -62,6 +64,27 @@ class ApiTests(object):
     self.test_build.lease_expiration_date = yesterday
     msg = api.build_to_message(self.test_build)
     self.assertEqual(msg.lease_expiration_ts, yesterday_timestamp)
+
+  def test_build_to_dict(self):
+    self.test_build.start_time = datetime.datetime(2017, 1, 2)
+    self.test_build.complete_time = datetime.datetime(2017, 1, 2)
+    self.test_build.status = model.BuildStatus.COMPLETED
+    self.test_build.result = model.BuildResult.SUCCESS
+    self.test_build.result_details = {'result': 'nice'}
+    expected = {
+      'bucket': 'chromium',
+      'completed_ts': 1483315200000000,
+      'created_ts': 1483228800000000,
+      'id': '1',
+      'parameters_json': json.dumps({'buildername': 'linux_rel'}),
+      'result': 'SUCCESS',
+      'result_details_json': json.dumps({'result': 'nice'}),
+      'started_ts': 1483315200000000,
+      'status': 'COMPLETED',
+      'tags': [],
+      'utcnow_ts': 1483228800000000,
+    }
+    self.assertEqual(expected, api.build_to_dict(self.test_build))
 
   ####### GET ##################################################################
 
@@ -720,7 +743,8 @@ class EndpointsApiTest(testing.EndpointsTestCase, ApiTests):
     self.setUpTests()
 
 
-class Webapp2ApiTest(test_case.Webapp2EndpointsTestCase, ApiTests):
+class Webapp2ApiTest(
+    test_case.Webapp2EndpointsTestCase, testing.MockPatchMixin, ApiTests):
   api_service_cls = api.BuildBucketApi
 
   def setUp(self):
