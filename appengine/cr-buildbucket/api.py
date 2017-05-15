@@ -161,6 +161,37 @@ def build_to_message(build, include_lease_key=False):
   return msg
 
 
+def build_to_dict(build, include_lease_key=False):
+  """Converts a build to an externally consumable dict.
+
+  This function returns a dict that a BuildMessage would be encoded to.
+  """
+
+  # Implementing this function in a generic way (message_to_dict) requires
+  # knowledge of many protorpc and endpoints implementation details.
+  # Not worth it.
+
+  msg = build_to_message(build, include_lease_key=include_lease_key)
+
+  # Special cases
+  result = {
+    'id': str(msg.id), # must be string
+    'tags': msg.tags,  # a list
+  }
+
+  for f in msg.all_fields():
+    v = msg.get_assigned_value(f.name)
+    if f.name in result or v is None:
+      continue
+    if isinstance(v, messages.Enum):
+      v = str(v)
+    else:
+      assert isinstance(v, (basestring, int, long, bool)), v
+    result[f.name] = v
+
+  return result
+
+
 def build_to_response_message(build, include_lease_key=False):
   return BuildResponseMessage(build=build_to_message(build, include_lease_key))
 
@@ -433,7 +464,7 @@ class BuildBucketApi(remote.Service):
     return build_to_response_message(build)
 
   ####### START ################################################################
-  
+
   class StartRequestBodyMessage(messages.Message):
     lease_key = messages.IntegerField(1)
     url = messages.StringField(2)

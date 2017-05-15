@@ -44,10 +44,12 @@ def _enqueue_callback_task_if_needed_async(build):
   if not build.pubsub_callback:  # pragma: no cover
     return
 
+  import api
+
   payload = json.dumps({
     'topic': build.pubsub_callback.topic,
     'message': {
-      'build_id': str(build.key.id()),
+      'build': api.build_to_dict(build),
       'user_data': build.pubsub_callback.user_data,
     },
     'attrs': {
