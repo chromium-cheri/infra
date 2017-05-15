@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "64c105ef_2404f515",
+        "filename": "infra/services/android_docker/__main__.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 1181690
+      },
+      "writtenOn": "2017-05-15T19:18:02Z",
+      "side": 1,
+      "message": "You can also do this for devil broadly w/ devil_env.config.InitializeLogging: https://codesearch.chromium.org/chromium/src/third_party/catapult/devil/devil/devil_env.py?rcl\u003d9e7bc18ce70595be32d8534b4309aff83ac78434\u0026l\u003d144\n\n(the layout tests do this)",
+      "revId": "5d90fae97422e1d3fa378faa5f9c8eb6346384fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6ebca37c_40110e22",
+        "filename": "infra/services/android_docker/containers.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 1181690
+      },
+      "writtenOn": "2017-05-15T19:18:02Z",
+      "side": 1,
+      "message": "If we raise an OSError in this case, should the exception text be different?",
+      "revId": "5d90fae97422e1d3fa378faa5f9c8eb6346384fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3542319e_2b0b82bb",
+        "filename": "infra/services/android_docker/containers.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 278,
+      "author": {
+        "id": 1181690
+      },
+      "writtenOn": "2017-05-15T19:18:02Z",
+      "side": 1,
+      "message": "This is pretty similar to the code below. Can we reuse that in some way?",
+      "revId": "5d90fae97422e1d3fa378faa5f9c8eb6346384fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
