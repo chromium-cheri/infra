@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5f09daec_b7afe3b9",
+        "filename": "infra/tools/bbroll/__main__.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 323,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-05-15T22:51:03Z",
+      "side": 1,
+      "message": "i think this code is dead? CalledProcessError docstring is \"Exception raised when a process run by check_call() or check_output() returns a non-zero exit status.\".",
+      "revId": "0445841cd40b32c4755df2fcb97f902f01c3035e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
