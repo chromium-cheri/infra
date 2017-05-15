@@ -154,6 +154,30 @@
     },
     {
       "key": {
+        "uuid": "0e1e6899_e32a02ae",
+        "filename": "infra/tools/bbroll/__main__.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 302,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-05-15T22:28:43Z",
+      "side": 1,
+      "message": "the return value is not always (CIDP output or \u0027\u0027). It can be \"missing ....\u0027. Let\u0027s just replace it with something like \u0027error messages\u0027 or whatever",
+      "parentUuid": "9b03a328_430faa63",
+      "range": {
+        "startLine": 302,
+        "startChar": 13,
+        "endLine": 302,
+        "endChar": 24
+      },
+      "revId": "7e552d7cc71752e20126009aa260632fce3ef170",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "230143a9_15b68bdd",
         "filename": "infra/tools/bbroll/__main__.py",
         "patchSetId": 2

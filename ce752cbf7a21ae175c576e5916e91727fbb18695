@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "526afc71_6d430563",
+        "filename": "infra/tools/bbroll/__main__.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 317,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-05-15T22:28:43Z",
+      "side": 1,
+      "message": "the commit message says \"Previously, this was checking that all\nknown package names exist for the specified version, which may be\nerroneous or overkill.\", but this is still the case. If someone registers solaris, the exit code will be 1\n\nBTW, my suggestion regarding format of json output below was incomplete: if at least one package is not resolved, this exception is raised, so the code below is not reached.\n\nperhaps we should ignore exit code. The actual verification logic is below.",
+      "revId": "ce752cbf7a21ae175c576e5916e91727fbb18695",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
