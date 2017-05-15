@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "edc90e96_4bbb0016",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-05-15T18:42:23Z",
+      "side": 1,
+      "message": "are you sure?\n\nI am running \n`cipd  resolve infra/git/ -version version:2.12.2`\nthe output is\n\nPackages:\n  infra/git/linux-amd64:646ed0b17cc4f32bd481127a88095ec7099f244e\nErrors:\n  infra/git/linux-386: package \"infra/git/linux-386\" doesn\u0027t have instance with version \"version:2.12.2\".\n  infra/git/windows-386: package \"infra/git/windows-386\" doesn\u0027t have instance with version \"version:2.12.2\".\n  infra/git/windows-amd64: package \"infra/git/windows-amd64\" doesn\u0027t have instance with version \"version:2.12.2\".\n\nthe exit code is 1",
+      "revId": "0efc48c86376001a5845ca76ec6eb1656819f304",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
