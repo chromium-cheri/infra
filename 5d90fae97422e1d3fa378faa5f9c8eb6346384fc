@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "bac0e816_501574df",
+        "filename": "infra/services/android_docker/__main__.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 1181690
+      },
+      "writtenOn": "2017-05-15T20:22:03Z",
+      "side": 1,
+      "message": "Fair enough. Previous caveats about unsupported etc etc still apply, though :)",
+      "parentUuid": "452acb7d_7c3b4364",
+      "revId": "5d90fae97422e1d3fa378faa5f9c8eb6346384fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6ebca37c_40110e22",
         "filename": "infra/services/android_docker/containers.py",
         "patchSetId": 4
@@ -66,6 +84,41 @@
       "side": 1,
       "message": "It doesn\u0027t raise the exception, just returns",
       "parentUuid": "6ebca37c_40110e22",
+      "revId": "5d90fae97422e1d3fa378faa5f9c8eb6346384fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "38e29f9a_255389c9",
+        "filename": "infra/services/android_docker/containers.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 1181690
+      },
+      "writtenOn": "2017-05-15T20:22:03Z",
+      "side": 1,
+      "message": "(see below)",
+      "parentUuid": "6e7fae77_a6c73df4",
+      "revId": "5d90fae97422e1d3fa378faa5f9c8eb6346384fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "102add16_7e94dbe2",
+        "filename": "infra/services/android_docker/containers.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 1181690
+      },
+      "writtenOn": "2017-05-15T20:22:03Z",
+      "side": 1,
+      "message": "re above: meant this text. I should\u0027ve clarified.",
       "revId": "5d90fae97422e1d3fa378faa5f9c8eb6346384fc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
