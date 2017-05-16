@@ -453,8 +453,12 @@
 
       // Group the current alert and all checked alerts.
       let alerts = this._groupModel.targets.filter((t) => {
+        console.log(t);
+        console.log(t.checked);
         return t.checked;
       });
+        console.log(this._groupModel);
+      console.log(alerts);
       alerts.push(this._groupModel.alert);
 
       // Determine group ID.
