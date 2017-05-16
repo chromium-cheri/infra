@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8e12898d_c05222e6",
+        "filename": "appengine/monorail/features/autolink.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1004426
+      },
+      "writtenOn": "2017-05-16T21:01:29Z",
+      "side": 1,
+      "message": "missing",
+      "range": {
+        "startLine": 51,
+        "startChar": 39,
+        "endLine": 51,
+        "endChar": 46
+      },
+      "revId": "aab4128e20fa3dd764f11ba44ea36159c49635d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f7a8d2e4_3b5bfe3c",
+        "filename": "appengine/monorail/features/autolink.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1004426
+      },
+      "writtenOn": "2017-05-16T21:01:29Z",
+      "side": 1,
+      "message": "prepend",
+      "range": {
+        "startLine": 71,
+        "startChar": 40,
+        "endLine": 71,
+        "endChar": 47
+      },
+      "revId": "aab4128e20fa3dd764f11ba44ea36159c49635d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
