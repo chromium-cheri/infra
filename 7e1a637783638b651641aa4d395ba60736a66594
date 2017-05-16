@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "b0de708a_e0350e75",
+        "filename": "appengine/monorail/features/autolink.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2017-05-16T16:31:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "67085f88_22f99832",
+      "range": {
+        "startLine": 56,
+        "startChar": 4,
+        "endLine": 56,
+        "endChar": 64
+      },
+      "revId": "7e1a637783638b651641aa4d395ba60736a66594",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c9e7220b_0d1eb841",
         "filename": "appengine/monorail/features/autolink.py",
         "patchSetId": 1
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "a431e986_2cbdbe80",
+        "filename": "appengine/monorail/features/autolink.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2017-05-16T16:31:42Z",
+      "side": 1,
+      "message": "Yep.  This is a \"substitution function\" callback registered at the bottom of the file and called from _ApplySubstFunctionToRuns().  I added a sentence to the docstring to explain that.",
+      "parentUuid": "c9e7220b_0d1eb841",
+      "range": {
+        "startLine": 81,
+        "startChar": 4,
+        "endLine": 81,
+        "endChar": 57
+      },
+      "revId": "7e1a637783638b651641aa4d395ba60736a66594",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "64fba292_4cf99710",
         "filename": "appengine/monorail/features/autolink.py",
         "patchSetId": 1
@@ -59,6 +107,30 @@
       "writtenOn": "2017-05-16T02:45:12Z",
       "side": 1,
       "message": "Should this also include \u0027mailto\u0027?",
+      "range": {
+        "startLine": 104,
+        "startChar": 32,
+        "endLine": 104,
+        "endChar": 49
+      },
+      "revId": "7e1a637783638b651641aa4d395ba60736a66594",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4ce1513f_c8020007",
+        "filename": "appengine/monorail/features/autolink.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2017-05-16T16:31:42Z",
+      "side": 1,
+      "message": "Added.  Actually, support for for mailto: has been broken for a while because the call to IsValidEmail() is wrong.  I included a fix and new unit test in this CL.",
+      "parentUuid": "64fba292_4cf99710",
       "range": {
         "startLine": 104,
         "startChar": 32,
