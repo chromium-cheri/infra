@@ -1,0 +1,188 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8d801582_1e1d1174",
+        "filename": "appengine/findit/waterfall/flake/regression_range_analysis.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-05-16T07:07:48Z",
+      "side": 1,
+      "message": "nit: commit_position. Same for other places.\n\ncommit sounds more like a git hash.",
+      "range": {
+        "startLine": 65,
+        "startChar": 4,
+        "endLine": 65,
+        "endChar": 10
+      },
+      "revId": "eb0395fce7184679a2b98756e4747bbfc8c30760",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "beb8bd1f_2f760917",
+        "filename": "appengine/findit/waterfall/flake/regression_range_analysis.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-05-16T07:07:48Z",
+      "side": 1,
+      "message": "Latest?",
+      "range": {
+        "startLine": 112,
+        "startChar": 8,
+        "endLine": 112,
+        "endChar": 12
+      },
+      "revId": "eb0395fce7184679a2b98756e4747bbfc8c30760",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "656ec03f_4db4d95c",
+        "filename": "appengine/findit/waterfall/flake/regression_range_analysis.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-05-16T07:07:48Z",
+      "side": 1,
+      "message": "I\u0027m wondering whether we could simplify further here.\n\nThe key part is to look for the upper/lower bound build number that contains/not-contains the given commit position, and then bisect the build numbers in between.",
+      "range": {
+        "startLine": 118,
+        "startChar": 4,
+        "endLine": 118,
+        "endChar": 26
+      },
+      "revId": "eb0395fce7184679a2b98756e4747bbfc8c30760",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4d927829_3f3e1d36",
+        "filename": "appengine/findit/waterfall/flake/regression_range_analysis.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-05-16T07:07:48Z",
+      "side": 1,
+      "message": "why a float inf as the ceiling instead of an error?",
+      "range": {
+        "startLine": 140,
+        "startChar": 62,
+        "endLine": 140,
+        "endChar": 74
+      },
+      "revId": "eb0395fce7184679a2b98756e4747bbfc8c30760",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "efc7ae5c_3fbbb3f3",
+        "filename": "appengine/findit/waterfall/flake/regression_range_analysis.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-05-16T07:07:48Z",
+      "side": 1,
+      "message": "This could also mean that there is network error while the build number still exists, right?",
+      "range": {
+        "startLine": 163,
+        "startChar": 9,
+        "endLine": 163,
+        "endChar": 42
+      },
+      "revId": "eb0395fce7184679a2b98756e4747bbfc8c30760",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3a5859f9_1924f2ec",
+        "filename": "appengine/findit/waterfall/flake/regression_range_analysis.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-05-16T07:07:48Z",
+      "side": 1,
+      "message": "Why we set it as ceiling?",
+      "range": {
+        "startLine": 167,
+        "startChar": 8,
+        "endLine": 167,
+        "endChar": 40
+      },
+      "revId": "eb0395fce7184679a2b98756e4747bbfc8c30760",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "31a12214_f1d8994d",
+        "filename": "appengine/findit/waterfall/flake/regression_range_analysis.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-05-16T07:07:48Z",
+      "side": 1,
+      "message": "It is not clear to me why we could just return in this case.",
+      "range": {
+        "startLine": 184,
+        "startChar": 11,
+        "endLine": 184,
+        "endChar": 54
+      },
+      "revId": "eb0395fce7184679a2b98756e4747bbfc8c30760",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b5baa7ba_1ef26a76",
+        "filename": "appengine/findit/waterfall/flake/regression_range_analysis.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-05-16T07:07:48Z",
+      "side": 1,
+      "message": "Make it clear that it is an MasterFlakeAnalysis instance.",
+      "range": {
+        "startLine": 218,
+        "startChar": 54,
+        "endLine": 218,
+        "endChar": 62
+      },
+      "revId": "eb0395fce7184679a2b98756e4747bbfc8c30760",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
