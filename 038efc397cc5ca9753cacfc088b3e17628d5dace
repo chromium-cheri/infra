@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "683e696f_3a6054bc",
+        "filename": "appengine/findit/waterfall/flake/regression_range_analysis.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-05-16T01:18:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3fafb62b_878577e4",
+      "range": {
+        "startLine": 56,
+        "startChar": 5,
+        "endLine": 56,
+        "endChar": 71
+      },
+      "revId": "038efc397cc5ca9753cacfc088b3e17628d5dace",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f8c2960e_92d0ab2d",
         "filename": "appengine/findit/waterfall/flake/regression_range_analysis.py",
         "patchSetId": 2
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "13972d25_9e443a0a",
+        "filename": "appengine/findit/waterfall/flake/regression_range_analysis.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-05-16T01:18:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f8c2960e_92d0ab2d",
+      "range": {
+        "startLine": 83,
+        "startChar": 0,
+        "endLine": 84,
+        "endChar": 53
+      },
+      "revId": "038efc397cc5ca9753cacfc088b3e17628d5dace",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0634dd38_f97c03da",
         "filename": "appengine/findit/waterfall/flake/regression_range_analysis.py",
         "patchSetId": 2
@@ -65,6 +113,24 @@
     },
     {
       "key": {
+        "uuid": "20e69125_1532cf91",
+        "filename": "appengine/findit/waterfall/flake/regression_range_analysis.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-05-16T01:18:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0634dd38_f97c03da",
+      "revId": "038efc397cc5ca9753cacfc088b3e17628d5dace",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "673bf6b8_26e2087b",
         "filename": "appengine/findit/waterfall/flake/regression_range_analysis.py",
         "patchSetId": 2
@@ -76,6 +142,30 @@
       "writtenOn": "2017-05-15T22:44:28Z",
       "side": 1,
       "message": "nit: GetNearestBuildNumber?",
+      "range": {
+        "startLine": 178,
+        "startChar": 4,
+        "endLine": 178,
+        "endChar": 26
+      },
+      "revId": "038efc397cc5ca9753cacfc088b3e17628d5dace",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4b2765c2_04ccfea6",
+        "filename": "appengine/findit/waterfall/flake/regression_range_analysis.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-05-16T01:18:04Z",
+      "side": 1,
+      "message": "since this must return the build number from the right side (containing), nearest is misleading. Renamed GetEarliestContainingBuildNumber",
+      "parentUuid": "673bf6b8_26e2087b",
       "range": {
         "startLine": 178,
         "startChar": 4,
