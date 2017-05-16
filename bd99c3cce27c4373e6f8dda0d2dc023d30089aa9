@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "f7543c06_def4a1c0",
+        "filename": "appengine/findit/waterfall/create_revert_cl_pipeline.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-05-16T20:29:41Z",
+      "side": 1,
+      "message": "nit: Culprit has been reverted by a sheriff or the CL owner",
+      "revId": "bd99c3cce27c4373e6f8dda0d2dc023d30089aa9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a71255d6_9ad6b7cc",
         "filename": "appengine/findit/waterfall/create_revert_cl_pipeline.py",
         "patchSetId": 2
@@ -65,6 +82,23 @@
         "endLine": 241,
         "endChar": 30
       },
+      "revId": "bd99c3cce27c4373e6f8dda0d2dc023d30089aa9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4a3b6112_f9ce2587",
+        "filename": "appengine/findit/waterfall/test/create_revert_cl_pipeline_test.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 339,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-05-16T20:29:41Z",
+      "side": 1,
+      "message": "what\u0027s all this?",
       "revId": "bd99c3cce27c4373e6f8dda0d2dc023d30089aa9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
