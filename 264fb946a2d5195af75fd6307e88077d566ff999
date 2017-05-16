@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e54ff9c8_1a37775a",
+        "filename": "appengine/findit/waterfall/waterfall_config.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-05-16T22:54:13Z",
+      "side": 1,
+      "message": "What if there is another pool in overrides?\n\nMaybe overrides_dict.update(original_dict)\nreturn [\u0027%s:%s\u0027 % x for x in overrides_dict.items()]?",
+      "range": {
+        "startLine": 203,
+        "startChar": 2,
+        "endLine": 203,
+        "endChar": 38
+      },
+      "revId": "264fb946a2d5195af75fd6307e88077d566ff999",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
