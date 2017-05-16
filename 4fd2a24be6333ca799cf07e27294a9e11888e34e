@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3ff43dd1_af51ee98",
+        "filename": "appengine/findit/model/base_suspected_cl.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-05-16T20:38:10Z",
+      "side": 1,
+      "message": "nit:\n# The ID of the pipeline that is reverting the culprit, if any. This value\n# should be None if the culprit is not in the process of being reverted.",
+      "revId": "4fd2a24be6333ca799cf07e27294a9e11888e34e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
