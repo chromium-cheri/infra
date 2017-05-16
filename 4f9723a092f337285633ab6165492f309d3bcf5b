@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "06ade3e8_3544c208",
+        "filename": "appengine/findit/waterfall/swarming_util.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 675,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-05-16T18:41:30Z",
+      "side": 1,
+      "message": "return in place?",
+      "range": {
+        "startLine": 674,
+        "startChar": 6,
+        "endLine": 675,
+        "endChar": 16
+      },
+      "revId": "4f9723a092f337285633ab6165492f309d3bcf5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7f76a699_a26865d4",
+        "filename": "appengine/findit/waterfall/swarming_util.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 692,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-05-16T18:41:30Z",
+      "side": 1,
+      "message": "Assign?",
+      "range": {
+        "startLine": 692,
+        "startChar": 4,
+        "endLine": 692,
+        "endChar": 10
+      },
+      "revId": "4f9723a092f337285633ab6165492f309d3bcf5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "00eccc28_6cf15765",
+        "filename": "appengine/findit/waterfall/swarming_util.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 701,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-05-16T18:41:30Z",
+      "side": 1,
+      "message": "as we choose based on the order, explicitly mention that in the docstring? Later we could tweak the way how we pick the bot. A TODO will help as well.",
+      "range": {
+        "startLine": 701,
+        "startChar": 2,
+        "endLine": 701,
+        "endChar": 27
+      },
+      "revId": "4f9723a092f337285633ab6165492f309d3bcf5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
