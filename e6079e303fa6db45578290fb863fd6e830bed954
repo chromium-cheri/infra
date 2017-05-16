@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2adbfb67_55b0fca4",
+        "filename": "appengine/findit/model/base_triaged_model.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-05-16T20:19:12Z",
+      "side": 1,
+      "message": "so this was causing problems when set to false, but isn\u0027t this flag supposed to indicate whether or not the email has already been obscured, which is supposed to be after 30 days?",
+      "revId": "e6079e303fa6db45578290fb863fd6e830bed954",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
