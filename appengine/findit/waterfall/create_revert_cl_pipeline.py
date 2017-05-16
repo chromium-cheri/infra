@@ -31,14 +31,23 @@ SKIPPED = 3
 NEWEST_BUILD_GREEN = 'Newest build is green.'
 CULPRIT_OWNED_BY_FINDIT = 'Culprit is a revert created by Findit.'
 AUTO_REVERT_OFF = 'Author of the culprit revision has turned off auto-revert.'
+REVERTED_BY_SHERIFF = 'Culprit has been reverted by sheriff or cl owner.'
 
 
 @ndb.transactional
 def _UpdateCulprit(
     repo_name, revision, revert_status=None, revert_cl=None,
-    skip_revert_reason=None):
+    skip_revert_reason=None, pipeline_id=None):
   culprit = WfSuspectedCL.Get(repo_name, revision)
   assert culprit
+
+  if ((culprit.revert_cl and culprit.revert_status == status.COMPLETED) or
+      (culprit.revert_status == status.RUNNING and
+       culprit.revert_pipeline_id and
+       culprit.revert_pipeline_id != pipeline_id)):
+    # Revert of the culprit has been created or is being created by another
+    # analysis.
+    return None, CREATED_BY_FINDIT
 
   culprit.should_be_reverted = True
 
@@ -46,11 +55,16 @@ def _UpdateCulprit(
   culprit.revert_cl = revert_cl or culprit.revert_cl
   culprit.skip_revert_reason = skip_revert_reason or culprit.skip_revert_reason
 
+  if revert_status == status.RUNNING:
+    culprit.revert_pipeline_id = culprit.revert_pipeline_id or pipeline_id
+  else:
+    culprit.revert_pipeline_id = None
+
   if revert_cl:
     culprit.cr_notification_status = status.COMPLETED
     culprit.cr_notification_time = time_util.GetUTCNow()
   culprit.put()
-  return culprit
+  return culprit, None
 
 
 def _LatestBuildFailed(master_name, builder_name, build_number):
@@ -84,12 +98,14 @@ def _IsOwnerFindit(owner_email):
 
 
 def _RevertCulprit(
-    master_name, builder_name, build_number, repo_name, revision):
+    master_name, builder_name, build_number, repo_name, revision, pipeline_id):
 
-  culprit = _UpdateCulprit(repo_name, revision)
+  culprit, revert_status = _UpdateCulprit(
+      repo_name, revision, revert_status=status.RUNNING,
+      pipeline_id=pipeline_id)
 
-  if culprit.revert_cl and culprit.revert_status == status.COMPLETED:
-    return CREATED_BY_FINDIT
+  if revert_status == CREATED_BY_FINDIT or not culprit:
+    return revert_status
 
   # 0. Gets information about this culprit.
   culprit_info = (
@@ -103,11 +119,13 @@ def _RevertCulprit(
 
   if not codereview or not culprit_change_id:  # pragma: no cover
     logging.error('Failed to get change id for %s/%s' % (repo_name, revision))
+    _UpdateCulprit(repo_name, revision, revert_status=status.ERROR)
     return ERROR
 
   culprit_cl_info = codereview.GetClDetails(culprit_change_id)
   if not culprit_cl_info:  # pragma: no cover
     logging.error('Failed to get cl_info for %s/%s' % (repo_name, revision))
+    _UpdateCulprit(repo_name, revision, revert_status=status.ERROR)
     return ERROR
 
   # Checks if the culprit is a revert created by Findit. If yes, bail out.
@@ -129,6 +147,7 @@ def _RevertCulprit(
     # be None.
     logging.error('Failed to find patchset_id for %s/%s' % (
         repo_name, revision))
+    _UpdateCulprit(repo_name, revision, revert_status=status.ERROR)
     return ERROR
 
   findit_revert = None
@@ -139,6 +158,8 @@ def _RevertCulprit(
 
   if reverts and not findit_revert:
     # Sheriff(s) created the revert CL(s).
+    _UpdateCulprit(repo_name, revision, revert_status=status.SKIPPED,
+                   skip_revert_reason=REVERTED_BY_SHERIFF)
     return CREATED_BY_SHERIFF
 
   # 2. Reverts the culprit.
@@ -155,7 +176,6 @@ def _RevertCulprit(
   # TODO (chanli): Better handle cases where 2 analyses are trying to revert
   # at the same time.
   if not revert_change_id:
-    _UpdateCulprit(repo_name, revision, status.RUNNING)
     revert_reason = textwrap.dedent("""
         Findit (https://goo.gl/kROfz5) identified CL at revision %s as the
         culprit for failures in the build cycles as shown on:
@@ -169,7 +189,6 @@ def _RevertCulprit(
     if not revert_change_id:  # pragma: no cover
       _UpdateCulprit(repo_name, revision, status.ERROR)
       logging.error('Revert for culprit %s/%s failed.' % (repo_name, revision))
-      culprit.put()
       return ERROR
 
   # Save revert CL info and notification info to culprit.
@@ -223,7 +242,8 @@ class CreateRevertCLPipeline(BasePipeline):
 
     if culprit.revert_status and culprit.revert_status != status.COMPLETED:
       culprit.revert_status = status.ERROR
-      culprit.put()
+    culprit.revert_pipeline_id = None
+    culprit.put()
 
   def finalized(self):  # pragma: no cover
     self._LogUnexpectedAborting(self.was_aborted)
@@ -233,5 +253,6 @@ class CreateRevertCLPipeline(BasePipeline):
     if waterfall_config.GetActionSettings().get(
         'revert_compile_culprit', False):
       return _RevertCulprit(
-          master_name, builder_name, build_number, repo_name, revision)
+          master_name, builder_name, build_number, repo_name, revision,
+          self.pipeline_id)
     return None
