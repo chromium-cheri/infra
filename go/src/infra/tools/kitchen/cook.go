@@ -62,7 +62,7 @@ var cmdCook = &subcommands.Command{
 		fs.StringVar(
 			&c.Revision,
 			"revision",
-			"",
+			"HEAD",
 			"Revison of the recipe to run (if -repository is specified). It can be HEAD, a commit hash or a fully-qualified "+
 				"ref. (defaults to HEAD)")
 
@@ -72,15 +72,9 @@ var cmdCook = &subcommands.Command{
 			"",
 			"Name of the recipe to run")
 
-		// TODO(dnj): Remove this flag once all usages have been eliminated.
 		fs.Var(
 			&c.PythonPaths,
 			"python-path",
-			"(Deprecated, use -pythonpath).")
-
-		fs.Var(
-			&c.PythonPaths,
-			"pythonpath",
 			"Python path to include. Can be specified multiple times.")
 
 		fs.Var(
@@ -91,12 +85,6 @@ var cmdCook = &subcommands.Command{
 				"Can be specified multiple times, in which case values will appear at the beginning "+
 				"of PATH in the order that they are supplied. Elements specified here will be forcefully "+
 				"prefixed to the PATH of step commands by the recipe engine.")
-
-		fs.Var(
-			&c.SetEnvAbspath,
-			"set-env-abspath",
-			"Accepts a KEY=PATH environment variable. PATH is a filesystem path that will be exported "+
-				"to the environment as an absolute path.")
 
 		fs.StringVar(
 			&c.CheckoutDir,
@@ -173,7 +161,6 @@ type cookRun struct {
 	PropertiesFile string
 	PythonPaths    stringlistflag.Flag
 	PrefixPathENV  stringlistflag.Flag
-	SetEnvAbspath  stringlistflag.Flag
 	CacheDir       string
 	TempDir        string
 	BuildURL       string
@@ -268,18 +255,6 @@ func (c *cookRun) normalizeFlags(env environ.Env) error {
 	// Normalize c.PrefixPathENV
 	if err := normalizePathSlice(&c.PrefixPathENV); err != nil {
 		return err
-	}
-
-	// Normalize c.SetEnvAbspath
-	for i, entry := range c.SetEnvAbspath {
-		key, value := environ.Split(entry)
-		if value == "" {
-			return inputError("-set-env-abspath requires a PATH value")
-		}
-		if err := filesystem.AbsPath(&value); err != nil {
-			return err
-		}
-		c.SetEnvAbspath[i] = environ.Join(key, value)
 	}
 
 	if c.TempDir != "" {
@@ -403,10 +378,7 @@ func (c *cookRun) ensureAndRunRecipe(ctx context.Context, env environ.Env) *kitc
 	}
 
 	result.RecipeResult = &recipe_engine.Result{}
-	err = (&jsonpb.Unmarshaler{
-		AllowUnknownFields: true,
-	}).Unmarshal(recipeResultFile, result.RecipeResult)
-	if err != nil {
+	if err := jsonpb.Unmarshal(recipeResultFile, result.RecipeResult); err != nil {
 		return fail(errors.Annotate(err).Reason("could not parse recipe result").Err())
 	}
 
@@ -558,10 +530,10 @@ func (c *cookRun) Run(a subcommands.Application, args []string, env subcommands.
 		fmt.Fprintln(os.Stderr, "run failed because of the kitchen error")
 		return 1
 	}
-	if result.RecipeExitCode == nil {
-		panic("impossible: KitchenError is not nil, but there is no recipe exit code")
+	if exitCode := result.RecipeExitCode; exitCode != nil {
+		return int(exitCode.Value)
 	}
-	return int(result.RecipeExitCode.Value)
+	return 0
 }
 
 // run runs the cook subcommmand and returns cook result.
@@ -695,10 +667,6 @@ func (c *cookRun) updateEnv(env environ.Env) {
 
 	addPaths("PATH", c.PrefixPathENV)
 	addPaths("PYTHONPATH", c.PythonPaths)
-
-	for _, entry := range c.SetEnvAbspath {
-		env.SetEntry(entry)
-	}
 
 	// Tell subprocesses to use Kitchen's temp dir.
 	if c.TempDir == "" {

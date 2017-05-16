@@ -15,11 +15,11 @@ import (
 )
 
 func TestTableDefs(t *testing.T) {
-	s := []JSONTableDef{
+	s := []JSONSchema{
 		{
 			DatasetID: "test_dataset",
 			TableID:   "test_table",
-			Fields: []FieldSchema{
+			Fields: []JSONField{
 				{
 					Name:        "test_field",
 					Description: "test description",
@@ -50,7 +50,7 @@ func TestTableDefs(t *testing.T) {
 }
 
 func TestBQSchema(t *testing.T) {
-	f := []FieldSchema{
+	f := []JSONField{
 		{
 			Name:        "test_field",
 			Description: "test description",
@@ -71,7 +71,7 @@ func TestBQSchema(t *testing.T) {
 }
 
 func TestBQField(t *testing.T) {
-	f := FieldSchema{
+	f := JSONField{
 		Name:        "test_field",
 		Description: "test description",
 		Type:        "STRING",
@@ -87,12 +87,12 @@ func TestBQField(t *testing.T) {
 	}
 }
 
-func TestJSONTableDefs(t *testing.T) {
-	s := []JSONTableDef{
+func TestSchemasFromFile(t *testing.T) {
+	s := []JSONSchema{
 		{
 			DatasetID: "test_dataset",
 			TableID:   "test_table",
-			Fields: []FieldSchema{
+			Fields: []JSONField{
 				{
 					Name:        "field1",
 					Type:        "STRING",
@@ -110,7 +110,7 @@ func TestJSONTableDefs(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	got := jsonTableDefs(strings.NewReader(string(j)))
+	got := jsonSchemas(strings.NewReader(string(j)))
 	want := s
 	if !(reflect.DeepEqual(got, want)) {
 		t.Errorf("got: %v; want: %v", got, want)

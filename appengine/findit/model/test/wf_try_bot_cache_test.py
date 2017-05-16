@@ -43,11 +43,3 @@ class WfTryBotCacheTest(wf_testcase.WaterfallTestCase):
     cache.AddBot('fake_slave_123')
     self.assertEqual(WfTryBotCache.MAX_RECENT_BOTS, len(cache.recent_bots))
     self.assertEqual('fake_slave_123', cache.recent_bots[0])
-
-  def testAddCacheTime(self):
-    cache = WfTryBotCache.Get('new_cache')
-    for _ in range(cache.MAX_CACHE_TIMES + 10):
-      cache.AddCacheTime(1, True)
-      cache.AddCacheTime(1, False)
-    self.assertEqual(cache.MAX_CACHE_TIMES, len(cache.cold_cache_times))
-    self.assertEqual(cache.MAX_CACHE_TIMES, len(cache.warm_cache_times))

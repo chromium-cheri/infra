@@ -1,46 +1,36 @@
 <!DOCTYPE html>
 <meta charset="utf-8">
-<meta name=viewport content="width=device-width, user-scalable=no">
 <title>Chops Status Dashboard</title>
 <style>
-  * {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
-  }
-  body {
-    font-family: arial, sans-serif;
-  }
-  .center-align {
+  .dash-summary {
     text-align: center;
   }
-  .current {
-    width: 20%;
-  }
-  .key {
-    padding: 10px 5px;
-  }
-  .table-container {
-    padding: 20px 5px;
+  .date-header {
+    font-size: .8em;
+    padding-right: 10px;
+    padding-left: 10px;
+    text-align: center;
   }
   .table-footer {
     height: 20px;
     font-size: .7em;
+    text-align: right;
   }
   .table-footer,
-  th,
   header {
     background-color: rgb(205, 223, 250);
   }
   header {
-    font-size: 1.5em;
-    height: 60px;
-    padding: 10px;
-    text-align: left;
+    font-size: 2em;
+    height: 100px;
     width: 100%;
   }
-  .left-align {
-    text-align: left;
+  .logo {
+    height: 95px;
+    width: 95px;
+  }
+  .right-align {
+    text-align: right;
   }
   .subtext {
     font-size: .8em;
@@ -53,110 +43,105 @@
   th {
     border: 1px solid rgb(205, 223, 250);
   }
+  td {
+    width: 120px;
+  }
   th {
-    font-size: .8em;
-    padding: 3px 10px;
-    text-align: center;
+    background-color: rgb(205, 223, 250);
   }
   tr {
     height: 30px;
-  }
-  .tree-banner{
-    padding: 5px;
-  }
-  .tree-open {
-    background-color: #8FDF5F;
-  }
-  .tree-closed {
-    background-color: #E98080;
   }
 </style>
 <link rel="stylesheet" type="text/css" href="/static/icons.css">
 <div class="container">
   <header>
-    Chrome Operations Status Dashboard
+    Chrome Operations
   </header>
   <main>
-    <div class="tree-banner js-tree">
-      <p class="js-tree-status"></p>
-      <a class="js-tree-message" href="https://infra-status.appspot.com"></a>
-    </div>
-    <p class="left-align subtext">All dates shown are using the local timezone</p>
-    <p class="key subtext left-align">
-      <i class="green circle"></i>No issues<br/>
-      <i class="yellow circle"></i>Service disruption<br/>
-      <i class="red circle"></i>Service outage<br/>
+    <h2>Chrome Operations Status Dashboard</h2>
+    <p class="subtext dash-summary">
+      This page shows performace information for Chrome Operations Services.
+    </p>
+    <p class="subtext dash-summary">
+      Check this page any time to view the current status of the services listed below.
+    </p>
+    <p class="subtext dash-summary">
+      Dates displayed on dashboard are using UTC timezone.
     </p>
     {{$dates := .Dates}}
     {{$older := .OlderDate}}
     {{$newer := .NewerDate}}
-
     {{if .ChopsServices}}
-      <div class="table-container">
-        <p class="subtext">Covered by a Service Level Agreement</p>
-        <table>
+      <p class="subtext">Projects covered by a Service Level Agreement</p>
+      <table>
+        <tr>
+          <th>Current Status</th>
+          {{range $dates}}
+            <th class="date-header">{{ . | fmtDate}}</th>
+          {{end}}
+        </tr>
+        {{range .ChopsServices}}
+        {{$name := .Service.Name}}
           <tr>
-            <th class="current">Current Status</th>
+            <td class="js-{{$name}}">
+              <a href={{.Service.SLA}}>{{.Service.Name}}</a>
+            </td>
             {{range $dates}}
-              <th class="js-date"></th>
+              <td class="js-{{$name}}-{{ . | fmtDate}}"></td>
             {{end}}
           </tr>
-          {{range .ChopsServices}}
-          {{$name := .Service.Name}}
-            <tr>
-              <td class="js-{{$name}}"><a href={{.Service.SLA}}>{{.Service.Name}}</a></td>
-              <td class="table-body js-{{$name}}-incidents" colspan="7"></td>
-            </tr>
-          {{end}}
-          <tr class="table-footer subtext">
-            <td colspan="8" class="center-align">
-              <span><a href="?upto={{$older}}">Older</a></span>
-              {{if $newer}}
-                <span><a href="?upto={{$newer}}">Newer</a></span>
-              {{end}}
-            </td>
-          </tr>
-        </table>
-      </div>
+        {{end}}
+        <tr class="table-footer">
+          <td colspan="8">
+            <span>
+              <a href="?upto={{$older}}">Older</a>
+            </span>
+            {{if $newer}}
+              <span>
+                <a href="?upto={{$newer}}">Newer</a>
+              </span>
+            {{end}}
+          </td>
+        </tr>
+      </table>
     {{end}}
 
     {{if .NonSLAServices}}
-      <div class="table-container">
-        <p class="subtext">Not covered by a Service Level Agreement</p>
-        <table>
+      <p class="subtext">Projects not covered by a Service Level Agreement</p>
+      <table>
+        <tr>
+          <th>Current Status</th>
+          {{range .Dates}}
+            <th class="date-header">{{ . | fmtDate}}</th>
+          {{end}}
+        </tr>
+        {{range .NonSLAServices}}
+        {{$name := .Service.Name}}
           <tr>
-            <th class="current">Current Status</th>
-            {{range .Dates}}
-              <th class="js-date-nonsla"></th>
+            <td class="js-{{$name}}">
+              {{.Service.Name}}
+            </td>
+            {{range $dates}}
+              <td class="js-{{$name}}-{{ . | fmtDate}}"></td>
             {{end}}
           </tr>
-          {{range .NonSLAServices}}
-          {{$name := .Service.Name}}
-            <tr>
-              <td class="js-{{$name}}">{{.Service.Name}}</td>
-              <td class="table-body js-{{$name}}-incidents" colspan="7"></td>
-            </tr>
-          {{end}}
-          <tr class="table-footer subtext">
-            <td colspan="8" class="center-align">
-              <span><a href="?upto={{$older}}">Older</a></span>
-              {{if $newer}}
-                <span><a href="?upto={{$newer}}">Newer</a></span>
-              {{end}}
-            </td>
-          </tr>
-        </table>
-      {{end}}
-    </div>
+        {{end}}
+      </table>
+    {{end}}
+
+    <p class="subtext right-align">
+      <i class="green circle"></i>No issues
+      <i class="yellow circle"></i>Service disruption
+      <i class="red circle"></i>Service outage
+    </p>
+
   </main>
 </div>
 <script src="/static/add-incidents.js"></script>
-<script src="/static/tree-status.js"></script>
 <script>
   (function() {
     const RELOAD_TIME_MS = 5*60*1000;
-    let status = new window.__StatusFetcher();
-    status.fetch();
     window.__addIncidents({{.}});
     window.setTimeout(() => {
       window.location.reload();

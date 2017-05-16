@@ -49,8 +49,8 @@ from proto import project_config_pb2
 from . import swarmingcfg as swarmingcfg_module
 import config
 import errors
-import events
 import model
+import notifications
 import protoutil
 import sequence
 
@@ -578,7 +578,7 @@ def _load_task_result_async(
       impersonated_identity, hostname, 'task/%s/result' % task_id)
 
 
-def _sync_build_in_memory(build, result):
+def _update_build(build, result):
   """Syncs |build| state with swarming task |result|."""
   # Task result docs:
   # https://github.com/luci/luci-py/blob/985821e9f13da2c93cb149d9e1159c68c72d58da/appengine/swarming/server/task_result.py#L239
@@ -594,28 +594,16 @@ def _sync_build_in_memory(build, result):
   build.failure_reason = None
   build.cancelation_reason = None
 
+  state = result.get('state')
   terminal_states = (
     'EXPIRED',
     'TIMED_OUT',
     'BOT_DIED',
     'CANCELED',
-    'COMPLETED',
+    'COMPLETED'
   )
-  state = None if result is None else result.get('state')
-  if state is None:
-    build.status = model.BuildStatus.COMPLETED
-    build.result = model.BuildResult.FAILURE
-    build.failure_reason = model.FailureReason.INFRA_FAILURE
-    build.result_details = {
-      'error': {
-        'message': (
-          'Swarming task %s on %s unexpectedly disappeared' %
-          (build.swarming_task_id, build.swarming_task_id)),
-      }
-    }
-  elif state == 'PENDING':
-    build.status = model.BuildStatus.SCHEDULED
-  elif state == 'RUNNING':
+  if state in ('PENDING', 'RUNNING'):
+    build.start_time = now
     build.status = model.BuildStatus.STARTED
   elif state in terminal_states:
     build.status = model.BuildStatus.COMPLETED
@@ -644,50 +632,19 @@ def _sync_build_in_memory(build, result):
 
   if build.status == old_status:  # pragma: no cover
     return False
-
   logging.info(
       'Build %s status: %s -> %s', build.key.id(), old_status, build.status)
   build.status_changed_time = now
-  if build.status == model.BuildStatus.STARTED:
-    build.start_time = now
-  elif build.status == model.BuildStatus.COMPLETED:  # pragma: no branch
+  if build.status == model.BuildStatus.COMPLETED:
     logging.info('Build %s result: %s', build.key.id(), build.result)
     build.clear_lease()
     build.complete_time = now
     build.result_details = {
       'swarming': {
         'task_result': result,
-      },
+      }
     }
   return True
-
-
-@ndb.tasklet
-def _sync_build_async(build_id, result):
-  """Syncs Build entity in the datastore with the task result."""
-
-  @ndb.transactional_tasklet
-  def txn_async():
-    build = yield model.Build.get_by_id_async(build_id)
-    if build is None or not _sync_build_in_memory(build, result):
-      raise ndb.Return(None)
-
-    futures = [build.put_async()]
-
-    if build.status == model.BuildStatus.STARTED:
-      futures.append(events.on_build_starting_async(build))
-    elif build.status == model.BuildStatus.COMPLETED:  # pragma: no branch
-      futures.append(events.on_build_completing_async(build))
-
-    yield futures
-    raise ndb.Return(build)
-
-  build = yield txn_async()
-  if build:
-    if build.status == model.BuildStatus.STARTED:
-      events.on_build_started(build)
-    elif build.status == model.BuildStatus.COMPLETED:  # pragma: no branch
-      events.on_build_completed(build)
 
 
 class SubNotify(webapp2.RequestHandler):
@@ -728,8 +685,6 @@ class SubNotify(webapp2.RequestHandler):
       self.stop('created_ts in userdata is invalid: %s', ex)
 
     build_id = userdata.get('build_id')
-    if not isinstance(build_id, (int, long)):
-      self.stop('invalid build_id %r', build_id)
 
     task_id = data.get('task_id')
     if not task_id:
@@ -743,36 +698,63 @@ class SubNotify(webapp2.RequestHandler):
 
     hostname, created_time, task_id, build_id = self.unpack_msg(msg)
     task_url = '%s/task?id=%s' % (hostname, task_id)
-
     # Load build.
-    logging.info('Build id: %s', build_id)
-    build = model.Build.get_by_id(build_id)
-    if not build:
-      if utils.utcnow() < created_time + datetime.timedelta(minutes=1):
+    build = None
+    if build_id is not None:
+      logging.info('Build id: %s', build_id)
+      build = model.Build.get_by_id(build_id)
+      if not build:
+        if utils.utcnow() < created_time + datetime.timedelta(minutes=1):
+          self.stop(
+              'Build for a swarming task not found yet\nBuild: %s\nTask: %s',
+              build_id, task_url, redeliver=True)
+        else:
+          self.stop(
+              'Build for a swarming task not found\nBuild: %s\nTask: %s',
+              build_id, task_url)
+      elif build.swarming_hostname != hostname:
         self.stop(
-            'Build for a swarming task not found yet\nBuild: %s\nTask: %s',
-            build_id, task_url, redeliver=True)
-      self.stop(
-          'Build for a swarming task not found\nBuild: %s\nTask: %s',
-          build_id, task_url)
-
-    # Ensure the loaded build is associated with the task.
-    if build.swarming_hostname != hostname:
-      self.stop(
-          'swarming_hostname %s of build %s does not match %s',
-          build.swarming_hostname, build_id, hostname)
-    if build.swarming_task_id != task_id:
-      self.stop(
-          'swarming_task_id %s of build %s does not match %s',
-          build.swarming_task_id, build_id, task_id)
+            'swarming_hostname %s of build %s does not match %s',
+            build.swarming_hostname, build_id, hostname)
+      elif build.swarming_task_id != task_id:
+        self.stop(
+            'swarming_task_id %s of build %s does not match %s',
+            build.swarming_task_id, build_id, task_id)
+    else:
+      # TODO(nodir): delete this code path
+      build_q = model.Build.query(
+          model.Build.swarming_hostname == hostname,
+          model.Build.swarming_task_id == task_id,
+      )
+      builds = build_q.fetch(1)
+      if not builds:
+        if utils.utcnow() < created_time + datetime.timedelta(minutes=20):
+          self.stop(
+              'Build for task %s not found yet.', task_url, redeliver=True)
+        else:
+          self.stop('Build for task %s not found.', task_url)
+      build = builds[0]
+      logging.info('Build id: %s', build.key.id())
     assert build.parameters
 
     # Update build.
-    result = _load_task_result_async(None, hostname, task_id).get_result()
-    _sync_build_async(build_id, result).get_result()
+    result = _load_task_result_async(
+        None, hostname, task_id).get_result()
+
+    @ndb.transactional
+    def txn(build_key):
+      build = build_key.get()
+      if build is None:  # pragma: no cover
+        return
+      if _update_build(build, result):  # pragma: no branch
+        build.put()
+        if build.status == model.BuildStatus.COMPLETED:  # pragma: no branch
+          notifications.enqueue_callback_task_if_needed(build)
+
+    txn(build.key)
 
   def stop(self, msg, *args, **kwargs):
-    """Logs error and stops request processing.
+    """Logs error, responds with HTTP 200 and stops request processing.
 
     Args:
       msg: error message
@@ -806,11 +788,42 @@ class CronUpdateBuilds(webapp2.RequestHandler):
   def update_build_async(self, build):
     result = yield _load_task_result_async(
         None, build.swarming_hostname, build.swarming_task_id)
-    if not result:
-      logging.error(
-          'Task %s/%s referenced by build %s is not found',
-          build.swarming_hostname, build.swarming_task_id, build.key.id())
-    yield _sync_build_async(build.key.id(), result)
+
+    @ndb.transactional_tasklet
+    def txn(build_key):
+      build = yield build_key.get_async()
+      if build.status == model.BuildStatus.COMPLETED:  # pragma: no cover
+        return
+
+      need_put = False
+      if not result:
+        logging.error(
+            'Task %s/%s referenced by build %s is not found',
+            build.swarming_hostname, build.swarming_task_id, build.key.id())
+        build.status = model.BuildStatus.COMPLETED
+        now = utils.utcnow()
+        build.status_changed_time = now
+        build.complete_time = now
+        build.result = model.BuildResult.FAILURE
+        build.failure_reason = model.FailureReason.INFRA_FAILURE
+        build.result_details = {
+          'error': {
+            'message': (
+              'Swarming task %s on server %s unexpectedly disappeared' %
+              (build.swarming_task_id, build.swarming_task_id)),
+          }
+        }
+        build.clear_lease()
+        need_put = True
+      else:
+        need_put = _update_build(build, result)
+
+      if need_put:  # pragma: no branch
+        yield build.put_async()
+        if build.status == model.BuildStatus.COMPLETED:  # pragma: no branch
+          yield notifications.enqueue_callback_task_if_needed_async(build)
+
+    yield txn(build.key)
 
   @decorators.require_cronjob
   def get(self):  # pragma: no cover

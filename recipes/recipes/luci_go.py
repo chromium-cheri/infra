@@ -2,7 +2,7 @@
 # Use of this source code is governed by a BSD-style license that can be
 # found in the LICENSE file.
 
-from recipe_engine.recipe_api import Property
+from recipe_engine.recipe_api import Property, context
 
 DEPS = [
   'depot_tools/bot_update',
@@ -10,7 +10,6 @@ DEPS = [
   'depot_tools/git',
   'depot_tools/presubmit',
   'depot_tools/tryserver',
-  'recipe_engine/context',
   'recipe_engine/json',
   'recipe_engine/path',
   'recipe_engine/platform',
@@ -59,13 +58,13 @@ def _run_presubmit(api, patch_root, bot_update_step):
     '--upstream', upstream,
     '--rietveld_email', ''
   ]
-  with api.context(env={'PRESUBMIT_BUILDER': '1'}):
+  with api.step.context({'env': {'PRESUBMIT_BUILDER': '1'}}):
     api.python('presubmit', api.path['checkout'].join('go', 'env.py'),
                presubmit_cmd)
 
 
 def _commit_change(api, patch_root):
-  with api.context(cwd=api.path['start_dir'].join(patch_root)):
+  with api.step.context({'cwd': api.path['start_dir'].join(patch_root)}):
     api.git('-c', 'user.email=commit-bot@chromium.org',
             '-c', 'user.name=The Commit Bot',
             'commit', '-a', '-m', 'Committed patch',
@@ -86,7 +85,7 @@ def RunSteps(api, presubmit, GOARCH):
   if GOARCH is not None:
     env['GOARCH'] = GOARCH
 
-  with api.context(env=env):
+  with context({'env': env}):
     # This downloads the third parties, so that the next step doesn't have junk
     # output in it.
     api.python(

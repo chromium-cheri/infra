@@ -11,7 +11,6 @@ DEPS = [
   'depot_tools/depot_tools',
   'depot_tools/gclient',
   'depot_tools/infra_paths',
-  'recipe_engine/context',
   'recipe_engine/json',
   'recipe_engine/path',
   'recipe_engine/platform',
@@ -47,7 +46,7 @@ def build_cipd_packages(api, repo, rev, mastername, buildername, buildnumber,
     env = {'GOOS': goos, 'GOARCH': goarch}
 
   # Build packages (don't upload them yet).
-  with api.context(env=env):
+  with api.step.context({'env': env}):
     api.python(
         'cipd - build packages' + step_suffix,
         api.path['checkout'].join('build', 'build.py'),
@@ -68,7 +67,7 @@ def build_cipd_packages(api, repo, rev, mastername, buildername, buildnumber,
     'git_revision:%s' % rev,
   ]
   try:
-    with api.context(env=env):
+    with api.step.context({'env': env}):
       return api.python(
           'cipd - upload packages' + step_suffix,
           api.path['checkout'].join('build', 'build.py'),
@@ -101,8 +100,8 @@ def build_luci(api):
 
   files = sorted(api.file.listdir('listing go bin', go_bin))
   absfiles = [api.path.join(go_bin, i) for i in files]
-  with api.context(env={
-      'DEPOT_TOOLS_GSUTIL_BIN_DIR': api.path['cache'].join('gsutil')}):
+  with api.step.context({'env': {
+      'DEPOT_TOOLS_GSUTIL_BIN_DIR': api.path['cache'].join('gsutil')}}):
     api.python(
         'upload go bin',
         api.depot_tools.upload_to_google_storage_path,
@@ -141,7 +140,7 @@ def RunSteps(api, mastername, buildername, buildnumber):
   rev = bot_update_step.presentation.properties['got_revision']
 
   with api.step.defer_results():
-    with api.context(cwd=api.path['checkout']):
+    with api.step.context({'cwd': api.path['checkout']}):
       # Run Linux tests everywhere, Windows tests only on public CI.
       if api.platform.is_linux or project_name == 'infra':
         api.python(
@@ -151,10 +150,12 @@ def RunSteps(api, mastername, buildername, buildnumber):
 
       # Run Glyco tests only on public Linux\Mac CI.
       if project_name == 'infra' and not api.platform.is_win:
-        api.python(
+        api.step(
             'Glyco tests',
-            api.path['checkout'].join('glyco', 'tests', 'run_all_tests.py'),
-            venv=True)
+            [
+              'vpython',
+              api.path['checkout'].join('glyco', 'tests', 'run_all_tests.py'),
+            ])
 
     # This downloads Go third parties, so that the next step doesn't have junk
     # output in it.

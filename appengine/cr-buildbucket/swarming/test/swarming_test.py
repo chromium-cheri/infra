@@ -360,7 +360,7 @@ class SwarmingTest(testing.AppengineTestCase):
       'pubsub_userdata': json.dumps({
         'created_ts': utils.datetime_to_timestamp(utils.utcnow()),
         'swarming_hostname': 'chromium-swarm.appspot.com',
-        'build_id': 1L,
+        'build_id': 1,
       }, sort_keys=True),
       'numerical_value_for_coverage_in_format_obj': 42,
     }
@@ -546,7 +546,7 @@ class SwarmingTest(testing.AppengineTestCase):
       'pubsub_userdata': json.dumps({
         'created_ts': utils.datetime_to_timestamp(utils.utcnow()),
         'swarming_hostname': 'chromium-swarm.appspot.com',
-        'build_id': 1L,
+        'build_id': 1,
       }, sort_keys=True),
       'numerical_value_for_coverage_in_format_obj': 42,
     }
@@ -804,23 +804,19 @@ class SwarmingTest(testing.AppengineTestCase):
   def test_update_build_success(self):
     cases = [
       {
-        'task_result': None,
-        'status': model.BuildStatus.COMPLETED,
-        'result': model.BuildResult.FAILURE,
-        'failure_reason': model.FailureReason.INFRA_FAILURE,
-      },
-      {
         'task_result': {
           'state': 'PENDING',
         },
-        'status': model.BuildStatus.SCHEDULED,
+        'status': model.BuildStatus.STARTED,
       },
+
       {
         'task_result': {
           'state': 'RUNNING',
         },
         'status': model.BuildStatus.STARTED,
       },
+
       {
         'task_result': {
           'state': 'COMPLETED',
@@ -828,6 +824,7 @@ class SwarmingTest(testing.AppengineTestCase):
         'status': model.BuildStatus.COMPLETED,
         'result': model.BuildResult.SUCCESS,
       },
+
       {
         'task_result': {
           'state': 'COMPLETED',
@@ -837,6 +834,7 @@ class SwarmingTest(testing.AppengineTestCase):
         'result': model.BuildResult.FAILURE,
         'failure_reason': model.FailureReason.BUILD_FAILURE,
       },
+
       {
         'task_result': {
           'state': 'COMPLETED',
@@ -847,6 +845,7 @@ class SwarmingTest(testing.AppengineTestCase):
         'result': model.BuildResult.FAILURE,
         'failure_reason': model.FailureReason.INFRA_FAILURE,
       },
+
       {
         'task_result': {
           'state': 'BOT_DIED',
@@ -855,6 +854,7 @@ class SwarmingTest(testing.AppengineTestCase):
         'result': model.BuildResult.FAILURE,
         'failure_reason': model.FailureReason.INFRA_FAILURE,
       },
+
       {
         'task_result': {
           'state': 'TIMED_OUT',
@@ -863,6 +863,7 @@ class SwarmingTest(testing.AppengineTestCase):
         'result': model.BuildResult.FAILURE,
         'failure_reason': model.FailureReason.INFRA_FAILURE,
       },
+
       {
         'task_result': {
           'state': 'EXPIRED',
@@ -871,6 +872,7 @@ class SwarmingTest(testing.AppengineTestCase):
         'result': model.BuildResult.FAILURE,
         'failure_reason': model.FailureReason.INFRA_FAILURE,
       },
+
       {
         'task_result': {
           'state': 'CANCELED',
@@ -882,10 +884,9 @@ class SwarmingTest(testing.AppengineTestCase):
     ]
 
     for case in cases:
-      build = model.Build(id=1, bucket='bucket', create_time=utils.utcnow())
+      build = model.Build(id=1, bucket='bucket')
       build.put()
-      swarming._sync_build_async(1, case['task_result']).get_result()
-      build = build.key.get()
+      swarming._update_build(build, case['task_result'])
       self.assertEqual(build.status, case['status'])
       self.assertEqual(build.result, case.get('result'))
       self.assertEqual(build.failure_reason, case.get('failure_reason'))
@@ -909,7 +910,7 @@ class SubNotifyTest(testing.AppengineTestCase):
           'userdata': json.dumps({
             'created_ts': 1448841600000000,
             'swarming_hostname': 'chromium-swarm.appspot.com',
-            'build_id': 1L,
+            'build_id': 1,
           })
         })
       }),
@@ -975,7 +976,6 @@ class SubNotifyTest(testing.AppengineTestCase):
     build = model.Build(
         id=1,
         bucket='chromium',
-        create_time=utils.utcnow(),
         parameters={
           'builder_name': 'release'
         },
@@ -990,7 +990,7 @@ class SubNotifyTest(testing.AppengineTestCase):
         'data': b64json({
           'task_id': 'deadbeef',
           'userdata': json.dumps({
-            'build_id': 1L,
+            'build_id': 1,
             'created_ts': 1448841600000000,
             'swarming_hostname': 'chromium-swarm.appspot.com',
           })
@@ -1026,7 +1026,7 @@ class SubNotifyTest(testing.AppengineTestCase):
         'data': b64json({
           'task_id': 'deadbeef',
           'userdata': json.dumps({
-            'build_id': 1L,
+            'build_id': 1,
             'created_ts': 1448841600000000,
             'swarming_hostname': 'chromium-swarm.appspot.com.au',
           })
@@ -1055,7 +1055,7 @@ class SubNotifyTest(testing.AppengineTestCase):
         'data': b64json({
           'task_id': 'deadbeefffffffffff',
           'userdata': json.dumps({
-            'build_id': 1L,
+            'build_id': 1,
             'created_ts': 1448841600000000,
             'swarming_hostname': 'chromium-swarm.appspot.com',
           })
@@ -1066,22 +1066,20 @@ class SubNotifyTest(testing.AppengineTestCase):
     with self.assert_bad_message(expect_redelivery=False):
       self.handler.post()
 
-  def test_post_without_task_id(self):
-    self.handler.request = mock.Mock(json={
-      'message': {
-        'data': b64json({
-          'userdata': json.dumps({
-            'build_id': 1L,
-            'created_ts': 1448841600000000,
-            'swarming_hostname': 'chromium-swarm.appspot.com',
-          })
-        })
-      }
-    })
-    with self.assert_bad_message(expect_redelivery=False):
-      self.handler.post()
+  @mock.patch('swarming.swarming._load_task_result_async', autospec=True)
+  def test_post_without_build_id(self, load_task_result_async):
+    build = model.Build(
+      id=1,
+      bucket='chromium',
+      parameters={
+        'builder_name': 'release'
+      },
+      status=model.BuildStatus.SCHEDULED,
+      swarming_hostname='chromium-swarm.appspot.com',
+      swarming_task_id='deadbeef',
+    )
+    build.put()
 
-  def test_post_without_build_id(self):
     self.handler.request = mock.Mock(json={
       'message': {
         'data': b64json({
@@ -1093,14 +1091,22 @@ class SubNotifyTest(testing.AppengineTestCase):
         })
       }
     })
-    with self.assert_bad_message(expect_redelivery=False):
-      self.handler.post()
+    load_task_result_async.return_value = future({
+      'task_id': 'deadbeef',
+      'state': 'COMPLETED',
+    })
+
+    self.handler.post()
+
+    build = build.key.get()
+    self.assertEqual(build.status, model.BuildStatus.COMPLETED)
+    self.assertEqual(build.result, model.BuildResult.SUCCESS)
 
   def test_post_without_build(self):
     userdata = {
       'created_ts': 1448841600000000,
       'swarming_hostname': 'chromium-swarm.appspot.com',
-      'build_id': 1L,
+      'build_id': 1,
     }
     msg_data = {
       'task_id': 'deadbeef',
@@ -1112,6 +1118,29 @@ class SubNotifyTest(testing.AppengineTestCase):
       }
     })
 
+    with self.assert_bad_message(expect_redelivery=True):
+      self.handler.post()
+
+    userdata['created_ts'] = 1438841600000000
+    msg_data['userdata'] = json.dumps(userdata)
+    self.handler.request.json['message']['data'] = b64json(msg_data)
+    with self.assert_bad_message(expect_redelivery=False):
+      self.handler.post()
+
+  def test_post_without_build_id_without_build(self):
+    userdata = {
+      'created_ts': 1448841600000000,
+      'swarming_hostname': 'chromium-swarm.appspot.com',
+    }
+    msg_data = {
+      'task_id': 'deadbeef',
+      'userdata': json.dumps(userdata)
+    }
+    self.handler.request = mock.Mock(json={
+      'message': {
+        'data': b64json(msg_data)
+      }
+    })
     with self.assert_bad_message(expect_redelivery=True):
       self.handler.post()
 
@@ -1136,8 +1165,6 @@ class CronUpdateTest(testing.AppengineTestCase):
     self.build = model.Build(
       id=1,
       bucket='bucket',
-      create_time=datetime.datetime(2017, 1, 1),
-      start_time=datetime.datetime(2017, 1, 1),
       parameters={
         'builder_name': 'release',
       },

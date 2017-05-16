@@ -4,7 +4,6 @@
 
 import contextlib
 import datetime
-import json
 
 from components import auth
 from components import net
@@ -19,6 +18,7 @@ import acl
 import config
 import errors
 import model
+import notifications
 import service
 import swarming
 
@@ -69,7 +69,6 @@ class BuildBucketServiceTest(testing.AppengineTestCase):
     self.test_build = model.Build(
         id=model.new_build_id(),
         bucket='chromium',
-        create_time=self.now,
         tags=[self.INDEXED_TAG],
         parameters={
           'builder_name': 'infra',
@@ -487,7 +486,6 @@ class BuildBucketServiceTest(testing.AppengineTestCase):
   def test_cancel_completed_build(self):
     self.test_build.status = model.BuildStatus.COMPLETED
     self.test_build.result = model.BuildResult.SUCCESS
-    self.test_build.complete_time = utils.utcnow()
     self.test_build.put()
     with self.assertRaises(errors.BuildIsCompletedError):
       service.cancel(self.test_build.key.id())
@@ -504,13 +502,6 @@ class BuildBucketServiceTest(testing.AppengineTestCase):
         'chromium-swarm.appspot.com',
         'deadbeef',
         _transactional=True)
-
-  def test_cancel_result_details(self):
-    self.test_build.put()
-    result_details = {'message': 'bye bye build'}
-    build = service.cancel(
-        self.test_build.key.id(), result_details=result_details)
-    self.assertEqual(build.result_details, result_details)
 
   #################################### SEARCH ##################################
 
@@ -609,8 +600,6 @@ class BuildBucketServiceTest(testing.AppengineTestCase):
         bucket=self.test_build.bucket,
         status=model.BuildStatus.COMPLETED,
         result=model.BuildResult.SUCCESS,
-        create_time=utils.utcnow(),
-        complete_time=utils.utcnow() + datetime.timedelta(seconds=1),
     )
     self.put_build(build2)
 
@@ -1012,7 +1001,6 @@ class BuildBucketServiceTest(testing.AppengineTestCase):
     build = self.test_build
     build.status = model.BuildStatus.COMPLETED
     build.result = model.BuildResult.SUCCESS
-    build.complete_time = utils.utcnow()
     build.put()
     self.assertFalse(self.lease())
 
@@ -1037,7 +1025,6 @@ class BuildBucketServiceTest(testing.AppengineTestCase):
   def test_reset_completed_build(self):
     self.test_build.status = model.BuildStatus.COMPLETED
     self.test_build.result = model.BuildResult.SUCCESS
-    self.test_build.complete_time = utils.utcnow()
     self.test_build.put()
 
     with self.assertRaises(errors.BuildIsCompletedError):
@@ -1098,7 +1085,6 @@ class BuildBucketServiceTest(testing.AppengineTestCase):
   def test_start_completed_build(self):
     self.test_build.status = model.BuildStatus.COMPLETED
     self.test_build.result = model.BuildResult.SUCCESS
-    self.test_build.complete_time = utils.utcnow()
     self.test_build.put()
     with self.assertRaises(errors.BuildIsCompletedError):
       service.start(self.test_build.key.id(), 42)
@@ -1109,31 +1095,16 @@ class BuildBucketServiceTest(testing.AppengineTestCase):
 
   @contextlib.contextmanager
   def callback_test(self):
-    self.test_build.key = ndb.Key(model.Build, 1)
     self.test_build.pubsub_callback = model.PubSubCallback(
-        topic='projects/example/topic/buildbucket',
-        user_data='hello',
-        auth_token='secret',
+      topic='projects/example/topic/buildbucket',
+      user_data='hello',
+      auth_token='secret',
     )
     self.test_build.put()
     with mock.patch(
-        'events.enqueue_task_async', autospec=True) as enq:
+        'notifications.enqueue_callback_task_if_needed', autospec=True) as enq:
       yield
-      enq.assert_called_with(
-          'backend-default',
-          '/internal/task/buildbucket/notify/1',
-          json.dumps({
-            'topic': 'projects/example/topic/buildbucket',
-            'message': {
-              'build_id': '1',
-              'user_data': 'hello',
-            },
-            'attrs': {
-              'build_id': '1',
-              'auth_token': 'secret',
-            },
-          }, sort_keys=True),
-          model.BUILD_TIMEOUT.total_seconds())
+      self.assertTrue(enq.called)
 
   def test_start_creates_notification_task(self):
     self.lease()
@@ -1155,7 +1126,6 @@ class BuildBucketServiceTest(testing.AppengineTestCase):
     self.test_build.result = model.BuildResult.CANCELED
     self.test_build.cancelation_reason = (
       model.CancelationReason.CANCELED_EXPLICITLY)
-    self.test_build.complete_time = utils.utcnow()
     self.test_build.put()
 
     new_expiration_date = utils.utcnow() + datetime.timedelta(minutes=1)
@@ -1217,7 +1187,6 @@ class BuildBucketServiceTest(testing.AppengineTestCase):
     self.test_build.status = model.BuildStatus.COMPLETED
     self.test_build.result = model.BuildResult.CANCELED
     self.test_build.cancelation_reason = model.CancelationReason.TIMEOUT
-    self.test_build.complete_time = utils.utcnow()
     self.test_build.put()
     with self.assertRaises(errors.BuildIsCompletedError):
       service.succeed(self.test_build.key.id(), 42)
@@ -1290,7 +1259,6 @@ class BuildBucketServiceTest(testing.AppengineTestCase):
   def test_completed_builds_are_not_reset(self):
     self.test_build.status = model.BuildStatus.COMPLETED
     self.test_build.result = model.BuildResult.SUCCESS
-    self.test_build.complete_time = utils.utcnow()
     self.test_build.put()
     service.reset_expired_builds()
     build = self.test_build.key.get()
@@ -1312,17 +1280,15 @@ class BuildBucketServiceTest(testing.AppengineTestCase):
   def test_delete_many_scheduled_builds(self):
     self.test_build.put()
     completed_build = model.Build(
-        bucket=self.test_build.bucket,
-        status=model.BuildStatus.COMPLETED,
-        result=model.BuildResult.SUCCESS,
-        create_time=utils.utcnow(),
-        complete_time=utils.utcnow() + datetime.timedelta(seconds=1),
+      bucket=self.test_build.bucket,
+      status=model.BuildStatus.COMPLETED,
+      result=model.BuildResult.SUCCESS,
     )
     completed_build.put()
     self.assertIsNotNone(self.test_build.key.get())
     self.assertIsNotNone(completed_build.key.get())
     service._task_delete_many_builds(
-        self.test_build.bucket, model.BuildStatus.SCHEDULED)
+      self.test_build.bucket, model.BuildStatus.SCHEDULED)
     self.assertIsNone(self.test_build.key.get())
     self.assertIsNotNone(completed_build.key.get())
 
@@ -1330,24 +1296,20 @@ class BuildBucketServiceTest(testing.AppengineTestCase):
     self.test_build.put()
 
     started_build = model.Build(
-        bucket=self.test_build.bucket,
-        status=model.BuildStatus.STARTED,
-        create_time=utils.utcnow(),
-        start_time=utils.utcnow(),
+      bucket=self.test_build.bucket,
+      status=model.BuildStatus.STARTED,
     )
     started_build.put()
 
     completed_build = model.Build(
-        bucket=self.test_build.bucket,
-        status=model.BuildStatus.COMPLETED,
-        result=model.BuildResult.SUCCESS,
-        create_time=utils.utcnow(),
-        complete_time=utils.utcnow(),
+      bucket=self.test_build.bucket,
+      status=model.BuildStatus.COMPLETED,
+      result=model.BuildResult.SUCCESS,
     )
     completed_build.put()
 
     service._task_delete_many_builds(
-        self.test_build.bucket, model.BuildStatus.STARTED)
+      self.test_build.bucket, model.BuildStatus.STARTED)
     self.assertIsNotNone(self.test_build.key.get())
     self.assertIsNone(started_build.key.get())
     self.assertIsNotNone(completed_build.key.get())
@@ -1357,11 +1319,11 @@ class BuildBucketServiceTest(testing.AppengineTestCase):
     self.test_build.put()
 
     service._task_delete_many_builds(
-        self.test_build.bucket, model.BuildStatus.SCHEDULED, tags=['tag:0'])
+      self.test_build.bucket, model.BuildStatus.SCHEDULED, tags=['tag:0'])
     self.assertIsNotNone(self.test_build.key.get())
 
     service._task_delete_many_builds(
-        self.test_build.bucket, model.BuildStatus.SCHEDULED, tags=['tag:1'])
+      self.test_build.bucket, model.BuildStatus.SCHEDULED, tags=['tag:1'])
     self.assertIsNone(self.test_build.key.get())
 
   def test_delete_many_builds_created_by(self):
@@ -1371,8 +1333,8 @@ class BuildBucketServiceTest(testing.AppengineTestCase):
     other_build.put()
 
     service._task_delete_many_builds(
-        self.test_build.bucket, model.BuildStatus.SCHEDULED,
-        created_by='nodir@google.com')
+      self.test_build.bucket, model.BuildStatus.SCHEDULED,
+      created_by='nodir@google.com')
     self.assertIsNone(self.test_build.key.get())
     self.assertIsNotNone(other_build.key.get())
 
@@ -1380,16 +1342,16 @@ class BuildBucketServiceTest(testing.AppengineTestCase):
     self.mock_cannot(acl.Action.DELETE_SCHEDULED_BUILDS)
     with self.assertRaises(auth.AuthorizationError):
       service.delete_many_builds(
-          self.test_build.bucket, model.BuildStatus.SCHEDULED)
+        self.test_build.bucket, model.BuildStatus.SCHEDULED)
 
   def test_delete_many_builds_schedule_task(self):
     service.delete_many_builds(
-        self.test_build.bucket, model.BuildStatus.SCHEDULED)
+      self.test_build.bucket, model.BuildStatus.SCHEDULED)
 
   def test_delete_many_completed_builds(self):
     with self.assertRaises(errors.InvalidInputError):
       service.delete_many_builds(
-          self.test_build.bucket, model.BuildStatus.COMPLETED)
+        self.test_build.bucket, model.BuildStatus.COMPLETED)
 
   ###########################  LONGEST_PENDING_TIME ############################
 

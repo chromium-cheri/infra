@@ -19,6 +19,14 @@ from waterfall.test import wf_testcase
 
 class ScheduleFlakeTryJobPipelineTest(wf_testcase.WaterfallTestCase):
 
+  def setUp(self):
+    super(ScheduleFlakeTryJobPipelineTest, self).setUp()
+    self.mock_select = mock.patch('waterfall.swarming_util.SelectWarmCacheHost')
+    self.mock_select.start()
+
+  def tearDown(self):
+    self.mock_select.stop()
+
   def testGetBuildProperties(self):
     self.UpdateUnitTestConfigSettings(
         config_property='check_flake_settings',

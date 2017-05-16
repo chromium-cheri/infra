@@ -12,18 +12,15 @@ class WfTryBotCache(ndb.Model):
   """
   # There is no point in keeping too long a list of bots.
   MAX_RECENT_BOTS = 10
-  MAX_CACHE_TIMES = 1000
 
   # This contains a list of bot_id strings, for the bots that recently completed
-  # a build using this cache name successfully. The order of the list indicates
-  # which slaves last completed a job with the named cache, with the most recent
-  # one at the lowest index.
+  # a build using this cache name successfully. Sorted by how long ago they
+  # last completed a job with the named cache.
   recent_bots = ndb.StringProperty(indexed=False, repeated=True)
 
   # These lists of ints should track how long it takes to complete a task on
   # both cache states so that we can compute the expected time savings of using
   # a warm cache and make better decisions when resources are constrained.
-  # These are to be truncated at MAX_CACHE_TIMES entries.
   cold_cache_times = ndb.JsonProperty(indexed=False, compressed=True)
   warm_cache_times = ndb.JsonProperty(indexed=False, compressed=True)
 
@@ -58,13 +55,3 @@ class WfTryBotCache(ndb.Model):
     # Truncate to size.
     if len(self.recent_bots) > self.MAX_RECENT_BOTS:
       self.recent_bots = self.recent_bots[:self.MAX_RECENT_BOTS]
-
-  def AddCacheTime(self, t, cold=False):
-    times = self.cold_cache_times if cold else self.warm_cache_times
-    times.append(t)
-    if len(times) > self.MAX_CACHE_TIMES:
-      # Keep only the last MAX_CACHE_TIMES values.
-      if cold:
-        self.cold_cache_times = times[-self.MAX_CACHE_TIMES:]
-      else:
-        self.warm_cache_times = times[-self.MAX_CACHE_TIMES:]
