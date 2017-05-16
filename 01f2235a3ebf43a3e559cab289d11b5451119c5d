@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "c25c9883_ca7a6dd1",
+        "filename": "appengine/findit/waterfall/flake/regression_range_analysis.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-05-16T23:40:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f53128bb_92cd787d",
+      "range": {
+        "startLine": 49,
+        "startChar": 4,
+        "endLine": 49,
+        "endChar": 22
+      },
+      "revId": "01f2235a3ebf43a3e559cab289d11b5451119c5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2b6e9bb7_9fe5040f",
         "filename": "appengine/findit/waterfall/flake/regression_range_analysis.py",
         "patchSetId": 4
@@ -94,6 +118,78 @@
     },
     {
       "key": {
+        "uuid": "124163ed_49832a6b",
+        "filename": "appengine/findit/waterfall/flake/regression_range_analysis.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-05-16T23:40:59Z",
+      "side": 1,
+      "message": "The calling code will be in a pipeline which will be in the next CL",
+      "parentUuid": "f89336e2_d8f78975",
+      "range": {
+        "startLine": 53,
+        "startChar": 4,
+        "endLine": 53,
+        "endChar": 68
+      },
+      "revId": "01f2235a3ebf43a3e559cab289d11b5451119c5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fa36b41d_281d513b",
+        "filename": "appengine/findit/waterfall/flake/regression_range_analysis.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-05-16T23:40:59Z",
+      "side": 1,
+      "message": "Good catch, copy/pasted from another file. Fixed the message.",
+      "parentUuid": "a42455a6_95023ad3",
+      "range": {
+        "startLine": 53,
+        "startChar": 26,
+        "endLine": 53,
+        "endChar": 49
+      },
+      "revId": "01f2235a3ebf43a3e559cab289d11b5451119c5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f2c89b9f_da6e15bb",
+        "filename": "appengine/findit/waterfall/flake/regression_range_analysis.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-05-16T23:40:59Z",
+      "side": 1,
+      "message": "After the next CLs for starting the analysis, yes",
+      "parentUuid": "2b6e9bb7_9fe5040f",
+      "range": {
+        "startLine": 53,
+        "startChar": 10,
+        "endLine": 53,
+        "endChar": 24
+      },
+      "revId": "01f2235a3ebf43a3e559cab289d11b5451119c5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5b145e22_28faa3d7",
         "filename": "appengine/findit/waterfall/flake/regression_range_analysis.py",
         "patchSetId": 4
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "7aea70a4_b3f8d8a2",
+        "filename": "appengine/findit/waterfall/flake/regression_range_analysis.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-05-16T23:40:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5b145e22_28faa3d7",
+      "range": {
+        "startLine": 58,
+        "startChar": 54,
+        "endLine": 58,
+        "endChar": 69
+      },
+      "revId": "01f2235a3ebf43a3e559cab289d11b5451119c5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "589136c2_9246a898",
         "filename": "appengine/findit/waterfall/flake/regression_range_analysis.py",
         "patchSetId": 4
@@ -128,6 +248,30 @@
       "writtenOn": "2017-05-16T22:31:53Z",
       "side": 1,
       "message": "And also a flag of exact_match is returned, mention it as well?",
+      "range": {
+        "startLine": 59,
+        "startChar": 14,
+        "endLine": 59,
+        "endChar": 35
+      },
+      "revId": "01f2235a3ebf43a3e559cab289d11b5451119c5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "24521390_216eeb49",
+        "filename": "appengine/findit/waterfall/flake/regression_range_analysis.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-05-16T23:40:59Z",
+      "side": 1,
+      "message": "It\u0027s in the returns section",
+      "parentUuid": "589136c2_9246a898",
       "range": {
         "startLine": 59,
         "startChar": 14,
@@ -186,6 +330,30 @@
     },
     {
       "key": {
+        "uuid": "dc0f1124_71f6fc40",
+        "filename": "appengine/findit/waterfall/flake/regression_range_analysis.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-05-16T23:40:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5ea30959_f60f4dad",
+      "range": {
+        "startLine": 161,
+        "startChar": 0,
+        "endLine": 166,
+        "endChar": 35
+      },
+      "revId": "01f2235a3ebf43a3e559cab289d11b5451119c5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "74651b10_192bcb54",
         "filename": "appengine/findit/waterfall/flake/regression_range_analysis.py",
         "patchSetId": 4
@@ -197,6 +365,30 @@
       "writtenOn": "2017-05-16T22:31:53Z",
       "side": 1,
       "message": "This one should not be private, right?",
+      "range": {
+        "startLine": 218,
+        "startChar": 4,
+        "endLine": 218,
+        "endChar": 37
+      },
+      "revId": "01f2235a3ebf43a3e559cab289d11b5451119c5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c8a8741f_d5aeb828",
+        "filename": "appengine/findit/waterfall/flake/regression_range_analysis.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-05-16T23:40:59Z",
+      "side": 1,
+      "message": "This file will be also responsible for starting the pipeline, I don\u0027t expect an outside file to need this functionality.",
+      "parentUuid": "74651b10_192bcb54",
       "range": {
         "startLine": 218,
         "startChar": 4,
@@ -229,6 +421,30 @@
       "revId": "01f2235a3ebf43a3e559cab289d11b5451119c5d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8f1a5bd3_a01d9c40",
+        "filename": "appengine/findit/waterfall/flake/regression_range_analysis.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-05-16T23:40:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ba76c229_c42a767e",
+      "range": {
+        "startLine": 245,
+        "startChar": 45,
+        "endLine": 245,
+        "endChar": 53
+      },
+      "revId": "01f2235a3ebf43a3e559cab289d11b5451119c5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
