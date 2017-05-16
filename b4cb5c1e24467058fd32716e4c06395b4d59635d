@@ -1,0 +1,95 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6f65ffca_a69e1aca",
+        "filename": "go/src/infra/tools/try-recipe/cmd_edit.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-05-16T16:06:05Z",
+      "side": 1,
+      "message": "i was under impression that the primary use case is \"run a recipe with my local changes\" without overriding properties or dimensions. How long is the command line for this use case?\n\nPerhaps launch is general purpose and the use case above is rather specific and deserves its own subcommand? WDYT?",
+      "revId": "b4cb5c1e24467058fd32716e4c06395b4d59635d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ec6bf184_e15fc768",
+        "filename": "go/src/infra/tools/try-recipe/cmd_edit.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-05-16T16:06:05Z",
+      "side": 1,
+      "message": "who is the target audience of this subcommand? Why do we need this flag? \n\nThe \"-prefix-path-env\" flag is kitchen implementation detail, whereas kitchen is implementation detail of LUCI. I think it is important to draw a clear boundary: users do not use kitchen directly.\n\nSame applies to -cp. It allows modifying a system binary, e.g. version of kitchen. I don\u0027t think users should be doing that. At least it is outside of the \"try-recipe\" scope, it seems, which is \"trying a recipe with a local modification\"\n\nThe -prefix-path-env is a very specific flag. It affects kitchen behavior because kitchen modifies its own $PATH, so that it uses the git wrapper.\n\nI like other flags in this subcommand. Dimensions, Properties, ENV are concepts LUCI users can understand, they are part of LUCI API, i.e. users can specify dimensions and properties in builder configuration. ENV cannot be specified at the moment though.\n\nI am worried that users will start using this subcommand and thus start using internal API that often break.\n\nI am not sure anyone should be trying a local change to a recipe and a different prefix-path-env/package at the same time. If I was in this position, I\u0027d try a change to a recipe separately from a change to a CIPD package or -prefix-path-env, so I have a strong signal which of them caused a problem.",
+      "range": {
+        "startLine": 85,
+        "startChar": 27,
+        "endLine": 85,
+        "endChar": 43
+      },
+      "revId": "b4cb5c1e24467058fd32716e4c06395b4d59635d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d5a87791_1bc6e9cd",
+        "filename": "go/src/infra/tools/try-recipe/cmd_edit.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-05-16T16:06:05Z",
+      "side": 1,
+      "message": "not using a bundle seems to be outside of the try-recipe scope. Perhaps the scope is different from what I thought? Is try-recipe a general purpose tool to launch LUCI builds?",
+      "revId": "b4cb5c1e24467058fd32716e4c06395b4d59635d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4a6bea50_cbaae2dc",
+        "filename": "go/src/infra/tools/try-recipe/job.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 349,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-05-16T16:06:05Z",
+      "side": 1,
+      "message": "this may affect system (kitchen) behavior. Perhaps we should expose a flag -set-env or something to set the env for the recipes.py subprocess",
+      "revId": "b4cb5c1e24467058fd32716e4c06395b4d59635d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7394c250_21866085",
+        "filename": "go/src/infra/tools/try-recipe/main.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-05-16T16:06:05Z",
+      "side": 1,
+      "message": "Concerns/questions:\n1) This command line is long. I think the primary use case should be streamlined.\n2) It exposes LUCI implementation details to users by providing them direct access to the JobDefinition. I can see the value of exposing it to us, LUCI maintainers, though.\n3) The \"isolate\" name is more general than its purpose, which is to bundle a recipe. A user may confuse it with a general ability to specify arbitrary isolates. Can we rename it to \"bundle\" or something specific to recipe bundling?\n4) Given recipe bundling is optional, this is outside of the \"try a recipe with local changes\" scope. What is the try-recipe scope?\n5) From the perspective of a build scheduler or builder owner, Swarming is implementation detail of LUCI. Those users interact with Buildbucket. Even in the DM world, they won\u0027t interact with Swarming directly, so they won\u0027t deal with task ids. Why do we need get-swarm?\n\nWe could solve all these problems by providing a high-level subcommand that addresses the try-recipe purpose, which (I thnik) is to try a recipe with local modifications. Something like\n\ntry-recipe builder -env CHROME_HEADLESS\u003d1 -d os\u003dUbuntu123 -rp recipe_engine\u003d/path/to/recipe_engine luci.infra.try:linux_chromium_rel_ng\n\n(rp stands for recipe package.)\n\nI think we should collapse -B and -builder flags into one. One cannot be used without another. WDYT?",
+      "revId": "b4cb5c1e24467058fd32716e4c06395b4d59635d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
