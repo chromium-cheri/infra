@@ -16,6 +16,52 @@
       "revId": "4fd2a24be6333ca799cf07e27294a9e11888e34e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bdc65f58_0524d0c1",
+        "filename": "appengine/findit/waterfall/create_revert_cl_pipeline.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-05-16T21:34:34Z",
+      "side": 1,
+      "message": "as discussed in person, it is not obvious that this is to determine whether we could move on with the revert process or bail out. Two alternatives here:\n* refactor _UpdateCulprit into two functions: one dedicated for this decision, the other for general updating\n* add clear comments and docstring, and maybe find a better name for the function if possible",
+      "range": {
+        "startLine": 103,
+        "startChar": 2,
+        "endLine": 108,
+        "endChar": 24
+      },
+      "revId": "4fd2a24be6333ca799cf07e27294a9e11888e34e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ced17f79_793ec50d",
+        "filename": "appengine/findit/waterfall/create_revert_cl_pipeline.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-05-16T21:34:34Z",
+      "side": 1,
+      "message": "use the pipeline id to safe guard here as well. Otherwise this could be set by one analysis while another one is working on the revert.",
+      "range": {
+        "startLine": 244,
+        "startChar": 6,
+        "endLine": 244,
+        "endChar": 42
+      },
+      "revId": "4fd2a24be6333ca799cf07e27294a9e11888e34e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
