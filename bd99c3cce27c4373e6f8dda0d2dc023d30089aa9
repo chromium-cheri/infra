@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9545dee8_5d7d6775",
+        "filename": "appengine/findit/waterfall/create_revert_cl_pipeline.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-05-16T20:12:45Z",
+      "side": 1,
+      "message": "Read and Set should be in the same transaction.",
+      "range": {
+        "startLine": 96,
+        "startChar": 2,
+        "endLine": 105,
+        "endChar": 51
+      },
+      "revId": "bd99c3cce27c4373e6f8dda0d2dc023d30089aa9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
