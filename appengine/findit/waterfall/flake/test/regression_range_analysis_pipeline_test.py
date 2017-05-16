@@ -1,0 +1,236 @@
+# Copyright 2017 The Chromium Authors. All rights reserved.
+# Use of this source code is governed by a BSD-style license that can be
+# found in the LICENSE file.
+
+import mock
+
+from model.flake.master_flake_analysis import DataPoint
+from model.flake.master_flake_analysis import MasterFlakeAnalysis
+from waterfall import build_util
+from waterfall import buildbot
+from waterfall.build_info import BuildInfo
+from waterfall.flake import regression_range_analysis_pipeline
+from waterfall.flake.regression_range_analysis_pipeline import (
+    _CommitPositionRange)
+from waterfall.test import wf_testcase
+
+
+class RegressionRangeAnalysisTest(wf_testcase.WaterfallTestCase):
+
+  def testGetRelativeNearestBuildNumber(self):
+    builds_to_commits = {
+        1: _CommitPositionRange(11, 20),
+        2: _CommitPositionRange(21, 30),
+        4: _CommitPositionRange(41, 50),
+        7: _CommitPositionRange(71, 80),
+        11: _CommitPositionRange(111, 120)
+    }
+
+    self.assertEqual(
+        (1, True),
+        regression_range_analysis_pipeline._GetRelativeNearestBuildNumber(
+            builds_to_commits, 11))
+    self.assertEqual(
+        (1, True),
+        regression_range_analysis_pipeline._GetRelativeNearestBuildNumber(
+            builds_to_commits, 20))
+    self.assertEqual(
+        (2, True),
+        regression_range_analysis_pipeline._GetRelativeNearestBuildNumber(
+            builds_to_commits, 25))
+    self.assertEqual(
+        (4, False),
+        regression_range_analysis_pipeline._GetRelativeNearestBuildNumber(
+            builds_to_commits, 40))
+    self.assertEqual(
+        (2, False),
+        regression_range_analysis_pipeline._GetRelativeNearestBuildNumber(
+            builds_to_commits, 31))
+    self.assertEqual(
+        (7, False),
+        regression_range_analysis_pipeline._GetRelativeNearestBuildNumber(
+            builds_to_commits, 70))
+    self.assertEqual(
+        (1, False),
+        regression_range_analysis_pipeline._GetRelativeNearestBuildNumber(
+            builds_to_commits, 1))
+    self.assertEqual(
+        (11, False),
+        regression_range_analysis_pipeline._GetRelativeNearestBuildNumber(
+            builds_to_commits, 1000))
+    self.assertEqual(
+        (None, False),
+        regression_range_analysis_pipeline._GetRelativeNearestBuildNumber(
+            {}, 1))
+
+  def testBuildNumberToCommitPositionsDict(self):
+    data_point_0 = DataPoint()
+    data_point_0.build_number = 0
+    data_point_0.commit_position = 0
+
+    data_point_1 = DataPoint()
+    data_point_1.build_number = 1
+    data_point_1.commit_position = 20
+    data_point_1.previous_build_commit_position = 10
+
+    data_point_2 = DataPoint()
+    data_point_2.build_number = 2
+    data_point_2.commit_position = 30
+    data_point_2.previous_build_commit_position = 20
+
+    data_point_4 = DataPoint()
+    data_point_4.build_number = 4
+    data_point_4.commit_position = 50
+    data_point_4.previous_build_commit_position = 40
+
+    data_points = [data_point_1, data_point_4, data_point_2, DataPoint(),
+                   data_point_0]
+
+    expected_dict = {
+        1: _CommitPositionRange(11, 20),
+        2: _CommitPositionRange(21, 30),
+        4: _CommitPositionRange(41, 50),
+    }
+
+    builds_to_commits = (
+        regression_range_analysis_pipeline._BuildNumbersToCommitPositionsDict(
+            data_points))
+
+    for build_number in builds_to_commits.iterkeys():
+      self.assertEqual(
+          expected_dict[build_number].ToDict(),
+          builds_to_commits[build_number].ToDict())
+
+  @mock.patch.object(build_util, 'GetBuildInfo')
+  def testGetBuildCommitPosition(self, mocked_fn):
+    build_info = BuildInfo('m', 'b', 123)
+    build_info.commit_position = 100
+    mocked_fn.return_value = build_info
+
+    self.assertEqual(
+        100,
+        regression_range_analysis_pipeline._GetBuildCommitPosition(
+            'm', 'b', 123))
+
+  @mock.patch.object(buildbot, 'GetRecentCompletedBuilds', return_value=[10, 9])
+  def testGetLatestBuildNumber(self, _):
+    self.assertEqual(
+        10,
+        regression_range_analysis_pipeline._GetLatestBuildNumber('m', 'b'))
+
+  def _MockedGetBuildCommitPosition(self, *_):
+    def MockedGetBuildCommitPosition(*args):
+      build_number = args[-1]
+      builds_to_commits = {
+          0: 10,
+          1: 20,
+          2: 30,
+          3: 40,
+          4: 50,
+          5: 60,
+          6: 70,
+      }
+      return builds_to_commits.get(build_number)
+    self.mock(regression_range_analysis_pipeline, '_GetBuildCommitPosition',
+              MockedGetBuildCommitPosition)
+
+  @mock.patch.object(regression_range_analysis_pipeline,
+                     '_GetLatestBuildNumber', return_value=6)
+  def testGetNearestBuildNumber(self, _):
+    self._MockedGetBuildCommitPosition('m', 'b', 9)
+
+    # Test exact match.
+    self.assertEqual(
+        2,
+        regression_range_analysis_pipeline._GetNearestBuildNumber(
+            'm', 'b', 0, 2, 30))
+
+    # Test search forward.
+    self.assertEqual(
+        3,
+        regression_range_analysis_pipeline._GetNearestBuildNumber(
+            'm', 'b', 0, 0, 35))
+
+    # Test search forward with coming back.
+    self.assertEqual(
+        4,
+        regression_range_analysis_pipeline._GetNearestBuildNumber(
+            'm', 'b', 0, 0, 45))
+
+    # Test search forward with coming back to an exact match.
+    self.assertEqual(
+        5,
+        regression_range_analysis_pipeline._GetNearestBuildNumber(
+            'm', 'b', 0, 0, 60))
+
+    # Test upper bound.
+    self.assertEqual(
+        6,
+        regression_range_analysis_pipeline._GetNearestBuildNumber(
+            'm', 'b', 0, 0, 1000))
+
+    # Test lower bound.
+    self.assertEqual(
+        0,
+        regression_range_analysis_pipeline._GetNearestBuildNumber(
+            'm', 'b', 0, 6, 1))
+
+    # Test search backard.
+    self.assertEqual(
+        4,
+        regression_range_analysis_pipeline._GetNearestBuildNumber(
+            'm', 'b', 0, 6, 45))
+
+    # Test search backward to an exact match.
+    self.assertEqual(
+        4,
+        regression_range_analysis_pipeline._GetNearestBuildNumber(
+            'm', 'b', 0, 6, 50))
+
+    # Test searching backward with coming back.
+    self.assertEqual(
+        3,
+        regression_range_analysis_pipeline._GetNearestBuildNumber(
+            'm', 'b', 0, 6, 35))
+
+    # Test searching from using fallback build.
+    self.assertEqual(
+        3,
+        regression_range_analysis_pipeline._GetNearestBuildNumber(
+            'm', 'b', 0, None, 35))
+
+  @mock.patch.object(regression_range_analysis_pipeline,
+                     '_GetLatestBuildNumber', return_value=6)
+  def testGetEarliestBuildNumberFromRelativeBuildNumber(self, _):
+    self._MockedGetBuildCommitPosition('m', 'b', 9)
+    data_point_1 = DataPoint()
+    data_point_1.build_number = 1
+    data_point_1.commit_position = 20
+    data_point_1.previous_build_commit_position = 10
+
+    data_point_2 = DataPoint()
+    data_point_2.build_number = 2
+    data_point_2.commit_position = 30
+    data_point_2.previous_build_commit_position = 20
+
+    data_point_4 = DataPoint()
+    data_point_4.build_number = 4
+    data_point_4.commit_position = 50
+    data_point_4.previous_build_commit_position = 40
+
+    analysis = MasterFlakeAnalysis.Create('m', 'b', 123, 's', 't')
+    analysis.data_points = [data_point_1, data_point_2, data_point_4]
+
+    self.assertEqual(
+        6,
+        regression_range_analysis_pipeline._GetEarliestContainingBuildNumber(
+            100, analysis))
+
+  @mock.patch.object(regression_range_analysis_pipeline,
+                     '_GetRelativeNearestBuildNumber',
+                     return_value=(3, True))
+  def testGetEarliestBuildNumberExactMatch(self, _):
+    self.assertEqual(
+        3,
+        regression_range_analysis_pipeline._GetEarliestContainingBuildNumber(
+            100, MasterFlakeAnalysis.Create('m', 'b', 123, 's', 't')))
