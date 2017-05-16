@@ -62,6 +62,10 @@ class BaseSuspectedCL(ndb.Model):
   # The reason why creating revert is skipped.
   skip_revert_reason = ndb.StringProperty(indexed=False)
 
+  # Id of the pipeline that reverts the culprit.
+  # This value should be None all the time except during the reverting.
+  revert_pipeline_id = ndb.StringProperty(indexed=False)
+
   @property
   def revert_cl_url(self):
     return self.revert_cl.revert_cl_url if self.revert_cl else None
