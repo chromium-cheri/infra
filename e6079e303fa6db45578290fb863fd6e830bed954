@@ -16,6 +16,24 @@
       "revId": "e6079e303fa6db45578290fb863fd6e830bed954",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ec96e226_38ed43d9",
+        "filename": "appengine/findit/model/base_triaged_model.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-05-16T20:27:08Z",
+      "side": 1,
+      "message": "The default value is set only when the model is created. Upon creation, there is no triage record yet. That is equivalent to obscured.",
+      "parentUuid": "2adbfb67_55b0fca4",
+      "revId": "e6079e303fa6db45578290fb863fd6e830bed954",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
