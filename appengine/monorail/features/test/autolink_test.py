@@ -414,14 +414,15 @@ def _Issue(project_name, local_id, summary, status):
 class TrackerAutolinkTest(unittest.TestCase):
 
   COMMENT_TEXT = (
-    'This relates to issue 1, issue #2, and issue3 \n'
-    'as well as bug 4, bug #5, and bug6 \n'
+    'This relates to issue 1, issue #2, and issue #3 \n'
+    'as well as bug 4, bug #5, and bug=6 \n'
     'with issue other-project:12 and issue other-project#13. \n'
     'Watch out for issues 21, 22, and 23 with oxford comma. \n'
     'And also bugs 31, 32 and 33 with no oxford comma.\n'
     'Here comes crbug.com/123 and crbug.com/monorail/456.\n'
     'We do not match when an issue\n'
-    '999. Is split across lines.'
+    '999. Is split across lines.  And, we do not match\n'
+    'issue888 or https://bugs.python.org/issue28341.'
     )
 
   def testExtractProjectAndIssueIdNormal(self):
@@ -521,9 +522,9 @@ class TrackerAutolinkTest(unittest.TestCase):
     self.assertEquals('a', result[0].tag)
 
     result = self.DoReplaceIssueRef(
-        ', and issue3 ', default_project_name='proj')
+        ', and issue 3 ', default_project_name='proj')
     self.assertEquals(None, result[0].href)  # There is no issue 3
-    self.assertEquals('issue3', result[0].content)
+    self.assertEquals('issue 3', result[0].content)
 
     result = self.DoReplaceIssueRef(
         'as well as bug 4', default_project_name='proj')
@@ -536,9 +537,9 @@ class TrackerAutolinkTest(unittest.TestCase):
     self.assertEquals(' bug #5 ', result[0].content)
 
     result = self.DoReplaceIssueRef(
-        'and bug6', default_project_name='proj')
+        'and bug 6', default_project_name='proj')
     self.assertEquals('/p/proj/issues/detail?id=6', result[0].href)
-    self.assertEquals('bug6', result[0].content)
+    self.assertEquals('bug 6', result[0].content)
 
     result = self.DoReplaceIssueRef(
         'with issue other-project:12', default_project_name='proj')

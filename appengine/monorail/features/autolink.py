@@ -188,11 +188,12 @@ def _GetRevisionURLFormat(project):
 # Matches "issue " when "issue" is not part of a larger word, or
 # "issue #", or just a "#" when it is preceeded by a space.
 _ISSUE_REF_RE = re.compile(r"""
-    (?P<prefix>\b(issues?|bugs?)[ \t]*(:|=)?)
-    ([ \t]*(?P<project_name>\b[-a-z0-9]+[:\#])?
+    (?P<prefix>\b(issues?|bugs?)
+    (([ \t]*(:|=)[ \t]*)|[ \t]))
+    ((?P<project_name>\b[-a-z0-9]+[:\#])?
      (?P<number_sign>\#?)
      (?P<local_id>\d+)\b
-     (,?[ \t]*(and|or)?)?)+""", re.IGNORECASE | re.VERBOSE)
+     (,?[ \t]*(and|or)?[ \t]+)?)+""", re.IGNORECASE | re.VERBOSE)
 
 # This is for chromium.org's crbug.com shorthand domain.
 _CRBUG_REF_RE = re.compile(r"""
