@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9223b3ab_2cb6c5c8",
+        "filename": "appengine/findit/waterfall/flake/regression_range_analysis_pipeline.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-05-17T23:30:36Z",
+      "side": 1,
+      "message": "maybe just me, but I found it still a bit hard to follow.\n\nCan we use upper_bound / lower_bound or the like if possible?",
+      "range": {
+        "startLine": 122,
+        "startChar": 4,
+        "endLine": 122,
+        "endChar": 26
+      },
+      "revId": "de58fe89aa65414a1bb4d4a4b2c910b71dfcb140",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "05ffcd0d_42b19947",
+        "filename": "appengine/findit/waterfall/flake/regression_range_analysis_pipeline.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-05-17T23:30:36Z",
+      "side": 1,
+      "message": "what if the candidate_build_number \u003d\u003d ceiling and the commit position is still after this one? How do we handle that in the upper layer of code?",
+      "range": {
+        "startLine": 177,
+        "startChar": 10,
+        "endLine": 177,
+        "endChar": 32
+      },
+      "revId": "de58fe89aa65414a1bb4d4a4b2c910b71dfcb140",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a1edec67_d560b650",
+        "filename": "appengine/findit/waterfall/flake/regression_range_analysis_pipeline.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-05-17T23:30:36Z",
+      "side": 1,
+      "message": "We already have the ceiling based on the while loop above at #163, why this could still happen?",
+      "range": {
+        "startLine": 186,
+        "startChar": 10,
+        "endLine": 186,
+        "endChar": 45
+      },
+      "revId": "de58fe89aa65414a1bb4d4a4b2c910b71dfcb140",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "019e9d0f_511c45d4",
+        "filename": "appengine/findit/waterfall/flake/regression_range_analysis_pipeline.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-05-17T23:30:36Z",
+      "side": 1,
+      "message": "What if the commit position is even before build number 0? How do we handle that in upper layer?",
+      "range": {
+        "startLine": 203,
+        "startChar": 33,
+        "endLine": 203,
+        "endChar": 34
+      },
+      "revId": "de58fe89aa65414a1bb4d4a4b2c910b71dfcb140",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
