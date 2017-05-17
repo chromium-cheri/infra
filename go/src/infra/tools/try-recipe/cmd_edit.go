@@ -8,7 +8,7 @@ import (
 	"encoding/json"
 	"flag"
 	"os"
-	"sync/atomic"
+	"sync"
 	"time"
 
 	"golang.org/x/net/context"
@@ -78,21 +78,31 @@ func (e *editFlags) register(fs *flag.FlagSet) {
 }
 
 func (e *editFlags) Edit(jd *JobDefinition) (*JobDefinition, error) {
-	return jd.Edit(e.dimensions, e.properties, e.environment, e.recipeIsolate)
+	ejd := jd.Edit()
+	ejd.RecipeSource(e.recipeIsolate)
+	ejd.Dimensions(e.dimensions)
+	ejd.Properties(e.properties)
+	ejd.Env(e.environment)
+	return ejd.Finalize()
 }
 
 func decodeJobDefinition(ctx context.Context) (*JobDefinition, error) {
-	done := uint32(0)
+	done := false
+	l := &sync.Mutex{}
 	go func() {
 		time.Sleep(time.Second)
-		if atomic.LoadUint32(&done) == 0 {
+		l.Lock()
+		defer l.Unlock()
+		if !done {
 			logging.Warningf(ctx, "waiting for JobDefinition on stdin...")
 		}
 	}()
 
 	jd := &JobDefinition{}
 	err := json.NewDecoder(os.Stdin).Decode(jd)
-	atomic.StoreUint32(&done, 1)
+	l.Lock()
+	done = true
+	l.Unlock()
 	return jd, errors.Annotate(err).Reason("decoding JobDefinition").Err()
 }
 

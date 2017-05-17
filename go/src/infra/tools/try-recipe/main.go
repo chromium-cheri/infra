@@ -61,7 +61,7 @@ same JobDefinition JSON document. At any stage in the pipeline, you may,
 of course, hand-edit the JobDefinition.
 
 Example:
-  try-recipe get-builder bucket_name:builder_name | \
+	try-recipe get-builder bucket_name:builder_name | \
     try-recipe edit -env CHROME_HEADLESS=1 | \
     try-recipe isolate -O recipe_engine=/path/to/recipe_engine | \
     try-recipe launch
