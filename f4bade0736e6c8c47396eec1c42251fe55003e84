@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bcdd4892_4551ce77",
+        "filename": "go/src/infra/tools/try-recipe/cmd_edit.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-05-17T04:15:40Z",
+      "side": 1,
+      "message": "it may be simpler to use something in sync/atomic, e.g. StoreInt32 and LoadInt32",
+      "revId": "f4bade0736e6c8c47396eec1c42251fe55003e84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f0985437_6b03d742",
+        "filename": "go/src/infra/tools/try-recipe/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-05-17T04:15:40Z",
+      "side": 1,
+      "message": "tab detected",
+      "range": {
+        "startLine": 64,
+        "startChar": 0,
+        "endLine": 64,
+        "endChar": 1
+      },
+      "revId": "f4bade0736e6c8c47396eec1c42251fe55003e84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
