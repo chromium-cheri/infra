@@ -1,0 +1,163 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2ddb19b1_923400aa",
+        "filename": "go/src/infra/tools/try-recipe/cmd_edit.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-05-17T05:05:27Z",
+      "side": 1,
+      "message": "i thought the plan is to implement these two in edit-system?",
+      "revId": "4bf0046dce5af780cf0c12c1f540af8316a041dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ec2decf4_885871cc",
+        "filename": "go/src/infra/tools/try-recipe/job.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-05-17T05:05:27Z",
+      "side": 1,
+      "message": "these 2 constants are very easy to confuse with variables that have actual values. Maybe prefix them with \"param\" or something",
+      "revId": "4bf0046dce5af780cf0c12c1f540af8316a041dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "97165912_24dbebf2",
+        "filename": "go/src/infra/tools/try-recipe/job.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-05-17T05:05:27Z",
+      "side": 1,
+      "message": "maybe add a comment that this code will need to be updated if/when swarmbucket starts to pass properties via a file",
+      "revId": "4bf0046dce5af780cf0c12c1f540af8316a041dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aace09d2_0bac7923",
+        "filename": "go/src/infra/tools/try-recipe/job.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-05-17T05:05:27Z",
+      "side": 1,
+      "message": "wait, i am not sure how this is supposed to work. Latest version of kitchen expects -logdog-annotation-url to be constant and will not try to expand these parameters. I assume ${swarming_hostname} is expanded by try-recipe, but kitchen won\u0027t expand ${swarming_run_id}.\n\nWe could use something like \"try-recipe/user/\u003cvalue of $USER\u003e/\u003cmaybe bucket/builder\u003e/\u003cuuid\u003e\"",
+      "revId": "4bf0046dce5af780cf0c12c1f540af8316a041dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "094dd91d_3eb66f99",
+        "filename": "go/src/infra/tools/try-recipe/job.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-05-17T05:05:27Z",
+      "side": 1,
+      "message": "nit: logLocation",
+      "range": {
+        "startLine": 126,
+        "startChar": 3,
+        "endLine": 126,
+        "endChar": 17
+      },
+      "revId": "4bf0046dce5af780cf0c12c1f540af8316a041dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fa1150f9_62e7bc83",
+        "filename": "go/src/infra/tools/try-recipe/job.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-05-17T05:05:27Z",
+      "side": 1,
+      "message": "this code is not reachable. split should happen before toProcess[arg]",
+      "revId": "4bf0046dce5af780cf0c12c1f540af8316a041dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fabb38e9_6fdfcae4",
+        "filename": "go/src/infra/tools/try-recipe/job.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 306,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-05-17T05:05:27Z",
+      "side": 1,
+      "message": "nit: swap updates and slc, because Go",
+      "revId": "4bf0046dce5af780cf0c12c1f540af8316a041dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f8f923da_395aa530",
+        "filename": "go/src/infra/tools/try-recipe/job.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 333,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-05-17T05:05:27Z",
+      "side": 1,
+      "message": "this is the only call to add and vers\u003d\u003d\u003d\"\"\nsomething is not right",
+      "revId": "4bf0046dce5af780cf0c12c1f540af8316a041dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b50d3644_7c56eb23",
+        "filename": "go/src/infra/tools/try-recipe/job.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 382,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-05-17T05:05:27Z",
+      "side": 1,
+      "message": "all the indexes shift after this, don\u0027t they\n\nanyway, this is complex. Can we stupidly reconstruct the entire slice from beginning?\n\ncutted :\u003d []\nfor x in paths:\n  if x !\u003d exclude:\n    cutted +\u003d x\n\nyou can do it after the outer loop too. In that case the if condition is going to be `x in exclude`",
+      "revId": "4bf0046dce5af780cf0c12c1f540af8316a041dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
