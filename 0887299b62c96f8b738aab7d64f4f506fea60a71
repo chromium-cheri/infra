@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9b8644bf_7c7d56a2",
+        "filename": "go/src/infra/appengine/luci-migration/common/common.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-05-17T00:26:55Z",
+      "side": 1,
+      "message": "Want to have this also return true if info.IsDevAppServer(c)?",
+      "range": {
+        "startLine": 13,
+        "startChar": 1,
+        "endLine": 13,
+        "endChar": 7
+      },
+      "revId": "0887299b62c96f8b738aab7d64f4f506fea60a71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
