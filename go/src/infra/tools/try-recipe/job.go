@@ -78,10 +78,6 @@ type JobDefinition struct {
 
 	PrefixPathEnvs []string `json:"prefix_path_envs"`
 
-	// TODO(iannucci):
-	// this should really be a swarming.SwarmingRpcsNewTaskRequest, but the way
-	// that buildbucket sends it is incompatible with the go endpoints generated
-	// struct. Hooray...  *rollseyes*.
 	SwarmingTask *swarming.SwarmingRpcsNewTaskRequest `json:"swarming_task"`
 }
 
