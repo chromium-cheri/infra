@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4a397a6c_27f87493",
+        "filename": "go/src/infra/tools/try-recipe/cmd_get_swarm.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-05-17T06:38:28Z",
+      "side": 1,
+      "message": "why LongDesc says Obtains and ShortDesc says obtain (without s)?",
+      "range": {
+        "startLine": 28,
+        "startChar": 14,
+        "endLine": 28,
+        "endChar": 21
+      },
+      "revId": "9239c0a43d573405233cd232c8ba96e1fe821910",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c4fd5ac0_be6c53d1",
+        "filename": "go/src/infra/tools/try-recipe/cmd_get_swarm.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-05-17T06:38:28Z",
+      "side": 1,
+      "message": "produces\n\nsame in get-builder",
+      "range": {
+        "startLine": 28,
+        "startChar": 60,
+        "endLine": 28,
+        "endChar": 67
+      },
+      "revId": "9239c0a43d573405233cd232c8ba96e1fe821910",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cedbb8ab_97c6acd4",
+        "filename": "go/src/infra/tools/try-recipe/cmd_get_swarm.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-05-17T06:38:28Z",
+      "side": 1,
+      "message": "we probably don\u0027t want PubSub here, otherwise someone will be unexpectedly notified, such as buildbucket",
+      "revId": "9239c0a43d573405233cd232c8ba96e1fe821910",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
