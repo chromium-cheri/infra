@@ -107,29 +107,28 @@ func (c *cmdIsolate) Run(a subcommands.Application, args []string, env subcomman
 	defer os.RemoveAll(bundlePath)
 	logging.Infof(ctx, "bundling recipes: done")
 
-	err = editMode(ctx, func(jd *JobDefinition) (*JobDefinition, error) {
-		_, swarm, err := newSwarmClient(ctx, authOpts, jd.SwarmingServer)
+	err = editMode(ctx, func(jd *JobDefinition) error {
+		_, swarm, err := newSwarmClient(ctx, authOpts, jd.SwarmingHostname)
 		if err != nil {
-			return nil, err
+			return err
 		}
 
 		isoFlags, err := getIsolatedFlags(swarm)
 		if err != nil {
-			return nil, err
+			return err
 		}
 
 		logging.Infof(ctx, "isolating recipes")
 
 		hash, err := isolate(ctx, bundlePath, isoFlags, authOpts)
 		if err != nil {
-			return nil, err
+			return err
 		}
 
-		ret := &(*jd)
-		ret.U.RecipeProdSource = nil
-		ret.U.RecipeIsolatedSource = &RecipeIsolatedSource{string(hash)}
+		jd.U.RecipeProdSource = nil
+		jd.U.RecipeIsolatedSource = &RecipeIsolatedSource{string(hash)}
 		logging.Infof(ctx, "isolating recipes: done")
-		return ret, nil
+		return nil
 	})
 	if err != nil {
 		logging.WithError(err).Errorf(ctx, "fatal")
