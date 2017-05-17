@@ -344,6 +344,24 @@
       "revId": "4bf0046dce5af780cf0c12c1f540af8316a041dd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9945582e_dc0d4649",
+        "filename": "go/src/infra/tools/try-recipe/job.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 382,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-05-17T06:32:01Z",
+      "side": 1,
+      "message": "the pattern is fine to run for the first i, but for  subsequent i\u0027s it would work incorrectly because it would be cutting off something else. At least reverse the loop, so cutting greater indexes first.\n\nbtw, why do you need two loops? \n\nfor i :\u003d len(ejd.jd.PrefixPathEnvs) - 1; i \u003e\u003d 0; i-- {\n  if ejd.jd.PrefixPathEnvs[i] \u003d\u003d v[1:] {\n    ejd.jd.PrefixPathEnvs \u003d append(ejd.jd.PrefixPathEnvs[:i], ejd.jd.PrefixPathEnvs[i+1:]...)\n  }\n}",
+      "parentUuid": "a14cfa41_1def64db",
+      "revId": "4bf0046dce5af780cf0c12c1f540af8316a041dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
