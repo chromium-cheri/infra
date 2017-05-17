@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "837b85c8_c1f3b183",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/elements/som-annotations/som-annotations.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 456,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2017-05-17T18:33:03Z",
+      "side": 1,
+      "message": "rm these and below?",
+      "revId": "c1a0ca4b1cdb68db7933342c9c73ab9e143002a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9194cd9a_6bd94e41",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/elements/som-drawer/som-drawer.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2017-05-17T18:33:03Z",
+      "side": 1,
+      "message": "does target.$$(.toggle-icon\u0027) work, or is target not a polymer element?",
+      "revId": "c1a0ca4b1cdb68db7933342c9c73ab9e143002a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
