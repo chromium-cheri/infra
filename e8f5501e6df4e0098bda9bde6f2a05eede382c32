@@ -22,6 +22,30 @@
       "revId": "e8f5501e6df4e0098bda9bde6f2a05eede382c32",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ffb76b9b_e1f85ea7",
+        "filename": "go/src/infra/appengine/dashboard/frontend/static/icons.css",
+        "patchSetId": 4
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1167775
+      },
+      "writtenOn": "2017-05-17T20:27:56Z",
+      "side": 1,
+      "message": "yes, more aligned with text now. Added",
+      "parentUuid": "473498cb_25ea480b",
+      "range": {
+        "startLine": 5,
+        "startChar": 2,
+        "endLine": 5,
+        "endChar": 14
+      },
+      "revId": "e8f5501e6df4e0098bda9bde6f2a05eede382c32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
