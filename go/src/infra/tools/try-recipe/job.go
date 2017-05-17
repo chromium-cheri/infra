@@ -6,7 +6,6 @@ package main
 
 import (
 	"encoding/json"
-	"net/url"
 	"strings"
 
 	"golang.org/x/net/context"
@@ -18,8 +17,6 @@ import (
 	logdog_types "github.com/luci/luci-go/logdog/common/types"
 )
 
-const recipePropertiesJSON = "$RECIPE_PROPERTIES_JSON"
-const recipeName = "$RECIPE_NAME"
 const recipeCheckoutDir = "recipe-checkout-dir"
 
 // RecipeIsolatedSource instructs the JobDefinition to obtain its recipe from an
@@ -29,14 +26,26 @@ type RecipeIsolatedSource struct {
 }
 
 // AddToTask adjusts the swarming task to include the isolated recipe source.
-func (r *RecipeIsolatedSource) AddToTask(tsk *swarming.SwarmingRpcsNewTaskRequest) {
+func (r *RecipeIsolatedSource) AddToTask(ctx context.Context, arc *archiver.Archiver, tsk *swarming.SwarmingRpcsNewTaskRequest) error {
 	if r == nil {
-		return
+		return nil
 	}
 	tsk.Properties.Command = append(tsk.Properties.Command,
 		"-checkout-dir", recipeCheckoutDir,
 	)
-	tsk.Properties.InputsRef.Isolated = string(r.Isolated)
+
+	iso := r.Isolated
+	if tsk.Properties.InputsRef.Isolated != "" {
+		newHash, err := combineIsolates(ctx, arc,
+			isolated.HexDigest(tsk.Properties.InputsRef.Isolated),
+			isolated.HexDigest(r.Isolated))
+		if err != nil {
+			return err
+		}
+		iso = string(newHash)
+	}
+	tsk.Properties.InputsRef.Isolated = iso
+	return nil
 }
 
 // RecipeProdSource instructs the JobDefinition to obtain its recipes from
@@ -71,6 +80,33 @@ type Userland struct {
 	Dimensions map[string]string `json:"dimensions"`
 }
 
+// AddToTask adds all the elements of Userland to she
+// SwarmingRpcsNewTaskRequest.
+func (u *Userland) AddToTask(ctx context.Context, arc *archiver.Archiver, st *swarming.SwarmingRpcsNewTaskRequest) error {
+	u.RecipeProdSource.AddToTask(st)
+	if err := u.RecipeIsolatedSource.AddToTask(ctx, arc, st); err != nil {
+		return err
+	}
+
+	if u.RecipeName != "" {
+		st.Properties.Command = append(st.Properties.Command,
+			"-recipe", u.RecipeName)
+	}
+
+	if len(u.RecipeProperties) > 0 {
+		propertiesBytes, err := json.Marshal(u.RecipeProperties)
+		if err != nil {
+			return err
+		}
+		st.Properties.Command = append(st.Properties.Command,
+			"-properties", string(propertiesBytes))
+	}
+
+	st.Properties.Dimensions = exfiltrateMap(u.Dimensions)
+
+	return nil
+}
+
 // Systemland is the data in a swarmbucket task which is kitchen "up". All
 // information here can be modified with the `edit-system` subcommand, and can
 // be changed in production by altering the implementation details of
@@ -85,7 +121,41 @@ type Systemland struct {
 
 	CipdPkgs map[string]map[string]string `json:"cipd_packages"`
 
+	LogdogLocation string `json:"logdog_location"`
+
 	SwarmingTask *swarming.SwarmingRpcsNewTaskRequest `json:"swarming_task"`
+}
+
+// AddToTask adds this isolate to the task, combining it with the task's
+// existing isolate hash, if necessary.
+func (s *Systemland) AddToTask(swarmingHost string, st *swarming.SwarmingRpcsNewTaskRequest) error {
+	st.Properties.Env = exfiltrateMap(s.Env)
+
+	for _, itm := range s.PrefixPathEnvs {
+		st.Properties.Command = append(st.Properties.Command,
+			"-prefix-path-env", itm)
+	}
+
+	for subdir, pkgsVers := range s.CipdPkgs {
+		for pkg, ver := range pkgsVers {
+			st.Properties.CipdInput.Packages = append(
+				st.Properties.CipdInput.Packages,
+				&swarming.SwarmingRpcsCipdPackage{
+					Path:        subdir,
+					PackageName: pkg,
+					Version:     ver,
+				})
+		}
+	}
+
+	if s.LogdogLocation != "" {
+		loc := strings.Replace(s.LogdogLocation, "${swarming_hostname}", swarmingHost, -1)
+		st.Properties.Command = append(st.Properties.Command,
+			"-logdog-annotation-url", loc)
+		st.Tags = append(st.Tags, "log_location:"+loc)
+	}
+
+	return nil
 }
 
 // JobDefinition defines a 'try-recipe' job. It's like a normal Swarming
@@ -97,7 +167,7 @@ type Systemland struct {
 // Additionally, RecipeProperties will replace any args in the swarming task's
 // command which are the string $RECIPE_PROPERTIES_JSON.
 type JobDefinition struct {
-	SwarmingServer string `json:"swarming_server"`
+	SwarmingHostname string `json:"swarming_hostname"`
 
 	U *Userland   `json:"userland"`
 	S *Systemland `json:"systemland"`
@@ -134,59 +204,56 @@ func JobDefinitionFromNewTaskRequest(r *swarming.SwarmingRpcsNewTaskRequest) (*J
 	r.Properties.CipdInput.Packages = nil
 
 	// This function removes a flag when used in the toProcess map below.
-	deleteFn := func(value string) ([]string, error) { return nil, nil }
-
-	// to be popoulated by -logdog-annotation-url
-	logdogLocation := ""
+	deleteFn := func(value string) error { return nil }
 
 	// This is a map of flag to a processing function.
 	//
-	// The processing function recieves the flag's 'value', and is expected to
-	// return the replacement for the flag+value. Returning a nil replacement will
-	// delete the flag from the command line, entirely.
-	toProcess := map[string]func(value string) (replace []string, err error){
-		"-properties": func(value string) ([]string, error) {
+	// The processing function is expected to absorb the information from the flag
+	// somewhere into the JobDefinition. The flag and its value will be removed
+	// from the SwarmingRpcsNewTaskRequest in the process.
+	toProcess := map[string]func(value string) error{
+		"-properties": func(value string) error {
 			ret.U.RecipeProperties = map[string]interface{}{}
 			if err := json.NewDecoder(strings.NewReader(value)).Decode(&ret.U.RecipeProperties); err != nil {
-				return nil, errors.Annotate(err).Reason("decoding -properties JSON").Err()
+				return errors.Annotate(err).Reason("decoding -properties JSON").Err()
 			}
-			return []string{"-properties", recipePropertiesJSON}, nil
+			return nil
 		},
 
-		"-recipe": func(value string) ([]string, error) {
+		"-recipe": func(value string) error {
 			ret.U.RecipeName = value
-			return []string{"-recipe", recipeName}, nil
+			return nil
 		},
 
 		// we need to remove this so that it doesn't conflict with the replacement
 		// in -repository.
 		"-checkout-dir": deleteFn,
 
-		"-repository": func(value string) ([]string, error) {
+		"-repository": func(value string) error {
 			if ret.U.RecipeProdSource == nil {
 				ret.U.RecipeProdSource = &RecipeProdSource{}
 			}
 			ret.U.RecipeProdSource.Repo = value
-			return nil, nil
+			return nil
 		},
 
-		"-revision": func(value string) ([]string, error) {
+		"-revision": func(value string) error {
 			if ret.U.RecipeProdSource == nil {
 				ret.U.RecipeProdSource = &RecipeProdSource{}
 			}
 			ret.U.RecipeProdSource.Revision = value
-			return nil, nil
+			return nil
 		},
 
-		"-prefix-path-env": func(value string) ([]string, error) {
+		"-prefix-path-env": func(value string) error {
 			ret.S.PrefixPathEnvs = append(ret.S.PrefixPathEnvs, value)
-			return nil, nil
+			return nil
 		},
 
-		"-logdog-annotation-url": func(value string) ([]string, error) {
+		"-logdog-annotation-url": func(value string) error {
 			parsed, err := logdog_types.ParseURL(value)
 			if err != nil {
-				return nil, err
+				return err
 			}
 
 			prefix, name := parsed.Path.Split()
@@ -195,8 +262,8 @@ func JobDefinitionFromNewTaskRequest(r *swarming.SwarmingRpcsNewTaskRequest) (*J
 
 			// unfortunately, the logdog prefix stuff is smart and URL escapes shit :D
 			value = strings.NewReplacer("%7B", "{", "%7D", "}").Replace(parsed.String())
-			logdogLocation = value
-			return []string{"-logdog-annotation-url", value}, nil
+			ret.S.LogdogLocation = value
+			return nil
 		},
 	}
 
@@ -213,11 +280,9 @@ func JobDefinitionFromNewTaskRequest(r *swarming.SwarmingRpcsNewTaskRequest) (*J
 		} else {
 			if strings.Contains(arg, "=") {
 				toks := strings.SplitN(arg, "=", 2)
-				replace, err := fn(toks[1])
-				if err != nil {
+				if err := fn(toks[1]); err != nil {
 					return nil, err
 				}
-				newCmd = append(newCmd, replace...)
 			} else {
 				if i+1 >= len(r.Properties.Command) {
 					return nil, errors.
@@ -225,43 +290,29 @@ func JobDefinitionFromNewTaskRequest(r *swarming.SwarmingRpcsNewTaskRequest) (*J
 						D("arg", arg).
 						Err()
 				}
-				replace, err := fn(r.Properties.Command[i+1])
-				if err != nil {
+
+				if err := fn(r.Properties.Command[i+1]); err != nil {
 					return nil, err
 				}
 				skip = true
-				newCmd = append(newCmd, replace...)
 			}
 		}
 	}
 
 	ret.S.SwarmingTask.Properties.Command = newCmd
 
-	if logdogLocation != "" {
-		newTags := make([]string, len(r.Tags))
-		copy(newTags, r.Tags)
+	if ret.S.LogdogLocation != "" {
+		newTags := make([]string, 0, len(r.Tags))
 
-		for i, t := range newTags {
-			if strings.HasPrefix(t, "log_location:") {
-				newTags[i] = "log_location:" + logdogLocation
+		for _, t := range r.Tags {
+			if !strings.HasPrefix(t, "log_location:") {
+				newTags = append(newTags, t)
 			}
 		}
 		ret.S.SwarmingTask.Tags = newTags
 	}
 
 	ret.S.SwarmingTask.Properties.Command = newCmd
-
-	if logdogLocation != "" {
-		newTags := make([]string, len(r.Tags))
-		copy(newTags, r.Tags)
-
-		for i, t := range newTags {
-			if strings.HasPrefix(t, "log_location:") {
-				newTags[i] = "log_location:" + logdogLocation
-			}
-		}
-		ret.S.SwarmingTask.Tags = newTags
-	}
 
 	return ret, nil
 }
@@ -431,18 +482,29 @@ func (ejd *EditJobDefinition) CipdPkgs(cipdPkgs map[string]string) {
 	})
 }
 
-// SwarmingServer allows you to modify the current SwarmingServer used by this
+// SwarmingHostname allows you to modify the current SwarmingHostname used by this
 // try-recipe pipeline. Note that the isolated server is derived from this, so
 // if you're editing this value, do so before passing the JobDefinition through
 // the `isolate` subcommand.
-func (ejd *EditJobDefinition) SwarmingServer(host string) {
+func (ejd *EditJobDefinition) SwarmingHostname(host string) {
 	if host == "" {
 		return
 	}
 	ejd.tweak(func(ejd *EditJobDefinition) error {
-		ejd.jd.SwarmingServer = host
+		ejd.jd.SwarmingHostname = host
 		return nil
 	})
+}
+
+func exfiltrateMap(m map[string]string) []*swarming.SwarmingRpcsStringPair {
+	if len(m) == 0 {
+		return nil
+	}
+	ret := make([]*swarming.SwarmingRpcsStringPair, 0, len(m))
+	for k, v := range m {
+		ret = append(ret, &swarming.SwarmingRpcsStringPair{Key: k, Value: v})
+	}
+	return ret
 }
 
 // PrefixPathEnv controls kitchen's -prefix-path-env commandline variables.
@@ -477,99 +539,16 @@ func (ejd *EditJobDefinition) PrefixPathEnv(values []string) {
 
 // GetSwarmingNewTask builds a usable SwarmingRpcsNewTaskRequest from the
 // JobDefinition, incorporating all of the extra bits of the JobDefinition.
-func (jd *JobDefinition) GetSwarmingNewTask(ctx context.Context, arc *archiver.Archiver, swarmingServer string) (*swarming.SwarmingRpcsNewTaskRequest, error) {
-	purl, err := url.Parse(swarmingServer)
-	if err != nil {
-		return nil, err
-	}
-	swarmingHost := purl.Host
-
+func (jd *JobDefinition) GetSwarmingNewTask(ctx context.Context, arc *archiver.Archiver) (*swarming.SwarmingRpcsNewTaskRequest, error) {
 	st := *jd.S.SwarmingTask
 	st.Properties = &(*st.Properties)
 
-	// Copy+modify the command
-	st.Properties.Command = append([]string(nil), st.Properties.Command...)
-	var properties string
-	for i, arg := range st.Properties.Command {
-		switch arg {
-		case recipePropertiesJSON:
-			if properties == "" {
-				propertiesBytes, err := json.Marshal(jd.U.RecipeProperties)
-				if err != nil {
-					return nil, err
-				}
-				properties = string(propertiesBytes)
-			}
-			st.Properties.Command[i] = properties
-
-		case recipeName:
-			st.Properties.Command[i] = jd.U.RecipeName
-
-		default:
-			st.Properties.Command[i] = strings.Replace(arg,
-				"${swarming_hostname}", swarmingHost, -1)
-		}
-	}
-
-	// modify the tags
-	st.Tags = append([]string(nil), st.Tags...)
-	for i, t := range st.Tags {
-		st.Tags[i] = strings.Replace(t, "${swarming_hostname}", swarmingHost, -1)
-	}
-
-	toCombine := isolated.HexDigests{}
-	if st.Properties.InputsRef != nil {
-		toCombine = append(toCombine, isolated.HexDigest(st.Properties.InputsRef.Isolated))
-	}
-
-	if jd.U.RecipeIsolatedSource != nil {
-		toCombine = append(toCombine, isolated.HexDigest(jd.U.RecipeIsolatedSource.Isolated))
-	}
-
-	// Inject the recipe bundle, or combine it with the existing isolate, if
-	// necessary.
-	newHash, err := combineIsolates(ctx, arc, toCombine...)
-	if err != nil {
+	if err := jd.U.AddToTask(ctx, arc, &st); err != nil {
 		return nil, err
 	}
-	if newHash != "" {
-		st.Properties.InputsRef = &swarming.SwarmingRpcsFilesRef{
-			Isolated: string(newHash),
-		}
-	}
 
-	// these are safe to call with nil recievers
-	jd.U.RecipeIsolatedSource.AddToTask(&st)
-	jd.U.RecipeProdSource.AddToTask(&st)
-
-	for _, itm := range jd.S.PrefixPathEnvs {
-		st.Properties.Command = append(st.Properties.Command,
-			"-prefix-path-env", itm)
-	}
-
-	exfiltrateMap := func(m map[string]string) []*swarming.SwarmingRpcsStringPair {
-		if len(m) == 0 {
-			return nil
-		}
-		ret := make([]*swarming.SwarmingRpcsStringPair, 0, len(m))
-		for k, v := range m {
-			ret = append(ret, &swarming.SwarmingRpcsStringPair{Key: k, Value: v})
-		}
-		return ret
-	}
-	st.Properties.Env = exfiltrateMap(jd.S.Env)
-	st.Properties.Dimensions = exfiltrateMap(jd.U.Dimensions)
-
-	for subdir, pkgsVers := range jd.S.CipdPkgs {
-		for pkg, ver := range pkgsVers {
-			st.Properties.CipdInput.Packages = append(
-				st.Properties.CipdInput.Packages,
-				&swarming.SwarmingRpcsCipdPackage{
-					Path:        subdir,
-					PackageName: pkg,
-					Version:     ver,
-				})
-		}
+	if err := jd.S.AddToTask(jd.SwarmingHostname, &st); err != nil {
+		return nil, err
 	}
 
 	return &st, nil

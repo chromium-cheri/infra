@@ -108,7 +108,7 @@ func (c *cmdIsolate) Run(a subcommands.Application, args []string, env subcomman
 	logging.Infof(ctx, "bundling recipes: done")
 
 	err = editMode(ctx, func(jd *JobDefinition) (*JobDefinition, error) {
-		_, swarm, err := newSwarmClient(ctx, authOpts, jd.SwarmingServer)
+		_, swarm, err := newSwarmClient(ctx, authOpts, jd.SwarmingHostname)
 		if err != nil {
 			return nil, err
 		}

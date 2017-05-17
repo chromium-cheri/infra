@@ -57,8 +57,8 @@ try-recipe get-builder ... |
 			ret.Flags.StringVar(&ret.recipeName, "r", "",
 				"override the `recipe` to run.")
 
-			ret.Flags.StringVar(&ret.swarmingServer, "S", "",
-				"override the swarming `server` to launch the task on.")
+			ret.Flags.StringVar(&ret.swarmingHost, "S", "",
+				"override the swarming `host` to launch the task on.")
 
 			return ret
 		},
@@ -77,7 +77,7 @@ type cmdEdit struct {
 	recipeRevision string
 	recipeName     string
 
-	swarmingServer string
+	swarmingHost string
 }
 
 func decodeJobDefinition(ctx context.Context) (*JobDefinition, error) {
@@ -129,7 +129,7 @@ func (c *cmdEdit) Run(a subcommands.Application, args []string, env subcommands.
 		ejd.Dimensions(c.dimensions)
 		ejd.Properties(c.properties)
 		ejd.Recipe(c.recipeName)
-		ejd.SwarmingServer(c.swarmingServer)
+		ejd.SwarmingHostname(c.swarmingHost)
 		return ejd.Finalize()
 	})
 	if err != nil {
