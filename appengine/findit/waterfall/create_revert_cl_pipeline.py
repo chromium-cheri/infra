@@ -39,6 +39,7 @@ def _ShouldRevert(repo_name, revision, pipeline_id):
   culprit = WfSuspectedCL.Get(repo_name, revision)
   assert culprit
   if ((culprit.revert_cl and culprit.revert_status == status.COMPLETED) or
+      culprit.revert_status == status.SKIPPED or
       (culprit.revert_status == status.RUNNING and
        culprit.revert_pipeline_id and
        culprit.revert_pipeline_id != pipeline_id)):
