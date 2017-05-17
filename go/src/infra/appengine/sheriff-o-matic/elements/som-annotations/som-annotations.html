@@ -65,15 +65,20 @@
         width: 100%;
         font-style: italic;
       }
-      .error {
-        color: #c00;
-        margin-top: 0;
+      .check-all {
+        width: 100%;
+        border-bottom: 1px dotted #ccc;
+        margin-bottom: 0.5em;
       }
       .buttons {
         margin-top: 1em;
       }
       .buttons button {
         font-size: 1.1em;
+      }
+      .error {
+        color: #c00;
+        margin-top: 0;
       }
       .header {
         padding: 0.5em 8px 0.25em;
@@ -194,9 +199,13 @@
     <paper-dialog id="groupDialog" with-backdrop>
       <h2>Group</h2>
       <div id="groupList">
+        <label class="checkbox check-all">
+          <input type="checkbox" on-change="_checkAll" data-checkbox-selector=".group-checkbox" />
+          Check/Uncheck All
+        </label>
         <template is="dom-repeat" items="[[_groupModel.targets]]" as="target">
           <label class="checkbox">
-            <input type="checkbox" checked="{{target.checked::change}}" />
+            <input type="checkbox" class="group-checkbox" checked="{{target.checked::change}}" />
             <div>
               [[target.title]]
               <template is="dom-if" if="[[_haveSubAlerts(target)]]">
@@ -231,8 +240,12 @@
     <paper-dialog id="ungroupDialog" with-backdrop>
       <h2>Ungroup</h2>
       <div id="groupList">
+        <label class="checkbox check-all">
+          <input type="checkbox" on-change="_checkAll" data-checkbox-selector=".ungroup-checkbox" />
+          Check/Uncheck All
+        </label>
         <template is="dom-repeat" items="[[_ungroupModel.alerts]]" as="alert">
-          <label class="checkbox">
+          <label class="checkbox ungroup-checkbox">
             <input type="checkbox" checked="{{alert.checked::change}}" />
             [[alert.title]]
           </label>
