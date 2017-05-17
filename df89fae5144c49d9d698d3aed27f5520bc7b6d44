@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "91e06321_f6b84cc3",
+        "filename": "appengine/predator/common/model/inverted_index.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1123509
+      },
+      "writtenOn": "2017-05-17T23:21:04Z",
+      "side": 1,
+      "message": "At a glance this feels a little bit more complicated than I\u0027d expect it to be. Could you briefly explain why all of this is being done, or anything else that was considered?",
+      "revId": "df89fae5144c49d9d698d3aed27f5520bc7b6d44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
