@@ -9,8 +9,8 @@ import difflib
 import logging
 import string
 import time
-from third_party import ezt
 
+from features import hotlist_helpers
 from features import notify
 from framework import actionlimit
 from framework import framework_bizobj
@@ -21,11 +21,14 @@ from framework import permissions
 from framework import servlet
 from framework import template_helpers
 from framework import urls
+from services import user_svc
+from third_party import ezt
 from tracker import field_helpers
 from tracker import tracker_bizobj
 from tracker import tracker_constants
 from tracker import tracker_helpers
 from tracker import tracker_views
+
 
 PLACEHOLDER_SUMMARY = 'Enter one-line summary'
 
@@ -162,6 +165,7 @@ class IssueEntry(servlet.Servlet):
         'initial_cc': '',
         'initial_blocked_on': '',
         'initial_blocking': '',
+        'initial_hotlists': '',
         'labels': labels,
         'fields': field_views,
 
@@ -258,6 +262,17 @@ class IssueEntry(servlet.Servlet):
     field_helpers.ValidateCustomFields(
         mr, self.services, field_values, config, mr.errors)
 
+    # Process the Hotlists field.
+    (hotlist_refs, hotlist_uids_to_emails) = (
+        hotlist_helpers.DisambiguateParsedHotlistRefs(
+          mr, parsed.hotlists.hotlist_refs, self.services))
+    hotlist_names_by_uid = hotlist_helpers.BinHotlistNamesByUID(hotlist_refs)
+    hotlist_pbs = hotlist_helpers.HotlistNamesByUIDToHotlistPBs(
+        mr, hotlist_names_by_uid, hotlist_uids_to_emails, self.services)
+    hotlist_helpers.CheckHotlistPermissions(
+        mr, hotlist_pbs, hotlist_uids_to_emails)
+
+
     new_local_id = None
 
     if not mr.errors.AnyErrors():
@@ -294,6 +309,12 @@ class IssueEntry(servlet.Servlet):
           self.services.issue_star.SetStar(
               mr.cnxn, self.services, config, issue.issue_id, reporter_id, True)
 
+        if hotlist_pbs:
+          hotlist_ids = [hotlist.hotlist_id for hotlist in hotlist_pbs]
+          issue_tuple = (issue.issue_id, mr.auth.user_id, int(time.time()), '')
+          self.services.features.AddIssueToHotlists(
+              mr.cnxn, hotlist_ids, issue_tuple)
+
       except tracker_helpers.OverAttachmentQuota:
         mr.errors.attachments = 'Project attachment quota exceeded.'
 
@@ -315,6 +336,7 @@ class IssueEntry(servlet.Servlet):
           fields=bounce_fields,
           initial_blocked_on=parsed.blocked_on.entered_str,
           initial_blocking=parsed.blocking.entered_str,
+          initial_hotlists=parsed.hotlists.entered_str,
           component_required=ezt.boolean(component_required))
       return
 

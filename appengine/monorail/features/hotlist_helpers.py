@@ -5,6 +5,7 @@
 
 """Helper functions and classes used by the hotlist pages."""
 
+import collections
 import logging
 
 from features import features_constants
@@ -16,10 +17,19 @@ from framework import timestr
 from framework import paginate
 from framework import permissions
 from framework import urls
+from services import user_svc
 from tracker import tracker_bizobj
 from tracker import tracker_constants
 from tracker import tracker_helpers
 from tracker import tablecell
+
+
+# Constant to keep this consistent to prevent information leakage.
+_INVALID_HOTLISTS_FMTSTR = 'Invalid hotlist(s) specified: %s'
+
+
+# Type to hold a HotlistRef
+HotlistRef = collections.namedtuple('HotlistRef', 'user_id, hotlist_name')
 
 
 def GetSortedHotlistIssues(
@@ -296,3 +306,97 @@ def RemoveHotlist(cnxn, hotlist_id, services):
   services.hotlist_star.ExpungeStars(cnxn, hotlist_id)
   services.user.DeleteHotlistFromHistory(cnxn, hotlist_id)
   services.features.DeleteHotlist(cnxn, hotlist_id)
+
+
+# The following are used by the issue entry page (issueentry.py).
+
+
+def DisambiguateParsedHotlistRefs(mr, parsed_hotlist_refs, services):
+  hotlist_user_emails = {ref.user_email
+      for ref in parsed_hotlist_refs}
+  ambiguous_refs = None in hotlist_user_emails
+  if ambiguous_refs:
+    hotlist_user_emails.discard(None)
+    hotlist_user_emails.add(
+        services.user.LookupUserEmail(mr.cnxn, mr.auth.user_id))
+  try:
+    hotlist_emails_to_uids = services.user.LookupUserIDs(
+        mr.cnxn, hotlist_user_emails)
+  except user_svc.NoSuchUserException:
+    mr.errors.hotlists = 'Invalid hotlist owner(s).'
+    return ([], {})
+  if ambiguous_refs:
+    hotlist_emails_to_uids[None] = mr.auth.user_id
+  hotlist_refs = []
+  for ref in parsed_hotlist_refs:
+    hotlist_refs.append(
+        HotlistRef(hotlist_emails_to_uids[ref.user_email],
+                   ref.hotlist_name))
+  if ambiguous_refs:
+    del hotlist_emails_to_uids[None]
+
+  hotlist_uids_to_emails = {v: k
+                            for k,v in hotlist_emails_to_uids.iteritems()}
+
+  return hotlist_refs, hotlist_uids_to_emails
+
+
+def BinHotlistNamesByUID(hotlist_refs):
+  """ Converts 'HotlistRef's to a {uid: [hname1, ...], ...} mapping"""
+  binned_hotlist_names = collections.defaultdict(list)
+  for ref in hotlist_refs:
+    binned_hotlist_names[ref.user_id].append(ref.hotlist_name)
+  return binned_hotlist_names
+
+
+def HotlistNamesByUIDToHotlistPBs(mr, binned_hotlist_names,
+                                   uids_to_emails, services):
+  # uid_to_hotlist_pbs_by_name is a
+  # dict of dicts: {uid: {hotlist_name: hotlist_pb, ...},
+  #                 uid: ...}
+  uid_to_hotlist_pbs_by_name = collections.defaultdict(dict)
+  for uid in binned_hotlist_names.keys():
+    for hotlist_pb in services.features.GetHotlistsByUserID(mr.cnxn, uid):
+      uid_to_hotlist_pbs_by_name[uid][hotlist_pb.name] = hotlist_pb
+  # Validate that all the specified lists actually exist in that
+  # user's hotlists.
+  hotlist_pbs = []
+  invalid_hotlists = []
+  for uid, hotlist_names in binned_hotlist_names.iteritems():
+    for hname in hotlist_names:
+      if hname not in uid_to_hotlist_pbs_by_name[uid].keys():
+        invalid_hotlists.append('%s:%s' % (uids_to_emails[uid], hname))
+      else:
+        hotlist_pbs.append(uid_to_hotlist_pbs_by_name[uid][hname])
+  # There is a question of permissions here; we presumably don't
+  # want to leak information about whether user U has an hotlist H
+  # if H is hidden to the logged-in user. So the error message specifying
+  # that H does not exist has to be identical to the one saying that the
+  # logged-in user doesn't have permission to view H; any difference would
+  # allow an attacker to know H exists, and belongs to U.
+  if invalid_hotlists:
+    mr.errors.hotlists = _INVALID_HOTLISTS_FMTSTR % ', '.join(invalid_hotlists)
+    return []
+  return hotlist_pbs
+
+
+def CheckHotlistPermissions(mr, hotlist_pbs, uids_to_emails):
+  cannot_see = []
+  cannot_edit = []
+  for hotlist in hotlist_pbs:
+    if not permissions.CanEditHotlist(mr.auth.effective_ids, hotlist):
+      if not permissions.CanViewHotlist(mr.auth.effective_ids, hotlist):
+        cannot_see.append('%s:%s' %
+            (uids_to_emails[hotlist.owner_ids[0]], hotlist.name))
+      else:
+        cannot_edit.append('%s:%s' %
+            (uids_to_emails[hotlist.owner_ids[0]], hotlist.name))
+  if cannot_edit:
+    mr.errors.hotlists = (
+        'You cannot edit the following hotlist(s): %s' % ', '.join(cannot_edit))
+  if cannot_see:
+    errstr = _INVALID_HOTLISTS_FMTSTR % ', '.join(cannot_see)
+    if cannot_edit:
+      mr.errors.hotlists = '%s; %s' % (mr.errors.hotlists, errstr)
+    else:
+      mr.errors.hotlists = errstr
