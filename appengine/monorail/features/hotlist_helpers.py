@@ -5,6 +5,7 @@
 
 """Helper functions and classes used by the hotlist pages."""
 
+import collections
 import logging
 
 from features import features_constants
@@ -16,10 +17,19 @@ from framework import timestr
 from framework import paginate
 from framework import permissions
 from framework import urls
+from services import user_svc
 from tracker import tracker_bizobj
 from tracker import tracker_constants
 from tracker import tracker_helpers
 from tracker import tablecell
+
+
+# Constant to keep this consistent to prevent information leakage.
+_INVALID_HOTLISTS_FMTSTR = 'Invalid hotlist(s) specified: %s'
+
+
+# Type to hold a HotlistRef
+HotlistRef = collections.namedtuple('HotlistRef', 'user_id, hotlist_name')
 
 
 def GetSortedHotlistIssues(
@@ -296,3 +306,165 @@ def RemoveHotlist(cnxn, hotlist_id, services):
   services.hotlist_star.ExpungeStars(cnxn, hotlist_id)
   services.user.DeleteHotlistFromHistory(cnxn, hotlist_id)
   services.features.DeleteHotlist(cnxn, hotlist_id)
+
+
+# The following are used by the issue entry page (issueentry.py).
+
+
+def DisambiguateParsedHotlistRefs(mr, parsed_hotlist_refs, services):
+  """Disambiguates [ParsedHotlistRef,..] to ([HotlistRef,..], {uid: email,..})
+  
+  Disambiguates a list of potentially ambiguous ParsedHotlistRefs tuples
+  (user_email, hotlist_name), converts them into unambigious HotlistRef tuples
+  (user_id, hotlist_name), and returns the latter along with a dictionary
+  mapping the looked-up user IDs to e-mails.
+
+  On detecting an invalid ref, an empty list and dictionary are returned.
+
+  Args:
+    mr: MonorailRequest object
+    parsed_hotlist_refs: a list of ParsedHotlistRef namedtuples
+    services: the services object
+
+  Returns:
+    A two-tuple consisting of:
+      1) A list of HotlistRef namedtuples, all of them unambigious
+      2) A dictionary mapping the user IDs of the owners of the hotlists to
+         their e-mails; this is so that it doesn't have to be recomputed again
+         later.
+  """
+  hotlist_user_emails = {ref.user_email
+      for ref in parsed_hotlist_refs}
+  ambiguous_refs = None in hotlist_user_emails
+  if ambiguous_refs:
+    hotlist_user_emails.discard(None)
+    hotlist_user_emails.add(
+        services.user.LookupUserEmail(mr.cnxn, mr.auth.user_id))
+  try:
+    hotlist_emails_to_uids = services.user.LookupUserIDs(
+        mr.cnxn, hotlist_user_emails)
+  except user_svc.NoSuchUserException:
+    mr.errors.hotlists = 'Invalid hotlist owner(s).'
+    return ([], {})
+  if ambiguous_refs:
+    hotlist_emails_to_uids[None] = mr.auth.user_id
+  hotlist_refs = []
+  for ref in parsed_hotlist_refs:
+    hotlist_refs.append(
+        HotlistRef(hotlist_emails_to_uids[ref.user_email],
+                   ref.hotlist_name))
+  if ambiguous_refs:
+    del hotlist_emails_to_uids[None]
+
+  hotlist_uids_to_emails = {v: k
+                            for k,v in hotlist_emails_to_uids.iteritems()}
+
+  return hotlist_refs, hotlist_uids_to_emails
+
+
+def BinHotlistNamesByUID(hotlist_refs):
+  """Bins the hotlist names in a list of HotlistRefs by user ID.
+
+  Args:
+    hotlist_refs: a list of HotlistRefs
+
+  Returns:
+    A dictionary that maps from a user ID to a bin (list) of hotlist names
+    owned by that user.
+  """
+  binned_hotlist_names = collections.defaultdict(list)
+  for ref in hotlist_refs:
+    binned_hotlist_names[ref.user_id].append(ref.hotlist_name)
+  return binned_hotlist_names
+
+
+def HotlistNamesByUIDToHotlistPBs(mr, binned_hotlist_names,
+                                   uids_to_emails, services):
+  """Converts hotlist names binned by user ID to a list of hotlist PBs.
+  
+  Takes a dictionary mapping from user IDs to a list of hotlist names (owned by
+  that user) ->
+  verifies that the user(s) actually own the hotlists in their bin,
+  and if this verification passes ->
+  looks up and returns the hotlist protobufs referred to in the input.
+  
+  Args:
+    mr: the MonorailRequest object
+    binned_hotlist_names: a dictionary {uid: [hname, ...], ...}, as returned by
+                          BinHotlistNamesByUID
+    uids_to_emails: a mapping from the user IDs of the users in
+                    binned_hotlist_names to their e-mail addresses, as returned
+                    by DisambiguateParsedHotlistRefs; required for constructing
+                    a descriptive error message
+    services: the services object
+
+  Returns:
+    If the input is valid - that is, if all the hotlists in a given user ID's
+    bin actually belong to that user - then return a list of the hotlist
+    protobuf objects named in the input.
+
+    If not, signal a hotlists error in mr, and return an empty list.
+  """
+  # uid_to_hotlist_pbs_by_name is a
+  # dict of dicts: {uid: {hotlist_name: hotlist_pb, ...},
+  #                 uid: ...}
+  uid_to_hotlist_pbs_by_name = collections.defaultdict(dict)
+  for uid in binned_hotlist_names.keys():
+    for hotlist_pb in services.features.GetHotlistsByUserID(mr.cnxn, uid):
+      uid_to_hotlist_pbs_by_name[uid][hotlist_pb.name] = hotlist_pb
+  # Validate that all the specified lists actually exist in that
+  # user's hotlists.
+  hotlist_pbs = []
+  invalid_hotlists = []
+  for uid, hotlist_names in binned_hotlist_names.iteritems():
+    for hname in hotlist_names:
+      if hname not in uid_to_hotlist_pbs_by_name[uid].keys():
+        invalid_hotlists.append('%s:%s' % (uids_to_emails[uid], hname))
+      else:
+        hotlist_pbs.append(uid_to_hotlist_pbs_by_name[uid][hname])
+  # There is a question of permissions here; we presumably don't
+  # want to leak information about whether user U has an hotlist H
+  # if H is hidden to the logged-in user. So the error message specifying
+  # that H does not exist has to be identical to the one saying that the
+  # logged-in user doesn't have permission to view H; any difference would
+  # allow an attacker to know H exists, and belongs to U.
+  if invalid_hotlists:
+    mr.errors.hotlists = _INVALID_HOTLISTS_FMTSTR % ', '.join(invalid_hotlists)
+    return []
+  return hotlist_pbs
+
+
+def CheckHotlistPermissions(mr, hotlist_pbs, uids_to_emails):
+  """Check that the logged-in user can at least edit the given hotlists.
+  
+  If not, signal a hotlists error in mr.
+
+  Args:
+    mr: the MonorailRequest object
+    hotlist_pbs: a list of hotlist protobufs
+    uids_to_emails: a mapping from the user IDs of the users to their e-mail
+                  addresses, as returned by DisambiguateParsedHotlistRefs;
+                  required for constructing a descriptive error message
+
+  Returns:
+    Nothing; this function is invoked purely for its side-effects.
+  """
+  cannot_see = []
+  cannot_edit = []
+  for hotlist in hotlist_pbs:
+    if not permissions.CanEditHotlist(mr.auth.effective_ids, hotlist):
+      if not permissions.CanViewHotlist(mr.auth.effective_ids, hotlist):
+        cannot_see.append('%s:%s' %
+            (uids_to_emails[hotlist.owner_ids[0]], hotlist.name))
+      else:
+        cannot_edit.append('%s:%s' %
+            (uids_to_emails[hotlist.owner_ids[0]], hotlist.name))
+  if cannot_edit:
+    mr.errors.hotlists = (
+        'You cannot edit the following hotlist(s): %s' % ', '.join(cannot_edit))
+  if cannot_see:
+    errstr = _INVALID_HOTLISTS_FMTSTR % ', '.join(cannot_see)
+    if cannot_edit:
+      mr.errors.hotlists = '%s; %s' % (mr.errors.hotlists, errstr)
+    else:
+      mr.errors.hotlists = errstr
