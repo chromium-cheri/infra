@@ -22,6 +22,30 @@
       "revId": "a006813578a05755c358ccee840a72eb3428ec5b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f82a4168_8f06f5c1",
+        "filename": "appengine/findit/waterfall/create_revert_cl_pipeline.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-05-17T05:26:51Z",
+      "side": 1,
+      "message": "Added test for the new condition, old conditions have been tested.",
+      "parentUuid": "49d10039_8187a009",
+      "range": {
+        "startLine": 41,
+        "startChar": 2,
+        "endLine": 48,
+        "endChar": 16
+      },
+      "revId": "a006813578a05755c358ccee840a72eb3428ec5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
