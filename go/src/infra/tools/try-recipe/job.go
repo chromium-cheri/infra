@@ -6,10 +6,15 @@ package main
 
 import (
 	"encoding/json"
+	"net/url"
 	"strings"
 
+	"golang.org/x/net/context"
+
+	"github.com/luci/luci-go/client/archiver"
 	swarming "github.com/luci/luci-go/common/api/swarming/swarming/v1"
 	"github.com/luci/luci-go/common/errors"
+	"github.com/luci/luci-go/common/isolated"
 	logdog_types "github.com/luci/luci-go/logdog/common/types"
 )
 
@@ -23,11 +28,33 @@ type RecipeIsolatedSource struct {
 	Isolated string `json:"isolated"`
 }
 
+// AddToTask adjusts the swarming task to include the isolated recipe source.
+func (r *RecipeIsolatedSource) AddToTask(tsk *swarming.SwarmingRpcsNewTaskRequest) {
+	if r == nil {
+		return
+	}
+	tsk.Properties.Command = append(tsk.Properties.Command,
+		"-checkout-dir", recipeCheckoutDir,
+	)
+	tsk.Properties.InputsRef.Isolated = string(r.Isolated)
+}
+
 // RecipeProdSource instructs the JobDefinition to obtain its recipes from
 // a production (i.e. published in a repo) location.
 type RecipeProdSource struct {
 	Repo     string `json:"repo"`
 	Revision string `json:"revision"`
+}
+
+// AddToTask adjusts the swarming task to include the isolated recipe source.
+func (r *RecipeProdSource) AddToTask(tsk *swarming.SwarmingRpcsNewTaskRequest) {
+	if r == nil {
+		return
+	}
+	tsk.Properties.Command = append(tsk.Properties.Command,
+		"-repository", r.Repo,
+		"-revision", r.Revision,
+	)
 }
 
 // JobDefinition defines a 'try-recipe' job. It's like a normal Swarming
@@ -161,6 +188,20 @@ func JobDefinitionFromNewTaskRequest(r *swarming.SwarmingRpcsNewTaskRequest) (*J
 				newCmd = append(newCmd, replace...)
 			}
 		}
+	}
+
+	ret.SwarmingTask.Properties.Command = newCmd
+
+	if logdogLocation != "" {
+		newTags := make([]string, len(r.Tags))
+		copy(newTags, r.Tags)
+
+		for i, t := range newTags {
+			if strings.HasPrefix(t, "log_location:") {
+				newTags[i] = "log_location:" + logdogLocation
+			}
+		}
+		ret.SwarmingTask.Tags = newTags
 	}
 
 	ret.SwarmingTask.Properties.Command = newCmd
@@ -389,4 +430,79 @@ func (ejd *EditJobDefinition) PrefixPathEnv(values []string) {
 		}
 		return nil
 	})
+}
+
+// GetSwarmingNewTask builds a usable SwarmingRpcsNewTaskRequest from the
+// JobDefinition, incorporating all of the extra bits of the JobDefinition.
+func (jd *JobDefinition) GetSwarmingNewTask(ctx context.Context, arc *archiver.Archiver, swarmingServer string) (*swarming.SwarmingRpcsNewTaskRequest, error) {
+	purl, err := url.Parse(swarmingServer)
+	if err != nil {
+		return nil, err
+	}
+	swarmingHost := purl.Host
+
+	st := *jd.SwarmingTask
+	st.Properties = &(*st.Properties)
+
+	// Copy+modify the command
+	st.Properties.Command = append([]string(nil), st.Properties.Command...)
+	var properties string
+	for i, arg := range st.Properties.Command {
+		switch arg {
+		case recipePropertiesJSON:
+			if properties == "" {
+				propertiesBytes, err := json.Marshal(jd.RecipeProperties)
+				if err != nil {
+					return nil, err
+				}
+				properties = string(propertiesBytes)
+			}
+			st.Properties.Command[i] = properties
+
+		case recipeName:
+			st.Properties.Command[i] = jd.RecipeName
+
+		default:
+			st.Properties.Command[i] = strings.Replace(arg,
+				"${swarming_hostname}", swarmingHost, -1)
+		}
+	}
+
+	// modify the tags
+	st.Tags = append([]string(nil), st.Tags...)
+	for i, t := range st.Tags {
+		st.Tags[i] = strings.Replace(t, "${swarming_hostname}", swarmingHost, -1)
+	}
+
+	toCombine := isolated.HexDigests{}
+	if st.Properties.InputsRef != nil {
+		toCombine = append(toCombine, isolated.HexDigest(st.Properties.InputsRef.Isolated))
+	}
+
+	if jd.RecipeIsolatedSource != nil {
+		toCombine = append(toCombine, isolated.HexDigest(jd.RecipeIsolatedSource.Isolated))
+	}
+
+	// Inject the recipe bundle, or combine it with the existing isolate, if
+	// necessary.
+	newHash, err := combineIsolates(ctx, arc, toCombine...)
+	if err != nil {
+		return nil, err
+	}
+	if newHash != "" {
+		st.Properties.InputsRef = &swarming.SwarmingRpcsFilesRef{
+			Isolated: string(newHash),
+		}
+	}
+
+	// these are safe to call with nil recievers
+	jd.RecipeIsolatedSource.AddToTask(&st)
+	jd.RecipeProdSource.AddToTask(&st)
+
+	for _, itm := range jd.PrefixPathEnvs {
+		st.Properties.Command = append(st.Properties.Command,
+			"-prefix-path-env", itm)
+	}
+
+	return &st, nil
 }
