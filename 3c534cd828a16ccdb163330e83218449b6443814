@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c7cc4cc2_e5d026e8",
+        "filename": "go/src/infra/tools/try-recipe/cmd_edit.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-05-17T07:18:15Z",
+      "side": 1,
+      "message": "please check that c.swarmingHost does not start with http:// or https://. Pretty sure someone will be trying to pass those, e.g. maruel, because the flag is called -S",
+      "revId": "3c534cd828a16ccdb163330e83218449b6443814",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9f66908f_e7492429",
+        "filename": "go/src/infra/tools/try-recipe/job.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-05-17T07:18:15Z",
+      "side": 1,
+      "message": "t",
+      "range": {
+        "startLine": 83,
+        "startChar": 50,
+        "endLine": 83,
+        "endChar": 51
+      },
+      "revId": "3c534cd828a16ccdb163330e83218449b6443814",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7fa20302_fecf2ddd",
+        "filename": "go/src/infra/tools/try-recipe/job.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-05-17T07:18:15Z",
+      "side": 1,
+      "message": "LogLocation",
+      "revId": "3c534cd828a16ccdb163330e83218449b6443814",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
