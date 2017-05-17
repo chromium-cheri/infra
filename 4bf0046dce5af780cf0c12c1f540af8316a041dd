@@ -326,6 +326,24 @@
       "revId": "4bf0046dce5af780cf0c12c1f540af8316a041dd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a14cfa41_1def64db",
+        "filename": "go/src/infra/tools/try-recipe/job.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 382,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2017-05-17T05:18:23Z",
+      "side": 1,
+      "message": "(also this pattern is just from slice tricks on the wiki: https://github.com/golang/go/wiki/SliceTricks)",
+      "parentUuid": "690128bf_0814b1b4",
+      "revId": "4bf0046dce5af780cf0c12c1f540af8316a041dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
