@@ -1,0 +1,124 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "eb824d0e_c735796a",
+        "filename": "go/src/infra/tools/try-recipe/job.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-05-17T04:25:27Z",
+      "side": 1,
+      "message": "nit: looks like builder pattern. JobDefinitionBuilder? just a thought",
+      "revId": "340e99b16a9bc069fb07b37dd70db46c65fa9491",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9d27027f_adee72b8",
+        "filename": "go/src/infra/tools/try-recipe/job.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-05-17T04:25:27Z",
+      "side": 1,
+      "message": "ejd.err \u003d fn(ejd)\n?",
+      "revId": "340e99b16a9bc069fb07b37dd70db46c65fa9491",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e62a1c42_cd4f5a13",
+        "filename": "go/src/infra/tools/try-recipe/job.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-05-17T04:25:27Z",
+      "side": 1,
+      "message": "\"dimensions\"?",
+      "range": {
+        "startLine": 120,
+        "startChar": 33,
+        "endLine": 120,
+        "endChar": 44
+      },
+      "revId": "340e99b16a9bc069fb07b37dd70db46c65fa9491",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a8d43bec_1bf3946e",
+        "filename": "go/src/infra/tools/try-recipe/job.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-05-17T04:25:27Z",
+      "side": 1,
+      "message": "recently I learned that apparently \"\"\"The general Go style is destination args before source args. For example, the\nio.Copy function is Copy(Writer, Reader), not Copy(Reader, Writer).\"\"\" https://codereview.chromium.org/2849353002/#msg23",
+      "revId": "340e99b16a9bc069fb07b37dd70db46c65fa9491",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2a676fe3_9130236d",
+        "filename": "go/src/infra/tools/try-recipe/job.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-05-17T04:25:27Z",
+      "side": 1,
+      "message": "env? not sure what is \"swarming definitions\"",
+      "range": {
+        "startLine": 131,
+        "startChar": 26,
+        "endLine": 131,
+        "endChar": 37
+      },
+      "revId": "340e99b16a9bc069fb07b37dd70db46c65fa9491",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1efe554b_8a10730a",
+        "filename": "go/src/infra/tools/try-recipe/job.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-05-17T04:25:27Z",
+      "side": 1,
+      "message": "fwiw, it allows a user to get away with foo\u003d\"1 trash\" https://play.golang.org/p/897d-27UdE\nconsider json.Unmarshal([]byte(v))",
+      "range": {
+        "startLine": 153,
+        "startChar": 14,
+        "endLine": 153,
+        "endChar": 51
+      },
+      "revId": "340e99b16a9bc069fb07b37dd70db46c65fa9491",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
