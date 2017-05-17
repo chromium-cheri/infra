@@ -1,0 +1,109 @@
+{
+  "swarming_server": "https://chromium-swarm-dev.appspot.com",
+  "userland": {
+    "recipe_isolated_source": null,
+    "recipe_prod_source": {
+      "repo": "https://chromium.googlesource.com/infra/infra",
+      "revision": "HEAD"
+    },
+    "recipe_name": "infra_continuous_luci",
+    "recipe_properties": {
+      "buildbucket": {
+        "build": {
+          "bucket": "luci.infra.continuous",
+          "created_by": "user:iannucci@google.com",
+          "created_ts": 1494991944768620,
+          "id": "1",
+          "tags": []
+        }
+      },
+      "buildername": "infra-continuous-win-64",
+      "buildnumber": 0
+    },
+    "dimensions": {
+      "cpu": "x86-64",
+      "os": "Windows-7-SP1",
+      "pool": "default"
+    }
+  },
+  "systemland": {
+    "env": {},
+    "prefix_path_envs": [
+      "cipd_bin_packages"
+    ],
+    "cipd_packages": {
+      ".": {
+        "infra/tools/luci/kitchen/${platform}": "latest"
+      },
+      "cipd_bin_packages": {
+        "infra/tools/git/${platform}": "latest",
+        "infra/tools/luci/vpython/${platform}": "latest"
+      },
+      "third_party/coverage": {
+        "infra/coverage-py/cp27/${platform}": "version:4.1"
+      }
+    },
+    "swarming_task": {
+      "expiration_secs": "3600",
+      "name": "buildbucket-luci.infra.continuous-infra-continuous-win-64",
+      "priority": "30",
+      "properties": {
+        "caches": [
+          {
+            "name": "builder_daa497d662490ed4cf6f1ee59a0a6b8765971f5fe9789196c9c4bc536ccc9d92",
+            "path": "cache/builder"
+          },
+          {
+            "name": "git",
+            "path": "cache/git"
+          },
+          {
+            "name": "goma",
+            "path": "cache/goma"
+          },
+          {
+            "name": "vpython",
+            "path": "cache/vpython"
+          }
+        ],
+        "cipd_input": {},
+        "command": [
+          "kitchen${EXECUTABLE_SUFFIX}",
+          "cook",
+          "-mode",
+          "swarming",
+          "-pythonpath",
+          "third_party",
+          "-recipe",
+          "$RECIPE_NAME",
+          "-cache-dir",
+          "cache",
+          "-temp-dir",
+          "tmp",
+          "-properties",
+          "$RECIPE_PROPERTIES_JSON",
+          "-set-env-abspath",
+          "VPYTHON_VIRTUALENV_ROOT=cache/vpython",
+          "-logdog-annotation-url",
+          "logdog://luci-logdog-dev.appspot.com/infra/swarm/${swarming_hostname}/${swarming_run_id}/+/annotations"
+        ],
+        "execution_timeout_secs": "1800"
+      },
+      "tags": [
+        "allow_milo:1",
+        "build_address:luci.infra.continuous/infra-continuous-win-64/0",
+        "buildbucket_bucket:luci.infra.continuous",
+        "buildbucket_build_id:1",
+        "buildbucket_hostname:cr-buildbucket-dev.appspot.com",
+        "buildbucket_template_canary:false",
+        "buildbucket_template_revision:8dd4a3fe3db4a65dbdf45216836f88172bc28292",
+        "builder:infra-continuous-win-64",
+        "log_location:logdog://luci-logdog-dev.appspot.com/infra/swarm/${swarming_hostname}/${swarming_run_id}/+/annotations",
+        "luci_project:infra",
+        "recipe_name:infra_continuous_luci",
+        "recipe_repository:https://chromium.googlesource.com/infra/infra",
+        "recipe_revision:HEAD"
+      ]
+    }
+  }
+}
