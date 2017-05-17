@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "a1288b67_96f7d129",
+        "filename": "go/src/infra/tools/try-recipe/job.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-05-17T04:28:23Z",
+      "side": 1,
+      "message": "in this case, std name for Finalize() is Build()",
+      "parentUuid": "eb824d0e_c735796a",
+      "revId": "340e99b16a9bc069fb07b37dd70db46c65fa9491",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9d27027f_adee72b8",
         "filename": "go/src/infra/tools/try-recipe/job.go",
         "patchSetId": 3
