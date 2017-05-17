@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e5053dd3_7584281b",
+        "filename": "go/src/infra/tools/try-recipe/job.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-05-17T07:07:59Z",
+      "side": 1,
+      "message": "please set CipdInput to nil too if it is zero",
+      "revId": "abc97c4c2e52783f677643001e81059a144940fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5138356e_c88993b1",
+        "filename": "go/src/infra/tools/try-recipe/job.json",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-05-17T07:07:59Z",
+      "side": 1,
+      "message": "do you intend to include this file in the CL?",
+      "revId": "abc97c4c2e52783f677643001e81059a144940fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a246aa25_6f1d461e",
+        "filename": "go/src/infra/tools/try-recipe/job.json",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-05-17T07:07:59Z",
+      "side": 1,
+      "message": "does omitempty work for maps?",
+      "revId": "abc97c4c2e52783f677643001e81059a144940fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f80e5dbc_0027a5cd",
+        "filename": "go/src/infra/tools/try-recipe/job.json",
+        "patchSetId": 2
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-05-17T07:07:59Z",
+      "side": 1,
+      "message": "these tags may lie to milo if user edits -r or -rr, etc",
+      "range": {
+        "startLine": 103,
+        "startChar": 8,
+        "endLine": 105,
+        "endChar": 30
+      },
+      "revId": "abc97c4c2e52783f677643001e81059a144940fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
