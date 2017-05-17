@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a8f37a6d_44defd7e",
+        "filename": "go/src/infra/tools/try-recipe/cmd_isolate.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-05-17T04:34:53Z",
+      "side": 1,
+      "message": "not sure why editMode expects the function to return a new definition, as opposed to mutate the passed one. It would simplify the signature a bit. If the caller of editMode needs a copy, they can do it easily",
+      "revId": "49fe80f54dd4c5d59adfb0d9193e2c68d29bee09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "76373113_6ec6f38f",
+        "filename": "go/src/infra/tools/try-recipe/job.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-05-17T04:34:53Z",
+      "side": 1,
+      "message": "SwarmingServer is URL with a scheme. host is not\n\nPlease consider changing SwarmingServer to SwarmingHostname. We never want to use non-https. Buildbucket will return a hostname, not URL\n\nSame applies to isolate server",
+      "revId": "49fe80f54dd4c5d59adfb0d9193e2c68d29bee09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
