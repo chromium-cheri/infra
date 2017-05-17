@@ -4,6 +4,9 @@
   height: 12px;
   width: 12px;
 }
+.circle-container {
+    margin: .5px;
+}
 .container {
     padding: .5px 0px;
 }
