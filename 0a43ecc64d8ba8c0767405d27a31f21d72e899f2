@@ -1,0 +1,165 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cd1d9bf4_1ae43357",
+        "filename": "appengine/findit/util_scripts/remote_queries/revert_cls_individual_stats.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-05-17T23:15:53Z",
+      "side": 1,
+      "message": "2017",
+      "range": {
+        "startLine": 1,
+        "startChar": 12,
+        "endLine": 1,
+        "endChar": 16
+      },
+      "revId": "0a43ecc64d8ba8c0767405d27a31f21d72e899f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9dc1a113_9483685e",
+        "filename": "appengine/findit/util_scripts/remote_queries/revert_cls_individual_stats.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-05-17T23:15:53Z",
+      "side": 1,
+      "message": "blank spaces at end of line, same below.",
+      "range": {
+        "startLine": 83,
+        "startChar": 20,
+        "endLine": 83,
+        "endChar": 21
+      },
+      "revId": "0a43ecc64d8ba8c0767405d27a31f21d72e899f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d0a35ecd_879cf250",
+        "filename": "appengine/findit/util_scripts/remote_queries/revert_cls_individual_stats.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-05-17T23:15:53Z",
+      "side": 1,
+      "message": "Is this a bubble sort?",
+      "range": {
+        "startLine": 85,
+        "startChar": 7,
+        "endLine": 88,
+        "endChar": 51
+      },
+      "revId": "0a43ecc64d8ba8c0767405d27a31f21d72e899f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d75ddd16_97584837",
+        "filename": "appengine/findit/util_scripts/remote_queries/revert_cls_individual_stats.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 261,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-05-17T23:15:53Z",
+      "side": 1,
+      "message": "Read from command line?",
+      "range": {
+        "startLine": 260,
+        "startChar": 0,
+        "endLine": 261,
+        "endChar": 34
+      },
+      "revId": "0a43ecc64d8ba8c0767405d27a31f21d72e899f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4033b337_6dfc9eb5",
+        "filename": "appengine/findit/util_scripts/remote_queries/revert_cls_individual_stats.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-05-17T23:15:53Z",
+      "side": 1,
+      "message": "Constant?",
+      "range": {
+        "startLine": 262,
+        "startChar": 1,
+        "endLine": 263,
+        "endChar": 0
+      },
+      "revId": "0a43ecc64d8ba8c0767405d27a31f21d72e899f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "35007c1f_d32c462f",
+        "filename": "appengine/findit/util_scripts/remote_queries/revert_cls_individual_stats.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 270,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-05-17T23:15:53Z",
+      "side": 1,
+      "message": "An option to dump the generated html to stdout would be useful.",
+      "range": {
+        "startLine": 270,
+        "startChar": 2,
+        "endLine": 270,
+        "endChar": 41
+      },
+      "revId": "0a43ecc64d8ba8c0767405d27a31f21d72e899f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0e994f5a_48a34524",
+        "filename": "appengine/findit/util_scripts/remote_queries/revert_cls_individual_stats.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 272,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-05-17T23:15:53Z",
+      "side": 1,
+      "message": "Put in main() func.",
+      "range": {
+        "startLine": 259,
+        "startChar": 0,
+        "endLine": 272,
+        "endChar": 62
+      },
+      "revId": "0a43ecc64d8ba8c0767405d27a31f21d72e899f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
