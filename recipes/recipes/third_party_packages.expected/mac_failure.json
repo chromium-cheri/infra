@@ -193,6 +193,65 @@
     ]
   },
   {
+    "cmd": [],
+    "name": "git.autoconf",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@1@@@"
+    ]
+  },
+  {
+    "cmd": [
+      "vpython",
+      "-u",
+      "RECIPE_MODULE[recipe_engine::url]/resources/pycurl.py",
+      "--url",
+      "https://mirror.us-midwest-1.nexcess.net/gnu/autoconf/autoconf-2.69.tar.gz",
+      "--status-json",
+      "/path/to/tmp/json",
+      "--outfile",
+      "[START_DIR]/autoconf/autoconf-2.69.tar.gz"
+    ],
+    "name": "git.autoconf.download archive",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@2@@@"
+    ]
+  },
+  {
+    "cmd": [
+      "tar",
+      "-xfz",
+      "[START_DIR]/autoconf/autoconf-2.69.tar.gz"
+    ],
+    "cwd": "[START_DIR]/autoconf",
+    "name": "git.autoconf.unpack archive",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@2@@@"
+    ]
+  },
+  {
+    "cmd": [
+      "./configure",
+      "--prefix",
+      "[START_DIR]/autoconf/prefix"
+    ],
+    "cwd": "[START_DIR]/autoconf/autoconf-2.69",
+    "name": "git.autoconf.configure",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@2@@@"
+    ]
+  },
+  {
+    "cmd": [
+      "make",
+      "install"
+    ],
+    "cwd": "[START_DIR]/autoconf/autoconf-2.69",
+    "name": "git.autoconf.install",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@2@@@"
+    ]
+  },
+  {
     "cmd": [
       "python",
       "-u",

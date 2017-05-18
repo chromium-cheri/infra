@@ -29,6 +29,9 @@ CPYTHON_REPO_URL = (
     'https://chromium.googlesource.com/external/github.com/python/cpython')
 CPYTHON_PACKAGE_PREFIX = 'infra/python/cpython/'
 
+AUTOCONF_SOURCE = (
+    'https://mirror.us-midwest-1.nexcess.net/gnu/autoconf/autoconf-2.69.tar.gz')
+
 GIT_REPO_URL = (
     'https://chromium.googlesource.com/external/github.com/git/git')
 GIT_PACKAGE_PREFIX = 'infra/git/'
@@ -92,21 +95,58 @@ def PackageGit(api):
 def PackageGitForUnix(api, workdir):
   """Builds Git on Unix and uploads it to a CIPD server."""
 
+  def install_autoconf():
+    workdir = api.path['start_dir'].join('autoconf')
+    prefix = workdir.join('prefix')
+
+    # Archive: autoconf-2.69.tar.gz
+    # Unpacks to: autoconf-2.69
+    archive_name = AUTOCONF_SOURCE[AUTOCONF_SOURCE.rfind('/')+1:]
+    package = workdir.join(archive_name)
+    source = workdir.join(archive_name.rstrip('.tar.gz'))
+
+    api.url.get_file(
+        AUTOCONF_SOURCE,
+        package,
+        step_name='download archive')
+
+    with api.context(cwd=workdir):
+      api.step(
+          'unpack archive',
+          ['tar', '-xfz', package])
+
+    with api.context(cwd=source):
+      api.step(
+          'configure',
+          ['./configure', '--prefix', prefix])
+      api.step(
+          'install',
+          ['make', 'install'])
+    return prefix.join('bin')
+
+
+  # Note on OS X:
+  # `make configure` requires autoconf in $PATH, which is not available on
+  # OS X out of box.Unfortunately autoconf is not easy to make portable, so
+  # we cannot package it. However, `make install` requires XCode to be
+  # present on the machine, so this installation is not hermetic anyway.
+  # We treat the dependency on autoconf the same way as the dependency
+  # on XCode.
+  with api.step.nest('autoconf'):
+    autoconf_bin = install_autoconf()
+
+
   def install(target_dir):
     # cwd is source checkout
-
-    # Note on OS X:
-    # `make configure` requires autoconf in $PATH, which is not available on
-    # OS X out of box.Unfortunately autoconf is not easy to make portable, so
-    # we cannot package it. However, `make install` requires XCode to be
-    # present on the machine, so this installation is not hermetic anyway.
-    # We treat the dependency on autoconf the same way as the dependency
-    # on XCode.
 
     # Set NO_INSTALL_HARDLINKS to avoid hard links in
     # <target_dir>/libexec/git-core/git-*
     # because CIPD does not support them. Use symlinks instead.
-    with api.context(env={'NO_INSTALL_HARDLINKS': 'VAR_PRESENT'}):
+    env = {
+        'NO_INSTALL_HARDLINKS': 'VAR_PRESENT',
+        'PATH': api.path.pathsep.join([str(autoconf_bin), '%(PATH)s']),
+    }
+    with api.context(env=env):
       api.step('make configure', ['make', 'configure'])
       api.step('configure', ['./configure'])
       api.step('make install', ['make', 'install', 'prefix=%s' % target_dir])
