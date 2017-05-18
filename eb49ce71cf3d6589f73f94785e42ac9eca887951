@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3b2b774a_5df95c80",
+        "filename": "go/src/infra/appengine/luci-migration/app/app.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-05-18T21:43:32Z",
+      "side": 1,
+      "message": "Also there\u0027s \"/admin/...\", right?",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 19
+      },
+      "revId": "eb49ce71cf3d6589f73f94785e42ac9eca887951",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
