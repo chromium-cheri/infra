@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "121cc56e_4c236bbd",
+        "filename": "go/src/infra/appengine/dashboard/frontend/templates/pages/dash.tmpl",
+        "patchSetId": 2
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1115495
+      },
+      "writtenOn": "2017-05-18T19:50:28Z",
+      "side": 1,
+      "message": "space before href",
+      "range": {
+        "startLine": 168,
+        "startChar": 40,
+        "endLine": 168,
+        "endChar": 44
+      },
+      "revId": "8899b9e9210698a55bbe4ad08a2ca4b2c949c250",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8f18d187_b6c43e02",
+        "filename": "go/src/infra/appengine/dashboard/frontend/templates/pages/dash.tmpl",
+        "patchSetId": 2
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1115495
+      },
+      "writtenOn": "2017-05-18T19:50:28Z",
+      "side": 1,
+      "message": "Break this up into multiple lines",
+      "range": {
+        "startLine": 168,
+        "startChar": 2,
+        "endLine": 168,
+        "endChar": 112
+      },
+      "revId": "8899b9e9210698a55bbe4ad08a2ca4b2c949c250",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
