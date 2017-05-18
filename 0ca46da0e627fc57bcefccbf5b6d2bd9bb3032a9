@@ -131,6 +131,24 @@
     },
     {
       "key": {
+        "uuid": "3d1b1f8f_3cd12675",
+        "filename": "appengine/chromium_try_flakes/common/monorail_interface.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-05-18T18:55:28Z",
+      "side": 1,
+      "message": "It\u0027s not documented, but it is there. I didn\u0027t know quote() replaces spaces with %20, but imho +\u0027s are more readable. Up to you :-).",
+      "parentUuid": "3cbeff1c_c7f30129",
+      "revId": "0ca46da0e627fc57bcefccbf5b6d2bd9bb3032a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3d35e19f_e2188137",
         "filename": "appengine/chromium_try_flakes/common/monorail_interface.py",
         "patchSetId": 7
@@ -245,6 +263,24 @@
       "revId": "0ca46da0e627fc57bcefccbf5b6d2bd9bb3032a9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fa978021_8d1c03fb",
+        "filename": "appengine/chromium_try_flakes/handlers/lemur_test.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-05-18T18:55:28Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "08171aca_8a07bd3f",
+      "revId": "0ca46da0e627fc57bcefccbf5b6d2bd9bb3032a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -433,6 +469,30 @@
       "revId": "0ca46da0e627fc57bcefccbf5b6d2bd9bb3032a9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0a126279_95d694c1",
+        "filename": "appengine/chromium_try_flakes/handlers/lemur_test.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-05-18T18:55:28Z",
+      "side": 1,
+      "message": "Queries are parsed on the server and in tests you\u0027ll likely just mock the returned results. Therefore you won\u0027t actually test that we are ordering results by failure_utc_msec. Why not just add\n\n  max(float(flake[5]) for flake in flakes)\n\nhere? That would make this code work regardless of the order of results returned by the query?",
+      "parentUuid": "e9f7b899_dc81e822",
+      "range": {
+        "startLine": 70,
+        "startChar": 14,
+        "endLine": 70,
+        "endChar": 31
+      },
+      "revId": "0ca46da0e627fc57bcefccbf5b6d2bd9bb3032a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {

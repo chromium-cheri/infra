@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d6c915d5_0a30e24f",
+        "filename": "appengine/chromium_try_flakes/common/data_interface.py",
+        "patchSetId": 14
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-05-18T18:55:28Z",
+      "side": 1,
+      "message": "You can copy them from here: https://user.git.corp.google.com/amineer/chromiumdash/+/master/test/feed_test.py#87",
+      "range": {
+        "startLine": 62,
+        "startChar": 21,
+        "endLine": 62,
+        "endChar": 39
+      },
+      "revId": "f8efecdcd447206ea3dede1fac05c9e0cf997dcd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3c50500c_e0c5f50d",
+        "filename": "appengine/chromium_try_flakes/common/data_interface.py",
+        "patchSetId": 14
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-05-18T18:55:28Z",
+      "side": 1,
+      "message": "Moving it here would not allow writing requests which issues multiple BQ queries. Please keep it in the callers.",
+      "range": {
+        "startLine": 70,
+        "startChar": 15,
+        "endLine": 70,
+        "endChar": 40
+      },
+      "revId": "f8efecdcd447206ea3dede1fac05c9e0cf997dcd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c87f76db_45e5675b",
+        "filename": "appengine/chromium_try_flakes/common/monorail_interface.py",
+        "patchSetId": 14
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-05-18T18:55:28Z",
+      "side": 1,
+      "message": "Ack. You can leave review comments using Gerrit, no need to place them in the code. Make sure to remove this before you land this.",
+      "range": {
+        "startLine": 148,
+        "startChar": 0,
+        "endLine": 151,
+        "endChar": 17
+      },
+      "revId": "f8efecdcd447206ea3dede1fac05c9e0cf997dcd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
