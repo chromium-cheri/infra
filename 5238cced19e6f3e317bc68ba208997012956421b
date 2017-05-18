@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5cca1d7e_5575d828",
+        "filename": "recipes/recipes/third_party_packages.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-05-18T19:28:51Z",
+      "side": 1,
+      "message": "is this safe? I wish Vadim was in the office. We need a second person to make security decisions\n\nplease CIPD it",
+      "revId": "5238cced19e6f3e317bc68ba208997012956421b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5912898c_b207a6fb",
+        "filename": "recipes/recipes/third_party_packages.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-05-18T19:28:51Z",
+      "side": 1,
+      "message": "nit: move source closer to usage",
+      "revId": "5238cced19e6f3e317bc68ba208997012956421b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9bc04ad8_46206b33",
+        "filename": "recipes/recipes/third_party_packages.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-05-18T19:28:51Z",
+      "side": 1,
+      "message": "if autoconf sources are CIPDed, this step is not needed",
+      "revId": "5238cced19e6f3e317bc68ba208997012956421b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "544e22a0_049cc15c",
+        "filename": "recipes/recipes/third_party_packages.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-05-18T19:28:51Z",
+      "side": 1,
+      "message": "remove blank line?",
+      "revId": "5238cced19e6f3e317bc68ba208997012956421b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a8e71eaa_a2e119a6",
+        "filename": "recipes/recipes/third_party_packages.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-05-18T19:28:51Z",
+      "side": 1,
+      "message": "nit: move this block of comments down by one line",
+      "revId": "5238cced19e6f3e317bc68ba208997012956421b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
