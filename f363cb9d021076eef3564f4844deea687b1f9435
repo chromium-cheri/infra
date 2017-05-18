@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "077f6916_5b0423e2",
+        "filename": "go/src/infra/appengine/luci-migration/discovery/discovery.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-05-18T18:00:05Z",
+      "side": 1,
+      "message": "\u003e Consider running outer method in a semaphore and passing the work task channel into this function for dispatch.\n\nwouldn\u0027t this complicate callsites, including tests, for no obvious reason?\n\ni like semaphore because it is a well-known concept not (re)invented by us\ni like that if a caller does not care about bounding, they don\u0027t have to do anything extra, e.g. don\u0027t have to pass some runners or channels.\n\n\u003e Failing that, you can use a MultiRunner instead of an explicit semaphore:\n\u003e https://godoc.org/github.com/luci/luci-go/common/sync/parallel#RunMulti\n\u003e\n\u003e In this case, you\u0027d use \"RunMulti\" in the outer area, then pass the MultiRunner to this inner function for dispatch.\n\nsame \"extra\" argument applies here\n\n--\n\nsometimes i don\u0027t understand why you are suggesting something. Please start a comment with a problem, and then the solution",
+      "parentUuid": "3746c8ed_f7d6cfdf",
+      "range": {
+        "startLine": 37,
+        "startChar": 1,
+        "endLine": 37,
+        "endChar": 41
+      },
+      "revId": "f363cb9d021076eef3564f4844deea687b1f9435",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e0da279c_97367dad",
         "filename": "go/src/infra/appengine/luci-migration/storage/builders.go",
         "patchSetId": 5
@@ -45,6 +69,30 @@
       "revId": "f363cb9d021076eef3564f4844deea687b1f9435",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "be93ce1b_6aab526b",
+        "filename": "go/src/infra/appengine/luci-migration/storage/builders.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-05-18T18:00:05Z",
+      "side": 1,
+      "message": "actually, the FromProperty won\u0027t work with a value received. I changed it back to pointers.",
+      "parentUuid": "e0da279c_97367dad",
+      "range": {
+        "startLine": 45,
+        "startChar": 8,
+        "endLine": 45,
+        "endChar": 17
+      },
+      "revId": "f363cb9d021076eef3564f4844deea687b1f9435",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
