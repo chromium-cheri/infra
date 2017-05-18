@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d4c62398_9bdc21de",
+        "filename": "appengine/findit/ui/elements/analysis/test/non-reliable-failures.html",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-05-18T19:27:02Z",
+      "side": 1,
+      "message": "nit: The higher the score, the more suspected",
+      "revId": "c2792d08987cdcb318682b3c817723fde73468af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f3415c96_7c03fc1b",
+        "filename": "appengine/findit/ui/elements/analysis/test/non-reliable-failures.html",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-05-18T19:27:02Z",
+      "side": 1,
+      "message": "nit: How this suspected commit ...",
+      "range": {
+        "startLine": 39,
+        "startChar": 25,
+        "endLine": 39,
+        "endChar": 28
+      },
+      "revId": "c2792d08987cdcb318682b3c817723fde73468af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
