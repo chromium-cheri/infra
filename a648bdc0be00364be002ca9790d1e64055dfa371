@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9dd5ca33_72df7704",
+        "filename": "appengine/findit/util_scripts/remote_queries/revert_cls_individual_stats.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-05-18T23:13:19Z",
+      "side": 1,
+      "message": "How about putting html code into a html file, dumping data as a json in a javascript file, loading and rendering the data via javascript in the html file? However, the html file and the data.js have to be in defined relative path.\n\nI think that would make it less error-prone.\n\n\n------------data.js---------\nvar data \u003d {\n};\n\n------------file.html----------\n\u003cscript src\u003d\"./data.js/\u003e\n\u003cscript\u003e\nconsole.log(data[\u0027key\u0027]);\n\u003c/script\u003e",
+      "range": {
+        "startLine": 75,
+        "startChar": 6,
+        "endLine": 76,
+        "endChar": 12
+      },
+      "revId": "a648bdc0be00364be002ca9790d1e64055dfa371",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
