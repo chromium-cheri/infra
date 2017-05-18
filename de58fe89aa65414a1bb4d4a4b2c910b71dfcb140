@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "97cd4175_775dcee3",
+        "filename": "appengine/findit/waterfall/flake/regression_range_analysis_pipeline.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-05-18T19:12:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9223b3ab_2cb6c5c8",
+      "range": {
+        "startLine": 122,
+        "startChar": 4,
+        "endLine": 122,
+        "endChar": 26
+      },
+      "revId": "de58fe89aa65414a1bb4d4a4b2c910b71dfcb140",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "05ffcd0d_42b19947",
         "filename": "appengine/findit/waterfall/flake/regression_range_analysis_pipeline.py",
         "patchSetId": 6
@@ -36,6 +60,30 @@
       "writtenOn": "2017-05-17T23:30:36Z",
       "side": 1,
       "message": "what if the candidate_build_number \u003d\u003d ceiling and the commit position is still after this one? How do we handle that in the upper layer of code?",
+      "range": {
+        "startLine": 177,
+        "startChar": 10,
+        "endLine": 177,
+        "endChar": 32
+      },
+      "revId": "de58fe89aa65414a1bb4d4a4b2c910b71dfcb140",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8e678ad8_2f6515a3",
+        "filename": "appengine/findit/waterfall/flake/regression_range_analysis_pipeline.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-05-18T19:12:23Z",
+      "side": 1,
+      "message": "Replaced with bisect now that ceiling is easily determined",
+      "parentUuid": "05ffcd0d_42b19947",
       "range": {
         "startLine": 177,
         "startChar": 10,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "cbda2bab_f94461cd",
+        "filename": "appengine/findit/waterfall/flake/regression_range_analysis_pipeline.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-05-18T19:12:23Z",
+      "side": 1,
+      "message": "Replaced with bisect",
+      "parentUuid": "a1edec67_d560b650",
+      "range": {
+        "startLine": 186,
+        "startChar": 10,
+        "endLine": 186,
+        "endChar": 45
+      },
+      "revId": "de58fe89aa65414a1bb4d4a4b2c910b71dfcb140",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "019e9d0f_511c45d4",
         "filename": "appengine/findit/waterfall/flake/regression_range_analysis_pipeline.py",
         "patchSetId": 6
@@ -82,6 +154,30 @@
       "writtenOn": "2017-05-17T23:30:36Z",
       "side": 1,
       "message": "What if the commit position is even before build number 0? How do we handle that in upper layer?",
+      "range": {
+        "startLine": 203,
+        "startChar": 33,
+        "endLine": 203,
+        "endChar": 34
+      },
+      "revId": "de58fe89aa65414a1bb4d4a4b2c910b71dfcb140",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a5dac460_af64f86f",
+        "filename": "appengine/findit/waterfall/flake/regression_range_analysis_pipeline.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-05-18T19:12:23Z",
+      "side": 1,
+      "message": "The calling code will be responsible for checking the returned commit position and alerting the user accordingly of what\u0027s available and falling back to only available builds.",
+      "parentUuid": "019e9d0f_511c45d4",
       "range": {
         "startLine": 203,
         "startChar": 33,
