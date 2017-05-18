@@ -143,6 +143,30 @@
     },
     {
       "key": {
+        "uuid": "b06601a0_8e9edefc",
+        "filename": "go/src/infra/appengine/luci-migration/config/config.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-05-18T17:23:57Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "ba6e734f_74fba995",
+      "range": {
+        "startLine": 38,
+        "startChar": 5,
+        "endLine": 38,
+        "endChar": 19
+      },
+      "revId": "fa4c78312e8320e5a430993ae73ad52e617597ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e574f719_1412feb0",
         "filename": "go/src/infra/appengine/luci-migration/config/config.proto",
         "patchSetId": 3
@@ -319,6 +343,30 @@
     },
     {
       "key": {
+        "uuid": "2aa4fb43_bf9412e6",
+        "filename": "go/src/infra/appengine/luci-migration/discovery/bugs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-05-18T17:23:57Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "a66b1069_d0c63af4",
+      "range": {
+        "startLine": 67,
+        "startChar": 13,
+        "endLine": 67,
+        "endChar": 17
+      },
+      "revId": "fa4c78312e8320e5a430993ae73ad52e617597ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "81afb61d_4d623a68",
         "filename": "go/src/infra/appengine/luci-migration/discovery/discovery.go",
         "patchSetId": 3
@@ -354,6 +402,30 @@
       "side": 1,
       "message": "String was implemented in the pointe and accidentally passing non-pointer to logging did not work well. Or maybe it was not logging, but something else. I\u0027ve changed all BuilderID methods to non-pointers",
       "parentUuid": "81afb61d_4d623a68",
+      "range": {
+        "startLine": 89,
+        "startChar": 2,
+        "endLine": 89,
+        "endChar": 4
+      },
+      "revId": "fa4c78312e8320e5a430993ae73ad52e617597ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c65b951f_30c44558",
+        "filename": "go/src/infra/appengine/luci-migration/discovery/discovery.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-05-18T17:23:57Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "0afca789_a2c78f7a",
       "range": {
         "startLine": 89,
         "startChar": 2,

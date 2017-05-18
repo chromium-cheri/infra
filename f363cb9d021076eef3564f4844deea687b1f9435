@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3746c8ed_f7d6cfdf",
+        "filename": "go/src/infra/appengine/luci-migration/discovery/discovery.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-05-18T17:23:57Z",
+      "side": 1,
+      "message": "Consider running outer method in a semaphore and passing the work task channel into this function for dispatch.\n\nFailing that, you can use a MultiRunner instead of an explicit semaphore:\nhttps://godoc.org/github.com/luci/luci-go/common/sync/parallel#RunMulti\n\nIn this case, you\u0027d use \"RunMulti\" in the outer area, then pass the MultiRunner to this inner function for dispatch.",
+      "range": {
+        "startLine": 37,
+        "startChar": 1,
+        "endLine": 37,
+        "endChar": 41
+      },
+      "revId": "f363cb9d021076eef3564f4844deea687b1f9435",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e0da279c_97367dad",
+        "filename": "go/src/infra/appengine/luci-migration/storage/builders.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-05-18T17:23:57Z",
+      "side": 1,
+      "message": "nit: For read-only methods like String and ToProperty, I\u0027d still avoid a by-value copy and have it use a pointer receiver. Don\u0027t care too much though.",
+      "range": {
+        "startLine": 45,
+        "startChar": 8,
+        "endLine": 45,
+        "endChar": 17
+      },
+      "revId": "f363cb9d021076eef3564f4844deea687b1f9435",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
