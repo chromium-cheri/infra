@@ -9,7 +9,9 @@ import (
 	"fmt"
 	"strings"
 
+	"github.com/golang/protobuf/proto"
 	ds "github.com/luci/gae/service/datastore"
+	tq "github.com/luci/gae/service/taskqueue"
 	"github.com/luci/luci-go/common/logging"
 
 	"golang.org/x/net/context"
@@ -142,16 +144,6 @@ func workerDone(c context.Context, req *admin.WorkerDoneRequest, isolator common
 	}
 	return ds.RunInTransaction(c, func(c context.Context) (err error) {
 		ops := []func() error{
-			// Notify reporter.
-			func() error {
-				switch run.Reporter {
-				case tricium.Reporter_GERRIT:
-					// TOOD(emso): push notification to the Gerrit reporter
-				default:
-					// Do nothing.
-				}
-				return nil
-			},
 			// Add result comments.
 			func() error {
 				if err := ds.Put(c, comments); err != nil {
@@ -181,14 +173,30 @@ func workerDone(c context.Context, req *admin.WorkerDoneRequest, isolator common
 					return fmt.Errorf("failed to retrieve analyzer: %v", err)
 				}
 				if analyzer.State != analyzerState {
+					// TODO(emso): if needed, merge results from workers here
 					analyzer.State = analyzerState
 					if err := ds.Put(c, analyzer); err != nil {
 						return fmt.Errorf("failed to mark analyzer as done-*: %v", err)
 					}
+					switch run.Reporter {
+					case tricium.Reporter_GERRIT:
+						b, err := proto.Marshal(&admin.ReportResultsRequest{
+							RunId:    req.RunId,
+							Analyzer: analyzer.Name,
+						})
+						if err != nil {
+							return fmt.Errorf("failed to encode ReportResults request: %v", err)
+						}
+						t := tq.NewPOSTTask("/gerrit-reporter/internal/results", nil)
+						t.Payload = b
+						return tq.Add(c, common.GerritReporterQueue, t)
+					default:
+						// Do nothing.
+					}
 				}
 				return nil
 			},
-			// Update run state. Stay in the main thread for this fourth operation.
+			// Update run state.
 			func() error {
 				if err := ds.Get(c, run); err != nil {
 					return fmt.Errorf("failed to retrieve run: %v", err)
@@ -197,6 +205,18 @@ func workerDone(c context.Context, req *admin.WorkerDoneRequest, isolator common
 					run.State = runState
 					if err := ds.Put(c, run); err != nil {
 						return fmt.Errorf("failed to mark run as done-*: %v", err)
+					}
+					switch run.Reporter {
+					case tricium.Reporter_GERRIT:
+						b, err := proto.Marshal(&admin.ReportCompletedRequest{RunId: req.RunId})
+						if err != nil {
+							return fmt.Errorf("failed to encode ReportCompleted request: %v", err)
+						}
+						t := tq.NewPOSTTask("/gerrit-reporter/internal/completed", nil)
+						t.Payload = b
+						return tq.Add(c, common.GerritReporterQueue, t)
+					default:
+						// Do nothing.
 					}
 				}
 				return nil
