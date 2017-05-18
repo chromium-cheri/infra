@@ -1,0 +1,228 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "21f099c7_824ec704",
+        "filename": "go/src/infra/appengine/luci-migration/config/config.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-05-18T14:41:34Z",
+      "side": 1,
+      "message": "You can also use this:\nhttps://godoc.org/github.com/luci/luci-go/luci_config/server/cfgclient#CurrentServiceConfigSet\n\n*shrug*",
+      "range": {
+        "startLine": 18,
+        "startChar": 2,
+        "endLine": 18,
+        "endChar": 43
+      },
+      "revId": "fa4c78312e8320e5a430993ae73ad52e617597ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2d356357_7a2bed25",
+        "filename": "go/src/infra/appengine/luci-migration/config/config.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-05-18T14:41:34Z",
+      "side": 1,
+      "message": "Maybe make this a sub-message underneath BuildBot?",
+      "range": {
+        "startLine": 29,
+        "startChar": 8,
+        "endLine": 29,
+        "endChar": 14
+      },
+      "revId": "fa4c78312e8320e5a430993ae73ad52e617597ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f3b2badf_b06ddb5c",
+        "filename": "go/src/infra/appengine/luci-migration/config/config.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-05-18T14:41:34Z",
+      "side": 1,
+      "message": "Embed this in \"Master\"?",
+      "range": {
+        "startLine": 38,
+        "startChar": 5,
+        "endLine": 38,
+        "endChar": 19
+      },
+      "revId": "fa4c78312e8320e5a430993ae73ad52e617597ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e574f719_1412feb0",
+        "filename": "go/src/infra/appengine/luci-migration/config/config.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-05-18T14:41:34Z",
+      "side": 1,
+      "message": "Embed this in \"Master\"?\n\nAlso, note that these constant names MUST match Monorail OS names.",
+      "revId": "fa4c78312e8320e5a430993ae73ad52e617597ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ea85af6b_85c891ca",
+        "filename": "go/src/infra/appengine/luci-migration/config/gen.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-05-18T14:41:34Z",
+      "side": 1,
+      "message": "nit: 2017",
+      "range": {
+        "startLine": 1,
+        "startChar": 13,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "revId": "fa4c78312e8320e5a430993ae73ad52e617597ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bf170265_da25f064",
+        "filename": "go/src/infra/appengine/luci-migration/config/gen.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-05-18T14:41:34Z",
+      "side": 1,
+      "message": "Aren\u0027t we BSD license?",
+      "range": {
+        "startLine": 2,
+        "startChar": 49,
+        "endLine": 2,
+        "endChar": 63
+      },
+      "revId": "fa4c78312e8320e5a430993ae73ad52e617597ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3ff46b06_145bdd4c",
+        "filename": "go/src/infra/appengine/luci-migration/discovery/bugs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-05-18T14:41:34Z",
+      "side": 1,
+      "message": "This seems outside of the scope of this CL. Is there a reason we always want to send e-mails?",
+      "range": {
+        "startLine": 67,
+        "startChar": 13,
+        "endLine": 67,
+        "endChar": 17
+      },
+      "revId": "fa4c78312e8320e5a430993ae73ad52e617597ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "81afb61d_4d623a68",
+        "filename": "go/src/infra/appengine/luci-migration/discovery/discovery.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-05-18T14:41:34Z",
+      "side": 1,
+      "message": "I think (*bid(...)) looks a bit awkward. Would it be better to just make \"ID\" a pointer? Or is there something preventing that?",
+      "range": {
+        "startLine": 89,
+        "startChar": 2,
+        "endLine": 89,
+        "endChar": 4
+      },
+      "revId": "fa4c78312e8320e5a430993ae73ad52e617597ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d638cd03_a666f9cf",
+        "filename": "go/src/infra/appengine/luci-migration/handler.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-05-18T14:41:34Z",
+      "side": 1,
+      "message": "Check / error previously if this is unset.",
+      "range": {
+        "startLine": 93,
+        "startChar": 9,
+        "endLine": 93,
+        "endChar": 26
+      },
+      "revId": "fa4c78312e8320e5a430993ae73ad52e617597ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7376e492_51176979",
+        "filename": "go/src/infra/appengine/luci-migration/handler.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-05-18T14:41:34Z",
+      "side": 1,
+      "message": "Is this worth doing in parallel?",
+      "range": {
+        "startLine": 101,
+        "startChar": 1,
+        "endLine": 101,
+        "endChar": 41
+      },
+      "revId": "fa4c78312e8320e5a430993ae73ad52e617597ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
