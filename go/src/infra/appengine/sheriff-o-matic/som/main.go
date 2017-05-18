@@ -425,6 +425,8 @@ func init() {
 	r.GET("/alerts", gaemiddleware.BaseProd(), noopHandler)
 	r.POST("/alerts", gaemiddleware.BaseProd(), noopHandler)
 
+	r.GET("/api/v1/testexpectations", gaemiddleware.BaseProd(), getLayoutTestsHandler)
+
 	rootRouter := router.New()
 	rootRouter.GET("/*path", basemw, indexPage)
 
