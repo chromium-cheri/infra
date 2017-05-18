@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "aafa6e7e_a40f8f6c",
+        "filename": "appengine/findit/util_scripts/remote_queries/revert_cls_individual_stats.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-05-18T20:41:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cd1d9bf4_1ae43357",
+      "range": {
+        "startLine": 1,
+        "startChar": 12,
+        "endLine": 1,
+        "endChar": 16
+      },
+      "revId": "0a43ecc64d8ba8c0767405d27a31f21d72e899f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9dc1a113_9483685e",
         "filename": "appengine/findit/util_scripts/remote_queries/revert_cls_individual_stats.py",
         "patchSetId": 1
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "2f8341b4_76c0ae2a",
+        "filename": "appengine/findit/util_scripts/remote_queries/revert_cls_individual_stats.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-05-18T20:41:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9dc1a113_9483685e",
+      "range": {
+        "startLine": 83,
+        "startChar": 20,
+        "endLine": 83,
+        "endChar": 21
+      },
+      "revId": "0a43ecc64d8ba8c0767405d27a31f21d72e899f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d0a35ecd_879cf250",
         "filename": "appengine/findit/util_scripts/remote_queries/revert_cls_individual_stats.py",
         "patchSetId": 1
@@ -59,6 +107,30 @@
       "writtenOn": "2017-05-17T23:15:53Z",
       "side": 1,
       "message": "Is this a bubble sort?",
+      "range": {
+        "startLine": 85,
+        "startChar": 7,
+        "endLine": 88,
+        "endChar": 51
+      },
+      "revId": "0a43ecc64d8ba8c0767405d27a31f21d72e899f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b2d56a62_48f9784b",
+        "filename": "appengine/findit/util_scripts/remote_queries/revert_cls_individual_stats.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-05-18T20:41:35Z",
+      "side": 1,
+      "message": "Yes, I think for something like this quicksort is overkill",
+      "parentUuid": "d0a35ecd_879cf250",
       "range": {
         "startLine": 85,
         "startChar": 7,
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "2464704e_795facbc",
+        "filename": "appengine/findit/util_scripts/remote_queries/revert_cls_individual_stats.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 261,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-05-18T20:41:35Z",
+      "side": 1,
+      "message": "This is nice to have but I think overkill for this script",
+      "parentUuid": "d75ddd16_97584837",
+      "range": {
+        "startLine": 260,
+        "startChar": 0,
+        "endLine": 261,
+        "endChar": 34
+      },
+      "revId": "0a43ecc64d8ba8c0767405d27a31f21d72e899f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4033b337_6dfc9eb5",
         "filename": "appengine/findit/util_scripts/remote_queries/revert_cls_individual_stats.py",
         "patchSetId": 1
@@ -114,6 +210,30 @@
       "revId": "0a43ecc64d8ba8c0767405d27a31f21d72e899f2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d658028f_75fd8c70",
+        "filename": "appengine/findit/util_scripts/remote_queries/revert_cls_individual_stats.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-05-18T20:41:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4033b337_6dfc9eb5",
+      "range": {
+        "startLine": 262,
+        "startChar": 1,
+        "endLine": 263,
+        "endChar": 0
+      },
+      "revId": "0a43ecc64d8ba8c0767405d27a31f21d72e899f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -140,6 +260,30 @@
     },
     {
       "key": {
+        "uuid": "b5f0c202_bad88b57",
+        "filename": "appengine/findit/util_scripts/remote_queries/revert_cls_individual_stats.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 270,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-05-18T20:41:35Z",
+      "side": 1,
+      "message": "Also nice to have but I think this is overkill for this script?",
+      "parentUuid": "35007c1f_d32c462f",
+      "range": {
+        "startLine": 270,
+        "startChar": 2,
+        "endLine": 270,
+        "endChar": 41
+      },
+      "revId": "0a43ecc64d8ba8c0767405d27a31f21d72e899f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0e994f5a_48a34524",
         "filename": "appengine/findit/util_scripts/remote_queries/revert_cls_individual_stats.py",
         "patchSetId": 1
@@ -160,6 +304,30 @@
       "revId": "0a43ecc64d8ba8c0767405d27a31f21d72e899f2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0ed88fac_1639c298",
+        "filename": "appengine/findit/util_scripts/remote_queries/revert_cls_individual_stats.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 272,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-05-18T20:41:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0e994f5a_48a34524",
+      "range": {
+        "startLine": 259,
+        "startChar": 0,
+        "endLine": 272,
+        "endChar": 62
+      },
+      "revId": "0a43ecc64d8ba8c0767405d27a31f21d72e899f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
