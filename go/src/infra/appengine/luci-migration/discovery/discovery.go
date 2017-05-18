@@ -23,6 +23,7 @@ import (
 	"github.com/luci/luci-go/common/sync/parallel"
 	"github.com/luci/luci-go/milo/api/proto"
 
+	"infra/appengine/luci-migration/config"
 	"infra/appengine/luci-migration/storage"
 )
 
@@ -32,20 +33,9 @@ type Builders struct {
 	Buildbot milo.BuildbotClient
 }
 
-// Discover fetches builder names for all registered masters
-// and registers new builders in the storage.
-func (d *Builders) Discover(c context.Context) error {
-	for _, m := range storage.GetMasters() {
-		if err := d.discoverNewBuildersOf(c, m); err != nil {
-			return errors.Annotate(err).Reason("could not discover builders in master %(master)s").
-				D("master", m.Name).
-				Err()
-		}
-	}
-	return nil
-}
-
-func (d *Builders) discoverNewBuildersOf(c context.Context, master *storage.Master) error {
+// Discover fetches builder names of the master and registers new ones in the
+// storage.
+func (d *Builders) Discover(c context.Context, master *config.Master) error {
 	logging.Infof(c, "%s: discovering new builders", master.Name)
 
 	// Fetch builder names of a master.
@@ -59,7 +49,7 @@ func (d *Builders) discoverNewBuildersOf(c context.Context, master *storage.Mast
 	// Check which builders we don't know about.
 	toCheck := make([]interface{}, len(names))
 	for i, b := range names {
-		toCheck[i] = &storage.Builder{ID: storage.BuilderID{master.Name, b}}
+		toCheck[i] = &storage.Builder{ID: *bid(master.Name, b)}
 	}
 
 	// NOTE: There is probably an upper-bound (~500) to the number of items we can Get.
@@ -84,7 +74,7 @@ func (d *Builders) discoverNewBuildersOf(c context.Context, master *storage.Mast
 				work <- func() error {
 					if err := d.registerBuilder(c, master, name); err != nil {
 						return errors.Annotate(err).Reason("could not register builder %(builder)q").
-							D("builder", &storage.BuilderID{master.Name, name}).
+							D("builder", bid(master.Name, name)).
 							Err()
 					}
 					return nil
@@ -94,14 +84,14 @@ func (d *Builders) discoverNewBuildersOf(c context.Context, master *storage.Mast
 	})
 }
 
-func (d *Builders) registerBuilder(c context.Context, master *storage.Master, name string) error {
+func (d *Builders) registerBuilder(c context.Context, master *config.Master, name string) error {
 	builder := &storage.Builder{
-		ID:                     storage.BuilderID{master.Name, name},
+		ID:                     *bid(master.Name, name),
 		SchedulingType:         master.SchedulingType,
 		Public:                 master.Public,
-		LUCIBuildbucketBucket:  master.LUCIBucket,
+		LUCIBuildbucketBucket:  master.LuciBucket,
 		LUCIBuildbucketBuilder: "LUCI " + name, // hardcode for now
-		OS: master.OS,
+		OS: master.Os,
 	}
 	logging.Infof(c, "registering builder %s", &builder.ID)
 
@@ -131,7 +121,7 @@ type masterJSON struct {
 	Builders map[string]struct{}
 }
 
-func (d *Builders) fetchBuilderNames(c context.Context, master *storage.Master) (names []string, err error) {
+func (d *Builders) fetchBuilderNames(c context.Context, master *config.Master) (names []string, err error) {
 	// this is inefficient, but there is no better API
 	res, err := d.Buildbot.GetCompressedMasterJSON(c, &milo.MasterRequest{Name: master.Name})
 	if err != nil {
@@ -158,4 +148,8 @@ func (d *Builders) fetchBuilderNames(c context.Context, master *storage.Master) 
 	}
 	sort.Strings(builders)
 	return builders, nil
+}
+
+func bid(master, builder string) *storage.BuilderID {
+	return &storage.BuilderID{Master: master, Builder: builder}
 }

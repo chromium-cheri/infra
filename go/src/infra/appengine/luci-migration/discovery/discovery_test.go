@@ -21,6 +21,7 @@ import (
 	"github.com/luci/luci-go/common/testing/prpctest"
 	"github.com/luci/luci-go/milo/api/proto"
 
+	"infra/appengine/luci-migration/config"
 	"infra/appengine/luci-migration/storage"
 
 	. "github.com/smartystreets/goconvey/convey"
@@ -35,7 +36,7 @@ func TestDiscovery(t *testing.T) {
 
 		// Make tryserver.chromium.linux:linux_chromium_rel_ng known.
 		chromiumRelNg := &storage.Builder{
-			ID:      storage.BuilderID{"tryserver.chromium.linux", "linux_chromium_rel_ng"},
+			ID:      *bid("tryserver.chromium.linux", "linux_chromium_rel_ng"),
 			IssueID: 54,
 		}
 		err := datastore.Put(c, chromiumRelNg)
@@ -68,14 +69,15 @@ func TestDiscovery(t *testing.T) {
 			Buildbot: milo.NewBuildbotPRPCClient(buildbotPrpcClient),
 			Monorail: monorailtest.NewTestClient(monorailServer),
 		}
-		linuxTryserver := &storage.Master{
+		linuxTryserver := &config.Master{
 			Name:           "tryserver.chromium.linux",
-			SchedulingType: storage.TryScheduling,
-			LUCIBucket:     "luci.chromium.try",
 			Public:         true,
-			OS:             storage.Linux,
+			SchedulingType: config.SchedulingType_TRYJOBS,
+			Os:             config.OS_LINUX,
+
+			LuciBucket: "luci.chromium.try",
 		}
-		err = d.discoverNewBuildersOf(c, linuxTryserver)
+		err = d.Discover(c, linuxTryserver)
 		So(err, ShouldBeNil)
 
 		// Verify the request to create a bug for asan.
@@ -91,37 +93,39 @@ https://app.example.com/masters/tryserver.chromium.linux/builders/linux_chromium
 `)
 		So(actualInsertIssueReq, ShouldResemble, &monorail.InsertIssueRequest{
 			ProjectId: "chromium",
-			SendEmail: false,
+			SendEmail: true,
 			Issue: &monorail.Issue{
 				Status:      "Untriaged",
 				Summary:     "Migrate \"linux_chromium_asan_rel_ng\" to LUCI",
 				Description: expectedBugDescription,
 				Components:  []string{"Infra>Platform"},
 				Labels: []string{
-					"Via-Luci-Migration-Dev",
+					"Via-Luci-Migration",
 					"Type-Task",
 					"Pri-3",
 					"Master-tryserver.chromium.linux",
 					"Builder-linux_chromium_asan_rel_ng",
-					"OS-Linux",
+					"OS-LINUX",
 				},
 			},
 		})
 
 		// Verify linux_chromium_asan_rel_ng was discovered.
 		chromiumAsanRelNg := &storage.Builder{
-			ID: storage.BuilderID{"tryserver.chromium.linux", "linux_chromium_asan_rel_ng"},
+			ID: *bid("tryserver.chromium.linux", "linux_chromium_asan_rel_ng"),
 		}
 		err = datastore.Get(c, chromiumAsanRelNg)
 		So(err, ShouldBeNil)
 		So(chromiumAsanRelNg, ShouldResemble, &storage.Builder{
-			ID:                     chromiumAsanRelNg.ID,
-			SchedulingType:         storage.TryScheduling,
-			IssueID:                55,
-			Public:                 true,
+			ID:             chromiumAsanRelNg.ID,
+			Public:         true,
+			SchedulingType: config.SchedulingType_TRYJOBS,
+			OS:             config.OS_LINUX,
+
+			IssueID: 55,
+
 			LUCIBuildbucketBucket:  "luci.chromium.try",
 			LUCIBuildbucketBuilder: "LUCI linux_chromium_asan_rel_ng",
-			OS: storage.Linux,
 		})
 
 		// Verify linux_chromium_rel_ng was notrediscovered.
