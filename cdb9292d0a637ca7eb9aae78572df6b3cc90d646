@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b6661cf5_df58a7a9",
+        "filename": "appengine/findit/waterfall/flake/regression_range_analysis_pipeline.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-05-18T22:56:14Z",
+      "side": 1,
+      "message": "I think it is not always needed to retrieve both.\n\nWith the data_points from the original master_flake_analysis, we might already have a much smaller bounded range already. Can we use that?\n\nFor example, turn _GetRelativeNearestBuildNumber into _GetBoundedRangeForCommitPosition, and let it return (upper_bound, lower_bound). Only one of them could be None, and here we just fill in the missing one with build 0 or latest build; or optionally use exponential search to decide that bound.",
+      "range": {
+        "startLine": 146,
+        "startChar": 2,
+        "endLine": 151,
+        "endChar": 53
+      },
+      "revId": "cdb9292d0a637ca7eb9aae78572df6b3cc90d646",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f38125a5_7fc3b29b",
+        "filename": "appengine/findit/waterfall/flake/regression_range_analysis_pipeline.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-05-18T22:56:14Z",
+      "side": 1,
+      "message": "To avoid overflow, let\u0027s use:\n(h -l)/2 + l",
+      "range": {
+        "startLine": 188,
+        "startChar": 30,
+        "endLine": 188,
+        "endChar": 55
+      },
+      "revId": "cdb9292d0a637ca7eb9aae78572df6b3cc90d646",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ca9c8832_fc1ce10c",
+        "filename": "appengine/findit/waterfall/flake/regression_range_analysis_pipeline.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-05-18T22:56:14Z",
+      "side": 1,
+      "message": "This is not true in the case that the commit position is before build 0 or after latest build.",
+      "range": {
+        "startLine": 194,
+        "startChar": 34,
+        "endLine": 194,
+        "endChar": 42
+      },
+      "revId": "cdb9292d0a637ca7eb9aae78572df6b3cc90d646",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
