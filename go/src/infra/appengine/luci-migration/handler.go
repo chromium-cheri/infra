@@ -5,13 +5,12 @@
 package migration
 
 import (
+	"fmt"
 	"net/http"
 	"strings"
 	"time"
 
 	"golang.org/x/net/context"
-
-	"infra/monorail"
 
 	"github.com/luci/gae/service/info"
 	"github.com/luci/luci-go/appengine/gaeauth/server"
@@ -28,12 +27,10 @@ import (
 	"github.com/luci/luci-go/server/router"
 	"github.com/luci/luci-go/server/templates"
 
-	"infra/appengine/luci-migration/discovery"
-)
+	"infra/monorail"
 
-const (
-	miloHost           = "luci-milo.appspot.com"
-	monorailAPIRootURL = "https://monorail-prod.appspot.com/_ah/api/monorail/v1"
+	"infra/appengine/luci-migration/config"
+	"infra/appengine/luci-migration/discovery"
 )
 
 //// Routes.
@@ -85,15 +82,30 @@ func cronDiscoverBuilders(c *router.Context) error {
 	}
 	httpClient := &http.Client{Transport: transport}
 
+	cfg, err := config.Get(c.Context)
+	if err != nil {
+		return err
+	}
+
 	discoverer := &discovery.Builders{
 		Buildbot: milo.NewBuildbotPRPCClient(&prpc.Client{
 			C:    httpClient,
-			Host: miloHost,
+			Host: cfg.Milo.Hostname,
 		}),
-		Monorail: monorail.NewEndpointsClient(httpClient, monorailAPIRootURL),
+		Monorail: monorail.NewEndpointsClient(
+			httpClient,
+			fmt.Sprintf("https://%s/_ah/api/monorail/v1", cfg.Monorail.Hostname),
+		),
 	}
 
-	return discoverer.Discover(c.Context)
+	for _, m := range cfg.Buildbot.Masters {
+		if err := discoverer.Discover(c.Context, m); err != nil {
+			return errors.Annotate(err).Reason("could not discover builders in master %(master)s").
+				D("master", m.Name).
+				Err()
+		}
+	}
+	return nil
 }
 
 func init() {
