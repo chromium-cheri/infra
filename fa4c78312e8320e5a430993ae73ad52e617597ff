@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "6ae1e232_868a55f0",
+        "filename": "go/src/infra/appengine/luci-migration/config/config.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-05-18T16:25:31Z",
+      "side": 1,
+      "message": "ah, I was looking for this, but not too long\nDone",
+      "parentUuid": "21f099c7_824ec704",
+      "range": {
+        "startLine": 18,
+        "startChar": 2,
+        "endLine": 18,
+        "endChar": 43
+      },
+      "revId": "fa4c78312e8320e5a430993ae73ad52e617597ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2d356357_7a2bed25",
         "filename": "go/src/infra/appengine/luci-migration/config/config.proto",
         "patchSetId": 3
@@ -45,6 +69,30 @@
       "revId": "fa4c78312e8320e5a430993ae73ad52e617597ff",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9689a50a_4f80f156",
+        "filename": "go/src/infra/appengine/luci-migration/config/config.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-05-18T16:25:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2d356357_7a2bed25",
+      "range": {
+        "startLine": 29,
+        "startChar": 8,
+        "endLine": 29,
+        "endChar": 14
+      },
+      "revId": "fa4c78312e8320e5a430993ae73ad52e617597ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "ba6e734f_74fba995",
+        "filename": "go/src/infra/appengine/luci-migration/config/config.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-05-18T16:25:31Z",
+      "side": 1,
+      "message": "not specific to buildbot. LUCI builders have scheduling type too",
+      "parentUuid": "f3b2badf_b06ddb5c",
+      "range": {
+        "startLine": 38,
+        "startChar": 5,
+        "endLine": 38,
+        "endChar": 19
+      },
+      "revId": "fa4c78312e8320e5a430993ae73ad52e617597ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e574f719_1412feb0",
         "filename": "go/src/infra/appengine/luci-migration/config/config.proto",
         "patchSetId": 3
@@ -85,6 +157,24 @@
       "revId": "fa4c78312e8320e5a430993ae73ad52e617597ff",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0002df88_7953efd4",
+        "filename": "go/src/infra/appengine/luci-migration/config/config.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-05-18T16:25:31Z",
+      "side": 1,
+      "message": "same\n\nDone",
+      "parentUuid": "e574f719_1412feb0",
+      "revId": "fa4c78312e8320e5a430993ae73ad52e617597ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -111,6 +201,30 @@
     },
     {
       "key": {
+        "uuid": "e49ce9bc_6d513b19",
+        "filename": "go/src/infra/appengine/luci-migration/config/gen.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-05-18T16:25:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ea85af6b_85c891ca",
+      "range": {
+        "startLine": 1,
+        "startChar": 13,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "revId": "fa4c78312e8320e5a430993ae73ad52e617597ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bf170265_da25f064",
         "filename": "go/src/infra/appengine/luci-migration/config/gen.go",
         "patchSetId": 3
@@ -122,6 +236,30 @@
       "writtenOn": "2017-05-18T14:41:34Z",
       "side": 1,
       "message": "Aren\u0027t we BSD license?",
+      "range": {
+        "startLine": 2,
+        "startChar": 49,
+        "endLine": 2,
+        "endChar": 63
+      },
+      "revId": "fa4c78312e8320e5a430993ae73ad52e617597ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8fe98e81_f3178b6d",
+        "filename": "go/src/infra/appengine/luci-migration/config/gen.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-05-18T16:25:31Z",
+      "side": 1,
+      "message": "there are committed files with incorrect license header. I coped it from somewhere. I will fix them all in a separate CL\nGood catch!",
+      "parentUuid": "bf170265_da25f064",
       "range": {
         "startLine": 2,
         "startChar": 49,
@@ -157,6 +295,30 @@
     },
     {
       "key": {
+        "uuid": "a66b1069_d0c63af4",
+        "filename": "go/src/infra/appengine/luci-migration/discovery/bugs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-05-18T16:25:31Z",
+      "side": 1,
+      "message": "why in this CL: I avoided to send emails for bugs created by dev instance, but now that I can create bugs on monorail staging, it is ok to send emails\n\nwhy send emails: so that people interested in a specific master or overall transition can subscribe to label Master-X or VIa-Luci-Migration and get notified when a new builder was discovered",
+      "parentUuid": "3ff46b06_145bdd4c",
+      "range": {
+        "startLine": 67,
+        "startChar": 13,
+        "endLine": 67,
+        "endChar": 17
+      },
+      "revId": "fa4c78312e8320e5a430993ae73ad52e617597ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "81afb61d_4d623a68",
         "filename": "go/src/infra/appengine/luci-migration/discovery/discovery.go",
         "patchSetId": 3
@@ -177,6 +339,30 @@
       "revId": "fa4c78312e8320e5a430993ae73ad52e617597ff",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0afca789_a2c78f7a",
+        "filename": "go/src/infra/appengine/luci-migration/discovery/discovery.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-05-18T16:25:31Z",
+      "side": 1,
+      "message": "String was implemented in the pointe and accidentally passing non-pointer to logging did not work well. Or maybe it was not logging, but something else. I\u0027ve changed all BuilderID methods to non-pointers",
+      "parentUuid": "81afb61d_4d623a68",
+      "range": {
+        "startLine": 89,
+        "startChar": 2,
+        "endLine": 89,
+        "endChar": 4
+      },
+      "revId": "fa4c78312e8320e5a430993ae73ad52e617597ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -203,6 +389,30 @@
     },
     {
       "key": {
+        "uuid": "8963f919_d4c613aa",
+        "filename": "go/src/infra/appengine/luci-migration/handler.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-05-18T16:25:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d638cd03_a666f9cf",
+      "range": {
+        "startLine": 93,
+        "startChar": 9,
+        "endLine": 93,
+        "endChar": 26
+      },
+      "revId": "fa4c78312e8320e5a430993ae73ad52e617597ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7376e492_51176979",
         "filename": "go/src/infra/appengine/luci-migration/handler.go",
         "patchSetId": 3
@@ -223,6 +433,30 @@
       "revId": "fa4c78312e8320e5a430993ae73ad52e617597ff",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d25faef7_5aa5e396",
+        "filename": "go/src/infra/appengine/luci-migration/handler.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-05-18T16:25:31Z",
+      "side": 1,
+      "message": "i didn\u0027t care because it is a cron job, but ok, done",
+      "parentUuid": "7376e492_51176979",
+      "range": {
+        "startLine": 101,
+        "startChar": 1,
+        "endLine": 101,
+        "endChar": 41
+      },
+      "revId": "fa4c78312e8320e5a430993ae73ad52e617597ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
