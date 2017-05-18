@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9ceb02c8_a95c7d02",
+        "filename": "recipes/recipes/third_party_packages.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-05-18T19:50:01Z",
+      "side": 1,
+      "message": "nit: dist? installation?",
+      "range": {
+        "startLine": 97,
+        "startChar": 4,
+        "endLine": 97,
+        "endChar": 10
+      },
+      "revId": "ec2489f976ba491fef78a1eabae528e335c44377",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b34f64fd_62143ff7",
+        "filename": "recipes/recipes/third_party_packages.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-05-18T19:50:01Z",
+      "side": 1,
+      "message": "space",
+      "range": {
+        "startLine": 115,
+        "startChar": 19,
+        "endLine": 115,
+        "endChar": 21
+      },
+      "revId": "ec2489f976ba491fef78a1eabae528e335c44377",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "af0b407b_18c3d54e",
+        "filename": "recipes/recipes/third_party_packages.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-05-18T19:50:01Z",
+      "side": 1,
+      "message": "this part of the comment does not make sense anymore",
+      "range": {
+        "startLine": 116,
+        "startChar": 26,
+        "endLine": 119,
+        "endChar": 13
+      },
+      "revId": "ec2489f976ba491fef78a1eabae528e335c44377",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "12d5ce6e_eb4db0a7",
+        "filename": "recipes/recipes/third_party_packages.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-05-18T19:50:01Z",
+      "side": 1,
+      "message": "nit: remove blank line",
+      "revId": "ec2489f976ba491fef78a1eabae528e335c44377",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
