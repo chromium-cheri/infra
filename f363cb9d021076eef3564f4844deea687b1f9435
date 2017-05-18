@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "f32d059a_1fa9530d",
+        "filename": "go/src/infra/appengine/luci-migration/discovery/discovery.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-05-18T18:02:09Z",
+      "side": 1,
+      "message": "\u003e \u003e Consider running outer method in a semaphore and passing the work task channel into this function for dispatch.\n\u003e \n\u003e wouldn\u0027t this complicate callsites, including tests, for no obvious reason?\n\u003e \n\u003e i like semaphore because it is a well-known concept not (re)invented by us\n\u003e i like that if a caller does not care about bounding, they don\u0027t have to do anything extra, e.g. don\u0027t have to pass some runners or channels.\n\u003e \n\u003e \u003e Failing that, you can use a MultiRunner instead of an explicit semaphore:\n\u003e \u003e https://godoc.org/github.com/luci/luci-go/common/sync/parallel#RunMulti\n\u003e \u003e\n\u003e \u003e In this case, you\u0027d use \"RunMulti\" in the outer area, then pass the MultiRunner to this inner function for dispatch.\n\u003e \n\u003e same \"extra\" argument applies here\n\nalso premature generalization. A runner/worker-channel is more general/flexible than a semaphore, but more complex too\n\n\u003e \n\u003e --\n\u003e \n\u003e sometimes i don\u0027t understand why you are suggesting something. Please start a comment with a problem, and then the solution",
+      "parentUuid": "077f6916_5b0423e2",
+      "range": {
+        "startLine": 37,
+        "startChar": 1,
+        "endLine": 37,
+        "endChar": 41
+      },
+      "revId": "f363cb9d021076eef3564f4844deea687b1f9435",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e0da279c_97367dad",
         "filename": "go/src/infra/appengine/luci-migration/storage/builders.go",
         "patchSetId": 5
