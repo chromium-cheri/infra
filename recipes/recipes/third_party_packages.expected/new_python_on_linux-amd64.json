@@ -152,7 +152,10 @@
   },
   {
     "cmd": [
-      "./configure"
+      "./configure",
+      "--enable-optimizations",
+      "--prefix",
+      "[START_DIR]/python/package"
     ],
     "cwd": "[START_DIR]/python/checkout",
     "name": "python.configure",
@@ -163,8 +166,7 @@
   {
     "cmd": [
       "make",
-      "install",
-      "prefix=[START_DIR]/python/package"
+      "install"
     ],
     "cwd": "[START_DIR]/python/checkout",
     "name": "python.make",

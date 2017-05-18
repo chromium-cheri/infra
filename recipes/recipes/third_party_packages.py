@@ -59,10 +59,46 @@ def RunSteps(api):
 def PackagePythonForUnix(api):
   """Builds Python for Unix and uploads it to CIPD."""
 
+  workdir = api.path['start_dir'].join('python')
+
+  def install_zlib(target_dir):
+    source = workdir.join('zlib')
+    api.cipd.ensure(source, {
+        'infra/third_party/source/zlib': 'version:1.2.11',
+    })
+
+    with api.context(cwd=source):
+      api.step('configure', ['./configure', '--prefix', target_dir])
+      api.step('make', ['make', 'install'])
+
   def install(target_dir):
+    configure_env = {}
+    configure_flags = [
+      '--enable-optimizations',
+      '--prefix', target_dir,
+    ]
+
+    if api.platform.is_mac:
+      # Some systems (e.g., Mac OSX) don't actually offer "zlib" by default.
+      # Install it manually.
+      with api.step.nest('zlib'):
+        install_zlib(target_dir)
+
+      configure_env.update({
+        # The "getentropy" function is declared in Mac headers, but is not
+        # actually available. This confuses the configuration script. Override
+        # its automatic detection and force this to no ("n").
+        'ac_cv_func_getentropy': 'n',
+      })
+
+      # This is needed to link against Mac framework shared libraries.
+      configure_flags += ['--enable-shared']
+
+
     # cwd is source checkout
-    api.step('configure', ['./configure'])
-    api.step('make', ['make', 'install', 'prefix=%s' % target_dir])
+    with api.context(env=configure_env):
+      api.step('configure', ['./configure'] + configure_flags)
+    api.step('make', ['make', 'install'])
 
   tag = GetLatestReleaseTag(api, CPYTHON_REPO_URL, 'v2.')
   version = tag.lstrip('v')
@@ -128,8 +164,8 @@ def PackageGitForUnix(api, workdir):
     }
     with api.context(env=env):
       api.step('make configure', ['make', 'configure'])
-      api.step('configure', ['./configure'])
-      api.step('make install', ['make', 'install', 'prefix=%s' % target_dir])
+      api.step('configure', ['./configure', '--prefix', target_dir])
+      api.step('make install', ['make', 'install'])
 
   tag = GetLatestReleaseTag(api, GIT_REPO_URL, 'v')
   version = tag.lstrip('v') + GIT_PACKAGE_VERSION_SUFFIX

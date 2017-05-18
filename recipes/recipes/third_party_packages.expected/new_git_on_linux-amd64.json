@@ -315,7 +315,9 @@
   },
   {
     "cmd": [
-      "./configure"
+      "./configure",
+      "--prefix",
+      "[START_DIR]/git/package"
     ],
     "cwd": "[START_DIR]/git/checkout",
     "env": {
@@ -330,8 +332,7 @@
   {
     "cmd": [
       "make",
-      "install",
-      "prefix=[START_DIR]/git/package"
+      "install"
     ],
     "cwd": "[START_DIR]/git/checkout",
     "env": {
