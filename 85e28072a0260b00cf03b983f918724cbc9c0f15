@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "86d60545_865084fa",
+        "filename": "recipes/recipes/third_party_packages.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-05-18T23:03:01Z",
+      "side": 1,
+      "message": "remove?",
+      "revId": "85e28072a0260b00cf03b983f918724cbc9c0f15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "33597cc5_92f3ba88",
+        "filename": "recipes/recipes/third_party_packages.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-05-18T23:03:01Z",
+      "side": 1,
+      "message": "since now it is not pure python (we add zlib), please add a version suffix. See GIT_PACKAGE_VERSION_SUFFIX for an example.",
+      "revId": "85e28072a0260b00cf03b983f918724cbc9c0f15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
