@@ -57,6 +57,30 @@
       "revId": "c2792d08987cdcb318682b3c817723fde73468af",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9467d486_56b432b1",
+        "filename": "appengine/findit/ui/elements/analysis/test/non-reliable-failures.html",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-05-18T19:54:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f3415c96_7c03fc1b",
+      "range": {
+        "startLine": 39,
+        "startChar": 25,
+        "endLine": 39,
+        "endChar": 28
+      },
+      "revId": "c2792d08987cdcb318682b3c817723fde73468af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
