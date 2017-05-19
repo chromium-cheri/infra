@@ -1,0 +1,237 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b74e50ac_4d6765a1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-05-19T20:05:44Z",
+      "side": 1,
+      "message": "please update description",
+      "range": {
+        "startLine": 9,
+        "startChar": 53,
+        "endLine": 9,
+        "endChar": 59
+      },
+      "revId": "28edfd2aeea6d166b868e99742b679d8102f5393",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eb8ab748_6ebb2b56",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-05-19T20:05:44Z",
+      "side": 1,
+      "message": "this paragraph too",
+      "revId": "28edfd2aeea6d166b868e99742b679d8102f5393",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b2a3f96d_2c20436f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-05-19T20:05:44Z",
+      "side": 1,
+      "message": "i think you did more than expectations",
+      "revId": "28edfd2aeea6d166b868e99742b679d8102f5393",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ee80b5b5_19b7ebde",
+        "filename": "recipes/recipes/third_party_packages.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-05-19T20:05:44Z",
+      "side": 1,
+      "message": "in the previous patchset I meant that we can store the actual sources in the cipd file, so recipe does not have to do the extraction. We are extracting sources twice essentially\n\nit is not important though. you already make src packages, so it is ok",
+      "revId": "28edfd2aeea6d166b868e99742b679d8102f5393",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "aaac24c1_209099de",
+        "filename": "recipes/recipes/third_party_packages.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-05-19T20:05:44Z",
+      "side": 1,
+      "message": "remove one line?",
+      "revId": "28edfd2aeea6d166b868e99742b679d8102f5393",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "737c6685_cc9cfd6f",
+        "filename": "recipes/recipes/third_party_packages.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-05-19T20:05:44Z",
+      "side": 1,
+      "message": "nit: remove extra indentation, this is a list",
+      "range": {
+        "startLine": 96,
+        "startChar": 8,
+        "endLine": 96,
+        "endChar": 10
+      },
+      "revId": "28edfd2aeea6d166b868e99742b679d8102f5393",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "370aa3d0_68941687",
+        "filename": "recipes/recipes/third_party_packages.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-05-19T20:05:44Z",
+      "side": 1,
+      "message": "nit: indentation here too",
+      "revId": "28edfd2aeea6d166b868e99742b679d8102f5393",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7396c984_7399f0e3",
+        "filename": "recipes/recipes/third_party_packages.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-05-19T20:05:44Z",
+      "side": 1,
+      "message": "please update these comments",
+      "revId": "28edfd2aeea6d166b868e99742b679d8102f5393",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6e83fd0a_38b98f25",
+        "filename": "recipes/recipes/third_party_packages.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-05-19T20:05:44Z",
+      "side": 1,
+      "message": "nit: indentation here too\n\nit may be simpler to write  [\n  \u0027-I\u0027, support_prefix.join(\u0027include\u0027),\n]\n\nsame below",
+      "revId": "28edfd2aeea6d166b868e99742b679d8102f5393",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8af8040c_3eac73b9",
+        "filename": "recipes/recipes/third_party_packages.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-05-19T20:05:44Z",
+      "side": 1,
+      "message": "nit: indentation here too",
+      "revId": "28edfd2aeea6d166b868e99742b679d8102f5393",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3c0f36d0_8e4ac0ad",
+        "filename": "recipes/recipes/third_party_packages.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-05-19T20:05:44Z",
+      "side": 1,
+      "message": "nit: indentation here too",
+      "revId": "28edfd2aeea6d166b868e99742b679d8102f5393",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6230a9b7_5dc04b7c",
+        "filename": "recipes/recipes/third_party_packages.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-05-19T20:05:44Z",
+      "side": 1,
+      "message": "move close to the usage. It is not modified in the if statement below",
+      "revId": "28edfd2aeea6d166b868e99742b679d8102f5393",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b5c72b11_100d333f",
+        "filename": "recipes/recipes/third_party_packages.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-05-19T20:05:44Z",
+      "side": 1,
+      "message": "remove",
+      "revId": "28edfd2aeea6d166b868e99742b679d8102f5393",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
