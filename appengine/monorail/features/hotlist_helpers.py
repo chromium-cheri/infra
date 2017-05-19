@@ -5,6 +5,9 @@
 
 """Helper functions and classes used by the hotlist pages."""
 
+import collections
+import logging
+
 from features import features_constants
 from framework import framework_views
 from framework import framework_helpers
@@ -14,10 +17,19 @@ from framework import timestr
 from framework import paginate
 from framework import permissions
 from framework import urls
+from services import user_svc
 from tracker import tracker_bizobj
 from tracker import tracker_constants
 from tracker import tracker_helpers
 from tracker import tablecell
+
+
+# Constant to keep this consistent to prevent information leakage.
+_INVALID_HOTLISTS_FMTSTR = 'Invalid hotlist(s) specified: %s'
+
+
+# Type to hold a HotlistRef
+HotlistRef = collections.namedtuple('HotlistRef', 'user_id, hotlist_name')
 
 
 def GetSortedHotlistIssues(

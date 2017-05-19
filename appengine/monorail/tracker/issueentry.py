@@ -5,12 +5,13 @@
 
 """Servlet that implements the entry of new issues."""
 
+import collections
 import difflib
 import logging
 import string
 import time
-from third_party import ezt
 
+from features import hotlist_helpers
 from features import notify
 from framework import actionlimit
 from framework import framework_bizobj
@@ -21,11 +22,14 @@ from framework import permissions
 from framework import servlet
 from framework import template_helpers
 from framework import urls
+from services import user_svc
+from third_party import ezt
 from tracker import field_helpers
 from tracker import tracker_bizobj
 from tracker import tracker_constants
 from tracker import tracker_helpers
 from tracker import tracker_views
+
 
 PLACEHOLDER_SUMMARY = 'Enter one-line summary'
 
@@ -162,6 +166,7 @@ class IssueEntry(servlet.Servlet):
         'initial_cc': '',
         'initial_blocked_on': '',
         'initial_blocking': '',
+        'initial_hotlists': '',
         'labels': labels,
         'fields': field_views,
 
@@ -258,6 +263,23 @@ class IssueEntry(servlet.Servlet):
     field_helpers.ValidateCustomFields(
         mr, self.services, field_values, config, mr.errors)
 
+    # Process the Hotlists field.
+#    (hotlist_refs, hotlist_uids_to_emails) = (
+#        hotlist_helpers.DisambiguateParsedHotlistRefs(
+#          mr, parsed.hotlists.hotlist_refs, self.services))
+#    hotlist_names_by_uid = hotlist_helpers.BinHotlistNamesByUID(hotlist_refs)
+#    hotlist_pbs = hotlist_helpers.HotlistNamesByUIDToHotlistPBs(
+#        mr, hotlist_names_by_uid, hotlist_uids_to_emails, self.services)
+#    hotlist_helpers.CheckHotlistPermissions(
+#        mr, hotlist_pbs, hotlist_uids_to_emails)
+
+    hotlist_pbs = ProcessParsedHotlistNames(
+        mr, self.services, parsed.hotlists.hotlist_refs)
+
+
+
+
+
     new_local_id = None
 
     if not mr.errors.AnyErrors():
@@ -294,6 +316,12 @@ class IssueEntry(servlet.Servlet):
           self.services.issue_star.SetStar(
               mr.cnxn, self.services, config, issue.issue_id, reporter_id, True)
 
+        if hotlist_pbs:
+          hotlist_ids = [hotlist.hotlist_id for hotlist in hotlist_pbs]
+          issue_tuple = (issue.issue_id, mr.auth.user_id, int(time.time()), '')
+          self.services.features.AddIssueToHotlists(
+              mr.cnxn, hotlist_ids, issue_tuple)
+
       except tracker_helpers.OverAttachmentQuota:
         mr.errors.attachments = 'Project attachment quota exceeded.'
 
@@ -315,6 +343,7 @@ class IssueEntry(servlet.Servlet):
           fields=bounce_fields,
           initial_blocked_on=parsed.blocked_on.entered_str,
           initial_blocking=parsed.blocking.entered_str,
+          initial_hotlists=parsed.hotlists.entered_str,
           component_required=ezt.boolean(component_required))
       return
 
@@ -432,3 +461,117 @@ def _SelectTemplate(requested_template_name, config, is_member):
 
   # If it was not found, just go with a template that we know exists.
   return config.templates[0]
+
+
+def ProcessParsedHotlistNames(mr, services, parsed_hotlist_refs):
+  hotlist_pbs = []
+
+  # Pre-processing; common pieces used by functions later.
+  user_hotlist_pbs = services.features.GetHotlistsByUserID(
+      mr.cnxn, mr.auth.user_id)
+  user_hotlist_owners_ids = {hotlist.owner_ids[0]
+      for hotlist in user_hotlist_pbs}
+  user_hotlist_owners_to_emails = services.user.LookupUserEmails(
+      mr.cnxn, user_hotlist_owners_ids)
+  user_hotlist_emails_to_owners = {v: k
+      for k, v in user_hotlist_owners_to_emails.iteritems()}
+  user_hotlist_refs_to_pbs = {
+      hotlist_helpers.HotlistRef(hotlist.owner_ids[0], hotlist.name): hotlist
+      for hotlist in user_hotlist_pbs }
+  short_refs = list()
+  full_refs = list()
+  for pref in parsed_hotlist_refs:
+    if pref.user_email is None:
+      short_refs.append(pref)
+    else:
+      full_refs.append(pref)
+
+  # This loop exists purely so that execution can terminate as soon as an
+  # error is detected.
+  for __ in [None]:
+    validity, invalid_names = CheckParsedHotlistRefsNames(
+        parsed_hotlist_refs, user_hotlist_pbs)
+    if not validity:
+      mr.errors.hotlists = (
+          'You have no hotlist(s) named: %s' % ', '.join(invalid_names))
+      break
+    shortref_unambiguity, ambiguous_names = CheckHotlistShortrefUnambiguity(
+        short_refs, user_hotlist_pbs)
+    if not shortref_unambiguity:
+      mr.errors.hotlists = (
+          'Ambiguous hotlist(s) specified: %s' % ', '.join(ambiguous_names))
+      break
+    # At this point, all refs' named hotlists are guaranteed to exist, and
+    # short refs are guaranteed to be unambiguous;
+    # therefore, short refs are also valid.
+    short_refs_hotlist_names = {sref.hotlist_name for sref in short_refs}
+    shortref_valid_pbs = [hotlist for hotlist in user_hotlist_pbs
+        if hotlist.name in short_refs_hotlist_names]
+    email_validity, invalid_emails = CheckParsedHotlistRefsEmails(
+        full_refs, user_hotlist_emails_to_owners)
+    if not email_validity:
+      mr.errors.hotlist = (
+          'You have no hotlist(s) owned by: %s' % ', '.join(invalid_emails))
+      break
+    fullref_validity, refs_or_pbs = CheckParsedHotlistFullRefValidity(
+        full_refs, user_hotlist_emails_to_owners, user_hotlist_refs_to_pbs)
+    if not fullref_validity:
+      invalid_refs = [':'.join(parsed_ref) for parsed_ref in refs_or_pbs]
+      mr.errors.hotlists = (
+          'Invalid hotlist(s) specified: %s' % ', '.join(invalid_refs))
+      break
+    fullref_valid_pbs = refs_or_pbs
+  else:
+    hotlist_pbs = shortref_valid_pbs + fullref_valid_pbs
+
+  return hotlist_pbs
+
+
+# Check that all named hotlists exist in the user's hotlists.
+def CheckParsedHotlistRefsNames(parsed_hotlist_refs, user_hotlist_pbs):
+  user_hotlist_names = {hotlist.name for hotlist in user_hotlist_pbs}
+  invalid_names = [pref.hotlist_name for pref in parsed_hotlist_refs
+      if pref.hotlist_name not in user_hotlist_names]
+  if invalid_names:
+    return False, invalid_names
+  return True, invalid_names
+# Guarantee: all ref hotlists exist (hotlist existence)
+
+# Check short refs ambiguity
+def CheckHotlistShortrefUnambiguity(short_refs, user_hotlist_pbs):
+  inherently_ambiguous = collections.defaultdict(lambda: -1)
+  for hotlist in user_hotlist_pbs:
+    inherently_ambiguous[hotlist.name] += 1
+  ambiguous_names = [sref.hotlist_name for sref in short_refs
+      if inherently_ambiguous[sref.hotlist_name]]
+  if ambiguous_names:
+    return False, ambiguous_names
+  return True, ambiguous_names
+
+# Check that all full refs' users exist in the hotlist owner' hotlists
+def CheckParsedHotlistRefsEmails(full_refs, user_hotlist_emails_to_owners):
+  parsed_emails = [pref.user_email for pref in full_refs]
+  invalid_emails = [email for email in parsed_emails
+      if email not in user_hotlist_emails_to_owners]
+  if invalid_emails:
+    return False, invalid_emails
+  return True, invalid_emails
+
+# Check that full refs are valid (short are already verified to be valid)
+def CheckParsedHotlistFullRefValidity(
+    full_refs, user_hotlist_emails_to_owners, user_hotlist_refs_to_pbs):
+  invalid_refs = list()
+  valid_pbs = list()
+  for parsed_ref in full_refs:
+    hotlist_ref = hotlist_helpers.HotlistRef(
+        user_hotlist_emails_to_owners[parsed_ref.user_email],
+        parsed_ref.hotlist_name)
+    if hotlist_ref not in user_hotlist_refs_to_pbs:
+      invalid_refs.append(parsed_ref)
+    else:
+      valid_pbs.append(user_hotlist_refs_to_pbs[hotlist_ref])
+  if invalid_refs:
+    return False, invalid_refs
+  return True, valid_pbs
+  # TODO(aneeshm): save unnecessary processing later.
+# If this passes, everything is correct, go ahead and add the hotlists.
