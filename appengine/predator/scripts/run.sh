@@ -81,15 +81,14 @@ deploy_for_test() {
   local app_env=$1
   if [[ -z ${app_id_to_use} ]]; then
     if [[ "${app_env}" == "prod" ]]; then
-      #local app_id_to_use="predator-for-me-test"
-      local app_id_to_use="google.com:findit-for-me"
+      local app_id_to_use="predator-for-me"
     else
       local app_id_to_use="predator-for-me-staging"
     fi
   fi
   echo "app id is ${app_id_to_use}"
 
-  local new_version="${USER}-test"
+  local new_version="${USER}"
 
   echo "-----------------------------------"
   python ${APP_CFG} update -A ${app_id_to_use} --version ${new_version} ${DEFAULT_MODULE} ${BACKEND_MODULES}
