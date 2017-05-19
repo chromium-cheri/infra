@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ab7fdb80_5db1af59",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/elements/som-app/som-app.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2017-05-19T20:22:58Z",
+      "side": 1,
+      "message": "Camel case?",
+      "range": {
+        "startLine": 152,
+        "startChar": 6,
+        "endLine": 152,
+        "endChar": 23
+      },
+      "revId": "05d36a7dbfb956e4bb0ef74390ba2c33a8169fc7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0e22afda_10eabe9f",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/elements/som-app/som-app.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2017-05-19T20:22:58Z",
+      "side": 1,
+      "message": "test-expectations? (though without a dash is fine if preferred. Mostly want to try to have some consistency in our URL formats.)",
+      "range": {
+        "startLine": 145,
+        "startChar": 11,
+        "endLine": 145,
+        "endChar": 27
+      },
+      "revId": "05d36a7dbfb956e4bb0ef74390ba2c33a8169fc7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a8feb50d_337876aa",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/elements/som-test-expectations/som-test-expectations.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2017-05-19T20:22:58Z",
+      "side": 1,
+      "message": "I noticed this was imported then flex styles are later manually defined here. It looks to me like this isn\u0027t actually used here? \n\nAs a side comment: iron-flex-layout is a pretty thin wrapper around flexbox. I sort of want to remove it in favor of just directly using flexbox styles.",
+      "range": {
+        "startLine": 5,
+        "startChar": 48,
+        "endLine": 5,
+        "endChar": 94
+      },
+      "revId": "05d36a7dbfb956e4bb0ef74390ba2c33a8169fc7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5ed6eb15_cd7908db",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/elements/som-test-expectations/som-test-expectations.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2017-05-19T20:22:58Z",
+      "side": 1,
+      "message": "Looks like this is unused?",
+      "range": {
+        "startLine": 6,
+        "startChar": 0,
+        "endLine": 6,
+        "endChar": 76
+      },
+      "revId": "05d36a7dbfb956e4bb0ef74390ba2c33a8169fc7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
