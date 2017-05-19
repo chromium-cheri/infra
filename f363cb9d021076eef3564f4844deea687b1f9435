@@ -97,6 +97,30 @@
     },
     {
       "key": {
+        "uuid": "12337a3b_951569ce",
+        "filename": "go/src/infra/appengine/luci-migration/discovery/discovery.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-05-19T20:06:35Z",
+      "side": 1,
+      "message": "RunMulti is safer than semaphore b/c it is reentrant, and it is an appropriate abstraction for parallel things that, in turn, do parallel things, which yours does. Semaphores are also less safe in general because they require manual management.\n\nThat said, your code is simple enough that a semaphore is fine. I was just offering a suggestion.",
+      "parentUuid": "d1e18c17_bdb08351",
+      "range": {
+        "startLine": 37,
+        "startChar": 1,
+        "endLine": 37,
+        "endChar": 41
+      },
+      "revId": "f363cb9d021076eef3564f4844deea687b1f9435",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e0da279c_97367dad",
         "filename": "go/src/infra/appengine/luci-migration/storage/builders.go",
         "patchSetId": 5
@@ -132,6 +156,30 @@
       "side": 1,
       "message": "actually, the FromProperty won\u0027t work with a value received. I changed it back to pointers.",
       "parentUuid": "e0da279c_97367dad",
+      "range": {
+        "startLine": 45,
+        "startChar": 8,
+        "endLine": 45,
+        "endChar": 17
+      },
+      "revId": "f363cb9d021076eef3564f4844deea687b1f9435",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "22e4e403_61f31c8b",
+        "filename": "go/src/infra/appengine/luci-migration/storage/builders.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-05-19T20:06:35Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "be93ce1b_6aab526b",
       "range": {
         "startLine": 45,
         "startChar": 8,
