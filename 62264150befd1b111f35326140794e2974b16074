@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "69f7359c_bae643f8",
+        "filename": "recipes/recipes/third_party_packages.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2017-05-19T22:11:23Z",
+      "side": 1,
+      "message": "Why so low? I think base we support is 10.9",
+      "range": {
+        "startLine": 191,
+        "startChar": 44,
+        "endLine": 191,
+        "endChar": 48
+      },
+      "revId": "62264150befd1b111f35326140794e2974b16074",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
