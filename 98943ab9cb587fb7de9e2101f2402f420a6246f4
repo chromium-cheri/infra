@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ade98512_3305284d",
+        "filename": "recipes/recipe_modules/package_relocator/resources/mac_relocator.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2017-05-19T06:53:29Z",
+      "side": 1,
+      "message": "This only works if the new path is \u003c\u003d old path (I\u0027ve used this tool before).\n\nI would strongly recommend considering building it statically (on both mac and linux) to avoid this.",
+      "revId": "98943ab9cb587fb7de9e2101f2402f420a6246f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
