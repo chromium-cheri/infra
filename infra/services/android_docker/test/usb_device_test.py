@@ -325,6 +325,24 @@ class TestGetDevices(TestDevice):
     self.assertEquals(devices[1].serial, 'serial2')
     self.assertEquals(devices[1].battor, None)
 
+  @mock.patch('devil.utils.battor_device_mapping.GenerateSerialMap')
+  @mock.patch('usb1.USBContext')
+  def test_get_devices_with_battor_error(self, mock_usb_context,
+                                         mock_generate_map):
+    d1 = self.libusb_device
+    d1.serial = 'serial1'
+    d2 = copy.copy(self.libusb_device)
+    d2.serial = 'serial2'
+    self.usb_context = FakeUSBContext([d1, d2])
+    mock_usb_context.return_value = self.usb_context
+    mock_generate_map.side_effect = Exception('omg error')
+    devices = usb_device.get_android_devices(None)
+
+    self.assertEquals(devices[0].serial, 'serial1')
+    self.assertEquals(devices[0].battor, None)
+    self.assertEquals(devices[1].serial, 'serial2')
+    self.assertEquals(devices[1].battor, None)
+
 
 class TestGetPhysicalPorts(TestDevice):
   def setUp(self):
