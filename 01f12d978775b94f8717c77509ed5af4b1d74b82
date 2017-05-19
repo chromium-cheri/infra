@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "c3f93db6_79d23a8e",
+        "filename": "appengine/monorail/features/notify_reasons.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2017-05-19T21:37:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8f426d8e_5e339daf",
+      "range": {
+        "startLine": 58,
+        "startChar": 40,
+        "endLine": 58,
+        "endChar": 61
+      },
+      "revId": "01f12d978775b94f8717c77509ed5af4b1d74b82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "97edb807_68ef189b",
         "filename": "appengine/monorail/features/notify_reasons.py",
         "patchSetId": 1
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "e35cfd15_a8aba897",
+        "filename": "appengine/monorail/features/notify_reasons.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2017-05-19T21:37:37Z",
+      "side": 1,
+      "message": "OK, will do it in a future CL.",
+      "parentUuid": "97edb807_68ef189b",
+      "range": {
+        "startLine": 70,
+        "startChar": 22,
+        "endLine": 70,
+        "endChar": 77
+      },
+      "revId": "01f12d978775b94f8717c77509ed5af4b1d74b82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ef859f76_b9a7d4fd",
         "filename": "appengine/monorail/features/notify_reasons.py",
         "patchSetId": 1
@@ -59,6 +107,30 @@
       "writtenOn": "2017-05-19T21:14:22Z",
       "side": 1,
       "message": "Could this be moved to just above the \u0027if\u0027 where it\u0027s computed?",
+      "range": {
+        "startLine": 338,
+        "startChar": 2,
+        "endLine": 338,
+        "endChar": 25
+      },
+      "revId": "01f12d978775b94f8717c77509ed5af4b1d74b82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8eb1b42f_8b617c16",
+        "filename": "appengine/monorail/features/notify_reasons.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 338,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2017-05-19T21:37:37Z",
+      "side": 1,
+      "message": "It cannot be moved any lower than where it is.  The if-statement on line 339 contains the if-statement on 351, which sets sub_addr_perm_list.  If the outer if-statement is not executed and this assignment was inside it, then sub_addr_perm_list would be undefined.",
+      "parentUuid": "ef859f76_b9a7d4fd",
       "range": {
         "startLine": 338,
         "startChar": 2,
@@ -106,6 +178,30 @@
       "side": 1,
       "message": "Never mind - I presume this is a replace, not an update, right?",
       "parentUuid": "6c798a46_c8f4194c",
+      "range": {
+        "startLine": 1886,
+        "startChar": 13,
+        "endLine": 1886,
+        "endChar": 15
+      },
+      "revId": "01f12d978775b94f8717c77509ed5af4b1d74b82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5b767bd1_85dc7772",
+        "filename": "appengine/monorail/testing/fake.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 1886,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2017-05-19T21:37:37Z",
+      "side": 1,
+      "message": "Right.  First it deletes all the existing saved query entries for the specified user, then the loop below creates all new ones.",
+      "parentUuid": "0425660f_fe3e3de1",
       "range": {
         "startLine": 1886,
         "startChar": 13,
