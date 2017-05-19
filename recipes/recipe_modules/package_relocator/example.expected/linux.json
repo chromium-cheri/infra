@@ -1,0 +1,55 @@
+[
+  {
+    "cmd": [],
+    "name": "install patchelf"
+  },
+  {
+    "cmd": [
+      "cipd",
+      "ensure",
+      "-root",
+      "[TMP_BASE]/patchelf_tmp_1",
+      "-ensure-file",
+      "infra/third_party/tools/patchelf/${platform} version:0.9",
+      "-json-output",
+      "/path/to/tmp/json"
+    ],
+    "name": "install patchelf.ensure_installed",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@1@@@",
+      "@@@STEP_LOG_LINE@json.output@{@@@",
+      "@@@STEP_LOG_LINE@json.output@  \"result\": [@@@",
+      "@@@STEP_LOG_LINE@json.output@    {@@@",
+      "@@@STEP_LOG_LINE@json.output@      \"instance_id\": \"resolved-instance_id-of-version:0.9-----\", @@@",
+      "@@@STEP_LOG_LINE@json.output@      \"package\": \"infra/third_party/tools/patchelf/${platform}\"@@@",
+      "@@@STEP_LOG_LINE@json.output@    }@@@",
+      "@@@STEP_LOG_LINE@json.output@  ]@@@",
+      "@@@STEP_LOG_LINE@json.output@}@@@",
+      "@@@STEP_LOG_END@json.output@@@"
+    ]
+  },
+  {
+    "cmd": [
+      "python",
+      "-u",
+      "RECIPE_MODULE[infra::package_relocator]/resources/linux_relocator.py",
+      "--base",
+      "[START_DIR]/package",
+      "--exe",
+      "[START_DIR]/package/foo/bar/baz",
+      "--lib",
+      "[START_DIR]/package/foo/bar/lib",
+      "--lib",
+      "[START_DIR]/package/foo/lib"
+    ],
+    "env": {
+      "PATH": "[TMP_BASE]/patchelf_tmp_1:%(PATH)s"
+    },
+    "name": "make relocatable"
+  },
+  {
+    "name": "$result",
+    "recipe_result": null,
+    "status_code": 0
+  }
+]
