@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "e9168c39_a99cddc5",
+        "filename": "go/src/infra/tools/kitchen/cook_logdog.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2017-05-19T07:28:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2a423039_4abfbe2f",
+      "revId": "af9e1309036c9627280622a7b7628edc90a21f28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "025b58d5_282f97c3",
         "filename": "go/src/infra/tools/kitchen/cookflags/cookmode.go",
         "patchSetId": 1
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "651383c0_9133fe90",
+        "filename": "go/src/infra/tools/kitchen/cookflags/cookmode.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2017-05-19T07:28:57Z",
+      "side": 1,
+      "message": "I prefer to have a name for the invalid (unset) state. I need this to validate the Flag struct in the validate function elsewhere too.",
+      "parentUuid": "025b58d5_282f97c3",
+      "revId": "af9e1309036c9627280622a7b7628edc90a21f28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4afb5c8f_f955f0a7",
         "filename": "go/src/infra/tools/kitchen/cookflags/cookmode.go",
         "patchSetId": 1
@@ -50,6 +86,24 @@
       "revId": "af9e1309036c9627280622a7b7628edc90a21f28",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "741a4b9d_8eaebe58",
+        "filename": "go/src/infra/tools/kitchen/cookflags/cookmode.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2017-05-19T07:28:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4afb5c8f_f955f0a7",
+      "revId": "af9e1309036c9627280622a7b7628edc90a21f28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -76,6 +130,30 @@
     },
     {
       "key": {
+        "uuid": "941bbf59_21bf7f88",
+        "filename": "go/src/infra/tools/kitchen/cookflags/flags.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2017-05-19T07:28:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e86756f5_8cb895b6",
+      "range": {
+        "startLine": 41,
+        "startChar": 20,
+        "endLine": 41,
+        "endChar": 26
+      },
+      "revId": "af9e1309036c9627280622a7b7628edc90a21f28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2802a82e_e13217a0",
         "filename": "go/src/infra/tools/kitchen/cookflags/logdog_flags.go",
         "patchSetId": 1
@@ -99,6 +177,30 @@
     },
     {
       "key": {
+        "uuid": "70fd5210_e761a551",
+        "filename": "go/src/infra/tools/kitchen/cookflags/logdog_flags.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2017-05-19T07:28:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2802a82e_e13217a0",
+      "range": {
+        "startLine": 28,
+        "startChar": 23,
+        "endLine": 28,
+        "endChar": 24
+      },
+      "revId": "af9e1309036c9627280622a7b7628edc90a21f28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b844ed27_25e8524d",
         "filename": "go/src/infra/tools/kitchen/cookflags/validate.go",
         "patchSetId": 1
@@ -119,6 +221,30 @@
       "revId": "af9e1309036c9627280622a7b7628edc90a21f28",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5cf6ecc0_3e0fe773",
+        "filename": "go/src/infra/tools/kitchen/cookflags/validate.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2017-05-19T07:28:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b844ed27_25e8524d",
+      "range": {
+        "startLine": 38,
+        "startChar": 29,
+        "endLine": 38,
+        "endChar": 34
+      },
+      "revId": "af9e1309036c9627280622a7b7628edc90a21f28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
