@@ -58,13 +58,13 @@
       "search",
       "infra/python/cpython/linux-386",
       "-tag",
-      "version:2.1.2",
+      "version:2.1.2.chromium",
       "-json-output",
       "/path/to/tmp/json",
       "-service-account-json",
       "/creds/service_accounts/service-account-cipd-builder.json"
     ],
-    "name": "python.cipd search infra/python/cpython/linux-386 version:2.1.2",
+    "name": "python.cipd search infra/python/cpython/linux-386 version:2.1.2.chromium",
     "~followup_annotations": [
       "@@@STEP_NEST_LEVEL@1@@@",
       "@@@STEP_LOG_LINE@json.output@{@@@",
@@ -152,7 +152,10 @@
   },
   {
     "cmd": [
-      "./configure"
+      "./configure",
+      "--enable-optimizations",
+      "--prefix",
+      "[START_DIR]/python/package"
     ],
     "cwd": "[START_DIR]/python/checkout",
     "name": "python.configure",
@@ -163,8 +166,7 @@
   {
     "cmd": [
       "make",
-      "install",
-      "prefix=[START_DIR]/python/package"
+      "install"
     ],
     "cwd": "[START_DIR]/python/checkout",
     "name": "python.make",
@@ -207,7 +209,7 @@
       "-service-account-json",
       "/creds/service_accounts/service-account-cipd-builder.json",
       "-tag",
-      "version:2.1.2"
+      "version:2.1.2.chromium"
     ],
     "name": "python.register infra/python/cpython/linux-386",
     "~followup_annotations": [
