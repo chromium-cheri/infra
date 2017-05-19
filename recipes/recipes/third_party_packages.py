@@ -15,6 +15,7 @@ DEPS = [
   'depot_tools/git',
   'depot_tools/gitiles',
   'build/file',
+  'package_relocator',
   'recipe_engine/context',
   'recipe_engine/json',
   'recipe_engine/path',
@@ -28,6 +29,10 @@ DEPS = [
 CPYTHON_REPO_URL = (
     'https://chromium.googlesource.com/external/github.com/python/cpython')
 CPYTHON_PACKAGE_PREFIX = 'infra/python/cpython/'
+
+# This version suffix serves to distinguish different revisions of Python built
+# with this recipe.
+CPYTHON_PACKAGE_VERSION_SUFFIX = '.chromium'
 
 GIT_REPO_URL = (
     'https://chromium.googlesource.com/external/github.com/git/git')
@@ -59,13 +64,59 @@ def RunSteps(api):
 def PackagePythonForUnix(api):
   """Builds Python for Unix and uploads it to CIPD."""
 
+  workdir = api.path['start_dir'].join('python')
+
+  def install_zlib(target_dir):
+    source = workdir.join('zlib')
+    api.cipd.ensure(source, {
+        'infra/third_party/source/zlib': 'version:1.2.11',
+    })
+
+    with api.context(cwd=source):
+      api.step('configure', ['./configure', '--prefix', target_dir])
+      api.step('make', ['make', 'install'])
+
   def install(target_dir):
+    configure_env = {}
+    configure_flags = [
+      '--enable-optimizations',
+      '--prefix', target_dir,
+    ]
+
+    # Some systems (e.g., Mac OSX) don't actually offer "zlib" by default.
+    # Install it manually.
+    with api.step.nest('zlib'):
+      install_zlib(target_dir)
+
+    if api.platform.is_mac:
+      configure_env.update({
+        # The "getentropy" function is declared in Mac headers, but is not
+        # actually available. This confuses the configuration script. Override
+        # its automatic detection and force this to no ("n").
+        'ac_cv_func_getentropy': 'n',
+      })
+
+      # This is needed to link against Mac framework shared libraries.
+      configure_flags += ['--enable-shared']
+    else:
+      configure_flags += ['--disable-shared']
+
     # cwd is source checkout
-    api.step('configure', ['./configure'])
-    api.step('make', ['make', 'install', 'prefix=%s' % target_dir])
+    with api.context(env=configure_env):
+      api.step('configure', ['./configure'] + configure_flags)
+    api.step('make', ['make', 'install'])
+
+    # Make this package relocatable.
+    api.package_relocator.process(
+        target_dir,
+        target_dir.join('bin', 'python2.7'),
+        [
+            target_dir.join('lib'),
+        ],
+    )
 
   tag = GetLatestReleaseTag(api, CPYTHON_REPO_URL, 'v2.')
-  version = tag.lstrip('v')
+  version = tag.lstrip('v') + CPYTHON_PACKAGE_VERSION_SUFFIX
   workdir = api.path['start_dir'].join('python')
   api.file.rmtree('rmtree workdir', workdir)
   EnsurePackage(
@@ -128,8 +179,8 @@ def PackageGitForUnix(api, workdir):
     }
     with api.context(env=env):
       api.step('make configure', ['make', 'configure'])
-      api.step('configure', ['./configure'])
-      api.step('make install', ['make', 'install', 'prefix=%s' % target_dir])
+      api.step('configure', ['./configure', '--prefix', target_dir])
+      api.step('make install', ['make', 'install'])
 
   tag = GetLatestReleaseTag(api, GIT_REPO_URL, 'v')
   version = tag.lstrip('v') + GIT_PACKAGE_VERSION_SUFFIX
@@ -396,7 +447,8 @@ def GenTests(api):
       test += api.step_data('git.refs', git_test_refs)
       test += api.step_data('python.refs', python_test_refs)
       test += api.override_step_data(
-          'python.cipd search %s version:2.1.2' % cpython_package_name,
+          'python.cipd search %s version:2.1.2%s' % (
+            cpython_package_name, CPYTHON_PACKAGE_VERSION_SUFFIX),
           api.cipd.example_search(
               cpython_package_name,
               instances=bool(new_package != 'python')))
