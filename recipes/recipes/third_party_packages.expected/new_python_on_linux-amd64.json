@@ -58,13 +58,13 @@
       "search",
       "infra/python/cpython/linux-amd64",
       "-tag",
-      "version:2.1.2",
+      "version:2.1.2.chromium",
       "-json-output",
       "/path/to/tmp/json",
       "-service-account-json",
       "/creds/service_accounts/service-account-cipd-builder.json"
     ],
-    "name": "python.cipd search infra/python/cpython/linux-amd64 version:2.1.2",
+    "name": "python.cipd search infra/python/cpython/linux-amd64 version:2.1.2.chromium",
     "~followup_annotations": [
       "@@@STEP_NEST_LEVEL@1@@@",
       "@@@STEP_LOG_LINE@json.output@{@@@",
@@ -152,7 +152,11 @@
   },
   {
     "cmd": [
-      "./configure"
+      "./configure",
+      "--enable-optimizations",
+      "--prefix",
+      "[START_DIR]/python/package",
+      "--disable-shared"
     ],
     "cwd": "[START_DIR]/python/checkout",
     "name": "python.configure",
@@ -163,11 +167,67 @@
   {
     "cmd": [
       "make",
-      "install",
-      "prefix=[START_DIR]/python/package"
+      "install"
     ],
     "cwd": "[START_DIR]/python/checkout",
     "name": "python.make",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@1@@@"
+    ]
+  },
+  {
+    "cmd": [],
+    "cwd": "[START_DIR]/python/checkout",
+    "name": "python.install patchelf",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@1@@@"
+    ]
+  },
+  {
+    "cmd": [
+      "cipd",
+      "ensure",
+      "-root",
+      "[TMP_BASE]/patchelf_tmp_1",
+      "-ensure-file",
+      "infra/third_party/tools/patchelf/${platform} version:0.9",
+      "-json-output",
+      "/path/to/tmp/json",
+      "-service-account-json",
+      "/creds/service_accounts/service-account-cipd-builder.json"
+    ],
+    "cwd": "[START_DIR]/python/checkout",
+    "name": "python.install patchelf.ensure_installed",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@2@@@",
+      "@@@STEP_LOG_LINE@json.output@{@@@",
+      "@@@STEP_LOG_LINE@json.output@  \"result\": [@@@",
+      "@@@STEP_LOG_LINE@json.output@    {@@@",
+      "@@@STEP_LOG_LINE@json.output@      \"instance_id\": \"resolved-instance_id-of-version:0.9-----\", @@@",
+      "@@@STEP_LOG_LINE@json.output@      \"package\": \"infra/third_party/tools/patchelf/${platform}\"@@@",
+      "@@@STEP_LOG_LINE@json.output@    }@@@",
+      "@@@STEP_LOG_LINE@json.output@  ]@@@",
+      "@@@STEP_LOG_LINE@json.output@}@@@",
+      "@@@STEP_LOG_END@json.output@@@"
+    ]
+  },
+  {
+    "cmd": [
+      "python",
+      "-u",
+      "RECIPE_MODULE[infra::package_relocator]/resources/linux_relocator.py",
+      "--base",
+      "[START_DIR]/python/package",
+      "--exe",
+      "[START_DIR]/python/package/bin/python2.7",
+      "--lib",
+      "[START_DIR]/python/package/lib"
+    ],
+    "cwd": "[START_DIR]/python/checkout",
+    "env": {
+      "PATH": "[TMP_BASE]/patchelf_tmp_1:%(PATH)s"
+    },
+    "name": "python.make relocatable",
     "~followup_annotations": [
       "@@@STEP_NEST_LEVEL@1@@@"
     ]
@@ -207,7 +267,7 @@
       "-service-account-json",
       "/creds/service_accounts/service-account-cipd-builder.json",
       "-tag",
-      "version:2.1.2"
+      "version:2.1.2.chromium"
     ],
     "name": "python.register infra/python/cpython/linux-amd64",
     "~followup_annotations": [
