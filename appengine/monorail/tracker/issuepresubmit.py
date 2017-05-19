@@ -7,9 +7,11 @@
 
 import logging
 
+from features import filterrules_helpers
 from framework import framework_views
 from framework import jsonfeed
 from framework import permissions
+from testing import fake  # @@@
 from tracker import tracker_bizobj
 from tracker import tracker_helpers
 
@@ -36,12 +38,6 @@ class IssuePresubmitJSON(jsonfeed.JsonFeed):
 
     logging.info('parsed.users %r', parsed.users)
 
-    if not parsed.users.owner_id:
-      logging.info('No owner')
-      return {
-          'owner_availabilty': '',
-          'owner_avail_state': '',
-          }
 
     with self.profiler.Phase('making user proxies'):
       involved_user_ids = [parsed.users.owner_id]
@@ -50,8 +46,23 @@ class IssuePresubmitJSON(jsonfeed.JsonFeed):
       proposed_owner_view = users_by_id[parsed.users.owner_id]
 
     # TODO(jrobbins): also check for process warnings.
+    with self.profiler.Phase('getting project issue config'):
+      config = self.services.config.GetProjectConfig(mr.cnxn, mr.project_id)
+
+    component_ids = []
+    proposed_issue = fake.MakeTestIssue(
+        mr.project_id, mr.local_id, parsed.summary, parsed.status,
+        parsed.users.owner_id, labels=parsed.labels, 
+        component_ids=component_ids, project_name=mr.project_name)
+    warnings = []
+    filterrules_helpers.ApplyFilterRules(
+        mr.cnxn, self.services, proposed_issue, config, warnings=warnings)
+    logging.info('proposed_issue is now: %r', proposed_issue)
+
 
     return {
         'owner_availability': proposed_owner_view.avail_message_short,
         'owner_avail_state': proposed_owner_view.avail_state,
+        'derived_labels': proposed_issue.derived_labels,
+        'warnings': warnings,
         }

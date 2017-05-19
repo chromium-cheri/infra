@@ -1,6 +1,8 @@
 <tr>
   <td colspan="3">
     <div id="confirmarea" class="novel"><span id="confirmmsg"></span></div>
+    <div id="preview_filterrules_area" class="novel"><span id="preview_filterrules"></span></div>
+    <div id="preview_warnings_area" class="blockingsubmit"><pre id="preview_warnings"></span></div>
     <div id="blocksubmitarea" class="blockingsubmit"><span id="blocksubmitmsg"></span></div>
   </td>
 </tr>

@@ -319,6 +319,7 @@ class FilterRule(messages.Message):
   default_owner_id = messages.IntegerField(22)
   add_cc_ids = messages.IntegerField(23, repeated=True)
   add_notify_addrs = messages.StringField(24, repeated=True)
+  warning = messages.StringField(25)
 
 
 class StatusDef(messages.Message):

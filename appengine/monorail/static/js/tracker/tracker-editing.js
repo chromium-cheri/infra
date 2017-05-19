@@ -1657,6 +1657,20 @@ function onPresubmitResponse(event) {
   $('owner_avail_state').style.display = response.owner_avail_state ? '' : 'none';
   $('owner_avail_state').className = 'availability_' + response.owner_avail_state;
   $('owner_availability').textContent = response.owner_availability;
+
+  if (response.derived_labels && response.derived_labels.length) {
+      $('preview_filterrules').textContent = (
+        'Filter rules will add: ' + response.derived_labels.join(', '));
+  } else {
+      $('preview_filterrules').textContent = '';
+  }
+
+  if (response.warnings && response.warnings.length) {
+      $('preview_warnings').textContent = (
+        'Warnings: \n' + response.warnings.join('\n'));
+  } else {
+      $('preview_warnings').textContent = '';
+  }
 }
 
 function HTL_deleteHotlist(form) {

@@ -396,11 +396,11 @@ class FeaturesService(object):
     for filterrule_row in sorted(filterrule_rows):
       project_id, _rank, predicate, consequence = filterrule_row
       (default_status, default_owner_id, add_cc_ids, add_labels,
-       add_notify) = self._DeserializeRuleConsequence(consequence)
+       add_notify, warning) = self._DeserializeRuleConsequence(consequence)
       rule = filterrules_helpers.MakeRule(
           predicate, default_status=default_status,
           default_owner_id=default_owner_id, add_cc_ids=add_cc_ids,
-          add_labels=add_labels, add_notify=add_notify)
+          add_labels=add_labels, add_notify=add_notify, warning=warning)
       result_dict[project_id].append(rule)
 
     return result_dict
@@ -408,22 +408,23 @@ class FeaturesService(object):
   def _DeserializeRuleConsequence(self, consequence):
     """Decode the THEN-part of a filter rule."""
     (default_status, default_owner_id, add_cc_ids, add_labels,
-     add_notify) = None, None, [], [], []
-    for action in consequence.split():
-      verb, noun = action.split(':')
-      if verb == 'default_status':
-        default_status = noun
-      elif verb == 'default_owner_id':
-        default_owner_id = int(noun)
-      elif verb == 'add_cc_id':
-        add_cc_ids.append(int(noun))
-      elif verb == 'add_label':
-        add_labels.append(noun)
-      elif verb == 'add_notify':
-        add_notify.append(noun)
+     add_notify, warning) = None, None, [], [], [], None
+    verb, noun = consequence.split(':', 1)
+    if verb == 'default_status':
+      default_status = noun
+    elif verb == 'default_owner_id':
+      default_owner_id = int(noun)
+    elif verb == 'add_cc_id':
+      add_cc_ids.append(int(noun))
+    elif verb == 'add_label':
+      add_labels.append(noun)
+    elif verb == 'add_notify':
+      add_notify.append(noun)
+    elif verb == 'warning':
+      warning = noun
 
     return (default_status, default_owner_id, add_cc_ids, add_labels,
-            add_notify)
+            add_notify, warning)
 
   def _GetFilterRulesByProjectIDs(self, cnxn, project_ids):
     """Return {project_id: [FilterRule, ...]} for the specified projects."""
@@ -450,6 +451,8 @@ class FeaturesService(object):
       assignments.append('add_cc_id:%d' % add_cc_id)
     for add_notify in rule.add_notify_addrs:
       assignments.append('add_notify:%s' % add_notify)
+    if rule.warning:
+      assignments.append('warning:%s' % rule.warning)
 
     return ' '.join(assignments)
 

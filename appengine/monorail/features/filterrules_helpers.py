@@ -126,7 +126,7 @@ def ParsePredicateASTs(rules, config, me_user_id):
   return predicate_asts
 
 
-def ApplyFilterRules(cnxn, services, issue, config):
+def ApplyFilterRules(cnxn, services, issue, config, warnings=None):
   """Apply the filter rules for this project to the given issue.
 
   Args:
@@ -142,10 +142,13 @@ def ApplyFilterRules(cnxn, services, issue, config):
   """
   rules = services.features.GetFilterRules(cnxn, issue.project_id)
   predicate_asts = ParsePredicateASTs(rules, config, None)
-  return ApplyGivenRules(cnxn, services, issue, config, rules, predicate_asts)
+  return ApplyGivenRules(
+    cnxn, services, issue, config, rules, predicate_asts,
+    warnings=warnings)
 
 
-def ApplyGivenRules(cnxn, services, issue, config, rules, predicate_asts):
+def ApplyGivenRules(
+    cnxn, services, issue, config, rules, predicate_asts, warnings=None):
   """Apply the filter rules for this project to the given issue.
 
   Args:
@@ -161,7 +164,7 @@ def ApplyGivenRules(cnxn, services, issue, config, rules, predicate_asts):
   SIDE-EFFECT: update the derived_* fields of the Issue PB.
   """
   (derived_owner_id, derived_status, derived_cc_ids,
-   derived_labels, derived_notify_addrs) = _ComputeDerivedFields(
+   derived_labels, derived_notify_addrs, new_warnings) = _ComputeDerivedFields(
        cnxn, services, issue, config, rules, predicate_asts)
 
   any_change = (derived_owner_id != issue.derived_owner_id or
@@ -176,6 +179,8 @@ def ApplyGivenRules(cnxn, services, issue, config, rules, predicate_asts):
   issue.derived_cc_ids = derived_cc_ids
   issue.derived_labels = derived_labels
   issue.derived_notify_addrs = derived_notify_addrs
+  if warnings is not None:
+    warnings.extend(new_warnings)
 
   return any_change
 
@@ -217,6 +222,7 @@ def _ComputeDerivedFields(cnxn, services, issue, config, rules, predicate_asts):
   derived_cc_ids = []
   derived_labels = []
   derived_notify_addrs = []
+  new_warnings = []
 
   def AddLabelConsideringExclusivePrefixes(label):
     lab_lower = label.lower()
@@ -253,7 +259,7 @@ def _ComputeDerivedFields(cnxn, services, issue, config, rules, predicate_asts):
   # that early rules that set those can affect later rules that check them.
   for rule, predicate_ast in zip(rules, predicate_asts):
     (rule_owner_id, rule_status, rule_add_cc_ids,
-     rule_add_labels, rule_add_notify) = _ApplyRule(
+     rule_add_labels, rule_add_notify, rule_add_warning) = _ApplyRule(
          cnxn, services, rule, predicate_ast, issue, label_set, config)
 
     # logging.info(
@@ -279,8 +285,11 @@ def _ComputeDerivedFields(cnxn, services, issue, config, rules, predicate_asts):
       if addr not in derived_notify_addrs:
         derived_notify_addrs.append(addr)
 
+    if rule_add_warning:
+      new_warnings.append(rule_add_warning)
+
   return (derived_owner_id, derived_status, derived_cc_ids, derived_labels,
-          derived_notify_addrs)
+          derived_notify_addrs, new_warnings)
 
 
 def EvalPredicate(
@@ -343,9 +352,9 @@ def _ApplyRule(
     logging.info('rule adds: %r', rule_pb.add_labels)
     return (rule_pb.default_owner_id, rule_pb.default_status,
             rule_pb.add_cc_ids, rule_pb.add_labels,
-            rule_pb.add_notify_addrs)
+            rule_pb.add_notify_addrs, rule_pb.warning)
   else:
-    return None, None, [], [], []
+    return None, None, [], [], [], None
 
 
 def _ApplyCond(
@@ -580,7 +589,7 @@ def _HasText(rule_text, issue_values):
 
 
 def MakeRule(predicate, default_status=None, default_owner_id=None,
-             add_cc_ids=None, add_labels=None, add_notify=None):
+             add_cc_ids=None, add_labels=None, add_notify=None, warning=None):
   """Make a FilterRule PB with the supplied information.
 
   Args:
@@ -607,6 +616,8 @@ def MakeRule(predicate, default_status=None, default_owner_id=None,
     rule_pb.add_cc_ids = add_cc_ids
   if add_notify:
     rule_pb.add_notify_addrs = add_notify
+  if warning:
+    rule_pb.warning = warning
 
   return rule_pb
 
@@ -632,6 +643,7 @@ def ParseRules(cnxn, post_data, user_service, errors, prefix=''):
   error_list = []
 
   for i in xrange(1, MAX_RULES + 1):
+    logging.info('parsing rule %r', i)
     if ('%spredicate%s' % (prefix, i)) not in post_data:
       continue  # skip any entries that are blank or have no predicate.
     predicate = post_data['%spredicate%s' % (prefix, i)].strip()
@@ -639,6 +651,7 @@ def ParseRules(cnxn, post_data, user_service, errors, prefix=''):
                                 'add_labels').strip()
     action_value = post_data.get('%saction_value%s' % (prefix, i),
                                  '').strip()
+    logging.info('pred is %r', predicate)
     if predicate:
       # Note: action_value may be '', meaning no-op.
       rules.append(_ParseOneRule(
@@ -655,6 +668,9 @@ def _ParseOneRule(
     cnxn, predicate, action_type, action_value, user_service,
     rule_num, error_list):
   """Parse one FilterRule based on the action type."""
+  logging.info('action_type is %r', action_type)
+  logging.info('action_value is %r', action_value)
+
   if action_type == 'default_status':
     status = framework_bizobj.CanonicalizeLabel(action_value)
     rule = MakeRule(predicate, default_status=status)
@@ -700,6 +716,9 @@ def _ParseOneRule(
             'Rule %d: Invalid email address: %s' % (rule_num, addr.strip()))
 
     rule = MakeRule(predicate, add_notify=add_notify)
+
+  elif action_type == 'warning':
+    rule = MakeRule(predicate, warning=action_value)
 
   else:
     logging.info('unexpected action type, probably tampering:%r', action_type)
