@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "43f5c165_184c67a3",
+        "filename": "appengine/findit/waterfall/flake/regression_range_analysis_pipeline.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-05-19T21:26:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "56916c14_8f257e4e",
+      "range": {
+        "startLine": 75,
+        "startChar": 35,
+        "endLine": 75,
+        "endChar": 58
+      },
+      "revId": "8470dfb190ecf481b441f7b1c42218e436f7011c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a5766e50_6dcf2601",
         "filename": "appengine/findit/waterfall/flake/regression_range_analysis_pipeline.py",
         "patchSetId": 8
@@ -71,6 +95,30 @@
     },
     {
       "key": {
+        "uuid": "115fd8f1_9c1ec028",
+        "filename": "appengine/findit/waterfall/flake/regression_range_analysis_pipeline.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-05-19T21:26:51Z",
+      "side": 1,
+      "message": "lower bound is not supposed to contain the commit (handled by lines 117 - 121). Since _GetBoundedRangeForCommitPosition sorts the known build numbers, the lower/upper bounds returned are as tight a bound as can be determined with existing data points. If commit_position is in build 1, then build 1 should be upper_bound, so the scenario described here would be a bug in the calling code passing the wrong upper/lower bounds. I will make the docstring in _GetBoundedRangeForCommitPosition more clear to point this out.",
+      "parentUuid": "87418c86_0165e4d4",
+      "range": {
+        "startLine": 206,
+        "startChar": 50,
+        "endLine": 206,
+        "endChar": 61
+      },
+      "revId": "8470dfb190ecf481b441f7b1c42218e436f7011c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "49b2f23f_70750fc3",
         "filename": "appengine/findit/waterfall/flake/regression_range_analysis_pipeline.py",
         "patchSetId": 8
@@ -91,6 +139,30 @@
       "revId": "8470dfb190ecf481b441f7b1c42218e436f7011c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1a8a6c6b_573bc9ea",
+        "filename": "appengine/findit/waterfall/flake/regression_range_analysis_pipeline.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-05-19T21:26:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "49b2f23f_70750fc3",
+      "range": {
+        "startLine": 237,
+        "startChar": 40,
+        "endLine": 237,
+        "endChar": 74
+      },
+      "revId": "8470dfb190ecf481b441f7b1c42218e436f7011c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -117,6 +189,30 @@
     },
     {
       "key": {
+        "uuid": "6817abb4_109f5e91",
+        "filename": "appengine/findit/waterfall/flake/test/regression_range_analysis_pipeline_test.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-05-19T21:26:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8a451f0b_d39ca0a5",
+      "range": {
+        "startLine": 18,
+        "startChar": 29,
+        "endLine": 18,
+        "endChar": 33
+      },
+      "revId": "8470dfb190ecf481b441f7b1c42218e436f7011c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3b2283e0_4d45b9f7",
         "filename": "appengine/findit/waterfall/flake/test/regression_range_analysis_pipeline_test.py",
         "patchSetId": 8
@@ -137,6 +233,30 @@
       "revId": "8470dfb190ecf481b441f7b1c42218e436f7011c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0e4c0b5d_9df12f53",
+        "filename": "appengine/findit/waterfall/flake/test/regression_range_analysis_pipeline_test.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-05-19T21:26:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3b2283e0_4d45b9f7",
+      "range": {
+        "startLine": 20,
+        "startChar": 2,
+        "endLine": 27,
+        "endChar": 33
+      },
+      "revId": "8470dfb190ecf481b441f7b1c42218e436f7011c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
