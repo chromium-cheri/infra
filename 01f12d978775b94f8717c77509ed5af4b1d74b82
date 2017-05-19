@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8f426d8e_5e339daf",
+        "filename": "appengine/monorail/features/notify_reasons.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1004426
+      },
+      "writtenOn": "2017-05-19T21:14:22Z",
+      "side": 1,
+      "message": "off-topic, noticed this",
+      "range": {
+        "startLine": 58,
+        "startChar": 40,
+        "endLine": 58,
+        "endChar": 61
+      },
+      "revId": "01f12d978775b94f8717c77509ed5af4b1d74b82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "97edb807_68ef189b",
+        "filename": "appengine/monorail/features/notify_reasons.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1004426
+      },
+      "writtenOn": "2017-05-19T21:14:22Z",
+      "side": 1,
+      "message": "Suggestion (for a future CL): reify the type by making this a namedtuple; it\u0027ll make the code self-documenting and easier to read; currently, it\u0027s implicit, and so I had to look around to find the type.",
+      "range": {
+        "startLine": 70,
+        "startChar": 22,
+        "endLine": 70,
+        "endChar": 77
+      },
+      "revId": "01f12d978775b94f8717c77509ed5af4b1d74b82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ef859f76_b9a7d4fd",
+        "filename": "appengine/monorail/features/notify_reasons.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 338,
+      "author": {
+        "id": 1004426
+      },
+      "writtenOn": "2017-05-19T21:14:22Z",
+      "side": 1,
+      "message": "Could this be moved to just above the \u0027if\u0027 where it\u0027s computed?",
+      "range": {
+        "startLine": 338,
+        "startChar": 2,
+        "endLine": 338,
+        "endChar": 25
+      },
+      "revId": "01f12d978775b94f8717c77509ed5af4b1d74b82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6c798a46_c8f4194c",
+        "filename": "appengine/monorail/testing/fake.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 1886,
+      "author": {
+        "id": 1004426
+      },
+      "writtenOn": "2017-05-19T21:14:22Z",
+      "side": 1,
+      "message": "?",
+      "range": {
+        "startLine": 1886,
+        "startChar": 13,
+        "endLine": 1886,
+        "endChar": 15
+      },
+      "revId": "01f12d978775b94f8717c77509ed5af4b1d74b82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
