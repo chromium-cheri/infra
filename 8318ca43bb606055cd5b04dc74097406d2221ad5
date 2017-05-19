@@ -22,6 +22,30 @@
       "revId": "8318ca43bb606055cd5b04dc74097406d2221ad5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8f21144b_101dae1a",
+        "filename": "go/src/infra/appengine/luci-migration/discovery/discovery.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-05-19T23:47:43Z",
+      "side": 1,
+      "message": "I think returning the returned error because \n- it is simpler\n- this line does not assume that worker functions never return an error",
+      "parentUuid": "0590dbc3_fe893436",
+      "range": {
+        "startLine": 74,
+        "startChar": 1,
+        "endLine": 74,
+        "endChar": 8
+      },
+      "revId": "8318ca43bb606055cd5b04dc74097406d2221ad5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
