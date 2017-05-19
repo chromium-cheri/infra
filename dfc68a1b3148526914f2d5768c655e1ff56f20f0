@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1c6fb605_fd4fee63",
+        "filename": "go/src/infra/appengine/luci-migration/app/handlers.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-05-19T21:18:43Z",
+      "side": 1,
+      "message": "This should be closed when finished. Any idea if this happens in middleware, or are you responsible for doing it?",
+      "range": {
+        "startLine": 132,
+        "startChar": 27,
+        "endLine": 132,
+        "endChar": 41
+      },
+      "revId": "dfc68a1b3148526914f2d5768c655e1ff56f20f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ed9278d1_96b2938a",
+        "filename": "go/src/infra/appengine/luci-migration/flakiness/flakiness.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-05-19T21:18:43Z",
+      "side": 1,
+      "message": "Maybe use memlock here? Handles lock re-assertion and everything.",
+      "range": {
+        "startLine": 86,
+        "startChar": 1,
+        "endLine": 86,
+        "endChar": 49
+      },
+      "revId": "dfc68a1b3148526914f2d5768c655e1ff56f20f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9f5a361e_3feb53c4",
+        "filename": "go/src/infra/appengine/luci-migration/flakiness/flakiness.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-05-19T21:18:43Z",
+      "side": 1,
+      "message": "Why not other tags?",
+      "range": {
+        "startLine": 112,
+        "startChar": 2,
+        "endLine": 112,
+        "endChar": 28
+      },
+      "revId": "dfc68a1b3148526914f2d5768c655e1ff56f20f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "99ebf96d_4bbbce36",
+        "filename": "go/src/infra/appengine/luci-migration/flakiness/flakiness.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-05-19T21:18:43Z",
+      "side": 1,
+      "message": "If this can\u0027t happen, you should either panic or log/ignore the error.",
+      "range": {
+        "startLine": 138,
+        "startChar": 0,
+        "endLine": 138,
+        "endChar": 90
+      },
+      "revId": "dfc68a1b3148526914f2d5768c655e1ff56f20f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
