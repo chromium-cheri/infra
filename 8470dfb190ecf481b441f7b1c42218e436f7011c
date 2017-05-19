@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "56916c14_8f257e4e",
+        "filename": "appengine/findit/waterfall/flake/regression_range_analysis_pipeline.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-05-19T19:54:50Z",
+      "side": 1,
+      "message": "nit: desired ...",
+      "range": {
+        "startLine": 75,
+        "startChar": 35,
+        "endLine": 75,
+        "endChar": 58
+      },
+      "revId": "8470dfb190ecf481b441f7b1c42218e436f7011c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a5766e50_6dcf2601",
+        "filename": "appengine/findit/waterfall/flake/regression_range_analysis_pipeline.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-05-19T19:54:50Z",
+      "side": 1,
+      "message": "nit: move to before its usage. Same for other vars.",
+      "range": {
+        "startLine": 92,
+        "startChar": 0,
+        "endLine": 94,
+        "endChar": 0
+      },
+      "revId": "8470dfb190ecf481b441f7b1c42218e436f7011c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "87418c86_0165e4d4",
+        "filename": "appengine/findit/waterfall/flake/regression_range_analysis_pipeline.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-05-19T19:54:50Z",
+      "side": 1,
+      "message": "Why the upper_bound is picked? What if the following parameters?\nupper_bound_build_number \u003d 3\nlower_bound_build_number \u003d 1\ncommit_position is in build #1. however, the upper_bound here is #2, right?",
+      "range": {
+        "startLine": 206,
+        "startChar": 50,
+        "endLine": 206,
+        "endChar": 61
+      },
+      "revId": "8470dfb190ecf481b441f7b1c42218e436f7011c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "49b2f23f_70750fc3",
+        "filename": "appengine/findit/waterfall/flake/regression_range_analysis_pipeline.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-05-19T19:54:50Z",
+      "side": 1,
+      "message": "As this function will filter out try-job data points, it seems better to run it first in case all data points are for try-job before the if/else checking here.",
+      "range": {
+        "startLine": 237,
+        "startChar": 40,
+        "endLine": 237,
+        "endChar": 74
+      },
+      "revId": "8470dfb190ecf481b441f7b1c42218e436f7011c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8a451f0b_d39ca0a5",
+        "filename": "appengine/findit/waterfall/flake/test/regression_range_analysis_pipeline_test.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-05-19T19:54:50Z",
+      "side": 1,
+      "message": "nit: PipelineTest",
+      "range": {
+        "startLine": 18,
+        "startChar": 29,
+        "endLine": 18,
+        "endChar": 33
+      },
+      "revId": "8470dfb190ecf481b441f7b1c42218e436f7011c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3b2283e0_4d45b9f7",
+        "filename": "appengine/findit/waterfall/flake/test/regression_range_analysis_pipeline_test.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-05-19T19:54:50Z",
+      "side": 1,
+      "message": "How about using mock directly?",
+      "range": {
+        "startLine": 20,
+        "startChar": 2,
+        "endLine": 27,
+        "endChar": 33
+      },
+      "revId": "8470dfb190ecf481b441f7b1c42218e436f7011c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
