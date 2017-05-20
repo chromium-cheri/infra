@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "97212561_620a40d3",
+        "filename": "go/src/infra/appengine/luci-migration/app/handlers.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-05-20T01:39:17Z",
+      "side": 1,
+      "message": "godoc.org/net/http says \n        // The Server will close the request body. The ServeHTTP\n        // Handler does not need to.",
+      "parentUuid": "1c6fb605_fd4fee63",
+      "range": {
+        "startLine": 132,
+        "startChar": 27,
+        "endLine": 132,
+        "endChar": 41
+      },
+      "revId": "dfc68a1b3148526914f2d5768c655e1ff56f20f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ed9278d1_96b2938a",
         "filename": "go/src/infra/appengine/luci-migration/flakiness/flakiness.go",
         "patchSetId": 2
@@ -45,6 +69,30 @@
       "revId": "dfc68a1b3148526914f2d5768c655e1ff56f20f0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "096f8c21_26b4bd71",
+        "filename": "go/src/infra/appengine/luci-migration/flakiness/flakiness.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-05-20T01:39:17Z",
+      "side": 1,
+      "message": "nice, didn\u0027t know about it. Done",
+      "parentUuid": "ed9278d1_96b2938a",
+      "range": {
+        "startLine": 86,
+        "startChar": 1,
+        "endLine": 86,
+        "endChar": 49
+      },
+      "revId": "dfc68a1b3148526914f2d5768c655e1ff56f20f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "b14defb6_5603e460",
+        "filename": "go/src/infra/appengine/luci-migration/flakiness/flakiness.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-05-20T01:39:17Z",
+      "side": 1,
+      "message": "replied via a comment",
+      "parentUuid": "9f5a361e_3feb53c4",
+      "range": {
+        "startLine": 112,
+        "startChar": 2,
+        "endLine": 112,
+        "endChar": 28
+      },
+      "revId": "dfc68a1b3148526914f2d5768c655e1ff56f20f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "99ebf96d_4bbbce36",
         "filename": "go/src/infra/appengine/luci-migration/flakiness/flakiness.go",
         "patchSetId": 2
@@ -91,6 +163,30 @@
       "revId": "dfc68a1b3148526914f2d5768c655e1ff56f20f0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ecd1188b_788caf44",
+        "filename": "go/src/infra/appengine/luci-migration/flakiness/flakiness.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-05-20T01:39:17Z",
+      "side": 1,
+      "message": "i agree, done",
+      "parentUuid": "99ebf96d_4bbbce36",
+      "range": {
+        "startLine": 138,
+        "startChar": 0,
+        "endLine": 138,
+        "endChar": 90
+      },
+      "revId": "dfc68a1b3148526914f2d5768c655e1ff56f20f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
