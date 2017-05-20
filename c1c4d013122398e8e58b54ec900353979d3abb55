@@ -1,0 +1,146 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8a6d0cf4_a62a2358",
+        "filename": "appengine/monorail/features/hotlist_helpers.py",
+        "patchSetId": 15
+      },
+      "lineNbr": 310,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2017-05-20T17:02:35Z",
+      "side": 1,
+      "message": "Style: please delete stray whitespace in about 7 places in the CL.  It shows up as pink in polygerrit.  Also, \u0027git diff\u0027 highlights trailing whitespace in bright red.",
+      "revId": "c1c4d013122398e8e58b54ec900353979d3abb55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "67a7690a_677a2014",
+        "filename": "appengine/monorail/features/hotlist_helpers.py",
+        "patchSetId": 15
+      },
+      "lineNbr": 320,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2017-05-20T17:02:35Z",
+      "side": 1,
+      "message": "Stray comment.",
+      "revId": "c1c4d013122398e8e58b54ec900353979d3abb55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "de151bd6_9f176436",
+        "filename": "appengine/monorail/features/hotlist_helpers.py",
+        "patchSetId": 15
+      },
+      "lineNbr": 322,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2017-05-20T17:02:35Z",
+      "side": 1,
+      "message": "nit: The name \"pref\" sounds like a user preference.  Try \"pr\", \"hl_ref\" or just \"ref\".",
+      "range": {
+        "startLine": 322,
+        "startChar": 41,
+        "endLine": 322,
+        "endChar": 45
+      },
+      "revId": "c1c4d013122398e8e58b54ec900353979d3abb55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "560e1d99_2d72a20c",
+        "filename": "appengine/monorail/features/hotlist_helpers.py",
+        "patchSetId": 15
+      },
+      "lineNbr": 326,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2017-05-20T17:02:35Z",
+      "side": 1,
+      "message": "The boolean seems redundant because the list of invalid_names itself can be treated as a boolean.",
+      "revId": "c1c4d013122398e8e58b54ec900353979d3abb55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2e040d5a_11c2d88d",
+        "filename": "appengine/monorail/features/hotlist_helpers.py",
+        "patchSetId": 15
+      },
+      "lineNbr": 342,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2017-05-20T17:02:35Z",
+      "side": 1,
+      "message": "This seems a little tricky to me.  It would be simpler to have a set of names that have already been seen:\nambiguous_name \u003d []\nseen \u003d set()\nfor ref in short_refs:\n  if ref.hotlist_name in seen:\n    ambiguous_names.append(ref.hotlist_name)\n  else:\n    seen.add(ref.hotlist_name)\nreturn ambiguous_names",
+      "revId": "c1c4d013122398e8e58b54ec900353979d3abb55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cc1da5fe_e5f8e8b6",
+        "filename": "appengine/monorail/features/hotlist_helpers.py",
+        "patchSetId": 15
+      },
+      "lineNbr": 375,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2017-05-20T17:02:35Z",
+      "side": 1,
+      "message": "This sounds like a comment that should be in the caller.",
+      "revId": "c1c4d013122398e8e58b54ec900353979d3abb55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d579ebfb_691cd209",
+        "filename": "appengine/monorail/features/hotlist_helpers.py",
+        "patchSetId": 15
+      },
+      "lineNbr": 393,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2017-05-20T17:02:35Z",
+      "side": 1,
+      "message": "I like to keep the structure of the returned values always the same.  So, instead of (boolean, valid_list_or_invalid_list)  it would be better to always return (valid_list, invalid_list).",
+      "revId": "c1c4d013122398e8e58b54ec900353979d3abb55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c147ddd4_8306dd45",
+        "filename": "appengine/monorail/tracker/issueentry.py",
+        "patchSetId": 15
+      },
+      "lineNbr": 451,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2017-05-20T17:02:35Z",
+      "side": 1,
+      "message": "Style nit: First line of a docstring should end with a period.\nhttps://engdoc.corp.google.com/eng/doc/devguide/py/styleguide.shtml?cl\u003dhead#s3.8.1-comments-in-doc-strings\nor\nhttps://www.python.org/dev/peps/pep-0257/",
+      "revId": "c1c4d013122398e8e58b54ec900353979d3abb55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
