@@ -10,23 +10,36 @@ from google.appengine.ext import ndb
 from testing_utils import testing
 import mock
 
+from test import test_util
 import api
 import events
 import model
 
 
 class NotificationsTest(testing.AppengineTestCase):
-  @mock.patch('events.enqueue_task_async', autospec=True)
-  def test_enqueue_callback_task_if_needed(self, enqueue_task_async):
+  def setUp(self):
+    super(NotificationsTest, self).setUp()
+
+    self.patch(
+        'events.enqueue_task_async',
+        autospec=True,
+        return_value=test_util.future(None))
+
+    self.patch(
+        'google.appengine.api.app_identity.get_default_version_hostname',
+        return_value='buildbucket.example.com',
+        autospec=True)
+
     self.patch(
         'components.utils.utcnow', return_value=datetime.datetime(2017, 1, 1))
 
+  def test_pubsub_callback(self):
     build = model.Build(
         id=1,
         bucket='chromium',
         create_time=datetime.datetime(2017, 1, 1),
         pubsub_callback=model.PubSubCallback(
-            topic='projects/example/topic/buildbucket',
+            topic='projects/example/topics/buildbucket',
             user_data='hello',
             auth_token='secret',
         ),
@@ -39,13 +52,15 @@ class NotificationsTest(testing.AppengineTestCase):
     txn()
 
     build = build.key.get()
-    enqueue_task_async.assert_called_with(
+    print events.enqueue_task_async.call_args_list
+    events.enqueue_task_async.assert_any_call(
         'backend-default',
         '/internal/task/buildbucket/notify/1',
         json.dumps({
-          'topic': 'projects/example/topic/buildbucket',
+          'topic': 'projects/example/topics/buildbucket',
           'message': {
             'build': api.build_to_dict(build),
+            'hostname': 'buildbucket.example.com',
             'user_data': 'hello',
           },
           'attrs': {
@@ -54,3 +69,47 @@ class NotificationsTest(testing.AppengineTestCase):
           },
         }, sort_keys=True),
         model.BUILD_TIMEOUT.total_seconds())
+
+    events.enqueue_task_async.assert_any_call(
+        'backend-default',
+        '/internal/task/buildbucket/notify/1',
+        json.dumps({
+          'topic': 'projects/testbed-test/topics/builds',
+          'message': {
+            'build': api.build_to_dict(build),
+            'hostname': 'buildbucket.example.com',
+          },
+          'attrs': {
+            'build_id': '1',
+          },
+        }, sort_keys=True),
+        model.BUILD_TIMEOUT.total_seconds())
+
+  def test_no_pubsub_callback(self):
+    build = model.Build(
+        id=1,
+        bucket='chromium',
+        create_time=datetime.datetime(2017, 1, 1),
+    )
+
+    @ndb.transactional
+    def txn():
+      build.put()
+      events.on_build_completing_async(build).get_result()
+    txn()
+
+    build = build.key.get()
+    events.enqueue_task_async.assert_called_with(
+      'backend-default',
+      '/internal/task/buildbucket/notify/1',
+      json.dumps({
+        'topic': 'projects/testbed-test/topics/builds',
+        'message': {
+          'build': api.build_to_dict(build),
+          'hostname': 'buildbucket.example.com',
+        },
+        'attrs': {
+          'build_id': '1',
+        },
+      }, sort_keys=True),
+      model.BUILD_TIMEOUT.total_seconds())
