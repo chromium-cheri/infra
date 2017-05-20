@@ -142,7 +142,7 @@ func handleBuildbucketPubSub(c *router.Context) error {
 	if err != nil {
 		return errors.Annotate(err).Reason("could not create buildbucket service").Transient().Err()
 	}
-	bb.BasePath = fmt.Sprintf("https://%s/api/buildbucket/v1/", msg.Hostname)
+	bb.BasePath = fmt.Sprintf("https://%s/api/buildbucket/v1", msg.Hostname)
 
 	return flakiness.HandleNotification(c.Context, &msg.Build, bb)
 }
