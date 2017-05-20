@@ -19,6 +19,7 @@ from tracker import tablecell
 from tracker import tracker_bizobj
 from proto import features_pb2
 from proto import tracker_pb2
+from tracker import tracker_helpers
 
 
 class HotlistTableDataTest(unittest.TestCase):
@@ -281,3 +282,30 @@ class HelpersUnitTest(unittest.TestCase):
     url = hotlist_helpers.GetURLOfHotlist(cnxn, hotlist_unowned,
         self.services.user)
     self.assertFalse(url)
+
+class IssueEntryHelpersUnitTest(unittest.TestCase):
+
+  def setUp(self):
+    self.services = service_manager.Services(issue=fake.IssueService(),
+                                        config=fake.ConfigService(),
+                                        project=fake.ProjectService(),
+                                        features=fake.FeaturesService(),
+                                        user=fake.UserService())
+    # Scenario:
+    #   Users: U1, U2, and U3
+    #   Hotlists:
+    #     H1: owned by U1 (private)
+    #     H2: owned by U2, can be edited by U1 (private)
+    #     H2: owned by U3, can be edited by U1 and U2 (public)
+    self.U1 = self.services.user.TestAddUser('U1', 111L)
+    self.U2 = self.services.user.TestAddUser('U2', 222L)
+    self.U3 = self.services.user.TestAddUser('U3', 333L)
+
+    self.H1 = self.services.features.TestAddHotlist(
+        name='H1', summary='', owner_ids=[111L], is_private=True)
+    self.H2 = self.services.features.TestAddHotlist(
+        name='H2', summary='', owner_ids=[222L], editor_ids=[111L],
+        is_private=True)
+    self.H2_U3 = self.services.features.TestAddHotlist(
+        name='H2', summary='', owner_ids=[333L], editor_ids=[111L, 222L],
+        is_private=False)

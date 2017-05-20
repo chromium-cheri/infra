@@ -5,6 +5,7 @@
 
 """Helper functions and classes used by the hotlist pages."""
 
+import collections
 import logging
 
 from features import features_constants
@@ -16,10 +17,15 @@ from framework import timestr
 from framework import paginate
 from framework import permissions
 from framework import urls
+from services import user_svc
 from tracker import tracker_bizobj
 from tracker import tracker_constants
 from tracker import tracker_helpers
 from tracker import tablecell
+
+
+# Type to hold a HotlistRef
+HotlistRef = collections.namedtuple('HotlistRef', 'user_id, hotlist_name')
 
 
 def GetSortedHotlistIssues(
@@ -296,3 +302,55 @@ def RemoveHotlist(cnxn, hotlist_id, services):
   services.hotlist_star.ExpungeStars(cnxn, hotlist_id)
   services.user.DeleteHotlistFromHistory(cnxn, hotlist_id)
   services.features.DeleteHotlist(cnxn, hotlist_id)
+
+
+# The following are used by issueentry.
+
+# Check that all named hotlists exist in the user's hotlists.
+def CheckParsedHotlistRefsNames(parsed_hotlist_refs, user_hotlist_pbs):
+  user_hotlist_names = {hotlist.name for hotlist in user_hotlist_pbs}
+  invalid_names = [pref.hotlist_name for pref in parsed_hotlist_refs
+      if pref.hotlist_name not in user_hotlist_names]
+  if invalid_names:
+    return False, invalid_names
+  return True, invalid_names
+
+
+# Check short refs ambiguity
+def CheckHotlistShortrefUnambiguity(short_refs, user_hotlist_pbs):
+  inherently_ambiguous = collections.defaultdict(lambda: -1)
+  for hotlist in user_hotlist_pbs:
+    inherently_ambiguous[hotlist.name] += 1
+  ambiguous_names = [sref.hotlist_name for sref in short_refs
+      if inherently_ambiguous[sref.hotlist_name]]
+  if ambiguous_names:
+    return False, ambiguous_names
+  return True, ambiguous_names
+
+
+# Check that all full refs' users exist in the hotlist owner' hotlists
+def CheckParsedHotlistRefsEmails(full_refs, user_hotlist_emails_to_owners):
+  parsed_emails = [pref.user_email for pref in full_refs]
+  invalid_emails = [email for email in parsed_emails
+      if email not in user_hotlist_emails_to_owners]
+  if invalid_emails:
+    return False, invalid_emails
+  return True, invalid_emails
+
+
+# Check that full refs are valid (short are already verified to be valid)
+def CheckParsedHotlistFullRefValidity(
+    full_refs, user_hotlist_emails_to_owners, user_hotlist_refs_to_pbs):
+  invalid_refs = list()
+  valid_pbs = list()
+  for parsed_ref in full_refs:
+    hotlist_ref = HotlistRef(
+        user_hotlist_emails_to_owners[parsed_ref.user_email],
+        parsed_ref.hotlist_name)
+    if hotlist_ref not in user_hotlist_refs_to_pbs:
+      invalid_refs.append(parsed_ref)
+    else:
+      valid_pbs.append(user_hotlist_refs_to_pbs[hotlist_ref])
+  if invalid_refs:
+    return False, invalid_refs
+  return True, valid_pbs
