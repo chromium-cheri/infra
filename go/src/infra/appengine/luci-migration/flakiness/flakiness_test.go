@@ -69,6 +69,7 @@ func TestFlakiness(t *testing.T) {
 				Tags: []string{
 					"user_agent:luci-migration",
 					retryAttemptTagKey + ":0",
+					origBuildIDTagKey + ":54",
 					"buildset:patchsetX",
 					"master:masterX",
 				},
@@ -81,11 +82,15 @@ func TestFlakiness(t *testing.T) {
 				Bucket:         "luci.test.x",
 				Result:         "FAILURE",
 				ParametersJSON: paramsExperimental,
-				Tags:           []string{retryAttemptTagKey + ":0"},
+				Tags: []string{
+					origBuildIDTagKey + ":53",
+					retryAttemptTagKey + ":0",
+				},
 			}
 			err := HandleNotification(c, b, bbService)
 			So(err, ShouldBeNil)
-			So(actualBBRequest, ShouldNotBeNil) // did not retry
+			So(actualBBRequest, ShouldNotBeNil) // did retry
+			So(origBuildIDTagKey+":53", ShouldBeIn, actualBBRequest.Tags)
 		})
 
 		Convey("does not retry too many times", func() {
@@ -94,7 +99,10 @@ func TestFlakiness(t *testing.T) {
 				Bucket:         "luci.test.x",
 				Result:         "FAILURE",
 				ParametersJSON: paramsExperimental,
-				Tags:           []string{retryAttemptTagKey + ":1"},
+				Tags: []string{
+					origBuildIDTagKey + ":53",
+					retryAttemptTagKey + ":1",
+				},
 			}
 			err := HandleNotification(c, b, bbService)
 			So(err, ShouldBeNil)
