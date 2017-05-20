@@ -10,6 +10,7 @@ from google.appengine.ext import ndb
 from testing_utils import testing
 import mock
 
+from test import test_util
 import api
 import events
 import model
@@ -17,9 +18,15 @@ import model
 
 class NotificationsTest(testing.AppengineTestCase):
   @mock.patch('events.enqueue_task_async', autospec=True)
-  def test_enqueue_callback_task_if_needed(self, enqueue_task_async):
+  @mock.patch(
+      'google.appengine.api.app_identity.get_default_version_hostname',
+      autospec=True)
+  def test_enqueue_callback_task_if_needed(
+      self, get_default_version_hostname, enqueue_task_async):
+    get_default_version_hostname.return_value = 'buildbucket.example.com'
     self.patch(
         'components.utils.utcnow', return_value=datetime.datetime(2017, 1, 1))
+    enqueue_task_async.return_value = test_util.future(None)
 
     build = model.Build(
         id=1,
@@ -46,6 +53,7 @@ class NotificationsTest(testing.AppengineTestCase):
           'topic': 'projects/example/topic/buildbucket',
           'message': {
             'build': api.build_to_dict(build),
+            'hostname': 'buildbucket.example.com',
             'user_data': 'hello',
           },
           'attrs': {

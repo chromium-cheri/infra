@@ -12,6 +12,7 @@ successfully.
 import json
 import logging
 
+from google.appengine.api import app_identity
 from google.appengine.api import taskqueue
 from google.appengine.ext import ndb
 import webapp2
@@ -38,30 +39,46 @@ def enqueue_task_async(
 
 
 @ndb.tasklet
-def _enqueue_callback_task_if_needed_async(build):
+def _enqueue_pubsub_notifications_async(build):
   assert ndb.in_transaction()
   assert build
-  if not build.pubsub_callback:  # pragma: no cover
-    return
 
   import api
+  build_dict = api.build_to_dict(build)
 
-  payload = json.dumps({
-    'topic': build.pubsub_callback.topic,
-    'message': {
-      'build': api.build_to_dict(build),
-      'user_data': build.pubsub_callback.user_data,
-    },
-    'attrs': {
-      'build_id': str(build.key.id()),
-      'auth_token': build.pubsub_callback.auth_token,
-    },
-  }, sort_keys=True)
-  return enqueue_task_async(
-      'backend-default',
-      '/internal/task/buildbucket/notify/%d' % build.key.id(),
-      payload,
-      model.BUILD_TIMEOUT.total_seconds())
+  futures = []
+
+  def enqueue(topic, message=None, attrs=None):
+    message = message or {}
+    message.update(
+        build=build_dict, hostname=app_identity.get_default_version_hostname())
+    payload = {
+      'topic': topic,
+      'message': message,
+      'attrs': attrs,
+    }
+    futures.append(enqueue_task_async(
+        'backend-default',
+        '/internal/task/buildbucket/notify/%d' % build.key.id(),
+        json.dumps(payload, sort_keys=True),
+        model.BUILD_TIMEOUT.total_seconds()))
+
+  enqueue('projects/%s/topics/builds' % app_identity.get_application_id())
+
+  if build.pubsub_callback:  # pragma: no branch
+    enqueue(
+        topic=build.pubsub_callback.topic,
+        message={'user_data': build.pubsub_callback.user_data},
+        attrs={
+          'build_id': str(build.key.id()),
+          'auth_token': build.pubsub_callback.auth_token,
+        })
+
+  # NDB bug: cannot yield a list where list items are not Future objects.
+  # taskqueue.Queue.add_async returns a UserRPC that looks like Future, but is
+  # not.
+  for f in futures:
+    yield f
 
 
 def on_build_created(build):  # pragma: no cover
@@ -73,7 +90,7 @@ def on_build_created(build):  # pragma: no cover
 
 
 def on_build_starting_async(build):  # pragma: no cover
-  return _enqueue_callback_task_if_needed_async(build)
+  return _enqueue_pubsub_notifications_async(build)
 
 
 def on_build_started(build):  # pragma: no cover
@@ -83,7 +100,7 @@ def on_build_started(build):  # pragma: no cover
 
 
 def on_build_completing_async(build):  # pragma: no cover
-  return _enqueue_callback_task_if_needed_async(build)
+  return _enqueue_pubsub_notifications_async(build)
 
 
 def on_build_completed(build):  # pragma: no cover
@@ -118,7 +135,7 @@ def on_expired_build_reset(build):  # pragma: no cover
 
 
 def on_build_resetting_async(build):  # pragma: no cover
-  return _enqueue_callback_task_if_needed_async(build)
+  return _enqueue_pubsub_notifications_async(build)
 
 
 def on_build_reset(build):  # pragma: no cover
