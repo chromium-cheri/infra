@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2611a168_f5efa46b",
+        "filename": "go/src/infra/appengine/luci-migration/flakiness/flakiness.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-05-21T17:04:35Z",
+      "side": 1,
+      "message": "Worried at all about problems that arise during schema migration? Like, what if this takes effect in between receiving a build notice and the build failing / needing retry?\n\nThen again, QPS is low enough this is probably no big deal.",
+      "range": {
+        "startLine": 73,
+        "startChar": 2,
+        "endLine": 75,
+        "endChar": 8
+      },
+      "revId": "fd7660a5b488d6fa8499e29ad579736d0ccdecfd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "adba9dc6_36b941f8",
+        "filename": "go/src/infra/appengine/luci-migration/flakiness/flakiness.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-05-21T17:04:35Z",
+      "side": 1,
+      "message": "nit: Recommend \"%q\"",
+      "range": {
+        "startLine": 77,
+        "startChar": 45,
+        "endLine": 77,
+        "endChar": 47
+      },
+      "revId": "fd7660a5b488d6fa8499e29ad579736d0ccdecfd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "baff3b4d_634924ba",
+        "filename": "go/src/infra/appengine/luci-migration/flakiness/flakiness.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-05-21T17:04:35Z",
+      "side": 1,
+      "message": "I know it\u0027s technically less efficient, but since we\u0027re dealing with multiple tags, it might not hurt to put out a map-based interface for them sometime. Probably still overkill but it would make the code cleaner and help keep it more correct by enforcing some structure.",
+      "range": {
+        "startLine": 116,
+        "startChar": 2,
+        "endLine": 116,
+        "endChar": 17
+      },
+      "revId": "fd7660a5b488d6fa8499e29ad579736d0ccdecfd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
