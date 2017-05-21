@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c50196f8_0e116634",
+        "filename": "appengine/cr-buildbucket/api.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2017-05-21T18:47:22Z",
+      "side": 1,
+      "message": "is None never a valid value? Is it always the default?\n\nThe name in result check is also technically independent of the get_assigned_value check.",
+      "revId": "25bace380c0ed2c9c2b02f54e83ba4bbda1e40cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "87b26d91_3b1b69aa",
+        "filename": "appengine/cr-buildbucket/test/events_test.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2017-05-21T18:47:22Z",
+      "side": 1,
+      "message": "why do one @mock.patch and another self.patch? They both do the same thing, but this looks weird :)",
+      "revId": "25bace380c0ed2c9c2b02f54e83ba4bbda1e40cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ba1c2cb4_e1109071",
+        "filename": "appengine/findit/handlers/test/try_job_push_test.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2017-05-21T18:47:22Z",
+      "side": 1,
+      "message": "Is it worth updating the test mock to have a realistic value for build here?",
+      "revId": "25bace380c0ed2c9c2b02f54e83ba4bbda1e40cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
