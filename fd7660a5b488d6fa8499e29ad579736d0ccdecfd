@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "910f1aa4_ec7f040f",
+        "filename": "go/src/infra/appengine/luci-migration/flakiness/flakiness.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-05-22T15:38:28Z",
+      "side": 1,
+      "message": "not worried at all :)",
+      "parentUuid": "2611a168_f5efa46b",
+      "range": {
+        "startLine": 73,
+        "startChar": 2,
+        "endLine": 75,
+        "endChar": 8
+      },
+      "revId": "fd7660a5b488d6fa8499e29ad579736d0ccdecfd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "adba9dc6_36b941f8",
         "filename": "go/src/infra/appengine/luci-migration/flakiness/flakiness.go",
         "patchSetId": 4
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "dfd96716_55f67b1e",
+        "filename": "go/src/infra/appengine/luci-migration/flakiness/flakiness.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-05-22T15:38:28Z",
+      "side": 1,
+      "message": "it is always a number, this is the sole reason i don\u0027t use %q for buildbucket build ids",
+      "parentUuid": "adba9dc6_36b941f8",
+      "range": {
+        "startLine": 77,
+        "startChar": 45,
+        "endLine": 77,
+        "endChar": 47
+      },
+      "revId": "fd7660a5b488d6fa8499e29ad579736d0ccdecfd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "baff3b4d_634924ba",
         "filename": "go/src/infra/appengine/luci-migration/flakiness/flakiness.go",
         "patchSetId": 4
@@ -68,6 +116,30 @@
       "revId": "fd7660a5b488d6fa8499e29ad579736d0ccdecfd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cbcc79b0_15926af3",
+        "filename": "go/src/infra/appengine/luci-migration/flakiness/flakiness.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-05-22T15:38:28Z",
+      "side": 1,
+      "message": "i agree that those `+\":\"+` are awkward. I\u0027ve added formatTag func that takes key-value pair. In another CL i move all buidbucket utility functions to separate package.\n\nI think this simpler than a map because i don\u0027t have to sort the map later",
+      "parentUuid": "baff3b4d_634924ba",
+      "range": {
+        "startLine": 116,
+        "startChar": 2,
+        "endLine": 116,
+        "endChar": 17
+      },
+      "revId": "fd7660a5b488d6fa8499e29ad579736d0ccdecfd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
