@@ -9,31 +9,22 @@ package luci.migration;
 option go_package = "config";
 
 message Config {
-    Monorail monorail = 1;
-    Milo milo = 2;
-    Buildbot buildbot = 3;
-}
-
-message Monorail {
-    string hostname = 1;
-}
-
-message Milo {
-    string hostname = 1;
-}
-
-message Buildbot {
-
-    message Master {
-        string name = 1;
-        bool public = 2;
-        SchedulingType scheduling_type = 3;
-        OS os = 4;
-
-        string luci_bucket = 5;
-    }
-
     repeated Master masters = 1;
+    Discovery discovery = 2;
+}
+
+message Discovery {
+    string monorail_hostname = 1;
+    string milo_hostname = 2;
+}
+
+message Master {
+    string name = 1;
+    bool public = 2;
+    SchedulingType scheduling_type = 3;
+    OS os = 4;
+
+    string luci_bucket = 5;
 }
 
 enum SchedulingType {
