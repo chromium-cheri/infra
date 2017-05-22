@@ -21,8 +21,9 @@
 <body>
   <div>
     Configuration version: {{ version }}<br>
-    Updated by: {{ updated_by }}<br>
     Updated time: {{ updated_ts }}<br>
+    Updated by: {{ updated_by }}<br>
+    Updated reason: {{message}}<br>
   </div>
   <br>
   <div>
@@ -38,6 +39,7 @@
   </div>
   <br>
   <form action="/waterfall/config" method="post">
+    <input type="hidden" name="xsrf_token" value="{{xsrf_token}}"/>
     <div>
       Steps for Masters Rules:<br>
       <textarea id="steps-for-masters-rules" name="steps_for_masters_rules" rows="20" cols="80">{{masters | tojson }}</textarea>
@@ -76,6 +78,11 @@
     <div>
       CodeReview Settings:<br>
       <textarea id="code-review-settings" name="code_review_settings" rows="10" cols="80">{{ code_review_settings | tojson }}</textarea>
+    </div>
+    <br>
+    <div>
+      Reason to update config:<br>
+      <textarea id="message" name="message" rows="5", cols="80"></textarea>
     </div>
     <br>
     <button type="submit" id="save-button">Save</button>
