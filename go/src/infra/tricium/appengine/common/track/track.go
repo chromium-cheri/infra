@@ -58,6 +58,11 @@ type AnalyzerInvocation struct {
 	// State of this analyzer run; running, success, or failure.
 	// This state is an aggregation of the run state of analyzer workers.
 	State tricium.State
+	// Number of result comments produced for this analyzer.
+	// If results were merged, then this is the merged number of results.
+	NumResultComments int
+	// If the results for this analyzer were merged.
+	HasMergedResults bool
 }
 
 // WorkerInvocation tracks the execution of a worker.
