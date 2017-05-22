@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "794b0d28_389acdde",
+        "filename": "go/src/infra/appengine/dashboard/backend/dataservice.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2017-05-22T21:53:42Z",
+      "side": 1,
+      "message": "\u003e The EndTime of an open incident is the Go\u0027s zero date. \n\u003e When I am interested in Open incidents only, I don\u0027t care about the time frame.\n\u003e When I am interested in Closed incidents only, I definitely care about time frame.\n\u003e I don\u0027t have plans to add a feature that might require querying for Open incidents while also filtering by a certain time frame. \n\u003e Would you still recommend adding code to skip this query when queryOps.Status \u003d\u003d IncidentStatusOpen? or follow YAGNI in this case?\n\nThanks for the explanation. No need to add stuff that isn\u0027t used now.",
+      "parentUuid": "c19f3b14_6c5eb233",
+      "range": {
+        "startLine": 130,
+        "startChar": 3,
+        "endLine": 130,
+        "endChar": 59
+      },
+      "revId": "786e0620aa8b28436fed951f9452555476936641",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "16147a37_200506d0",
         "filename": "go/src/infra/appengine/dashboard/backend/dataservice.go",
         "patchSetId": 8
