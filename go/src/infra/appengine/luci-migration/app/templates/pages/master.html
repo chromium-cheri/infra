@@ -1,0 +1,45 @@
+<!-- Copyright 2017 The Chromium Authors. All rights reserved.
+Use of this source code is governed under the Apache License, Version 2.0
+that can be found in the LICENSE file. -->
+
+{{define "title"}}Masters{{end}}
+
+{{define "content"}}
+  {{with .Model}}
+<ol class="breadcrumb">
+  <li class="active"><a href="/">All masters</a></li>
+  <li class="active"><a href="/masters/{{.Name}}/">{{.Name}}</a></li>
+</ol>
+
+<div class="container">
+  <div class="row">
+    <div class="col-sm-12">
+
+      <h2>Master {{.Name}}</h2>
+      <table class="table">
+        <thead>
+          <tr>
+            <td>Builder</td>
+            <td>Migration Status</td>
+            <td>LUCI Correctness</td>
+            <td>LUCI Speed</td>
+          </tr>
+        </thead>
+        <tbody>
+    {{range .Builders}}
+          <tr>
+            <td>
+              <a href="builders/{{.Name}}">{{.Name}}</a>
+            </td>
+            <td>{{.MigrationStatus}}</td>
+            <td>{{if .StatusKnown}}{{.CorrectnessPercentage}}%{{end}}</td>
+            <td>{{if .StatusKnown}}{{.SpeedPercentage}}%{{end}}</td>
+          </tr>
+    {{end}}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+  {{end}}
+{{end}}
