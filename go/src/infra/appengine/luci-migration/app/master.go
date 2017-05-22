@@ -9,11 +9,11 @@ import (
 
 	"golang.org/x/net/context"
 
-	"github.com/luci/luci-go/server/router"
-	"github.com/luci/luci-go/server/templates"
 	"github.com/luci/gae/service/datastore"
 	"github.com/luci/luci-go/common/logging"
 	"github.com/luci/luci-go/server/auth"
+	"github.com/luci/luci-go/server/router"
+	"github.com/luci/luci-go/server/templates"
 
 	"infra/appengine/luci-migration/config"
 	"infra/appengine/luci-migration/storage"
@@ -59,8 +59,8 @@ func masterPage(c context.Context, master string) (*masterViewModel, error) {
 	if err != nil {
 		return nil, err
 	}
-	var masterCfg *config.Buildbot_Master
-	for _, m := range cfg.GetBuildbot().GetMasters() {
+	var masterCfg *config.Master
+	for _, m := range cfg.GetMasters() {
 		if m.Name == master {
 			masterCfg = m
 			break
