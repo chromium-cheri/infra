@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "14414db0_c3757111",
+        "filename": "appengine/findit/handlers/config.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 358,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-05-22T22:51:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b30707ad_83c82beb",
+      "range": {
+        "startLine": 356,
+        "startChar": 0,
+        "endLine": 358,
+        "endChar": 64
+      },
+      "revId": "5e36d6a1f317e79d57c71b2c88d9336053db3ec8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3b534bca_94d21209",
         "filename": "appengine/findit/handlers/config.py",
         "patchSetId": 2
@@ -36,6 +60,30 @@
       "writtenOn": "2017-05-22T21:24:53Z",
       "side": 1,
       "message": "Not related to this change, but how about pointing out which configuration is invalid instead of a general message?",
+      "range": {
+        "startLine": 360,
+        "startChar": 11,
+        "endLine": 360,
+        "endChar": 36
+      },
+      "revId": "5e36d6a1f317e79d57c71b2c88d9336053db3ec8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fbf68c23_11c0ffd0",
+        "filename": "appengine/findit/handlers/config.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 360,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-05-22T22:51:22Z",
+      "side": 1,
+      "message": "That was handled in a separate CL.\n\nI didn\u0027t get the time to clean it up yet. If someone else has some cycle for that, please feel free to pick my CL up. Otherwise, I will do that after auto-revert is done.",
+      "parentUuid": "3b534bca_94d21209",
       "range": {
         "startLine": 360,
         "startChar": 11,
