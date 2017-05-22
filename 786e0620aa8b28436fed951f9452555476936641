@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "c19f3b14_6c5eb233",
+        "filename": "go/src/infra/appengine/dashboard/backend/dataservice.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1167775
+      },
+      "writtenOn": "2017-05-22T15:00:17Z",
+      "side": 1,
+      "message": "The EndTime of an open incident is the Go\u0027s zero date. \nWhen I am interested in Open incidents only, I don\u0027t care about the time frame.\nWhen I am interested in Closed incidents only, I definitely care about time frame.\nI don\u0027t have plans to add a feature that might require querying for Open incidents while also filtering by a certain time frame. \nWould you still recommend adding code to skip this query when queryOps.Status \u003d\u003d IncidentStatusOpen? or follow YAGNI in this case?",
+      "parentUuid": "37a46ece_2a39f69f",
+      "range": {
+        "startLine": 130,
+        "startChar": 3,
+        "endLine": 130,
+        "endChar": 59
+      },
+      "revId": "786e0620aa8b28436fed951f9452555476936641",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "16147a37_200506d0",
         "filename": "go/src/infra/appengine/dashboard/backend/dataservice.go",
         "patchSetId": 8
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "02a4631c_55ef2c28",
+        "filename": "go/src/infra/appengine/dashboard/backend/dataservice.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1167775
+      },
+      "writtenOn": "2017-05-22T15:00:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "16147a37_200506d0",
+      "range": {
+        "startLine": 147,
+        "startChar": 11,
+        "endLine": 147,
+        "endChar": 49
+      },
+      "revId": "786e0620aa8b28436fed951f9452555476936641",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "953fb504_f83acabf",
         "filename": "go/src/infra/appengine/dashboard/backend/dataservice.go",
         "patchSetId": 8
@@ -68,6 +116,30 @@
       "revId": "786e0620aa8b28436fed951f9452555476936641",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fe91b108_3aaf5bf1",
+        "filename": "go/src/infra/appengine/dashboard/backend/dataservice.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1167775
+      },
+      "writtenOn": "2017-05-22T15:00:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "953fb504_f83acabf",
+      "range": {
+        "startLine": 155,
+        "startChar": 1,
+        "endLine": 164,
+        "endChar": 2
+      },
+      "revId": "786e0620aa8b28436fed951f9452555476936641",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
