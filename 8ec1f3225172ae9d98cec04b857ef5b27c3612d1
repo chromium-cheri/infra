@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "443e9660_2512d26f",
+        "filename": "appengine/findit/waterfall/flake/initialize_flake_pipeline.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-05-22T23:37:45Z",
+      "side": 1,
+      "message": "Where\u0027s this special string coming from? Potential for constants.",
+      "range": {
+        "startLine": 139,
+        "startChar": 32,
+        "endLine": 139,
+        "endChar": 45
+      },
+      "revId": "8ec1f3225172ae9d98cec04b857ef5b27c3612d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6566bbc8_2407b8cd",
+        "filename": "appengine/findit/waterfall/flake/recursive_flake_pipeline.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 289,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-05-22T23:37:45Z",
+      "side": 1,
+      "message": "Python docstring? I\u0027d be helpful to know what\u0027s happening, especially if you\u0027re doing a fetch from the db.",
+      "range": {
+        "startLine": 289,
+        "startChar": 2,
+        "endLine": 289,
+        "endChar": 15
+      },
+      "revId": "8ec1f3225172ae9d98cec04b857ef5b27c3612d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fbebb5a0_eda2875c",
+        "filename": "appengine/findit/waterfall/flake/recursive_flake_pipeline.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 296,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-05-22T23:37:45Z",
+      "side": 1,
+      "message": "You could potentially do a .get_async() here, and check (and potentially wait) for it when you need it.",
+      "range": {
+        "startLine": 296,
+        "startChar": 52,
+        "endLine": 296,
+        "endChar": 58
+      },
+      "revId": "8ec1f3225172ae9d98cec04b857ef5b27c3612d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "822d9665_f891042f",
+        "filename": "appengine/findit/waterfall/flake/recursive_flake_pipeline.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 296,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-05-22T23:37:45Z",
+      "side": 1,
+      "message": "What\u0027s the reasoning for unpacking this here? Why not just leave it in analysis, and grab the fields as you need them?",
+      "range": {
+        "startLine": 296,
+        "startChar": 4,
+        "endLine": 296,
+        "endChar": 12
+      },
+      "revId": "8ec1f3225172ae9d98cec04b857ef5b27c3612d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "66ed3384_df3867ec",
+        "filename": "appengine/findit/waterfall/flake/recursive_flake_pipeline.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 391,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-05-22T23:37:45Z",
+      "side": 1,
+      "message": "Didn\u0027t you already do this in the constructor?",
+      "range": {
+        "startLine": 391,
+        "startChar": 4,
+        "endLine": 391,
+        "endChar": 58
+      },
+      "revId": "8ec1f3225172ae9d98cec04b857ef5b27c3612d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b9142c49_4fc5630b",
+        "filename": "appengine/findit/waterfall/flake/recursive_flake_pipeline.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 545,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-05-22T23:37:45Z",
+      "side": 1,
+      "message": "Do this in the constructor in an async way, then access it here?\n\nhttps://cloud.google.com/appengine/docs/standard/python/ndb/futureclass",
+      "range": {
+        "startLine": 545,
+        "startChar": 4,
+        "endLine": 545,
+        "endChar": 58
+      },
+      "revId": "8ec1f3225172ae9d98cec04b857ef5b27c3612d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
