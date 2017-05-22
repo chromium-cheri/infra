@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "a5a3b7ed_ca06d7cb",
+        "filename": "go/src/infra/appengine/luci-migration/config/config.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-05-22T15:58:00Z",
+      "side": 1,
+      "message": "yes, rebased",
+      "parentUuid": "d9951dca_37351217",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 15
+      },
+      "revId": "1e270d96df2b2f4a6e091620ced1fa47d87d8dd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f902c977_9bb6978c",
         "filename": "go/src/infra/appengine/luci-migration/discovery/bugs.go",
         "patchSetId": 5
@@ -45,6 +69,30 @@
       "revId": "1e270d96df2b2f4a6e091620ced1fa47d87d8dd9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "39b0583f_af1b1f34",
+        "filename": "go/src/infra/appengine/luci-migration/discovery/bugs.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-05-22T15:58:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f902c977_9bb6978c",
+      "range": {
+        "startLine": 84,
+        "startChar": 26,
+        "endLine": 84,
+        "endChar": 30
+      },
+      "revId": "1e270d96df2b2f4a6e091620ced1fa47d87d8dd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "95e81ee7_c1b38c00",
+        "filename": "go/src/infra/appengine/luci-migration/flakiness/flakiness.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-05-22T15:58:00Z",
+      "side": 1,
+      "message": "a tag that does not have \":\" is invalid. Returning an error in parseTag would complicate the signature. Panicking is too much, especially because because it used for externally-supplied data.\n\nHowever, I agree that strictly speaking statement \"formatTag is opposite to parseTag\" is false. I\u0027ve changed the comment and added a comment to the parseTag.",
+      "parentUuid": "eaab459f_af5cd367",
+      "range": {
+        "startLine": 173,
+        "startChar": 18,
+        "endLine": 173,
+        "endChar": 19
+      },
+      "revId": "1e270d96df2b2f4a6e091620ced1fa47d87d8dd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "14a90984_53ae6449",
         "filename": "go/src/infra/appengine/luci-migration/flakiness/flakiness_test.go",
         "patchSetId": 5
@@ -91,6 +163,30 @@
       "revId": "1e270d96df2b2f4a6e091620ced1fa47d87d8dd9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e292dc45_6c2ceddb",
+        "filename": "go/src/infra/appengine/luci-migration/flakiness/flakiness_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-05-22T15:58:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "14a90984_53ae6449",
+      "range": {
+        "startLine": 86,
+        "startChar": 5,
+        "endLine": 86,
+        "endChar": 22
+      },
+      "revId": "1e270d96df2b2f4a6e091620ced1fa47d87d8dd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
