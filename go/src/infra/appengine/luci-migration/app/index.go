@@ -52,10 +52,10 @@ func indexPage(c context.Context) (*indexViewModel, error) {
 	if err != nil {
 		return nil, err
 	}
-	model.Masters = make([]*indexMasterViewModel, 0, len(cfg.GetBuildbot().GetMasters()))
+	model.Masters = make([]*indexMasterViewModel, 0, len(cfg.GetMasters()))
 	masterMap := map[string]*indexMasterViewModel{}
 
-	for _, m := range cfg.GetBuildbot().GetMasters() {
+	for _, m := range cfg.GetMasters() {
 		if !m.Public && !hasInternalAccess {
 			continue
 		}
