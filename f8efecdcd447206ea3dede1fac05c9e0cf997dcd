@@ -230,6 +230,229 @@
       "revId": "f8efecdcd447206ea3dede1fac05c9e0cf997dcd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6ea0d24b_e26796e9",
+        "filename": "appengine/chromium_try_flakes/handlers/test/update_issues_test.py",
+        "patchSetId": 14
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-05-22T21:09:46Z",
+      "side": 1,
+      "message": "Why do you need to inherit from testing.AppEngineTestCase? None of your tests below seem to be using any of the AppEngine-specific methods, so I\u0027d inherit from unittest.TestCase and remove a few AppEngine-related lines below (up to setUp method).",
+      "range": {
+        "startLine": 67,
+        "startChar": 27,
+        "endLine": 67,
+        "endChar": 52
+      },
+      "revId": "f8efecdcd447206ea3dede1fac05c9e0cf997dcd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5de5dd57_8f8ed24b",
+        "filename": "appengine/chromium_try_flakes/handlers/test/update_issues_test.py",
+        "patchSetId": 14
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-05-22T21:09:46Z",
+      "side": 1,
+      "message": "Since you are only using this in tests where you mock datetime, I\u0027d recommend using datetime.datetime.utcnow() here. Then if you\u0027ll decide to use it for other tests it\u0027s be more nowish :-).",
+      "range": {
+        "startLine": 80,
+        "startChar": 15,
+        "endLine": 80,
+        "endChar": 55
+      },
+      "revId": "f8efecdcd447206ea3dede1fac05c9e0cf997dcd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5e2cda6b_8d4c6878",
+        "filename": "appengine/chromium_try_flakes/handlers/test/update_issues_test.py",
+        "patchSetId": 14
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-05-22T21:09:46Z",
+      "side": 1,
+      "message": "you can replace this with mock.patch.stopall(), then you also don\u0027t need to keep track of patchers in the setUp method above and can call .start() on them immediately:\n\n  def setUp(self):\n    ...\n    mock.patch(\u0027common.monorail_interface.IssueTrackerAPI\u0027,\n               lambda *args, **kwargs: self.mock_api).start()\n    mock.patch(\u0027common.monorail_interface.MonorailIssue\u0027, MockIssue).start()\n    ...\n    // no for-loop in the end that starts patchers\n\n  def tearDown(self):\n    ...\n    mock.patch.stopall()",
+      "range": {
+        "startLine": 110,
+        "startChar": 4,
+        "endLine": 111,
+        "endChar": 20
+      },
+      "revId": "f8efecdcd447206ea3dede1fac05c9e0cf997dcd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4e8302e0_770bed42",
+        "filename": "appengine/chromium_try_flakes/handlers/test/update_issues_test.py",
+        "patchSetId": 14
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-05-22T21:09:46Z",
+      "side": 1,
+      "message": "You should also check that entity with issue_key has been removed:\n\n  self.assertIsNone(issue_key.get())",
+      "revId": "f8efecdcd447206ea3dede1fac05c9e0cf997dcd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4afc6cc1_eb8dad5e",
+        "filename": "appengine/chromium_try_flakes/handlers/test/update_issues_test.py",
+        "patchSetId": 14
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-05-22T21:09:46Z",
+      "side": 1,
+      "message": "It\u0027s nice that you\u0027ve picked an overlapping set of flake_types. Good thinking.",
+      "range": {
+        "startLine": 186,
+        "startChar": 59,
+        "endLine": 186,
+        "endChar": 63
+      },
+      "revId": "f8efecdcd447206ea3dede1fac05c9e0cf997dcd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2934d672_6ecb42b4",
+        "filename": "appengine/chromium_try_flakes/handlers/test/update_issues_test.py",
+        "patchSetId": 14
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-05-22T21:09:46Z",
+      "side": 1,
+      "message": "I don\u0027t think this is necessary. It\u0027s should be sufficient that you are processing issue_key1 to merge Issue entities.",
+      "range": {
+        "startLine": 190,
+        "startChar": 8,
+        "endLine": 190,
+        "endChar": 28
+      },
+      "revId": "f8efecdcd447206ea3dede1fac05c9e0cf997dcd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b93b3e39_86f8016d",
+        "filename": "appengine/chromium_try_flakes/handlers/test/update_issues_test.py",
+        "patchSetId": 14
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-05-22T21:09:46Z",
+      "side": 1,
+      "message": "same here: assert that issue_key1 has been removed",
+      "revId": "f8efecdcd447206ea3dede1fac05c9e0cf997dcd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "45af6a15_93f9b3a5",
+        "filename": "appengine/chromium_try_flakes/handlers/test/update_issues_test.py",
+        "patchSetId": 14
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-05-22T21:09:46Z",
+      "side": 1,
+      "message": "Assert that entity with issue_key still exists:\n\n  self.assertIsNotNone(issue_key.get())",
+      "revId": "f8efecdcd447206ea3dede1fac05c9e0cf997dcd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ad002920_0121e914",
+        "filename": "appengine/chromium_try_flakes/handlers/update_issues.py",
+        "patchSetId": 14
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-05-22T21:09:46Z",
+      "side": 1,
+      "message": "I wonder what consequences will be if this function is interrupted halfway, i.e.g the old issue gets deleted, but the new one is not. Should we use a transaction for these two operations? OTH, we must be careful not to retry the who function because this may create multiple issue duplicates on the Monorail.",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 24
+      },
+      "revId": "f8efecdcd447206ea3dede1fac05c9e0cf997dcd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ef5c20cc_e805de04",
+        "filename": "appengine/chromium_try_flakes/handlers/update_issues.py",
+        "patchSetId": 14
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-05-22T21:09:46Z",
+      "side": 1,
+      "message": "This is not always true because we may update an existing entity if the new issue is already tracked by the app. In case when it does not exist, why did we decide to re-create the entity instead of just updating issue_id field? I recall we had that discussion, but I don\u0027t recall why, so if you still remember why - please put the argumentation as a comment.",
+      "revId": "f8efecdcd447206ea3dede1fac05c9e0cf997dcd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "41f8c505_a0a6dc2c",
+        "filename": "appengine/chromium_try_flakes/handlers/update_issues.py",
+        "patchSetId": 14
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-05-22T21:09:46Z",
+      "side": 1,
+      "message": "use logging.debug",
+      "revId": "f8efecdcd447206ea3dede1fac05c9e0cf997dcd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

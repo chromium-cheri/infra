@@ -531,6 +531,24 @@
     },
     {
       "key": {
+        "uuid": "cc2b6e29_61679fb5",
+        "filename": "appengine/chromium_try_flakes/handlers/update_issues.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-05-22T21:09:46Z",
+      "side": 1,
+      "message": "Looks like you\u0027ve added a test.",
+      "parentUuid": "d1eb1b96_cc0bc76f",
+      "revId": "0ca46da0e627fc57bcefccbf5b6d2bd9bb3032a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a0d734ad_8b133978",
         "filename": "appengine/chromium_try_flakes/handlers/update_issues.py",
         "patchSetId": 7
@@ -563,6 +581,24 @@
       "revId": "0ca46da0e627fc57bcefccbf5b6d2bd9bb3032a9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ece7f916_f439b47d",
+        "filename": "appengine/chromium_try_flakes/handlers/update_issues.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-05-22T21:09:46Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "18a83302_431b0a7e",
+      "revId": "0ca46da0e627fc57bcefccbf5b6d2bd9bb3032a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
