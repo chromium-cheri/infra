@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bcdcf9db_5f2136c4",
+        "filename": "recipes/recipes/third_party_packages.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-05-22T15:07:00Z",
+      "side": 1,
+      "message": "I assume sw here is software and install_sw building docs/tests or something?\na comment clarifying this would be nice (next time you modify this file)",
+      "range": {
+        "startLine": 87,
+        "startChar": 40,
+        "endLine": 87,
+        "endChar": 43
+      },
+      "revId": "9815aa5a75a527fff2358fa16c34cad80a998f75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
