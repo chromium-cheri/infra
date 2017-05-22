@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "07499b92_61e3c443",
+        "filename": "appengine/findit/gae_libs/token.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-05-22T18:19:01Z",
+      "side": 1,
+      "message": "I don\u0027t know exactly the detail how it doubles, but that\u0027s what I observe. So I added this comment for record.",
+      "parentUuid": "27e6daf0_14971b03",
+      "range": {
+        "startLine": 20,
+        "startChar": 37,
+        "endLine": 20,
+        "endChar": 44
+      },
+      "revId": "266b0ba4b648eda8a328e9a713d8d262ba122ec9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "068ca82d_d9d022bc",
         "filename": "appengine/findit/gae_libs/token.py",
         "patchSetId": 4
@@ -71,6 +95,30 @@
       "writtenOn": "2017-05-22T18:02:43Z",
       "side": 1,
       "message": "What\u0027s this \u0027site\u0027?",
+      "range": {
+        "startLine": 42,
+        "startChar": 29,
+        "endLine": 42,
+        "endChar": 35
+      },
+      "revId": "266b0ba4b648eda8a328e9a713d8d262ba122ec9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3cc69355_c4f241b8",
+        "filename": "appengine/findit/gae_libs/token.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-05-22T18:19:01Z",
+      "side": 1,
+      "message": "It means the whole site of Findit app. We could do per user-level token for better security level, but I feel that it is not necessary because the user id is also included in the token and the token is not readable except directly from ndb via Google cloud console or remote api.",
+      "parentUuid": "f0934ef4_14a67bd3",
       "range": {
         "startLine": 42,
         "startChar": 29,
