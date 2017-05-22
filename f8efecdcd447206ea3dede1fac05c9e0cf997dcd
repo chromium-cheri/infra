@@ -2,6 +2,52 @@
   "comments": [
     {
       "key": {
+        "uuid": "57369ec0_da5bd719",
+        "filename": "appengine/chromium_try_flakes/common/data_interface.py",
+        "patchSetId": 14
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-05-22T18:40:05Z",
+      "side": 1,
+      "message": "you need a comma here",
+      "range": {
+        "startLine": 31,
+        "startChar": 27,
+        "endLine": 31,
+        "endChar": 28
+      },
+      "revId": "f8efecdcd447206ea3dede1fac05c9e0cf997dcd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c08c0d24_81e71295",
+        "filename": "appengine/chromium_try_flakes/common/data_interface.py",
+        "patchSetId": 14
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-05-22T18:40:05Z",
+      "side": 1,
+      "message": "this is not needed anymore",
+      "range": {
+        "startLine": 36,
+        "startChar": 20,
+        "endLine": 36,
+        "endChar": 21
+      },
+      "revId": "f8efecdcd447206ea3dede1fac05c9e0cf997dcd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d6c915d5_0a30e24f",
         "filename": "appengine/chromium_try_flakes/common/data_interface.py",
         "patchSetId": 14
@@ -64,6 +110,122 @@
         "startChar": 0,
         "endLine": 151,
         "endChar": 17
+      },
+      "revId": "f8efecdcd447206ea3dede1fac05c9e0cf997dcd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6e1e1f14_677221f4",
+        "filename": "appengine/chromium_try_flakes/common/monorail_interface.py",
+        "patchSetId": 14
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-05-22T18:40:05Z",
+      "side": 1,
+      "message": "As mentioned in another comment, please make sure both are posted in the same comment to avoid sending multiple emails.",
+      "parentUuid": "c87f76db_45e5675b",
+      "range": {
+        "startLine": 148,
+        "startChar": 0,
+        "endLine": 151,
+        "endChar": 17
+      },
+      "revId": "f8efecdcd447206ea3dede1fac05c9e0cf997dcd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0be55b82_905d97b0",
+        "filename": "appengine/chromium_try_flakes/handlers/lemur_test.py",
+        "patchSetId": 14
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-05-22T18:40:05Z",
+      "side": 1,
+      "message": "Technically this stores an unexecuted query, so I\u0027d instead just add\n\n  .fetch(1)\n\nto the end of line 36 and remove line 37.",
+      "range": {
+        "startLine": 33,
+        "startChar": 4,
+        "endLine": 33,
+        "endChar": 15
+      },
+      "revId": "f8efecdcd447206ea3dede1fac05c9e0cf997dcd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f8aac1fb_06d93008",
+        "filename": "appengine/chromium_try_flakes/handlers/lemur_test.py",
+        "patchSetId": 14
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-05-22T18:40:05Z",
+      "side": 1,
+      "message": "Can you please write a single line of code converting these into more meaningful names and then using those both here and below? E.g.\n\n  project, step_name, test_name, config, _ \u003d flake_type_tuple\n  flake_types \u003d Flake.Type.query(FlakeType.project \u003d\u003d project,\n                                 FlakeType.step_name \u003d step_name,\n                                 FlakeType.test_name \u003d test_name,\n                                 FlakeType.config \u003d config).fetch(1)\n  ...\n  flake_type \u003d FlakeType(project\u003dproject, step_name\u003dstep_name,\n                         test_name\u003dtest_name, config\u003dconfig,\n                         last_updated\u003ddatetime.datetime.min)\n\nAlso you probably need to change the order since you\u0027ve changed the query above:\n\n  _, project, step_name, test_name, config \u003d flake_type_tuple",
+      "range": {
+        "startLine": 34,
+        "startChar": 57,
+        "endLine": 34,
+        "endChar": 76
+      },
+      "revId": "f8efecdcd447206ea3dede1fac05c9e0cf997dcd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a74fd7c0_effebe79",
+        "filename": "appengine/chromium_try_flakes/handlers/lemur_test.py",
+        "patchSetId": 14
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-05-22T18:40:05Z",
+      "side": 1,
+      "message": "Please use logging.debug here - it will then work both when running tests or in devserver/prod. As an added benefit you also get timestamp.",
+      "range": {
+        "startLine": 43,
+        "startChar": 6,
+        "endLine": 43,
+        "endChar": 24
+      },
+      "revId": "f8efecdcd447206ea3dede1fac05c9e0cf997dcd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "39032bfb_200017e0",
+        "filename": "appengine/chromium_try_flakes/handlers/lemur_test.py",
+        "patchSetId": 14
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-05-22T18:40:05Z",
+      "side": 1,
+      "message": "order",
+      "range": {
+        "startLine": 61,
+        "startChar": 15,
+        "endLine": 61,
+        "endChar": 20
       },
       "revId": "f8efecdcd447206ea3dede1fac05c9e0cf997dcd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",

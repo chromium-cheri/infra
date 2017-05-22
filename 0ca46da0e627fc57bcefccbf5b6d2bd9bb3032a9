@@ -184,6 +184,24 @@
     },
     {
       "key": {
+        "uuid": "59974560_67dd6137",
+        "filename": "appengine/chromium_try_flakes/common/monorail_interface.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-05-22T18:40:05Z",
+      "side": 1,
+      "message": "Posting a single comment with all needed information is better since each comment sends out an email. The functions, however, share some code in the beginning and end of the function that can be extracted into a helper function like this:\n\n  def _create_issue_helper(project, summary, description):\n    api \u003d IssueTrackerAPI(PROJECT_CONFIG[project][\u0027monorail_project\u0027])\n    queue_label \u003d PROJECT_CONFIG[project][\u0027queue_label\u0027]\n    labels \u003d [\u0027Type-Bug\u0027, \u0027Pri-1\u0027, \u0027Via-TryFlakes\u0027, queue_label]\n    new_issue \u003d api.create(MonorailIssue({\n      \u0027summary\u0027: summary,\n      \u0027description\u0027: description,\n      \u0027status\u0027: \u0027Untriaged\u0027,\n      \u0027labels\u0027: labels,\n      \u0027components\u0027: [\u0027Tests\u003eFlaky\u0027]\n    }))\n    return new_issue.id\n\nAfter this you can call this function like this:\n\n  def _create_issue(project, new_flakes_infos):\n    summary \u003d SUMMARY_TEMPLATE % {\u0027flake_types_count\u0027: len(new_flake_infos)}\n    description \u003d NEW_ISSUE_TEMPLATE % {\n      \u0027summary\u0027: summary,\n      \u0027new_flakes_description\u0027: _get_new_flakes_description(new_flake_infos)\n    }\n    return _create_issue_helper(project, summary, description)\n\n  def _recreate_issue(project, old_issue_id, flake_types):\n    summary \u003d SUMMARY_TEMPLATE % {\u0027flake_types_count\u0027: len(flake_types)}\n    flake_types_description \u003d \u0027\\n\u0027.join(_get_flake_type_description(flake_type)\n                                        for flake_type in flake_types)\n    description \u003d RECREATE_ISSUE_TEMPLATE % {\n      \u0027summary\u0027: summary,\n      \u0027flake_types_description\u0027: flake_types_description,\n      \u0027old_issue_id\u0027: old_issue_id,\n    }\n    return _create_issue_helper(project, summary, description)",
+      "parentUuid": "53daca6a_60369776",
+      "revId": "0ca46da0e627fc57bcefccbf5b6d2bd9bb3032a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "945db36d_0993c32b",
         "filename": "appengine/chromium_try_flakes/common/monorail_interface.py",
         "patchSetId": 7
