@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "97e90103_21341129",
+        "filename": "appengine/cr-buildbucket/api.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-05-22T14:50:38Z",
+      "side": 1,
+      "message": "\u003e is None never a valid value? Is it always the default?\n\nanswered in a comment\n\n\u003e The name in result check is also technically independent of the get_assigned_value check.\n\nit is. What do you mean? You prefer two separate ifs?",
+      "parentUuid": "c50196f8_0e116634",
+      "revId": "25bace380c0ed2c9c2b02f54e83ba4bbda1e40cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "87b26d91_3b1b69aa",
         "filename": "appengine/cr-buildbucket/test/events_test.py",
         "patchSetId": 4
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "343f6a48_fffc7dbb",
+        "filename": "appengine/cr-buildbucket/test/events_test.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-05-22T14:50:38Z",
+      "side": 1,
+      "message": "oops, I was bulk editing all files, fixed",
+      "parentUuid": "87b26d91_3b1b69aa",
+      "revId": "25bace380c0ed2c9c2b02f54e83ba4bbda1e40cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ba1c2cb4_e1109071",
         "filename": "appengine/findit/handlers/test/try_job_push_test.py",
         "patchSetId": 4
@@ -47,6 +83,24 @@
       "writtenOn": "2017-05-21T18:47:22Z",
       "side": 1,
       "message": "Is it worth updating the test mock to have a realistic value for build here?",
+      "revId": "25bace380c0ed2c9c2b02f54e83ba4bbda1e40cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d98a400e_6d055def",
+        "filename": "appengine/findit/handlers/test/try_job_push_test.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-05-22T14:50:38Z",
+      "side": 1,
+      "message": "FindIt code does not actually read build/build_id. They only read the buid_id attribute.\nDon\u0027t know, for FindIt to decide",
+      "parentUuid": "ba1c2cb4_e1109071",
       "revId": "25bace380c0ed2c9c2b02f54e83ba4bbda1e40cb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
