@@ -147,6 +147,24 @@
       "revId": "55887c1d77393645a31b48127c807e7a1a0a7a1b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6d31b354_d9e47e89",
+        "filename": "go/src/infra/appengine/test-results/frontend/testflakiness_test.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 344,
+      "author": {
+        "id": 1002080
+      },
+      "writtenOn": "2017-05-22T17:23:31Z",
+      "side": 1,
+      "message": "Sorry nothing exists at the roundtripper layer.  Depending on what you\u0027re trying to mock you can use the html.go or grpc.go endpoints of Milo to construct a fake roundtripper.  Eg. this is hitting the buildbot grpc endpoints, then calling methods in here:\nhttps://cs.chromium.org/chromium/infra/go/src/github.com/luci/luci-go/milo/appengine/buildbot/grpc.go\n\nYou can pass in \"debug\" as the master and one of the test data as the builder/build number:\nhttps://cs.chromium.org/chromium/infra/go/src/github.com/luci/luci-go/milo/appengine/buildbot/html_data.go?l\u003d23",
+      "parentUuid": "680bdd76_fd01601e",
+      "revId": "55887c1d77393645a31b48127c807e7a1a0a7a1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
