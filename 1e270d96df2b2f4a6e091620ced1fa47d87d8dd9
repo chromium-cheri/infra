@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d9951dca_37351217",
+        "filename": "go/src/infra/appengine/luci-migration/config/config.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-05-22T15:41:43Z",
+      "side": 1,
+      "message": "This is from rebase, right? Delete?",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 15
+      },
+      "revId": "1e270d96df2b2f4a6e091620ced1fa47d87d8dd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f902c977_9bb6978c",
+        "filename": "go/src/infra/appengine/luci-migration/discovery/bugs.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-05-22T15:41:43Z",
+      "side": 1,
+      "message": "Same -r ebase?",
+      "range": {
+        "startLine": 84,
+        "startChar": 26,
+        "endLine": 84,
+        "endChar": 30
+      },
+      "revId": "1e270d96df2b2f4a6e091620ced1fa47d87d8dd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eaab459f_af5cd367",
+        "filename": "go/src/infra/appengine/luci-migration/flakiness/flakiness.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-05-22T15:41:43Z",
+      "side": 1,
+      "message": "Looking at parseTag, it seems that if \"v\" is empty, we should not include the \":\".",
+      "range": {
+        "startLine": 173,
+        "startChar": 18,
+        "endLine": 173,
+        "endChar": 19
+      },
+      "revId": "1e270d96df2b2f4a6e091620ced1fa47d87d8dd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "14a90984_53ae6449",
+        "filename": "go/src/infra/appengine/luci-migration/flakiness/flakiness_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-05-22T15:41:43Z",
+      "side": 1,
+      "message": "use formatTag?",
+      "range": {
+        "startLine": 86,
+        "startChar": 5,
+        "endLine": 86,
+        "endChar": 22
+      },
+      "revId": "1e270d96df2b2f4a6e091620ced1fa47d87d8dd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

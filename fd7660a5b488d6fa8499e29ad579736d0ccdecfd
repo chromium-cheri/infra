@@ -96,6 +96,30 @@
     },
     {
       "key": {
+        "uuid": "e2eac482_f29299b0",
+        "filename": "go/src/infra/appengine/luci-migration/flakiness/flakiness.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-05-22T15:41:43Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "dfd96716_55f67b1e",
+      "range": {
+        "startLine": 77,
+        "startChar": 45,
+        "endLine": 77,
+        "endChar": 47
+      },
+      "revId": "fd7660a5b488d6fa8499e29ad579736d0ccdecfd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "baff3b4d_634924ba",
         "filename": "go/src/infra/appengine/luci-migration/flakiness/flakiness.go",
         "patchSetId": 4
@@ -131,6 +155,30 @@
       "side": 1,
       "message": "i agree that those `+\":\"+` are awkward. I\u0027ve added formatTag func that takes key-value pair. In another CL i move all buidbucket utility functions to separate package.\n\nI think this simpler than a map because i don\u0027t have to sort the map later",
       "parentUuid": "baff3b4d_634924ba",
+      "range": {
+        "startLine": 116,
+        "startChar": 2,
+        "endLine": 116,
+        "endChar": 17
+      },
+      "revId": "fd7660a5b488d6fa8499e29ad579736d0ccdecfd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8b235bcf_6efdfc0d",
+        "filename": "go/src/infra/appengine/luci-migration/flakiness/flakiness.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-05-22T15:41:43Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "cbcc79b0_15926af3",
       "range": {
         "startLine": 116,
         "startChar": 2,
