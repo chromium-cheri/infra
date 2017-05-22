@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3f49829d_b584f338",
+        "filename": "appengine/cr-buildbucket/events.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2017-05-22T22:17:55Z",
+      "side": 1,
+      "message": "consider enqueuing a single task queue tasks that just sends two notifications instead of one. No need to pay the task queue overhead twice.",
+      "range": {
+        "startLine": 42,
+        "startChar": 4,
+        "endLine": 42,
+        "endChar": 39
+      },
+      "revId": "3614cca0797adc087bf9441be850de5178a8589f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
