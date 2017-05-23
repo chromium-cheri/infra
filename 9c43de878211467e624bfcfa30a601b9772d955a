@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "da4e9e13_cc3482a7",
+        "filename": "go/src/infra/tools/kitchen/cook_logdog.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-05-23T03:48:17Z",
+      "side": 1,
+      "message": "nit: don\u0027t need String()",
+      "range": {
+        "startLine": 63,
+        "startChar": 57,
+        "endLine": 63,
+        "endChar": 65
+      },
+      "revId": "9c43de878211467e624bfcfa30a601b9772d955a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aa6a2616_dd666686",
+        "filename": "go/src/infra/tools/kitchen/cook_logdog.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-05-23T03:48:17Z",
+      "side": 1,
+      "message": "nit: don\u0027t need String()",
+      "range": {
+        "startLine": 63,
+        "startChar": 57,
+        "endLine": 63,
+        "endChar": 65
+      },
+      "revId": "9c43de878211467e624bfcfa30a601b9772d955a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
