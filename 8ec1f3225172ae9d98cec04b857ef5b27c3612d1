@@ -166,6 +166,54 @@
     },
     {
       "key": {
+        "uuid": "bf631337_d3590dbd",
+        "filename": "appengine/findit/waterfall/flake/recursive_flake_pipeline.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 296,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-05-23T01:42:56Z",
+      "side": 1,
+      "message": "If you\u0027re worried about the value changing, then why not just store\nndb.Key(urlsafe\u003danalysis_urlsafe_key)\nand call .get() where you need it?",
+      "parentUuid": "75cd3dbd_c1b88823",
+      "range": {
+        "startLine": 296,
+        "startChar": 4,
+        "endLine": 296,
+        "endChar": 12
+      },
+      "revId": "8ec1f3225172ae9d98cec04b857ef5b27c3612d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "219413d2_fd372a0f",
+        "filename": "appengine/findit/waterfall/flake/recursive_flake_pipeline.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 296,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-05-23T01:42:56Z",
+      "side": 1,
+      "message": "It\u0027d be faster, I think. Is run invoked directly after the constructor? A synchronous get to a database seems like it\u0027d slow down your program.",
+      "parentUuid": "6ed40ae7_89174176",
+      "range": {
+        "startLine": 296,
+        "startChar": 52,
+        "endLine": 296,
+        "endChar": 58
+      },
+      "revId": "8ec1f3225172ae9d98cec04b857ef5b27c3612d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "66ed3384_df3867ec",
         "filename": "appengine/findit/waterfall/flake/recursive_flake_pipeline.py",
         "patchSetId": 3
@@ -213,6 +261,30 @@
     },
     {
       "key": {
+        "uuid": "324ec331_c8c17679",
+        "filename": "appengine/findit/waterfall/flake/recursive_flake_pipeline.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 391,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-05-23T01:42:56Z",
+      "side": 1,
+      "message": "See comments above, seems like wasted effort to me. You\u0027re blocking for a db query two times in each pipeline? You have more experience than me in this codebase, so up to you.",
+      "parentUuid": "95c5ca91_aba80d64",
+      "range": {
+        "startLine": 391,
+        "startChar": 4,
+        "endLine": 391,
+        "endChar": 58
+      },
+      "revId": "8ec1f3225172ae9d98cec04b857ef5b27c3612d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b9142c49_4fc5630b",
         "filename": "appengine/findit/waterfall/flake/recursive_flake_pipeline.py",
         "patchSetId": 3
@@ -248,6 +320,30 @@
       "side": 1,
       "message": "I\u0027m not sure I understand the need for this?",
       "parentUuid": "b9142c49_4fc5630b",
+      "range": {
+        "startLine": 545,
+        "startChar": 4,
+        "endLine": 545,
+        "endChar": 58
+      },
+      "revId": "8ec1f3225172ae9d98cec04b857ef5b27c3612d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b899be2e_0219f122",
+        "filename": "appengine/findit/waterfall/flake/recursive_flake_pipeline.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 545,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-05-23T01:42:56Z",
+      "side": 1,
+      "message": "See above comments, just some thoughts on blocking on a db get.",
+      "parentUuid": "1506547e_62e66d36",
       "range": {
         "startLine": 545,
         "startChar": 4,
