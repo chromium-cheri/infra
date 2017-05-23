@@ -1,0 +1,17 @@
+[
+  {
+    "cmd": [
+      "git",
+      "apply",
+      "RECIPE_MODULE[infra::third_party_packages]/resources/git_2_13_0.posix.patch"
+    ],
+    "cwd": "[START_DIR]/checkout",
+    "infra_step": true,
+    "name": "git apply"
+  },
+  {
+    "name": "$result",
+    "recipe_result": null,
+    "status_code": 0
+  }
+]
