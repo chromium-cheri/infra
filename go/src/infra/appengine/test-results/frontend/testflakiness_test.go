@@ -15,6 +15,9 @@ import (
 	"testing"
 
 	"github.com/luci/gae/impl/memory"
+	"github.com/luci/gae/service/urlfetch"
+	"github.com/luci/luci-go/common/errors"
+	"github.com/luci/luci-go/server/auth/authtest"
 	"github.com/luci/luci-go/server/router"
 	. "github.com/smartystreets/goconvey/convey"
 	"golang.org/x/net/context"
@@ -334,6 +337,17 @@ func TestFlakinessList(t *testing.T) {
 	})
 }
 
+type mockBuildInfoClient struct {
+	err     error
+	getResp milo_api.BuildInfoResponse
+	getReq  milo_api.BuildInfoRequest
+}
+
+func (c *mockBuildInfoClient) Get(ctx context.Context, in *milo_api.BuildInfoRequest, opts ...grpc.CallOption) (*milo_api.BuildInfoResponse, error) {
+	c.getReq = in
+	return c.getResp, c.err
+}
+
 func TestFlakinessData(t *testing.T) {
 	t.Parallel()
 
@@ -389,8 +403,17 @@ func TestFlakinessData(t *testing.T) {
 		So(err, ShouldBeNil)
 		bq.BasePath = server.URL + "/"
 		ctx := memory.UseWithAppID(context.Background(), "test-results-hrd")
+		ctx = urlfetch.Set(ctx, &fakeMiloRoundTripper{})
+		ctx = authtest.MockAuthConfig(ctx)
 
-		data, err := getFlakinessData(ctx, bq, "Foo.Bar")
+		bic := mockBuildInfoClient{}
+		mockService := testFlakinessService{
+			GetBuildInfoClient: func MakeMockBuildInfoClient(ctx context.Context) (milo_api.BuildInfoClient, error) {
+				return bic, nil
+			}
+		}
+
+		data, err := getFlakinessData(ctx, mockService, bq, "Foo.Bar")
 		So(err, ShouldBeNil)
 
 		So(data.FlakyBuilds, ShouldResemble, []FlakyBuild{
