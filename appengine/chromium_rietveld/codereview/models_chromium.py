@@ -69,53 +69,54 @@ def to_dict(self):
 # Monkey-patch ndb.Model to make it easier to JSON-serialize it.
 ndb.Model.to_dict = to_dict
 
+ROOT_URL = 'https://chrome-build-extract.appspot.com/get_master'
 
 class TryserverBuilders(ndb.Model):
   JSON_SOURCES = {
     'client.gyp': [
-      'http://build.chromium.org/p/client.gyp/json/builders?trybots=true'
+      '%s/client.gyp' % ROOT_URL
     ],
     'client.skia': [
-      'http://build.chromium.org/p/client.skia/json/trybots'
+      '%s/client.skia' % ROOT_URL
     ],
     'client.skia.android': [
-      'http://build.chromium.org/p/client.skia.android/json/trybots'
+      '%s/client.skia.android' % ROOT_URL
     ],
     'client.skia.compile': [
-      'http://build.chromium.org/p/client.skia.compile/json/trybots'
+      '%s/client.skia.compile' % ROOT_URL
     ],
     'client.skia.fyi': [
-      'http://build.chromium.org/p/client.skia.fyi/json/trybots'
+      '%s/client.skia.fyi' % ROOT_URL
     ],
     'tryserver.blink': [
-      'http://build.chromium.org/p/tryserver.blink/json/builders'
+      '%s/tryserver.blink' % ROOT_URL
     ],
     'tryserver.chromium.android': [
-      'http://build.chromium.org/p/tryserver.chromium.android/json/builders'
+      '%s/tryserver.chromium.android' % ROOT_URL
     ],
     'tryserver.chromium.mac': [
-      'http://build.chromium.org/p/tryserver.chromium.mac/json/builders'
+      '%s/tryserver.chromium.mac' % ROOT_URL
     ],
     'tryserver.chromium.linux': [
-      'http://build.chromium.org/p/tryserver.chromium.linux/json/builders'
+      '%s/tryserver.chromium.linux' % ROOT_URL
     ],
     'tryserver.chromium.win': [
-      'http://build.chromium.org/p/tryserver.chromium.win/json/builders'
+      '%s/tryserver.chromium.win' % ROOT_URL
     ],
     'tryserver.client.mojo': [
-      'http://build.chromium.org/p/tryserver.client.mojo/json/builders'
+      '%s/tryserver.client.mojo' % ROOT_URL
     ],
     'tryserver.client.syzygy': [
-      'http://build.chromium.org/p/tryserver.client.syzygy/json/builders'
+      '%s/tryserver.client.syzygy' % ROOT_URL
     ],
     'tryserver.libyuv': [
-      'http://build.chromium.org/p/tryserver.libyuv/json/builders'
+      '%s/tryserver.libyuv' % ROOT_URL
     ],
     'tryserver.v8': [
-      'http://build.chromium.org/p/tryserver.v8/json/builders'
+      '%s/tryserver.v8' % ROOT_URL
     ],
     'tryserver.webrtc': [
-      'http://build.chromium.org/p/tryserver.webrtc/json/builders'
+      '%s/tryserver.webrtc' % ROOT_URL
     ],
   }
 
@@ -189,7 +190,8 @@ class TryserverBuilders(ndb.Model):
       for json_url in json_urls:
         result = urlfetch.fetch(json_url, deadline=60)
         parsed_json = json.loads(result.content)
-        for builder in parsed_json:
+        builders = parsed_json['builders']
+        for builder, builder_spec in builders.iteritems():
           # Exclude triggered bots: they are not to be triggered directly but
           # by another bot.
           if 'triggered' in builder:
@@ -203,7 +205,11 @@ class TryserverBuilders(ndb.Model):
           if 'variable' in builder:
             continue
 
-          category = parsed_json[builder].get('category')
+          category = builder_spec.get('category')
+          # Skip continuous builders
+          if category == 'continuous':
+            continue
+
           bucket_name = 'master.%s' % tryserver
           new_json_contents.setdefault(bucket_name, {}).setdefault(
               category, []).append(builder)
