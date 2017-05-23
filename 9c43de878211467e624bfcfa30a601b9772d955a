@@ -45,6 +45,30 @@
       "revId": "9c43de878211467e624bfcfa30a601b9772d955a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "938aab2a_6235fca2",
+        "filename": "go/src/infra/tools/kitchen/cook_logdog.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2017-05-23T04:14:05Z",
+      "side": 1,
+      "message": "Done\nDone",
+      "parentUuid": "da4e9e13_cc3482a7",
+      "range": {
+        "startLine": 63,
+        "startChar": 57,
+        "endLine": 63,
+        "endChar": 65
+      },
+      "revId": "9c43de878211467e624bfcfa30a601b9772d955a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
