@@ -262,6 +262,54 @@
     },
     {
       "key": {
+        "uuid": "d72a9964_75f90282",
+        "filename": "appengine/findit/waterfall/flake/recursive_flake_pipeline.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 296,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-05-23T19:57:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bf631337_d3590dbd",
+      "range": {
+        "startLine": 296,
+        "startChar": 4,
+        "endLine": 296,
+        "endChar": 12
+      },
+      "revId": "8ec1f3225172ae9d98cec04b857ef5b27c3612d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8ca701d0_dbd6f5bc",
+        "filename": "appengine/findit/waterfall/flake/recursive_flake_pipeline.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 296,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-05-23T19:57:34Z",
+      "side": 1,
+      "message": "Good idea. I think for this change I don\u0027t imagine to get all that much savings out of using async here (flake analyses take a relatively long time), but if we choose to go that route we should be in a separate CL to make all of Findit use async whenever possible to keep the code consistent",
+      "parentUuid": "219413d2_fd372a0f",
+      "range": {
+        "startLine": 296,
+        "startChar": 52,
+        "endLine": 296,
+        "endChar": 58
+      },
+      "revId": "8ec1f3225172ae9d98cec04b857ef5b27c3612d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "66ed3384_df3867ec",
         "filename": "appengine/findit/waterfall/flake/recursive_flake_pipeline.py",
         "patchSetId": 3
@@ -357,6 +405,30 @@
     },
     {
       "key": {
+        "uuid": "ecc3dd60_e4493a17",
+        "filename": "appengine/findit/waterfall/flake/recursive_flake_pipeline.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 391,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-05-23T19:57:34Z",
+      "side": 1,
+      "message": "Yeah, this is unfortunate but the existing code was already doing another read (original line 425). This CL\u0027s purpose is to reduce the input parameters to recursive_flake_pipeline by getting them from the key instead of passing them individually",
+      "parentUuid": "324ec331_c8c17679",
+      "range": {
+        "startLine": 391,
+        "startChar": 4,
+        "endLine": 391,
+        "endChar": 58
+      },
+      "revId": "8ec1f3225172ae9d98cec04b857ef5b27c3612d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b9142c49_4fc5630b",
         "filename": "appengine/findit/waterfall/flake/recursive_flake_pipeline.py",
         "patchSetId": 3
@@ -449,6 +521,30 @@
       "revId": "8ec1f3225172ae9d98cec04b857ef5b27c3612d1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "edddb227_5e5a4461",
+        "filename": "appengine/findit/waterfall/flake/recursive_flake_pipeline.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 545,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-05-23T19:57:34Z",
+      "side": 1,
+      "message": "Agree, same as above, this CL is just to clean up the input parameters. The original code does multiple ndb reads (MasterFlakeAnalysis.GetVersion in the original line 532). To clean up the reads should be for a separate CL",
+      "parentUuid": "b899be2e_0219f122",
+      "range": {
+        "startLine": 545,
+        "startChar": 4,
+        "endLine": 545,
+        "endChar": 58
+      },
+      "revId": "8ec1f3225172ae9d98cec04b857ef5b27c3612d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
