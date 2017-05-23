@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "da2f3caf_5390de38",
+        "filename": "appengine/monorail/features/hotlist_helpers.py",
+        "patchSetId": 15
+      },
+      "lineNbr": 310,
+      "author": {
+        "id": 1004426
+      },
+      "writtenOn": "2017-05-23T22:06:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8a6d0cf4_a62a2358",
+      "revId": "c1c4d013122398e8e58b54ec900353979d3abb55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "67a7690a_677a2014",
         "filename": "appengine/monorail/features/hotlist_helpers.py",
         "patchSetId": 15
@@ -30,6 +48,24 @@
       "writtenOn": "2017-05-20T17:02:35Z",
       "side": 1,
       "message": "Stray comment.",
+      "revId": "c1c4d013122398e8e58b54ec900353979d3abb55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "74b9d9a3_aec9ee4d",
+        "filename": "appengine/monorail/features/hotlist_helpers.py",
+        "patchSetId": 15
+      },
+      "lineNbr": 320,
+      "author": {
+        "id": 1004426
+      },
+      "writtenOn": "2017-05-23T22:06:25Z",
+      "side": 1,
+      "message": "Deleted.",
+      "parentUuid": "67a7690a_677a2014",
       "revId": "c1c4d013122398e8e58b54ec900353979d3abb55",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -59,6 +95,30 @@
     },
     {
       "key": {
+        "uuid": "3ea6c098_6630576e",
+        "filename": "appengine/monorail/features/hotlist_helpers.py",
+        "patchSetId": 15
+      },
+      "lineNbr": 322,
+      "author": {
+        "id": 1004426
+      },
+      "writtenOn": "2017-05-23T22:06:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "de151bd6_9f176436",
+      "range": {
+        "startLine": 322,
+        "startChar": 41,
+        "endLine": 322,
+        "endChar": 45
+      },
+      "revId": "c1c4d013122398e8e58b54ec900353979d3abb55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "560e1d99_2d72a20c",
         "filename": "appengine/monorail/features/hotlist_helpers.py",
         "patchSetId": 15
@@ -76,6 +136,24 @@
     },
     {
       "key": {
+        "uuid": "d32c2d92_0987ebd9",
+        "filename": "appengine/monorail/features/hotlist_helpers.py",
+        "patchSetId": 15
+      },
+      "lineNbr": 326,
+      "author": {
+        "id": 1004426
+      },
+      "writtenOn": "2017-05-23T22:06:25Z",
+      "side": 1,
+      "message": "Done, here and elsewhere.",
+      "parentUuid": "560e1d99_2d72a20c",
+      "revId": "c1c4d013122398e8e58b54ec900353979d3abb55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2e040d5a_11c2d88d",
         "filename": "appengine/monorail/features/hotlist_helpers.py",
         "patchSetId": 15
@@ -87,6 +165,24 @@
       "writtenOn": "2017-05-20T17:02:35Z",
       "side": 1,
       "message": "This seems a little tricky to me.  It would be simpler to have a set of names that have already been seen:\nambiguous_name \u003d []\nseen \u003d set()\nfor ref in short_refs:\n  if ref.hotlist_name in seen:\n    ambiguous_names.append(ref.hotlist_name)\n  else:\n    seen.add(ref.hotlist_name)\nreturn ambiguous_names",
+      "revId": "c1c4d013122398e8e58b54ec900353979d3abb55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b7358773_225b8676",
+        "filename": "appengine/monorail/features/hotlist_helpers.py",
+        "patchSetId": 15
+      },
+      "lineNbr": 342,
+      "author": {
+        "id": 1004426
+      },
+      "writtenOn": "2017-05-23T22:06:25Z",
+      "side": 1,
+      "message": "I don\u0027t think this will work given the definition of ambiguity we\u0027re using here; a name is ambiguous iff there exists more than one hotlist in that user\u0027s hotlists with that name; whereas this would consider any repeated shortref names ambiguous.\n\nI agree this is tricky, though I thought it one of the cleanest straight-line ways of doing it. It\u0027s just a count offset by one, so that unique items evaluate to 0 which is False, and everything else evaluates to True.\n\nStill, given that you think it\u0027s tricky, I\u0027ve modified it to use the method you suggested instead.",
+      "parentUuid": "2e040d5a_11c2d88d",
       "revId": "c1c4d013122398e8e58b54ec900353979d3abb55",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -110,6 +206,24 @@
     },
     {
       "key": {
+        "uuid": "f306cf33_37e101e8",
+        "filename": "appengine/monorail/features/hotlist_helpers.py",
+        "patchSetId": 15
+      },
+      "lineNbr": 375,
+      "author": {
+        "id": 1004426
+      },
+      "writtenOn": "2017-05-23T22:06:25Z",
+      "side": 1,
+      "message": "Stray; deleted.",
+      "parentUuid": "cc1da5fe_e5f8e8b6",
+      "revId": "c1c4d013122398e8e58b54ec900353979d3abb55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d579ebfb_691cd209",
         "filename": "appengine/monorail/features/hotlist_helpers.py",
         "patchSetId": 15
@@ -127,6 +241,24 @@
     },
     {
       "key": {
+        "uuid": "d9234bed_0433d1ce",
+        "filename": "appengine/monorail/features/hotlist_helpers.py",
+        "patchSetId": 15
+      },
+      "lineNbr": 393,
+      "author": {
+        "id": 1004426
+      },
+      "writtenOn": "2017-05-23T22:06:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d579ebfb_691cd209",
+      "revId": "c1c4d013122398e8e58b54ec900353979d3abb55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c147ddd4_8306dd45",
         "filename": "appengine/monorail/tracker/issueentry.py",
         "patchSetId": 15
@@ -141,6 +273,24 @@
       "revId": "c1c4d013122398e8e58b54ec900353979d3abb55",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b5441472_91ede585",
+        "filename": "appengine/monorail/tracker/issueentry.py",
+        "patchSetId": 15
+      },
+      "lineNbr": 451,
+      "author": {
+        "id": 1004426
+      },
+      "writtenOn": "2017-05-23T22:06:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c147ddd4_8306dd45",
+      "revId": "c1c4d013122398e8e58b54ec900353979d3abb55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
