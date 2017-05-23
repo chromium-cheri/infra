@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7635723f_0874655b",
+        "filename": "appengine/monorail/tracker/issueentry.py",
+        "patchSetId": 17
+      },
+      "lineNbr": 484,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2017-05-23T22:26:31Z",
+      "side": 1,
+      "message": "Nit: instead of \"pref\", use \"ref\" or \"parsed_ref\".",
+      "revId": "d982c0285736e339e48f6ef82aef3da294e092da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "435a7322_92dbdcd3",
+        "filename": "appengine/monorail/tracker/tracker_helpers.py",
+        "patchSetId": 17
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2017-05-23T22:26:31Z",
+      "side": 1,
+      "message": "nit: this could be more clear if \"ref\" was named \"ref_str\" since it is a string, not a ParsedHotlistRef object yet.",
+      "revId": "d982c0285736e339e48f6ef82aef3da294e092da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
