@@ -1,0 +1,305 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1d2c1e49_af1766a6",
+        "filename": "go/src/infra/tricium/appengine/common/gerrit.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2017-05-23T15:48:01Z",
+      "side": 1,
+      "message": "space",
+      "revId": "c1bcb2114f9e773b81406ad5a5802fb64e9ca4d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fbaba2e2_894d41f6",
+        "filename": "go/src/infra/tricium/appengine/common/track/track.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2017-05-23T15:48:01Z",
+      "side": 1,
+      "message": "General comment: I kinda wish \"result\" wasn\u0027t used there. In the context of handling the comments, the fact that it is a \u0027result\u0027 of something is immaterial. It is a result of an action, which is highly contextual. After this, it\u0027s just a comment.\n\nSo in short, A WorkerResult is the result from a work, but the comment itself can be stored as a result (line 107) but the *type* is not a ResultComment, it is a Comment.",
+      "range": {
+        "startLine": 110,
+        "startChar": 3,
+        "endLine": 110,
+        "endChar": 16
+      },
+      "revId": "c1bcb2114f9e773b81406ad5a5802fb64e9ca4d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7c014efc_1c9fddab",
+        "filename": "go/src/infra/tricium/appengine/gerrit-reporter/handlers.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2017-05-23T15:48:01Z",
+      "side": 1,
+      "message": "Consider using Debugf instead. Keeping Infof for things that are \"worth looking into\" that do not happen at all requests helps when looking at log yet are not \"warning\".",
+      "revId": "c1bcb2114f9e773b81406ad5a5802fb64e9ca4d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e9b3930f_eeedc5d4",
+        "filename": "go/src/infra/tricium/appengine/gerrit-reporter/handlers.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2017-05-23T15:48:01Z",
+      "side": 1,
+      "message": "What is the value of using a \u0027server\u0027 variable?",
+      "range": {
+        "startLine": 38,
+        "startChar": 21,
+        "endLine": 38,
+        "endChar": 35
+      },
+      "revId": "c1bcb2114f9e773b81406ad5a5802fb64e9ca4d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9f81ee75_0061fa80",
+        "filename": "go/src/infra/tricium/appengine/gerrit-reporter/handlers.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2017-05-23T15:48:01Z",
+      "side": 1,
+      "message": "I don\u0027t think this log entry is useful.",
+      "revId": "c1bcb2114f9e773b81406ad5a5802fb64e9ca4d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "080959cb_0480c9fe",
+        "filename": "go/src/infra/tricium/appengine/gerrit-reporter/handlers.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2017-05-23T15:48:01Z",
+      "side": 1,
+      "message": "random: I like allocating this kind of variable on the stack and let the compiler decide if it is necessary to allocate on the heap via escape analysis. In this case it is likely irrelevant.",
+      "revId": "c1bcb2114f9e773b81406ad5a5802fb64e9ca4d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5578e486_9b00ccba",
+        "filename": "go/src/infra/tricium/appengine/gerrit-reporter/handlers.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2017-05-23T15:48:01Z",
+      "side": 1,
+      "message": "same",
+      "revId": "c1bcb2114f9e773b81406ad5a5802fb64e9ca4d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bbbfd01f_d1ee9073",
+        "filename": "go/src/infra/tricium/appengine/gerrit-reporter/handlers.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2017-05-23T15:48:01Z",
+      "side": 1,
+      "message": "same",
+      "revId": "c1bcb2114f9e773b81406ad5a5802fb64e9ca4d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d57353bd_3b3f68c1",
+        "filename": "go/src/infra/tricium/appengine/gerrit-reporter/handlers.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2017-05-23T15:48:01Z",
+      "side": 1,
+      "message": "same",
+      "revId": "c1bcb2114f9e773b81406ad5a5802fb64e9ca4d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "614dbfda_eb9fcdc2",
+        "filename": "go/src/infra/tricium/appengine/gerrit-reporter/handlers.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2017-05-23T15:48:01Z",
+      "side": 1,
+      "message": "same",
+      "revId": "c1bcb2114f9e773b81406ad5a5802fb64e9ca4d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2c366094_9da1f8d7",
+        "filename": "go/src/infra/tricium/appengine/gerrit-reporter/rpc_report_completed.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2017-05-23T15:48:01Z",
+      "side": 1,
+      "message": "why make it a named variable?",
+      "revId": "c1bcb2114f9e773b81406ad5a5802fb64e9ca4d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f2a44c44_0c7bd00b",
+        "filename": "go/src/infra/tricium/appengine/gerrit-reporter/rpc_report_completed.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2017-05-23T15:48:01Z",
+      "side": 1,
+      "message": "I\u0027d prefer to say \"Foo implements interface X\", then make sure the interface X is well documented.\n\nI mean, if you had other implementation details that are worth documenting for the caller, then the story is different.",
+      "revId": "c1bcb2114f9e773b81406ad5a5802fb64e9ca4d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7551e8de_5ad91f4c",
+        "filename": "go/src/infra/tricium/appengine/gerrit-reporter/rpc_report_completed.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2017-05-23T15:48:01Z",
+      "side": 1,
+      "message": "Debugf?",
+      "revId": "c1bcb2114f9e773b81406ad5a5802fb64e9ca4d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5fd97fbd_938c1e57",
+        "filename": "go/src/infra/tricium/appengine/gerrit-reporter/rpc_report_completed.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2017-05-23T15:48:01Z",
+      "side": 1,
+      "message": "Why can\u0027t you do a direct Get without a query? In the case of Swarming, I postfix a nibble which has the side effect of limiting to 15 items.",
+      "revId": "c1bcb2114f9e773b81406ad5a5802fb64e9ca4d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8121dfa1_3c353969",
+        "filename": "go/src/infra/tricium/appengine/gerrit-reporter/rpc_report_launched.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2017-05-23T15:48:01Z",
+      "side": 1,
+      "message": "Why put it in heap?",
+      "revId": "c1bcb2114f9e773b81406ad5a5802fb64e9ca4d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ad432520_944815d9",
+        "filename": "go/src/infra/tricium/appengine/gerrit-reporter/rpc_report_launched.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2017-05-23T15:48:01Z",
+      "side": 1,
+      "message": "Debugf?",
+      "revId": "c1bcb2114f9e773b81406ad5a5802fb64e9ca4d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2b6a4170_ab5a3df9",
+        "filename": "go/src/infra/tricium/appengine/gerrit-reporter/rpc_report_launched.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2017-05-23T15:48:01Z",
+      "side": 1,
+      "message": "Same question about converting to DB GET instead of queries. It would significantly increase the performance, as GET are much easier to cache than queries. It is worth packing more informations in the run id as necessary, even if it means more work to \"process\" the ID.",
+      "revId": "c1bcb2114f9e773b81406ad5a5802fb64e9ca4d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
