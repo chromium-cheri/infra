@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "fb916748_18541e7c",
+        "filename": "go/src/infra/tools/kitchen/cookflags/cookmode.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2017-05-23T19:33:48Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "95daba33_591bb0ab",
+      "range": {
+        "startLine": 35,
+        "startChar": 2,
+        "endLine": 35,
+        "endChar": 34
+      },
+      "revId": "e0f5cadf37f41cc78c2a44ac7a05866e30aadd5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dd79c812_65d5186a",
         "filename": "go/src/infra/tools/kitchen/cookflags/flags.go",
         "patchSetId": 4
@@ -36,6 +60,30 @@
       "writtenOn": "2017-05-23T15:32:53Z",
       "side": 1,
       "message": "Generally I like to \"omitempty\" empty fields. Is there a ready we want to see them if they\u0027re empty?",
+      "range": {
+        "startLine": 15,
+        "startChar": 5,
+        "endLine": 15,
+        "endChar": 15
+      },
+      "revId": "e0f5cadf37f41cc78c2a44ac7a05866e30aadd5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c1e5e501_18e09283",
+        "filename": "go/src/infra/tools/kitchen/cookflags/flags.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2017-05-23T19:33:48Z",
+      "side": 1,
+      "message": "Yeah; this will serve as a viewable/editable document for humans (embedded in the try-recipe job description).\n\nHaving fields show up and disappear depending on their value is kinda unfriendly for debugging in general though (IM{E,O}), so I tend to avoid it unless necessary. Saving bytes in json isn\u0027t a good reason (use proto and/or gzip), and having fields with default values is as close to a self-describing document as json gets. Otherwise you need to go fishing for the schema (which is defined in source, who knows which version of the source) to actually populate the document with values.",
+      "parentUuid": "dd79c812_65d5186a",
       "range": {
         "startLine": 15,
         "startChar": 5,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "cebd2a49_79e6f451",
+        "filename": "go/src/infra/tools/kitchen/cookflags/logdog_flags.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2017-05-23T19:33:48Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "51ece021_16cd5179",
+      "range": {
+        "startLine": 19,
+        "startChar": 65,
+        "endLine": 19,
+        "endChar": 67
+      },
+      "revId": "e0f5cadf37f41cc78c2a44ac7a05866e30aadd5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4e48e498_bc560b02",
         "filename": "go/src/infra/tools/kitchen/cookflags/property_flag.go",
         "patchSetId": 4
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "c513a21f_3e8bdfa3",
+        "filename": "go/src/infra/tools/kitchen/cookflags/property_flag.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2017-05-23T19:33:48Z",
+      "side": 1,
+      "message": "I know, I just like having it as documentation near the type. I can remove it if you really don\u0027t like it.",
+      "parentUuid": "4e48e498_bc560b02",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 0
+      },
+      "revId": "e0f5cadf37f41cc78c2a44ac7a05866e30aadd5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "bc4a8dea_3c9afc8a",
         "filename": "go/src/infra/tools/kitchen/cookflags/property_flag.go",
         "patchSetId": 4
@@ -105,6 +201,30 @@
       "writtenOn": "2017-05-23T15:32:53Z",
       "side": 1,
       "message": "Can just do \"return json.Unmarshal...\"?",
+      "range": {
+        "startLine": 19,
+        "startChar": 1,
+        "endLine": 19,
+        "endChar": 9
+      },
+      "revId": "e0f5cadf37f41cc78c2a44ac7a05866e30aadd5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7a98de51_5066b525",
+        "filename": "go/src/infra/tools/kitchen/cookflags/property_flag.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2017-05-23T19:33:48Z",
+      "side": 1,
+      "message": "... yes :D",
+      "parentUuid": "bc4a8dea_3c9afc8a",
       "range": {
         "startLine": 19,
         "startChar": 1,
