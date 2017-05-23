@@ -22,6 +22,30 @@
       "revId": "8bbcea66461de29de35bd832f3533349ce8bd406",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "864a8d0b_b697604d",
+        "filename": "go/src/infra/appengine/dashboard/backend/dataservice.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1167775
+      },
+      "writtenOn": "2017-05-23T15:04:49Z",
+      "side": 1,
+      "message": "They don\u0027t need to be sorted. An incident is positioned on the dashboard based on its StartTime not on its place in the list of incidents.",
+      "parentUuid": "bd70b939_c01789b6",
+      "range": {
+        "startLine": 177,
+        "startChar": 4,
+        "endLine": 177,
+        "endChar": 43
+      },
+      "revId": "8bbcea66461de29de35bd832f3533349ce8bd406",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
