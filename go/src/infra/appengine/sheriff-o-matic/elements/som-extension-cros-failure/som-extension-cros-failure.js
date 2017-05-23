@@ -2,19 +2,17 @@
   'use strict';
 
   Polymer({
-    is: 'som-extension-cros-failure',
+    is : 'som-extension-cros-failure',
 
-    properties: {
-      extension: {type: Object, value: null},
-      type: {type: String, value: ''},
+    properties : {
+      extension : {type : Object, value : null},
+      type : {type : String, value : ''},
     },
 
-    _isCrosFailure: function(type) {
-      return type == 'cros-failure';
-    },
+    _isCrosFailure : function(type) { return type == 'cros-failure'; },
 
-    _classForStage: function(stage) {
-      let classes = ['stage'];
+    _classForStage : function(stage) {
+      let classes = [ 'stage' ];
       if (stage.status == 'failed') {
         classes.push('stage-failed');
       } else if (stage.status == 'forgiven') {
@@ -25,32 +23,30 @@
       return classes.join(' ');
     },
 
-    _haveNotes: function(extension) {
+    _haveNotes : function(extension) {
       return extension && extension.notes && extension.notes.length > 0;
     },
 
-    _haveStages: function(extension) {
+    _haveStages : function(extension) {
       return extension && extension.stages && extension.stages.length > 0;
     },
 
-    _haveStageBuilders: function(stage) {
+    _haveStageBuilders : function(stage) {
       return stage && stage.builders && stage.builders.length > 0;
     },
 
-    _buildName: function(name, number) {
-      return name + ':' + number;
-    },
+    _buildName : function(name, number) { return name + ':' + number; },
 
-    _buildRange: function(builder) {
+    _buildRange : function(builder) {
       if (builder.first_failure == builder.latest_failure) {
         return this._buildName(builder.name, builder.first_failure);
       } else {
-        return this._buildName(builder.name, builder.first_failure) + "-" +
+        return this._buildName(builder.name, builder.first_failure) + '-' +
                this._buildName(builder.name, builder.latest_failure);
       }
     },
 
-    _stageBuilderText: function(stage, builders) {
+    _stageBuilderText : function(stage, builders) {
       if (!stage.builders) {
         return 'no stage.builders';
       }

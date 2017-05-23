@@ -5,39 +5,38 @@
   const testResultsURL = 'https://test-results.appspot.com/';
 
   Polymer({
-    is: 'som-extension-build-failure',
-    behaviors: [LinkifyBehavior],
+    is : 'som-extension-build-failure',
+    behaviors : [ LinkifyBehavior ],
 
-    properties: {
-      extension: {type: Object, value: null},
-      type: {type: String, value: ''},
-      _suspectedCls: {
-        type: Array,
-        computed: '_computeSuspectedCls(extension)',
+    properties : {
+      extension : {type : Object, value : null},
+      type : {type : String, value : ''},
+      _suspectedCls : {
+        type : Array,
+        computed : '_computeSuspectedCls(extension)',
       },
     },
 
-    _isCrosFailure: function(type) {
-      return type == 'cros-failure';
-    },
+    _isCrosFailure : function(type) { return type == 'cros-failure'; },
 
-    _haveBuilders: function(extension) {
+    _haveBuilders : function(extension) {
       return extension && extension.builders && extension.builders.length > 0;
     },
 
-    _failureCount: function(builder) {
+    _failureCount : function(builder) {
       // The build number range is inclusive.
       return builder.latest_failure - builder.first_failure + 1;
     },
 
-    _failureCountText: function(builder) {
+    _failureCountText : function(builder) {
       let numBuilds = this._failureCount(builder);
       if (numBuilds == 1) {
         return '';
       }
 
       if (builder.count) {
-        return `[${builder.count} out of the last ${numBuilds} builds have failed]`;
+        return `[${builder.count} out of the last ${numBuilds}
+          builds have failed]`;
       }
 
       if (numBuilds > 1) {
@@ -45,8 +44,8 @@
       }
     },
 
-    _classForBuilder: function(builder) {
-      let classes = ['builder'];
+    _classForBuilder : function(builder) {
+      let classes = [ 'builder' ];
       if (this._failureCount(builder) > 1) {
         classes.push('multiple-failures');
       }
@@ -57,7 +56,7 @@
     },
 
     // This is necessary because FindIt sometimes returns duplicate results
-    _computeSuspectedCls: function(extension) {
+    _computeSuspectedCls : function(extension) {
       if (!this._haveSuspectCLs(extension)) {
         return [];
       }
@@ -69,27 +68,29 @@
       return Object.values(revisions);
     },
 
-    _finditIsRunning: function(extension) {
-      return extension && !extension.suspected_cls && !extension.is_finished && !extension.has_findings && extension.is_supported;
+    _finditIsRunning : function(extension) {
+      return extension && !extension.suspected_cls && !extension.is_finished &&
+             !extension.has_findings && extension.is_supported;
     },
 
-    _finditHasNoResult: function(extension) {
-      return extension && !extension.suspected_cls && extension.is_finished && !extension.has_findings;
+    _finditHasNoResult : function(extension) {
+      return extension && !extension.suspected_cls && extension.is_finished &&
+             !extension.has_findings;
     },
 
-    _finditFoundNoResult: function(extension) {
+    _finditFoundNoResult : function(extension) {
       return this._finditHasNoResult(extension) && extension.is_supported;
     },
 
-    _finditNotSupport: function(extension) {
+    _finditNotSupport : function(extension) {
       return this._finditHasNoResult(extension) && !extension.is_supported;
     },
 
-    _finditHasUrl: function(extension) {
+    _finditHasUrl : function(extension) {
       return extension && extension.findit_url;
     },
 
-    _finditApproach: function(cl) {
+    _finditApproach : function(cl) {
       if (cl.analysis_approach == 'HEURISTIC') {
         return ' suspects CL ';
       } else {
@@ -97,38 +98,30 @@
       }
     },
 
-    _finditConfidence: function(cl) {
-      return cl.confidence.toString();
-    },
+    _finditConfidence : function(cl) { return cl.confidence.toString(); },
 
-    _haveSuspectCLs: function(extension) {
+    _haveSuspectCLs : function(extension) {
       return extension && extension.suspected_cls;
     },
 
-    _haveRevertCL: function(cl) {
-      return cl && cl.revert_cl_url;
-    },
+    _haveRevertCL : function(cl) { return cl && cl.revert_cl_url; },
 
-    _haveRegressionRanges: function(regression_ranges) {
+    _haveRegressionRanges : function(regression_ranges) {
       return regression_ranges && regression_ranges.length > 0;
     },
 
-    _haveTests: function(tests) {
-      return tests && tests.length > 0;
-    },
+    _haveTests : function(tests) { return tests && tests.length > 0; },
 
-    _isFlaky: function(test) {
-      return test && test.is_flaky;
-    },
+    _isFlaky : function(test) { return test && test.is_flaky; },
 
-    _linkForTest: function(reason, testName) {
+    _linkForTest : function(reason, testName) {
       return testResultsURL + 'dashboards/' +
-          'flakiness_dashboard.html#' +
-          'tests=' + encodeURIComponent(testName) +
-          '&testType=' + encodeURIComponent(reason.step);
+             'flakiness_dashboard.html#' +
+             'tests=' + encodeURIComponent(testName) +
+             '&testType=' + encodeURIComponent(reason.step);
     },
 
-    _linkToCSForTest: function(testName) {
+    _linkToCSForTest : function(testName) {
       let url = codeSearchURL + 'search/?q=';
       let query = testName;
       if (testName.includes('#')) {
@@ -145,20 +138,18 @@
       return url + encodeURIComponent(query);
     },
 
-    _linkForCL: function(cl) {
-      return 'https://crrev.com/' + cl;
-    },
+    _linkForCL : function(cl) { return 'https://crrev.com/' + cl; },
 
-    _showRegressionRange: function(range) {
+    _showRegressionRange : function(range) {
       return range.positions && range.positions.length > 0 &&
-          range.repo != 'v8';
+             range.repo != 'v8';
     },
 
-    _sortTests: function(a, b) {
+    _sortTests : function(a, b) {
       return a.test_name.localeCompare(b.test_name);
     },
 
-    _testText: function(tests) {
+    _testText : function(tests) {
       // NOTE: This really shouldn't happen; we should only be calling this
       // function
       // when tests is actually defined. We are though, for some reason, and it
@@ -178,12 +169,8 @@
       return len.toString() + ' tests failed';
     },
 
-    _textForCL: function(cl) {
-      return cl.substring(0, 7);
-    },
+    _textForCL : function(cl) { return cl.substring(0, 7); },
 
-    _hasSuspect: function(test) {
-      return test && test.suspected_cls;
-    },
+    _hasSuspect : function(test) { return test && test.suspected_cls; },
   });
 })();

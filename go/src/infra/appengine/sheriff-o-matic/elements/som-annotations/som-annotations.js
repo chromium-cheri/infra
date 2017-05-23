@@ -5,103 +5,73 @@
   const ONE_MIN_MS = 1000 * 60;
 
   Polymer({
-    is: 'som-annotations',
-    behaviors: [AnnotationManagerBehavior],
-    properties: {
+    is : 'som-annotations',
+    behaviors : [ AnnotationManagerBehavior ],
+    properties : {
       // All alert annotations. Includes values from localState.
-      annotations: {
-        notify: true,
-        type: Object,
-        value: function() {
-          return {};
-        },
-        computed: '_computeAnnotations(_annotationsResp, localState)'
+      annotations : {
+        notify : true,
+        type : Object,
+        value : function() { return {}; },
+        computed : '_computeAnnotations(_annotationsResp, localState)'
       },
-      annotationError: {
-        type: Object,
-        value: function() {
-          return {};
-        },
+      annotationError : {
+        type : Object,
+        value : function() { return {}; },
       },
       // The raw response from the server of annotations.
-      _annotationsResp: {
-        type: Array,
-        value: function() {
-          return [];
-        },
+      _annotationsResp : {
+        type : Array,
+        value : function() { return []; },
       },
-      _bugErrorMessage: String,
-      _bugInput: {
-        type: Object,
-        value: function() {
-          return this.$.bug;
-        }
-      },
-      _bugModel: Object,
-      bugQueueLabel: String,
-      collapseByDefault: Boolean,
-      _commentInFlight: Boolean,
-      _commentsErrorMessage: String,
-      _commentsModel: Object,
-      _commentsModelAnnotation: {
-        type: Object,
-        computed:
+      _bugErrorMessage : String,
+      _bugInput : {type : Object, value : function() { return this.$.bug; }},
+      _bugModel : Object,
+      bugQueueLabel : String,
+      collapseByDefault : Boolean,
+      _commentInFlight : Boolean,
+      _commentsErrorMessage : String,
+      _commentsModel : Object,
+      _commentsModelAnnotation : {
+        type : Object,
+        computed :
             '_computeCommentsModelAnnotation(annotations, _commentsModel)',
       },
-      _commentsHidden: {
-        type: Boolean,
-        computed: '_computeCommentsHidden(_commentsModelAnnotation)',
+      _commentsHidden : {
+        type : Boolean,
+        computed : '_computeCommentsHidden(_commentsModelAnnotation)',
       },
-      _commentTextInput: {
-        type: Object,
-        value: function() {
-          return this.$.commentText;
-        }
-      },
+      _commentTextInput :
+          {type : Object, value : function() { return this.$.commentText; }},
       // TODO(zhangtiff): Change snooze time per tree.
-      _defaultSnoozeTime: {
-        type: Number,
-        value: DEFAULT_SNOOZE_TIME_MIN,
+      _defaultSnoozeTime : {
+        type : Number,
+        value : DEFAULT_SNOOZE_TIME_MIN,
       },
-      _filedBug: {
-        type: Boolean,
-        value: false,
+      _filedBug : {
+        type : Boolean,
+        value : false,
       },
-      _removeBugErrorMessage: String,
-      _removeBugModel: Object,
-      _snoozeErrorMessage: String,
-      _snoozeModel: Object,
-      _snoozeTimeInput: {
-        type: Object,
-        value: function() {
-          return this.$.snoozeTime;
-        }
-      },
-      _groupErrorMessage: String,
-      _groupInput: {
-        type: Object,
-        value: function() {
-          return this.$.groupID;
-        }
-      },
-      _groupModel: Object,
-      _ungroupErrorMessage: String,
-      _ungroupInput: {
-        type: Object,
-        value: function() {
-          return '';
-        }
-      },
-      _ungroupModel: Object,
-      user: String,
-      xsrfToken: String,
+      _removeBugErrorMessage : String,
+      _removeBugModel : Object,
+      _snoozeErrorMessage : String,
+      _snoozeModel : Object,
+      _snoozeTimeInput :
+          {type : Object, value : function() { return this.$.snoozeTime; }},
+      _groupErrorMessage : String,
+      _groupInput :
+          {type : Object, value : function() { return this.$.groupID; }},
+      _groupModel : Object,
+      _ungroupErrorMessage : String,
+      _ungroupInput : {type : Object, value : function() { return ''; }},
+      _ungroupModel : Object,
+      user : String,
+      xsrfToken : String,
     },
 
-    ready: function() {
-      this.fetchAnnotations();
-    },
+    ready : function() { this.fetchAnnotations(); },
 
-    fetch: function() {
+    fetch : function() {
       this.annotationError.action = 'Fetching all annotations';
       this.fetchAnnotations().catch((error) => {
         let old = this.annotationError;
@@ -111,8 +81,8 @@
     },
 
     // Fetches new annotations from the server.
-    fetchAnnotations: function() {
-      return window.fetch('/api/v1/annotations', {credentials: 'include'})
+    fetchAnnotations : function() {
+      return window.fetch('/api/v1/annotations', {credentials : 'include'})
           .then(jsonParsePromise)
           .then((req) => {
             this._annotationsResp = [];
@@ -124,21 +94,21 @@
     // database.
     // Returns a promise of the POST request to the server to carry out the
     // annotation change.
-    sendAnnotation: function(key, type, change) {
+    sendAnnotation : function(key, type, change) {
       return this
-          .postJSON(
-              '/api/v1/annotations/' + encodeURIComponent(key) + '/' + type,
-              change)
+          .postJSON('/api/v1/annotations/' + encodeURIComponent(key) + '/' +
+                        type,
+                    change)
           .then(jsonParsePromise)
           .then(this._postResponse.bind(this));
     },
 
     // FIXME: Move to common behavior if other code does POST requests.
-    postJSON: function(url, data, options) {
+    postJSON : function(url, data, options) {
       options = options || {};
       options.body = JSON.stringify({
-        xsrf_token: this.xsrfToken,
-        data: data,
+        xsrf_token : this.xsrfToken,
+        data : data,
       });
       options.method = 'POST';
       options.credentials = 'include';
@@ -152,18 +122,16 @@
               }
 
               // We need to refresh our XSRF token!
-              window.fetch('/api/v1/xsrf_token', {credentials: 'include'})
-                  .then((respData) => {
-                    return respData.json();
-                  })
+              window.fetch('/api/v1/xsrf_token', {credentials : 'include'})
+                  .then((respData) => { return respData.json(); })
                   .then((jsonData) => {
                     // Clone options because sinon.spy args from different calls
                     // to window.fetch clobber each other in this scenario.
                     let opts = JSON.parse(JSON.stringify(options));
                     this.xsrfToken = jsonData['token'];
                     opts.body = JSON.stringify({
-                      xsrf_token: this.xsrfToken,
-                      data: data,
+                      xsrf_token : this.xsrfToken,
+                      data : data,
                     });
                     window.fetch(url, opts).then(resolve, reject);
                   });
@@ -177,7 +145,7 @@
 
     },
 
-    _computeAnnotations: function(annotationsJson, localState) {
+    _computeAnnotations : function(annotationsJson, localState) {
       let annotations = {};
       annotationsJson = annotationsJson || [];
 
@@ -197,12 +165,12 @@
       return annotations;
     },
 
-    _haveAnnotationError: function(annotationError) {
+    _haveAnnotationError : function(annotationError) {
       return !!annotationError.base.message;
     },
 
     // Handle the result of the response of a post to the server.
-    _postResponse: function(response) {
+    _postResponse : function(response) {
       let annotations = this.annotations;
       annotations[decodeURIComponent(response.key)] = response;
       let newArray = [];
@@ -217,14 +185,14 @@
 
     ////////////////////// Handlers ///////////////////////////
 
-    handleOpenedChange: function(evt) {
-      this.setLocalStateKey(evt.target.alert.key, {opened: evt.detail.value});
+    handleOpenedChange : function(evt) {
+      this.setLocalStateKey(evt.target.alert.key, {opened : evt.detail.value});
     },
 
-    handleAnnotation: function(evt) {
+    handleAnnotation : function(evt) {
       this.annotationError.action = 'Fetching all annotations';
-      this.sendAnnotation(
-              evt.target.alert.key, evt.detail.type, evt.detail.change)
+      this.sendAnnotation(evt.target.alert.key, evt.detail.type,
+                          evt.detail.change)
           .then((response) => {})
           .catch((error) => {
             let old = this.annotationError;
@@ -233,13 +201,13 @@
           });
     },
 
-    handleComment: function(evt) {
+    handleComment : function(evt) {
       this._commentsModel = evt.target.alert;
       this._commentsErrorMessage = '';
       this.$.commentsDialog.open();
     },
 
-    handleLinkBug: function(evt) {
+    handleLinkBug : function(evt) {
       this._bugModel = evt.target.alert;
       this.$.fileBugLink.href =
           'https://bugs.chromium.org/p/chromium/issues/entry?status=Available&labels=' +
@@ -250,27 +218,27 @@
       this.$.bugDialog.open();
     },
 
-    handleRemoveBug: function(evt) {
+    handleRemoveBug : function(evt) {
       this.$.removeBugDialog.open();
-      this._removeBugModel = Object.assign({alert: evt.target.alert},
-        evt.detail);
+      this._removeBugModel =
+          Object.assign({alert : evt.target.alert}, evt.detail);
       this._removeBugErrorMessage = '';
     },
 
-    handleSnooze: function(evt) {
+    handleSnooze : function(evt) {
       this._snoozeModel = evt.target.alert;
       this.$.snoozeTime.value = this._defaultSnoozeTime;
       this._snoozeErrorMessage = '';
       this.$.snoozeDialog.open();
     },
 
-    handleGroup: function(evt, targets) {
-      this._groupModel = {alert: evt.target.alert, targets: targets};
+    handleGroup : function(evt, targets) {
+      this._groupModel = {alert : evt.target.alert, targets : targets};
       this._groupErrorMessage = '';
       this.$.groupDialog.open();
     },
 
-    handleUngroup: function(evt) {
+    handleUngroup : function(evt) {
       this._ungroupModel = evt.target.alert;
       this._ungroupErrorMessage = '';
       this.$.ungroupDialog.open();
@@ -278,7 +246,7 @@
 
     ////////////////////// Bugs ///////////////////////////
 
-    _commentForBug: function(bugModel) {
+    _commentForBug : function(bugModel) {
       let result = bugModel.title + '\n\n';
       if (bugModel.extension) {
         if (bugModel.extension.builders &&
@@ -286,7 +254,7 @@
           result += 'Builders failed on: ';
           for (let i in bugModel.extension.builders) {
             result += '\n- ' + bugModel.extension.builders[i].name + ': \n  ' +
-                bugModel.extension.builders[i].url;
+                      bugModel.extension.builders[i].url;
           }
           result += '\n\n';
         }
@@ -297,10 +265,10 @@
             result += '\n' + bugModel.extension.reasons[i].url;
             if (bugModel.extension.reasons[i].test_names) {
               result += '\n' +
-                  'Tests:';
+                        'Tests:';
               if (bugModel.extension.reasons[i].test_names) {
                 result += '\n* ' +
-                    bugModel.extension.reasons[i].test_names.join('\n* ');
+                          bugModel.extension.reasons[i].test_names.join('\n* ');
               }
             }
           }
@@ -310,27 +278,23 @@
       return result;
     },
 
-    _fileBugClicked: function() {
-      this._filedBug = true;
-    },
+    _fileBugClicked : function() { this._filedBug = true; },
 
-    _removeBug: function() {
+    _removeBug : function() {
       let model = this._removeBugModel;
-      let data = {bugs: [model.bug]};
+      let data = {bugs : [ model.bug ]};
       this.sendAnnotation(model.alert.key, 'remove', data)
           .then(
               (response) => {
                 this.$.removeBugDialog.close();
                 this._removeBugErrorMessage = '';
               },
-              (error) => {
-                this._removeBugErrorMessage = error;
-              });
+              (error) => { this._removeBugErrorMessage = error; });
     },
 
-    _saveBug: function() {
+    _saveBug : function() {
       // TODO(add proper error handling)
-      let data = {bugs: [this.$.bug.value.trim()]};
+      let data = {bugs : [ this.$.bug.value.trim() ]};
       if (this.$.autosnooze.checked) {
         data.snoozeTime = Date.now() + ONE_MIN_MS * this._defaultSnoozeTime;
       }
@@ -341,36 +305,33 @@
                 this.$.bug.value = '';
                 this.$.bugDialog.close();
 
-                this.setLocalStateKey(response.key, {opened: false});
+                this.setLocalStateKey(response.key, {opened : false});
               },
-              (error) => {
-                this._bugErrorMessage = error;
-              });
+              (error) => { this._bugErrorMessage = error; });
     },
 
     ////////////////////// Snooze ///////////////////////////
 
-    _snooze: function() {
+    _snooze : function() {
       // TODO(add proper error handling)
       this.sendAnnotation(
               this._snoozeModel.key, 'add',
-              {snoozeTime: Date.now() + ONE_MIN_MS * this.$.snoozeTime.value})
+              {snoozeTime : Date.now() + ONE_MIN_MS * this.$.snoozeTime.value})
           .then(
               (response) => {
                 this.$.snoozeTime.value = '';
                 this.$.snoozeDialog.close();
 
-                this.setLocalStateKey(response.key, {opened: false});
+                this.setLocalStateKey(response.key, {opened : false});
               },
-              (error) => {
-                this._snoozeErrorMessage = error;
-              });
+              (error) => { this._snoozeErrorMessage = error; });
     },
 
     ////////////////////// Comments ///////////////////////////
 
-    _addComment: function() {
-      if (this._commentInFlight) return;
+    _addComment : function() {
+      if (this._commentInFlight)
+        return;
 
       let text = this.$.commentText.value;
       if (!(text && /[^\s]/.test(text))) {
@@ -379,7 +340,7 @@
       }
       this._commentInFlight = true;
       this.sendAnnotation(this._commentsModel.key, 'add', {
-            comments: [text],
+            comments : [ text ],
           })
           .then(
               (response) => {
@@ -393,22 +354,20 @@
               });
     },
 
-    _computeCommentsHidden: function(annotation) {
+    _computeCommentsHidden : function(annotation) {
       return !(annotation && annotation.comments);
     },
 
     // This is mostly to make sure the comments in the modal get updated
     // properly if changed.
-    _computeCommentsModelAnnotation: function(annotations, model) {
+    _computeCommentsModelAnnotation : function(annotations, model) {
       if (!annotations || !model) {
         return null;
       }
       return this.computeAnnotation(annotations, model, this.collapseByDefault);
     },
 
-    _computeHideDeleteComment(comment) {
-      return comment.user != this.user;
-    },
+    _computeHideDeleteComment(comment) { return comment.user != this.user; },
 
     _computeUsername(email) {
       if (!email) {
@@ -421,35 +380,31 @@
       return email.substring(0, cutoff);
     },
 
-    _formatTimestamp: function(time) {
+    _formatTimestamp : function(time) {
       if (!time) {
         return '';
       }
-      return new Date(time).toLocaleString(false, {timeZoneName: 'short'});
+      return new Date(time).toLocaleString(false, {timeZoneName : 'short'});
     },
 
-    _removeComment: function(evt) {
+    _removeComment : function(evt) {
       let request = this.sendAnnotation(this._commentsModel.key, 'remove', {
-        comments: [evt.model.comment.index],
+        comments : [ evt.model.comment.index ],
       });
       if (request) {
-        request.then(
-            (response) => {},
-            (error) => {
-              this._commentsErrorMessage = error;
-            });
+        request.then((response) => {},
+                     (error) => { this._commentsErrorMessage = error; });
       }
     },
 
     ////////////////////// Groups ///////////////////////////
 
-    _group: function() {
+    _group : function() {
       this._groupErrorMessage = '';
 
       // Group the current alert and all checked alerts.
-      let alerts = this._groupModel.targets.filter((t) => {
-        return t.checked;
-      });
+      let alerts =
+          this._groupModel.targets.filter((t) => { return t.checked; });
       alerts.push(this._groupModel.alert);
 
       // Determine group ID.
@@ -466,73 +421,65 @@
       let groupID = groupAlert ? groupAlert.key : this._generateUUID();
 
       // Determine ungrouped alerts to group.
-      alerts = alerts.filter((a) => {
-        return !a.grouped;
-      });
+      alerts = alerts.filter((a) => { return !a.grouped; });
 
       // Create annotation for each ungrouped alert key.
       for (let i in alerts) {
         if (this._groupErrorMessage) {
           break;
         }
-        this.sendAnnotation(
-                alerts[i].key, 'add',
-                {group_id: groupID})
+        this.sendAnnotation(alerts[i].key, 'add', {group_id : groupID})
             .then(
                 (response) => {
                   this.$.groupDialog.close();
                   alerts[i].checked = false;
                 },
-                (error) => {
-                  this._groupErrorMessage = error;
-                });
+                (error) => { this._groupErrorMessage = error; });
       }
     },
 
-    _ungroup: function() {
+    _ungroup : function() {
       // TODO(add proper error handling)
       for (let i in this._ungroupModel.alerts) {
-        if (!this._ungroupErrorMessage && this._ungroupModel.alerts[i].checked) {
-          this.sendAnnotation(
-                  this._ungroupModel.alerts[i].key, 'remove',
-                  {group_id: true})
+        if (!this._ungroupErrorMessage &&
+            this._ungroupModel.alerts[i].checked) {
+          this.sendAnnotation(this._ungroupModel.alerts[i].key, 'remove',
+                              {group_id : true})
               .then(
                   (response) => {
                     this.$.ungroupDialog.close();
 
-                    this.setLocalStateKey(response.key, {opened: false});
+                    this.setLocalStateKey(response.key, {opened : false});
                   },
-                  (error) => {
-                    this._ungroupErrorMessage = error;
-                  });
+                  (error) => { this._ungroupErrorMessage = error; });
           // TODO(davidriley): Figure out why things remain checked.
           this._ungroupModel.alerts[i].checked = false;
         }
       }
     },
 
-    _haveSubAlerts: function(alert) {
+    _haveSubAlerts : function(alert) {
       return alert.alerts && alert.alerts.length > 0;
     },
 
-    _haveStages: function(alert) {
+    _haveStages : function(alert) {
       return alert.extension && alert.extension.stages &&
              alert.extension.stages.length > 0;
     },
 
-    _generateUUID: function() {
+    _generateUUID : function() {
       // This is actually an rfc4122 version 4 compliant uuid taken from:
       // http://stackoverflow.com/questions/105034
       return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(
-        /[xy]/g, function(c) {
-          var r = Math.random() * 16 | 0, v = c == 'x' ? r : (r & 0x3 | 0x8);
-          return v.toString(16);
-        });
+          /[xy]/g, function(c) {
+            var r = Math.random() * 16 | 0, v = c == 'x' ? r : (r & 0x3 | 0x8);
+            return v.toString(16);
+          });
     },
 
     ////////////////////// Misc UX ///////////////////////////
 
-    _checkAll: function(e) {
+    _checkAll : function(e) {
       let target = e.target;
       let checkboxSelector = target.getAttribute('data-checkbox-selector');
       let checkboxes = this.querySelectorAll(checkboxSelector);

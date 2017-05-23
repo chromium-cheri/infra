@@ -1,91 +1,98 @@
 (function() {
   'use strict';
 
-  Polymer({
-    is: 'som-drawer',
+  // Refresh delay for on-call rotations in milliseconds.
+  // This does not need to refresh very frequently.
+  const refreshDelayMs = 60 * 60 * 1000;
 
-    properties: {
-      defaultTree: String,
-      _isTrooperPage: {
-        type: Boolean,
-        computed: '_computeIsTrooperPage(tree)',
-        value: false,
+  Polymer({
+    is : 'som-drawer',
+
+    properties : {
+      defaultTree : String,
+      _isTrooperPage : {
+        type : Boolean,
+        computed : '_computeIsTrooperPage(tree.name)',
+        value : false,
       },
-      path: {
-        type: String,
-        notify: true,
+      path : {
+        type : String,
+        notify : true,
       },
-      _rotations: {
-        type: Object,
-        value: {
-          'android': 'android',
-          'chromium': 'chrome',
-          'chromiumos': 'chromeosgardener',
-          'chromium.perf': 'perfbot',
+      _rotations : {
+        type : Object,
+        value : {
+          'android' : 'android',
+          'chromium' : 'chrome',
+          'chromiumos' : 'chromeosgardener',
+          'chromium.perf' : 'perfbot',
         },
       },
-      _sheriffRotations: Object,
-      _sheriffs: {
-        type: Array,
-        computed: '_computeSheriffs(tree, _sheriffRotations, _rotations)',
-        value: null,
+      _sheriffRotations : Object,
+      _sheriffs : {
+        type : Array,
+        computed : '_computeSheriffs(tree.name, _sheriffRotations, _rotations)',
+        value : null,
       },
-      _staticPageList: {
-        type: Array,
-        computed: '_computeStaticPageList(staticPages)',
-        value: function() {
-          return [];
-        },
+      _staticPageList : {
+        type : Array,
+        computed : '_computeStaticPageList(staticPages)',
+        value : function() { return []; },
       },
-      tree: String,
-      _treeList: {
-        type: Array,
-        value: function() {
-          return [];
-        },
+      tree : Object,
+      _treeList : {
+        type : Array,
+        value : function() { return []; },
       },
-      _trooperRotations: String,
-      _troopers: {
-        type: Array,
-        computed: '_computeTroopers(_trooperRotations)',
-        value: null,
+      trees : {
+        type : Object,
+        notify : true,
+        computed : '_computeTrees(_treeList)',
       },
-      trees: {
-        type: Object,
-        notify: true,
-        computed: '_computeTrees(_treeList)',
+      _trooperRotations : String,
+      _troopers : {
+        type : Array,
+        computed : '_computeTroopers(_trooperRotations)',
+        value : null,
       },
       // Settings.
-      collapseByDefault: {
-        type: Boolean,
-        notify: true,
+      collapseByDefault : {
+        type : Boolean,
+        notify : true,
       },
-      linkStyle: {
-        type: String,
-        notify: true,
+      linkStyle : {
+        type : String,
+        notify : true,
       },
-      showInfraFailures: {
-        type: Boolean,
-        notify: true,
+      showInfraFailures : {
+        type : Boolean,
+        notify : true,
       },
     },
 
-    refresh: function() {
+    created : function() { this.async(this._refreshAsync, refreshDelayMs); },
+
+    _refresh : function() {
       this.$.fetchTrooper.generateRequest();
       this.$.fetchSheriffs.generateRequest();
     },
 
-    _computeIsTrooperPage: function(tree) {
-      return tree === 'trooper';
+    _refreshAsync : function() {
+      this._refresh();
+      this.async(this._refreshAsync, refreshDelayMs);
+    },
+
+    _computeIsTrooperPage : function(treeName) {
+      return treeName === 'trooper';
     },
 
     // Gets current tree sheriffs from file at:
     // http://chromium-build.appspot.com/p/chromium/all_rotations.js
-    _computeSheriffs(tree, sheriffData, rotations) {
-      if (!tree || !sheriffData || !(tree in rotations)) {
+    _computeSheriffs(treeName, sheriffData, rotations) {
+      if (!treeName || !sheriffData || !(treeName in rotations)) {
         return null;
       }
-      let rotation = rotations[tree];
+      let rotation = rotations[treeName];
       let i = sheriffData['rotations'].indexOf(rotation);
 
       let date = new Date();
@@ -143,7 +150,7 @@
       }
 
       let result = Object.keys(sheriffMap).map((key) => {
-        return {'username': key, 'endDate': sheriffMap[key]};
+        return {'username' : key, 'endDate' : sheriffMap[key]};
       });
       return result;
     },
@@ -158,21 +165,12 @@
       return pageList;
     },
 
-    _computeTreeDisplayName: function(tree, trees) {
-      if (tree in trees) {
-        return trees[tree].display_name;
-      }
-      return tree;
-    },
-
     _computeTrees(treeList) {
       let trees = {};
       if (!treeList) {
         return trees;
       }
-      treeList.forEach(function(tree) {
-        trees[tree.name] = tree;
-      });
+      treeList.forEach(function(tree) { trees[tree.name] = tree; });
       let defaultTree = this.defaultTree;
       if (this.path === '/') {
         if (defaultTree && defaultTree in trees) {
@@ -190,34 +188,30 @@
       }
 
       let troopers = trooperRotations.split(',');
-      troopers[0] = troopers[0]  + ' (primary)';
+      troopers[0] = troopers[0] + ' (primary)';
       if (troopers.length == 1) {
         return troopers;
       }
       troopers.slice(1).forEach(function(trooper, i) {
-        troopers[i+1] = trooper + ' (secondary)';
+        troopers[i + 1] = trooper + ' (secondary)';
       });
       return troopers;
     },
 
-    _formatDate(date) {
-      return date.toISOString().substring(0, 10);
-    },
+    _formatDate(date) { return date.toISOString().substring(0, 10); },
 
-    _formatDateShort(date) {
-      return moment(date).format('MMM D');
-    },
+    _formatDateShort(date) { return moment(date).format('MMM D'); },
 
-    _onSelected: function(evt) {
-      let tree = evt.srcElement.value;
-      this.path = '/' + tree;
+    _onSelected : function(evt) {
+      let pathIdentifier = evt.srcElement.value;
+      this.path = '/' + pathIdentifier;
 
-      if (tree && tree in this.trees) {
-        this.defaultTree = tree;
+      if (pathIdentifier && pathIdentifier in this.trees) {
+        this.defaultTree = pathIdentifier;
       }
     },
 
-    toggleMenu: function(e) {
+    toggleMenu : function(e) {
       let target = e.target;
       let collapseId = target.getAttribute('data-toggle-target');
       let collapse = this.$[collapseId];
@@ -225,7 +219,7 @@
 
       let icons = target.getElementsByClassName('toggle-icon');
       for (let i = 0; i < icons.length; i++) {
-          icons[i].icon = collapse.opened ? 'remove' : 'add';
+        icons[i].icon = collapse.opened ? 'remove' : 'add';
       }
     },
   });

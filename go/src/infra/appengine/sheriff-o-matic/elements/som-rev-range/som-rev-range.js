@@ -2,23 +2,21 @@
   'use strict';
 
   Polymer({
-    is: 'som-rev-range',
+    is : 'som-rev-range',
 
-    properties: {
-      range: {type: Object, value: null},
-      _collapseMessage: {
-        type: String,
-        value: 'more',
+    properties : {
+      range : {type : Object, value : null},
+      _collapseMessage : {
+        type : String,
+        value : 'more',
       },
-      _revs: {type: Array, value: null},
-      _iconName: {type: String, value: 'icons:unfold-more'},
+      _revs : {type : Array, value : null},
+      _iconName : {type : String, value : 'icons:unfold-more'},
     },
 
-    ready: function() {
-      this._fetchData();
-    },
+    ready : function() { this._fetchData(); },
 
-    _fetchData: function() {
+    _fetchData : function() {
       let start = this._regressionStart(this.range);
       let end = this._regressionEnd(this.range);
       let url = `/api/v1/revrange/${start}/${end}`;
@@ -33,31 +31,23 @@
                   this._revs = body.log;
                   this.$.loadingMessage.hidden = true;
                 },
-                (reject) => {
-                  console.error(reject);
-                });
+                (reject) => { console.error(reject); });
           },
-          (reject) => {
-            console.error(reject);
-          });
+          (reject) => { console.error(reject); });
     },
 
-    _toggleCollapse: function() {
+    _toggleCollapse : function() {
       this.$.collapse.toggle();
       this._iconName =
           this.$.collapse.opened ? 'icons:unfold-less' : 'icons:unfold-more';
       this._collapseMessage = this.$.collapse.opened ? 'less' : 'more';
     },
 
-    _shortHash: function(hash) {
-      return hash.substring(0, 8);
-    },
+    _shortHash : function(hash) { return hash.substring(0, 8); },
 
-    _firstLine: function(message) {
-      return message.split('\n')[0];
-    },
+    _firstLine : function(message) { return message.split('\n')[0]; },
 
-    _regressionStart: function(range) {
+    _regressionStart : function(range) {
       if (!range || (!range.positions || range.positions.length == 0)) {
         return '';
       }
@@ -65,7 +55,7 @@
       return this._parseCommitPosition(range.positions[0]);
     },
 
-    _regressionEnd: function(range) {
+    _regressionEnd : function(range) {
       if (!range || (!range.positions || range.positions.length == 0)) {
         return '';
       }
@@ -74,7 +64,7 @@
           range.positions[range.positions.length - 1]);
     },
 
-    _regressionRange: function(range) {
+    _regressionRange : function(range) {
       if (!range) {
         return '';
       }
@@ -89,7 +79,7 @@
       return start;
     },
 
-    _regressionRangeLink: function(range) {
+    _regressionRangeLink : function(range) {
       if (!range || !range.positions) {
         return '';
       }
@@ -100,17 +90,17 @@
             range.positions[range.positions.length - 1]);
       }
       return 'https://test-results.appspot.com/revision_range?start=' +
-          `${start}&end=${end}`;
+             `${start}&end=${end}`;
     },
 
-    _parseCommitPosition: function(pos) {
+    _parseCommitPosition : function(pos) {
       let groups = /refs\/heads\/master@{#([0-9]+)}/.exec(pos);
       if (groups && groups.length == 2) {
         return groups[1];
       }
     },
 
-    _isSuspect: function(rev, range) {
+    _isSuspect : function(rev, range) {
       if (range && range.revisions_with_results) {
         for (var i in range.revisions_with_results) {
           let cl = range.revisions_with_results[i];
@@ -122,7 +112,7 @@
       return false;
     },
 
-    _calulateClass: function(rev, range) {
+    _calulateClass : function(rev, range) {
       if (this._isSuspect(rev, range)) {
         return 'suspect-cl';
       }
