@@ -11,6 +11,7 @@ option go_package = "config";
 message Config {
     repeated Master masters = 1;
     Discovery discovery = 2;
+    Analysis analysis = 3;
 }
 
 message Master {
@@ -46,4 +47,8 @@ enum OS {
 message Discovery {
     string monorail_hostname = 1;
     string milo_hostname = 2;
+}
+
+message Analysis {
+    string buildbucket_hostname = 1;
 }

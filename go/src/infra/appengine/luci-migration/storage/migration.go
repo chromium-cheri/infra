@@ -37,6 +37,9 @@ const (
 	StatusLUCINotWAI
 	// StatusLUCIWAI means the LUCI builder is correct and fast enough.
 	StatusLUCIWAI
+	// StatusNotEnoughData means there was not enough data to compare
+	// Buildbot and LUCI.
+	StatusNotEnoughData
 	// StatusMigrated means the builder has transitioned to LUCI.
 	StatusMigrated = 10 // use 10 in case we add more states in between
 	// update String() when adding new values.
@@ -56,6 +59,9 @@ func (s MigrationStatus) String() string {
 
 	case StatusMigrated:
 		return "Migrated"
+
+	case StatusNotEnoughData:
+		return "Not enough data to analyze"
 
 	default:
 		panic(fmt.Errorf("invalid migration status %d", s))
