@@ -45,7 +45,7 @@ var flagTestCases = []struct {
 	{
 		flags: []string{
 			"-mode", "swarming", "-repository", "whatever", "-recipe", "yep",
-			"-properties", "foo", "-properties-file", "bar",
+			"-properties", `{"some": "thing"}`, "-properties-file", "bar",
 		},
 		errValidate: "only one of -properties or -properties-file",
 	},
@@ -91,6 +91,7 @@ var flagTestCases = []struct {
 		flags: []string{
 			"-mode", "buildbot",
 			"-repository", "meep",
+			"-properties", `{"something":"awesome"}`,
 			"-recipe", "cool_recipe",
 		},
 		cf: CookFlags{
@@ -100,6 +101,9 @@ var flagTestCases = []struct {
 			Revision:      "HEAD",
 			WorkDir:       "kitchen-workdir",
 			CheckoutDir:   "kitchen-checkout",
+			Properties: PropertyFlag{
+				"something": "awesome",
+			},
 		},
 	},
 
@@ -107,6 +111,7 @@ var flagTestCases = []struct {
 		flags: []string{
 			"-mode", "buildbot",
 			"-repository", "meep",
+			"-properties", `{"something":"awesome"}`,
 			"-temp-dir", "tmp",
 			"-recipe", "cool_recipe",
 			"-prefix-path-env", "some/dir",
@@ -129,6 +134,9 @@ var flagTestCases = []struct {
 				"DORK=$CWD/sup",
 			},
 			TempDir: "$CWD/tmp",
+			Properties: PropertyFlag{
+				"something": "awesome",
+			},
 		},
 	},
 }
