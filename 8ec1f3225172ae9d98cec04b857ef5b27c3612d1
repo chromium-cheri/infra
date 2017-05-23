@@ -48,6 +48,30 @@
     },
     {
       "key": {
+        "uuid": "878f9207_2278431b",
+        "filename": "appengine/findit/waterfall/flake/recursive_flake_pipeline.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 289,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-05-23T01:27:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6566bbc8_2407b8cd",
+      "range": {
+        "startLine": 289,
+        "startChar": 2,
+        "endLine": 289,
+        "endChar": 15
+      },
+      "revId": "8ec1f3225172ae9d98cec04b857ef5b27c3612d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fbebb5a0_eda2875c",
         "filename": "appengine/findit/waterfall/flake/recursive_flake_pipeline.py",
         "patchSetId": 3
@@ -94,6 +118,54 @@
     },
     {
       "key": {
+        "uuid": "6ed40ae7_89174176",
+        "filename": "appengine/findit/waterfall/flake/recursive_flake_pipeline.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 296,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-05-23T01:27:16Z",
+      "side": 1,
+      "message": "Why is that necessary?",
+      "parentUuid": "fbebb5a0_eda2875c",
+      "range": {
+        "startLine": 296,
+        "startChar": 52,
+        "endLine": 296,
+        "endChar": 58
+      },
+      "revId": "8ec1f3225172ae9d98cec04b857ef5b27c3612d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "75cd3dbd_c1b88823",
+        "filename": "appengine/findit/waterfall/flake/recursive_flake_pipeline.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 296,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-05-23T01:27:16Z",
+      "side": 1,
+      "message": "We need this in the constructor for getting master_name, builder_name, etc. because analysis isn\u0027t stored in memory (which we don\u0027t want because multiple pipelines will be writing to it, e.g. process_flake_swarming_task_pipeline) but we need it inside _finalized to capture error information and store it in the analysis. Since _finalized can be called at any time we need to unpack this as early as possible.",
+      "parentUuid": "822d9665_f891042f",
+      "range": {
+        "startLine": 296,
+        "startChar": 4,
+        "endLine": 296,
+        "endChar": 12
+      },
+      "revId": "8ec1f3225172ae9d98cec04b857ef5b27c3612d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "66ed3384_df3867ec",
         "filename": "appengine/findit/waterfall/flake/recursive_flake_pipeline.py",
         "patchSetId": 3
@@ -117,6 +189,30 @@
     },
     {
       "key": {
+        "uuid": "95c5ca91_aba80d64",
+        "filename": "appengine/findit/waterfall/flake/recursive_flake_pipeline.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 391,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-05-23T01:27:16Z",
+      "side": 1,
+      "message": "Yes, but we still need the entity itself since we don\u0027t store analysis itself in memory (due to multiple pipelines writing to it)",
+      "parentUuid": "66ed3384_df3867ec",
+      "range": {
+        "startLine": 391,
+        "startChar": 4,
+        "endLine": 391,
+        "endChar": 58
+      },
+      "revId": "8ec1f3225172ae9d98cec04b857ef5b27c3612d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b9142c49_4fc5630b",
         "filename": "appengine/findit/waterfall/flake/recursive_flake_pipeline.py",
         "patchSetId": 3
@@ -128,6 +224,30 @@
       "writtenOn": "2017-05-22T23:37:45Z",
       "side": 1,
       "message": "Do this in the constructor in an async way, then access it here?\n\nhttps://cloud.google.com/appengine/docs/standard/python/ndb/futureclass",
+      "range": {
+        "startLine": 545,
+        "startChar": 4,
+        "endLine": 545,
+        "endChar": 58
+      },
+      "revId": "8ec1f3225172ae9d98cec04b857ef5b27c3612d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1506547e_62e66d36",
+        "filename": "appengine/findit/waterfall/flake/recursive_flake_pipeline.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 545,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-05-23T01:27:16Z",
+      "side": 1,
+      "message": "I\u0027m not sure I understand the need for this?",
+      "parentUuid": "b9142c49_4fc5630b",
       "range": {
         "startLine": 545,
         "startChar": 4,
