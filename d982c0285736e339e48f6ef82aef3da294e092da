@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "a5c121b6_1589176f",
+        "filename": "appengine/monorail/tracker/issueentry.py",
+        "patchSetId": 17
+      },
+      "lineNbr": 484,
+      "author": {
+        "id": 1004426
+      },
+      "writtenOn": "2017-05-23T22:47:41Z",
+      "side": 1,
+      "message": "Done; and additionally, covered one more possible case.",
+      "parentUuid": "7635723f_0874655b",
+      "revId": "d982c0285736e339e48f6ef82aef3da294e092da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "435a7322_92dbdcd3",
         "filename": "appengine/monorail/tracker/tracker_helpers.py",
         "patchSetId": 17
@@ -33,6 +51,24 @@
       "revId": "d982c0285736e339e48f6ef82aef3da294e092da",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "549ea369_e4c6f64a",
+        "filename": "appengine/monorail/tracker/tracker_helpers.py",
+        "patchSetId": 17
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1004426
+      },
+      "writtenOn": "2017-05-23T22:47:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "435a7322_92dbdcd3",
+      "revId": "d982c0285736e339e48f6ef82aef3da294e092da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
