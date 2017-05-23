@@ -6,6 +6,7 @@
 """Helper functions and classes used by the hotlist pages."""
 
 import logging
+import collections
 
 from features import features_constants
 from framework import framework_views
@@ -20,6 +21,10 @@ from tracker import tracker_bizobj
 from tracker import tracker_constants
 from tracker import tracker_helpers
 from tracker import tablecell
+
+
+# Type to hold a HotlistRef
+HotlistRef = collections.namedtuple('HotlistRef', 'user_id, hotlist_name')
 
 
 def GetSortedHotlistIssues(
@@ -296,3 +301,109 @@ def RemoveHotlist(cnxn, hotlist_id, services):
   services.hotlist_star.ExpungeStars(cnxn, hotlist_id)
   services.user.DeleteHotlistFromHistory(cnxn, hotlist_id)
   services.features.DeleteHotlist(cnxn, hotlist_id)
+
+
+# The following are used by issueentry.
+
+def CheckParsedHotlistRefsNames(parsed_hotlist_refs, user_hotlist_pbs):
+  """Check that all named hotlists exist in the user's hotlists
+  
+  Args:
+    parsed_hotlist_refs: a list of ParsedHotlistRef objects
+    user_hotlist_pbs: the hotlist protobuf objects of all hotlists
+      belonging to the user
+
+  Returns:
+    A two-tuple: if no invalid refs are found, return (True, []);
+                 else return (False, list of invalid names)
+  """
+# .
+  user_hotlist_names = {hotlist.name for hotlist in user_hotlist_pbs}
+  invalid_names = [pref.hotlist_name for pref in parsed_hotlist_refs
+      if pref.hotlist_name not in user_hotlist_names]
+  if invalid_names:
+    return False, invalid_names
+  return True, invalid_names
+
+
+def CheckHotlistShortrefUnambiguity(short_refs, user_hotlist_pbs):
+  """Check whether short hotlist refs are unambiguous
+  
+  Args:
+    short_refs: a list of ParsedHotlistRef object specifying only
+      a hotlist name (user_email being none)
+    user_hotlist_pbs: the hotlist protobuf objects of all hotlists
+      belonging to the user
+
+  Returns:
+    A two-tuple: if no ambiguous refs are found, return (True, []);
+                 else return (False, list of ambiguous names).
+  """
+  inherently_ambiguous = collections.defaultdict(lambda: -1)
+  for hotlist in user_hotlist_pbs:
+    inherently_ambiguous[hotlist.name] += 1
+  ambiguous_names = [sref.hotlist_name for sref in short_refs
+      if inherently_ambiguous[sref.hotlist_name]]
+  if ambiguous_names:
+    return False, ambiguous_names
+  return True, ambiguous_names
+
+
+def CheckParsedHotlistRefsEmails(full_refs, user_hotlist_emails_to_owners):
+  """Check that all full refs' users exist in the hotlist owner' hotlists
+  
+  Args:
+    full_refs: a list of ParsedHotlistRef object specifying both
+      user_email and hotlist_name
+    user_hotlist_emails_to_owners: a dictionary having for its keys only
+      the e-mails of the owners of the hotlists the user had edit permission
+      over. (Could also be a set containing these e-mails.)
+
+  Returns:
+    A two-tuple: if all given refs reference only e-mails that correspond to
+      the owners of the user's hotlists, return (True, []);
+      else return (False, list of invalid emails).
+  """
+  parsed_emails = [pref.user_email for pref in full_refs]
+  invalid_emails = [email for email in parsed_emails
+      if email not in user_hotlist_emails_to_owners]
+  if invalid_emails:
+    return False, invalid_emails
+  return True, invalid_emails
+
+
+# Check that full refs are valid (short are already verified to be valid)
+def CheckParsedHotlistFullRefValidity(
+    full_refs, user_hotlist_emails_to_owners, user_hotlist_refs_to_pbs):
+  """Check that all full refs are valid
+  
+  Args:
+    full_refs: a list of ParsedHotlistRef object specifying both
+      user_email and hotlist_name
+    user_hotlist_emails_to_owners: a dictionary having for its keys only
+      the e-mails of the owners of the hotlists the user had edit permission
+      over.
+    user_hotlist_refs_to_pbs: a dictionary mapping HotlistRefs
+      (owner_id, hotlist_name) to the corresponding hotlist protobuf object for
+      the user's hotlists
+
+  Returns:
+    A two-tuple: if all the given ParsedHotlistRefs correspond to the user's
+      hotlists, then return (True, list of referenced hotlist protobuf objects);
+      else, return (False, list of invalid ParsedHotlistRef)
+
+    A ref is 'invalid' if it doesn't specify one of the user's hotlists.
+  """
+  invalid_refs = list()
+  valid_pbs = list()
+  for parsed_ref in full_refs:
+    hotlist_ref = HotlistRef(
+        user_hotlist_emails_to_owners[parsed_ref.user_email],
+        parsed_ref.hotlist_name)
+    if hotlist_ref not in user_hotlist_refs_to_pbs:
+      invalid_refs.append(parsed_ref)
+    else:
+      valid_pbs.append(user_hotlist_refs_to_pbs[hotlist_ref])
+  if invalid_refs:
+    return False, invalid_refs
+  return True, valid_pbs
