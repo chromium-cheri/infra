@@ -32,9 +32,12 @@ class TryJobPush(BaseHandler):
       token = envelope['message']['attributes']['auth_token']
       if token != GetVerificationToken():
         return {'return_code': 400}
-      build_id = envelope['message']['attributes']['build_id']
+      # TODO(robertocn): Remove the build_id clause once this lands:
+      # https://chromium-review.googlesource.com/c/506036
+      build_id = (envelope['message']['attributes'].get('build_id')  or
+                  envelope['message']['attributes'].get('build', {}).get('id'))
       payload = base64.b64decode(envelope['message']['data'])
-      # Expected payload format:
+      # Expected payload format: (DEPRECATED, see CL referenced above)
       # json.dumps({
       #   'build_id': '123412342130498',  # Buildbucket id
       #   'user_data': json.dumps({
