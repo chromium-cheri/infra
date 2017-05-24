@@ -31,6 +31,9 @@ type Run struct {
 	GitRef string `gae:",noindex"`
 	// Reporter to use for progress updates and results.
 	Reporter tricium.Reporter
+	// Gerrit details for when the Gerrit reporter is selected.
+	GerritChange   string `gae:",noindex"`
+	GerritRevision string `gae:",noindex"`
 }
 
 // AnalyzerInvocation tracks the execution of an analyzer.

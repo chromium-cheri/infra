@@ -45,5 +45,5 @@ func reportLaunched(c context.Context, req *admin.ReportLaunchedRequest, gerrit 
 		return fmt.Errorf("failed to retrieve run entry (ID: %s): %v", req.RunId, err)
 	}
 	msg := fmt.Sprintf("Tricium is analyzing the last uploaded patch set (run ID: %s)", req.RunId)
-	return gerrit.PostReviewMessage(c, run.GitRepo, run.GitRef, msg)
+	return gerrit.PostReviewMessage(c, run.GitRepo, run.GerritChange, run.GerritRevision, msg)
 }

@@ -52,5 +52,5 @@ func reportCompleted(c context.Context, req *admin.ReportCompletedRequest, gerri
 		buf.WriteString(fmt.Sprintf("  %s: %d\n", a.Name, a.NumComments))
 	}
 	msg := fmt.Sprintf("%s\n%s", fmt.Sprintf("Tricium finished analyzing patch set and found %d results (run ID: %d).", n, req.RunId), buf.String())
-	return gerrit.PostReviewMessage(c, run.GitRepo, run.GitRef, msg)
+	return gerrit.PostReviewMessage(c, run.GitRepo, run.GerritChange, run.GerritRevision, msg)
 }

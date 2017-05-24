@@ -23,11 +23,11 @@ var lastComments []*track.Comment
 type mockGerritAPI struct {
 }
 
-func (m mockGerritAPI) PostReviewMessage(c context.Context, host, ref, msg string) error {
+func (m mockGerritAPI) PostReviewMessage(c context.Context, host, change, revision, msg string) error {
 	lastMsg = msg
 	return nil
 }
-func (mockGerritAPI) PostRobotComments(c context.Context, host, ref string, comments []*track.Comment) error {
+func (mockGerritAPI) PostRobotComments(c context.Context, host, change, revision string, runID int64, comments []*track.Comment) error {
 	lastComments = comments
 	return nil
 }
