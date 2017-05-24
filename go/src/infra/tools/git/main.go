@@ -102,8 +102,7 @@ func mainImpl(c context.Context, argv []string, env environ.Env, stdin io.Reader
 	}
 
 	// Locate the system Git.
-	args := argv[1:]
-	self, err := os.Executable()
+	self, selfStat, err := getSelf(argv[0])
 	logging.Debugf(c, "Identified Git wrapper (self) path at: %s", self)
 	switch {
 	case err != nil:
@@ -120,7 +119,7 @@ func mainImpl(c context.Context, argv []string, env environ.Env, stdin io.Reader
 		st.SelfPath = self
 	}
 
-	if st.GitPath, err = gitProbe.Locate(c, st.SelfPath, st.GitPath, env); err != nil {
+	if st.GitPath, err = gitProbe.Locate(c, selfStat, st.SelfPath, st.GitPath, env); err != nil {
 		errors.Log(c, errors.Annotate(err).Reason("failed to locate system Git").Err())
 		return gitWrapperErrorReturnCode
 	}
@@ -137,7 +136,7 @@ func mainImpl(c context.Context, argv []string, env environ.Env, stdin io.Reader
 		Stdout:        stdout,
 		Stderr:        stderr,
 	}
-	rc, err := cmd.Run(c, args, env)
+	rc, err := cmd.Run(c, argv[1:], env)
 	if err != nil {
 		errors.Log(c, errors.Annotate(err).Reason("failed to run Git").Err())
 		return gitWrapperErrorReturnCode

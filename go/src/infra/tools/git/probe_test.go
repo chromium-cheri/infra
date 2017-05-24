@@ -63,6 +63,11 @@ func TestSystemProbe(t *testing.T) {
 			nonexistGit      = filepath.Join(nonexistDir, "git"+otherEXESuffix)
 		)
 
+		selfGitStat, err := os.Stat(selfGit)
+		if err != nil {
+			t.Fatalf("failed to stat self Git %q: %s", selfGit, err)
+		}
+
 		// Set up a base probe.
 		wrapperChecks := 0
 		probe := SystemProbe{
@@ -89,7 +94,7 @@ func TestSystemProbe(t *testing.T) {
 		Convey(`Can identify the next Git when it follows self in PATH.`, func() {
 			setPATH(selfDir, selfDir, fooDir, wrapperDir, otherDir, nonexistDir)
 
-			git, err := probe.Locate(c, selfGit, "", env)
+			git, err := probe.Locate(c, selfGitStat, selfGit, "", env)
 			So(err, ShouldBeNil)
 			So(git, shouldBeSameFileAs, fooGit)
 			So(wrapperChecks, ShouldEqual, 1)
@@ -99,7 +104,7 @@ func TestSystemProbe(t *testing.T) {
 			setPATH(fooDir, selfDir, wrapperDir, otherDir, nonexistDir)
 
 			Convey(`Will identify Git`, func() {
-				git, err := probe.Locate(c, selfGit, "", env)
+				git, err := probe.Locate(c, selfGitStat, selfGit, "", env)
 				So(err, ShouldBeNil)
 				So(git, shouldBeSameFileAs, fooGit)
 				So(wrapperChecks, ShouldEqual, 1)
@@ -110,7 +115,7 @@ func TestSystemProbe(t *testing.T) {
 					"override/reldir", // (see "overrideGit")
 				}
 
-				git, err := probe.Locate(c, selfGit, "", env)
+				git, err := probe.Locate(c, selfGitStat, selfGit, "", env)
 				So(err, ShouldBeNil)
 				So(git, shouldBeSameFileAs, overrideGit)
 				So(wrapperChecks, ShouldEqual, 1)
@@ -120,7 +125,7 @@ func TestSystemProbe(t *testing.T) {
 		Convey(`Can identify the next Git when self does not exist.`, func() {
 			setPATH(wrapperDir, selfDir, wrapperDir, otherDir, nonexistDir, fooDir)
 
-			git, err := probe.Locate(c, nonexistGit, "", env)
+			git, err := probe.Locate(c, nil, nonexistGit, "", env)
 			So(err, ShouldBeNil)
 			So(git, shouldBeSameFileAs, fooGit)
 			So(wrapperChecks, ShouldEqual, 3)
@@ -132,28 +137,28 @@ func TestSystemProbe(t *testing.T) {
 			setPATH(wrapperDir, wrapperDir, selfDir, otherDir, fooDir, nonexistDir)
 
 			Convey(`Will prefer the cached value.`, func() {
-				git, err := probe.Locate(c, selfGit, fooGit, env)
+				git, err := probe.Locate(c, selfGitStat, selfGit, fooGit, env)
 				So(err, ShouldBeNil)
 				So(git, shouldBeSameFileAs, fooGit)
 				So(wrapperChecks, ShouldEqual, 0)
 			})
 
 			Convey(`Will ignore the cached value if it is self.`, func() {
-				git, err := probe.Locate(c, selfGit, selfGit, env)
+				git, err := probe.Locate(c, selfGitStat, selfGit, selfGit, env)
 				So(err, ShouldBeNil)
 				So(git, shouldBeSameFileAs, fooGit)
 				So(wrapperChecks, ShouldEqual, 2)
 			})
 
 			Convey(`Will ignore the cached value if it does not exist.`, func() {
-				git, err := probe.Locate(c, selfGit, nonexistGit, env)
+				git, err := probe.Locate(c, selfGitStat, selfGit, nonexistGit, env)
 				So(err, ShouldBeNil)
 				So(git, shouldBeSameFileAs, fooGit)
 				So(wrapperChecks, ShouldEqual, 2)
 			})
 
 			Convey(`Will skip the wrapper and identify the system Git.`, func() {
-				git, err := probe.Locate(c, selfGit, "", env)
+				git, err := probe.Locate(c, selfGitStat, selfGit, "", env)
 				So(err, ShouldBeNil)
 				So(git, shouldBeSameFileAs, fooGit)
 				So(wrapperChecks, ShouldEqual, 2)
@@ -163,7 +168,7 @@ func TestSystemProbe(t *testing.T) {
 		Convey(`Will skip everything if the wrapper check fails.`, func() {
 			setPATH(wrapperDir, brokenDir, selfDir, otherDir, fooDir, nonexistDir)
 
-			git, err := probe.Locate(c, selfGit, "", env)
+			git, err := probe.Locate(c, selfGitStat, selfGit, "", env)
 			So(err, ShouldBeNil)
 			So(git, shouldBeSameFileAs, fooGit)
 			So(wrapperChecks, ShouldEqual, 3)
@@ -172,7 +177,7 @@ func TestSystemProbe(t *testing.T) {
 		Convey(`Will fail if cannot find another Git in PATH.`, func() {
 			setPATH(selfDir, otherDir, nonexistDir)
 
-			_, err := probe.Locate(c, selfGit, "", env)
+			_, err := probe.Locate(c, selfGitStat, selfGit, "", env)
 			So(err, ShouldErrLike, "could not find target in system")
 			So(wrapperChecks, ShouldEqual, 0)
 		})
@@ -186,7 +191,7 @@ func TestSystemProbe(t *testing.T) {
 
 			conveyFn(`Will ignore symlink because it's the same file.`, func() {
 				setPATH(selfDir, otherDir, fooDir, wrapperDir)
-				git, err := probe.Locate(c, selfGit, "", env)
+				git, err := probe.Locate(c, selfGitStat, selfGit, "", env)
 				So(err, ShouldBeNil)
 				So(git, shouldBeSameFileAs, fooGit)
 				So(wrapperChecks, ShouldEqual, 1)

@@ -19,6 +19,38 @@ import (
 	"github.com/luci/luci-go/common/system/filesystem"
 )
 
+// Attempts to identify the current process. If successful, returns it as an
+// absolute path.
+//
+// If this process was invoked via symlink, the path to the symlink will be
+// returned if possible.
+func getSelf(argv0 string) (string, os.FileInfo, error) {
+	// Get the authoritative executable from the system.
+	exec, err := os.Executable()
+	if err != nil {
+		return "", nil, errors.Annotate(err).Reason("failed to get executable").Err()
+	}
+
+	execStat, err := os.Stat(exec)
+	if err != nil {
+		return "", nil, errors.Annotate(err).Reason("failed to stat executable: %(path)s").
+			D("path", exec).
+			Err()
+	}
+
+	// Before using "os.Executable" result, which is known to resolve symlinks on
+	// Linux, try and identify via argv0.
+	if filesystem.AbsPath(&argv0) == nil {
+		if st, err := os.Stat(argv0); err == nil && os.SameFile(execStat, st) {
+			// argv[0] is the same file as our executable, but may be an unresolved
+			// symlink. Prefer it.
+			return argv0, st, nil
+		}
+	}
+
+	return exec, execStat, nil
+}
+
 // SystemProbe can Locate a Target executable by probing the local system PATH.
 type SystemProbe struct {
 	// Target is the name of the target (as seen by exec.LookPath) that we are
@@ -40,9 +72,9 @@ type SystemProbe struct {
 // Locate attempts to locate the system's Target by traversing the available
 // PATH.
 //
-// self is the path of the currently-running executable. It may be empty or
-// invalid if the current executable could not be identified, or if it is no
-// longer available at that location.
+// self and selfStat are the path and stat of the currently-running executable
+// respectively. They may be empty or invalid if the current executable could
+// not be identified, or if it is no longer available at that location.
 //
 // cached is the cached path, passed from wrapper to wrapper through the a
 // State struct in the environment. This may be empty, if there was no cached
@@ -50,23 +82,7 @@ type SystemProbe struct {
 //
 // env is the environment to operate with, and will not be modified during
 // execution.
-func (p *SystemProbe) Locate(c context.Context, self, cached string, env environ.Env) (string, error) {
-	// Stat "self" to ensure that we exist. We will use this later to assert that
-	// our system target is not the same file as self.
-	//
-	// This may fail if we have been deleted since running. If so, we will skip
-	// the SameFile check.
-	var selfDir string
-	var selfStat os.FileInfo
-	if self != "" {
-		selfDir = filepath.Dir(self)
-
-		var err error
-		if selfStat, err = os.Stat(self); err != nil {
-			logging.Debugf(c, "Failed to stat self [%s]: %s", self, err)
-		}
-	}
-
+func (p *SystemProbe) Locate(c context.Context, selfStat os.FileInfo, self, cached string, env environ.Env) (string, error) {
 	// If we have a cached path, check that it exists and is executable and use it
 	// if it is.
 	if cached != "" {
@@ -92,8 +108,11 @@ func (p *SystemProbe) Locate(c context.Context, self, cached string, env environ
 
 	// Get stats on our parent directory. This may fail; if so, we'll skip the
 	// SameFile check.
+	var selfDir string
 	var selfDirStat os.FileInfo
-	if selfDir != "" {
+	if self != "" {
+		selfDir = filepath.Dir(self)
+
 		var err error
 		if selfDirStat, err = os.Stat(selfDir); err != nil {
 			logging.Debugf(c, "Failed to stat self directory [%s]: %s", selfDir, err)
