@@ -41,10 +41,10 @@ func TestProgress(t *testing.T) {
 		err = ds.Put(ctx, analyzer)
 		So(err, ShouldBeNil)
 		worker := &track.WorkerInvocation{
-			Name:              analyzerName + "_UBUNTU",
-			State:             tricium.State_SUCCESS,
-			NumResultComments: 1,
-			Platform:          platform,
+			Name:        analyzerName + "_UBUNTU",
+			State:       tricium.State_SUCCESS,
+			NumComments: 1,
+			Platform:    platform,
 		}
 		worker.Parent = ds.KeyForObj(ctx, analyzer)
 		err = ds.Put(ctx, worker)
@@ -61,7 +61,7 @@ func TestProgress(t *testing.T) {
 			So(len(progress), ShouldEqual, 1)
 			So(progress[0].Analyzer, ShouldEqual, analyzerName)
 			So(progress[0].Platform, ShouldEqual, platform)
-			So(progress[0].NumResultComments, ShouldEqual, 1)
+			So(progress[0].NumComments, ShouldEqual, 1)
 			So(progress[0].State, ShouldEqual, tricium.State_SUCCESS)
 		})
 	})

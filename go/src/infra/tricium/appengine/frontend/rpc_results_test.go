@@ -41,10 +41,10 @@ func TestResults(t *testing.T) {
 		err = ds.Put(ctx, analyzer)
 		So(err, ShouldBeNil)
 		worker := &track.WorkerInvocation{
-			Name:              analyzerName + "_UBUNTU",
-			State:             tricium.State_SUCCESS,
-			NumResultComments: 1,
-			Platform:          platform,
+			Name:        analyzerName + "_UBUNTU",
+			State:       tricium.State_SUCCESS,
+			NumComments: 1,
+			Platform:    platform,
 		}
 		worker.Parent = ds.KeyForObj(ctx, analyzer)
 		err = ds.Put(ctx, worker)
@@ -54,7 +54,7 @@ func TestResults(t *testing.T) {
 			Message:  "Hello",
 		})
 		So(err, ShouldBeNil)
-		comments := []*track.ResultComment{
+		comments := []*track.Comment{
 			{
 				Parent:    ds.KeyForObj(ctx, worker),
 				Category:  analyzerName,

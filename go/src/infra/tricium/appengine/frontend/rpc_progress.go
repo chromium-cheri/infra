@@ -62,11 +62,11 @@ func progress(c context.Context, runID int64) (tricium.State, []*tricium.Analyze
 	res := []*tricium.AnalyzerProgress{}
 	for _, w := range workers {
 		res = append(res, &tricium.AnalyzerProgress{
-			Analyzer:          extractAnalyzerName(w.Name),
-			Platform:          w.Platform,
-			State:             w.State,
-			SwarmingTaskId:    fmt.Sprintf("%s/task?id=%s", w.SwarmingURL, w.TaskID),
-			NumResultComments: int32(w.NumResultComments),
+			Analyzer:       extractAnalyzerName(w.Name),
+			Platform:       w.Platform,
+			State:          w.State,
+			SwarmingTaskId: fmt.Sprintf("%s/task?id=%s", w.SwarmingURL, w.TaskID),
+			NumComments:    int32(w.NumComments),
 		})
 	}
 	return run.State, res, nil

@@ -77,43 +77,24 @@ func analyze(c context.Context, req *tricium.AnalyzeRequest, cp config.ProviderA
 		Received: clock.Now(c).UTC(),
 		State:    tricium.State_PENDING,
 		Project:  req.Project,
+		Paths:    req.Paths,
+		GitRepo:  repo,
+		GitRef:   req.GitRef,
 		Reporter: req.Reporter,
 	}
-	sr := &track.ServiceRequest{
+	lr := &admin.LaunchRequest{
 		Project: req.Project,
 		Paths:   req.Paths,
 		GitRepo: repo,
 		GitRef:  req.GitRef,
 	}
-	lr := &admin.LaunchRequest{
-		Project: sr.Project,
-		Paths:   sr.Paths,
-		GitRepo: repo,
-		GitRef:  sr.GitRef,
-	}
 	// This is a cross-group transaction because first Run is stored to get the ID,
 	// and then ServiceRequest is stored, with Run key as parent.
-	err = ds.RunInTransaction(c, func(c context.Context) (err error) {
+	err = ds.RunInTransaction(c, func(c context.Context) error {
 		// Add tracking entries for run.
 		if err := ds.Put(c, run); err != nil {
 			return fmt.Errorf("failed to store run entry: %v", err)
 		}
-		// Run the below operations in parallel.
-		done := make(chan error)
-		defer func() {
-			if err2 := <-done; err == nil {
-				err = err2
-			}
-		}()
-		go func() {
-			// Add tracking entry for service request.
-			sr.Parent = ds.KeyForObj(c, run)
-			if err := ds.Put(c, sr); err != nil {
-				done <- fmt.Errorf("failed to store service request: %v", err)
-				return
-			}
-			done <- nil
-		}()
 		// Launch workflow, enqueue launch request.
 		lr.RunId = run.ID
 		t := tq.NewPOSTTask("/launcher/internal/launch", nil)

@@ -23,25 +23,14 @@ type Run struct {
 	State tricium.State
 	// The project of the request.
 	Project string
-	// Reporter to use for progress updates and results.
-	Reporter tricium.Reporter
-}
-
-// ServiceRequest lists the fields included in a request to the Tricium service.
-//
-// Stored with 'Run' as parent and is read-only.
-type ServiceRequest struct {
-	// LUCI datastore fields.
-	ID     string  `gae:"$id"`
-	Parent *ds.Key `gae:"$parent"`
-	// Tricium connected project receiving the request.
-	Project string
 	// File paths listed in the request.
 	Paths []string `gae:",noindex"`
 	// Git repository hosting files in the request.
 	GitRepo string `gae:",noindex"`
 	// Git ref to use in the Git repo.
 	GitRef string `gae:",noindex"`
+	// Reporter to use for progress updates and results.
+	Reporter tricium.Reporter
 }
 
 // AnalyzerInvocation tracks the execution of an analyzer.
@@ -58,6 +47,11 @@ type AnalyzerInvocation struct {
 	// State of this analyzer run; running, success, or failure.
 	// This state is an aggregation of the run state of analyzer workers.
 	State tricium.State
+	// Number of comments produced for this analyzer.
+	// If results were merged, then this is the merged number of results.
+	NumComments int
+	// If the results for this analyzer were merged.
+	HasMergedResults bool
 }
 
 // WorkerInvocation tracks the execution of a worker.
@@ -87,8 +81,8 @@ type WorkerInvocation struct {
 	SwarmingURL string `gae:",noindex"`
 	// Swarming task ID.
 	TaskID string `gae:",noindex"`
-	// Number of result comments produced by this worker.
-	NumResultComments int
+	// Number of comments produced by this worker.
+	NumComments int
 }
 
 // WorkerResult tracks the results from a worker.
@@ -102,10 +96,10 @@ type WorkerResult struct {
 	Result string `gae:",noindex"`
 }
 
-// ResultComment tracks a result comment from a worker.
+// Comment tracks a result comment from a worker.
 //
 // Stored with 'WorkerInvocation' as parent.
-type ResultComment struct {
+type Comment struct {
 	// LUCI datastore fields.
 	ID     string  `gae:"$id"`
 	Parent *ds.Key `gae:"$parent"`

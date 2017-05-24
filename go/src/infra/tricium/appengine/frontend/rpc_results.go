@@ -46,8 +46,8 @@ func results(c context.Context, runID int64) (*tricium.Data_Results, bool, error
 		return nil, false, fmt.Errorf("failed to read run entry: %v", err)
 	}
 	runKey := ds.NewKey(c, "Run", "", runID, nil)
-	var comments []*track.ResultComment
-	q := ds.NewQuery("ResultComment").Ancestor(runKey)
+	var comments []*track.Comment
+	q := ds.NewQuery("Comment").Ancestor(runKey)
 	if err := ds.GetAll(c, q, &comments); err != nil {
 		return nil, false, fmt.Errorf("failed to read result comments: %v", err)
 	}
