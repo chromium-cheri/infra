@@ -62,9 +62,11 @@ def RunSteps(api):
             'recipe lint', api.path['checkout'].join('recipes', 'recipes.py'),
             ['lint'])
 
-    # Don't do Go testing if only Python packages are modified.
-    if not all(f.startswith('infra_internal/') or f.startswith('commit_queue/')
-               for f in files):
+    if all(f.startswith('infra_internal/') or f.startswith('commit_queue/')
+           for f in files):
+      # Don't do Go testing if only Python packages are modified.
+      api.step('skipping Go tests', cmd=None)
+    else:
       # Ensure go is bootstrapped as a separate step.
       api.python('go bootstrap', api.path['checkout'].join('go', 'env.py'))
 

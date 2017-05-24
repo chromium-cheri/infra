@@ -119,6 +119,10 @@
     "name": "python tests"
   },
   {
+    "cmd": [],
+    "name": "skipping Go tests"
+  },
+  {
     "name": "$result",
     "recipe_result": null,
     "status_code": 0
