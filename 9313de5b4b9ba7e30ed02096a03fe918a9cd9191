@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5f28b47e_14c1ae53",
+        "filename": "go/src/infra/tools/try-recipe/cmd_edit.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-05-24T03:09:08Z",
+      "side": 1,
+      "message": "Note that subdir is also optional and defaults to \".\".",
+      "range": {
+        "startLine": 86,
+        "startChar": 46,
+        "endLine": 87,
+        "endChar": 0
+      },
+      "revId": "9313de5b4b9ba7e30ed02096a03fe918a9cd9191",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "29024689_d6b716ff",
+        "filename": "go/src/infra/tools/try-recipe/job.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-05-24T03:09:08Z",
+      "side": 1,
+      "message": "Add comment why you\u0027re stripping this tag?",
+      "range": {
+        "startLine": 79,
+        "startChar": 6,
+        "endLine": 79,
+        "endChar": 46
+      },
+      "revId": "9313de5b4b9ba7e30ed02096a03fe918a9cd9191",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c5f9808a_24657c6c",
+        "filename": "go/src/infra/tools/try-recipe/job.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-05-24T03:09:08Z",
+      "side": 1,
+      "message": "I\u0027d name this something more like \"deleteMap\" and rename \"add\" to \"markDeleted\"?",
+      "range": {
+        "startLine": 220,
+        "startChar": 1,
+        "endLine": 220,
+        "endChar": 7
+      },
+      "revId": "9313de5b4b9ba7e30ed02096a03fe918a9cd9191",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5d51aee4_f66c7a8f",
+        "filename": "go/src/infra/tools/try-recipe/job.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 295,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-05-24T03:09:08Z",
+      "side": 1,
+      "message": "The scan/cut may result in multiple tail-copies from \"append\" if repeated. I\u0027d just do an in-place:\n\ncut :\u003d v[1:]\nidx :\u003d 0\nfor _, v :\u003d range cf.PrefixPathENV {\n  if v !\u003d cut {\n    cf.PrefixPathENV \u003d cf.PrefixPathENV[idx]\n    idx +\u003d 1\n  }\n}\ncf.PrefixPathENV \u003d cf.PrefixPathENV[:idx]",
+      "range": {
+        "startLine": 286,
+        "startChar": 4,
+        "endLine": 295,
+        "endChar": 5
+      },
+      "revId": "9313de5b4b9ba7e30ed02096a03fe918a9cd9191",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
