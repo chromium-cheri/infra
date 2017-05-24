@@ -143,20 +143,16 @@ class RecursiveFlakePipelineTest(wf_testcase.WaterfallTestCase):
     self.MockPipeline(
         recursive_flake_pipeline.NextBuildNumberPipeline,
         '',
-        expected_args=[master_name, builder_name, master_build_number,
-                       build_number, step_name, test_name,
-                       analysis.version_number],
+        expected_args=[analysis.key.urlsafe(), build_number, None, None],
         expected_kwargs={
             'step_metadata': None,
             'use_nearby_neighbor': False,
             'manually_triggered': False})
 
-    rfp = RecursiveFlakePipeline(
-        master_name, builder_name, build_number, step_name, test_name,
-        analysis.version_number, master_build_number,
+    pipeline_job = RecursiveFlakePipeline(
+        analysis.key.urlsafe(), build_number, None, None,
         use_nearby_neighbor=False, step_size=0)
-
-    rfp.start(queue_name=queue_name)
+    pipeline_job.start(queue_name=queue_name)
     self.execute_queued_tasks()
 
   @mock.patch.object(RecursiveFlakePipeline, '_BotsAvailableForTask',
@@ -164,18 +160,15 @@ class RecursiveFlakePipelineTest(wf_testcase.WaterfallTestCase):
   def testNextBuildPipelineForNewRecursionFirstFlake(self, _):
     master_name = 'm'
     builder_name = 'b'
-    master_build_number = 100
     build_number = 100
     step_name = 's'
     test_name = 't'
     self._CreateAndSaveMasterFlakeAnalysis(
         master_name, builder_name, build_number, step_name,
-        test_name, status=analysis_status.PENDING
-    )
+        test_name, status=analysis_status.PENDING)
     self._CreateAndSaveFlakeSwarmingTask(
         master_name, builder_name, build_number, step_name,
-        test_name, status=analysis_status.COMPLETED
-    )
+        test_name, status=analysis_status.COMPLETED)
     analysis = MasterFlakeAnalysis.GetVersion(
         master_name, builder_name, build_number, step_name, test_name)
 
@@ -187,12 +180,12 @@ class RecursiveFlakePipelineTest(wf_testcase.WaterfallTestCase):
 
     self.MockPipeline(recursive_flake_pipeline.RecursiveFlakePipeline,
                       '',
-                      expected_args=['m', 'b', 99, 's', 't', 1, 100, None,
-                                     False, False, 1, 0],
+                      expected_args=[
+                          analysis.key.urlsafe(), 99, None, None, None, False,
+                          False, 1, 0],
                       expected_kwargs={})
     pipeline = NextBuildNumberPipeline(
-        master_name, builder_name, master_build_number, build_number,
-        step_name, test_name, analysis.version_number)
+        analysis.key.urlsafe(), build_number, None, None)
     pipeline.start(queue_name=constants.DEFAULT_QUEUE)
     self.execute_queued_tasks()
 
@@ -201,7 +194,6 @@ class RecursiveFlakePipelineTest(wf_testcase.WaterfallTestCase):
   def testNextBuildPipelineForFailedSwarmingTask(self, mocked_pipeline):
     master_name = 'm'
     builder_name = 'b'
-    master_build_number = 100
     build_number = 100
     step_name = 's'
     test_name = 't'
@@ -211,12 +203,10 @@ class RecursiveFlakePipelineTest(wf_testcase.WaterfallTestCase):
     }
     self._CreateAndSaveMasterFlakeAnalysis(
         master_name, builder_name, build_number, step_name,
-        test_name, status=analysis_status.PENDING
-    )
+        test_name, status=analysis_status.PENDING)
     self._CreateAndSaveFlakeSwarmingTask(
         master_name, builder_name, build_number, step_name,
-        test_name, status=analysis_status.ERROR, error=swarming_task_error
-    )
+        test_name, status=analysis_status.ERROR, error=swarming_task_error)
     analysis = MasterFlakeAnalysis.GetVersion(
         master_name, builder_name, build_number, step_name, test_name)
     data_point = DataPoint()
@@ -231,8 +221,7 @@ class RecursiveFlakePipelineTest(wf_testcase.WaterfallTestCase):
                       expected_kwargs={})
 
     pipeline = NextBuildNumberPipeline(
-        master_name, builder_name, master_build_number, build_number,
-        step_name, test_name, 1)
+        analysis.key.urlsafe(), build_number, None, None)
     pipeline.start(queue_name=constants.DEFAULT_QUEUE)
     self.execute_queued_tasks()
 
@@ -269,8 +258,7 @@ class RecursiveFlakePipelineTest(wf_testcase.WaterfallTestCase):
                       expected_kwargs={})
 
     pipeline = NextBuildNumberPipeline(
-        master_name, builder_name, master_build_number, build_number, step_name,
-        test_name, analysis.version_number)
+        analysis.key.urlsafe(), build_number, None, None)
     pipeline.start(queue_name=constants.DEFAULT_QUEUE)
     self.execute_queued_tasks()
 
@@ -308,22 +296,57 @@ class RecursiveFlakePipelineTest(wf_testcase.WaterfallTestCase):
   def testGetListOfNearbyBuildNumbers(self):
     self.assertEqual(
         [1],
-        recursive_flake_pipeline._GetListOfNearbyBuildNumbers(1, 0))
+        recursive_flake_pipeline._GetListOfNearbyBuildNumbers(1, None, None, 0))
     self.assertEqual(
         [1],
-        recursive_flake_pipeline._GetListOfNearbyBuildNumbers(1, -1))
+        recursive_flake_pipeline._GetListOfNearbyBuildNumbers(
+            1, None, None, -1))
     self.assertEqual(
-        [1, 2],
-        recursive_flake_pipeline._GetListOfNearbyBuildNumbers(1, 1))
+        [1, 0, 2],
+        recursive_flake_pipeline._GetListOfNearbyBuildNumbers(1, None, None, 1))
     self.assertEqual(
-        [1, 2, 3],
-        recursive_flake_pipeline._GetListOfNearbyBuildNumbers(1, 2))
+        [1, 0, 2, 3],
+        recursive_flake_pipeline._GetListOfNearbyBuildNumbers(1, None, None, 2))
     self.assertEqual(
         [2, 1, 3],
-        recursive_flake_pipeline._GetListOfNearbyBuildNumbers(2, 1))
+        recursive_flake_pipeline._GetListOfNearbyBuildNumbers(2, None, None, 1))
     self.assertEqual(
         [100, 99, 101, 98, 102, 97, 103, 96, 104, 95, 105],
-        recursive_flake_pipeline._GetListOfNearbyBuildNumbers(100, 5))
+        recursive_flake_pipeline._GetListOfNearbyBuildNumbers(
+            100, None, None, 5))
+    self.assertEqual(
+        [6, 5, 7, 8, 9],
+        recursive_flake_pipeline._GetListOfNearbyBuildNumbers(6, 5, None, 3))
+    self.assertEqual(
+        [7, 6, 8, 5, 9, 10],
+        recursive_flake_pipeline._GetListOfNearbyBuildNumbers(7, 5, None, 3))
+    self.assertEqual(
+        [8, 7, 9, 6, 5],
+        recursive_flake_pipeline._GetListOfNearbyBuildNumbers(8, None, 9, 3))
+    self.assertEqual(
+        [8, 9],
+        recursive_flake_pipeline._GetListOfNearbyBuildNumbers(8, 8, 9, 3))
+    self.assertEqual(
+        [9, 8],
+        recursive_flake_pipeline._GetListOfNearbyBuildNumbers(9, 8, 9, 3))
+
+  def testGetEarliestBuildNumber(self):
+    algorithm_settings = {
+        'max_build_numbers_to_look_back': 10
+    }
+
+    self.assertEqual(
+        5,
+        recursive_flake_pipeline._GetEarliestBuildNumber(
+            5, 6, algorithm_settings))
+    self.assertEqual(
+        0,
+        recursive_flake_pipeline._GetEarliestBuildNumber(
+            None, 5, algorithm_settings))
+    self.assertEqual(
+        15,
+        recursive_flake_pipeline._GetEarliestBuildNumber(
+            None, 25, algorithm_settings))
 
   def testIsSwarmingTaskSufficientNoSwarmingTasks(self):
     self.assertFalse(
@@ -384,13 +407,13 @@ class RecursiveFlakePipelineTest(wf_testcase.WaterfallTestCase):
     self.assertEqual(
         12345,
         recursive_flake_pipeline._GetBestBuildNumberToRun(
-            'm', 'b', 12345, 's', 't', 0, 100))
+            'm', 'b', 12345, 's', 't', None, None, 0, 100))
 
   def testGetBestBuildNumberToRunWithNoNearbyNeighbors(self):
     self.assertEqual(
         12345,
         recursive_flake_pipeline._GetBestBuildNumberToRun(
-            'm', 'b', 12345, 's', 't', 10, 100))
+            'm', 'b', 12345, 's', 't', None, None, 10, 100))
 
   def testGetBestBuildNumberToRunWithNearbyNeighborRunnning(self):
     master_name = 'm'
@@ -409,7 +432,7 @@ class RecursiveFlakePipelineTest(wf_testcase.WaterfallTestCase):
     self.assertEqual(
         recursive_flake_pipeline._GetBestBuildNumberToRun(
             master_name, builder_name, preferred_run_build_number, step_name,
-            test_name, step_size, number_of_iterations),
+            test_name, None, None, step_size, number_of_iterations),
         cached_build_number)
 
   def testGetBestBuildNumberToRunWithNearbyNeighborCompleted(self):
@@ -436,7 +459,7 @@ class RecursiveFlakePipelineTest(wf_testcase.WaterfallTestCase):
     self.assertEqual(
         recursive_flake_pipeline._GetBestBuildNumberToRun(
             master_name, builder_name, preferred_run_build_number, step_name,
-            test_name, step_size, number_of_iterations),
+            test_name, None, None, step_size, number_of_iterations),
         completed_cached_build_number)
 
   def testGetBestBuildNumberToRunWithMultipleInProgress(self):
@@ -463,7 +486,7 @@ class RecursiveFlakePipelineTest(wf_testcase.WaterfallTestCase):
     self.assertEqual(
         recursive_flake_pipeline._GetBestBuildNumberToRun(
             master_name, builder_name, preferred_run_build_number, step_name,
-            test_name, step_size, number_of_iterations),
+            test_name, None, None, step_size, number_of_iterations),
         running_cached_build_number_1)
 
   def testGetBestBuildNumberToRunPendingAndRunning(self):
@@ -488,8 +511,8 @@ class RecursiveFlakePipelineTest(wf_testcase.WaterfallTestCase):
 
     self.assertEqual(
         recursive_flake_pipeline._GetBestBuildNumberToRun(
-            master_name, builder_name, preferred_run_build_number, step_name,
-            test_name, step_size, number_of_iterations),
+            master_name, builder_name, preferred_run_build_number,
+            step_name, test_name, None, None, step_size, number_of_iterations),
         running_cached_build_number_2)
 
   def testNormalizeDataPoints(self):
@@ -511,18 +534,15 @@ class RecursiveFlakePipelineTest(wf_testcase.WaterfallTestCase):
   def testNextBuildPipelineForSuspectedBuildRerunStableBuild(self, *_):
     master_name = 'm'
     builder_name = 'b'
-    master_build_number = 100
     build_number = 100
     step_name = 's'
     test_name = 't'
     self._CreateAndSaveMasterFlakeAnalysis(
         master_name, builder_name, build_number, step_name,
-        test_name, status=analysis_status.RUNNING
-    )
+        test_name, status=analysis_status.RUNNING)
     self._CreateAndSaveFlakeSwarmingTask(
         master_name, builder_name, build_number, step_name,
-        test_name, status=analysis_status.COMPLETED
-    )
+        test_name, status=analysis_status.COMPLETED)
     analysis = MasterFlakeAnalysis.GetVersion(
         master_name, builder_name, build_number, step_name, test_name)
 
@@ -539,9 +559,8 @@ class RecursiveFlakePipelineTest(wf_testcase.WaterfallTestCase):
     self.MockPipeline(recursive_flake_pipeline.RecursiveFlakePipeline,
                       '',
                       expected_args=[
-                          master_name, builder_name, build_number,
-                          step_name, test_name, analysis.version_number,
-                          build_number, None, False, False, 0, 0],
+                          analysis.key.urlsafe(), build_number, None, None,
+                          None, False, False, 0, 0],
                       expected_kwargs={})
     self.MockPipeline(recursive_flake_pipeline.RecursiveFlakeTryJobPipeline,
                       '',
@@ -549,8 +568,7 @@ class RecursiveFlakePipelineTest(wf_testcase.WaterfallTestCase):
                       expected_kwargs={})
 
     pipeline = NextBuildNumberPipeline(
-        master_name, builder_name, master_build_number, build_number,
-        step_name, test_name, analysis.version_number)
+        analysis.key.urlsafe(), build_number, None, None)
     pipeline.start(queue_name=constants.DEFAULT_QUEUE)
     self.execute_queued_tasks()
 
@@ -570,18 +588,15 @@ class RecursiveFlakePipelineTest(wf_testcase.WaterfallTestCase):
   def testNextBuildPipelineForSuspectedBuildWithLowConfidence(self, *_):
     master_name = 'm'
     builder_name = 'b'
-    master_build_number = 100
     build_number = 100
     step_name = 's'
     test_name = 't'
     self._CreateAndSaveMasterFlakeAnalysis(
         master_name, builder_name, build_number, step_name,
-        test_name, status=analysis_status.PENDING
-    )
+        test_name, status=analysis_status.PENDING)
     self._CreateAndSaveFlakeSwarmingTask(
         master_name, builder_name, build_number, step_name,
-        test_name, status=analysis_status.COMPLETED
-    )
+        test_name, status=analysis_status.COMPLETED)
     analysis = MasterFlakeAnalysis.GetVersion(
         master_name, builder_name, build_number, step_name, test_name)
 
@@ -600,10 +615,9 @@ class RecursiveFlakePipelineTest(wf_testcase.WaterfallTestCase):
                       expected_args=[],
                       expected_kwargs={})
 
-    pipeline = NextBuildNumberPipeline(
-        master_name, builder_name, master_build_number, build_number,
-        step_name, test_name, analysis.version_number)
-    pipeline.start(queue_name=constants.DEFAULT_QUEUE)
+    pipeline_job = NextBuildNumberPipeline(
+        analysis.key.urlsafe(), build_number, None, None)
+    pipeline_job.start(queue_name=constants.DEFAULT_QUEUE)
     self.execute_queued_tasks()
 
     analysis = MasterFlakeAnalysis.GetVersion(
@@ -622,18 +636,15 @@ class RecursiveFlakePipelineTest(wf_testcase.WaterfallTestCase):
   def testNextBuildPipelineForSuspectedBuildWithEmptyBlamelist(self, *_):
     master_name = 'm'
     builder_name = 'b'
-    master_build_number = 100
     build_number = 100
     step_name = 's'
     test_name = 't'
     self._CreateAndSaveMasterFlakeAnalysis(
         master_name, builder_name, build_number, step_name,
-        test_name, status=analysis_status.PENDING
-    )
+        test_name, status=analysis_status.PENDING)
     self._CreateAndSaveFlakeSwarmingTask(
         master_name, builder_name, build_number, step_name,
-        test_name, status=analysis_status.COMPLETED
-    )
+        test_name, status=analysis_status.COMPLETED)
     analysis = MasterFlakeAnalysis.GetVersion(
         master_name, builder_name, build_number, step_name, test_name)
 
@@ -654,8 +665,7 @@ class RecursiveFlakePipelineTest(wf_testcase.WaterfallTestCase):
                       expected_kwargs={})
 
     pipeline = NextBuildNumberPipeline(
-        master_name, builder_name, master_build_number, build_number,
-        step_name, test_name, analysis.version_number)
+        analysis.key.urlsafe(), build_number, None, None)
     pipeline.start(queue_name=constants.DEFAULT_QUEUE)
     self.execute_queued_tasks()
 
@@ -682,18 +692,15 @@ class RecursiveFlakePipelineTest(wf_testcase.WaterfallTestCase):
   def testNextBuildPipelineForSuspectedBuildWithOnlyOneCommit(self, *_):
     master_name = 'm'
     builder_name = 'b'
-    master_build_number = 100
     build_number = 100
     step_name = 's'
     test_name = 't'
     self._CreateAndSaveMasterFlakeAnalysis(
         master_name, builder_name, build_number, step_name,
-        test_name, status=analysis_status.PENDING
-    )
+        test_name, status=analysis_status.PENDING)
     self._CreateAndSaveFlakeSwarmingTask(
         master_name, builder_name, build_number, step_name,
-        test_name, status=analysis_status.COMPLETED
-    )
+        test_name, status=analysis_status.COMPLETED)
     analysis = MasterFlakeAnalysis.GetVersion(
         master_name, builder_name, build_number, step_name, test_name)
 
@@ -716,8 +723,7 @@ class RecursiveFlakePipelineTest(wf_testcase.WaterfallTestCase):
                       expected_kwargs={})
 
     pipeline = NextBuildNumberPipeline(
-        master_name, builder_name, master_build_number, build_number,
-        step_name, test_name, analysis.version_number)
+        analysis.key.urlsafe(), build_number, None, None)
     pipeline.start(queue_name=constants.DEFAULT_QUEUE)
     self.execute_queued_tasks()
 
@@ -741,18 +747,15 @@ class RecursiveFlakePipelineTest(wf_testcase.WaterfallTestCase):
   def testNextBuildPipelineForSuspectedBuildWithMultipleCommits(self, *_):
     master_name = 'm'
     builder_name = 'b'
-    master_build_number = 100
     build_number = 100
     step_name = 's'
     test_name = 't'
     self._CreateAndSaveMasterFlakeAnalysis(
         master_name, builder_name, build_number, step_name,
-        test_name, status=analysis_status.PENDING
-    )
+        test_name, status=analysis_status.PENDING)
     self._CreateAndSaveFlakeSwarmingTask(
         master_name, builder_name, build_number, step_name,
-        test_name, status=analysis_status.COMPLETED
-    )
+        test_name, status=analysis_status.COMPLETED)
     analysis = MasterFlakeAnalysis.GetVersion(
         master_name, builder_name, build_number, step_name, test_name)
 
@@ -777,8 +780,7 @@ class RecursiveFlakePipelineTest(wf_testcase.WaterfallTestCase):
                       expected_kwargs={})
 
     pipeline = NextBuildNumberPipeline(
-        master_name, builder_name, master_build_number, build_number,
-        step_name, test_name, analysis.version_number)
+        analysis.key.urlsafe(), build_number, None, None)
     pipeline.start(queue_name=constants.DEFAULT_QUEUE)
     self.execute_queued_tasks()
 
@@ -828,43 +830,32 @@ class RecursiveFlakePipelineTest(wf_testcase.WaterfallTestCase):
     self.MockPipeline(
         recursive_flake_pipeline.NextBuildNumberPipeline,
         '',
-        expected_args=[master_name, builder_name, master_build_number,
-                       build_number, step_name, test_name,
-                       analysis.version_number],
+        expected_args=[analysis.key.urlsafe(), build_number, None, None],
         expected_kwargs={
             'step_metadata': None,
             'use_nearby_neighbor': False,
             'manually_triggered': False})
 
-    rfp = RecursiveFlakePipeline(
-        master_name, builder_name, build_number, step_name, test_name,
-        analysis.version_number, master_build_number,
+    pipeline_job = RecursiveFlakePipeline(
+        analysis.key.urlsafe(), build_number, None, None,
         use_nearby_neighbor=False, step_size=0)
 
-    rfp.start(queue_name=queue_name)
+    pipeline_job.start(queue_name=queue_name)
     self.execute_queued_tasks()
 
   def testCheckBotsAvailabilityNone(self):
-    master_name = 'm'
-    builder_name = 'b'
-    build_number = 100
-    step_name = 's'
-    test_name = 't'
-    version_number = 1
+    analysis = MasterFlakeAnalysis.Create('m', 'b', 100, 's', 't')
+    analysis.Save()
+
     self.assertFalse(
         RecursiveFlakePipeline(
-            master_name, builder_name, build_number, step_name, test_name,
-            version_number, build_number)._BotsAvailableForTask(None))
+            analysis.key.urlsafe(), 100, None, None)._BotsAvailableForTask(
+                None))
 
   @mock.patch.object(swarming_util, 'GetSwarmingBotCounts')
   def testCheckBotsAvailability(self, mock_fn):
-
-    master_name = 'm'
-    builder_name = 'b'
-    build_number = 100
-    step_name = 's'
-    test_name = 't'
-    version_number = 1
+    analysis = MasterFlakeAnalysis.Create('m', 'b', 100, 's', 't')
+    analysis.Save()
 
     step_metadata = {
         'dimensions': {
@@ -882,8 +873,8 @@ class RecursiveFlakePipelineTest(wf_testcase.WaterfallTestCase):
 
     self.assertTrue(
         RecursiveFlakePipeline(
-            master_name, builder_name, build_number, step_name, test_name,
-            version_number, build_number)._BotsAvailableForTask(step_metadata))
+            analysis.key.urlsafe(), 100, None, None)._BotsAvailableForTask(
+                step_metadata))
 
   @mock.patch.object(
       recursive_flake_pipeline, '_GetETAToStartAnalysis',
@@ -927,20 +918,18 @@ class RecursiveFlakePipelineTest(wf_testcase.WaterfallTestCase):
     self.MockPipeline(
         recursive_flake_pipeline.NextBuildNumberPipeline,
         '',
-        expected_args=[master_name, builder_name, master_build_number,
-                       build_number, step_name, test_name,
-                       analysis.version_number],
+        expected_args=[analysis.key.urlsafe(), build_number, None, None],
         expected_kwargs={
             'step_metadata': None,
             'use_nearby_neighbor': False,
             'manually_triggered': False})
 
-    rfp = RecursiveFlakePipeline(
-        master_name, builder_name, build_number, step_name, test_name,
-        analysis.version_number, master_build_number,
-        use_nearby_neighbor=False, step_size=0, retries=5)
+    pipeline_job = RecursiveFlakePipeline(
+        analysis.key.urlsafe(), build_number, None, None,
+        step_metadata=None, manually_triggered=False, use_nearby_neighbor=False,
+        step_size=0, retries=5)
 
-    rfp.start(queue_name=queue_name)
+    pipeline_job.start(queue_name=queue_name)
     self.execute_queued_tasks()
 
   def testUpdateIterationsToRerunNoIterationsToUpdate(self):
@@ -972,11 +961,9 @@ class RecursiveFlakePipelineTest(wf_testcase.WaterfallTestCase):
     analysis.status = analysis_status.PENDING
     analysis.Save()
 
-    rfp = RecursiveFlakePipeline(
-        master_name, builder_name, build_number, step_name, test_name,
-        analysis.version_number, master_build_number)
-
-    rfp._LogUnexpectedAbort()
+    pipeline_job = RecursiveFlakePipeline(
+        analysis.key.urlsafe(), build_number, None, None)
+    pipeline_job._LogUnexpectedAbort()
 
     expected_error = {
         'error': 'RecursiveFlakePipeline was aborted unexpectedly',
@@ -1000,11 +987,9 @@ class RecursiveFlakePipelineTest(wf_testcase.WaterfallTestCase):
     analysis.status = analysis_status.COMPLETED
     analysis.Save()
 
-    rfp = RecursiveFlakePipeline(
-        master_name, builder_name, build_number, step_name, test_name,
-        analysis.version_number, master_build_number)
-
-    rfp._LogUnexpectedAbort()
+    pipeline_job = RecursiveFlakePipeline(
+        analysis.key.urlsafe(), build_number, None, None)
+    pipeline_job._LogUnexpectedAbort()
 
     self.assertEqual(analysis_status.COMPLETED, analysis.status)
 
@@ -1018,18 +1003,15 @@ class RecursiveFlakePipelineTest(wf_testcase.WaterfallTestCase):
   def testNextBuildPipelineForExceptionsBeforeSuspectedBuild(self, *_):
     master_name = 'm'
     builder_name = 'b'
-    master_build_number = 100
     build_number = 100
     step_name = 's'
     test_name = 't'
     self._CreateAndSaveMasterFlakeAnalysis(
         master_name, builder_name, build_number, step_name,
-        test_name, status=analysis_status.PENDING
-    )
+        test_name, status=analysis_status.PENDING)
     self._CreateAndSaveFlakeSwarmingTask(
         master_name, builder_name, build_number, step_name,
-        test_name, status=analysis_status.COMPLETED
-    )
+        test_name, status=analysis_status.COMPLETED)
     analysis = MasterFlakeAnalysis.GetVersion(
         master_name, builder_name, build_number, step_name, test_name)
 
@@ -1061,8 +1043,7 @@ class RecursiveFlakePipelineTest(wf_testcase.WaterfallTestCase):
                       expected_kwargs={})
 
     pipeline = NextBuildNumberPipeline(
-        master_name, builder_name, master_build_number, build_number,
-        step_name, test_name, analysis.version_number)
+        analysis.key.urlsafe(), build_number, None, None)
     pipeline.start(queue_name=constants.DEFAULT_QUEUE)
     self.execute_queued_tasks()
 
@@ -1083,18 +1064,15 @@ class RecursiveFlakePipelineTest(wf_testcase.WaterfallTestCase):
   def testNextBuildPipelineForExceptionBuilds(self, *_):
     master_name = 'm'
     builder_name = 'b'
-    master_build_number = 100
     build_number = 100
     step_name = 's'
     test_name = 't'
     self._CreateAndSaveMasterFlakeAnalysis(
         master_name, builder_name, build_number, step_name,
-        test_name, status=analysis_status.PENDING
-    )
+        test_name, status=analysis_status.PENDING)
     self._CreateAndSaveFlakeSwarmingTask(
         master_name, builder_name, build_number, step_name,
-        test_name, status=analysis_status.COMPLETED
-    )
+        test_name, status=analysis_status.COMPLETED)
     analysis = MasterFlakeAnalysis.GetVersion(
         master_name, builder_name, build_number, step_name, test_name)
 
@@ -1132,8 +1110,7 @@ class RecursiveFlakePipelineTest(wf_testcase.WaterfallTestCase):
                       expected_kwargs={})
 
     pipeline = NextBuildNumberPipeline(
-        master_name, builder_name, master_build_number, build_number,
-        step_name, test_name, analysis.version_number)
+        analysis.key.urlsafe(), build_number, None, None)
     pipeline.start(queue_name=constants.DEFAULT_QUEUE)
     self.execute_queued_tasks()
 
