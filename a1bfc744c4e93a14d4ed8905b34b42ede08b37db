@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b7ccdeb3_c46907d5",
+        "filename": "appengine/findit/waterfall/flake/initialize_flake_pipeline.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-05-24T22:55:28Z",
+      "side": 1,
+      "message": "It seems you need rebase?",
+      "range": {
+        "startLine": 139,
+        "startChar": 0,
+        "endLine": 139,
+        "endChar": 47
+      },
+      "revId": "a1bfc744c4e93a14d4ed8905b34b42ede08b37db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
