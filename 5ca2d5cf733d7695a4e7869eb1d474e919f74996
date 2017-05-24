@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9bf2685e_093bffe4",
+        "filename": "go/src/infra/tricium/appengine/common/track/track.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2017-05-24T14:29:44Z",
+      "side": 1,
+      "message": "One issue I have here is that you have both immutable and mutable state. For example in Swarming I took great care of splitting mutable state (TaskRunResult) and immutable (TaskRequest) into separate entities. This helps caching *a lot*.",
+      "revId": "5ca2d5cf733d7695a4e7869eb1d474e919f74996",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2bb5a55a_950ad7a7",
+        "filename": "go/src/infra/tricium/appengine/common/track/track.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2017-05-24T14:29:44Z",
+      "side": 1,
+      "message": "BTW, an ascii graph is helpful to represent the entity type relationship, e.g. https://github.com/luci/luci-py/blob/master/appengine/swarming/doc/Schemas.md\n\nAlso noting the expected key id is helpful.",
+      "revId": "5ca2d5cf733d7695a4e7869eb1d474e919f74996",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "90d4e78f_fa982d9e",
+        "filename": "go/src/infra/tricium/appengine/frontend/rpc_analyze.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2017-05-24T14:29:44Z",
+      "side": 1,
+      "message": "Why isn\u0027t ID ordered by time? e.g. https://github.com/luci/luci-py/blob/master/appengine/swarming/server/task_request.py#L730",
+      "revId": "5ca2d5cf733d7695a4e7869eb1d474e919f74996",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4a79c3ac_69689a9a",
+        "filename": "go/src/infra/tricium/appengine/gerrit-reporter/handlers.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2017-05-24T14:29:44Z",
+      "side": 1,
+      "message": "I don\u0027t think it\u0027s worth a TODO in the code frankly, it was more FYI.",
+      "revId": "5ca2d5cf733d7695a4e7869eb1d474e919f74996",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f0d933e4_201c5ee2",
+        "filename": "go/src/infra/tricium/appengine/gerrit-reporter/rpc_report_completed_test.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2017-05-24T14:29:44Z",
+      "side": 1,
+      "message": "I\u0027d prefer it to be a member of mockGerritAPI",
+      "revId": "5ca2d5cf733d7695a4e7869eb1d474e919f74996",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
