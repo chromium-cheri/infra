@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c4df255b_6c8ea0be",
+        "filename": "appengine/chromium_try_flakes/common/test/data_interface_test.py",
+        "patchSetId": 17
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-05-24T18:34:48Z",
+      "side": 1,
+      "message": "rewrite this using mock.patch.stopall() as in other test",
+      "range": {
+        "startLine": 59,
+        "startChar": 4,
+        "endLine": 60,
+        "endChar": 20
+      },
+      "revId": "d866d08152738f40b1900eb8816e9eb94ae022a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "67802979_576c5836",
+        "filename": "appengine/chromium_try_flakes/handlers/test/update_issues_test.py",
+        "patchSetId": 17
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-05-24T18:34:48Z",
+      "side": 1,
+      "message": "this is not needed",
+      "range": {
+        "startLine": 196,
+        "startChar": 4,
+        "endLine": 196,
+        "endChar": 56
+      },
+      "revId": "d866d08152738f40b1900eb8816e9eb94ae022a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e75d9b09_9a97faf4",
+        "filename": "appengine/chromium_try_flakes/handlers/test/update_issues_test.py",
+        "patchSetId": 17
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-05-24T18:34:48Z",
+      "side": 1,
+      "message": "Remove self.now and assign local now variable in specific tests where it is needed. This is because setUp is shared by all tests, but they are different - some of them are mocking time, while others are not.",
+      "range": {
+        "startLine": 223,
+        "startChar": 8,
+        "endLine": 223,
+        "endChar": 34
+      },
+      "revId": "d866d08152738f40b1900eb8816e9eb94ae022a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

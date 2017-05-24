@@ -237,6 +237,30 @@
     },
     {
       "key": {
+        "uuid": "d8aa9cea_00b9e2d5",
+        "filename": "appengine/chromium_try_flakes/common/monorail_interface.py",
+        "patchSetId": 14
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-05-24T18:34:48Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "6e1e1f14_677221f4",
+      "range": {
+        "startLine": 148,
+        "startChar": 0,
+        "endLine": 151,
+        "endChar": 17
+      },
+      "revId": "f8efecdcd447206ea3dede1fac05c9e0cf997dcd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0be55b82_905d97b0",
         "filename": "appengine/chromium_try_flakes/handlers/lemur_test.py",
         "patchSetId": 14
@@ -472,6 +496,30 @@
     },
     {
       "key": {
+        "uuid": "daedfed2_07eea364",
+        "filename": "appengine/chromium_try_flakes/handlers/test/update_issues_test.py",
+        "patchSetId": 14
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-05-24T18:34:48Z",
+      "side": 1,
+      "message": "Indeed. Missed that update_issues was using datastore API.",
+      "parentUuid": "bceae89e_e4d3f41a",
+      "range": {
+        "startLine": 67,
+        "startChar": 27,
+        "endLine": 67,
+        "endChar": 52
+      },
+      "revId": "f8efecdcd447206ea3dede1fac05c9e0cf997dcd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6625e055_000f654b",
         "filename": "appengine/chromium_try_flakes/handlers/test/update_issues_test.py",
         "patchSetId": 14
@@ -489,6 +537,24 @@
     },
     {
       "key": {
+        "uuid": "15290691_0bf55c6d",
+        "filename": "appengine/chromium_try_flakes/handlers/test/update_issues_test.py",
+        "patchSetId": 14
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-05-24T18:34:48Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "6625e055_000f654b",
+      "revId": "f8efecdcd447206ea3dede1fac05c9e0cf997dcd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "549fcf72_32ddcb02",
         "filename": "appengine/chromium_try_flakes/handlers/test/update_issues_test.py",
         "patchSetId": 14
@@ -503,6 +569,24 @@
       "revId": "f8efecdcd447206ea3dede1fac05c9e0cf997dcd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "298c9faf_9b8791e9",
+        "filename": "appengine/chromium_try_flakes/handlers/test/update_issues_test.py",
+        "patchSetId": 14
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-05-24T18:34:48Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "549fcf72_32ddcb02",
+      "revId": "f8efecdcd447206ea3dede1fac05c9e0cf997dcd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -722,6 +806,30 @@
     },
     {
       "key": {
+        "uuid": "11104f31_8504fa26",
+        "filename": "appengine/chromium_try_flakes/handlers/test/update_issues_test.py",
+        "patchSetId": 14
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-05-24T18:34:48Z",
+      "side": 1,
+      "message": "Add a a comment explaining why issue_key2 is needed for check on line 200 (193 in patchset 17).",
+      "parentUuid": "d676c086_980dbf4b",
+      "range": {
+        "startLine": 190,
+        "startChar": 8,
+        "endLine": 190,
+        "endChar": 28
+      },
+      "revId": "f8efecdcd447206ea3dede1fac05c9e0cf997dcd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b93b3e39_86f8016d",
         "filename": "appengine/chromium_try_flakes/handlers/test/update_issues_test.py",
         "patchSetId": 14
@@ -868,6 +976,24 @@
       "side": 1,
       "message": "I don\u0027t remember either.",
       "parentUuid": "ef5c20cc_e805de04",
+      "revId": "f8efecdcd447206ea3dede1fac05c9e0cf997dcd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e5d6ea01_2c5ce5a0",
+        "filename": "appengine/chromium_try_flakes/handlers/update_issues.py",
+        "patchSetId": 14
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-05-24T18:34:48Z",
+      "side": 1,
+      "message": "Add a TODO here: \"Consider just updating issued_id field in an existing entity\". We can do that in follow up CL.",
+      "parentUuid": "b5a49c00_37da4d89",
       "revId": "f8efecdcd447206ea3dede1fac05c9e0cf997dcd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
