@@ -115,7 +115,8 @@ func (c *cmdIsolate) Run(a subcommands.Application, args []string, env subcomman
 		}
 
 		ret := &(*jd)
-		ret.RecipeIsolatedSource = &RecipeIsolatedSource{string(hash)}
+		ret.KitchenArgs.RepositoryURL = isolateServerStandin
+		ret.KitchenArgs.Revision = string(hash)
 		logging.Infof(ctx, "isolating recipes: done")
 		return ret, nil
 	})
