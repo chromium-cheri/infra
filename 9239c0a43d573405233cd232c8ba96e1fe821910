@@ -48,6 +48,54 @@
     },
     {
       "key": {
+        "uuid": "053f76c6_ad29f42a",
+        "filename": "go/src/infra/tools/try-recipe/cmd_get_swarm.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2017-05-24T23:41:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c4fd5ac0_be6c53d1",
+      "range": {
+        "startLine": 28,
+        "startChar": 60,
+        "endLine": 28,
+        "endChar": 67
+      },
+      "revId": "9239c0a43d573405233cd232c8ba96e1fe821910",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e08df567_d0df47d9",
+        "filename": "go/src/infra/tools/try-recipe/cmd_get_swarm.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2017-05-24T23:41:08Z",
+      "side": 1,
+      "message": "Short description is I think supposed to mean \"COMMAND_NAME means DESCRIPTION\", so \"get-swarm means \u0027obtain a ....\u0027\", and long description is supposed to be more of a description of what the command does \"get-swarm obtains the ....\". Like \"get-swarm\" is a \u0027short name\u0027 for $ShortDesc.\n\nBasically I did what looks nicer in the help text output :)",
+      "parentUuid": "4a397a6c_27f87493",
+      "range": {
+        "startLine": 28,
+        "startChar": 14,
+        "endLine": 28,
+        "endChar": 21
+      },
+      "revId": "9239c0a43d573405233cd232c8ba96e1fe821910",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cedbb8ab_97c6acd4",
         "filename": "go/src/infra/tools/try-recipe/cmd_get_swarm.go",
         "patchSetId": 1
@@ -62,6 +110,24 @@
       "revId": "9239c0a43d573405233cd232c8ba96e1fe821910",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "91eb1565_13ff1f73",
+        "filename": "go/src/infra/tools/try-recipe/cmd_get_swarm.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2017-05-24T23:41:08Z",
+      "side": 1,
+      "message": "Done, I\u0027ve caused these to drop now.",
+      "parentUuid": "cedbb8ab_97c6acd4",
+      "revId": "9239c0a43d573405233cd232c8ba96e1fe821910",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
