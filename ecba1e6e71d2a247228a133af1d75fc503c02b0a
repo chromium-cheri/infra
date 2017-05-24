@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "11157b86_ae6bc88d",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/elements/som-annotations/som-annotations.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 267,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2017-05-24T20:59:44Z",
+      "side": 1,
+      "message": "Yeeaaaah, I think we\u0027ll definitely want to adjust Clang format options some.",
+      "parentUuid": "72d3993a_dec8dfe4",
+      "revId": "ecba1e6e71d2a247228a133af1d75fc503c02b0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2b42485e_9d1123b8",
         "filename": "go/src/infra/appengine/sheriff-o-matic/elements/som-tree-status/som-tree-status.js",
         "patchSetId": 3
@@ -30,6 +48,30 @@
       "writtenOn": "2017-05-24T20:21:51Z",
       "side": 1,
       "message": "is this the right status app for chromeos? (serious question, https://chromeos-status.appspot.com/ doesn\u0027t appear to exist, but IIRC they use different trees/infra than chromiumos /shrug)",
+      "range": {
+        "startLine": 30,
+        "startChar": 11,
+        "endLine": 30,
+        "endChar": 19
+      },
+      "revId": "ecba1e6e71d2a247228a133af1d75fc503c02b0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7bd959c0_e0ffa6e1",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/elements/som-tree-status/som-tree-status.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2017-05-24T20:59:44Z",
+      "side": 1,
+      "message": "Huh, that\u0027s a good point. I figured https://chromiumos-status.appspot.com was just the name they used, but you\u0027re right, I\u0027m not sure. Davidriley@, do you know?",
+      "parentUuid": "2b42485e_9d1123b8",
       "range": {
         "startLine": 30,
         "startChar": 11,
