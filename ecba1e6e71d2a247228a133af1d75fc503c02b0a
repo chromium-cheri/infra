@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "72d3993a_dec8dfe4",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/elements/som-annotations/som-annotations.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 267,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2017-05-24T20:21:51Z",
+      "side": 1,
+      "message": "odd. Seems like this could all be one line. And even if not, why indent 8 spaces instead of 4? Oh, clang format...",
+      "revId": "ecba1e6e71d2a247228a133af1d75fc503c02b0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2b42485e_9d1123b8",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/elements/som-tree-status/som-tree-status.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2017-05-24T20:21:51Z",
+      "side": 1,
+      "message": "is this the right status app for chromeos? (serious question, https://chromeos-status.appspot.com/ doesn\u0027t appear to exist, but IIRC they use different trees/infra than chromiumos /shrug)",
+      "range": {
+        "startLine": 30,
+        "startChar": 11,
+        "endLine": 30,
+        "endChar": 19
+      },
+      "revId": "ecba1e6e71d2a247228a133af1d75fc503c02b0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
