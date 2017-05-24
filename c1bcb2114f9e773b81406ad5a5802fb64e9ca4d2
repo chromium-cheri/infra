@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "4146f6b2_09b6787f",
+        "filename": "go/src/infra/tricium/appengine/common/gerrit.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1159394
+      },
+      "writtenOn": "2017-05-24T12:50:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1d2c1e49_af1766a6",
+      "revId": "c1bcb2114f9e773b81406ad5a5802fb64e9ca4d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fbaba2e2_894d41f6",
         "filename": "go/src/infra/tricium/appengine/common/track/track.go",
         "patchSetId": 7
@@ -30,6 +48,30 @@
       "writtenOn": "2017-05-23T15:48:01Z",
       "side": 1,
       "message": "General comment: I kinda wish \"result\" wasn\u0027t used there. In the context of handling the comments, the fact that it is a \u0027result\u0027 of something is immaterial. It is a result of an action, which is highly contextual. After this, it\u0027s just a comment.\n\nSo in short, A WorkerResult is the result from a work, but the comment itself can be stored as a result (line 107) but the *type* is not a ResultComment, it is a Comment.",
+      "range": {
+        "startLine": 110,
+        "startChar": 3,
+        "endLine": 110,
+        "endChar": 16
+      },
+      "revId": "c1bcb2114f9e773b81406ad5a5802fb64e9ca4d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7b1345f4_3d64f078",
+        "filename": "go/src/infra/tricium/appengine/common/track/track.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1159394
+      },
+      "writtenOn": "2017-05-24T12:50:01Z",
+      "side": 1,
+      "message": "Never liked ResultComment :) Refactored.",
+      "parentUuid": "fbaba2e2_894d41f6",
       "range": {
         "startLine": 110,
         "startChar": 3,
@@ -59,6 +101,24 @@
     },
     {
       "key": {
+        "uuid": "3b149a1e_62a2f2e1",
+        "filename": "go/src/infra/tricium/appengine/gerrit-reporter/handlers.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1159394
+      },
+      "writtenOn": "2017-05-24T12:50:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7c014efc_1c9fddab",
+      "revId": "c1bcb2114f9e773b81406ad5a5802fb64e9ca4d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e9b3930f_eeedc5d4",
         "filename": "go/src/infra/tricium/appengine/gerrit-reporter/handlers.go",
         "patchSetId": 7
@@ -70,6 +130,30 @@
       "writtenOn": "2017-05-23T15:48:01Z",
       "side": 1,
       "message": "What is the value of using a \u0027server\u0027 variable?",
+      "range": {
+        "startLine": 38,
+        "startChar": 21,
+        "endLine": 38,
+        "endChar": 35
+      },
+      "revId": "c1bcb2114f9e773b81406ad5a5802fb64e9ca4d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8bc70918_3c107474",
+        "filename": "go/src/infra/tricium/appengine/gerrit-reporter/handlers.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1159394
+      },
+      "writtenOn": "2017-05-24T12:50:01Z",
+      "side": 1,
+      "message": "This is the registered pRPC server.",
+      "parentUuid": "e9b3930f_eeedc5d4",
       "range": {
         "startLine": 38,
         "startChar": 21,
@@ -99,6 +183,24 @@
     },
     {
       "key": {
+        "uuid": "f6ad40b1_abfcffbc",
+        "filename": "go/src/infra/tricium/appengine/gerrit-reporter/handlers.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1159394
+      },
+      "writtenOn": "2017-05-24T12:50:01Z",
+      "side": 1,
+      "message": "Removed.",
+      "parentUuid": "9f81ee75_0061fa80",
+      "revId": "c1bcb2114f9e773b81406ad5a5802fb64e9ca4d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "080959cb_0480c9fe",
         "filename": "go/src/infra/tricium/appengine/gerrit-reporter/handlers.go",
         "patchSetId": 7
@@ -110,6 +212,24 @@
       "writtenOn": "2017-05-23T15:48:01Z",
       "side": 1,
       "message": "random: I like allocating this kind of variable on the stack and let the compiler decide if it is necessary to allocate on the heap via escape analysis. In this case it is likely irrelevant.",
+      "revId": "c1bcb2114f9e773b81406ad5a5802fb64e9ca4d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4c7ca6e8_73e1feee",
+        "filename": "go/src/infra/tricium/appengine/gerrit-reporter/handlers.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1159394
+      },
+      "writtenOn": "2017-05-24T12:50:01Z",
+      "side": 1,
+      "message": "OK, interesting. I should probably review this through out. Leaving as is for now together with a TODO.",
+      "parentUuid": "080959cb_0480c9fe",
       "revId": "c1bcb2114f9e773b81406ad5a5802fb64e9ca4d2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -133,6 +253,24 @@
     },
     {
       "key": {
+        "uuid": "c95a517a_97727ca2",
+        "filename": "go/src/infra/tricium/appengine/gerrit-reporter/handlers.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1159394
+      },
+      "writtenOn": "2017-05-24T12:50:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5578e486_9b00ccba",
+      "revId": "c1bcb2114f9e773b81406ad5a5802fb64e9ca4d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bbbfd01f_d1ee9073",
         "filename": "go/src/infra/tricium/appengine/gerrit-reporter/handlers.go",
         "patchSetId": 7
@@ -147,6 +285,24 @@
       "revId": "c1bcb2114f9e773b81406ad5a5802fb64e9ca4d2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a2290336_5361d6ca",
+        "filename": "go/src/infra/tricium/appengine/gerrit-reporter/handlers.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1159394
+      },
+      "writtenOn": "2017-05-24T12:50:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bbbfd01f_d1ee9073",
+      "revId": "c1bcb2114f9e773b81406ad5a5802fb64e9ca4d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -167,6 +323,24 @@
     },
     {
       "key": {
+        "uuid": "f5ee626e_53dedbc5",
+        "filename": "go/src/infra/tricium/appengine/gerrit-reporter/handlers.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1159394
+      },
+      "writtenOn": "2017-05-24T12:50:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d57353bd_3b3f68c1",
+      "revId": "c1bcb2114f9e773b81406ad5a5802fb64e9ca4d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "614dbfda_eb9fcdc2",
         "filename": "go/src/infra/tricium/appengine/gerrit-reporter/handlers.go",
         "patchSetId": 7
@@ -184,6 +358,24 @@
     },
     {
       "key": {
+        "uuid": "57f99b94_5028d595",
+        "filename": "go/src/infra/tricium/appengine/gerrit-reporter/handlers.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1159394
+      },
+      "writtenOn": "2017-05-24T12:50:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "614dbfda_eb9fcdc2",
+      "revId": "c1bcb2114f9e773b81406ad5a5802fb64e9ca4d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2c366094_9da1f8d7",
         "filename": "go/src/infra/tricium/appengine/gerrit-reporter/rpc_report_completed.go",
         "patchSetId": 7
@@ -195,6 +387,24 @@
       "writtenOn": "2017-05-23T15:48:01Z",
       "side": 1,
       "message": "why make it a named variable?",
+      "revId": "c1bcb2114f9e773b81406ad5a5802fb64e9ca4d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "946a498b_2b503f5d",
+        "filename": "go/src/infra/tricium/appengine/gerrit-reporter/rpc_report_completed.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1159394
+      },
+      "writtenOn": "2017-05-24T12:50:01Z",
+      "side": 1,
+      "message": "A bit over-engineered. Removing.",
+      "parentUuid": "2c366094_9da1f8d7",
       "revId": "c1bcb2114f9e773b81406ad5a5802fb64e9ca4d2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -218,6 +428,24 @@
     },
     {
       "key": {
+        "uuid": "0f68c625_6eadfd0c",
+        "filename": "go/src/infra/tricium/appengine/gerrit-reporter/rpc_report_completed.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1159394
+      },
+      "writtenOn": "2017-05-24T12:50:01Z",
+      "side": 1,
+      "message": "Updated.",
+      "parentUuid": "f2a44c44_0c7bd00b",
+      "revId": "c1bcb2114f9e773b81406ad5a5802fb64e9ca4d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7551e8de_5ad91f4c",
         "filename": "go/src/infra/tricium/appengine/gerrit-reporter/rpc_report_completed.go",
         "patchSetId": 7
@@ -235,6 +463,24 @@
     },
     {
       "key": {
+        "uuid": "2d0de7e0_da19da01",
+        "filename": "go/src/infra/tricium/appengine/gerrit-reporter/rpc_report_completed.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1159394
+      },
+      "writtenOn": "2017-05-24T12:50:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7551e8de_5ad91f4c",
+      "revId": "c1bcb2114f9e773b81406ad5a5802fb64e9ca4d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5fd97fbd_938c1e57",
         "filename": "go/src/infra/tricium/appengine/gerrit-reporter/rpc_report_completed.go",
         "patchSetId": 7
@@ -246,6 +492,24 @@
       "writtenOn": "2017-05-23T15:48:01Z",
       "side": 1,
       "message": "Why can\u0027t you do a direct Get without a query? In the case of Swarming, I postfix a nibble which has the side effect of limiting to 15 items.",
+      "revId": "c1bcb2114f9e773b81406ad5a5802fb64e9ca4d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "228368db_8c9c363a",
+        "filename": "go/src/infra/tricium/appengine/gerrit-reporter/rpc_report_completed.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1159394
+      },
+      "writtenOn": "2017-05-24T12:50:01Z",
+      "side": 1,
+      "message": "After more consideration I can\u0027t come up with a reason to store this info in a separate entity from the Run entity (only one being explosion of the paths field but then that would be a problem regardless). So I\u0027ve refactored and merged ServiceRequest into Run.",
+      "parentUuid": "5fd97fbd_938c1e57",
       "revId": "c1bcb2114f9e773b81406ad5a5802fb64e9ca4d2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -269,6 +533,24 @@
     },
     {
       "key": {
+        "uuid": "a025805c_4ff5b45b",
+        "filename": "go/src/infra/tricium/appengine/gerrit-reporter/rpc_report_launched.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1159394
+      },
+      "writtenOn": "2017-05-24T12:50:01Z",
+      "side": 1,
+      "message": "Added a TODO about overall review of variable on the heap.",
+      "parentUuid": "8121dfa1_3c353969",
+      "revId": "c1bcb2114f9e773b81406ad5a5802fb64e9ca4d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ad432520_944815d9",
         "filename": "go/src/infra/tricium/appengine/gerrit-reporter/rpc_report_launched.go",
         "patchSetId": 7
@@ -286,6 +568,24 @@
     },
     {
       "key": {
+        "uuid": "646a8360_8a97cb9e",
+        "filename": "go/src/infra/tricium/appengine/gerrit-reporter/rpc_report_launched.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1159394
+      },
+      "writtenOn": "2017-05-24T12:50:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ad432520_944815d9",
+      "revId": "c1bcb2114f9e773b81406ad5a5802fb64e9ca4d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2b6a4170_ab5a3df9",
         "filename": "go/src/infra/tricium/appengine/gerrit-reporter/rpc_report_launched.go",
         "patchSetId": 7
@@ -297,6 +597,24 @@
       "writtenOn": "2017-05-23T15:48:01Z",
       "side": 1,
       "message": "Same question about converting to DB GET instead of queries. It would significantly increase the performance, as GET are much easier to cache than queries. It is worth packing more informations in the run id as necessary, even if it means more work to \"process\" the ID.",
+      "revId": "c1bcb2114f9e773b81406ad5a5802fb64e9ca4d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "27c08f1b_49293533",
+        "filename": "go/src/infra/tricium/appengine/gerrit-reporter/rpc_report_launched.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1159394
+      },
+      "writtenOn": "2017-05-24T12:50:01Z",
+      "side": 1,
+      "message": "Refactored. See previous comment on the same topic.",
+      "parentUuid": "2b6a4170_ab5a3df9",
       "revId": "c1bcb2114f9e773b81406ad5a5802fb64e9ca4d2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
