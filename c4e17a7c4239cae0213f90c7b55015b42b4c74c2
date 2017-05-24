@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dc25c018_9a654f81",
+        "filename": "appengine/monorail/tracker/issuererank.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1004426
+      },
+      "writtenOn": "2017-05-24T21:34:38Z",
+      "side": 1,
+      "message": "Should this be sorted too? Are you going for a particular ordering in the final display?",
+      "range": {
+        "startLine": 66,
+        "startChar": 31,
+        "endLine": 66,
+        "endChar": 46
+      },
+      "revId": "c4e17a7c4239cae0213f90c7b55015b42b4c74c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e0e94f69_71d20643",
+        "filename": "appengine/monorail/tracker/tracker_views.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1004426
+      },
+      "writtenOn": "2017-05-24T21:34:38Z",
+      "side": 1,
+      "message": "This is a big function. It may not be possible to break it up into smaller ones, but if it is, the smaller ones would (almost certainly) have made it easier to read.",
+      "range": {
+        "startLine": 36,
+        "startChar": 2,
+        "endLine": 36,
+        "endChar": 15
+      },
+      "revId": "c4e17a7c4239cae0213f90c7b55015b42b4c74c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
