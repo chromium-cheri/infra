@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "d96db95d_3976accb",
+        "filename": "go/src/infra/tools/try-recipe/job.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2017-05-24T23:43:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3db83f20_3c9833a6",
+      "revId": "eabf273964edc3161efe907531a2ba52a6bd136d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "86c30062_8e3f8a70",
         "filename": "go/src/infra/tools/try-recipe/job.go",
         "patchSetId": 2
@@ -30,6 +48,24 @@
       "writtenOn": "2017-05-17T06:48:58Z",
       "side": 1,
       "message": "i assume you will delete this eventually",
+      "revId": "eabf273964edc3161efe907531a2ba52a6bd136d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "30b966ab_8a93d670",
+        "filename": "go/src/infra/tools/try-recipe/job.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 467,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2017-05-24T23:43:52Z",
+      "side": 1,
+      "message": "yep this is gone now",
+      "parentUuid": "86c30062_8e3f8a70",
       "revId": "eabf273964edc3161efe907531a2ba52a6bd136d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "c0b34c00_0ca5f1a3",
+        "filename": "go/src/infra/tools/try-recipe/job.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 474,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2017-05-24T23:43:52Z",
+      "side": 1,
+      "message": "ditto",
+      "parentUuid": "c156e7af_ee76ed54",
+      "revId": "eabf273964edc3161efe907531a2ba52a6bd136d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c983be7f_0c59b43d",
         "filename": "go/src/infra/tools/try-recipe/job.go",
         "patchSetId": 2
@@ -67,6 +121,24 @@
       "revId": "eabf273964edc3161efe907531a2ba52a6bd136d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c3cef999_36bacd87",
+        "filename": "go/src/infra/tools/try-recipe/job.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 493,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2017-05-24T23:43:52Z",
+      "side": 1,
+      "message": "ah, good point. will fix in later cl (this gets refactored)",
+      "parentUuid": "c983be7f_0c59b43d",
+      "revId": "eabf273964edc3161efe907531a2ba52a6bd136d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
