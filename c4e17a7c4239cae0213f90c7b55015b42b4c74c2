@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "cf2dac5a_5ef7b7af",
+        "filename": "appengine/monorail/tracker/issuererank.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2017-05-24T21:58:54Z",
+      "side": 1,
+      "message": "Actually, the called to sorted() that I added was only there to make the tests work, it was not needed for the running application.  I looked up a better way to do it: instead of forcing list items to be in an expected order, I now use mox.SameElementsAs() in the test.",
+      "parentUuid": "dc25c018_9a654f81",
+      "range": {
+        "startLine": 66,
+        "startChar": 31,
+        "endLine": 66,
+        "endChar": 46
+      },
+      "revId": "c4e17a7c4239cae0213f90c7b55015b42b4c74c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e0e94f69_71d20643",
         "filename": "appengine/monorail/tracker/tracker_views.py",
         "patchSetId": 2
@@ -36,6 +60,30 @@
       "writtenOn": "2017-05-24T21:34:38Z",
       "side": 1,
       "message": "This is a big function. It may not be possible to break it up into smaller ones, but if it is, the smaller ones would (almost certainly) have made it easier to read.",
+      "range": {
+        "startLine": 36,
+        "startChar": 2,
+        "endLine": 36,
+        "endChar": 15
+      },
+      "revId": "c4e17a7c4239cae0213f90c7b55015b42b4c74c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ae5ffe4e_487ac65d",
+        "filename": "appengine/monorail/tracker/tracker_views.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2017-05-24T21:58:54Z",
+      "side": 1,
+      "message": "Yep.  If we get some time, we should make a list of the top 10 worst coding style problems in Monorail and then set an OKR to clean them up.  I agree that this method is long, but at least it is pretty straightforward, so I am not sure that it would be in the top 10.",
+      "parentUuid": "e0e94f69_71d20643",
       "range": {
         "startLine": 36,
         "startChar": 2,
