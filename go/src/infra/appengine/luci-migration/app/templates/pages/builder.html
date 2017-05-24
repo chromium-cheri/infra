@@ -47,12 +47,15 @@ that can be found in the LICENSE file. -->
     {{else}}
       <div>
         Status: <span class="label label-{{.StatusClassSuffix}}">{{.Builder.Migration.Status}}</span>
+        as of {{.Builder.Migration.AnalysisTime}}
       </div>
       <div>
-        Estimated LUCI Correctness: <span>{{.Builder.Migration.Correctness | percent}}%</span>
+        Estimated LUCI Correctness:
+        {{.Builder.Migration.Correctness | percent}}%
+        with {{.Builder.Migration.CorrectnessConfidence | percent}}% confidence
       </div>
       <div>
-        LUCI Speed: <span>{{.Builder.Migration.Speed | percent}}%</span>
+        LUCI Speed: {{.Builder.Migration.Speed | percent}}%
       </div>
 
       <h2>Details</h2>

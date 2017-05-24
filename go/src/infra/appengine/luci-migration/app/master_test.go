@@ -118,8 +118,8 @@ func TestMaster(t *testing.T) {
 						Name: "chromium_presubmit",
 					},
 					{
-						Name:        "linux_chromium_asan_rel_ng",
-						StatusKnown: true,
+						Name:       "linux_chromium_asan_rel_ng",
+						ShowScores: true,
 						Migration: storage.BuilderMigration{
 							Status:      storage.StatusLUCINotWAI,
 							Correctness: 0.9,
@@ -127,8 +127,8 @@ func TestMaster(t *testing.T) {
 						},
 					},
 					{
-						Name:        "linux_chromium_rel_ng",
-						StatusKnown: true,
+						Name:       "linux_chromium_rel_ng",
+						ShowScores: true,
 						Migration: storage.BuilderMigration{
 							Status:      storage.StatusMigrated,
 							Correctness: 1,

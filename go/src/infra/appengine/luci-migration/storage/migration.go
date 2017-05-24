@@ -7,6 +7,8 @@ package storage
 import (
 	"fmt"
 
+	"time"
+
 	"github.com/luci/gae/service/datastore"
 )
 
@@ -19,9 +21,11 @@ import (
 // It does not answer *why* it is incorrect/slow.
 // For such lower level details, see BuilderMigrationDetails entity.
 type BuilderMigration struct {
-	Status      MigrationStatus
-	Correctness float64 // 1 means correct. <1 means incorrect
-	Speed       float64 // 1 means as fast. <1 means slower. >1 means faster.
+	AnalysisTime          time.Time // when migrated was evaluated
+	Status                MigrationStatus
+	Correctness           float64 // 1 means correct. <1 means incorrect
+	CorrectnessConfidence float64 // 1 means confident. <1 means less confident.
+	Speed                 float64 // 1 means as fast. <1 means slower. >1 means faster.
 }
 
 // MigrationStatus describes a status of a builder migration at the highest
@@ -37,9 +41,15 @@ const (
 	StatusLUCINotWAI
 	// StatusLUCIWAI means the LUCI builder is correct and fast enough.
 	StatusLUCIWAI
-	// StatusMigrated means the builder has transitioned to LUCI.
-	StatusMigrated = 10 // use 10 in case we add more states in between
+	// StatusInsufficientData means there was not enough data to compare
+	// Buildbot and LUCI.
+	StatusInsufficientData
+
 	// update String() when adding new values.
+
+	// StatusMigrated means the builder has transitioned to LUCI.
+	StatusMigrated = 100
+	// StatusMigrated must be the last one. Do not add new values after this.
 )
 
 // String returns a short human-consumable description of the status.
@@ -56,6 +66,9 @@ func (s MigrationStatus) String() string {
 
 	case StatusMigrated:
 		return "Migrated"
+
+	case StatusInsufficientData:
+		return "Not enough data to analyze"
 
 	default:
 		panic(fmt.Errorf("invalid migration status %d", s))

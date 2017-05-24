@@ -21,7 +21,7 @@ that can be found in the LICENSE file. -->
           <tr>
             <td>Builder</td>
             <td>Migration Status</td>
-            <td>Estimated LUCI Correctness</td>
+            <td>LUCI Correctness</td>
             <td>LUCI Speed</td>
           </tr>
         </thead>
@@ -32,8 +32,13 @@ that can be found in the LICENSE file. -->
               <a href="builders/{{.Name}}">{{.Name}}</a>
             </td>
             <td>{{.Migration.Status}}</td>
-            <td>{{if .StatusKnown}}{{.Migration.Correctness | percent}}%{{end}}</td>
-            <td>{{if .StatusKnown}}{{.Migration.Speed | percent}}%{{end}}</td>
+            <td>
+      {{if .ShowScores}}
+              {{.Migration.Correctness | percent}}%
+              ({{.Migration.CorrectnessConfidence | percent}}% confidence)
+      {{end}}
+            </td>
+            <td>{{if .ShowScores}}{{.Migration.Speed | percent}}%{{end}}</td>
           </tr>
     {{end}}
         </tbody>

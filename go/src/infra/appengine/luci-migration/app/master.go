@@ -25,9 +25,9 @@ type masterViewModel struct {
 }
 
 type masterBuilderViewModel struct {
-	Name        string
-	StatusKnown bool
-	Migration   storage.BuilderMigration
+	Name       string
+	ShowScores bool
+	Migration  storage.BuilderMigration
 }
 
 func handleMasterPage(c *router.Context) error {
@@ -96,9 +96,9 @@ func masterPage(c context.Context, master string) (*masterViewModel, error) {
 		}
 
 		model.Builders = append(model.Builders, masterBuilderViewModel{
-			Name:        b.ID.Builder,
-			StatusKnown: b.Migration.Status != storage.StatusUnknown,
-			Migration:   b.Migration,
+			Name:       b.ID.Builder,
+			ShowScores: b.Migration.Status != storage.StatusUnknown && b.Migration.Status != storage.StatusInsufficientData,
+			Migration:  b.Migration,
 		})
 	}
 	return model, nil
