@@ -1,0 +1,62 @@
+package analysis
+
+import "html/template"
+
+// tmplDetails is an HTML template that consumes a comparison struct and
+// produces the HTML report of analysis, which will be displayed on a builder
+// page.
+var tmplDetails = template.Must(template.New("").Parse(`
+{{define "buildResults"}}
+  {{range $index, $b := .}}
+    {{if gt $index 0}}, {{end -}}
+<a href="{{$b.Url}}">{{$b.Result}}</a>
+  {{end}}
+{{end}}
+
+{{define "groups"}}
+<ol>
+  {{range .}}
+  <li>
+    <p>Build set for
+      {{if .SetURL -}}
+        <a href="{{.SetURL}}">{{.SetName}}</a>
+      {{- else -}}
+        {{.SetName}}
+      {{- end}}
+    <p>
+    <p>Buildbot: {{template "buildResults" .Buildbot}}</p>
+    <p>LUCI: {{template "buildResults" .LUCI}}</p>
+  </li>
+  {{end}}
+</ol>
+
+{{end}}
+
+<ul>
+  <li>Analysis time: {{.AnalysisTime}}</li>
+  <li>Status: {{.Status}}</li>
+  <li>Status reason: {{.StatusReason}}</li>
+  <li>Analyzed patchsets: {{.TotalGroups}}</li>
+  <li>
+    <strong>Correctness</strong>:
+    {{len .FalseFailures}} patchsets with false failures,
+    {{len .FalseSuccesses}} patchsets false successes.
+  </li>
+  <li>
+    <strong>Speed</strong>:
+    LUCI avg time delta is
+    <span style="{{if gt .AvgTimeDelta 0}}red{{else}}green{{end}}">
+      {{.AvgTimeDelta}}</span>.
+  </li>
+</ul>
+
+{{if .FalseFailures}}
+<h3>False failures on LUCI</h3>
+{{template "groups" .FalseFailures}}
+{{end}}
+
+{{if .FalseSuccesses}}
+<h3>False successes on LUCI</h3>
+{{template "groups" .FalseSuccesses}}
+{{end}}
+`))

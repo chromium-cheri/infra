@@ -118,12 +118,12 @@ func TestBuilder(t *testing.T) {
 			model, err := handle(c)
 			So(err, ShouldBeNil)
 			So(model, ShouldResemble, &builderViewModel{
-				Builder:                  builder,
-				StatusKnown:              true,
-				StatusClassSuffix:        "danger",
-				CorrectnessPercentage:    90,
-				SpeedPercentage:          110,
-				MostRecentAnalysisReport: "almost",
+				Builder:               builder,
+				StatusKnown:           true,
+				StatusClassSuffix:     "danger",
+				CorrectnessPercentage: 90,
+				SpeedPercentage:       110,
+				Details:               "almost",
 			})
 		})
 	})

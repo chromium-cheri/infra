@@ -22,13 +22,13 @@ import (
 const internalAccessGroup = "luci-migration-internal-access"
 
 type builderViewModel struct {
-	Builder *storage.Builder
+	Builder               *storage.Builder
 
-	StatusKnown              bool
-	StatusClassSuffix        string // Bootstrap label class suffix
-	CorrectnessPercentage    int
-	SpeedPercentage          int
-	MostRecentAnalysisReport template.HTML
+	StatusKnown           bool
+	StatusClassSuffix     string // Bootstrap label class suffix
+	CorrectnessPercentage int
+	SpeedPercentage       int
+	Details               template.HTML
 }
 
 func handleBuilderPage(c *router.Context) error {
@@ -84,7 +84,7 @@ func builderPage(c context.Context, id storage.BuilderID) (*builderViewModel, er
 		}
 
 	case nil:
-		model.MostRecentAnalysisReport = template.HTML(migrationDetails.TrustedHTML)
+		model.Details = template.HTML(migrationDetails.TrustedHTML)
 
 	default:
 		return nil, err
@@ -100,7 +100,7 @@ func builderPage(c context.Context, id storage.BuilderID) (*builderViewModel, er
 	}
 
 	mig := model.Builder.Migration
-	model.StatusKnown = mig.Status != storage.StatusUnknown && model.MostRecentAnalysisReport != ""
+	model.StatusKnown = mig.Status != storage.StatusUnknown && model.Details != ""
 	if model.StatusKnown {
 		model.StatusClassSuffix = migrationStatusLabelClassSuffix(mig.Status)
 		model.CorrectnessPercentage = int(100 * mig.Correctness)

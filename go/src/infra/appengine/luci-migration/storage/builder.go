@@ -72,6 +72,18 @@ func (b *BuilderID) String() string {
 	return b.Master + string(builderIDSep) + b.Builder
 }
 
+// Parses a builder ID from s, opposite to String().
+func (b *BuilderID) Parse(str string) error {
+	sep := strings.IndexRune(str, builderIDSep)
+	if sep == -1 {
+		return errors.Reason("no colon in %(id)q").D("id", str).Err()
+	}
+
+	b.Master = str[:sep]
+	b.Builder = str[sep+1:]
+	return nil
+}
+
 // ToProperty implements PropertyConverter.
 func (b *BuilderID) ToProperty() (datastore.Property, error) {
 	return datastore.MkProperty(b.String()), nil
@@ -83,13 +95,5 @@ func (b *BuilderID) FromProperty(p datastore.Property) error {
 	if !ok {
 		return fmt.Errorf("not a string")
 	}
-
-	sep := strings.IndexRune(str, builderIDSep)
-	if sep == -1 {
-		return errors.Reason("no colon in %(id)q").D("id", str).Err()
-	}
-
-	b.Master = str[:sep]
-	b.Builder = str[sep+1:]
-	return nil
+	return b.Parse(str)
 }
