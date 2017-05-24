@@ -1,0 +1,86 @@
+/// Copyright 2017 The LUCI Authors. All rights reserved.
+// Use of this source code is governed under the Apache License, Version 2.0
+// that can be found in the LICENSE file.
+
+package analysis
+
+import (
+	"fmt"
+	"time"
+
+	"infra/appengine/luci-migration/bbutil"
+	"infra/appengine/luci-migration/storage"
+)
+
+// This file is the heart of this package.
+// We anticipate this code to get smarter as we discover new patterns of flakes.
+
+// comparison is a result of comparison of LUCI and Buildbot tryjobs.
+// It is produced by compare and consumed by tmplDetails.
+type comparison struct {
+	storage.BuilderMigration
+	StatusReason         string
+	TotalGroups          int
+	FalseFailures        []*group
+	FalseSuccesses       []*group
+	AvgTimeDelta         time.Duration // Average overhead of LUCI across patchsets.
+	MinBuildCreationDate time.Time
+}
+
+// compare compares Buildbot and LUCI builds within groups.
+// Assumes groups are trustworthy.
+func compare(groups []*group) *comparison {
+	if len(groups) == 0 {
+		panic("no groups")
+	}
+	comp := &comparison{
+		BuilderMigration: storage.BuilderMigration{AnalysisTime: time.Now().UTC()},
+		TotalGroups:      len(groups),
+	}
+
+	buildbotBuilds := 0
+	avgBuildbotTimeSecs := 0.0
+	for _, g := range groups {
+		if luciSuccess := g.LUCI.success(); luciSuccess != g.Buildbot.success() {
+			if luciSuccess {
+				comp.FalseSuccesses = append(comp.FalseSuccesses, g)
+			} else {
+				comp.FalseFailures = append(comp.FalseFailures, g)
+			}
+		}
+
+		comp.AvgTimeDelta += g.LUCI.avgDuration() - g.Buildbot.avgDuration()
+
+		buildbotBuilds += len(g.Buildbot)
+		for _, b := range g.Buildbot {
+			avgBuildbotTimeSecs += bbutil.Duration(b).Seconds()
+		}
+	}
+
+	badGroups := len(comp.FalseSuccesses) + len(comp.FalseFailures)
+	comp.Correctness = 1.0 - float64(badGroups)/float64(comp.TotalGroups)
+
+	avgBuildbotTimeSecs /= float64(buildbotBuilds)
+	comp.AvgTimeDelta /= time.Duration(comp.TotalGroups)
+	buildbotSpeed := 1.0 / avgBuildbotTimeSecs
+	luciSpeed := 1.0 / (avgBuildbotTimeSecs + comp.AvgTimeDelta.Seconds())
+	comp.Speed = luciSpeed / buildbotSpeed
+
+	switch {
+	case comp.Correctness >= 1.0 && comp.Speed >= 1.0:
+		comp.Status = storage.StatusLUCIWAI
+		comp.StatusReason = "Correct and fast enough"
+	case comp.Correctness < 1.0 && comp.Speed < 1.0:
+		comp.Status = storage.StatusLUCINotWAI
+		comp.StatusReason = "Incorrect and too slow"
+	case comp.Correctness < 1.0:
+		comp.Status = storage.StatusLUCINotWAI
+		comp.StatusReason = "Incorrect"
+	case comp.Speed < 1.0:
+		comp.Status = storage.StatusLUCINotWAI
+		comp.StatusReason = "Too slow"
+	default:
+		panic(fmt.Sprintf("impossible. correctness %f, speed %f", comp.Correctness, comp.Speed))
+	}
+	return comp
+}
