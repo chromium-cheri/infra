@@ -96,6 +96,30 @@
     },
     {
       "key": {
+        "uuid": "0f1b167b_4395b69a",
+        "filename": "go/src/infra/tools/kitchen/cookflags/flags.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-05-24T01:00:49Z",
+      "side": 1,
+      "message": "Maybe omitempty the debug properties then? Users don\u0027t need to see them.\n\nOr w/e, don\u0027t care mch.",
+      "parentUuid": "c1e5e501_18e09283",
+      "range": {
+        "startLine": 15,
+        "startChar": 5,
+        "endLine": 15,
+        "endChar": 15
+      },
+      "revId": "e0f5cadf37f41cc78c2a44ac7a05866e30aadd5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "51ece021_16cd5179",
         "filename": "go/src/infra/tools/kitchen/cookflags/logdog_flags.go",
         "patchSetId": 4
@@ -187,6 +211,30 @@
       "revId": "e0f5cadf37f41cc78c2a44ac7a05866e30aadd5f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "643cfa8a_3fce3b66",
+        "filename": "go/src/infra/tools/kitchen/cookflags/property_flag.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-05-24T01:00:49Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "c513a21f_3e8bdfa3",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 0
+      },
+      "revId": "e0f5cadf37f41cc78c2a44ac7a05866e30aadd5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
