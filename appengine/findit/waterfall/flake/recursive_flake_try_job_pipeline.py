@@ -62,6 +62,7 @@ def UpdateAnalysisUponCompletion(
   else:
     flake_analysis.last_attempted_swarming_task_id = None
     flake_analysis.last_attempted_revision = None
+    flake_analysis.runtime_data_points = []
     if culprit:
       flake_analysis.culprit = culprit
       flake_analysis.result_status = result_status.FOUND_UNTRIAGED
@@ -214,15 +215,9 @@ def _GetNormalizedTryJobDataPoints(analysis):
         to trigger next. A normalized data point has only pass_rate and
         run_point_number.
   """
-  all_data_points = analysis.data_points
-
   # Include the suspected build itself first, which already has a result.
   data_points = [analysis.GetDataPointOfSuspectedBuild()]
-
-  for i in range(0, len(all_data_points)):
-    if all_data_points[i].try_job_url:
-      data_points.append(all_data_points[i])
-
+  data_points.extend(analysis.runtime_data_points)
   return _NormalizeDataPoints(data_points)
 
 
@@ -259,19 +254,14 @@ class NextCommitPositionPipeline(BasePipeline):
       return
 
     suspected_build_data_point = flake_analysis.GetDataPointOfSuspectedBuild()
-
-    # Because there are hard lower and upper bounds, only the data points
-    # involved in try jobs should be considered when determining the next
-    # commit position to test.
-    try_job_data_points = _GetNormalizedTryJobDataPoints(flake_analysis)
     algorithm_settings = flake_analysis.algorithm_parameters.get(
         'try_job_rerun', {})
 
     # Figure out what commit position to trigger the next try job on, if any.
+    data_points = _GetNormalizedTryJobDataPoints(flake_analysis)
     next_commit_position, suspected_commit_position, _ = (
         lookback_algorithm.GetNextRunPointNumber(
-            try_job_data_points, algorithm_settings,
-            lower_boundary_commit_position))
+            data_points, algorithm_settings, lower_boundary_commit_position))
 
     if suspected_commit_position is not None:  # Finished.
       confidence_score = confidence.SteppinessForCommitPosition(
