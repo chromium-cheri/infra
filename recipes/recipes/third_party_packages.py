@@ -82,7 +82,6 @@ class SupportPrefix(object):
     'infra/third_party/source/termcap': 'version:1.3.1',
     'infra/third_party/source/zlib': 'version:1.2.11',
     'infra/third_party/source/curl': 'version:7.54.0',
-    'infra/third_party/cacert': 'date:2017-01-18',
   }
 
   def __init__(self, base):
@@ -148,7 +147,7 @@ class SupportPrefix(object):
       api.step('configure', [
         './Configure',
         '--prefix=%s' % (self.prefix,),
-        'no-shared',
+        'shared',
         target,
       ])
       api.step('make', ['make'])
@@ -199,9 +198,6 @@ class SupportPrefix(object):
   def ensure_autoconf(self, api):
     return self._generic_build(api, 'autoconf')
 
-  def ensure_cacert(self, api):
-    return self._ensure_sources(api).join('cacert.pem')
-
 
 @recipe_api.composite_step
 def PackagePythonForUnix(api, support):
@@ -246,12 +242,15 @@ def PackagePythonForUnix(api, support):
       '--with-system-ffi'
     ]
 
+    static_ssl = False
     if api.platform.is_mac:
       support.update_mac_autoconf(configure_env)
 
-      # Mac Python installations use 2-byte Unicode.
       configure_flags += [
+          # Mac Python installations use 2-byte Unicode.
           '--enable-unicode=ucs2',
+
+          # Flags gathered from stock Python installation.
           '--with-threads',
           '--enable-toolbox-glue',
       ]
@@ -273,6 +272,10 @@ def PackagePythonForUnix(api, support):
         '--with-dbmliborder=bdb:gdbm',
       ]
 
+      # On Linux, we will statically compile OpenSSL into the binary, since we
+      # want to be generally system/library agnostic.
+      static_ssl = True
+
     # Edit the modules configuration to statically compile all Python modules.
     #
     # We do this by identifying the line '#*shared*' in "/Modules/Setup.dist"
@@ -280,15 +283,18 @@ def PackagePythonForUnix(api, support):
     setup_local_content = [
       '*static*',
       'SP=%s' % (support.prefix,),
-      '_hashlib _hashopenssl.c -I$(SP)/include -I$(SP)/include/openssl '
-          '$(SP)/lib/libssl.a $(SP)/lib/libcrypto.a',
-      '_ssl _ssl.c -DUSE_SSL -I$(SP)/include -I$(SP)/include/openssl '
-          '$(SP)/lib/libssl.a $(SP)/lib/libcrypto.a',
       'binascii binascii.c -I$(SP)/include $(SP)/lib/libz.a',
       'zlib zlibmodule.c -I$(SP)/include $(SP)/lib/libz.a',
       'readline readline.c -I$(SP)/include '
           '$(SP)/lib/libreadline.a $(SP)/lib/libtermcap.a',
     ]
+    if static_ssl:
+      setup_local_content += [
+        '_hashlib _hashopenssl.c -I$(SP)/include -I$(SP)/include/openssl '
+            '$(SP)/lib/libssl.a $(SP)/lib/libcrypto.a',
+        '_ssl _ssl.c -DUSE_SSL -I$(SP)/include -I$(SP)/include/openssl '
+            '$(SP)/lib/libssl.a $(SP)/lib/libcrypto.a',
+      ]
 
     setup_local = api.context.cwd.join('Modules', 'Setup.local')
     api.shutil.write(
@@ -306,18 +312,32 @@ def PackagePythonForUnix(api, support):
     # Build Python.
     api.step('make', ['make', 'install'])
 
-    # Install "cacert.pem".
+    # Augment the Python installation.
     python_libdir = target_dir.join('lib', 'python2.7')
-    api.shutil.copy(
-        'install cacert.pem',
-        support.ensure_cacert(api),
-        python_libdir.join('cacert.pem'))
-
-    # Install "usercustomize.py".
     api.shutil.copy(
         'install usercustomize.py',
         api.resource('python_usercustomize.py'),
         python_libdir.join('usercustomize.py'))
+
+    if static_ssl:
+      with api.step.nest('provision SSL'):
+        # Read / augment / write the "ssl.py" module to implement custom SSL
+        # certificate loading logic.
+        #
+        # We do this here instead of "usercustomize.py" because the latter isn't
+        # propagated when a VirtualEnv is cut.
+        ssl_py = python_libdir.join('ssl.py')
+        ssl_py_content = api.shutil.read(
+            'read ssl.py',
+            ssl_py)
+        ssl_py_content += '\n' + api.shutil.read(
+            'read ssl.py addendum',
+            api.resource('python_ssl_suffix.py'),
+        )
+        api.shutil.write(
+            'write ssl.py',
+            ssl_py,
+            ssl_py_content)
 
   base_env = {}
   if api.platform.is_mac:
