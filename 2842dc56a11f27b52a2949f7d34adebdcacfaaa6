@@ -52,6 +52,24 @@
       "revId": "2842dc56a11f27b52a2949f7d34adebdcacfaaa6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5a447d89_279b2702",
+        "filename": "doc/users/services/buildbot/builders.pyl.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1003232
+      },
+      "writtenOn": "2017-05-25T18:53:48Z",
+      "side": 1,
+      "message": "I think I decided it wasn\u0027t actually useful, but I will take another look. I did get rid of \u0027bot_data\u0027 and inlined the values into the parent dict, so that might be part of the reasoning.",
+      "parentUuid": "48f2fed8_6cdaf689",
+      "revId": "2842dc56a11f27b52a2949f7d34adebdcacfaaa6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
