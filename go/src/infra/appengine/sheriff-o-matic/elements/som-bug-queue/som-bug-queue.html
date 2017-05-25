@@ -121,6 +121,8 @@
               <template is="dom-if" if="[[_validPriority(bucket.priority)]]">
                 (Pri-[[bucket.priority]])
               </template>
+	      <p style="font-size:12px" target="_blank" title="[[bug.updated]]" class="updated">Last update: [[bug.updated]]</p>
+	     
             </div>
           </template>
         </iron-collapse>
