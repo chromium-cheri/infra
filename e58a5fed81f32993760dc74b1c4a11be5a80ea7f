@@ -97,6 +97,30 @@
     },
     {
       "key": {
+        "uuid": "fa73ba91_3f0b2045",
+        "filename": "appengine/findit/infra_api_clients/codereview/gerrit.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-05-25T20:01:41Z",
+      "side": 1,
+      "message": "Isn\u0027t it possible/equivalent to move the try/catch/finally out of the for loop?",
+      "parentUuid": "5d69a95a_ac397be3",
+      "range": {
+        "startLine": 107,
+        "startChar": 8,
+        "endLine": 107,
+        "endChar": 44
+      },
+      "revId": "e58a5fed81f32993760dc74b1c4a11be5a80ea7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4c941cac_ed2161b0",
         "filename": "appengine/findit/infra_api_clients/codereview/gerrit.py",
         "patchSetId": 1
