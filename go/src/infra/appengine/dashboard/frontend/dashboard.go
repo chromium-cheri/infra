@@ -113,7 +113,6 @@ func dashboard(ctx *router.Context) {
 	}
 	upto := r.Form.Get("upto")
 	lastDate := time.Now()
-	var newerDate int64
 	if upto != "" {
 		unixInt, err := strconv.ParseInt(upto, 10, 64)
 		if err != nil {
@@ -123,10 +122,7 @@ func dashboard(ctx *router.Context) {
 			return
 		}
 		dateFromParams := time.Unix(unixInt, 0)
-		if !dateEqual(lastDate, dateFromParams) {
-			lastDate = dateFromParams
-			newerDate = lastDate.AddDate(0, 0, 7).Unix()
-		}
+		lastDate = dateFromParams
 	}
 
 	dates := []time.Time{}
@@ -134,7 +130,8 @@ func dashboard(ctx *router.Context) {
 		dates = append(dates, lastDate.AddDate(0, 0, -i))
 	}
 
-	sla, nonSLA, err := createServicesPageData(c, dates[0], lastDate)
+	firstDateCusion := dates[0].AddDate(0, 0, -1)
+	sla, nonSLA, err := createServicesPageData(c, firstDateCusion, lastDate)
 	if err != nil {
 		http.Error(w, "failed to create Services page data, see logs",
 			http.StatusInternalServerError)
@@ -145,7 +142,6 @@ func dashboard(ctx *router.Context) {
 		"ChopsServices":  sla,
 		"NonSLAServices": nonSLA,
 		"Dates":          dates,
-		"OlderDate":      dates[0].AddDate(0, 0, -1).Unix(),
-		"NewerDate":      newerDate,
+		"LastDate":       dates[6],
 	})
 }
