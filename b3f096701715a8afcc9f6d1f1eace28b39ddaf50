@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ad6d60d2_6c8c013b",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/elements/som-bug-queue/som-bug-queue.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2017-05-25T14:48:48Z",
+      "side": 1,
+      "message": "In every language besides Go, please use spaces instead of tabs (two space chars per tab stop). This is just a style nit.",
+      "revId": "b3f096701715a8afcc9f6d1f1eace28b39ddaf50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e15b7c40_64cf9b68",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/elements/som-bug-queue/som-bug-queue.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2017-05-25T14:48:48Z",
+      "side": 1,
+      "message": "Please add a new CSS rule for .updated { ... } that has this font-size property and remove the inline style. Inline styles are harder to maintain in the long run.",
+      "range": {
+        "startLine": 124,
+        "startChar": 17,
+        "endLine": 124,
+        "endChar": 31
+      },
+      "revId": "b3f096701715a8afcc9f6d1f1eace28b39ddaf50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "41e38e15_ffd60d03",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/elements/som-bug-queue/som-bug-queue.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2017-05-25T14:48:48Z",
+      "side": 1,
+      "message": "remove trailing white space",
+      "revId": "b3f096701715a8afcc9f6d1f1eace28b39ddaf50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c7054968_d71dcfe4",
+        "filename": "go/src/infra/monorail/monorail.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2017-05-25T14:48:48Z",
+      "side": 1,
+      "message": "Please add a comment about what this field is. Feel free to copy text from the API doc.",
+      "revId": "b3f096701715a8afcc9f6d1f1eace28b39ddaf50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
