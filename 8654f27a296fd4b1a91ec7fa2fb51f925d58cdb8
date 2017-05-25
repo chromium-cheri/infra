@@ -22,6 +22,30 @@
       "revId": "8654f27a296fd4b1a91ec7fa2fb51f925d58cdb8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bdd2ce42_a618b8bd",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2017-05-25T13:36:08Z",
+      "side": 1,
+      "message": "Because it doesn\u0027t mean anything; \"linux\" is the kernel but all tasks care about the distro it is running on. ChromeOS is as much \"linux\" as Raspbian as CoreOS.",
+      "parentUuid": "33ae7801_6b188d5c",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 27
+      },
+      "revId": "8654f27a296fd4b1a91ec7fa2fb51f925d58cdb8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
