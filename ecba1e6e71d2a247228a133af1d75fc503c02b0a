@@ -105,6 +105,30 @@
       "revId": "ecba1e6e71d2a247228a133af1d75fc503c02b0a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b29d54cf_099d3699",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/elements/som-tree-status/som-tree-status.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2017-05-25T19:12:15Z",
+      "side": 1,
+      "message": "Thanks!",
+      "parentUuid": "b4fe0be4_323d5065",
+      "range": {
+        "startLine": 30,
+        "startChar": 11,
+        "endLine": 30,
+        "endChar": 19
+      },
+      "revId": "ecba1e6e71d2a247228a133af1d75fc503c02b0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
