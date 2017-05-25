@@ -64,6 +64,9 @@ class Gerrit(codereview.CodeReview):
     return 'https://%s/q/%s' % (self._server_hostname, change_id)
 
   def PostMessage(self, change_id, message):
+    if not message:
+      # No need to post message, no failure.
+      return True
     parts = ['changes', change_id, 'revisions', 'current', 'review']
     result = self._Post(parts, body={'message': message})
     return result is not None  # A successful post will return an empty dict.
@@ -77,7 +80,6 @@ class Gerrit(codereview.CodeReview):
       return None
 
   def AddReviewers(self, change_id, reviewers, message=None):
-    assert reviewers
     current_reviewers = self.GetClDetails(change_id).reviewers
     for reviewer in reviewers:
       # reviewer must be an email string.
@@ -101,8 +103,11 @@ class Gerrit(codereview.CodeReview):
                           '%s was added instead.' % (reviewer, change_id,
                                                      new_reviewer))
       except (TypeError, KeyError, IndexError):
+        # Post the message even if failed to add reviewers.
+        self.PostMessage(change_id, message)
         return False
-    return True
+
+    return self.PostMessage(change_id, message)
 
   def GetClDetails(self, change_id):
     # Create cl info based on the url.
