@@ -157,9 +157,43 @@ def _IsSwarmingTaskSufficientForCacheHit(
                                         analysis_status.COMPLETED]
 
 
+def _GetListOfNearbyBuildNumbers(
+    preferred_run_build_number, lower_bound_build_number,
+    upper_bound_build_number, maximum_threshold):
+  """Gets a list of numbers within range near preferred_run_build_number.
+
+  Args:
+    preferred_run_build_number (int): Assumed to be a positive number.
+    lower_bound_build_number (int): The smallest build number allowed, or None.
+    upper_bound_build_number (int): The largest build number allowed, or None.
+    maximum_threshold (int): A non-negative number for how far in either
+    direction to look.
+
+  Returns:
+    A list of nearby numbers within maximum_threshold before and after
+    preferred_run_build_number, ordered by closest to farthest. For example, if
+    preferred_run_build_number is 1000 and maximum_threshold is 2, return
+    [1000, 999, 1001, 998, 1002].
+  """
+  lower_bound = lower_bound_build_number or 0
+  upper_bound = (upper_bound_build_number if upper_bound_build_number
+                 is not None else float('inf'))
+  nearby_build_numbers = [preferred_run_build_number]
+
+  for i in range(1, maximum_threshold + 1):
+    if preferred_run_build_number - i >= lower_bound:
+      nearby_build_numbers.append(preferred_run_build_number - i)
+
+    if preferred_run_build_number + i <= upper_bound:
+      nearby_build_numbers.append(preferred_run_build_number + i)
+
+  return nearby_build_numbers
+
+
 def _GetBestBuildNumberToRun(
     master_name, builder_name, preferred_run_build_number, step_name, test_name,
-    step_size, number_of_iterations):
+    lower_bound_build_number, upper_bound_build_number, step_size,
+    number_of_iterations):
   """Finds the optimal nearby swarming task build number to use for a cache hit.
 
   Builds are searched back looking for something either already completed or in
@@ -171,7 +205,9 @@ def _GetBestBuildNumberToRun(
     master_name (str): The name of the master for this flake analysis.
     builder_name (str): The name of the builder for this flake analysis.
     preferred_run_build_number (int): The originally-requested build number to
-      run the swarming task on.
+        run the swarming task on.
+    lower_bound_build_number (int): The smallest build number to include.
+    upper_bound_build_number (int): The largest build number to include.
     step_name (str): The name of the step to run swarming on.
     test_name (str): The name of the test to run swarming on.
     step_size (int): The distance of the last preferred build number that was
@@ -186,7 +222,8 @@ def _GetBestBuildNumberToRun(
   """
   # Looks forward or backward up to half of step_size.
   possibly_cached_build_numbers = _GetListOfNearbyBuildNumbers(
-      preferred_run_build_number, step_size / 2)
+      preferred_run_build_number, lower_bound_build_number,
+      upper_bound_build_number, step_size / 2)
   candidate_build_number = None
   candidate_flake_swarming_task_status = None
 
@@ -215,33 +252,6 @@ def _GetBestBuildNumberToRun(
   # No cached build nearby deemed adequate could be found.
   return candidate_build_number or preferred_run_build_number
 
-
-def _GetListOfNearbyBuildNumbers(preferred_run_build_number, maximum_threshold):
-  """Gets a list of numbers within range near preferred_run_build_number.
-
-  Args:
-    preferred_run_build_number (int): Assumed to be a positive number.
-    maximum_threshold (int): A non-negative number for how far in either
-    direction to look.
-
-  Returns:
-    A list of nearby numbers within maximum_threshold before and after
-    preferred_run_build_number, ordered by closest to farthest. For example, if
-    preferred_run_build_number is 1000 and maximum_threshold is 2, return
-    [1000, 999, 1001, 998, 1002].
-  """
-  if maximum_threshold >= preferred_run_build_number:
-    # Build numbers are always assumed to start from 1, so don't include
-    # anything before that.
-    return range(1, preferred_run_build_number + maximum_threshold + 1)
-
-  nearby_build_numbers = [preferred_run_build_number]
-
-  for i in range(1, maximum_threshold + 1):
-    nearby_build_numbers.append(preferred_run_build_number - i)
-    nearby_build_numbers.append(preferred_run_build_number + i)
-
-  return nearby_build_numbers
 
 
 def _CanEstimateExecutionTimeFromReferenceSwarmingTask(swarming_task):
@@ -287,8 +297,9 @@ class RecursiveFlakePipeline(BasePipeline):
 
   def __init__(
       self, analysis_urlsafe_key, preferred_run_build_number,
-      step_metadata=None, manually_triggered=False,
-      use_nearby_neighbor=False, step_size=0, retries=0):
+      lower_bound_build_number, upper_bound_build_number, step_metadata=None,
+      manually_triggered=False, use_nearby_neighbor=False, step_size=0,
+      retries=0):
     """Pipeline to determine the regression range of a flaky test.
 
     Args:
@@ -311,7 +322,8 @@ class RecursiveFlakePipeline(BasePipeline):
       retries (int): Number of retries of this pipeline.
     """
     super(RecursiveFlakePipeline, self).__init__(
-        analysis_urlsafe_key, preferred_run_build_number, step_metadata,
+        analysis_urlsafe_key, preferred_run_build_number,
+        lower_bound_build_number, upper_bound_build_number, step_metadata,
         manually_triggered, use_nearby_neighbor, step_size, retries)
     self.analysis_urlsafe_key = ndb.Key(urlsafe=analysis_urlsafe_key)
     analysis = self.analysis_urlsafe_key.get()
@@ -319,6 +331,8 @@ class RecursiveFlakePipeline(BasePipeline):
     self.master_name = analysis.master_name
     self.builder_name = analysis.builder_name
     self.preferred_run_build_number = preferred_run_build_number
+    self.lower_bound_build_number = lower_bound_build_number
+    self.upper_bound_build_number = upper_bound_build_number
     self.triggering_build_number = analysis.build_number
     self.step_name = analysis.step_name
     self.test_name = analysis.test_name
@@ -380,6 +394,7 @@ class RecursiveFlakePipeline(BasePipeline):
 
   # Arguments number differs from overridden method - pylint: disable=W0221
   def run(self, analysis_urlsafe_key, preferred_run_build_number,
+          lower_bound_build_number, upper_bound_build_number,
           step_metadata=None, manually_triggered=False,
           use_nearby_neighbor=False, step_size=0, retries=0):
     """Pipeline to determine the regression range of a flaky test.
@@ -390,6 +405,8 @@ class RecursiveFlakePipeline(BasePipeline):
       preferred_run_build_number (int): The build number the check flake
           algorithm should perform a swarming rerun on, but may be overridden to
           use the results of a nearby neighbor if use_nearby_neighbor is True.
+      lower_bound_build_number (int): The earliest build number to check.
+      upper_bound_build_number (int): The latest build number to check.
       step_metadata (dict): Step_metadata for the test.
       manually_triggered (bool): True if the analysis is from manual request,
           like by a Chromium sheriff.
@@ -424,7 +441,8 @@ class RecursiveFlakePipeline(BasePipeline):
           self.step_name, iterations)
       actual_run_build_number = _GetBestBuildNumberToRun(
           self.master_name, self.builder_name, preferred_run_build_number,
-          self.step_name, self.test_name, step_size,
+          self.step_name, self.test_name, lower_bound_build_number,
+          upper_bound_build_number, step_size,
           iterations) if use_nearby_neighbor else preferred_run_build_number
 
       # Call trigger pipeline (flake style).
@@ -439,16 +457,20 @@ class RecursiveFlakePipeline(BasePipeline):
             self.test_name, analysis.version_number)
         yield NextBuildNumberPipeline(
             analysis.key.urlsafe(), actual_run_build_number,
+            lower_bound_build_number, upper_bound_build_number,
             step_metadata=step_metadata,
             use_nearby_neighbor=use_nearby_neighbor,
             manually_triggered=manually_triggered)
     else:
       retries += 1
+
       pipeline_job = RecursiveFlakePipeline(
-          analysis_urlsafe_key, preferred_run_build_number, step_metadata,
-          manually_triggered=manually_triggered,
+          analysis_urlsafe_key, preferred_run_build_number,
+          lower_bound_build_number, upper_bound_build_number,
+          step_metadata=step_metadata, manually_triggered=manually_triggered,
           use_nearby_neighbor=use_nearby_neighbor, step_size=step_size,
           retries=retries)
+
       # Disable attribute 'target' defined outside __init__ pylint warning,
       # because pipeline generates its own __init__ based on run function.
       pipeline_job.target = (  # pylint: disable=W0201
@@ -548,11 +570,27 @@ def _UpdateAnalysisAlgorithmParameters(analysis):
     analysis.put()
 
 
+def _GetEarliestBuildNumber(
+    lower_bound_build_number, triggering_build_number, algorithm_settings):
+  if lower_bound_build_number is not None:
+    return lower_bound_build_number
+
+  max_build_numbers_to_look_back = algorithm_settings.get(
+      'max_build_numbers_to_look_back', _DEFAULT_MAX_BUILD_NUMBERS)
+
+  return max(0, triggering_build_number - max_build_numbers_to_look_back)
+
+
+def _GetLatestBuildNumber(upper_bound_build_number, triggering_build_number):
+  return upper_bound_build_number or triggering_build_number
+
+
 class NextBuildNumberPipeline(BasePipeline):
 
   # Arguments number differs from overridden method - pylint: disable=W0221
   # Unused argument - pylint: disable=W0613
   def run(self, analysis_urlsafe_key, current_build_number,
+          lower_bound_build_number, upper_bound_build_number,
           step_metadata=None, use_nearby_neighbor=False,
           manually_triggered=False):
     # Get MasterFlakeAnalysis success list corresponding to parameters.
@@ -589,13 +627,13 @@ class NextBuildNumberPipeline(BasePipeline):
       _RemoveRerunBuildDataPoint(analysis, next_build_number)
       analysis.put()
 
-    max_build_numbers_to_look_back = algorithm_settings.get(
-        'max_build_numbers_to_look_back', _DEFAULT_MAX_BUILD_NUMBERS)
-    last_build_number = max(
-        0, triggering_build_number - max_build_numbers_to_look_back)
+    earliest_build_number = _GetEarliestBuildNumber(
+        lower_bound_build_number, triggering_build_number, algorithm_settings)
+    latest_build_number = _GetLatestBuildNumber(
+        upper_bound_build_number, triggering_build_number)
 
-    if ((next_build_number < last_build_number or
-         next_build_number >= triggering_build_number) and
+    if ((next_build_number < earliest_build_number or
+         next_build_number >= latest_build_number) and
         not iterations_to_rerun):  # Finished.
       build_confidence_score = None
       if suspected_build is not None:
@@ -664,9 +702,11 @@ class NextBuildNumberPipeline(BasePipeline):
 
     pipeline_job = RecursiveFlakePipeline(
         analysis_urlsafe_key, next_build_number,
+        lower_bound_build_number, upper_bound_build_number,
         step_metadata=step_metadata, manually_triggered=manually_triggered,
         use_nearby_neighbor=use_nearby_neighbor,
         step_size=(current_build_number - next_build_number))
+
     # Disable attribute 'target' defined outside __init__ pylint warning,
     # because pipeline generates its own __init__ based on run function.
     pipeline_job.target = (  # pylint: disable=W0201
