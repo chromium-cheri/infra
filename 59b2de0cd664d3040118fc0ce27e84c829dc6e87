@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e329d52f_6ef14488",
+        "filename": "go/src/infra/tools/kitchen/cookflags/cookmode.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-05-25T00:27:28Z",
+      "side": 1,
+      "message": "e",
+      "range": {
+        "startLine": 31,
+        "startChar": 19,
+        "endLine": 31,
+        "endChar": 20
+      },
+      "revId": "59b2de0cd664d3040118fc0ce27e84c829dc6e87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fab4c47d_40a21386",
+        "filename": "go/src/infra/tools/kitchen/cookflags/cookmode.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-05-25T00:27:28Z",
+      "side": 1,
+      "message": "e",
+      "range": {
+        "startLine": 42,
+        "startChar": 21,
+        "endLine": 42,
+        "endChar": 22
+      },
+      "revId": "59b2de0cd664d3040118fc0ce27e84c829dc6e87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8f88d22b_cf973dbc",
+        "filename": "go/src/infra/tools/kitchen/cookflags/property_flag.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-05-25T00:27:28Z",
+      "side": 1,
+      "message": "properties used to be marshaled with json.Number\nnow they are not\njson.Number was used to avoid conversion integers-\u003eodd floats when unmarshaling and then marshaling",
+      "revId": "59b2de0cd664d3040118fc0ce27e84c829dc6e87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
