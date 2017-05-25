@@ -25,6 +25,138 @@
     },
     {
       "key": {
+        "uuid": "c2a9e7d8_177a57e9",
+        "filename": "appengine/chromium_try_flakes/common/test/monorail_interface_test.py",
+        "patchSetId": 17
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-05-25T02:12:56Z",
+      "side": 1,
+      "message": "These are duplicated in several test classes. Please move them all into mocks.py and import that from tests.",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 24
+      },
+      "revId": "d866d08152738f40b1900eb8816e9eb94ae022a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "68e36095_19635017",
+        "filename": "appengine/chromium_try_flakes/common/test/monorail_interface_test.py",
+        "patchSetId": 17
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-05-25T02:12:56Z",
+      "side": 1,
+      "message": "Convert to mock.patch.stopall()",
+      "range": {
+        "startLine": 113,
+        "startChar": 4,
+        "endLine": 114,
+        "endChar": 20
+      },
+      "revId": "d866d08152738f40b1900eb8816e9eb94ae022a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "97ccacb1_af03a573",
+        "filename": "appengine/chromium_try_flakes/handlers/test/lemur_test_test.py",
+        "patchSetId": 17
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-05-25T02:12:56Z",
+      "side": 1,
+      "message": "Add a TODO comment before this: \"Considering using autospec to ensure that classes below clone the monorail API correctly\". It would be really nice to do, but I am not sure how to do it nicely atm and would rather have this CL landed than delayed by yet another refactoring.",
+      "revId": "d866d08152738f40b1900eb8816e9eb94ae022a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1743a9cc_96d595b1",
+        "filename": "appengine/chromium_try_flakes/handlers/test/lemur_test_test.py",
+        "patchSetId": 17
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-05-25T02:12:56Z",
+      "side": 1,
+      "message": "This should have many other fields such as master_name, builder_name, fail_build_id and others, shouldn\u0027t it? It\u0027s fine to leave them out, but please add a comment explaining why it is okay to do so or a TODO comment if you were planning to change this in future CLs. Same below.",
+      "range": {
+        "startLine": 122,
+        "startChar": 12,
+        "endLine": 122,
+        "endChar": 61
+      },
+      "revId": "d866d08152738f40b1900eb8816e9eb94ae022a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9268d73f_151708f6",
+        "filename": "appengine/chromium_try_flakes/handlers/test/lemur_test_test.py",
+        "patchSetId": 17
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-05-25T02:12:56Z",
+      "side": 1,
+      "message": "I am not sure why do you need to call 2 endpoints here. Shouldn\u0027t it be a single endpoint that will update cache and then proceed updating issues? Same below.",
+      "range": {
+        "startLine": 136,
+        "startChar": 6,
+        "endLine": 136,
+        "endChar": 38
+      },
+      "revId": "d866d08152738f40b1900eb8816e9eb94ae022a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3407f408_5022eac2",
+        "filename": "appengine/chromium_try_flakes/handlers/test/lemur_test_test.py",
+        "patchSetId": 17
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-05-25T02:12:56Z",
+      "side": 1,
+      "message": "Instead of doing this you can just specify ordering on the query above:\n\n  issues \u003d Issue.query().order(Issue.project).fetch()\n\nThen \u0027chromium\u0027 will always be the first one, since it\u0027s lexicographically smaller than \u0027webrtc\u0027.",
+      "range": {
+        "startLine": 209,
+        "startChar": 0,
+        "endLine": 210,
+        "endChar": 27
+      },
+      "revId": "d866d08152738f40b1900eb8816e9eb94ae022a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "67802979_576c5836",
         "filename": "appengine/chromium_try_flakes/handlers/test/update_issues_test.py",
         "patchSetId": 17
