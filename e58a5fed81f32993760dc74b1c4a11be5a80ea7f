@@ -117,6 +117,30 @@
       "revId": "e58a5fed81f32993760dc74b1c4a11be5a80ea7f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2777e03f_897b04af",
+        "filename": "appengine/findit/infra_api_clients/codereview/gerrit.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-05-25T19:51:25Z",
+      "side": 1,
+      "message": "SGTM, but stgao\u0027s suggestion sounds better. (handling in a finally clause)",
+      "parentUuid": "6c0489b8_c6702a98",
+      "range": {
+        "startLine": 110,
+        "startChar": 3,
+        "endLine": 110,
+        "endChar": 47
+      },
+      "revId": "e58a5fed81f32993760dc74b1c4a11be5a80ea7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
