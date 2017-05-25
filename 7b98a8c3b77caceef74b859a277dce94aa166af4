@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d4838e38_64a4892e",
+        "filename": "go/src/infra/tools/try-recipe/util.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-05-25T16:36:36Z",
+      "side": 1,
+      "message": "i think function should still accept a JobDefinition and prefer its .SwarmingTask.Properties.InputsRef.{IsolatedServer,Namespace} if any of them is there",
+      "revId": "7b98a8c3b77caceef74b859a277dce94aa166af4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
