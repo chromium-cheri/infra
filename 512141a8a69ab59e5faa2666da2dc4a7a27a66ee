@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "b6c4593b_0e15eeec",
+        "filename": "appengine/findit/waterfall/flake/recursive_flake_pipeline.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-05-25T23:19:05Z",
+      "side": 1,
+      "message": "How about:\n\nlower_bound \u003d max(lower_bound_build_number, preferred_run_build_number-maximum_threshold)\nupper_bound \u003d min(upper_bound_build_number, preferred_run_build_number+maximum_threshold)\n\nif upper_bound \u003c\u003d lower_bound:\n  return []",
+      "range": {
+        "startLine": 178,
+        "startChar": 0,
+        "endLine": 180,
+        "endChar": 47
+      },
+      "revId": "512141a8a69ab59e5faa2666da2dc4a7a27a66ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c25918f7_6e1762c4",
         "filename": "appengine/findit/waterfall/flake/recursive_flake_pipeline.py",
         "patchSetId": 2
@@ -42,6 +65,23 @@
         "endLine": 409,
         "endChar": 71
       },
+      "revId": "512141a8a69ab59e5faa2666da2dc4a7a27a66ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1b0cc9eb_692484e5",
+        "filename": "appengine/findit/waterfall/flake/recursive_flake_pipeline.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 581,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-05-25T23:19:05Z",
+      "side": 1,
+      "message": "if lower_bound_build_number \u003c triggering_build_number - max_build_numbers_to_look_back we can tighten the bound by returning triggering_build_number - max_build_numbers_to_look_back, right?\n\nSo how about \nlower_bound_build_number \u003d lower_bound_build_number or 0\nmax_build_numbers_to_look_back \u003d algorithm_settings.get(\n      \u0027max_build_numbers_to_look_back\u0027, _DEFAULT_MAX_BUILD_NUMBERS)\nreturn \nmax(0, triggering_build_number - max_build_numbers_to_look_back, lower_bound_build_number)",
       "revId": "512141a8a69ab59e5faa2666da2dc4a7a27a66ee",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
