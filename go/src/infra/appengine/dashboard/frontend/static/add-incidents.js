@@ -26,15 +26,32 @@
   const RIGHT_BORDER_LIMIT_PCNT = 100;
 
   // TODO(jojwang): Make pageData object follow js naming guidelines.
+
+  function filterIncidents(incidents, firstDate) {
+    let toDisplay = [];
+    incidents.forEach(incident => {
+      let cutOffDate = new Date(firstDate);
+      cutOffDate.setHours(0, 0, 0, 0);
+      if (incident['Open']) {
+	toDisplay.push(incident);
+      }
+      else if (new Date(incident['EndTime']) >= cutOffDate) {
+	toDisplay.push(incident);
+      }
+    });
+    return toDisplay;
+  }
+
   function addIncidents(pageData) {
     let dateStrings = pageData['Dates'].map((date) => {return fmtDate(date);});
+    let firstDate = pageData['Dates'][0];
     if (pageData['ChopsServices']) {
       setHeaderDates(document.querySelectorAll('.js-date'), dateStrings);
-      renderIncidents(pageData['ChopsServices'], dateStrings);
+      renderIncidents(pageData['ChopsServices'], dateStrings, firstDate);
     }
     if (pageData['NonSLAServices']) {
       setHeaderDates(document.querySelectorAll('.js-date-nonsla'), dateStrings);
-      renderIncidents(pageData['NonSLAServices'], dateStrings);
+      renderIncidents(pageData['NonSLAServices'], dateStrings, firstDate);
     }
   }
 
@@ -44,11 +61,12 @@
     });
   }
 
-  function renderIncidents(services, dateStrings) {
+  function renderIncidents(services, dateStrings, firstDate) {
     services.forEach((service) => {
       let serviceName = service['Service']['Name'];
       let noIssues = true;
-      service['Incidents'].forEach((incident) => {
+      let incidents = filterIncidents(service['Incidents'], firstDate);
+      incidents.forEach((incident) => {
 	if (incident['Open']) {
 	  noIssues = false;
 	  let statusCell = document.querySelector('.js-' + serviceName);
@@ -81,13 +99,14 @@
 	position = (position + time / 168) * 100;
       }
     });
+    if (position === 0) {position = 1;}
     return position;
   }
 
   function addIncident(incident, dateStrings) {
     let startPosition = getDatePosition(incident['StartTime'], dateStrings);
     let leftEndIcon;
-    if (!startPosition) {
+    if (startPosition === undefined) {
       startPosition = 0;
       leftEndIcon = createIcon(incident['Severity'], IconClass.CENTER);
     } else {
@@ -96,7 +115,7 @@
 
     let endPosition = getDatePosition(incident['EndTime'], dateStrings);
     let rightEndIcon;
-    if (!endPosition) {
+    if (endPosition === undefined) {
       endPosition = RIGHT_BORDER_LIMIT_PCNT;
       rightEndIcon = createIcon(incident['Severity'], IconClass.CENTER);
     } else {
