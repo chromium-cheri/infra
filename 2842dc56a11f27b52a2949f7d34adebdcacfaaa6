@@ -34,6 +34,24 @@
       "revId": "2842dc56a11f27b52a2949f7d34adebdcacfaaa6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "48f2fed8_6cdaf689",
+        "filename": "doc/users/services/buildbot/builders.pyl.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-05-25T17:59:33Z",
+      "side": 1,
+      "message": "FWIU it was not added in the implementation",
+      "parentUuid": "98e24a40_dfef8f08",
+      "revId": "2842dc56a11f27b52a2949f7d34adebdcacfaaa6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
