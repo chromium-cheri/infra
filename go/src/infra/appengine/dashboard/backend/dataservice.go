@@ -210,6 +210,7 @@ func GetAllServices(c context.Context) ([]Service, error) {
 		logging.Errorf(c, "error getting Service entities: %s", err)
 		return nil, err
 	}
+	logging.Infof(c, "services: %v", services)
 	return services, nil
 }
 
