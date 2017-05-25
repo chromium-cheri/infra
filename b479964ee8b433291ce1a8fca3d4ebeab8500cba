@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "77011e35_7d5f9f84",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1167775
+      },
+      "writtenOn": "2017-05-25T21:55:16Z",
+      "side": 1,
+      "message": "added bug number",
+      "parentUuid": "58df3d4e_f4bdcaef",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 4
+      },
+      "revId": "b479964ee8b433291ce1a8fca3d4ebeab8500cba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "83728f1c_58249c16",
         "filename": "go/src/infra/appengine/dashboard/frontend/dashboard.go",
         "patchSetId": 7
@@ -71,6 +95,54 @@
     },
     {
       "key": {
+        "uuid": "67f6b126_f06b5c3f",
+        "filename": "go/src/infra/appengine/dashboard/frontend/dashboard.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1167775
+      },
+      "writtenOn": "2017-05-25T21:55:16Z",
+      "side": 1,
+      "message": "edited to specify one calendar day.",
+      "parentUuid": "83728f1c_58249c16",
+      "range": {
+        "startLine": 126,
+        "startChar": 51,
+        "endLine": 126,
+        "endChar": 59
+      },
+      "revId": "b479964ee8b433291ce1a8fca3d4ebeab8500cba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "af18ccaf_5b0f87a5",
+        "filename": "go/src/infra/appengine/dashboard/frontend/dashboard.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1167775
+      },
+      "writtenOn": "2017-05-25T21:55:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0d83a363_6e533f74",
+      "range": {
+        "startLine": 126,
+        "startChar": 44,
+        "endLine": 126,
+        "endChar": 45
+      },
+      "revId": "b479964ee8b433291ce1a8fca3d4ebeab8500cba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7d93546d_e916dbaa",
         "filename": "go/src/infra/appengine/dashboard/frontend/static/add-incidents.js",
         "patchSetId": 7
@@ -91,6 +163,30 @@
       "revId": "b479964ee8b433291ce1a8fca3d4ebeab8500cba",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9fa35032_b6db8d4b",
+        "filename": "go/src/infra/appengine/dashboard/frontend/static/add-incidents.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1167775
+      },
+      "writtenOn": "2017-05-25T21:55:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7d93546d_e916dbaa",
+      "range": {
+        "startLine": 34,
+        "startChar": 9,
+        "endLine": 34,
+        "endChar": 70
+      },
+      "revId": "b479964ee8b433291ce1a8fca3d4ebeab8500cba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "8fe03e30_0ac8d765",
+        "filename": "go/src/infra/appengine/dashboard/frontend/static/add-incidents.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1167775
+      },
+      "writtenOn": "2017-05-25T21:55:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ffdb970f_5c2df6b7",
+      "range": {
+        "startLine": 124,
+        "startChar": 30,
+        "endLine": 124,
+        "endChar": 46
+      },
+      "revId": "b479964ee8b433291ce1a8fca3d4ebeab8500cba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8a5e710d_9cef6937",
         "filename": "go/src/infra/appengine/dashboard/frontend/static/add-nav.js",
         "patchSetId": 7
@@ -131,6 +251,24 @@
       "revId": "b479964ee8b433291ce1a8fca3d4ebeab8500cba",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3d2a8f63_fd69a174",
+        "filename": "go/src/infra/appengine/dashboard/frontend/static/add-nav.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1167775
+      },
+      "writtenOn": "2017-05-25T21:55:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8a5e710d_9cef6937",
+      "revId": "b479964ee8b433291ce1a8fca3d4ebeab8500cba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -154,6 +292,30 @@
       "revId": "b479964ee8b433291ce1a8fca3d4ebeab8500cba",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "22a72496_69d0b5e2",
+        "filename": "go/src/infra/appengine/dashboard/frontend/static/add-nav.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1167775
+      },
+      "writtenOn": "2017-05-25T21:55:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7d29dce2_0d4c49a6",
+      "range": {
+        "startLine": 35,
+        "startChar": 35,
+        "endLine": 35,
+        "endChar": 38
+      },
+      "revId": "b479964ee8b433291ce1a8fca3d4ebeab8500cba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
