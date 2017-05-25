@@ -1,0 +1,136 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c25918f7_6e1762c4",
+        "filename": "appengine/findit/waterfall/flake/recursive_flake_pipeline.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 401,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-05-25T18:48:54Z",
+      "side": 1,
+      "message": "Describe the behavior with the arguments you\u0027ve added. I\u0027m not sure how to use this method if I don\u0027t want to specify the regression range.",
+      "range": {
+        "startLine": 400,
+        "startChar": 7,
+        "endLine": 401,
+        "endChar": 0
+      },
+      "revId": "512141a8a69ab59e5faa2666da2dc4a7a27a66ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eb5365ae_6b12bd6b",
+        "filename": "appengine/findit/waterfall/flake/recursive_flake_pipeline.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 409,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-05-25T18:48:54Z",
+      "side": 1,
+      "message": "Specify that these can be none.",
+      "range": {
+        "startLine": 408,
+        "startChar": 6,
+        "endLine": 409,
+        "endChar": 71
+      },
+      "revId": "512141a8a69ab59e5faa2666da2dc4a7a27a66ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a210bb49_52530e3b",
+        "filename": "appengine/findit/waterfall/flake/recursive_flake_pipeline.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 593,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-05-25T18:48:54Z",
+      "side": 1,
+      "message": "Docstring for this method, document these parameters, and the different behavior with what you can pass. I\u0027d mention that you can pass in None for these, as it\u0027s not immediately obvious.",
+      "range": {
+        "startLine": 593,
+        "startChar": 10,
+        "endLine": 593,
+        "endChar": 61
+      },
+      "revId": "512141a8a69ab59e5faa2666da2dc4a7a27a66ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c38b4b0a_ec30d746",
+        "filename": "appengine/findit/waterfall/flake/recursive_flake_pipeline.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 636,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-05-25T18:48:54Z",
+      "side": 1,
+      "message": "Why are we including the earliest build number, but excluding the latest build number?",
+      "range": {
+        "startLine": 635,
+        "startChar": 3,
+        "endLine": 636,
+        "endChar": 54
+      },
+      "revId": "512141a8a69ab59e5faa2666da2dc4a7a27a66ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2884586d_6125ceb5",
+        "filename": "appengine/findit/waterfall/flake/recursive_flake_pipeline.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 702,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-05-25T18:48:54Z",
+      "side": 1,
+      "message": "This block is a massive failure case, refactor into a method.",
+      "range": {
+        "startLine": 635,
+        "startChar": 3,
+        "endLine": 702,
+        "endChar": 0
+      },
+      "revId": "512141a8a69ab59e5faa2666da2dc4a7a27a66ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ac244dab_51fb41b4",
+        "filename": "appengine/findit/waterfall/flake/test/recursive_flake_pipeline_test.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-05-25T18:48:54Z",
+      "side": 1,
+      "message": "Can you add a test where the pipeline uses the logic you added? Give a lower/upper bound, and assert that the RecursiveFlakePipeline has the builds you\u0027d expect.",
+      "revId": "512141a8a69ab59e5faa2666da2dc4a7a27a66ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
