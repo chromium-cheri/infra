@@ -22,8 +22,7 @@ import (
 
 	"google.golang.org/api/googleapi"
 
-	"github.com/luci/gae/service/info"
-	"github.com/luci/luci-go/appengine/memlock"
+	"github.com/luci/gae/service/memcache"
 	"github.com/luci/luci-go/common/api/buildbucket/buildbucket/v1"
 	"github.com/luci/luci-go/common/errors"
 	"github.com/luci/luci-go/common/logging"
@@ -96,19 +95,28 @@ func HandleNotification(c context.Context, build *Build, bbService *buildbucket.
 	// This build should be retried.
 
 	// Lock the build via memcache.
-	err := memlock.TryWithLock(c, "retry-build-"+build.ID, info.RequestID(c), func(c context.Context) error {
-		return retry(c, build, retryAttempt, origBuildID, bbService)
-	})
-	if err == memlock.ErrFailedToLock {
+	lock := memcache.NewItem(c, "retry-build-"+build.ID)
+	switch err := memcache.Add(c, lock); {
+	case err == memcache.ErrNotStored:
 		logging.Infof(c, "build %s is locked, letting go", build.ID)
 		return nil
+	case err != nil:
+		return errors.Annotate(err).Reason("could not lock on build %(id)s").D("id", build.ID).Err()
 	}
-	return err
+
+	logging.Infof(c, "retrying build %s", build.ID)
+	if err := retry(c, build, retryAttempt, origBuildID, bbService); err != nil {
+		if lockErr := memcache.Delete(c, lock.Key()); lockErr != nil {
+			// too bad. The analysis algorithm will ignore this patchset.
+			logging.WithError(lockErr).Errorf(c, "could not unlock build")
+		}
+		return err
+	}
+
+	return nil
 }
 
 func retry(c context.Context, build *Build, attempt int, origBuildID string, bb *buildbucket.Service) error {
-	logging.Infof(c, "retrying build %s", build.ID)
-
 	newBuild := &buildbucket.ApiPutRequestMessage{
 		Bucket:            build.Bucket,
 		ClientOperationId: "luci-migration-retry-" + build.ID,
