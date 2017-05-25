@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4c941cac_ed2161b0",
+        "filename": "appengine/findit/infra_api_clients/codereview/gerrit.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-05-25T00:31:14Z",
+      "side": 1,
+      "message": "We can remove the weird `if not message: return True` in PostMessage above, by changing this line to `return not message or self.PostMessage(change_id, message)`",
+      "range": {
+        "startLine": 110,
+        "startChar": 3,
+        "endLine": 110,
+        "endChar": 47
+      },
+      "revId": "e58a5fed81f32993760dc74b1c4a11be5a80ea7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
