@@ -22,6 +22,30 @@
       "revId": "a648bdc0be00364be002ca9790d1e64055dfa371",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f7b6b5f2_19229111",
+        "filename": "appengine/findit/util_scripts/remote_queries/revert_cls_individual_stats.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-05-25T17:54:56Z",
+      "side": 1,
+      "message": "For record: with the polymer migration, I tried to make a sample of using polymer to generate a table for a local page that could be opened in browser with \"file:///.../test.html\", but it turned out not working because of origin access control. So don\u0027t attempt to do that.",
+      "parentUuid": "9dd5ca33_72df7704",
+      "range": {
+        "startLine": 75,
+        "startChar": 6,
+        "endLine": 76,
+        "endChar": 12
+      },
+      "revId": "a648bdc0be00364be002ca9790d1e64055dfa371",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
