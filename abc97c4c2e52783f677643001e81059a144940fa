@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "6d4594a1_b76046fd",
+        "filename": "go/src/infra/tools/try-recipe/job.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2017-05-25T07:25:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e5053dd3_7584281b",
+      "revId": "abc97c4c2e52783f677643001e81059a144940fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5138356e_c88993b1",
         "filename": "go/src/infra/tools/try-recipe/job.json",
         "patchSetId": 2
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "6493638c_21ffda88",
+        "filename": "go/src/infra/tools/try-recipe/job.json",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2017-05-25T07:25:33Z",
+      "side": 1,
+      "message": "oops, done",
+      "parentUuid": "5138356e_c88993b1",
+      "revId": "abc97c4c2e52783f677643001e81059a144940fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a246aa25_6f1d461e",
         "filename": "go/src/infra/tools/try-recipe/job.json",
         "patchSetId": 2
@@ -47,6 +83,24 @@
       "writtenOn": "2017-05-17T07:07:59Z",
       "side": 1,
       "message": "does omitempty work for maps?",
+      "revId": "abc97c4c2e52783f677643001e81059a144940fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2ef368a2_aef3fe4a",
+        "filename": "go/src/infra/tools/try-recipe/job.json",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2017-05-25T07:25:33Z",
+      "side": 1,
+      "message": "as I was saying to dan earlier; I prefer not to use omitempty because it makes the document hard to edit/debug by hand. In the degenerate case all \u0027omitempty\u0027 structs will boil down to the document `{}`... you then have to find/read the source code in order to see what actually goes in it :).\n\nAt least for stuff like env, an educated guess that it takes a `map[string]string` will work just fine here, but if it was omitempty, you wouldn\u0027t even know that it was an option :)",
+      "parentUuid": "a246aa25_6f1d461e",
       "revId": "abc97c4c2e52783f677643001e81059a144940fa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -73,6 +127,30 @@
       "revId": "abc97c4c2e52783f677643001e81059a144940fa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "94956a33_ec1cabd2",
+        "filename": "go/src/infra/tools/try-recipe/job.json",
+        "patchSetId": 2
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2017-05-25T07:25:33Z",
+      "side": 1,
+      "message": "ah, good to know. I\u0027ll fix these.",
+      "parentUuid": "f80e5dbc_0027a5cd",
+      "range": {
+        "startLine": 103,
+        "startChar": 8,
+        "endLine": 105,
+        "endChar": 30
+      },
+      "revId": "abc97c4c2e52783f677643001e81059a144940fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
