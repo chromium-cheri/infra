@@ -157,7 +157,7 @@
       "-root",
       "[START_DIR]/_support/build/sources",
       "-ensure-file",
-      "infra/third_party/cacert date:2017-01-18\ninfra/third_party/source/autoconf version:2.69\ninfra/third_party/source/curl version:7.54.0\ninfra/third_party/source/openssl version:1.1.0e\ninfra/third_party/source/readline version:7.0\ninfra/third_party/source/termcap version:1.3.1\ninfra/third_party/source/zlib version:1.2.11",
+      "infra/third_party/source/autoconf version:2.69\ninfra/third_party/source/curl version:7.54.0\ninfra/third_party/source/mac_openssl_headers version:0.9.8zh\ninfra/third_party/source/openssl version:1.1.0e\ninfra/third_party/source/readline version:7.0\ninfra/third_party/source/termcap version:1.3.1\ninfra/third_party/source/zlib version:1.2.11",
       "-json-output",
       "/path/to/tmp/json",
       "-service-account-json",
@@ -170,16 +170,16 @@
       "@@@STEP_LOG_LINE@json.output@{@@@",
       "@@@STEP_LOG_LINE@json.output@  \"result\": [@@@",
       "@@@STEP_LOG_LINE@json.output@    {@@@",
-      "@@@STEP_LOG_LINE@json.output@      \"instance_id\": \"resolved-instance_id-of-date:2017-01-18-\", @@@",
-      "@@@STEP_LOG_LINE@json.output@      \"package\": \"infra/third_party/cacert\"@@@",
-      "@@@STEP_LOG_LINE@json.output@    }, @@@",
-      "@@@STEP_LOG_LINE@json.output@    {@@@",
       "@@@STEP_LOG_LINE@json.output@      \"instance_id\": \"resolved-instance_id-of-version:2.69----\", @@@",
       "@@@STEP_LOG_LINE@json.output@      \"package\": \"infra/third_party/source/autoconf\"@@@",
       "@@@STEP_LOG_LINE@json.output@    }, @@@",
       "@@@STEP_LOG_LINE@json.output@    {@@@",
       "@@@STEP_LOG_LINE@json.output@      \"instance_id\": \"resolved-instance_id-of-version:7.54.0--\", @@@",
       "@@@STEP_LOG_LINE@json.output@      \"package\": \"infra/third_party/source/curl\"@@@",
+      "@@@STEP_LOG_LINE@json.output@    }, @@@",
+      "@@@STEP_LOG_LINE@json.output@    {@@@",
+      "@@@STEP_LOG_LINE@json.output@      \"instance_id\": \"resolved-instance_id-of-version:0.9.8zh-\", @@@",
+      "@@@STEP_LOG_LINE@json.output@      \"package\": \"infra/third_party/source/mac_openssl_headers\"@@@",
       "@@@STEP_LOG_LINE@json.output@    }, @@@",
       "@@@STEP_LOG_LINE@json.output@    {@@@",
       "@@@STEP_LOG_LINE@json.output@      \"instance_id\": \"resolved-instance_id-of-version:1.1.0e--\", @@@",
@@ -205,60 +205,6 @@
   {
     "cmd": [],
     "cwd": "[START_DIR]/python/checkout",
-    "name": "python.openssl-1.1.0e",
-    "~followup_annotations": [
-      "@@@STEP_NEST_LEVEL@1@@@"
-    ]
-  },
-  {
-    "cmd": [
-      "tar",
-      "-xzf",
-      "[START_DIR]/_support/build/sources/openssl-1.1.0e.tar.gz"
-    ],
-    "cwd": "[START_DIR]/_support/build",
-    "name": "python.openssl-1.1.0e.extract",
-    "~followup_annotations": [
-      "@@@STEP_NEST_LEVEL@2@@@"
-    ]
-  },
-  {
-    "cmd": [
-      "./Configure",
-      "--prefix=[START_DIR]/_support/prefix",
-      "no-shared",
-      "linux-x86_64"
-    ],
-    "cwd": "[START_DIR]/_support/build/openssl-1.1.0e",
-    "name": "python.openssl-1.1.0e.configure",
-    "~followup_annotations": [
-      "@@@STEP_NEST_LEVEL@2@@@"
-    ]
-  },
-  {
-    "cmd": [
-      "make"
-    ],
-    "cwd": "[START_DIR]/_support/build/openssl-1.1.0e",
-    "name": "python.openssl-1.1.0e.make",
-    "~followup_annotations": [
-      "@@@STEP_NEST_LEVEL@2@@@"
-    ]
-  },
-  {
-    "cmd": [
-      "make",
-      "install_sw"
-    ],
-    "cwd": "[START_DIR]/_support/build/openssl-1.1.0e",
-    "name": "python.openssl-1.1.0e.install",
-    "~followup_annotations": [
-      "@@@STEP_NEST_LEVEL@2@@@"
-    ]
-  },
-  {
-    "cmd": [],
-    "cwd": "[START_DIR]/python/checkout",
     "name": "python.readline-7.0",
     "~followup_annotations": [
       "@@@STEP_NEST_LEVEL@1@@@"
@@ -279,7 +225,7 @@
   {
     "cmd": [
       "./configure",
-      "--prefix=[START_DIR]/_support/prefix"
+      "--prefix=[START_DIR]/_support/prefix/readline-7.0"
     ],
     "cwd": "[START_DIR]/_support/build/readline-7.0",
     "name": "python.readline-7.0.configure",
@@ -321,7 +267,7 @@
   {
     "cmd": [
       "./configure",
-      "--prefix=[START_DIR]/_support/prefix"
+      "--prefix=[START_DIR]/_support/prefix/termcap-1.3.1"
     ],
     "cwd": "[START_DIR]/_support/build/termcap-1.3.1",
     "name": "python.termcap-1.3.1.configure",
@@ -363,7 +309,7 @@
   {
     "cmd": [
       "./configure",
-      "--prefix=[START_DIR]/_support/prefix",
+      "--prefix=[START_DIR]/_support/prefix/zlib-1.2.11",
       "--static"
     ],
     "cwd": "[START_DIR]/_support/build/zlib-1.2.11",
@@ -384,11 +330,65 @@
     ]
   },
   {
+    "cmd": [],
+    "cwd": "[START_DIR]/python/checkout",
+    "name": "python.openssl-1.1.0e",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@1@@@"
+    ]
+  },
+  {
+    "cmd": [
+      "tar",
+      "-xzf",
+      "[START_DIR]/_support/build/sources/openssl-1.1.0e.tar.gz"
+    ],
+    "cwd": "[START_DIR]/_support/build",
+    "name": "python.openssl-1.1.0e.extract",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@2@@@"
+    ]
+  },
+  {
+    "cmd": [
+      "./Configure",
+      "--prefix=[START_DIR]/_support/prefix/openssl-1.1.0e",
+      "shared",
+      "linux-x86_64"
+    ],
+    "cwd": "[START_DIR]/_support/build/openssl-1.1.0e",
+    "name": "python.openssl-1.1.0e.configure",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@2@@@"
+    ]
+  },
+  {
+    "cmd": [
+      "make"
+    ],
+    "cwd": "[START_DIR]/_support/build/openssl-1.1.0e",
+    "name": "python.openssl-1.1.0e.make",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@2@@@"
+    ]
+  },
+  {
+    "cmd": [
+      "make",
+      "install_sw"
+    ],
+    "cwd": "[START_DIR]/_support/build/openssl-1.1.0e",
+    "name": "python.openssl-1.1.0e.install",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@2@@@"
+    ]
+  },
+  {
     "cmd": [
       "python",
       "-u",
       "\nimport shutil\nimport sys\nshutil.copy(sys.argv[1], sys.argv[2])\n",
-      "*static*\nSP=[START_DIR]/_support/prefix\n_hashlib _hashopenssl.c -I$(SP)/include -I$(SP)/include/openssl $(SP)/lib/libssl.a $(SP)/lib/libcrypto.a\n_ssl _ssl.c -DUSE_SSL -I$(SP)/include -I$(SP)/include/openssl $(SP)/lib/libssl.a $(SP)/lib/libcrypto.a\nbinascii binascii.c -I$(SP)/include $(SP)/lib/libz.a\nzlib zlibmodule.c -I$(SP)/include $(SP)/lib/libz.a\nreadline readline.c -I$(SP)/include $(SP)/lib/libreadline.a $(SP)/lib/libtermcap.a\n",
+      "*static*\nLIBZ_PREFIX=[START_DIR]/_support/prefix/zlib-1.2.11\nLIBREADLINE_PREFIX=[START_DIR]/_support/prefix/readline-7.0\nLIBTERMCAP_PREFIX=[START_DIR]/_support/prefix/termcap-1.3.1\nbinascii binascii.c -I$(LIBZ_PREFIX)/include $(LIBZ_PREFIX)/lib/libz.a\nzlib zlibmodule.c -I$(LIBZ_PREFIX)/include $(LIBZ_PREFIX)/lib/libz.a\nreadline readline.c -I$(LIBREADLINE_PREFIX)/include $(LIBREADLINE_PREFIX)/lib/libreadline.a -I$(LIBTERMCAP_PREFIX)/include $(LIBTERMCAP_PREFIX)/lib/libtermcap.a \n_hashlib _hashopenssl.c -I[START_DIR]/_support/prefix/openssl-1.1.0e/include libssl.a libcrypto.a\n_ssl _ssl.c -DUSE_SSL -I[START_DIR]/_support/prefix/openssl-1.1.0e/include libssl.a libcrypto.a\n",
       "[START_DIR]/python/checkout/Modules/Setup.local"
     ],
     "cwd": "[START_DIR]/python/checkout",
@@ -396,12 +396,14 @@
     "~followup_annotations": [
       "@@@STEP_NEST_LEVEL@1@@@",
       "@@@STEP_LOG_LINE@Setup.local@*static*@@@",
-      "@@@STEP_LOG_LINE@Setup.local@SP=[START_DIR]/_support/prefix@@@",
-      "@@@STEP_LOG_LINE@Setup.local@_hashlib _hashopenssl.c -I$(SP)/include -I$(SP)/include/openssl $(SP)/lib/libssl.a $(SP)/lib/libcrypto.a@@@",
-      "@@@STEP_LOG_LINE@Setup.local@_ssl _ssl.c -DUSE_SSL -I$(SP)/include -I$(SP)/include/openssl $(SP)/lib/libssl.a $(SP)/lib/libcrypto.a@@@",
-      "@@@STEP_LOG_LINE@Setup.local@binascii binascii.c -I$(SP)/include $(SP)/lib/libz.a@@@",
-      "@@@STEP_LOG_LINE@Setup.local@zlib zlibmodule.c -I$(SP)/include $(SP)/lib/libz.a@@@",
-      "@@@STEP_LOG_LINE@Setup.local@readline readline.c -I$(SP)/include $(SP)/lib/libreadline.a $(SP)/lib/libtermcap.a@@@",
+      "@@@STEP_LOG_LINE@Setup.local@LIBZ_PREFIX=[START_DIR]/_support/prefix/zlib-1.2.11@@@",
+      "@@@STEP_LOG_LINE@Setup.local@LIBREADLINE_PREFIX=[START_DIR]/_support/prefix/readline-7.0@@@",
+      "@@@STEP_LOG_LINE@Setup.local@LIBTERMCAP_PREFIX=[START_DIR]/_support/prefix/termcap-1.3.1@@@",
+      "@@@STEP_LOG_LINE@Setup.local@binascii binascii.c -I$(LIBZ_PREFIX)/include $(LIBZ_PREFIX)/lib/libz.a@@@",
+      "@@@STEP_LOG_LINE@Setup.local@zlib zlibmodule.c -I$(LIBZ_PREFIX)/include $(LIBZ_PREFIX)/lib/libz.a@@@",
+      "@@@STEP_LOG_LINE@Setup.local@readline readline.c -I$(LIBREADLINE_PREFIX)/include $(LIBREADLINE_PREFIX)/lib/libreadline.a -I$(LIBTERMCAP_PREFIX)/include $(LIBTERMCAP_PREFIX)/lib/libtermcap.a @@@",
+      "@@@STEP_LOG_LINE@Setup.local@_hashlib _hashopenssl.c -I[START_DIR]/_support/prefix/openssl-1.1.0e/include libssl.a libcrypto.a@@@",
+      "@@@STEP_LOG_LINE@Setup.local@_ssl _ssl.c -DUSE_SSL -I[START_DIR]/_support/prefix/openssl-1.1.0e/include libssl.a libcrypto.a@@@",
       "@@@STEP_LOG_END@Setup.local@@@"
     ]
   },
@@ -412,8 +414,6 @@
       "--prefix",
       "[START_DIR]/python/package",
       "--enable-ipv6",
-      "--with-system-expat",
-      "--with-system-ffi",
       "--enable-optimizations",
       "--enable-unicode=ucs4",
       "--with-fpectl",
@@ -421,8 +421,8 @@
     ],
     "cwd": "[START_DIR]/python/checkout",
     "env": {
-      "CPPFLAGS": "-I[START_DIR]/_support/prefix/include",
-      "LDFLAGS": "-L[START_DIR]/_support/prefix/lib"
+      "CPPFLAGS": "-I[START_DIR]/_support/prefix/readline-7.0/include -I[START_DIR]/_support/prefix/termcap-1.3.1/include -I[START_DIR]/_support/prefix/zlib-1.2.11/include",
+      "LDFLAGS": "-L[START_DIR]/_support/prefix/readline-7.0/lib -L[START_DIR]/_support/prefix/termcap-1.3.1/lib -L[START_DIR]/_support/prefix/zlib-1.2.11/lib"
     },
     "name": "python.configure",
     "~followup_annotations": [
@@ -445,11 +445,19 @@
       "python",
       "-u",
       "\nimport shutil\nimport sys\nshutil.copy(sys.argv[1], sys.argv[2])\n",
-      "[START_DIR]/_support/build/sources/cacert.pem",
-      "[START_DIR]/python/package/lib/python2.7/cacert.pem"
+      "RECIPE[infra::third_party_packages].resources/python_usercustomize.py",
+      "[START_DIR]/python/package/lib/python2.7/usercustomize.py"
     ],
     "cwd": "[START_DIR]/python/checkout",
-    "name": "python.install cacert.pem",
+    "name": "python.install usercustomize.py",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@1@@@"
+    ]
+  },
+  {
+    "cmd": [],
+    "cwd": "[START_DIR]/python/checkout",
+    "name": "python.provision SSL",
     "~followup_annotations": [
       "@@@STEP_NEST_LEVEL@1@@@"
     ]
@@ -459,13 +467,41 @@
       "python",
       "-u",
       "\nimport shutil\nimport sys\nshutil.copy(sys.argv[1], sys.argv[2])\n",
-      "RECIPE[infra::third_party_packages].resources/python_usercustomize.py",
-      "[START_DIR]/python/package/lib/python2.7/usercustomize.py"
+      "[START_DIR]/python/package/lib/python2.7/ssl.py",
+      "/path/to/tmp/"
     ],
     "cwd": "[START_DIR]/python/checkout",
-    "name": "python.install usercustomize.py",
+    "name": "python.provision SSL.read ssl.py",
     "~followup_annotations": [
-      "@@@STEP_NEST_LEVEL@1@@@"
+      "@@@STEP_NEST_LEVEL@2@@@"
+    ]
+  },
+  {
+    "cmd": [
+      "python",
+      "-u",
+      "\nimport shutil\nimport sys\nshutil.copy(sys.argv[1], sys.argv[2])\n",
+      "RECIPE[infra::third_party_packages].resources/python_ssl_suffix.py",
+      "/path/to/tmp/"
+    ],
+    "cwd": "[START_DIR]/python/checkout",
+    "name": "python.provision SSL.read ssl.py addendum",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@2@@@"
+    ]
+  },
+  {
+    "cmd": [
+      "python",
+      "-u",
+      "\nimport shutil\nimport sys\nshutil.copy(sys.argv[1], sys.argv[2])\n",
+      "\n",
+      "[START_DIR]/python/package/lib/python2.7/ssl.py"
+    ],
+    "cwd": "[START_DIR]/python/checkout",
+    "name": "python.provision SSL.write ssl.py",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@2@@@"
     ]
   },
   {
