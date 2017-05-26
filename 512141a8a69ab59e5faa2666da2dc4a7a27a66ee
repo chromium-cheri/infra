@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "ad7c8fc5_d105eecf",
+        "filename": "appengine/findit/waterfall/flake/recursive_flake_pipeline.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-05-26T00:12:38Z",
+      "side": 1,
+      "message": "I think this fails if lower_bound_build_number is not specified and maximum_threshold \u003e preferred_run_build_number,\n\ne.g. max(None, -2) will return -2 and we want to stop at 0. Also min(None, not None) will return None. Given that I think what I have here is cleaner since it doesn\u0027t need the extra check for if upper_bound \u003c\u003d lower_bound.",
+      "parentUuid": "b6c4593b_0e15eeec",
+      "range": {
+        "startLine": 178,
+        "startChar": 0,
+        "endLine": 180,
+        "endChar": 47
+      },
+      "revId": "512141a8a69ab59e5faa2666da2dc4a7a27a66ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c25918f7_6e1762c4",
         "filename": "appengine/findit/waterfall/flake/recursive_flake_pipeline.py",
         "patchSetId": 2
@@ -45,6 +69,30 @@
       "revId": "512141a8a69ab59e5faa2666da2dc4a7a27a66ee",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5a7b14b0_4e6d5ceb",
+        "filename": "appengine/findit/waterfall/flake/recursive_flake_pipeline.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 401,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-05-26T00:12:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c25918f7_6e1762c4",
+      "range": {
+        "startLine": 400,
+        "startChar": 7,
+        "endLine": 401,
+        "endChar": 0
+      },
+      "revId": "512141a8a69ab59e5faa2666da2dc4a7a27a66ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "b57f11a1_1af2150d",
+        "filename": "appengine/findit/waterfall/flake/recursive_flake_pipeline.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 409,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-05-26T00:12:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eb5365ae_6b12bd6b",
+      "range": {
+        "startLine": 408,
+        "startChar": 6,
+        "endLine": 409,
+        "endChar": 71
+      },
+      "revId": "512141a8a69ab59e5faa2666da2dc4a7a27a66ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1b0cc9eb_692484e5",
         "filename": "appengine/findit/waterfall/flake/recursive_flake_pipeline.py",
         "patchSetId": 2
@@ -82,6 +154,24 @@
       "writtenOn": "2017-05-25T23:19:05Z",
       "side": 1,
       "message": "if lower_bound_build_number \u003c triggering_build_number - max_build_numbers_to_look_back we can tighten the bound by returning triggering_build_number - max_build_numbers_to_look_back, right?\n\nSo how about \nlower_bound_build_number \u003d lower_bound_build_number or 0\nmax_build_numbers_to_look_back \u003d algorithm_settings.get(\n      \u0027max_build_numbers_to_look_back\u0027, _DEFAULT_MAX_BUILD_NUMBERS)\nreturn \nmax(0, triggering_build_number - max_build_numbers_to_look_back, lower_bound_build_number)",
+      "revId": "512141a8a69ab59e5faa2666da2dc4a7a27a66ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5a5e99c4_7798db62",
+        "filename": "appengine/findit/waterfall/flake/recursive_flake_pipeline.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 581,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-05-26T00:12:38Z",
+      "side": 1,
+      "message": "I think what I have is a bit easier to follow? In general it\u0027s better not to modify input parameters, e.g. lower_bound_build_number which may make debugging more difficult.",
+      "parentUuid": "1b0cc9eb_692484e5",
       "revId": "512141a8a69ab59e5faa2666da2dc4a7a27a66ee",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -111,6 +201,30 @@
     },
     {
       "key": {
+        "uuid": "6870a566_d09c000c",
+        "filename": "appengine/findit/waterfall/flake/recursive_flake_pipeline.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 593,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-05-26T00:12:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a210bb49_52530e3b",
+      "range": {
+        "startLine": 593,
+        "startChar": 10,
+        "endLine": 593,
+        "endChar": 61
+      },
+      "revId": "512141a8a69ab59e5faa2666da2dc4a7a27a66ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c38b4b0a_ec30d746",
         "filename": "appengine/findit/waterfall/flake/recursive_flake_pipeline.py",
         "patchSetId": 2
@@ -131,6 +245,30 @@
       "revId": "512141a8a69ab59e5faa2666da2dc4a7a27a66ee",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fa1a9c5a_77d9cdf8",
+        "filename": "appengine/findit/waterfall/flake/recursive_flake_pipeline.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 636,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-05-26T00:12:38Z",
+      "side": 1,
+      "message": "You mean the other way around? In the case of latest build number, it was run first so if the algorithm suggests running it or something beyond it, it actually means the analysis is done. In case the algorithm is still searching backward and lands on earliest_build_number, it hasn\u0027t been analyzed yet and needs to be, so the stuff in this if branch won\u0027t execute until the next cycle.",
+      "parentUuid": "c38b4b0a_ec30d746",
+      "range": {
+        "startLine": 635,
+        "startChar": 3,
+        "endLine": 636,
+        "endChar": 54
+      },
+      "revId": "512141a8a69ab59e5faa2666da2dc4a7a27a66ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -157,6 +295,30 @@
     },
     {
       "key": {
+        "uuid": "bba49804_ce240e49",
+        "filename": "appengine/findit/waterfall/flake/recursive_flake_pipeline.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 702,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-05-26T00:12:38Z",
+      "side": 1,
+      "message": "This isn\u0027t actually a failure case, it\u0027s a success case! It means the analysis at the build number level was completed and the next step is to run try jobs on the suspected build assuming sufficient confidence. Agree, this is a mess and unfortunately since yield returns futures we can\u0027t put this in a separate function cleanly as far as I can tell and might have to be in it\u0027s own pipeline. Since the goal of this CL is to introduce upper/lower bounds a refactor should be done in a separate CL.",
+      "parentUuid": "2884586d_6125ceb5",
+      "range": {
+        "startLine": 635,
+        "startChar": 3,
+        "endLine": 702,
+        "endChar": 0
+      },
+      "revId": "512141a8a69ab59e5faa2666da2dc4a7a27a66ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ac244dab_51fb41b4",
         "filename": "appengine/findit/waterfall/flake/test/recursive_flake_pipeline_test.py",
         "patchSetId": 2
@@ -171,6 +333,24 @@
       "revId": "512141a8a69ab59e5faa2666da2dc4a7a27a66ee",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d6c7d9db_6b57a843",
+        "filename": "appengine/findit/waterfall/flake/test/recursive_flake_pipeline_test.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-05-26T00:12:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ac244dab_51fb41b4",
+      "revId": "512141a8a69ab59e5faa2666da2dc4a7a27a66ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
