@@ -12,6 +12,7 @@ from google.appengine.datastore import datastore_stub_util
 from google.appengine.ext import ndb
 
 from apiclient.errors import HttpError
+from common import mocks
 import gae_ts_mon
 from handlers.flake_issues import (
     ProcessIssue, CreateFlakyRun, CTF_CAN_FILE_BUGS_FOR_TESTS)
@@ -112,55 +113,6 @@ EXPECTED_FLAKES = set([
 ])
 
 
-class MockComment(object):
-  def __init__(self, created, author, comment=None, labels=None, cc=None):
-    self.created = created
-    self.author = author
-    self.comment = comment
-    self.labels = labels or []
-    self.cc = cc or []
-
-class MockIssue(object):
-  def __init__(self, issue_entry):
-    self.created = issue_entry.get('created')
-    self.summary = issue_entry.get('summary')
-    self.description = issue_entry.get('description')
-    self.status = issue_entry.get('status')
-    self.labels = issue_entry.get('labels', [])
-    self.components = issue_entry.get('components', [])
-    self.owner = issue_entry.get('owner', {}).get('name')
-    self.open = True
-    self.updated = datetime.datetime.utcnow()
-    self.comments = []
-    self.cc = []
-    self.merged_into = None
-
-
-class MockIssueTrackerAPI(object):
-  def __init__(self):
-    self.issues = {}
-    self.next_issue_id = 100000
-
-  def create(self, issue):
-    issue.id = self.next_issue_id
-    self.next_issue_id += 1
-    self.issues[issue.id] = issue
-    return issue
-
-  def getIssue(self, issue_id):
-    if issue_id not in self.issues:
-      raise HttpError(mock.Mock(status=404), '')
-    return self.issues[issue_id]
-
-  def getComments(self, issue_id):
-    return self.issues[issue_id].comments
-
-  def update(self, issue, comment):
-    self.issues[issue.id] = issue
-    issue.comments.append(
-        MockComment(datetime.datetime.utcnow(), 'app@ae.org', comment))
-
-
 class FlakeIssuesTestCase(testing.AppengineTestCase):
   app_module = main.app
 
@@ -174,12 +126,12 @@ class FlakeIssuesTestCase(testing.AppengineTestCase):
   def setUp(self):
     super(FlakeIssuesTestCase, self).setUp()
     gae_ts_mon.reset_for_unittest(disable=True)
-    self.mock_api = MockIssueTrackerAPI()
+    self.mock_api = mocks.MockIssueTrackerAPI()
     self.mock_findit = mock.Mock()
     self.patchers = [
         mock.patch('issue_tracker.issue_tracker_api.IssueTrackerAPI',
                    lambda *args, **kwargs: self.mock_api),
-        mock.patch('issue_tracker.issue.Issue', MockIssue),
+        mock.patch('issue_tracker.issue.Issue', mocks.MockIssue),
         mock.patch('findit.findit.FindItAPI', self.mock_findit),
     ]
     for patcher in self.patchers:
@@ -335,7 +287,7 @@ class FlakeIssuesTestCase(testing.AppengineTestCase):
     self.assertEqual(flake.occurrences[2].get().flakes[0].issue_id, 0)
 
   def test_recreates_issue_after_a_week(self):
-    issue = self.mock_api.create(MockIssue({}))
+    issue = self.mock_api.create(mocks.MockIssue({}))
     issue.open = False
 
     now = datetime.datetime.utcnow()
@@ -370,7 +322,7 @@ class FlakeIssuesTestCase(testing.AppengineTestCase):
         'This flaky test/step was previously tracked in issue 100000.'))
 
   def test_updates_issue_only_once_a_day(self):
-    issue = self.mock_api.create(MockIssue({}))
+    issue = self.mock_api.create(mocks.MockIssue({}))
     issue.labels = ['Sheriff-Chromium']
 
     now = datetime.datetime.utcnow()
@@ -415,7 +367,7 @@ class FlakeIssuesTestCase(testing.AppengineTestCase):
     self.assertIn(CTF_CAN_FILE_BUGS_FOR_TESTS, issue.description)
 
   def test_includes_message_about_moving_back_to_queue(self):
-    issue = self.mock_api.create(MockIssue({}))
+    issue = self.mock_api.create(mocks.MockIssue({}))
     flake = self._create_flake()
     flake.issue_id = issue.id
     flake_key = flake.put()
@@ -429,7 +381,7 @@ class FlakeIssuesTestCase(testing.AppengineTestCase):
         'Queue (unless already there).', issue.comments[0].comment)
 
   def test_adds_sheriff_label_when_updating_issue(self):
-    issue = self.mock_api.create(MockIssue({}))
+    issue = self.mock_api.create(mocks.MockIssue({}))
     flake = self._create_flake()
     flake.issue_id = issue.id
     flake_key = flake.put()
@@ -440,7 +392,7 @@ class FlakeIssuesTestCase(testing.AppengineTestCase):
     self.assertIn('Sheriff-Chromium', issue.labels)
 
   def test_does_not_add_sheriff_label_to_owned_issues_for_step_flakes(self):
-    issue = self.mock_api.create(MockIssue({}))
+    issue = self.mock_api.create(mocks.MockIssue({}))
     issue.owner = 'foo@bar.org'
 
     now = datetime.datetime.utcnow()
@@ -463,7 +415,7 @@ class FlakeIssuesTestCase(testing.AppengineTestCase):
         'Queue (unless already there).', issue.comments[0].comment)
 
   def test_updates_issue_only_if_there_are_new_flakes(self):
-    issue = self.mock_api.create(MockIssue({}))
+    issue = self.mock_api.create(mocks.MockIssue({}))
 
     now = datetime.datetime.utcnow()
     flake = self._create_flake()
@@ -486,7 +438,7 @@ class FlakeIssuesTestCase(testing.AppengineTestCase):
 
   @mock_datetime_utc(2015, 11, 10, 12, 13, 14)
   def test_updates_flake_in_datastore_after_updating_issue(self):
-    issue = self.mock_api.create(MockIssue({}))
+    issue = self.mock_api.create(mocks.MockIssue({}))
 
     flake = self._create_flake()
     flake.issue_id = issue.id
@@ -525,9 +477,9 @@ class FlakeIssuesTestCase(testing.AppengineTestCase):
     self.assertEqual(len(self.mock_api.issues), 0)
 
   def test_handles_issues_marked_as_duplicates_correctly(self):
-    issue1 = self.mock_api.create(MockIssue({}))
-    issue2 = self.mock_api.create(MockIssue({}))
-    issue3 = self.mock_api.create(MockIssue({}))
+    issue1 = self.mock_api.create(mocks.MockIssue({}))
+    issue2 = self.mock_api.create(mocks.MockIssue({}))
+    issue3 = self.mock_api.create(mocks.MockIssue({}))
     issue1.open = False
     issue1.status = 'Duplicate'
     issue1.merged_into = issue2.id
@@ -549,7 +501,7 @@ class FlakeIssuesTestCase(testing.AppengineTestCase):
     self.assertEqual(flake_key.get().issue_id, issue3.id)
 
   def test_handles_ignores_duplicate_issues_without_merged_into(self):
-    issue = self.mock_api.create(MockIssue({}))
+    issue = self.mock_api.create(mocks.MockIssue({}))
     issue.open = False
     issue.status = 'Duplicate'
 
@@ -567,9 +519,9 @@ class FlakeIssuesTestCase(testing.AppengineTestCase):
     self.assertEqual(flake_key.get().issue_id, issue.id)
 
   def test_detects_duplication_loop_and_recreates_issue(self):
-    issue1 = self.mock_api.create(MockIssue({}))
-    issue2 = self.mock_api.create(MockIssue({}))
-    issue3 = self.mock_api.create(MockIssue({}))
+    issue1 = self.mock_api.create(mocks.MockIssue({}))
+    issue2 = self.mock_api.create(mocks.MockIssue({}))
+    issue3 = self.mock_api.create(mocks.MockIssue({}))
     issue1.open = False
     issue1.status = 'Duplicate'
     issue1.merged_into = issue2.id
@@ -600,12 +552,13 @@ class FlakeIssuesTestCase(testing.AppengineTestCase):
 
   @mock_datetime_utc(2015, 12, 8, 15, 0, 0)
   def test_cc_stale_flakes_reports_when_stale_for_7_days(self):
-    issue = self.mock_api.create(MockIssue({}))
+    issue = self.mock_api.create(mocks.MockIssue({}))
     issue.created = datetime.datetime(2015, 12, 1, 11, 0, 0)
     issue.labels = ['Sheriff-Chromium']
     issue.comments = [
-        MockComment(datetime.datetime(2015, 12, 1, 11, 0, 1), 'app@ae.org',
-                    '"foo.bar" is flaky\n\nmore text...'),
+        mocks.MockComment(datetime.datetime(2015, 12, 1, 11, 0, 1),
+                          'app@ae.org',
+                          '"foo.bar" is flaky\n\nmore text...'),
     ]
     self.test_app.post('/issues/update-if-stale/%s' % issue.id)
     self.assertIn('stale-flakes-reports@google.com', issue.cc)
@@ -618,20 +571,25 @@ class FlakeIssuesTestCase(testing.AppengineTestCase):
 
   @mock_datetime_utc(2015, 12, 8, 15, 0, 0)
   def test_cc_stale_flakes_reports_when_in_queue_5_times(self):
-    issue = self.mock_api.create(MockIssue({}))
+    issue = self.mock_api.create(mocks.MockIssue({}))
     issue.created = datetime.datetime(2015, 12, 3, 11, 0, 0)
     issue.labels = ['Sheriff-Chromium']
     issue.comments = [
-        MockComment(datetime.datetime(2015, 12, 3, 11, 0, 1), 'app@ae.org',
-                    '"foo.bar" is flaky\n\n...', labels=['Sheriff-Chromium']),
-        MockComment(datetime.datetime(2015, 12, 4, 11, 0, 1), 'app@ae.org',
-                    'more flakes...', labels=['Sheriff-Chromium']),
-        MockComment(datetime.datetime(2015, 12, 5, 11, 0, 1), 'app@ae.org',
-                    'more flakes...', labels=['Sheriff-Chromium']),
-        MockComment(datetime.datetime(2015, 12, 6, 11, 0, 1), 'app@ae.org',
-                    'more flakes...', labels=['Sheriff-Chromium']),
-        MockComment(datetime.datetime(2015, 12, 7, 11, 0, 1), 'app@ae.org',
-                    'more flakes...', labels=['Sheriff-Chromium']),
+        mocks.MockComment(datetime.datetime(2015, 12, 3, 11, 0, 1),
+                          'app@ae.org', '"foo.bar" is flaky\n\n...',
+                          labels=['Sheriff-Chromium']),
+        mocks.MockComment(datetime.datetime(2015, 12, 4, 11, 0, 1),
+                          'app@ae.org', 'more flakes...',
+                          labels=['Sheriff-Chromium']),
+        mocks.MockComment(datetime.datetime(2015, 12, 5, 11, 0, 1),
+                          'app@ae.org', 'more flakes...',
+                          labels=['Sheriff-Chromium']),
+        mocks.MockComment(datetime.datetime(2015, 12, 6, 11, 0, 1),
+                          'app@ae.org', 'more flakes...',
+                          labels=['Sheriff-Chromium']),
+        mocks.MockComment(datetime.datetime(2015, 12, 7, 11, 0, 1),
+                          'app@ae.org', 'more flakes...',
+                          labels=['Sheriff-Chromium']),
     ]
     self.test_app.post('/issues/update-if-stale/%s' % issue.id)
     self.assertIn('stale-flakes-reports@google.com', issue.cc)
@@ -643,59 +601,71 @@ class FlakeIssuesTestCase(testing.AppengineTestCase):
 
   @mock_datetime_utc(2015, 12, 10, 15, 0, 0)
   def test_counts_only_new_returns_after_removing_stale_from_cc(self):
-    issue = self.mock_api.create(MockIssue({}))
+    issue = self.mock_api.create(mocks.MockIssue({}))
     issue.created = datetime.datetime(2015, 12, 3, 11, 0, 0)
     issue.labels = ['Sheriff-Chromium']
     issue.comments = [
-        MockComment(datetime.datetime(2015, 12, 3, 11, 0, 1), 'app@ae.org',
-                    '"foo.bar" is flaky\n\n...', labels=['Sheriff-Chromium']),
-        MockComment(datetime.datetime(2015, 12, 4, 11, 0, 1), 'app@ae.org',
-                    'more flakes...', labels=['Sheriff-Chromium']),
-        MockComment(datetime.datetime(2015, 12, 5, 11, 0, 1), 'app@ae.org',
-                    'more flakes...', labels=['Sheriff-Chromium']),
-        MockComment(datetime.datetime(2015, 12, 6, 11, 0, 1), 'app@ae.org',
-                    'more flakes...', labels=['Sheriff-Chromium']),
-        MockComment(datetime.datetime(2015, 12, 7, 11, 0, 1), 'app@ae.org',
-                    'more flakes...', labels=['Sheriff-Chromium']),
+        mocks.MockComment(datetime.datetime(2015, 12, 3, 11, 0, 1),
+                          'app@ae.org', '"foo.bar" is flaky\n\n...',
+                          labels=['Sheriff-Chromium']),
+        mocks.MockComment(datetime.datetime(2015, 12, 4, 11, 0, 1),
+                          'app@ae.org', 'more flakes...',
+                          labels=['Sheriff-Chromium']),
+        mocks.MockComment(datetime.datetime(2015, 12, 5, 11, 0, 1),
+                          'app@ae.org', 'more flakes...',
+                          labels=['Sheriff-Chromium']),
+        mocks.MockComment(datetime.datetime(2015, 12, 6, 11, 0, 1),
+                          'app@ae.org', 'more flakes...',
+                          labels=['Sheriff-Chromium']),
+        mocks.MockComment(datetime.datetime(2015, 12, 7, 11, 0, 1),
+                          'app@ae.org', 'more flakes...',
+                          labels=['Sheriff-Chromium']),
 
-        MockComment(datetime.datetime(2015, 12, 7, 12, 0, 1), 'app@ae.org',
-                    'more flakes...', cc=['stale-flakes-reports@google.com']),
-        MockComment(datetime.datetime(2015, 12, 7, 15, 0, 1), 'someone@xyz.org',
-                    'more flakes...', cc=['-stale-flakes-reports@google.com']),
-        MockComment(datetime.datetime(2015, 12, 8, 11, 0, 1), 'app@ae.org',
-                    'more flakes...', labels=['Sheriff-Chromium']),
-        MockComment(datetime.datetime(2015, 12, 9, 11, 0, 1), 'app@ae.org',
-                    'more flakes...', labels=['Sheriff-Chromium']),
+        mocks.MockComment(datetime.datetime(2015, 12, 7, 12, 0, 1),
+                          'app@ae.org', 'more flakes...',
+                          cc=['stale-flakes-reports@google.com']),
+        mocks.MockComment(datetime.datetime(2015, 12, 7, 15, 0, 1),
+                          'someone@xyz.org', 'more flakes...',
+                          cc=['-stale-flakes-reports@google.com']),
+        mocks.MockComment(datetime.datetime(2015, 12, 8, 11, 0, 1),
+                          'app@ae.org', 'more flakes...',
+                          labels=['Sheriff-Chromium']),
+        mocks.MockComment(datetime.datetime(2015, 12, 9, 11, 0, 1),
+                          'app@ae.org', 'more flakes...',
+                          labels=['Sheriff-Chromium']),
 
-        MockComment(datetime.datetime(2015, 12, 7, 15, 0, 1), 'someone@xyz.org',
-                    'more flakes...', cc=['-stale-flakes-reports@google.com'],
-                    labels=['Sheriff-Chromium']),
-        MockComment(datetime.datetime(2015, 12, 8, 11, 0, 1), 'app@ae.org',
-                    'more flakes...', labels=['Sheriff-Chromium']),
+        mocks.MockComment(datetime.datetime(2015, 12, 7, 15, 0, 1),
+                          'someone@xyz.org', 'more flakes...',
+                          cc=['-stale-flakes-reports@google.com'],
+                          labels=['Sheriff-Chromium']),
+        mocks.MockComment(datetime.datetime(2015, 12, 8, 11, 0, 1),
+                          'app@ae.org', 'more flakes...',
+                          labels=['Sheriff-Chromium']),
     ]
     self.test_app.post('/issues/update-if-stale/%s' % issue.id)
     self.assertNotIn('stale-flakes-reports@google.com', issue.cc)
 
   @mock_datetime_utc(2015, 12, 8, 15, 0, 0)
   def test_uses_third_party_comment_date_to_compute_staleness(self):
-    issue = self.mock_api.create(MockIssue({}))
+    issue = self.mock_api.create(mocks.MockIssue({}))
     issue.created = datetime.datetime(2015, 12, 1, 11, 0, 0)
     issue.labels = ['Sheriff-Chromium']
     issue.comments = [
-        MockComment(datetime.datetime(2015, 12, 1, 11, 0, 1), 'app@ae.org',
-                    '"foo.bar" is flaky\n\nmore text...'),
-        MockComment(datetime.datetime(2015, 12, 7, 0, 0, 1), 'foo@bar.org'),
+        mocks.MockComment(datetime.datetime(2015, 12, 1, 11, 0, 1),
+                          'app@ae.org', '"foo.bar" is flaky\n\nmore text...'),
+        mocks.MockComment(datetime.datetime(2015, 12, 7, 0, 0, 1),
+                          'foo@bar.org'),
     ]
     self.test_app.post('/issues/update-if-stale/%s' % issue.id)
     self.assertNotIn('stale-flakes-reports@google.com', issue.cc)
 
   @mock_datetime_utc(2015, 12, 8, 15, 0, 0)
   def test_ignores_closed_issues_when_checking_staleness(self):
-    issue = self.mock_api.create(MockIssue({}))
+    issue = self.mock_api.create(mocks.MockIssue({}))
     issue.created = datetime.datetime(2015, 12, 1, 11, 0, 0)
     issue.comments = [
-        MockComment(datetime.datetime(2015, 12, 1, 11, 0, 1), 'app@ae.org',
-                    '"foo.bar" is flaky\n\nmore text...'),
+        mocks.MockComment(datetime.datetime(2015, 12, 1, 11, 0, 1),
+                          'app@ae.org', '"foo.bar" is flaky\n\nmore text...'),
     ]
     issue.labels = ['Sheriff-Chromium']
     issue.open = False
@@ -704,15 +674,15 @@ class FlakeIssuesTestCase(testing.AppengineTestCase):
 
   @mock_datetime_utc(2015, 12, 8, 15, 0, 0)
   def test_follows_deduplication_chain_when_checking_staleness(self):
-    issue1 = self.mock_api.create(MockIssue({}))
+    issue1 = self.mock_api.create(mocks.MockIssue({}))
     issue1.open = False
     issue1.status = 'Duplicate'
 
-    issue2 = self.mock_api.create(MockIssue({}))
+    issue2 = self.mock_api.create(mocks.MockIssue({}))
     issue2.created = datetime.datetime(2015, 12, 1, 11, 0, 0)
     issue2.comments = [
-        MockComment(datetime.datetime(2015, 12, 1, 11, 0, 1), 'app@ae.org',
-                    '"foo.bar" is flaky\n\nmore text...'),
+        mocks.MockComment(datetime.datetime(2015, 12, 1, 11, 0, 1),
+                          'app@ae.org', '"foo.bar" is flaky\n\nmore text...'),
     ]
     issue2.labels = ['Sheriff-Chromium']
 
@@ -724,15 +694,15 @@ class FlakeIssuesTestCase(testing.AppengineTestCase):
 
   @mock_datetime_utc(2015, 12, 8, 15, 0, 0)
   def test_updates_deduped_issue_id_in_flakes_when_checking_staleness(self):
-    issue1 = self.mock_api.create(MockIssue({}))
+    issue1 = self.mock_api.create(mocks.MockIssue({}))
     issue1.open = False
     issue1.status = 'Duplicate'
 
-    issue2 = self.mock_api.create(MockIssue({}))
+    issue2 = self.mock_api.create(mocks.MockIssue({}))
     issue2.created = datetime.datetime(2015, 12, 1, 11, 0, 0)
     issue2.comments = [
-        MockComment(datetime.datetime(2015, 12, 1, 11, 0, 1), 'app@ae.org',
-                    '"foo.bar" is flaky\n\nmore text...'),
+        mocks.MockComment(datetime.datetime(2015, 12, 1, 11, 0, 1),
+                          'app@ae.org', '"foo.bar" is flaky\n\nmore text...'),
     ]
 
     issue1.merged_into = issue2.id
@@ -745,8 +715,8 @@ class FlakeIssuesTestCase(testing.AppengineTestCase):
     self.assertEqual(flake_key.get().issue_id, issue2.id)
 
   def test_handles_dedup_loop_when_checking_staleness(self):
-    issue1 = self.mock_api.create(MockIssue({}))
-    issue2 = self.mock_api.create(MockIssue({}))
+    issue1 = self.mock_api.create(mocks.MockIssue({}))
+    issue2 = self.mock_api.create(mocks.MockIssue({}))
 
     issue1.open = False
     issue1.status = 'Duplicate'
@@ -764,7 +734,7 @@ class FlakeIssuesTestCase(testing.AppengineTestCase):
     self.assertEqual(flake_key.get().issue_id, 0)
 
   def test_handles_self_loop_when_checking_staleness(self):
-    issue = self.mock_api.create(MockIssue({}))
+    issue = self.mock_api.create(mocks.MockIssue({}))
     issue.open = False
     issue.status = 'Duplicate'
     issue.merged_into = issue.id
@@ -778,7 +748,7 @@ class FlakeIssuesTestCase(testing.AppengineTestCase):
 
   @mock_datetime_utc(2015, 12, 8, 15, 0, 0)
   def test_removes_closed_issue_id_from_old_flakes(self):
-    issue = self.mock_api.create(MockIssue({}))
+    issue = self.mock_api.create(mocks.MockIssue({}))
     issue.updated = datetime.datetime(2015, 12, 3, 15, 0, 0)
     issue.open = False
 
@@ -794,7 +764,7 @@ class FlakeIssuesTestCase(testing.AppengineTestCase):
 
   @mock_datetime_utc(2015, 12, 8, 15, 0, 0)
   def test_does_not_remove_closed_issue_id_for_recently_updated_issues(self):
-    issue = self.mock_api.create(MockIssue({}))
+    issue = self.mock_api.create(mocks.MockIssue({}))
     issue.updated = datetime.datetime(2015, 12, 7, 15, 0, 0)
     issue.open = False
 
@@ -896,7 +866,7 @@ class FlakeIssuesTestCase(testing.AppengineTestCase):
     flake_method = mock.Mock()
     self.mock_findit.return_value.flake = flake_method
 
-    issue = self.mock_api.create(MockIssue({}))
+    issue = self.mock_api.create(mocks.MockIssue({}))
     flake = self._create_flake()
     flake.num_reported_flaky_runs = 2
     flake.issue_id = issue.id
@@ -1160,7 +1130,7 @@ class TestOverrideIssueID(testing.AppengineTestCase):
     super(TestOverrideIssueID, self).setUp()
     self.mock_current_user(user_email='someone@chromium.org')
 
-    self.mock_api = MockIssueTrackerAPI()
+    self.mock_api = mocks.MockIssueTrackerAPI()
     self.patchers = [
         mock.patch('issue_tracker.issue_tracker_api.IssueTrackerAPI',
                    lambda *args, **kwargs: self.mock_api),
@@ -1190,7 +1160,7 @@ class TestOverrideIssueID(testing.AppengineTestCase):
     self.test_app.get('/override_issue_id?issue_id=200', status=500)
 
   def test_overrides_issue_id(self):
-    issue = self.mock_api.create(MockIssue({}))
+    issue = self.mock_api.create(mocks.MockIssue({}))
     key = Flake(name='foobar', issue_id=issue.id).put()
     self.test_app.get(
         '/override_issue_id?key=%s&issue_id=%d' % (key.urlsafe(), issue.id))
