@@ -182,7 +182,6 @@ def build_to_dict(build, include_lease_key=False):
   for f in msg.all_fields():
     v = msg.get_assigned_value(f.name)
     if f.name in result or v is None:
-      # None is the default. It is omitted by Cloud Endpoints.
       continue
     if isinstance(v, messages.Enum):
       v = str(v)

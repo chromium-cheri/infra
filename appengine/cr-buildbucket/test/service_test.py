@@ -19,6 +19,7 @@ import acl
 import api
 import config
 import errors
+import events
 import model
 import service
 import swarming
@@ -80,6 +81,14 @@ class BuildBucketServiceTest(testing.AppengineTestCase):
           }]
         }
     )
+
+    self.patch(
+        'google.appengine.api.app_identity.get_default_version_hostname',
+        autospec=True,
+        return_value='buildbucket.example.com')
+
+    self.patch(
+        'events.enqueue_task_async', autospec=True, return_value=future(None))
 
   def mock_cannot(self, action, bucket=None):
     def can_async(requested_bucket, requested_action, _identity=None):
@@ -1117,25 +1126,24 @@ class BuildBucketServiceTest(testing.AppengineTestCase):
         auth_token='secret',
     )
     self.test_build.put()
-    with mock.patch(
-        'events.enqueue_task_async', autospec=True) as enq:
-      yield
-      test_build = self.test_build.key.get()
-      enq.assert_called_with(
-          'backend-default',
-          '/internal/task/buildbucket/notify/1',
-          json.dumps({
-            'topic': 'projects/example/topic/buildbucket',
-            'message': {
-              'build': api.build_to_dict(test_build),
-              'user_data': 'hello',
-            },
-            'attrs': {
-              'build_id': '1',
-              'auth_token': 'secret',
-            },
-          }, sort_keys=True),
-          model.BUILD_TIMEOUT.total_seconds())
+    yield
+    test_build = self.test_build.key.get()
+    events.enqueue_tasks_async.assert_called_with('backend-default', [{
+      'url': '/internal/task/buildbucket/notify/1',
+      'payload': json.dumps({
+        'topic': 'projects/example/topic/buildbucket',
+        'message': {
+          'build': api.build_to_dict(test_build),
+          'hostname': 'buildbucket.example.com',
+          'user_data': 'hello',
+        },
+        'attrs': {
+          'build_id': '1',
+          'auth_token': 'secret',
+        },
+      }, sort_keys=True),
+      'age_limit_sec': model.BUILD_TIMEOUT.total_seconds(),
+    }])
 
   def test_start_creates_notification_task(self):
     self.lease()
