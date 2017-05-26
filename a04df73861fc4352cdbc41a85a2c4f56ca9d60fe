@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ccc16d1f_210feea1",
+        "filename": "appengine/findit/ui/elements/findit-app.html",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-05-26T17:18:24Z",
+      "side": 1,
+      "message": "Maybe we could add a login button? Even if it\u0027s hidden behind a debug build or something.",
+      "range": {
+        "startLine": 39,
+        "startChar": 12,
+        "endLine": 39,
+        "endChar": 57
+      },
+      "revId": "a04df73861fc4352cdbc41a85a2c4f56ca9d60fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
