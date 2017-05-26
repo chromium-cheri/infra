@@ -83,7 +83,8 @@ deploy_for_test() {
     if [[ "${app_env}" == "prod" ]]; then
       local app_id_to_use="predator-for-me"
     else
-      local app_id_to_use="predator-for-me-staging"
+      #local app_id_to_use="predator-for-me-staging"
+      local app_id_to_use="google.com:findit-for-me"
     fi
   fi
   echo "app id is ${app_id_to_use}"
