@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "ecec7471_f000391d",
+        "filename": "appengine/findit/waterfall/process_swarming_tasks_result_pipeline.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-05-26T17:27:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bcf117b9_fd6b52e3",
+      "range": {
+        "startLine": 30,
+        "startChar": 4,
+        "endLine": 31,
+        "endChar": 77
+      },
+      "revId": "5b1e34fe2df7f4b2e882932c0f73f91696c44553",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4aca53cf_840dd3bc",
         "filename": "appengine/findit/waterfall/process_swarming_tasks_result_pipeline.py",
         "patchSetId": 2
@@ -36,6 +60,30 @@
       "writtenOn": "2017-05-26T05:31:06Z",
       "side": 1,
       "message": "Double check: Is it always a swarmed step? Will failure_info include non-swarmed steps?",
+      "range": {
+        "startLine": 38,
+        "startChar": 51,
+        "endLine": 38,
+        "endChar": 60
+      },
+      "revId": "5b1e34fe2df7f4b2e882932c0f73f91696c44553",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f583eb48_26b940ad",
+        "filename": "appengine/findit/waterfall/process_swarming_tasks_result_pipeline.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-05-26T17:27:14Z",
+      "side": 1,
+      "message": "Non-swarmed steps should not have test level info so step_has_first_time_failure will be False, so it won\u0027t reach this line",
+      "parentUuid": "4aca53cf_840dd3bc",
       "range": {
         "startLine": 38,
         "startChar": 51,
@@ -68,6 +116,30 @@
       "revId": "5b1e34fe2df7f4b2e882932c0f73f91696c44553",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3f3a72e7_f90af8ce",
+        "filename": "appengine/findit/waterfall/start_try_job_on_demand_pipeline.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-05-26T17:27:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ff9ef0ed_67a28baa",
+      "range": {
+        "startLine": 61,
+        "startChar": 4,
+        "endLine": 61,
+        "endChar": 27
+      },
+      "revId": "5b1e34fe2df7f4b2e882932c0f73f91696c44553",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
