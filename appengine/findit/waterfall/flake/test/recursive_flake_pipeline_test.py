@@ -357,7 +357,7 @@ class RecursiveFlakePipelineTest(wf_testcase.WaterfallTestCase):
         master_name, builder_name, master_build_number, step_name, test_name)
     self.assertEqual(analysis_status.COMPLETED, analysis.status)
 
-  def testNextBuildNumberWithUpper(self):
+  def testNextBuildNumberWithUpperBound(self):
     master_name = 'm'
     builder_name = 'b'
     master_build_number = 100
@@ -645,8 +645,11 @@ class RecursiveFlakePipelineTest(wf_testcase.WaterfallTestCase):
         running_cached_build_number_2)
 
   def testNormalizeDataPoints(self):
+    lower_bound_build_number = 1
+    upper_bound_build_number = 3
     data_points = self._GenerateDataPoints([0.9, 0.8, 1.0], [2, 1, 3])
-    normalized_data_points = _NormalizeDataPoints(data_points)
+    normalized_data_points = _NormalizeDataPoints(
+        data_points, lower_bound_build_number, upper_bound_build_number)
     self.assertEqual(normalized_data_points[0].run_point_number, 3)
     self.assertEqual(normalized_data_points[1].run_point_number, 2)
     self.assertEqual(normalized_data_points[2].run_point_number, 1)
@@ -705,7 +708,7 @@ class RecursiveFlakePipelineTest(wf_testcase.WaterfallTestCase):
         master_name, builder_name, build_number, step_name, test_name)
     self.assertEqual(200, analysis.algorithm_parameters['swarming_rerun'][
         'iterations_to_rerun'])
-    self.assertEqual([data_point1], analysis.data_points)
+
     self.assertEqual(analysis_status.RUNNING, analysis.status)
 
   @mock.patch.object(
@@ -904,7 +907,7 @@ class RecursiveFlakePipelineTest(wf_testcase.WaterfallTestCase):
                       expected_kwargs={})
     self.MockPipeline(recursive_flake_pipeline.RecursiveFlakeTryJobPipeline,
                       '',
-                      expected_args=[analysis.key.urlsafe(), 9, 'r2', 8,
+                      expected_args=[analysis.key.urlsafe(), 9, 'r2', 8, 10,
                                      _DEFAULT_CACHE_NAME, None],
                       expected_kwargs={})
 
@@ -1167,7 +1170,7 @@ class RecursiveFlakePipelineTest(wf_testcase.WaterfallTestCase):
                       expected_kwargs={})
     self.MockPipeline(recursive_flake_pipeline.RecursiveFlakeTryJobPipeline,
                       '',
-                      expected_args=[analysis.key.urlsafe(), 9, 'r2', 7,
+                      expected_args=[analysis.key.urlsafe(), 9, 'r2', 8, 10,
                                      _DEFAULT_CACHE_NAME, None],
                       expected_kwargs={})
 
@@ -1234,7 +1237,7 @@ class RecursiveFlakePipelineTest(wf_testcase.WaterfallTestCase):
                       expected_kwargs={})
     self.MockPipeline(recursive_flake_pipeline.RecursiveFlakeTryJobPipeline,
                       '',
-                      expected_args=[analysis.key.urlsafe(), 5, 'r5', 5,
+                      expected_args=[analysis.key.urlsafe(), 5, 'r5', 5, 6,
                                      _DEFAULT_CACHE_NAME, None],
                       expected_kwargs={})
 
