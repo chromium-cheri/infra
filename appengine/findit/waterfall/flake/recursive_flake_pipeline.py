@@ -256,7 +256,6 @@ def _GetBestBuildNumberToRun(
   return candidate_build_number or preferred_run_build_number
 
 
-
 def _CanEstimateExecutionTimeFromReferenceSwarmingTask(swarming_task):
   return (swarming_task and
           not swarming_task.error and
@@ -534,14 +533,26 @@ def _UpdateIterationsToRerun(analysis, iterations_to_rerun):
       'iterations_to_rerun'] = iterations_to_rerun
 
 
-def _RemoveRerunBuildDataPoint(analysis, build_number):
+def _RemoveRerunBuildDataPoints(analysis, build_number):
+  analysis.runtime_data_points = _RemoveRerunBuildDataPoint(
+      analysis.runtime_data_points, build_number)
+  analysis.data_points = _RemoveRerunBuildDataPoint(
+      analysis.data_points, build_number)
+
+
+def _RemoveRerunBuildDataPoint(data_points, build_number):
   new_data_points = []
-  for data_point in analysis.data_points:
+  for data_point in data_points:
     if data_point.build_number == build_number:
       continue
     new_data_points.append(data_point)
 
-  analysis.data_points = new_data_points
+  return new_data_points
+
+
+def _ClearRuntimeDataPoints(analysis):
+  analysis.runtime_data_points = []
+  analysis.put()
 
 
 def _GetFullBlamedCLsAndLowerBound(suspected_build_point, data_points):
@@ -673,14 +684,14 @@ class NextBuildNumberPipeline(BasePipeline):
     algorithm_settings = analysis.algorithm_parameters.get('swarming_rerun')
 
     # Figure out what build_number to trigger a swarming rerun on next, if any.
-    data_points = _NormalizeDataPoints(analysis.data_points)
+    data_points = _NormalizeDataPoints(analysis.runtime_data_points)
     next_build_number, suspected_build, iterations_to_rerun = (
         lookback_algorithm.GetNextRunPointNumber(
             data_points, algorithm_settings))
     if iterations_to_rerun:
       # Need to rerun the first build with more iterations.
       _UpdateIterationsToRerun(analysis, iterations_to_rerun)
-      _RemoveRerunBuildDataPoint(analysis, next_build_number)
+      _RemoveRerunBuildDataPoints(analysis, next_build_number)
       analysis.put()
 
     earliest_build_number = _GetEarliestBuildNumber(
@@ -712,7 +723,10 @@ class NextBuildNumberPipeline(BasePipeline):
         assert suspected_build_point
 
         blamed_cls, lower_bound = _GetFullBlamedCLsAndLowerBound(
-            suspected_build_point, analysis.data_points)
+            suspected_build_point, analysis.runtime_data_points)
+
+        # Runtime data points will now be used for try jobs.
+        _ClearRuntimeDataPoints(analysis)
 
         if blamed_cls:
           if len(blamed_cls) > 1:

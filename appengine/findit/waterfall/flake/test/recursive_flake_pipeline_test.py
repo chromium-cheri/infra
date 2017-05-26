@@ -229,6 +229,7 @@ class RecursiveFlakePipelineTest(wf_testcase.WaterfallTestCase):
     data_point.pass_rate = .08
     data_point.build_number = 100
     analysis.data_points.append(data_point)
+    analysis.runtime_data_points = copy.deepcopy(analysis.data_points)
     analysis.put()
 
     self.MockPipeline(recursive_flake_pipeline.RecursiveFlakePipeline,
@@ -266,6 +267,7 @@ class RecursiveFlakePipelineTest(wf_testcase.WaterfallTestCase):
     data_point.pass_rate = .5
     data_point.build_number = 100
     analysis.data_points.append(data_point)
+    analysis.runtime_data_points = copy.deepcopy(analysis.data_points)
     analysis.put()
 
     self.MockPipeline(recursive_flake_pipeline.UpdateFlakeBugPipeline,
@@ -294,6 +296,7 @@ class RecursiveFlakePipelineTest(wf_testcase.WaterfallTestCase):
     analysis.data_points = self._GenerateDataPoints(
         pass_rates=[1.0],
         build_numbers=[100])
+    analysis.runtime_data_points = copy.deepcopy(analysis.data_points)
     analysis.status = analysis_status.RUNNING
     analysis.algorithm_parameters = copy.deepcopy(
         DEFAULT_CONFIG_DATA['check_flake_settings'])
@@ -357,7 +360,7 @@ class RecursiveFlakePipelineTest(wf_testcase.WaterfallTestCase):
         master_name, builder_name, master_build_number, step_name, test_name)
     self.assertEqual(analysis_status.COMPLETED, analysis.status)
 
-  def testNextBuildNumberWithUpper(self):
+  def testNextBuildNumberWithUpperBound(self):
     master_name = 'm'
     builder_name = 'b'
     master_build_number = 100
@@ -683,6 +686,7 @@ class RecursiveFlakePipelineTest(wf_testcase.WaterfallTestCase):
     data_point2.pass_rate = 1.0
     data_point2.build_number = 100
     analysis.data_points.append(data_point2)
+    analysis.runtime_data_points = copy.deepcopy(analysis.data_points)
     analysis.put()
 
     self.MockPipeline(recursive_flake_pipeline.RecursiveFlakePipeline,
@@ -706,6 +710,7 @@ class RecursiveFlakePipelineTest(wf_testcase.WaterfallTestCase):
     self.assertEqual(200, analysis.algorithm_parameters['swarming_rerun'][
         'iterations_to_rerun'])
     self.assertEqual([data_point1], analysis.data_points)
+    self.assertEqual([data_point1], analysis.runtime_data_points)
     self.assertEqual(analysis_status.RUNNING, analysis.status)
 
   @mock.patch.object(
@@ -733,6 +738,7 @@ class RecursiveFlakePipelineTest(wf_testcase.WaterfallTestCase):
     data_point.pass_rate = .08
     data_point.build_number = 100
     analysis.data_points.append(data_point)
+    analysis.runtime_data_points = copy.deepcopy(analysis.data_points)
     analysis.put()
 
     self.MockPipeline(recursive_flake_pipeline.RecursiveFlakePipeline,
@@ -782,6 +788,7 @@ class RecursiveFlakePipelineTest(wf_testcase.WaterfallTestCase):
     data_point.build_number = 100
     data_point.previous_build_commit_position = 9
     analysis.data_points.append(data_point)
+    analysis.runtime_data_points = copy.deepcopy(analysis.data_points)
     analysis.put()
 
     self.MockPipeline(recursive_flake_pipeline.RecursiveFlakePipeline,
@@ -840,6 +847,7 @@ class RecursiveFlakePipelineTest(wf_testcase.WaterfallTestCase):
     data_point.build_number = 100
     data_point.previous_build_commit_position = 9
     analysis.data_points.append(data_point)
+    analysis.runtime_data_points = copy.deepcopy(analysis.data_points)
     analysis.put()
 
     self.MockPipeline(recursive_flake_pipeline.RecursiveFlakePipeline,
@@ -895,6 +903,7 @@ class RecursiveFlakePipelineTest(wf_testcase.WaterfallTestCase):
     data_point.commit_position = 10
     data_point.previous_build_commit_position = 7
     analysis.data_points.append(data_point)
+    analysis.runtime_data_points = copy.deepcopy(analysis.data_points)
     analysis.algorithm_parameters = DEFAULT_CONFIG_DATA['check_flake_settings']
     analysis.put()
 
@@ -1158,6 +1167,7 @@ class RecursiveFlakePipelineTest(wf_testcase.WaterfallTestCase):
     data_point2.has_valid_artifact = False
     data_point2.previous_build_commit_position = 6
     analysis.data_points.extend(([data_point1, data_point2]))
+    analysis.runtime_data_points = copy.deepcopy(analysis.data_points)
     analysis.algorithm_parameters = DEFAULT_CONFIG_DATA['check_flake_settings']
     analysis.put()
 
@@ -1225,6 +1235,7 @@ class RecursiveFlakePipelineTest(wf_testcase.WaterfallTestCase):
     data_point3.commit_position = 6
     data_point3.previous_build_commit_position = 4
     analysis.data_points.extend(([data_point1, data_point2, data_point3]))
+    analysis.runtime_data_points = copy.deepcopy(analysis.data_points)
     analysis.algorithm_parameters = DEFAULT_CONFIG_DATA['check_flake_settings']
     analysis.put()
 

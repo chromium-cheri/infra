@@ -54,6 +54,9 @@ class DataPoint(ndb.Model):
   # This flag is only for build level data points.
   has_valid_artifact = ndb.BooleanProperty(indexed=False, default=True)
 
+  # The number of iterations run to determine this data point's pass rate.
+  iterations = ndb.IntegerProperty(indexed=False)
+
   def GetCommitPosition(self, revision):
     """Gets the commit position of a revision within blame_list.
 
@@ -271,6 +274,14 @@ class MasterFlakeAnalysis(
 
   # The data points used to plot the flakiness graph build over build.
   data_points = ndb.LocalStructuredProperty(
+      DataPoint, repeated=True, compressed=True)
+
+  # The data being updated during the various stages of analysis and cleared
+  # before the next stage. For example, when running swarming tasks,
+  # runtime_data_points will contain the results of swarming reruns, then
+  # cleared and reused for try job data points. Should be empty upon completion
+  # of the analysis.
+  runtime_data_points = ndb.LocalStructuredProperty(
       DataPoint, repeated=True, compressed=True)
 
   # Whether the analysis was triggered by a manual request through check flake,

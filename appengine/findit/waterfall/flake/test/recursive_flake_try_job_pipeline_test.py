@@ -2,6 +2,7 @@
 # Use of this source code is governed by a BSD-style license that can be
 # found in the LICENSE file.
 
+import copy
 import mock
 
 from gae_libs.gitiles.cached_gitiles_repository import CachedGitilesRepository
@@ -177,7 +178,8 @@ class RecursiveFlakeTryJobPipelineTest(wf_testcase.WaterfallTestCase):
             pass_rate=0.9, commit_position=100, build_number=12345,
             previous_build_commit_position=90, blame_list=[
                 'r91', 'r92', 'r93', 'r94', 'r95', 'r96', 'r97', 'r98', 'r99',
-                'r100']),
+                'r100'])]
+    analysis.runtime_data_points = [
         _GenerateDataPoint(pass_rate=0.9, commit_position=99, try_job_url='u')]
     analysis.suspected_flake_build_number = 12345
     analysis.algorithm_parameters = DEFAULT_CONFIG_DATA['check_flake_settings']
@@ -234,6 +236,7 @@ class RecursiveFlakeTryJobPipelineTest(wf_testcase.WaterfallTestCase):
         _GenerateDataPoint(pass_rate=0.9, commit_position=97, try_job_url='u2'),
         _GenerateDataPoint(pass_rate=0.9, commit_position=95, try_job_url='u4'),
         _GenerateDataPoint(pass_rate=1.0, commit_position=94, try_job_url='u3')]
+    analysis.runtime_data_points = copy.deepcopy(analysis.data_points)
     analysis.suspected_flake_build_number = 12345
     analysis.algorithm_parameters = DEFAULT_CONFIG_DATA['check_flake_settings']
     analysis.Save()
@@ -291,6 +294,8 @@ class RecursiveFlakeTryJobPipelineTest(wf_testcase.WaterfallTestCase):
         _GenerateDataPoint(
             pass_rate=0.9, commit_position=commit_position, build_number=12345,
             previous_build_commit_position=98, blame_list=['r99', 'r100']),
+        _GenerateDataPoint(pass_rate=-1, commit_position=99, try_job_url='id1')]
+    analysis.runtime_data_points = [
         _GenerateDataPoint(pass_rate=-1, commit_position=99, try_job_url='id1')]
     analysis.suspected_flake_build_number = 12345
     analysis.algorithm_parameters = DEFAULT_CONFIG_DATA['check_flake_settings']
@@ -447,6 +452,9 @@ class RecursiveFlakeTryJobPipelineTest(wf_testcase.WaterfallTestCase):
     analysis = MasterFlakeAnalysis.Create('m', 'b', 123, 's', 't')
     analysis.suspected_flake_build_number = suspected_flake_build_number
     analysis.data_points = all_data_points
+    analysis.runtime_data_points = [
+        _GenerateDataPoint(pass_rate=0.8, commit_position=99,
+                           try_job_url='url')]
 
     normalized_data_points = _GetNormalizedTryJobDataPoints(analysis)
 
