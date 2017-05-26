@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "77409729_16c9e8ea",
+        "filename": "appengine/findit/model/flake/master_flake_analysis.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 283,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-05-26T23:56:37Z",
+      "side": 1,
+      "message": "Taking your suggestion for passing lower/upper bounds, so this field is no longer necessary.",
+      "parentUuid": "fb219ddc_64f69b11",
+      "range": {
+        "startLine": 282,
+        "startChar": 48,
+        "endLine": 283,
+        "endChar": 20
+      },
+      "revId": "117e903ef0a97e260047fcdf2ff7612a9c92ea1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9378e104_653921a3",
         "filename": "appengine/findit/model/flake/master_flake_analysis.py",
         "patchSetId": 2
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "dd00db60_06247b2c",
+        "filename": "appengine/findit/model/flake/master_flake_analysis.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 284,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-05-26T23:56:37Z",
+      "side": 1,
+      "message": "Good idea! Passing the upper/lower bound build numbers to filter out the data points is a much better solution and avoids the need for this temporary list and minimizes the changes needed to other parts of the code.",
+      "parentUuid": "9378e104_653921a3",
+      "range": {
+        "startLine": 284,
+        "startChar": 2,
+        "endLine": 284,
+        "endChar": 21
+      },
+      "revId": "117e903ef0a97e260047fcdf2ff7612a9c92ea1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "aa39f3e2_37f3121d",
         "filename": "appengine/findit/waterfall/flake/recursive_flake_pipeline.py",
         "patchSetId": 2
@@ -59,6 +107,30 @@
       "writtenOn": "2017-05-26T22:00:30Z",
       "side": 1,
       "message": "The function names _RemoveRerunBuildDataPoints and _RemoveRerunBuildDataPoint are confusing.\n\nMaybe change the name of this function to _GetDatapointsWithoutRerunBuild\n\nAnd I think we don\u0027t need to have _RemoveRerunBuildDataPoints function",
+      "range": {
+        "startLine": 543,
+        "startChar": 4,
+        "endLine": 543,
+        "endChar": 30
+      },
+      "revId": "117e903ef0a97e260047fcdf2ff7612a9c92ea1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f0c649db_bf351ab2",
+        "filename": "appengine/findit/waterfall/flake/recursive_flake_pipeline.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 543,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-05-26T23:56:37Z",
+      "side": 1,
+      "message": "Got rid of this in the newest patch",
+      "parentUuid": "aa39f3e2_37f3121d",
       "range": {
         "startLine": 543,
         "startChar": 4,
@@ -105,6 +177,30 @@
       "writtenOn": "2017-05-26T22:00:30Z",
       "side": 1,
       "message": "is this data point in analysis.runtime_data_points? If so we\u0027ll have duplicates in data_points",
+      "range": {
+        "startLine": 219,
+        "startChar": 17,
+        "endLine": 219,
+        "endChar": 56
+      },
+      "revId": "117e903ef0a97e260047fcdf2ff7612a9c92ea1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f9a703ad_fe7fa10b",
+        "filename": "appengine/findit/waterfall/flake/recursive_flake_try_job_pipeline.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-05-26T23:56:37Z",
+      "side": 1,
+      "message": "got rid of this in favor of upper/lower bounds",
+      "parentUuid": "9219424c_1f52150c",
       "range": {
         "startLine": 219,
         "startChar": 17,
