@@ -1,0 +1,176 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "177a16ba_b08dbbe7",
+        "filename": "appengine/findit/templates/waterfall/test_failure.html",
+        "patchSetId": 1
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-05-26T00:45:26Z",
+      "side": 1,
+      "message": "Logically this part should be between {% else %} and {% endif %}(line 59), right?",
+      "range": {
+        "startLine": 60,
+        "startChar": 2,
+        "endLine": 72,
+        "endChar": 8
+      },
+      "revId": "12e5ec9737677b9c305274290a53abff296fe567",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3f30bb93_63eb1962",
+        "filename": "appengine/findit/ui/elements/analysis/test/reliable-failures-demo.html",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-05-26T00:45:26Z",
+      "side": 1,
+      "message": "Will this file be committed or not?",
+      "revId": "12e5ec9737677b9c305274290a53abff296fe567",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8e9d0fba_a0d99353",
+        "filename": "appengine/findit/ui/elements/analysis/test/reliable-failures.html",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-05-26T00:45:26Z",
+      "side": 1,
+      "message": "I still think swarming task is pre-try-job so I prefer the current way we display it.\n\nOr besides us, is this information helpful to other users?",
+      "range": {
+        "startLine": 42,
+        "startChar": 0,
+        "endLine": 42,
+        "endChar": 124
+      },
+      "revId": "12e5ec9737677b9c305274290a53abff296fe567",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "60cd9402_cd36616a",
+        "filename": "appengine/findit/ui/elements/analysis/test/reliable-failures.html",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-05-26T00:45:26Z",
+      "side": 1,
+      "message": "this suspect or culprit?",
+      "range": {
+        "startLine": 46,
+        "startChar": 29,
+        "endLine": 46,
+        "endChar": 50
+      },
+      "revId": "12e5ec9737677b9c305274290a53abff296fe567",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a8ac70e6_da489db4",
+        "filename": "appengine/findit/ui/elements/analysis/test/reliable-failures.html",
+        "patchSetId": 1
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-05-26T00:45:26Z",
+      "side": 1,
+      "message": "This part can be shared, right?",
+      "range": {
+        "startLine": 92,
+        "startChar": 0,
+        "endLine": 113,
+        "endChar": 23
+      },
+      "revId": "12e5ec9737677b9c305274290a53abff296fe567",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a193b1a5_c53c4dd9",
+        "filename": "appengine/findit/ui/elements/analysis/test/reliable-failures.html",
+        "patchSetId": 1
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-05-26T00:45:26Z",
+      "side": 1,
+      "message": "Should we consider separate the script to another file?",
+      "revId": "12e5ec9737677b9c305274290a53abff296fe567",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e6d8a562_bc862d5b",
+        "filename": "appengine/findit/ui/elements/analysis/test/reliable-failures.html",
+        "patchSetId": 1
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-05-26T00:45:26Z",
+      "side": 1,
+      "message": "remove?",
+      "range": {
+        "startLine": 197,
+        "startChar": 10,
+        "endLine": 197,
+        "endChar": 80
+      },
+      "revId": "12e5ec9737677b9c305274290a53abff296fe567",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ae2acd70_b03daf5e",
+        "filename": "appengine/findit/ui/elements/analysis/test/reliable-failures.html",
+        "patchSetId": 1
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-05-26T00:45:26Z",
+      "side": 1,
+      "message": "Nit: directly return?",
+      "range": {
+        "startLine": 228,
+        "startChar": 10,
+        "endLine": 228,
+        "endChar": 16
+      },
+      "revId": "12e5ec9737677b9c305274290a53abff296fe567",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
