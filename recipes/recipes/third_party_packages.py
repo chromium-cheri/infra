@@ -78,21 +78,17 @@ class SupportPrefix(object):
   _SOURCES = {
     'infra/third_party/source/autoconf': 'version:2.69',
     'infra/third_party/source/openssl': 'version:1.1.0e',
+    'infra/third_party/source/mac_openssl_headers': 'version:0.9.8zh',
     'infra/third_party/source/readline': 'version:7.0',
     'infra/third_party/source/termcap': 'version:1.3.1',
     'infra/third_party/source/zlib': 'version:1.2.11',
     'infra/third_party/source/curl': 'version:7.54.0',
-    'infra/third_party/cacert': 'date:2017-01-18',
   }
 
   def __init__(self, base):
     self._build = base.join('build')
     self._prefix = base.join('prefix')
     self._built = None
-
-  @property
-  def prefix(self):
-    return self._prefix
 
   @staticmethod
   def update_mac_autoconf(env):
@@ -109,98 +105,108 @@ class SupportPrefix(object):
     sources = self._build.join('sources')
     if self._built is None:
       api.cipd.ensure(sources, self._SOURCES)
-      self._built = set()
+      self._built = {}
     return sources
 
-  @contextlib.contextmanager
-  def _ensure_and_build_once(self, api, name, build_fn):
+  def _ensure_and_build_once(self, api, name, tag, build_fn):
     sources = self._ensure_sources(api)
-    if name in self._built:
-      return
+    key = (name, tag)
+    prefix = self._built.get(key)
+    if prefix:
+      return prefix
 
-    for k, v in self._SOURCES.iteritems():
-      if k.endswith('/' + name):
-        base = '%s-%s' % (name, v.lstrip('version:'))
-        archive = sources.join('%s.tar.gz' % (base,))
-        break
-    else: # pragma: no cover
-      raise KeyError('Unknown package [%s]' % (name,))
+    base = '%s-%s' % (name, tag.lstrip('version:'))
+    archive = sources.join('%s.tar.gz' % (base,))
 
+    prefix = self._prefix.join(base)
     with api.step.nest(base):
       with api.context(cwd=self._build):
         api.step('extract', ['tar', '-xzf', archive])
 
       try:
         with api.context(cwd=self._build.join(base)):
-          build_fn()
-        self._built.add(name)
+          build_fn(prefix)
+        self._built[key] = prefix
       finally:
         pass
+    return prefix
 
-  def ensure_openssl(self, api):
-    def build_fn():
+  def _build_openssl(self, api, name, tag, shell=False):
+    def build_fn(prefix):
       target = {
         ('mac', 'intel', 64): 'darwin64-x86_64-cc',
         ('linux', 'intel', 32): 'linux-x86',
         ('linux', 'intel', 64): 'linux-x86_64',
       }[(api.platform.name, api.platform.arch, api.platform.bits)]
 
-      api.step('configure', [
+      configure_cmd = [
         './Configure',
-        '--prefix=%s' % (self.prefix,),
-        'no-shared',
+        '--prefix=%s' % (prefix,),
+        'shared',
         target,
-      ])
+      ]
+      if shell:
+        configure_cmd = ['bash'] + configure_cmd
+
+      api.step('configure', configure_cmd)
       api.step('make', ['make'])
 
       # Install OpenSSL. Note that "install_sw" is an OpenSSL-specific
       # sub-target that only installs headers and library, saving time.
       api.step('install', ['make', 'install_sw'])
-    self._ensure_and_build_once(api, 'openssl', build_fn)
+    return self._ensure_and_build_once(api, 'openssl', tag, build_fn)
 
-  def _generic_build(self, api, name, configure_args=None):
-    def build_fn():
+  def ensure_openssl(self, api):
+    return self._build_openssl(api,
+        'infra/third_party/source//openssl', 'version:1.1.0e')
+
+  def ensure_mac_native_openssl(self, api):
+    return self._build_openssl(api,
+        'infra/third_party/source//mac_openssl_headers', 'version:0.9.8zh',
+        shell=True)
+
+  def _generic_build(self, api, name, tag, configure_args=None):
+    def build_fn(prefix):
       api.step('configure', [
         './configure',
-        '--prefix=%s' % (self.prefix,),
+        '--prefix=%s' % (prefix,),
       ] + (configure_args or []))
       api.step('make', ['make', 'install'])
-    self._ensure_and_build_once(api, name, build_fn)
+    return self._ensure_and_build_once(api, name, tag, build_fn)
 
   def ensure_curl(self, api):
-    self.ensure_zlib(api)
+    zlib_prefix = self.ensure_zlib(api)
 
     env = {}
     configure_args = [
       '--disable-ldap',
       '--disable-shared',
       '--without-librtmp',
-      '--with-zlib=%s' % (str(self.prefix,)),
+      '--with-zlib=%s' % (str(zlib_prefix,)),
     ]
     if api.platform.is_mac:
       configure_args += ['--with-darwinssl']
     elif api.platform.is_linux:
-      self.ensure_openssl(api)
+      ssl_prefix = self.ensure_openssl(api)
       env['LIBS'] = ' '.join(['-ldl', '-lpthread'])
-      configure_args += ['--with-ssl=%s' % (str(self.prefix),)]
+      configure_args += ['--with-ssl=%s' % (str(ssl_prefix),)]
 
     with api.context(env=env):
-      return self._generic_build(api, 'curl', configure_args=configure_args)
+      return self._generic_build(api, 'curl', 'version:7.54.0',
+                                 configure_args=configure_args)
 
   def ensure_zlib(self, api):
-    return self._generic_build(api, 'zlib', configure_args=['--static'])
+    return self._generic_build(api, 'zlib', 'version:1.2.11',
+                               configure_args=['--static'])
 
   def ensure_termcap(self, api):
-    return self._generic_build(api, 'termcap')
+    return self._generic_build(api, 'termcap', 'version:1.3.1')
 
   def ensure_readline(self, api):
-    return self._generic_build(api, 'readline')
+    return self._generic_build(api, 'readline', 'version:7.0')
 
   def ensure_autoconf(self, api):
-    return self._generic_build(api, 'autoconf')
-
-  def ensure_cacert(self, api):
-    return self._ensure_sources(api).join('cacert.pem')
+    return self._generic_build(api, 'autoconf', 'version:2.69')
 
 
 @recipe_api.composite_step
@@ -219,20 +225,14 @@ def PackagePythonForUnix(api, support):
     # default, or have incorrect or inconsistent library versions. We explicitly
     # install and use controlled versions of these libraries for a more
     # controlled, consistent, and (in case of OpenSSL) secure Python build.
-    support.ensure_openssl(api)
-    support.ensure_readline(api)
-    support.ensure_termcap(api)
-    support.ensure_zlib(api)
-
-    support_lib = support.prefix.join('lib')
-    support_include = support.prefix.join('include')
-
-    cppflags = [
-      '-I%s' % (support_include,),
+    lib_prefixes = [
+      support.ensure_readline(api),
+      support.ensure_termcap(api),
+      support.ensure_zlib(api),
     ]
-    ldflags = [
-      '-L%s' % (support_lib,),
-    ]
+
+    cppflags = ['-I%s' % (pfx.join('include'),) for pfx in lib_prefixes]
+    ldflags = ['-L%s' % (pfx.join('lib'),) for pfx in lib_prefixes]
 
     configure_env = {
       'CPPFLAGS': ' '.join(cppflags),
@@ -242,20 +242,66 @@ def PackagePythonForUnix(api, support):
       '--disable-shared',
       '--prefix', target_dir,
       '--enable-ipv6',
-      '--with-system-expat',
-      '--with-system-ffi'
     ]
 
+    # Edit the modules configuration to statically compile all Python modules.
+    #
+    # We do this by identifying the line '#*shared*' in "/Modules/Setup.dist"
+    # and replacing it with '*static*'.
+    setup_local_content = [
+      '*static*',
+      'LIBZ_PREFIX=%s' % (support.ensure_zlib(api),),
+      'LIBREADLINE_PREFIX=%s' % (support.ensure_readline(api),),
+      'LIBTERMCAP_PREFIX=%s' % (support.ensure_termcap(api),),
+      'binascii binascii.c -I$(LIBZ_PREFIX)/include $(LIBZ_PREFIX)/lib/libz.a',
+      'zlib zlibmodule.c -I$(LIBZ_PREFIX)/include $(LIBZ_PREFIX)/lib/libz.a',
+      'readline readline.c '
+          '-I$(LIBREADLINE_PREFIX)/include '
+          '$(LIBREADLINE_PREFIX)/lib/libreadline.a '
+          '-I$(LIBTERMCAP_PREFIX)/include '
+          '$(LIBTERMCAP_PREFIX)/lib/libtermcap.a ',
+    ]
+
+    # If True, we will augment "ssl.py" to install default system CA certs.
+    probe_default_ssl_ca_certs = False
+
     if api.platform.is_mac:
+      # On Mac, we want to link as much statically as possible. However, Mac OSX
+      # comes with an OpenSSL library that has Mac keychain support built in.
+      # In order to have Python's SSL use the system keychain, we must link
+      # against the native system OpenSSL libraries!
+      #
+      # (Note on Linux, the certificate authority is stored as a file, which we
+      # can just point Python to; consequently, we compile OpenSSL statically).
+      #
+      # In order to link against the system OpenSSL dynamic library, we need
+      # headers representing that library version. OSX doesn't come with those,
+      # so we build and install an equivalent OpenSSL version and include *just
+      # its headers* in our SSL module build.
       support.update_mac_autoconf(configure_env)
 
-      # Mac Python installations use 2-byte Unicode.
       configure_flags += [
+          # Mac Python installations use 2-byte Unicode.
           '--enable-unicode=ucs2',
+
+          # Flags gathered from stock Python installation.
           '--with-threads',
           '--enable-toolbox-glue',
       ]
-    else:
+
+      # On Mac, we want to link against the system OpenSSL libraries.
+      #
+      # Note that we link against our support prefix headers, since the system
+      # may not have them installed.
+      setup_local_content += [
+        'SSL=%s' % (support.ensure_mac_native_openssl(api),),
+        'SYSTEM_SSL=/usr',
+        '_hashlib _hashopenssl.c '
+            '-I$(SSL)/include -I$(SSL)/include/openssl -lssl -lcrypto',
+        '_ssl _ssl.c -DUSE_SSL '
+            '-I$(SSL)/include -I$(SSL)/include/openssl -lssl -lcrypto',
+      ]
+    elif api.platform.is_linux:
       configure_flags += [
         # TODO: This breaks building on Mac builder, producing:
         #
@@ -273,22 +319,17 @@ def PackagePythonForUnix(api, support):
         '--with-dbmliborder=bdb:gdbm',
       ]
 
-    # Edit the modules configuration to statically compile all Python modules.
-    #
-    # We do this by identifying the line '#*shared*' in "/Modules/Setup.dist"
-    # and replacing it with '*static*'.
-    setup_local_content = [
-      '*static*',
-      'SP=%s' % (support.prefix,),
-      '_hashlib _hashopenssl.c -I$(SP)/include -I$(SP)/include/openssl '
-          '$(SP)/lib/libssl.a $(SP)/lib/libcrypto.a',
-      '_ssl _ssl.c -DUSE_SSL -I$(SP)/include -I$(SP)/include/openssl '
-          '$(SP)/lib/libssl.a $(SP)/lib/libcrypto.a',
-      'binascii binascii.c -I$(SP)/include $(SP)/lib/libz.a',
-      'zlib zlibmodule.c -I$(SP)/include $(SP)/lib/libz.a',
-      'readline readline.c -I$(SP)/include '
-          '$(SP)/lib/libreadline.a $(SP)/lib/libtermcap.a',
-    ]
+      # On Linux, we will statically compile OpenSSL into the binary, since we
+      # want to be generally system/library agnostic.
+      openssl_prefix = support.ensure_openssl(api)
+      probe_default_ssl_ca_certs = True
+      setup_local_content += [
+        'SSL=%s' % (openssl_prefix,),
+        '_hashlib _hashopenssl.c -I$(SSL)/include -I$(SSL)/include/openssl '
+            '$(SSL)/lib/libssl.a $(SSL)/lib/libcrypto.a',
+        '_ssl _ssl.c -DUSE_SSL -I$(SSL)/include -I$(SSL)/include/openssl '
+            '$(SSL)/lib/libssl.a $(SSL)/lib/libcrypto.a',
+      ]
 
     setup_local = api.context.cwd.join('Modules', 'Setup.local')
     api.shutil.write(
@@ -306,18 +347,32 @@ def PackagePythonForUnix(api, support):
     # Build Python.
     api.step('make', ['make', 'install'])
 
-    # Install "cacert.pem".
+    # Augment the Python installation.
     python_libdir = target_dir.join('lib', 'python2.7')
-    api.shutil.copy(
-        'install cacert.pem',
-        support.ensure_cacert(api),
-        python_libdir.join('cacert.pem'))
-
-    # Install "usercustomize.py".
     api.shutil.copy(
         'install usercustomize.py',
         api.resource('python_usercustomize.py'),
         python_libdir.join('usercustomize.py'))
+
+    if probe_default_ssl_ca_certs:
+      with api.step.nest('provision SSL'):
+        # Read / augment / write the "ssl.py" module to implement custom SSL
+        # certificate loading logic.
+        #
+        # We do this here instead of "usercustomize.py" because the latter isn't
+        # propagated when a VirtualEnv is cut.
+        ssl_py = python_libdir.join('ssl.py')
+        ssl_py_content = api.shutil.read(
+            'read ssl.py',
+            ssl_py)
+        ssl_py_content += '\n' + api.shutil.read(
+            'read ssl.py addendum',
+            api.resource('python_ssl_suffix.py'),
+        )
+        api.shutil.write(
+            'write ssl.py',
+            ssl_py,
+            ssl_py_content)
 
   base_env = {}
   if api.platform.is_mac:
@@ -353,32 +408,26 @@ def PackageGitForUnix(api, workdir, support):
     patch = api.resource('git_2_13_0.posix.patch')
     api.git('apply', patch)
 
-    support.ensure_curl(api)
-    support.ensure_zlib(api)
+    lib_prefixes = [
+      support.ensure_curl(api),
+      support.ensure_zlib(api),
+    ]
 
     # Note on OS X:
     # `make configure` requires autoconf in $PATH, which is not available on
     # OS X out of box. Unfortunately autoconf is not easy to make portable, so
     # we cannot package it.
-    support.ensure_autoconf(api)
-    support_bin = support.prefix.join('bin')
+    autoconf_prefix = support.ensure_autoconf(api)
+    support_bin = autoconf_prefix.join('bin')
 
     # cwd is source checkout
     env = {
         'PATH': api.path.pathsep.join([str(support_bin), '%(PATH)s']),
     }
 
-    support_include = support.prefix.join('include')
-    support_lib = support.prefix.join('lib')
-
-    cppflags = [
-        '-I%s' % (str(support_include,)),
-    ]
+    cppflags = ['-I%s' % (pfx.join('include'),) for pfx in lib_prefixes]
+    ldflags = ['-L%s' % (pfx.join('lib'),) for pfx in lib_prefixes]
     cflags = [
-        '-flto',
-    ]
-    ldflags = [
-        '-L%s' % (str(support_lib,)),
         '-flto',
     ]
 
@@ -433,9 +482,10 @@ def PackageGitForUnix(api, workdir, support):
 
       # We have to force our static libraries into linking to prevent it from
       # linking dynamic or, worse, not seeing them at all.
-      ldflags += [str(support.prefix.join('lib', stlib)) for stlib in (
-        'libz.a', 'libcurl.a',
-      )]
+      ldflags += [
+          str(support.ensure_zlib(api).join('lib', 'libz.a')),
+          str(support.ensure_curl(api).join('lib', 'libcurl.a')),
+      ]
 
     env['CPPFLAGS'] = ' '.join(cppflags)
     env['CFLAGS'] = ' '.join(cflags)
