@@ -457,6 +457,12 @@
       </table>
     </div>
   {% endif %}
+  <!-- Rerun analysis button, clears analysis and creates a new one -->
+  <!-- TODO(wylieb): remove the debug=1 here when this gets to production -->
+  <br>
+  {% if show_rerun_ui %}
+  <button href="waterfall/flake?debug=1&rerun=1&key={{ key }}">Rerun Analysis</button>
+  {% endif %}
   <br>
   <div>
     <b>Metadata:</b><br>
