@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "780a8d6f_0562c574",
+        "filename": "appengine/findit/templates/waterfall/test_failure.html",
+        "patchSetId": 1
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-05-26T02:22:55Z",
+      "side": 1,
+      "message": "We could do that if we wrap line#16 to #43 in a condition as well.\nHowever, it is not a must, these elements show nothing and of size 0 by 0 if there is no failures.\n\nSo for cleaner code, I\u0027d keep as is. If wrapping in a condition with more code is better, I\u0027m fine with that too.",
+      "parentUuid": "177a16ba_b08dbbe7",
+      "range": {
+        "startLine": 60,
+        "startChar": 2,
+        "endLine": 72,
+        "endChar": 8
+      },
+      "revId": "12e5ec9737677b9c305274290a53abff296fe567",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3f30bb93_63eb1962",
         "filename": "appengine/findit/ui/elements/analysis/test/reliable-failures-demo.html",
         "patchSetId": 1
@@ -42,6 +66,24 @@
     },
     {
       "key": {
+        "uuid": "c1878929_e2c9231e",
+        "filename": "appengine/findit/ui/elements/analysis/test/reliable-failures-demo.html",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-05-26T02:22:55Z",
+      "side": 1,
+      "message": "Yes. This is for testing during development.",
+      "parentUuid": "3f30bb93_63eb1962",
+      "revId": "12e5ec9737677b9c305274290a53abff296fe567",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "8e9d0fba_a0d99353",
         "filename": "appengine/findit/ui/elements/analysis/test/reliable-failures.html",
         "patchSetId": 1
@@ -53,6 +95,30 @@
       "writtenOn": "2017-05-26T00:45:26Z",
       "side": 1,
       "message": "I still think swarming task is pre-try-job so I prefer the current way we display it.\n\nOr besides us, is this information helpful to other users?",
+      "range": {
+        "startLine": 42,
+        "startChar": 0,
+        "endLine": 42,
+        "endChar": 124
+      },
+      "revId": "12e5ec9737677b9c305274290a53abff296fe567",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "93578ae6_4871ab43",
+        "filename": "appengine/findit/ui/elements/analysis/test/reliable-failures.html",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-05-26T02:22:55Z",
+      "side": 1,
+      "message": "If we display the Swarming task in the reason column before the try-job link, it becomes part of the try-job approach analysis. But try-job is to find the culprit.\n\nI made this change in the new UI, because the Swarming task is used to determine that the tests are flaky, reliable, or unclassified (Swarming task failed).\n\nI could switch back to the original layout. But I\u0027d also like to know how do you guys think on this.",
+      "parentUuid": "8e9d0fba_a0d99353",
       "range": {
         "startLine": 42,
         "startChar": 0,
@@ -88,6 +154,30 @@
     },
     {
       "key": {
+        "uuid": "421e9915_45948566",
+        "filename": "appengine/findit/ui/elements/analysis/test/reliable-failures.html",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-05-26T02:22:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "60cd9402_cd36616a",
+      "range": {
+        "startLine": 46,
+        "startChar": 29,
+        "endLine": 46,
+        "endChar": 50
+      },
+      "revId": "12e5ec9737677b9c305274290a53abff296fe567",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a8ac70e6_da489db4",
         "filename": "appengine/findit/ui/elements/analysis/test/reliable-failures.html",
         "patchSetId": 1
@@ -99,6 +189,30 @@
       "writtenOn": "2017-05-26T00:45:26Z",
       "side": 1,
       "message": "This part can be shared, right?",
+      "range": {
+        "startLine": 92,
+        "startChar": 0,
+        "endLine": 113,
+        "endChar": 23
+      },
+      "revId": "12e5ec9737677b9c305274290a53abff296fe567",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fb8ba2f0_63a21103",
+        "filename": "appengine/findit/ui/elements/analysis/test/reliable-failures.html",
+        "patchSetId": 1
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-05-26T02:22:55Z",
+      "side": 1,
+      "message": "Unfortunately, it can\u0027t be shared because \u003ctemplate\u003e in \u003ctr\u003e won\u0027t work while it work in \u003ctd\u003e",
+      "parentUuid": "a8ac70e6_da489db4",
       "range": {
         "startLine": 92,
         "startChar": 0,
@@ -128,6 +242,24 @@
     },
     {
       "key": {
+        "uuid": "6311141f_94f72423",
+        "filename": "appengine/findit/ui/elements/analysis/test/reliable-failures.html",
+        "patchSetId": 1
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-05-26T02:22:55Z",
+      "side": 1,
+      "message": "What\u0027s the benefit of separate files?\n\nMy thought is that the javascript code is still pretty small, keeping it in this file could avoid one http request from client browser.\n\nSame for other elements.",
+      "parentUuid": "a193b1a5_c53c4dd9",
+      "revId": "12e5ec9737677b9c305274290a53abff296fe567",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e6d8a562_bc862d5b",
         "filename": "appengine/findit/ui/elements/analysis/test/reliable-failures.html",
         "patchSetId": 1
@@ -151,6 +283,30 @@
     },
     {
       "key": {
+        "uuid": "387b43af_19da08c2",
+        "filename": "appengine/findit/ui/elements/analysis/test/reliable-failures.html",
+        "patchSetId": 1
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-05-26T02:22:55Z",
+      "side": 1,
+      "message": "ha, done. It was for debugging.\n\nI think I\u0027d better not write code at midnight anymore.",
+      "parentUuid": "e6d8a562_bc862d5b",
+      "range": {
+        "startLine": 197,
+        "startChar": 10,
+        "endLine": 197,
+        "endChar": 80
+      },
+      "revId": "12e5ec9737677b9c305274290a53abff296fe567",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ae2acd70_b03daf5e",
         "filename": "appengine/findit/ui/elements/analysis/test/reliable-failures.html",
         "patchSetId": 1
@@ -171,6 +327,30 @@
       "revId": "12e5ec9737677b9c305274290a53abff296fe567",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3156f7d7_03df805b",
+        "filename": "appengine/findit/ui/elements/analysis/test/reliable-failures.html",
+        "patchSetId": 1
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-05-26T02:22:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ae2acd70_b03daf5e",
+      "range": {
+        "startLine": 228,
+        "startChar": 10,
+        "endLine": 228,
+        "endChar": 16
+      },
+      "revId": "12e5ec9737677b9c305274290a53abff296fe567",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
