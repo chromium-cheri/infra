@@ -34,6 +34,24 @@
       "revId": "659ca7e58bdf3ac1ee2dbc367db45de319773d8d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b2373eb1_d14b8481",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/elements/som-annotations/som-annotations.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 382,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2017-05-26T18:37:17Z",
+      "side": 1,
+      "message": "This would also make it load a bug queue for the android tree which contains all the Restrict-View-Google bugs, so some work would have to be done there too. I do want to separate out bug queue labels from file bug labels sometime, but the settings are already really cluttered.",
+      "parentUuid": "99f77296_3bf5b83e",
+      "revId": "659ca7e58bdf3ac1ee2dbc367db45de319773d8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
