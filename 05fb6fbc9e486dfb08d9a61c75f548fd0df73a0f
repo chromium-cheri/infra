@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "aefe7053_26a98898",
+        "filename": "appengine/predator/backend/handlers/update_inverted_index.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1123509
+      },
+      "writtenOn": "2017-05-26T21:29:26Z",
+      "side": 1,
+      "message": "Is there a simpler way to do this? I believe db has get_or_create, but I haven\u0027t messed with ndb as much.",
+      "revId": "05fb6fbc9e486dfb08d9a61c75f548fd0df73a0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9db2696f_ba65f780",
+        "filename": "appengine/predator/backend/handlers/update_inverted_index.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1123509
+      },
+      "writtenOn": "2017-05-26T21:29:26Z",
+      "side": 1,
+      "message": "At minimum this should be error. In general I\u0027m not a fan of this type of pattern, but I understand that you want to keep updating them in the event that something goes wrong.\n\nI personally prefer louder breakages in the event something goes wrong rather than this type of catch-all, but I\u0027ll leave this up to you.",
+      "range": {
+        "startLine": 84,
+        "startChar": 18,
+        "endLine": 84,
+        "endChar": 25
+      },
+      "revId": "05fb6fbc9e486dfb08d9a61c75f548fd0df73a0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
