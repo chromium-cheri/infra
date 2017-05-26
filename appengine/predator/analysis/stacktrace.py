@@ -313,8 +313,8 @@ class Stacktrace(namedtuple('Stacktrace', ['stacks', 'crash_stack'])):
   __bool__ = __nonzero__
 
   def ToString(self):  # pragma: no cover
-    return '\n\nCRASHED [ERROR]\n'.join([stack.ToString()
-                                         for stack in self.stacks])
+    return '\n\nCRASHED THREAD\n'.join(
+        [stack.ToString() for stack in self.stacks])
 
 
 class StacktraceBuffer(object):
@@ -384,7 +384,7 @@ class StacktraceBuffer(object):
 
       # Set the crash stack using signature callstack.
       for stack_index, stack_buffer in enumerate(
-          self.stacks):  # pragma: no cover.
+          self.stacks):  # pragma: no cover
         is_signature_stack, frame_index = _IsSignatureCallstack(stack_buffer)
         if is_signature_stack:
           # Filter all the stack frames before signature.
