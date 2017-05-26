@@ -22,6 +22,30 @@
       "revId": "31a039c425a61167a06bf87f0a34fd3155089187",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "053f6abb_0aa63d2d",
+        "filename": "appengine/findit/handlers/try_job_dashboard.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-05-26T19:43:03Z",
+      "side": 1,
+      "message": "Yep, accidental, reverted.",
+      "parentUuid": "f1b7d904_0a64f4dd",
+      "range": {
+        "startLine": 128,
+        "startChar": 8,
+        "endLine": 128,
+        "endChar": 51
+      },
+      "revId": "31a039c425a61167a06bf87f0a34fd3155089187",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
