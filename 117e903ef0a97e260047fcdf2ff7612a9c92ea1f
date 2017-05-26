@@ -45,6 +45,75 @@
       "revId": "117e903ef0a97e260047fcdf2ff7612a9c92ea1f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aa39f3e2_37f3121d",
+        "filename": "appengine/findit/waterfall/flake/recursive_flake_pipeline.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 543,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-05-26T22:00:30Z",
+      "side": 1,
+      "message": "The function names _RemoveRerunBuildDataPoints and _RemoveRerunBuildDataPoint are confusing.\n\nMaybe change the name of this function to _GetDatapointsWithoutRerunBuild\n\nAnd I think we don\u0027t need to have _RemoveRerunBuildDataPoints function",
+      "range": {
+        "startLine": 543,
+        "startChar": 4,
+        "endLine": 543,
+        "endChar": 30
+      },
+      "revId": "117e903ef0a97e260047fcdf2ff7612a9c92ea1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cd7cc789_8900d46c",
+        "filename": "appengine/findit/waterfall/flake/recursive_flake_try_job_pipeline.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-05-26T22:00:30Z",
+      "side": 1,
+      "message": "If pipeline aborts unexpectedly, we should also call this Function to clean up",
+      "range": {
+        "startLine": 55,
+        "startChar": 4,
+        "endLine": 55,
+        "endChar": 32
+      },
+      "revId": "117e903ef0a97e260047fcdf2ff7612a9c92ea1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9219424c_1f52150c",
+        "filename": "appengine/findit/waterfall/flake/recursive_flake_try_job_pipeline.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-05-26T22:00:30Z",
+      "side": 1,
+      "message": "is this data point in analysis.runtime_data_points? If so we\u0027ll have duplicates in data_points",
+      "range": {
+        "startLine": 219,
+        "startChar": 17,
+        "endLine": 219,
+        "endChar": 56
+      },
+      "revId": "117e903ef0a97e260047fcdf2ff7612a9c92ea1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
