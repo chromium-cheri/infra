@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fb219ddc_64f69b11",
+        "filename": "appengine/findit/model/flake/master_flake_analysis.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 283,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-05-26T05:40:55Z",
+      "side": 1,
+      "message": "What if the analysis pipeline errors out? Doesn\u0027t that count as completion here?",
+      "range": {
+        "startLine": 282,
+        "startChar": 48,
+        "endLine": 283,
+        "endChar": 20
+      },
+      "revId": "117e903ef0a97e260047fcdf2ff7612a9c92ea1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9378e104_653921a3",
+        "filename": "appengine/findit/model/flake/master_flake_analysis.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 284,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-05-26T05:40:55Z",
+      "side": 1,
+      "message": "Just wondering: if we use the lower and upper bound build number to filter out other data points and then determine the next build number, will that work instead of this new field?\n\nIf we have this new field, what data points will be shown on UI?",
+      "range": {
+        "startLine": 284,
+        "startChar": 2,
+        "endLine": 284,
+        "endChar": 21
+      },
+      "revId": "117e903ef0a97e260047fcdf2ff7612a9c92ea1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
