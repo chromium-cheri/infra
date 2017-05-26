@@ -22,6 +22,30 @@
       "revId": "db339770e55c395e59e66d0e807eb2b697f8b578",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7a8e10b3_d37a90cd",
+        "filename": "appengine/cr-buildbucket/events.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-05-26T22:09:33Z",
+      "side": 0,
+      "message": "this CL should have been based on https://chromium-review.googlesource.com/c/506036/ where the format is changing, not sure what happened.\n\nI\u0027ve verified that luci-scheduler ignores pubsub message contents",
+      "parentUuid": "8de3c229_ff2f9bb1",
+      "range": {
+        "startLine": 50,
+        "startChar": 6,
+        "endLine": 50,
+        "endChar": 16
+      },
+      "revId": "db339770e55c395e59e66d0e807eb2b697f8b578",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
