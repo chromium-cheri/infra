@@ -22,6 +22,99 @@
       "revId": "a04df73861fc4352cdbc41a85a2c4f56ca9d60fe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "34af028d_f72f3306",
+        "filename": "appengine/findit/ui/elements/findit-app.html",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-05-26T18:24:16Z",
+      "side": 1,
+      "message": "Why can I see the button in incognito mode? Or your test version is not up-to-date?",
+      "range": {
+        "startLine": 39,
+        "startChar": 13,
+        "endLine": 39,
+        "endChar": 56
+      },
+      "revId": "a04df73861fc4352cdbc41a85a2c4f56ca9d60fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "48ccda62_bed62fb9",
+        "filename": "appengine/findit/ui/elements/findit-app.html",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-05-26T18:24:16Z",
+      "side": 1,
+      "message": "And maybe do it as other sites (e.g. https://chromium-swarm.appspot.com/task?id\u003d28f8fac888723b10\u0026refresh\u003d10\u0026show_raw\u003d1), also display the user\u0027s email",
+      "parentUuid": "ccc16d1f_210feea1",
+      "range": {
+        "startLine": 39,
+        "startChar": 12,
+        "endLine": 39,
+        "endChar": 57
+      },
+      "revId": "a04df73861fc4352cdbc41a85a2c4f56ca9d60fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ab99e49d_ebd04e4f",
+        "filename": "appengine/findit/ui/elements/findit-app.html",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-05-26T18:24:16Z",
+      "side": 1,
+      "message": "Maybe add a border or use another color for the button, otherwise people wouldn\u0027t know it\u0027s clickable.",
+      "range": {
+        "startLine": 40,
+        "startChar": 14,
+        "endLine": 40,
+        "endChar": 54
+      },
+      "revId": "a04df73861fc4352cdbc41a85a2c4f56ca9d60fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5ffb8861_0a102b9f",
+        "filename": "appengine/findit/ui/elements/findit-app.html",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-05-26T18:24:16Z",
+      "side": 1,
+      "message": "Could you make the font in drop down smaller? The drop down covers the \u0027Flaky test\u0027 a little.\n\nAnd \u0027Admin\u0027 will turn bold after clicking on it?",
+      "range": {
+        "startLine": 42,
+        "startChar": 16,
+        "endLine": 42,
+        "endChar": 55
+      },
+      "revId": "a04df73861fc4352cdbc41a85a2c4f56ca9d60fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
