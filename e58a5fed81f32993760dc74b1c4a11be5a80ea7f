@@ -121,6 +121,30 @@
     },
     {
       "key": {
+        "uuid": "5e69b23a_bde915d3",
+        "filename": "appengine/findit/infra_api_clients/codereview/gerrit.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-05-26T00:49:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fa73ba91_3f0b2045",
+      "range": {
+        "startLine": 107,
+        "startChar": 8,
+        "endLine": 107,
+        "endChar": 44
+      },
+      "revId": "e58a5fed81f32993760dc74b1c4a11be5a80ea7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4c941cac_ed2161b0",
         "filename": "appengine/findit/infra_api_clients/codereview/gerrit.py",
         "patchSetId": 1
@@ -189,6 +213,30 @@
       "revId": "e58a5fed81f32993760dc74b1c4a11be5a80ea7f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0fbd10ef_d33c5e68",
+        "filename": "appengine/findit/infra_api_clients/codereview/gerrit.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-05-26T00:49:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2777e03f_897b04af",
+      "range": {
+        "startLine": 110,
+        "startChar": 3,
+        "endLine": 110,
+        "endChar": 47
+      },
+      "revId": "e58a5fed81f32993760dc74b1c4a11be5a80ea7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
