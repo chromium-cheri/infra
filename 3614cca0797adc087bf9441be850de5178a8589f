@@ -22,6 +22,30 @@
       "revId": "3614cca0797adc087bf9441be850de5178a8589f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6d4c95ea_73597e5f",
+        "filename": "appengine/cr-buildbucket/events.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-05-26T18:46:42Z",
+      "side": 1,
+      "message": "i considered it before sending the CL and my rationale for having two tasks was that if publishing to one topic fails, the other topic ideally shouldn\u0027t be affected. Otherwise the task will be retried and dup messages will be published, which should be tolerable by clients, but undesired\n\nAfter your comment I\u0027ve considered it again and I still think two tasks is better because\n1) if ACL of a user-supplied topic suddenly broke, we may publish a lot of dup messages to global topic because of retries\n2) it can be made one taskqueue RPC\n\nI\u0027ve changed code so that only one taskqueue RPC is made",
+      "parentUuid": "3f49829d_b584f338",
+      "range": {
+        "startLine": 42,
+        "startChar": 4,
+        "endLine": 42,
+        "endChar": 39
+      },
+      "revId": "3614cca0797adc087bf9441be850de5178a8589f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
