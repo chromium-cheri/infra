@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8de3c229_ff2f9bb1",
+        "filename": "appengine/cr-buildbucket/events.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2017-05-26T21:15:16Z",
+      "side": 0,
+      "message": "please document what exactly changed in CL description\n\nI suspect you may need to update luci-scheduler now.",
+      "range": {
+        "startLine": 50,
+        "startChar": 6,
+        "endLine": 50,
+        "endChar": 16
+      },
+      "revId": "db339770e55c395e59e66d0e807eb2b697f8b578",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
