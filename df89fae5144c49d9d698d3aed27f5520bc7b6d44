@@ -16,6 +16,24 @@
       "revId": "df89fae5144c49d9d698d3aed27f5520bc7b6d44",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5caf2f61_c24ce3f1",
+        "filename": "appengine/predator/common/model/inverted_index.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1136109
+      },
+      "writtenOn": "2017-05-26T18:06:17Z",
+      "side": 1,
+      "message": "I wrote a brief doc about the Idf feature:\nhttps://docs.google.com/a/google.com/document/d/1HFOQboYFPNB0VVduflrI6LJC01ordpCUVjkU4Z6aQjQ/edit?usp\u003dsharing",
+      "parentUuid": "91e06321_f6b84cc3",
+      "revId": "df89fae5144c49d9d698d3aed27f5520bc7b6d44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
