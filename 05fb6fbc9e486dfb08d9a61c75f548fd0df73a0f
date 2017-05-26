@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "5b119486_bbbc1268",
+        "filename": "appengine/predator/backend/handlers/update_inverted_index.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1136109
+      },
+      "writtenOn": "2017-05-26T22:17:39Z",
+      "side": 1,
+      "message": "This Get and Create are customized method we implemented for ``CrashAnalysis``. So I think there is no simpler way to do this.",
+      "parentUuid": "aefe7053_26a98898",
+      "revId": "05fb6fbc9e486dfb08d9a61c75f548fd0df73a0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9db2696f_ba65f780",
         "filename": "appengine/predator/backend/handlers/update_inverted_index.py",
         "patchSetId": 5
@@ -30,6 +48,30 @@
       "writtenOn": "2017-05-26T21:29:26Z",
       "side": 1,
       "message": "At minimum this should be error. In general I\u0027m not a fan of this type of pattern, but I understand that you want to keep updating them in the event that something goes wrong.\n\nI personally prefer louder breakages in the event something goes wrong rather than this type of catch-all, but I\u0027ll leave this up to you.",
+      "range": {
+        "startLine": 84,
+        "startChar": 18,
+        "endLine": 84,
+        "endChar": 25
+      },
+      "revId": "05fb6fbc9e486dfb08d9a61c75f548fd0df73a0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d4df3c69_6e4476ee",
+        "filename": "appengine/predator/backend/handlers/update_inverted_index.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1136109
+      },
+      "writtenOn": "2017-05-26T22:17:39Z",
+      "side": 1,
+      "message": "I updated it to be error level.\n\nHowever, I have to catch the error, since there are some data whose stacktrace string are broken, I want to skip those data.",
+      "parentUuid": "9db2696f_ba65f780",
       "range": {
         "startLine": 84,
         "startChar": 18,
