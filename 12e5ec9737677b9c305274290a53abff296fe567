@@ -131,6 +131,30 @@
     },
     {
       "key": {
+        "uuid": "b70a50e4_bb5e1b25",
+        "filename": "appengine/findit/ui/elements/analysis/test/reliable-failures.html",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-05-26T16:57:00Z",
+      "side": 1,
+      "message": "Yeah, I think you have a point. And if we decide this layout, I feel our handler maybe can be simplified a little as well since we don\u0027t need to include swarming task info with try job",
+      "parentUuid": "93578ae6_4871ab43",
+      "range": {
+        "startLine": 42,
+        "startChar": 0,
+        "endLine": 42,
+        "endChar": 124
+      },
+      "revId": "12e5ec9737677b9c305274290a53abff296fe567",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "60cd9402_cd36616a",
         "filename": "appengine/findit/ui/elements/analysis/test/reliable-failures.html",
         "patchSetId": 1
@@ -225,6 +249,30 @@
     },
     {
       "key": {
+        "uuid": "e03e6858_2dd5efb9",
+        "filename": "appengine/findit/ui/elements/analysis/test/reliable-failures.html",
+        "patchSetId": 1
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-05-26T16:57:00Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "fb8ba2f0_63a21103",
+      "range": {
+        "startLine": 92,
+        "startChar": 0,
+        "endLine": 113,
+        "endChar": 23
+      },
+      "revId": "12e5ec9737677b9c305274290a53abff296fe567",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a193b1a5_c53c4dd9",
         "filename": "appengine/findit/ui/elements/analysis/test/reliable-failures.html",
         "patchSetId": 1
@@ -254,6 +302,24 @@
       "side": 1,
       "message": "What\u0027s the benefit of separate files?\n\nMy thought is that the javascript code is still pretty small, keeping it in this file could avoid one http request from client browser.\n\nSame for other elements.",
       "parentUuid": "a193b1a5_c53c4dd9",
+      "revId": "12e5ec9737677b9c305274290a53abff296fe567",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cfce8ce3_bcaf3262",
+        "filename": "appengine/findit/ui/elements/analysis/test/reliable-failures.html",
+        "patchSetId": 1
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-05-26T16:57:00Z",
+      "side": 1,
+      "message": "It\u0027s just I expected the script is separated from my experience of SoM code. But I think you\u0027re right, we can keep them in the same file since it\u0027s small",
+      "parentUuid": "6311141f_94f72423",
       "revId": "12e5ec9737677b9c305274290a53abff296fe567",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
