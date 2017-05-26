@@ -10,12 +10,18 @@ from analysis import detect_regression_range
 from analysis.changelist_classifier import ChangelistClassifier
 from analysis.chromecrash_parser import ChromeCrashParser
 from analysis.chrome_crash_data import ChromeCrashData
+from analysis.linear.changelist_features.crash_idf import CrashIdfFeature
 from analysis.linear.changelist_features.number_of_touched_files import (
     NumberOfTouchedFilesFeature)
+from analysis.linear.changelist_features.min_distance import MinDistanceFeature
+from analysis.linear.changelist_features.top_frame_index import (
+    TopFrameIndexFeature)
 from analysis.linear.changelist_features.touch_crashed_component import (
     TouchCrashedComponentFeature)
 from analysis.linear.changelist_features.touch_crashed_directory import (
     TouchCrashedDirectoryFeature)
+from analysis.linear.changelist_features.touch_crashed_file import (
+    TouchCrashedFileFeature)
 from analysis.linear.changelist_features.touch_crashed_file_meta import (
     TouchCrashedFileMetaFeature)
 from analysis.linear.feature import WrapperMetaFeature
@@ -24,6 +30,7 @@ from analysis.linear.weight import Weight
 from analysis.predator import Predator
 from analysis.type_enums import CrashClient
 from common.findit import Findit
+from common.model.inverted_index import ChromeCrashInvertedIndex
 from common.model.cracas_crash_analysis import CracasCrashAnalysis
 from common.model.fracas_crash_analysis import FracasCrashAnalysis
 from gae_libs import appengine_util
@@ -51,13 +58,33 @@ class FinditForChromeCrash(Findit):  # pylint: disable=W0223
             'MinDistance': Weight(2.),
             'TopFrameIndex': Weight(1.),
             'TouchCrashedFile': Weight(1.),
+            'CrashIdf': Weight(1.)
         }),
         'TouchCrashedDirectory': Weight(1.),
         'TouchCrashedComponent': Weight(0.),
         'NumberOfTouchedFiles': Weight(0.5)
     })
+
+    def GetDocumentNumberForKeyword(keyword):
+      inverted_index = ChromeCrashInvertedIndex.Get(keyword)
+      if not inverted_index:
+        return 0
+
+      return inverted_index.n_of_doc
+
+    def GetTotalDocumentNumber():
+      return ChromeCrashInvertedIndex.GetRoot().n_of_doc
+
+    min_distance_feature = MinDistanceFeature(get_repository)
+    top_frame_index_feature = TopFrameIndexFeature()
+    touch_crashed_file_feature = TouchCrashedFileFeature()
+    crash_idf_feature = CrashIdfFeature(GetDocumentNumberForKeyword,
+                                        GetTotalDocumentNumber)
     meta_feature = WrapperMetaFeature(
-        [TouchCrashedFileMetaFeature(get_repository),
+        [TouchCrashedFileMetaFeature([min_distance_feature,
+                                      top_frame_index_feature,
+                                      touch_crashed_file_feature,
+                                      crash_idf_feature]),
          TouchCrashedDirectoryFeature(),
          TouchCrashedComponentFeature(self._component_classifier),
          NumberOfTouchedFilesFeature()])
