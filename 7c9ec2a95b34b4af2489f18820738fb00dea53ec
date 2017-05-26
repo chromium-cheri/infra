@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ac032792_12a1b682",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/elements/som-bug-queue/som-bug-queue.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2017-05-26T19:36:45Z",
+      "side": 1,
+      "message": "remove trailing whitespace, here on 117 and 137",
+      "range": {
+        "startLine": 116,
+        "startChar": 41,
+        "endLine": 116,
+        "endChar": 42
+      },
+      "revId": "7c9ec2a95b34b4af2489f18820738fb00dea53ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
