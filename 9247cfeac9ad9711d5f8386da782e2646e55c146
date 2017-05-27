@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8eeef541_4e153f5e",
+        "filename": "appengine/chrome_infra_packages/cas/impl.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 509,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2017-05-27T01:23:05Z",
+      "side": 1,
+      "message": "this is the main change",
+      "range": {
+        "startLine": 509,
+        "startChar": 6,
+        "endLine": 509,
+        "endChar": 20
+      },
+      "revId": "9247cfeac9ad9711d5f8386da782e2646e55c146",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5b296c07_5ea7d684",
+        "filename": "appengine/chrome_infra_packages/cas/test/impl_test.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2017-05-27T01:23:05Z",
+      "side": 1,
+      "message": "it changed because now the signature is mocked before being base64-encoded",
+      "range": {
+        "startLine": 99,
+        "startChar": 19,
+        "endLine": 99,
+        "endChar": 37
+      },
+      "revId": "9247cfeac9ad9711d5f8386da782e2646e55c146",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
