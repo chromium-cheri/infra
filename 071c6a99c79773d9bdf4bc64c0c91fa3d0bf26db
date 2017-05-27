@@ -16,6 +16,110 @@
       "revId": "071c6a99c79773d9bdf4bc64c0c91fa3d0bf26db",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dea9c8dc_05031b81",
+        "filename": "appengine/chromium_try_flakes/common/test/mocks_test.py",
+        "patchSetId": 19
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-05-27T01:09:00Z",
+      "side": 1,
+      "message": "I think mocks.py file should be inside common/test directory and in this case coverage will ignore it, but if it not the case then it\u0027s okay to just add pragma-no-cover to all classes in it with a comment explaining why it\u0027s necessary. This test file should not be necessary.",
+      "parentUuid": "0929ee75_14ebff92",
+      "revId": "071c6a99c79773d9bdf4bc64c0c91fa3d0bf26db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4aefabdb_4b67186f",
+        "filename": "appengine/chromium_try_flakes/common/test/monorail_interface_test.py",
+        "patchSetId": 19
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-05-27T01:09:00Z",
+      "side": 1,
+      "message": "I\u0027d actually import specific classes from mocks.py, i.e.\n\n  from common.test.mocks import MockIssue, MockIssueTrackerAPI\n\nThen there is no need to prefix all usages of them with \"mocks.\" below.",
+      "revId": "071c6a99c79773d9bdf4bc64c0c91fa3d0bf26db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fec576d2_d261ddee",
+        "filename": "appengine/chromium_try_flakes/handlers/lemur_test.py",
+        "patchSetId": 19
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-05-27T01:09:00Z",
+      "side": 1,
+      "message": "nit: SUCCESS",
+      "range": {
+        "startLine": 99,
+        "startChar": 25,
+        "endLine": 99,
+        "endChar": 31
+      },
+      "revId": "071c6a99c79773d9bdf4bc64c0c91fa3d0bf26db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "004db75d_0f484e67",
+        "filename": "appengine/chromium_try_flakes/handlers/test/lemur_test_test.py",
+        "patchSetId": 19
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-05-27T01:09:00Z",
+      "side": 1,
+      "message": "nit:\n\n  mock.patch(\n      \u0027common.monorail_interface.IssueTrackerAPI\u0027,\n      lambda *args: mocks.MockIssueTrackerAPI(self.monorail_db, *args)).start()\n\nthis looks a little better than a lone closing bracket in the beginning of the line",
+      "range": {
+        "startLine": 31,
+        "startChar": 0,
+        "endLine": 33,
+        "endChar": 24
+      },
+      "revId": "071c6a99c79773d9bdf4bc64c0c91fa3d0bf26db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "008dfa56_8ed68e86",
+        "filename": "appengine/chromium_try_flakes/handlers/test/lemur_test_test.py",
+        "patchSetId": 19
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-05-27T01:09:00Z",
+      "side": 1,
+      "message": "nit: remove",
+      "range": {
+        "startLine": 54,
+        "startChar": 6,
+        "endLine": 54,
+        "endChar": 7
+      },
+      "revId": "071c6a99c79773d9bdf4bc64c0c91fa3d0bf26db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
