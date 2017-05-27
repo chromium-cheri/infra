@@ -72,6 +72,54 @@
     },
     {
       "key": {
+        "uuid": "374cef67_7de17908",
+        "filename": "appengine/findit/ui/elements/findit-app.html",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-05-27T06:37:13Z",
+      "side": 1,
+      "message": "It is enabled by default. See the hard-code default value below.",
+      "parentUuid": "34af028d_f72f3306",
+      "range": {
+        "startLine": 39,
+        "startChar": 13,
+        "endLine": 39,
+        "endChar": 56
+      },
+      "revId": "a04df73861fc4352cdbc41a85a2c4f56ca9d60fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0ab32498_d59a0dec",
+        "filename": "appengine/findit/ui/elements/findit-app.html",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-05-27T06:37:13Z",
+      "side": 1,
+      "message": "Yes, that\u0027s the next step.",
+      "parentUuid": "48ccda62_bed62fb9",
+      "range": {
+        "startLine": 39,
+        "startChar": 12,
+        "endLine": 39,
+        "endChar": 57
+      },
+      "revId": "a04df73861fc4352cdbc41a85a2c4f56ca9d60fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ab99e49d_ebd04e4f",
         "filename": "appengine/findit/ui/elements/findit-app.html",
         "patchSetId": 1
@@ -95,6 +143,30 @@
     },
     {
       "key": {
+        "uuid": "0fe454f3_8786e265",
+        "filename": "appengine/findit/ui/elements/findit-app.html",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-05-27T06:37:13Z",
+      "side": 1,
+      "message": "Switch to a menu button instead.",
+      "parentUuid": "ab99e49d_ebd04e4f",
+      "range": {
+        "startLine": 40,
+        "startChar": 14,
+        "endLine": 40,
+        "endChar": 54
+      },
+      "revId": "a04df73861fc4352cdbc41a85a2c4f56ca9d60fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5ffb8861_0a102b9f",
         "filename": "appengine/findit/ui/elements/findit-app.html",
         "patchSetId": 1
@@ -106,6 +178,30 @@
       "writtenOn": "2017-05-26T18:24:16Z",
       "side": 1,
       "message": "Could you make the font in drop down smaller? The drop down covers the \u0027Flaky test\u0027 a little.\n\nAnd \u0027Admin\u0027 will turn bold after clicking on it?",
+      "range": {
+        "startLine": 42,
+        "startChar": 16,
+        "endLine": 42,
+        "endChar": 55
+      },
+      "revId": "a04df73861fc4352cdbc41a85a2c4f56ca9d60fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6aa12c22_94290331",
+        "filename": "appengine/findit/ui/elements/findit-app.html",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-05-27T06:37:13Z",
+      "side": 1,
+      "message": "\u003e Could you make the font in drop down smaller? The drop down covers the \u0027Flaky test\u0027 a little.\nI made some change to not make it bold if selected. But the length of the dropdown might grow later, so covering the \u0027Flaky test\u0027 can\u0027t be avoided. \n\n\u003e And \u0027Admin\u0027 will turn bold after clicking on it?\nIt is not now.",
+      "parentUuid": "5ffb8861_0a102b9f",
       "range": {
         "startLine": 42,
         "startChar": 16,
