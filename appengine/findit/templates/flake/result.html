@@ -346,7 +346,15 @@
       var upperBoundCommitPosition = $('#upper-bound-commit-position').val();
       var iterationsToRerun = $('#iterations-to-rerun').val();
       alert('Analyze regression range is not yet implemented.');
-      $.getJSON('/waterfall/flake/analyze_regression_range?format=json&lower_bound_commit_position=' + lowerBoundCommitPosition +'&upper_bound_commit_position=' + upperBoundCommitPosition + '&iterations_to_rerun=' + iterationsToRerun + '&key=' + findit.analysisKey, function(data) {
+
+      var params = {
+        'format': 'json',
+        'lower_bound_commit_position': lowerBoundCommitPosition,
+        'upper_bound_commit_position': upperBoundCommitPosition,
+        'iterations_to_rerun': iterationsToRerun,
+        'key': findit.analysisKey
+      };
+      $.post('/waterfall/flake/analyze_regression_range', params, function(data) {
       }).error(function(xhr) {
         handleLogin(xhr.status, xhr.responseJSON);
       });

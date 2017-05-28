@@ -59,7 +59,7 @@ class TriageSuspectedClTest(wf_testcase.WaterfallTestCase):
   def testSuccessfulTriage(self):
     build_url = buildbot.CreateBuildUrl(
       self.master_name, self.builder_name, self.build_number_1)
-    response = self.test_app.get(
+    response = self.test_app.post(
       '/triage-suspected-cl',
       params={
         'url': build_url,

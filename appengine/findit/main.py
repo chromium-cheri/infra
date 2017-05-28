@@ -68,6 +68,8 @@ gae_ts_mon.initialize(pipeline_backend_application)
 
 # "waterfall-frontend" module.
 waterfall_frontend_web_pages_handler_mappings = [
+    ('/_ah/push-handlers/waterfall/swarmingpush', swarming_push.SwarmingPush),
+    ('/_ah/push-handlers/waterfall/tryjobpush', try_job_push.TryJobPush),
     ('/build-failure', build_failure.BuildFailure),
     ('/list-analyses', list_analyses.ListAnalyses),
     ('/pubsub/swarmingpush', swarming_push.SwarmingPush),

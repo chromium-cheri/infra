@@ -478,6 +478,3 @@ class BuildFailure(BaseHandler):
         'template': 'waterfall/test_failure.html',
         'data': data
       }
-
-  def HandlePost(self):  # pragma: no cover
-    return self.HandleGet()

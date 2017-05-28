@@ -153,6 +153,3 @@ class CheckDuplicateFailures(BaseHandler):
 
     for analysis in analyses:
       _ModifyStatusIfDuplicate(analysis)
-
-  def HandlePost(self):  # pragma: no cover
-    return self.HandleGet()

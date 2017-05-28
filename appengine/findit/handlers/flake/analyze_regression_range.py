@@ -39,9 +39,6 @@ class AnalyzeRegressionRange(BaseHandler):
   PERMISSION_LEVEL = Permission.CORP_USER
   INCLUDE_LOGIN_USER_EMAIL = True
 
-  def HandleGet(self):
-    return self.HandlePost()
-
   def HandlePost(self):
     lower_bound_commit_position = self.request.get(
         'lower_bound_commit_position')

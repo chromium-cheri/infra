@@ -47,7 +47,7 @@ class CheckFlakeTest(wf_testcase.WaterfallTestCase):
 
     self.mock_current_user(user_email='test@google.com')
 
-    response = self.test_app.get('/waterfall/flake', params={
+    response = self.test_app.post('/waterfall/flake', params={
         'url': buildbot.CreateBuildUrl(master_name, builder_name, build_number),
         'step_name': step_name,
         'test_name': test_name})
@@ -65,7 +65,7 @@ class CheckFlakeTest(wf_testcase.WaterfallTestCase):
         webtest.app.AppError,
         re.compile('.*401 Unauthorized.*',
                    re.MULTILINE | re.DOTALL),
-        self.test_app.get,
+        self.test_app.post,
         '/waterfall/flake',
         params={
             'url': buildbot.CreateBuildUrl(
@@ -160,7 +160,7 @@ class CheckFlakeTest(wf_testcase.WaterfallTestCase):
     self.assertRaisesRegexp(
         webtest.app.AppError,
         re.compile('.*401 Unauthorized.*', re.MULTILINE | re.DOTALL),
-        self.test_app.get,
+        self.test_app.post,
         '/waterfall/flake',
         params={
             'url': buildbot.CreateBuildUrl(
@@ -215,7 +215,7 @@ class CheckFlakeTest(wf_testcase.WaterfallTestCase):
 
     self.mock_current_user(user_email='test@google.com')
 
-    response = self.test_app.get('/waterfall/flake', params={
+    response = self.test_app.post('/waterfall/flake', params={
         'url': buildbot.CreateBuildUrl(master_name, builder_name, build_number),
         'step_name': step_name,
         'test_name': test_name,
@@ -277,7 +277,7 @@ class CheckFlakeTest(wf_testcase.WaterfallTestCase):
     self.assertRaisesRegexp(
         webtest.app.AppError,
         re.compile('.*not supported.*', re.MULTILINE | re.DOTALL),
-        self.test_app.get,
+        self.test_app.post,
         '/waterfall/flake',
         params={
             'url': buildbot.CreateBuildUrl(
@@ -317,9 +317,7 @@ class CheckFlakeTest(wf_testcase.WaterfallTestCase):
         triage_result, {'build_number': suspected_flake_build_number}, 'test')
 
     response = self.test_app.get('/waterfall/flake', params={
-        'url': buildbot.CreateBuildUrl(master_name, builder_name, build_number),
-        'step_name': step_name,
-        'test_name': test_name,
+        'key': analysis.key.urlsafe(),
         'format': 'json'})
 
     # Because TriagedResult uses auto_now=True, a direct dict comparison will

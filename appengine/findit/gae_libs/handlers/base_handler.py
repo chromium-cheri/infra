@@ -39,7 +39,7 @@ class BaseHandler(webapp2.RequestHandler):
   PERMISSION_LEVEL = Permission.ADMIN
 
   # By default, redirect to destination page after login for GET requests.
-  LOGIN_REDIRECT_TO_DISTINATION_PAGE_FOR_GET = True
+  LOGIN_REDIRECT_TO_DESTINATION_PAGE_FOR_GET = True
 
   # By default, not include user email in response.
   INCLUDE_LOGIN_USER_EMAIL = False
@@ -164,7 +164,7 @@ class BaseHandler(webapp2.RequestHandler):
     # to the destination page. However, for POST, the parameters could be in the
     # body and include files, so it is better to redirect to the original page.
     if (self.request.method == 'GET' and
-        self.LOGIN_REDIRECT_TO_DISTINATION_PAGE_FOR_GET):
+        self.LOGIN_REDIRECT_TO_DESTINATION_PAGE_FOR_GET):
       return users.create_login_url(self.request.url)
     else:
       return users.create_login_url(self.request.referrer)

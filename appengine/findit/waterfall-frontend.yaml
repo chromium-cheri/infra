@@ -1,4 +1,4 @@
-application: findit-for-me-dev
+application: findit-for-me-staging
 version: 1
 runtime: python27
 api_version: 1
@@ -54,6 +54,12 @@ handlers:
 - url: /_ah/spi/.*
   script: main.api_application
   secure: always
+
+# Pubsub push endpoints.
+- url: /_ah/push-handlers/.*
+  script: main.waterfall_frontend_web_application
+  secure: always
+  login: admin
 
 # Web UI pages.
 - url: /.*

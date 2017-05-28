@@ -112,7 +112,7 @@ class PermissionTest(testing.AppengineTestCase):
 
   def testLoginLinkForGetButForceToUseReferer(self):
     PermissionLevelHandler.PERMISSION_LEVEL = Permission.CORP_USER
-    PermissionLevelHandler.LOGIN_REDIRECT_TO_DISTINATION_PAGE_FOR_GET = False
+    PermissionLevelHandler.LOGIN_REDIRECT_TO_DESTINATION_PAGE_FOR_GET = False
     referer_url = 'http://localhost/referer'
     login_url = ('https://www.google.com/accounts/Login?continue=%s' %
                  urllib.quote(referer_url))
@@ -124,7 +124,7 @@ class PermissionTest(testing.AppengineTestCase):
 
   def testLoginLinkForGetWithReferer(self):
     PermissionLevelHandler.PERMISSION_LEVEL = Permission.CORP_USER
-    PermissionLevelHandler.LOGIN_REDIRECT_TO_DISTINATION_PAGE_FOR_GET = True
+    PermissionLevelHandler.LOGIN_REDIRECT_TO_DESTINATION_PAGE_FOR_GET = True
     referer_url = 'http://localhost/referer'
     login_url = ('https://www.google.com/accounts/Login?continue=%s' %
                  urllib.quote('http://localhost/permission'))
@@ -136,7 +136,7 @@ class PermissionTest(testing.AppengineTestCase):
 
   def testLoginLinkForGetWithoutReferer(self):
     PermissionLevelHandler.PERMISSION_LEVEL = Permission.CORP_USER
-    PermissionLevelHandler.LOGIN_REDIRECT_TO_DISTINATION_PAGE_FOR_GET = True
+    PermissionLevelHandler.LOGIN_REDIRECT_TO_DESTINATION_PAGE_FOR_GET = True
     login_url = ('https://www.google.com/accounts/Login?continue=%s' %
                  urllib.quote('http://localhost/permission'))
     self.assertRaisesRegexp(
@@ -147,7 +147,7 @@ class PermissionTest(testing.AppengineTestCase):
 
   def testLoginLinkForPostWithReferer(self):
     PermissionLevelHandler.PERMISSION_LEVEL = Permission.CORP_USER
-    PermissionLevelHandler.LOGIN_REDIRECT_TO_DISTINATION_PAGE_FOR_GET = True
+    PermissionLevelHandler.LOGIN_REDIRECT_TO_DESTINATION_PAGE_FOR_GET = True
     referer_url = 'http://localhost/referer'
     login_url = ('https://www.google.com/accounts/Login?continue=%s' %
                  urllib.quote(referer_url))

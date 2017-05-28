@@ -147,10 +147,7 @@ def _CheckReverts(master_name, builder_name, current_build_number):
 class HelpTriage(BaseHandler):
   PERMISSION_LEVEL = Permission.ADMIN
 
-  def HandleGet(self):  # pragma: no cover
-    return self.HandlePost()
-
-  def HandlePost(self):
+  def HandleGet(self):
     """Gets information to help triage the analysis results.
 
     1. Checks if any CL in current build is reverted in later builds
