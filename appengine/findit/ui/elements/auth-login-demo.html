@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<meta charset="utf-8">
+<title>Testing heuristic-hints</title>
+<script src="/bower_components/webcomponentsjs/webcomponents-lite.min.js"></script>
+<link rel="import" href="/ui/elements/auth-login.html">
+<body>
+  <div>
+    <div>Not login yet:</div>
+    <div style="border: 1px solid; width: 300px; background-color:#4285f4">
+      <auth-login id="no-login" email="" login-url="https://findit-for-me.appspot.com/login" logout-url=""></auth-login>
+    </div>
+  </div>
+  <br>
+  <br>
+  <br>
+  <div>
+    <div>Already login:</div>
+    <div style="border: 1px solid; width: 300px; background-color:#4285f4">
+      <auth-login id="no-login" email="test@chromium.org" login-url="" logout-url="https://findit-for-me.appspot.com/logout"></auth-login>
+    </div>
+  </div>
+  <br>
+  <br>
+  <br>
+  <div>
+    <div>Admin:</div>
+    <div style="border: 1px solid; width: 300px; background-color:#4285f4">
+      <auth-login id="no-login" is-admin="true" email="test@chromium.org" login-url="" logout-url="https://findit-for-me.appspot.com/logout"></auth-login>
+    </div>
+  </div>
+</body>

@@ -353,6 +353,8 @@
     }
 
     $(document).ready(function(){
+      document.getElementById('app').userInfo = {{ user_info or {} | tojson | safe }};
+
       DrawFlakeTrend();
       $('input[name=triage-radio-button]').on('change', function() {
         triageSuspectedFlake($(this).val());
@@ -373,7 +375,7 @@
   </script>
 </head>
 <body>
-  <findit-app>
+  <findit-app id="app">
     <div>
       <b>Flaky Test:</b><br>
       Master: {{ master_name }} <br>

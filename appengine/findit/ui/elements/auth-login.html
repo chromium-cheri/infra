@@ -1,0 +1,60 @@
+<link rel="import" href="/bower_components/polymer/polymer.html">
+
+<dom-module id="auth-login">
+  <template>
+    <style>
+      a, span {
+        color: #fff;
+      }
+    </style>
+
+    <template is="dom-if" if="[[_loggedIn]]">
+      <span>[[email]]</span>
+      <template is="dom-if" if="[[isAdmin]]">
+        <span>(admin)</span>
+      </template>
+      |
+      <a href="[[logoutUrl]]">Log Out</a>
+    </template>
+    <template is="dom-if" if="[[!_loggedIn]]">
+      <a href="[[loginUrl]]">Login</a>
+    </template>
+  </template>
+
+  <script>
+   (function() {
+     'use strict';
+
+     Polymer({
+       is: 'auth-login',
+
+       properties: {
+         isAdmin: {
+           type: Boolean,
+           value: false,
+         },
+         email: {
+           type: String,
+           value: undefined,
+         },
+         loginUrl: {
+           type: String,
+           value:undefined,
+         },
+         logoutUrl: {
+           type: String,
+           value:undefined,
+         },
+         _loggedIn: {
+           type: Boolean,
+           computed: '_hasLoggedIn(email, logoutUrl)',
+         },
+       },
+
+       _hasLoggedIn: function(email, logoutUrl) {
+         return email && logoutUrl;
+       },
+     });
+   })();
+  </script>
+</dom-module>

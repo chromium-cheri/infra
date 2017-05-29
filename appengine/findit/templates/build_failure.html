@@ -94,6 +94,8 @@
     {% block functions %}{% endblock functions %}
 
     $(document).ready(function() {
+      document.getElementById('app').userInfo = {{ (user_info or {}) | tojson | safe }};
+
       if (!findit.analysisCompleted) {
         $('#status_message').text('running, will refresh in 5 seconds...');
         $('#status_message').attr('class', 'running');
@@ -130,7 +132,7 @@
   </script>
 </head>
 <body>
-  <findit-app>
+  <findit-app id="app">
     <a href="https://code.google.com/p/chromium/issues/entry?status=Unconfirmed&labels=Pri-2&components=Tools>Test>FindIt>Waterfall&summary=Findit%20bug%20or%20reature%20request&comment=Url%20to%20the%20build%20Failure:%0Ahttps://luci-milo.appspot.com/buildbot/{{master_name}}/{{builder_name}}/{{build_number}}%0A%0AWhat%20is%20the%20bug%20or%20feature:%0A" target="_blank">File a Findit bug</a>
     <br>
     <br>
