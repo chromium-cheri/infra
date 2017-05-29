@@ -8,9 +8,10 @@ from google.appengine.api import app_identity
 from google.appengine.api import modules
 
 
-def IsInDevServer():  # pragma: no cover.
-  """Returns whether the code runs in dev server locally."""
-  return os.environ['APPLICATION_ID'].startswith('dev')
+def IsInProduction():  # pragma: no cover.
+  """Returns whether the code runs on App Engine production environment."""
+  # Can't use APPLICATION_ID: it is "testbed-test" in unit test environment.
+  return os.getenv('SERVER_SOFTWARE', '').startswith('Google App Engine')
 
 
 def GetCurrentVersion():  # pragma: no cover.
@@ -28,7 +29,7 @@ def GetTargetNameForModule(module_name, version=None):  # pragma: no cover.
 
   Version defaults to the one running this code.
   """
-  if IsInDevServer():
+  if not IsInProduction():
     # Dev server doesn't support multiple versions of a module.
     return module_name
   else:

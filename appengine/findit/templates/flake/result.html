@@ -353,6 +353,8 @@
     }
 
     $(document).ready(function(){
+      document.getElementById('app').userInfo = {{ user_info or {} | tojson | safe }};
+
       DrawFlakeTrend();
       $('input[name=triage-radio-button]').on('change', function() {
         triageSuspectedFlake($(this).val());
@@ -373,7 +375,7 @@
   </script>
 </head>
 <body>
-  <findit-app>
+  <findit-app id="app">
     <div>
       <b>Flaky Test:</b><br>
       Master: {{ master_name }} <br>
@@ -480,8 +482,8 @@
     <div id="triage_flake">
       {% if suspected_flake %}
         <b>Feedback appreciated:</b>
-          {% if user_email %}
-            (if provided, it connects to your email {{ user_email }} for 30 days)
+          {% if 'email' in (user_info or {}) %}
+            (if provided, it connects to your email for 30 days)
           {% endif %}
         <table class="triage-table">
           <tr>
