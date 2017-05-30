@@ -5,38 +5,17 @@
 package main
 
 import (
-	"encoding/json"
 	"flag"
-	"io"
+	"io/ioutil"
 	"log"
 	"os"
 
 	"cloud.google.com/go/bigquery"
+	"github.com/golang/protobuf/proto"
 	"golang.org/x/net/context"
 )
 
-// TableDef contains all the necessary information needed to create a BigQuery
-// table. It is designed to be populated from a JSON config.
-type TableDef struct {
-	DatasetID   string        `json:"datasetID"`
-	TableID     string        `json:"tableID"`
-	Name        string        `json:"name"`
-	Description string        `json:"description"`
-	Fields      []FieldSchema `json:"schema"`
-}
-
-// FieldSchema exactly mirrors bigquery.FieldSchema, and exists to provide json
-// tags that are not present in bigquery.FieldSchema.
-type FieldSchema struct {
-	Name        string        `json:"name"`
-	Description string        `json:"description"`
-	Repeated    bool          `json:"repeated"`
-	Required    bool          `json:"required"`
-	Type        string        `json:"type"`
-	Schema      []FieldSchema `json:"schema"`
-}
-
-func bqSchema(fields []FieldSchema) bigquery.Schema {
+func bqSchema(fields []*FieldSchema) bigquery.Schema {
 	var s bigquery.Schema
 	for _, f := range fields {
 		s = append(s, bqField(f))
@@ -44,7 +23,7 @@ func bqSchema(fields []FieldSchema) bigquery.Schema {
 	return s
 }
 
-func bqField(f FieldSchema) *bigquery.FieldSchema {
+func bqField(f *FieldSchema) *bigquery.FieldSchema {
 	fs := &bigquery.FieldSchema{
 		Name:        f.Name,
 		Description: f.Description,
@@ -58,17 +37,16 @@ func bqField(f FieldSchema) *bigquery.FieldSchema {
 	return fs
 }
 
-func tableDefs(r io.Reader) []TableDef {
-	var s []TableDef
-	d := json.NewDecoder(r)
-	err := d.Decode(&s)
+func tableDefs(r []byte) *TableDef {
+	td := &TableDef{}
+	err := proto.UnmarshalText(string(r), td)
 	if err != nil {
 		log.Fatal(err)
 	}
-	return s
+	return td
 }
 
-func updateFromTableDef(ctx context.Context, ts tableStore, td TableDef) error {
+func updateFromTableDef(ctx context.Context, ts tableStore, td *TableDef) error {
 	_, err := ts.getTableMetadata(ctx, td.DatasetID, td.TableID)
 	if errNotFound(err) {
 		err = ts.createTable(ctx, td.DatasetID, td.TableID)
@@ -92,11 +70,11 @@ func main() {
 	if file == "" {
 		log.Fatal("Missing arg: file path for schema to add/update")
 	}
-	r, err := os.Open(file)
+	in, err := ioutil.ReadFile(file)
 	if err != nil {
 		log.Fatal(err)
 	}
-	tds := tableDefs(r)
+	td := tableDefs(in)
 
 	ctx := context.Background()
 	c, err := bigquery.NewClient(ctx, "chrome-infra-events")
@@ -109,10 +87,8 @@ func main() {
 		ts = dryRunTableStore{ts: ts, w: os.Stdout}
 	}
 
-	for _, td := range tds {
-		err = updateFromTableDef(ctx, ts, td)
-		if err != nil {
-			log.Fatal(err)
-		}
+	err = updateFromTableDef(ctx, ts, td)
+	if err != nil {
+		log.Fatal(err)
 	}
 }
