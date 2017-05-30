@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "95f3a9e5_0e67d632",
+        "filename": "go/src/infra/tools/bqschemaupdater/bqschemaupdater.infra_testing",
+        "patchSetId": 3
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-05-30T17:09:11Z",
+      "side": 1,
+      "message": "I changed this because the massive generated file is included in test coverage calculations. \u003d/",
+      "revId": "0ec3b99a995a0b153830431ca7e84959855a5527",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
