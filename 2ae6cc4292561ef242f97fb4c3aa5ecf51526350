@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c10201c4_c15d0134",
+        "filename": "go/src/infra/monitoring/sysmon/cipd/cipd_unix.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2017-05-30T08:52:53Z",
+      "side": 1,
+      "message": "both contain the same package, though likely with diff versions. Is that something that is supposed to work?",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 19
+      },
+      "revId": "2ae6cc4292561ef242f97fb4c3aa5ecf51526350",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
