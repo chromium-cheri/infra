@@ -352,6 +352,15 @@
       });
     }
 
+    function rerunAnalysis() {
+      $.get('/waterfall/flake?debug=1&rerun=1&key={{ key }}', function(data) {
+        alert(data);
+        console.log(data);
+      }).fail(function() {
+        alert('Couldn\'t rerun, try again later.');
+      });
+    }
+
     $(document).ready(function(){
       DrawFlakeTrend();
       $('input[name=triage-radio-button]').on('change', function() {
@@ -369,6 +378,7 @@
       });
 
       $('#analyze-regression-range-button').click(analyzeRegressionRange);
+      $('#rerun-analysis-button').click(rerunAnalysis);
     });
   </script>
 </head>
@@ -447,6 +457,27 @@
         <div id="build-container">Build: <a id="build-link" target="_blank"></a></div>
       </div>
     </div>
+<<<<<<< HEAD
+  {% endif %}
+  <!-- Rerun analysis button, clears analysis and creates a new one -->
+  <!-- TODO(wylieb): remove the debug=1 here when this gets to production -->
+  <br>
+  {% if show_rerun_ui %}
+  <button id="rerun-analysis-button">Rerun Analysis</button>
+  {% endif %}
+  <br>
+  <div>
+    <b>Metadata:</b><br>
+    Test rerun: {{ iterations_to_rerun }} times<br>
+    {% if request_time %}
+    Request time: {{ request_time }}<br>
+    {% endif %}
+    {% if pending_time %}
+    Pending time: {{ pending_time }}<br>
+    {% endif %}
+    {% if show_debug_info and duration %}
+    Duration: {{ duration }}<br>
+=======
     {% if show_input_ui %}
       <div>
         <table>
@@ -459,6 +490,7 @@
           </tr>
         </table>
       </div>
+>>>>>>> 4ecc2a6a4068de095f28efe1e68ed24dc29523d0
     {% endif %}
     <br>
     <div>
