@@ -65,6 +65,75 @@
     },
     {
       "key": {
+        "uuid": "5dce0fc5_f9f590c2",
+        "filename": "appengine/findit/handlers/flake/check_flake.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 302,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-05-30T18:44:51Z",
+      "side": 1,
+      "message": "nit: not needed?",
+      "range": {
+        "startLine": 302,
+        "startChar": 9,
+        "endLine": 302,
+        "endChar": 19
+      },
+      "revId": "50d8c798d58c7226fb3baa34e3e66e9eafcd636a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ad6c51d4_2a233b08",
+        "filename": "appengine/findit/handlers/flake/check_flake.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 304,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-05-30T18:44:51Z",
+      "side": 1,
+      "message": "We have to clean up all the records of Swarming tasks as well. Otherwise, existing data will be just reused and no new Swarming tasks will be run.",
+      "range": {
+        "startLine": 303,
+        "startChar": 6,
+        "endLine": 304,
+        "endChar": 21
+      },
+      "revId": "50d8c798d58c7226fb3baa34e3e66e9eafcd636a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3b2d6fab_1163ae48",
+        "filename": "appengine/findit/templates/flake/result.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 362,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-05-30T18:44:51Z",
+      "side": 1,
+      "message": "How about using a HTML form directly?",
+      "range": {
+        "startLine": 355,
+        "startChar": 4,
+        "endLine": 362,
+        "endChar": 5
+      },
+      "revId": "50d8c798d58c7226fb3baa34e3e66e9eafcd636a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "dfc2fed5_8e79b3a3",
         "filename": "appengine/findit/templates/flake/result.html",
         "patchSetId": 2
