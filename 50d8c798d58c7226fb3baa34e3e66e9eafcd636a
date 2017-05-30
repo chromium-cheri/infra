@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "cbea188b_015b8564",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-05-30T18:37:30Z",
+      "side": 1,
+      "message": "nit: For flake analyzer stuff, we preface wit\n\n[Findit] Flake Analyzer - Add Button to rerun an analysis.\n\nAlso for changes like this, you can deploy a test version in prodction (e.g. run.sh deploy-test-prod) and and include a link to a flake analysis that can show this button in the UI",
+      "revId": "50d8c798d58c7226fb3baa34e3e66e9eafcd636a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ab5b123d_e4fdc828",
         "filename": "appengine/findit/handlers/flake/check_flake.py",
         "patchSetId": 2
