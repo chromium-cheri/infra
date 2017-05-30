@@ -46,6 +46,30 @@
       "revId": "2ae6cc4292561ef242f97fb4c3aa5ecf51526350",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6fa1716e_8c7d47d6",
+        "filename": "go/src/infra/monitoring/sysmon/cipd/cipd_unix.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2017-05-30T19:10:33Z",
+      "side": 1,
+      "message": "Yes, they are installed at the same time. I\u0027ve updated CL to just add stable, as it is more important.\n\nHow much work is updating metric to use {host, location, package_name} and all pieces that depend on that? Is it like 5 CLs in infra, google3, puppet etc?",
+      "parentUuid": "dcd18f25_e38e94fd",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 19
+      },
+      "revId": "2ae6cc4292561ef242f97fb4c3aa5ecf51526350",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
