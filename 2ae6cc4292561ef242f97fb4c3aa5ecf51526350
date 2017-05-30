@@ -70,6 +70,30 @@
       "revId": "2ae6cc4292561ef242f97fb4c3aa5ecf51526350",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bb931f07_b8d58b1f",
+        "filename": "go/src/infra/monitoring/sysmon/cipd/cipd_unix.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2017-05-30T20:08:43Z",
+      "side": 1,
+      "message": "1 CL in infra git to start using new metric field\n2 CL in puppet to deploy new version of sysmon (canary + stable)\n\u003e1 CL in Viceroy dashboards to start using new metric field (or make sure it doesn\u0027t break existing plots)",
+      "parentUuid": "6fa1716e_8c7d47d6",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 19
+      },
+      "revId": "2ae6cc4292561ef242f97fb4c3aa5ecf51526350",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
