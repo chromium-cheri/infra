@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5450c796_38588e6e",
+        "filename": "appengine/findit/waterfall/process_swarming_tasks_result_pipeline.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-05-30T17:34:46Z",
+      "side": 1,
+      "message": "Question: what if the Swarming server sends a pubsub notification to Findit before this is done?\nIs that handled properly?",
+      "range": {
+        "startLine": 39,
+        "startChar": 26,
+        "endLine": 39,
+        "endChar": 59
+      },
+      "revId": "79da418328b328af742ef9b7d3bd773b9831d665",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
