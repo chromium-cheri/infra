@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ab5b123d_e4fdc828",
+        "filename": "appengine/findit/handlers/flake/check_flake.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-05-30T18:36:05Z",
+      "side": 1,
+      "message": "nit: Combine this method with _ShowInputUI,\n\ne.g.\n\ndef _ShowInputUI():\n  return self._ShowRerunUI and analysis.status ...",
+      "range": {
+        "startLine": 188,
+        "startChar": 6,
+        "endLine": 188,
+        "endChar": 18
+      },
+      "revId": "50d8c798d58c7226fb3baa34e3e66e9eafcd636a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1077ad2e_14745c52",
+        "filename": "appengine/findit/handlers/flake/check_flake.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 298,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-05-30T18:36:05Z",
+      "side": 1,
+      "message": "nit: comments should end with a period. Also consider moving the rerun stuff into a separate function that just bails out if rerun isn\u0027t specified",
+      "range": {
+        "startLine": 298,
+        "startChar": 18,
+        "endLine": 298,
+        "endChar": 23
+      },
+      "revId": "50d8c798d58c7226fb3baa34e3e66e9eafcd636a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dfc2fed5_8e79b3a3",
+        "filename": "appengine/findit/templates/flake/result.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 480,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-05-30T18:36:05Z",
+      "side": 1,
+      "message": "make sure to clean the conflict markers up",
+      "range": {
+        "startLine": 460,
+        "startChar": 0,
+        "endLine": 480,
+        "endChar": 7
+      },
+      "revId": "50d8c798d58c7226fb3baa34e3e66e9eafcd636a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
