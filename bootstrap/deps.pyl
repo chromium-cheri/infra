@@ -83,6 +83,11 @@
     'repo': 'external/github.com/google/google-api-python-client',
     'rev': 'd83246e69b22f084d1ae92da5897572a4a4eb03d',
   },
+  'google_cloud_bigquery': {
+      'build': '0',
+      'gs': 'f4ce6bee14b8291886b7f0c8d7fdf92c17ef658b.tar.gz',
+      'version': '0.24.0'
+  },
   'httplib2': {
     'version': '0.9',
     'build': '0',
