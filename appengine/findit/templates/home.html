@@ -17,6 +17,8 @@
   }
 
   $(document).ready(function() {
+    document.getElementById('app').userInfo = {{ (user_info or {}) | tojson | safe }};
+
     $('#test-name').on('change paste', function() {
       var testName = $('#test-name').val().trim();
       if (!testName) {
@@ -38,7 +40,7 @@
   </script>
 </head>
 <body>
-  <findit-app>
+  <findit-app id="app" login-required="true">
     <div style="width:900px; margin:auto;">
       <br>
       <br>
