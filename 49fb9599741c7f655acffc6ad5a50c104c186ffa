@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "45549f1d_13aeeb57",
+        "filename": "appengine/findit/gae_libs/appengine_util.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-05-30T19:05:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eae32011_d889aee2",
+      "range": {
+        "startLine": 22,
+        "startChar": 35,
+        "endLine": 22,
+        "endChar": 50
+      },
+      "revId": "49fb9599741c7f655acffc6ad5a50c104c186ffa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "04a05cd7_811c63f3",
         "filename": "appengine/findit/ui/elements/app-messages.html",
         "patchSetId": 5
@@ -36,6 +60,30 @@
       "writtenOn": "2017-05-30T18:37:05Z",
       "side": 1,
       "message": "This highlight made the message seem to be a very severe error of the site - I thought the site was down or something the first time I saw it.\n\nI would suggest to dim down the message like just use bold font.",
+      "range": {
+        "startLine": 28,
+        "startChar": 19,
+        "endLine": 28,
+        "endChar": 31
+      },
+      "revId": "49fb9599741c7f655acffc6ad5a50c104c186ffa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dce932d4_77f9074c",
+        "filename": "appengine/findit/ui/elements/app-messages.html",
+        "patchSetId": 5
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-05-30T19:05:51Z",
+      "side": 1,
+      "message": "Reworded. No need to highlight now.",
+      "parentUuid": "04a05cd7_811c63f3",
       "range": {
         "startLine": 28,
         "startChar": 19,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "a88d4bad_41bc22c0",
+        "filename": "appengine/findit/ui/elements/app-messages.html",
+        "patchSetId": 5
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-05-30T19:05:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b4afc85b_ddb15ed7",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 33,
+        "endChar": 129
+      },
+      "revId": "49fb9599741c7f655acffc6ad5a50c104c186ffa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "16d3d7da_d3b3334d",
         "filename": "appengine/findit/ui/elements/app-messages.html",
         "patchSetId": 5
@@ -91,6 +163,30 @@
       "revId": "49fb9599741c7f655acffc6ad5a50c104c186ffa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a63efb91_a2d946ce",
+        "filename": "appengine/findit/ui/elements/app-messages.html",
+        "patchSetId": 5
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-05-30T19:05:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "16d3d7da_d3b3334d",
+      "range": {
+        "startLine": 34,
+        "startChar": 36,
+        "endLine": 34,
+        "endChar": 41
+      },
+      "revId": "49fb9599741c7f655acffc6ad5a50c104c186ffa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
