@@ -111,6 +111,30 @@
     },
     {
       "key": {
+        "uuid": "429aa673_1b68bcd6",
+        "filename": "appengine/findit/handlers/flake/check_flake.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 304,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-05-30T18:54:24Z",
+      "side": 1,
+      "message": "Just for more detail, do we want to rerun all of them, or just ones that ended in error? e.g. it may be an optimization if a task is detected to have a high flaky rate like 50% so rerunning that task may be unnecessary, but if an analysis was halted due to a swarming task timeout which should be detectable then just rerun that one and let the analysis continue as it otherwise would have?",
+      "parentUuid": "ad6c51d4_2a233b08",
+      "range": {
+        "startLine": 303,
+        "startChar": 6,
+        "endLine": 304,
+        "endChar": 21
+      },
+      "revId": "50d8c798d58c7226fb3baa34e3e66e9eafcd636a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3b2d6fab_1163ae48",
         "filename": "appengine/findit/templates/flake/result.html",
         "patchSetId": 2
