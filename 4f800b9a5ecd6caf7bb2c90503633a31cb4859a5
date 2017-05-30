@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "17bde047_2bb92adc",
+        "filename": "appengine/findit/waterfall/flake/recursive_flake_pipeline.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 327,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-05-30T22:22:52Z",
+      "side": 1,
+      "message": "oops",
+      "parentUuid": "b9ae9c77_0553d9a1",
+      "range": {
+        "startLine": 327,
+        "startChar": 6,
+        "endLine": 327,
+        "endChar": 33
+      },
+      "revId": "4f800b9a5ecd6caf7bb2c90503633a31cb4859a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "579ddc63_d04d8210",
         "filename": "appengine/findit/waterfall/flake/recursive_flake_pipeline.py",
         "patchSetId": 1
@@ -39,6 +63,24 @@
       "revId": "4f800b9a5ecd6caf7bb2c90503633a31cb4859a5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e3c16ca6_d44b661e",
+        "filename": "appengine/findit/waterfall/flake/recursive_flake_pipeline.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 470,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-05-30T22:22:52Z",
+      "side": 1,
+      "message": "_GetIterationsToRerun does exactly that, so I\u0027ll keep this as is. Instead I\u0027ll have recursive_flake_try_job_pipeline also use a helper function to try to clean up some of this code in general",
+      "parentUuid": "579ddc63_d04d8210",
+      "revId": "4f800b9a5ecd6caf7bb2c90503633a31cb4859a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
