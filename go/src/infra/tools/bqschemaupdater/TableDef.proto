@@ -1,0 +1,20 @@
+syntax = "proto3";
+
+package main;
+
+message TableDef {
+  string DatasetID = 1;
+  string TableID = 2;
+  string Name = 3;
+  string Description = 4;
+  repeated FieldSchema Fields = 5;
+}
+
+message FieldSchema {
+  string Name = 1;
+  string Description = 2;
+  bool Repeated = 3;
+  bool Required = 4;
+  string Type = 5;
+  repeated FieldSchema Schema = 6;
+}
