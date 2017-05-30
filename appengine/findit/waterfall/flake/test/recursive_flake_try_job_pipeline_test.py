@@ -117,7 +117,7 @@ class RecursiveFlakeTryJobPipelineTest(wf_testcase.WaterfallTestCase):
 
     pipeline = RecursiveFlakeTryJobPipeline(
         analysis.key.urlsafe(), commit_position, revision,
-        lower_boundary_commit_position, _DEFAULT_CACHE_NAME, None)
+        lower_boundary_commit_position, None, _DEFAULT_CACHE_NAME, None)
     pipeline.start(queue_name=constants.DEFAULT_QUEUE)
     self.execute_queued_tasks()
 
@@ -144,7 +144,7 @@ class RecursiveFlakeTryJobPipelineTest(wf_testcase.WaterfallTestCase):
 
     pipeline = RecursiveFlakeTryJobPipeline(
         analysis.key.urlsafe(), commit_position, revision,
-        lower_boundary_commit_position, _DEFAULT_CACHE_NAME, None)
+        lower_boundary_commit_position, None, _DEFAULT_CACHE_NAME, None)
 
     pipeline.start(queue_name=constants.DEFAULT_QUEUE)
     self.execute_queued_tasks()
@@ -186,12 +186,12 @@ class RecursiveFlakeTryJobPipelineTest(wf_testcase.WaterfallTestCase):
     self.MockPipeline(
         recursive_flake_try_job_pipeline.RecursiveFlakeTryJobPipeline,
         '',
-        expected_args=[analysis.key.urlsafe(), 97, 'r97', 90,
+        expected_args=[analysis.key.urlsafe(), 97, 'r97', 90, None,
                        _DEFAULT_CACHE_NAME, None],
         expected_kwargs={})
 
     pipeline = NextCommitPositionPipeline(
-        analysis.key.urlsafe(), try_job.key.urlsafe(), 90,
+        analysis.key.urlsafe(), try_job.key.urlsafe(), 90, None,
         _DEFAULT_CACHE_NAME, None)
     pipeline.start(queue_name=constants.DEFAULT_QUEUE)
     self.execute_queued_tasks()
@@ -249,8 +249,8 @@ class RecursiveFlakeTryJobPipelineTest(wf_testcase.WaterfallTestCase):
                       expected_kwargs={})
 
     pipeline = NextCommitPositionPipeline(
-        analysis.key.urlsafe(), try_job.key.urlsafe(), 90, _DEFAULT_CACHE_NAME,
-        None)
+        analysis.key.urlsafe(), try_job.key.urlsafe(), 90, None,
+        _DEFAULT_CACHE_NAME, None)
     pipeline.start(queue_name=constants.DEFAULT_QUEUE)
     self.execute_queued_tasks()
 
@@ -302,8 +302,8 @@ class RecursiveFlakeTryJobPipelineTest(wf_testcase.WaterfallTestCase):
         expected_args=[])
 
     pipeline = NextCommitPositionPipeline(
-        analysis.key.urlsafe(), try_job.key.urlsafe(), 98, _DEFAULT_CACHE_NAME,
-        None)
+        analysis.key.urlsafe(), try_job.key.urlsafe(), 98, None,
+        _DEFAULT_CACHE_NAME, None)
     pipeline.start(queue_name=constants.DEFAULT_QUEUE)
     self.execute_queued_tasks()
 
@@ -349,7 +349,7 @@ class RecursiveFlakeTryJobPipelineTest(wf_testcase.WaterfallTestCase):
 
     pipeline = NextCommitPositionPipeline(
         analysis.key.urlsafe(), try_job.key.urlsafe(),
-        lower_boundary_commit_position, _DEFAULT_CACHE_NAME, None)
+        lower_boundary_commit_position, None, _DEFAULT_CACHE_NAME, None)
     pipeline.start(queue_name=constants.DEFAULT_QUEUE)
     self.execute_queued_tasks()
 
@@ -484,7 +484,7 @@ class RecursiveFlakeTryJobPipelineTest(wf_testcase.WaterfallTestCase):
 
     rftp = RecursiveFlakeTryJobPipeline(
         analysis.key.urlsafe(), commit_position, revision,
-        lower_boundary_commit_position, _DEFAULT_CACHE_NAME, None)
+        lower_boundary_commit_position, None, _DEFAULT_CACHE_NAME, None)
 
     rftp._LogUnexpectedAbort()
 
@@ -522,7 +522,7 @@ class RecursiveFlakeTryJobPipelineTest(wf_testcase.WaterfallTestCase):
 
     rftp = RecursiveFlakeTryJobPipeline(
         analysis.key.urlsafe(), commit_position, revision,
-        lower_boundary_commit_position, _DEFAULT_CACHE_NAME, None)
+        lower_boundary_commit_position, None, _DEFAULT_CACHE_NAME, None)
 
     rftp._LogUnexpectedAbort()
 
