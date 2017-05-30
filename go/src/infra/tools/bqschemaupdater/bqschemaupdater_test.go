@@ -5,17 +5,16 @@
 package main
 
 import (
-	"encoding/json"
 	"reflect"
-	"strings"
 	"testing"
 
 	"cloud.google.com/go/bigquery"
+	"github.com/golang/protobuf/proto"
 	"golang.org/x/net/context"
 )
 
 func TestBQSchema(t *testing.T) {
-	f := []FieldSchema{
+	f := []*FieldSchema{
 		{
 			Name:        "test_field",
 			Description: "test description",
@@ -38,12 +37,12 @@ func TestBQSchema(t *testing.T) {
 }
 
 func TestBQField(t *testing.T) {
-	f := FieldSchema{
+	f := &FieldSchema{
 		Name:        "test_field",
 		Description: "test description",
 		Type:        "RECORD",
 		Repeated:    true,
-		Schema: []FieldSchema{
+		Schema: []*FieldSchema{
 			{
 				Name:        "nested_field",
 				Description: "i am nested",
@@ -73,37 +72,30 @@ func TestBQField(t *testing.T) {
 }
 
 func TestTableDefs(t *testing.T) {
-	s := []TableDef{
-		{
-			DatasetID: "test_dataset",
-			TableID:   "test_table",
-			Fields: []FieldSchema{
-				{
-					Name:        "field1",
-					Type:        "RECORD",
-					Description: "test field",
-					Schema: []FieldSchema{
-						{
-							Name:        "nested",
-							Type:        "STRING",
-							Description: "nested",
-						},
+	want := &TableDef{
+		DatasetID: "test_dataset",
+		TableID:   "test_table",
+		Fields: []*FieldSchema{
+			{
+				Name:        "field1",
+				Type:        "RECORD",
+				Description: "test field",
+				Schema: []*FieldSchema{
+					{
+						Name:        "nested",
+						Type:        "STRING",
+						Description: "nested",
 					},
 				},
-				{
-					Name:        "field2",
-					Type:        "INTEGER",
-					Description: "test field 2",
-				},
+			},
+			{
+				Name:        "field2",
+				Type:        "INTEGER",
+				Description: "test field 2",
 			},
 		},
 	}
-	j, err := json.Marshal(&s)
-	if err != nil {
-		t.Fatal(err)
-	}
-	got := tableDefs(strings.NewReader(string(j)))
-	want := s
+	got := tableDefs([]byte(proto.MarshalTextString(want)))
 	if !(reflect.DeepEqual(got, want)) {
 		t.Errorf("got: %v; want: %v", got, want)
 	}
@@ -115,22 +107,22 @@ func TestUpdateFromTableDef(t *testing.T) {
 	datasetID := "test_dataset"
 	tableID := "test_table"
 
-	field := FieldSchema{
+	field := &FieldSchema{
 		Name:        "test_field",
 		Description: "test description",
 		Type:        "STRING",
 	}
-	anotherField := FieldSchema{
+	anotherField := &FieldSchema{
 		Name:        "field_2",
 		Description: "another field",
 		Type:        "STRING",
 	}
-	tcs := [][]FieldSchema{
+	tcs := [][]*FieldSchema{
 		{field},
 		{field, anotherField},
 	}
 	for _, tc := range tcs {
-		td := TableDef{
+		td := &TableDef{
 			DatasetID: datasetID,
 			TableID:   tableID,
 			Fields:    tc,
