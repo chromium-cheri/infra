@@ -159,6 +159,30 @@
     },
     {
       "key": {
+        "uuid": "6a1fde51_22ec232f",
+        "filename": "appengine/findit/handlers/flake/check_flake.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 304,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-05-30T20:02:27Z",
+      "side": 1,
+      "message": "Just for discussion, I think this can go one (or both) of two ways: 1. the rerun button is a \"retry and resume analysis\" button that only reruns tasks that ended in an error, which means a successfully completed run would be unaffected by the rerun button. This would be useful for resuming a failed analysis until it gets a result. The second version is a force rerun everything button that disregards all prior data and would require the cleanup of the past swarming tasks as well, which would be useful for verifying bug fixes or if we make significant changes to the lookback algorithm that might yield different suspected builds/culprits.\n\nWould it make more sense to have this documented in a 1 pager design first for \"rerun\" and what the scope/definition should be with regards to rerun errors or rerun everything?",
+      "parentUuid": "b222e200_88b1ec5b",
+      "range": {
+        "startLine": 303,
+        "startChar": 6,
+        "endLine": 304,
+        "endChar": 21
+      },
+      "revId": "50d8c798d58c7226fb3baa34e3e66e9eafcd636a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3b2d6fab_1163ae48",
         "filename": "appengine/findit/templates/flake/result.html",
         "patchSetId": 2
