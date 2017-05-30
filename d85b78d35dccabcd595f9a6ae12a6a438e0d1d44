@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ae7d5ba8_42d590f1",
+        "filename": "appengine/findit/ui/elements/app-messages.html",
+        "patchSetId": 9
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-05-30T20:11:47Z",
+      "side": 1,
+      "message": "I Googled it and it seems \u0027login\u0027 is only noun and adjective. so \u0027log in\u0027 should be used here",
+      "range": {
+        "startLine": 20,
+        "startChar": 17,
+        "endLine": 20,
+        "endChar": 22
+      },
+      "revId": "d85b78d35dccabcd595f9a6ae12a6a438e0d1d44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1e0995a6_d07c4257",
+        "filename": "appengine/findit/ui/elements/app-messages.html",
+        "patchSetId": 9
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-05-30T20:11:47Z",
+      "side": 1,
+      "message": "remove \u0027-\u0027 ?",
+      "range": {
+        "startLine": 21,
+        "startChar": 27,
+        "endLine": 21,
+        "endChar": 28
+      },
+      "revId": "d85b78d35dccabcd595f9a6ae12a6a438e0d1d44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "340ddfe3_47c78751",
+        "filename": "appengine/findit/ui/elements/app-messages.html",
+        "patchSetId": 9
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-05-30T20:11:47Z",
+      "side": 1,
+      "message": "Use \u0027Meanwhile\u0027?\n\nAnd add \u003cbr\u003e after sentence.",
+      "range": {
+        "startLine": 24,
+        "startChar": 10,
+        "endLine": 24,
+        "endChar": 17
+      },
+      "revId": "d85b78d35dccabcd595f9a6ae12a6a438e0d1d44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
