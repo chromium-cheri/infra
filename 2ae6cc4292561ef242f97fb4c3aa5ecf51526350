@@ -22,6 +22,30 @@
       "revId": "2ae6cc4292561ef242f97fb4c3aa5ecf51526350",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dcd18f25_e38e94fd",
+        "filename": "go/src/infra/monitoring/sysmon/cipd/cipd_unix.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2017-05-30T16:47:35Z",
+      "side": 1,
+      "message": "are they installed at the same time?\n\nIt will likely not work correctly. The metric is a mapping \"{hostname, package_name} -\u003e SHA1 of package instance\". It doesn\u0027t take into account installation path :(",
+      "parentUuid": "c10201c4_c15d0134",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 19
+      },
+      "revId": "2ae6cc4292561ef242f97fb4c3aa5ecf51526350",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
