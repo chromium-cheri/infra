@@ -207,6 +207,30 @@
     },
     {
       "key": {
+        "uuid": "1853a690_1d74f5d3",
+        "filename": "appengine/findit/handlers/flake/check_flake.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 304,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-05-30T20:23:32Z",
+      "side": 1,
+      "message": "SGTM, fresh rerun here and let the manual input range handle rerun on failure should give us the coverage we need",
+      "parentUuid": "1495fd0b_c5aef4d1",
+      "range": {
+        "startLine": 303,
+        "startChar": 6,
+        "endLine": 304,
+        "endChar": 21
+      },
+      "revId": "50d8c798d58c7226fb3baa34e3e66e9eafcd636a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3b2d6fab_1163ae48",
         "filename": "appengine/findit/templates/flake/result.html",
         "patchSetId": 2
