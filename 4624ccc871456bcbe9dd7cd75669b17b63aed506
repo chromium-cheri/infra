@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "223dd53d_54016e54",
+        "filename": "appengine/monorail/templates/tracker/issue-list-js.ezt",
+        "patchSetId": 2
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2017-05-31T22:38:02Z",
+      "side": 1,
+      "message": "Here\u0027s some new info about EZT.  EZT is not context sensitive, so it does not know to escape a value differently in an HTML vs. JS context without being explicitly told.  So, the \u0027[currentPageURL]\u0027 should be \u0027[format \"js\"][currentPageURL][end]\u0027.   This is not done for most of the other values because we know they are not user-supplied values that could be tampered with.   In fact, we also have an EZT variable currentPageURLEncoded that is known to be safe because it is URL encoded in python, so you could use that without the [format] directive.",
+      "revId": "4624ccc871456bcbe9dd7cd75669b17b63aed506",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
