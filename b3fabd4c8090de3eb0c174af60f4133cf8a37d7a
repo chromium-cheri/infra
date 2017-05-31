@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a3631e7e_18a3f718",
+        "filename": "go/src/infra/tools/bqschemaupdater/bqschemaupdater.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1174915
+      },
+      "writtenOn": "2017-05-31T23:32:38Z",
+      "side": 1,
+      "message": "That file should contain a tabledef.TableDef proto in text format.",
+      "range": {
+        "startLine": 6,
+        "startChar": 27,
+        "endLine": 7,
+        "endChar": 56
+      },
+      "revId": "b3fabd4c8090de3eb0c174af60f4133cf8a37d7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5cbd977d_a31e69c1",
+        "filename": "go/src/infra/tools/bqschemaupdater/tabledef/table_def.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1174915
+      },
+      "writtenOn": "2017-05-31T23:32:38Z",
+      "side": 1,
+      "message": "nit: I supposed that in this context, \"repeated\" and \"required\" are unambiguously field names, but now that they are lower-case they are a bit confusing given their other use in proto syntax.  How about renaming them to is_repeated and is_required?",
+      "range": {
+        "startLine": 29,
+        "startChar": 7,
+        "endLine": 29,
+        "endChar": 15
+      },
+      "revId": "b3fabd4c8090de3eb0c174af60f4133cf8a37d7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
