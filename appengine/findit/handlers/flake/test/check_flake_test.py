@@ -144,7 +144,8 @@ class CheckFlakeTest(wf_testcase.WaterfallTestCase):
             'build_number': None
         },
         'last_attempted_try_job': {},
-        'user_email': 'test@example.com'
+        'user_email': 'test@example.com',
+        'show_rerun_ui': False
     }
 
     self.assertEquals(200, response.status_int)
@@ -253,7 +254,8 @@ class CheckFlakeTest(wf_testcase.WaterfallTestCase):
             'build_number': None
         },
         'last_attempted_try_job': {},
-        'user_email': 'test@google.com'
+        'user_email': 'test@google.com',
+        'show_rerun_ui': False
     }
 
     self.assertEqual(200, response.status_int)
@@ -543,3 +545,78 @@ class CheckFlakeTest(wf_testcase.WaterfallTestCase):
             'status': analysis_status.STATUS_TO_DESCRIPTION.get(status)
         },
         check_flake._GetLastAttemptedTryJobDetails(analysis))
+
+  @mock.patch.object(flake_analysis_service, 'ScheduleAnalysisForFlake',
+                     return_value=True)
+  def testAdminUserCanRerunAnalysisWithCorrectParams(self, _):
+    master_name = 'm'
+    builder_name = 'b'
+    build_number = '123'
+    step_name = 's'
+    test_name = 't'
+
+    analysis = MasterFlakeAnalysis.Create(
+        master_name, builder_name, build_number, step_name, test_name)
+    analysis.Save()
+    analysis.original_master_name = 'This should be reset by the handler!'
+
+    self.mock_current_user(user_email='test@google.com')
+
+    response = self.test_app.get('/waterfall/flake', params={
+        'url': buildbot.CreateBuildUrl(master_name, builder_name, build_number),
+        'step_name': step_name,
+        'test_name': test_name,
+        'rerun': 1})
+
+    self.assertEquals(200, response.status_int)
+    self.assertEquals(analysis.original_master_name, None)
+
+  @mock.patch.object(flake_analysis_service, 'ScheduleAnalysisForFlake',
+                     return_value=True)
+  def testAdminUserFailsToRerunAnalysisWithCorrectParams(self, _):
+    master_name = 'm'
+    builder_name = 'b'
+    build_number = '123'
+    step_name = 's'
+    test_name = 't'
+
+    analysis = MasterFlakeAnalysis.Create(
+        master_name, builder_name, build_number, step_name, test_name)
+    analysis.Save()
+    analysis.original_master_name = 'test'
+
+    self.mock_current_user(user_email='test@google.com')
+
+    response = self.test_app.get('/waterfall/flake', params={
+        'url': buildbot.CreateBuildUrl(master_name, builder_name, build_number),
+        'step_name': step_name,
+        'test_name': test_name,
+        'rerun': 0})
+
+    self.assertEquals(200, response.status_int)
+    self.assertEquals(analysis.original_master_name, 'test')
+
+  @mock.patch.object(flake_analysis_service, 'ScheduleAnalysisForFlake',
+                     return_value=True)
+  def testAdminUserFailsToRerunAnalysisWithNoParams(self, _):
+    master_name = 'm'
+    builder_name = 'b'
+    build_number = '123'
+    step_name = 's'
+    test_name = 't'
+
+    analysis = MasterFlakeAnalysis.Create(
+        master_name, builder_name, build_number, step_name, test_name)
+    analysis.Save()
+    analysis.original_master_name = 'test'
+
+    self.mock_current_user(user_email='test@google.com')
+
+    response = self.test_app.get('/waterfall/flake', params={
+        'url': buildbot.CreateBuildUrl(master_name, builder_name, build_number),
+        'step_name': step_name,
+        'test_name': test_name})
+
+    self.assertEquals(200, response.status_int)
+    self.assertEquals(analysis.original_master_name, 'test')
+
