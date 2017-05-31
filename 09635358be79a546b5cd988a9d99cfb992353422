@@ -1,0 +1,234 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a8dd82e5_9a0a67f0",
+        "filename": "go/src/infra/appengine/luci-migration/app/index.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-05-31T22:49:10Z",
+      "side": 1,
+      "message": "nit: might as well set the capacity here too.",
+      "range": {
+        "startLine": 56,
+        "startChar": 1,
+        "endLine": 56,
+        "endChar": 9
+      },
+      "revId": "09635358be79a546b5cd988a9d99cfb992353422",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ec861d50_724b6347",
+        "filename": "go/src/infra/appengine/luci-migration/app/index.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-05-31T22:49:10Z",
+      "side": 1,
+      "message": "Note: may have to batch if this gets big.",
+      "range": {
+        "startLine": 69,
+        "startChar": 1,
+        "endLine": 69,
+        "endChar": 45
+      },
+      "revId": "09635358be79a546b5cd988a9d99cfb992353422",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7300ad3d_73c1c43f",
+        "filename": "go/src/infra/appengine/luci-migration/app/index.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-05-31T22:49:10Z",
+      "side": 1,
+      "message": "Note: since you process builders as they come in, this might be better expressed via datastore.Run using callback.",
+      "range": {
+        "startLine": 73,
+        "startChar": 11,
+        "endLine": 73,
+        "endChar": 27
+      },
+      "revId": "09635358be79a546b5cd988a9d99cfb992353422",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3003b50d_fef94da1",
+        "filename": "go/src/infra/appengine/luci-migration/app/master.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-05-31T22:49:10Z",
+      "side": 1,
+      "message": "May want to do this in datastore.Run too? Also batching if this is expected to get big.",
+      "range": {
+        "startLine": 87,
+        "startChar": 13,
+        "endLine": 87,
+        "endChar": 27
+      },
+      "revId": "09635358be79a546b5cd988a9d99cfb992353422",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a9e4f639_b8883f89",
+        "filename": "go/src/infra/appengine/luci-migration/app/templates/pages/builder.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-05-31T22:49:10Z",
+      "side": 1,
+      "message": "IMO either one-line this or break \u003c/li\u003e onto a separate line and indent.",
+      "range": {
+        "startLine": 11,
+        "startChar": 31,
+        "endLine": 11,
+        "endChar": 36
+      },
+      "revId": "09635358be79a546b5cd988a9d99cfb992353422",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5a585909_f005e393",
+        "filename": "go/src/infra/appengine/luci-migration/app/templates/pages/builder.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-05-31T22:49:10Z",
+      "side": 1,
+      "message": "Should we make this configurable so we can have a \"-dev\" instance one?",
+      "range": {
+        "startLine": 32,
+        "startChar": 25,
+        "endLine": 32,
+        "endChar": 40
+      },
+      "revId": "09635358be79a546b5cd988a9d99cfb992353422",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "901e552e_5cff119a",
+        "filename": "go/src/infra/appengine/luci-migration/storage/builder.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-05-31T22:49:10Z",
+      "side": 1,
+      "message": "nit: \"separator\"?",
+      "range": {
+        "startLine": 89,
+        "startChar": 27,
+        "endLine": 89,
+        "endChar": 32
+      },
+      "revId": "09635358be79a546b5cd988a9d99cfb992353422",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8e2d8d8d_993fc70e",
+        "filename": "go/src/infra/appengine/luci-migration/storage/builder.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-05-31T22:49:10Z",
+      "side": 1,
+      "message": "sure fine fine but +len(builderIDSep) would be more idiomatic.",
+      "range": {
+        "startLine": 93,
+        "startChar": 21,
+        "endLine": 93,
+        "endChar": 22
+      },
+      "revId": "09635358be79a546b5cd988a9d99cfb992353422",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4e838ec2_bbda0b70",
+        "filename": "go/src/infra/appengine/luci-migration/storage/migration.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-05-31T22:49:10Z",
+      "side": 1,
+      "message": "Note that these constants are used persistently in datastore and should not be changed or reordered.\n\nI don\u0027t like using \"iota\" for this sort of thing b/c it\u0027s all too tempting to delete an obsolete constant and suddenly everything means something else. But w/ the above comment this is probably fine.",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 9
+      },
+      "revId": "09635358be79a546b5cd988a9d99cfb992353422",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b630bdfc_007f7d3a",
+        "filename": "go/src/infra/appengine/luci-migration/storage/migration.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-05-31T22:49:10Z",
+      "side": 1,
+      "message": "nit: order like above.",
+      "range": {
+        "startLine": 66,
+        "startChar": 1,
+        "endLine": 67,
+        "endChar": 19
+      },
+      "revId": "09635358be79a546b5cd988a9d99cfb992353422",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
