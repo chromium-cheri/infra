@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6b7b7689_e9a3e701",
+        "filename": "appengine/monorail/templates/tracker/hotlist-list-js.ezt",
+        "patchSetId": 1
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2017-05-31T20:57:29Z",
+      "side": 1,
+      "message": "What are all the differences between hotlist-list-js.ezt and issue-list-js.ezt?  I see that this one line is different.  What else is different?  Can you use EZT conditionals in issue-list-js.ezt instead of duplicating the whole file?",
+      "revId": "3b249b840e97ccbaf202f450ad949ba245a9a901",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
