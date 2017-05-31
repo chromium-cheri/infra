@@ -101,7 +101,7 @@ def _GetCoordinatesData(analysis):
         'try_job_url': point.try_job_url
     }
 
-  if not analysis or not analysis.data_points:
+  if not analysis or not analysis.data_points or len(analysis.data_points) == 0:
     return []
 
   # Order by commit position from earliest to latest.
@@ -184,14 +184,18 @@ class CheckFlake(BaseHandler):
             analysis.status != analysis_status.RUNNING and
             analysis.try_job_status != analysis_status.RUNNING)
 
+  def _ShowRerunUI(self):
+    """Determines if the show rerun ui should be shown
+
+    Returns: (boolean) True if the ui should be shown, false otherwise
+    """
+    return (users.is_current_user_admin() and
+            self.request.get('debug') == '1')
 
   def _ValidateInput(self, step_name, test_name, bug_id):
     """Ensures the input is valid and generates an error otherwise.
 
     Args:
-      master_name (str): The name of the master the flaky test was found on.
-      builder_name (str): The name of the builder the flaky test was found on.
-      build_number (str): The build number the flaky test was found on.
       step_name (str): The step the flaky test was found on.
       test_name (str): The name of the flaky test.
       bug_id (str): The bug number associated with the flaky test.
@@ -290,6 +294,14 @@ class CheckFlake(BaseHandler):
               },
               'return_code': 400
           }
+    # Parse rerun parameter, and reset analysis.
+    rerun = self.request.get('rerun', '0').strip()
+    # pragma: no cover
+    if rerun and not (rerun.isdigit() and (rerun == '1' or rerun == '0')):
+      return self.CreateError('Rerun must be an int, either 1 or 0', 400)
+    elif rerun and rerun == '1':
+      analysis.Reset()
+      analysis.Save()
 
     suspected_flake = _GetSuspectedFlakeInfo(analysis)
     culprit = _GetCulpritInfo(analysis)
@@ -319,7 +331,8 @@ class CheckFlake(BaseHandler):
         'revision_level_number': revision_level_number,
         'error': analysis.error_message,
         'iterations_to_rerun': analysis.iterations_to_rerun,
-        'show_input_ui': self._ShowInputUI(analysis)
+        'show_input_ui': self._ShowInputUI(analysis),
+        'show_rerun_ui': self._ShowRerunUI(),
     }
 
     if (users.is_current_user_admin() and analysis.completed and
