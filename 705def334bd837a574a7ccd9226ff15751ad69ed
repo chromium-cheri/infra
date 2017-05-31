@@ -25,6 +25,52 @@
     },
     {
       "key": {
+        "uuid": "92df1fe1_473a8ad7",
+        "filename": "appengine/findit/handlers/flake/check_flake.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 257,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-05-31T23:51:31Z",
+      "side": 1,
+      "message": "so what\u0027s going to happen to the existing swarming tasks? Did you decide on passing the force flag or will they be cleared somewhere else explicitly beforehand?",
+      "range": {
+        "startLine": 257,
+        "startChar": 4,
+        "endLine": 257,
+        "endChar": 16
+      },
+      "revId": "705def334bd837a574a7ccd9226ff15751ad69ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ce1dfcaf_4d8c2a15",
+        "filename": "appengine/findit/handlers/flake/check_flake.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 266,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-05-31T23:51:31Z",
+      "side": 1,
+      "message": "this looks pretty similar to 294 - 301, is there any way to check if this is a rerun, and just let it continue down into the existing code?\n\nIf it\u0027s absolutely necessary to handle the rerun stuff after getting the old version of the analysis first, this can be refactored into a separate method that crafts the flakeanalysisrequest and calls schedule analysis and have the two branches call into that method.",
+      "range": {
+        "startLine": 244,
+        "startChar": 2,
+        "endLine": 266,
+        "endChar": 27
+      },
+      "revId": "705def334bd837a574a7ccd9226ff15751ad69ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b923201f_3cbffbbb",
         "filename": "appengine/findit/handlers/flake/check_flake.py",
         "patchSetId": 10
