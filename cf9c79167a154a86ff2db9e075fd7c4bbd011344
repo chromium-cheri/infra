@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "9536218b_9c06bc06",
+        "filename": "appengine/chrome_infra_packages/cas/impl.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 512,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2017-05-31T02:45:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "09d5b507_fd454501",
+      "range": {
+        "startLine": 512,
+        "startChar": 35,
+        "endLine": 512,
+        "endChar": 37
+      },
+      "revId": "cf9c79167a154a86ff2db9e075fd7c4bbd011344",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c0e2c300_4ea7cb1c",
         "filename": "appengine/chrome_infra_packages/cas/impl.py",
         "patchSetId": 2
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "0578c89b_15262868",
+        "filename": "appengine/chrome_infra_packages/cas/impl.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 513,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2017-05-31T02:45:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c0e2c300_4ea7cb1c",
+      "range": {
+        "startLine": 513,
+        "startChar": 63,
+        "endLine": 513,
+        "endChar": 64
+      },
+      "revId": "cf9c79167a154a86ff2db9e075fd7c4bbd011344",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b1a50088_d7a1c11d",
         "filename": "appengine/chrome_infra_packages/cas/impl.py",
         "patchSetId": 2
@@ -59,6 +107,30 @@
       "writtenOn": "2017-05-30T23:14:29Z",
       "side": 1,
       "message": "i don\u0027t get it. What consumes these lines? What\u0027s the format",
+      "range": {
+        "startLine": 524,
+        "startChar": 6,
+        "endLine": 525,
+        "endChar": 38
+      },
+      "revId": "cf9c79167a154a86ff2db9e075fd7c4bbd011344",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d837c198_8423e6e5",
+        "filename": "appengine/chrome_infra_packages/cas/impl.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 525,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2017-05-31T02:45:08Z",
+      "side": 1,
+      "message": "Added comment with explanation and link to the doc.",
+      "parentUuid": "b1a50088_d7a1c11d",
       "range": {
         "startLine": 524,
         "startChar": 6,
