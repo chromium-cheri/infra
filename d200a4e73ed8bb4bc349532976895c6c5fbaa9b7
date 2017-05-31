@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6f934af1_839e6da7",
+        "filename": "appengine/findit/infra_api_clients/codereview/gerrit.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-05-31T23:50:15Z",
+      "side": 1,
+      "message": "Options are  NONE, OWNER, OWNER_REVIEWERS and ALL(default). I can change it to \u0027OWNER\u0027 if that\u0027s more reasonable.",
+      "range": {
+        "startLine": 70,
+        "startChar": 23,
+        "endLine": 70,
+        "endChar": 29
+      },
+      "revId": "d200a4e73ed8bb4bc349532976895c6c5fbaa9b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
