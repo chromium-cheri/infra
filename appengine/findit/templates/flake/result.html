@@ -66,6 +66,7 @@
     findit.regressedBuildNumber = {{ suspected_flake.build_number or -1 }};
     findit.passRates = {{ pass_rates | tojson | safe }};
     findit.culpritGitHash = '{{ culprit.git_hash }}';
+    findit.xsrfToken = '{{xsrf_token}}';
 
     function getTriageParameters(triageResult) {
       parameters = {}
@@ -325,7 +326,7 @@
         }
       }).error(function(xhr) {
         var response = xhr.responseJSON;
-        if (xhr.status == 401 && response.login_url) {
+        if (xhr.status == 401 || xhr.status == 403) {
           alert(response.error_message || 'Please login with your Google account first.');
           window.location.href = response.login_url;
         }
@@ -333,7 +334,7 @@
     }
 
     function handleLogin(httpStatus) {
-      if (httpStatus == 401) {
+      if (httpStatus == 401 || xhr.status == 403) {
         var event = new CustomEvent('message', {'detail': {'predefined_code': 100}});
         document.dispatchEvent(event);
       } else {
@@ -346,7 +347,15 @@
       var upperBoundCommitPosition = $('#upper-bound-commit-position').val();
       var iterationsToRerun = $('#iterations-to-rerun').val();
       alert('Analyze regression range is not yet implemented.');
-      $.getJSON('/waterfall/flake/analyze_regression_range?format=json&lower_bound_commit_position=' + lowerBoundCommitPosition +'&upper_bound_commit_position=' + upperBoundCommitPosition + '&iterations_to_rerun=' + iterationsToRerun + '&key=' + findit.analysisKey, function(data) {
+      var params = {
+          'format': 'json',
+          'lower_bound_commit_position': lowerBoundCommitPosition,
+          'upper_bound_commit_position': upperBoundCommitPosition,
+          'iterations_to_rerun': iterationsToRerun,
+          'key': findit.analysisKey,
+          'xsrf_token': findit.xsrfToken,
+      };
+      $.post('/waterfall/flake/analyze_regression_range'i, params, function(data) {
       }).error(function(xhr) {
         handleLogin(xhr.status);
       });
