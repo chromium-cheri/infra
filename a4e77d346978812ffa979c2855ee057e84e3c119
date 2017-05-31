@@ -16,6 +16,24 @@
       "revId": "a4e77d346978812ffa979c2855ee057e84e3c119",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fd33950a_6480ae7b",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/.gitignore",
+        "patchSetId": 1
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2017-05-31T20:17:11Z",
+      "side": 1,
+      "message": "Gitignore ignores all matches rather than treating this as an absolute path. (This is the same for the bower_components and node_modules folders)",
+      "parentUuid": "94c80f91_332049aa",
+      "revId": "a4e77d346978812ffa979c2855ee057e84e3c119",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
