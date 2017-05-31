@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ab60e87d_40679166",
+        "filename": "appengine/pdmhtest/.coveragerc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1116444
+      },
+      "writtenOn": "2017-05-31T21:06:37Z",
+      "side": 1,
+      "message": "This should be \"pdmhtest\", otherwise it\u0027ll try to run buildbucket tests :-)",
+      "range": {
+        "startLine": 2,
+        "startChar": 22,
+        "endLine": 2,
+        "endChar": 36
+      },
+      "revId": "6337d4ef79e86f32da289b1ef1091b80d2c68082",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
