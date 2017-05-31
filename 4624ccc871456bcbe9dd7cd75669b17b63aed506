@@ -16,6 +16,24 @@
       "revId": "4624ccc871456bcbe9dd7cd75669b17b63aed506",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "857a8253_48d5e41d",
+        "filename": "appengine/monorail/templates/tracker/issue-list-js.ezt",
+        "patchSetId": 2
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1004426
+      },
+      "writtenOn": "2017-05-31T22:50:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "223dd53d_54016e54",
+      "revId": "4624ccc871456bcbe9dd7cd75669b17b63aed506",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
