@@ -16,6 +16,24 @@
       "revId": "3b249b840e97ccbaf202f450ad949ba245a9a901",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "49c659e4_77cf5264",
+        "filename": "appengine/monorail/templates/tracker/hotlist-list-js.ezt",
+        "patchSetId": 1
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1004426
+      },
+      "writtenOn": "2017-05-31T22:24:09Z",
+      "side": 1,
+      "message": "The key changes is changing 1 to 5 below. I\u0027ve changed this to use conditionals instead, since the code is likely to converge instead of diverge more.",
+      "parentUuid": "6b7b7689_e9a3e701",
+      "revId": "3b249b840e97ccbaf202f450ad949ba245a9a901",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
