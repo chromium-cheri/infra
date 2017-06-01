@@ -95,9 +95,9 @@ func cronDiscoverBuilders(c *router.Context) error {
 	switch {
 	case err != nil:
 		return err
-	case cfg.BuildbotServiceHostname == "":
+	case cfg.Discovery.GetMiloHostname() == "":
 		return errors.New("invalid config: discovery: milo host unspecified")
-	case cfg.MonorailHostname == "":
+	case cfg.Discovery.GetMonorailHostname() == "":
 		return errors.New("invalid config: discovery: monorail host unspecified")
 	}
 
@@ -105,13 +105,13 @@ func cronDiscoverBuilders(c *router.Context) error {
 		RegistrationSemaphore: make(parallel.Semaphore, 10),
 		Buildbot: milo.NewBuildbotPRPCClient(&prpc.Client{
 			C:    httpClient,
-			Host: cfg.BuildbotServiceHostname(),
+			Host: cfg.Discovery.MiloHostname,
 		}),
 		Monorail: monorail.NewEndpointsClient(
 			httpClient,
-			fmt.Sprintf("https://%s/_ah/api/monorail/v1", cfg.MonorailHostname),
+			fmt.Sprintf("https://%s/_ah/api/monorail/v1", cfg.Discovery.MonorailHostname),
 		),
-		MonorailHostname: cfg.MonorailHostname,
+		MonorailHostname: cfg.Discovery.MonorailHostname,
 	}
 
 	return parallel.FanOutIn(func(work chan<- func() error) {
@@ -165,6 +165,8 @@ func init() {
 	gaemiddleware.InstallHandlersWithMiddleware(r, base)
 	r.GET("/internal/cron/discover-builders", base, errHandler(cronDiscoverBuilders))
 	r.POST("/_ah/push-handlers/buildbucket", base, taskHandler(handleBuildbucketPubSub))
+	r.GET("/internal/cron/analyze-builders", base, errHandler(cronAnalyzeBuilders))
+	r.POST("/internal/task/analyze-builder/*ignored", base, taskHandler(handleAnalyzeBuilder))
 
 	m := base.Extend(
 		templates.WithTemplates(prepareTemplates()),
