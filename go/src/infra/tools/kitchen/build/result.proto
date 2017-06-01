@@ -1,17 +1,20 @@
 syntax = "proto3";
 
-package kitchen;
+package luci.build;
+option go_package = "build";
 
 import "infra/tools/kitchen/third_party/recipe_engine/result.proto";
 import "github.com/luci/luci-go/common/proto/milo/annotations.proto";
 
-// Result of kitchen cook execution.
-message CookResult {
-  // An error returned by kitchen.
-  // A build has infra-failed if and only if there was a kitchen error.
+
+// Result of a build run from the perspective of a build bootstrapper.
+message BuildRunResult {
+  // An infrastructure error.
+  // A build has infra-failed if and only if this field is not null.
+  // Such build cannot be used to judge the build input (e.g. a CL).
   // If a recipe fails with a failure type different from step failure,
-  // it becomes a kitchen error.
-  KitchenError kitchen_error = 1;
+  // it becomes an infra error.
+  InfraError infra_error = 1;
   // recipes.py's exit code.
   OptionalInt32 recipe_exit_code = 2;
   // Results returned by recipe engine.
@@ -28,20 +31,20 @@ message OptionalInt32 {
   int32 value = 1;
 }
 
-message KitchenError {
+message InfraError {
   enum Type {
-    // An unexpected internal error happened inside kitchen.
-    INTERNAL_ERROR = 0;
-    // Kitchen input was invalid, for example flags.
+    // An unexpected internal error happened inside build bootstrapper.
+    BOOTSTRAPPER_ERROR = 0;
+    // Build bootstrapper input was invalid, for example flags.
     INVALID_INPUT = 1;
-    // Kitchen execution was cancelled.
+    // Build run was cancelled.
     CANCELED = 2;
-    // Recipe has infra failed.
+    // Recipe has infra-failed.
     RECIPE_INFRA_FAILURE = 3;
   }
 
   Type type = 1;
   string text = 2;
-  // Kitchen call stack is populated in internal errors.
+  // Build bootstrapper call stack is populated on bootstrapper errors.
   repeated string call_stack = 3;
 }
