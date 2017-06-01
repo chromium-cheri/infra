@@ -62,9 +62,6 @@ type Run struct {
 	// The project of the request.
 	Project string
 
-	// Reporter to use for progress updates and results.
-	Reporter tricium.Reporter
-
 	// File paths listed in the request.
 	Paths []string `gae:",noindex"`
 
@@ -73,6 +70,9 @@ type Run struct {
 
 	// Git ref to use in the Git repo.
 	GitRef string `gae:",noindex"`
+
+	// Reporter to use for progress updates and results.
+	Reporter tricium.Reporter
 }
 
 // RunResult tracks the state of a run.
@@ -90,6 +90,11 @@ type RunResult struct {
 	//
 	// This state is an aggregation of the run state of triggered analyzers.
 	State tricium.State
+	// Number of comments produced for this analyzer.
+	// If results were merged, then this is the merged number of results.
+	NumComments int
+	// If the results for this analyzer were merged.
+	HasMergedResults bool
 }
 
 // AnalyzerRun tracks the execution of an analyzer.
@@ -125,6 +130,14 @@ type AnalyzerResult struct {
 	//
 	// This state is an aggregation of the run state of triggered analyzer workers.
 	State tricium.State
+
+	// Number of comments produced for this analyzer.
+	//
+	// If results were merged, then this is the merged number of results.
+	NumComments int
+
+	// If the results for this analyzer were merged.
+	HasMergedResults bool
 }
 
 // WorkerRun tracks the execution of an analyzer worker.
@@ -151,6 +164,12 @@ type WorkerRun struct {
 
 	// Swarming server URL.
 	SwarmingServerURL string `gae:",noindex"`
+
+	// Swarming task ID.
+	SwarmingTaskID string `gae:",noindex"`
+
+	// Number of comments produced by this worker.
+	NumComments int
 }
 
 // WorkerResult tracks the state of a worker run.

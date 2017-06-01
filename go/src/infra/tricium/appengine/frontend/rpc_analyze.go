@@ -76,10 +76,10 @@ func analyze(c context.Context, req *tricium.AnalyzeRequest, cp config.ProviderA
 	run := &track.Run{
 		Received: clock.Now(c).UTC(),
 		Project:  req.Project,
-		Reporter: req.Reporter,
 		Paths:    req.Paths,
 		GitRepo:  repo,
 		GitRef:   req.GitRef,
+		Reporter: req.Reporter,
 	}
 	rr := &track.RunResult{
 		ID:    "1",
@@ -93,7 +93,7 @@ func analyze(c context.Context, req *tricium.AnalyzeRequest, cp config.ProviderA
 	}
 	// This is a cross-group transaction because first Run is stored to get the ID,
 	// and then ServiceRequest is stored, with Run key as parent.
-	err = ds.RunInTransaction(c, func(c context.Context) (err error) {
+	err = ds.RunInTransaction(c, func(c context.Context) error {
 		// Add tracking entries for run.
 		if err := ds.Put(c, run); err != nil {
 			return fmt.Errorf("failed to store Run entry: %v", err)
