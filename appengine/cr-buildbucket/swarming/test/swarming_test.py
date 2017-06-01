@@ -842,7 +842,7 @@ class SwarmingTest(BaseTest):
           'state': 'COMPLETED',
           'failure': True,
         },
-        'status': model.BuildStatus.COMPLETED,
+        's`tatus': model.BuildStatus.COMPLETED,
         'result': model.BuildResult.FAILURE,
         'failure_reason': model.FailureReason.BUILD_FAILURE,
       },
