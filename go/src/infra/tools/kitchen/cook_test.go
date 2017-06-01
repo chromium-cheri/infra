@@ -89,7 +89,7 @@ func TestCook(t *testing.T) {
 			env := environ.System()
 			mode := "swarming"
 
-			run := func(mockRecipeResult *recipe_engine.Result, recipeExitCode int) *kitchen.CookResult {
+			run := func(mockRecipeResult *recipe_engine.Result, recipeExitCode int) *kitchen.BuildRunResult {
 				// Mock recipes.py result
 				mockedRecipeResultPath := filepath.Join(tdir, "expected_result.json")
 				m := jsonpb.Marshaler{}
@@ -185,7 +185,7 @@ func TestCook(t *testing.T) {
 					}
 					result := run(recipeResult, 0)
 					result.Annotations = nil
-					So(result, ShouldResemble, &kitchen.CookResult{
+					So(result, ShouldResemble, &kitchen.BuildRunResult{
 						RecipeExitCode: &kitchen.OptionalInt32{Value: 0},
 						RecipeResult:   recipeResult,
 						AnnotationUrl:  "logdog://logdog.example.com/chromium/prefix/+/annotations",
@@ -206,7 +206,7 @@ func TestCook(t *testing.T) {
 					}
 					result := run(recipeResult, 1)
 					result.Annotations = nil
-					So(result, ShouldResemble, &kitchen.CookResult{
+					So(result, ShouldResemble, &kitchen.BuildRunResult{
 						RecipeExitCode: &kitchen.OptionalInt32{Value: 1},
 						RecipeResult:   recipeResult,
 						AnnotationUrl:  "logdog://logdog.example.com/chromium/prefix/+/annotations",
