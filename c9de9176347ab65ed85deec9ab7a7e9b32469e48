@@ -48,6 +48,30 @@
     },
     {
       "key": {
+        "uuid": "e77f26fa_106afc5a",
+        "filename": "appengine/findit/infra_api_clients/codereview/gerrit.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-06-01T20:54:07Z",
+      "side": 1,
+      "message": "#correction:\nreturn \u0027\u0027.join([\u0027\u003e \u0027 + l for l in description.splitlines(True)])",
+      "parentUuid": "1c87257f_4aaae2b5",
+      "range": {
+        "startLine": 68,
+        "startChar": 0,
+        "endLine": 70,
+        "endChar": 27
+      },
+      "revId": "c9de9176347ab65ed85deec9ab7a7e9b32469e48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "8e9c3465_07a61594",
         "filename": "appengine/findit/infra_api_clients/codereview/gerrit.py",
         "patchSetId": 2
