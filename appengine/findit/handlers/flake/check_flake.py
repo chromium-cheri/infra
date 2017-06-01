@@ -17,6 +17,7 @@ from model.flake.flake_analysis_request import FlakeAnalysisRequest
 from model.flake.flake_try_job import FlakeTryJob
 from model.flake.flake_try_job_data import FlakeTryJobData
 from model.flake.master_flake_analysis import MasterFlakeAnalysis
+from model.flake.flake_swarming_task import FlakeSwarmingTask
 from waterfall import buildbot
 from waterfall.flake import flake_analysis_service
 from waterfall.flake import triggering_sources
@@ -184,14 +185,18 @@ class CheckFlake(BaseHandler):
             analysis.status != analysis_status.RUNNING and
             analysis.try_job_status != analysis_status.RUNNING)
 
+  def _ShowRerunUI(self):
+    """Determines if the show rerun ui should be shown
+
+    Returns: (boolean) True if the ui should be shown, false otherwise
+    """
+    return (users.is_current_user_admin() and
+            self.request.get('debug') == '1')
 
   def _ValidateInput(self, step_name, test_name, bug_id):
     """Ensures the input is valid and generates an error otherwise.
 
     Args:
-      master_name (str): The name of the master the flaky test was found on.
-      builder_name (str): The name of the builder the flaky test was found on.
-      build_number (str): The build number the flaky test was found on.
       step_name (str): The step the flaky test was found on.
       test_name (str): The name of the flaky test.
       bug_id (str): The bug number associated with the flaky test.
@@ -209,6 +214,68 @@ class CheckFlake(BaseHandler):
       return self.CreateError('Bug id must be an int', 400)
 
     return None
+
+  def _SendErrorScheduleFailure(self):
+    """The user was unable to schedule a run, send error."""
+    return {
+      'template': 'error.html',
+      'data': {
+          'error_message':
+              ('You could schedule an analysis for flaky test only '
+                'after you login with google.com account.'),
+          'login_url': self.GetLoginUrl(),
+      },
+      'return_code': 401,
+    }
+
+  def _SendErrorNotSupported(self):
+    """The analyss was unable to run, send error."""
+    return {
+              'template': 'error.html',
+              'data': {
+                  'error_message': (
+                      'Flake analysis is not supported for this request. Either'
+                      ' the build step may not be supported or the test is not '
+                      'swarmed.'),
+              },
+              'return_code': 400,
+          }
+
+  def _RerunAnalysis(self, analysis):
+    """Schedule a rerun of the analysis
+
+    Args:
+      analysis (MasterFlakeAnalysis): Current analysis, will be reset.abs
+    Returns:
+      (Success, Optional error)
+    """
+    for pt in analysis.data_points:
+      task = FlakeSwarmingTask.Get(analysis.master_name, analysis.builder_name,
+                                   pt.build_number, analysis.step_name,
+                                   analysis.test_name)
+      task.Reset()
+
+    request = FlakeAnalysisRequest.GetVersion(key=analysis.step_name)
+    if not request:
+      request = FlakeAnalysisRequest.GetVersion(key=analysis.test_name)
+    if request:
+      request.key.delete()
+
+    request = FlakeAnalysisRequest.Create(analysis.test_name,
+                                          False, analysis.bug_id)
+    request.AddBuildStep(analysis.master_name, analysis.builder_name,
+                         analysis.build_number, analysis.step_name,
+                         time_util.GetUTCNow())
+    analysis.Reset()
+    user_email = auth_util.GetUserEmail()
+    is_admin = auth_util.IsCurrentUserAdmin()
+    scheduled = flake_analysis_service.ScheduleAnalysisForFlake(
+        request, user_email, is_admin, triggering_sources.FINDIT_UI)
+    err = None
+    if not scheduled: # pragma: no cover
+      err = self._SendErrorScheduleFailure()
+    return (scheduled, err)
+
 
   def HandleGet(self):
     key = self.request.get('key')
@@ -251,32 +318,14 @@ class CheckFlake(BaseHandler):
         if scheduled is None:
           # User does not have permission to trigger, nor was any previous
           # analysis triggered to view.
-          return {
-              'template': 'error.html',
-              'data': {
-                  'error_message':
-                      ('You could schedule an analysis for flaky test only '
-                       'after you login with google.com account.'),
-                  'login_url': self.GetLoginUrl(),
-              },
-              'return_code': 401,
-          }
+          return self._SendErrorScheduleFailure()
 
         # Check if a previous request has already covered this analysis so use
         # the results from that analysis.
         request = FlakeAnalysisRequest.GetVersion(key=test_name)
 
         if not (request and request.analyses):
-          return {
-              'template': 'error.html',
-              'data': {
-                  'error_message': (
-                      'Flake analysis is not supported for this request. Either'
-                      ' the build step may not be supported or the test is not '
-                      'swarmed.'),
-              },
-              'return_code': 400,
-          }
+          return self._SendErrorNotSupported()
 
         analysis = request.FindMatchingAnalysisForConfiguration(
             master_name, builder_name)
@@ -290,6 +339,11 @@ class CheckFlake(BaseHandler):
               },
               'return_code': 400
           }
+    # Parse rerun parameter, and reset analysis.
+    if self.request.get('rerun', '0').strip() == '1':
+      result, err = self._RerunAnalysis(analysis)
+      if not result: # pragma: no cover
+        return err
 
     suspected_flake = _GetSuspectedFlakeInfo(analysis)
     culprit = _GetCulpritInfo(analysis)
@@ -319,7 +373,8 @@ class CheckFlake(BaseHandler):
         'revision_level_number': revision_level_number,
         'error': analysis.error_message,
         'iterations_to_rerun': analysis.iterations_to_rerun,
-        'show_input_ui': self._ShowInputUI(analysis)
+        'show_input_ui': self._ShowInputUI(analysis),
+        'show_rerun_ui': self._ShowRerunUI(),
     }
 
     if (users.is_current_user_admin() and analysis.completed and
