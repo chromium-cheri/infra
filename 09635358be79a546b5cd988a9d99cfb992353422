@@ -378,6 +378,30 @@
     },
     {
       "key": {
+        "uuid": "2832742d_1ecf4544",
+        "filename": "go/src/infra/appengine/luci-migration/storage/builder.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-06-01T02:59:16Z",
+      "side": 1,
+      "message": "Oh sorry meant utf8.RuneLen, but yeah probably overkill here.",
+      "parentUuid": "c80f34c2_56c7586a",
+      "range": {
+        "startLine": 93,
+        "startChar": 21,
+        "endLine": 93,
+        "endChar": 22
+      },
+      "revId": "09635358be79a546b5cd988a9d99cfb992353422",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4e838ec2_bbda0b70",
         "filename": "go/src/infra/appengine/luci-migration/storage/migration.go",
         "patchSetId": 2
