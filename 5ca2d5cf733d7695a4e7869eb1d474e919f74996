@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "96eda297_8d25251b",
+        "filename": "go/src/infra/tricium/appengine/common/track/track.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1159394
+      },
+      "writtenOn": "2017-06-01T12:35:33Z",
+      "side": 1,
+      "message": "See change 518008 for a refactoring of the stored tracking data.",
+      "parentUuid": "9bf2685e_093bffe4",
+      "revId": "5ca2d5cf733d7695a4e7869eb1d474e919f74996",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2bb5a55a_950ad7a7",
         "filename": "go/src/infra/tricium/appengine/common/track/track.go",
         "patchSetId": 8
@@ -30,6 +48,24 @@
       "writtenOn": "2017-05-24T14:29:44Z",
       "side": 1,
       "message": "BTW, an ascii graph is helpful to represent the entity type relationship, e.g. https://github.com/luci/luci-py/blob/master/appengine/swarming/doc/Schemas.md\n\nAlso noting the expected key id is helpful.",
+      "revId": "5ca2d5cf733d7695a4e7869eb1d474e919f74996",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e3a1a849_8087bc52",
+        "filename": "go/src/infra/tricium/appengine/common/track/track.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1159394
+      },
+      "writtenOn": "2017-06-01T12:35:33Z",
+      "side": 1,
+      "message": "See refactoring change referenced above.",
+      "parentUuid": "2bb5a55a_950ad7a7",
       "revId": "5ca2d5cf733d7695a4e7869eb1d474e919f74996",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "89c3e15c_7eb519ec",
+        "filename": "go/src/infra/tricium/appengine/frontend/rpc_analyze.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1159394
+      },
+      "writtenOn": "2017-06-01T12:35:33Z",
+      "side": 1,
+      "message": "No real reason. Using generated IDs. We\u0027ve discussed a different ID scheme and there is a TODO about revisiting how IDs are created.",
+      "parentUuid": "90d4e78f_fa982d9e",
+      "revId": "5ca2d5cf733d7695a4e7869eb1d474e919f74996",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4a79c3ac_69689a9a",
         "filename": "go/src/infra/tricium/appengine/gerrit-reporter/handlers.go",
         "patchSetId": 8
@@ -64,6 +118,24 @@
       "writtenOn": "2017-05-24T14:29:44Z",
       "side": 1,
       "message": "I don\u0027t think it\u0027s worth a TODO in the code frankly, it was more FYI.",
+      "revId": "5ca2d5cf733d7695a4e7869eb1d474e919f74996",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "238509e9_3cbf8789",
+        "filename": "go/src/infra/tricium/appengine/gerrit-reporter/handlers.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1159394
+      },
+      "writtenOn": "2017-06-01T12:35:33Z",
+      "side": 1,
+      "message": "OK. Removing.",
+      "parentUuid": "4a79c3ac_69689a9a",
       "revId": "5ca2d5cf733d7695a4e7869eb1d474e919f74996",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -84,6 +156,24 @@
       "revId": "5ca2d5cf733d7695a4e7869eb1d474e919f74996",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e5eb9455_dcfbb175",
+        "filename": "go/src/infra/tricium/appengine/gerrit-reporter/rpc_report_completed_test.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1159394
+      },
+      "writtenOn": "2017-06-01T12:35:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f0d933e4_201c5ee2",
+      "revId": "5ca2d5cf733d7695a4e7869eb1d474e919f74996",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
