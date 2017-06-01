@@ -77,17 +77,17 @@ func (c *cookRun) normalizeFlags() error {
 
 // ensureAndRunRecipe ensures that we have the recipe (according to -repository,
 // -revision and -checkout-dir) and runs it.
-func (c *cookRun) ensureAndRunRecipe(ctx context.Context, env environ.Env) *kitchen.CookResult {
-	result := &kitchen.CookResult{}
+func (c *cookRun) ensureAndRunRecipe(ctx context.Context, env environ.Env) *kitchen.BuildRunResult {
+	result := &kitchen.BuildRunResult{}
 
-	fail := func(err error) *kitchen.CookResult {
+	fail := func(err error) *kitchen.BuildRunResult {
 		if err == nil {
 			panic("do not call fail with nil err")
 		}
-		if result.KitchenError != nil {
+		if result.InfraError != nil {
 			panic("bug! forgot to return the result on previous error")
 		}
-		result.KitchenError = kitchenError(err)
+		result.InfraError = infraErr(err)
 		return result
 	}
 
@@ -196,9 +196,9 @@ func (c *cookRun) ensureAndRunRecipe(ctx context.Context, env environ.Env) *kitc
 
 	if result.RecipeResult.GetFailure() != nil && result.RecipeResult.GetFailure().GetFailure() == nil {
 		// The recipe run has failed and the failure type is not step failure.
-		result.KitchenError = &kitchen.KitchenError{
+		result.InfraError = &kitchen.InfraError{
 			Text: fmt.Sprintf("recipe infra failure: %s", result.RecipeResult.GetFailure().HumanReason),
-			Type: kitchen.KitchenError_RECIPE_INFRA_FAILURE,
+			Type: kitchen.InfraError_RECIPE_INFRA_FAILURE,
 		}
 		return result
 	}
@@ -313,9 +313,9 @@ func (c *cookRun) Run(a subcommands.Application, args []string, env subcommands.
 	// The first thing we do is write a result file in case we crash or get killed.
 	// Note that this code is not reachable if subcommands package could not
 	// parse flags.
-	result := &kitchen.CookResult{
-		KitchenError: &kitchen.KitchenError{
-			Type: kitchen.KitchenError_INTERNAL_ERROR,
+	result := &kitchen.BuildRunResult{
+		InfraError: &kitchen.InfraError{
+			Type: kitchen.InfraError_BOOTSTRAPPER_ERROR,
 			Text: "kitchen crashed or got killed",
 		},
 	}
@@ -336,20 +336,20 @@ func (c *cookRun) Run(a subcommands.Application, args []string, env subcommands.
 		return 1
 	}
 
-	if result.KitchenError != nil {
+	if result.InfraError != nil {
 		fmt.Fprintln(os.Stderr, "run failed because of the kitchen error")
 		return 1
 	}
 	if result.RecipeExitCode == nil {
-		panic("impossible: KitchenError is not nil, but there is no recipe exit code")
+		panic("impossible: InfraError is not nil, but there is no recipe exit code")
 	}
 	return int(result.RecipeExitCode.Value)
 }
 
 // run runs the cook subcommmand and returns cook result.
-func (c *cookRun) run(ctx context.Context, args []string, env environ.Env) *kitchen.CookResult {
-	fail := func(err error) *kitchen.CookResult {
-		return &kitchen.CookResult{KitchenError: kitchenError(err)}
+func (c *cookRun) run(ctx context.Context, args []string, env environ.Env) *kitchen.BuildRunResult {
+	fail := func(err error) *kitchen.BuildRunResult {
+		return &kitchen.BuildRunResult{InfraError: infraErr(err)}
 	}
 	// Process input.
 	if len(args) != 0 {
@@ -427,13 +427,13 @@ func (c *cookRun) run(ctx context.Context, args []string, env environ.Env) *kitc
 
 	// Run the recipe.
 	result := c.ensureAndRunRecipe(ctx, env)
-	bootstrapSuccess = result.KitchenError == nil
+	bootstrapSuccess = result.InfraError == nil
 	return result
 }
 
 // flushResult writes the result to c.OutputResultJSOPath file
 // if the path is specified.
-func (c *cookRun) flushResult(result *kitchen.CookResult) (err error) {
+func (c *cookRun) flushResult(result *kitchen.BuildRunResult) (err error) {
 	if c.OutputResultJSONPath == "" {
 		return nil
 	}
