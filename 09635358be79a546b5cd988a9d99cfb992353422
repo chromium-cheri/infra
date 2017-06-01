@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "65b0d418_389712a6",
+        "filename": "go/src/infra/appengine/luci-migration/app/index.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-06-01T02:16:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a8dd82e5_9a0a67f0",
+      "range": {
+        "startLine": 56,
+        "startChar": 1,
+        "endLine": 56,
+        "endChar": 9
+      },
+      "revId": "09635358be79a546b5cd988a9d99cfb992353422",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ec861d50_724b6347",
         "filename": "go/src/infra/appengine/luci-migration/app/index.go",
         "patchSetId": 2
@@ -45,6 +69,30 @@
       "revId": "09635358be79a546b5cd988a9d99cfb992353422",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a4dede15_f57b8c22",
+        "filename": "go/src/infra/appengine/luci-migration/app/index.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-06-01T02:16:46Z",
+      "side": 1,
+      "message": "added a comment. Will improve when we hit a problem",
+      "parentUuid": "ec861d50_724b6347",
+      "range": {
+        "startLine": 69,
+        "startChar": 1,
+        "endLine": 69,
+        "endChar": 45
+      },
+      "revId": "09635358be79a546b5cd988a9d99cfb992353422",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "0cee58d9_1f2be287",
+        "filename": "go/src/infra/appengine/luci-migration/app/index.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-06-01T02:16:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7300ad3d_73c1c43f",
+      "range": {
+        "startLine": 73,
+        "startChar": 11,
+        "endLine": 73,
+        "endChar": 27
+      },
+      "revId": "09635358be79a546b5cd988a9d99cfb992353422",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3003b50d_fef94da1",
         "filename": "go/src/infra/appengine/luci-migration/app/master.go",
         "patchSetId": 2
@@ -91,6 +163,30 @@
       "revId": "09635358be79a546b5cd988a9d99cfb992353422",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6251aae7_8aba98b6",
+        "filename": "go/src/infra/appengine/luci-migration/app/master.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-06-01T02:16:46Z",
+      "side": 1,
+      "message": "Done\n\nunlikely to get big. This is limited to one master",
+      "parentUuid": "3003b50d_fef94da1",
+      "range": {
+        "startLine": 87,
+        "startChar": 13,
+        "endLine": 87,
+        "endChar": 27
+      },
+      "revId": "09635358be79a546b5cd988a9d99cfb992353422",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "cc8fcae4_9b733b47",
+        "filename": "go/src/infra/appengine/luci-migration/app/templates/pages/builder.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-06-01T02:16:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a9e4f639_b8883f89",
+      "range": {
+        "startLine": 11,
+        "startChar": 31,
+        "endLine": 11,
+        "endChar": 36
+      },
+      "revId": "09635358be79a546b5cd988a9d99cfb992353422",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5a585909_f005e393",
         "filename": "go/src/infra/appengine/luci-migration/app/templates/pages/builder.html",
         "patchSetId": 2
@@ -137,6 +257,30 @@
       "revId": "09635358be79a546b5cd988a9d99cfb992353422",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6d2c33ca_5791d08c",
+        "filename": "go/src/infra/appengine/luci-migration/app/templates/pages/builder.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-06-01T02:16:46Z",
+      "side": 1,
+      "message": "i think no. The -dev version of luci-migration is used to test changes to luci-migration code. We intend to make it read prod data. For example, we will change analysis code and see how -dev and prod luci-migration apps analyze the same data.\n\nwe do configure monorail hostname though, so that luci-migration-dev creates bugs on monorail staging",
+      "parentUuid": "5a585909_f005e393",
+      "range": {
+        "startLine": 32,
+        "startChar": 25,
+        "endLine": 32,
+        "endChar": 40
+      },
+      "revId": "09635358be79a546b5cd988a9d99cfb992353422",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -163,6 +307,30 @@
     },
     {
       "key": {
+        "uuid": "2fe89863_08d73e22",
+        "filename": "go/src/infra/appengine/luci-migration/storage/builder.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-06-01T02:16:46Z",
+      "side": 1,
+      "message": "good catch, done",
+      "parentUuid": "901e552e_5cff119a",
+      "range": {
+        "startLine": 89,
+        "startChar": 27,
+        "endLine": 89,
+        "endChar": 32
+      },
+      "revId": "09635358be79a546b5cd988a9d99cfb992353422",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8e2d8d8d_993fc70e",
         "filename": "go/src/infra/appengine/luci-migration/storage/builder.go",
         "patchSetId": 2
@@ -183,6 +351,30 @@
       "revId": "09635358be79a546b5cd988a9d99cfb992353422",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c80f34c2_56c7586a",
+        "filename": "go/src/infra/appengine/luci-migration/storage/builder.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-06-01T02:16:46Z",
+      "side": 1,
+      "message": "cannot do that, builderIDSep is a rune\nbut I\u0027ve added a comment to the constant that its byte length MUST be 0",
+      "parentUuid": "8e2d8d8d_993fc70e",
+      "range": {
+        "startLine": 93,
+        "startChar": 21,
+        "endLine": 93,
+        "endChar": 22
+      },
+      "revId": "09635358be79a546b5cd988a9d99cfb992353422",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -209,6 +401,30 @@
     },
     {
       "key": {
+        "uuid": "93ace92a_f1e9e353",
+        "filename": "go/src/infra/appengine/luci-migration/storage/migration.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-06-01T02:16:46Z",
+      "side": 1,
+      "message": "I agree, done",
+      "parentUuid": "4e838ec2_bbda0b70",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 9
+      },
+      "revId": "09635358be79a546b5cd988a9d99cfb992353422",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b630bdfc_007f7d3a",
         "filename": "go/src/infra/appengine/luci-migration/storage/migration.go",
         "patchSetId": 2
@@ -229,6 +445,30 @@
       "revId": "09635358be79a546b5cd988a9d99cfb992353422",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "173826c6_40aabd82",
+        "filename": "go/src/infra/appengine/luci-migration/storage/migration.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-06-01T02:16:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b630bdfc_007f7d3a",
+      "range": {
+        "startLine": 66,
+        "startChar": 1,
+        "endLine": 67,
+        "endChar": 19
+      },
+      "revId": "09635358be79a546b5cd988a9d99cfb992353422",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
