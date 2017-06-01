@@ -130,7 +130,7 @@ func cronDiscoverBuilders(c *router.Context) error {
 
 func handleBuildbucketPubSub(c *router.Context) error {
 	var msg struct {
-		Build    flakiness.Build
+		Build    scheduling.Build
 		Hostname string
 	}
 	if err := parsePubSubJSON(c.Request.Body, &msg); err != nil {
@@ -148,7 +148,7 @@ func handleBuildbucketPubSub(c *router.Context) error {
 	}
 	bb.BasePath = fmt.Sprintf("https://%s/api/buildbucket/v1/", msg.Hostname)
 
-	return flakiness.HandleNotification(c.Context, &msg.Build, bb)
+	return scheduling.HandleNotification(c.Context, &msg.Build, bb)
 }
 
 func init() {

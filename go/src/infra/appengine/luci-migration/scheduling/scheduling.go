@@ -2,15 +2,16 @@
 // Use of this source code is governed under the Apache License, Version 2.0
 // that can be found in the LICENSE file.
 
-// Package flakiness implements retries of failed experimental LUCI builds.
+// Package scheduling schedules a LUCI build for each Buildbot build.
 //
-// It accepts PubSub messages published by buildbucket for each build
-// and retries failed ones at most 2 times.
-// This is what CQ does for non-experimental builds.
+// It accepts PubSub messages published by buildbucket for each build.
+// If it is a Buildbot build for a builder that we want to migrate,
+// schedules an equivalent LUCI build, for a percentage of CLs.
+// If it is a failed LUCI build, retries at most 2 times.
 //
 // Other packages of luci-migration app must not depend on the fact that this
 // functionality is implemented in this app.
-package flakiness
+package scheduling
 
 import (
 	"encoding/json"
@@ -27,7 +28,12 @@ import (
 	"github.com/luci/luci-go/common/errors"
 	"github.com/luci/luci-go/common/logging"
 
+	"crypto/sha256"
+	"google.golang.org/genproto/googleapis/bigtable/v2"
 	"infra/appengine/luci-migration/bbutil"
+	"infra/appengine/luci-migration/config"
+	"infra/appengine/luci-migration/storage"
+	"github.com/luci/gae/service/datastore"
 )
 
 const (
@@ -41,17 +47,110 @@ type Build struct {
 	Bucket         string
 	Status         string
 	Result         string
+	ResultDetailsJSON  string `json:"result_details_json"`
 	Tags           []string
 	ParametersJSON string `json:"parameters_json"`
 }
 
 // HandleNotification retires failed experimental LUCI builds at most 2 times.
 func HandleNotification(c context.Context, build *Build, bbService *buildbucket.Service) error {
-	if build.Result != bbutil.ResultFailure || !strings.HasPrefix(build.Bucket, "luci.") {
+	switch {
+	case build.Result == bbutil.ResultFailure && strings.HasPrefix(build.Bucket, "luci."):
+		// Note that result==FAILURE builds include infra-failed builds.
+		return handleFailedLUCIBuild(c, build, bbService)
+
+	case build.Status == bbutil.StatusCompleted && strings.HasPrefix(build.Bucket, "master."):
+		return handleCompletedBuildbotBuild(c, build, bbService)
+
+	default:
 		return nil
 	}
-	// Note that result==FAILURE builds include infra-failed builds.
+}
 
+// shouldExperiment deterministically returns true if experiments must be done
+// for the buildset.
+func shouldExperiment(buildSet string, percentage int) bool {
+	switch {
+	case percentage <= 0:
+		return false
+	case percentage >= 100:
+		return true
+	default:
+		return sha256.Sum256([]byte(buildSet))[0]*100 <= percentage*255
+	}
+}
+
+func handleCompletedBuildbotBuild(c context.Context, build *Build, bbService *buildbucket.Service) error {
+	buildSet := bbutil.BuildSet(build)
+	if buildSet == "" {
+		return nil
+	}
+
+	// Is it a builder that we care about?
+	builder := &storage.Builder{ID: storage.BuilderID{
+		Master:  strings.TrimPrefix(build.Bucket, "master."),
+		Builder: bbutil.Builder(build),
+	}}
+	switch err := datastore.Get(c, builder); {
+	case err == datastore.ErrNoSuchEntity:
+		return nil
+	case err != nil:
+		return errors.Annotate(err).Reason("could not read builder %(id)q").D(&builder.ID).Err()
+	}
+	if builder.SchedulingType != config.SchedulingType_TRYJOBS {
+		return nil
+	}
+
+	// Should we experiment with this CL?
+	if !shouldExperiment(buildSet, builder.Percentage) {
+		return nil
+	}
+
+	// Retrieve "got_revision"
+	var resultDetails struct {
+		Properties struct {
+			GotRevision string `json:"got_revision"`
+	   }
+	}
+	if err := json.NewDecoder(strings.NewReader(build.ResultDetailsJSON)).Decode(&resultDetails); err != nil {
+		return errors.Annotate(err).Reason("could not parse buildbot build result details").Err()
+	}
+	if resultDetails.Properties.GotRevision == "" {
+		logging.Warningf(c, "no got_revision in build %s", build.ID)
+		return nil
+	}
+
+	// Modify the build to look like a LUCI build
+	luciBuild := &(*build)
+	luciBuild.Bucket = builder.LUCIBuildbucketBucket
+	var parameters map[string]interface{}
+	if err := json.Unmarshal([]byte(luciBuild.ParametersJSON), parameters); err != nil {
+		return err
+	}
+
+	parameters["builder_name"] = builder.LUCIBuildbucketBuilder
+
+	var props map[string]interface{}
+	if propsRaw, ok := parameters["properties"]; ok {
+		props, ok = propsRaw.(map[string]interface{})
+		if !ok {
+			return errors.New("properties is not a JSON object")
+		}
+	} else {
+		props = map[string]interface{}{}
+		parameters["properties"] = props
+	}
+
+	props["revision"] = resultDetails.Properties.GotRevision
+	luciBuild.ParametersJSON = string(json.Marshal(parameters))
+
+	return withLock(c, build.ID, func() error {
+		logging.Infof(c, "scheduling LUCI build for Buildbot build %s", build.ID)
+		return retry(c, luciBuild, 0, build.ID, bbService)
+	})
+}
+
+func handleFailedLUCIBuild(c context.Context, build *Build, bbService *buildbucket.Service) error {
 	// Do at most 2 attempts.
 	retryAttempt := -1
 	origBuildID := ""
@@ -95,19 +194,25 @@ func HandleNotification(c context.Context, build *Build, bbService *buildbucket.
 	}
 
 	// This build should be retried.
+	return withLock(c, build.ID, func() error {
+		logging.Infof(c, "retrying build %s", build.ID)
+		return retry(c, build, retryAttempt, origBuildID, bbService)
+	})
+}
 
+func withLock(c context.Context, buildID string, f func() error) error {
 	// Lock the build via memcache.
-	lock := memcache.NewItem(c, "retry-build-"+build.ID)
+	lock := memcache.NewItem(c, "retry-build-"+buildID)
 	switch err := memcache.Add(c, lock); {
 	case err == memcache.ErrNotStored:
-		logging.Infof(c, "build %s is locked, letting go", build.ID)
+		logging.Infof(c, "build %s is locked, letting go", buildID)
 		return nil
+
 	case err != nil:
-		return errors.Annotate(err).Reason("could not lock on build %(id)s").D("id", build.ID).Err()
+		return errors.Annotate(err).Reason("could not lock on build %(id)s").D("id", buildID).Err()
 	}
 
-	logging.Infof(c, "retrying build %s", build.ID)
-	if err := retry(c, build, retryAttempt, origBuildID, bbService); err != nil {
+	if err := f(); err != nil {
 		if lockErr := memcache.Delete(c, lock.Key()); lockErr != nil {
 			// too bad. The analysis algorithm will ignore this patchset.
 			logging.WithError(lockErr).Errorf(c, "could not unlock build")
