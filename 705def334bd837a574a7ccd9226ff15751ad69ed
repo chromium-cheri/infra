@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "c7c100c7_de3a30e1",
+        "filename": "appengine/findit/handlers/flake/check_flake.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-06-01T09:33:35Z",
+      "side": 1,
+      "message": "+1, don\u0027t expose the rerun button if the analysis is still busy",
+      "parentUuid": "66db0213_0f420dba",
+      "range": {
+        "startLine": 184,
+        "startChar": 12,
+        "endLine": 185,
+        "endChar": 62
+      },
+      "revId": "705def334bd837a574a7ccd9226ff15751ad69ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "92df1fe1_473a8ad7",
         "filename": "appengine/findit/handlers/flake/check_flake.py",
         "patchSetId": 10
@@ -59,6 +83,30 @@
       "writtenOn": "2017-05-31T23:51:31Z",
       "side": 1,
       "message": "this looks pretty similar to 294 - 301, is there any way to check if this is a rerun, and just let it continue down into the existing code?\n\nIf it\u0027s absolutely necessary to handle the rerun stuff after getting the old version of the analysis first, this can be refactored into a separate method that crafts the flakeanalysisrequest and calls schedule analysis and have the two branches call into that method.",
+      "range": {
+        "startLine": 244,
+        "startChar": 2,
+        "endLine": 266,
+        "endChar": 27
+      },
+      "revId": "705def334bd837a574a7ccd9226ff15751ad69ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e8aa3221_64359d42",
+        "filename": "appengine/findit/handlers/flake/check_flake.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 266,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-06-01T09:33:35Z",
+      "side": 1,
+      "message": "It seems this comment hasn\u0027t been addressed in the latest patchset?",
+      "parentUuid": "ce1dfcaf_4d8c2a15",
       "range": {
         "startLine": 244,
         "startChar": 2,

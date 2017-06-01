@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d02657f4_aee76a9a",
+        "filename": "appengine/findit/handlers/flake/check_flake.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-06-01T09:33:35Z",
+      "side": 1,
+      "message": "nit: use full words for variable names if possible, e.g for data_point in analysis.data_points",
+      "range": {
+        "startLine": 252,
+        "startChar": 8,
+        "endLine": 252,
+        "endChar": 10
+      },
+      "revId": "671703991ede169d82a66beae42dc0916c37f02c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "69c1e607_710d07f1",
+        "filename": "appengine/findit/handlers/flake/check_flake.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 256,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-06-01T09:33:35Z",
+      "side": 1,
+      "message": "it\u0027s possible the swarming task was deleted for some reason or if there\u0027s a bug in the code trying to get the swarming task with an incorrect parameter. Add a check here to make sure the task exists and log an error if it doesn\u0027t with the relevant information, since if it comes back as None .Reset will cause an exception",
+      "range": {
+        "startLine": 256,
+        "startChar": 6,
+        "endLine": 256,
+        "endChar": 18
+      },
+      "revId": "671703991ede169d82a66beae42dc0916c37f02c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e4fd5a14_8fabe6d5",
+        "filename": "appengine/findit/handlers/flake/check_flake.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 257,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-06-01T09:33:35Z",
+      "side": 1,
+      "message": "it looks like this is dedicated to clearing swarming tasks which can live in a separate function.",
+      "range": {
+        "startLine": 252,
+        "startChar": 4,
+        "endLine": 257,
+        "endChar": 17
+      },
+      "revId": "671703991ede169d82a66beae42dc0916c37f02c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
