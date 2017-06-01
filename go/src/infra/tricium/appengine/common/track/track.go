@@ -73,6 +73,9 @@ type Run struct {
 
 	// Reporter to use for progress updates and results.
 	Reporter tricium.Reporter
+	// Gerrit details for when the Gerrit reporter is selected.
+	GerritChange   string `gae:",noindex"`
+	GerritRevision string `gae:",noindex"`
 }
 
 // RunResult tracks the state of a run.
