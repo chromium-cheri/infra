@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "1e4c5c1c_ce0c36eb",
+        "filename": "appengine/findit/infra_api_clients/codereview/gerrit.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-06-01T21:32:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "587a47da_d59ed3da",
+      "range": {
+        "startLine": 55,
+        "startChar": 15,
+        "endLine": 55,
+        "endChar": 19
+      },
+      "revId": "c9de9176347ab65ed85deec9ab7a7e9b32469e48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1c87257f_4aaae2b5",
         "filename": "appengine/findit/infra_api_clients/codereview/gerrit.py",
         "patchSetId": 2
@@ -72,6 +96,30 @@
     },
     {
       "key": {
+        "uuid": "3595df0d_d19638bf",
+        "filename": "appengine/findit/infra_api_clients/codereview/gerrit.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-06-01T21:32:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e77f26fa_106afc5a",
+      "range": {
+        "startLine": 68,
+        "startChar": 0,
+        "endLine": 70,
+        "endChar": 27
+      },
+      "revId": "c9de9176347ab65ed85deec9ab7a7e9b32469e48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8e9c3465_07a61594",
         "filename": "appengine/findit/infra_api_clients/codereview/gerrit.py",
         "patchSetId": 2
@@ -92,6 +140,30 @@
       "revId": "c9de9176347ab65ed85deec9ab7a7e9b32469e48",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "50e1584c_ff31ea56",
+        "filename": "appengine/findit/infra_api_clients/codereview/gerrit.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-06-01T21:32:23Z",
+      "side": 1,
+      "message": "Good idea! I used the change id.",
+      "parentUuid": "8e9c3465_07a61594",
+      "range": {
+        "startLine": 87,
+        "startChar": 76,
+        "endLine": 87,
+        "endChar": 78
+      },
+      "revId": "c9de9176347ab65ed85deec9ab7a7e9b32469e48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
