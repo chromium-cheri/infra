@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0997c809_9e06284d",
+        "filename": "go/src/infra/tricium/appengine/common/gerrit.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2017-06-01T16:16:31Z",
+      "side": 1,
+      "message": "make them pointer receiver. It\u0027s just to easy to do an error otherwise.",
+      "revId": "92e69bddd2a6b4abfcbd03e5a5aa1e4ae991b862",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "654fb74b_56f97cc9",
+        "filename": "go/src/infra/tricium/appengine/common/gerrit.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2017-06-01T16:16:31Z",
+      "side": 1,
+      "message": "Not necessary now but you should eventually switch to an auto-retry client, there\u0027s two in luci-go so you have choice. :)",
+      "revId": "92e69bddd2a6b4abfcbd03e5a5aa1e4ae991b862",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
