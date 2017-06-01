@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c27801c4_5ea1541f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 9
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-06-01T03:10:32Z",
+      "side": 1,
+      "message": "Incomplete?",
+      "range": {
+        "startLine": 17,
+        "startChar": 41,
+        "endLine": 17,
+        "endChar": 52
+      },
+      "revId": "d415b373d63df81f26b6f115613329127ebfb1ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f2ce1233_d1d325e2",
+        "filename": "go/src/infra/appengine/luci-migration/config/config.proto",
+        "patchSetId": 9
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-06-01T03:10:32Z",
+      "side": 1,
+      "message": "Since there\u0027s only going to be exactly one Discovery message ever, I\u0027d recommend just putting these fields straight into \"Config\".",
+      "range": {
+        "startLine": 47,
+        "startChar": 4,
+        "endLine": 48,
+        "endChar": 29
+      },
+      "revId": "d415b373d63df81f26b6f115613329127ebfb1ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
