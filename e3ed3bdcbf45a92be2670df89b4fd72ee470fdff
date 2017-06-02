@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "58ab9b6a_e11e048c",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/cron.yaml",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1148599
+      },
+      "writtenOn": "2017-06-02T22:57:53Z",
+      "side": 0,
+      "message": "Should this file live somewhere else? I don\u0027t know where else, but it seems weird to have a module say \"go to another module\" in a file in its own module. Not that I really understand proper app engine app architecture.",
+      "revId": "e3ed3bdcbf45a92be2670df89b4fd72ee470fdff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
