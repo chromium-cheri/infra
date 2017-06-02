@@ -339,6 +339,30 @@
     },
     {
       "key": {
+        "uuid": "31abcb97_da5f789b",
+        "filename": "go/src/infra/appengine/luci-migration/scheduling/scheduling.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-06-02T18:53:03Z",
+      "side": 1,
+      "message": "yeah. It is hard to defend from process dying like that. I think entire luci-go stack and all our apps are vulnerable to this, but it is unlikely and I think it would be rude for appengine to kill and instance while it is serving requests. I think it stops sending traffic first, then waits for pending requests to complete, then kills an instance",
+      "parentUuid": "0816a147_779390e9",
+      "range": {
+        "startLine": 210,
+        "startChar": 1,
+        "endLine": 210,
+        "endChar": 75
+      },
+      "revId": "f18e40eb922a16685c97bee364e6095551b1fd27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b7e6490c_20c49e34",
         "filename": "go/src/infra/appengine/luci-migration/scheduling/scheduling.go",
         "patchSetId": 1
