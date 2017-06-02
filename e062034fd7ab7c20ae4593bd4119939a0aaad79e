@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "127ae516_25245a38",
+        "filename": "recipes/recipes/android_docker_image_builder.expected/full_build.json",
+        "patchSetId": 1
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-06-02T23:01:09Z",
+      "side": 1,
+      "message": "These are becoming infra steps. Not sure they should?",
+      "range": {
+        "startLine": 132,
+        "startChar": 4,
+        "endLine": 132,
+        "endChar": 23
+      },
+      "revId": "e062034fd7ab7c20ae4593bd4119939a0aaad79e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
