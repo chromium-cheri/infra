@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "071b9a7e_6ae5d0e7",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/elements/som-log-item/som-log-item.html",
+        "patchSetId": 3
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2017-06-02T23:33:18Z",
+      "side": 1,
+      "message": "This should be a colon. Also, I think maybe height doesn\u0027t work on p element unless you set them to display:block (by default, they\u0027re display: inline)?",
+      "range": {
+        "startLine": 19,
+        "startChar": 13,
+        "endLine": 19,
+        "endChar": 15
+      },
+      "revId": "5b2ea03e0f45d7076153ff947a80b38902600967",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e95bfa34_aac47cca",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/elements/som-log-item/som-log-item.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2017-06-02T23:33:18Z",
+      "side": 1,
+      "message": "Space after the colon.",
+      "range": {
+        "startLine": 7,
+        "startChar": 13,
+        "endLine": 7,
+        "endChar": 15
+      },
+      "revId": "5b2ea03e0f45d7076153ff947a80b38902600967",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "950b3e7c_0f84ae66",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2017-06-02T23:33:18Z",
+      "side": 1,
+      "message": "Add spaces after the commas. (Note, you can run gofmt to format Go code.)",
+      "range": {
+        "startLine": 188,
+        "startChar": 30,
+        "endLine": 188,
+        "endChar": 32
+      },
+      "revId": "5b2ea03e0f45d7076153ff947a80b38902600967",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
