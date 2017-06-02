@@ -17,6 +17,7 @@ from model.flake.flake_analysis_request import FlakeAnalysisRequest
 from model.flake.flake_try_job import FlakeTryJob
 from model.flake.flake_try_job_data import FlakeTryJobData
 from model.flake.master_flake_analysis import MasterFlakeAnalysis
+from model.flake.flake_swarming_task import FlakeSwarmingTask
 from waterfall import buildbot
 from waterfall.flake import flake_analysis_service
 from waterfall.flake import triggering_sources
@@ -176,7 +177,7 @@ def _GetLastAttemptedTryJobDetails(analysis):
 class CheckFlake(BaseHandler):
   PERMISSION_LEVEL = Permission.ANYONE
 
-  def _ShowInputUI(self, analysis):
+  def _ShowCustomRunOptions(self, analysis):
     # TODO(lijeffrey): Remove checks for admin and debug flag once analyze
     # manual input for a regression range is implemented.
     return (users.is_current_user_admin() and
@@ -184,14 +185,18 @@ class CheckFlake(BaseHandler):
             analysis.status != analysis_status.RUNNING and
             analysis.try_job_status != analysis_status.RUNNING)
 
+  def _ShowRerunUI(self):
+    """Determines if the show rerun ui should be shown
+
+    Returns: (boolean) True if the ui should be shown, false otherwise
+    """
+    return (users.is_current_user_admin() and
+            self.request.get('debug') == '1')
 
   def _ValidateInput(self, step_name, test_name, bug_id):
     """Ensures the input is valid and generates an error otherwise.
 
     Args:
-      master_name (str): The name of the master the flaky test was found on.
-      builder_name (str): The name of the builder the flaky test was found on.
-      build_number (str): The build number the flaky test was found on.
       step_name (str): The step the flaky test was found on.
       test_name (str): The name of the flaky test.
       bug_id (str): The bug number associated with the flaky test.
@@ -210,12 +215,113 @@ class CheckFlake(BaseHandler):
 
     return None
 
+  def _SendErrorScheduleFailure(self):
+    """The user was unable to schedule a run, send error."""
+    return {
+      'template': 'error.html',
+      'data': {
+          'error_message':
+              ('You could schedule an analysis for flaky test only '
+                'after you login with google.com account.'),
+          'login_url': self.GetLoginUrl(),
+      },
+      'return_code': 401,
+    }
+
+  def _SendErrorNotSupported(self):
+    """The analyss was unable to run, send error."""
+    return {
+              'template': 'error.html',
+              'data': {
+                  'error_message': (
+                      'Flake analysis is not supported for this request. Either'
+                      ' the build step may not be supported or the test is not '
+                      'swarmed.'),
+              },
+              'return_code': 400,
+          }
+
+
+  def _CreateAndScheduleFlakeAnalysis(self, master_name, builder_name,
+                                      build_number, step_name, test_name,
+                                      bug_id):
+    """Create and schedule a flake analysis.
+
+    Args:
+      master_name (string):
+      builder_name (string):
+      build_number (int):
+      step_name (string):
+      test_name (string):
+      bug_id (int):
+    Returns:
+      (analysis, err) analysis is the new analysis created. if err is not none
+        then the schedule failed, and the error should be propogated to the
+        user.
+    """
+    user_email = auth_util.GetUserEmail()
+    is_admin = auth_util.IsCurrentUserAdmin()
+
+    request = FlakeAnalysisRequest.Create(test_name, False, bug_id)
+    request.AddBuildStep(master_name, builder_name, build_number, step_name,
+                        time_util.GetUTCNow())
+    scheduled = flake_analysis_service.ScheduleAnalysisForFlake(
+        request, user_email, is_admin, triggering_sources.FINDIT_UI)
+
+    analysis = MasterFlakeAnalysis.GetVersion(
+        master_name, builder_name, build_number, step_name, test_name)
+
+    err = None
+    if not scheduled: # pragma: no cover
+      err = self._SendErrorScheduleFailure()
+    return analysis, err
+
+  def _RerunAnalysis(self, analysis):
+    """Schedule a rerun of the analysis
+
+    Args:
+      analysis (MasterFlakeAnalysis): Current analysis, will be reset.abs
+    Returns:
+      (Success, Optional error)
+    """
+    master_name = analysis.master_name
+    builder_name = analysis.builder_name
+    build_number = analysis.suspected_flake_build_number
+    step_name = analysis.step_name
+    test_name = analysis.test_name
+    bug_id = analysis.bug_id
+    for pt in analysis.data_points:
+      task = FlakeSwarmingTask.Get(master_name, builder_name,
+                                   pt.build_number, step_name,
+                                   test_name)
+      data = task.GetFlakeSwarmingTaskData()
+      if data:
+        data.key.delete()
+      task.key.delete()
+
+    request = FlakeAnalysisRequest.GetVersion(key=step_name)
+    if not request:
+      request = FlakeAnalysisRequest.GetVersion(key=test_name)
+    if request:
+      request.key.delete()
+    analysis.key.delete()
+    return self._CreateAndScheduleFlakeAnalysis(master_name, builder_name,
+                                                build_number, step_name,
+                                                test_name, bug_id)
+
   def HandleGet(self):
     key = self.request.get('key')
     if key:
       analysis = ndb.Key(urlsafe=key).get()
       if not analysis:  # pragma: no cover
         return self.CreateError('Analysis of flake is not found', 404)
+
+      # Parse rerun parameter, and reset analysis.
+      if self.request.get('rerun', '0').strip() == '1':
+        result, err = self._RerunAnalysis(analysis)
+        if not result: # pragma: no cover
+          return err
+      analysis = ndb.Key(urlsafe=key).get()
     else:
       build_url = self.request.get('url', '').strip()
       build_info = buildbot.ParseBuildUrl(build_url)
@@ -235,48 +341,24 @@ class CheckFlake(BaseHandler):
 
       build_number = int(build_number)
       bug_id = int(bug_id) if bug_id else None
-      user_email = auth_util.GetUserEmail()
-      is_admin = auth_util.IsCurrentUserAdmin()
 
-      request = FlakeAnalysisRequest.Create(test_name, False, bug_id)
-      request.AddBuildStep(master_name, builder_name, build_number, step_name,
-                           time_util.GetUTCNow())
-      scheduled = flake_analysis_service.ScheduleAnalysisForFlake(
-          request, user_email, is_admin, triggering_sources.FINDIT_UI)
+      analysis, err = self._CreateAndScheduleFlakeAnalysis(master_name,
+                                                           builder_name,
+                                                           build_number,
+                                                           step_name,
+                                                           test_name,
+                                                           bug_id)
 
-      analysis = MasterFlakeAnalysis.GetVersion(
-          master_name, builder_name, build_number, step_name, test_name)
+      if err:
+        return err
 
       if not analysis:
-        if scheduled is None:
-          # User does not have permission to trigger, nor was any previous
-          # analysis triggered to view.
-          return {
-              'template': 'error.html',
-              'data': {
-                  'error_message':
-                      ('You could schedule an analysis for flaky test only '
-                       'after you login with google.com account.'),
-                  'login_url': self.GetLoginUrl(),
-              },
-              'return_code': 401,
-          }
-
         # Check if a previous request has already covered this analysis so use
         # the results from that analysis.
         request = FlakeAnalysisRequest.GetVersion(key=test_name)
 
         if not (request and request.analyses):
-          return {
-              'template': 'error.html',
-              'data': {
-                  'error_message': (
-                      'Flake analysis is not supported for this request. Either'
-                      ' the build step may not be supported or the test is not '
-                      'swarmed.'),
-              },
-              'return_code': 400,
-          }
+          return self._SendErrorNotSupported()
 
         analysis = request.FindMatchingAnalysisForConfiguration(
             master_name, builder_name)
@@ -319,7 +401,8 @@ class CheckFlake(BaseHandler):
         'revision_level_number': revision_level_number,
         'error': analysis.error_message,
         'iterations_to_rerun': analysis.iterations_to_rerun,
-        'show_input_ui': self._ShowInputUI(analysis)
+        'show_input_ui': self._ShowCustomRunOptions(analysis),
+        'show_rerun_ui': self._ShowCustomRunOptions(analysis),
     }
 
     if (users.is_current_user_admin() and analysis.completed and
