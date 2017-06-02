@@ -1,0 +1,163 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b380cab0_2d9c92db",
+        "filename": "appengine/cr-buildbucket/swarming/isolate.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2017-06-02T20:47:44Z",
+      "side": 1,
+      "message": "one line?",
+      "revId": "bf7beb06b3054be8a71025cc66661b657604a5a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "82108666_1723730e",
+        "filename": "appengine/cr-buildbucket/swarming/isolate.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2017-06-02T20:47:44Z",
+      "side": 1,
+      "message": "Two empty lines aboves.",
+      "revId": "bf7beb06b3054be8a71025cc66661b657604a5a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5e8be056_6a58dd27",
+        "filename": "appengine/cr-buildbucket/swarming/isolate.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2017-06-02T20:47:44Z",
+      "side": 1,
+      "message": "assert not hostname.startswith((\u0027https://\u0027, \u0027http://\u0027)), hostname",
+      "revId": "bf7beb06b3054be8a71025cc66661b657604a5a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "733e08cb_e15a536c",
+        "filename": "appengine/cr-buildbucket/swarming/isolate.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2017-06-02T20:47:44Z",
+      "side": 1,
+      "message": "I\u0027d recommend make it a method",
+      "revId": "bf7beb06b3054be8a71025cc66661b657604a5a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d2458b05_9d323068",
+        "filename": "appengine/cr-buildbucket/swarming/isolate.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2017-06-02T20:47:44Z",
+      "side": 1,
+      "message": "you may want to do:\ndel res\nto reduce instantaneous memory usage.",
+      "revId": "bf7beb06b3054be8a71025cc66661b657604a5a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ddb9590e_05f658ee",
+        "filename": "appengine/cr-buildbucket/swarming/isolate.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2017-06-02T20:47:44Z",
+      "side": 1,
+      "message": "keep in mind content could be large.",
+      "revId": "bf7beb06b3054be8a71025cc66661b657604a5a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "36016c05_1e779105",
+        "filename": "appengine/cr-buildbucket/swarming/swarming.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 592,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2017-06-02T20:47:44Z",
+      "side": 1,
+      "message": "Add a comment like:\n\"\"\"For a Swarming task result, fetches the BUILD_RUN_RESULT_FILENAME from its outputs.\"\"\"",
+      "revId": "bf7beb06b3054be8a71025cc66661b657604a5a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "06394159_75a8a9f2",
+        "filename": "appengine/cr-buildbucket/swarming/swarming.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 655,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2017-06-02T20:47:44Z",
+      "side": 1,
+      "message": "optional:\nstate \u003d (task_result or {}).get(\u0027state\u0027) or None",
+      "revId": "bf7beb06b3054be8a71025cc66661b657604a5a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "22557ee4_5816b607",
+        "filename": "appengine/cr-buildbucket/swarming/swarming.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 727,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2017-06-02T20:47:44Z",
+      "side": 1,
+      "message": "I\u0027d recommend updating two 2 call sites instead of using a default value. It helps maintenance when you want another one later on.",
+      "range": {
+        "startLine": 727,
+        "startChar": 61,
+        "endLine": 727,
+        "endChar": 66
+      },
+      "revId": "bf7beb06b3054be8a71025cc66661b657604a5a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
