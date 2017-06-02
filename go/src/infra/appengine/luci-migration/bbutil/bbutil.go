@@ -23,6 +23,9 @@ const (
 	// TagBuildSet is a key of a tag used to group builds together.
 	// For tryjobs, it specifies the patchset.
 	TagBuildSet = "buildset"
+	// TagUserAgent is a key of a tag that specified an id of a service
+	// that has scheduled a build for a user.
+	TagUserAgent = "user_agent"
 )
 
 // ParseTag parses a buildbucket tag.
@@ -73,6 +76,16 @@ func BuildSet(b *buildbucket.ApiBuildMessage) string {
 		}
 	}
 
+	return ""
+}
+
+// Builder returns the value of the "builder" tag in b, or "" if not found.
+func Builder(b *buildbucket.ApiBuildMessage) string {
+	for _, t := range b.Tags {
+		if k, v := ParseTag(t); k == "builder" {
+			return v
+		}
+	}
 	return ""
 }
 
