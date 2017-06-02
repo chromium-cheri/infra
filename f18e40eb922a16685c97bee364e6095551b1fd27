@@ -73,6 +73,30 @@
     },
     {
       "key": {
+        "uuid": "bd03c5fc_d9478882",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-06-02T18:19:26Z",
+      "side": 1,
+      "message": "yeah it would make the scheduling Go package stateful. Currently it is not stateful which is simpler. Also it would introduce a new service dep in the package and complicate tests.\n\nThe price we pay is an extra hour of analysis latency. Note that analysis run once an hour and we analyze up to 200 patchsets in past week, so I think 1h of latency is acceptable.",
+      "parentUuid": "9a1f1243_ed43c706",
+      "range": {
+        "startLine": 9,
+        "startChar": 16,
+        "endLine": 9,
+        "endChar": 54
+      },
+      "revId": "f18e40eb922a16685c97bee364e6095551b1fd27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c24ce4d3_09f9e553",
         "filename": "go/src/infra/appengine/luci-migration/scheduling/scheduling.go",
         "patchSetId": 1
@@ -96,6 +120,30 @@
     },
     {
       "key": {
+        "uuid": "5e783f89_8f8c9103",
+        "filename": "go/src/infra/appengine/luci-migration/scheduling/scheduling.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-06-02T18:19:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c24ce4d3_09f9e553",
+      "range": {
+        "startLine": 117,
+        "startChar": 5,
+        "endLine": 117,
+        "endChar": 33
+      },
+      "revId": "f18e40eb922a16685c97bee364e6095551b1fd27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6b7acbde_5c35685e",
         "filename": "go/src/infra/appengine/luci-migration/scheduling/scheduling.go",
         "patchSetId": 1
@@ -116,6 +164,30 @@
       "revId": "f18e40eb922a16685c97bee364e6095551b1fd27",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6b856764_f2c64d64",
+        "filename": "go/src/infra/appengine/luci-migration/scheduling/scheduling.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-06-02T18:19:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6b7acbde_5c35685e",
+      "range": {
+        "startLine": 206,
+        "startChar": 35,
+        "endLine": 206,
+        "endChar": 42
+      },
+      "revId": "f18e40eb922a16685c97bee364e6095551b1fd27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -159,6 +231,48 @@
     },
     {
       "key": {
+        "uuid": "6566c7ab_d62e473e",
+        "filename": "go/src/infra/appengine/luci-migration/scheduling/scheduling.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-06-02T18:19:26Z",
+      "side": 1,
+      "message": "I\u0027ve moved unlocking code to a defer and keep the lock only on successful f call",
+      "parentUuid": "2ed48ca6_97726152",
+      "range": {
+        "startLine": 210,
+        "startChar": 1,
+        "endLine": 210,
+        "endChar": 75
+      },
+      "revId": "f18e40eb922a16685c97bee364e6095551b1fd27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7047c7af_6dcda038",
+        "filename": "go/src/infra/appengine/luci-migration/scheduling/scheduling.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-06-02T18:19:26Z",
+      "side": 1,
+      "message": "it is int64. Itoa accepts int",
+      "parentUuid": "94f62789_e730c738",
+      "revId": "f18e40eb922a16685c97bee364e6095551b1fd27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b7e6490c_20c49e34",
         "filename": "go/src/infra/appengine/luci-migration/scheduling/scheduling.go",
         "patchSetId": 1
@@ -173,6 +287,24 @@
       "revId": "f18e40eb922a16685c97bee364e6095551b1fd27",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "62360ed9_7a4efc91",
+        "filename": "go/src/infra/appengine/luci-migration/scheduling/scheduling.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-06-02T18:19:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b7e6490c_20c49e34",
+      "revId": "f18e40eb922a16685c97bee364e6095551b1fd27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -196,6 +328,30 @@
       "revId": "f18e40eb922a16685c97bee364e6095551b1fd27",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9866d86d_d281d82b",
+        "filename": "go/src/infra/appengine/luci-migration/scheduling/scheduling_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-06-02T18:19:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "87cb30ab_b10c6142",
+      "range": {
+        "startLine": 99,
+        "startChar": 25,
+        "endLine": 99,
+        "endChar": 66
+      },
+      "revId": "f18e40eb922a16685c97bee364e6095551b1fd27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
