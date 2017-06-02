@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "d1d1cf52_24d5248a",
+        "filename": "appengine/cr-buildbucket/swarming/test/swarming_test.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 845,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-06-02T19:16:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "155dd139_30319025",
+      "revId": "6e9bbf5f55f841e43a958e53a5668e34596f2b49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2c8152a2_4111742c",
         "filename": "go/src/infra/tools/kitchen/build/result.proto",
         "patchSetId": 7
@@ -39,6 +57,30 @@
       "revId": "6e9bbf5f55f841e43a958e53a5668e34596f2b49",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7a987446_6235c6c2",
+        "filename": "go/src/infra/tools/kitchen/build/result.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-06-02T19:16:50Z",
+      "side": 1,
+      "message": "yeah, that would be great. Update kitchen too when you do that, though. Today kitchen returns recipe engine\u0027s exit code and assumes it is non-zero if recipe run failed",
+      "parentUuid": "2c8152a2_4111742c",
+      "range": {
+        "startLine": 17,
+        "startChar": 16,
+        "endLine": 17,
+        "endChar": 32
+      },
+      "revId": "6e9bbf5f55f841e43a958e53a5668e34596f2b49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -65,6 +107,30 @@
     },
     {
       "key": {
+        "uuid": "2aa4c08e_773f2f85",
+        "filename": "go/src/infra/tools/kitchen/build/result.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-06-02T19:16:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f0008b2f_bd475432",
+      "range": {
+        "startLine": 21,
+        "startChar": 26,
+        "endLine": 21,
+        "endChar": 27
+      },
+      "revId": "6e9bbf5f55f841e43a958e53a5668e34596f2b49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d6e2e19d_4117d134",
         "filename": "go/src/infra/tools/kitchen/build/result.proto",
         "patchSetId": 7
@@ -85,6 +151,30 @@
       "revId": "6e9bbf5f55f841e43a958e53a5668e34596f2b49",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "91ce863f_7cebba23",
+        "filename": "go/src/infra/tools/kitchen/build/result.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-06-02T19:16:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d6e2e19d_4117d134",
+      "range": {
+        "startLine": 22,
+        "startChar": 19,
+        "endLine": 22,
+        "endChar": 38
+      },
+      "revId": "6e9bbf5f55f841e43a958e53a5668e34596f2b49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
