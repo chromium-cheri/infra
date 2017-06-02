@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "c05b6da9_1f8679d1",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/Makefile",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2017-06-02T23:15:31Z",
+      "side": 1,
+      "message": "we can refactor it later. I\u0027m not that familiar with makefiles either, but this is sufficient.",
+      "parentUuid": "7bcb164e_2fc8df78",
+      "revId": "696d241623d1ce07d7dc266dddec2ca11605ae06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "073b374c_0b05abdb",
         "filename": "go/src/infra/appengine/sheriff-o-matic/backend/main.go",
         "patchSetId": 2
@@ -39,6 +57,30 @@
       "revId": "696d241623d1ce07d7dc266dddec2ca11605ae06",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0c8cc9f2_881217ba",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/backend/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2017-06-02T23:15:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "073b374c_0b05abdb",
+      "range": {
+        "startLine": 20,
+        "startChar": 10,
+        "endLine": 20,
+        "endChar": 23
+      },
+      "revId": "696d241623d1ce07d7dc266dddec2ca11605ae06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

@@ -16,6 +16,24 @@
       "revId": "e3ed3bdcbf45a92be2670df89b4fd72ee470fdff",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3d4e84f5_26758d1f",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/cron.yaml",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2017-06-02T23:15:31Z",
+      "side": 0,
+      "message": "moved it up to parent dir.",
+      "parentUuid": "58ab9b6a_e11e048c",
+      "revId": "e3ed3bdcbf45a92be2670df89b4fd72ee470fdff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
