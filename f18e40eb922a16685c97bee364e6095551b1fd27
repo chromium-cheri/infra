@@ -297,6 +297,48 @@
     },
     {
       "key": {
+        "uuid": "0816a147_779390e9",
+        "filename": "go/src/infra/appengine/luci-migration/scheduling/scheduling.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2017-06-02T18:31:06Z",
+      "side": 1,
+      "message": "defer() will not be executed if this app instance is killed, but at least not the \"too bad\" is nearby that code, so it\u0027s clear that we don\u0027t care if the whole defer() isn\u0027t executed.",
+      "parentUuid": "6566c7ab_d62e473e",
+      "range": {
+        "startLine": 210,
+        "startChar": 1,
+        "endLine": 210,
+        "endChar": 75
+      },
+      "revId": "f18e40eb922a16685c97bee364e6095551b1fd27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "45fb8a6c_5d3e7296",
+        "filename": "go/src/infra/appengine/luci-migration/scheduling/scheduling.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2017-06-02T18:31:06Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "7047c7af_6dcda038",
+      "revId": "f18e40eb922a16685c97bee364e6095551b1fd27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b7e6490c_20c49e34",
         "filename": "go/src/infra/appengine/luci-migration/scheduling/scheduling.go",
         "patchSetId": 1
