@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9544d8ff_aff207cf",
+        "filename": "appengine/predator/analysis/linear/training.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1136109
+      },
+      "writtenOn": "2017-06-02T21:10:46Z",
+      "side": 1,
+      "message": "nit: alphabetic order for all imports.",
+      "range": {
+        "startLine": 11,
+        "startChar": 5,
+        "endLine": 11,
+        "endChar": 11
+      },
+      "revId": "bb838a6f49354b82f0fd63688e0cc5cdd15ad345",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8b1befcd_40d6efa9",
+        "filename": "appengine/predator/common/exceptions.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1136109
+      },
+      "writtenOn": "2017-06-02T21:10:46Z",
+      "side": 1,
+      "message": "nit: 2017",
+      "range": {
+        "startLine": 1,
+        "startChar": 12,
+        "endLine": 1,
+        "endChar": 16
+      },
+      "revId": "bb838a6f49354b82f0fd63688e0cc5cdd15ad345",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d41da0e6_d7fe4562",
+        "filename": "appengine/predator/common/exceptions.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1136109
+      },
+      "writtenOn": "2017-06-02T21:10:46Z",
+      "side": 1,
+      "message": "nit: empty line above.",
+      "range": {
+        "startLine": 7,
+        "startChar": 2,
+        "endLine": 7,
+        "endChar": 6
+      },
+      "revId": "bb838a6f49354b82f0fd63688e0cc5cdd15ad345",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
