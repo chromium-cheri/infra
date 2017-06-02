@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "01ef661c_7b20f836",
+        "filename": "appengine/cr-buildbucket/metrics.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1002080
+      },
+      "writtenOn": "2017-06-02T21:28:34Z",
+      "side": 1,
+      "message": "Why do some of these not have canary build?",
+      "revId": "41d368eb2dc898844e24e9bae3ec085a038afd27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
