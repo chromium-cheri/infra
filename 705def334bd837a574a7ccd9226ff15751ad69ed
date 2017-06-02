@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "b0fed26d_a8afb175",
+        "filename": "appengine/findit/handlers/flake/check_flake.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-06-02T00:48:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c7c100c7_de3a30e1",
+      "range": {
+        "startLine": 184,
+        "startChar": 12,
+        "endLine": 185,
+        "endChar": 62
+      },
+      "revId": "705def334bd837a574a7ccd9226ff15751ad69ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "92df1fe1_473a8ad7",
         "filename": "appengine/findit/handlers/flake/check_flake.py",
         "patchSetId": 10
@@ -60,6 +84,30 @@
       "writtenOn": "2017-05-31T23:51:31Z",
       "side": 1,
       "message": "so what\u0027s going to happen to the existing swarming tasks? Did you decide on passing the force flag or will they be cleared somewhere else explicitly beforehand?",
+      "range": {
+        "startLine": 257,
+        "startChar": 4,
+        "endLine": 257,
+        "endChar": 16
+      },
+      "revId": "705def334bd837a574a7ccd9226ff15751ad69ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5234debf_4195c1e9",
+        "filename": "appengine/findit/handlers/flake/check_flake.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 257,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-06-02T00:48:30Z",
+      "side": 1,
+      "message": "I\u0027ve cleared them explicit in the latest patch.\n\nI\u0027m currently iterating through the data_points, and deleting the swarming tasks/data along the way.",
+      "parentUuid": "92df1fe1_473a8ad7",
       "range": {
         "startLine": 257,
         "startChar": 4,
@@ -119,6 +167,30 @@
     },
     {
       "key": {
+        "uuid": "bb37c80f_a30f1c08",
+        "filename": "appengine/findit/handlers/flake/check_flake.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 266,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-06-02T00:48:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e8aa3221_64359d42",
+      "range": {
+        "startLine": 244,
+        "startChar": 2,
+        "endLine": 266,
+        "endChar": 27
+      },
+      "revId": "705def334bd837a574a7ccd9226ff15751ad69ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b923201f_3cbffbbb",
         "filename": "appengine/findit/handlers/flake/check_flake.py",
         "patchSetId": 10
@@ -139,6 +211,30 @@
       "revId": "705def334bd837a574a7ccd9226ff15751ad69ed",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ee8f89a5_4a5968d4",
+        "filename": "appengine/findit/handlers/flake/check_flake.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 339,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-06-02T00:48:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b923201f_3cbffbbb",
+      "range": {
+        "startLine": 332,
+        "startChar": 4,
+        "endLine": 339,
+        "endChar": 18
+      },
+      "revId": "705def334bd837a574a7ccd9226ff15751ad69ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
