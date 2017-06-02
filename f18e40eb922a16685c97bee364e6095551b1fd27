@@ -363,6 +363,30 @@
     },
     {
       "key": {
+        "uuid": "8117774b_53a924c1",
+        "filename": "go/src/infra/appengine/luci-migration/scheduling/scheduling.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2017-06-02T19:04:32Z",
+      "side": 1,
+      "message": "it\u0027s hard, yeah, but I think at least luci/gae library does its best to take care of this.",
+      "parentUuid": "31abcb97_da5f789b",
+      "range": {
+        "startLine": 210,
+        "startChar": 1,
+        "endLine": 210,
+        "endChar": 75
+      },
+      "revId": "f18e40eb922a16685c97bee364e6095551b1fd27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b7e6490c_20c49e34",
         "filename": "go/src/infra/appengine/luci-migration/scheduling/scheduling.go",
         "patchSetId": 1
