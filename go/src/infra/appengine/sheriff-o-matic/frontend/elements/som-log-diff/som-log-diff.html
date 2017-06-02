@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<title> LogDiff Initial Page</title>
+<link rel="import" href="../../../bower_components/polymer/polymer.html">
+
+<link rel="import" href="../../../bower_components/iron-collapse/iron-collapse.html">
+<link rel="import" href="../../../bower_components/iron-flex-layout/iron-flex-layout-classes.html">
+<link rel="import" href="../../../bower_components/iron-icons/editor-icons.html">
+<link rel="import" href="../../../bower_components/iron-icons/iron-icons.html">
+
+<link rel="import" href="../../../elements/som-extension-build-failure/som-extension-build-failure.html">
+<link rel="import" href="../../../elements/som-extension-cros-failure/som-extension-cros-failure.html">
+<link rel="import" href="../../../elements/som-extension-trooper-failure/som-extension-trooper-failure.html">
+<link rel="import" href="../../../elements/som-alert-type-behavior.html">
+<link rel="import" href="../../../elements/som-linkify-behavior.html">
+<link rel="import" href="../../../elements/som-log-item/som-log-item.html">
+
+
+<style>
+  som-log-item{
+    height:400px;
+    width:48%;
+  }
+  #log1{
+    float:left;
+  }
+  #log2{
+    float:right;
+  }
+</style>
+<body>
+  <som-log-item id="log1" logfile={{.log1}}>
+  </som-log-item>
+
+  <som-log-item id="log2" logfile={{.log2}}>
+  </som-log-item>
+</body>
+<script src="som-log-diff.js"></script>
+
