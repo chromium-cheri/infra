@@ -60,6 +60,8 @@ class ChangelistClassifier(object):
       logging.warning('%s.__call__: Found no suspects for report: %s',
           self.__class__.__name__, str(report))
       return []
+    if len(suspects) == 1:
+      return suspects
 
     return self.RankSuspects(report, suspects)
 

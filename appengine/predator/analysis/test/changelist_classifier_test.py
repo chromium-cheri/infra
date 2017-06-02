@@ -158,6 +158,21 @@ class ChangelistClassifierTest(AppengineTestCase):
     self.assertListEqual([suspect.ToDict() for suspect in suspects],
                          expected_suspects)
 
+  def testCallOneSuspect(self):
+    """Tests that ``__call__`` returns immediately when there's one suspect."""
+    suspect = Suspect(DUMMY_CHANGELOG1, 'src/')
+
+    self.mock(self.changelist_classifier, 'GenerateSuspects',
+              lambda *_: [suspect])
+    # ensure RankSuspects is not called
+    self.mock(self.changelist_classifier, 'RankSuspects',
+              lambda report, suspects: []) #pragma: no cover
+    suspects = self.changelist_classifier(DUMMY_REPORT)
+
+    expected_suspects = [suspect.ToDict()]
+    self.assertListEqual([suspect.ToDict() for suspect in suspects],
+                         expected_suspects)
+
   def testGenerateSuspectsFilterReverted(self):
     """Tests ``GenerateSuspects`` method."""
     dep_roll = DependencyRoll('src/', 'https://repo', 'rev1', 'rev5')
