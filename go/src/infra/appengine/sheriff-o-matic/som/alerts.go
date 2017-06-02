@@ -11,16 +11,22 @@ import (
 	"io/ioutil"
 	"net/http"
 	"time"
+	"net/url"
+	"html/template"
+
 
 	"golang.org/x/net/context"
 
 	"infra/monitoring/client"
 	"infra/monitoring/messages"
 
+	"github.com/luci/luci-go/common/logging"
 	"github.com/luci/gae/service/datastore"
 	"github.com/luci/luci-go/common/clock"
 	"github.com/luci/luci-go/server/auth/xsrf"
 	"github.com/luci/luci-go/server/router"
+	"github.com/luci/luci-go/server/auth"
+	"github.com/luci/gae/service/urlfetch"
 )
 
 const (
@@ -483,4 +489,50 @@ func getRestartingMasters(c context.Context, treeName string) (map[string]master
 		}
 	}
 	return ret, nil
+}
+
+func GetLogDiffHandler(ctx *router.Context) {
+	c, w, _ := ctx.Context, ctx.Writer, ctx.Params
+	logDiffPage := template.Must(template.ParseFiles("./elements/som-log-diff/som-log-diff.html")) 
+	masURL,_ := url.Parse("chromium.mac")  
+	Master := &messages.MasterLocation{URL: *masURL}	
+	reader:= client.GetReader(c)
+	if reader == nil {
+		transport, err := auth.GetRPCTransport(c, auth.AsSelf)
+		if err != nil {
+			errStatus(c, w, http.StatusInternalServerError, fmt.Sprintf("error getting transport: %v", err))
+			return
+		}
+		c = urlfetch.Set(c, transport)
+
+		miloReader, err := client.NewMiloReader(c, "")
+		if err != nil {
+			errStatus(c, w, http.StatusInternalServerError, fmt.Sprintf("error creating milo client: %v", err))
+			return
+		}
+		memcachingReader := client.NewMemcacheReader(miloReader)
+		c = client.WithReader(c, memcachingReader)
+	}
+	res1, err1 := client.StdioForStep(c, Master, "ios-simulator", "steps", 18014)
+	res2, err2 := client.StdioForStep(c, Master, "ios-simulator", "steps", 18015)
+	
+	if err1 != nil || err2 != nil {
+		fmt.Fprintf(w, "!!!!!!!!!!!!!!!!")
+	}
+	log1 := ""
+	for i:=0;i<len(res1);i++ {
+		log1 += res1[i]+"\n"
+	}
+	log2 := ""
+	for i:=0;i<len(res2);i++ {
+		log2 += res2[i]+"\n"
+	}	
+	data := map[string]interface{}{
+		"log1": log1,
+		"log2": log2,
+	}
+	err := logDiffPage.Execute(w, data)
+	if err != nil {
+		logging.Errorf(c, "while rendering logDiff: %s", err)
+	} 	
 }
