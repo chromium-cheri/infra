@@ -97,6 +97,30 @@
     },
     {
       "key": {
+        "uuid": "117a7480_18555fc3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2017-06-02T18:26:37Z",
+      "side": 1,
+      "message": "agree.",
+      "parentUuid": "bd03c5fc_d9478882",
+      "range": {
+        "startLine": 9,
+        "startChar": 16,
+        "endLine": 9,
+        "endChar": 54
+      },
+      "revId": "f18e40eb922a16685c97bee364e6095551b1fd27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c24ce4d3_09f9e553",
         "filename": "go/src/infra/appengine/luci-migration/scheduling/scheduling.go",
         "patchSetId": 1
