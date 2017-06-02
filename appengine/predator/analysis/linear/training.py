@@ -8,6 +8,7 @@ import numpy as np
 # N.B., ``np.array`` can't take generators; you must pass explicit lists.
 import scipy.optimize as spo
 
+from common.exceptions import PredatorError
 from analysis.linear.model import LogLinearModel
 from analysis.linear.weight import MetaWeight
 from analysis.linear.weight import Weight
@@ -204,7 +205,7 @@ class TrainableLogLinearModel(LogLinearModel):
     if not result.success: # pragma: no cover
       # This should happen infrequently enough that there's no point in
       # logging it and attempting to carry on.
-      raise Exception(
+      raise PredatorError(
           'TrainableLogLinearModel.TrainWeights failed:'
           '\n\tReason: %s'
           '\n\tCurrent objective value: %s'
