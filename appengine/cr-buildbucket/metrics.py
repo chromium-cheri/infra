@@ -57,7 +57,7 @@ def _fields_for(build, field_names):
       if tags is None:
         tags = dict(t.split(':', 1) for t in build.tags)
       if f == 'canary_build':
-        result[f] = tags.get(f, '') == 'true'
+        result[f] = tags.get(f) == 'true'
       else:
         result[f] = tags.get(f, '')
     else:
@@ -104,32 +104,34 @@ def _adder(metric, value_fn):
 inc_created_builds = _incrementer(gae_ts_mon.CounterMetric(
     'buildbucket/builds/created',
     'Build creation',
-    _mkfields('bucket', 'builder', 'user_agent')))
+    _mkfields('bucket', 'builder', 'user_agent', 'canary_build')))
 inc_started_builds = _incrementer(gae_ts_mon.CounterMetric(
     'buildbucket/builds/started',
     'Build start',
-    _mkfields('bucket', 'builder')))
+    _mkfields('bucket', 'builder', 'canary_build')))
 inc_completed_builds = _incrementer(gae_ts_mon.CounterMetric(
     'buildbucket/builds/completed',
     'Build completion, including success, failure and cancellation',
     _mkfields(
-        'bucket', 'builder', 'result', 'failure_reason', 'cancelation_reason')))
+        'bucket', 'builder', 'result', 'failure_reason', 'cancelation_reason',
+        'canary_build')))
 inc_heartbeat_failures = _incrementer(gae_ts_mon.CounterMetric(
     'buildbucket/builds/heartbeats',
     'Failures to extend a build lease',
-    _mkfields('bucket', 'builder', 'status')))
+    _mkfields('bucket', 'builder', 'status', 'canary_build')))
 inc_lease_expirations = _incrementer(gae_ts_mon.CounterMetric(
     'buildbucket/builds/lease_expired',
     'Build lease expirations',
-    _mkfields('bucket', 'builder', 'status')))
+    _mkfields('bucket', 'builder', 'status', 'canary_build')))
 inc_leases = _incrementer(gae_ts_mon.CounterMetric(
     'buildbucket/builds/leases',
     'Successful build leases or lease extensions',
-    _mkfields('bucket', 'builder')))
+    _mkfields('bucket', 'builder', 'canary_build')))
 
 
 _BUILD_DURATION_FIELDS = _mkfields(
-    'bucket', 'builder', 'result', 'failure_reason', 'cancelation_reason')
+    'bucket', 'builder', 'result', 'failure_reason', 'cancelation_reason',
+    'canary_build')
 
 
 # requires the argument to have non-None create_time and complete_time.
@@ -156,21 +158,21 @@ add_build_run_duration = _adder(  # pragma: no branch
 CURRENTLY_PENDING = gae_ts_mon.GaugeMetric(
     'buildbucket/builds/pending',
     'Number of pending builds',
-    _mkfields('bucket'))
+    _mkfields('bucket', 'canary_build'))
 CURRENTLY_RUNNING = gae_ts_mon.GaugeMetric(
     'buildbucket/builds/running',
     'Number of running builds',
-    _mkfields('bucket'))
+    _mkfields('bucket', 'canary_build'))
 LEASE_LATENCY_SEC = gae_ts_mon.NonCumulativeDistributionMetric(
     'buildbucket/builds/never_leased_duration',
     'Duration between a build is created and it is leased for the first time',
-    _mkfields('bucket'),
+    _mkfields('bucket', 'canary_build'),
     bucketer=BUCKETER_24_HR,
     units=gae_ts_mon.MetricsDataUnits.SECONDS)
 SCHEDULING_LATENCY_SEC = gae_ts_mon.NonCumulativeDistributionMetric(
     'buildbucket/builds/scheduling_duration',
     'Duration of a build remaining in SCHEDULED state',
-    _mkfields('bucket'),
+    _mkfields('bucket', 'canary_build'),
     bucketer=BUCKETER_48_HR,
     units=gae_ts_mon.MetricsDataUnits.SECONDS)
 SEQUENCE_NUMBER_GEN_DURATION_MS = gae_ts_mon.CumulativeDistributionMetric(
