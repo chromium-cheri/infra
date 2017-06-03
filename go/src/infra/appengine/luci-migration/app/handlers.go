@@ -169,6 +169,9 @@ func init() {
 	m := base.Extend(
 		templates.WithTemplates(prepareTemplates()),
 		auth.Authenticate(server.UsersAPIAuthMethod{}),
+		// Be paranoid and make this app available only to Googlers.
+		// It is unlikely that non-googlers will help the migration.
+		requireGooglers,
 	)
 
 	r.GET("/", m, errHandler(handleIndexPage))
@@ -176,6 +179,24 @@ func init() {
 	r.GET("/masters/:master/builders/:builder/", m, errHandler(handleBuilderPage))
 
 	http.DefaultServeMux.Handle("/", r)
+}
+
+func requireGooglers(c *router.Context, next router.Handler) {
+	switch id := auth.CurrentIdentity(c.Context); {
+	case id == identity.AnonymousIdentity:
+		loginURL, err := auth.LoginURL(c.Context, c.Request.URL.String())
+		if err != nil {
+			logging.WithError(err).Errorf(c.Context, "cannot get LoginURL")
+			return
+		}
+		http.Redirect(c.Writer, c.Request, loginURL, http.StatusFound)
+
+	case !strings.HasSuffix(id.Email(), "@google.com"):
+		http.Error(c.Writer, "Access denied", http.StatusForbidden)
+
+	default:
+		next(c)
+	}
 }
 
 func errHandler(f func(c *router.Context) error) router.Handler {
