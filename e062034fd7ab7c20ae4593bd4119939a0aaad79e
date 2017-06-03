@@ -22,6 +22,30 @@
       "revId": "e062034fd7ab7c20ae4593bd4119939a0aaad79e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e8ac87b2_0d6c9580",
+        "filename": "recipes/recipes/android_docker_image_builder.expected/full_build.json",
+        "patchSetId": 1
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2017-06-03T00:38:30Z",
+      "side": 1,
+      "message": "Discussed offline: the infra-stepness for these scripts is correct; the script here should always exit 0, and report any filesystem error via the json output.",
+      "parentUuid": "127ae516_25245a38",
+      "range": {
+        "startLine": 132,
+        "startChar": 4,
+        "endLine": 132,
+        "endChar": 23
+      },
+      "revId": "e062034fd7ab7c20ae4593bd4119939a0aaad79e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
