@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "7af28fcc_c53da969",
+        "filename": "appengine/findit/deps_graph_handle/dump.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1211941
+      },
+      "writtenOn": "2017-06-03T00:34:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "73a3172b_f9c0ad07",
+      "range": {
+        "startLine": 6,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 34
+      },
+      "revId": "ab173c64676ad6da9cbfed031b6cf71d0944a40d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f4927abc_ffcd8e55",
         "filename": "appengine/findit/deps_graph_handle/dump.py",
         "patchSetId": 1
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "ff13ff4a_aff7f1df",
+        "filename": "appengine/findit/deps_graph_handle/dump.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1211941
+      },
+      "writtenOn": "2017-06-03T00:34:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f4927abc_ffcd8e55",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 21
+      },
+      "revId": "ab173c64676ad6da9cbfed031b6cf71d0944a40d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e3343ee2_aa8122c5",
         "filename": "appengine/findit/deps_graph_handle/dump.py",
         "patchSetId": 1
@@ -59,6 +107,24 @@
       "writtenOn": "2017-06-02T17:25:05Z",
       "side": 1,
       "message": "The two functions are similar enough that maybe you can use one function for both?",
+      "revId": "ab173c64676ad6da9cbfed031b6cf71d0944a40d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ac00beb0_edaf38c2",
+        "filename": "appengine/findit/deps_graph_handle/dump.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1211941
+      },
+      "writtenOn": "2017-06-03T00:34:15Z",
+      "side": 1,
+      "message": "Yeah these two functions are similar. But considering decoupling and further modification, I think keeping it in seperate functions might be better",
+      "parentUuid": "e3343ee2_aa8122c5",
       "revId": "ab173c64676ad6da9cbfed031b6cf71d0944a40d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
