@@ -24,7 +24,6 @@ GLOBAL_TARGET_FIELDS = {
 _TAG_FIELD_NAMES = {
   'builder',
   'user_agent',
-  'canary_build',
 }
 
 _ATTR_FIELD_NAMES = {
@@ -32,7 +31,8 @@ _ATTR_FIELD_NAMES = {
   'status',
   'result',
   'failure_reason',
-  'cancelation_reason'
+  'cancelation_reason',
+  'canary',
 }
 _ALL_FIELD_NAMES = _TAG_FIELD_NAMES | _ATTR_FIELD_NAMES
 
@@ -43,11 +43,15 @@ BUCKETER_5_SEC = gae_ts_mon.GeometricBucketer(growth_factor=10 ** 0.0374)
 BUCKETER_1K = gae_ts_mon.GeometricBucketer(growth_factor=10 ** 0.031)
 
 
+def _default_field_value(name):
+  return False if name == 'canary' else ''
+
+
 def _fields_for(build, field_names):
   """Returns field values for a build"""
   if not build:
     return {
-      f: False if f == 'canary_build' else ''
+      f: _default_field_value(f)
       for f in field_names
     }
 
@@ -55,14 +59,14 @@ def _fields_for(build, field_names):
   result = {}
   for f in field_names:
     if f in _ATTR_FIELD_NAMES:
-      result[f] = str(getattr(build, f) or '')
+      if f == 'canary':
+        result[f] = getattr(build, f) == True
+      else:
+        result[f] = str(getattr(build, f) or _default_field_value(f))
     elif f in _TAG_FIELD_NAMES:
       if tags is None:
         tags = dict(t.split(':', 1) for t in build.tags)
-      if f == 'canary_build':
-        result[f] = tags.get(f) == 'true'
-      else:
-        result[f] = tags.get(f, '')
+      result[f] = tags.get(f, '')
     else:
       raise ValueError('invalid field %r' % f)
   return result
@@ -76,7 +80,7 @@ def _fields_for_fn(fields):
 
 def _mkfields(*names):
   field_types = {
-    'canary_build': gae_ts_mon.BooleanField,
+    'canary': gae_ts_mon.BooleanField,
   }
   return [field_types.get(n, gae_ts_mon.StringField)(n) for n in names]
 
@@ -107,34 +111,34 @@ def _adder(metric, value_fn):
 inc_created_builds = _incrementer(gae_ts_mon.CounterMetric(
     'buildbucket/builds/created',
     'Build creation',
-    _mkfields('bucket', 'builder', 'user_agent', 'canary_build')))
+    _mkfields('bucket', 'builder', 'user_agent')))
 inc_started_builds = _incrementer(gae_ts_mon.CounterMetric(
     'buildbucket/builds/started',
     'Build start',
-    _mkfields('bucket', 'builder', 'canary_build')))
+    _mkfields('bucket', 'builder', 'canary')))
 inc_completed_builds = _incrementer(gae_ts_mon.CounterMetric(
     'buildbucket/builds/completed',
     'Build completion, including success, failure and cancellation',
     _mkfields(
         'bucket', 'builder', 'result', 'failure_reason', 'cancelation_reason',
-        'canary_build')))
+        'canary')))
 inc_heartbeat_failures = _incrementer(gae_ts_mon.CounterMetric(
     'buildbucket/builds/heartbeats',
     'Failures to extend a build lease',
-    _mkfields('bucket', 'builder', 'status', 'canary_build')))
+    _mkfields('bucket', 'builder', 'status')))
 inc_lease_expirations = _incrementer(gae_ts_mon.CounterMetric(
     'buildbucket/builds/lease_expired',
     'Build lease expirations',
-    _mkfields('bucket', 'builder', 'status', 'canary_build')))
+    _mkfields('bucket', 'builder', 'status')))
 inc_leases = _incrementer(gae_ts_mon.CounterMetric(
     'buildbucket/builds/leases',
     'Successful build leases or lease extensions',
-    _mkfields('bucket', 'builder', 'canary_build')))
+    _mkfields('bucket', 'builder')))
 
 
 _BUILD_DURATION_FIELDS = _mkfields(
     'bucket', 'builder', 'result', 'failure_reason', 'cancelation_reason',
-    'canary_build')
+    'canary')
 
 
 # requires the argument to have non-None create_time and complete_time.

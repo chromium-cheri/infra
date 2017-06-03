@@ -79,7 +79,8 @@ class BuildBucketServiceTest(testing.AppengineTestCase):
             'author': 'nodir@google.com',
             'message': 'buildbucket: initial commit'
           }]
-        }
+        },
+        canary=False,
     )
 
     self.patch(
@@ -621,6 +622,7 @@ class BuildBucketServiceTest(testing.AppengineTestCase):
         result=model.BuildResult.SUCCESS,
         create_time=utils.utcnow(),
         complete_time=utils.utcnow() + datetime.timedelta(seconds=1),
+        canary=False,
     )
     self.put_build(build2)
 
@@ -1077,18 +1079,19 @@ class BuildBucketServiceTest(testing.AppengineTestCase):
     with self.assertRaises(errors.InvalidInputError):
       service.validate_url(123)
 
-  def start(self, url=None, lease_key=None):
+  def start(self, url=None, lease_key=None, canary=False):
     self.test_build = service.start(
       self.test_build.key.id(),
       lease_key or self.test_build.lease_key,
-      url=url)
+      url, canary)
 
   def test_start(self):
     self.lease()
-    self.start(url='http://localhost')
+    self.start(url='http://localhost', canary=True)
     self.assertEqual(self.test_build.status, model.BuildStatus.STARTED)
     self.assertEqual(self.test_build.url, 'http://localhost')
     self.assertEqual(self.test_build.start_time, self.now)
+    self.assertTrue(self.test_build.canary)
 
   def test_start_started_build(self):
     self.lease()
@@ -1096,14 +1099,14 @@ class BuildBucketServiceTest(testing.AppengineTestCase):
     lease_key = self.test_build.lease_key
     url = 'http://localhost/'
 
-    service.start(build_id, lease_key, url)
-    service.start(build_id, lease_key, url)
-    service.start(build_id, lease_key, url + '1')
+    service.start(build_id, lease_key, url, False)
+    service.start(build_id, lease_key, url, False)
+    service.start(build_id, lease_key, url + '1', False)
 
   def test_start_non_leased_build(self):
     self.test_build.put()
     with self.assertRaises(errors.LeaseExpiredError):
-      service.start(self.test_build.key.id(), 42)
+      service.start(self.test_build.key.id(), 42, None, False)
 
   def test_start_completed_build(self):
     self.test_build.status = model.BuildStatus.COMPLETED
@@ -1111,11 +1114,11 @@ class BuildBucketServiceTest(testing.AppengineTestCase):
     self.test_build.complete_time = utils.utcnow()
     self.test_build.put()
     with self.assertRaises(errors.BuildIsCompletedError):
-      service.start(self.test_build.key.id(), 42)
+      service.start(self.test_build.key.id(), 42, None, False)
 
   def test_start_without_lease_key(self):
     with self.assertRaises(errors.InvalidInputError):
-      service.start(1, None)
+      service.start(1, None, None, False)
 
   @contextlib.contextmanager
   def callback_test(self):
@@ -1328,6 +1331,7 @@ class BuildBucketServiceTest(testing.AppengineTestCase):
         result=model.BuildResult.SUCCESS,
         create_time=utils.utcnow(),
         complete_time=utils.utcnow() + datetime.timedelta(seconds=1),
+        canary=False,
     )
     completed_build.put()
     self.assertIsNotNone(self.test_build.key.get())
@@ -1345,6 +1349,7 @@ class BuildBucketServiceTest(testing.AppengineTestCase):
         status=model.BuildStatus.STARTED,
         create_time=utils.utcnow(),
         start_time=utils.utcnow(),
+        canary=False,
     )
     started_build.put()
 
@@ -1354,6 +1359,7 @@ class BuildBucketServiceTest(testing.AppengineTestCase):
         result=model.BuildResult.SUCCESS,
         create_time=utils.utcnow(),
         complete_time=utils.utcnow(),
+        canary=False,
     )
     completed_build.put()
 
