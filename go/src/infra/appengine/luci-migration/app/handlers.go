@@ -29,6 +29,7 @@ import (
 	"github.com/luci/luci-go/server/auth"
 	"github.com/luci/luci-go/server/auth/identity"
 	"github.com/luci/luci-go/server/auth/xsrf"
+	"github.com/luci/luci-go/server/middleware"
 	"github.com/luci/luci-go/server/router"
 	"github.com/luci/luci-go/server/templates"
 
@@ -169,6 +170,9 @@ func init() {
 	m := base.Extend(
 		templates.WithTemplates(prepareTemplates()),
 		auth.Authenticate(server.UsersAPIAuthMethod{}),
+		// Be paranoid and make this app available only to Googlers.
+		// It is unlikely that non-googlers will help the migration.
+		middleware.RequireEmailDomain("google.com"),
 	)
 
 	r.GET("/", m, errHandler(handleIndexPage))
