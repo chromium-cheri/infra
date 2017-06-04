@@ -91,6 +91,12 @@ class SupportPrefix(object):
 
   class Source(_SourceBase):
 
+    def __new__(self, *args, **kwargs):
+      include_prefix = kwargs.pop('include_prefix', None)
+      src = super(SupportPrefix.Source, self).__new__(self, *args, **kwargs)
+      src.include_prefix = include_prefix or src.prefix
+      return src
+
     def _expand(self):
       exp = [self]
       for dep in self.deps:
@@ -99,7 +105,7 @@ class SupportPrefix(object):
 
     @property
     def cppflags(self):
-      return ['-I%s/include' % (s.prefix,) for s in self._expand()]
+      return ['-I%s/include' % (s.include_prefix,) for s in self._expand()]
 
     @property
     def ldflags(self):
@@ -133,11 +139,16 @@ class SupportPrefix(object):
     'infra/third_party/source/termcap': 'version:1.3.1',
     'infra/third_party/source/zlib': 'version:1.2.11',
     'infra/third_party/source/curl': 'version:7.54.0',
+    'infra/third_party/source/python-cryptography': 'version:1.9',
+    'infra/third_party/source/python-cffi': 'version:1.10.0',
+    'infra/third_party/pip-packages': 'version:9.0.1',
+    'infra/python/wheels/pyopenssl-py2_py3': 'version:17.0.0',
   }
 
   def __init__(self, base):
     self._base = base
-    self._built = None
+    self._sources_installed = False
+    self._built = {}
 
   @staticmethod
   def update_mac_autoconf(env):
@@ -150,41 +161,52 @@ class SupportPrefix(object):
         'ac_cv_func_clock_gettime': 'n',
     })
 
-  def _ensure_sources(self, api):
+  def ensure_sources(self, api):
     sources = self._base.join('sources')
-    if self._built is None:
+    if not self._sources_installed:
       api.cipd.ensure(sources, self._SOURCES)
-      self._built = {}
+      self._sources_installed = True
     return sources
 
-  def _ensure_and_build_once(self, api, name, tag, build_fn):
-    sources = self._ensure_sources(api)
-    key = (name, tag)
-    prefix = self._built.get(key)
-    if prefix:
-      return prefix
+  def _build_once(self, api, key, build_fn):
+    result = self._built.get(key)
+    if result:
+      return result
 
-    base = '%s-%s' % (name, tag.lstrip('version:'))
-    archive = sources.join('%s.tar.gz' % (base,))
+    build_name = '-'.join(e for e in key if e)
+    workdir = self._base.join(build_name)
 
-    workdir = self._base.join(base)
-    api.shutil.makedirs('mkdir', workdir)
+    with api.step.nest(build_name):
+      api.shutil.makedirs('mkdir', workdir)
 
-    prefix = workdir.join('prefix')
-    with api.step.nest(base):
       with api.context(cwd=workdir):
-        api.step('extract', ['tar', '-xzf', archive])
-      build = workdir.join(base) # Archive is extracted here.
+        self._built[key] = build_fn()
+    return self._built[key]
+
+  def _ensure_and_build_archive(self, api, name, tag, build_fn, variant=None):
+    sources = self.ensure_sources(api)
+    base = '%s-%s' % (name, tag.lstrip('version:'))
+
+    def build_archive():
+      archive = sources.join('%s.tar.gz' % (base,))
+      prefix = api.context.cwd.join('prefix')
+
+      api.step('extract', ['tar', '-xzf', archive])
+      build = api.context.cwd.join(base) # Archive is extracted here.
 
       try:
         with api.context(cwd=build):
           build_fn(prefix)
       finally:
         pass
-    self._built[key] = prefix
-    return prefix
+      return prefix
 
-  def _build_openssl(self, api, tag, shell=False):
+    key = (base, variant)
+    return self._build_once(api, key, build_archive)
+
+  def _build_openssl(self, api, tag, shell=False, allow_shared=False):
+    variant = 'no-shared' if not allow_shared else 'shared'
+
     def build_fn(prefix):
       target = {
         ('mac', 'intel', 64): 'darwin64-x86_64-cc',
@@ -195,7 +217,7 @@ class SupportPrefix(object):
       configure_cmd = [
         './Configure',
         '--prefix=%s' % (prefix,),
-        'no-shared',
+        variant,
         target,
       ]
       if shell:
@@ -208,14 +230,16 @@ class SupportPrefix(object):
       # sub-target that only installs headers and library, saving time.
       api.step('install', ['make', 'install_sw'])
 
+    source_name = 'openssl-%s' % (variant,)
     return self.Source(
-        prefix=self._ensure_and_build_once(api, 'openssl', tag, build_fn),
+        prefix=self._ensure_and_build_archive(api, 'openssl', tag, build_fn,
+                                              variant=variant),
         libs=['ssl', 'crypto'],
         deps=[],
         shared_deps=[])
 
-  def ensure_static_openssl(self, api):
-    return self._build_openssl(api, 'version:1.1.0e')
+  def ensure_openssl(self, api, allow_shared=False):
+    return self._build_openssl(api, 'version:1.1.0e', allow_shared=allow_shared)
 
   def ensure_mac_native_openssl(self, api):
     return self._build_openssl(api, 'version:0.9.8zh', shell=True)
@@ -229,7 +253,7 @@ class SupportPrefix(object):
       ] + (configure_args or []))
       api.step('make', ['make', 'install'])
     return self.Source(
-        prefix=self._ensure_and_build_once(api, name, tag, build_fn),
+        prefix=self._ensure_and_build_archive(api, name, tag, build_fn),
         deps=deps or [],
         libs=libs or [name],
         shared_deps=shared_deps or [])
@@ -249,7 +273,7 @@ class SupportPrefix(object):
     if api.platform.is_mac:
       configure_args += ['--with-darwinssl']
     elif api.platform.is_linux:
-      ssl = self.ensure_static_openssl(api)
+      ssl = self.ensure_openssl(api, allow_shared=False)
       env['LIBS'] = ' '.join(['-ldl', '-lpthread'])
       configure_args += ['--with-ssl=%s' % (str(ssl.prefix),)]
       deps += [ssl]
@@ -272,6 +296,134 @@ class SupportPrefix(object):
 
   def ensure_autoconf(self, api):
     return self._generic_build(api, 'autoconf', 'version:2.69')
+
+  def ensure_pip_installer(self, api):
+    """Returns information about the pip installation.
+
+    Returns: (get_pip, links_path, wheels)
+      get_pip (Path): Path to the "get-pip.py" script.
+      links (Path): Path to the links directory containing all installation
+          wheels.
+      wheels (dict): key/value mapping of "pip" installation packages names
+          and their verisons.
+    """
+    sources = self.ensure_sources(api)
+    return (
+        sources.join('get-pip.py'),
+        sources,
+        {
+          'pip': '9.0.1',
+          'setuptools': '36.0.1',
+          'wheel': '0.30.0a0',
+        },
+    )
+
+  def ensure_libffi(self, api, py_checkout):
+    libffi_root = py_checkout.join('Modules', '_ctypes', 'libffi')
+
+    def build_fn():
+      build = api.context.cwd.join('build')
+      prefix = api.context.cwd.join('prefix')
+
+      api.shutil.makedirs('mkdir', build)
+      with api.context(cwd=build):
+        api.step(
+            'configure',
+            [
+              libffi_root.join('configure'),
+              '--with-pic',
+              '--prefix', prefix,
+            ],
+        )
+        api.step('install', ['make', 'install'])
+
+      return (build, prefix)
+
+    key = ('python-libffi',)
+    build, prefix = self._build_once(api, key, build_fn)
+    return self.Source(
+        prefix=prefix,
+        include_prefix=build, # Headers get installed to a subdir, grab here.
+        deps=[],
+        libs=['ffi'],
+        shared_deps=[])
+
+  def ensure_pyopenssl_wheel(self, api):
+    sources = self.ensure_sources(api)
+    return sources.join('pyOpenSSL-17.0.0-py2.py3-none-any.whl')
+
+  def ensure_junk_pkgconfig(self, api):
+    key = ('junk-pkgconfig',)
+    def build_fn():
+      path = api.context.cwd.join('junk-pkg-config.sh')
+      api.shutil.write(
+          'create',
+          path,
+          '#!/usr/bin/env bash',
+      )
+      api.step('chmod', ['chmod', '0755', path])
+      return path
+    return self._build_once(api, key, build_fn)
+
+  def pip_install(self, api, name, path, py_prefix):
+    api.step(
+        'install %s' % (name,),
+        [
+          py_prefix.join('bin', 'python'),
+          '-m', 'pip',
+          'install',
+          # "--prefix" is flawed, still cleans system versions.
+          '--ignore-installed',
+          '--no-index',
+          '--no-deps',
+          '--prefix', py_prefix,
+          path,
+        ],
+    )
+
+  def _install_python_package(self, api, base, py_prefix, deps=None):
+    sources = self.ensure_sources(api)
+    archive = sources.join('%s.tar.gz' % (base,))
+
+    # Unpack the archive (at most once).
+    key = ('archive', base,)
+    def unpack_fn():
+      api.step('extract', ['tar', '-xzf', archive])
+      return api.context.cwd.join(base)
+    package = self._build_once(api, key, unpack_fn)
+
+    # Install the wheel nito the specified prefix.
+    cppflags = [
+      '-I%s' % (str(py_prefix.join('include'))),
+    ]
+    ldflags = [
+        '-Wl,--whole-archive', '-lffi', '-Wl,--no-whole-archive',
+    ]
+    for dep in (deps or ()):
+      cppflags += dep.cppflags
+      ldflags += dep.full_static
+
+    env = {
+      'PKG_CONFIG': self.ensure_junk_pkgconfig(api),
+      'CPPFLAGS': ' '.join(cppflags),
+      'LDFLAGS': ' '.join(ldflags),
+    }
+    with api.context(env=env):
+      self.pip_install(api, base, package, py_prefix)
+
+  def _install_python_cffi(self, api, py_checkout, py_prefix):
+    sources = self.ensure_sources(api)
+    base = 'cffi-1.10.0'
+    ffi = self.ensure_libffi(api, py_checkout)
+    self._install_python_package(api, base, py_prefix, deps=[ffi])
+
+  def install_python_cryptography(self, api, py_checkout, py_prefix):
+    self._install_python_cffi(api, py_checkout, py_prefix)
+
+    sources = self.ensure_sources(api)
+    base = 'cryptography-1.9'
+    ssl = self.ensure_openssl(api, allow_shared=True)
+    self._install_python_package(api, base, py_prefix, deps=[ssl])
 
 
 @recipe_api.composite_step
@@ -330,6 +482,11 @@ def PackagePythonForUnix(api):
 
     # If True, we will augment "ssl.py" to install default system CA certs.
     probe_default_ssl_ca_certs = False
+    # If True, install SSL support packages into the Python runtime, including
+    # "pyOpenSSL", "cryptography", and requirements.
+    install_ssl_support_packages = False
+    # Platform-specific wheel suffix.
+    platform_wheel_suffix = None
 
     if api.platform.is_mac:
       # On Mac, we want to link as much statically as possible. However, Mac OSX
@@ -379,6 +536,9 @@ def PackagePythonForUnix(api):
           ssl_cppflags, ssl_shared),
       ]
     elif api.platform.is_linux:
+      platform_wheel_suffix = 'cp27-cp27mu-linux_%s' % (
+          'i686' if api.platform.bits == 32 else 'x86_64')
+
       configure_flags += [
         # TODO: This breaks building on Mac builder, producing:
         #
@@ -387,7 +547,8 @@ def PackagePythonForUnix(api):
         # found: _PyExc_DeprecationWarning
         #
         # Maybe look into this if we have time later.
-        '--enable-optimizations',
+        #'--enable-optimizations',
+        # XXX: Slow, disabled for testing.
 
         # Linux Python (Ubuntu) installations use 4-byte Unicode.
         '--enable-unicode=ucs4',
@@ -398,8 +559,9 @@ def PackagePythonForUnix(api):
 
       # On Linux, we will statically compile OpenSSL into the binary, since we
       # want to be generally system/library agnostic.
-      ssl = support.ensure_static_openssl(api)
+      ssl = support.ensure_openssl(api, allow_shared=True)
       probe_default_ssl_ca_certs = True
+      install_ssl_support_packages = True
       ssl_cppflags = ' '.join(ssl.cppflags)
       ssl_static = ' '.join(ssl.full_static)
       setup_local_content += [
@@ -449,6 +611,45 @@ def PackagePythonForUnix(api):
             'write ssl.py',
             ssl_py,
             ssl_py_content)
+
+    # Install "pip", "setuptools", and "wheel". The explicit versions are those
+    # that are included in the package.
+    support_wheels = []
+    target_python = target_dir.join('bin', 'python')
+    get_pip, links, wheels = support.ensure_pip_installer(api)
+    api.m.step(
+        'pip',
+        [
+          target_python,
+          get_pip,
+          # "--prefix" is flawed, still cleans system versions.
+          '--ignore-installed',
+          '--no-cache-dir',
+          '--no-index',
+          '--find-links', links,
+          '--prefix', target_dir,
+        ] + ['%s==%s' % (k, v) for k, v in sorted(wheels.items())],
+    )
+
+    if install_ssl_support_packages:
+      # Install PyOpenSSL.
+      support.install_python_cryptography(api, api.context.cwd, target_dir)
+
+    for wheel in support_wheels:
+      api.m.step(
+          api.path.basename(wheel),
+          [
+            target_python,
+            '-m', 'pip',
+            'install',
+            '--ignore-installed',
+            '--no-index',
+            '--no-deps',
+            '--prefix', target_dir,
+            pyopenssl_wheel,
+          ],
+      )
+
 
   base_env = {}
   if api.platform.is_mac:

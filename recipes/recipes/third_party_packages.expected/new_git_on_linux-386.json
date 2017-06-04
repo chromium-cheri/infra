@@ -269,7 +269,7 @@
       "-root",
       "[START_DIR]/git/_support/sources",
       "-ensure-file",
-      "infra/third_party/source/autoconf version:2.69\ninfra/third_party/source/curl version:7.54.0\ninfra/third_party/source/mac_openssl_headers version:0.9.8zh\ninfra/third_party/source/openssl version:1.1.0e\ninfra/third_party/source/readline version:7.0\ninfra/third_party/source/termcap version:1.3.1\ninfra/third_party/source/zlib version:1.2.11",
+      "infra/python/wheels/pyopenssl-py2_py3 version:17.0.0\ninfra/third_party/pip-packages version:9.0.1\ninfra/third_party/source/autoconf version:2.69\ninfra/third_party/source/curl version:7.54.0\ninfra/third_party/source/mac_openssl_headers version:0.9.8zh\ninfra/third_party/source/openssl version:1.1.0e\ninfra/third_party/source/python-cffi version:1.10.0\ninfra/third_party/source/python-cryptography version:1.9\ninfra/third_party/source/readline version:7.0\ninfra/third_party/source/termcap version:1.3.1\ninfra/third_party/source/zlib version:1.2.11",
       "-json-output",
       "/path/to/tmp/json",
       "-service-account-json",
@@ -281,6 +281,14 @@
       "@@@STEP_NEST_LEVEL@1@@@",
       "@@@STEP_LOG_LINE@json.output@{@@@",
       "@@@STEP_LOG_LINE@json.output@  \"result\": [@@@",
+      "@@@STEP_LOG_LINE@json.output@    {@@@",
+      "@@@STEP_LOG_LINE@json.output@      \"instance_id\": \"resolved-instance_id-of-version:17.0.0--\", @@@",
+      "@@@STEP_LOG_LINE@json.output@      \"package\": \"infra/python/wheels/pyopenssl-py2_py3\"@@@",
+      "@@@STEP_LOG_LINE@json.output@    }, @@@",
+      "@@@STEP_LOG_LINE@json.output@    {@@@",
+      "@@@STEP_LOG_LINE@json.output@      \"instance_id\": \"resolved-instance_id-of-version:9.0.1---\", @@@",
+      "@@@STEP_LOG_LINE@json.output@      \"package\": \"infra/third_party/pip-packages\"@@@",
+      "@@@STEP_LOG_LINE@json.output@    }, @@@",
       "@@@STEP_LOG_LINE@json.output@    {@@@",
       "@@@STEP_LOG_LINE@json.output@      \"instance_id\": \"resolved-instance_id-of-version:2.69----\", @@@",
       "@@@STEP_LOG_LINE@json.output@      \"package\": \"infra/third_party/source/autoconf\"@@@",
@@ -296,6 +304,14 @@
       "@@@STEP_LOG_LINE@json.output@    {@@@",
       "@@@STEP_LOG_LINE@json.output@      \"instance_id\": \"resolved-instance_id-of-version:1.1.0e--\", @@@",
       "@@@STEP_LOG_LINE@json.output@      \"package\": \"infra/third_party/source/openssl\"@@@",
+      "@@@STEP_LOG_LINE@json.output@    }, @@@",
+      "@@@STEP_LOG_LINE@json.output@    {@@@",
+      "@@@STEP_LOG_LINE@json.output@      \"instance_id\": \"resolved-instance_id-of-version:1.10.0--\", @@@",
+      "@@@STEP_LOG_LINE@json.output@      \"package\": \"infra/third_party/source/python-cffi\"@@@",
+      "@@@STEP_LOG_LINE@json.output@    }, @@@",
+      "@@@STEP_LOG_LINE@json.output@    {@@@",
+      "@@@STEP_LOG_LINE@json.output@      \"instance_id\": \"resolved-instance_id-of-version:1.9-----\", @@@",
+      "@@@STEP_LOG_LINE@json.output@      \"package\": \"infra/third_party/source/python-cryptography\"@@@",
       "@@@STEP_LOG_LINE@json.output@    }, @@@",
       "@@@STEP_LOG_LINE@json.output@    {@@@",
       "@@@STEP_LOG_LINE@json.output@      \"instance_id\": \"resolved-instance_id-of-version:7.0-----\", @@@",
@@ -315,6 +331,14 @@
     ]
   },
   {
+    "cmd": [],
+    "cwd": "[START_DIR]/git/checkout",
+    "name": "git.zlib-1.2.11",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@1@@@"
+    ]
+  },
+  {
     "cmd": [
       "python",
       "-u",
@@ -323,9 +347,9 @@
       "511"
     ],
     "cwd": "[START_DIR]/git/checkout",
-    "name": "git.makedirs mkdir",
+    "name": "git.zlib-1.2.11.makedirs mkdir",
     "~followup_annotations": [
-      "@@@STEP_NEST_LEVEL@1@@@",
+      "@@@STEP_NEST_LEVEL@2@@@",
       "@@@STEP_LOG_LINE@python.inline@@@@",
       "@@@STEP_LOG_LINE@python.inline@import sys, os@@@",
       "@@@STEP_LOG_LINE@python.inline@path = sys.argv[1]@@@",
@@ -336,14 +360,6 @@
       "@@@STEP_LOG_LINE@python.inline@    sys.exit(1)@@@",
       "@@@STEP_LOG_LINE@python.inline@  os.makedirs(path, mode)@@@",
       "@@@STEP_LOG_END@python.inline@@@"
-    ]
-  },
-  {
-    "cmd": [],
-    "cwd": "[START_DIR]/git/checkout",
-    "name": "git.zlib-1.2.11",
-    "~followup_annotations": [
-      "@@@STEP_NEST_LEVEL@1@@@"
     ]
   },
   {
@@ -382,17 +398,25 @@
     ]
   },
   {
+    "cmd": [],
+    "cwd": "[START_DIR]/git/checkout",
+    "name": "git.openssl-1.1.0e-no-shared",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@1@@@"
+    ]
+  },
+  {
     "cmd": [
       "python",
       "-u",
       "\nimport sys, os\npath = sys.argv[1]\nmode = int(sys.argv[2])\nif not os.path.isdir(path):\n  if os.path.exists(path):\n    print \"%s exists but is not a dir\" % path\n    sys.exit(1)\n  os.makedirs(path, mode)\n",
-      "[START_DIR]/git/_support/openssl-1.1.0e",
+      "[START_DIR]/git/_support/openssl-1.1.0e-no-shared",
       "511"
     ],
     "cwd": "[START_DIR]/git/checkout",
-    "name": "git.makedirs mkdir (2)",
+    "name": "git.openssl-1.1.0e-no-shared.makedirs mkdir",
     "~followup_annotations": [
-      "@@@STEP_NEST_LEVEL@1@@@",
+      "@@@STEP_NEST_LEVEL@2@@@",
       "@@@STEP_LOG_LINE@python.inline@@@@",
       "@@@STEP_LOG_LINE@python.inline@import sys, os@@@",
       "@@@STEP_LOG_LINE@python.inline@path = sys.argv[1]@@@",
@@ -406,21 +430,13 @@
     ]
   },
   {
-    "cmd": [],
-    "cwd": "[START_DIR]/git/checkout",
-    "name": "git.openssl-1.1.0e",
-    "~followup_annotations": [
-      "@@@STEP_NEST_LEVEL@1@@@"
-    ]
-  },
-  {
     "cmd": [
       "tar",
       "-xzf",
       "[START_DIR]/git/_support/sources/openssl-1.1.0e.tar.gz"
     ],
-    "cwd": "[START_DIR]/git/_support/openssl-1.1.0e",
-    "name": "git.openssl-1.1.0e.extract",
+    "cwd": "[START_DIR]/git/_support/openssl-1.1.0e-no-shared",
+    "name": "git.openssl-1.1.0e-no-shared.extract",
     "~followup_annotations": [
       "@@@STEP_NEST_LEVEL@2@@@"
     ]
@@ -428,12 +444,12 @@
   {
     "cmd": [
       "./Configure",
-      "--prefix=[START_DIR]/git/_support/openssl-1.1.0e/prefix",
+      "--prefix=[START_DIR]/git/_support/openssl-1.1.0e-no-shared/prefix",
       "no-shared",
       "linux-x86"
     ],
-    "cwd": "[START_DIR]/git/_support/openssl-1.1.0e/openssl-1.1.0e",
-    "name": "git.openssl-1.1.0e.configure",
+    "cwd": "[START_DIR]/git/_support/openssl-1.1.0e-no-shared/openssl-1.1.0e",
+    "name": "git.openssl-1.1.0e-no-shared.configure",
     "~followup_annotations": [
       "@@@STEP_NEST_LEVEL@2@@@"
     ]
@@ -442,8 +458,8 @@
     "cmd": [
       "make"
     ],
-    "cwd": "[START_DIR]/git/_support/openssl-1.1.0e/openssl-1.1.0e",
-    "name": "git.openssl-1.1.0e.make",
+    "cwd": "[START_DIR]/git/_support/openssl-1.1.0e-no-shared/openssl-1.1.0e",
+    "name": "git.openssl-1.1.0e-no-shared.make",
     "~followup_annotations": [
       "@@@STEP_NEST_LEVEL@2@@@"
     ]
@@ -453,10 +469,21 @@
       "make",
       "install_sw"
     ],
-    "cwd": "[START_DIR]/git/_support/openssl-1.1.0e/openssl-1.1.0e",
-    "name": "git.openssl-1.1.0e.install",
+    "cwd": "[START_DIR]/git/_support/openssl-1.1.0e-no-shared/openssl-1.1.0e",
+    "name": "git.openssl-1.1.0e-no-shared.install",
     "~followup_annotations": [
       "@@@STEP_NEST_LEVEL@2@@@"
+    ]
+  },
+  {
+    "cmd": [],
+    "cwd": "[START_DIR]/git/checkout",
+    "env": {
+      "LIBS": "-ldl -lpthread"
+    },
+    "name": "git.curl-7.54.0",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@1@@@"
     ]
   },
   {
@@ -471,9 +498,9 @@
     "env": {
       "LIBS": "-ldl -lpthread"
     },
-    "name": "git.makedirs mkdir (3)",
+    "name": "git.curl-7.54.0.makedirs mkdir",
     "~followup_annotations": [
-      "@@@STEP_NEST_LEVEL@1@@@",
+      "@@@STEP_NEST_LEVEL@2@@@",
       "@@@STEP_LOG_LINE@python.inline@@@@",
       "@@@STEP_LOG_LINE@python.inline@import sys, os@@@",
       "@@@STEP_LOG_LINE@python.inline@path = sys.argv[1]@@@",
@@ -484,17 +511,6 @@
       "@@@STEP_LOG_LINE@python.inline@    sys.exit(1)@@@",
       "@@@STEP_LOG_LINE@python.inline@  os.makedirs(path, mode)@@@",
       "@@@STEP_LOG_END@python.inline@@@"
-    ]
-  },
-  {
-    "cmd": [],
-    "cwd": "[START_DIR]/git/checkout",
-    "env": {
-      "LIBS": "-ldl -lpthread"
-    },
-    "name": "git.curl-7.54.0",
-    "~followup_annotations": [
-      "@@@STEP_NEST_LEVEL@1@@@"
     ]
   },
   {
@@ -520,7 +536,7 @@
       "--disable-shared",
       "--without-librtmp",
       "--with-zlib=[START_DIR]/git/_support/zlib-1.2.11/prefix",
-      "--with-ssl=[START_DIR]/git/_support/openssl-1.1.0e/prefix"
+      "--with-ssl=[START_DIR]/git/_support/openssl-1.1.0e-no-shared/prefix"
     ],
     "cwd": "[START_DIR]/git/_support/curl-7.54.0/curl-7.54.0",
     "env": {
@@ -546,6 +562,14 @@
     ]
   },
   {
+    "cmd": [],
+    "cwd": "[START_DIR]/git/checkout",
+    "name": "git.autoconf-2.69",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@1@@@"
+    ]
+  },
+  {
     "cmd": [
       "python",
       "-u",
@@ -554,9 +578,9 @@
       "511"
     ],
     "cwd": "[START_DIR]/git/checkout",
-    "name": "git.makedirs mkdir (4)",
+    "name": "git.autoconf-2.69.makedirs mkdir",
     "~followup_annotations": [
-      "@@@STEP_NEST_LEVEL@1@@@",
+      "@@@STEP_NEST_LEVEL@2@@@",
       "@@@STEP_LOG_LINE@python.inline@@@@",
       "@@@STEP_LOG_LINE@python.inline@import sys, os@@@",
       "@@@STEP_LOG_LINE@python.inline@path = sys.argv[1]@@@",
@@ -567,14 +591,6 @@
       "@@@STEP_LOG_LINE@python.inline@    sys.exit(1)@@@",
       "@@@STEP_LOG_LINE@python.inline@  os.makedirs(path, mode)@@@",
       "@@@STEP_LOG_END@python.inline@@@"
-    ]
-  },
-  {
-    "cmd": [],
-    "cwd": "[START_DIR]/git/checkout",
-    "name": "git.autoconf-2.69",
-    "~followup_annotations": [
-      "@@@STEP_NEST_LEVEL@1@@@"
     ]
   },
   {
@@ -633,8 +649,8 @@
     "cwd": "[START_DIR]/git/checkout",
     "env": {
       "CFLAGS": "-flto",
-      "CPPFLAGS": "-I[START_DIR]/git/_support/curl-7.54.0/prefix/include -I[START_DIR]/git/_support/openssl-1.1.0e/prefix/include -I[START_DIR]/git/_support/zlib-1.2.11/prefix/include",
-      "LDFLAGS": "-flto -L[START_DIR]/git/_support/curl-7.54.0/prefix/lib -L[START_DIR]/git/_support/openssl-1.1.0e/prefix/lib -L[START_DIR]/git/_support/zlib-1.2.11/prefix/lib",
+      "CPPFLAGS": "-I[START_DIR]/git/_support/curl-7.54.0/prefix/include -I[START_DIR]/git/_support/openssl-1.1.0e-no-shared/prefix/include -I[START_DIR]/git/_support/zlib-1.2.11/prefix/include",
+      "LDFLAGS": "-flto -L[START_DIR]/git/_support/curl-7.54.0/prefix/lib -L[START_DIR]/git/_support/openssl-1.1.0e-no-shared/prefix/lib -L[START_DIR]/git/_support/zlib-1.2.11/prefix/lib",
       "LIBS": "-lcurl -ldl -lpthread -lssl -lcrypto -lz",
       "PATH": "[START_DIR]/git/_support/autoconf-2.69/prefix/bin:<PATH>"
     },
@@ -652,8 +668,8 @@
     "cwd": "[START_DIR]/git/checkout",
     "env": {
       "CFLAGS": "-flto",
-      "CPPFLAGS": "-I[START_DIR]/git/_support/curl-7.54.0/prefix/include -I[START_DIR]/git/_support/openssl-1.1.0e/prefix/include -I[START_DIR]/git/_support/zlib-1.2.11/prefix/include",
-      "LDFLAGS": "-flto -L[START_DIR]/git/_support/curl-7.54.0/prefix/lib -L[START_DIR]/git/_support/openssl-1.1.0e/prefix/lib -L[START_DIR]/git/_support/zlib-1.2.11/prefix/lib",
+      "CPPFLAGS": "-I[START_DIR]/git/_support/curl-7.54.0/prefix/include -I[START_DIR]/git/_support/openssl-1.1.0e-no-shared/prefix/include -I[START_DIR]/git/_support/zlib-1.2.11/prefix/include",
+      "LDFLAGS": "-flto -L[START_DIR]/git/_support/curl-7.54.0/prefix/lib -L[START_DIR]/git/_support/openssl-1.1.0e-no-shared/prefix/lib -L[START_DIR]/git/_support/zlib-1.2.11/prefix/lib",
       "LIBS": "-lcurl -ldl -lpthread -lssl -lcrypto -lz",
       "PATH": "[START_DIR]/git/_support/autoconf-2.69/prefix/bin:<PATH>"
     },
