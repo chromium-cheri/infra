@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "274c0abf_fa5a155d",
+        "filename": "appengine/predator/common/model/crash_analysis.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-06-05T23:43:09Z",
+      "side": 1,
+      "message": "nit: \"that will be...\"",
+      "range": {
+        "startLine": 234,
+        "startChar": 48,
+        "endLine": 234,
+        "endChar": 49
+      },
+      "revId": "b50c60598027e8b76b0b1176c94a77f7bb7db408",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6080130a_b223557b",
+        "filename": "appengine/predator/common/model/crash_analysis.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-06-05T23:43:09Z",
+      "side": 1,
+      "message": "notes?",
+      "range": {
+        "startLine": 238,
+        "startChar": 68,
+        "endLine": 238,
+        "endChar": 72
+      },
+      "revId": "b50c60598027e8b76b0b1176c94a77f7bb7db408",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
