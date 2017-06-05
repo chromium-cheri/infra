@@ -4,8 +4,13 @@
 
 from google.appengine.ext import ndb
 
+from common import constants
+from gae_libs import appengine_util
 from gae_libs.handlers.base_handler import BaseHandler
 from gae_libs.handlers.base_handler import Permission
+
+from waterfall.flake.regression_range_analysis_pipeline import (
+    RegressionRangeAnalysisPipeline)
 
 
 def _GetLowerAndUpperBoundCommitPositions(lower_bound, upper_bound):
@@ -14,6 +19,8 @@ def _GetLowerAndUpperBoundCommitPositions(lower_bound, upper_bound):
 
   lower_bound = lower_bound if lower_bound is not None else upper_bound
   upper_bound = upper_bound if upper_bound is not None else lower_bound
+  lower_bound = int(lower_bound)
+  upper_bound = int(upper_bound)
 
   return min(lower_bound, upper_bound), max(lower_bound, upper_bound)
 
@@ -60,6 +67,9 @@ class AnalyzeRegressionRange(BaseHandler):
           'return_code': 400
       }
 
+    lower_bound_commit_position = int(lower_bound_commit_position)
+    upper_bound_commit_position = int(upper_bound_commit_position)
+    iterations_to_rerun = int(iterations_to_rerun)
     analysis = ndb.Key(urlsafe=urlsafe_analysis_key).get()
 
     if not analysis:  # pragma: no cover
@@ -74,8 +84,12 @@ class AnalyzeRegressionRange(BaseHandler):
     lower_bound, upper_bound = _GetLowerAndUpperBoundCommitPositions(
         lower_bound_commit_position, upper_bound_commit_position)
 
-    # TODO(lijeffrey): Convert lower/upper bound commit positions to build
-    # numbers and pass to recursive_flake_pipeline.
+    pipeline_job = RegressionRangeAnalysisPipeline(
+        urlsafe_analysis_key, lower_bound, upper_bound, iterations_to_rerun)
+    pipeline_job.target = appengine_util.GetTargetNameForModule(
+        constants.WATERFALL_BACKEND)
+    pipeline_job.start(queue_name=constants.DEFAULT_QUEUE)
+
     return {
         'data': {
             'lower_bound_commit_position': lower_bound,
