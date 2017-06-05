@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "648e2dfc_c7836789",
+        "filename": "appengine/cr-buildbucket/api.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 288,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-06-05T19:28:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "43bb6564_9e53adde",
+      "range": {
+        "startLine": 288,
+        "startChar": 6,
+        "endLine": 288,
+        "endChar": 52
+      },
+      "revId": "22ec55bc4c4a3ebab21f1e5b947bedd69a5d60d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c7d42512_279ba78f",
         "filename": "appengine/cr-buildbucket/api.py",
         "patchSetId": 4
@@ -45,6 +69,30 @@
       "revId": "22ec55bc4c4a3ebab21f1e5b947bedd69a5d60d6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1497faba_5e06bf4e",
+        "filename": "appengine/cr-buildbucket/api.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 398,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-06-05T19:28:22Z",
+      "side": 1,
+      "message": "i was trying to explicitly express that canary is preferred if it is explicitly set to True, but ok",
+      "parentUuid": "c7d42512_279ba78f",
+      "range": {
+        "startLine": 398,
+        "startChar": 52,
+        "endLine": 398,
+        "endChar": 74
+      },
+      "revId": "22ec55bc4c4a3ebab21f1e5b947bedd69a5d60d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "ca5297fc_acdb725e",
+        "filename": "appengine/cr-buildbucket/api_common.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-06-05T19:28:22Z",
+      "side": 1,
+      "message": "it is in started_ts, but it was placed near other time-related fields\n\nthis order is kind of arbitrary...",
+      "parentUuid": "69c7e655_f4cc00b5",
+      "range": {
+        "startLine": 36,
+        "startChar": 44,
+        "endLine": 36,
+        "endChar": 46
+      },
+      "revId": "22ec55bc4c4a3ebab21f1e5b947bedd69a5d60d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fc5dd15d_4062256d",
         "filename": "appengine/cr-buildbucket/metrics.py",
         "patchSetId": 4
@@ -91,6 +163,30 @@
       "revId": "22ec55bc4c4a3ebab21f1e5b947bedd69a5d60d6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "266abf93_2306a3fe",
+        "filename": "appengine/cr-buildbucket/metrics.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-06-05T19:28:22Z",
+      "side": 1,
+      "message": "hm, i intentionally did not generalize this only for one field, but if you insist...\nI\u0027ve all this logic, PTAL again",
+      "parentUuid": "fc5dd15d_4062256d",
+      "range": {
+        "startLine": 50,
+        "startChar": 4,
+        "endLine": 50,
+        "endChar": 15
+      },
+      "revId": "22ec55bc4c4a3ebab21f1e5b947bedd69a5d60d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -140,6 +236,30 @@
     },
     {
       "key": {
+        "uuid": "0b456054_b2399df1",
+        "filename": "appengine/cr-buildbucket/model.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-06-05T19:28:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "89c84c9c_e956d183",
+      "range": {
+        "startLine": 120,
+        "startChar": 2,
+        "endLine": 122,
+        "endChar": 43
+      },
+      "revId": "22ec55bc4c4a3ebab21f1e5b947bedd69a5d60d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7dae4307_9cc3703a",
         "filename": "appengine/cr-buildbucket/swarming/swarming.py",
         "patchSetId": 4
@@ -160,6 +280,30 @@
       "revId": "22ec55bc4c4a3ebab21f1e5b947bedd69a5d60d6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "48e02cbb_5d349d9b",
+        "filename": "appengine/cr-buildbucket/swarming/swarming.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 299,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-06-05T19:28:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7dae4307_9cc3703a",
+      "range": {
+        "startLine": 299,
+        "startChar": 26,
+        "endLine": 299,
+        "endChar": 57
+      },
+      "revId": "22ec55bc4c4a3ebab21f1e5b947bedd69a5d60d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
