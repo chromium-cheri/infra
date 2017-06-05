@@ -1,0 +1,199 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bcff0449_93ba81fd",
+        "filename": "appengine/findit/handlers/flake/check_flake.py",
+        "patchSetId": 13
+      },
+      "lineNbr": 256,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-06-05T06:00:10Z",
+      "side": 1,
+      "message": "nit: looks like these aren\u0027t filled in yet",
+      "range": {
+        "startLine": 251,
+        "startChar": 6,
+        "endLine": 256,
+        "endChar": 19
+      },
+      "revId": "b4637ae845dc8fdd2bfd53c04b2088bf5692f3d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9962fb44_970ae628",
+        "filename": "appengine/findit/handlers/flake/check_flake.py",
+        "patchSetId": 13
+      },
+      "lineNbr": 267,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-06-05T06:00:10Z",
+      "side": 1,
+      "message": "nit: add 1 more space before this. If you run pylint \u003cpath to python file\u003e and gpylint \u003cpath to python file\u003e before submitting for review they should be able to catch these for you",
+      "range": {
+        "startLine": 267,
+        "startChar": 24,
+        "endLine": 267,
+        "endChar": 46
+      },
+      "revId": "b4637ae845dc8fdd2bfd53c04b2088bf5692f3d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "657b9e34_23558381",
+        "filename": "appengine/findit/handlers/flake/check_flake.py",
+        "patchSetId": 13
+      },
+      "lineNbr": 274,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-06-05T06:00:10Z",
+      "side": 1,
+      "message": "nit: use the full variable name \"error\"",
+      "revId": "b4637ae845dc8fdd2bfd53c04b2088bf5692f3d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "841cc929_74cc379d",
+        "filename": "appengine/findit/handlers/flake/check_flake.py",
+        "patchSetId": 13
+      },
+      "lineNbr": 283,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-06-05T06:00:10Z",
+      "side": 1,
+      "message": "what?",
+      "range": {
+        "startLine": 283,
+        "startChar": 69,
+        "endLine": 283,
+        "endChar": 73
+      },
+      "revId": "b4637ae845dc8fdd2bfd53c04b2088bf5692f3d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "25029215_226efa1b",
+        "filename": "appengine/findit/handlers/flake/check_flake.py",
+        "patchSetId": 13
+      },
+      "lineNbr": 293,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-06-05T06:00:10Z",
+      "side": 1,
+      "message": "nit: use full variable names where possible for readability",
+      "range": {
+        "startLine": 293,
+        "startChar": 8,
+        "endLine": 293,
+        "endChar": 10
+      },
+      "revId": "b4637ae845dc8fdd2bfd53c04b2088bf5692f3d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8b97590b_5c686cb1",
+        "filename": "appengine/findit/handlers/flake/check_flake.py",
+        "patchSetId": 13
+      },
+      "lineNbr": 300,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-06-05T06:00:10Z",
+      "side": 1,
+      "message": "In general it may be better to implement a Reset() method for FlakeSwarmingTaskData than to delete them outright. Regardless, it\u0027s probably better only to delete (or in this case, reset) data that the analysis will eventually run into again, e.g. the same build number. The reason for keeping old data is for performance measurement and capturing error information in case things go wrong, we can query historical data points for which FlakeSwarmingTaskData entities had errors, and what the error was, etc.\n\nI propose implementing a Reset method for FlakeSwarmingTaskData, and only deleting MasterFlakeAnalysis.data_points. During the analysis rerun, check if FlakeSwarmingTaskData already exists at the point that is about to be run, and if a FlakeSwarmingTaskData is already there from before, call Reset on it and proceed as normal.",
+      "range": {
+        "startLine": 294,
+        "startChar": 6,
+        "endLine": 300,
+        "endChar": 23
+      },
+      "revId": "b4637ae845dc8fdd2bfd53c04b2088bf5692f3d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2bbcdb54_7cfcba61",
+        "filename": "appengine/findit/handlers/flake/check_flake.py",
+        "patchSetId": 13
+      },
+      "lineNbr": 306,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-06-05T06:00:10Z",
+      "side": 1,
+      "message": "since requests are versioned, it\u0027s probably not necessary to delete the old ones. Calling .Save() on a versioned model should create an all new entity entirely and leave the old one intact",
+      "range": {
+        "startLine": 305,
+        "startChar": 4,
+        "endLine": 306,
+        "endChar": 26
+      },
+      "revId": "b4637ae845dc8fdd2bfd53c04b2088bf5692f3d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c1d84020_b1ab9658",
+        "filename": "appengine/findit/handlers/flake/check_flake.py",
+        "patchSetId": 13
+      },
+      "lineNbr": 352,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-06-05T06:00:10Z",
+      "side": 1,
+      "message": "nit: same here, use the full variable name \"error\"",
+      "range": {
+        "startLine": 352,
+        "startChar": 9,
+        "endLine": 352,
+        "endChar": 12
+      },
+      "revId": "b4637ae845dc8fdd2bfd53c04b2088bf5692f3d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "471f31ec_0ca08e89",
+        "filename": "appengine/findit/handlers/flake/check_flake.py",
+        "patchSetId": 13
+      },
+      "lineNbr": 360,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-06-05T06:00:10Z",
+      "side": 1,
+      "message": "nit: it looks like the parenthesis aren\u0027t needed",
+      "revId": "b4637ae845dc8fdd2bfd53c04b2088bf5692f3d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
