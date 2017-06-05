@@ -21,6 +21,26 @@ def _MockedGetBuildInfo(master_name, builder_name, build_number):
   return build
 
 
+def _GenerateDataPoint(
+    pass_rate=None, build_number=None, task_id=None, try_job_url=None,
+    commit_position=None, git_hash=None, previous_build_commit_position=None,
+    previous_build_git_hash=None, blame_list=None, has_valid_artifact=True,
+    iterations=None):
+  data_point = DataPoint()
+  data_point.pass_rate = pass_rate
+  data_point.build_number = build_number
+  data_point.task_id = task_id
+  data_point.try_job_url = try_job_url
+  data_point.commit_position = commit_position
+  data_point.git_hash = git_hash
+  data_point.previous_build_commit_position = previous_build_commit_position
+  data_point.previous_build_git_hash = previous_build_git_hash
+  data_point.blame_list = blame_list if blame_list else []
+  data_point.has_valid_artifact = has_valid_artifact
+  data_point.iterations = iterations
+  return data_point
+
+
 class RegressionRangeAnalysisPipelineTest(wf_testcase.WaterfallTestCase):
 
   @mock.patch.object(
@@ -252,3 +272,23 @@ class RegressionRangeAnalysisPipelineTest(wf_testcase.WaterfallTestCase):
         regression_range_analysis_pipeline._GetEarliestContainingBuild(
             100,
             MasterFlakeAnalysis.Create('m', 'b', 123, 's', 't')).build_number)
+
+  def testRemoveStablePointsFromAnalysisWithinRange(self):
+    analysis = MasterFlakeAnalysis.Create('m', 'b', 123, 's', 't')
+    analysis.algorithm_settings = {
+        'swarming_rerun': {
+            'lower_flake_threshold': 0.02,
+            'upper_flake_threshold': 0.98
+        }
+    }
+    data_points = [
+        _GenerateDataPoint(
+            pass_rate=1.0, build_number=100, commit_position=1000,
+            iterations=100),
+        _GenerateDataPoint(
+            pass_rate=0.5, build_number=101, commit_position=1100)]
+    analysis.data_points = data_points
+    regression_range_analysis_pipeline._RemoveStablePointsWithinRange(
+        analysis, 99, 101, 200)
+
+    self.assertEqual([data_points[1]], analysis.data_points)
