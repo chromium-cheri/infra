@@ -2,6 +2,8 @@
 # Use of this source code is governed by a BSD-style license that can be
 # found in the LICENSE file.
 
+import mock
+
 from datetime import datetime
 
 from analysis.chrome_crash_data import ChromeCrashData
@@ -60,9 +62,8 @@ class ChromeCrashAnalysisTest(AppengineTestCase):
       def dependency_rolls(self):
         return {}
 
-    self.mock(findit, 'GetCrashData',
-              lambda crash_data: MockChromeCrashData(  # pylint: disable=W0108
-                  crash_data))
+    findit.GetCrashData = mock.Mock(
+        return_value=MockChromeCrashData(crash_data))
 
     crash_data = findit.GetCrashData(crash_data)
     analysis = ChromeCrashAnalysis()

@@ -2,6 +2,8 @@
 # Use of this source code is governed by a BSD-style license that can be
 # found in the LICENSE file.
 
+import mock
+
 from datetime import datetime
 
 from analysis.clusterfuzz_data import ClusterfuzzData
@@ -51,9 +53,8 @@ class ClusterfuzzAnalysisTest(AppengineTestCase):
       def dependency_rolls(self):
         return {}
 
-    self.mock(findit, 'GetCrashData',
-              lambda raw_crash_data:  # pylint: disable=W0108
-              MockClusterfuzzData(raw_crash_data))
+    findit.GetCrashData = mock.Mock(
+        return_value=MockClusterfuzzData(raw_crash_data))
 
     crash_data = findit.GetCrashData(raw_crash_data)
     analysis = ClusterfuzzAnalysis()
