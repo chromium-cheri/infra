@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fcc92493_74781369",
+        "filename": "packages/infra_libs/infra_libs/ts_mon/common/distribution.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1116444
+      },
+      "writtenOn": "2017-06-05T20:10:31Z",
+      "side": 1,
+      "message": "nit: period at the end of sentence (for consistency).",
+      "range": {
+        "startLine": 17,
+        "startChar": 65,
+        "endLine": 17,
+        "endChar": 66
+      },
+      "revId": "90e4305fc61104e3b09a35679e96624c832a65cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a62ed2c7_2641a4e2",
+        "filename": "packages/infra_libs/infra_libs/ts_mon/common/distribution.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1116444
+      },
+      "writtenOn": "2017-06-05T20:10:31Z",
+      "side": 1,
+      "message": "From the description below, it appears |scale| is not used when |width| is supplied. If that\u0027s true, I\u0027d rather say \"ignores |scale|\".",
+      "range": {
+        "startLine": 17,
+        "startChar": 40,
+        "endLine": 17,
+        "endChar": 65
+      },
+      "revId": "90e4305fc61104e3b09a35679e96624c832a65cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ecb7c495_62eb7c67",
+        "filename": "packages/infra_libs/infra_libs/ts_mon/common/distribution.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1116444
+      },
+      "writtenOn": "2017-06-05T20:10:31Z",
+      "side": 1,
+      "message": "nit: period at the end of sentence.",
+      "range": {
+        "startLine": 24,
+        "startChar": 10,
+        "endLine": 24,
+        "endChar": 17
+      },
+      "revId": "90e4305fc61104e3b09a35679e96624c832a65cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
