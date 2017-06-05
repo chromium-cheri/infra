@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "614a8383_0424e23b",
+        "filename": "appengine/findit/infra_api_clients/codereview/rietveld.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-06-05T17:22:34Z",
+      "side": 1,
+      "message": "Maybe consider using str(bool(should_email)) just in case should_email comes as a falsy value.",
+      "range": {
+        "startLine": 118,
+        "startChar": 9,
+        "endLine": 118,
+        "endChar": 38
+      },
+      "revId": "2c35060b1883193efd872fd3fcf802eeb5566e78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
