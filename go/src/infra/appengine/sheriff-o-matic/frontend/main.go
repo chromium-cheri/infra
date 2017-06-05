@@ -185,6 +185,7 @@ func init() {
 	r.GET("/api/v1/alerts/:tree", protected, som.GetAlertsHandler)
 	r.GET("/api/v1/restarts/:tree", protected, som.GetRestartingMastersHandler)
 	r.GET("/api/v1/xsrf_token", protected, getXSRFToken)
+	r.GET("/api/v1/logDiff/:tree", protected, som.GetLogDiffHandler)
 
 	// Disallow cookies because this handler should not be accessible by regular
 	// users.
