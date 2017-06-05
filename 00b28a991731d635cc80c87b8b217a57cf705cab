@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "be3d58fd_a0648f36",
+        "filename": "appengine/cr-buildbucket/doc/index.md",
+        "patchSetId": 6
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2017-06-05T20:27:31Z",
+      "side": 1,
+      "message": "this is stale now, please update all the docs to mention enum too",
+      "range": {
+        "startLine": 72,
+        "startChar": 4,
+        "endLine": 72,
+        "endChar": 39
+      },
+      "revId": "00b28a991731d635cc80c87b8b217a57cf705cab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "895dffe6_ba54968b",
+        "filename": "appengine/cr-buildbucket/metrics.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2017-06-05T20:27:31Z",
+      "side": 1,
+      "message": "nice :)",
+      "range": {
+        "startLine": 40,
+        "startChar": 31,
+        "endLine": 40,
+        "endChar": 33
+      },
+      "revId": "00b28a991731d635cc80c87b8b217a57cf705cab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "79ddd14a_6d46b4a2",
+        "filename": "appengine/cr-buildbucket/metrics.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2017-06-05T20:27:31Z",
+      "side": 1,
+      "message": "result[f] \u003d typ(val) if val is not None else _default_field_value(f)\n\nor\n\nresult[f] \u003d typ(val or _default_field_value(f))",
+      "range": {
+        "startLine": 72,
+        "startChar": 4,
+        "endLine": 76,
+        "endChar": 19
+      },
+      "revId": "00b28a991731d635cc80c87b8b217a57cf705cab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
