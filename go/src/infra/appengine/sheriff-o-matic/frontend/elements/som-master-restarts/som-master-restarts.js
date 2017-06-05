@@ -5,7 +5,7 @@
     is: 'som-master-restarts',
 
     properties: {
-      tree: {
+      treeName: {
         type: String,
         observer: 'refresh',
       },

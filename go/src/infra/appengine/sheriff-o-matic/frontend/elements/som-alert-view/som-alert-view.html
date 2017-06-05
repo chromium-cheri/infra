@@ -6,6 +6,7 @@
 <link rel="import" href="../../elements/som-alert-type-behavior.html">
 <link rel="import" href="../../elements/som-annotation-manager-behavior.html">
 <link rel="import" href="../../elements/som-header-styles.html">
+<link rel="import" href="../../elements/som-input-styles.html">
 
 <link rel="import" href="../../elements/som-alert-item/som-alert-item.html">
 <link rel="import" href="../../elements/som-annotations/som-annotations.html">
@@ -18,10 +19,23 @@
 <dom-module id="som-alert-view">
   <template>
     <style include="som-header-styles"></style>
+    <style include="som-input-styles"></style>
     <style>
       #alertList {
         display: flex;
         flex-direction: column;
+      }
+      #bulkAlertActions {
+        position: fixed;
+        display: flex;
+        flex-direction: horizontal;
+        align-items: center;
+        width: 100%;
+        background: #fff;
+        padding: 0.5em 8px;;
+        z-index: 1;
+        border-bottom: 1px solid #ccc;
+        box-shadow: 0px 3px 5px #bbb;
       }
       #fetchAlertsError {
         color: #f00;
@@ -54,6 +68,9 @@
         flex-grow: 0;
         flex-shrink: 0;
       }
+      iron-pages {
+        padding: 1em 16px;
+      }
     </style>
     <som-annotations id="annotations"
         annotations="{{annotations}}"
@@ -62,12 +79,18 @@
         local-state="{{localState}}"
         user="[[user]]"
         xsrf-token="{{xsrfToken}}"></som-annotations>
-
+    <div id="bulkAlertActions" hidden$="[[!_checkedAlerts.length]]">
+      You have selected [[_checkedAlerts.length]] alerts.
+      <button on-tap="_handleLinkBugBulk">Link Bug to All</button>
+      <button on-tap="_handleSnoozeBulk">Snooze All</button>
+      <button on-tap="_handleGroupBulk"
+        hidden$="[[!_hasGroupAll(_checkedAlerts, tree)]]">Group All</button>
+    </div>
     <iron-pages attr-for-selected="id" selected="[[_currentAlertView]]">
       <div id="alertList">
         <div id="notifications" class="page-section">
-          <som-tree-status tree="[[tree.name]]" id="treeStatus"></som-tree-status>
-          <som-master-restarts tree="[[tree.name]]" id="masterRestarts"></som-master-restarts>
+          <som-tree-status tree-name="[[tree.name]]" id="treeStatus"></som-tree-status>
+          <som-master-restarts tree-name="[[tree.name]]" id="masterRestarts"></som-master-restarts>
           <div class="notification" hidden$="[[_isTrooperPage]]">
             Start at the top and try to clear all the alerts. For additional guidance, see:
             <span hidden$="[[!tree.help_link]]">
@@ -119,7 +142,7 @@
                   class="alert-item"
                   tabindex="0"
                   alert="[[alert]]"
-                  tree="[[tree.name]]"
+                  tree-name="[[tree.name]]"
                   selected="[[selected]]"
                   annotation="[[computeAnnotation(annotations, alert, collapseByDefault)]]"
                   link-style="[[linkStyle]]"
@@ -132,6 +155,7 @@
                   on-ungroup="_handleUngroup"
                   on-resolve="_handleResolve"
                   on-opened-change="_handleOpenedChange"
+                  on-checked="_handleChecked"
               ></som-alert-item>
             </template>
           </template>
@@ -146,7 +170,7 @@
       <div id="examineAlert">
         <som-alert-item
             alert="[[_examinedAlert]]"
-            tree="[[tree.name]]"
+            tree-name="[[tree.name]]"
             annotation="[[computeAnnotation(annotations, _examinedAlert)]]"
             link-style="[[linkStyle]]"
             on-annotation-change="_handleAnnotation"
