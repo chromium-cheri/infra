@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "74592c2f_e41f6123",
+        "filename": "appengine/cr-buildbucket/swarming/isolate.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2017-06-05T14:44:47Z",
+      "side": 1,
+      "message": "Oh right isolate v1 API is still requiring a POST, not a GET, sorry about that.",
+      "revId": "a8c980c8e40b24ad9c899c16d353e93603722919",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
