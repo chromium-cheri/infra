@@ -57,6 +57,9 @@
        min-width: 150px;
      }
      .alert-title {
+       display: flex;
+       flex-direction: row;
+       align-items: center;
        font-weight: bold;
      }
      .alert-title-bar {
@@ -78,6 +81,9 @@
        --paper-radio-button-size: 12px;
        padding: 4px;
      }
+     .comments-link-highlighted {
+       color: #FF8C00;
+     }
      .no-toggle {
        cursor: default;
      }
@@ -90,9 +96,6 @@
      }
      .snoozed {
        opacity: 0.5;
-     }
-     .comments-link-highlighted {
-       color: #FF8C00;
      }
      .subAlert {
         border-radius: 2px;
@@ -172,7 +175,8 @@
       <div class="alert-title-bar horizontal layout justified" on-tap="toggle">
         <div class="horizontal layout wrap">
           <div class="layout horizontal flex-child">
-            <div class="alert-title self-center">
+            <div class="alert-title">
+              <input type="checkbox" hidden$="[[examining]]" class="no-toggle" checked="{{checked::change}}" />
               <template is="dom-if" if="[[_hasUngroup]]" >
                 <iron-a11y-keys target="[[_groupNameInput]]" keys="enter" on-keys-pressed="_updateGroupName"></iron-a11y-keys>
                 <paper-input id="groupName" value="[[alert.title]]" class="no-toggle"></paper-input>

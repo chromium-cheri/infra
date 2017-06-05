@@ -45,6 +45,11 @@
         tupe: String,
         value: '',
       },
+      checked: {
+        type: Boolean,
+        value: false,
+        observer: '_alertChecked',
+      },
       _commentsClass: {
         type: String,
         computed: '_computeCommentsClass(_numComments)',
@@ -92,6 +97,10 @@
       _groupNameInput:
           {type: Object, value: function() { return this.$.groupName; }},
       collapseByDefault: Boolean,
+    },
+
+    _alertChecked(isChecked) {
+      this.fire('checked');
     },
 
     _bugLabel: function(bug) {

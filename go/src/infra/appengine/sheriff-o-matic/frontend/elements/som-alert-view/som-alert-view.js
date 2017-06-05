@@ -41,6 +41,15 @@
         },
       },
       _bugs: Array,
+      _checkedAlertKeys: {
+        type: Object,
+        value: function() { return {}; },
+      },
+      _checkedAlerts: {
+        type: Array,
+        computed: '_computeCheckedAlerts(_alerts, _checkedAlertKeys)',
+        value: function() { return []; },
+      },
       _currentAlertView: {
         type: String,
         computed: '_computeCurrentAlertView(_examinedAlert)',
@@ -655,35 +664,58 @@
     },
 
     _handleOpenedChange: function(evt) {
-      this.$.annotations.handleOpenedChange(evt);
+      this.$.annotations.handleOpenedChange(evt.target.get('alert'), evt.detail);
     },
 
     _handleAnnotation: function(evt) {
-      this.$.annotations.handleAnnotation(evt);
+      this.$.annotations.handleAnnotation(evt.target.get('alert'), evt.detail);
     },
 
-    _handleComment: function(evt) { this.$.annotations.handleComment(evt); },
+    _handleComment: function(evt) {
+      this.$.annotations.handleComment(evt.target.get('alert'));
+    },
 
-    _handleLinkBug: function(evt) { this.$.annotations.handleLinkBug(evt); },
+    _handleLinkBug: function(evt) {
+      this.$.annotations.handleLinkBug([evt.target.get('alert')]);
+    },
+
+    _handleLinkBugBulk: function(evt) {
+      this.$.annotations.handleLinkBug(this._checkedAlerts);
+    },
 
     _handleRemoveBug: function(evt) {
-      this.$.annotations.handleRemoveBug(evt);
+      this.$.annotations.handleRemoveBug(evt.target.get('alert'), evt.detail);
     },
 
-    _handleSnooze: function(evt) { this.$.annotations.handleSnooze(evt); },
+    _handleSnooze: function(evt) {
+      this.$.annotations.handleSnooze([evt.target.get('alert')]);
+    },
+
+    _handleSnoozeBulk: function(evt) {
+      this.$.annotations.handleSnooze(this._checkedAlerts);
+    },
 
     _handleGroup: function(evt) {
+      let alert = evt.target.get('alert');
       this.$.annotations.handleGroup(
-          evt, this._computeGroupTargets(evt.target.alert, this._alerts));
+        alert, this._computeGroupTargets(alert, this._alerts));
     },
 
-    _handleUngroup: function(evt) { this.$.annotations.handleUngroup(evt); },
+    _handleGroupBulk: function(evt) {
+      this.$.annotations.group(this._checkedAlerts);
+    },
+
+    _handleUngroup: function(evt) {
+      this.$.annotations.handleUngroup(evt.target.get('alert'));
+    },
 
     _handleResolve: function(evt) {
-      if (evt.target.alert.grouped) {
-        this._resolveAlerts(evt.target.tree, evt.target.alert.alerts);
+      let alert = evt.target.get('alert');
+      let tree = evt.target.get('tree');
+      if (alert.grouped) {
+        this._resolveAlerts(tree, alert.alerts);
       } else {
-        this._resolveAlerts(evt.target.tree, [evt.target.alert]);
+        this._resolveAlerts(tree, [alert]);
       }
     },
 
@@ -709,6 +741,27 @@
         this.set(['_alertsData', response.tree], alerts);
       }
       return response;
+    },
+
+    _computeCheckedAlerts: function(alerts, checkedAlertKeys) {
+      let checkedAlerts = [];
+      for (let i = 0; i < alerts.length; i++) {
+        let key = alerts[i].key;
+        if (key in checkedAlertKeys && checkedAlertKeys[key]) {
+          checkedAlerts.push(alerts[i]);
+        }
+      }
+      return checkedAlerts;
+    },
+
+    _handleChecked: function(evt) {
+      let keys = {};
+      let alerts = this.getElementsByClassName('alert-item');
+      for (let i = 0; i < alerts.length; i++) {
+        keys[alerts[i].alert.key] = alerts[i].checked;
+      }
+      this._checkedAlertKeys = {};
+      this._checkedAlertKeys = keys;
     },
   });
 })();
