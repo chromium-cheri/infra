@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9db928b5_f986ad74",
+        "filename": "go/src/infra/appengine/luci-migration/app/handlers.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2017-06-05T17:58:39Z",
+      "side": 1,
+      "message": "why not IsMember(\"googlers\") or even IsMember(\"luci-migration-access\")?",
+      "range": {
+        "startLine": 194,
+        "startChar": 7,
+        "endLine": 194,
+        "endChar": 51
+      },
+      "revId": "f32f90de618622db9a77e4ee4826061d511022c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
