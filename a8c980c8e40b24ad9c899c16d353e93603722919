@@ -34,6 +34,24 @@
       "revId": "a8c980c8e40b24ad9c899c16d353e93603722919",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9782ffa5_2ec194e3",
+        "filename": "appengine/cr-buildbucket/swarming/isolate.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2017-06-05T14:58:54Z",
+      "side": 1,
+      "message": "Oh but now you converted as a POST. I\u0027m confused though. I do use query params in GET URLs with net without problem, e.g.\nhttps://github.com/luci/luci-py/blob/master/client/swarming.py#L1309\nwhich leads to\nhttps://github.com/luci/luci-py/blob/master/client/utils/net.py#L171\nand it goes from there.",
+      "parentUuid": "b7c9185f_63fee43f",
+      "revId": "a8c980c8e40b24ad9c899c16d353e93603722919",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
