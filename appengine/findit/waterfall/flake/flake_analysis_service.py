@@ -125,7 +125,7 @@ def _MergeNewRequestIntoExistingOne(new_request, existing_request):
   return existing_request.version_number, supported_build_step
 
 
-def _CheckForNewAnalysis(request):
+def _CheckForNewAnalysis(request, rerun=False):
   """Checks if a new analysis is needed for the requested flake.
 
   Args:
@@ -139,11 +139,12 @@ def _CheckForNewAnalysis(request):
         otherwise None.
   """
   existing_request = FlakeAnalysisRequest.GetVersion(key=request.name)
-  if not existing_request or (existing_request.bug_id and request.bug_id and
-                              existing_request.bug_id != request.bug_id):
+  if not existing_request or ((existing_request.bug_id and request.bug_id and
+                               existing_request.bug_id != request.bug_id) or
+                               rerun):
     # If no existing analysis or last analysis was for a different bug, randomly
     # pick one configuration for a new analysis.
-    if existing_request:
+    if existing_request and not rerun:
       # Make a copy to preserve the version number of existing analysis and
       # prevent concurrent analyses of the same flake.
       user_emails = (
@@ -190,7 +191,8 @@ def IsAuthorizedUser(user_email, is_admin):
       user_email.endswith('@google.com')))
 
 
-def ScheduleAnalysisForFlake(request, user_email, is_admin, triggering_source):
+def ScheduleAnalysisForFlake(request, user_email, is_admin, triggering_source,
+                             rerun=False):
   """Schedules an analysis on the flake in the given request if needed.
 
   Args:
@@ -219,7 +221,7 @@ def ScheduleAnalysisForFlake(request, user_email, is_admin, triggering_source):
   for build_step in request.build_steps:
     step_mapper.FindMatchingWaterfallStep(build_step, request.name)
 
-  version_number, build_step = _CheckForNewAnalysis(request)
+  version_number, build_step = _CheckForNewAnalysis(request, rerun)
   if version_number and build_step:
     # A new analysis is needed.
     # TODO(lijeffrey): Add support for the force flag to trigger a rerun.

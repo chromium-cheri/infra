@@ -279,7 +279,7 @@ class FlakeAnalysisServiceTest(wf_testcase.WaterfallTestCase):
                             mocked_GetVersion):
       self.assertTrue(flake_analysis_service.ScheduleAnalysisForFlake(
           request, user_email, True, triggering_source))
-      mocked_CheckForNewAnalysis.assert_called_once_with(request)
+      mocked_CheckForNewAnalysis.assert_called_once_with(request, False)
       mocked_ScheduleAnalysisIfNeeded.assert_called_once_with(
           normalized_test, original_test, bug_id=123,
           allow_new_analysis=True, manually_triggered=False,
@@ -320,10 +320,32 @@ class FlakeAnalysisServiceTest(wf_testcase.WaterfallTestCase):
                         'GetVersion', return_value=None) as mocked_GetVersion:
       self.assertFalse(flake_analysis_service.ScheduleAnalysisForFlake(
           request, user_email, True, triggering_sources.FINDIT_UI))
-      mocked_CheckForNewAnalysis.assert_called_once_with(request)
+      mocked_CheckForNewAnalysis.assert_called_once_with(request, False)
       mocked_ScheduleAnalysisIfNeeded.assert_called_once_with(
           normalized_test, original_test, bug_id=123,
           allow_new_analysis=True, manually_triggered=False,
           user_email=user_email, triggering_source=triggering_source,
           queue_name=constants.WATERFALL_ANALYSIS_QUEUE)
       mocked_GetVersion.assert_not_called()
+
+  def testNewAnalysisForcedForRerun(self):
+    existing_request = FlakeAnalysisRequest.Create('flake', False, 123)
+    step1 = BuildStep.Create('m', 'b2', 12, 's', datetime(2016, 10, 01))
+    step1.swarmed = True
+    step1.supported = True
+    step1.scheduled = True
+    existing_request.supported = True
+    existing_request.swarmed = True
+    existing_request.build_steps = [step1]
+    existing_request.Save()
+
+    request = FlakeAnalysisRequest.Create('flake', False, 123)
+    step2 = BuildStep.Create('m', 'b2', 20, 's', datetime(2016, 10, 03))
+    step2.swarmed = True
+    step2.supported = True
+    request.build_steps = [step2]
+
+    version, step = flake_analysis_service._CheckForNewAnalysis(request, True)
+
+    self.assertNotEqual(0, version)
+    self.assertNotEqual(None, step)

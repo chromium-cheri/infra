@@ -10,6 +10,7 @@ import webapp2
 import webtest
 
 from google.appengine.api import users
+from google.appengine.ext import ndb
 
 from handlers.flake import check_flake
 from handlers.flake.check_flake import CheckFlake
@@ -144,6 +145,7 @@ class CheckFlakeTest(wf_testcase.WaterfallTestCase):
             'build_number': None
         },
         'last_attempted_try_job': {},
+        'show_rerun_ui': False
     }
 
     self.assertEquals(200, response.status_int)
@@ -169,7 +171,7 @@ class CheckFlakeTest(wf_testcase.WaterfallTestCase):
             'format': 'json'})
 
   @mock.patch.object(flake_analysis_service, 'ScheduleAnalysisForFlake',
-                     return_value=False)
+                     return_value=True)
   @mock.patch.object(check_flake, '_GetSuspectedFlakeInfo',
                      return_value={
                          'build_number': 100,
@@ -252,6 +254,7 @@ class CheckFlakeTest(wf_testcase.WaterfallTestCase):
             'build_number': None
         },
         'last_attempted_try_job': {},
+        'show_rerun_ui': False
     }
 
     self.assertEqual(200, response.status_int)
@@ -274,7 +277,7 @@ class CheckFlakeTest(wf_testcase.WaterfallTestCase):
 
     self.assertRaisesRegexp(
         webtest.app.AppError,
-        re.compile('.*not supported.*', re.MULTILINE | re.DOTALL),
+        re.compile('.*not be supported.*', re.MULTILINE | re.DOTALL),
         self.test_app.get,
         '/waterfall/flake',
         params={
@@ -541,3 +544,109 @@ class CheckFlakeTest(wf_testcase.WaterfallTestCase):
             'status': analysis_status.STATUS_TO_DESCRIPTION.get(status)
         },
         check_flake._GetLastAttemptedTryJobDetails(analysis))
+
+  def testAdminUserCanRerunAnalysisWithCorrectParams(self):
+    master_name = 'm'
+    builder_name = 'b'
+    build_number = '123'
+    step_name = 's'
+    test_name = 't'
+
+    analysis = MasterFlakeAnalysis.Create(
+        master_name, builder_name, build_number, step_name, test_name)
+    analysis.Save()
+    analysis.data_points.append(DataPoint(build_number=123,
+                                          pass_rate=1.0,
+                                          task_id='1',
+                                          commit_position=1,
+                                          git_hash='hash',
+                                          previous_build_commit_position=1,
+                                          previous_build_git_hash='prevhash',
+                                          blame_list=[],
+                                          try_job_url='google.com',
+                                          has_valid_artifact=True,
+                                          iterations=1))
+    self.mock_current_user(user_email='test@google.com')
+    with mock.patch.object(ndb, 'Key', return_value=analysis.key):
+        with mock.patch.object(analysis, 'Save'):
+            with mock.patch.object(CheckFlake,
+                                   '_CreateAndScheduleFlakeAnalysis',
+                                   return_value=(analysis, None)):
+                response = self.test_app.get('/waterfall/flake', params={
+                    'key': analysis.key,
+                    'rerun': 1})
+
+                self.assertEquals(200, response.status_int)
+                self.assertEquals(analysis.data_points, [])
+
+  @mock.patch.object(flake_analysis_service, 'ScheduleAnalysisForFlake',
+                     return_value=True)
+  def testAdminUserFailsToRerunAnalysisWithCorrectParams(self, _):
+    master_name = 'm'
+    builder_name = 'b'
+    build_number = '123'
+    step_name = 's'
+    test_name = 't'
+
+    analysis = MasterFlakeAnalysis.Create(
+        master_name, builder_name, build_number, step_name, test_name)
+    analysis.original_master_name = 'test'
+    analysis.Save()
+
+    self.mock_current_user(user_email='test@google.com')
+
+    with mock.patch.object(ndb, 'Key', return_value=analysis.key):
+        response = self.test_app.get('/waterfall/flake', params={
+            'key': analysis.key,
+            'rerun': 0})
+
+        self.assertEquals(200, response.status_int)
+        self.assertEquals(analysis.original_master_name, 'test')
+
+  @mock.patch.object(flake_analysis_service, 'ScheduleAnalysisForFlake',
+                     return_value=True)
+  def testAdminUserFailsToRerunAnalysisWithNoParams(self, _):
+    master_name = 'm'
+    builder_name = 'b'
+    build_number = '123'
+    step_name = 's'
+    test_name = 't'
+
+    analysis = MasterFlakeAnalysis.Create(
+        master_name, builder_name, build_number, step_name, test_name)
+    analysis.original_master_name = 'test'
+    analysis.Save()
+
+    self.mock_current_user(user_email='test@google.com')
+
+    with mock.patch.object(ndb, 'Key', return_value=analysis.key):
+        response = self.test_app.get('/waterfall/flake', params={
+            'key': analysis.key})
+
+        self.assertEquals(200, response.status_int)
+        self.assertEquals(analysis.original_master_name, 'test')
+
+  def testScheduleFailure(self):
+    error = {
+              'template': 'error.html',
+              'data': {
+                'error_message':
+                    ('There was an error scheduling the request. It might be'
+                    'not be supported, or you may not be logged in.')
+              },
+              'return_code': 401,
+            }
+    self.assertEqual(CheckFlake._SendErrorScheduleFailure(), error)
+
+  def testNotSupportedError(self):
+    error =  {
+               'template': 'error.html',
+               'data': {
+                  'error_message': (
+                      'Flake analysis is not supported for this request. Either'
+                      ' the build step may not be supported or the test is not '
+                      'swarmed.'),
+                },
+                'return_code': 400,
+              }
+    self.assertEqual(CheckFlake._SendErrorNotSupported(), error)
