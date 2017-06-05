@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "170bddaf_3aebe9c9",
+        "filename": "appengine/findit/handlers/flake/check_flake.py",
+        "patchSetId": 13
+      },
+      "lineNbr": 256,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-06-05T23:24:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bcff0449_93ba81fd",
+      "range": {
+        "startLine": 251,
+        "startChar": 6,
+        "endLine": 256,
+        "endChar": 19
+      },
+      "revId": "b4637ae845dc8fdd2bfd53c04b2088bf5692f3d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9962fb44_970ae628",
         "filename": "appengine/findit/handlers/flake/check_flake.py",
         "patchSetId": 13
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "31b35786_ad32fa9a",
+        "filename": "appengine/findit/handlers/flake/check_flake.py",
+        "patchSetId": 13
+      },
+      "lineNbr": 267,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-06-05T23:24:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9962fb44_970ae628",
+      "range": {
+        "startLine": 267,
+        "startChar": 24,
+        "endLine": 267,
+        "endChar": 46
+      },
+      "revId": "b4637ae845dc8fdd2bfd53c04b2088bf5692f3d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "657b9e34_23558381",
         "filename": "appengine/findit/handlers/flake/check_flake.py",
         "patchSetId": 13
@@ -62,6 +110,24 @@
       "revId": "b4637ae845dc8fdd2bfd53c04b2088bf5692f3d1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6c71af56_02e3d1be",
+        "filename": "appengine/findit/handlers/flake/check_flake.py",
+        "patchSetId": 13
+      },
+      "lineNbr": 274,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-06-05T23:24:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "657b9e34_23558381",
+      "revId": "b4637ae845dc8fdd2bfd53c04b2088bf5692f3d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -88,6 +154,30 @@
     },
     {
       "key": {
+        "uuid": "f7d252dc_9926c4a5",
+        "filename": "appengine/findit/handlers/flake/check_flake.py",
+        "patchSetId": 13
+      },
+      "lineNbr": 283,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-06-05T23:24:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "841cc929_74cc379d",
+      "range": {
+        "startLine": 283,
+        "startChar": 69,
+        "endLine": 283,
+        "endChar": 73
+      },
+      "revId": "b4637ae845dc8fdd2bfd53c04b2088bf5692f3d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "25029215_226efa1b",
         "filename": "appengine/findit/handlers/flake/check_flake.py",
         "patchSetId": 13
@@ -111,6 +201,30 @@
     },
     {
       "key": {
+        "uuid": "35e3129a_d3b51294",
+        "filename": "appengine/findit/handlers/flake/check_flake.py",
+        "patchSetId": 13
+      },
+      "lineNbr": 293,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-06-05T23:24:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "25029215_226efa1b",
+      "range": {
+        "startLine": 293,
+        "startChar": 8,
+        "endLine": 293,
+        "endChar": 10
+      },
+      "revId": "b4637ae845dc8fdd2bfd53c04b2088bf5692f3d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8b97590b_5c686cb1",
         "filename": "appengine/findit/handlers/flake/check_flake.py",
         "patchSetId": 13
@@ -122,6 +236,30 @@
       "writtenOn": "2017-06-05T06:00:10Z",
       "side": 1,
       "message": "In general it may be better to implement a Reset() method for FlakeSwarmingTaskData than to delete them outright. Regardless, it\u0027s probably better only to delete (or in this case, reset) data that the analysis will eventually run into again, e.g. the same build number. The reason for keeping old data is for performance measurement and capturing error information in case things go wrong, we can query historical data points for which FlakeSwarmingTaskData entities had errors, and what the error was, etc.\n\nI propose implementing a Reset method for FlakeSwarmingTaskData, and only deleting MasterFlakeAnalysis.data_points. During the analysis rerun, check if FlakeSwarmingTaskData already exists at the point that is about to be run, and if a FlakeSwarmingTaskData is already there from before, call Reset on it and proceed as normal.",
+      "range": {
+        "startLine": 294,
+        "startChar": 6,
+        "endLine": 300,
+        "endChar": 23
+      },
+      "revId": "b4637ae845dc8fdd2bfd53c04b2088bf5692f3d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "711178bb_c154c360",
+        "filename": "appengine/findit/handlers/flake/check_flake.py",
+        "patchSetId": 13
+      },
+      "lineNbr": 300,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-06-05T23:24:36Z",
+      "side": 1,
+      "message": "I did change it so I only blow away the data_points away. I haven\u0027t added something to rerun a swarming task if it\u0027s failed. \n\nIs it this file that should need changing: https://cs.chromium.org/chromium/infra/appengine/findit/waterfall/trigger_flake_swarming_task_pipeline.py?",
+      "parentUuid": "8b97590b_5c686cb1",
       "range": {
         "startLine": 294,
         "startChar": 6,
@@ -157,6 +295,30 @@
     },
     {
       "key": {
+        "uuid": "e33968a4_529c02d4",
+        "filename": "appengine/findit/handlers/flake/check_flake.py",
+        "patchSetId": 13
+      },
+      "lineNbr": 306,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-06-05T23:24:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2bbcdb54_7cfcba61",
+      "range": {
+        "startLine": 305,
+        "startChar": 4,
+        "endLine": 306,
+        "endChar": 26
+      },
+      "revId": "b4637ae845dc8fdd2bfd53c04b2088bf5692f3d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c1d84020_b1ab9658",
         "filename": "appengine/findit/handlers/flake/check_flake.py",
         "patchSetId": 13
@@ -180,6 +342,30 @@
     },
     {
       "key": {
+        "uuid": "a9bdc13e_9c349e53",
+        "filename": "appengine/findit/handlers/flake/check_flake.py",
+        "patchSetId": 13
+      },
+      "lineNbr": 352,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-06-05T23:24:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c1d84020_b1ab9658",
+      "range": {
+        "startLine": 352,
+        "startChar": 9,
+        "endLine": 352,
+        "endChar": 12
+      },
+      "revId": "b4637ae845dc8fdd2bfd53c04b2088bf5692f3d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "471f31ec_0ca08e89",
         "filename": "appengine/findit/handlers/flake/check_flake.py",
         "patchSetId": 13
@@ -194,6 +380,24 @@
       "revId": "b4637ae845dc8fdd2bfd53c04b2088bf5692f3d1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e845623a_c8987144",
+        "filename": "appengine/findit/handlers/flake/check_flake.py",
+        "patchSetId": 13
+      },
+      "lineNbr": 360,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-06-05T23:24:36Z",
+      "side": 1,
+      "message": "I didn\u0027t add this afaik. Don\u0027t want to change without author\u0027s approval. It looks like the parens are saying both are necessary to continue.",
+      "parentUuid": "471f31ec_0ca08e89",
+      "revId": "b4637ae845dc8fdd2bfd53c04b2088bf5692f3d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
