@@ -16,6 +16,24 @@
       "revId": "a8c980c8e40b24ad9c899c16d353e93603722919",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b7c9185f_63fee43f",
+        "filename": "appengine/cr-buildbucket/swarming/isolate.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-06-05T14:56:21Z",
+      "side": 1,
+      "message": "this is a GS url. It is GET. It is just that net.request_async does not like query string parameters in the URL. It likes to have them as \"params\" parameter",
+      "parentUuid": "74592c2f_e41f6123",
+      "revId": "a8c980c8e40b24ad9c899c16d353e93603722919",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
