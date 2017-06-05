@@ -4,7 +4,6 @@
 
 from collections import namedtuple
 import copy
-import logging
 import math
 import re
 
@@ -59,8 +58,8 @@ class StackFrame(namedtuple('StackFrame',
         tuple(crashed_line_numbers), repo_url)
 
   def ToString(self):
-    frame_str = '#%d XXX in %s %s' % (self.index, self.function,
-                                      self.raw_file_path)
+    frame_str = '#%d 0xXXX in %s %s' % (self.index, self.function,
+                                        self.raw_file_path)
     if self.crashed_line_numbers:
       frame_str += ':%d' % self.crashed_line_numbers[0]
 
@@ -313,8 +312,12 @@ class Stacktrace(namedtuple('Stacktrace', ['stacks', 'crash_stack'])):
   __bool__ = __nonzero__
 
   def ToString(self):  # pragma: no cover
-    return '\n\nCRASHED [ERROR]\n'.join([stack.ToString()
-                                         for stack in self.stacks])
+    head = 'CRASHED [ERROR @ 0xXXX]'
+    string = ''
+    for stack in self.stacks:
+      string += '\n\n%s\n%s' % (head, stack.ToString())
+
+    return string
 
 
 class StacktraceBuffer(object):
