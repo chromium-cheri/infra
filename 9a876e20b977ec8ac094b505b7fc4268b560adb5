@@ -36,6 +36,24 @@
     },
     {
       "key": {
+        "uuid": "c1ca6b83_813495e7",
+        "filename": "appengine/findit/waterfall/flake/regression_range_analysis_pipeline.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 260,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-06-05T06:36:38Z",
+      "side": 1,
+      "message": "The pipeline for calling into recursive_flake_pipeline is coming in a separate change, and will call into this first.",
+      "parentUuid": "878c4e5d_f73155b8",
+      "revId": "9a876e20b977ec8ac094b505b7fc4268b560adb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5550793a_1e0c6a3a",
         "filename": "appengine/findit/waterfall/flake/regression_range_analysis_pipeline.py",
         "patchSetId": 1
@@ -59,6 +77,30 @@
     },
     {
       "key": {
+        "uuid": "8da480d8_95cd3451",
+        "filename": "appengine/findit/waterfall/flake/regression_range_analysis_pipeline.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 274,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-06-05T06:36:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5550793a_1e0c6a3a",
+      "range": {
+        "startLine": 272,
+        "startChar": 0,
+        "endLine": 274,
+        "endChar": 52
+      },
+      "revId": "9a876e20b977ec8ac094b505b7fc4268b560adb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "786c4d73_cefc13ec",
         "filename": "appengine/findit/waterfall/flake/regression_range_analysis_pipeline.py",
         "patchSetId": 1
@@ -70,6 +112,24 @@
       "writtenOn": "2017-06-02T23:08:58Z",
       "side": 1,
       "message": "You are iterating data_points right now, and using analysis.RemoveDataPointWithCommitPosition will have to iterate data_points again, which is unnecessary I think.",
+      "revId": "9a876e20b977ec8ac094b505b7fc4268b560adb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5c5acc2b_4c0eb423",
+        "filename": "appengine/findit/waterfall/flake/regression_range_analysis_pipeline.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 277,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-06-05T06:36:38Z",
+      "side": 1,
+      "message": "The outer loop is filtered_data_points, not all data_points",
+      "parentUuid": "786c4d73_cefc13ec",
       "revId": "9a876e20b977ec8ac094b505b7fc4268b560adb5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
