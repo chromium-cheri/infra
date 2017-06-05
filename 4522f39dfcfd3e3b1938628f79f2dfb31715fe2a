@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ac9f402c_749cf62d",
+        "filename": "appengine/findit/handlers/flake/analyze_regression_range.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-06-05T18:51:43Z",
+      "side": 1,
+      "message": "so HandleGet is no longer needed with this?",
+      "range": {
+        "startLine": 42,
+        "startChar": 2,
+        "endLine": 42,
+        "endChar": 26
+      },
+      "revId": "4522f39dfcfd3e3b1938628f79f2dfb31715fe2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2347ff78_d9c9fc03",
+        "filename": "appengine/findit/handlers/flake/check_flake.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 339,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-06-05T18:51:43Z",
+      "side": 1,
+      "message": "why is this no cover now?",
+      "range": {
+        "startLine": 339,
+        "startChar": 54,
+        "endLine": 339,
+        "endChar": 60
+      },
+      "revId": "4522f39dfcfd3e3b1938628f79f2dfb31715fe2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
