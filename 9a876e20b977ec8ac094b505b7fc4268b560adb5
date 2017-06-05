@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "15de9dab_80ce5761",
+        "filename": "appengine/findit/model/flake/master_flake_analysis.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 295,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-06-05T16:31:53Z",
+      "side": 1,
+      "message": "That would be better, but unfortunately data_points is a list of localstructuredproperty so turning it into a dict would also cost about the same",
+      "parentUuid": "658cd1b9_f717107a",
+      "revId": "9a876e20b977ec8ac094b505b7fc4268b560adb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "878c4e5d_f73155b8",
         "filename": "appengine/findit/waterfall/flake/regression_range_analysis_pipeline.py",
         "patchSetId": 1
