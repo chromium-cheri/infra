@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "0336f516_f9771398",
+        "filename": "go/src/infra/tools/led/cmd_get_builder.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2017-06-05T18:04:36Z",
+      "side": 1,
+      "message": "hostname. added better validation.",
+      "parentUuid": "54110dc6_055a8784",
+      "range": {
+        "startLine": 40,
+        "startChar": 21,
+        "endLine": 40,
+        "endChar": 30
+      },
+      "revId": "a03d13c6c6062ac587de129b70d44bb321e95342",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "31a1b3b5_0c6d7fb6",
         "filename": "go/src/infra/tools/led/get_builder.go",
         "patchSetId": 1
@@ -36,6 +60,30 @@
       "writtenOn": "2017-06-03T20:52:34Z",
       "side": 1,
       "message": "Recommend actually constructing the URL via \"net.URL\" and setting the Host value to catch:\na) Accidentally supply a full URL, or make a stupid typo\nb) Use the string field to mess with API access naively (e.g., \"example.com/eatyourface?\")",
+      "range": {
+        "startLine": 27,
+        "startChar": 21,
+        "endLine": 27,
+        "endChar": 41
+      },
+      "revId": "a03d13c6c6062ac587de129b70d44bb321e95342",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5b1996df_628261e7",
+        "filename": "go/src/infra/tools/led/get_builder.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2017-06-05T18:04:36Z",
+      "side": 1,
+      "message": "updated, this has better validation now.",
+      "parentUuid": "31a1b3b5_0c6d7fb6",
       "range": {
         "startLine": 27,
         "startChar": 21,
