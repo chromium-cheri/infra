@@ -194,14 +194,13 @@
 
     ////////////////////// Handlers ///////////////////////////
 
-    handleOpenedChange: function(evt) {
-      this.setLocalStateKey(evt.target.alert.key, {opened: evt.detail.value});
+    handleOpenedChange: function(alert, detail) {
+      this.setLocalStateKey(alert.key, {opened: detail.value});
     },
 
-    handleAnnotation: function(evt) {
+    handleAnnotation: function(alert, detail) {
       this.annotationError.action = 'Fetching all annotations';
-      this.sendAnnotation(evt.target.alert.key, evt.detail.type,
-                          evt.detail.change)
+      this.sendAnnotation(alert.key, detail.type, detail.change)
           .then((response) => {})
           .catch((error) => {
             let old = this.annotationError;
@@ -210,14 +209,14 @@
           });
     },
 
-    handleComment: function(evt) {
-      this._commentsModel = evt.target.alert;
+    handleComment: function(alert) {
+      this._commentsModel = alert;
       this._commentsErrorMessage = '';
       this.$.commentsDialog.open();
     },
 
-    handleLinkBug: function(evt) {
-      this._bugModel = evt.target.alert;
+    handleLinkBug: function(alerts) {
+      this._bugModel = alerts;
       this.$.fileBugLink.href =
           'https://bugs.chromium.org/p/chromium/issues/entry?status=Available&labels=' +
           this._fileBugLabels.join(',') + '&summary=' + this._bugModel.title +
@@ -227,28 +226,28 @@
       this.$.bugDialog.open();
     },
 
-    handleRemoveBug: function(evt) {
+    handleRemoveBug: function(alert, detail) {
       this.$.removeBugDialog.open();
       this._removeBugModel =
-          Object.assign({alert: evt.target.alert}, evt.detail);
+          Object.assign({alert: alert}, detail);
       this._removeBugErrorMessage = '';
     },
 
-    handleSnooze: function(evt) {
-      this._snoozeModel = evt.target.alert;
+    handleSnooze: function(alerts) {
+      this._snoozeModel = alerts;
       this.$.snoozeTime.value = this._defaultSnoozeTime;
       this._snoozeErrorMessage = '';
       this.$.snoozeDialog.open();
     },
 
-    handleGroup: function(evt, targets) {
-      this._groupModel = {alert: evt.target.alert, targets: targets};
+    handleGroup: function(alert, targets) {
+      this._groupModel = {alert: alert, targets: targets};
       this._groupErrorMessage = '';
       this.$.groupDialog.open();
     },
 
-    handleUngroup: function(evt) {
-      this._ungroupModel = evt.target.alert;
+    handleUngroup: function(alert) {
+      this._ungroupModel = alert;
       this._ungroupErrorMessage = '';
       this.$.ungroupDialog.open();
     },
@@ -302,31 +301,35 @@
     },
 
     _saveBug: function() {
-      // TODO(add proper error handling)
       let data = {bugs: [this.$.bug.value.trim()]};
       if (this.$.autosnooze.checked) {
         data.snoozeTime = Date.now() + ONE_MIN_MS * this._defaultSnoozeTime;
       }
-      this.sendAnnotation(this._bugModel.key, 'add', data)
-          .then(
-              (response) => {
-                this._bugErrorMessage = '';
-                this.$.bug.value = '';
-                this.$.bugDialog.close();
+      let promises = this._bugModel.map((alert) => {
+        return this.sendAnnotation(alert.key, 'add', data);
+      });
+      Promise.all(promises).then(
+                (response) => {
+                  this._bugErrorMessage = '';
+                  this.$.bug.value = '';
+                  this.$.bugDialog.close();
 
-                this.setLocalStateKey(response.key, {opened: false});
-              },
-              (error) => { this._bugErrorMessage = error; });
+                  this.setLocalStateKey(response.key, {opened: false});
+                },
+                (error) => {
+                  this._bugErrorMessage = error;
+                });
     },
 
     ////////////////////// Snooze ///////////////////////////
 
     _snooze: function() {
-      // TODO(add proper error handling)
-      this.sendAnnotation(
-              this._snoozeModel.key, 'add',
-              {snoozeTime: Date.now() + ONE_MIN_MS * this.$.snoozeTime.value})
-          .then(
+      let promises = this._snoozeModel.map((alert) => {
+        return this.sendAnnotation(
+                alert.key, 'add',
+                {snoozeTime: Date.now() + ONE_MIN_MS * this.$.snoozeTime.value})
+      });
+      Promise.all(promises).then(
               (response) => {
                 this.$.snoozeTime.value = '';
                 this.$.snoozeDialog.close();
@@ -418,14 +421,16 @@
     },
 
     ////////////////////// Groups ///////////////////////////
-
-    _group: function() {
-      this._groupErrorMessage = '';
-
+    _group: function(evt) {
       // Group the current alert and all checked alerts.
-      let alerts =
-          this._groupModel.targets.filter((t) => { return t.checked; });
+      let alerts = this._groupModel.targets.filter((t) => { return t.checked; });
       alerts.push(this._groupModel.alert);
+
+      this.group(alerts);
+    },
+
+    group: function(alerts) {
+      this._groupErrorMessage = '';
 
       // Determine group ID.
       let groupAlert = null;
