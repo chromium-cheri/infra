@@ -22,6 +22,30 @@
       "revId": "2c35060b1883193efd872fd3fcf802eeb5566e78",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d96d339d_8e58482b",
+        "filename": "appengine/findit/infra_api_clients/codereview/rietveld.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-06-05T17:29:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "614a8383_0424e23b",
+      "range": {
+        "startLine": 118,
+        "startChar": 9,
+        "endLine": 118,
+        "endChar": 38
+      },
+      "revId": "2c35060b1883193efd872fd3fcf802eeb5566e78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
