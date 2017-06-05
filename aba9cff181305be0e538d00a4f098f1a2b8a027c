@@ -1,0 +1,188 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "332b4c44_c4c973e4",
+        "filename": "appengine/findit/model/flake/master_flake_analysis.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-06-05T23:46:34Z",
+      "side": 1,
+      "message": "This is unnecessary, empty list still has an iterator. None will be returned anyways.\n\nI assume this value is a truthy evaluation, and the actual value is empty list. If the list is none, then it\u0027s another story.",
+      "range": {
+        "startLine": 229,
+        "startChar": 3,
+        "endLine": 231,
+        "endChar": 0
+      },
+      "revId": "aba9cff181305be0e538d00a4f098f1a2b8a027c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "87f3ce71_5951d659",
+        "filename": "appengine/findit/model/flake/master_flake_analysis.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 257,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-06-05T23:46:34Z",
+      "side": 1,
+      "message": "Same as above, unnecessary statement.",
+      "range": {
+        "startLine": 255,
+        "startChar": 4,
+        "endLine": 257,
+        "endChar": 0
+      },
+      "revId": "aba9cff181305be0e538d00a4f098f1a2b8a027c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9397145c_31d30d29",
+        "filename": "appengine/findit/model/flake/master_flake_analysis.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 268,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-06-05T23:46:34Z",
+      "side": 1,
+      "message": "Use filter here!\nhttps://docs.python.org/2/library/functions.html#filter",
+      "range": {
+        "startLine": 263,
+        "startChar": 4,
+        "endLine": 268,
+        "endChar": 47
+      },
+      "revId": "aba9cff181305be0e538d00a4f098f1a2b8a027c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6b2ff2e1_d204392a",
+        "filename": "appengine/findit/model/flake/master_flake_analysis.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 274,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-06-05T23:46:34Z",
+      "side": 1,
+      "message": "Same as above, unnecessary statement.",
+      "range": {
+        "startLine": 273,
+        "startChar": 4,
+        "endLine": 274,
+        "endChar": 12
+      },
+      "revId": "aba9cff181305be0e538d00a4f098f1a2b8a027c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ce860d72_d7b4b0f4",
+        "filename": "appengine/findit/model/flake/master_flake_analysis.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-06-05T23:46:34Z",
+      "side": 1,
+      "message": "Use filter here!\nhttps://docs.python.org/2/library/functions.html#filter",
+      "range": {
+        "startLine": 276,
+        "startChar": 4,
+        "endLine": 280,
+        "endChar": 40
+      },
+      "revId": "aba9cff181305be0e538d00a4f098f1a2b8a027c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f015e164_b10f55f8",
+        "filename": "appengine/findit/model/flake/master_flake_analysis.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 286,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-06-05T23:46:34Z",
+      "side": 1,
+      "message": "Same as above, unnecessary statement.",
+      "range": {
+        "startLine": 285,
+        "startChar": 4,
+        "endLine": 286,
+        "endChar": 12
+      },
+      "revId": "aba9cff181305be0e538d00a4f098f1a2b8a027c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3635b6ff_c7fca440",
+        "filename": "appengine/findit/model/flake/test/master_flake_analysis_test.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-06-05T23:46:34Z",
+      "side": 1,
+      "message": "Just add a create method to the DataPoint class.",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 32,
+        "endChar": 19
+      },
+      "revId": "aba9cff181305be0e538d00a4f098f1a2b8a027c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ad45f34e_bebad39e",
+        "filename": "appengine/findit/waterfall/flake/recursive_flake_pipeline.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 540,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-06-05T23:46:34Z",
+      "side": 1,
+      "message": "Nice job stepping up and adding comments here!",
+      "range": {
+        "startLine": 530,
+        "startChar": 0,
+        "endLine": 540,
+        "endChar": 5
+      },
+      "revId": "aba9cff181305be0e538d00a4f098f1a2b8a027c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
