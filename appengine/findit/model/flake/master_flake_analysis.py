@@ -214,6 +214,85 @@ class MasterFlakeAnalysis(
     self.last_attempted_swarming_task_id = None
     self.last_attempted_revision = None
 
+  def GetCommitPositionOfBuild(self, build_number):
+    """Gets the commit position of a build in self.data_points if available.
+
+      Searches self.data_points for the data point with the corresponding build
+      number and returns its commit position if found, else None.
+
+    Args:
+      build_number (int): The build number to find the matching data point.
+
+    Returns:
+      The commit position of the data point with the matching build number.
+    """
+    if not self.data_points:
+      return None
+
+    for data_point in self.data_points:
+      if data_point.build_number == build_number:
+        return data_point.commit_position
+    return None
+
+  def GetDataPointsWithinBuildNumberRange(
+      self, lower_bound_build_number, upper_bound_build_number):
+    """Filters data_points by lower and upper bound build numbers.
+
+      All data points within the build number range will be returned, including
+      data points created by try jobs.
+
+    Args:
+      data_points (list): A list of DataPoint objects.
+      lower_bound_build_number (int): The earlist build number a data point can
+          have not to be filtered out. If None is passed, defaults to 0.
+      upper_bound_commit_position (int): The latest commit position a data point
+          can have not to be filtered out. If none is passed, defaults to
+          infinity.
+
+    Returns:
+      A list of DataPoins filtered by the input commit positions.
+    """
+    if not self.data_points:
+      return []
+
+    lower_bound = self.GetCommitPositionOfBuild(
+        lower_bound_build_number) or 0
+    upper_bound = self.GetCommitPositionOfBuild(
+        upper_bound_build_number) or float('inf')
+
+    filtered_data_points = []
+    for data_point in self.data_points:
+      if (data_point.commit_position is not None and
+          data_point.commit_position >= lower_bound and
+          data_point.commit_position <= upper_bound):
+        filtered_data_points.append(data_point)
+
+    return filtered_data_points
+
+  def RemoveDataPointWithBuildNumber(self, build_number):
+    if not self.data_points:
+      return
+
+    new_data_points = []
+    for data_point in self.data_points:
+      if data_point.build_number == build_number:
+        continue
+      new_data_points.append(data_point)
+
+    self.data_points = new_data_points
+
+  def RemoveDataPointWithCommitPosition(self, commit_position):
+    if not self.data_points:
+      return
+
+    new_data_points = []
+    for data_point in self.data_points:
+      if data_point.commit_position == commit_position:
+        continue
+      new_data_points.append(data_point)
+
+    self.data_points = new_data_points
+
   # The original build/step/test in which a flake actually occurred.
   # A CQ trybot step has to be mapped to a Waterfall buildbot step.
   # A gtest suite.PRE_PRE_test has to be normalized to suite.test.
