@@ -151,6 +151,24 @@
       "revId": "9a876e20b977ec8ac094b505b7fc4268b560adb5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "77b5873a_9d9fdd84",
+        "filename": "appengine/findit/waterfall/flake/regression_range_analysis_pipeline.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 277,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-06-05T23:59:29Z",
+      "side": 1,
+      "message": "What I\u0027m saying is you\u0027ve located the point, so instead of looping the list again, you can remove it in place?",
+      "parentUuid": "5c5acc2b_4c0eb423",
+      "revId": "9a876e20b977ec8ac094b505b7fc4268b560adb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
