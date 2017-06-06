@@ -2,6 +2,75 @@
   "comments": [
     {
       "key": {
+        "uuid": "699e138c_65d3b755",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-06-06T22:00:22Z",
+      "side": 1,
+      "message": "Add the bug number here.",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 3
+      },
+      "revId": "6decb77be8932851a48f93044644aab7d19bac6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "44374902_612d18dc",
+        "filename": "appengine/findit/deps_graph_handle/dump.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-06-06T22:00:22Z",
+      "side": 1,
+      "message": "Missing copyright header.\n\nAlso, let\u0027s switch to https://cs.chromium.org/chromium/build/scripts/slave/ instead, because this file will be running in the recipe instead of Findit app.\n\nhttps://cs.chromium.org/chromium/build/scripts/slave/slave_utils.py has help functions to upload files to GS bucket.",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 9
+      },
+      "revId": "6decb77be8932851a48f93044644aab7d19bac6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2312f842_81870469",
+        "filename": "appengine/findit/deps_graph_handle/dump.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-06-06T22:00:22Z",
+      "side": 1,
+      "message": "It seems better to redirect the stdout to a file instead returning it here. For now, let\u0027s write to a temp file.\n\nIt seems compression is not done yet.\n\nSame for below.",
+      "range": {
+        "startLine": 23,
+        "startChar": 11,
+        "endLine": 23,
+        "endChar": 34
+      },
+      "revId": "6decb77be8932851a48f93044644aab7d19bac6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a0d8ae5a_eae57d09",
         "filename": "appengine/findit/deps_graph_handle/dump.py",
         "patchSetId": 2
@@ -39,6 +108,29 @@
       "range": {
         "startLine": 58,
         "startChar": 1,
+        "endLine": 59,
+        "endChar": 78
+      },
+      "revId": "6decb77be8932851a48f93044644aab7d19bac6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4e647b9f_5f02dd96",
+        "filename": "appengine/findit/deps_graph_handle/dump.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-06-06T22:00:22Z",
+      "side": 1,
+      "message": "pass this in as command line variables like:\n\npython dump.py --build-dir\u003d\u0027/path/to/src/out/Default\u0027 --ninja-path\u003d\u0027/path/to/ninja\u0027",
+      "range": {
+        "startLine": 57,
+        "startChar": 2,
         "endLine": 59,
         "endChar": 78
       },
