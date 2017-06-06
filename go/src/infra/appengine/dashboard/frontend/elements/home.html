@@ -1,0 +1,22 @@
+<link rel="import" href="/bower_components/app-layout/app-header/app-header.html">
+<link rel="import" href="/bower_components/app-layout/app-toolbar/app-toolbar.html">
+<link rel="import" href="/bower_components/app-layout/app-scroll-effects/effects/waterfall.html">
+<link rel="import" href="/bower_components/iron-icons/iron-icons.html">
+<link rel="import" href="/bower_components/paper-icon-button/paper-icon-button.html">
+<link rel="import" href="/bower_components/app-layout/app-drawer/app-drawer.html">
+<style is="custom-style">
+  app-header {
+  --app-header-shadow: {
+  box-shadow: inset 0px 5px 2px -3px rgba(0, 0, 0, 1);
+  };
+  }
+  app-header {
+  background-color: blue;
+  color: white;
+  }
+</style>
+<app-header effects="waterfall">
+  <app-toolbar>
+    <div main-title>Chrome Operations Status Dashboard</div>
+  </app-toolbar>
+</app-header>

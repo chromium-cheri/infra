@@ -95,6 +95,11 @@ func createServicesPageData(c context.Context, after time.Time, before time.Time
 
 }
 
+func no_dashboard(ctx *router.Context) {
+	c, w := ctx.Context, ctx.Writer
+	templates.MustRender(c, w, "pages/home.html", templates.Args{})
+}
+
 func dashboard(ctx *router.Context) {
 	c, w, r := ctx.Context, ctx.Writer, ctx.Request
 	err := r.ParseForm()
