@@ -73,6 +73,7 @@ class HotlistPeopleListTest(unittest.TestCase):
     mr.cnxn = 'fake cnxn'
     page_data = self.servlet.GatherPageData(mr)
     self.assertEqual(ezt.boolean(True), page_data['offer_membership_editing'])
+    self.assertEqual(ezt.boolean(False), page_data['offer_remove_self'])
     self.assertEqual(page_data['total_num_owners'], 1)
     self.assertEqual(page_data['newly_added_views'], [])
     self.assertEqual(len(page_data['pagination'].visible_results), 2)
@@ -82,11 +83,13 @@ class HotlistPeopleListTest(unittest.TestCase):
     mr.auth.effective_ids = {222L}
     page_data = self.servlet.GatherPageData(mr)
     self.assertEqual(ezt.boolean(False), page_data['offer_membership_editing'])
+    self.assertEqual(ezt.boolean(True), page_data['offer_remove_self'])
 
     mr.auth.user_id = 333L
     mr.auth.effective_ids = {333L}
     page_data = self.servlet.GatherPageData(mr)
     self.assertEqual(ezt.boolean(False), page_data['offer_membership_editing'])
+    self.assertEqual(ezt.boolean(False), page_data['offer_remove_self'])
 
   def testProcessFormData_Permission(self):
     """Only owner can change member of hotlist."""
