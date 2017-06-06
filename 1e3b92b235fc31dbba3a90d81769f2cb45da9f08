@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0077b5dd_946899f2",
+        "filename": "appengine/findit/waterfall/monitor_try_job_pipeline.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-06-06T18:55:19Z",
+      "side": 1,
+      "message": "nit: Any way to add a docstring to this function? it\u0027s difficult to tell what build and report look like",
+      "range": {
+        "startLine": 204,
+        "startChar": 0,
+        "endLine": 204,
+        "endChar": 37
+      },
+      "revId": "1e3b92b235fc31dbba3a90d81769f2cb45da9f08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a5176a02_f0184a1a",
+        "filename": "appengine/findit/waterfall/swarming_util.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 697,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-06-06T18:55:19Z",
+      "side": 1,
+      "message": "it looks like this url template can be moved to a private constant at the top",
+      "range": {
+        "startLine": 697,
+        "startChar": 5,
+        "endLine": 697,
+        "endChar": 6
+      },
+      "revId": "1e3b92b235fc31dbba3a90d81769f2cb45da9f08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3e83cea6_79b53b61",
+        "filename": "appengine/findit/waterfall/swarming_util.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 701,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-06-06T18:55:19Z",
+      "side": 1,
+      "message": "nit: maybe move the url crafting to a separate function",
+      "range": {
+        "startLine": 697,
+        "startChar": 2,
+        "endLine": 701,
+        "endChar": 49
+      },
+      "revId": "1e3b92b235fc31dbba3a90d81769f2cb45da9f08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b452b934_fec0c077",
+        "filename": "appengine/findit/waterfall/swarming_util.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 740,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-06-06T18:55:19Z",
+      "side": 1,
+      "message": "this is cool!",
+      "range": {
+        "startLine": 734,
+        "startChar": 2,
+        "endLine": 740,
+        "endChar": 24
+      },
+      "revId": "1e3b92b235fc31dbba3a90d81769f2cb45da9f08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ce4cf97e_b7185704",
+        "filename": "appengine/findit/waterfall/swarming_util.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 810,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-06-06T18:55:19Z",
+      "side": 1,
+      "message": "is this return necessary?",
+      "range": {
+        "startLine": 810,
+        "startChar": 4,
+        "endLine": 810,
+        "endChar": 10
+      },
+      "revId": "1e3b92b235fc31dbba3a90d81769f2cb45da9f08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
