@@ -1,4 +1,7 @@
 dispatch:
+  - url: "*/_cron/analyze/chromium.perf"
+    service: perfanalyzer
+
   - url: "*/_cron/analyze/*"
     service: analyzer
 

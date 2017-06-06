@@ -51,6 +51,7 @@ var (
 		"crbug.com",                     // Monorail as well
 		"console.developers.google.com", // Cloud storage links
 		"chromium-swarm.appspot.com",    // Swarming results
+		"isolateserver.appspot.com",     // Isolate server
 	}
 )
 
@@ -434,7 +435,7 @@ func (a *Analyzer) mergeAlertsByReason(ctx context.Context, alerts []messages.Al
 
 		mergedBF := merged.Extension.(messages.BuildFailure)
 		if len(mergedBF.Builders) > 1 {
-			logging.Errorf(ctx, "Alert shouldn't have multiple builders before merging by reason: %+v", reason)
+			logging.Errorf(ctx, "Alert shouldn't have multiple builders before merging by reason: %d", len(mergedBF.Builders))
 		}
 
 		stepsAtFault := make([]*messages.BuildStep, len(stepAlerts))
@@ -458,7 +459,7 @@ func (a *Analyzer) mergeAlertsByReason(ctx context.Context, alerts []messages.Al
 		for _, alert := range stepAlerts { // stepAlerts[1:]? already have [0] in mergedBf
 			bf := alert.Extension.(messages.BuildFailure)
 			if len(bf.Builders) > 1 {
-				logging.Errorf(ctx, "Alert shouldn't have multiple builders before merging by reason: %+v", reason)
+				logging.Errorf(ctx, "Alert shouldn't have multiple builders before merging by reason: %d", len(bf.Builders))
 			}
 			if bf.TreeCloser {
 				mergedBF.TreeCloser = true
@@ -920,7 +921,7 @@ func (a *Analyzer) stepFailureAlerts(ctx context.Context, tree string, failures 
 					StartTime: failure.Build.Times[0],
 					Time:      failure.Build.Times[0],
 					Severity:  messages.InfraFailure,
-					Key:       alertKey(failure.Master.Name(), failure.Build.BuilderName, failure.Step.Name, fmt.Sprintf("%v", failure.Step.Results[0])),
+					Key:       alertKey(failure.Master.Name(), failure.Build.BuilderName, failure.Step.Name, fmt.Sprintf("%s", failure.Step.Results[0])),
 					Extension: bf,
 				}
 

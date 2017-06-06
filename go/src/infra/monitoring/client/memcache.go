@@ -39,6 +39,10 @@ func (m *memcacheReader) Build(ctx context.Context, master *messages.MasterLocat
 		if res.Finished {
 			// FIXME: Maybe don't use json for serialization format.
 			data, err := json.Marshal(res)
+			if len(data) > 1000000 {
+				logging.Errorf(ctx, "marshaled Build object too big for memcache (%d bytes)", len(data))
+				return res, nil
+			}
 			if err != nil {
 				logging.Errorf(ctx, "failed to serialize build data, when saving to memcache: %s", err)
 				return res, nil

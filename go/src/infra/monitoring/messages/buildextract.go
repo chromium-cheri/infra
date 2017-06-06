@@ -219,7 +219,7 @@ func (s *Step) Result() (float64, error) {
 		return r, nil
 	}
 
-	return 0, fmt.Errorf("Couldn't unmarshal first step result into a float64: %v", s.Results[0])
+	return 0, fmt.Errorf("Couldn't unmarshal first step result into a float64")
 }
 
 // Files is an automatically generated type.
