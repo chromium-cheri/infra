@@ -5,6 +5,7 @@ import (
 	"net/http"
 	"sort"
 	"time"
+	"net/url"
 
 	"golang.org/x/net/context"
 
@@ -20,6 +21,7 @@ import (
 	"github.com/luci/luci-go/server/auth"
 	"github.com/luci/luci-go/server/router"
 	dmp "github.com/sergi/go-diff/diffmatchpatch"
+
 )
 
 var (
@@ -218,6 +220,45 @@ func GetMiloDiffHandler(ctx *router.Context) {
 	}
 
 	w.Write([]byte(differ.DiffPrettyHtml(diffs)))
+}
+
+func LogDiffHandler(ctx *router.Context) {
+	c, w, _ := ctx.Context, ctx.Writer, ctx.Params
+	masURL,_ := url.Parse("chromium.mac")
+	Master := &messages.MasterLocation{URL: *masURL}
+	reader:= client.GetReader(c)
+	if reader == nil {
+		transport, err := auth.GetRPCTransport(c, auth.AsSelf)
+		if err != nil {
+			errStatus(c, w, http.StatusInternalServerError, fmt.Sprintf("error getting transport: %v", err))
+			return
+		}
+		c = urlfetch.Set(c, transport)
+
+		miloReader, err := client.NewMiloReader(c, "")
+		if err != nil {
+			errStatus(c, w, http.StatusInternalServerError, fmt.Sprintf("error creating milo client: %v", err))
+			return
+		}
+		memcachingReader := client.NewMemcacheReader(miloReader)
+		c = client.WithReader(c, memcachingReader)
+	}
+	res1, err1 := client.StdioForStep(c, Master, "ios-simulator", "steps", 18014)
+	res2, err2 := client.StdioForStep(c, Master, "ios-simulator", "steps", 18015)
+	if err1 != nil || err2 != nil {
+		fmt.Fprintf(w, "!!!!!!!!!!!!!!!!")
+	}
+	log1 := ""
+	for i:=0;i<len(res1);i++ {
+		log1 += res1[i]+"\n"
+	}
+	log2 := ""
+	for i:=0;i<len(res2);i++ {
+		log2 += res2[i]+"\n"
+	}
+	differ := dmp.New()
+	diffs := differ.DiffMain(log1, log2, true)
+	w.Write([]byte("<html>"+differ.DiffPrettyHtml(diffs)+"</html>"))
 }
 
 func getAlertsForTree(c context.Context, tree string) (*AlertsJSON, error) {

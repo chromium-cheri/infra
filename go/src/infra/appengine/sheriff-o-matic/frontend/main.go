@@ -11,8 +11,11 @@ import (
 	"html/template"
 	"net/http"
 	"strings"
+	"net/url"
 
 	"infra/appengine/sheriff-o-matic/som"
+	"infra/monitoring/client"
+	"infra/monitoring/messages"
 
 	"golang.org/x/net/context"
 
@@ -25,6 +28,7 @@ import (
 	"github.com/luci/luci-go/server/auth/xsrf"
 	"github.com/luci/luci-go/server/router"
 	"github.com/luci/luci-go/server/settings"
+	"github.com/luci/gae/service/urlfetch"
 )
 
 const (
@@ -170,6 +174,51 @@ func getXSRFToken(ctx *router.Context) {
 	w.Write(txt)
 }
 
+func GetLogDiffHandler(ctx *router.Context) {
+	c, w, _ := ctx.Context, ctx.Writer, ctx.Params
+	logDiffPage := template.Must(template.ParseFiles("elements/som-log-diff/som-log-diff.html"))
+	masURL,_ := url.Parse("chromium.mac")
+	Master := &messages.MasterLocation{URL: *masURL}
+	reader:= client.GetReader(c)
+	if reader == nil {
+		transport, err := auth.GetRPCTransport(c, auth.AsSelf)
+		if err != nil {
+			errStatus(c, w, http.StatusInternalServerError, fmt.Sprintf("error getting transport: %v", err))
+			return
+		}
+		c = urlfetch.Set(c, transport)
+
+		miloReader, err := client.NewMiloReader(c, "")
+		if err != nil {
+			errStatus(c, w, http.StatusInternalServerError, fmt.Sprintf("error creating milo client: %v", err))
+			return
+		}
+		memcachingReader := client.NewMemcacheReader(miloReader)
+		c = client.WithReader(c, memcachingReader)
+	}
+	res1, err1 := client.StdioForStep(c, Master, "ios-simulator", "steps", 18014)
+	res2, err2 := client.StdioForStep(c, Master, "ios-simulator", "steps", 18015)
+	if err1 != nil || err2 != nil {
+		fmt.Fprintf(w, "!!!!!!!!!!!!!!!!")
+	}
+	log1 := ""
+	for i:=0;i<len(res1);i++ {
+		log1 += res1[i]+"\n"
+	}
+	log2 := ""
+	for i:=0;i<len(res2);i++ {
+		log2 += res2[i]+"\n"
+	}
+	data := map[string]interface{}{
+		"log1": log1,
+		"log2": log2,
+	}
+	err := logDiffPage.Execute(w, data)
+	if err != nil {
+		logging.Errorf(c, "while rendering logDiff: %s", err)
+	}
+}
+
 //// Routes.
 func init() {
 
@@ -199,6 +248,7 @@ func init() {
 	r.GET("/api/v1/testexpectations", basemw, som.GetLayoutTestsHandler)
 	r.GET("/logos/:tree", protected, som.GetTreeLogoHandler)
 	r.GET("/alertdiff/:tree", protected, som.GetMiloDiffHandler)
+	r.GET("/logdiff/:tree", protected, GetLogDiffHandler)
 
 	// Non-public endpoints.
 	r.GET("/_cron/refresh/bugqueue/:label", basemw, som.RefreshBugQueueHandler)
@@ -224,6 +274,7 @@ func init() {
 	http.DefaultServeMux.Handle("/logos/", r)
 	http.DefaultServeMux.Handle("/alerts", r)
 	http.DefaultServeMux.Handle("/alertdiff/", r)
+	http.DefaultServeMux.Handle("/logdiff/",r)
 
 	http.DefaultServeMux.Handle("/", rootRouter)
 }
