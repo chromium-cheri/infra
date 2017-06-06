@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a0d8ae5a_eae57d09",
+        "filename": "appengine/findit/deps_graph_handle/dump.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-06-06T21:55:56Z",
+      "side": 1,
+      "message": "def main(_argv\u003d()):\n# Preceding the param with underscore is the convention for unused params.",
+      "range": {
+        "startLine": 56,
+        "startChar": 0,
+        "endLine": 57,
+        "endChar": 21
+      },
+      "revId": "6decb77be8932851a48f93044644aab7d19bac6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "681f2d2d_42f9be82",
+        "filename": "appengine/findit/deps_graph_handle/dump.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-06-06T21:55:56Z",
+      "side": 1,
+      "message": "Maybe derive these paths from env variables so that the script works for anyone.",
+      "range": {
+        "startLine": 58,
+        "startChar": 1,
+        "endLine": 59,
+        "endChar": 78
+      },
+      "revId": "6decb77be8932851a48f93044644aab7d19bac6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
