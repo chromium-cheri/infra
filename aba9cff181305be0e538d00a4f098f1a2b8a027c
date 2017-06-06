@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "6da768ff_fb6add4a",
+        "filename": "appengine/findit/model/flake/master_flake_analysis.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-06-06T01:15:25Z",
+      "side": 1,
+      "message": "good catch, the original concern was in case self.data_points \u003d\u003d None for whatever reason but that doesn\u0027t seem to be possible with even an empty LocalStructuredProperty",
+      "parentUuid": "332b4c44_c4c973e4",
+      "range": {
+        "startLine": 229,
+        "startChar": 3,
+        "endLine": 231,
+        "endChar": 0
+      },
+      "revId": "aba9cff181305be0e538d00a4f098f1a2b8a027c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "87f3ce71_5951d659",
         "filename": "appengine/findit/model/flake/master_flake_analysis.py",
         "patchSetId": 2
@@ -45,6 +69,30 @@
       "revId": "aba9cff181305be0e538d00a4f098f1a2b8a027c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3f340eeb_198ed9c7",
+        "filename": "appengine/findit/model/flake/master_flake_analysis.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 257,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-06-06T01:15:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "87f3ce71_5951d659",
+      "range": {
+        "startLine": 255,
+        "startChar": 4,
+        "endLine": 257,
+        "endChar": 0
+      },
+      "revId": "aba9cff181305be0e538d00a4f098f1a2b8a027c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "ef4d6b35_9854c293",
+        "filename": "appengine/findit/model/flake/master_flake_analysis.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 268,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-06-06T01:15:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9397145c_31d30d29",
+      "range": {
+        "startLine": 263,
+        "startChar": 4,
+        "endLine": 268,
+        "endChar": 47
+      },
+      "revId": "aba9cff181305be0e538d00a4f098f1a2b8a027c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6b2ff2e1_d204392a",
         "filename": "appengine/findit/model/flake/master_flake_analysis.py",
         "patchSetId": 2
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "9e7953b6_91f4b9f2",
+        "filename": "appengine/findit/model/flake/master_flake_analysis.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 274,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-06-06T01:15:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6b2ff2e1_d204392a",
+      "range": {
+        "startLine": 273,
+        "startChar": 4,
+        "endLine": 274,
+        "endChar": 12
+      },
+      "revId": "aba9cff181305be0e538d00a4f098f1a2b8a027c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ce860d72_d7b4b0f4",
         "filename": "appengine/findit/model/flake/master_flake_analysis.py",
         "patchSetId": 2
@@ -105,6 +201,30 @@
       "writtenOn": "2017-06-05T23:46:34Z",
       "side": 1,
       "message": "Use filter here!\nhttps://docs.python.org/2/library/functions.html#filter",
+      "range": {
+        "startLine": 276,
+        "startChar": 4,
+        "endLine": 280,
+        "endChar": 40
+      },
+      "revId": "aba9cff181305be0e538d00a4f098f1a2b8a027c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2c4d7dc4_acf1c058",
+        "filename": "appengine/findit/model/flake/master_flake_analysis.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-06-06T01:15:25Z",
+      "side": 1,
+      "message": "nice! this makes it a 1-liner",
+      "parentUuid": "ce860d72_d7b4b0f4",
       "range": {
         "startLine": 276,
         "startChar": 4,
@@ -140,6 +260,30 @@
     },
     {
       "key": {
+        "uuid": "77ad256c_6b0cee5c",
+        "filename": "appengine/findit/model/flake/master_flake_analysis.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 286,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-06-06T01:15:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f015e164_b10f55f8",
+      "range": {
+        "startLine": 285,
+        "startChar": 4,
+        "endLine": 286,
+        "endChar": 12
+      },
+      "revId": "aba9cff181305be0e538d00a4f098f1a2b8a027c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3635b6ff_c7fca440",
         "filename": "appengine/findit/model/flake/test/master_flake_analysis_test.py",
         "patchSetId": 2
@@ -163,6 +307,30 @@
     },
     {
       "key": {
+        "uuid": "fc793c9b_86b90aa0",
+        "filename": "appengine/findit/model/flake/test/master_flake_analysis_test.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-06-06T01:15:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3635b6ff_c7fca440",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 32,
+        "endChar": 19
+      },
+      "revId": "aba9cff181305be0e538d00a4f098f1a2b8a027c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ad45f34e_bebad39e",
         "filename": "appengine/findit/waterfall/flake/recursive_flake_pipeline.py",
         "patchSetId": 2
@@ -174,6 +342,30 @@
       "writtenOn": "2017-06-05T23:46:34Z",
       "side": 1,
       "message": "Nice job stepping up and adding comments here!",
+      "range": {
+        "startLine": 530,
+        "startChar": 0,
+        "endLine": 540,
+        "endChar": 5
+      },
+      "revId": "aba9cff181305be0e538d00a4f098f1a2b8a027c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "283d7ce1_22ec9f58",
+        "filename": "appengine/findit/waterfall/flake/recursive_flake_pipeline.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 540,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-06-06T01:15:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ad45f34e_bebad39e",
       "range": {
         "startLine": 530,
         "startChar": 0,
