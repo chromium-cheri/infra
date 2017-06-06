@@ -1,0 +1,188 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a94dfed5_17cb4c58",
+        "filename": "appengine/findit/handlers/flake/check_flake.py",
+        "patchSetId": 15
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-06-06T18:52:57Z",
+      "side": 1,
+      "message": "I like all the refactoring here, many thanks!",
+      "range": {
+        "startLine": 237,
+        "startChar": 6,
+        "endLine": 237,
+        "endChar": 37
+      },
+      "revId": "8f40270bd95bf6fc436fe50d54d5ace2be2ddcb6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e9d9469d_b6ea3635",
+        "filename": "appengine/findit/handlers/flake/check_flake.py",
+        "patchSetId": 15
+      },
+      "lineNbr": 288,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-06-06T18:52:57Z",
+      "side": 1,
+      "message": "It seems better to merge the reset for rerun into flake_analysis_service.ScheduleAnalysisForFlake, because code there deal with all the tricks to update/merge data when a new analysis is needed.\n\nWhat do you guys think about it? Let\u0027s discuss before rework.",
+      "range": {
+        "startLine": 287,
+        "startChar": 4,
+        "endLine": 288,
+        "endChar": 19
+      },
+      "revId": "8f40270bd95bf6fc436fe50d54d5ace2be2ddcb6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a9bfe5d6_53d4d9a1",
+        "filename": "appengine/findit/handlers/flake/check_flake.py",
+        "patchSetId": 15
+      },
+      "lineNbr": 305,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-06-06T18:52:57Z",
+      "side": 1,
+      "message": "Keep in mind that the code here will conflict with my CL https://chromium-review.googlesource.com/c/520463/\n\nIf this CL lands first, I will rebase and fix test accordingly.",
+      "range": {
+        "startLine": 300,
+        "startChar": 8,
+        "endLine": 305,
+        "endChar": 43
+      },
+      "revId": "8f40270bd95bf6fc436fe50d54d5ace2be2ddcb6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fd717ff3_9eff5f37",
+        "filename": "appengine/findit/handlers/flake/check_flake.py",
+        "patchSetId": 15
+      },
+      "lineNbr": 341,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-06-06T18:52:57Z",
+      "side": 1,
+      "message": "Let\u0027s try to get this away by adding a unit test.",
+      "range": {
+        "startLine": 341,
+        "startChar": 46,
+        "endLine": 341,
+        "endChar": 66
+      },
+      "revId": "8f40270bd95bf6fc436fe50d54d5ace2be2ddcb6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d124e6d4_c96c7e82",
+        "filename": "appengine/findit/templates/flake/result.html",
+        "patchSetId": 15
+      },
+      "lineNbr": 470,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-06-06T18:52:57Z",
+      "side": 1,
+      "message": "make it a POST. Default is GET IIRC.",
+      "range": {
+        "startLine": 470,
+        "startChar": 10,
+        "endLine": 470,
+        "endChar": 35
+      },
+      "revId": "8f40270bd95bf6fc436fe50d54d5ace2be2ddcb6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cbb2131f_8a62ecad",
+        "filename": "appengine/findit/templates/flake/result.html",
+        "patchSetId": 15
+      },
+      "lineNbr": 474,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-06-06T18:52:57Z",
+      "side": 1,
+      "message": "Add the XSRF token here.",
+      "range": {
+        "startLine": 474,
+        "startChar": 6,
+        "endLine": 474,
+        "endChar": 52
+      },
+      "revId": "8f40270bd95bf6fc436fe50d54d5ace2be2ddcb6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4a7cf86d_576ce65d",
+        "filename": "appengine/findit/waterfall/flake/flake_analysis_service.py",
+        "patchSetId": 15
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-06-06T18:52:57Z",
+      "side": 1,
+      "message": "make it simpler by:\n\nif (not condition1 or\n    (conditions) or\n    condition3):\n  # code here.",
+      "range": {
+        "startLine": 142,
+        "startChar": 29,
+        "endLine": 144,
+        "endChar": 37
+      },
+      "revId": "8f40270bd95bf6fc436fe50d54d5ace2be2ddcb6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cadf7daa_073e5fc2",
+        "filename": "appengine/findit/waterfall/flake/flake_analysis_service.py",
+        "patchSetId": 15
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-06-06T18:52:57Z",
+      "side": 1,
+      "message": "This needs updating for the rerun?",
+      "range": {
+        "startLine": 145,
+        "startChar": 4,
+        "endLine": 146,
+        "endChar": 48
+      },
+      "revId": "8f40270bd95bf6fc436fe50d54d5ace2be2ddcb6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
