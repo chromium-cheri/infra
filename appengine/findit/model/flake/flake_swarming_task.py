@@ -22,6 +22,22 @@ class FlakeSwarmingTaskData(ndb.Model):
   number_of_iterations = ndb.IntegerProperty(indexed=False)
   number_of_passes = ndb.IntegerProperty(indexed=False)
 
+  def Reset(self):
+    """Reset the task data.
+
+    Reset this task's data. Note this won't be written to the database. You
+    must call .Save() or .put() for the changes to take effect.
+    """
+    self.task_id = None
+    self.status = None
+    self.error = None
+    self.created_time = None
+    self.started_time = None
+    self.completed_time = None
+    self.cache_hit = None
+    self.number_of_iterations = None
+    self.number_of_passes = None
+
 
 class FlakeSwarmingTask(BaseSwarmingTask, BaseBuildModel):
   """Represents a swarming task for a step w/candidate flaky tests.
