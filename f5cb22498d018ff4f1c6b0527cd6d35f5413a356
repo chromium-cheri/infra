@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fb4dbe10_629d81e0",
+        "filename": "appengine/findit/model/flake/master_flake_analysis.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-06-06T18:48:09Z",
+      "side": 1,
+      "message": "You can use filter or next here! Optional, this looks ok to me. This could be a one-liner.",
+      "range": {
+        "startLine": 249,
+        "startChar": 4,
+        "endLine": 252,
+        "endChar": 15
+      },
+      "revId": "f5cb22498d018ff4f1c6b0527cd6d35f5413a356",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
