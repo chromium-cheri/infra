@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "355f115f_31a6a22c",
+        "filename": "appengine/findit/model/flake/master_flake_analysis.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-06-06T20:45:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c3ba0e11_97c812cb",
+      "range": {
+        "startLine": 74,
+        "startChar": 28,
+        "endLine": 74,
+        "endChar": 60
+      },
+      "revId": "f5cb22498d018ff4f1c6b0527cd6d35f5413a356",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "39b926b9_1ead79d9",
         "filename": "appengine/findit/model/flake/master_flake_analysis.py",
         "patchSetId": 3
@@ -36,6 +60,30 @@
       "writtenOn": "2017-06-06T19:04:05Z",
       "side": 1,
       "message": "What if the data point is from try-job instead of from Swarming rerun with build artifacts from Waterfall?",
+      "range": {
+        "startLine": 250,
+        "startChar": 9,
+        "endLine": 250,
+        "endChar": 49
+      },
+      "revId": "f5cb22498d018ff4f1c6b0527cd6d35f5413a356",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e6cdc1bb_31a23025",
+        "filename": "appengine/findit/model/flake/master_flake_analysis.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-06-06T20:45:07Z",
+      "side": 1,
+      "message": "try job data points\u0027 build numbers are None. To be safe I\u0027ll add a check that data_point.try_job_url is also None to be sure, but this shouldn\u0027t be necessary.",
+      "parentUuid": "39b926b9_1ead79d9",
       "range": {
         "startLine": 250,
         "startChar": 9,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "5f189f56_f2f18ce3",
+        "filename": "appengine/findit/model/flake/master_flake_analysis.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-06-06T20:45:07Z",
+      "side": 1,
+      "message": "For now I\u0027ll keep this as-is though since filter will return a list (of size 1 assuming data_points is formatted correctly, e.g. no existing duplicates) and then get list[0].commit_position if it exists or return None. If there were more than one though the filter route definitely looks like it would give a cleaner solution.",
+      "parentUuid": "fb4dbe10_629d81e0",
+      "range": {
+        "startLine": 249,
+        "startChar": 4,
+        "endLine": 252,
+        "endChar": 15
+      },
+      "revId": "f5cb22498d018ff4f1c6b0527cd6d35f5413a356",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b224744b_d4f30598",
         "filename": "appengine/findit/waterfall/flake/regression_range_analysis_pipeline.py",
         "patchSetId": 3
@@ -91,6 +163,30 @@
       "revId": "f5cb22498d018ff4f1c6b0527cd6d35f5413a356",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b729ba67_32c4c797",
+        "filename": "appengine/findit/waterfall/flake/regression_range_analysis_pipeline.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-06-06T20:45:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b224744b_d4f30598",
+      "range": {
+        "startLine": 280,
+        "startChar": 17,
+        "endLine": 280,
+        "endChar": 38
+      },
+      "revId": "f5cb22498d018ff4f1c6b0527cd6d35f5413a356",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

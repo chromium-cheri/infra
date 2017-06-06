@@ -223,6 +223,24 @@
       "revId": "9a876e20b977ec8ac094b505b7fc4268b560adb5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b93d3dc0_912a9f7c",
+        "filename": "appengine/findit/waterfall/flake/regression_range_analysis_pipeline.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 277,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-06-06T20:45:07Z",
+      "side": 1,
+      "message": "Per discussion we will keep this as-is, for now by getting the points in range and checking if they\u0027re stable or have sufficient iterations and removing accordingly makes the code a bit easier to follow, but good to keep in mind.",
+      "parentUuid": "0bc6b8de_33e0e76a",
+      "revId": "9a876e20b977ec8ac094b505b7fc4268b560adb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
