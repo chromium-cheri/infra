@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0cdf4573_4305d9bd",
+        "filename": "appengine/monorail/features/hotlistpeople.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2017-06-06T02:03:46Z",
+      "side": 1,
+      "message": "Style nit: Please combine this with the previous line.",
+      "revId": "4bef5dd7315cbf9cb745a5f267af261206a60929",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a0ad03ea_98913b7e",
+        "filename": "appengine/monorail/features/hotlistpeople.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2017-06-06T02:03:46Z",
+      "side": 1,
+      "message": "Style nit: Please add a one-line docstring.",
+      "revId": "4bef5dd7315cbf9cb745a5f267af261206a60929",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "810a5a39_6d7be401",
+        "filename": "appengine/monorail/static/js/hotlists/edit-hotlist.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2017-06-06T02:03:46Z",
+      "side": 1,
+      "message": "Style: please add spaces around \u003d.",
+      "revId": "4bef5dd7315cbf9cb745a5f267af261206a60929",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
