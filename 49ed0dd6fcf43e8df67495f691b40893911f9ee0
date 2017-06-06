@@ -1,0 +1,326 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f30cc260_44612830",
+        "filename": "go/src/infra/appengine/luci-migration/analysis/compare.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2017-06-06T15:11:12Z",
+      "side": 1,
+      "message": "2 is enough :)",
+      "range": {
+        "startLine": 1,
+        "startChar": 2,
+        "endLine": 1,
+        "endChar": 3
+      },
+      "revId": "49ed0dd6fcf43e8df67495f691b40893911f9ee0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "54ac933b_c77c1d35",
+        "filename": "go/src/infra/appengine/luci-migration/analysis/compare.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2017-06-06T15:11:12Z",
+      "side": 1,
+      "message": "pedantic nit: are you sure floating point in Golang guarantees that (x\u003e\u003d1.0 || x\u003c1.0) is true for all x \\in float values set?",
+      "range": {
+        "startLine": 92,
+        "startChar": 1,
+        "endLine": 92,
+        "endChar": 9
+      },
+      "revId": "49ed0dd6fcf43e8df67495f691b40893911f9ee0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4bec496f_949b788e",
+        "filename": "go/src/infra/appengine/luci-migration/analysis/group.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2017-06-06T15:11:12Z",
+      "side": 1,
+      "message": "nit: the same",
+      "range": {
+        "startLine": 15,
+        "startChar": 72,
+        "endLine": 15,
+        "endChar": 76
+      },
+      "revId": "49ed0dd6fcf43e8df67495f691b40893911f9ee0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4d44bc34_7b3f2a42",
+        "filename": "go/src/infra/appengine/luci-migration/analysis/group.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2017-06-06T15:11:12Z",
+      "side": 1,
+      "message": "this is confusing me as a) I actually expected here buildset b) I don\u0027t see patchset as a member of struct",
+      "range": {
+        "startLine": 17,
+        "startChar": 29,
+        "endLine": 17,
+        "endChar": 51
+      },
+      "revId": "49ed0dd6fcf43e8df67495f691b40893911f9ee0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0ebfc211_f87b1d61",
+        "filename": "go/src/infra/appengine/luci-migration/analysis/group.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2017-06-06T15:11:12Z",
+      "side": 1,
+      "message": "example value would be nice.",
+      "range": {
+        "startLine": 19,
+        "startChar": 1,
+        "endLine": 19,
+        "endChar": 22
+      },
+      "revId": "49ed0dd6fcf43e8df67495f691b40893911f9ee0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d686f086_6d73e792",
+        "filename": "go/src/infra/appengine/luci-migration/analysis/group.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2017-06-06T15:11:12Z",
+      "side": 1,
+      "message": "do you actually remember that len() returns signed int? i still keep checking every time...\nimo, reversed order isn\u0027t justified for short number of builds expected.",
+      "range": {
+        "startLine": 46,
+        "startChar": 10,
+        "endLine": 46,
+        "endChar": 14
+      },
+      "revId": "49ed0dd6fcf43e8df67495f691b40893911f9ee0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "65e50d9c_f923ab07",
+        "filename": "go/src/infra/appengine/luci-migration/analysis/group.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2017-06-06T15:11:12Z",
+      "side": 1,
+      "message": "why not return a new groupside instead? seems less error prone to me.",
+      "range": {
+        "startLine": 61,
+        "startChar": 0,
+        "endLine": 61,
+        "endChar": 30
+      },
+      "revId": "49ed0dd6fcf43e8df67495f691b40893911f9ee0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a79f3d2b_d6b46385",
+        "filename": "go/src/infra/appengine/luci-migration/analysis/group_test.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2017-06-06T15:11:12Z",
+      "side": 1,
+      "message": "side isn\u0027t defined in groups.go, perhaps it should be tested elsewhere?",
+      "range": {
+        "startLine": 20,
+        "startChar": 6,
+        "endLine": 20,
+        "endChar": 10
+      },
+      "revId": "49ed0dd6fcf43e8df67495f691b40893911f9ee0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "542876c0_fc44e29a",
+        "filename": "go/src/infra/appengine/luci-migration/bbutil/bbutil.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2017-06-06T15:11:12Z",
+      "side": 1,
+      "message": "BuildBucket?",
+      "range": {
+        "startLine": 5,
+        "startChar": 63,
+        "endLine": 5,
+        "endChar": 71
+      },
+      "revId": "49ed0dd6fcf43e8df67495f691b40893911f9ee0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bc0681ad_fc45381d",
+        "filename": "go/src/infra/appengine/luci-migration/bbutil/bbutil.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2017-06-06T15:11:12Z",
+      "side": 1,
+      "message": "nit: i prefer \"with or without infra-failure\"",
+      "range": {
+        "startLine": 19,
+        "startChar": 44,
+        "endLine": 19,
+        "endChar": 72
+      },
+      "revId": "49ed0dd6fcf43e8df67495f691b40893911f9ee0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "41aabd37_47b0066c",
+        "filename": "go/src/infra/appengine/luci-migration/bbutil/bbutil.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2017-06-06T15:11:12Z",
+      "side": 1,
+      "message": "remove",
+      "range": {
+        "startLine": 30,
+        "startChar": 51,
+        "endLine": 30,
+        "endChar": 54
+      },
+      "revId": "49ed0dd6fcf43e8df67495f691b40893911f9ee0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5f53dd15_eba51eb4",
+        "filename": "go/src/infra/appengine/luci-migration/bbutil/bbutil.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2017-06-06T15:11:12Z",
+      "side": 1,
+      "message": "becomes",
+      "range": {
+        "startLine": 30,
+        "startChar": 43,
+        "endLine": 30,
+        "endChar": 50
+      },
+      "revId": "49ed0dd6fcf43e8df67495f691b40893911f9ee0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7193a3db_a3ce9ffe",
+        "filename": "go/src/infra/appengine/luci-migration/bbutil/search.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2017-06-06T15:11:12Z",
+      "side": 1,
+      "message": "this implies that `req` must be searching with \"ORDER BY created DESC\". Worth documenting? Or is it common sense that bbucket always returns results in this way?",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 26
+      },
+      "revId": "49ed0dd6fcf43e8df67495f691b40893911f9ee0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8487bcec_8ba991a3",
+        "filename": "go/src/infra/appengine/luci-migration/config/config.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2017-06-06T15:11:12Z",
+      "side": 1,
+      "message": "searchED",
+      "range": {
+        "startLine": 19,
+        "startChar": 22,
+        "endLine": 19,
+        "endChar": 28
+      },
+      "revId": "49ed0dd6fcf43e8df67495f691b40893911f9ee0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
