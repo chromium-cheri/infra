@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8685b1ce_87bfe95e",
+        "filename": "appengine/predator/common/crash_pipeline.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 293,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-06-06T19:20:54Z",
+      "side": 1,
+      "message": "logging.exception instead? You may have a test.py script to verify first.",
+      "range": {
+        "startLine": 293,
+        "startChar": 8,
+        "endLine": 293,
+        "endChar": 45
+      },
+      "revId": "3053b3b3a080c8c88fe689eab98d78b4743a2ecf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "29836cd7_af0a38e5",
+        "filename": "appengine/predator/common/model/crash_analysis.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-06-06T19:20:54Z",
+      "side": 1,
+      "message": "Maybe add a comment for this. Or better to expand it as it is not straightforward to read.",
+      "range": {
+        "startLine": 221,
+        "startChar": 21,
+        "endLine": 222,
+        "endChar": 64
+      },
+      "revId": "3053b3b3a080c8c88fe689eab98d78b4743a2ecf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
