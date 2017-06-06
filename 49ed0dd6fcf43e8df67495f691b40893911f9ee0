@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "574a1d64_d2f19397",
+        "filename": "go/src/infra/appengine/luci-migration/analysis/compare.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-06-06T20:31:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f30cc260_44612830",
+      "range": {
+        "startLine": 1,
+        "startChar": 2,
+        "endLine": 1,
+        "endChar": 3
+      },
+      "revId": "49ed0dd6fcf43e8df67495f691b40893911f9ee0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "54ac933b_c77c1d35",
         "filename": "go/src/infra/appengine/luci-migration/analysis/compare.go",
         "patchSetId": 6
@@ -45,6 +69,30 @@
       "revId": "49ed0dd6fcf43e8df67495f691b40893911f9ee0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2dd97fec_36a7d05b",
+        "filename": "go/src/infra/appengine/luci-migration/analysis/compare.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-06-06T20:31:49Z",
+      "side": 1,
+      "message": "it does not. One such value is NAN which may happen if a float64 is divided by 0, or another NaN was a part of the formula. I\u0027ve added a check that avgBuildbotTimeSecs is not 0. Also see existing check of comp.TrustworthyGroups.\n\nIf this still happens, those %f in the panic are there to catch the actual values.",
+      "parentUuid": "54ac933b_c77c1d35",
+      "range": {
+        "startLine": 92,
+        "startChar": 1,
+        "endLine": 92,
+        "endChar": 9
+      },
+      "revId": "49ed0dd6fcf43e8df67495f691b40893911f9ee0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "8f38e4a6_393e46dc",
+        "filename": "go/src/infra/appengine/luci-migration/analysis/group.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-06-06T20:31:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4bec496f_949b788e",
+      "range": {
+        "startLine": 15,
+        "startChar": 72,
+        "endLine": 15,
+        "endChar": 76
+      },
+      "revId": "49ed0dd6fcf43e8df67495f691b40893911f9ee0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4d44bc34_7b3f2a42",
         "filename": "go/src/infra/appengine/luci-migration/analysis/group.go",
         "patchSetId": 6
@@ -91,6 +163,30 @@
       "revId": "49ed0dd6fcf43e8df67495f691b40893911f9ee0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d1eac7ce_18266ce9",
+        "filename": "go/src/infra/appengine/luci-migration/analysis/group.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-06-06T20:31:49Z",
+      "side": 1,
+      "message": "added a comment to the SetName",
+      "parentUuid": "4d44bc34_7b3f2a42",
+      "range": {
+        "startLine": 17,
+        "startChar": 29,
+        "endLine": 17,
+        "endChar": 51
+      },
+      "revId": "49ed0dd6fcf43e8df67495f691b40893911f9ee0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "7b79f78a_a1a579dd",
+        "filename": "go/src/infra/appengine/luci-migration/analysis/group.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-06-06T20:31:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0ebfc211_f87b1d61",
+      "range": {
+        "startLine": 19,
+        "startChar": 1,
+        "endLine": 19,
+        "endChar": 22
+      },
+      "revId": "49ed0dd6fcf43e8df67495f691b40893911f9ee0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d686f086_6d73e792",
         "filename": "go/src/infra/appengine/luci-migration/analysis/group.go",
         "patchSetId": 6
@@ -128,6 +248,30 @@
       "writtenOn": "2017-06-06T15:11:12Z",
       "side": 1,
       "message": "do you actually remember that len() returns signed int? i still keep checking every time...\nimo, reversed order isn\u0027t justified for short number of builds expected.",
+      "range": {
+        "startLine": 46,
+        "startChar": 10,
+        "endLine": 46,
+        "endChar": 14
+      },
+      "revId": "49ed0dd6fcf43e8df67495f691b40893911f9ee0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5e826c65_45adec85",
+        "filename": "go/src/infra/appengine/luci-migration/analysis/group.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-06-06T20:31:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d686f086_6d73e792",
       "range": {
         "startLine": 46,
         "startChar": 10,
@@ -163,6 +307,30 @@
     },
     {
       "key": {
+        "uuid": "e960824b_61f3382c",
+        "filename": "go/src/infra/appengine/luci-migration/analysis/group.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-06-06T20:31:49Z",
+      "side": 1,
+      "message": "I think in general Go programs are more conscious about memory allocations. E.g. copy() accepts a dest instead of returning a clone. There other examples as well (json.Unmarshal). Here i don\u0027t see a reason to allocate more memory. The usage of this function does need that either",
+      "parentUuid": "65e50d9c_f923ab07",
+      "range": {
+        "startLine": 61,
+        "startChar": 0,
+        "endLine": 61,
+        "endChar": 30
+      },
+      "revId": "49ed0dd6fcf43e8df67495f691b40893911f9ee0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a79f3d2b_d6b46385",
         "filename": "go/src/infra/appengine/luci-migration/analysis/group_test.go",
         "patchSetId": 6
@@ -183,6 +351,30 @@
       "revId": "49ed0dd6fcf43e8df67495f691b40893911f9ee0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ed6233cb_517ea2fc",
+        "filename": "go/src/infra/appengine/luci-migration/analysis/group_test.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-06-06T20:31:49Z",
+      "side": 1,
+      "message": "side is a helper function defined in compare_test.go. It returns a groupSide defined in group.go.\n\nI\u0027ve moved side() to this file because it groupSide is in group.go",
+      "parentUuid": "a79f3d2b_d6b46385",
+      "range": {
+        "startLine": 20,
+        "startChar": 6,
+        "endLine": 20,
+        "endChar": 10
+      },
+      "revId": "49ed0dd6fcf43e8df67495f691b40893911f9ee0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -209,6 +401,30 @@
     },
     {
       "key": {
+        "uuid": "bfe6522e_9fa0911f",
+        "filename": "go/src/infra/appengine/luci-migration/bbutil/bbutil.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-06-06T20:31:49Z",
+      "side": 1,
+      "message": "thanks :)",
+      "parentUuid": "542876c0_fc44e29a",
+      "range": {
+        "startLine": 5,
+        "startChar": 63,
+        "endLine": 5,
+        "endChar": 71
+      },
+      "revId": "49ed0dd6fcf43e8df67495f691b40893911f9ee0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bc0681ad_fc45381d",
         "filename": "go/src/infra/appengine/luci-migration/bbutil/bbutil.go",
         "patchSetId": 6
@@ -229,6 +445,30 @@
       "revId": "49ed0dd6fcf43e8df67495f691b40893911f9ee0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "480f77b0_f32ca550",
+        "filename": "go/src/infra/appengine/luci-migration/bbutil/bbutil.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-06-06T20:31:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bc0681ad_fc45381d",
+      "range": {
+        "startLine": 19,
+        "startChar": 44,
+        "endLine": 19,
+        "endChar": 72
+      },
+      "revId": "49ed0dd6fcf43e8df67495f691b40893911f9ee0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -278,6 +518,54 @@
     },
     {
       "key": {
+        "uuid": "d3956479_ce535bd4",
+        "filename": "go/src/infra/appengine/luci-migration/bbutil/bbutil.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-06-06T20:31:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "41aabd37_47b0066c",
+      "range": {
+        "startLine": 30,
+        "startChar": 51,
+        "endLine": 30,
+        "endChar": 54
+      },
+      "revId": "49ed0dd6fcf43e8df67495f691b40893911f9ee0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f8fd2469_cc6f2fcd",
+        "filename": "go/src/infra/appengine/luci-migration/bbutil/bbutil.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-06-06T20:31:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5f53dd15_eba51eb4",
+      "range": {
+        "startLine": 30,
+        "startChar": 43,
+        "endLine": 30,
+        "endChar": 50
+      },
+      "revId": "49ed0dd6fcf43e8df67495f691b40893911f9ee0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7193a3db_a3ce9ffe",
         "filename": "go/src/infra/appengine/luci-migration/bbutil/search.go",
         "patchSetId": 6
@@ -301,6 +589,30 @@
     },
     {
       "key": {
+        "uuid": "651b93c4_459a87f9",
+        "filename": "go/src/infra/appengine/luci-migration/bbutil/search.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-06-06T20:31:49Z",
+      "side": 1,
+      "message": "req cannot specify order. The order is fixed on the server side.\n\nI\u0027ve added a comment explaining order.",
+      "parentUuid": "7193a3db_a3ce9ffe",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 26
+      },
+      "revId": "49ed0dd6fcf43e8df67495f691b40893911f9ee0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8487bcec_8ba991a3",
         "filename": "go/src/infra/appengine/luci-migration/config/config.proto",
         "patchSetId": 6
@@ -321,6 +633,30 @@
       "revId": "49ed0dd6fcf43e8df67495f691b40893911f9ee0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "80a653ed_cf8cb834",
+        "filename": "go/src/infra/appengine/luci-migration/config/config.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-06-06T20:31:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8487bcec_8ba991a3",
+      "range": {
+        "startLine": 19,
+        "startChar": 22,
+        "endLine": 19,
+        "endChar": 28
+      },
+      "revId": "49ed0dd6fcf43e8df67495f691b40893911f9ee0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
