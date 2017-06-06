@@ -205,6 +205,24 @@
       "revId": "9a876e20b977ec8ac094b505b7fc4268b560adb5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0bc6b8de_33e0e76a",
+        "filename": "appengine/findit/waterfall/flake/regression_range_analysis_pipeline.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 277,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-06-06T20:08:52Z",
+      "side": 1,
+      "message": "Ah, I get where the problem is... \n\nOne possible way maybe collect all stable points and remove them all together? But that\u0027s optional.",
+      "parentUuid": "55a7615f_fbb0b4d9",
+      "revId": "9a876e20b977ec8ac094b505b7fc4268b560adb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
