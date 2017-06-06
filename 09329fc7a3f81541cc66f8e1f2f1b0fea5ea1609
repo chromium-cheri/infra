@@ -22,6 +22,30 @@
       "revId": "09329fc7a3f81541cc66f8e1f2f1b0fea5ea1609",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6e44696e_e6873d68",
+        "filename": "infra/services/service_manager/__main__.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1131920
+      },
+      "writtenOn": "2017-06-06T07:54:11Z",
+      "side": 1,
+      "message": "Oops I missed that, thanks!",
+      "parentUuid": "7931764d_75e1845a",
+      "range": {
+        "startLine": 32,
+        "startChar": 52,
+        "endLine": 32,
+        "endChar": 53
+      },
+      "revId": "09329fc7a3f81541cc66f8e1f2f1b0fea5ea1609",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
