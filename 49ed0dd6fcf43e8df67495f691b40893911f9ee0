@@ -96,6 +96,29 @@
     },
     {
       "key": {
+        "uuid": "8095b0fb_83304da5",
+        "filename": "go/src/infra/appengine/luci-migration/analysis/compare_test.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2017-06-06T20:58:32Z",
+      "side": 1,
+      "message": "here and elsewhere, 2016 (unless of course this is pending since 2016...)",
+      "range": {
+        "startLine": 1,
+        "startChar": 13,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "revId": "49ed0dd6fcf43e8df67495f691b40893911f9ee0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4bec496f_949b788e",
         "filename": "go/src/infra/appengine/luci-migration/analysis/group.go",
         "patchSetId": 6
@@ -375,6 +398,345 @@
       "revId": "49ed0dd6fcf43e8df67495f691b40893911f9ee0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6ce7d3cc_59720f50",
+        "filename": "go/src/infra/appengine/luci-migration/analysis/tryjobs.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2017-06-06T20:58:32Z",
+      "side": 1,
+      "message": "extra /",
+      "range": {
+        "startLine": 1,
+        "startChar": 2,
+        "endLine": 1,
+        "endChar": 3
+      },
+      "revId": "49ed0dd6fcf43e8df67495f691b40893911f9ee0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4f0ba588_c56f9b57",
+        "filename": "go/src/infra/appengine/luci-migration/analysis/tryjobs.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2017-06-06T20:58:32Z",
+      "side": 1,
+      "message": "oh, if this is here, perhaps use it in the analysis.go instead of 200 in Tryjobs{ ..., MaxGroups: 200, ...}?",
+      "range": {
+        "startLine": 27,
+        "startChar": 6,
+        "endLine": 27,
+        "endChar": 22
+      },
+      "revId": "49ed0dd6fcf43e8df67495f691b40893911f9ee0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2502f09a_4417f202",
+        "filename": "go/src/infra/appengine/luci-migration/analysis/tryjobs.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2017-06-06T20:58:32Z",
+      "side": 1,
+      "message": "nit: \u003c\u003d",
+      "range": {
+        "startLine": 48,
+        "startChar": 12,
+        "endLine": 48,
+        "endChar": 14
+      },
+      "revId": "49ed0dd6fcf43e8df67495f691b40893911f9ee0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8d75f67b_dfbb9d66",
+        "filename": "go/src/infra/appengine/luci-migration/analysis/tryjobs.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2017-06-06T20:58:32Z",
+      "side": 1,
+      "message": "this func is too long for :( I am not as good as you are at Golang and I don\u0027t yet see good way to refactor this without into standalone named funcs without passing gazzilion parameters to each of them, which are currently passed as closure, and even so I lean on refactoring. \nWDYT? \n\nOr would you say this is normal for our Go code and I ought to learn to grok these?",
+      "range": {
+        "startLine": 92,
+        "startChar": 0,
+        "endLine": 92,
+        "endChar": 4
+      },
+      "revId": "49ed0dd6fcf43e8df67495f691b40893911f9ee0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3a23810c_df47d64e",
+        "filename": "go/src/infra/appengine/luci-migration/analysis/tryjobs.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2017-06-06T20:58:32Z",
+      "side": 1,
+      "message": "suggestion: mention that luci builds \"are fetched latest first\" either here or in func doc",
+      "range": {
+        "startLine": 103,
+        "startChar": 20,
+        "endLine": 103,
+        "endChar": 32
+      },
+      "revId": "49ed0dd6fcf43e8df67495f691b40893911f9ee0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bc626004_1cb8b6f7",
+        "filename": "go/src/infra/appengine/luci-migration/analysis/tryjobs.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2017-06-06T20:58:32Z",
+      "side": 1,
+      "message": "why capitalized? Is it necessary for some runtime reflection magic to work?",
+      "range": {
+        "startLine": 133,
+        "startChar": 6,
+        "endLine": 133,
+        "endChar": 10
+      },
+      "revId": "49ed0dd6fcf43e8df67495f691b40893911f9ee0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ad5a8c0b_96914aa4",
+        "filename": "go/src/infra/appengine/luci-migration/analysis/tryjobs.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2017-06-06T20:58:32Z",
+      "side": 1,
+      "message": "nit: s/$/.",
+      "range": {
+        "startLine": 173,
+        "startChar": 70,
+        "endLine": 173,
+        "endChar": 0
+      },
+      "revId": "49ed0dd6fcf43e8df67495f691b40893911f9ee0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "547be366_c9e64c74",
+        "filename": "go/src/infra/appengine/luci-migration/analysis/tryjobs.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2017-06-06T20:58:32Z",
+      "side": 1,
+      "message": "tired tandrii@: assuming GC for works equally well for small obj, IMO this premature optimization obscuring already looongish code and requiring a comment and making forward assumption on number of retries without adding measurable value (I guestimate).",
+      "range": {
+        "startLine": 173,
+        "startChar": 4,
+        "endLine": 174,
+        "endChar": 37
+      },
+      "revId": "49ed0dd6fcf43e8df67495f691b40893911f9ee0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6b5ad46f_81800052",
+        "filename": "go/src/infra/appengine/luci-migration/analysis/tryjobs.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2017-06-06T20:58:32Z",
+      "side": 1,
+      "message": "Oh, so this is usage for reverse (also below for LUCI build). Since they are both here and both during construction of Items, why have `reverse` part of the `groupside` instead of standalone func?",
+      "range": {
+        "startLine": 201,
+        "startChar": 6,
+        "endLine": 201,
+        "endChar": 29
+      },
+      "revId": "49ed0dd6fcf43e8df67495f691b40893911f9ee0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fbc17199_9f20db73",
+        "filename": "go/src/infra/appengine/luci-migration/analysis/tryjobs_test.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2017-06-06T20:58:32Z",
+      "side": 1,
+      "message": "2017?",
+      "range": {
+        "startLine": 1,
+        "startChar": 13,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "revId": "49ed0dd6fcf43e8df67495f691b40893911f9ee0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0755d808_b3680b17",
+        "filename": "go/src/infra/appengine/luci-migration/app/analysis.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2017-06-06T20:58:32Z",
+      "side": 1,
+      "message": "for myself: why are you not `errors.Annotate`-ing this err?",
+      "range": {
+        "startLine": 32,
+        "startChar": 9,
+        "endLine": 33,
+        "endChar": 2
+      },
+      "revId": "49ed0dd6fcf43e8df67495f691b40893911f9ee0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e3e1f14e_208afecc",
+        "filename": "go/src/infra/appengine/luci-migration/app/analysis.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2017-06-06T20:58:32Z",
+      "side": 1,
+      "message": "feels too small to me for 1 week or is % of builds on which LUCI is ran in single digits?",
+      "range": {
+        "startLine": 95,
+        "startChar": 24,
+        "endLine": 95,
+        "endChar": 27
+      },
+      "revId": "49ed0dd6fcf43e8df67495f691b40893911f9ee0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cf3d5ecd_f97842c5",
+        "filename": "go/src/infra/appengine/luci-migration/app/analysis.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2017-06-06T20:58:32Z",
+      "side": 1,
+      "message": "suggestion: would be great to write here that you intentionally store just latest migration details, as your https://chromium.googlesource.com/infra/infra/+/refs/changes/42/514342/6/go/src/infra/appengine/luci-migration/storage/migration.go#78 suggests\n\n(and btw, there is a typo there \"an datastore\" \u003d\u003e \"a datastore\")",
+      "revId": "49ed0dd6fcf43e8df67495f691b40893911f9ee0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "36d68637_cb62b843",
+        "filename": "go/src/infra/appengine/luci-migration/app/analysis.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2017-06-06T20:58:32Z",
+      "side": 1,
+      "message": "typo: migrationDetails",
+      "range": {
+        "startLine": 117,
+        "startChar": 2,
+        "endLine": 117,
+        "endChar": 20
+      },
+      "revId": "49ed0dd6fcf43e8df67495f691b40893911f9ee0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "31ab6043_6f25dac2",
+        "filename": "go/src/infra/appengine/luci-migration/app/analysis.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2017-06-06T20:58:32Z",
+      "side": 1,
+      "message": "nit: to the",
+      "range": {
+        "startLine": 127,
+        "startChar": 32,
+        "endLine": 127,
+        "endChar": 35
+      },
+      "revId": "49ed0dd6fcf43e8df67495f691b40893911f9ee0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     },
     {
       "key": {
