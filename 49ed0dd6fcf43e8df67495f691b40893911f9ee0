@@ -96,6 +96,30 @@
     },
     {
       "key": {
+        "uuid": "6abd8856_4460569c",
+        "filename": "go/src/infra/appengine/luci-migration/analysis/compare.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2017-06-06T21:03:38Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "2dd97fec_36a7d05b",
+      "range": {
+        "startLine": 92,
+        "startChar": 1,
+        "endLine": 92,
+        "endChar": 9
+      },
+      "revId": "49ed0dd6fcf43e8df67495f691b40893911f9ee0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8095b0fb_83304da5",
         "filename": "go/src/infra/appengine/luci-migration/analysis/compare_test.go",
         "patchSetId": 6
@@ -201,6 +225,30 @@
       "side": 1,
       "message": "added a comment to the SetName",
       "parentUuid": "4d44bc34_7b3f2a42",
+      "range": {
+        "startLine": 17,
+        "startChar": 29,
+        "endLine": 17,
+        "endChar": 51
+      },
+      "revId": "49ed0dd6fcf43e8df67495f691b40893911f9ee0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "395e7818_f70e7b29",
+        "filename": "go/src/infra/appengine/luci-migration/analysis/group.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2017-06-06T21:03:38Z",
+      "side": 1,
+      "message": "I see! Then, consider naming it BuildSet instead :)",
+      "parentUuid": "d1eac7ce_18266ce9",
       "range": {
         "startLine": 17,
         "startChar": 29,
@@ -354,6 +402,30 @@
     },
     {
       "key": {
+        "uuid": "16a9679d_08cbcf0f",
+        "filename": "go/src/infra/appengine/luci-migration/analysis/group.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2017-06-06T21:03:38Z",
+      "side": 1,
+      "message": "Fair enough about memory conscious. I\u0027ve left comment in place of usage that perhaps it should be standalone func :)",
+      "parentUuid": "e960824b_61f3382c",
+      "range": {
+        "startLine": 61,
+        "startChar": 0,
+        "endLine": 61,
+        "endChar": 30
+      },
+      "revId": "49ed0dd6fcf43e8df67495f691b40893911f9ee0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a79f3d2b_d6b46385",
         "filename": "go/src/infra/appengine/luci-migration/analysis/group_test.go",
         "patchSetId": 6
@@ -389,6 +461,30 @@
       "side": 1,
       "message": "side is a helper function defined in compare_test.go. It returns a groupSide defined in group.go.\n\nI\u0027ve moved side() to this file because it groupSide is in group.go",
       "parentUuid": "a79f3d2b_d6b46385",
+      "range": {
+        "startLine": 20,
+        "startChar": 6,
+        "endLine": 20,
+        "endChar": 10
+      },
+      "revId": "49ed0dd6fcf43e8df67495f691b40893911f9ee0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "41d36044_c8aa3d05",
+        "filename": "go/src/infra/appengine/luci-migration/analysis/group_test.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2017-06-06T21:03:38Z",
+      "side": 1,
+      "message": "ah, yeah, fair enough.",
+      "parentUuid": "ed6233cb_517ea2fc",
       "range": {
         "startLine": 20,
         "startChar": 6,
@@ -963,6 +1059,30 @@
       "side": 1,
       "message": "req cannot specify order. The order is fixed on the server side.\n\nI\u0027ve added a comment explaining order.",
       "parentUuid": "7193a3db_a3ce9ffe",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 26
+      },
+      "revId": "49ed0dd6fcf43e8df67495f691b40893911f9ee0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4feb3791_2cfac5c5",
+        "filename": "go/src/infra/appengine/luci-migration/bbutil/search.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2017-06-06T21:03:38Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "651b93c4_459a87f9",
       "range": {
         "startLine": 18,
         "startChar": 0,
