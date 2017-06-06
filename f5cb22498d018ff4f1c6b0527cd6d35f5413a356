@@ -2,6 +2,52 @@
   "comments": [
     {
       "key": {
+        "uuid": "c3ba0e11_97c812cb",
+        "filename": "appengine/findit/model/flake/master_flake_analysis.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-06-06T19:04:05Z",
+      "side": 1,
+      "message": "you may do \"blame_list or []\"",
+      "range": {
+        "startLine": 74,
+        "startChar": 28,
+        "endLine": 74,
+        "endChar": 60
+      },
+      "revId": "f5cb22498d018ff4f1c6b0527cd6d35f5413a356",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "39b926b9_1ead79d9",
+        "filename": "appengine/findit/model/flake/master_flake_analysis.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-06-06T19:04:05Z",
+      "side": 1,
+      "message": "What if the data point is from try-job instead of from Swarming rerun with build artifacts from Waterfall?",
+      "range": {
+        "startLine": 250,
+        "startChar": 9,
+        "endLine": 250,
+        "endChar": 49
+      },
+      "revId": "f5cb22498d018ff4f1c6b0527cd6d35f5413a356",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "fb4dbe10_629d81e0",
         "filename": "appengine/findit/model/flake/master_flake_analysis.py",
         "patchSetId": 3
@@ -22,6 +68,29 @@
       "revId": "f5cb22498d018ff4f1c6b0527cd6d35f5413a356",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b224744b_d4f30598",
+        "filename": "appengine/findit/waterfall/flake/regression_range_analysis_pipeline.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-06-06T19:04:05Z",
+      "side": 1,
+      "message": "add a test case instead.",
+      "range": {
+        "startLine": 280,
+        "startChar": 17,
+        "endLine": 280,
+        "endChar": 38
+      },
+      "revId": "f5cb22498d018ff4f1c6b0527cd6d35f5413a356",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
