@@ -20,6 +20,9 @@
   .key {
     padding: 10px 5px;
   }
+  .shadow {
+    box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2), 0 6px 20px 0 rgba(0, 0, 0, 0.19);
+  }
   .table-container {
     float: left;
     padding: 20px 5px;
@@ -37,7 +40,7 @@
   header {
     font-size: 1.5em;
     height: 60px;
-    padding: 10px;
+    padding: 20px;
     text-align: left;
     width: 100%;
   }
@@ -45,6 +48,10 @@
     text-align: left;
     float: left;
     width: 50%;
+  }
+  main,
+  footer {
+    padding: 25px 50px;
   }
   .refresh-message {
     color: grey;
@@ -59,6 +66,7 @@
   }
   table {
     border-collapse: collapse;
+    width: 100%;
   }
   table,
   td,
@@ -74,7 +82,7 @@
     height: 30px;
   }
   .tree-banner{
-    padding: 5px;
+    padding: 10px;
   }
   .tree-open {
     background-color: #8FDF5F;
@@ -85,9 +93,7 @@
 </style>
 <link rel="stylesheet" type="text/css" href="/static/icons.css">
 <div class="container">
-  <header>
-    Chrome Operations Status Dashboard
-  </header>
+  <header class="shadow">Chrome Operations Status Dashboard</header>
   <main>
     <div class="tree-banner js-tree">
       <p class="js-tree-status"></p>
@@ -110,7 +116,7 @@
     {{if .ChopsServices}}
       <div class="table-container">
         <p class="subtext">Covered by a Service Level Agreement</p>
-        <table>
+        <table class="shadow">
           <tr>
             <th class="current">Current Status</th>
             {{range $dates}}
@@ -137,7 +143,7 @@
     {{if .NonSLAServices}}
       <div class="table-container">
         <p class="subtext">Not covered by a Service Level Agreement</p>
-        <table>
+        <table class="shadow">
           <tr>
             <th class="current">Current Status</th>
             {{range .Dates}}
