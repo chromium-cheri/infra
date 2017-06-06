@@ -272,6 +272,30 @@
     },
     {
       "key": {
+        "uuid": "f7d73385_c11d50db",
+        "filename": "appengine/findit/handlers/flake/check_flake.py",
+        "patchSetId": 13
+      },
+      "lineNbr": 300,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-06-06T17:44:29Z",
+      "side": 1,
+      "message": "Hm looking more closely at the code I don\u0027t think data.key.delete() would work, since FlakeSwarmingTaskData is stored in localstructuredproperty for each master_flake_analysis and not it\u0027s own entity (my knowledge of this extends only as far as I don\u0027t see any FlakeSwarmingTaskData entities in datastore outside of MasterFlakeAnalysis), so you may be able to just use the existing reset method for masterflakeanalysis.\n\nAlso GetFlakeSwarmingTaskData creates a FlakeSwarmingTaskdata entity and returns it, so if data will always be true\n\nSo basically I think you can get away with not having 293-300 altogether and just call analysis.Reset() and analysis.Save() at some point before the rerun is triggered",
+      "parentUuid": "711178bb_c154c360",
+      "range": {
+        "startLine": 294,
+        "startChar": 6,
+        "endLine": 300,
+        "endChar": 23
+      },
+      "revId": "b4637ae845dc8fdd2bfd53c04b2088bf5692f3d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2bbcdb54_7cfcba61",
         "filename": "appengine/findit/handlers/flake/check_flake.py",
         "patchSetId": 13
@@ -395,6 +419,24 @@
       "side": 1,
       "message": "I didn\u0027t add this afaik. Don\u0027t want to change without author\u0027s approval. It looks like the parens are saying both are necessary to continue.",
       "parentUuid": "471f31ec_0ca08e89",
+      "revId": "b4637ae845dc8fdd2bfd53c04b2088bf5692f3d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4e36cbd7_6f890a70",
+        "filename": "appengine/findit/handlers/flake/check_flake.py",
+        "patchSetId": 13
+      },
+      "lineNbr": 360,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-06-06T17:44:29Z",
+      "side": 1,
+      "message": "ah yes you\u0027re right, sorry about that, i misread where the parenthesis were. this is fine as-is",
+      "parentUuid": "e845623a_c8987144",
       "revId": "b4637ae845dc8fdd2bfd53c04b2088bf5692f3d1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
