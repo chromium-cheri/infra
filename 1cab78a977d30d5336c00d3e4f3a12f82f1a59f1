@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7b7d403f_8bca50c1",
+        "filename": "appengine/findit/local_libs/git_checkout/local_git_repository.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1142386
+      },
+      "writtenOn": "2017-06-06T23:18:32Z",
+      "side": 1,
+      "message": "git pull is a git fetch with git merge. You probably don\u0027t need both git pull and fetch.\n(I\u0027m not familiar with codes here. So just reviewing the lines has been changed here)",
+      "revId": "1cab78a977d30d5336c00d3e4f3a12f82f1a59f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
