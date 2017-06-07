@@ -7,7 +7,10 @@ from datetime import datetime
 import unittest
 
 from libs import analysis_status
+from libs import time_util
+
 from model.flake.flake_swarming_task import FlakeSwarmingTask
+from model.flake.flake_swarming_task import FlakeSwarmingTaskData
 
 
 class FlakeSwarmingTaskTest(unittest.TestCase):
@@ -57,3 +60,21 @@ class FlakeSwarmingTaskTest(unittest.TestCase):
     task.task_id = 'task_id'
     task.Reset()
     self.assertIsNone(task.task_id)
+
+  def testResetTaskData(self):
+    flake_swarming_task_data = FlakeSwarmingTaskData()
+    flake_swarming_task_data.task_id = '1'
+    flake_swarming_task_data.created_time = time_util.GetUTCNow()
+    flake_swarming_task_data.started_time = time_util.GetUTCNow()
+    flake_swarming_task_data.completed_time = time_util.GetUTCNow()
+    flake_swarming_task_data.number_of_iterations = 1
+    flake_swarming_task_data.number_of_passes = 1
+    flake_swarming_task_data.status = 1
+    flake_swarming_task_data.Reset()
+    self.assertIsNone(flake_swarming_task_data.task_id)
+    self.assertIsNone(flake_swarming_task_data.created_time)
+    self.assertIsNone(flake_swarming_task_data.started_time)
+    self.assertIsNone(flake_swarming_task_data.completed_time)
+    self.assertIsNone(flake_swarming_task_data.number_of_iterations)
+    self.assertIsNone(flake_swarming_task_data.number_of_passes)
+    self.assertIsNone(flake_swarming_task_data.status)
