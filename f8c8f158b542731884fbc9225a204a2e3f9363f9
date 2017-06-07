@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "88fd0b16_a7e42330",
+        "filename": "packages/infra_libs/infra_libs/ts_mon/common/distribution.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2017-06-07T00:57:08Z",
+      "side": 1,
+      "message": "Because it is semantically float (as conveyed by its proto type). Setting it to \u00271.0\u0027 tells users \"it is fine to use a float here\".\n\nFloating point issues will be here anyhow, since growth_factor is already float (in all cases I know of), and _exponential_bounds returns a list of floats.",
+      "parentUuid": "80244ec5_97b28ba5",
+      "range": {
+        "startLine": 12,
+        "startChar": 68,
+        "endLine": 12,
+        "endChar": 70
+      },
+      "revId": "f8c8f158b542731884fbc9225a204a2e3f9363f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a7870336_c1f731b5",
         "filename": "packages/infra_libs/infra_libs/ts_mon/common/distribution.py",
         "patchSetId": 2
