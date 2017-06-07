@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "32eb7eb6_fd164152",
+        "filename": "go/src/infra/libs/eventtransfer/eventtransfer.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1174915
+      },
+      "writtenOn": "2017-06-07T02:49:07Z",
+      "side": 1,
+      "message": "Since you only have one \"NewX\" method in this package, and it constructs a type with the same name as the package, it can just be called \"New\", and used like:\n\neventtranser.New(...)\n\n\nHaving said that, I think \"transfer\" is a bit vague.  I think that eventupload would be a better name, in which case you probably want eventupload.NewUploader.",
+      "range": {
+        "startLine": 25,
+        "startChar": 5,
+        "endLine": 25,
+        "endChar": 21
+      },
+      "revId": "dd6283419e67779a024af1e332068d2ff7bbd850",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "71cdeb70_4b060774",
+        "filename": "go/src/infra/libs/eventtransfer/eventtransfer.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1174915
+      },
+      "writtenOn": "2017-06-07T02:49:07Z",
+      "side": 1,
+      "message": "There is a bit of unnecessary duplication in this function around constructing the StructSavers.\n\nI think that I would just do something like:\n\nvar srcs []interface{}\nif sl, ok :\u003d src.([]interface{}); ok {\n  srcs \u003d sl\n} else {\n  srcs \u003d []interface{}{src}\n}\n\nvar prepared []*bigquery.StructSaver{}\nfor _, src :\u003d range srcs {\n  ss :\u003d \u0026bigquery.StructSaver{\n    Schema:   s,\n    InsertID: generateInsertID(),\n    Struct: src,\n  }\n\n  prepared \u003d append(prepared, ss)\n}\nreturn prepared\n\nIt\u0027s only a couple of lines shorter, but it removes some duplication, and avoids the reflect package.",
+      "revId": "dd6283419e67779a024af1e332068d2ff7bbd850",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0d9792df_a340277c",
+        "filename": "go/src/infra/libs/eventtransfer/eventtransfer.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1174915
+      },
+      "writtenOn": "2017-06-07T02:49:07Z",
+      "side": 1,
+      "message": "you need to call Interface on the Value returned by Index.",
+      "revId": "dd6283419e67779a024af1e332068d2ff7bbd850",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ba63bf07_b99eac87",
+        "filename": "go/src/infra/libs/eventtransfer/eventtransfer.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1174915
+      },
+      "writtenOn": "2017-06-07T02:49:07Z",
+      "side": 1,
+      "message": "This may not be unique enough. You will be using this library from multiple processes on multiple machines, and so you may occasionally get collisions between those processes.  Also, the timestamp may not be as precise as you expect: time.Time represents times to nanosecond precision, but there\u0027s no guarantee that the underlying operating system will provide times to that degree of precision. So it\u0027s *possible* that you could get the same id from generateInsertID from two successive calls, even in the same process.\n\nIf you do get a collision, it means bigquery will silently drop records.\n\nSo, what to do? Generate insert ids like: \"\u003cunique-process-id\u003e:\u003ccounter\u003e\".  Have generateInsertID manage the counter to ensure that within the same process you are guaranteed to get unique IDS.  The counter should be protected by a mutex in case it\u0027s called from multiple goroutines.  Now the problem is reduced to generating \"unique-process-id\" -- a prefix for your insert id that is unique between processes.  I think you should be fine going with hostname:pid:timestamp\n\nWhere hostname is os.Hostname()\npid is os.Getpid()\nand timestamp is time.Now(), called once in NewEventTransfer.",
+      "range": {
+        "startLine": 94,
+        "startChar": 8,
+        "endLine": 94,
+        "endChar": 58
+      },
+      "revId": "dd6283419e67779a024af1e332068d2ff7bbd850",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
