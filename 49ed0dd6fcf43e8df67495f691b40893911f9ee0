@@ -309,6 +309,30 @@
     },
     {
       "key": {
+        "uuid": "29baf4e1_bdd8a22a",
+        "filename": "go/src/infra/appengine/luci-migration/analysis/group.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2017-06-07T20:17:59Z",
+      "side": 1,
+      "message": "I like this! I totally didn\u0027t realize this is supposed to work on non-tryservers too :)",
+      "parentUuid": "0a2ea16b_e93a1354",
+      "range": {
+        "startLine": 17,
+        "startChar": 29,
+        "endLine": 17,
+        "endChar": 51
+      },
+      "revId": "49ed0dd6fcf43e8df67495f691b40893911f9ee0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0ebfc211_f87b1d61",
         "filename": "go/src/infra/appengine/luci-migration/analysis/group.go",
         "patchSetId": 6
@@ -827,6 +851,30 @@
     },
     {
       "key": {
+        "uuid": "bf68a3bd_6b87086b",
+        "filename": "go/src/infra/appengine/luci-migration/analysis/tryjobs.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2017-06-07T20:17:59Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "d0eae60b_f90a9845",
+      "range": {
+        "startLine": 133,
+        "startChar": 6,
+        "endLine": 133,
+        "endChar": 10
+      },
+      "revId": "49ed0dd6fcf43e8df67495f691b40893911f9ee0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ad5a8c0b_96914aa4",
         "filename": "go/src/infra/appengine/luci-migration/analysis/tryjobs.go",
         "patchSetId": 6
@@ -965,6 +1013,30 @@
       "revId": "49ed0dd6fcf43e8df67495f691b40893911f9ee0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5dc96566_e846556d",
+        "filename": "go/src/infra/appengine/luci-migration/analysis/tryjobs.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2017-06-07T20:17:59Z",
+      "side": 1,
+      "message": "This is of small importance and i\u0027m not insisting on this.\n\nMy view for keeping func here was to avoid having mutating method on a groupside object which isn\u0027t supposed to be mutated once constructed in this giant function (since refactored). I think I\u0027m biased against mutable objects.\n\n\u003e the reverse functionality is generic enough\n\nSarcastic LOL! It\u0027s indeed generic enough to justify \n  template\u003cT\u003e reverse(indexable\u003cT\u003e list)\nin stdlib, preferably without defining len() on every typed slice :(",
+      "parentUuid": "b7c5b98f_72fe749f",
+      "range": {
+        "startLine": 201,
+        "startChar": 6,
+        "endLine": 201,
+        "endChar": 29
+      },
+      "revId": "49ed0dd6fcf43e8df67495f691b40893911f9ee0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
