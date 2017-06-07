@@ -7,6 +7,7 @@ package eventupload
 
 import (
 	"fmt"
+	"log"
 	"os"
 	"sync"
 	"time"
@@ -105,4 +106,86 @@ func generateInsertID(processID string) string {
 	insertID = fmt.Sprintf("%s:%d", processID, idCounter)
 	idCounter++
 	return insertID
+}
+
+// BatchUploader contains the necessary data for asynchronously sending batches
+// of event row data to BigQuery.
+type BatchUploader struct {
+	u       Uploader
+	ctx     context.Context
+	tickc   <-chan time.Time
+	stopc   chan struct{}
+	mu      sync.Mutex
+	pending []interface{}
+	wg      sync.WaitGroup
+}
+
+// NewBatchUploader constructs a new BatchUploader. Its Close method should be
+// called when it is no longer needed.
+//
+// uploadTicker controls the frequency with which batches of event row data are
+// uploaded to BigQuery. It can be constructed with time.NewTicker().
+func NewBatchUploader(ctx context.Context, u Uploader, uploadTicker <-chan time.Time) *BatchUploader {
+	bu := &BatchUploader{
+		u:     u,
+		ctx:   ctx,
+		stopc: make(chan struct{}),
+		tickc: uploadTicker,
+	}
+
+	bu.wg.Add(1)
+	go func() {
+		defer bu.wg.Done()
+		for {
+			select {
+			case <-bu.tickc:
+				bu.upload()
+			case <-bu.stopc:
+				return
+			}
+		}
+	}()
+	return bu
+}
+
+// Stage stages one or more rows for sending to BigQuery. src is expected to
+// be a struct matching the schema in Uploader, or a slice containing
+// such structs. Stage returns immediately and batches of rows will be sent to
+// BigQuery at regular intervals according to the configuration of tickc.
+func (bu *BatchUploader) Stage(src interface{}) {
+	mu.Lock()
+	defer mu.Unlock()
+	if sl, ok := src.([]interface{}); ok {
+		bu.pending = append(bu.pending, sl...)
+	} else {
+		bu.pending = append(bu.pending, src)
+	}
+}
+
+// upload streams a batch of event rows to BigQuery. Put takes care of retrying,
+// so if it returns an error there is either an issue with the data it is trying
+// to upload, or BigQuery itself is experiencing a failure. So, we don't retry.
+func (bu *BatchUploader) upload() {
+	bu.mu.Lock()
+	pending := bu.pending
+	bu.pending = nil
+	bu.mu.Unlock()
+
+	if len(pending) == 0 {
+		return
+	}
+
+	if err := bu.u.Put(bu.ctx, pending); err != nil {
+		log.Printf("eventupload: WARNING: error from Put: %s", err)
+	}
+}
+
+// Close flushes any pending event rows and releases any resources held by the
+// uploader. Close should be called when the logger is no longer needed.
+func (bu *BatchUploader) Close() {
+	close(bu.stopc)
+	bu.wg.Wait()
+
+	// Final upload.
+	bu.upload()
 }
