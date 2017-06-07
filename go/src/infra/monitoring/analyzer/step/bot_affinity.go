@@ -87,12 +87,12 @@ func botAnalyzer(ctx context.Context, failures []*messages.BuildStep) ([]message
 
 	isStepFailure := make(map[string]bool)
 	for _, failure := range failures {
-		ok, err := failure.Step.IsOK()
+		res, err := failure.Step.Result()
 		if err != nil {
 			continue
 		}
 
-		if !ok {
+		if res == messages.ResultInfraFailure {
 			isStepFailure[failure.Step.Name] = true
 		}
 	}
