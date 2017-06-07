@@ -22,6 +22,30 @@
       "revId": "f32f90de618622db9a77e4ee4826061d511022c6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2d750d96_b48f7482",
+        "filename": "go/src/infra/appengine/luci-migration/app/handlers.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-06-07T21:47:03Z",
+      "side": 1,
+      "message": "it was late. I have nothing else to say :/",
+      "parentUuid": "9db928b5_f986ad74",
+      "range": {
+        "startLine": 194,
+        "startChar": 7,
+        "endLine": 194,
+        "endChar": 51
+      },
+      "revId": "f32f90de618622db9a77e4ee4826061d511022c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
