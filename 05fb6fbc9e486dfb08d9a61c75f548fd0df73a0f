@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "627586c7_119a460f",
+        "filename": "appengine/predator/backend/handlers/update_inverted_index.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1123509
+      },
+      "writtenOn": "2017-06-07T17:47:53Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "5b119486_bbbc1268",
+      "revId": "05fb6fbc9e486dfb08d9a61c75f548fd0df73a0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9db2696f_ba65f780",
         "filename": "appengine/predator/backend/handlers/update_inverted_index.py",
         "patchSetId": 5
@@ -72,6 +90,30 @@
       "side": 1,
       "message": "I updated it to be error level.\n\nHowever, I have to catch the error, since there are some data whose stacktrace string are broken, I want to skip those data.",
       "parentUuid": "9db2696f_ba65f780",
+      "range": {
+        "startLine": 84,
+        "startChar": 18,
+        "endLine": 84,
+        "endChar": 25
+      },
+      "revId": "05fb6fbc9e486dfb08d9a61c75f548fd0df73a0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "62114075_1206fcad",
+        "filename": "appengine/predator/backend/handlers/update_inverted_index.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1123509
+      },
+      "writtenOn": "2017-06-07T17:47:53Z",
+      "side": 1,
+      "message": "Alright, I think I understand this a bit better now. If we really need to handle this case, warning does make sense, so no need to change the log level. That said, this doesn\u0027t feel like the right way to handle it, and it has the potential to hide issues unrelated to the one you\u0027re running into. Is it possible to catch the specific exception you\u0027re worried about at a lower level, or handle this invalid data in another way? If it\u0027s something that will be needed long term we should try to handle it in a more robust way.",
+      "parentUuid": "d4df3c69_6e4476ee",
       "range": {
         "startLine": 84,
         "startChar": 18,
