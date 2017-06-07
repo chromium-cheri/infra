@@ -383,7 +383,7 @@ class StacktraceBuffer(object):
 
       # Set the crash stack using signature callstack.
       for stack_index, stack_buffer in enumerate(
-          self.stacks):  # pragma: no cover.
+          self.stacks):  # pragma: no cover
         is_signature_stack, frame_index = _IsSignatureCallstack(stack_buffer)
         if is_signature_stack:
           # Filter all the stack frames before signature.
