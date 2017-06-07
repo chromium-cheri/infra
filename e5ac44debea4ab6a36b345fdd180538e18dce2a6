@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "892eb82b_225428e1",
+        "filename": "appengine/findit/handlers/flake/analyze_regression_range.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-06-07T20:14:49Z",
+      "side": 1,
+      "message": "Run gpylint to get import ordering.",
+      "range": {
+        "startLine": 5,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 36
+      },
+      "revId": "e5ac44debea4ab6a36b345fdd180538e18dce2a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0a46de75_5be9c1bc",
+        "filename": "appengine/findit/handlers/flake/analyze_regression_range.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-06-07T20:14:49Z",
+      "side": 1,
+      "message": "Not checking for isdigit, or anything like that. If it\u0027s passed a non int here it throws. Why not make the argument an int and do away with all this painful stuff?",
+      "range": {
+        "startLine": 18,
+        "startChar": 2,
+        "endLine": 22,
+        "endChar": 71
+      },
+      "revId": "e5ac44debea4ab6a36b345fdd180538e18dce2a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e8ca68b8_49405c7d",
+        "filename": "appengine/findit/handlers/flake/analyze_regression_range.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-06-07T20:14:49Z",
+      "side": 1,
+      "message": "This code can be cleaner. Why not surround in a try except block, and not bother with all these checks etc.",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 69
+      },
+      "revId": "e5ac44debea4ab6a36b345fdd180538e18dce2a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3e901da2_957edc5d",
+        "filename": "appengine/findit/handlers/flake/analyze_regression_range.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-06-07T20:14:49Z",
+      "side": 1,
+      "message": "If you\u0027re going to int() these, then have the default value be a string that can be parsed like \u00270\u0027.",
+      "range": {
+        "startLine": 51,
+        "startChar": 4,
+        "endLine": 56,
+        "endChar": 65
+      },
+      "revId": "e5ac44debea4ab6a36b345fdd180538e18dce2a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b898b77e_0936063b",
+        "filename": "appengine/findit/waterfall/flake/regression_range_analysis_pipeline.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-06-07T20:14:49Z",
+      "side": 1,
+      "message": "Run gpylint to get correct import order here.",
+      "range": {
+        "startLine": 5,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 75
+      },
+      "revId": "e5ac44debea4ab6a36b345fdd180538e18dce2a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
