@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f8b05590_9ef2d317",
+        "filename": "appengine/findit/local_libs/git_checkout/local_git_repository.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-06-07T22:35:20Z",
+      "side": 1,
+      "message": "maybe add \"(or talk to katesonia@)\" here in case someone needs your help. WDYT?",
+      "range": {
+        "startLine": 37,
+        "startChar": 12,
+        "endLine": 37,
+        "endChar": 34
+      },
+      "revId": "b5b0bb5e5f1293e330be8c366e6b166252664814",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
