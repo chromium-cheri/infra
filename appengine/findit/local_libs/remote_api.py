@@ -11,11 +11,15 @@ And you could use Remote API only when you are one of the project members.
 For detail on usage of Remote API, please refer to:
   https://cloud.google.com/appengine/docs/python/tools/remoteapi
 """
-
+import os
 import socket
+import sys
 
-from local_libs import script_util  # pylint: disable=W
-script_util.SetUpSystemPaths()
+_ROOT = os.path.join(os.path.dirname(os.path.realpath(__file__)),
+                            os.pardir)
+sys.path.insert(1, _ROOT)
+from local_libs import script_util
+script_util.SetAppEnginePaths()
 
 from google.appengine.api import urlfetch
 from google.appengine.ext.remote_api import remote_api_stub
