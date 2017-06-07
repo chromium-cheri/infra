@@ -23,13 +23,12 @@ TASK_QUEUE = None
 GIT_HASH_PATTERN = re.compile(r'^[0-9a-fA-F]{40}$')
 
 
-def SetUpSystemPaths(root_dir=None):  # pragma: no cover
-  """Sets system paths so as to import modules in findit, third_party and
-  appengine."""
+def SetAppEnginePaths(root_dir=None):
+  """Inserts appengine sdk paths of infra to system paths."""
+  # If no root directory is provided, default to findit root directory.
   root_dir = root_dir or os.path.join(
       os.path.dirname(os.path.realpath(__file__)), os.path.pardir)
-  first_party_dir = os.path.join(root_dir, 'first_party')
-  third_party_dir = os.path.join(root_dir, 'third_party')
+
   appengine_sdk_dir = os.path.join(root_dir, os.path.pardir,
                                    os.path.pardir, os.path.pardir,
                                    'google_appengine')
@@ -38,6 +37,17 @@ def SetUpSystemPaths(root_dir=None):  # pragma: no cover
 
   import dev_appserver
   dev_appserver.fix_sys_path()
+
+
+def SetUpSystemPaths(root_dir=None):  # pragma: no cover
+  """Inserts root path, first_party, third_party and appengine sdk paths."""
+  # If no root directory is provided, default to findit root directory.
+  root_dir = root_dir or os.path.join(
+      os.path.dirname(os.path.realpath(__file__)), os.path.pardir)
+  SetAppEnginePaths(root_dir)
+
+  first_party_dir = os.path.join(root_dir, 'first_party')
+  third_party_dir = os.path.join(root_dir, 'third_party')
 
   # Add Findit root dir to sys.path so that modules in Findit is available.
   if not root_dir in sys.path:
