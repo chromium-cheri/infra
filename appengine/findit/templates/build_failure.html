@@ -6,6 +6,7 @@
   <link rel="stylesheet" href="/common.css">
   <script src="/bower_components/webcomponentsjs/webcomponents-lite.min.js"></script>
   <link rel="import" href="/ui/elements/findit-app.html">
+  <link rel="import" href="/ui/elements/analysis/triage-help.html">
   {% block head %}{% endblock head %}
   <style>
     .running {
@@ -39,11 +40,12 @@
     findit.buildUrl = findit.builderUrl + '/{{build_number}}';
     findit.analysisCorrect = '{{analysis_correct}}';  // Possible values: 'None', 'True', or 'False'.
     findit.showDebugInfo = '{{show_debug_info}}' == 'True';
+    findit.xsrfToken = '{{ xsrf_token }}';
 
     {% block constant %}{% endblock constant %}
 
     function handleLogin(httpStatus) {
-      if (httpStatus == 401) {
+      if (httpStatus == 401 || httpStatus == 403) {
         var event = new CustomEvent('message', {'detail': {'predefined_code': 100}});
         document.dispatchEvent(event);
       } else {
@@ -52,7 +54,14 @@
     }
 
     function triageSuspectedCL(e) {
-      $.getJSON('/waterfall/triage-suspected-cl?format=json&cl_info=' + e.name +'&status=' + e.value + '&url=' + findit.buildUrl, function(data) {
+      var params = {
+        'format': 'json',
+        'cl_info': e.name,
+        'status': e.value,
+        'url': findit.buildUrl,
+        'xsrf_token': findit.xsrfToken,
+      };
+      $.post('/waterfall/triage-suspected-cl', params, function(data) {
         if (! data['success']) {
           alert('Failed to update datastore. Please refresh and try again.');
         } else {
@@ -66,20 +75,17 @@
     function triageHelp() {
       $('#triage-help-button').prop('disabled', true);
       $('#triage-help-running').show();
-      $.getJSON('/waterfall/help-triage?format=json&url=' + findit.buildUrl, function(data) {
+      var params = {
+        'url': findit.buildUrl,
+        'xsrf_token': findit.xsrfToken,
+        'format': 'json',
+      };
+      document.getElementById('triage-help-result').requesting = true;
+      $.post('/waterfall/help-triage', params, function(data) {
         $('#triage-help-running').hide();
         if (! jQuery.isEmptyObject(data)) {
-          var tbody = $(document.createElement('tbody'));
-          $.each(data, function(key, value) {
-            var tr = $(document.createElement('tr'));
-            tr.append($(document.createElement('td')).append($(document.createElement('a')).attr('href', value.fixed_build_url).attr('target', '_blank').text(value.fixed_build_number)));
-            tr.append($(document.createElement('td')).append($(document.createElement('a')).attr('href', value.fixed_cl_review_url).attr('target', '_blank').text(value.fixed_cl_commit_position)));
-            tr.append($(document.createElement('td')).append($(document.createElement('a')).attr('href', value.fixing_build_url).attr('target', '_blank').text(value.fixing_build_number)));
-            tr.append($(document.createElement('td')).append($(document.createElement('a')).attr('href', value.fixing_cl_review_url).attr('target', '_blank').text(value.fixing_cl_commit_position)));
-            tr.append($(document.createElement('td')).text(value.action));
-            tbody.append(tr);
-          });
-          $('#triage-help-result-table').append(tbody);
+          document.getElementById('triage-help-result').entries = data;
+          document.getElementById('triage-help-result').requesting = false;
           $('#triage-help-result-container').show();
         } else {
           $('#triage-help-no-result').show();
@@ -184,16 +190,8 @@
                 <td>{{ suspected_cl.confidence }}</td>
                 <td>
                   {% set cl_info = suspected_cl.repo_name + '/' + suspected_cl.revision %}
-                    {% if suspected_cl.status == 0 %}
-                      <input type="radio" name="{{ cl_info }}" value="0" checked="checked" onchange="triageSuspectedCL(this)">Correct &nbsp;&nbsp;
-                      <input type="radio" name="{{ cl_info }}" value="1" onchange="triageSuspectedCL(this)">Incorrect
-                    {% elif suspected_cl.status == 1 %}
-                      <input type="radio" name="{{ cl_info }}" value="0" onchange="triageSuspectedCL(this)">Correct &nbsp;&nbsp;
-                      <input type="radio" name="{{ cl_info }}" value="1" checked="checked" onchange="triageSuspectedCL(this)">Incorrect
-                    {% else %}
-                      <input type="radio" name="{{ cl_info }}" value="0" onchange="triageSuspectedCL(this)">Correct &nbsp;&nbsp;
-                      <input type="radio" name="{{ cl_info }}" value="1" onchange="triageSuspectedCL(this)">Incorrect
-                    {% endif %}
+                  <input type="radio" cl-info="{{ cl_info }}" value="0" {{'checked' if suspected_cl.status == 0 else ''}} onchange="triageSuspectedCL(this)">Correct &nbsp;&nbsp;
+                  <input type="radio" cl-info="{{ cl_info }}" value="1" {{'checked' if suspected_cl.status == 1 else ''}} onchange="triageSuspectedCL(this)">Incorrect
                 </td>
               </tr>
             {% endfor %}
@@ -214,24 +212,8 @@
       <div id="triage_help">
         <button id="triage-help-button">Triage help</button>
         <br>
-        <div id="triage-help-running" class="hidden">
-          Checking...
-        </div>
         <div id="triage-help-result-container" class="hidden">
-          <table id="triage-help-result-table">
-            <thead>
-              <tr>
-                <th width="150">Build Number</th>
-                <th width="150">Culprit/Suspect</th>
-                <th width="150">Fix Build Number</th>
-                <th width="150">Possible Fixing CL</th>
-                <th width="100">Action</th>
-              </tr>
-            </thead>
-          </table>
-        </div>
-        <div id="triage-help-no-result" class="hidden">
-          No results found.
+          <triage-help id="triage-help-result"></triage-help>
         </div>
       </div>
     {% endif %}
