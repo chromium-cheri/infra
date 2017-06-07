@@ -48,7 +48,7 @@ def _ValidateChromeCrashConfig(chrome_crash_config):
       chrome crash clients - Cracas and Fracas.
   {
     'analysis_result_pubsub_topic': (
-        'projects/google.com:findit-for-me/topics/result-for-cracas'),
+        'projects/google.com:predator-for-me/topics/result-for-cracas'),
     'platform_rename': {
       'linux': 'unix'
     },
