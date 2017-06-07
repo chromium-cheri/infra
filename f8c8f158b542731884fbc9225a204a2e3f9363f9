@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b80af07e_72efa1e2",
+        "filename": "packages/infra_libs/infra_libs/ts_mon/common/distribution.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2017-06-07T00:50:26Z",
+      "side": 1,
+      "message": "nit: make it 1.0",
+      "range": {
+        "startLine": 12,
+        "startChar": 68,
+        "endLine": 12,
+        "endChar": 70
+      },
+      "revId": "f8c8f158b542731884fbc9225a204a2e3f9363f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a7870336_c1f731b5",
+        "filename": "packages/infra_libs/infra_libs/ts_mon/common/distribution.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2017-06-07T00:50:26Z",
+      "side": 1,
+      "message": "and here",
+      "range": {
+        "startLine": 110,
+        "startChar": 74,
+        "endLine": 110,
+        "endChar": 76
+      },
+      "revId": "f8c8f158b542731884fbc9225a204a2e3f9363f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
