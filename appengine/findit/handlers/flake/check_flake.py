@@ -4,8 +4,9 @@
 
 import logging
 
-from google.appengine.api import users
-from google.appengine.ext import ndb
+
+# from google.appengine.api import users
+# from google.appengine.ext import ndb
 
 from gae_libs import token
 from gae_libs.handlers.base_handler import BaseHandler
@@ -23,6 +24,9 @@ from waterfall.flake import flake_analysis_service
 from waterfall.flake import triggering_sources
 from waterfall.trigger_base_swarming_task_pipeline import NO_TASK
 from waterfall.trigger_base_swarming_task_pipeline import NO_TASK_EXCEPTION
+
+from google.appengine.api import users
+from google.appengine.ext import ndb
 
 
 def _GetSuspectedFlakeInfo(analysis):
@@ -185,7 +189,7 @@ def _GetDurationForAnalysis(analysis):
 class CheckFlake(BaseHandler):
   PERMISSION_LEVEL = Permission.ANYONE
 
-  def _ShowInputUI(self, analysis):
+  def _ShowCustomRunOptions(self, analysis):
     # TODO(lijeffrey): Remove checks for admin and debug flag once analyze
     # manual input for a regression range is implemented.
     return (users.is_current_user_admin() and
@@ -193,14 +197,10 @@ class CheckFlake(BaseHandler):
             analysis.status != analysis_status.RUNNING and
             analysis.try_job_status != analysis_status.RUNNING)
 
-
   def _ValidateInput(self, step_name, test_name, bug_id):
     """Ensures the input is valid and generates an error otherwise.
 
     Args:
-      master_name (str): The name of the master the flaky test was found on.
-      builder_name (str): The name of the builder the flaky test was found on.
-      build_number (str): The build number the flaky test was found on.
       step_name (str): The step the flaky test was found on.
       test_name (str): The name of the flaky test.
       bug_id (str): The bug number associated with the flaky test.
@@ -218,6 +218,74 @@ class CheckFlake(BaseHandler):
       return self.CreateError('Bug id must be an int', 400)
 
     return None
+
+  @staticmethod
+  def _CreateAndScheduleFlakeAnalysis(master_name, builder_name,
+                                      build_number, step_name, test_name,
+                                      bug_id, rerun=False):
+    """Create and schedule a flake analysis.
+
+    Args:
+      master_name (string): The name of the master.
+      builder_name (string): The name of the builder.
+      build_number (int): Build number to run against.
+      step_name (string): The name of the step.
+      test_name (string): The name of the test.
+      bug_id (int): The bug id.
+      rerun (boolean): Is this analysis a rerun.
+    Returns:
+      (analysis, scheduled) analysis is the new analysis created.
+      scheduled is returned from flake analysis service.
+    """
+    user_email = auth_util.GetUserEmail()
+    is_admin = auth_util.IsCurrentUserAdmin()
+
+    request = FlakeAnalysisRequest.Create(test_name, False, bug_id)
+    request.AddBuildStep(master_name, builder_name, build_number, step_name,
+                         time_util.GetUTCNow())
+    scheduled = flake_analysis_service.ScheduleAnalysisForFlake(
+        request, user_email, is_admin, triggering_sources.FINDIT_UI, rerun)
+
+    analysis = MasterFlakeAnalysis.GetVersion(
+        master_name, builder_name, build_number, step_name, test_name)
+
+    return analysis, scheduled
+
+  @staticmethod
+  def _RerunAnalysis(analysis):
+    """Schedule a rerun of the analysis.
+
+    Args:
+      analysis (MasterFlakeAnalysis): Current analysis, will be reset.
+    Returns:
+      (analysis, error)
+    """
+    master_name = analysis.master_name
+    builder_name = analysis.builder_name
+    build_number = analysis.suspected_flake_build_number
+    step_name = analysis.step_name
+    test_name = analysis.test_name
+    bug_id = analysis.bug_id
+    analysis.Reset()
+    analysis.Save()
+    analysis, scheduled = \
+      CheckFlake._CreateAndScheduleFlakeAnalysis(master_name, builder_name,
+                                                 build_number, step_name,
+                                                 test_name, bug_id, True)
+    error = None
+    if not (analysis and scheduled):
+        # User does not have permission to trigger, nor was any previous
+        # analysis triggered to view.
+        error = {
+          'template': 'error.html',
+          'data': {
+            'error_message':
+              ('No permission to schedule an analysis for flaky test. '
+               'Please log in with your @google.com account first.'),
+          },
+          'return_code': 403,
+        }
+    return analysis, error
 
   @token.VerifyXSRFToken()
   def HandlePost(self):
@@ -239,17 +307,13 @@ class CheckFlake(BaseHandler):
 
     build_number = int(build_number)
     bug_id = int(bug_id) if bug_id else None
-    user_email = auth_util.GetUserEmail()
-    is_admin = auth_util.IsCurrentUserAdmin()
 
-    request = FlakeAnalysisRequest.Create(test_name, False, bug_id)
-    request.AddBuildStep(master_name, builder_name, build_number, step_name,
-                         time_util.GetUTCNow())
-    scheduled = flake_analysis_service.ScheduleAnalysisForFlake(
-        request, user_email, is_admin, triggering_sources.FINDIT_UI)
-
-    analysis = MasterFlakeAnalysis.GetVersion(
-        master_name, builder_name, build_number, step_name, test_name)
+    analysis, scheduled = self._CreateAndScheduleFlakeAnalysis(master_name,
+                                                           builder_name,
+                                                           build_number,
+                                                           step_name,
+                                                           test_name,
+                                                           bug_id)
 
     if not analysis:
       if scheduled is None:
@@ -298,6 +362,11 @@ class CheckFlake(BaseHandler):
         '/waterfall/flake?redirect=1&key=%s' % analysis.key.urlsafe())
 
   def HandleGet(self):
+    """Handle get request to this url.
+
+      Currently supports getting a previously run analysis, and rerunning
+      a previously run analysis.
+    """
     key = self.request.get('key')
     if not key:
       return self.CreateError('No key was provided.', 404)
@@ -306,49 +375,65 @@ class CheckFlake(BaseHandler):
     if not analysis:
       return self.CreateError('Analysis of flake is not found.', 404)
 
+    # Parse rerun parameter, and reset analysis.
+    if self.request.get('rerun', '0').strip() == '1':
+      print 'recognized parameter'
+      analysis, error = self._RerunAnalysis(analysis)
+      if error:
+        return error
+      if not analysis:
+        return {
+            'template': 'error.html',
+            'data': {
+                'error_message': 'Could not create analysis for rerun.',
+            },
+            'return_code': 400,
+        }
+
     suspected_flake = _GetSuspectedFlakeInfo(analysis)
     culprit = _GetCulpritInfo(analysis)
     build_level_number, revision_level_number = _GetNumbersOfDataPointGroups(
-        analysis.data_points)
+      analysis.data_points)
 
     data = {
-        'key': analysis.key.urlsafe(),
-        'master_name': analysis.master_name,
-        'builder_name': analysis.builder_name,
-        'build_number': analysis.build_number,
-        'step_name': analysis.step_name,
-        'test_name': analysis.test_name,
-        'pass_rates': [],
-        'analysis_status': analysis.status_description,
-        'try_job_status': analysis_status.STATUS_TO_DESCRIPTION.get(
-            analysis.try_job_status),
-        'last_attempted_swarming_task': _GetLastAttemptedSwarmingTaskDetails(
-            analysis),
-        'last_attempted_try_job': _GetLastAttemptedTryJobDetails(analysis),
-        'version_number': analysis.version_number,
-        'suspected_flake': suspected_flake,
-        'culprit': culprit,
-        'request_time': time_util.FormatDatetime(
-            analysis.request_time),
-        'build_level_number': build_level_number,
-        'revision_level_number': revision_level_number,
-        'error': analysis.error_message,
-        'iterations_to_rerun': analysis.iterations_to_rerun,
-        'show_input_ui': self._ShowInputUI(analysis)
+      'key': analysis.key.urlsafe(),
+      'master_name': analysis.master_name,
+      'builder_name': analysis.builder_name,
+      'build_number': analysis.build_number,
+      'step_name': analysis.step_name,
+      'test_name': analysis.test_name,
+      'pass_rates': [],
+      'analysis_status': analysis.status_description,
+      'try_job_status': analysis_status.STATUS_TO_DESCRIPTION.get(
+        analysis.try_job_status),
+      'last_attempted_swarming_task': _GetLastAttemptedSwarmingTaskDetails(
+        analysis),
+      'last_attempted_try_job': _GetLastAttemptedTryJobDetails(analysis),
+      'version_number': analysis.version_number,
+      'suspected_flake': suspected_flake,
+      'culprit': culprit,
+      'request_time': time_util.FormatDatetime(
+        analysis.request_time),
+      'build_level_number': build_level_number,
+      'revision_level_number': revision_level_number,
+      'error': analysis.error_message,
+      'iterations_to_rerun': analysis.iterations_to_rerun,
+      'show_input_ui': self._ShowCustomRunOptions(analysis),
+      'show_rerun_ui': self._ShowCustomRunOptions(analysis),
     }
 
     if (users.is_current_user_admin() and analysis.completed and
-        analysis.triage_history):
+          analysis.triage_history):
       data['triage_history'] = analysis.GetTriageHistory()
 
     data['pending_time'] = time_util.FormatDuration(
-        analysis.request_time,
-        analysis.start_time or time_util.GetUTCNow())
+      analysis.request_time,
+      analysis.start_time or time_util.GetUTCNow())
     data['duration'] = _GetDurationForAnalysis(analysis)
 
     data['pass_rates'] = _GetCoordinatesData(analysis)
 
     return {
-        'template': 'flake/result.html',
-        'data': data
+      'template': 'flake/result.html',
+      'data': data
     }

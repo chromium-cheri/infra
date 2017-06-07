@@ -467,6 +467,19 @@
         </table>
       </div>
     {% endif %}
+
+    <br>
+    {% if show_rerun_ui %}
+    <!-- Rerun analysis button, clears analysis and creates a new one -->
+    <!-- TODO(wylieb): remove the debug=1 here when this gets to production -->
+    <form action="/waterfall/flake">
+      <input type="hidden" name="debug" value="1" />
+      <input type="hidden" name="rerun" value="1" />
+      <input type="hidden" name="key" value="{{key}}" />
+      <input type="submit" value="Rerun Analysis" />
+    </form>
+    {% endif %}
+
     <br>
     <div>
       <b>Metadata:</b><br>
