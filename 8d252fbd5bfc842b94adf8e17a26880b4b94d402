@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "37268731_0c3ee1cc",
+        "filename": "packages/infra_libs/infra_libs/ts_mon/common/test/metrics_test.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 534,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2017-06-07T18:22:30Z",
+      "side": 1,
+      "message": "nit: assert also that data.distribution_value.exponential_buckets.scale is set to 0.1",
+      "range": {
+        "startLine": 534,
+        "startChar": 6,
+        "endLine": 534,
+        "endChar": 23
+      },
+      "revId": "8d252fbd5bfc842b94adf8e17a26880b4b94d402",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
