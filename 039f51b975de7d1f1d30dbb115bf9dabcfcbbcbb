@@ -1,0 +1,153 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f02b4ff0_a8a83141",
+        "filename": "appengine/findit/handlers/flake/check_flake.py",
+        "patchSetId": 18
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-06-07T04:34:51Z",
+      "side": 1,
+      "message": "I think it\u0027s better to keep these where they are instead of moving them down.\n\n@stgao can clarify the exact order but I think it should be built-in python libraries first, then third party, then app-specific, each alphabetized within their category? (pylint may complain about this since it expects strict alphabetization regardless of where the import is coming from but we ignore those)",
+      "range": {
+        "startLine": 8,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 38
+      },
+      "revId": "039f51b975de7d1f1d30dbb115bf9dabcfcbbcbb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "60028820_0db0c12d",
+        "filename": "appengine/findit/handlers/flake/check_flake.py",
+        "patchSetId": 18
+      },
+      "lineNbr": 271,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-06-07T04:34:51Z",
+      "side": 1,
+      "message": "nit: avoid using \\s if possible.\n\nanalysis, scheduled \u003d CheckFlake._CreateAndScheduleFlakeAnalysis(\n    master_name, build_name, ...)\n\nor if that doesn\u0027t fit in 80 chars, try\n\n(analysis,\n scheduled) \u003d CheckFlake.CreateAndSchedule...",
+      "range": {
+        "startLine": 271,
+        "startChar": 25,
+        "endLine": 271,
+        "endChar": 27
+      },
+      "revId": "039f51b975de7d1f1d30dbb115bf9dabcfcbbcbb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5c80a2d4_63e47875",
+        "filename": "appengine/findit/handlers/flake/check_flake.py",
+        "patchSetId": 18
+      },
+      "lineNbr": 287,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-06-07T04:34:51Z",
+      "side": 1,
+      "message": "too much indent?",
+      "range": {
+        "startLine": 277,
+        "startChar": 8,
+        "endLine": 287,
+        "endChar": 9
+      },
+      "revId": "039f51b975de7d1f1d30dbb115bf9dabcfcbbcbb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "16ec0424_de17f857",
+        "filename": "appengine/findit/handlers/flake/check_flake.py",
+        "patchSetId": 18
+      },
+      "lineNbr": 311,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-06-07T04:34:51Z",
+      "side": 1,
+      "message": "put master_name on a new line and all the args after in the same line,\n\ne.g.\n\n_CreateAndScheduleFlakeAnalysis(\n    master_name, builder_name, ...)",
+      "revId": "039f51b975de7d1f1d30dbb115bf9dabcfcbbcbb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "51579b21_48e32937",
+        "filename": "appengine/findit/handlers/flake/check_flake.py",
+        "patchSetId": 18
+      },
+      "lineNbr": 426,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-06-07T04:34:51Z",
+      "side": 1,
+      "message": "nit: spacing",
+      "revId": "039f51b975de7d1f1d30dbb115bf9dabcfcbbcbb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "201656c3_ba2f4d2b",
+        "filename": "appengine/findit/handlers/flake/test/check_flake_test.py",
+        "patchSetId": 18
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-06-07T04:34:51Z",
+      "side": 1,
+      "message": "nit: swap this with import users to alphabetize",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 36
+      },
+      "revId": "039f51b975de7d1f1d30dbb115bf9dabcfcbbcbb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "947abb7d_924d9576",
+        "filename": "appengine/findit/waterfall/flake/flake_analysis_service.py",
+        "patchSetId": 18
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-06-07T04:34:51Z",
+      "side": 1,
+      "message": "add this to the docstring",
+      "range": {
+        "startLine": 128,
+        "startChar": 34,
+        "endLine": 128,
+        "endChar": 45
+      },
+      "revId": "039f51b975de7d1f1d30dbb115bf9dabcfcbbcbb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
