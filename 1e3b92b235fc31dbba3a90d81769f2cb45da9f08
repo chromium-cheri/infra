@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "52cf51b8_02c1a58a",
+        "filename": "appengine/findit/waterfall/monitor_try_job_pipeline.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-06-07T00:09:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0077b5dd_946899f2",
+      "range": {
+        "startLine": 204,
+        "startChar": 0,
+        "endLine": 204,
+        "endChar": 37
+      },
+      "revId": "1e3b92b235fc31dbba3a90d81769f2cb45da9f08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a5176a02_f0184a1a",
         "filename": "appengine/findit/waterfall/swarming_util.py",
         "patchSetId": 1
@@ -45,6 +69,30 @@
       "revId": "1e3b92b235fc31dbba3a90d81769f2cb45da9f08",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "773524de_7917e3b6",
+        "filename": "appengine/findit/waterfall/swarming_util.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 697,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-06-07T00:09:26Z",
+      "side": 1,
+      "message": "I tried, PTAL (not really constants, but as private functions at the top.",
+      "parentUuid": "a5176a02_f0184a1a",
+      "range": {
+        "startLine": 697,
+        "startChar": 5,
+        "endLine": 697,
+        "endChar": 6
+      },
+      "revId": "1e3b92b235fc31dbba3a90d81769f2cb45da9f08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "6839b346_d9b9dc6c",
+        "filename": "appengine/findit/waterfall/swarming_util.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 701,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-06-07T00:09:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3e83cea6_79b53b61",
+      "range": {
+        "startLine": 697,
+        "startChar": 2,
+        "endLine": 701,
+        "endChar": 49
+      },
+      "revId": "1e3b92b235fc31dbba3a90d81769f2cb45da9f08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b452b934_fec0c077",
         "filename": "appengine/findit/waterfall/swarming_util.py",
         "patchSetId": 1
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "b4414795_b9c7a5ae",
+        "filename": "appengine/findit/waterfall/swarming_util.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 740,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-06-07T00:09:26Z",
+      "side": 1,
+      "message": "Ack :)",
+      "parentUuid": "b452b934_fec0c077",
+      "range": {
+        "startLine": 734,
+        "startChar": 2,
+        "endLine": 740,
+        "endChar": 24
+      },
+      "revId": "1e3b92b235fc31dbba3a90d81769f2cb45da9f08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ce4cf97e_b7185704",
         "filename": "appengine/findit/waterfall/swarming_util.py",
         "patchSetId": 1
@@ -105,6 +201,30 @@
       "writtenOn": "2017-06-06T18:55:19Z",
       "side": 1,
       "message": "is this return necessary?",
+      "range": {
+        "startLine": 810,
+        "startChar": 4,
+        "endLine": 810,
+        "endChar": 10
+      },
+      "revId": "1e3b92b235fc31dbba3a90d81769f2cb45da9f08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3bc65251_a9a927d1",
+        "filename": "appengine/findit/waterfall/swarming_util.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 810,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-06-07T00:09:26Z",
+      "side": 1,
+      "message": "Nope, but I rather leave it as an explicit return to show that the line preceding it is the one that actually saves the result to the tryjob.",
+      "parentUuid": "ce4cf97e_b7185704",
       "range": {
         "startLine": 810,
         "startChar": 4,
