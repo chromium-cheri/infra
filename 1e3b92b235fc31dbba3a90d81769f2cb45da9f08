@@ -96,6 +96,30 @@
     },
     {
       "key": {
+        "uuid": "5ba6efc0_d473303c",
+        "filename": "appengine/findit/waterfall/swarming_util.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 697,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-06-07T21:42:55Z",
+      "side": 1,
+      "message": "Hm it looks a bit weird in function form, but I also don\u0027t think there\u0027s any reason in particular it shouldn\u0027t be done that way? I think it\u0027s probably fine",
+      "parentUuid": "773524de_7917e3b6",
+      "range": {
+        "startLine": 697,
+        "startChar": 5,
+        "endLine": 697,
+        "endChar": 6
+      },
+      "revId": "1e3b92b235fc31dbba3a90d81769f2cb45da9f08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3e83cea6_79b53b61",
         "filename": "appengine/findit/waterfall/swarming_util.py",
         "patchSetId": 1
@@ -234,6 +258,30 @@
       "revId": "1e3b92b235fc31dbba3a90d81769f2cb45da9f08",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f2f2d071_8d8345fd",
+        "filename": "appengine/findit/waterfall/swarming_util.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 810,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-06-07T21:42:55Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "3bc65251_a9a927d1",
+      "range": {
+        "startLine": 810,
+        "startChar": 4,
+        "endLine": 810,
+        "endChar": 10
+      },
+      "revId": "1e3b92b235fc31dbba3a90d81769f2cb45da9f08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
