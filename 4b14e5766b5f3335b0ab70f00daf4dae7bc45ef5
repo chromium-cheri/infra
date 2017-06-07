@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "63e86696_23bd4596",
+        "filename": "go/src/infra/appengine/dashboard/frontend/templates/pages/dash.tmpl",
+        "patchSetId": 8
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2017-06-07T19:52:41Z",
+      "side": 1,
+      "message": "I usually put multiple selectors on the same line like so:\nmain, footer {\n\nBut it turns out I\u0027m weird(/\"wrong\")!: https://google.github.io/styleguide/htmlcssguide.html#Selector_and_Declaration_Separation",
+      "revId": "4b14e5766b5f3335b0ab70f00daf4dae7bc45ef5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
