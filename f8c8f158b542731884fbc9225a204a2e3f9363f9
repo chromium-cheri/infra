@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "80244ec5_97b28ba5",
+        "filename": "packages/infra_libs/infra_libs/ts_mon/common/distribution.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2017-06-07T00:52:01Z",
+      "side": 1,
+      "message": "Interesting. I intentionally avoided this because I don\u0027t want any floating point errors sneaking in unnecessarily, and didn\u0027t bother to do the research on whether multiplying by 1.0 can add any.\n\nWhy do you suggest 1.0?",
+      "parentUuid": "b80af07e_72efa1e2",
+      "range": {
+        "startLine": 12,
+        "startChar": 68,
+        "endLine": 12,
+        "endChar": 70
+      },
+      "revId": "f8c8f158b542731884fbc9225a204a2e3f9363f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a7870336_c1f731b5",
         "filename": "packages/infra_libs/infra_libs/ts_mon/common/distribution.py",
         "patchSetId": 2
