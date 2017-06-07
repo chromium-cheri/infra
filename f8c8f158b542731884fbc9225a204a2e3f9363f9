@@ -73,6 +73,30 @@
     },
     {
       "key": {
+        "uuid": "a8bbb2cf_9f838a2b",
+        "filename": "packages/infra_libs/infra_libs/ts_mon/common/distribution.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2017-06-07T00:57:57Z",
+      "side": 1,
+      "message": "Hmm. Unless python optimizes away \"* 1\" then I guess it is coercing this to a float in the background anyway, so I didn\u0027t gain anything.\n\nOk, agreed with you.",
+      "parentUuid": "80244ec5_97b28ba5",
+      "range": {
+        "startLine": 12,
+        "startChar": 68,
+        "endLine": 12,
+        "endChar": 70
+      },
+      "revId": "f8c8f158b542731884fbc9225a204a2e3f9363f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a7870336_c1f731b5",
         "filename": "packages/infra_libs/infra_libs/ts_mon/common/distribution.py",
         "patchSetId": 2
