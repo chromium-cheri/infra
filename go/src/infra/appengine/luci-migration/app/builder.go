@@ -19,8 +19,6 @@ import (
 	"infra/appengine/luci-migration/storage"
 )
 
-const internalAccessGroup = "luci-migration-internal-access"
-
 type builderViewModel struct {
 	Builder *storage.Builder
 
