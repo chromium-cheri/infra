@@ -246,6 +246,26 @@
         done();
       });
     });
+
+    test('_isCollapsed is computed correctly', function() {
+      element.collapseByDefault = false;
+      element.openState = '';
+      element.annotation = {'snoozed': false};
+
+      assert.equal(false, element._isCollapsed);
+
+      element.collapseByDefault = true;
+      assert.equal(true, element._isCollapsed);
+
+      element.collapseByDefault = false;
+      assert.equal(false, element._isCollapsed);
+
+      element.annotation = {'snoozed': true};
+      assert.equal(true, element._isCollapsed);
+
+      element.openState = 'opened';
+      assert.equal(false, element._isCollapsed);
+    });
   });
 })();
 </script>
