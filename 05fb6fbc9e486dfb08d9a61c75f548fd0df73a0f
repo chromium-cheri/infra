@@ -123,6 +123,30 @@
       "revId": "05fb6fbc9e486dfb08d9a61c75f548fd0df73a0f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "be2bf97b_6401c08f",
+        "filename": "appengine/predator/backend/handlers/update_inverted_index.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1136109
+      },
+      "writtenOn": "2017-06-07T19:57:39Z",
+      "side": 1,
+      "message": "I recently wrote a local script to remove those data with broken stacktrace string. so there is no need to catch this kind of exception now. \n\ndelete the except block, so if there is any issues, it will fail loudly.",
+      "parentUuid": "62114075_1206fcad",
+      "range": {
+        "startLine": 84,
+        "startChar": 18,
+        "endLine": 84,
+        "endChar": 25
+      },
+      "revId": "05fb6fbc9e486dfb08d9a61c75f548fd0df73a0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
