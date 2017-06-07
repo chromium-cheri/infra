@@ -41,6 +41,7 @@ func compare(groups []*group, minTrustworthyGroups int) *diff {
 
 	buildbotBuilds := 0
 	avgBuildbotTimeSecs := 0.0
+	avgTimeDeltaSecs := 0.0
 	for _, g := range groups {
 		if g.trustworthy() {
 			comp.TrustworthyGroups++
@@ -53,7 +54,7 @@ func compare(groups []*group, minTrustworthyGroups int) *diff {
 			}
 		}
 
-		comp.AvgTimeDelta += g.LUCI.avgDuration() - g.Buildbot.avgDuration()
+		avgTimeDeltaSecs += g.LUCI.avgDuration().Seconds() - g.Buildbot.avgDuration().Seconds()
 		buildbotBuilds += len(g.Buildbot)
 		for _, b := range g.Buildbot {
 			avgBuildbotTimeSecs += bbutil.Duration(b).Seconds()
@@ -76,7 +77,7 @@ func compare(groups []*group, minTrustworthyGroups int) *diff {
 	comp.CorrectnessConfidence = float64(comp.TrustworthyGroups) / float64(comp.TotalGroups)
 
 	avgBuildbotTimeSecs /= float64(buildbotBuilds)
-	comp.AvgTimeDelta /= time.Duration(comp.TotalGroups)
+	comp.AvgTimeDelta = time.Duration(avgTimeDeltaSecs/float64(comp.TotalGroups)) * time.Second
 	buildbotSpeed := 1.0 / avgBuildbotTimeSecs
 	luciSpeed := 1.0 / (avgBuildbotTimeSecs + comp.AvgTimeDelta.Seconds())
 	comp.Speed = luciSpeed / buildbotSpeed

@@ -62,7 +62,7 @@ func FormatTimestamp(t time.Time) int64 {
 
 // Duration returns duration from build creation to build compeltion.
 func Duration(b *buildbucket.ApiBuildMessage) time.Duration {
-	return ParseTimestamp(b.CompletedTs).Sub(ParseTimestamp(b.CreatedTs))
+	return ParseTimestamp(b.CompletedTs).Sub(ParseTimestamp(b.StartedTs))
 }
 
 // BuildSet returns the value of the "buildset" tag in b, or "" if not found.
@@ -73,6 +73,16 @@ func BuildSet(b *buildbucket.ApiBuildMessage) string {
 		}
 	}
 
+	return ""
+}
+
+// Builder returns the value of the "builder" tag in b, or "" if not found.
+func Builder(b *buildbucket.ApiBuildMessage) string {
+	for _, t := range b.Tags {
+		if k, v := ParseTag(t); k == "builder" {
+			return v
+		}
+	}
 	return ""
 }
 
