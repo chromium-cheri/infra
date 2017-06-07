@@ -45,6 +45,10 @@
         tupe: String,
         value: '',
       },
+      _bugs: {
+        type: Array,
+        computed: '_computeBugs(annotation)',
+      },
       _commentsClass: {
         type: String,
         computed: '_computeCommentsClass(_numComments)',
@@ -54,10 +58,6 @@
         computed: '_computeCssClass(annotation.snoozed)',
       },
       _duration: {type: String, computed: '_calculateDuration(tree, alert)'},
-      _hasBugs: {
-        type: Boolean,
-        computed: '_computeHasBugs(annotation.bugs)',
-      },
       _latestTime: {type: String, computed: '_formatTimestamp(alert.time)'},
       _numComments: {
         type: Number,
@@ -94,28 +94,16 @@
       collapseByDefault: Boolean,
     },
 
-    _bugLabel: function(bug) {
-      let bugId = bugLinkRegExp.exec(bug);
-
-      return !!bugId[0] ? `Bug ${bugId[0]}` : bug;
-    },
-
-    _bugSummary: function(bug, bugData) {
-      for (let i in bugData) {
-        if (bug == bugData[i].id) {
-          return bugData[i].summary;
+    _computeBugs: function(annotation) {
+      // bugData is a map with the bug ids used as keys.
+      let bugs = annotation.bugs;
+      if (!bugs) return [];
+      return bugs.map((bug) => {
+        if (bug in annotation.bugData) {
+          return annotation.bugData[bug];
         }
-      }
-      return '';
-    },
-
-    // This is for backwards compatibility with old bug data that is stored as
-    // URLs rather than ids.
-    _bugUrl: function(bug) {
-      if (bug.indexOf('http') == 0) {
-        return bug;
-      }
-      return 'https://crbug.com/' + bug;
+        return {'id': bug};
+      });
     },
 
     _calculateDuration(tree, alert) {
@@ -142,8 +130,6 @@
       this.fire('comment');
       evt.preventDefault();
     },
-
-    _computeHasBugs: function(bugs) { return !!(bugs && bugs.length > 0); },
 
     _computeCommentsClass: function(numComments) {
       if (numComments > 0) {
