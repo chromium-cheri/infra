@@ -1,0 +1,319 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3212dc58_57cdef52",
+        "filename": "appengine/findit/handlers/flake/check_flake.py",
+        "patchSetId": 19
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-06-07T23:47:08Z",
+      "side": 1,
+      "message": "nit: This were meant to be removed?",
+      "range": {
+        "startLine": 8,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 38
+      },
+      "revId": "c689c7c2bc3ca9b3bef96cb293bfbf7c6c6f2f76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a9328fe7_0b0b4f91",
+        "filename": "appengine/findit/handlers/flake/check_flake.py",
+        "patchSetId": 19
+      },
+      "lineNbr": 274,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-06-07T23:47:08Z",
+      "side": 1,
+      "message": "We try to stay away from \\\\n as much as possible, consider using a hanging indent instead:\n\n    analysis, scheduled \u003d CheckFlake._CreateAndScheduleFlakeAnalysis(\n        master_name, builder_name, build_number, step_name, test_name, bug_id,\n        True\n    )",
+      "range": {
+        "startLine": 271,
+        "startChar": 2,
+        "endLine": 274,
+        "endChar": 73
+      },
+      "revId": "c689c7c2bc3ca9b3bef96cb293bfbf7c6c6f2f76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b4e83253_29f16854",
+        "filename": "appengine/findit/handlers/flake/check_flake.py",
+        "patchSetId": 19
+      },
+      "lineNbr": 316,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-06-07T23:47:08Z",
+      "side": 1,
+      "message": "nit: Break after the opening parens?",
+      "range": {
+        "startLine": 311,
+        "startChar": 1,
+        "endLine": 316,
+        "endChar": 66
+      },
+      "revId": "c689c7c2bc3ca9b3bef96cb293bfbf7c6c6f2f76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d72c01e3_3e0d345e",
+        "filename": "appengine/findit/handlers/flake/check_flake.py",
+        "patchSetId": 19
+      },
+      "lineNbr": 380,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-06-07T23:47:08Z",
+      "side": 1,
+      "message": "nit: Leftover Debug message?",
+      "revId": "c689c7c2bc3ca9b3bef96cb293bfbf7c6c6f2f76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2a6255ec_68883bd9",
+        "filename": "appengine/findit/handlers/flake/check_flake.py",
+        "patchSetId": 19
+      },
+      "lineNbr": 422,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-06-07T23:47:08Z",
+      "side": 1,
+      "message": "4-space hanging indents, 2-space regular indents.",
+      "range": {
+        "startLine": 398,
+        "startChar": 3,
+        "endLine": 422,
+        "endChar": 60
+      },
+      "revId": "c689c7c2bc3ca9b3bef96cb293bfbf7c6c6f2f76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "403af537_8fd804af",
+        "filename": "appengine/findit/handlers/flake/check_flake.py",
+        "patchSetId": 19
+      },
+      "lineNbr": 426,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-06-07T23:47:08Z",
+      "side": 1,
+      "message": "Align with first char after opening parens in line above.",
+      "revId": "c689c7c2bc3ca9b3bef96cb293bfbf7c6c6f2f76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "217721ce_e0fbb92d",
+        "filename": "appengine/findit/handlers/flake/check_flake.py",
+        "patchSetId": 19
+      },
+      "lineNbr": 430,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-06-07T23:47:08Z",
+      "side": 1,
+      "message": "ditto",
+      "revId": "c689c7c2bc3ca9b3bef96cb293bfbf7c6c6f2f76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cc738751_ff7e4dc2",
+        "filename": "appengine/findit/handlers/flake/check_flake.py",
+        "patchSetId": 19
+      },
+      "lineNbr": 437,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-06-07T23:47:08Z",
+      "side": 1,
+      "message": "ditto",
+      "revId": "c689c7c2bc3ca9b3bef96cb293bfbf7c6c6f2f76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e63245ba_06cb1969",
+        "filename": "appengine/findit/handlers/flake/test/check_flake_test.py",
+        "patchSetId": 19
+      },
+      "lineNbr": 713,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-06-07T23:47:08Z",
+      "side": 1,
+      "message": "consider using a variable to store the datapoint if only for readability.",
+      "range": {
+        "startLine": 703,
+        "startChar": 32,
+        "endLine": 713,
+        "endChar": 55
+      },
+      "revId": "c689c7c2bc3ca9b3bef96cb293bfbf7c6c6f2f76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ef9a9cc3_fce32966",
+        "filename": "appengine/findit/handlers/flake/test/check_flake_test.py",
+        "patchSetId": 19
+      },
+      "lineNbr": 725,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-06-07T23:47:08Z",
+      "side": 1,
+      "message": "This name is a little confusing. Does the test mean to check that the analysis is not rerun with these params?\n\nIf so, DoesNotRun seems clearer than FailsToRerun.\n\nIn any case, feel free to leave name as is and clarify with a short comment.\n\nsame for test below.",
+      "range": {
+        "startLine": 725,
+        "startChar": 19,
+        "endLine": 725,
+        "endChar": 31
+      },
+      "revId": "c689c7c2bc3ca9b3bef96cb293bfbf7c6c6f2f76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "11b22f4d_c11eeece",
+        "filename": "appengine/findit/handlers/flake/test/check_flake_test.py",
+        "patchSetId": 19
+      },
+      "lineNbr": 733,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-06-07T23:47:08Z",
+      "side": 1,
+      "message": "This looks nicer.",
+      "revId": "c689c7c2bc3ca9b3bef96cb293bfbf7c6c6f2f76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1aaa3700_c07daafa",
+        "filename": "appengine/findit/handlers/flake/test/check_flake_test.py",
+        "patchSetId": 19
+      },
+      "lineNbr": 772,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-06-07T23:47:08Z",
+      "side": 1,
+      "message": "nit: fits in previous line.",
+      "range": {
+        "startLine": 772,
+        "startChar": 35,
+        "endLine": 772,
+        "endChar": 39
+      },
+      "revId": "c689c7c2bc3ca9b3bef96cb293bfbf7c6c6f2f76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1555fcdb_251c0c2b",
+        "filename": "appengine/findit/handlers/flake/test/check_flake_test.py",
+        "patchSetId": 19
+      },
+      "lineNbr": 832,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-06-07T23:47:08Z",
+      "side": 1,
+      "message": "nit: consider breaking before the closing curly. likewise for previous test.",
+      "range": {
+        "startLine": 832,
+        "startChar": 22,
+        "endLine": 832,
+        "endChar": 23
+      },
+      "revId": "c689c7c2bc3ca9b3bef96cb293bfbf7c6c6f2f76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b59e4144_d01cfa21",
+        "filename": "appengine/findit/handlers/flake/test/check_flake_test.py",
+        "patchSetId": 19
+      },
+      "lineNbr": 854,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-06-07T23:47:08Z",
+      "side": 1,
+      "message": "Shouldn\u0027t we expect an error (as per testcase name) instead of False?",
+      "range": {
+        "startLine": 854,
+        "startChar": 17,
+        "endLine": 854,
+        "endChar": 22
+      },
+      "revId": "c689c7c2bc3ca9b3bef96cb293bfbf7c6c6f2f76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "62b92b38_fa5d6e79",
+        "filename": "appengine/findit/model/flake/test/flake_swarming_task_test.py",
+        "patchSetId": 19
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-06-07T23:47:08Z",
+      "side": 1,
+      "message": "Must we really add an import this and use the current time? How about a constant? (as it seems this is only necessary to test the reset method.)",
+      "range": {
+        "startLine": 10,
+        "startChar": 17,
+        "endLine": 10,
+        "endChar": 26
+      },
+      "revId": "c689c7c2bc3ca9b3bef96cb293bfbf7c6c6f2f76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
