@@ -143,6 +143,30 @@
     },
     {
       "key": {
+        "uuid": "2e9c2d2e_11abeae9",
+        "filename": "go/src/infra/appengine/luci-migration/analysis/compare_test.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-06-07T19:53:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8095b0fb_83304da5",
+      "range": {
+        "startLine": 1,
+        "startChar": 13,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "revId": "49ed0dd6fcf43e8df67495f691b40893911f9ee0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4bec496f_949b788e",
         "filename": "go/src/infra/appengine/luci-migration/analysis/group.go",
         "patchSetId": 6
@@ -258,6 +282,30 @@
       "revId": "49ed0dd6fcf43e8df67495f691b40893911f9ee0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0a2ea16b_e93a1354",
+        "filename": "go/src/infra/appengine/luci-migration/analysis/group.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-06-07T19:53:47Z",
+      "side": 1,
+      "message": "I\u0027ve changed it again, sorry. PTAL",
+      "parentUuid": "395e7818_f70e7b29",
+      "range": {
+        "startLine": 17,
+        "startChar": 29,
+        "endLine": 17,
+        "endChar": 51
+      },
+      "revId": "49ed0dd6fcf43e8df67495f691b40893911f9ee0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     },
     {
       "key": {
@@ -520,6 +568,30 @@
     },
     {
       "key": {
+        "uuid": "4cfb7595_9763b06f",
+        "filename": "go/src/infra/appengine/luci-migration/analysis/tryjobs.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-06-07T19:53:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6ce7d3cc_59720f50",
+      "range": {
+        "startLine": 1,
+        "startChar": 2,
+        "endLine": 1,
+        "endChar": 3
+      },
+      "revId": "49ed0dd6fcf43e8df67495f691b40893911f9ee0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4f0ba588_c56f9b57",
         "filename": "go/src/infra/appengine/luci-migration/analysis/tryjobs.go",
         "patchSetId": 6
@@ -540,6 +612,30 @@
       "revId": "49ed0dd6fcf43e8df67495f691b40893911f9ee0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "242409c7_be04f81e",
+        "filename": "go/src/infra/appengine/luci-migration/analysis/tryjobs.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-06-07T19:53:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4f0ba588_c56f9b57",
+      "range": {
+        "startLine": 27,
+        "startChar": 6,
+        "endLine": 27,
+        "endChar": 22
+      },
+      "revId": "49ed0dd6fcf43e8df67495f691b40893911f9ee0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -566,6 +662,30 @@
     },
     {
       "key": {
+        "uuid": "14ec22d4_97351063",
+        "filename": "go/src/infra/appengine/luci-migration/analysis/tryjobs.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-06-07T19:53:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2502f09a_4417f202",
+      "range": {
+        "startLine": 48,
+        "startChar": 12,
+        "endLine": 48,
+        "endChar": 14
+      },
+      "revId": "49ed0dd6fcf43e8df67495f691b40893911f9ee0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8d75f67b_dfbb9d66",
         "filename": "go/src/infra/appengine/luci-migration/analysis/tryjobs.go",
         "patchSetId": 6
@@ -586,6 +706,30 @@
       "revId": "49ed0dd6fcf43e8df67495f691b40893911f9ee0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9653ddf6_177328dd",
+        "filename": "go/src/infra/appengine/luci-migration/analysis/tryjobs.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-06-07T19:53:47Z",
+      "side": 1,
+      "message": "I\u0027ve refactored this. The biggest function is under 100LOC.",
+      "parentUuid": "8d75f67b_dfbb9d66",
+      "range": {
+        "startLine": 92,
+        "startChar": 0,
+        "endLine": 92,
+        "endChar": 4
+      },
+      "revId": "49ed0dd6fcf43e8df67495f691b40893911f9ee0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -612,6 +756,30 @@
     },
     {
       "key": {
+        "uuid": "7ad6d39c_562d68d0",
+        "filename": "go/src/infra/appengine/luci-migration/analysis/tryjobs.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-06-07T19:53:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3a23810c_df47d64e",
+      "range": {
+        "startLine": 103,
+        "startChar": 20,
+        "endLine": 103,
+        "endChar": 32
+      },
+      "revId": "49ed0dd6fcf43e8df67495f691b40893911f9ee0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bc626004_1cb8b6f7",
         "filename": "go/src/infra/appengine/luci-migration/analysis/tryjobs.go",
         "patchSetId": 6
@@ -632,6 +800,30 @@
       "revId": "49ed0dd6fcf43e8df67495f691b40893911f9ee0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d0eae60b_f90a9845",
+        "filename": "go/src/infra/appengine/luci-migration/analysis/tryjobs.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-06-07T19:53:47Z",
+      "side": 1,
+      "message": "changed this. It was capital because there was a variable \"item\"",
+      "parentUuid": "bc626004_1cb8b6f7",
+      "range": {
+        "startLine": 133,
+        "startChar": 6,
+        "endLine": 133,
+        "endChar": 10
+      },
+      "revId": "49ed0dd6fcf43e8df67495f691b40893911f9ee0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -658,6 +850,30 @@
     },
     {
       "key": {
+        "uuid": "679ec564_1a6718df",
+        "filename": "go/src/infra/appengine/luci-migration/analysis/tryjobs.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-06-07T19:53:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ad5a8c0b_96914aa4",
+      "range": {
+        "startLine": 173,
+        "startChar": 70,
+        "endLine": 173,
+        "endChar": 0
+      },
+      "revId": "49ed0dd6fcf43e8df67495f691b40893911f9ee0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "547be366_c9e64c74",
         "filename": "go/src/infra/appengine/luci-migration/analysis/tryjobs.go",
         "patchSetId": 6
@@ -669,6 +885,30 @@
       "writtenOn": "2017-06-06T20:58:32Z",
       "side": 1,
       "message": "tired tandrii@: assuming GC for works equally well for small obj, IMO this premature optimization obscuring already looongish code and requiring a comment and making forward assumption on number of retries without adding measurable value (I guestimate).",
+      "range": {
+        "startLine": 173,
+        "startChar": 4,
+        "endLine": 174,
+        "endChar": 37
+      },
+      "revId": "49ed0dd6fcf43e8df67495f691b40893911f9ee0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8b8fc5c4_3e1a450a",
+        "filename": "go/src/infra/appengine/luci-migration/analysis/tryjobs.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-06-07T19:53:47Z",
+      "side": 1,
+      "message": "removed",
+      "parentUuid": "547be366_c9e64c74",
       "range": {
         "startLine": 173,
         "startChar": 4,
@@ -704,6 +944,30 @@
     },
     {
       "key": {
+        "uuid": "b7c5b98f_72fe749f",
+        "filename": "go/src/infra/appengine/luci-migration/analysis/tryjobs.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-06-07T19:53:47Z",
+      "side": 1,
+      "message": "i understanding the reasoning \"calls are here \u003d\u003e func should be standalone\". \"calls are here \u003d\u003e func should be here\" would make more sense to me.\n\nmy reasoning was that the reverse functionality is generic enough to put it in groupSide. Putting it somewhere here would make this code even bigger. Otherwise I don\u0027t understand the reasoning of changing `func(*groupSide)reverse` to func reverse(*groupSide)`. The function accepts a parameter of a specific named type, so why not make it a method of the named type?",
+      "parentUuid": "6b5ad46f_81800052",
+      "range": {
+        "startLine": 201,
+        "startChar": 6,
+        "endLine": 201,
+        "endChar": 29
+      },
+      "revId": "49ed0dd6fcf43e8df67495f691b40893911f9ee0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "fbc17199_9f20db73",
         "filename": "go/src/infra/appengine/luci-migration/analysis/tryjobs_test.go",
         "patchSetId": 6
@@ -724,6 +988,30 @@
       "revId": "49ed0dd6fcf43e8df67495f691b40893911f9ee0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8bec839b_697f25ca",
+        "filename": "go/src/infra/appengine/luci-migration/analysis/tryjobs_test.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-06-07T19:53:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fbc17199_9f20db73",
+      "range": {
+        "startLine": 1,
+        "startChar": 13,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "revId": "49ed0dd6fcf43e8df67495f691b40893911f9ee0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -750,6 +1038,30 @@
     },
     {
       "key": {
+        "uuid": "04b8a10d_13a371db",
+        "filename": "go/src/infra/appengine/luci-migration/app/analysis.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-06-07T19:53:47Z",
+      "side": 1,
+      "message": "in general annotation is useful because it adds context that is otherwise unclear. In this case without annotation the context is \"a cron job that analyzes builders\". It does only one datastore operation, so annotation is unnecessary.",
+      "parentUuid": "0755d808_b3680b17",
+      "range": {
+        "startLine": 32,
+        "startChar": 9,
+        "endLine": 33,
+        "endChar": 2
+      },
+      "revId": "49ed0dd6fcf43e8df67495f691b40893911f9ee0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e3e1f14e_208afecc",
         "filename": "go/src/infra/appengine/luci-migration/app/analysis.go",
         "patchSetId": 6
@@ -773,6 +1085,30 @@
     },
     {
       "key": {
+        "uuid": "ed86b32a_c6767f4a",
+        "filename": "go/src/infra/appengine/luci-migration/app/analysis.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-06-07T19:53:47Z",
+      "side": 1,
+      "message": "this number is unrelated to 1w. The 1w limit is there to avoid analyzing old builds that might fail due to reasons that are not relevant anymore.\n\nthe number 200 is here to have more or less statistically significant results",
+      "parentUuid": "e3e1f14e_208afecc",
+      "range": {
+        "startLine": 95,
+        "startChar": 24,
+        "endLine": 95,
+        "endChar": 27
+      },
+      "revId": "49ed0dd6fcf43e8df67495f691b40893911f9ee0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cf3d5ecd_f97842c5",
         "filename": "go/src/infra/appengine/luci-migration/app/analysis.go",
         "patchSetId": 6
@@ -787,6 +1123,24 @@
       "revId": "49ed0dd6fcf43e8df67495f691b40893911f9ee0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dad94a3f_5be1b595",
+        "filename": "go/src/infra/appengine/luci-migration/app/analysis.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-06-07T19:53:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cf3d5ecd_f97842c5",
+      "revId": "49ed0dd6fcf43e8df67495f691b40893911f9ee0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -813,6 +1167,30 @@
     },
     {
       "key": {
+        "uuid": "a7beac0d_c7dd58d8",
+        "filename": "go/src/infra/appengine/luci-migration/app/analysis.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-06-07T19:53:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "36d68637_cb62b843",
+      "range": {
+        "startLine": 117,
+        "startChar": 2,
+        "endLine": 117,
+        "endChar": 20
+      },
+      "revId": "49ed0dd6fcf43e8df67495f691b40893911f9ee0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "31ab6043_6f25dac2",
         "filename": "go/src/infra/appengine/luci-migration/app/analysis.go",
         "patchSetId": 6
@@ -833,6 +1211,30 @@
       "revId": "49ed0dd6fcf43e8df67495f691b40893911f9ee0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "19e193cb_fb2f2de1",
+        "filename": "go/src/infra/appengine/luci-migration/app/analysis.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-06-07T19:53:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "31ab6043_6f25dac2",
+      "range": {
+        "startLine": 127,
+        "startChar": 32,
+        "endLine": 127,
+        "endChar": 35
+      },
+      "revId": "49ed0dd6fcf43e8df67495f691b40893911f9ee0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
