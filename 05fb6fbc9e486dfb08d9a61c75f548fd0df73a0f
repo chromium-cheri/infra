@@ -147,6 +147,30 @@
       "revId": "05fb6fbc9e486dfb08d9a61c75f548fd0df73a0f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e1efcf76_715e70b0",
+        "filename": "appengine/predator/backend/handlers/update_inverted_index.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1123509
+      },
+      "writtenOn": "2017-06-07T21:22:33Z",
+      "side": 1,
+      "message": "SGTM. Thanks!",
+      "parentUuid": "be2bf97b_6401c08f",
+      "range": {
+        "startLine": 84,
+        "startChar": 18,
+        "endLine": 84,
+        "endChar": 25
+      },
+      "revId": "05fb6fbc9e486dfb08d9a61c75f548fd0df73a0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
