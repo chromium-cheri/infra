@@ -34,6 +34,24 @@
       "revId": "1cab78a977d30d5336c00d3e4f3a12f82f1a59f1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e248ffba_5ebebc05",
+        "filename": "appengine/findit/local_libs/git_checkout/local_git_repository.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1136109
+      },
+      "writtenOn": "2017-06-07T01:35:26Z",
+      "side": 1,
+      "message": "I see, let\u0027s use \"git fetch --tags \u0026\u0026 git merge FETCH_HEAD\" instead to avoid duplicate fetch.",
+      "parentUuid": "47a56b5b_5ab36abc",
+      "revId": "1cab78a977d30d5336c00d3e4f3a12f82f1a59f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
