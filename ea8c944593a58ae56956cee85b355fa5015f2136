@@ -22,6 +22,30 @@
       "revId": "ea8c944593a58ae56956cee85b355fa5015f2136",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2de7654a_ea3d4e02",
+        "filename": "appengine/predator/frontend/handlers/crash_config.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1213290
+      },
+      "writtenOn": "2017-06-07T20:07:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "64fdcbd1_bcf70bed",
+      "range": {
+        "startLine": 51,
+        "startChar": 29,
+        "endLine": 51,
+        "endChar": 37
+      },
+      "revId": "ea8c944593a58ae56956cee85b355fa5015f2136",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
