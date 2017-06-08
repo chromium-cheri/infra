@@ -22,6 +22,30 @@
       "revId": "654b556bc8dc302e90846ab98ac4b7831574657a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0b6eb243_2d3ff135",
+        "filename": "appengine/monorail/tracker/issuedetail.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 1090,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2017-06-08T22:04:54Z",
+      "side": 1,
+      "message": "Agreed, would prefer to simply respond with a normal 404.",
+      "parentUuid": "8ad49497_af40ea3e",
+      "range": {
+        "startLine": 1090,
+        "startChar": 10,
+        "endLine": 1090,
+        "endChar": 70
+      },
+      "revId": "654b556bc8dc302e90846ab98ac4b7831574657a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
