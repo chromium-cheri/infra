@@ -94,6 +94,30 @@
     },
     {
       "key": {
+        "uuid": "a24b953f_b43b66c4",
+        "filename": "appengine/findit/libs/encryption_util.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-06-08T22:17:27Z",
+      "side": 1,
+      "message": "I think we can mock this util module when testing callbacks. But yes the functionality of this module cannot be tested.",
+      "parentUuid": "3bbbacf0_6dcc70f2",
+      "range": {
+        "startLine": 6,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 29
+      },
+      "revId": "e32a5202a508383788d4eba98f216ad2d7de777b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "92176cfd_91ea6b03",
         "filename": "appengine/findit/libs/encryption_util.py",
         "patchSetId": 1
@@ -105,6 +129,30 @@
       "writtenOn": "2017-06-08T21:50:54Z",
       "side": 1,
       "message": "What if overflow -- the value of the length is bigger than the max value of a char?",
+      "range": {
+        "startLine": 17,
+        "startChar": 47,
+        "endLine": 17,
+        "endChar": 68
+      },
+      "revId": "e32a5202a508383788d4eba98f216ad2d7de777b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "267f4697_2dfd7fbd",
+        "filename": "appengine/findit/libs/encryption_util.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-06-08T22:17:27Z",
+      "side": 1,
+      "message": "padding_string_length \u003d block_size - len(message) % block_size\n\nAnd block_size is 16. so padding_string_length should be 1 - 15",
+      "parentUuid": "92176cfd_91ea6b03",
       "range": {
         "startLine": 17,
         "startChar": 47,
