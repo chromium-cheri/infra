@@ -5,6 +5,7 @@
 import mock
 
 from gae_libs.gitiles.cached_gitiles_repository import CachedGitilesRepository
+from gae_libs.pipeline_wrapper import pipeline
 from libs.gitiles.change_log import ChangeLog
 
 from common import constants
@@ -55,16 +56,19 @@ def _GenerateDataPoint(
 class RecursiveFlakeTryJobPipelineTest(wf_testcase.WaterfallTestCase):
   app_module = pipeline_handlers._APP
 
-  def testRecursiveFlakeTryJobPipeline(self):
+  @mock.patch.object(pipeline, 'InOrder')
+  def testRecursiveFlakeTryJobPipeline(self, _):
     master_name = 'm'
     builder_name = 'b'
     build_number = 100
     step_name = 's'
     test_name = 't'
-    commit_position = 1000
-    revision = 'r1000'
+    upper_bound_commit_position = 1000
+    start_commit_position = 999
+    revision = 'r999'
     try_job_id = 'try_job_id'
     lower_bound_commit_position = 998
+    user_specified_iterations = None
 
     analysis = MasterFlakeAnalysis.Create(
         master_name, builder_name, build_number, step_name, test_name)
@@ -108,18 +112,21 @@ class RecursiveFlakeTryJobPipelineTest(wf_testcase.WaterfallTestCase):
     self.MockPipeline(
         recursive_flake_try_job_pipeline.ProcessFlakeTryJobResultPipeline,
         None,
-        expected_args=[revision, commit_position, try_job_result,
+        expected_args=[revision, start_commit_position, try_job_result,
                        try_job.key.urlsafe(), analysis.key.urlsafe()])
     self.MockPipeline(
         recursive_flake_try_job_pipeline.NextCommitPositionPipeline,
         '',
-        expected_args=[analysis.key.urlsafe(), try_job.key.urlsafe()])
+        expected_args=[
+            analysis.key.urlsafe(), try_job.key.urlsafe(),
+            lower_bound_commit_position, upper_bound_commit_position,
+            user_specified_iterations, _DEFAULT_CACHE_NAME, None])
 
-    pipeline = RecursiveFlakeTryJobPipeline(
-        analysis.key.urlsafe(), commit_position, revision,
-        lower_bound_commit_position, commit_position, None, _DEFAULT_CACHE_NAME,
-        None)
-    pipeline.start(queue_name=constants.DEFAULT_QUEUE)
+    pipeline_job = RecursiveFlakeTryJobPipeline(
+        analysis.key.urlsafe(), start_commit_position, revision,
+        lower_bound_commit_position, upper_bound_commit_position, None,
+        _DEFAULT_CACHE_NAME, None)
+    pipeline_job.start(queue_name=constants.DEFAULT_QUEUE)
     self.execute_queued_tasks()
 
     self.assertIsNotNone(
@@ -143,11 +150,11 @@ class RecursiveFlakeTryJobPipelineTest(wf_testcase.WaterfallTestCase):
     analysis.status = analysis_status.ERROR
     analysis.Save()
 
-    pipeline = RecursiveFlakeTryJobPipeline(
+    pipeline_job = RecursiveFlakeTryJobPipeline(
         analysis.key.urlsafe(), commit_position, revision,
         lower_bound_commit_position, commit_position, None, _DEFAULT_CACHE_NAME,
         None)
-    pipeline.start(queue_name=constants.DEFAULT_QUEUE)
+    pipeline_job.start(queue_name=constants.DEFAULT_QUEUE)
     self.execute_queued_tasks()
     self.assertIsNone(analysis.try_job_status)
 
@@ -192,10 +199,10 @@ class RecursiveFlakeTryJobPipelineTest(wf_testcase.WaterfallTestCase):
                        _DEFAULT_CACHE_NAME, None],
         expected_kwargs={})
 
-    pipeline = NextCommitPositionPipeline(
+    pipeline_job = NextCommitPositionPipeline(
         analysis.key.urlsafe(), try_job.key.urlsafe(), 90, 100, None,
         _DEFAULT_CACHE_NAME, None)
-    pipeline.start(queue_name=constants.DEFAULT_QUEUE)
+    pipeline_job.start(queue_name=constants.DEFAULT_QUEUE)
     self.execute_queued_tasks()
 
   @mock.patch.object(CachedGitilesRepository, 'GetChangeLog')
@@ -250,10 +257,10 @@ class RecursiveFlakeTryJobPipelineTest(wf_testcase.WaterfallTestCase):
                       expected_args=[analysis.key.urlsafe()],
                       expected_kwargs={})
 
-    pipeline = NextCommitPositionPipeline(
+    pipeline_job = NextCommitPositionPipeline(
         analysis.key.urlsafe(), try_job.key.urlsafe(), 90, 100, None,
         _DEFAULT_CACHE_NAME, None)
-    pipeline.start(queue_name=constants.DEFAULT_QUEUE)
+    pipeline_job.start(queue_name=constants.DEFAULT_QUEUE)
     self.execute_queued_tasks()
 
     culprit = analysis.culprit
@@ -303,10 +310,10 @@ class RecursiveFlakeTryJobPipelineTest(wf_testcase.WaterfallTestCase):
         '',
         expected_args=[])
 
-    pipeline = NextCommitPositionPipeline(
+    pipeline_job = NextCommitPositionPipeline(
         analysis.key.urlsafe(), try_job.key.urlsafe(), 98, 100, None,
         _DEFAULT_CACHE_NAME, None)
-    pipeline.start(queue_name=constants.DEFAULT_QUEUE)
+    pipeline_job.start(queue_name=constants.DEFAULT_QUEUE)
     self.execute_queued_tasks()
 
     culprit = analysis.culprit
@@ -350,11 +357,11 @@ class RecursiveFlakeTryJobPipelineTest(wf_testcase.WaterfallTestCase):
                       expected_args=[analysis.key.urlsafe()],
                       expected_kwargs={})
 
-    pipeline = NextCommitPositionPipeline(
+    pipeline_job = NextCommitPositionPipeline(
         analysis.key.urlsafe(), try_job.key.urlsafe(),
         lower_bound_commit_position, upper_bound_commit_position, None,
         _DEFAULT_CACHE_NAME, None)
-    pipeline.start(queue_name=constants.DEFAULT_QUEUE)
+    pipeline_job.start(queue_name=constants.DEFAULT_QUEUE)
     self.execute_queued_tasks()
 
     mocked_pipeline.assert_not_called()
