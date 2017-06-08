@@ -34,6 +34,24 @@
       "revId": "f3d37c5bee642fdea02905cb395765187707f698",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eab0a821_238fe9f6",
+        "filename": "appengine/cr-buildbucket/appengine_config.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-06-08T19:51:13Z",
+      "side": 1,
+      "message": "i mean, why sys.path manipulation was moved from main.py to here?",
+      "parentUuid": "1c8a1da1_051564b9",
+      "revId": "f3d37c5bee642fdea02905cb395765187707f698",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
