@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8ad49497_af40ea3e",
+        "filename": "appengine/monorail/tracker/issuedetail.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 1090,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-06-08T21:59:50Z",
+      "side": 1,
+      "message": "Drive-by QQ: Is it problematic that this leaks the existence of an issue to a user who could otherwise not see it? Or is this something we don\u0027t care about?",
+      "range": {
+        "startLine": 1090,
+        "startChar": 10,
+        "endLine": 1090,
+        "endChar": 70
+      },
+      "revId": "654b556bc8dc302e90846ab98ac4b7831574657a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
