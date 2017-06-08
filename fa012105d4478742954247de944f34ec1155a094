@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d5a0d4cc_2d461689",
+        "filename": "go/src/infra/libs/eventupload/eventupload.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1174915
+      },
+      "writtenOn": "2017-06-08T01:03:27Z",
+      "side": 1,
+      "message": "It is conventional to declare a mutex at the beginning of a group of fields that it protects. So for example, in batch_logger.go:36 it is implied that mu protects pending.  Here mu also protects only pending, so this should look something like:\n\n  //...\n  stopc chan struct{}\n  wg    sync.WaitGroup\n\n  mu      sync.Mutex\n  pending []interface{}\n}",
+      "revId": "fa012105d4478742954247de944f34ec1155a094",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3a9645e8_a249cfa1",
+        "filename": "go/src/infra/libs/eventupload/eventupload.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1174915
+      },
+      "writtenOn": "2017-06-08T01:03:27Z",
+      "side": 1,
+      "message": "If you approach to dealing with errors is to drop them with monitoring, I think you should add the monitoring now so you don\u0027t forget.  You just need NewBatchUploader to take a tsmon/metric.Counter which is used to count the number of failed events.",
+      "revId": "fa012105d4478742954247de944f34ec1155a094",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
