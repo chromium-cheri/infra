@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "6c553308_a37fbc64",
+        "filename": "go/src/infra/libs/eventupload/eventupload.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-06-08T12:41:22Z",
+      "side": 1,
+      "message": "Thanks! This didn\u0027t feel quite right, and I wasn\u0027t sure what was better.",
+      "parentUuid": "55335504_82f5e6d8",
+      "range": {
+        "startLine": 27,
+        "startChar": 1,
+        "endLine": 27,
+        "endChar": 10
+      },
+      "revId": "cc42e5618ea0d66ba2f06b0fc1e00e62c846bd97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4772ea7a_ebc6f1f8",
         "filename": "go/src/infra/libs/eventupload/eventupload.go",
         "patchSetId": 6
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "a0fb6ffd_b6611e8b",
+        "filename": "go/src/infra/libs/eventupload/eventupload.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-06-08T12:41:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4772ea7a_ebc6f1f8",
+      "range": {
+        "startLine": 72,
+        "startChar": 41,
+        "endLine": 72,
+        "endChar": 62
+      },
+      "revId": "cc42e5618ea0d66ba2f06b0fc1e00e62c846bd97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fdfe1f06_f1569c59",
         "filename": "go/src/infra/libs/eventupload/eventupload.go",
         "patchSetId": 6
@@ -62,6 +110,24 @@
       "revId": "cc42e5618ea0d66ba2f06b0fc1e00e62c846bd97",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cd3ac6b4_b67028f1",
+        "filename": "go/src/infra/libs/eventupload/eventupload.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-06-08T12:41:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fdfe1f06_f1569c59",
+      "revId": "cc42e5618ea0d66ba2f06b0fc1e00e62c846bd97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
