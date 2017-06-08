@@ -22,6 +22,30 @@
       "revId": "e3a97066f3726bca7ab8c52d28efe63983fd16d0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f9e6f23d_f3129555",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/index.html",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2017-06-08T22:19:14Z",
+      "side": 1,
+      "message": "Yeah, I played around with this some and it does look like Go is smart enough to adjust the output depending on the context. \n\nIf you wrap the string in single or double quotes like in xsrfToken it escapes with \\x22\n\nIf you don\u0027t wrap the string in quotes, it adds double quotes around the JSON and escapes quotes with \\\" \n\nIf you use double quotes, it uses \n\nAnd it looks like since what I did here was an HTML attribute, it knew to use HTML entities: \u0026#34; \n\nPretty neat. :o \n\nBut yeah, regardless it seems to output a JSON string. I figured just passing this in directly was the simplest since otherwise, we\u0027d have to write some boilerplate JavaScript to set the property on the element.",
+      "parentUuid": "40eaf03f_618f1e40",
+      "range": {
+        "startLine": 44,
+        "startChar": 38,
+        "endLine": 44,
+        "endChar": 48
+      },
+      "revId": "e3a97066f3726bca7ab8c52d28efe63983fd16d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
