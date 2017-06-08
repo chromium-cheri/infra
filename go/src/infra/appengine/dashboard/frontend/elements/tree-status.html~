@@ -1,0 +1,13 @@
+<link rel="import" href="/bower_components/polymer/polymer.html">
+
+<dom-module id="tree-status">
+  <script>
+    (function() {
+      'use strict';
+
+      Polymer({
+        is: 'tree-status'
+      });
+    })();
+  </script>
+</dom-module>
