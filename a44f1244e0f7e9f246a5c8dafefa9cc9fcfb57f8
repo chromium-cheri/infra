@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b5e503b5_c3b4371e",
+        "filename": "go/deps.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 285,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2017-06-08T17:08:28Z",
+      "side": 1,
+      "message": "Now that I look at it closer, I\u0027m not sure you actually need subpackages here. github.com/aryann/difflib.git is just the top-level lib itself that you want to import. \n\ndiffmatchpatch\u0027s git repo has a bunch of other top-level stuff we didn\u0027t want to import, hence the subpackage line for it.",
+      "range": {
+        "startLine": 285,
+        "startChar": 2,
+        "endLine": 285,
+        "endChar": 13
+      },
+      "revId": "a44f1244e0f7e9f246a5c8dafefa9cc9fcfb57f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
