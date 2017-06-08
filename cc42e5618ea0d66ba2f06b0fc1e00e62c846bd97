@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "55335504_82f5e6d8",
+        "filename": "go/src/infra/libs/eventupload/eventupload.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1174915
+      },
+      "writtenOn": "2017-06-08T01:15:38Z",
+      "side": 1,
+      "message": "It\u0027s a bit weird to have a processID per-Uploader, but have idCounter be a global.\n\nInstead, I would declare a new idGenerator struct type which contains a mutex, an int counter, and prefix string (equivalent to processID here).  Initialize a global variable of this type in an init func (see https://golang.org/doc/effective_go.html#init ; this init func will be called automatically for you on startup).\n\nMake generateInsertID a method on idGenerator.\n\nAs a rule, globals/singletons are evil, but in this case it\u0027s exactly what you want.",
+      "range": {
+        "startLine": 27,
+        "startChar": 1,
+        "endLine": 27,
+        "endChar": 10
+      },
+      "revId": "cc42e5618ea0d66ba2f06b0fc1e00e62c846bd97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4772ea7a_ebc6f1f8",
+        "filename": "go/src/infra/libs/eventupload/eventupload.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1174915
+      },
+      "writtenOn": "2017-06-08T01:15:38Z",
+      "side": 1,
+      "message": "Sorry, I just noticed this timeout duration; it should be longer, I think.  This needs to be long enough for all of your retries. At least it should be configurable (either as a parameter to Put, or make it a field on Uploader.",
+      "range": {
+        "startLine": 72,
+        "startChar": 41,
+        "endLine": 72,
+        "endChar": 62
+      },
+      "revId": "cc42e5618ea0d66ba2f06b0fc1e00e62c846bd97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fdfe1f06_f1569c59",
+        "filename": "go/src/infra/libs/eventupload/eventupload.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1174915
+      },
+      "writtenOn": "2017-06-08T01:15:38Z",
+      "side": 1,
+      "message": "delete this line and do\ninsertID :\u003d //...\non line 105.",
+      "revId": "cc42e5618ea0d66ba2f06b0fc1e00e62c846bd97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
