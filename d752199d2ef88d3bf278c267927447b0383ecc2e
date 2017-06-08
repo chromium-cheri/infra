@@ -48,6 +48,54 @@
     },
     {
       "key": {
+        "uuid": "defe98bf_123fca3d",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/elements/som-test-expectations/som-edit-expectation-form.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2017-06-08T17:44:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "890ba518_96116c68",
+      "range": {
+        "startLine": 53,
+        "startChar": 37,
+        "endLine": 53,
+        "endChar": 38
+      },
+      "revId": "d752199d2ef88d3bf278c267927447b0383ecc2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f7834772_0baa1608",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/elements/som-test-expectations/som-edit-expectation-form.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2017-06-08T17:44:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e88fe1df_8c91f9e7",
+      "range": {
+        "startLine": 53,
+        "startChar": 139,
+        "endLine": 53,
+        "endChar": 148
+      },
+      "revId": "d752199d2ef88d3bf278c267927447b0383ecc2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6c2c2aa4_494d04e6",
         "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/elements/som-test-expectations/som-edit-expectation-form.html",
         "patchSetId": 2
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "f85abbd3_beb1268c",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/elements/som-test-expectations/som-edit-expectation-form.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2017-06-08T17:44:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6c2c2aa4_494d04e6",
+      "range": {
+        "startLine": 64,
+        "startChar": 143,
+        "endLine": 64,
+        "endChar": 151
+      },
+      "revId": "d752199d2ef88d3bf278c267927447b0383ecc2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "93535aba_b48d2de4",
         "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/elements/som-test-expectations/som-edit-expectation-form.html",
         "patchSetId": 2
@@ -91,6 +163,30 @@
       "revId": "d752199d2ef88d3bf278c267927447b0383ecc2e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8bebd484_6176b607",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/elements/som-test-expectations/som-edit-expectation-form.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2017-06-08T17:44:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "93535aba_b48d2de4",
+      "range": {
+        "startLine": 74,
+        "startChar": 29,
+        "endLine": 74,
+        "endChar": 34
+      },
+      "revId": "d752199d2ef88d3bf278c267927447b0383ecc2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
