@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "e496af2c_7015fbf6",
+        "filename": "appengine/findit/waterfall/flake/recursive_flake_try_job_pipeline.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-06-08T02:46:09Z",
+      "side": 1,
+      "message": "currently (with this change) the unit test is set up just to expect a value here, but previously it seems this pipeline wasn\u0027t even being called in the unit test. I suspect MonitorTryJobPipeline (due to callbacks maybe?) may have something to do with it but don\u0027t know how to get around it",
+      "parentUuid": "1fbf94e7_baebd0f8",
+      "range": {
+        "startLine": 208,
+        "startChar": 10,
+        "endLine": 208,
+        "endChar": 37
+      },
+      "revId": "3dc3eb524a46745688b27b316794176baecaa119",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "749e0793_3c3eec40",
         "filename": "appengine/findit/waterfall/flake/test/recursive_flake_try_job_pipeline_test.py",
         "patchSetId": 1
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "502666b5_26edd0cc",
+        "filename": "appengine/findit/waterfall/flake/test/recursive_flake_try_job_pipeline_test.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-06-08T02:46:09Z",
+      "side": 1,
+      "message": "It seems without mocking, everything after MonitorTryJobPipeline doesn\u0027t get called. The other way to do it is not to use InOrder altogether, but I don\u0027t know if that will have adverse side effects",
+      "parentUuid": "749e0793_3c3eec40",
+      "range": {
+        "startLine": 59,
+        "startChar": 2,
+        "endLine": 59,
+        "endChar": 41
+      },
+      "revId": "3dc3eb524a46745688b27b316794176baecaa119",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c9bfc2e9_61e693e8",
         "filename": "appengine/findit/waterfall/flake/test/recursive_flake_try_job_pipeline_test.py",
         "patchSetId": 1
@@ -59,6 +107,30 @@
       "writtenOn": "2017-06-08T01:29:40Z",
       "side": 1,
       "message": "How about pipeline_job.start_test()? I remember that when working with monitor tryjob pipeline the unit tests would do weird stuff if it weren\u0027t for that call.",
+      "range": {
+        "startLine": 129,
+        "startChar": 4,
+        "endLine": 129,
+        "endChar": 22
+      },
+      "revId": "3dc3eb524a46745688b27b316794176baecaa119",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "11c9f720_48a58ae3",
+        "filename": "appengine/findit/waterfall/flake/test/recursive_flake_try_job_pipeline_test.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-06-08T02:46:09Z",
+      "side": 1,
+      "message": "That doesn\u0027t seem to work so far, it seems MonitorTryJobPipeline is actually the one causing problems, since it\u0027s the only pipeline using callbacks in the flow in RecursiveFlakeTryJobPipeline",
+      "parentUuid": "c9bfc2e9_61e693e8",
       "range": {
         "startLine": 129,
         "startChar": 4,
