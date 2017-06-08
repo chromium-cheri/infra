@@ -1,0 +1,165 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "205ffa66_b43aa7f2",
+        "filename": "appengine/findit/model/wf_try_bot_cache.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-06-08T00:34:08Z",
+      "side": 1,
+      "message": "Nit: empty line before this?",
+      "range": {
+        "startLine": 14,
+        "startChar": 3,
+        "endLine": 14,
+        "endChar": 15
+      },
+      "revId": "6a376939ea0a2af5168b0c2c6f31d83adb5076a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0e184584_6c565813",
+        "filename": "appengine/findit/model/wf_try_bot_cache.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-06-08T00:34:08Z",
+      "side": 1,
+      "message": "Why don\u0027t we save this data in each bot as well? Or maintain another dict for latest_synced_revisions?",
+      "range": {
+        "startLine": 74,
+        "startChar": 9,
+        "endLine": 74,
+        "endChar": 37
+      },
+      "revId": "6a376939ea0a2af5168b0c2c6f31d83adb5076a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "96445d1b_c740bf92",
+        "filename": "appengine/findit/model/wf_try_bot_cache.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-06-08T00:34:08Z",
+      "side": 1,
+      "message": "Not sure if it\u0027s a good idea but how about newest_synced_revision?",
+      "range": {
+        "startLine": 76,
+        "startChar": 8,
+        "endLine": 76,
+        "endChar": 30
+      },
+      "revId": "6a376939ea0a2af5168b0c2c6f31d83adb5076a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "69dd50b9_466875e7",
+        "filename": "appengine/findit/model/wf_try_bot_cache.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-06-08T00:34:08Z",
+      "side": 1,
+      "message": "nit: Maybe use bot_id to be more clear?",
+      "range": {
+        "startLine": 94,
+        "startChar": 10,
+        "endLine": 94,
+        "endChar": 13
+      },
+      "revId": "6a376939ea0a2af5168b0c2c6f31d83adb5076a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "64d9223c_59dd8dcd",
+        "filename": "appengine/findit/waterfall/swarming_util.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 705,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-06-08T00:34:08Z",
+      "side": 1,
+      "message": "_DimensionsToQueryString above should\u0027ve added this part?",
+      "range": {
+        "startLine": 703,
+        "startChar": 0,
+        "endLine": 705,
+        "endChar": 49
+      },
+      "revId": "6a376939ea0a2af5168b0c2c6f31d83adb5076a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5aa8f095_2d00dde5",
+        "filename": "appengine/findit/waterfall/swarming_util.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 763,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-06-08T00:34:08Z",
+      "side": 1,
+      "message": "given?",
+      "range": {
+        "startLine": 763,
+        "startChar": 42,
+        "endLine": 763,
+        "endChar": 46
+      },
+      "revId": "6a376939ea0a2af5168b0c2c6f31d83adb5076a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a6aa2a2f_d9149a69",
+        "filename": "appengine/findit/waterfall/swarming_util.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 763,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-06-08T00:34:08Z",
+      "side": 1,
+      "message": "nit: Selects",
+      "range": {
+        "startLine": 763,
+        "startChar": 5,
+        "endLine": 763,
+        "endChar": 11
+      },
+      "revId": "6a376939ea0a2af5168b0c2c6f31d83adb5076a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
