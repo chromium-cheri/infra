@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "40eaf03f_618f1e40",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/index.html",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2017-06-08T22:10:54Z",
+      "side": 1,
+      "message": "this looks funny in view-source (lots of escaped chars...) but it seems to work ok. Did it do the same escaping if you tried to use set \u003cscript\u003ewindow.trees \u003d {{.Trees}};\u003c/script\u003e a la window.xsrfToken on 10?",
+      "range": {
+        "startLine": 44,
+        "startChar": 38,
+        "endLine": 44,
+        "endChar": 48
+      },
+      "revId": "e3a97066f3726bca7ab8c52d28efe63983fd16d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
