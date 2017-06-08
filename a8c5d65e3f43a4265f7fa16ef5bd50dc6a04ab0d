@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "aa48ba51_82727e5f",
+        "filename": "appengine/findit/handlers/flake/check_flake.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 257,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-06-08T19:43:24Z",
+      "side": 1,
+      "message": "As we want rerun to be available to admin only, let us check that here as well.",
+      "range": {
+        "startLine": 257,
+        "startChar": 12,
+        "endLine": 257,
+        "endChar": 57
+      },
+      "revId": "a8c5d65e3f43a4265f7fa16ef5bd50dc6a04ab0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d70eb181_bf40f048",
+        "filename": "appengine/findit/handlers/flake/check_flake.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-06-08T19:43:24Z",
+      "side": 1,
+      "message": "We need to verify that it is not in pending or running status, and report error as needed.\n\nBut what if our code has a bug and leave an analysis in running status while it is not actually running? Maybe we could fix that in the db directly with a local script via the remote api? WDYT?",
+      "range": {
+        "startLine": 269,
+        "startChar": 20,
+        "endLine": 269,
+        "endChar": 28
+      },
+      "revId": "a8c5d65e3f43a4265f7fa16ef5bd50dc6a04ab0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b7b66e39_f75337ab",
+        "filename": "appengine/findit/handlers/flake/test/check_flake_test.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 762,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-06-08T19:43:24Z",
+      "side": 1,
+      "message": "empty space?",
+      "range": {
+        "startLine": 762,
+        "startChar": 0,
+        "endLine": 762,
+        "endChar": 6
+      },
+      "revId": "a8c5d65e3f43a4265f7fa16ef5bd50dc6a04ab0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
