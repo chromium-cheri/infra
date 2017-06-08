@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7c98a80c_eaf4da1e",
+        "filename": "appengine/monorail/features/filterrules_helpers.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 359,
+      "author": {
+        "id": 1004426
+      },
+      "writtenOn": "2017-06-08T07:31:50Z",
+      "side": 1,
+      "message": "Does Python have support for sum types (that isn\u0027t hacky, convoluted, unsupported, brittle, or otherwise likely to cause problems down the line)? Filter rule results and actions are clearly like this, and reifying that would probably make then significantly easier to handle, and permitting the operations on them to be consolidated.\n\nEven if not natively possible, I\u0027d suggest (if possible in this change, otherwise in a later change) getting the same effect by returning one of a) a named two-tuple with the first field being the tag (defined as an enum) and the second being either a string, id, or tuple of values, or b) a dictionary, with say \u0027action_type\u0027 specifying the action type, and the \u0027value\u0027 being a list, string, id, etc, or c) a namedlist (https://pypi.python.org/pypi/namedlist/1.7), if you want the containers to stay mutable.\n\n(Two possible future advantages: 1) each function operating on this can then define a dictionary mapping from the tags to the functions/lambdas that handle each case, and the code can be possibly easier to read after that, and 2) there\u0027s a single place where the tag values are visible, and so it\u0027s easy to know when you\u0027ve missed a case.)",
+      "range": {
+        "startLine": 358,
+        "startChar": 13,
+        "endLine": 359,
+        "endChar": 26
+      },
+      "revId": "f428afd7de7f6d6b2d0394f3f7850a1e7d3edbef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "663ce287_1ef484a3",
+        "filename": "appengine/monorail/services/features_svc.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 452,
+      "author": {
+        "id": 1004426
+      },
+      "writtenOn": "2017-06-08T07:31:50Z",
+      "side": 1,
+      "message": "Out of curiosity, in theory, there *shouldn\u0027t* be any problems caused if all these ifs and fors were mutually exclusive (elifs, etc), right, since consequences never overlap? Iff there shouldn\u0027t, then I think it may be a good idea to make them mutually exclusive, because it\u0027s both more consistent and a good way to bring to light bugs that may be otherwise hiding.",
+      "range": {
+        "startLine": 452,
+        "startChar": 6,
+        "endLine": 452,
+        "endChar": 31
+      },
+      "revId": "f428afd7de7f6d6b2d0394f3f7850a1e7d3edbef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "af9dd9f0_bfcf272f",
+        "filename": "appengine/monorail/templates/framework/filter-rule-admin-part.ezt",
+        "patchSetId": 1
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1004426
+      },
+      "writtenOn": "2017-06-08T07:31:50Z",
+      "side": 1,
+      "message": "Does this change complete this TODO, or is it referring to something else?",
+      "range": {
+        "startLine": 84,
+        "startChar": 6,
+        "endLine": 84,
+        "endChar": 83
+      },
+      "revId": "f428afd7de7f6d6b2d0394f3f7850a1e7d3edbef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c6eccb15_874f3b14",
+        "filename": "appengine/monorail/tracker/issuepresubmit.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1004426
+      },
+      "writtenOn": "2017-06-08T07:31:50Z",
+      "side": 1,
+      "message": "Indentation changes for consistency?",
+      "range": {
+        "startLine": 115,
+        "startChar": 4,
+        "endLine": 115,
+        "endChar": 6
+      },
+      "revId": "f428afd7de7f6d6b2d0394f3f7850a1e7d3edbef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2f6d4661_23948d3b",
+        "filename": "appengine/monorail/tracker/issuepresubmit.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1004426
+      },
+      "writtenOn": "2017-06-08T07:31:50Z",
+      "side": 1,
+      "message": "So if no reason is supplied, the title text is the warning itself?",
+      "range": {
+        "startLine": 133,
+        "startChar": 55,
+        "endLine": 133,
+        "endChar": 62
+      },
+      "revId": "f428afd7de7f6d6b2d0394f3f7850a1e7d3edbef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
