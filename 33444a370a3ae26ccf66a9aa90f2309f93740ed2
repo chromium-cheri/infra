@@ -1,0 +1,188 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "caad23e7_478f12f3",
+        "filename": "go/deps.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 287,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2017-06-08T17:44:25Z",
+      "side": 1,
+      "message": "please use https://godoc.org/github.com/luci/luci-go/server/router which is basically https://github.com/julienschmidt/httprouter\n\nIt seems to be sufficient. No need to blot dependencies with packages that do similar things.",
+      "range": {
+        "startLine": 282,
+        "startChar": 2,
+        "endLine": 287,
+        "endChar": 15
+      },
+      "revId": "33444a370a3ae26ccf66a9aa90f2309f93740ed2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "baa9c2ea_06c436dd",
+        "filename": "go/src/infra/appengine/redirector/app.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2017-06-08T17:44:25Z",
+      "side": 1,
+      "message": "since you are using luci-go, you\u0027ll need to add a /admin|internal routes and cron: https://godoc.org/github.com/luci/luci-go/appengine/gaemiddleware",
+      "range": {
+        "startLine": 5,
+        "startChar": 0,
+        "endLine": 5,
+        "endChar": 9
+      },
+      "revId": "33444a370a3ae26ccf66a9aa90f2309f93740ed2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7095d35f_1ea2ba9d",
+        "filename": "go/src/infra/appengine/redirector/gae.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2017-06-08T17:44:25Z",
+      "side": 1,
+      "message": "this file is not needed, \u0027gae.py\u0027 is in PATH if using infra.git\u0027s Go environment",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 53
+      },
+      "revId": "33444a370a3ae26ccf66a9aa90f2309f93740ed2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "74ec2977_52d1dd1d",
+        "filename": "go/src/infra/appengine/redirector/redirect.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2017-06-08T17:44:25Z",
+      "side": 1,
+      "message": "you can drop luci-go frameworks completely, unless you need tsmon for this app",
+      "range": {
+        "startLine": 19,
+        "startChar": 1,
+        "endLine": 19,
+        "endChar": 33
+      },
+      "revId": "33444a370a3ae26ccf66a9aa90f2309f93740ed2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7b3406bd_8c1b32b7",
+        "filename": "go/src/infra/appengine/redirector/redirect.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2017-06-08T17:44:25Z",
+      "side": 1,
+      "message": "this will bypass all middlewares (in particular tsmon).",
+      "range": {
+        "startLine": 24,
+        "startChar": 1,
+        "endLine": 24,
+        "endChar": 79
+      },
+      "revId": "33444a370a3ae26ccf66a9aa90f2309f93740ed2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "11bb43ac_48a078e5",
+        "filename": "go/src/infra/appengine/redirector/redirect.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2017-06-08T17:44:25Z",
+      "side": 1,
+      "message": "just \u0027InstallHandlers\u0027, it will include BaseProd already: https://github.com/luci/luci-go/blob/master/appengine/gaemiddleware/routes.go#L29",
+      "range": {
+        "startLine": 25,
+        "startChar": 1,
+        "endLine": 25,
+        "endChar": 44
+      },
+      "revId": "33444a370a3ae26ccf66a9aa90f2309f93740ed2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8f7acf44_eff999a0",
+        "filename": "go/src/infra/appengine/redirector/redirect.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2017-06-08T17:44:25Z",
+      "side": 1,
+      "message": "Does GAE support mapping multiple domain names to same app?",
+      "range": {
+        "startLine": 37,
+        "startChar": 13,
+        "endLine": 37,
+        "endChar": 26
+      },
+      "revId": "33444a370a3ae26ccf66a9aa90f2309f93740ed2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c08f1d97_9e3026f7",
+        "filename": "go/src/infra/appengine/redirector/redirect.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2017-06-08T17:44:25Z",
+      "side": 1,
+      "message": "This doesn\u0027t look right... Are you sure your script doesn\u0027t follow redirects twice? It seems like a redirect bug.chromium.org will serve itself (to unauthenticated users).",
+      "range": {
+        "startLine": 83,
+        "startChar": 22,
+        "endLine": 85,
+        "endChar": 81
+      },
+      "revId": "33444a370a3ae26ccf66a9aa90f2309f93740ed2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
