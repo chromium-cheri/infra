@@ -199,6 +199,7 @@ func init() {
 	r.GET("/api/v1/testexpectations", basemw, som.GetLayoutTestsHandler)
 	r.GET("/logos/:tree", protected, som.GetTreeLogoHandler)
 	r.GET("/alertdiff/:tree", protected, som.GetMiloDiffHandler)
+	r.GET("/api/v1/logdiff/:tree", protected, som.LogDiffHandler)
 
 	// Non-public endpoints.
 	r.GET("/_cron/refresh/bugqueue/:label", basemw, som.RefreshBugQueueHandler)
