@@ -22,6 +22,30 @@
       "revId": "2ff3b244d8d0ccfcc5af7a88e990368ec8072b91",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "92df9f6d_f4426d34",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/elements/som-bug-queue/som-bug-queue.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1210049
+      },
+      "writtenOn": "2017-06-08T18:55:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5df8140f_ff815d5e",
+      "range": {
+        "startLine": 117,
+        "startChar": 84,
+        "endLine": 117,
+        "endChar": 90
+      },
+      "revId": "2ff3b244d8d0ccfcc5af7a88e990368ec8072b91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
