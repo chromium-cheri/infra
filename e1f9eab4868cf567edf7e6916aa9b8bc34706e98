@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d6eeae4f_3a1ddde9",
+        "filename": "appengine/findit/waterfall/flake/test/recursive_flake_try_job_pipeline_test.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-06-08T19:20:19Z",
+      "side": 1,
+      "message": "Add a non-trivial test for user_specified_iterations. All I see is None being passed.",
+      "revId": "e1f9eab4868cf567edf7e6916aa9b8bc34706e98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
