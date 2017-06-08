@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "46616348_968bdf2e",
+        "filename": "appengine/monorail/tracker/issuedetail.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 1088,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-06-08T23:46:45Z",
+      "side": 1,
+      "message": "Not sure what\u0027s logged during the rest of this request, but please make sure that we also log the user ID in question. We might also want to escalate this or call more attention than just warning, since this suggests a user is trying to abuse the API. I\u0027ll leave this to your judgement.",
+      "range": {
+        "startLine": 1088,
+        "startChar": 6,
+        "endLine": 1088,
+        "endChar": 43
+      },
+      "revId": "654b556bc8dc302e90846ab98ac4b7831574657a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "8ad49497_af40ea3e",
         "filename": "appengine/monorail/tracker/issuedetail.py",
         "patchSetId": 1
@@ -37,6 +60,30 @@
       "side": 1,
       "message": "Agreed, would prefer to simply respond with a normal 404.",
       "parentUuid": "8ad49497_af40ea3e",
+      "range": {
+        "startLine": 1090,
+        "startChar": 10,
+        "endLine": 1090,
+        "endChar": 70
+      },
+      "revId": "654b556bc8dc302e90846ab98ac4b7831574657a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e80feba0_c0501f18",
+        "filename": "appengine/monorail/tracker/issuedetail.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 1090,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-06-08T23:46:45Z",
+      "side": 1,
+      "message": "Talked offline, issues are predictable enough and opinion of Jason is that this is not a concerning leak.",
+      "parentUuid": "0b6eb243_2d3ff135",
       "range": {
         "startLine": 1090,
         "startChar": 10,
