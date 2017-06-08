@@ -2,6 +2,40 @@
   "comments": [
     {
       "key": {
+        "uuid": "7e5b313d_873649bb",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2017-06-08T16:15:11Z",
+      "side": 1,
+      "message": "Can we put this under /api/v1/logdiff/:tree ?",
+      "revId": "32996877ad33852d774c79bb7de31dd2c478cae6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "db2104b2_78fb9b67",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2017-06-08T16:15:11Z",
+      "side": 1,
+      "message": "looks like you should rebase (this line was added after you started your CL).",
+      "revId": "32996877ad33852d774c79bb7de31dd2c478cae6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "81fa53f1_fef69b67",
         "filename": "go/src/infra/appengine/sheriff-o-matic/som/logdiff.go",
         "patchSetId": 1
