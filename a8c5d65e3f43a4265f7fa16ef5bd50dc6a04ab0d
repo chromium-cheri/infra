@@ -96,6 +96,30 @@
     },
     {
       "key": {
+        "uuid": "da458033_912a02a8",
+        "filename": "appengine/findit/handlers/flake/check_flake.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-06-08T21:15:34Z",
+      "side": 1,
+      "message": "If bug in code, yes, we should file a bug and fix it :)\n\nJust wanted to bring that scenario up for discussion.",
+      "parentUuid": "e28adbcf_87ce4e5b",
+      "range": {
+        "startLine": 269,
+        "startChar": 20,
+        "endLine": 269,
+        "endChar": 28
+      },
+      "revId": "a8c5d65e3f43a4265f7fa16ef5bd50dc6a04ab0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b7b66e39_f75337ab",
         "filename": "appengine/findit/handlers/flake/test/check_flake_test.py",
         "patchSetId": 1
@@ -131,6 +155,30 @@
       "side": 1,
       "message": "Done\n\nI think technically you\u0027re supposed to end a python file with an empty line (according to pep8).",
       "parentUuid": "b7b66e39_f75337ab",
+      "range": {
+        "startLine": 762,
+        "startChar": 0,
+        "endLine": 762,
+        "endChar": 6
+      },
+      "revId": "a8c5d65e3f43a4265f7fa16ef5bd50dc6a04ab0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "67a8a7da_79a19454",
+        "filename": "appengine/findit/handlers/flake/test/check_flake_test.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 762,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-06-08T21:15:34Z",
+      "side": 1,
+      "message": "a new line sgtm. I just thought Gerrit was highlighting some whitespace \u0027 \u0027 instead of a new line \u0027\\n\u0027.",
+      "parentUuid": "bdf8089a_cd09777f",
       "range": {
         "startLine": 762,
         "startChar": 0,

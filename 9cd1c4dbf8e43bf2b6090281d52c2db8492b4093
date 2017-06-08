@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c90aa10c_2fa0083b",
+        "filename": "appengine/findit/handlers/flake/check_flake.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 261,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-06-08T21:15:34Z",
+      "side": 1,
+      "message": "Use auth_util.IsCurrentUserAdmin instead? that function checks both cookie and oauth.",
+      "range": {
+        "startLine": 261,
+        "startChar": 13,
+        "endLine": 261,
+        "endChar": 40
+      },
+      "revId": "9cd1c4dbf8e43bf2b6090281d52c2db8492b4093",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4f633326_f39840d4",
+        "filename": "appengine/findit/handlers/flake/check_flake.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 273,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-06-08T21:15:34Z",
+      "side": 1,
+      "message": "PENDING ones should not be rerun as well? Maybe we could add a function to MasterFlakeAnalysis.canRerun to encapsulate the logic?",
+      "range": {
+        "startLine": 273,
+        "startChar": 45,
+        "endLine": 273,
+        "endChar": 52
+      },
+      "revId": "9cd1c4dbf8e43bf2b6090281d52c2db8492b4093",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "03e37743_728c0027",
+        "filename": "appengine/findit/handlers/flake/check_flake.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 274,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-06-08T21:15:34Z",
+      "side": 1,
+      "message": "I thought it has to be aligned with the first condition. I might be wrong. So if we find something in the code style guide, I\u0027d like to read as well.",
+      "range": {
+        "startLine": 274,
+        "startChar": 10,
+        "endLine": 274,
+        "endChar": 14
+      },
+      "revId": "9cd1c4dbf8e43bf2b6090281d52c2db8492b4093",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1b165e1d_439b7715",
+        "filename": "appengine/findit/handlers/flake/check_flake.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 275,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-06-08T21:15:34Z",
+      "side": 1,
+      "message": "It seems we already have a test to cover this case?",
+      "range": {
+        "startLine": 275,
+        "startChar": 8,
+        "endLine": 275,
+        "endChar": 34
+      },
+      "revId": "9cd1c4dbf8e43bf2b6090281d52c2db8492b4093",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "18ef24e7_f3c5252b",
+        "filename": "appengine/findit/handlers/flake/check_flake.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 298,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-06-08T21:15:34Z",
+      "side": 1,
+      "message": "remove this line now as it is done in this CL.",
+      "range": {
+        "startLine": 298,
+        "startChar": 6,
+        "endLine": 298,
+        "endChar": 71
+      },
+      "revId": "9cd1c4dbf8e43bf2b6090281d52c2db8492b4093",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
