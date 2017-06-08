@@ -22,6 +22,30 @@
       "revId": "d0561e8da34b6a432ab52005518a2cdd35d3b995",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "88def78d_013d0bde",
+        "filename": "appengine/predator/scripts/run_predator.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1136109
+      },
+      "writtenOn": "2017-06-08T00:06:46Z",
+      "side": 1,
+      "message": "Yes, I want this directory invisible.",
+      "parentUuid": "8ab363a1_7e4d1150",
+      "range": {
+        "startLine": 37,
+        "startChar": 56,
+        "endLine": 37,
+        "endChar": 57
+      },
+      "revId": "d0561e8da34b6a432ab52005518a2cdd35d3b995",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
