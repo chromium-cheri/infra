@@ -65,12 +65,21 @@ def _HasSufficientConfidenceToRunTryJobs(analysis):
 
 
 def _UpdateAnalysisStatusUponCompletion(
-    analysis, suspected_build, status, error, build_confidence_score=None):
+    analysis, suspected_build, status, error, build_confidence_score=None,
+    should_force_try_jobs=False):
   analysis.end_time = time_util.GetUTCNow()
   analysis.status = status
-  analysis.confidence_in_suspected_build = build_confidence_score
-  analysis.try_job_status = analysis_status.SKIPPED
-  analysis.suspected_flake_build_number = suspected_build
+
+  if (suspected_build is not None and
+      suspected_build != analysis.suspected_flake_build_number):
+    # In case the user specified a region to analyze, only update the suspected
+    # build if one was found within the user's range and it is different from
+    # what Findit had originally found.
+    analysis.confidence_in_suspected_build = build_confidence_score
+    analysis.suspected_flake_build_number = suspected_build
+
+  analysis.try_job_status = analysis.try_job_status or analysis_status.SKIPPED
+
   analysis.result_status = (
       result_status.NOT_FOUND_UNTRIAGED if suspected_build is None else
       result_status.FOUND_UNTRIAGED)
@@ -83,7 +92,9 @@ def _UpdateAnalysisStatusUponCompletion(
     analysis.last_attempted_swarming_task_id = None
     analysis.last_attempted_build_number = None
 
-    if _HasSufficientConfidenceToRunTryJobs(analysis):
+    if (suspected_build is not None and
+        (should_force_try_jobs or
+         _HasSufficientConfidenceToRunTryJobs(analysis))):
       # Analysis is not finished yet: try jobs are about to be run.
       analysis.try_job_status = None
       analysis.end_time = None
@@ -92,7 +103,7 @@ def _UpdateAnalysisStatusUponCompletion(
 
 
 def _UpdateAnalysisStatusAndStartTime(analysis):
-  if analysis.status != analysis_status.RUNNING:  # pragma: no branch
+  if analysis.status != analysis_status.RUNNING:
     analysis.status = analysis_status.RUNNING
     analysis.start_time = time_util.GetUTCNow()
     analysis.put()
@@ -638,6 +649,13 @@ def _IsFinished(next_build_number, earliest_build_number,
           not iterations_to_rerun)
 
 
+def _ShouldForceTryJobs(lower_bound_build_number, upper_bound_build_number):
+  # Force try jobs if a suspected build point is detected within a
+  # user-specified regression range.
+  return (lower_bound_build_number is not None and
+          upper_bound_build_number is not None)
+
+
 class NextBuildNumberPipeline(BasePipeline):
 
   # Arguments number differs from overridden method - pylint: disable=W0221
@@ -710,18 +728,25 @@ class NextBuildNumberPipeline(BasePipeline):
                    latest_build_number, updated_iterations_to_rerun):
       # Use steppiness as the confidence score.
       build_confidence_score = (confidence.SteppinessForBuild(
-          analysis.data_points, suspected_build) if suspected_build is not None
-                                else None)
+          data_points_within_range, suspected_build) if suspected_build is not
+                                None else None)
+
+      # Force try jobs to run if the user supplied a regression range and a
+      # suspected build was identified as a result.
+      should_force_try_jobs = _ShouldForceTryJobs(
+          lower_bound_build_number, upper_bound_build_number)
 
       # Update suspected build and the confidence score.
       _UpdateAnalysisStatusUponCompletion(
           analysis, suspected_build, analysis_status.COMPLETED,
-          None, build_confidence_score=build_confidence_score)
+          None, build_confidence_score=build_confidence_score,
+          should_force_try_jobs=should_force_try_jobs)
 
       if build_confidence_score is None:
         logging.info(('Skipping try jobs due to no suspected flake build being '
                       'identified'))
-      elif not _HasSufficientConfidenceToRunTryJobs(analysis):
+      elif (not _HasSufficientConfidenceToRunTryJobs(analysis) and
+            not should_force_try_jobs):
         logging.info(('Skipping try jobs due to insufficient confidence in '
                       'suspected build'))
       else:
