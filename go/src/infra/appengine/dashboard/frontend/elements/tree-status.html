@@ -1,0 +1,72 @@
+<link rel="import" href="/bower_components/polymer/polymer.html">
+<link rel="import" href="../../bower_components/iron-ajax/iron-ajax.html">
+
+
+<dom-module id="tree-status">
+  <template>
+    <iron-ajax
+      id="treeStatusAjax"
+      url="https://infra-status.appspot.com/current?format=json"
+      method="GET"
+      handle-as="json"
+      last-error="{{_statusErrorJson}}"
+      last-response="{{_statusJson}}"
+      debounce-duration="300"></iron-ajax>
+    <div id="error" hidden$="[[!_hasError]]">
+      Error fetching tree status
+    </div>
+    <div class$="[[_status]]" hidden$="[[_hasError]]">
+      <marked-element id="element" markdown="[[_statusInfo]]" sanitize>
+        <span slot="markdown-html"></span>
+      </marked-element>
+      [[_statusInfo]]
+    </div>
+  </template>
+  <script>
+    (function() {
+      'use strict';
+
+      Polymer({
+        is: 'tree-status',
+        ready: function() {
+          this.$.treeStatusAjax.generateRequest();
+        },
+        properties: {
+          _message: {
+            type: String,
+            computed: '_computeMessage(_statusJson)'
+          },
+
+         _statusInfo: {
+           type: String,
+           computed: '_computeStatusInfo(_statusJson)'
+         },
+
+         _hasError: {
+            type: Boolean,
+            computed: '_computeHasError(_statusErrorJson)',
+            value: false,
+          },
+        },
+        _computeMessage(json) {
+          if(!json || !json.message) {
+            return 'Unknown';
+          }
+          return json.message;
+        },
+
+       _computeStatusInfo(json) {
+         if(!json) {
+           return 'No information available';
+         }
+         return `Tree is ${json.general_state}. ${json.date} ${json.username}:`
+       },
+
+
+        _computeHasError(json) {
+          return !!json && Object.keys(json).length > 0;
+        },
+      });
+    })();
+  </script>
+</dom-module>
