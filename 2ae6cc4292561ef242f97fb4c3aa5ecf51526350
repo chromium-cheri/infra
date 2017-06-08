@@ -118,6 +118,30 @@
       "revId": "2ae6cc4292561ef242f97fb4c3aa5ecf51526350",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "aec86bd3_26761bfb",
+        "filename": "go/src/infra/monitoring/sysmon/cipd/cipd_unix.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2017-06-08T12:12:11Z",
+      "side": 1,
+      "message": "Dave has done that work, the only remaining thing is now adding cq-canary back:\n https://chromium-review.googlesource.com/528154",
+      "parentUuid": "b11c4748_fbeb69b2",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 19
+      },
+      "revId": "2ae6cc4292561ef242f97fb4c3aa5ecf51526350",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
