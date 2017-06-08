@@ -28,9 +28,11 @@ class TestCase(BaseTestCase, testing.AppengineTestCase):  # pragma: no cover.
     """
     expected_kwargs = expected_kwargs or {}
 
-    def Mocked_run(_, *args, **kwargs):
+    def Mocked_run(self, *args, **kwargs):
       self.assertEqual(list(args), expected_args)
       self.assertEqual(kwargs, expected_kwargs)
+      if self.async:
+        self.complete('test')
       return result
 
     self.mock(pipeline_class, 'run', Mocked_run)
