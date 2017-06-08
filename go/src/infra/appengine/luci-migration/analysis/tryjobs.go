@@ -142,10 +142,10 @@ func (f *fetcher) Fetch(c context.Context) ([]*group, error) {
 		luciFetchErr = f.fetchLUCIBuilds(luciFetchCtx, luciBuilds)
 	}()
 
-	// joinBuilds will return when luciBuilds channel is closed.
+	// joinBuilds will return when luciBuilds channel if closed.
 	// cancelLUCIFetcher causes luciBuilds channel to close.
 	result, err := f.joinBuilds(c, luciBuilds, cancelLUCIFetcher)
-	// All goroutine defined above must exit by this time.
+	// All goroutines defined above must exit by this time.
 	switch {
 	case err != nil:
 		return nil, err
@@ -159,6 +159,7 @@ func (f *fetcher) Fetch(c context.Context) ([]*group, error) {
 }
 
 // fetchLUCIBuilds fetches completed LUCI builds until c is cancelled.
+// If c is cancelled, returns nil.
 func (f *fetcher) fetchLUCIBuilds(c context.Context, builds buildChan) error {
 	req := f.Buildbucket.Search()
 	req.Bucket(f.LUCI.Bucket)
@@ -167,7 +168,11 @@ func (f *fetcher) fetchLUCIBuilds(c context.Context, builds buildChan) error {
 	if cap(builds) > 0 {
 		req.MaxBuilds(int64(cap(builds)))
 	}
-	return bbutil.Search(c, req, f.MinCreationDate, builds)
+	err := bbutil.Search(c, req, f.MinCreationDate, builds)
+	if err != nil && err != context.Canceled {
+		return err
+	}
+	return nil
 }
 
 // joinBuilds listens to luciBuilds channel and for each buildset fetches
