@@ -61,7 +61,7 @@
       "--yes"
     ],
     "env": {
-      "PYTHONPATH": null
+      "PYTHONPATH": ""
     },
     "name": "conda install matplotlib"
   },
@@ -73,7 +73,7 @@
       "--yes"
     ],
     "env": {
-      "PYTHONPATH": null
+      "PYTHONPATH": ""
     },
     "name": "conda install numpy"
   },
@@ -85,7 +85,7 @@
       "--yes"
     ],
     "env": {
-      "PYTHONPATH": null
+      "PYTHONPATH": ""
     },
     "name": "conda install scipy"
   },
@@ -99,7 +99,7 @@
       "--yes"
     ],
     "env": {
-      "PYTHONPATH": null
+      "PYTHONPATH": ""
     },
     "name": "conda clean --tarballs --index-cache --packages"
   },
