@@ -4,6 +4,8 @@
 
 import json
 
+from gae_libs.token import SecretKey
+# from libs import encryption_util
 from waterfall import waterfall_config
 
 
@@ -17,6 +19,8 @@ _DUMMY_SWARMING_TOPIC = 'projects/findit-for-me/topics/swarm'
 def GetVerificationToken():  # pragma: no cover
   return waterfall_config.GetTryJobSettings().get(
       'pubsub_token', _DUMMY_VERIFICATION_TOKEN)
+  # secret_key = SecretKey.GetSecretKey('pubsub')
+  # return encryption_util.Encrypt(secret_key, timestamp)
 
 
 def GetTryJobTopic():  # pragma: no cover
