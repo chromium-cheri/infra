@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "890ba518_96116c68",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/elements/som-test-expectations/som-edit-expectation-form.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2017-06-08T17:37:35Z",
+      "side": 1,
+      "message": "I think this should be $\u003d since ID is an HTML attribute rather than property? Though I think I\u0027m not completely sure still on when to use/not use $\u003d ( https://www.polymer-project.org/1.0/docs/devguide/data-binding#anatomy-of-a-data-binding )",
+      "range": {
+        "startLine": 53,
+        "startChar": 37,
+        "endLine": 53,
+        "endChar": 38
+      },
+      "revId": "d752199d2ef88d3bf278c267927447b0383ecc2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e88fe1df_8c91f9e7",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/elements/som-test-expectations/som-edit-expectation-form.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2017-06-08T17:37:35Z",
+      "side": 1,
+      "message": "No need to add \u003c/input\u003e for an input tag. :) Replace with  /\u003e ?",
+      "range": {
+        "startLine": 53,
+        "startChar": 139,
+        "endLine": 53,
+        "endChar": 148
+      },
+      "revId": "d752199d2ef88d3bf278c267927447b0383ecc2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6c2c2aa4_494d04e6",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/elements/som-test-expectations/som-edit-expectation-form.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2017-06-08T17:37:35Z",
+      "side": 1,
+      "message": "Same as above",
+      "range": {
+        "startLine": 64,
+        "startChar": 143,
+        "endLine": 64,
+        "endChar": 151
+      },
+      "revId": "d752199d2ef88d3bf278c267927447b0383ecc2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "93535aba_b48d2de4",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/elements/som-test-expectations/som-edit-expectation-form.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2017-06-08T17:37:35Z",
+      "side": 1,
+      "message": "target",
+      "range": {
+        "startLine": 74,
+        "startChar": 29,
+        "endLine": 74,
+        "endChar": 34
+      },
+      "revId": "d752199d2ef88d3bf278c267927447b0383ecc2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
