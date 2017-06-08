@@ -9,23 +9,43 @@ import collections
 class Bucketer(object):
   """Bucketing function for histograms recorded by the Distribution class."""
 
-  def __init__(self, width, growth_factor, num_finite_buckets):
+  def __init__(self, width, growth_factor, num_finite_buckets, scale=1.0):
     """The bucket sizes are controlled by width and growth_factor, and the total
     number of buckets is set by num_finite_buckets:
 
     Args:
-      width: fixed size of each bucket.
+      width: fixed size of each bucket (ignores |scale|).
       growth_factor: if non-zero, the size of each bucket increases by another
           multiplicative factor of this factor (see lower bound formula below).
       num_finite_buckets: the number of finite buckets.  There are two
           additional buckets - an underflow and an overflow bucket - that have
           lower and upper bounds of Infinity.
+      scale: overall scale factor to apply to buckets, if using geometric
+          buckets.
 
     Specify a width for fixed-size buckets or specify a growth_factor for bucket
     sizes that follow a geometric progression.  Specifying both is valid as
     well::
 
-      lower bound of bucket i = width * i + growth_factor ^ (i - 1)
+    For fixed-size buckets::
+
+      The i'th bucket covers the interval [(i-1) * width, i * width),  where i
+      ranges from 1 to num_finite_buckets, inclusive:
+
+      bucket number                   lower bound      upper bound
+      i == 0 (underflow)              -inf             0
+      1 <= i <= num_buckets           (i-1) * width    i * width
+      i == num_buckets+1 (overflow)   (i-1) * width    +inf
+
+    For geometric buckets::
+
+      The i'th bucket covers the interval [factor^(i-1), factor^i) * scale
+      where i ranges from 1 to num_finite_buckets inclusive.
+
+      bucket number                   lower bound            upper bound
+      i == 0 (underflow)              -inf                   scale
+      1 <= i <= num_buckets           factor^(i-1) * scale   factor^i * scale
+      i == num_buckets+1 (overflow)   factor^(i-1) * scale   +inf
     """
 
     if num_finite_buckets < 0:
@@ -38,6 +58,7 @@ class Bucketer(object):
     self.total_buckets = num_finite_buckets + 2
     self.underflow_bucket = 0
     self.overflow_bucket = self.total_buckets - 1
+    self.scale = scale
 
     self._lower_bounds = list(self._generate_lower_bounds())
 
@@ -51,10 +72,10 @@ class Bucketer(object):
       if self.growth_factor != 0:
         lower_bound += self.growth_factor ** i
 
-      if lower_bound <= previous:
-        raise ValueError('bucket boundaries must be monotonically increasing')
-      yield lower_bound
-      previous = lower_bound
+  def _exponential_bounds(self):
+    return [
+        self.scale * self.growth_factor ** i
+        for i in xrange(self.num_finite_buckets + 1)]
 
   def bucket_for_value(self, value):
     """Returns the index of the bucket that this value belongs to."""
@@ -100,10 +121,11 @@ def FixedWidthBucketer(width, num_finite_buckets=100):
       num_finite_buckets=num_finite_buckets)
 
 
-def GeometricBucketer(growth_factor=10**0.2, num_finite_buckets=100):
+def GeometricBucketer(growth_factor=10**0.2, num_finite_buckets=100,
+                      scale=1.0):
   """Convenience function that returns a geometric progression Bucketer."""
-  return Bucketer(width=0, growth_factor=growth_factor,
-      num_finite_buckets=num_finite_buckets)
+  return _Bucketer(width=0, growth_factor=growth_factor,
+      num_finite_buckets=num_finite_buckets, scale=scale)
 
 
 class Distribution(object):

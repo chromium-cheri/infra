@@ -67,8 +67,8 @@ class GeometricBucketerTest(BucketerTestBase):
     with self.assertRaises(ValueError):
       distribution.GeometricBucketer(num_finite_buckets=-1)
 
-  def test_small_scale(self):
-    with self.assertRaises(ValueError):
+  def test_bad_growth_factors(self):
+    with self.assertRaises(AssertionError):
       distribution.GeometricBucketer(growth_factor=-1)
     with self.assertRaises(ValueError):
       distribution.GeometricBucketer(growth_factor=0)
@@ -86,6 +86,30 @@ class GeometricBucketerTest(BucketerTestBase):
 
     self.assertBucketCounts(b, 6)
     self.assertBoundaries(b, [1, 4, 16, 64])
+
+  def test_scale(self):
+    b = distribution.GeometricBucketer(growth_factor=4, num_finite_buckets=4,
+                                       scale=.1)
+    # bucket lower bounds will be approximately [float('-Inf'), .1, .4, 1.6,
+    # 6.4, 25.6], but to avoid floating point errors affecting test assert on
+    # bucket_for_value instead of using assertLowerBounds.
+    self.assertEquals(0, b.bucket_for_value(float('-Inf')))
+    self.assertEquals(0, b.bucket_for_value(.05))
+    self.assertEquals(1, b.bucket_for_value(.2))
+    self.assertEquals(5, b.bucket_for_value(float('Inf')))
+
+  def test_bucket_for_value(self):
+    b = distribution.GeometricBucketer(growth_factor=2, num_finite_buckets=5)
+    self.assertEquals(0, b.bucket_for_value(float('-Inf')))
+    self.assertEquals(0, b.bucket_for_value(-100))
+    self.assertEquals(0, b.bucket_for_value(-1))
+    self.assertEquals(0, b.bucket_for_value(0))
+    self.assertEquals(1, b.bucket_for_value(1))
+    self.assertEquals(5, b.bucket_for_value(31))
+    self.assertEquals(6, b.bucket_for_value(32))
+    self.assertEquals(6, b.bucket_for_value(100000))
+    self.assertEquals(6, b.bucket_for_value(float('Inf')))
+>>>>>>> e4d7c908f... ts_mon: allow for geometric bucketers that don't start with (0, 1)
 
 
 class CustomBucketerTest(BucketerTestBase):
