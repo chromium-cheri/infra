@@ -118,6 +118,30 @@
     },
     {
       "key": {
+        "uuid": "1fa4f1b5_0c24a385",
+        "filename": "appengine/findit/libs/encryption_util.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-06-08T22:21:52Z",
+      "side": 1,
+      "message": "I\u0027d prefer this module get tested as well, since it is non-trival.",
+      "parentUuid": "a24b953f_b43b66c4",
+      "range": {
+        "startLine": 6,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 29
+      },
+      "revId": "e32a5202a508383788d4eba98f216ad2d7de777b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "92176cfd_91ea6b03",
         "filename": "appengine/findit/libs/encryption_util.py",
         "patchSetId": 1
@@ -153,6 +177,30 @@
       "side": 1,
       "message": "padding_string_length \u003d block_size - len(message) % block_size\n\nAnd block_size is 16. so padding_string_length should be 1 - 15",
       "parentUuid": "92176cfd_91ea6b03",
+      "range": {
+        "startLine": 17,
+        "startChar": 47,
+        "endLine": 17,
+        "endChar": 68
+      },
+      "revId": "e32a5202a508383788d4eba98f216ad2d7de777b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "30600140_ab064dcd",
+        "filename": "appengine/findit/libs/encryption_util.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-06-08T22:21:52Z",
+      "side": 1,
+      "message": "Is 16 a standard for AES block size or it could change to other value?",
+      "parentUuid": "267f4697_2dfd7fbd",
       "range": {
         "startLine": 17,
         "startChar": 47,
