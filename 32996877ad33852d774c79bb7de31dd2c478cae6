@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "81fa53f1_fef69b67",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/logdiff.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2017-06-08T01:18:47Z",
+      "side": 1,
+      "message": "Were you able to get this to work on staging?",
+      "range": {
+        "startLine": 71,
+        "startChar": 49,
+        "endLine": 71,
+        "endChar": 104
+      },
+      "revId": "32996877ad33852d774c79bb7de31dd2c478cae6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
