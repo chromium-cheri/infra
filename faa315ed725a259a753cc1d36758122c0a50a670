@@ -16,6 +16,24 @@
       "revId": "faa315ed725a259a753cc1d36758122c0a50a670",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "391d9998_7797145d",
+        "filename": "infra/services/android_docker/usb_device.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1170419
+      },
+      "writtenOn": "2017-06-09T01:31:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eceae0be_b57b57c3",
+      "revId": "faa315ed725a259a753cc1d36758122c0a50a670",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
