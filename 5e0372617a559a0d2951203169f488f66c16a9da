@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d72531cd_f2d0163c",
+        "filename": "appengine/findit/handlers/flake/test/triage_flake_analysis_test.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-06-09T20:35:30Z",
+      "side": 1,
+      "message": "nit: Repeating code.",
+      "range": {
+        "startLine": 36,
+        "startChar": 0,
+        "endLine": 39,
+        "endChar": 18
+      },
+      "revId": "5e0372617a559a0d2951203169f488f66c16a9da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "02cd96eb_82e1cdfa",
+        "filename": "appengine/findit/handlers/flake/triage_flake_analysis.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-06-09T20:35:30Z",
+      "side": 1,
+      "message": "These parentheses are not needed as you are already inside a dict literal.\n\nThe hanging-indent suffices.",
+      "range": {
+        "startLine": 29,
+        "startChar": 35,
+        "endLine": 29,
+        "endChar": 36
+      },
+      "revId": "5e0372617a559a0d2951203169f488f66c16a9da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
