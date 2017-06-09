@@ -16,6 +16,24 @@
       "revId": "942c42c6a6f157b0148d8f9d824e841f98a3f653",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5bef9772_c3f1bfe4",
+        "filename": "recipes/recipes/luci_go.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1174915
+      },
+      "writtenOn": "2017-06-09T05:58:30Z",
+      "side": 1,
+      "message": "OK, that seems pretty reasonable. However, the package structure for isolate is a bit different from logdog. Its main is in luci-go/client/cmd/isolate/main.go, with its implementation in the same package.  logdog has its own directory under which cli and cmd live: luci-go/logdog/client/{cli,cmd}\n\nIf I\u0027m to split the isolate implementation into a separate cli package, leaving a small main to drive it in a cmd directory, where do you suggest they live?  Should I give isolate its own top-level directory to parallel logdog\u0027s:\n\nluci-go/isolate/client/{cli,cmd}\n\nOr keep the main where it is (luci-go/client/cmd/isolate/) and move the implementation into a new package?  I don\u0027t know where the implementation would go, as it would be a bit weird to have it as a subpackage of luci-go/client/cmd/isolate/ and then have the infra module refer to the subpackage.  I also don\u0027t really like the idea of creating a luci-go/client/cli directory either.",
+      "parentUuid": "5ff8613a_396d710e",
+      "revId": "942c42c6a6f157b0148d8f9d824e841f98a3f653",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
