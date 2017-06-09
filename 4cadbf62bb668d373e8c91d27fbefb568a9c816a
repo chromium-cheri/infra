@@ -25,6 +25,52 @@
     },
     {
       "key": {
+        "uuid": "3aaed971_3ec61043",
+        "filename": "appengine/findit/templates/list_analyses.html",
+        "patchSetId": 3
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-06-09T16:58:34Z",
+      "side": 1,
+      "message": "Will this cause a submission of the form? If so, add the listener here instead.",
+      "range": {
+        "startLine": 15,
+        "startChar": 6,
+        "endLine": 15,
+        "endChar": 51
+      },
+      "revId": "4cadbf62bb668d373e8c91d27fbefb568a9c816a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "25d14fc9_5fa971f0",
+        "filename": "appengine/findit/templates/list_analyses.html",
+        "patchSetId": 3
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-06-09T16:58:34Z",
+      "side": 1,
+      "message": "My last comment was for \"/waterfall/list-failures\" instead of \"list-analyses\".\n\nNow that we have \"list-flakes\", \"list-analyses\" would be confusing.",
+      "range": {
+        "startLine": 32,
+        "startChar": 26,
+        "endLine": 32,
+        "endChar": 50
+      },
+      "revId": "4cadbf62bb668d373e8c91d27fbefb568a9c816a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "dec098f4_58ba59f2",
         "filename": "appengine/findit/templates/list_analyses.html",
         "patchSetId": 3
@@ -59,6 +105,30 @@
       "writtenOn": "2017-06-09T16:54:42Z",
       "side": 1,
       "message": "Those values are part of the query when filtering data.",
+      "parentUuid": "dec098f4_58ba59f2",
+      "range": {
+        "startLine": 34,
+        "startChar": 16,
+        "endLine": 42,
+        "endChar": 55
+      },
+      "revId": "4cadbf62bb668d373e8c91d27fbefb568a9c816a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5775e5ee_ac6f6faa",
+        "filename": "appengine/findit/templates/list_analyses.html",
+        "patchSetId": 3
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-06-09T16:58:34Z",
+      "side": 1,
+      "message": "It was my fault. We use int number for different statuses in the backend and datastore.",
       "parentUuid": "dec098f4_58ba59f2",
       "range": {
         "startLine": 34,
