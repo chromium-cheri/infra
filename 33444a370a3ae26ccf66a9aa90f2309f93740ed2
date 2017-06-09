@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "496e6c49_7f8b806c",
+        "filename": "go/deps.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 287,
+      "author": {
+        "id": 1131920
+      },
+      "writtenOn": "2017-06-09T06:08:10Z",
+      "side": 1,
+      "message": "I gave it a try in patch set 3, it\u0027s got some problems:\n- No regexp matches.\n- No overlapping matches, like \"/new\" and \"/:id\".  So you have to just have one \"/:thing\" match and then do your own matching inside the handler.\n- If there\u0027s a trailing slash it issues a redirect to the URL without the trailing slash, rather than calling the handler.  Meaning one extra round-trip.\n- No hostname routing built-in, you have to do it yourself.\n\nAll this makes the code really ugly IMO, so I\u0027ve reverted back to using mux.",
+      "parentUuid": "caad23e7_478f12f3",
+      "range": {
+        "startLine": 282,
+        "startChar": 2,
+        "endLine": 287,
+        "endChar": 15
+      },
+      "revId": "33444a370a3ae26ccf66a9aa90f2309f93740ed2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "baa9c2ea_06c436dd",
         "filename": "go/src/infra/appengine/redirector/app.yaml",
         "patchSetId": 1
@@ -45,6 +69,30 @@
       "revId": "33444a370a3ae26ccf66a9aa90f2309f93740ed2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c856f068_7c6a1d7b",
+        "filename": "go/src/infra/appengine/redirector/app.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1131920
+      },
+      "writtenOn": "2017-06-09T06:08:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "baa9c2ea_06c436dd",
+      "range": {
+        "startLine": 5,
+        "startChar": 0,
+        "endLine": 5,
+        "endChar": 9
+      },
+      "revId": "33444a370a3ae26ccf66a9aa90f2309f93740ed2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "18cea1aa_02eb3024",
+        "filename": "go/src/infra/appengine/redirector/gae.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1131920
+      },
+      "writtenOn": "2017-06-09T06:08:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7095d35f_1ea2ba9d",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 53
+      },
+      "revId": "33444a370a3ae26ccf66a9aa90f2309f93740ed2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "74ec2977_52d1dd1d",
         "filename": "go/src/infra/appengine/redirector/redirect.go",
         "patchSetId": 1
@@ -82,6 +154,30 @@
       "writtenOn": "2017-06-08T17:44:25Z",
       "side": 1,
       "message": "you can drop luci-go frameworks completely, unless you need tsmon for this app",
+      "range": {
+        "startLine": 19,
+        "startChar": 1,
+        "endLine": 19,
+        "endChar": 33
+      },
+      "revId": "33444a370a3ae26ccf66a9aa90f2309f93740ed2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d4327249_3fcc10a2",
+        "filename": "go/src/infra/appengine/redirector/redirect.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1131920
+      },
+      "writtenOn": "2017-06-09T06:08:10Z",
+      "side": 1,
+      "message": "Yeah I want tsmon.  Should I maybe register only the tsmon middleware by itself?",
+      "parentUuid": "74ec2977_52d1dd1d",
       "range": {
         "startLine": 19,
         "startChar": 1,
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "a76ecc90_5c0eabf6",
+        "filename": "go/src/infra/appengine/redirector/redirect.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1131920
+      },
+      "writtenOn": "2017-06-09T06:08:10Z",
+      "side": 1,
+      "message": "Oops I added NotFound but forgot to send that CL.  https://codereview.chromium.org/2927093003/\nIt calls adapt on the handler which runs the middlewares AFAICT?",
+      "parentUuid": "7b3406bd_8c1b32b7",
+      "range": {
+        "startLine": 24,
+        "startChar": 1,
+        "endLine": 24,
+        "endChar": 79
+      },
+      "revId": "33444a370a3ae26ccf66a9aa90f2309f93740ed2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "11bb43ac_48a078e5",
         "filename": "go/src/infra/appengine/redirector/redirect.go",
         "patchSetId": 1
@@ -137,6 +257,30 @@
       "revId": "33444a370a3ae26ccf66a9aa90f2309f93740ed2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "88f929b5_586a6573",
+        "filename": "go/src/infra/appengine/redirector/redirect.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1131920
+      },
+      "writtenOn": "2017-06-09T06:08:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "11bb43ac_48a078e5",
+      "range": {
+        "startLine": 25,
+        "startChar": 1,
+        "endLine": 25,
+        "endChar": 44
+      },
+      "revId": "33444a370a3ae26ccf66a9aa90f2309f93740ed2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -163,6 +307,30 @@
     },
     {
       "key": {
+        "uuid": "21b2b69f_44ba673b",
+        "filename": "go/src/infra/appengine/redirector/redirect.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1131920
+      },
+      "writtenOn": "2017-06-09T06:08:10Z",
+      "side": 1,
+      "message": "Yes it does :)",
+      "parentUuid": "8f7acf44_eff999a0",
+      "range": {
+        "startLine": 37,
+        "startChar": 13,
+        "endLine": 37,
+        "endChar": 26
+      },
+      "revId": "33444a370a3ae26ccf66a9aa90f2309f93740ed2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c08f1d97_9e3026f7",
         "filename": "go/src/infra/appengine/redirector/redirect.go",
         "patchSetId": 1
@@ -183,6 +351,30 @@
       "revId": "33444a370a3ae26ccf66a9aa90f2309f93740ed2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f9e6b7df_ac592d51",
+        "filename": "go/src/infra/appengine/redirector/redirect.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1131920
+      },
+      "writtenOn": "2017-06-09T06:08:10Z",
+      "side": 1,
+      "message": "This is right, see http://cs/chrome-golo/services/web/apache2/sites-available/crbug.com?l\u003d13\u0026rcl\u003d27e019b0f992ee236a6611482e712383a9b61f13",
+      "parentUuid": "c08f1d97_9e3026f7",
+      "range": {
+        "startLine": 83,
+        "startChar": 22,
+        "endLine": 85,
+        "endChar": 81
+      },
+      "revId": "33444a370a3ae26ccf66a9aa90f2309f93740ed2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
