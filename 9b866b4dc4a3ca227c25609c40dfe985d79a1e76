@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "96b8f0ea_486b9e6e",
+        "filename": "appengine/findit/gae_libs/test/iterator_test.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-06-09T18:08:14Z",
+      "side": 1,
+      "message": "is -\u003e are, same as below",
+      "range": {
+        "startLine": 17,
+        "startChar": 26,
+        "endLine": 17,
+        "endChar": 28
+      },
+      "revId": "9b866b4dc4a3ca227c25609c40dfe985d79a1e76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
