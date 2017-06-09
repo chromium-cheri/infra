@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "96b4b010_5bfc27a5",
+        "filename": "appengine/findit/handlers/preemptive_bot_update.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-06-09T20:39:03Z",
+      "side": 1,
+      "message": "nit: single quotes?",
+      "range": {
+        "startLine": 14,
+        "startChar": 23,
+        "endLine": 14,
+        "endChar": 24
+      },
+      "revId": "071acd7f5be0d81614ac98102dc2e85f2f8d7b5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1866c197_1b1cf88d",
+        "filename": "appengine/findit/handlers/preemptive_bot_update.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-06-09T20:39:03Z",
+      "side": 1,
+      "message": "nit: too many spaces",
+      "revId": "071acd7f5be0d81614ac98102dc2e85f2f8d7b5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5a4c4ac6_1ceb2520",
+        "filename": "appengine/findit/handlers/preemptive_bot_update.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-06-09T20:39:03Z",
+      "side": 1,
+      "message": "should these two be logging.error?",
+      "range": {
+        "startLine": 53,
+        "startChar": 16,
+        "endLine": 53,
+        "endChar": 23
+      },
+      "revId": "071acd7f5be0d81614ac98102dc2e85f2f8d7b5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0f41c56c_7e99e310",
+        "filename": "appengine/findit/handlers/preemptive_bot_update.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-06-09T20:39:03Z",
+      "side": 1,
+      "message": "remove before committing",
+      "revId": "071acd7f5be0d81614ac98102dc2e85f2f8d7b5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
