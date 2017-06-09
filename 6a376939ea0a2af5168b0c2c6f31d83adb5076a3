@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "dd2d43bd_4e733337",
+        "filename": "appengine/findit/model/wf_try_bot_cache.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-06-09T21:38:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "205ffa66_b43aa7f2",
+      "range": {
+        "startLine": 14,
+        "startChar": 3,
+        "endLine": 14,
+        "endChar": 15
+      },
+      "revId": "6a376939ea0a2af5168b0c2c6f31d83adb5076a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0e184584_6c565813",
         "filename": "appengine/findit/model/wf_try_bot_cache.py",
         "patchSetId": 3
@@ -36,6 +60,30 @@
       "writtenOn": "2017-06-08T00:34:08Z",
       "side": 1,
       "message": "Why don\u0027t we save this data in each bot as well? Or maintain another dict for latest_synced_revisions?",
+      "range": {
+        "startLine": 74,
+        "startChar": 9,
+        "endLine": 74,
+        "endChar": 37
+      },
+      "revId": "6a376939ea0a2af5168b0c2c6f31d83adb5076a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3a9ec98c_6ccb4a7f",
+        "filename": "appengine/findit/model/wf_try_bot_cache.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-06-09T21:38:20Z",
+      "side": 1,
+      "message": "This data applies to a single cache and not the whole bot. If we were to add it to the bot as a dictionary that maps cache names to checked out revisions it will go out of date as soon as a cache is evicted.\n\nOn the other hand, since newest_synced_revision applies to the whole bot and not to each cache, it would not make much sense to have it in this entity.",
+      "parentUuid": "0e184584_6c565813",
       "range": {
         "startLine": 74,
         "startChar": 9,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "389900e2_301dc3fd",
+        "filename": "appengine/findit/model/wf_try_bot_cache.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-06-09T21:38:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "96445d1b_c740bf92",
+      "range": {
+        "startLine": 76,
+        "startChar": 8,
+        "endLine": 76,
+        "endChar": 30
+      },
+      "revId": "6a376939ea0a2af5168b0c2c6f31d83adb5076a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "69dd50b9_466875e7",
         "filename": "appengine/findit/model/wf_try_bot_cache.py",
         "patchSetId": 3
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "12fd41d2_a32cc7e8",
+        "filename": "appengine/findit/model/wf_try_bot_cache.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-06-09T21:38:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "69dd50b9_466875e7",
+      "range": {
+        "startLine": 94,
+        "startChar": 10,
+        "endLine": 94,
+        "endChar": 13
+      },
+      "revId": "6a376939ea0a2af5168b0c2c6f31d83adb5076a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "64d9223c_59dd8dcd",
         "filename": "appengine/findit/waterfall/swarming_util.py",
         "patchSetId": 3
@@ -114,6 +210,30 @@
       "revId": "6a376939ea0a2af5168b0c2c6f31d83adb5076a3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "71914419_eb063908",
+        "filename": "appengine/findit/waterfall/swarming_util.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 705,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-06-09T21:38:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "64d9223c_59dd8dcd",
+      "range": {
+        "startLine": 703,
+        "startChar": 0,
+        "endLine": 705,
+        "endChar": 49
+      },
+      "revId": "6a376939ea0a2af5168b0c2c6f31d83adb5076a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -160,6 +280,54 @@
       "revId": "6a376939ea0a2af5168b0c2c6f31d83adb5076a3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e2ea4f06_5e78897b",
+        "filename": "appengine/findit/waterfall/swarming_util.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 763,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-06-09T21:38:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5aa8f095_2d00dde5",
+      "range": {
+        "startLine": 763,
+        "startChar": 42,
+        "endLine": 763,
+        "endChar": 46
+      },
+      "revId": "6a376939ea0a2af5168b0c2c6f31d83adb5076a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "95770c97_c71c5e98",
+        "filename": "appengine/findit/waterfall/swarming_util.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 763,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-06-09T21:38:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a6aa2a2f_d9149a69",
+      "range": {
+        "startLine": 763,
+        "startChar": 5,
+        "endLine": 763,
+        "endChar": 11
+      },
+      "revId": "6a376939ea0a2af5168b0c2c6f31d83adb5076a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
