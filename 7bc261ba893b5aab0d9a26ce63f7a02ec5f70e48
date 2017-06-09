@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "184cddaa_fb0376c2",
+        "filename": "go/src/infra/libs/eventupload/eventupload.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1174915
+      },
+      "writtenOn": "2017-06-09T04:37:09Z",
+      "side": 1,
+      "message": "I don\u0027t think that it\u0027s up to this library code to decide whether the process should be terminated in this case; that should be a decision left up to the client code.  Instead, just log a non-fatal error and set prefix to \"\".  Then, in NewUploader, return an error if id.prefix\u003d\u003d\"\".",
+      "revId": "7bc261ba893b5aab0d9a26ce63f7a02ec5f70e48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "689d1034_4f99ad8c",
+        "filename": "go/src/infra/libs/eventupload/eventupload.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1174915
+      },
+      "writtenOn": "2017-06-09T04:37:09Z",
+      "side": 1,
+      "message": "You may as well use UnixNano.",
+      "range": {
+        "startLine": 41,
+        "startChar": 62,
+        "endLine": 41,
+        "endChar": 66
+      },
+      "revId": "7bc261ba893b5aab0d9a26ce63f7a02ec5f70e48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ba2af5e3_6bfe6a19",
+        "filename": "go/src/infra/libs/eventupload/eventupload.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1174915
+      },
+      "writtenOn": "2017-06-09T04:37:09Z",
+      "side": 1,
+      "message": "You should document \"timeout\", but probably the rest of the parameters too.",
+      "range": {
+        "startLine": 45,
+        "startChar": 32,
+        "endLine": 45,
+        "endChar": 40
+      },
+      "revId": "7bc261ba893b5aab0d9a26ce63f7a02ec5f70e48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "32d4e5f8_9a5b2931",
+        "filename": "go/src/infra/libs/eventupload/eventupload.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1174915
+      },
+      "writtenOn": "2017-06-09T04:37:09Z",
+      "side": 1,
+      "message": "You need to be careful here: this method needs to be on the pointer type, or else it will operator on a copy of the idGenerator. That means that after this method returns, counter will not have incremented.  See https://tour.golang.org/methods/4 .\n\nSo you want:\nfunc (id *idGenerator) generateInsertID() string {",
+      "range": {
+        "startLine": 111,
+        "startChar": 9,
+        "endLine": 111,
+        "endChar": 20
+      },
+      "revId": "7bc261ba893b5aab0d9a26ce63f7a02ec5f70e48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
