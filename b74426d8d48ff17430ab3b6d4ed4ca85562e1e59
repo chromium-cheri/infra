@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2844ded1_d1bd932b",
+        "filename": "appengine/findit/waterfall/flake/test/initialize_flake_pipeline_test.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-06-09T17:01:37Z",
+      "side": 1,
+      "message": "any reason for making this a static method? (as a side note, it\u0027s also possible to move this outside the class and get rid of @staticmethod and save some ink)",
+      "range": {
+        "startLine": 19,
+        "startChar": 3,
+        "endLine": 19,
+        "endChar": 15
+      },
+      "revId": "b74426d8d48ff17430ab3b6d4ed4ca85562e1e59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "df1028dc_1c056ebf",
+        "filename": "appengine/findit/waterfall/flake/test/initialize_flake_pipeline_test.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-06-09T17:01:37Z",
+      "side": 1,
+      "message": "as an alternative, you can use @mock.patch.object(time_util, \u0027GetUTCNow\u0027, return_value\u003ddatetime(...)) right before the def",
+      "range": {
+        "startLine": 83,
+        "startChar": 4,
+        "endLine": 84,
+        "endChar": 31
+      },
+      "revId": "b74426d8d48ff17430ab3b6d4ed4ca85562e1e59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "688aa1b0_9e07a017",
+        "filename": "appengine/findit/waterfall/flake/test/initialize_flake_pipeline_test.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-06-09T17:01:37Z",
+      "side": 1,
+      "message": "I think this should always return 2 if everything goes ok, so why not check for 2 directly?",
+      "range": {
+        "startLine": 96,
+        "startChar": 4,
+        "endLine": 96,
+        "endChar": 48
+      },
+      "revId": "b74426d8d48ff17430ab3b6d4ed4ca85562e1e59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
