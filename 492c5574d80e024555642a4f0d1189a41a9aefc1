@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a92278e1_4d7e3408",
+        "filename": "appengine/findit/gae_libs/http/auth_util.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1136109
+      },
+      "writtenOn": "2017-06-09T16:05:19Z",
+      "side": 1,
+      "message": "duplicate to _EMAIL_SCOPE.",
+      "range": {
+        "startLine": 19,
+        "startChar": 6,
+        "endLine": 19,
+        "endChar": 52
+      },
+      "revId": "492c5574d80e024555642a4f0d1189a41a9aefc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3832ca54_897f1ad2",
+        "filename": "appengine/findit/gae_libs/http/auth_util.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1136109
+      },
+      "writtenOn": "2017-06-09T16:05:19Z",
+      "side": 1,
+      "message": "nit: empty line.",
+      "range": {
+        "startLine": 29,
+        "startChar": 0,
+        "endLine": 29,
+        "endChar": 28
+      },
+      "revId": "492c5574d80e024555642a4f0d1189a41a9aefc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
