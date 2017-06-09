@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "33e9ab8b_29511af8",
+        "filename": "appengine/findit/handlers/flake/test/triage_flake_analysis_test.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-06-09T18:01:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5c0a40fd_7bfd9b04",
+      "range": {
+        "startLine": 18,
+        "startChar": 2,
+        "endLine": 20,
+        "endChar": 50
+      },
+      "revId": "430fe3e94c72a9b55938072c542188143782b84e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "088c24ea_bde6bdad",
         "filename": "appengine/findit/handlers/flake/test/triage_flake_analysis_test.py",
         "patchSetId": 2
@@ -45,6 +69,30 @@
       "revId": "430fe3e94c72a9b55938072c542188143782b84e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "19e94410_c101d443",
+        "filename": "appengine/findit/handlers/flake/test/triage_flake_analysis_test.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-06-09T18:01:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "088c24ea_bde6bdad",
+      "range": {
+        "startLine": 36,
+        "startChar": 2,
+        "endLine": 36,
+        "endChar": 25
+      },
+      "revId": "430fe3e94c72a9b55938072c542188143782b84e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "13b9a42c_d94fea8d",
+        "filename": "appengine/findit/handlers/flake/test/triage_flake_analysis_test.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-06-09T18:01:47Z",
+      "side": 1,
+      "message": "Good catch. Clearly I copied and pasted this from somewhere else :)",
+      "parentUuid": "b7a87b87_46e89e4f",
+      "range": {
+        "startLine": 49,
+        "startChar": 12,
+        "endLine": 49,
+        "endChar": 32
+      },
+      "revId": "430fe3e94c72a9b55938072c542188143782b84e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "35301e58_acd4ebe8",
         "filename": "appengine/findit/handlers/flake/test/triage_flake_analysis_test.py",
         "patchSetId": 2
@@ -91,6 +163,30 @@
       "revId": "430fe3e94c72a9b55938072c542188143782b84e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "40bfa7a4_075c63f7",
+        "filename": "appengine/findit/handlers/flake/test/triage_flake_analysis_test.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-06-09T18:01:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "35301e58_acd4ebe8",
+      "range": {
+        "startLine": 57,
+        "startChar": 6,
+        "endLine": 57,
+        "endChar": 26
+      },
+      "revId": "430fe3e94c72a9b55938072c542188143782b84e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "a778dbff_821ff5e6",
+        "filename": "appengine/findit/handlers/flake/test/triage_flake_analysis_test.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-06-09T18:01:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "13d1668e_51225074",
+      "range": {
+        "startLine": 68,
+        "startChar": 12,
+        "endLine": 68,
+        "endChar": 32
+      },
+      "revId": "430fe3e94c72a9b55938072c542188143782b84e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8bd83d82_6ffb3857",
         "filename": "appengine/findit/handlers/flake/test/triage_flake_analysis_test.py",
         "patchSetId": 2
@@ -140,6 +260,30 @@
     },
     {
       "key": {
+        "uuid": "3e168a36_7538f2cb",
+        "filename": "appengine/findit/handlers/flake/test/triage_flake_analysis_test.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-06-09T18:01:47Z",
+      "side": 1,
+      "message": "Success \u003d false is what we\u0027re looking for. Currently triage (both flake and waterfall suspected CLs) just returns a binary result for success being either true or false with no error template being returned (not a high priority as  far as i can tell, but nice to have in the future)",
+      "parentUuid": "8bd83d82_6ffb3857",
+      "range": {
+        "startLine": 71,
+        "startChar": 4,
+        "endLine": 72,
+        "endChar": 60
+      },
+      "revId": "430fe3e94c72a9b55938072c542188143782b84e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "bcfdeb95_1df5e9e3",
         "filename": "appengine/findit/handlers/flake/triage_flake_analysis.py",
         "patchSetId": 2
@@ -151,6 +295,30 @@
       "writtenOn": "2017-06-09T03:48:59Z",
       "side": 1,
       "message": "Return an error here?",
+      "range": {
+        "startLine": 55,
+        "startChar": 6,
+        "endLine": 55,
+        "endChar": 41
+      },
+      "revId": "430fe3e94c72a9b55938072c542188143782b84e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "53146d1e_c98400c3",
+        "filename": "appengine/findit/handlers/flake/triage_flake_analysis.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-06-09T18:01:47Z",
+      "side": 1,
+      "message": "Currently there\u0027s no mechanism to display the error afaik (no template being returned) so the error would be lost. This mimics how we triage normal waterfall suspected CLs, but would be nice to have in the future. Not a high priority at the moment though.\n\nI don\u0027t expect code around the triage mechanism since it\u0027s a Findit-internal only tool to be changing all that much if at all any time soon for any particular reason, so building error handling around triaging results may be overkill",
+      "parentUuid": "bcfdeb95_1df5e9e3",
       "range": {
         "startLine": 55,
         "startChar": 6,
