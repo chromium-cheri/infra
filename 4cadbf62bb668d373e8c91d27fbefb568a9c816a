@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "56f5c0e6_7c60fea9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-06-09T16:51:44Z",
+      "side": 1,
+      "message": "[Findit]",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 61
+      },
+      "revId": "4cadbf62bb668d373e8c91d27fbefb568a9c816a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dec098f4_58ba59f2",
+        "filename": "appengine/findit/templates/list_analyses.html",
+        "patchSetId": 3
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-06-09T16:51:44Z",
+      "side": 1,
+      "message": "Why not use descriptive values here instead of ints?",
+      "range": {
+        "startLine": 34,
+        "startChar": 16,
+        "endLine": 42,
+        "endChar": 55
+      },
+      "revId": "4cadbf62bb668d373e8c91d27fbefb568a9c816a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
