@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "462f3a13_ef656e91",
+        "filename": "appengine/findit/templates/list_analyses.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-06-09T01:13:09Z",
+      "side": 1,
+      "message": "Can we delete this as well? Or do we need to pass them over in the hidden form?",
+      "range": {
+        "startLine": 11,
+        "startChar": 4,
+        "endLine": 16,
+        "endChar": 6
+      },
+      "revId": "8674c2b1cb935f61e689478791bc7db71ba3d9c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "57601de1_968a21a3",
+        "filename": "appengine/findit/templates/list_analyses.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-06-09T01:13:09Z",
+      "side": 1,
+      "message": "/waterfall/list-failures",
+      "range": {
+        "startLine": 40,
+        "startChar": 26,
+        "endLine": 40,
+        "endChar": 40
+      },
+      "revId": "8674c2b1cb935f61e689478791bc7db71ba3d9c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "86e802e9_c233e5ca",
+        "filename": "appengine/findit/templates/list_analyses.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-06-09T01:13:09Z",
+      "side": 1,
+      "message": "how about setting it to -1 and remove the try/catch in the handler?",
+      "range": {
+        "startLine": 42,
+        "startChar": 31,
+        "endLine": 42,
+        "endChar": 38
+      },
+      "revId": "8674c2b1cb935f61e689478791bc7db71ba3d9c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5614f9a4_9402c577",
+        "filename": "appengine/findit/templates/list_analyses.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-06-09T01:13:09Z",
+      "side": 1,
+      "message": "To keep the current behavior, we could keep the original value change listener for the \"result_status\" and then submit the form in the javascript.",
+      "range": {
+        "startLine": 52,
+        "startChar": 14,
+        "endLine": 52,
+        "endChar": 35
+      },
+      "revId": "8674c2b1cb935f61e689478791bc7db71ba3d9c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
