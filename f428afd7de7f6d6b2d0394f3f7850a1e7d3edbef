@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "de187597_89035646",
+        "filename": "appengine/monorail/features/filterrules_helpers.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 359,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2017-06-09T20:24:04Z",
+      "side": 1,
+      "message": "Hmm, I\u0027ll need to think more about that.  I generally prefer simple tuples, but eventually they do start to feel too unwieldy.",
+      "parentUuid": "7c98a80c_eaf4da1e",
+      "range": {
+        "startLine": 358,
+        "startChar": 13,
+        "endLine": 359,
+        "endChar": 26
+      },
+      "revId": "f428afd7de7f6d6b2d0394f3f7850a1e7d3edbef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "663ce287_1ef484a3",
         "filename": "appengine/monorail/services/features_svc.py",
         "patchSetId": 1
@@ -36,6 +60,30 @@
       "writtenOn": "2017-06-08T07:31:50Z",
       "side": 1,
       "message": "Out of curiosity, in theory, there *shouldn\u0027t* be any problems caused if all these ifs and fors were mutually exclusive (elifs, etc), right, since consequences never overlap? Iff there shouldn\u0027t, then I think it may be a good idea to make them mutually exclusive, because it\u0027s both more consistent and a good way to bring to light bugs that may be otherwise hiding.",
+      "range": {
+        "startLine": 452,
+        "startChar": 6,
+        "endLine": 452,
+        "endChar": 31
+      },
+      "revId": "f428afd7de7f6d6b2d0394f3f7850a1e7d3edbef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6e85f877_d6f49d1c",
+        "filename": "appengine/monorail/services/features_svc.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 452,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2017-06-09T20:24:04Z",
+      "side": 1,
+      "message": "Each rule currently only has one type of consequence, but we might allow one rule to have multiple types of consequences in the future.",
+      "parentUuid": "663ce287_1ef484a3",
       "range": {
         "startLine": 452,
         "startChar": 6,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "f82a3be0_44c111be",
+        "filename": "appengine/monorail/templates/framework/filter-rule-admin-part.ezt",
+        "patchSetId": 1
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2017-06-09T20:24:04Z",
+      "side": 1,
+      "message": "This is something else.   The feature being added in this CL is the ability for a rule to generate a warning message to a user who is editing an issue.  This TODO is about validating the rule syntax so that a project admin can correct a rule.  This validation has not been a priority so far or now because we can interpret anything as a query, project admins are usually not first-time users, and autocomplete helps.",
+      "parentUuid": "af9dd9f0_bfcf272f",
+      "range": {
+        "startLine": 84,
+        "startChar": 6,
+        "endLine": 84,
+        "endChar": 83
+      },
+      "revId": "f428afd7de7f6d6b2d0394f3f7850a1e7d3edbef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c6eccb15_874f3b14",
         "filename": "appengine/monorail/tracker/issuepresubmit.py",
         "patchSetId": 1
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "6ac98038_ae851f73",
+        "filename": "appengine/monorail/tracker/issuepresubmit.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2017-06-09T20:24:04Z",
+      "side": 1,
+      "message": "Yes.  The google python style guide says that continuations of expressions should be indented 4 spaces.  We mostly follow that guideline, but there are places where we haven\u0027t and I try to make it consistent when I notice it.",
+      "parentUuid": "c6eccb15_874f3b14",
+      "range": {
+        "startLine": 115,
+        "startChar": 4,
+        "endLine": 115,
+        "endChar": 6
+      },
+      "revId": "f428afd7de7f6d6b2d0394f3f7850a1e7d3edbef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2f6d4661_23948d3b",
         "filename": "appengine/monorail/tracker/issuepresubmit.py",
         "patchSetId": 1
@@ -105,6 +201,30 @@
       "writtenOn": "2017-06-08T07:31:50Z",
       "side": 1,
       "message": "So if no reason is supplied, the title text is the warning itself?",
+      "range": {
+        "startLine": 133,
+        "startChar": 55,
+        "endLine": 133,
+        "endChar": 62
+      },
+      "revId": "f428afd7de7f6d6b2d0394f3f7850a1e7d3edbef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8993463f_0ba6e5ab",
+        "filename": "appengine/monorail/tracker/issuepresubmit.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2017-06-09T20:24:04Z",
+      "side": 1,
+      "message": "No, the only argument to get() is a 2-tuple key, rather than a key and a default.  The traces dictionary is {(field_id, value): explanation_string}.  So, if there is no relevant trace then the \"why\" will be None.",
+      "parentUuid": "2f6d4661_23948d3b",
       "range": {
         "startLine": 133,
         "startChar": 55,
