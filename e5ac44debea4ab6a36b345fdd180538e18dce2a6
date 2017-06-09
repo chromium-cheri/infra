@@ -48,6 +48,30 @@
     },
     {
       "key": {
+        "uuid": "125212a5_9108b1bb",
+        "filename": "appengine/findit/handlers/flake/analyze_regression_range.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-06-09T16:55:48Z",
+      "side": 1,
+      "message": "nvm, gpylint gives wrong ordering.",
+      "parentUuid": "892eb82b_225428e1",
+      "range": {
+        "startLine": 5,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 36
+      },
+      "revId": "e5ac44debea4ab6a36b345fdd180538e18dce2a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0a46de75_5be9c1bc",
         "filename": "appengine/findit/handlers/flake/analyze_regression_range.py",
         "patchSetId": 3
@@ -188,6 +212,30 @@
     },
     {
       "key": {
+        "uuid": "748a020a_0f7d9965",
+        "filename": "appengine/findit/handlers/flake/analyze_regression_range.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-06-09T16:55:48Z",
+      "side": 1,
+      "message": "Python is pass-by-value for functions, so it wouldn\u0027t mutate the variable unless done specifically by arg[0].",
+      "parentUuid": "0a8b8e36_0cd45a0d",
+      "range": {
+        "startLine": 69,
+        "startChar": 0,
+        "endLine": 71,
+        "endChar": 50
+      },
+      "revId": "e5ac44debea4ab6a36b345fdd180538e18dce2a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d82f5e57_727266d5",
         "filename": "appengine/findit/templates/flake/result.html",
         "patchSetId": 3
@@ -199,6 +247,30 @@
       "writtenOn": "2017-06-09T16:51:16Z",
       "side": 1,
       "message": "You may change this to use an HTML form with hidden values.",
+      "range": {
+        "startLine": 345,
+        "startChar": 6,
+        "endLine": 352,
+        "endChar": 8
+      },
+      "revId": "e5ac44debea4ab6a36b345fdd180538e18dce2a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3fb88c33_7ba6a633",
+        "filename": "appengine/findit/templates/flake/result.html",
+        "patchSetId": 3
+      },
+      "lineNbr": 352,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-06-09T16:55:48Z",
+      "side": 1,
+      "message": "+1",
+      "parentUuid": "d82f5e57_727266d5",
       "range": {
         "startLine": 345,
         "startChar": 6,
