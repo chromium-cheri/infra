@@ -17,6 +17,7 @@ import (
 	"github.com/luci/luci-go/common/errors"
 	"github.com/luci/luci-go/common/logging"
 	"github.com/luci/luci-go/server/router"
+	"github.com/luci/luci-go/server/auth"
 	"github.com/luci/luci-go/server/templates"
 
 	"infra/appengine/luci-migration/storage"
@@ -147,7 +148,10 @@ func handleBuilderPagePost(c *router.Context) error {
 		return nil
 
 	default:
-		logging.Infof(c.Context, "updated experiment percentage of %q to %d%%", &id, percentage)
+		logging.Infof(
+			c.Context,
+			"updated experiment percentage of %q to %d%% by %q",
+			&id, percentage, auth.CurrentIdentity(c.Context))
 		http.Redirect(c.Writer, c.Request, c.Request.URL.String(), http.StatusFound)
 		return nil
 	}
