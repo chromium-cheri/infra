@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5ff8613a_396d710e",
+        "filename": "recipes/recipes/luci_go.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2017-06-09T02:13:50Z",
+      "side": 1,
+      "message": "This is not how we parameterize binaries in luci-go. The way we do it is to have an entrypoint (main) module in infra which configures the application code that lives in luci-go. See logdog (https://chromium.googlesource.com/infra/infra/+/master/go/src/infra/tools/logdog/main.go) for an example.",
+      "revId": "942c42c6a6f157b0148d8f9d824e841f98a3f653",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
