@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "417a96fc_be2deab0",
+        "filename": "appengine/findit/waterfall/flake/test/initialize_flake_pipeline_test.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-06-09T17:20:41Z",
+      "side": 1,
+      "message": "I guess I\u0027ve been coding in Java for too long? Looking around, it seems that module-level functions are preferred to static methods in Python.\n\nGood catch!",
+      "parentUuid": "2844ded1_d1bd932b",
+      "range": {
+        "startLine": 19,
+        "startChar": 3,
+        "endLine": 19,
+        "endChar": 15
+      },
+      "revId": "b74426d8d48ff17430ab3b6d4ed4ca85562e1e59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "df1028dc_1c056ebf",
         "filename": "appengine/findit/waterfall/flake/test/initialize_flake_pipeline_test.py",
         "patchSetId": 1
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "7231ac0c_a217b151",
+        "filename": "appengine/findit/waterfall/flake/test/initialize_flake_pipeline_test.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-06-09T17:20:41Z",
+      "side": 1,
+      "message": "I tried it, but it doesn\u0027t work. This was as-is before, I just added another test. I think it\u0027s used further down, so it might be a bad idea to have a floating mock with a magic date that has to be used again.",
+      "parentUuid": "df1028dc_1c056ebf",
+      "range": {
+        "startLine": 83,
+        "startChar": 4,
+        "endLine": 84,
+        "endChar": 31
+      },
+      "revId": "b74426d8d48ff17430ab3b6d4ed4ca85562e1e59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "688aa1b0_9e07a017",
         "filename": "appengine/findit/waterfall/flake/test/initialize_flake_pipeline_test.py",
         "patchSetId": 1
@@ -68,6 +116,30 @@
       "revId": "b74426d8d48ff17430ab3b6d4ed4ca85562e1e59",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "65dea4ac_e37d8736",
+        "filename": "appengine/findit/waterfall/flake/test/initialize_flake_pipeline_test.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-06-09T17:20:41Z",
+      "side": 1,
+      "message": "Also changed the test I copied from for this -- good catch!",
+      "parentUuid": "688aa1b0_9e07a017",
+      "range": {
+        "startLine": 96,
+        "startChar": 4,
+        "endLine": 96,
+        "endChar": 48
+      },
+      "revId": "b74426d8d48ff17430ab3b6d4ed4ca85562e1e59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
