@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "583d4e74_c1b5fcfb",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/elements/som-alert-category/som-alert-category.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2017-06-09T22:20:39Z",
+      "side": 1,
+      "message": "just make it this._collapsed \u003d isInfraFailuresSection? Or are there other circumstances where this._collapsed is already set to true when this is called?",
+      "range": {
+        "startLine": 127,
+        "startChar": 8,
+        "endLine": 127,
+        "endChar": 30
+      },
+      "revId": "88d0f210fda2107c3811b5f86b351b687d63f78d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8d56b1ab_84cbc424",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/elements/som-alert-view/som-alert-view.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 617,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2017-06-09T22:20:39Z",
+      "side": 1,
+      "message": "is there a named var or constant for this value?",
+      "range": {
+        "startLine": 617,
+        "startChar": 43,
+        "endLine": 617,
+        "endChar": 45
+      },
+      "revId": "88d0f210fda2107c3811b5f86b351b687d63f78d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7ce27c66_7bd4f38f",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/elements/som-alert-view/som-alert-view.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 734,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2017-06-09T22:20:39Z",
+      "side": 1,
+      "message": "extra ws",
+      "range": {
+        "startLine": 734,
+        "startChar": 17,
+        "endLine": 734,
+        "endChar": 18
+      },
+      "revId": "88d0f210fda2107c3811b5f86b351b687d63f78d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
