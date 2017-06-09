@@ -99,15 +99,20 @@ def RunSteps(api, presubmit, GOARCH):
       with api.tryserver.set_failure_hash():
         _run_presubmit(api, patch_root, bot_update_step)
     else:
+      # We set the "chromium" build tag to enable features in luci-go needed
+      # specifically by the chromium project. As of 2017-06-09, this is limited
+      # to automatically logging eventlogs from the various isolate archive
+      # commands. Search for "// +build chromium" in the luci-go codebase for
+      # any other uses.
       api.python(
           'go build',
           api.path['checkout'].join('go', 'env.py'),
-          ['go', 'build', 'github.com/luci/luci-go/...'])
+          ['go', 'build', '--tags', 'chromium', 'github.com/luci/luci-go/...'])
 
       api.python(
           'go test',
           api.path['checkout'].join('go', 'env.py'),
-          ['go', 'test', 'github.com/luci/luci-go/...'])
+          ['go', 'test', '--tags', 'chromium', 'github.com/luci/luci-go/...'])
 
 
 def GenTests(api):
