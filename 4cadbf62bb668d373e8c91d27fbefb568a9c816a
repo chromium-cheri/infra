@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "bcbc6bf8_8f458c98",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-06-09T22:43:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "56f5c0e6_7c60fea9",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 61
+      },
+      "revId": "4cadbf62bb668d373e8c91d27fbefb568a9c816a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3aaed971_3ec61043",
         "filename": "appengine/findit/templates/list_analyses.html",
         "patchSetId": 3
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "7a2e5722_f4610178",
+        "filename": "appengine/findit/templates/list_analyses.html",
+        "patchSetId": 3
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-06-09T22:43:17Z",
+      "side": 1,
+      "message": "onchange only fires when the user types into the input and then the input loses focus.",
+      "parentUuid": "3aaed971_3ec61043",
+      "range": {
+        "startLine": 15,
+        "startChar": 6,
+        "endLine": 15,
+        "endChar": 51
+      },
+      "revId": "4cadbf62bb668d373e8c91d27fbefb568a9c816a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "25d14fc9_5fa971f0",
         "filename": "appengine/findit/templates/list_analyses.html",
         "patchSetId": 3
@@ -68,6 +116,30 @@
       "revId": "4cadbf62bb668d373e8c91d27fbefb568a9c816a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "67b0ef44_0d067f91",
+        "filename": "appengine/findit/templates/list_analyses.html",
+        "patchSetId": 3
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-06-09T22:43:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "25d14fc9_5fa971f0",
+      "range": {
+        "startLine": 32,
+        "startChar": 26,
+        "endLine": 32,
+        "endChar": 50
+      },
+      "revId": "4cadbf62bb668d373e8c91d27fbefb568a9c816a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
