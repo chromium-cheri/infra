@@ -48,11 +48,11 @@ func FormatTag(k, v string) string {
 }
 
 // ParseTimestamp parses a buildbucket timestamp.
-func ParseTimestamp(ts int64) time.Time {
-	if ts == 0 {
+func ParseTimestamp(microsec int64) time.Time {
+	if microsec == 0 {
 		return time.Time{}
 	}
-	return time.Unix(ts/1000000, 0)
+	return time.Unix(microsec/1e6, (microsec%1e6)*1e3)
 }
 
 // FormatTimestamp t converts to a buildbucket timestamp.
