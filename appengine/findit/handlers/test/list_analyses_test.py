@@ -343,10 +343,11 @@ class ListAnalysesTest(testing.AppengineTestCase):
         'triage': '-1',
         'days': '-1',
         'count': '-1',
-        'result_status': '-1'
+        'result_status': 'default'
     }
 
-    response_json = self.test_app.get('/list-analyses?format=json')
+    response_json = self.test_app.get(
+        '/list-analyses?format=json&result_status=default')
     self.assertEqual(200, response_json.status_int)
     self.assertEqual(expected_result, response_json.json_body)
 
