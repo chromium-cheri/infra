@@ -57,13 +57,13 @@
          affecting your tree. Troopers should be working on them.
         <span class="link" on-tap="_toggleCategory">
           Click here to
-          <span hidden$=[[!_collapsed]]>show</span>
-          <span hidden$=[[_collapsed]]>hide</span>
+          <span hidden$=[[_opened]]>show</span>
+          <span hidden$=[[!_opened]]>hide</span>
           the alerts.
         </span>
       </div>
     </template>
-    <iron-collapse id="categoryAlerts" opened="[[!_collapsed]]" no-animation>
+    <iron-collapse id="categoryAlerts" opened="[[_opened]]" no-animation>
       <template
           is="dom-repeat"
           items="[[alerts]]"
