@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "d88437fd_6ac35353",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/elements/som-alert-category/som-alert-category.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2017-06-09T22:26:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "583d4e74_c1b5fcfb",
+      "range": {
+        "startLine": 127,
+        "startChar": 8,
+        "endLine": 127,
+        "endChar": 30
+      },
+      "revId": "88d0f210fda2107c3811b5f86b351b687d63f78d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8d56b1ab_84cbc424",
         "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/elements/som-alert-view/som-alert-view.js",
         "patchSetId": 2
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "1025b5f7_14de46c6",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/elements/som-alert-view/som-alert-view.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 617,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2017-06-09T22:26:05Z",
+      "side": 1,
+      "message": "Changed to AlertSeverity.InfraFailure. Thanks!",
+      "parentUuid": "8d56b1ab_84cbc424",
+      "range": {
+        "startLine": 617,
+        "startChar": 43,
+        "endLine": 617,
+        "endChar": 45
+      },
+      "revId": "88d0f210fda2107c3811b5f86b351b687d63f78d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7ce27c66_7bd4f38f",
         "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/elements/som-alert-view/som-alert-view.js",
         "patchSetId": 2
@@ -68,6 +116,30 @@
       "revId": "88d0f210fda2107c3811b5f86b351b687d63f78d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2aa1fff1_13b21769",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/elements/som-alert-view/som-alert-view.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 734,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2017-06-09T22:26:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7ce27c66_7bd4f38f",
+      "range": {
+        "startLine": 734,
+        "startChar": 17,
+        "endLine": 734,
+        "endChar": 18
+      },
+      "revId": "88d0f210fda2107c3811b5f86b351b687d63f78d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
