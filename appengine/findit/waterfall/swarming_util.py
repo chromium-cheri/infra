@@ -696,13 +696,8 @@ def GetBuilderCacheName(build):
   return None
 
 
-def GetAllBotsWithCache(dimensions, cache_name, http_client):
-  dimensions['caches'] = cache_name
+def GetBotsByDimension(dimensions, http_client):
   url = BOT_LIST_URL % (_SwarmingHost(), _DimensionsToQueryString(dimensions))
-
-  dimension_list = ['%s:%s' % (k, v) for k, v in dimensions.iteritems()]
-  dimension_url = '&dimensions='.join(dimension_list)
-  url = '%s?dimensions=%s' % (url, dimension_url)
 
   content, error = _SendRequestToServer(url, http_client)
   if error or not content:
@@ -712,7 +707,12 @@ def GetAllBotsWithCache(dimensions, cache_name, http_client):
   return content_data.get('items', [])
 
 
-def _OnlyAvailable(bots):
+def GetAllBotsWithCache(dimensions, cache_name, http_client):
+  dimensions['caches'] = cache_name
+  return GetBotsByDimension(dimensions, http_client)
+
+
+def OnlyAvailable(bots):
   return [
       b for b in bots if not (
           b.get('task_id') or
@@ -780,7 +780,7 @@ def AssignWarmCacheHost(tryjob, cache_name, http_client):
   if not tryjob.is_swarmbucket_build:
     return
   request_dimensions = dict([x.split(':', 1) for x in tryjob.dimensions])
-  bots_with_cache = _OnlyAvailable(
+  bots_with_cache = OnlyAvailable(
       GetAllBotsWithCache(request_dimensions, cache_name, http_client)
   )
   if bots_with_cache:
