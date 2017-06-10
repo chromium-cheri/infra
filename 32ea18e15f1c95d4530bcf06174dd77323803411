@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "44a19739_5c3f4479",
+        "filename": "appengine/findit/model/flake/master_flake_analysis.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 276,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-06-10T00:10:05Z",
+      "side": 1,
+      "message": "Functionally it yields the same result, but it\u0027s a slight optimization for normal rerun not to bother with filtering since in that case both lower/upper bounds are going to be none so just use all data points directly",
+      "parentUuid": "4b223a06_c6b4783a",
+      "range": {
+        "startLine": 275,
+        "startChar": 4,
+        "endLine": 276,
+        "endChar": 29
+      },
+      "revId": "32ea18e15f1c95d4530bcf06174dd77323803411",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "81e22ae6_d548f166",
         "filename": "appengine/findit/waterfall/flake/recursive_flake_pipeline.py",
         "patchSetId": 4
@@ -45,6 +69,30 @@
       "revId": "32ea18e15f1c95d4530bcf06174dd77323803411",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d4a71ae2_f04b67e2",
+        "filename": "appengine/findit/waterfall/flake/recursive_flake_pipeline.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-06-10T00:10:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "81e22ae6_d548f166",
+      "range": {
+        "startLine": 67,
+        "startChar": 0,
+        "endLine": 69,
+        "endChar": 33
+      },
+      "revId": "32ea18e15f1c95d4530bcf06174dd77323803411",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "965d1101_6a2c9318",
+        "filename": "appengine/findit/waterfall/flake/recursive_flake_pipeline.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-06-10T00:10:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b855b0d7_65762619",
+      "range": {
+        "startLine": 95,
+        "startChar": 4,
+        "endLine": 97,
+        "endChar": 58
+      },
+      "revId": "32ea18e15f1c95d4530bcf06174dd77323803411",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "572222e9_3982550d",
         "filename": "appengine/findit/waterfall/flake/recursive_flake_pipeline.py",
         "patchSetId": 4
@@ -91,6 +163,30 @@
       "revId": "32ea18e15f1c95d4530bcf06174dd77323803411",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2aaeaddc_a2bb5294",
+        "filename": "appengine/findit/waterfall/flake/recursive_flake_pipeline.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 654,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-06-10T00:10:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "572222e9_3982550d",
+      "range": {
+        "startLine": 652,
+        "startChar": 0,
+        "endLine": 654,
+        "endChar": 36
+      },
+      "revId": "32ea18e15f1c95d4530bcf06174dd77323803411",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "0b129a2f_72d6f1cd",
+        "filename": "appengine/findit/waterfall/flake/recursive_flake_pipeline.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 732,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-06-10T00:10:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "32c5d160_34ff922a",
+      "range": {
+        "startLine": 730,
+        "startChar": 0,
+        "endLine": 732,
+        "endChar": 47
+      },
+      "revId": "32ea18e15f1c95d4530bcf06174dd77323803411",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4ccac4d5_a3999ec5",
         "filename": "appengine/findit/waterfall/flake/recursive_flake_pipeline.py",
         "patchSetId": 4
@@ -137,6 +257,30 @@
       "revId": "32ea18e15f1c95d4530bcf06174dd77323803411",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d98bfe22_191b14e9",
+        "filename": "appengine/findit/waterfall/flake/recursive_flake_pipeline.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 749,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-06-10T00:10:05Z",
+      "side": 1,
+      "message": "Nice!",
+      "parentUuid": "4ccac4d5_a3999ec5",
+      "range": {
+        "startLine": 748,
+        "startChar": 6,
+        "endLine": 749,
+        "endChar": 39
+      },
+      "revId": "32ea18e15f1c95d4530bcf06174dd77323803411",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -163,6 +307,30 @@
     },
     {
       "key": {
+        "uuid": "ed106654_128a5127",
+        "filename": "appengine/findit/waterfall/flake/recursive_flake_try_job_pipeline.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-06-10T00:10:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "543a2b12_34395bc4",
+      "range": {
+        "startLine": 75,
+        "startChar": 0,
+        "endLine": 84,
+        "endChar": 16
+      },
+      "revId": "32ea18e15f1c95d4530bcf06174dd77323803411",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "97f98394_e6ee6cd9",
         "filename": "appengine/findit/waterfall/flake/test/recursive_flake_try_job_pipeline_test.py",
         "patchSetId": 4
@@ -177,6 +345,24 @@
       "revId": "32ea18e15f1c95d4530bcf06174dd77323803411",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f5cf4f12_76db2482",
+        "filename": "appengine/findit/waterfall/flake/test/recursive_flake_try_job_pipeline_test.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-06-10T00:10:05Z",
+      "side": 1,
+      "message": "For run we can only test to verify the sub pipelines are being called with the right parameters which should be covered by testRecursiveFlakeTryJobPipelineUserRerunRange (for reuse try job which is the entry point) and testRecursiveFlakeTryJobPipeline() which covers the non reuse case.",
+      "parentUuid": "97f98394_e6ee6cd9",
+      "revId": "32ea18e15f1c95d4530bcf06174dd77323803411",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -203,6 +389,30 @@
     },
     {
       "key": {
+        "uuid": "c4af9be4_9fa02018",
+        "filename": "appengine/findit/waterfall/flake/test/recursive_flake_try_job_pipeline_test.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 514,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-06-10T00:10:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "241c941b_68b82cf8",
+      "range": {
+        "startLine": 514,
+        "startChar": 6,
+        "endLine": 514,
+        "endChar": 19
+      },
+      "revId": "32ea18e15f1c95d4530bcf06174dd77323803411",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ea451f32_eae6b08a",
         "filename": "appengine/findit/waterfall/flake/test/recursive_flake_try_job_pipeline_test.py",
         "patchSetId": 4
@@ -223,6 +433,30 @@
       "revId": "32ea18e15f1c95d4530bcf06174dd77323803411",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "05d70832_f2809755",
+        "filename": "appengine/findit/waterfall/flake/test/recursive_flake_try_job_pipeline_test.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 523,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-06-10T00:10:05Z",
+      "side": 1,
+      "message": "This line creates a new try job for one that does not already exist. Moved to a separate test.",
+      "parentUuid": "ea451f32_eae6b08a",
+      "range": {
+        "startLine": 521,
+        "startChar": 4,
+        "endLine": 523,
+        "endChar": 0
+      },
+      "revId": "32ea18e15f1c95d4530bcf06174dd77323803411",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
