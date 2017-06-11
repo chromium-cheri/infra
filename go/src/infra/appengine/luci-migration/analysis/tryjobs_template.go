@@ -31,15 +31,15 @@ var tmplDetails = template.Must(template.New("").Funcs(template.FuncMap{
 <ol>
   {{range .}}
   <li>
-    <p>Build group for
+    <div>Build group for
       {{if .KeyURL -}}
         <a href="{{.KeyURL}}">{{.KeyURL}}</a>
       {{- else -}}
         {{.Key}}
       {{- end}}
-    <p>
-    <p>Buildbot: {{template "buildResults" .Buildbot}}</p>
-    <p>LUCI: {{template "buildResults" .LUCI}}</p>
+    <div>
+    <div>Buildbot: {{template "buildResults" .Buildbot}}</div>
+    <div>LUCI: {{template "buildResults" .LUCI}}</div>
   </li>
   {{end}}
 </ol>
@@ -68,7 +68,7 @@ var tmplDetails = template.Must(template.New("").Funcs(template.FuncMap{
     {{- else -}}
     <span style="color:green">{{abs .AvgTimeDelta | durationString}} faster</span>
     {{- end}}
-    than Buildbot
+    than Buildbot, according to build run durations.
   </li>
 </ul>
 
