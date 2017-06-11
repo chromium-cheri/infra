@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0a1e1f28_bdb24e5a",
+        "filename": "go/src/infra/appengine/luci-migration/analysis/compare.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-06-11T15:21:43Z",
+      "side": 1,
+      "message": "It is unfortunate that \"bb\" can be either BuildBucket or BuildBot :P",
+      "range": {
+        "startLine": 66,
+        "startChar": 11,
+        "endLine": 66,
+        "endChar": 13
+      },
+      "revId": "03434e0667c90ce0e0eba922d048495580bd309d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "68cba650_465ccc6d",
+        "filename": "go/src/infra/appengine/luci-migration/analysis/compare.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-06-11T15:21:43Z",
+      "side": 1,
+      "message": "nit: should be minCorrectnessGroups.",
+      "range": {
+        "startLine": 73,
+        "startChar": 63,
+        "endLine": 73,
+        "endChar": 73
+      },
+      "revId": "03434e0667c90ce0e0eba922d048495580bd309d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
