@@ -53,10 +53,10 @@ func compare(groups []*group, minTrustworthyGroups int) *diff {
 			}
 		}
 
-		comp.AvgTimeDelta += g.LUCI.avgDuration() - g.Buildbot.avgDuration()
+		comp.AvgTimeDelta += g.LUCI.avgRunDuration() - g.Buildbot.avgRunDuration()
 		buildbotBuilds += len(g.Buildbot)
 		for _, b := range g.Buildbot {
-			avgBuildbotTimeSecs += bbutil.Duration(b).Seconds()
+			avgBuildbotTimeSecs += bbutil.RunDuration(b).Seconds()
 		}
 	}
 

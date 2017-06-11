@@ -34,13 +34,13 @@ func (g *group) trustworthy() bool {
 // groupSide is a list of builds ordered from oldest to newest
 type groupSide []*buildbucket.ApiCommonBuildMessage
 
-func (s groupSide) avgDuration() time.Duration {
+func (s groupSide) avgRunDuration() time.Duration {
 	if len(s) == 0 {
 		return 0
 	}
 	avg := time.Duration(0)
 	for _, b := range s {
-		avg += bbutil.Duration(b)
+		avg += bbutil.RunDuration(b)
 	}
 	return avg / time.Duration(len(s))
 }
