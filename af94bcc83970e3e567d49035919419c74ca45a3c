@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ff476f1d_8d9f2303",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/logdiff.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2017-06-12T17:01:19Z",
+      "side": 1,
+      "message": "Try just this:\ndata, err :\u003d json.Marshal(diffs)\nand skip the iterating and appending to diffResult",
+      "revId": "af94bcc83970e3e567d49035919419c74ca45a3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
