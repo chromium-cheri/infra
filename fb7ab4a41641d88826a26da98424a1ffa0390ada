@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "bce3af0e_1bd79d14",
+        "filename": "recipes/recipes/third_party_packages.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 310,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-06-12T17:54:13Z",
+      "side": 1,
+      "message": "I can move them up to the place where I hardcode the CIPD package, but they are dependent on the contents of the package, so I think they will need to be hardcoded :(",
+      "parentUuid": "dbc1ba87_0066e472",
+      "revId": "fb7ab4a41641d88826a26da98424a1ffa0390ada",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "76e7dcda_ccfc40d2",
         "filename": "recipes/recipes/third_party_packages.py",
         "patchSetId": 3
@@ -30,6 +48,24 @@
       "writtenOn": "2017-06-12T17:27:05Z",
       "side": 1,
       "message": "comment still accurate?",
+      "revId": "fb7ab4a41641d88826a26da98424a1ffa0390ada",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1a8d9543_d9e98df2",
+        "filename": "recipes/recipes/third_party_packages.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 438,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-06-12T17:54:13Z",
+      "side": 1,
+      "message": "Yes, we still statically compile OpenSSL.",
+      "parentUuid": "76e7dcda_ccfc40d2",
       "revId": "fb7ab4a41641d88826a26da98424a1ffa0390ada",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
