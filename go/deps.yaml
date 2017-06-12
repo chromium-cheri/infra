@@ -55,6 +55,9 @@ import:
 - package: github.com/op/go-logging
   version: master
   repo: https://chromium.googlesource.com/external/github.com/op/go-logging.git
+- package: github.com/fedesog/webdriver.git
+  version: master
+  repo: https://chromium.googlesource.com/external/github.com/fedesog/webdriver.git
 - package: github.com/sergi/go-diff
   version: master
   repo: https://chromium.googlesource.com/external/github.com/sergi/go-diff.git
