@@ -22,6 +22,30 @@
       "revId": "806219ecb599e77376a36f1633e3085e881b2cb7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c5b56f16_566d5a01",
+        "filename": "appengine/findit/templates/build_failure.html",
+        "patchSetId": 4
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-06-12T18:22:23Z",
+      "side": 1,
+      "message": "Make the server not response xsrf_token and user_info. See the change in base_handler.py, and I just added a unittest for that (Forgot to add although I planned to)",
+      "parentUuid": "a002423b_f9b8a6fd",
+      "range": {
+        "startLine": 78,
+        "startChar": 9,
+        "endLine": 78,
+        "endChar": 16
+      },
+      "revId": "806219ecb599e77376a36f1633e3085e881b2cb7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
