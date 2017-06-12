@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c436fef1_c0fac7b6",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/elements/som-alert-category/som-alert-category.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2017-06-12T16:39:30Z",
+      "side": 1,
+      "message": "for consistency, should openState be called openend? Or _opened be _openedState?",
+      "range": {
+        "startLine": 107,
+        "startChar": 18,
+        "endLine": 107,
+        "endChar": 27
+      },
+      "revId": "7f94a0929f596fc1fe1a867e316af00a019b4d07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4a741aac_224c8029",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/elements/som-alert-category/som-alert-category.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2017-06-12T16:39:30Z",
+      "side": 1,
+      "message": "Would this behavior be surprising to users, that the same button does two different things depending on some other state?",
+      "revId": "7f94a0929f596fc1fe1a867e316af00a019b4d07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
