@@ -117,6 +117,15 @@ def GenTests(api):
         buildername='infra_tester') +
     diff('infra/stuff.py', 'go/src/infra/stuff.go')
   )
+  yield (
+    api.test('basic_gerrit_at_revision') +
+    api.properties.tryserver(
+        gerrit_project='infra/infra',
+        mastername='tryserver.infra',
+        buildername='infra_tester',
+        revision='custom_sha1') +
+    diff('infra/stuff.py', 'go/src/infra/stuff.go')
+  )
 
   yield (
     api.test('only_go') +
