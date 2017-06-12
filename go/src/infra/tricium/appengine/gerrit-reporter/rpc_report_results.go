@@ -45,5 +45,5 @@ func reportResults(c context.Context, req *admin.ReportResultsRequest, gerrit co
 	if err := ds.GetAll(c, ds.NewQuery("Comment").Ancestor(analyzerKey), &comments); err != nil {
 		return fmt.Errorf("failed to retrieve comments: %v", err)
 	}
-	return gerrit.PostRobotComments(c, run.GitRepo, run.GitRef, comments)
+	return gerrit.PostRobotComments(c, run.GitRepo, run.GerritChange, run.GerritRevision, req.RunId, comments)
 }
