@@ -7,13 +7,15 @@ import logging
 
 from components import utils
 
-
-utils.fix_protobuf_package()
+import google
+THIS_DIR = os.path.dirname(os.path.abspath(__file__))
+protobuf_pkg = os.path.join(THIS_DIR, '..', 'components', 'third_party', 'protobuf', 'google')
+if protobuf_pkg not in google.__path__:
+  google.__path__.insert(0, protobuf_pkg)
 
 from components import config as config_component
 from components.config import validation_context
 from testing_utils import testing
-from google import protobuf
 import mock
 
 from proto import project_config_pb2
