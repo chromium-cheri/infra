@@ -22,6 +22,30 @@
       "revId": "6db7113e0ee9eb6b19374a4ed0a0bb32a1a2a666",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "05ca2bd5_983c964e",
+        "filename": "appengine/findit/gae_libs/http/test/http_client_appengine_test.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-06-12T17:05:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e548d907_a67dd22c",
+      "range": {
+        "startLine": 39,
+        "startChar": 59,
+        "endLine": 39,
+        "endChar": 69
+      },
+      "revId": "6db7113e0ee9eb6b19374a4ed0a0bb32a1a2a666",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
