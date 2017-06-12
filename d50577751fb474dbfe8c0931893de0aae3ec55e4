@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "08322eee_d96474bb",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/test/index.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2017-06-12T18:16:12Z",
+      "side": 1,
+      "message": "is this extra indentation intentional?",
+      "range": {
+        "startLine": 71,
+        "startChar": 0,
+        "endLine": 71,
+        "endChar": 6
+      },
+      "revId": "d50577751fb474dbfe8c0931893de0aae3ec55e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
