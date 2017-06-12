@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "24abe136_3a4b2e8c",
+        "filename": "appengine/findit/handlers/flake/analyze_regression_range.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-06-12T20:39:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "51da2b68_2de20236",
+      "range": {
+        "startLine": 8,
+        "startChar": 0,
+        "endLine": 8,
+        "endChar": 28
+      },
+      "revId": "e5ac44debea4ab6a36b345fdd180538e18dce2a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "892eb82b_225428e1",
         "filename": "appengine/findit/handlers/flake/analyze_regression_range.py",
         "patchSetId": 3
@@ -60,6 +84,30 @@
       "side": 1,
       "message": "nvm, gpylint gives wrong ordering.",
       "parentUuid": "892eb82b_225428e1",
+      "range": {
+        "startLine": 5,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 36
+      },
+      "revId": "e5ac44debea4ab6a36b345fdd180538e18dce2a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8b951d69_a689f78a",
+        "filename": "appengine/findit/handlers/flake/analyze_regression_range.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-06-12T20:39:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "125212a5_9108b1bb",
       "range": {
         "startLine": 5,
         "startChar": 0,
@@ -119,6 +167,30 @@
     },
     {
       "key": {
+        "uuid": "3a45740e_00b60ba7",
+        "filename": "appengine/findit/handlers/flake/analyze_regression_range.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-06-12T20:39:46Z",
+      "side": 1,
+      "message": "isdigit defintely helps in the validation function. Unfortunately we do need to keep some of this since it\u0027s still considered valid input to have one of lower/upper bound, but we can\u0027t exclude both.",
+      "parentUuid": "6adb1bed_2742e30f",
+      "range": {
+        "startLine": 18,
+        "startChar": 2,
+        "endLine": 22,
+        "endChar": 71
+      },
+      "revId": "e5ac44debea4ab6a36b345fdd180538e18dce2a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e8ca68b8_49405c7d",
         "filename": "appengine/findit/handlers/flake/analyze_regression_range.py",
         "patchSetId": 3
@@ -139,6 +211,30 @@
       "revId": "e5ac44debea4ab6a36b345fdd180538e18dce2a6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "78cf00d4_a33437a7",
+        "filename": "appengine/findit/handlers/flake/analyze_regression_range.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-06-12T20:39:46Z",
+      "side": 1,
+      "message": "By the time the code reaches here the try except block shouldn\u0027t be necessary. The checks for None (fixed to be \u0027\u0027) are still necessary to allow for the omission of one of lower/upper bounds and still being considered valid input.",
+      "parentUuid": "e8ca68b8_49405c7d",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 69
+      },
+      "revId": "e5ac44debea4ab6a36b345fdd180538e18dce2a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -189,6 +285,30 @@
     },
     {
       "key": {
+        "uuid": "55408477_2ff83b62",
+        "filename": "appengine/findit/handlers/flake/analyze_regression_range.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-06-12T20:39:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3ed8b359_3f197532",
+      "range": {
+        "startLine": 51,
+        "startChar": 4,
+        "endLine": 56,
+        "endChar": 65
+      },
+      "revId": "e5ac44debea4ab6a36b345fdd180538e18dce2a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0a8b8e36_0cd45a0d",
         "filename": "appengine/findit/handlers/flake/analyze_regression_range.py",
         "patchSetId": 3
@@ -233,6 +353,30 @@
       "revId": "e5ac44debea4ab6a36b345fdd180538e18dce2a6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b6af0b46_eb650534",
+        "filename": "appengine/findit/handlers/flake/analyze_regression_range.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-06-12T20:39:46Z",
+      "side": 1,
+      "message": "Yeah changing them in _ValidateInput won\u0027t work",
+      "parentUuid": "748a020a_0f7d9965",
+      "range": {
+        "startLine": 69,
+        "startChar": 0,
+        "endLine": 71,
+        "endChar": 50
+      },
+      "revId": "e5ac44debea4ab6a36b345fdd180538e18dce2a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -283,6 +427,30 @@
     },
     {
       "key": {
+        "uuid": "d43b6e94_d3c9b327",
+        "filename": "appengine/findit/templates/flake/result.html",
+        "patchSetId": 3
+      },
+      "lineNbr": 352,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-06-12T20:39:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3fb88c33_7ba6a633",
+      "range": {
+        "startLine": 345,
+        "startChar": 6,
+        "endLine": 352,
+        "endChar": 8
+      },
+      "revId": "e5ac44debea4ab6a36b345fdd180538e18dce2a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6d5e80f6_0958752d",
         "filename": "appengine/findit/waterfall/flake/regression_range_analysis_pipeline.py",
         "patchSetId": 3
@@ -306,6 +474,30 @@
     },
     {
       "key": {
+        "uuid": "e5b28ad1_3d60804b",
+        "filename": "appengine/findit/waterfall/flake/regression_range_analysis_pipeline.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-06-12T20:39:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6d5e80f6_0958752d",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 32
+      },
+      "revId": "e5ac44debea4ab6a36b345fdd180538e18dce2a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b898b77e_0936063b",
         "filename": "appengine/findit/waterfall/flake/regression_range_analysis_pipeline.py",
         "patchSetId": 3
@@ -326,6 +518,30 @@
       "revId": "e5ac44debea4ab6a36b345fdd180538e18dce2a6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4c24982f_1844f03f",
+        "filename": "appengine/findit/waterfall/flake/regression_range_analysis_pipeline.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-06-12T20:39:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b898b77e_0936063b",
+      "range": {
+        "startLine": 5,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 75
+      },
+      "revId": "e5ac44debea4ab6a36b345fdd180538e18dce2a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
