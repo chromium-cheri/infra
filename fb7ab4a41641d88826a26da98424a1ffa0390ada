@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dbc1ba87_0066e472",
+        "filename": "recipes/recipes/third_party_packages.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 310,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2017-06-12T17:27:05Z",
+      "side": 1,
+      "message": "is there a better place/way to configure these hardcoded-looking-values (in all the various places in this recipe)?",
+      "revId": "fb7ab4a41641d88826a26da98424a1ffa0390ada",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "76e7dcda_ccfc40d2",
+        "filename": "recipes/recipes/third_party_packages.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 438,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2017-06-12T17:27:05Z",
+      "side": 1,
+      "message": "comment still accurate?",
+      "revId": "fb7ab4a41641d88826a26da98424a1ffa0390ada",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
