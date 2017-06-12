@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "06b43f2d_2ce1ddf5",
+        "filename": "go/src/infra/libs/eventupload/eventupload.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-06-12T21:01:28Z",
+      "side": 1,
+      "message": "I had to change this. TestPrepareSrc was failing because the type asserting on line 83 was not working. Based on what I\u0027ve read, you can\u0027t assert []interface{} because the underlying data is different. This is the error I received: \n\npanic: interface conversion: interface {} is []eventupload.fakeEvent, not []interface {}",
+      "revId": "a51244ad0a2ca284974af2f25f1cb5bfb0a1013f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
