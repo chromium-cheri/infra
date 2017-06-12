@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e548d907_a67dd22c",
+        "filename": "appengine/findit/gae_libs/http/test/http_client_appengine_test.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-06-12T16:23:41Z",
+      "side": 1,
+      "message": "nit: move this to a variable and reference it here and in 46 to be clear that these are correlated, same with the deadline of 60",
+      "range": {
+        "startLine": 39,
+        "startChar": 59,
+        "endLine": 39,
+        "endChar": 69
+      },
+      "revId": "6db7113e0ee9eb6b19374a4ed0a0bb32a1a2a666",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
