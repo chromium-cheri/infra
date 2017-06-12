@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4d76b849_5da6b080",
+        "filename": "appengine/findit/cron.yaml",
+        "patchSetId": 6
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-06-12T22:13:27Z",
+      "side": 1,
+      "message": "As we only target idle bots, maybe do it more frequent like every 4 hours? It\u0027s up to you on what value to start with.",
+      "range": {
+        "startLine": 24,
+        "startChar": 18,
+        "endLine": 24,
+        "endChar": 19
+      },
+      "revId": "c0a6f70087e1b600ccf3a9da3b578bb5b0fc3cce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
