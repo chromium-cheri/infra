@@ -1,0 +1,141 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b9918bd4_4d2f9843",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/elements/som-log-diff/som-log-diff.html",
+        "patchSetId": 7
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2017-06-12T23:53:42Z",
+      "side": 1,
+      "message": "only one newline btw these \u003clink\u003e tags. same with lines 5-7",
+      "revId": "787beb31f88a88223a42bfa8a1f95dcfa2de1b48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a4c35778_990d1ad2",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/elements/som-log-diff/som-log-diff.html",
+        "patchSetId": 7
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2017-06-12T23:53:42Z",
+      "side": 1,
+      "message": "maybe try something less dark like rgba(0, 255, 0, 0.15);",
+      "range": {
+        "startLine": 12,
+        "startChar": 34,
+        "endLine": 12,
+        "endChar": 41
+      },
+      "revId": "787beb31f88a88223a42bfa8a1f95dcfa2de1b48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "39ea8fab_13d88a1d",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/elements/som-log-diff/som-log-diff.html",
+        "patchSetId": 7
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2017-06-12T23:53:42Z",
+      "side": 1,
+      "message": "and rgba(255, 0, 0, 0.15) here. That would match Gerrit\u0027s color choices.",
+      "range": {
+        "startLine": 23,
+        "startChar": 34,
+        "endLine": 23,
+        "endChar": 41
+      },
+      "revId": "787beb31f88a88223a42bfa8a1f95dcfa2de1b48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "20eb0d78_96f634ab",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/elements/som-log-diff/som-log-diff.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2017-06-12T23:53:42Z",
+      "side": 1,
+      "message": "use \"delta\" or \"changeType\" instead of \"num\" so it\u0027s more obvious what it\u0027s checking?",
+      "range": {
+        "startLine": 26,
+        "startChar": 27,
+        "endLine": 26,
+        "endChar": 30
+      },
+      "revId": "787beb31f88a88223a42bfa8a1f95dcfa2de1b48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d2abeda7_5a5486de",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/log-index.html",
+        "patchSetId": 7
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2017-06-12T23:53:42Z",
+      "side": 1,
+      "message": "rm extra newlines here and below",
+      "revId": "787beb31f88a88223a42bfa8a1f95dcfa2de1b48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9b5bb9d4_e02b2885",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/log-index.html",
+        "patchSetId": 7
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2017-06-12T23:53:42Z",
+      "side": 1,
+      "message": "rm unused tags",
+      "revId": "787beb31f88a88223a42bfa8a1f95dcfa2de1b48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6f592b09_584d7cd4",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/logdiff.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2017-06-12T23:53:42Z",
+      "side": 1,
+      "message": "did you run gofmt on this CL? you can check things like that locally if you run:\n% git cl presubmit\n\nIt should give you warnings about some style issues and other things that would prevent it from getting through CQ.",
+      "revId": "787beb31f88a88223a42bfa8a1f95dcfa2de1b48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
