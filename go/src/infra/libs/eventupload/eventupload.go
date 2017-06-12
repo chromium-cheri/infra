@@ -6,24 +6,20 @@
 package eventupload
 
 import (
-	"errors"
 	"fmt"
 	"log"
 	"os"
+	"reflect"
 	"sync"
 	"time"
 
 	"cloud.google.com/go/bigquery"
+	"github.com/luci/luci-go/common/tsmon/metric"
 	"golang.org/x/net/context"
 )
 
-var id idGenerator
-
-type idGenerator struct {
-	mu      *sync.Mutex
-	counter int
-	prefix  string
-}
+var mu sync.Mutex
+var idCounter int
 
 // Uploader contains the necessary data for streaming data to BigQuery.
 type Uploader struct {
@@ -31,33 +27,11 @@ type Uploader struct {
 	tableID   string
 	u         *bigquery.Uploader
 	s         bigquery.Schema
-	timeout   time.Duration
-}
-
-func init() {
-	var prefix string
-	h, err := os.Hostname()
-	if err != nil {
-		log.Printf(fmt.Sprintf("eventupload: ERROR: os.Hostname() returns %s", err))
-	} else {
-		prefix = fmt.Sprintf("%s:%d:%d", h, os.Getpid(), time.Now().UnixNano())
-	}
-	id = idGenerator{prefix: prefix}
+	processID string
 }
 
 // NewUploader constructs a new Uploader struct.
-//
-// datasetID, tableID are identifiers passed to the BigQuery client to gain
-// access to a particular table.
-// skipInvalid, ignoreUnknown are options for bigquery.Uploader.
-// timeout is used by Put to determine how long it should attempt to upload rows
-// to BigQuery. Put automatically retries on transient errors, so a timeout is
-// necessary to avoid indefinite retries in the event the error is not actually
-// transient.
-func NewUploader(ctx context.Context, datasetID, tableID string, skipInvalid, ignoreUnknown bool, timeout time.Duration) (*Uploader, error) {
-	if id.prefix == "" {
-		return nil, errors.New("error initializing prefix for insertID")
-	}
+func NewUploader(ctx context.Context, datasetID, tableID string, skipInvalid, ignoreUnknown bool) (*Uploader, error) {
 	c, err := bigquery.NewClient(ctx, "chrome-infra-events")
 	if err != nil {
 		return nil, err
@@ -70,12 +44,17 @@ func NewUploader(ctx context.Context, datasetID, tableID string, skipInvalid, ig
 	u := t.Uploader()
 	u.SkipInvalidRows = skipInvalid
 	u.IgnoreUnknownValues = ignoreUnknown
+	h, err := os.Hostname()
+	if err != nil {
+		return nil, err
+	}
+	processID := fmt.Sprintf("%s:%d:%d", h, os.Getpid(), time.Now().Unix())
 	return &Uploader{
 		datasetID,
 		tableID,
 		u,
 		md.Schema,
-		timeout,
+		processID,
 	}, nil
 }
 
@@ -92,20 +71,25 @@ func NewUploader(ctx context.Context, datasetID, tableID string, skipInvalid, ig
 //
 // See bigquery documentation and source code for detailed information on how
 // struct values are mapped to rows.
-func (u Uploader) Put(ctx context.Context, src interface{}) error {
-	ctx, cancel := context.WithTimeout(ctx, u.timeout)
+func (u *Uploader) Put(ctx context.Context, src interface{}) error {
+	ctx, cancel := context.WithTimeout(ctx, 1000*time.Millisecond)
 	defer cancel()
-	if err := u.u.Put(ctx, prepareSrc(u.s, src)); err != nil {
+	if err := u.u.Put(ctx, prepareSrc(u.s, src, u.processID)); err != nil {
 		return err
 	}
 	return nil
 }
 
-func prepareSrc(s bigquery.Schema, src interface{}) []*bigquery.StructSaver {
+func prepareSrc(s bigquery.Schema, src interface{}, processID string) []*bigquery.StructSaver {
 	var srcs []interface{}
-	if sl, ok := src.([]interface{}); ok {
-		srcs = sl
-	} else {
+
+	switch reflect.ValueOf(src).Kind() {
+	case reflect.Slice:
+		v := reflect.ValueOf(src)
+		for i := 0; i < v.Len(); i++ {
+			srcs = append(srcs, v.Index(i).Interface())
+		}
+	case reflect.Struct:
 		srcs = []interface{}{src}
 	}
 
@@ -113,7 +97,7 @@ func prepareSrc(s bigquery.Schema, src interface{}) []*bigquery.StructSaver {
 	for _, src := range srcs {
 		ss := &bigquery.StructSaver{
 			Schema:   s,
-			InsertID: id.generateInsertID(),
+			InsertID: generateInsertID(processID),
 			Struct:   src,
 		}
 
@@ -122,10 +106,99 @@ func prepareSrc(s bigquery.Schema, src interface{}) []*bigquery.StructSaver {
 	return prepared
 }
 
-func (id *idGenerator) generateInsertID() string {
-	id.mu.Lock()
-	defer id.mu.Unlock()
-	insertID := fmt.Sprintf("%s:%d", id.prefix, id.counter)
-	id.counter++
+func generateInsertID(processID string) string {
+	var insertID string
+	mu.Lock()
+	defer mu.Unlock()
+	insertID = fmt.Sprintf("%s:%d", processID, idCounter)
+	idCounter++
 	return insertID
+}
+
+// BatchUploader contains the necessary data for asynchronously sending batches
+// of event row data to BigQuery.
+type BatchUploader struct {
+	u            eventUploader
+	ctx          context.Context
+	tickc        <-chan time.Time
+	stopc        chan struct{}
+	wg           sync.WaitGroup
+	dropped      metric.Counter
+	metricFields interface{}
+
+	mu      sync.Mutex
+	pending []interface{}
+}
+
+// NewBatchUploader constructs a new BatchUploader. Its Close method should be
+// called when it is no longer needed.
+//
+// uploadTicker controls the frequency with which batches of event row data are
+// uploaded to BigQuery. It can be constructed with time.NewTicker().
+func NewBatchUploader(ctx context.Context, u eventUploader, uploadTicker <-chan time.Time, dropped metric.Counter) *BatchUploader {
+	bu := &BatchUploader{
+		u:       u,
+		ctx:     ctx,
+		stopc:   make(chan struct{}),
+		tickc:   uploadTicker,
+		dropped: dropped,
+	}
+
+	bu.wg.Add(1)
+	go func() {
+		defer bu.wg.Done()
+		for {
+			select {
+			case <-bu.tickc:
+				bu.upload()
+			case <-bu.stopc:
+				return
+			}
+		}
+	}()
+	return bu
+}
+
+// Stage stages one or more rows for sending to BigQuery. src is expected to
+// be a struct matching the schema in Uploader, or a slice containing
+// such structs. Stage returns immediately and batches of rows will be sent to
+// BigQuery at regular intervals according to the configuration of tickc.
+func (bu *BatchUploader) Stage(src interface{}) {
+	mu.Lock()
+	defer mu.Unlock()
+	bu.pending = append(bu.pending, src)
+}
+
+// upload streams a batch of event rows to BigQuery. Put takes care of retrying,
+// so if it returns an error there is either an issue with the data it is trying
+// to upload, or BigQuery itself is experiencing a failure. So, we don't retry.
+func (bu *BatchUploader) upload() {
+	bu.mu.Lock()
+	pending := bu.pending
+	bu.pending = nil
+	bu.mu.Unlock()
+
+	if len(pending) == 0 {
+		return
+	}
+
+	if err := bu.u.Put(bu.ctx, pending); err != nil {
+		log.Printf("eventupload: WARNING: error from Uploader.Put: %s", err)
+		if merr, ok := err.(bigquery.PutMultiError); ok {
+			err = bu.dropped.Add(bu.ctx, int64(len(merr)), bu.metricFields)
+			if err != nil {
+				log.Printf("eventupload: WARNING: error from metric.Counter.Add: %s", err)
+			}
+		}
+	}
+}
+
+// Close flushes any pending event rows and releases any resources held by the
+// uploader. Close should be called when the logger is no longer needed.
+func (bu *BatchUploader) Close() {
+	close(bu.stopc)
+	bu.wg.Wait()
+
+	// Final upload.
+	bu.upload()
 }
