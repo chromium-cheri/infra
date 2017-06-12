@@ -1,0 +1,112 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5ee4f917_cc470e33",
+        "filename": "go/src/infra/tools/vpython/README.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2017-06-12T20:38:29Z",
+      "side": 1,
+      "message": "who are the intended audiences for this doc?",
+      "revId": "37edb35f2487ccee36445d4f114ec2777a1eb935",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5f6c669d_631be605",
+        "filename": "go/src/infra/tools/vpython/README.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2017-06-12T20:38:29Z",
+      "side": 1,
+      "message": "I would probably point to/write some some documentation on how to draft a vpython spec (file or comment), too.",
+      "revId": "37edb35f2487ccee36445d4f114ec2777a1eb935",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "34451667_bd6ce0d0",
+        "filename": "go/src/infra/tools/vpython/README.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2017-06-12T20:38:29Z",
+      "side": 1,
+      "message": "extra newline",
+      "revId": "37edb35f2487ccee36445d4f114ec2777a1eb935",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "49524d7f_a7aa446b",
+        "filename": "go/src/infra/tools/vpython/README.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2017-06-12T20:38:29Z",
+      "side": 1,
+      "message": "I wouldn\u0027t document this here. can we delete this functionality?",
+      "revId": "37edb35f2487ccee36445d4f114ec2777a1eb935",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "730c22da_490266c0",
+        "filename": "go/src/infra/tools/vpython/README.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2017-06-12T20:38:29Z",
+      "side": 1,
+      "message": "same",
+      "revId": "37edb35f2487ccee36445d4f114ec2777a1eb935",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e54cbe0c_de793343",
+        "filename": "go/src/infra/tools/vpython/README.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2017-06-12T20:38:29Z",
+      "side": 1,
+      "message": "single wheel?",
+      "range": {
+        "startLine": 78,
+        "startChar": 36,
+        "endLine": 78,
+        "endChar": 42
+      },
+      "revId": "37edb35f2487ccee36445d4f114ec2777a1eb935",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
