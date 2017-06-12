@@ -15,7 +15,6 @@ import metrics
 import swarming
 from swarming import swarmbucket_api
 
-
 def create_html_app():  # pragma: no cover
   """Returns WSGI app that serves HTML pages."""
   app = webapp2.WSGIApplication(
