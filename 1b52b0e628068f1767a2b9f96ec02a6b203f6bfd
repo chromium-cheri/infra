@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "978b2c71_c4c70959",
+        "filename": "appengine/cr-buildbucket/swarming/swarming.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 387,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-06-12T22:53:23Z",
+      "side": 1,
+      "message": "this is unnecessary. It is done by https://cs.chromium.org/chromium/infra/appengine/cr-buildbucket/service.py?q\u003dcr-buildbucket/ser+package:%5Echromium$\u0026l\u003d231\n\nalso it is harmful for multiple tags that have same key",
+      "revId": "1b52b0e628068f1767a2b9f96ec02a6b203f6bfd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
