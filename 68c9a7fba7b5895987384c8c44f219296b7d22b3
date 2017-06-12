@@ -1,0 +1,165 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3ab36699_7dba86df",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-06-12T18:35:32Z",
+      "side": 1,
+      "message": "this seems misleading as the bot update is not really preemptive.\n\nSame for file names and other places, maybe rename the files in the last patchset.",
+      "range": {
+        "startLine": 7,
+        "startChar": 25,
+        "endLine": 7,
+        "endChar": 35
+      },
+      "revId": "68c9a7fba7b5895987384c8c44f219296b7d22b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6c4b4881_d044ae0b",
+        "filename": "appengine/findit/handlers/preemptive_bot_update.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-06-12T18:35:32Z",
+      "side": 1,
+      "message": "Prefix with \"_\" as they are not used by other modules?\n\nSame for below.",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 20
+      },
+      "revId": "68c9a7fba7b5895987384c8c44f219296b7d22b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6a2c49d4_ee9dcd30",
+        "filename": "appengine/findit/handlers/preemptive_bot_update.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-06-12T18:35:32Z",
+      "side": 1,
+      "message": "I\u0027m wondering whether we should use \"chromium.linux\" and \"Linux Builder\" to calculate the cache name for Linux, because we won\u0027t use any config like \"luci.chromium.try\" and \"LUCI linux_chromium_variable\" for waterfall.\n\nSame for Mac and Windows.",
+      "range": {
+        "startLine": 26,
+        "startChar": 15,
+        "endLine": 26,
+        "endChar": 70
+      },
+      "revId": "68c9a7fba7b5895987384c8c44f219296b7d22b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ed153188_b75f3be0",
+        "filename": "appengine/findit/handlers/preemptive_bot_update.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-06-12T18:35:32Z",
+      "side": 1,
+      "message": "If this function handle empty list, no need to check.",
+      "range": {
+        "startLine": 49,
+        "startChar": 30,
+        "endLine": 49,
+        "endChar": 44
+      },
+      "revId": "68c9a7fba7b5895987384c8c44f219296b7d22b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3516458b_90c83391",
+        "filename": "appengine/findit/handlers/preemptive_bot_update.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-06-12T18:35:32Z",
+      "side": 1,
+      "message": "for error, build in results:",
+      "range": {
+        "startLine": 54,
+        "startChar": 2,
+        "endLine": 55,
+        "endChar": 20
+      },
+      "revId": "68c9a7fba7b5895987384c8c44f219296b7d22b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "65b5eeb6_c77752b7",
+        "filename": "appengine/findit/handlers/preemptive_bot_update.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-06-12T18:35:32Z",
+      "side": 1,
+      "message": "is it serializable by json.dumps? Same for error.",
+      "range": {
+        "startLine": 73,
+        "startChar": 19,
+        "endLine": 73,
+        "endChar": 24
+      },
+      "revId": "68c9a7fba7b5895987384c8c44f219296b7d22b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2860aa3b_c171406d",
+        "filename": "appengine/findit/handlers/test/preemptive_bot_update_test.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-06-12T18:35:32Z",
+      "side": 1,
+      "message": "Can we assert the response is a json?",
+      "range": {
+        "startLine": 42,
+        "startChar": 4,
+        "endLine": 42,
+        "endChar": 46
+      },
+      "revId": "68c9a7fba7b5895987384c8c44f219296b7d22b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
