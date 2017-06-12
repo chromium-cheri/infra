@@ -53,6 +53,23 @@
     },
     {
       "key": {
+        "uuid": "599bc049_0af5dea0",
+        "filename": "go/src/infra/tools/vpython/README.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1003232
+      },
+      "writtenOn": "2017-06-12T22:42:42Z",
+      "side": 1,
+      "message": "Nit: I\u0027d put a space between \u0027PEP\u0027 and \u0027425\u0027.",
+      "revId": "37edb35f2487ccee36445d4f114ec2777a1eb935",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "49524d7f_a7aa446b",
         "filename": "go/src/infra/tools/vpython/README.md",
         "patchSetId": 2
