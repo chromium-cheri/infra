@@ -1,0 +1,395 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b1310eb0_ccb2f477",
+        "filename": "go/src/infra/tools/led/cmd_edit_cr_cl.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-06-13T16:23:24Z",
+      "side": 1,
+      "message": "nit: awkward wording, maybe \"JobDefinition for some ...\"?",
+      "range": {
+        "startLine": 26,
+        "startChar": 53,
+        "endLine": 26,
+        "endChar": 65
+      },
+      "revId": "33f206cd38bca7b20151b7100fdea9a223725e09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b7573f35_17e565f6",
+        "filename": "go/src/infra/tools/led/cmd_edit_cr_cl.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-06-13T16:23:24Z",
+      "side": 1,
+      "message": "Delete?",
+      "range": {
+        "startLine": 70,
+        "startChar": 5,
+        "endLine": 70,
+        "endChar": 22
+      },
+      "revId": "33f206cd38bca7b20151b7100fdea9a223725e09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e1f26fc5_04a08ef6",
+        "filename": "go/src/infra/tools/led/cmd_edit_cr_cl.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-06-13T16:23:24Z",
+      "side": 1,
+      "message": "It\u0027s a shame you have to do this in every subcommand. Side-node, maybe move to a common place?",
+      "range": {
+        "startLine": 83,
+        "startChar": 1,
+        "endLine": 83,
+        "endChar": 47
+      },
+      "revId": "33f206cd38bca7b20151b7100fdea9a223725e09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "492a841c_aa7c0089",
+        "filename": "go/src/infra/tools/led/cmd_edit_cr_cl.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-06-13T16:23:24Z",
+      "side": 1,
+      "message": "nit: just put a \"\\n\" in the logging line.",
+      "range": {
+        "startLine": 87,
+        "startChar": 2,
+        "endLine": 87,
+        "endChar": 25
+      },
+      "revId": "33f206cd38bca7b20151b7100fdea9a223725e09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7f1e423f_51b46f3f",
+        "filename": "go/src/infra/tools/led/cmd_edit_cr_cl.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-06-13T16:23:24Z",
+      "side": 1,
+      "message": "You could just do \"c.GetFlags().Usage()\" I think?",
+      "range": {
+        "startLine": 88,
+        "startChar": 43,
+        "endLine": 88,
+        "endChar": 63
+      },
+      "revId": "33f206cd38bca7b20151b7100fdea9a223725e09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a8fc9925_50d2a1ab",
+        "filename": "go/src/infra/tools/led/cmd_edit_cr_cl.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-06-13T16:23:24Z",
+      "side": 1,
+      "message": "Better message here?",
+      "range": {
+        "startLine": 95,
+        "startChar": 37,
+        "endLine": 95,
+        "endChar": 44
+      },
+      "revId": "33f206cd38bca7b20151b7100fdea9a223725e09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0f2c76d2_9b37cea0",
+        "filename": "go/src/infra/tools/led/cmd_edit_cr_cl.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-06-13T16:23:24Z",
+      "side": 1,
+      "message": "Better message here?",
+      "range": {
+        "startLine": 105,
+        "startChar": 37,
+        "endLine": 105,
+        "endChar": 44
+      },
+      "revId": "33f206cd38bca7b20151b7100fdea9a223725e09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c8335a6e_18091826",
+        "filename": "go/src/infra/tools/led/job_edit_cl.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-06-13T16:23:24Z",
+      "side": 1,
+      "message": "I\u0027d error if it *doesn\u0027t* have this prefix. Also maybe define as a const:\nconst gerritXSRFPrefix \u003d \")]}\u0027\"?\n\nAlso might be cool to break this off into a separate Gerrit Client package, since this seems generically useful?",
+      "range": {
+        "startLine": 94,
+        "startChar": 1,
+        "endLine": 94,
+        "endChar": 43
+      },
+      "revId": "33f206cd38bca7b20151b7100fdea9a223725e09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5899ab00_d3a85bfa",
+        "filename": "go/src/infra/tools/led/job_edit_cl.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-06-13T16:23:24Z",
+      "side": 1,
+      "message": "If you want to be super slick, you\u0027d do this from \"rsp.Body\" stream:\n1) rsp.Body.Read(4), confirm \u003d\u003d prefix\n2) json.NewDecoder(rsp.Body)",
+      "range": {
+        "startLine": 99,
+        "startChar": 11,
+        "endLine": 99,
+        "endChar": 39
+      },
+      "revId": "33f206cd38bca7b20151b7100fdea9a223725e09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "51fbd22c_988e10f2",
+        "filename": "go/src/infra/tools/led/job_edit_cl.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-06-13T16:23:24Z",
+      "side": 1,
+      "message": "Same here, I\u0027d recommend loading from stream via json.Decoder",
+      "range": {
+        "startLine": 152,
+        "startChar": 14,
+        "endLine": 152,
+        "endChar": 38
+      },
+      "revId": "33f206cd38bca7b20151b7100fdea9a223725e09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b2caa43e_6abc3216",
+        "filename": "go/src/infra/tools/led/job_edit_cl.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-06-13T16:23:24Z",
+      "side": 1,
+      "message": "Confirm detail.Patchsets has len \u003e\u003d 1.",
+      "range": {
+        "startLine": 169,
+        "startChar": 15,
+        "endLine": 169,
+        "endChar": 56
+      },
+      "revId": "33f206cd38bca7b20151b7100fdea9a223725e09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "835a874f_35552540",
+        "filename": "go/src/infra/tools/led/job_edit_cl.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-06-13T16:23:24Z",
+      "side": 1,
+      "message": "Any reason not to just check \"err\" in this block?",
+      "range": {
+        "startLine": 189,
+        "startChar": 16,
+        "endLine": 189,
+        "endChar": 20
+      },
+      "revId": "33f206cd38bca7b20151b7100fdea9a223725e09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bd1de0d8_0806f2ff",
+        "filename": "go/src/infra/tools/led/job_edit_cl.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-06-13T16:23:24Z",
+      "side": 1,
+      "message": "(and here?)",
+      "range": {
+        "startLine": 193,
+        "startChar": 14,
+        "endLine": 193,
+        "endChar": 17
+      },
+      "revId": "33f206cd38bca7b20151b7100fdea9a223725e09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "48c89124_abca2296",
+        "filename": "go/src/infra/tools/led/job_edit_cl.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-06-13T16:23:24Z",
+      "side": 1,
+      "message": "If you were using annotated errors, you could include the path here.",
+      "range": {
+        "startLine": 205,
+        "startChar": 8,
+        "endLine": 205,
+        "endChar": 18
+      },
+      "revId": "33f206cd38bca7b20151b7100fdea9a223725e09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b1cc6000_6b0a01bd",
+        "filename": "go/src/infra/tools/led/job_edit_cl.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-06-13T16:23:24Z",
+      "side": 1,
+      "message": "I think \"err !\u003d nil\" w/ a return is easier to read and more standard. Same w/ below.",
+      "range": {
+        "startLine": 210,
+        "startChar": 1,
+        "endLine": 210,
+        "endChar": 16
+      },
+      "revId": "33f206cd38bca7b20151b7100fdea9a223725e09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6d84c3d2_4e32f31c",
+        "filename": "go/src/infra/tools/led/job_edit_cl.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-06-13T16:23:24Z",
+      "side": 1,
+      "message": "You avoid this by trimming \"/\" right?",
+      "range": {
+        "startLine": 226,
+        "startChar": 1,
+        "endLine": 226,
+        "endChar": 19
+      },
+      "revId": "33f206cd38bca7b20151b7100fdea9a223725e09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9591fd59_3fc4158c",
+        "filename": "go/src/infra/tools/led/job_edit_cl.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-06-13T16:23:24Z",
+      "side": 1,
+      "message": "You just asserted \"len(toks) \u003d\u003d 0\" above, so this will panic.",
+      "range": {
+        "startLine": 234,
+        "startChar": 3,
+        "endLine": 234,
+        "endChar": 22
+      },
+      "revId": "33f206cd38bca7b20151b7100fdea9a223725e09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
