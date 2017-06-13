@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "cd6c7abb_540d4c2e",
+        "filename": "appengine/findit/common/waterfall/pubsub_callback.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-06-13T00:15:42Z",
+      "side": 1,
+      "message": "This is invalid now",
+      "parentUuid": "ed56e799_342bf7c8",
+      "range": {
+        "startLine": 8,
+        "startChar": 12,
+        "endLine": 8,
+        "endChar": 18
+      },
+      "revId": "e32a5202a508383788d4eba98f216ad2d7de777b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "913bc388_8889d8d8",
         "filename": "appengine/findit/common/waterfall/pubsub_callback.py",
         "patchSetId": 1
@@ -36,6 +60,30 @@
       "writtenOn": "2017-06-08T21:50:54Z",
       "side": 1,
       "message": "If we go with Crypto, maybe we could use the pipeline id as the key instead of a secret key from gae_lib/token.py\nA pipeline id is unique as well.",
+      "range": {
+        "startLine": 22,
+        "startChar": 4,
+        "endLine": 22,
+        "endChar": 49
+      },
+      "revId": "e32a5202a508383788d4eba98f216ad2d7de777b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f8e90dab_acbae137",
+        "filename": "appengine/findit/common/waterfall/pubsub_callback.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-06-13T00:15:42Z",
+      "side": 1,
+      "message": "Since the validation happens in pubsub handlers and they don\u0027t know pipeline id, I cannot use pipeline id as the key.",
+      "parentUuid": "913bc388_8889d8d8",
       "range": {
         "startLine": 22,
         "startChar": 4,
@@ -68,6 +116,30 @@
       "revId": "e32a5202a508383788d4eba98f216ad2d7de777b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f9fc1995_89720522",
+        "filename": "appengine/findit/common/waterfall/pubsub_callback.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-06-13T00:15:42Z",
+      "side": 1,
+      "message": "This is invalid now",
+      "parentUuid": "78d245b4_c3bfbb4f",
+      "range": {
+        "startLine": 22,
+        "startChar": 4,
+        "endLine": 23,
+        "endChar": 57
+      },
+      "revId": "e32a5202a508383788d4eba98f216ad2d7de777b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -142,6 +214,30 @@
     },
     {
       "key": {
+        "uuid": "fd985121_141c7e12",
+        "filename": "appengine/findit/libs/encryption_util.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-06-13T00:15:42Z",
+      "side": 1,
+      "message": "File removed",
+      "parentUuid": "1fa4f1b5_0c24a385",
+      "range": {
+        "startLine": 6,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 29
+      },
+      "revId": "e32a5202a508383788d4eba98f216ad2d7de777b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "92176cfd_91ea6b03",
         "filename": "appengine/findit/libs/encryption_util.py",
         "patchSetId": 1
@@ -210,6 +306,30 @@
       "revId": "e32a5202a508383788d4eba98f216ad2d7de777b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b2ebd08e_1fc1bfd7",
+        "filename": "appengine/findit/libs/encryption_util.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-06-13T00:15:42Z",
+      "side": 1,
+      "message": "File removed",
+      "parentUuid": "30600140_ab064dcd",
+      "range": {
+        "startLine": 17,
+        "startChar": 47,
+        "endLine": 17,
+        "endChar": 68
+      },
+      "revId": "e32a5202a508383788d4eba98f216ad2d7de777b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
