@@ -230,7 +230,7 @@ import:
 - package: github.com/VividCortex/godaemon
   repo: https://chromium.googlesource.com/external/github.com/VividCortex/godaemon.git
 - package: golang.org/x/build
-  version: 1cf306ea29af714ae6f446eda4fc3ac8abb37e6d  # next commit has sort.Slice, not support on GAE yet
+  version: 1cf306ea29af714ae6f446eda4fc3ac8abb37e6d
   repo: https://go.googlesource.com/build.git
   subpackages:
   - gerrit
@@ -266,13 +266,13 @@ import:
   subpackages:
   - memcache
 - package: github.com/google/go-querystring
-  repo: https://chromium.googlesource.com/external/github.com/google/go-querystring.git
   version: master
+  repo: https://chromium.googlesource.com/external/github.com/google/go-querystring.git
   subpackages:
   - query
 - package: github.com/Microsoft/go-winio
-  repo: https://chromium.googlesource.com/external/github.com/Microsoft/go-winio.git
   version: master
+  repo: https://chromium.googlesource.com/external/github.com/Microsoft/go-winio.git
 - package: github.com/docker/docker
   version: tags/v1.13.0
   repo: https://chromium.googlesource.com/external/github.com/docker/docker.git
@@ -280,8 +280,9 @@ import:
   - client
   - api/types
 - package: github.com/gorilla/mux
-  repo: https://github.com/gorilla/mux
   version: v1.3.0
+  repo: https://github.com/gorilla/mux
 - package: github.com/gorilla/context
-  repo: https://github.com/gorilla/context
   version: v1.1
+  repo: https://github.com/gorilla/context
+- package: github.com/fedesog/webdriver
