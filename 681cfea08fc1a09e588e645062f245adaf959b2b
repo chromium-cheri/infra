@@ -140,6 +140,30 @@
       "revId": "681cfea08fc1a09e588e645062f245adaf959b2b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9bce7e31_75728cae",
+        "filename": "appengine/findit/templates/flake/result.html",
+        "patchSetId": 5
+      },
+      "lineNbr": 414,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-06-13T16:54:57Z",
+      "side": 1,
+      "message": "We could have browser-side validation to be user-friendly upon errors. However, even in that case, server-side validation is still a must to avoid unexpected errors down in the analysis pipeline.",
+      "parentUuid": "766e7690_b07b8477",
+      "range": {
+        "startLine": 414,
+        "startChar": 7,
+        "endLine": 414,
+        "endChar": 11
+      },
+      "revId": "681cfea08fc1a09e588e645062f245adaf959b2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
