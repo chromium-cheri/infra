@@ -1,0 +1,56 @@
+// Copyright 2017 The Chromium Authors. All rights reserved.
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+
+package gerritreporter
+
+import (
+	"bytes"
+	"fmt"
+
+	ds "github.com/luci/gae/service/datastore"
+	"github.com/luci/luci-go/common/logging"
+
+	"golang.org/x/net/context"
+
+	"google.golang.org/grpc"
+	"google.golang.org/grpc/codes"
+
+	"infra/tricium/api/admin/v1"
+	"infra/tricium/appengine/common"
+	"infra/tricium/appengine/common/track"
+)
+
+// ReportCompleted implements the admin.Reporter interface.
+func (r *gerritReporter) ReportCompleted(c context.Context, req *admin.ReportCompletedRequest) (*admin.ReportCompletedResponse, error) {
+	logging.Debugf(c, "[gerrit-reporter] ReportCompleted request (run ID: %d)", req.RunId)
+	if req.RunId == 0 {
+		return nil, grpc.Errorf(codes.InvalidArgument, "missing run ID")
+	}
+	if err := reportCompleted(c, req, common.GerritServer); err != nil {
+		return nil, grpc.Errorf(codes.Internal, "failed to report completed to Gerrit: %v", err)
+	}
+	return &admin.ReportCompletedResponse{}, nil
+}
+
+func reportCompleted(c context.Context, req *admin.ReportCompletedRequest, gerrit common.GerritAPI) error {
+	// The Git repo and ref in the service request should correspond to the Gerrit
+	// repo for the project. This request is typically done by the Gerrit poller.
+	run := track.WorkflowRun{ID: req.RunId}
+	if err := ds.Get(c, &run); err != nil {
+		return fmt.Errorf("failed to get WorkflowRun entry (ID: %s): %v", req.RunId, err)
+	}
+	runKey := ds.KeyForObj(c, run)
+	var analyzerResults []*track.AnalyzerRunResult
+	if err := ds.GetAll(c, ds.NewQuery("AnalyzerRunResult").Ancestor(runKey), &analyzerResults); err != nil {
+		return fmt.Errorf("failed to get AnalyzerRunResult entries: %v", err)
+	}
+	n := 0
+	var buf bytes.Buffer
+	for _, ar := range analyzerResults {
+		n += ar.NumComments
+		buf.WriteString(fmt.Sprintf("  %s: %d\n", ar.Name, ar.NumComments))
+	}
+	msg := fmt.Sprintf("%s\n%s", fmt.Sprintf("Tricium finished analyzing patch set and found %d results (run ID: %d).", n, req.RunId), buf.String())
+	return gerrit.PostReviewMessage(c, run.GitRepo, run.GitRef, msg)
+}
