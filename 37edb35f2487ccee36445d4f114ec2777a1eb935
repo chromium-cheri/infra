@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "807c0161_f0373a3d",
+        "filename": "go/src/infra/tools/vpython/README.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-06-13T17:44:18Z",
+      "side": 1,
+      "message": "Good question. I\u0027d say both infra people and people who want to understand the tool\u0027s specifics. I think most people will prefer to just copy/paste someone else\u0027s spec, so users who are not in that category.",
+      "parentUuid": "5ee4f917_cc470e33",
+      "revId": "37edb35f2487ccee36445d4f114ec2777a1eb935",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5f6c669d_631be605",
         "filename": "go/src/infra/tools/vpython/README.md",
         "patchSetId": 2
@@ -33,6 +51,24 @@
       "revId": "37edb35f2487ccee36445d4f114ec2777a1eb935",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "003acf52_d511bf0c",
+        "filename": "go/src/infra/tools/vpython/README.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-06-13T17:44:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5f6c669d_631be605",
+      "revId": "37edb35f2487ccee36445d4f114ec2777a1eb935",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "d036e029_2dd946e6",
+        "filename": "go/src/infra/tools/vpython/README.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-06-13T17:44:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "34451667_bd6ce0d0",
+      "revId": "37edb35f2487ccee36445d4f114ec2777a1eb935",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "599bc049_0af5dea0",
         "filename": "go/src/infra/tools/vpython/README.md",
         "patchSetId": 2
@@ -67,6 +121,24 @@
       "revId": "37edb35f2487ccee36445d4f114ec2777a1eb935",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "131da54c_9c41d67c",
+        "filename": "go/src/infra/tools/vpython/README.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-06-13T17:44:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "599bc049_0af5dea0",
+      "revId": "37edb35f2487ccee36445d4f114ec2777a1eb935",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -87,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "2b1566fe_ee55a66b",
+        "filename": "go/src/infra/tools/vpython/README.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-06-13T17:44:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "49524d7f_a7aa446b",
+      "revId": "37edb35f2487ccee36445d4f114ec2777a1eb935",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "730c22da_490266c0",
         "filename": "go/src/infra/tools/vpython/README.md",
         "patchSetId": 2
@@ -101,6 +191,24 @@
       "revId": "37edb35f2487ccee36445d4f114ec2777a1eb935",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f15412be_e23cfdfb",
+        "filename": "go/src/infra/tools/vpython/README.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-06-13T17:44:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "730c22da_490266c0",
+      "revId": "37edb35f2487ccee36445d4f114ec2777a1eb935",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -124,6 +232,30 @@
       "revId": "37edb35f2487ccee36445d4f114ec2777a1eb935",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4c7a845e_d8ee0643",
+        "filename": "go/src/infra/tools/vpython/README.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-06-13T17:44:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e54cbe0c_de793343",
+      "range": {
+        "startLine": 78,
+        "startChar": 36,
+        "endLine": 78,
+        "endChar": 42
+      },
+      "revId": "37edb35f2487ccee36445d4f114ec2777a1eb935",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
