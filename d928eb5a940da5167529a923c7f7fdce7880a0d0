@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "489fd4fd_70696217",
+        "filename": "go/src/infra/tools/led/cmd_get_builder.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-06-13T23:43:58Z",
+      "side": 1,
+      "message": "check that bucketChunks[0] \u003d\u003d \"luci\" too\nsee https://cs.chromium.org/chromium/infra/appengine/cr-buildbucket/errors.py?l\u003d42",
+      "revId": "d928eb5a940da5167529a923c7f7fdce7880a0d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
