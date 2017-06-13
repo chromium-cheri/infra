@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7c38ff20_22da7954",
+        "filename": "appengine/findit/handlers/swarming_push.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-06-13T02:54:56Z",
+      "side": 1,
+      "message": "as",
+      "range": {
+        "startLine": 38,
+        "startChar": 8,
+        "endLine": 38,
+        "endChar": 11
+      },
+      "revId": "60160e2f20c9ac4d4784743d4db4780a6cce2f48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0b927828_f10e39df",
+        "filename": "appengine/findit/handlers/swarming_push.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-06-13T02:54:56Z",
+      "side": 1,
+      "message": "This feels hacky, is there no other way?\n\nHow about this, create ValidatePushToken and hide the hack there, in here just call ValidatePushToken, and pass the timeout.",
+      "range": {
+        "startLine": 40,
+        "startChar": 6,
+        "endLine": 44,
+        "endChar": 65
+      },
+      "revId": "60160e2f20c9ac4d4784743d4db4780a6cce2f48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
