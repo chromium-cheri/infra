@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "15e4994f_022c33bc",
+        "filename": "go/src/infra/appengine/luci-migration/analysis/tryjobs.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-06-13T17:59:10Z",
+      "side": 1,
+      "message": "i am not sure about \"setting in context is preferred\". I don\u0027t think there is a standard.\n\nMy approach is to use the simplest tool that does the job. I think doing this through context is an overkill.\n\nAlso I saw this pattern throughout luci-scheduler code and other Vadim\u0027s code.",
+      "parentUuid": "f44a2525_c8d2df2c",
+      "range": {
+        "startLine": 56,
+        "startChar": 1,
+        "endLine": 57,
+        "endChar": 38
+      },
+      "revId": "126836ac08c5fe2f170d200fcc864d57227e7b5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "eeb70ccf_b71459da",
         "filename": "go/src/infra/appengine/luci-migration/analysis/tryjobs.go",
         "patchSetId": 4
@@ -71,6 +95,30 @@
     },
     {
       "key": {
+        "uuid": "c5672c65_d1e12985",
+        "filename": "go/src/infra/appengine/luci-migration/analysis/tryjobs.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-06-13T17:59:10Z",
+      "side": 1,
+      "message": "yes. The deadline is 10m. It succeeded on luci-migration-dev in 98sec\nhttps://console.cloud.google.com/logs/viewer?project\u003dluci-migration-dev\u0026minLogLevel\u003d0\u0026expandAll\u003dfalse\u0026resource\u003dgae_app\u0026logName\u003dprojects%2Fluci-migration-dev%2Flogs%2Fappengine.googleapis.com%252Frequest_log\u0026filters\u003dpath:%2Finternal%2Ftask%2Fanalyze-builder%2Ftryserver.chromium.linux:linux_chromium_rel_ng\u0026timestamp\u003d2017-06-13T17:53:01.158389000Z",
+      "parentUuid": "2b900e9e_b5bd3337",
+      "range": {
+        "startLine": 207,
+        "startChar": 3,
+        "endLine": 207,
+        "endChar": 50
+      },
+      "revId": "126836ac08c5fe2f170d200fcc864d57227e7b5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e7bd6891_fb5e596c",
         "filename": "go/src/infra/appengine/luci-migration/bbutil/buildset/buildset.go",
         "patchSetId": 4
@@ -91,6 +139,30 @@
       "revId": "126836ac08c5fe2f170d200fcc864d57227e7b5b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "52d0850d_8a797305",
+        "filename": "go/src/infra/appengine/luci-migration/bbutil/buildset/buildset.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-06-13T17:59:10Z",
+      "side": 1,
+      "message": "I used word \"unrecognized\". I avoid failure, since there is no failure",
+      "parentUuid": "e7bd6891_fb5e596c",
+      "range": {
+        "startLine": 55,
+        "startChar": 3,
+        "endLine": 55,
+        "endChar": 18
+      },
+      "revId": "126836ac08c5fe2f170d200fcc864d57227e7b5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
