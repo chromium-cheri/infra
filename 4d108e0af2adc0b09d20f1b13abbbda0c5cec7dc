@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "32020f3f_2fc5bb02",
+        "filename": "go/src/infra/libs/eventupload/eventupload.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-06-13T19:06:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bcd52897_49b4cf70",
+      "revId": "4d108e0af2adc0b09d20f1b13abbbda0c5cec7dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a7931472_b02f4cb0",
         "filename": "go/src/infra/libs/eventupload/eventupload.go",
         "patchSetId": 7
@@ -30,6 +48,24 @@
       "writtenOn": "2017-06-13T01:18:29Z",
       "side": 1,
       "message": "I don\u0027t think this is right: if src is a slice of structs, then pending will end up being a slice of slices.  When you pass pending to Put, it won\u0027t handle this properly.",
+      "revId": "4d108e0af2adc0b09d20f1b13abbbda0c5cec7dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aa7f3a16_50f3f83d",
+        "filename": "go/src/infra/libs/eventupload/eventupload.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-06-13T19:06:56Z",
+      "side": 1,
+      "message": "Good point.",
+      "parentUuid": "a7931472_b02f4cb0",
       "revId": "4d108e0af2adc0b09d20f1b13abbbda0c5cec7dc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "a624a7d6_62bfff98",
+        "filename": "go/src/infra/libs/eventupload/eventupload.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-06-13T19:06:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7a6f852c_6f54abf7",
+      "revId": "4d108e0af2adc0b09d20f1b13abbbda0c5cec7dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "316c1ed6_aa6ef248",
         "filename": "go/src/infra/libs/eventupload/eventupload.go",
         "patchSetId": 7
@@ -70,6 +124,24 @@
     },
     {
       "key": {
+        "uuid": "bb6e42c3_a3f2d03f",
+        "filename": "go/src/infra/libs/eventupload/eventupload.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-06-13T19:06:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "316c1ed6_aa6ef248",
+      "revId": "4d108e0af2adc0b09d20f1b13abbbda0c5cec7dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3581d395_75b30a0d",
         "filename": "go/src/infra/libs/eventupload/eventupload_test.go",
         "patchSetId": 7
@@ -84,6 +156,24 @@
       "revId": "4d108e0af2adc0b09d20f1b13abbbda0c5cec7dc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f03b9fb5_6c6fb65f",
+        "filename": "go/src/infra/libs/eventupload/eventupload_test.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-06-13T19:06:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3581d395_75b30a0d",
+      "revId": "4d108e0af2adc0b09d20f1b13abbbda0c5cec7dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -107,6 +197,30 @@
       "revId": "4d108e0af2adc0b09d20f1b13abbbda0c5cec7dc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1fb57e9a_044b5fed",
+        "filename": "go/src/infra/libs/eventupload/eventupload_test.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-06-13T19:06:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d77fb14a_43920531",
+      "range": {
+        "startLine": 80,
+        "startChar": 2,
+        "endLine": 81,
+        "endChar": 21
+      },
+      "revId": "4d108e0af2adc0b09d20f1b13abbbda0c5cec7dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
