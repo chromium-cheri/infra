@@ -69,6 +69,40 @@
       "revId": "ad57e5969aeef8f8f68e7b4c471af6cf43ebb532",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c7a3e7ec_8f6ccb07",
+        "filename": "appengine/findit/gae_libs/token.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-06-13T21:58:30Z",
+      "side": 1,
+      "message": "comment ends with .",
+      "revId": "ad57e5969aeef8f8f68e7b4c471af6cf43ebb532",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6059b558_b5d8c4d9",
+        "filename": "appengine/findit/libs/time_util.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-06-13T21:58:30Z",
+      "side": 1,
+      "message": "nit: get rid of empty lines",
+      "revId": "ad57e5969aeef8f8f68e7b4c471af6cf43ebb532",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
