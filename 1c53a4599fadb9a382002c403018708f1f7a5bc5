@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ce3da601_5481b013",
+        "filename": "go/src/infra/tools/led/job_edit_cl.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-06-13T17:32:07Z",
+      "side": 1,
+      "message": "Is \"http\" guaranteed to be present? If not, do a check to confirm thatit is.",
+      "range": {
+        "startLine": 80,
+        "startChar": 18,
+        "endLine": 80,
+        "endChar": 34
+      },
+      "revId": "1c53a4599fadb9a382002c403018708f1f7a5bc5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

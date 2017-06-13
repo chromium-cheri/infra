@@ -308,6 +308,30 @@
     },
     {
       "key": {
+        "uuid": "d11094a1_5015deb1",
+        "filename": "go/src/infra/tools/led/cmd_edit_cr_cl.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-06-13T17:32:07Z",
+      "side": 1,
+      "message": "In that case, perhaps use \"errors.Log\"?",
+      "parentUuid": "af049fef_dd4ebe28",
+      "range": {
+        "startLine": 95,
+        "startChar": 37,
+        "endLine": 95,
+        "endChar": 44
+      },
+      "revId": "33f206cd38bca7b20151b7100fdea9a223725e09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0f2c76d2_9b37cea0",
         "filename": "go/src/infra/tools/led/cmd_edit_cr_cl.go",
         "patchSetId": 3
@@ -614,6 +638,30 @@
     },
     {
       "key": {
+        "uuid": "59275e7f_94730eb5",
+        "filename": "go/src/infra/tools/led/job_edit_cl.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-06-13T17:32:07Z",
+      "side": 1,
+      "message": "The bottom of the function is just a \"return\", so returning inline here should be reasonable.",
+      "parentUuid": "03de3f77_4108248e",
+      "range": {
+        "startLine": 189,
+        "startChar": 16,
+        "endLine": 189,
+        "endChar": 20
+      },
+      "revId": "33f206cd38bca7b20151b7100fdea9a223725e09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bd1de0d8_0806f2ff",
         "filename": "go/src/infra/tools/led/job_edit_cl.go",
         "patchSetId": 3
@@ -885,6 +933,30 @@
       "side": 1,
       "message": "Ack",
       "parentUuid": "ec721e9a_763f07fb",
+      "range": {
+        "startLine": 234,
+        "startChar": 3,
+        "endLine": 234,
+        "endChar": 22
+      },
+      "revId": "33f206cd38bca7b20151b7100fdea9a223725e09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "757231ea_7c724ddd",
+        "filename": "go/src/infra/tools/led/job_edit_cl.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-06-13T17:32:07Z",
+      "side": 1,
+      "message": "Oh fair.",
+      "parentUuid": "bc358032_c1a4ab4e",
       "range": {
         "startLine": 234,
         "startChar": 3,
