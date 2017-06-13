@@ -279,3 +279,7 @@ import:
   subpackages:
   - client
   - api/types
+- package: github.com/aryann/difflib
+  repo: https://chromium.googlesource.com/external/github.com/aryann/difflib.git
+  version: master
+
