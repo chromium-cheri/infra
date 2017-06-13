@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "44679e7b_d05d0eba",
+        "filename": "appengine/findit/common/waterfall/buildbucket_client.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-06-13T21:56:38Z",
+      "side": 1,
+      "message": "It\u0027s not critical that we monitor those tryjobs as there is no action we need to take when they are complete. We could also create a custom id for those jobs like \u0027periodic_bot_update_slave44-m4_201706051140\u0027 using the timestamp.\n\nIn either case I think this can wait and be done on a separate patch.",
+      "parentUuid": "2dbc62aa_986eb565",
+      "range": {
+        "startLine": 170,
+        "startChar": 55,
+        "endLine": 170,
+        "endChar": 74
+      },
+      "revId": "ad57e5969aeef8f8f68e7b4c471af6cf43ebb532",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "93dea3c1_d2c50664",
         "filename": "appengine/findit/gae_libs/token.py",
         "patchSetId": 4
