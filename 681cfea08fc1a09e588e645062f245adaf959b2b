@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "87228a82_409fe0b0",
+        "filename": "appengine/findit/handlers/flake/analyze_regression_range.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-06-13T00:25:21Z",
+      "side": 1,
+      "message": "This is imported twice?",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 36
+      },
+      "revId": "681cfea08fc1a09e588e645062f245adaf959b2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "39c88959_1fcb1026",
+        "filename": "appengine/findit/handlers/flake/analyze_regression_range.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-06-13T00:25:21Z",
+      "side": 1,
+      "message": "What if lower_bound is 0? Might need to check not None. Same for below.",
+      "range": {
+        "startLine": 40,
+        "startChar": 2,
+        "endLine": 40,
+        "endChar": 41
+      },
+      "revId": "681cfea08fc1a09e588e645062f245adaf959b2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0aa110fe_e9040dce",
+        "filename": "appengine/findit/templates/flake/result.html",
+        "patchSetId": 5
+      },
+      "lineNbr": 414,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-06-13T00:25:21Z",
+      "side": 1,
+      "message": "To save the hassle in analyze_regression_range, maybe validate inputs here?",
+      "range": {
+        "startLine": 414,
+        "startChar": 7,
+        "endLine": 414,
+        "endChar": 11
+      },
+      "revId": "681cfea08fc1a09e588e645062f245adaf959b2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
