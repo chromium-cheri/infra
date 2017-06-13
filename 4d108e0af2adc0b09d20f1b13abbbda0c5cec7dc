@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bcd52897_49b4cf70",
+        "filename": "go/src/infra/libs/eventupload/eventupload.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1174915
+      },
+      "writtenOn": "2017-06-13T01:18:29Z",
+      "side": 1,
+      "message": "Rather than having a \"dropped\" counter, call this \"uploads\". It should have a \"status\" field, and be incremented for all uploads, setting status to \"success\" and \"failure\" appropriately.  This way, users of the monitoring data can get the total by querying the metric without specifying a field, and can also see what *proportion* of uploads failed (which can be more useful than just the raw count).  Since your uploader implementation will now expect that there is a \"status\" field on this counter, it should be your code that controls the creation of the counter, rather than expecting users of this code to do it correctly for you.  You should just take the name of the metric as a string, and then call metric.NewCounter yourself.",
+      "revId": "4d108e0af2adc0b09d20f1b13abbbda0c5cec7dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a7931472_b02f4cb0",
+        "filename": "go/src/infra/libs/eventupload/eventupload.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1174915
+      },
+      "writtenOn": "2017-06-13T01:18:29Z",
+      "side": 1,
+      "message": "I don\u0027t think this is right: if src is a slice of structs, then pending will end up being a slice of slices.  When you pass pending to Put, it won\u0027t handle this properly.",
+      "revId": "4d108e0af2adc0b09d20f1b13abbbda0c5cec7dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7a6f852c_6f54abf7",
+        "filename": "go/src/infra/libs/eventupload/eventupload.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1174915
+      },
+      "writtenOn": "2017-06-13T01:18:29Z",
+      "side": 1,
+      "message": "This is a bit verbose for a Go error. Just \"eventupload: Uploader.Put: %v\" is more than enough.",
+      "revId": "4d108e0af2adc0b09d20f1b13abbbda0c5cec7dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "316c1ed6_aa6ef248",
+        "filename": "go/src/infra/libs/eventupload/eventupload.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1174915
+      },
+      "writtenOn": "2017-06-13T01:18:29Z",
+      "side": 1,
+      "message": "This is correct if err is a PutMultiError, but if error is of another type, it means that the upload has failed completely and you should assume that all rows failed to be inserted.  So have an else branch of err !\u003d nil \u0026\u0026 !ok, which increments dropped by the length of pending.",
+      "revId": "4d108e0af2adc0b09d20f1b13abbbda0c5cec7dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
