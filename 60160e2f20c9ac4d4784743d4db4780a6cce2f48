@@ -2,6 +2,92 @@
   "comments": [
     {
       "key": {
+        "uuid": "6b0977e0_7f92cc98",
+        "filename": "appengine/findit/common/waterfall/pubsub_callback.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-06-13T05:14:05Z",
+      "side": 1,
+      "message": "I believe we\u0027d better use the try-job id or pipeline id.\nIs that doable?",
+      "range": {
+        "startLine": 35,
+        "startChar": 64,
+        "endLine": 35,
+        "endChar": 71
+      },
+      "revId": "60160e2f20c9ac4d4784743d4db4780a6cce2f48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cf34ba58_cc3b9b63",
+        "filename": "appengine/findit/common/waterfall/pubsub_callback.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-06-13T05:14:05Z",
+      "side": 1,
+      "message": "Similar here, we\u0027d better use swarming task id or pipeline id.",
+      "range": {
+        "startLine": 43,
+        "startChar": 65,
+        "endLine": 43,
+        "endChar": 73
+      },
+      "revId": "60160e2f20c9ac4d4784743d4db4780a6cce2f48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d64a653d_0fbdf7ae",
+        "filename": "appengine/findit/gae_libs/token.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-06-13T05:14:05Z",
+      "side": 1,
+      "message": "What\u0027s this is for? Can we have a docstring for it as well?",
+      "range": {
+        "startLine": 61,
+        "startChar": 50,
+        "endLine": 61,
+        "endChar": 62
+      },
+      "revId": "60160e2f20c9ac4d4784743d4db4780a6cce2f48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "42bdddc0_0d58f499",
+        "filename": "appengine/findit/gae_libs/token.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-06-13T05:14:05Z",
+      "side": 1,
+      "message": "delete.",
+      "revId": "60160e2f20c9ac4d4784743d4db4780a6cce2f48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7c38ff20_22da7954",
         "filename": "appengine/findit/handlers/swarming_push.py",
         "patchSetId": 3
@@ -64,6 +150,53 @@
         "startLine": 40,
         "startChar": 6,
         "endLine": 44,
+        "endChar": 65
+      },
+      "revId": "60160e2f20c9ac4d4784743d4db4780a6cce2f48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cd81c419_6a2a1acb",
+        "filename": "appengine/findit/handlers/swarming_push.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-06-13T05:14:05Z",
+      "side": 1,
+      "message": "I also think that this is hacky. We\u0027d better avoid.\nIt is fine if we have our own implementation of xsrfutil.py with a longer timeout or even it could be passed in but cap to 24 hours or something like that.",
+      "parentUuid": "245f7c9b_fcf7405c",
+      "range": {
+        "startLine": 40,
+        "startChar": 6,
+        "endLine": 44,
+        "endChar": 65
+      },
+      "revId": "60160e2f20c9ac4d4784743d4db4780a6cce2f48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5400047e_73b1f9ef",
+        "filename": "appengine/findit/handlers/try_job_push.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-06-13T05:14:05Z",
+      "side": 1,
+      "message": "Same here.",
+      "range": {
+        "startLine": 36,
+        "startChar": 6,
+        "endLine": 43,
         "endChar": 65
       },
       "revId": "60160e2f20c9ac4d4784743d4db4780a6cce2f48",
