@@ -16,7 +16,14 @@ import (
 	"github.com/luci/gae/service/memcache"
 	"github.com/luci/luci-go/common/errors"
 	"github.com/luci/luci-go/common/logging"
+	"github.com/luci/luci-go/common/proto/milo"
 	"github.com/luci/luci-go/common/retry"
+	"github.com/luci/luci-go/grpc/prpc"
+	"github.com/luci/luci-go/logdog/common/types"
+	"github.com/luci/luci-go/logdog/common/viewer"
+	"github.com/luci/luci-go/luci_config/common/cfgtypes"
+	milo_api "github.com/luci/luci-go/milo/api/proto"
+	"github.com/luci/luci-go/server/auth"
 	"github.com/luci/luci-go/server/router"
 	"golang.org/x/net/context"
 	"golang.org/x/oauth2/google"
@@ -78,14 +85,17 @@ const flakyBuildsQuery = `
   WHERE
     test_name = @testname;`
 
-// TODO(sergiyb): Implement query.
 const falseRejectionBuildsQuery = `
   SELECT
-    'not-implemented' as master,
-    'not-implemented' as builder,
-    'not-implemented' as passed_build_number,
-    'not-implemented' as failed_build_number,
-    'not-implemented' as step_name;`
+    master,
+    builder,
+    passed_build_number,
+    failed_build_number,
+    step_name
+  FROM
+    plx.google.chrome_infra.test_cq_false_rejections.all
+  WHERE
+    test_name = @testname;`
 
 // Set 50 second timeout for the BigQuery queries, which leaves 10 seconds for
 // overhead before HTTP timeout. The query will actually continue to run after
@@ -286,21 +296,67 @@ func getFlakinessList(ctx context.Context, bq *bigquery.Service, group Group) ([
 	return data, nil
 }
 
-func getBuildURL(master, builder string, buildNumber uint64) string {
+func (s *testFlakinessService) getBuildURL(master, builder string, buildNumber uint64) string {
 	return fmt.Sprintf(
-		"https://build.chromium.org/p/%s/builders/%s/builds/%d",
+		"https://luci-milo.appspot.com/buildbot/%s/%s/%d",
 		strings.TrimPrefix(master, "master."), builder, buildNumber)
 }
 
-func getStdoutLogURL(master, builder string, buildNumber uint64, stepName string) string {
-	// TODO(sergiyb): Query list of logs for a build from Milo using pRPC endpoint
-	// https://luci-milo.appspot.com/rpcexplorer/services/milo.BuildInfo/Get and
-	// format logdog URL for the matching step using GetURL function from package
-	// luci/luci-go/logdog/common/viewer.
-	return "not-implemented"
+func findStep(step *milo.Step, stepName string) *milo.Step {
+	if step.Name == stepName {
+		return step
+	}
+
+	for _, substep := range step.Substep {
+		if cs := substep.GetStep(); cs != nil {
+			if detectedStep := findStep(cs, stepName); detectedStep != nil {
+				return detectedStep
+			}
+		}
+	}
+
+	return nil
 }
 
-func getFlakyBuildsForTest(ctx context.Context, bq *bigquery.Service, test string) ([]FlakyBuild, error) {
+func (s *testFlakinessService) getStdoutLogURL(ctx context.Context, master, builder string, buildNumber uint64, stepName string) (string, error) {
+	ctx, cancelFunc := context.WithTimeout(ctx, 30*time.Second)
+	defer cancelFunc()
+	buildInfoClient, err := s.GetBuildInfoClient(ctx)
+
+	resp, err := buildInfoClient.Get(ctx, &milo_api.BuildInfoRequest{
+		Build: &milo_api.BuildInfoRequest_Buildbot{
+			Buildbot: &milo_api.BuildInfoRequest_BuildBot{
+				MasterName:  strings.TrimPrefix(master, "master."),
+				BuilderName: builder,
+				BuildNumber: int64(buildNumber),
+			},
+		},
+	})
+	if err != nil {
+		logging.WithError(err).Errorf(ctx, "Failed to retrieve list of logs for a build")
+		return "", err
+	}
+
+	step := findStep(resp.Step, stepName)
+	if step == nil {
+		return "", errors.New("Failed to find step")
+	}
+
+	stream := step.StdoutStream
+	if stream.Server == "" {
+		stream.Server = resp.AnnotationStream.Server
+	}
+	if stream.Prefix == "" {
+		stream.Prefix = resp.AnnotationStream.Prefix
+	}
+	return viewer.GetURL(
+		stream.Server,
+		cfgtypes.ProjectName(resp.Project),
+		types.StreamName(stream.Prefix).Join(types.StreamName(stream.Name)),
+	), nil
+}
+
+func (s *testFlakinessService) getFlakyBuildsForTest(ctx context.Context, bq *bigquery.Service, test string) ([]FlakyBuild, error) {
 	queryParams := []*bigquery.QueryParameter{
 		{
 			Name:           "testname",
@@ -333,7 +389,7 @@ func getFlakyBuildsForTest(ctx context.Context, bq *bigquery.Service, test strin
 
 		buildNumber, err := strconv.ParseUint(buildNumberStr, 10, 64)
 		if err != nil {
-			return nil, errors.Annotate(err).Reason("Failed to convert build_number value to uint64").Err()
+			return nil, errors.Annotate(err).Reason("Failed to convert build_number value to int64").Err()
 		}
 
 		stepName, ok := row.F[3].V.(string)
@@ -341,16 +397,21 @@ func getFlakyBuildsForTest(ctx context.Context, bq *bigquery.Service, test strin
 			return nil, errors.New("query returned non-string step_name column")
 		}
 
+		var logURL string
+		if logURL, err = s.getStdoutLogURL(ctx, master, builder, buildNumber, stepName); err != nil {
+			return nil, err
+		}
+
 		flakyBuilds = append(flakyBuilds, FlakyBuild{
-			BuildURL: getBuildURL(master, builder, buildNumber),
-			LogURL:   getStdoutLogURL(master, builder, buildNumber, stepName),
+			BuildURL: s.getBuildURL(master, builder, buildNumber),
+			LogURL:   logURL,
 		})
 	}
 
 	return flakyBuilds, nil
 }
 
-func getCQFalseRejectionBuildsForTest(ctx context.Context, bq *bigquery.Service, test string) ([]FalseRejectionBuild, error) {
+func (s *testFlakinessService) getCQFalseRejectionBuildsForTest(ctx context.Context, bq *bigquery.Service, test string) ([]FalseRejectionBuild, error) {
 	queryParams := []*bigquery.QueryParameter{
 		{
 			Name:           "testname",
@@ -383,7 +444,7 @@ func getCQFalseRejectionBuildsForTest(ctx context.Context, bq *bigquery.Service,
 
 		passedBuildNumber, err := strconv.ParseUint(passedBuildNumberStr, 10, 64)
 		if err != nil {
-			return nil, errors.Annotate(err).Reason("Failed to convert passed_build_number value to uint64").Err()
+			return nil, errors.Annotate(err).Reason("Failed to convert passed_build_number value to int64").Err()
 		}
 
 		failedBuildNumberStr, ok := row.F[3].V.(string)
@@ -393,7 +454,7 @@ func getCQFalseRejectionBuildsForTest(ctx context.Context, bq *bigquery.Service,
 
 		failedBuildNumber, err := strconv.ParseUint(failedBuildNumberStr, 10, 64)
 		if err != nil {
-			return nil, errors.Annotate(err).Reason("Failed to convert failed_build_number value to uint64").Err()
+			return nil, errors.Annotate(err).Reason("Failed to convert failed_build_number value to int64").Err()
 		}
 
 		stepName, ok := row.F[4].V.(string)
@@ -401,29 +462,37 @@ func getCQFalseRejectionBuildsForTest(ctx context.Context, bq *bigquery.Service,
 			return nil, errors.New("query returned non-string step_name column")
 		}
 
+		var passedLogURL, failedLogURL string
+		if passedLogURL, err = s.getStdoutLogURL(ctx, master, builder, passedBuildNumber, stepName); err != nil {
+			return nil, err
+		}
+		if failedLogURL, err = s.getStdoutLogURL(ctx, master, builder, failedBuildNumber, stepName); err != nil {
+			return nil, err
+		}
+
 		falseRejectionBuilds = append(falseRejectionBuilds, FalseRejectionBuild{
-			PassedBuildURL: getBuildURL(master, builder, passedBuildNumber),
-			PassedLogURL:   getStdoutLogURL(master, builder, passedBuildNumber, stepName),
-			FailedBuildURL: getBuildURL(master, builder, failedBuildNumber),
-			FailedLogURL:   getStdoutLogURL(master, builder, failedBuildNumber, stepName),
+			PassedBuildURL: s.getBuildURL(master, builder, passedBuildNumber),
+			PassedLogURL:   passedLogURL,
+			FailedBuildURL: s.getBuildURL(master, builder, failedBuildNumber),
+			FailedLogURL:   failedLogURL,
 		})
 	}
 
 	return falseRejectionBuilds, nil
 }
 
-func getFlakinessData(aeCtx context.Context, bq *bigquery.Service, test string) (*FlakyTestDetails, error) {
+func (s *testFlakinessService) getFlakinessData(aeCtx context.Context, bq *bigquery.Service, test string) (*FlakyTestDetails, error) {
 	var flakyBuilds []FlakyBuild
 	var falseRejectionBuilds []FalseRejectionBuild
 	var g errgroup.Group
 
 	g.Go(func() (err error) {
-		flakyBuilds, err = getFlakyBuildsForTest(aeCtx, bq, test)
+		flakyBuilds, err = s.getFlakyBuildsForTest(aeCtx, bq, test)
 		return
 	})
 
 	g.Go(func() (err error) {
-		falseRejectionBuilds, err = getCQFalseRejectionBuildsForTest(aeCtx, bq, test)
+		falseRejectionBuilds, err = s.getCQFalseRejectionBuildsForTest(aeCtx, bq, test)
 		return
 	})
 
@@ -437,6 +506,24 @@ func getFlakinessData(aeCtx context.Context, bq *bigquery.Service, test string) 
 	}, nil
 }
 
+type testFlakinessService struct {
+	GetBuildInfoClient func(context.Context) (milo_api.BuildInfoClient, error)
+}
+
+func makeProdBuildInfoClient(ctx context.Context) (milo_api.BuildInfoClient, error) {
+	authTransport, err := auth.GetRPCTransport(ctx, auth.AsUser)
+	if err != nil {
+		return nil, err
+	}
+
+	options := prpc.DefaultOptions()
+	return milo_api.NewBuildInfoPRPCClient(&prpc.Client{
+		Host:    "luci-milo.appspot.com",
+		C:       &http.Client{Transport: authTransport},
+		Options: options,
+	}), nil
+}
+
 func testFlakinessDataHandler(ctx *router.Context) {
 	test := ctx.Request.FormValue("test")
 
@@ -445,13 +532,14 @@ func testFlakinessDataHandler(ctx *router.Context) {
 		return
 	}
 
+	s := testFlakinessService{GetBuildInfoClient: makeProdBuildInfoClient}
 	cachedDataHandler(
 		ctx,
 		"testFlakinessDataHandler",
 		fmt.Sprintf(flakinessDataKeyTemplate, test),
 		new(FlakyTestDetails),
 		func(aeCtx context.Context, bq *bigquery.Service) (interface{}, error) {
-			return getFlakinessData(aeCtx, bq, test)
+			return s.getFlakinessData(aeCtx, bq, test)
 		},
 	)
 }
