@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "4f113313_890c6cb8",
+        "filename": "go/src/infra/appengine/luci-migration/analysis/tryjobs.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2017-06-13T18:16:25Z",
+      "side": 1,
+      "message": "Thanks for the answer! I guess I read too much of luci/gae where context was used",
+      "parentUuid": "15e4994f_022c33bc",
+      "range": {
+        "startLine": 56,
+        "startChar": 1,
+        "endLine": 57,
+        "endChar": 38
+      },
+      "revId": "126836ac08c5fe2f170d200fcc864d57227e7b5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "eeb70ccf_b71459da",
         "filename": "go/src/infra/appengine/luci-migration/analysis/tryjobs.go",
         "patchSetId": 4
@@ -119,6 +143,54 @@
     },
     {
       "key": {
+        "uuid": "25b6780a_7d1cd0bc",
+        "filename": "go/src/infra/appengine/luci-migration/analysis/tryjobs.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2017-06-13T18:16:25Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "c5672c65_d1e12985",
+      "range": {
+        "startLine": 207,
+        "startChar": 3,
+        "endLine": 207,
+        "endChar": 50
+      },
+      "revId": "126836ac08c5fe2f170d200fcc864d57227e7b5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f613bcfa_943762df",
+        "filename": "go/src/infra/appengine/luci-migration/analysis/tryjobs.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2017-06-13T18:16:25Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "c5672c65_d1e12985",
+      "range": {
+        "startLine": 207,
+        "startChar": 3,
+        "endLine": 207,
+        "endChar": 50
+      },
+      "revId": "126836ac08c5fe2f170d200fcc864d57227e7b5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e7bd6891_fb5e596c",
         "filename": "go/src/infra/appengine/luci-migration/bbutil/buildset/buildset.go",
         "patchSetId": 4
@@ -154,6 +226,30 @@
       "side": 1,
       "message": "I used word \"unrecognized\". I avoid failure, since there is no failure",
       "parentUuid": "e7bd6891_fb5e596c",
+      "range": {
+        "startLine": 55,
+        "startChar": 3,
+        "endLine": 55,
+        "endChar": 18
+      },
+      "revId": "126836ac08c5fe2f170d200fcc864d57227e7b5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6906950d_e8072e10",
+        "filename": "go/src/infra/appengine/luci-migration/bbutil/buildset/buildset.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2017-06-13T18:16:25Z",
+      "side": 1,
+      "message": "even better!",
+      "parentUuid": "52d0850d_8a797305",
       "range": {
         "startLine": 55,
         "startChar": 3,
