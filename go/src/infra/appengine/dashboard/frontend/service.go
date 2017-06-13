@@ -7,6 +7,8 @@ package dashboard
 import (
 	dashpb "infra/appengine/dashboard/api/dashboard"
 	"infra/appengine/dashboard/backend"
+	"strconv"
+	"time"
 
 	"google.golang.org/grpc"
 	"google.golang.org/grpc/codes"
@@ -18,7 +20,7 @@ type dashboardService struct{}
 
 func (s *dashboardService) UpdateOpenIncidents(ctx context.Context, req *dashpb.UpdateOpenIncidentsRequest) (*dashpb.UpdateOpenIncidentsResponse, error) {
 	if req.ChopsService == nil {
-		return nil, grpc.Errorf(codes.InvalidArgument, "chopsService field was empty")
+		return nil, grpc.Errorf(codes.InvalidArgument, "ChopsService field was empty")
 	}
 	serviceName := req.ChopsService.Name
 	if serviceName == "" {
@@ -53,5 +55,46 @@ func (s *dashboardService) UpdateOpenIncidents(ctx context.Context, req *dashpb.
 
 	return &dashpb.UpdateOpenIncidentsResponse{
 		OpenIncidents: req.ChopsService.Incidents,
+	}, nil
+}
+
+func (s *dashboardService) ListServiceIncidents(ctx context.Context, req *dashpb.ListServiceIncidentsRequest) (*dashpb.ListServiceIncidentsResponse, error) {
+	// Parse UptoTime field
+	if req.UptoTime == nil {
+		return nil, grpc.Errorf(codes.InvalidArgument, "UptoTime field was empty")
+	}
+	unixInt, err := strconv.ParseInt(upto, 10, 64)
+	if err != nil {
+		return nil, grpc.Errorf(codes.InvalidArgument, "UptoTime field has invalid form")
+	}
+	lastDate := time.Unix(unixInt, 0)
+	firstDate := lastDate.AddDate(0, 0, -6)
+
+	// Build QueryOptions
+	closedQueryOpts := &backend.QueryOptions{
+		After:  firstDate,
+		Before: lastDate,
+		Status: backend.IncidentStatusClosed,
+	}
+	openQueryOpts := &backend.QueryOptions{
+		Status: backend.IncidentStatusOpen,
+	}
+
+	// Get all Services stored in datastore
+	services, err := backend.GetAllServices(ctx)
+	if err != nil {
+		return nil, grpc.Errorf(codes.Internal, "error getting Services from datastore - %s", err)
+	}
+
+	for _, service := range services {
+		closedIncidents, err := backend.GetServiceIncidents(c, service.ID, closedQueryOpts)
+		if err != nil {
+			return nil, grpc.Errorf(codes.Internal, "error getting Incidents from datastore - %s", err)
+		}
+	}
+
+	return &dashpb.ListServiceIncidentsResponse{
+		Services:       chopsServices,
+		NonslaServices: nonSLAChopsServices,
 	}, nil
 }
