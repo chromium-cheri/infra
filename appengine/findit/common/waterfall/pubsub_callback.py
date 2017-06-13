@@ -15,20 +15,20 @@ _DUMMY_TRY_JOB_TOPIC = 'projects/findit-for-me/topics/jobs'
 _DUMMY_SWARMING_TOPIC = 'projects/findit-for-me/topics/swarm'
 
 
-def GetVerificationToken(key_name, user_id, action_id):  # pragma: no cover
+def GetVerificationToken(key_name, user_id, action_id):
   return token.GenerateAuthToken(key_name, user_id, action_id=action_id)
 
-def GetTryJobTopic():  # pragma: no cover
+def GetTryJobTopic():
   return waterfall_config.GetTryJobSettings().get(
       'pubsub_topic', _DUMMY_TRY_JOB_TOPIC)
 
 
-def GetSwarmingTopic():  # pragma: no cover
+def GetSwarmingTopic():
   return waterfall_config.GetTryJobSettings().get(
       'pubsub_swarming_topic', _DUMMY_SWARMING_TOPIC)
 
 
-def MakeTryJobPubsubCallback(pipeline_id):  # pragma: no cover
+def MakeTryJobPubsubCallback(pipeline_id):
   """Creates callback for buildbucket to notify us of status changes."""
   user_data = json.dumps({'Message-Type': 'BuildbucketStatusChange',
                           'Pipeline-Id': pipeline_id})
@@ -38,7 +38,7 @@ def MakeTryJobPubsubCallback(pipeline_id):  # pragma: no cover
           'user_data': user_data}
 
 
-def MakeSwarmingPubsubCallback(pipeline_id):  # pragma: no cover
+def MakeSwarmingPubsubCallback(pipeline_id):
   """Creates callback for swarming to notify us of status changes."""
   user_data = json.dumps({'Message-Type': 'SwarmingTaskStatusChange',
                           'Pipeline-Id': pipeline_id})
