@@ -4,6 +4,7 @@
 """This is the endpoint where we expect buildbucket pubsub notifications."""
 
 import base64
+from datetime import timedelta
 import json
 import logging
 
@@ -11,11 +12,12 @@ from google.appengine.api import taskqueue
 from google.appengine.ext import ndb
 
 from common import constants
-from common.waterfall.pubsub_callback import GetVerificationToken
 from gae_libs import appengine_util
+from gae_libs import token
 from gae_libs.handlers.base_handler import BaseHandler
 from gae_libs.handlers.base_handler import Permission
-from model.base_try_job_data import BaseTryJobData
+from libs import time_util
+from waterfall import waterfall_config
 
 
 class TryJobPush(BaseHandler):
@@ -29,8 +31,18 @@ class TryJobPush(BaseHandler):
     except ValueError:
       envelope = json.loads(self.request.params.get('data'))
     try:
-      token = envelope['message']['attributes']['auth_token']
-      if token != GetVerificationToken():
+      auth_token = envelope['message']['attributes']['auth_token']
+
+      # oauth2client.validate_token considers token older than 1 hour
+      # is invalid, Since try job may take longer time, use a converted time
+      # to accommodate our needs.
+      try_job_hour_limit = waterfall_config.GetTryJobSettings().get(
+          'job_timeout_hours', 10)
+      current_datetime = (
+          time_util.GetNow() - timedelta(hours=try_job_hour_limit - 1))
+      current_time = time_util.GetTimeInSeconds(current_datetime)
+      if not token.ValidateAuthToken(
+            'try_job_pubsub', auth_token, 'try_job', current_time=current_time):
         return {'return_code': 400}
       build_id = envelope['message']['attributes']['build_id']
       payload = base64.b64decode(envelope['message']['data'])

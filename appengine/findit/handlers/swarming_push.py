@@ -4,19 +4,21 @@
 """This is the endpoint where we expect swarming pubsub notifications."""
 
 import base64
+from datetime import timedelta
 import json
 import logging
 
 from google.appengine.api import taskqueue
-from google.appengine.ext import ndb
 
 from common import constants
-from common.waterfall.pubsub_callback import GetVerificationToken
 from gae_libs import appengine_util
+from gae_libs import token
 from gae_libs.handlers.base_handler import BaseHandler
 from gae_libs.handlers.base_handler import Permission
+from libs import time_util
 from model.wf_swarming_task import WfSwarmingTask
 from model.flake.flake_swarming_task import FlakeSwarmingTask
+from waterfall import waterfall_config
 
 
 class SwarmingPush(BaseHandler):
@@ -30,8 +32,18 @@ class SwarmingPush(BaseHandler):
     except ValueError:
       envelope = json.loads(self.request.params.get('data'))
     try:
-      token = envelope['message']['attributes']['auth_token']
-      if token != GetVerificationToken():
+      auth_token = envelope['message']['attributes']['auth_token']
+
+      # oauth2client.validate_token considers token older than 1 hour
+      # is invalid, Since swarming task may take longer time, use a converted
+      # time to accommodate our needs.
+      swarming_hour_limit = waterfall_config.GetSwarmingSettings().get(
+          'server_retry_timeout_hours', 2)
+      current_datetime = (
+          time_util.GetNow() - timedelta(hours=swarming_hour_limit - 1))
+      current_time = time_util.GetTimeInSeconds(current_datetime)
+      if not token.ValidateAuthToken(
+          'swarming_pubsub', auth_token, 'swarming', current_time=current_time):
         return {'return_code': 400}
       payload = base64.b64decode(envelope['message']['data'])
       # Expected payload format:
