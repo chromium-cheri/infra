@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "dbd9e906_479a696d",
+        "filename": "appengine/findit/handlers/flake/analyze_regression_range.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-06-13T19:09:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "65af45b3_27e74d20",
+      "range": {
+        "startLine": 87,
+        "startChar": 44,
+        "endLine": 87,
+        "endChar": 63
+      },
+      "revId": "0bda1f4193fef77123bcde359044a735daf2e685",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ae920082_9992947f",
         "filename": "appengine/findit/handlers/flake/analyze_regression_range.py",
         "patchSetId": 6
@@ -36,6 +60,30 @@
       "writtenOn": "2017-06-13T16:54:57Z",
       "side": 1,
       "message": "need to check lower_bound \u003c\u003d upper_bound",
+      "range": {
+        "startLine": 100,
+        "startChar": 4,
+        "endLine": 101,
+        "endChar": 66
+      },
+      "revId": "0bda1f4193fef77123bcde359044a735daf2e685",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ec4d1e82_2350c75a",
+        "filename": "appengine/findit/handlers/flake/analyze_regression_range.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-06-13T19:09:28Z",
+      "side": 1,
+      "message": "_GetLowerAndUpperBoundCommitPositions will swap them in line 46 if lower \u003e upper",
+      "parentUuid": "ae920082_9992947f",
       "range": {
         "startLine": 100,
         "startChar": 4,
@@ -68,6 +116,30 @@
       "revId": "0bda1f4193fef77123bcde359044a735daf2e685",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5b191b86_5aea754c",
+        "filename": "appengine/findit/templates/flake/result.html",
+        "patchSetId": 6
+      },
+      "lineNbr": 423,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-06-13T19:09:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "108a5a83_6b53e3cb",
+      "range": {
+        "startLine": 423,
+        "startChar": 21,
+        "endLine": 423,
+        "endChar": 31
+      },
+      "revId": "0bda1f4193fef77123bcde359044a735daf2e685",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
