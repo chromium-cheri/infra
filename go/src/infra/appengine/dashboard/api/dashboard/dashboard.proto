@@ -9,6 +9,7 @@ package dashboard;
 // The ChromeOps statuses service definition.
 service ChopsServiceStatus {
   rpc UpdateOpenIncidents (UpdateOpenIncidentsRequest) returns (UpdateOpenIncidentsResponse) {}
+  rpc ListServiceIncidents (ListServiceIncidentsRequest) returns (ListServiceIncidentsResponse){}
 }
 
 enum Severity {
@@ -22,6 +23,15 @@ message UpdateOpenIncidentsRequest {
 
 message UpdateOpenIncidentsResponse {
   repeated Incident open_incidents = 1;
+}
+
+message ListServiceIncidentsRequest {
+  int64 upto_time = 3;
+}
+
+message ListServiceIncidentsResponse {
+  repeated ChopsService services = 1;
+  repeated ChopsService nonsla_services = 2;
 }
 
 message Incident {
