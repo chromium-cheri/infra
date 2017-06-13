@@ -5,6 +5,7 @@
 from datetime import datetime
 from datetime import timedelta
 import mock
+import time
 import unittest
 
 from libs import time_util
@@ -117,3 +118,8 @@ class TimeUtilTest(unittest.TestCase):
   def testConvertPSTToUTC(self):
     self.assertEqual(datetime(2017, 4, 27, 8, 0, 0),
                      time_util.ConvertPSTToUTC(datetime(2017, 4, 27, 0, 0, 0)))
+
+  def testGetTimeInSeconds(self):
+    current = datetime(2017, 6, 12, 0, 0, 0)
+    self.assertEqual(time.mktime(current.timetuple()),
+                     time_util.GetTimeInSeconds(current))

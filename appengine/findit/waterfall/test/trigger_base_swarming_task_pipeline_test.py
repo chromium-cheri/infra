@@ -2,8 +2,10 @@
 # Use of this source code is governed by a BSD-style license that can be
 # found in the LICENSE file.
 
+import mock
 import time
 
+from gae_libs import token
 from libs import analysis_status
 from model.flake.flake_swarming_task import FlakeSwarmingTask
 from model.wf_swarming_task import WfSwarmingTask
@@ -64,7 +66,8 @@ class TriggerBaseSwarmingTaskPipelineTest(wf_testcase.WaterfallTestCase):
         master_name, builder_name, build_number, step_name, tests)
     self.assertEqual('task_id', task_id)
 
-  def testTriggerANewSwarmingTask(self):
+  @mock.patch.object(token, 'GenerateAuthToken', return_value='auth_token')
+  def testTriggerANewSwarmingTask(self, _):
     def MockedDownloadSwarmingTaskData(*_):
       return [{'task_id': '1'}, {'task_id': '2'}]
     self.mock(swarming_util, 'ListSwarmingTasksDataByTags',
@@ -153,7 +156,7 @@ class TriggerBaseSwarmingTaskPipelineTest(wf_testcase.WaterfallTestCase):
             'purpose:identify-flake',
         ],
         'user': '',
-        'pubsub_auth_token': 'https://goo.gl/yYhr29',
+        'pubsub_auth_token': 'auth_token',
         'pubsub_topic': 'projects/findit-for-me/topics/swarm',
         'pubsub_userdata': '{"Message-Type": "SwarmingTaskStatusChange"}',
     }
