@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f6883a85_5ec043f6",
+        "filename": "appengine/findit/waterfall/flake/recursive_flake_pipeline.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 456,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-06-13T00:09:58Z",
+      "side": 1,
+      "message": "nit: add that run means to run from scratch since we have multiple versions of \"rerun\" now",
+      "revId": "2256b28c429966531af16afce7418d6cf6397ad5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "75bcd199_e501a573",
+        "filename": "appengine/findit/waterfall/flake/test/initialize_flake_pipeline_test.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-06-13T00:09:58Z",
+      "side": 1,
+      "message": "I would also add a few dummy data points to the analysis and ensure they are cleared after calling needanewanalysis",
+      "revId": "2256b28c429966531af16afce7418d6cf6397ad5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9a0ee80d_a442cfd1",
+        "filename": "appengine/findit/waterfall/flake/test/recursive_flake_pipeline_test.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 328,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-06-13T00:09:58Z",
+      "side": 1,
+      "message": "I\u0027m not sure this test case is valid, force\u003dTrue should only be set when doing a \"full rerun from scratch as a new version of an analysis\", correct? In that case, upper/lower bounds aren\u0027t applicable, since they can only be specified during the specific range analysis which is to modify the existing (latest) version of the analysis",
+      "range": {
+        "startLine": 328,
+        "startChar": 48,
+        "endLine": 328,
+        "endChar": 58
+      },
+      "revId": "2256b28c429966531af16afce7418d6cf6397ad5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "265871b3_6015af82",
+        "filename": "appengine/findit/waterfall/trigger_base_swarming_task_pipeline.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 236,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-06-13T00:09:58Z",
+      "side": 1,
+      "message": "nit: specify rerun from scratch",
+      "range": {
+        "startLine": 236,
+        "startChar": 40,
+        "endLine": 236,
+        "endChar": 45
+      },
+      "revId": "2256b28c429966531af16afce7418d6cf6397ad5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
