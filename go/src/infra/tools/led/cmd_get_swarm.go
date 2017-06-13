@@ -6,7 +6,6 @@ package main
 
 import (
 	"encoding/json"
-	"fmt"
 	"os"
 
 	"golang.org/x/net/context"
@@ -70,9 +69,8 @@ func (c *cmdGetSwarm) Run(a subcommands.Application, args []string, env subcomma
 	ctx := c.logCfg.Set(cli.GetContext(a, c, env))
 	authOpts, err := c.validateFlags(ctx, args)
 	if err != nil {
-		logging.Errorf(ctx, "bad arguments: %s", err)
-		fmt.Fprintln(os.Stderr)
-		subcommands.CmdHelp.CommandRun().Run(a, []string{"get-swarm"}, env)
+		logging.Errorf(ctx, "bad arguments: %s\n\n", err)
+		c.GetFlags().Usage()
 		return 1
 	}
 
