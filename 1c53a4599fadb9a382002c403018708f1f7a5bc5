@@ -2,6 +2,143 @@
   "comments": [
     {
       "key": {
+        "uuid": "ea906291_0da4479a",
+        "filename": "go/src/infra/tools/led/cmd_edit_cr_cl.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-06-13T17:50:47Z",
+      "side": 1,
+      "message": "can it be just \"edit-cl\" ?\nAre there non-cr CLs?",
+      "revId": "1c53a4599fadb9a382002c403018708f1f7a5bc5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "54eb3800_205d320c",
+        "filename": "go/src/infra/tools/led/cmd_edit_cr_cl.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-06-13T17:50:47Z",
+      "side": 1,
+      "message": "was",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 4
+      },
+      "revId": "1c53a4599fadb9a382002c403018708f1f7a5bc5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "290026df_fe286a8f",
+        "filename": "go/src/infra/tools/led/cmd_edit_cr_cl.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-06-13T17:50:47Z",
+      "side": 1,
+      "message": "why not validate the URL too?",
+      "revId": "1c53a4599fadb9a382002c403018708f1f7a5bc5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "92c57a0b_6c2437ba",
+        "filename": "go/src/infra/tools/led/cmd_edit_cr_cl.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-06-13T17:50:47Z",
+      "side": 1,
+      "message": "FWIU, this may happen only if the URL is bad. I think we could catch this in validateFlags",
+      "revId": "1c53a4599fadb9a382002c403018708f1f7a5bc5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "921ecab4_a555a1af",
+        "filename": "go/src/infra/tools/led/job_edit_cl.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-06-13T17:50:47Z",
+      "side": 1,
+      "message": "noop?",
+      "range": {
+        "startLine": 58,
+        "startChar": 69,
+        "endLine": 58,
+        "endChar": 72
+      },
+      "revId": "1c53a4599fadb9a382002c403018708f1f7a5bc5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e20ad59b_36e06709",
+        "filename": "go/src/infra/tools/led/job_edit_cl.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-06-13T17:50:47Z",
+      "side": 1,
+      "message": "fwiu this ignores cancelled ctx or deadline. Why not ctxhttp.Get?",
+      "range": {
+        "startLine": 58,
+        "startChar": 24,
+        "endLine": 58,
+        "endChar": 27
+      },
+      "revId": "1c53a4599fadb9a382002c403018708f1f7a5bc5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f9df9db9_93711fce",
+        "filename": "go/src/infra/tools/led/job_edit_cl.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-06-13T17:50:47Z",
+      "side": 1,
+      "message": "client ignores context? boo",
+      "revId": "1c53a4599fadb9a382002c403018708f1f7a5bc5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ce3da601_5481b013",
         "filename": "go/src/infra/tools/led/job_edit_cl.go",
         "patchSetId": 4
@@ -43,6 +180,109 @@
         "endLine": 80,
         "endChar": 34
       },
+      "revId": "1c53a4599fadb9a382002c403018708f1f7a5bc5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6b4fa359_aadd06ae",
+        "filename": "go/src/infra/tools/led/job_edit_cl.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-06-13T17:50:47Z",
+      "side": 1,
+      "message": "omg, this list is terrible indeed",
+      "revId": "1c53a4599fadb9a382002c403018708f1f7a5bc5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "674a502e_b6dfdbba",
+        "filename": "go/src/infra/tools/led/job_edit_cl.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-06-13T17:50:47Z",
+      "side": 1,
+      "message": "lint: comment should start with parseGerrit",
+      "range": {
+        "startLine": 154,
+        "startChar": 3,
+        "endLine": 154,
+        "endChar": 7
+      },
+      "revId": "1c53a4599fadb9a382002c403018708f1f7a5bc5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bff42279_3055644d",
+        "filename": "go/src/infra/tools/led/job_edit_cl.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-06-13T17:50:47Z",
+      "side": 1,
+      "message": "\u003c\n?",
+      "range": {
+        "startLine": 175,
+        "startChar": 42,
+        "endLine": 175,
+        "endChar": 44
+      },
+      "revId": "1c53a4599fadb9a382002c403018708f1f7a5bc5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b17f3df0_9f652127",
+        "filename": "go/src/infra/tools/led/job_edit_cl.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-06-13T17:50:47Z",
+      "side": 1,
+      "message": "parseCLURL?",
+      "range": {
+        "startLine": 198,
+        "startChar": 5,
+        "endLine": 198,
+        "endChar": 14
+      },
+      "revId": "1c53a4599fadb9a382002c403018708f1f7a5bc5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c7e060f1_6aecb60c",
+        "filename": "go/src/infra/tools/led/job_edit_cl.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-06-13T17:50:47Z",
+      "side": 1,
+      "message": "this will crash on empty fragment",
       "revId": "1c53a4599fadb9a382002c403018708f1f7a5bc5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
