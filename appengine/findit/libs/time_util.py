@@ -4,8 +4,9 @@
 
 import calendar
 from datetime import datetime
-from datetime import time
+from datetime import time as datetime_time
 from datetime import timedelta
+import time
 
 
 def GetPSTNow():
@@ -99,7 +100,7 @@ def SecondsToHMS(seconds):
 
 
 def GetMostRecentUTCMidnight():
-  return datetime.combine(GetUTCNow(), time.min)
+  return datetime.combine(GetUTCNow(), datetime_time.min)
 
 
 def GetStartEndDates(start, end):
@@ -120,6 +121,10 @@ def GetStartEndDates(start, end):
 
   # Both start and end are specified, range is everything in between.
   return (DatetimeFromString(start), DatetimeFromString(end))
+
+
+def GetTimeStamp(converted_datetime):
+  return int(time.mktime(converted_datetime.timetuple()))
 
 
 class TimeZoneInfo(object):
@@ -151,3 +156,5 @@ class TimeZoneInfo(object):
       datetime(2016, 9, 1, 2, 0, 0) in utc time.
     """
     return naive_time - self._utcoffset
+
+
