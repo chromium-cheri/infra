@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f44a2525_c8d2df2c",
+        "filename": "go/src/infra/appengine/luci-migration/analysis/tryjobs.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2017-06-13T17:43:19Z",
+      "side": 1,
+      "message": "for my education: is this a quick-and-dirty way to mock stuff which is justified for this app, OR is this actually accepted practice throughout our Go code? I was under impression setting these functions in context was preferred.",
+      "range": {
+        "startLine": 56,
+        "startChar": 1,
+        "endLine": 57,
+        "endChar": 38
+      },
+      "revId": "126836ac08c5fe2f170d200fcc864d57227e7b5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "eeb70ccf_b71459da",
+        "filename": "go/src/infra/appengine/luci-migration/analysis/tryjobs.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2017-06-13T17:43:19Z",
+      "side": 1,
+      "message": "yes :)",
+      "range": {
+        "startLine": 206,
+        "startChar": 3,
+        "endLine": 206,
+        "endChar": 43
+      },
+      "revId": "126836ac08c5fe2f170d200fcc864d57227e7b5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2b900e9e_b5bd3337",
+        "filename": "go/src/infra/appengine/luci-migration/analysis/tryjobs.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2017-06-13T17:43:19Z",
+      "side": 1,
+      "message": "but does the ultimate deadline for processing this request allow us to serially access Rietveld 100 times or so?",
+      "range": {
+        "startLine": 207,
+        "startChar": 3,
+        "endLine": 207,
+        "endChar": 50
+      },
+      "revId": "126836ac08c5fe2f170d200fcc864d57227e7b5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e7bd6891_fb5e596c",
+        "filename": "go/src/infra/appengine/luci-migration/bbutil/buildset/buildset.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2017-06-13T17:43:19Z",
+      "side": 1,
+      "message": "suggestion: returns nil on failure to parse.",
+      "range": {
+        "startLine": 55,
+        "startChar": 3,
+        "endLine": 55,
+        "endChar": 18
+      },
+      "revId": "126836ac08c5fe2f170d200fcc864d57227e7b5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
