@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2dbc62aa_986eb565",
+        "filename": "appengine/findit/common/waterfall/buildbucket_client.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-06-13T21:49:24Z",
+      "side": 1,
+      "message": "I couldn\u0027t think of any identifier to use for periodic_bot_update, any suggestion?",
+      "range": {
+        "startLine": 170,
+        "startChar": 55,
+        "endLine": 170,
+        "endChar": 74
+      },
+      "revId": "ad57e5969aeef8f8f68e7b4c471af6cf43ebb532",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "93dea3c1_d2c50664",
+        "filename": "appengine/findit/gae_libs/token.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-06-13T21:49:24Z",
+      "side": 1,
+      "message": "This and ValidateXSRFToken can be removed, but since we have many mocks for this 2 functions, I\u0027d rather remove them in a separate CL.",
+      "range": {
+        "startLine": 71,
+        "startChar": 0,
+        "endLine": 71,
+        "endChar": 48
+      },
+      "revId": "ad57e5969aeef8f8f68e7b4c471af6cf43ebb532",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
