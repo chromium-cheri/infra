@@ -16,6 +16,24 @@
       "revId": "10a24305aeb9b7b38150dc67e1e9d656fd9229aa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e1033664_c6f7150c",
+        "filename": "go/deps.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 282,
+      "author": {
+        "id": 1210049
+      },
+      "writtenOn": "2017-06-13T18:18:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0031b476_a1e45f9b",
+      "revId": "10a24305aeb9b7b38150dc67e1e9d656fd9229aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
