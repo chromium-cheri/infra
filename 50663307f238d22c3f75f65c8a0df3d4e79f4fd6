@@ -1,0 +1,153 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b02fe5ab_783e3362",
+        "filename": "go/src/infra/tricium/api/admin/v1/reporter.proto",
+        "patchSetId": 17
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2017-06-13T13:19:20Z",
+      "side": 1,
+      "message": "The fact there\u0027s Reporter in tricium.proto and Reporter in reporter.proto makes it much harder to figure out what is what than necessary. Please use different names.",
+      "revId": "50663307f238d22c3f75f65c8a0df3d4e79f4fd6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2530079d_7863b950",
+        "filename": "go/src/infra/tricium/appengine/gerrit-reporter/rpc_report_completed.go",
+        "patchSetId": 17
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2017-06-13T13:19:20Z",
+      "side": 1,
+      "message": "Retrieve both objects at once or at least concurrently?",
+      "revId": "50663307f238d22c3f75f65c8a0df3d4e79f4fd6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2cced3d3_679a6672",
+        "filename": "go/src/infra/tricium/appengine/gerrit-reporter/rpc_report_completed.go",
+        "patchSetId": 17
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2017-06-13T13:19:20Z",
+      "side": 1,
+      "message": "Err, why two embedded Sprintf()? Please use only one.\n\nI _think_ the .String() is unnecessary.",
+      "range": {
+        "startLine": 58,
+        "startChar": 135,
+        "endLine": 58,
+        "endChar": 144
+      },
+      "revId": "50663307f238d22c3f75f65c8a0df3d4e79f4fd6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "55780a04_e56f822d",
+        "filename": "go/src/infra/tricium/appengine/gerrit-reporter/rpc_report_completed_test.go",
+        "patchSetId": 17
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2017-06-13T13:19:20Z",
+      "side": 1,
+      "message": "I\u0027d recommend \"triciumtest\" for this package (eventually)",
+      "range": {
+        "startLine": 16,
+        "startChar": 38,
+        "endLine": 16,
+        "endChar": 45
+      },
+      "revId": "50663307f238d22c3f75f65c8a0df3d4e79f4fd6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2c1cbcf0_301a370b",
+        "filename": "go/src/infra/tricium/appengine/gerrit-reporter/rpc_report_results.go",
+        "patchSetId": 17
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2017-06-13T13:19:20Z",
+      "side": 1,
+      "message": "same",
+      "range": {
+        "startLine": 43,
+        "startChar": 14,
+        "endLine": 43,
+        "endChar": 17
+      },
+      "revId": "50663307f238d22c3f75f65c8a0df3d4e79f4fd6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b314c1f9_84742129",
+        "filename": "go/src/infra/tricium/appengine/gerrit-reporter/rpc_report_results.go",
+        "patchSetId": 17
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2017-06-13T13:19:20Z",
+      "side": 1,
+      "message": "inline?",
+      "range": {
+        "startLine": 47,
+        "startChar": 61,
+        "endLine": 47,
+        "endChar": 67
+      },
+      "revId": "50663307f238d22c3f75f65c8a0df3d4e79f4fd6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5e51d78b_62108600",
+        "filename": "go/src/infra/tricium/appengine/gerrit-reporter/rpc_report_results.go",
+        "patchSetId": 17
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2017-06-13T13:19:20Z",
+      "side": 1,
+      "message": "This also can be run in parallel of the above.",
+      "range": {
+        "startLine": 49,
+        "startChar": 14,
+        "endLine": 49,
+        "endChar": 20
+      },
+      "revId": "50663307f238d22c3f75f65c8a0df3d4e79f4fd6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
