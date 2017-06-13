@@ -131,6 +131,7 @@ class Update(messages.Message):
   components = messages.StringField(10, repeated=True)
   moveToProject = messages.StringField(11)
   fieldValues = messages.MessageField(FieldValue, 12, repeated=True)
+  is_description = messages.BooleanField(13)
 
 
 class ProjectIssueConfig(messages.Message):
