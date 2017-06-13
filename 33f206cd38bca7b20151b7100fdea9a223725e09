@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "6424b449_411dca9f",
+        "filename": "go/src/infra/tools/led/cmd_edit_cr_cl.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2017-06-13T17:18:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b1310eb0_ccb2f477",
+      "range": {
+        "startLine": 26,
+        "startChar": 53,
+        "endLine": 26,
+        "endChar": 65
+      },
+      "revId": "33f206cd38bca7b20151b7100fdea9a223725e09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b7573f35_17e565f6",
         "filename": "go/src/infra/tools/led/cmd_edit_cr_cl.go",
         "patchSetId": 3
@@ -45,6 +69,30 @@
       "revId": "33f206cd38bca7b20151b7100fdea9a223725e09",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ec259204_50b7893a",
+        "filename": "go/src/infra/tools/led/cmd_edit_cr_cl.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2017-06-13T17:18:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b7573f35_17e565f6",
+      "range": {
+        "startLine": 70,
+        "startChar": 5,
+        "endLine": 70,
+        "endChar": 22
+      },
+      "revId": "33f206cd38bca7b20151b7100fdea9a223725e09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "b490de1e_4b5ac26e",
+        "filename": "go/src/infra/tools/led/cmd_edit_cr_cl.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2017-06-13T17:18:14Z",
+      "side": 1,
+      "message": "Moving it to a common place actually adds more code (afaict). This is an artifact of subcommands requiring lots of boilerplate :/",
+      "parentUuid": "e1f26fc5_04a08ef6",
+      "range": {
+        "startLine": 83,
+        "startChar": 1,
+        "endLine": 83,
+        "endChar": 47
+      },
+      "revId": "33f206cd38bca7b20151b7100fdea9a223725e09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "492a841c_aa7c0089",
         "filename": "go/src/infra/tools/led/cmd_edit_cr_cl.go",
         "patchSetId": 3
@@ -91,6 +163,30 @@
       "revId": "33f206cd38bca7b20151b7100fdea9a223725e09",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9602f16a_8d3b04d7",
+        "filename": "go/src/infra/tools/led/cmd_edit_cr_cl.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2017-06-13T17:18:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "492a841c_aa7c0089",
+      "range": {
+        "startLine": 87,
+        "startChar": 2,
+        "endLine": 87,
+        "endChar": 25
+      },
+      "revId": "33f206cd38bca7b20151b7100fdea9a223725e09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "c212df07_7237da88",
+        "filename": "go/src/infra/tools/led/cmd_edit_cr_cl.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2017-06-13T17:18:14Z",
+      "side": 1,
+      "message": "*mind blown*",
+      "parentUuid": "7f1e423f_51b46f3f",
+      "range": {
+        "startLine": 88,
+        "startChar": 43,
+        "endLine": 88,
+        "endChar": 63
+      },
+      "revId": "33f206cd38bca7b20151b7100fdea9a223725e09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a8fc9925_50d2a1ab",
         "filename": "go/src/infra/tools/led/cmd_edit_cr_cl.go",
         "patchSetId": 3
@@ -128,6 +248,30 @@
       "writtenOn": "2017-06-13T16:23:24Z",
       "side": 1,
       "message": "Better message here?",
+      "range": {
+        "startLine": 95,
+        "startChar": 37,
+        "endLine": 95,
+        "endChar": 44
+      },
+      "revId": "33f206cd38bca7b20151b7100fdea9a223725e09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f05334d7_cb0d347e",
+        "filename": "go/src/infra/tools/led/cmd_edit_cr_cl.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2017-06-13T17:18:14Z",
+      "side": 1,
+      "message": "The error should explain what happened",
+      "parentUuid": "a8fc9925_50d2a1ab",
       "range": {
         "startLine": 95,
         "startChar": 37,
@@ -163,6 +307,30 @@
     },
     {
       "key": {
+        "uuid": "71b8c8d3_ed7497b5",
+        "filename": "go/src/infra/tools/led/cmd_edit_cr_cl.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2017-06-13T17:18:14Z",
+      "side": 1,
+      "message": "Same",
+      "parentUuid": "0f2c76d2_9b37cea0",
+      "range": {
+        "startLine": 105,
+        "startChar": 37,
+        "endLine": 105,
+        "endChar": 44
+      },
+      "revId": "33f206cd38bca7b20151b7100fdea9a223725e09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c8335a6e_18091826",
         "filename": "go/src/infra/tools/led/job_edit_cl.go",
         "patchSetId": 3
@@ -183,6 +351,30 @@
       "revId": "33f206cd38bca7b20151b7100fdea9a223725e09",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5c95dccf_eedec849",
+        "filename": "go/src/infra/tools/led/job_edit_cl.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2017-06-13T17:18:14Z",
+      "side": 1,
+      "message": "So cool, in fact, that we already deps in a real Gerrit client.",
+      "parentUuid": "c8335a6e_18091826",
+      "range": {
+        "startLine": 94,
+        "startChar": 1,
+        "endLine": 94,
+        "endChar": 43
+      },
+      "revId": "33f206cd38bca7b20151b7100fdea9a223725e09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -209,6 +401,30 @@
     },
     {
       "key": {
+        "uuid": "fa8f6702_7ee5fdc8",
+        "filename": "go/src/infra/tools/led/job_edit_cl.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2017-06-13T17:18:14Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "5899ab00_d3a85bfa",
+      "range": {
+        "startLine": 99,
+        "startChar": 11,
+        "endLine": 99,
+        "endChar": 39
+      },
+      "revId": "33f206cd38bca7b20151b7100fdea9a223725e09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "51fbd22c_988e10f2",
         "filename": "go/src/infra/tools/led/job_edit_cl.go",
         "patchSetId": 3
@@ -229,6 +445,30 @@
       "revId": "33f206cd38bca7b20151b7100fdea9a223725e09",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a7f5c501_f8b7b0f8",
+        "filename": "go/src/infra/tools/led/job_edit_cl.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2017-06-13T17:18:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "51fbd22c_988e10f2",
+      "range": {
+        "startLine": 152,
+        "startChar": 14,
+        "endLine": 152,
+        "endChar": 38
+      },
+      "revId": "33f206cd38bca7b20151b7100fdea9a223725e09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -255,6 +495,30 @@
     },
     {
       "key": {
+        "uuid": "f393d0bd_87203016",
+        "filename": "go/src/infra/tools/led/job_edit_cl.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2017-06-13T17:18:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b2caa43e_6abc3216",
+      "range": {
+        "startLine": 169,
+        "startChar": 15,
+        "endLine": 169,
+        "endChar": 56
+      },
+      "revId": "33f206cd38bca7b20151b7100fdea9a223725e09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "835a874f_35552540",
         "filename": "go/src/infra/tools/led/job_edit_cl.go",
         "patchSetId": 3
@@ -275,6 +539,30 @@
       "revId": "33f206cd38bca7b20151b7100fdea9a223725e09",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "03de3f77_4108248e",
+        "filename": "go/src/infra/tools/led/job_edit_cl.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2017-06-13T17:18:14Z",
+      "side": 1,
+      "message": "yeah, it flows out the bottom of the function",
+      "parentUuid": "835a874f_35552540",
+      "range": {
+        "startLine": 189,
+        "startChar": 16,
+        "endLine": 189,
+        "endChar": 20
+      },
+      "revId": "33f206cd38bca7b20151b7100fdea9a223725e09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -301,6 +589,30 @@
     },
     {
       "key": {
+        "uuid": "59e70c6f_7b18cb60",
+        "filename": "go/src/infra/tools/led/job_edit_cl.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2017-06-13T17:18:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bd1de0d8_0806f2ff",
+      "range": {
+        "startLine": 193,
+        "startChar": 14,
+        "endLine": 193,
+        "endChar": 17
+      },
+      "revId": "33f206cd38bca7b20151b7100fdea9a223725e09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "48c89124_abca2296",
         "filename": "go/src/infra/tools/led/job_edit_cl.go",
         "patchSetId": 3
@@ -321,6 +633,30 @@
       "revId": "33f206cd38bca7b20151b7100fdea9a223725e09",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d810d3bb_15cdb7e5",
+        "filename": "go/src/infra/tools/led/job_edit_cl.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2017-06-13T17:18:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "48c89124_abca2296",
+      "range": {
+        "startLine": 205,
+        "startChar": 8,
+        "endLine": 205,
+        "endChar": 18
+      },
+      "revId": "33f206cd38bca7b20151b7100fdea9a223725e09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -347,6 +683,30 @@
     },
     {
       "key": {
+        "uuid": "96a64499_350db088",
+        "filename": "go/src/infra/tools/led/job_edit_cl.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2017-06-13T17:18:14Z",
+      "side": 1,
+      "message": "*shrug*",
+      "parentUuid": "b1cc6000_6b0a01bd",
+      "range": {
+        "startLine": 210,
+        "startChar": 1,
+        "endLine": 210,
+        "endChar": 16
+      },
+      "revId": "33f206cd38bca7b20151b7100fdea9a223725e09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6d84c3d2_4e32f31c",
         "filename": "go/src/infra/tools/led/job_edit_cl.go",
         "patchSetId": 3
@@ -370,6 +730,30 @@
     },
     {
       "key": {
+        "uuid": "1732ae54_56a9a4db",
+        "filename": "go/src/infra/tools/led/job_edit_cl.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2017-06-13T17:18:14Z",
+      "side": 1,
+      "message": "oops, missed this one.",
+      "parentUuid": "6d84c3d2_4e32f31c",
+      "range": {
+        "startLine": 226,
+        "startChar": 1,
+        "endLine": 226,
+        "endChar": 19
+      },
+      "revId": "33f206cd38bca7b20151b7100fdea9a223725e09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9591fd59_3fc4158c",
         "filename": "go/src/infra/tools/led/job_edit_cl.go",
         "patchSetId": 3
@@ -381,6 +765,30 @@
       "writtenOn": "2017-06-13T16:23:24Z",
       "side": 1,
       "message": "You just asserted \"len(toks) \u003d\u003d 0\" above, so this will panic.",
+      "range": {
+        "startLine": 234,
+        "startChar": 3,
+        "endLine": 234,
+        "endChar": 22
+      },
+      "revId": "33f206cd38bca7b20151b7100fdea9a223725e09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ec721e9a_763f07fb",
+        "filename": "go/src/infra/tools/led/job_edit_cl.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2017-06-13T17:18:14Z",
+      "side": 1,
+      "message": "false, tokens gets reassigned",
+      "parentUuid": "9591fd59_3fc4158c",
       "range": {
         "startLine": 234,
         "startChar": 3,
