@@ -9,12 +9,16 @@ import (
 	"testing"
 	"time"
 
+	"github.com/luci/gae/service/datastore"
+	"github.com/luci/luci-go/appengine/gaetesting"
+	"golang.org/x/net/context"
+
 	dashpb "infra/appengine/dashboard/api/dashboard"
 	"infra/appengine/dashboard/backend"
 )
 
 var baseTime = time.Now()
-var serviceIncOne = &backend.ServiceIncident{
+var serviceIncOne = backend.ServiceIncident{
 	ID:        "idRedOne",
 	Open:      false,
 	StartTime: baseTime,
@@ -28,7 +32,7 @@ var chopsIncOne = &dashpb.ChopsIncident{
 	EndTime:   serviceIncOne.EndTime.Unix(),
 	Severity:  dashpb.Severity(int(serviceIncOne.Severity)),
 }
-var serviceIncTwo = &backend.ServiceIncident{
+var serviceIncTwo = backend.ServiceIncident{
 	ID:        "idYellowTwo",
 	Open:      true,
 	StartTime: baseTime,
@@ -41,7 +45,7 @@ var chopsIncTwo = &dashpb.ChopsIncident{
 	EndTime:   0,
 	Severity:  dashpb.Severity(int(serviceIncTwo.Severity)),
 }
-var serviceIncidents = []*backend.ServiceIncident{serviceIncOne, serviceIncTwo}
+var serviceIncidents = []backend.ServiceIncident{serviceIncOne, serviceIncTwo}
 var service = &backend.Service{
 	ID:   "serviceID",
 	Name: "NormalService",
@@ -68,11 +72,11 @@ func TestConvertToChopsIncident(t *testing.T) {
 		chopsIncident   *dashpb.ChopsIncident
 	}{
 		{
-			serviceIncident: serviceIncOne,
+			serviceIncident: &serviceIncOne,
 			chopsIncident:   chopsIncOne,
 		},
 		{
-			serviceIncident: serviceIncTwo,
+			serviceIncident: &serviceIncTwo,
 			chopsIncident:   chopsIncTwo,
 		},
 	}
@@ -87,17 +91,17 @@ func TestConvertToChopsIncident(t *testing.T) {
 func TestConvertToChopsService(t *testing.T) {
 	testCases := []struct {
 		service          *backend.Service
-		serviceIncidents []*backend.ServiceIncident
-		chopsService     dashpb.ChopsService
+		serviceIncidents []backend.ServiceIncident
+		chopsService     *dashpb.ChopsService
 	}{
 		{
 			service:          service,
 			serviceIncidents: serviceIncidents,
-			chopsService:     chopsService,
+			chopsService:     &chopsService,
 		},
 		{
 			service:      emptyService,
-			chopsService: emptyChopsService,
+			chopsService: &emptyChopsService,
 		},
 	}
 	for i, tc := range testCases {
@@ -107,4 +111,98 @@ func TestConvertToChopsService(t *testing.T) {
 		}
 	}
 
+}
+
+var (
+	incidentStartIdx = datastore.IndexDefinition{
+		Kind:     "ServiceIncident",
+		Ancestor: true,
+		SortBy: []datastore.IndexColumn{
+			{
+				Property: "Open",
+			},
+			{
+				Property: "StartTime",
+			},
+		},
+	}
+	incidentIneqEndIdx = datastore.IndexDefinition{
+		Kind:     "ServiceIncident",
+		Ancestor: true,
+		SortBy: []datastore.IndexColumn{
+			{
+				Property: "Open",
+			},
+			{
+				Property: "EndTime",
+			},
+		},
+	}
+	indexes = []*datastore.IndexDefinition{&incidentStartIdx, &incidentIneqEndIdx}
+)
+
+var baseDate = time.Date(2017, time.April, 11, 23, 0, 0, 0, time.UTC)
+
+var testService = backend.Service{
+	ID:   "testservice",
+	Name: "Test Service",
+	SLA:  "www.google.com",
+}
+var testOpenIncident = backend.ServiceIncident{
+	ID:        "cqRedAlert",
+	Severity:  backend.SeverityRed,
+	Open:      true,
+	StartTime: baseDate,
+}
+
+var testCloseIncident = backend.ServiceIncident{
+	ID:        "cqYellowAlert",
+	Severity:  backend.SeverityYellow,
+	Open:      false,
+	StartTime: baseDate.AddDate(0, 0, -4),
+	EndTime:   baseDate.AddDate(0, 0, -3),
+}
+
+var testServiceAnother = backend.Service{
+	ID:   "testserviceanother",
+	Name: "Test Service another",
+}
+
+func newTestContext() context.Context {
+	ctx := gaetesting.TestingContext()
+	testing := datastore.GetTestable(ctx)
+	testing.Consistent(true)
+	testing.AddIndexes(indexes...)
+	return ctx
+}
+
+func TestCreateServicesPageData(t *testing.T) {
+	ctx := newTestContext()
+	datastore.Put(ctx, &testService)
+	testOpenInc := testOpenIncident
+	testOpenInc.ServiceKey = datastore.NewKey(ctx, "Service", testService.ID, 0, nil)
+	datastore.Put(ctx, &testOpenInc)
+
+	testCloseInc := testCloseIncident
+	testCloseInc.ServiceKey = datastore.NewKey(ctx, "Service", testService.ID, 0, nil)
+	datastore.Put(ctx, &testCloseInc)
+
+	datastore.Put(ctx, &testServiceAnother)
+
+	wantSLA := []TemplateService{
+		{testService, []backend.ServiceIncident{testOpenInc, testCloseInc}},
+	}
+	wantNonSLA := []TemplateService{
+		{testServiceAnother, []backend.ServiceIncident{}},
+	}
+	sla, nonSLA, err := createServicesPageData(ctx, baseDate.AddDate(0, 0, -5), baseDate.AddDate(0, 0, -1))
+	if err != nil {
+		t.Errorf("did not expect error, found %v", err)
+	}
+	if !reflect.DeepEqual(sla, wantSLA) {
+		t.Errorf("found %v want %v", sla, wantSLA)
+	}
+	if !reflect.DeepEqual(nonSLA, wantNonSLA) {
+		t.Errorf("found %v want %v", nonSLA, wantNonSLA)
+	}
 }
