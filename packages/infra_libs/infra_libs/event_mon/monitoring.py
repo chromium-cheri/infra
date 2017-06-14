@@ -268,6 +268,7 @@ def get_build_event(event_type,
                     goma_crash_report_id=None,
                     patch_url=None,
                     bbucket_id=None,
+                    buildset=None,
                     category=None,
                     head_revision_git_hash=None):
   """Compute a ChromeInfraEvent filled with a BuildEvent.
@@ -339,6 +340,11 @@ def get_build_event(event_type,
   if bbucket_id is not None:
     try:
       event.build_event.bbucket_id = int(bbucket_id)
+    except (ValueError, TypeError):
+      pass
+  if buildset is not None:
+    try:
+      event.build_event.buildset = buildset
     except (ValueError, TypeError):
       pass
 
@@ -447,6 +453,7 @@ def send_build_event(event_type,
                      goma_crash_report_id=None,
                      patch_url=None,
                      bbucket_id=None,
+                     buildset=None,
                      category=None,
                      head_revision_git_hash=None):
   """Send a ChromeInfraEvent filled with a BuildEvent
@@ -477,6 +484,8 @@ def send_build_event(event_type,
     goma_crash_report_id (string): id of goma crash report.
     patch_url (string): URL of the patch that triggered build
     bbucket_id (long): Buildbucket ID of the build.
+    buildset (string): Buildset for the build, e.g.
+      "patch/gerrit/chromium-review.googlesource.com/534114/6"
     category (string): Build category, e.g. cq or git_cl_try.
     head_revision_git_hash (string): Revision fetched from the Git repository.
 
@@ -500,6 +509,7 @@ def send_build_event(event_type,
                          goma_crash_report_id=goma_crash_report_id,
                          patch_url=patch_url,
                          bbucket_id=bbucket_id,
+                         buildset=buildset,
                          category=category,
                          head_revision_git_hash=head_revision_git_hash).send()
 
