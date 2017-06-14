@@ -84,7 +84,7 @@ class ProfilerStackFrame(namedtuple('ProfilerStackFrame',
     return super(cls, ProfilerStackFrame).__new__(
         cls, int(index), difference, log_change_factor, responsible, dep_path,
         function, file_path, raw_file_path, repo_url, function_start_line,
-        json.dumps(callee_lines))
+        json.dumps(callee_lines) if callee_lines else None)
 
   def BlameUrl(self, revision):
     return _BlameUrl(self, revision)
