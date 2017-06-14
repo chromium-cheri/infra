@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3ec32417_de9ebfe0",
+        "filename": "appengine/predator/analysis/stacktrace.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1002120
+      },
+      "writtenOn": "2017-06-14T19:20:09Z",
+      "side": 1,
+      "message": "Why is this stored as a JSON string?",
+      "range": {
+        "startLine": 71,
+        "startChar": 4,
+        "endLine": 71,
+        "endChar": 30
+      },
+      "revId": "88b331dd51d677dab4d8904b694edba78e0dd09c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
