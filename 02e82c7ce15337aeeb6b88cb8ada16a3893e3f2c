@@ -46,6 +46,30 @@
       "revId": "02e82c7ce15337aeeb6b88cb8ada16a3893e3f2c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "db751809_ef4d7b48",
+        "filename": "infra/libs/gerrit_api/gerrit_api.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-06-14T11:00:33Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "0a568f03_4cedd9ad",
+      "range": {
+        "startLine": 71,
+        "startChar": 22,
+        "endLine": 71,
+        "endChar": 37
+      },
+      "revId": "02e82c7ce15337aeeb6b88cb8ada16a3893e3f2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
