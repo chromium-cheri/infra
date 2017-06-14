@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c5b2a9d5_a353c24a",
+        "filename": "appengine/predator/analysis/stacktrace.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1002120
+      },
+      "writtenOn": "2017-06-14T01:06:57Z",
+      "side": 1,
+      "message": "nit: return \u0027%s/+blame/%s/%s\u0027 % (...)",
+      "range": {
+        "startLine": 33,
+        "startChar": 4,
+        "endLine": 35,
+        "endChar": 20
+      },
+      "revId": "2b94f6e3943264763f8d5a54fb26dd05a1e3c6f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9ee4eb29_c8abb8dd",
+        "filename": "appengine/predator/analysis/stacktrace.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1002120
+      },
+      "writtenOn": "2017-06-14T01:06:57Z",
+      "side": 1,
+      "message": "\"depth\" is a more appropriate term for the regression data since this represents a node at a particular depth within the call tree, if that works within Predator. At a minimum the comment needs updating.",
+      "range": {
+        "startLine": 48,
+        "startChar": 4,
+        "endLine": 48,
+        "endChar": 9
+      },
+      "revId": "2b94f6e3943264763f8d5a54fb26dd05a1e3c6f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0e5519c7_e4c904e1",
+        "filename": "appengine/predator/analysis/stacktrace.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1002120
+      },
+      "writtenOn": "2017-06-14T01:06:57Z",
+      "side": 1,
+      "message": "I\u0027m not sure if we\u0027ll need a separate raw_file_path representation, since frame data provided to Predator will generally already be in normalized form. The only exceptions should be things like system headers that are outside of the repository.",
+      "range": {
+        "startLine": 69,
+        "startChar": 4,
+        "endLine": 69,
+        "endChar": 17
+      },
+      "revId": "2b94f6e3943264763f8d5a54fb26dd05a1e3c6f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
