@@ -79,7 +79,7 @@ class RecursiveFlakePipelineTest(wf_testcase.WaterfallTestCase):
     mocked_utcnow = datetime.utcnow()
     self.MockUTCNow(mocked_utcnow)
     self.assertEqual(mocked_utcnow,
-                     recursive_flake_pipeline._GetETAToStartAnalysis(True))
+                     swarming_util.GetETAToStartAnalysis(True))
 
   def testGetETAToStartAnalysisWhenTriggeredOnPSTWeekend(self):
     # Sunday 1pm in PST, and Sunday 8pm in UTC.
@@ -89,7 +89,7 @@ class RecursiveFlakePipelineTest(wf_testcase.WaterfallTestCase):
     with mock.patch('libs.time_util.GetPSTNow') as timezone_func:
       timezone_func.side_effect = [mocked_pst_now, None]
       self.assertEqual(mocked_utc_now,
-                       recursive_flake_pipeline._GetETAToStartAnalysis(False))
+                       swarming_util.GetETAToStartAnalysis(False))
 
   def testGetETAToStartAnalysisWhenTriggeredOffPeakHoursOnPSTWeekday(self):
     # Tuesday 1am in PST, and Tuesday 8am in UTC.
@@ -99,7 +99,7 @@ class RecursiveFlakePipelineTest(wf_testcase.WaterfallTestCase):
     with mock.patch('libs.time_util.GetPSTNow') as timezone_func:
       timezone_func.side_effect = [mocked_pst_now, None]
       self.assertEqual(mocked_utc_now,
-                       recursive_flake_pipeline._GetETAToStartAnalysis(False))
+                       swarming_util.GetETAToStartAnalysis(False))
 
   def testGetETAToStartAnalysisWhenTriggeredInPeakHoursOnPSTWeekday(self):
     # Tuesday 12pm in PST, and Tuesday 8pm in UTC.
@@ -113,7 +113,7 @@ class RecursiveFlakePipelineTest(wf_testcase.WaterfallTestCase):
       timezone_func.side_effect = [mocked_pst_now, mocked_utc_eta]
       random_func.side_effect = [seconds_delay, None]
       self.assertEqual(mocked_utc_eta,
-                       recursive_flake_pipeline._GetETAToStartAnalysis(False))
+                       swarming_util.GetETAToStartAnalysis(False))
 
   @mock.patch.object(RecursiveFlakePipeline, '_BotsAvailableForTask',
                      return_value=True)
@@ -1136,7 +1136,7 @@ class RecursiveFlakePipelineTest(wf_testcase.WaterfallTestCase):
             None)._BotsAvailableForTask(step_metadata))
 
   @mock.patch.object(
-      recursive_flake_pipeline, '_GetETAToStartAnalysis',
+      swarming_util, 'GetETAToStartAnalysis',
       return_value=None)
   @mock.patch.object(RecursiveFlakePipeline, '_BotsAvailableForTask',
                      return_value=False)
