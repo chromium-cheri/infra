@@ -22,6 +22,30 @@
       "revId": "88b331dd51d677dab4d8904b694edba78e0dd09c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7357ffd9_65dc3a93",
+        "filename": "appengine/predator/analysis/stacktrace.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1213290
+      },
+      "writtenOn": "2017-06-14T21:26:03Z",
+      "side": 1,
+      "message": "To make it hashable, since CallStacks are sometimes used as keys in dictionaries.\n\nSee: https://cs.chromium.org/chromium/infra/appengine/predator/analysis/stacktrace.py?rcl\u003d32de49cc7159d88a35de9f19bea5dce019463abf\u0026l\u003d167",
+      "parentUuid": "3ec32417_de9ebfe0",
+      "range": {
+        "startLine": 71,
+        "startChar": 4,
+        "endLine": 71,
+        "endChar": 30
+      },
+      "revId": "88b331dd51d677dab4d8904b694edba78e0dd09c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
