@@ -119,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "70f81a1c_5c91cdc4",
+        "filename": "go/src/infra/tricium/appengine/gerrit-reporter/rpc_report_completed.go",
+        "patchSetId": 17
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1159394
+      },
+      "writtenOn": "2017-06-14T12:10:37Z",
+      "side": 1,
+      "message": "Adding the .String() part back to fix a presubmit that otherwise complains.",
+      "parentUuid": "d6979761_9226b934",
+      "range": {
+        "startLine": 58,
+        "startChar": 135,
+        "endLine": 58,
+        "endChar": 144
+      },
+      "revId": "50663307f238d22c3f75f65c8a0df3d4e79f4fd6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "55780a04_e56f822d",
         "filename": "go/src/infra/tricium/appengine/gerrit-reporter/rpc_report_completed_test.go",
         "patchSetId": 17
