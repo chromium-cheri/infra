@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8247689c_ff1d08d5",
+        "filename": "appengine/findit/handlers/flake/test/check_flake_test.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 804,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-06-14T00:51:56Z",
+      "side": 1,
+      "message": "you can also add a quick check for version number, e.g. analysis.version \u003d\u003d 2",
+      "revId": "6dcda11dd91f1ac19c245539a2c66a86a21f294a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
