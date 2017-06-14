@@ -16,6 +16,24 @@
       "revId": "8828563fcc07ed4c5f02713c300262d8310d007a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f97d23c5_44bb0913",
+        "filename": "go/src/infra/tricium/appengine/gerrit-reporter/rpc_report_launched_test.go",
+        "patchSetId": 20
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1159394
+      },
+      "writtenOn": "2017-06-14T12:48:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f4f64411_235889da",
+      "revId": "8828563fcc07ed4c5f02713c300262d8310d007a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
