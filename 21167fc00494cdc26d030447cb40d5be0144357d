@@ -22,6 +22,30 @@
       "revId": "21167fc00494cdc26d030447cb40d5be0144357d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2b891c54_c7c13c26",
+        "filename": "appengine/predator/analysis/uma_sampling_profiler_parser.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1213290
+      },
+      "writtenOn": "2017-06-14T20:17:28Z",
+      "side": 1,
+      "message": "I also think the Parser interface could be removed at some point. I noticed that the StacktraceParser.FilterStackBuffer method isn\u0027t used anywhere other than tests (because its functionality is actually duplicated by another method somewhere else). So classes inheriting from StacktraceParser only really inherit a single method, Parse, which they have to override anyway.\n\nRemoving it would also allow for removing all of the Parser classes and replacing them with individual Parse functions (if you wanted to go even further with simplifying it).",
+      "parentUuid": "91453452_5e4f1c9a",
+      "range": {
+        "startLine": 12,
+        "startChar": 32,
+        "endLine": 12,
+        "endChar": 48
+      },
+      "revId": "21167fc00494cdc26d030447cb40d5be0144357d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
