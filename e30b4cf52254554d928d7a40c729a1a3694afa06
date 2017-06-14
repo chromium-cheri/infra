@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "70f6dbe9_8ec6dde1",
+        "filename": "go/src/infra/appengine/dashboard/api/dashboard/dashboard.proto",
+        "patchSetId": 8
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2017-06-14T17:55:42Z",
+      "side": 1,
+      "message": "1",
+      "range": {
+        "startLine": 29,
+        "startChar": 20,
+        "endLine": 29,
+        "endChar": 21
+      },
+      "revId": "e30b4cf52254554d928d7a40c729a1a3694afa06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7891f708_dcbdec49",
+        "filename": "go/src/infra/appengine/dashboard/api/dashboard/dashboard.proto",
+        "patchSetId": 8
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2017-06-14T17:55:42Z",
+      "side": 1,
+      "message": "please document that this is unix timestamp in seconds",
+      "range": {
+        "startLine": 29,
+        "startChar": 8,
+        "endLine": 29,
+        "endChar": 17
+      },
+      "revId": "e30b4cf52254554d928d7a40c729a1a3694afa06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
