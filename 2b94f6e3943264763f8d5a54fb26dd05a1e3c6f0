@@ -164,6 +164,30 @@
       "revId": "2b94f6e3943264763f8d5a54fb26dd05a1e3c6f0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2b8c1dad_8ffc0f0b",
+        "filename": "appengine/predator/analysis/stacktrace.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1213290
+      },
+      "writtenOn": "2017-06-14T18:22:09Z",
+      "side": 1,
+      "message": "Oh I hadn\u0027t noticed that, I hadn\u0027t looked too closely at that example. I was basing my opinion on test case data where it appeared that the raw_file_path was in that format, but perhaps it isn\u0027t. I\u0027ll ask Sharu for clarification.",
+      "parentUuid": "dfeb2462_388e6530",
+      "range": {
+        "startLine": 69,
+        "startChar": 4,
+        "endLine": 69,
+        "endChar": 17
+      },
+      "revId": "2b94f6e3943264763f8d5a54fb26dd05a1e3c6f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
