@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "0580829d_0d283dd8",
+        "filename": "go/src/infra/tricium/api/admin/v1/reporter.proto",
+        "patchSetId": 17
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1159394
+      },
+      "writtenOn": "2017-06-14T09:30:15Z",
+      "side": 1,
+      "message": "OK, as discussed offline, I\u0027ll send a follow up name change of Reporter in tricium.proto.",
+      "parentUuid": "b02fe5ab_783e3362",
+      "revId": "50663307f238d22c3f75f65c8a0df3d4e79f4fd6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2530079d_7863b950",
         "filename": "go/src/infra/tricium/appengine/gerrit-reporter/rpc_report_completed.go",
         "patchSetId": 17
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "4d800d3e_b1de8f7b",
+        "filename": "go/src/infra/tricium/appengine/gerrit-reporter/rpc_report_completed.go",
+        "patchSetId": 17
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1159394
+      },
+      "writtenOn": "2017-06-14T09:30:15Z",
+      "side": 1,
+      "message": "Refactored. PTAL.",
+      "parentUuid": "2530079d_7863b950",
+      "revId": "50663307f238d22c3f75f65c8a0df3d4e79f4fd6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2cced3d3_679a6672",
         "filename": "go/src/infra/tricium/appengine/gerrit-reporter/rpc_report_completed.go",
         "patchSetId": 17
@@ -47,6 +83,30 @@
       "writtenOn": "2017-06-13T13:19:20Z",
       "side": 1,
       "message": "Err, why two embedded Sprintf()? Please use only one.\n\nI _think_ the .String() is unnecessary.",
+      "range": {
+        "startLine": 58,
+        "startChar": 135,
+        "endLine": 58,
+        "endChar": 144
+      },
+      "revId": "50663307f238d22c3f75f65c8a0df3d4e79f4fd6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d6979761_9226b934",
+        "filename": "go/src/infra/tricium/appengine/gerrit-reporter/rpc_report_completed.go",
+        "patchSetId": 17
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1159394
+      },
+      "writtenOn": "2017-06-14T09:30:15Z",
+      "side": 1,
+      "message": "He, yes, that\u0027s pretty crazy (refactoring gone bad). Fixing.",
+      "parentUuid": "2cced3d3_679a6672",
       "range": {
         "startLine": 58,
         "startChar": 135,
@@ -82,6 +142,30 @@
     },
     {
       "key": {
+        "uuid": "3e58a901_bdcdd52e",
+        "filename": "go/src/infra/tricium/appengine/gerrit-reporter/rpc_report_completed_test.go",
+        "patchSetId": 17
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1159394
+      },
+      "writtenOn": "2017-06-14T09:30:15Z",
+      "side": 1,
+      "message": "OK, added TODO in the package.",
+      "parentUuid": "55780a04_e56f822d",
+      "range": {
+        "startLine": 16,
+        "startChar": 38,
+        "endLine": 16,
+        "endChar": 45
+      },
+      "revId": "50663307f238d22c3f75f65c8a0df3d4e79f4fd6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2c1cbcf0_301a370b",
         "filename": "go/src/infra/tricium/appengine/gerrit-reporter/rpc_report_results.go",
         "patchSetId": 17
@@ -105,6 +189,30 @@
     },
     {
       "key": {
+        "uuid": "e19d52ee_68ad5856",
+        "filename": "go/src/infra/tricium/appengine/gerrit-reporter/rpc_report_results.go",
+        "patchSetId": 17
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1159394
+      },
+      "writtenOn": "2017-06-14T09:30:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2c1cbcf0_301a370b",
+      "range": {
+        "startLine": 43,
+        "startChar": 14,
+        "endLine": 43,
+        "endChar": 17
+      },
+      "revId": "50663307f238d22c3f75f65c8a0df3d4e79f4fd6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b314c1f9_84742129",
         "filename": "go/src/infra/tricium/appengine/gerrit-reporter/rpc_report_results.go",
         "patchSetId": 17
@@ -116,6 +224,30 @@
       "writtenOn": "2017-06-13T13:19:20Z",
       "side": 1,
       "message": "inline?",
+      "range": {
+        "startLine": 47,
+        "startChar": 61,
+        "endLine": 47,
+        "endChar": 67
+      },
+      "revId": "50663307f238d22c3f75f65c8a0df3d4e79f4fd6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "80fdd7f8_50fdd3c9",
+        "filename": "go/src/infra/tricium/appengine/gerrit-reporter/rpc_report_results.go",
+        "patchSetId": 17
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1159394
+      },
+      "writtenOn": "2017-06-14T09:30:15Z",
+      "side": 1,
+      "message": "Refactored. PTAL.",
+      "parentUuid": "b314c1f9_84742129",
       "range": {
         "startLine": 47,
         "startChar": 61,
@@ -148,6 +280,30 @@
       "revId": "50663307f238d22c3f75f65c8a0df3d4e79f4fd6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "70fe4451_bfba75f5",
+        "filename": "go/src/infra/tricium/appengine/gerrit-reporter/rpc_report_results.go",
+        "patchSetId": 17
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1159394
+      },
+      "writtenOn": "2017-06-14T09:30:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5e51d78b_62108600",
+      "range": {
+        "startLine": 49,
+        "startChar": 14,
+        "endLine": 49,
+        "endChar": 20
+      },
+      "revId": "50663307f238d22c3f75f65c8a0df3d4e79f4fd6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
