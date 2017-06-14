@@ -46,6 +46,30 @@
       "revId": "88b331dd51d677dab4d8904b694edba78e0dd09c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9a298c94_b9ea7ab3",
+        "filename": "appengine/predator/analysis/stacktrace.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1002120
+      },
+      "writtenOn": "2017-06-14T21:48:32Z",
+      "side": 1,
+      "message": "How about storing it as a tuple of namedtuples, so that the data within is more easily accessible?",
+      "parentUuid": "7357ffd9_65dc3a93",
+      "range": {
+        "startLine": 71,
+        "startChar": 4,
+        "endLine": 71,
+        "endChar": 30
+      },
+      "revId": "88b331dd51d677dab4d8904b694edba78e0dd09c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
