@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "9ece13ae_f805ffa8",
+        "filename": "appengine/predator/analysis/stacktrace.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1213290
+      },
+      "writtenOn": "2017-06-15T18:29:58Z",
+      "side": 1,
+      "message": "Done.\n\nIs there some script I can run (or a flag for presubmit) that automatically tells me about unused imports?",
+      "parentUuid": "7bb33138_255330a0",
+      "range": {
+        "startLine": 6,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 11
+      },
+      "revId": "d853067134cfdda564af12fce41c046592832f19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f3e1775a_fb4337b0",
         "filename": "appengine/predator/analysis/stacktrace.py",
         "patchSetId": 5
@@ -45,6 +69,30 @@
       "revId": "d853067134cfdda564af12fce41c046592832f19",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "88a9333e_728b03ef",
+        "filename": "appengine/predator/analysis/stacktrace.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1213290
+      },
+      "writtenOn": "2017-06-15T18:29:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f3e1775a_fb4337b0",
+      "range": {
+        "startLine": 37,
+        "startChar": 0,
+        "endLine": 37,
+        "endChar": 66
+      },
+      "revId": "d853067134cfdda564af12fce41c046592832f19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
