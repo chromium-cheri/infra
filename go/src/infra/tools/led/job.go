@@ -101,6 +101,10 @@ func JobDefinitionFromNewTaskRequest(r *swarming.SwarmingRpcsNewTaskRequest) (*J
 		}
 	}
 
+	// prepend the name by default. This can be removed by manually editing the
+	// job definition before launching it.
+	ret.S.SwarmingTask.Name = "led: " + ret.S.SwarmingTask.Name
+
 	return ret, nil
 }
 
