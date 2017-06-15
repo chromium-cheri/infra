@@ -284,6 +284,53 @@
       "revId": "2b94f6e3943264763f8d5a54fb26dd05a1e3c6f0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e3d4229a_64e2abfc",
+        "filename": "appengine/predator/analysis/stacktrace.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1136109
+      },
+      "writtenOn": "2017-06-15T22:29:52Z",
+      "side": 1,
+      "message": "Yes, it should be assigned to ``raw_file_path``.",
+      "parentUuid": "626a6215_0de96fa4",
+      "range": {
+        "startLine": 69,
+        "startChar": 4,
+        "endLine": 69,
+        "endChar": 17
+      },
+      "revId": "2b94f6e3943264763f8d5a54fb26dd05a1e3c6f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "175d5b5c_97fca86c",
+        "filename": "appengine/predator/analysis/stacktrace.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1136109
+      },
+      "writtenOn": "2017-06-15T22:29:52Z",
+      "side": 1,
+      "message": "As Mike mentioned, the path is normalized to chromium root repo, so the example is not correct, should update the description.",
+      "range": {
+        "startLine": 69,
+        "startChar": 25,
+        "endLine": 69,
+        "endChar": 61
+      },
+      "revId": "2b94f6e3943264763f8d5a54fb26dd05a1e3c6f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
