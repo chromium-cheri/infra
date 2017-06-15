@@ -1,0 +1,211 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dabbe37a_0f512dc5",
+        "filename": "go/src/infra/appengine/test-results/frontend/testflakiness.go",
+        "patchSetId": 22
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-06-15T15:35:30Z",
+      "side": 1,
+      "message": "nit: add newline between LUCI includes and stdlib includes. I\u0027d also suggest adding a new line between \"luci/gae\" and \"luci/luci-go\", but up to you.",
+      "range": {
+        "startLine": 28,
+        "startChar": 2,
+        "endLine": 28,
+        "endChar": 27
+      },
+      "revId": "250c33c2fa35fc63963e9d41bfdb9279eb352207",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fcc053b8_4a22e112",
+        "filename": "go/src/infra/appengine/test-results/frontend/testflakiness.go",
+        "patchSetId": 22
+      },
+      "lineNbr": 325,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-06-15T15:35:30Z",
+      "side": 1,
+      "message": "Check err",
+      "range": {
+        "startLine": 325,
+        "startChar": 18,
+        "endLine": 325,
+        "endChar": 21
+      },
+      "revId": "250c33c2fa35fc63963e9d41bfdb9279eb352207",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c47e9243_1f5925eb",
+        "filename": "go/src/infra/appengine/test-results/frontend/testflakiness.go",
+        "patchSetId": 22
+      },
+      "lineNbr": 337,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-06-15T15:35:30Z",
+      "side": 1,
+      "message": "nit: Maybe call this \"BuildInfo\", since that\u0027s actually the RPC endpoint that you\u0027re using?",
+      "range": {
+        "startLine": 337,
+        "startChar": 57,
+        "endLine": 337,
+        "endChar": 69
+      },
+      "revId": "250c33c2fa35fc63963e9d41bfdb9279eb352207",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "28d68cc3_884aca17",
+        "filename": "go/src/infra/appengine/test-results/frontend/testflakiness.go",
+        "patchSetId": 22
+      },
+      "lineNbr": 343,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-06-15T15:35:30Z",
+      "side": 1,
+      "message": "nit: maybe log step name that couldn\u0027t be found? Or do you do that elsewhere?",
+      "range": {
+        "startLine": 343,
+        "startChar": 24,
+        "endLine": 343,
+        "endChar": 45
+      },
+      "revId": "250c33c2fa35fc63963e9d41bfdb9279eb352207",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b32fb1df_4f501855",
+        "filename": "go/src/infra/appengine/test-results/frontend/testflakiness.go",
+        "patchSetId": 22
+      },
+      "lineNbr": 352,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-06-15T15:35:30Z",
+      "side": 1,
+      "message": "I\u0027d surround this block in:\nif resp.AnnotationStream !\u003d nil { ... }\n\nIt *should* never be nil, but this is an RPC response, and it\u0027s bad to allow a remote service to give you data that could crash you.",
+      "range": {
+        "startLine": 347,
+        "startChar": 1,
+        "endLine": 352,
+        "endChar": 2
+      },
+      "revId": "250c33c2fa35fc63963e9d41bfdb9279eb352207",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cd3fe2a7_b44bfaa9",
+        "filename": "go/src/infra/appengine/test-results/frontend/testflakiness.go",
+        "patchSetId": 22
+      },
+      "lineNbr": 353,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-06-15T15:35:30Z",
+      "side": 1,
+      "message": "I\u0027d do a quick check:\nif stream.Server \u003d\u003d \"\" || resp.Project \u003d\u003d \"\" || stream.Prefix \u003d\u003d \"\" || stream.Name \u003d\u003d \"\" {\n  return errors.New(\"incomplete log stream\")\n}\n\nI don\u0027t think this should happen, but it\u0027s better than generating a bad URL if the remote service decides to be a jerk.",
+      "range": {
+        "startLine": 353,
+        "startChar": 1,
+        "endLine": 353,
+        "endChar": 7
+      },
+      "revId": "250c33c2fa35fc63963e9d41bfdb9279eb352207",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "596ad76f_5ce758c8",
+        "filename": "go/src/infra/appengine/test-results/frontend/testflakiness.go",
+        "patchSetId": 22
+      },
+      "lineNbr": 477,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-06-15T15:35:30Z",
+      "side": 1,
+      "message": "You only do one \"Go\" on the outer \"errgroup\" here, so the errgroup seems to be unnecessary. Perhaps you want to process all of \"rows\" in parallel too? If you\u0027re worried about massively bursting this (e.g., 100 rows \u003d 200 parallel requests), you could use a semaphore (parallel.Semaphore) or MultiRunand you are using LUCI\u0027s \"parallel\", you could use a Semaphore or MultiRunner to gate this: http://godoc.org/github.com/luci/luci-go/common/sync/parallel#MultiRunner",
+      "range": {
+        "startLine": 477,
+        "startChar": 2,
+        "endLine": 477,
+        "endChar": 6
+      },
+      "revId": "250c33c2fa35fc63963e9d41bfdb9279eb352207",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5aad01be_d6d27d8c",
+        "filename": "go/src/infra/appengine/test-results/frontend/testflakiness.go",
+        "patchSetId": 22
+      },
+      "lineNbr": 477,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-06-15T15:35:30Z",
+      "side": 1,
+      "message": "Note that in luci-go, we have \"common/errors\".MultiError and \"common/sync/parallel\" for parallel dispatch. Nothing wrong with this, but not a bad idea to be consistent.",
+      "range": {
+        "startLine": 477,
+        "startChar": 2,
+        "endLine": 477,
+        "endChar": 27
+      },
+      "revId": "250c33c2fa35fc63963e9d41bfdb9279eb352207",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "012e5126_868ad98f",
+        "filename": "go/src/infra/appengine/test-results/frontend/testflakiness.go",
+        "patchSetId": 22
+      },
+      "lineNbr": 537,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-06-15T15:35:30Z",
+      "side": 1,
+      "message": "This looks more like an interface than a struct.",
+      "range": {
+        "startLine": 537,
+        "startChar": 26,
+        "endLine": 537,
+        "endChar": 32
+      },
+      "revId": "250c33c2fa35fc63963e9d41bfdb9279eb352207",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
