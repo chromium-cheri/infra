@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "bb0ad4f4_8d1a7bb1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-06-15T16:46:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e73ba69a_3d9e8829",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 6
+      },
+      "revId": "67694da65e1320b745a88f320dedea108e0404d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2c9d5a04_125b2547",
         "filename": "appengine/findit/handlers/list_analyses.py",
         "patchSetId": 2
@@ -45,6 +69,30 @@
       "revId": "67694da65e1320b745a88f320dedea108e0404d9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6b25c5bb_2b7fbd7b",
+        "filename": "appengine/findit/handlers/list_analyses.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-06-15T16:46:45Z",
+      "side": 1,
+      "message": "Based on my experiment, \u003coption value\u003d\"-1\"\u003eResult Status\u003c/option\u003e will not make this to be the default of the drop down list which means it will be empty when no choice is made. And there will be no need to have this default option at all.",
+      "parentUuid": "2c9d5a04_125b2547",
+      "range": {
+        "startLine": 37,
+        "startChar": 58,
+        "endLine": 37,
+        "endChar": 62
+      },
+      "revId": "67694da65e1320b745a88f320dedea108e0404d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
