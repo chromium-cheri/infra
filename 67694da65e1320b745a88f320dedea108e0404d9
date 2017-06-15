@@ -93,6 +93,30 @@
       "revId": "67694da65e1320b745a88f320dedea108e0404d9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7fb91ddf_449ca3d2",
+        "filename": "appengine/findit/handlers/list_analyses.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-06-15T16:50:36Z",
+      "side": 1,
+      "message": "OK. That\u0027s fine then.\n\nI think we could set the value when the page is loaded, but if that is more complex, keeping it this way is fine too.",
+      "parentUuid": "6b25c5bb_2b7fbd7b",
+      "range": {
+        "startLine": 37,
+        "startChar": 58,
+        "endLine": 37,
+        "endChar": 62
+      },
+      "revId": "67694da65e1320b745a88f320dedea108e0404d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
