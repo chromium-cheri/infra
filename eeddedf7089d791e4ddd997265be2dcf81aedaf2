@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "adbffb78_debe2ebb",
+        "filename": "appengine/predator/analysis/test/stacktrace_test.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1136109
+      },
+      "writtenOn": "2017-06-15T23:03:37Z",
+      "side": 1,
+      "message": "nit: add doc string.",
+      "range": {
+        "startLine": 36,
+        "startChar": 6,
+        "endLine": 36,
+        "endChar": 39
+      },
+      "revId": "eeddedf7089d791e4ddd997265be2dcf81aedaf2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "757360e8_c46a8c4d",
+        "filename": "appengine/predator/analysis/test/stacktrace_test.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1136109
+      },
+      "writtenOn": "2017-06-15T23:03:37Z",
+      "side": 1,
+      "message": "nit: ditto.",
+      "range": {
+        "startLine": 44,
+        "startChar": 6,
+        "endLine": 44,
+        "endChar": 50
+      },
+      "revId": "eeddedf7089d791e4ddd997265be2dcf81aedaf2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "113d1a9c_11869d5c",
+        "filename": "appengine/predator/analysis/test/stacktrace_test.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1136109
+      },
+      "writtenOn": "2017-06-15T23:03:37Z",
+      "side": 1,
+      "message": "nit: only one line between methods in a class.",
+      "range": {
+        "startLine": 50,
+        "startChar": 2,
+        "endLine": 50,
+        "endChar": 6
+      },
+      "revId": "eeddedf7089d791e4ddd997265be2dcf81aedaf2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
