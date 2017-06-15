@@ -1,0 +1,36 @@
+<link rel="import" href="/bower_components/polymer/polymer.html">
+<link rel="import" href="/bower_components/app-layout/app-header-layout/app-header-layout.html">
+<link rel="import" href="/bower_components/app-layout/app-header/app-header.html">
+<link rel="import" href="/bower_components/app-layout/app-toolbar/app-toolbar.html">
+<link rel="import" href="/elements/tree-status.html">
+
+<dom-module id="chopsdash-app">
+  <template>
+    <style>
+      app-header {
+      background-color: #4285f4;
+      color: #fff;
+      }
+    </style>
+    <app-header-layout>
+      <app-header slot="header" fixed>
+        <app-toolbar>
+          <div main-title>Chrome Operations Status Dashboard</div>
+        </app-toolbar>
+      </app-header>
+      <div>
+        <tree-status></tree-status>
+      </div>
+    </app-header-layout>
+  </template>
+  <script>
+    (function() {
+      'use strict';
+
+      class ChopsdashApp extends Polymer.Element {
+        static get is() { return 'chopsdash-app'; }
+      }
+      customElements.define(ChopsdashApp.is, ChopsdashApp);
+    })();
+  </script>
+  </dom-module>
