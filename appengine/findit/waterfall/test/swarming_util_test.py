@@ -1279,3 +1279,9 @@ class SwarmingUtilTest(wf_testcase.WaterfallTestCase):
     tryjob = MockTryJob()
     swarming_util.AssignWarmCacheHost(tryjob, cache_name, self.http_client)
     self.assertEqual(2, len(tryjob.dimensions))
+
+  def testDimensionsToQueryString(self):
+    self.assertEqual(
+        swarming_util._DimensionsToQueryString({'bot_id':'slave1'}),
+        swarming_util._DimensionsToQueryString(['bot_id:slave1'])
+    )
