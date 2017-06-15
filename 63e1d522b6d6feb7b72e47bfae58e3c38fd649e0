@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "0fbe8968_d9ea61dd",
+        "filename": "appengine/predator/analysis/test/keyword_extractor_test.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1136109
+      },
+      "writtenOn": "2017-06-15T23:40:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cd805e85_915ac478",
+      "range": {
+        "startLine": 23,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 33
+      },
+      "revId": "63e1d522b6d6feb7b72e47bfae58e3c38fd649e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e0ff0a31_27904883",
         "filename": "appengine/predator/backend/handlers/update_inverted_index.py",
         "patchSetId": 12
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "eaf33142_c3ac3ab7",
+        "filename": "appengine/predator/backend/handlers/update_inverted_index.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1136109
+      },
+      "writtenOn": "2017-06-15T23:40:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e0ff0a31_27904883",
+      "range": {
+        "startLine": 68,
+        "startChar": 14,
+        "endLine": 68,
+        "endChar": 31
+      },
+      "revId": "63e1d522b6d6feb7b72e47bfae58e3c38fd649e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "df51cb1e_42a39a6b",
         "filename": "appengine/predator/backend/handlers/update_inverted_index.py",
         "patchSetId": 12
@@ -68,6 +116,30 @@
       "revId": "63e1d522b6d6feb7b72e47bfae58e3c38fd649e0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0a0b8043_2a870c09",
+        "filename": "appengine/predator/backend/handlers/update_inverted_index.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1136109
+      },
+      "writtenOn": "2017-06-15T23:40:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "df51cb1e_42a39a6b",
+      "range": {
+        "startLine": 70,
+        "startChar": 0,
+        "endLine": 73,
+        "endChar": 58
+      },
+      "revId": "63e1d522b6d6feb7b72e47bfae58e3c38fd649e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
