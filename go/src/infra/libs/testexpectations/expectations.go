@@ -106,15 +106,41 @@ func (fs *FileSet) UpdateExpectation(es *ExpectationStatement) error {
 	// Find all files that mention es.TestName already
 	// Naive: just replace any existing rules. This won't work in practice.
 	for _, file := range fs.Files {
+		// Add es to NeverFixTests
+		if file.Path == LayoutTestExpectations["NeverFixTests"] && es.Expects("WontFix") {
+			// TODO: Add es to file.
+			//file.Add(es)
+			file.Expectations = append(file.Expectations, es)
+			continue
+		}
+
 		for _, exp := range file.Expectations {
 			// TODO: deal with directories in addition to exact matches.
+
 			if exp.TestName == es.TestName {
+				if es.Expects("WontFix") && file.Path != LayoutTestExpectations["NeverFixTests"] {
+					// TODO: remove exp from file, since it's a WontFix and this file isn't NeverFixTests.
+					file.Expectations = append(file.Expectations[:exp.LineNumber], file.Expectations[exp.LineNumber+1:]...)
+					//file.Remove(exp)
+					continue
+				}
+				// Else this simply updates the modifiers and/or expectations.
 				exp.Expectations = es.Expectations
 				exp.Modifiers = es.Modifiers
 				exp.Bugs = es.Bugs
 			}
 		}
 	}
+
+	return fs.CheckInvariants()
+}
+
+func (fs *FileSet) CheckInvariants() error {
+	// This could get really complicated.
+	// Invariants:
+	// - A particular full test name should only appear in one file.
+	// - An expectation of WontFix needs to go into NeverFixTests, and any
+	//   previous expectation for that test should be removed from the previous location.
 
 	return nil
 }
@@ -126,7 +152,7 @@ func (fs *FileSet) ToCL() map[string]string {
 		for _, s := range file.Expectations {
 			// Only include files with modified lines in the CL.
 			// TODO(seanmccullough): Consider using explicity dirty bits.
-			if s.String() != s.Original {
+			if s.String() != s.Original && len(s.Original)-len(s.String()) > 1 {
 				ret[file.Path] = file.String()
 			}
 		}
