@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a0b8602e_072d5666",
+        "filename": "appengine/predator/analysis/uma_sampling_profiler_data.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1002120
+      },
+      "writtenOn": "2017-06-15T21:11:53Z",
+      "side": 1,
+      "message": "This is unused.",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 31
+      },
+      "revId": "167a3564beb2d62b9b8ee431c715ce68dea82c73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "95646401_f57b54cf",
+        "filename": "appengine/predator/analysis/uma_sampling_profiler_data.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1002120
+      },
+      "writtenOn": "2017-06-15T21:11:53Z",
+      "side": 1,
+      "message": "We probably should call these something like \u0027before\u0027 and \u0027after\u0027 to more accurately reflect the data. In the case of dev releases, there will be multiple versions between the first and second, so in the regression case the first will not necessarily be the last good version and the second will not necessarily be the first bad version. Also, it doesn\u0027t make as much sense to refer to versions for improvements as \u0027good\u0027 and \u0027bad\u0027 (and they would be swapped anyway).",
+      "range": {
+        "startLine": 99,
+        "startChar": 16,
+        "endLine": 99,
+        "endChar": 36
+      },
+      "revId": "167a3564beb2d62b9b8ee431c715ce68dea82c73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5b8c3368_58204c6d",
+        "filename": "appengine/predator/analysis/uma_sampling_profiler_data.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1002120
+      },
+      "writtenOn": "2017-06-15T21:11:53Z",
+      "side": 1,
+      "message": "We should add the identifier for the subtree here as well. I just updated the input format doc to specify this.",
+      "range": {
+        "startLine": 120,
+        "startChar": 0,
+        "endLine": 120,
+        "endChar": 24
+      },
+      "revId": "167a3564beb2d62b9b8ee431c715ce68dea82c73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b5802bf7_4867a437",
+        "filename": "appengine/predator/analysis/uma_sampling_profiler_data.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1002120
+      },
+      "writtenOn": "2017-06-15T21:11:53Z",
+      "side": 1,
+      "message": "I think we may need to handle the signature somewhat differently for the sampling profiler data than for the other predator users.\n\nAs far as I can tell, signature is currently used for Crash and Clusterfuzz for four purposes:\n\n1. a human-readable summary of the crash\n2. information to identify a \"primary\" stack\n3. information to filter \"uninteresting\" frames\n4. information to use for blacklisting some stacks\n\nWe don\u0027t need (2) since our stacks will be taken together as a representation of a single call tree.\n\n(1) and (4) can probably best be served by using the name of the subtree root function.\n\n(3) probably should be done by using the subtree_root_depth. Just using the function name can lead to wrong results if the same function appears multiple times in the stack.\n\nI\u0027m not sure of the best approach here -- maybe use the subtree root function name as the signature and handle (2) and (4) separately?",
+      "range": {
+        "startLine": 129,
+        "startChar": 0,
+        "endLine": 129,
+        "endChar": 22
+      },
+      "revId": "167a3564beb2d62b9b8ee431c715ce68dea82c73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
