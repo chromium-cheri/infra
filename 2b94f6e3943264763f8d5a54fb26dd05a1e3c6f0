@@ -212,6 +212,30 @@
       "revId": "2b94f6e3943264763f8d5a54fb26dd05a1e3c6f0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ee0de61b_ca023f87",
+        "filename": "appengine/predator/analysis/stacktrace.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1002120
+      },
+      "writtenOn": "2017-06-15T20:44:48Z",
+      "side": 1,
+      "message": "The path from the sampling profiler is normalized only to the root of the chromium repository -- we don\u0027t know anything about dep paths and their repo urls. We can\u0027t easily compute this either since we don\u0027t have access to chromium source in the processing pipeline. So I think we\u0027ll need to adapt Predator\u0027s parsing to compute this information.\n\nAlso, if it\u0027s necessary to provide information encoded in the build directory path we can do that separately, since we have to parse the path as well.",
+      "parentUuid": "6cf28e68_10ac9656",
+      "range": {
+        "startLine": 69,
+        "startChar": 4,
+        "endLine": 69,
+        "endChar": 17
+      },
+      "revId": "2b94f6e3943264763f8d5a54fb26dd05a1e3c6f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
