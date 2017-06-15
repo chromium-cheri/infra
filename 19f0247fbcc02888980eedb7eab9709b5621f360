@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d7c45a40_02148f7c",
+        "filename": "appengine/findit/waterfall/test/swarming_util_test.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 1286,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-06-15T19:01:54Z",
+      "side": 1,
+      "message": "It seems there\u0027s an unlikely chance that this test can pass if both formats are broken in the same way. How about a hard-coded expected output that each of these can be compared to separately?",
+      "range": {
+        "startLine": 1286,
+        "startChar": 22,
+        "endLine": 1286,
+        "endChar": 46
+      },
+      "revId": "19f0247fbcc02888980eedb7eab9709b5621f360",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2d7868ba_83cbcca2",
+        "filename": "appengine/findit/waterfall/test/swarming_util_test.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 1287,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-06-15T19:01:54Z",
+      "side": 1,
+      "message": "move this to the previous line",
+      "range": {
+        "startLine": 1287,
+        "startChar": 4,
+        "endLine": 1287,
+        "endChar": 5
+      },
+      "revId": "19f0247fbcc02888980eedb7eab9709b5621f360",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
