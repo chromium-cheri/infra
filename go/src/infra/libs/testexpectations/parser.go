@@ -57,6 +57,16 @@ func (e *ExpectationStatement) String() string {
 	return strings.Trim(ret, " ")
 }
 
+func (e *ExpectationStatement) Expects(s string) bool {
+	for _, ex := range e.Expectations {
+		if ex == s {
+			return true
+		}
+	}
+
+	return false
+}
+
 type token int
 
 // Constants for internal token types.
