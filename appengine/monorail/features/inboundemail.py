@@ -173,8 +173,9 @@ class InboundEmail(webapp2.RequestHandler):
 
     # If the email is an alert, switch to the alert handling path.
     if is_alert:
+        trooper = _GetTrooperEmail()
         self.ProcessAlert(cnxn, project, project_addr, from_addr, author_addr,
-            author_id, subject, body, incident_id)
+            author_id, subject, body, incident_id, owner=trooper)
         return None
 
     # This email is a response to an email about a comment.
@@ -187,7 +188,7 @@ class InboundEmail(webapp2.RequestHandler):
 
   def ProcessAlert(
       self, cnxn, project, project_addr, from_addr, author_addr,
-      author_id, subject, body, incident_id):
+      author_id, subject, body, incident_id, owner=None):
     """Examine an an alert issue email and create an issue based on the email.
 
     Args:
@@ -213,19 +214,22 @@ class InboundEmail(webapp2.RequestHandler):
     """
     # Make sure the email address is whitelisted.
     if not from_addr.endswith(settings.alert_whitelisted_suffixes):
-        logging.info('Unauthorized %s tried to send alert to %s',
+      logging.info('Unauthorized %s tried to send alert to %s',
                      from_addr, project_addr)
-        return None
+      return None
 
     # Create the actual issue from the email data.
     # TODO(zhangtiff): Set labels, components, etc based on email content.
     cc_ids = []
-    status = 'new'
-    owner = None
-    labels = ['Infra-Troopers', 'Restrict-View-Google']
+    status = 'Assigned'
+
+    labels = ['Infra-Troopers-Alerts', 'Restrict-View-Google', 'Priority-2']
     field_values = []
     component_ids = []
     body = 'Filed by %s on behalf of %s\n\n%s' % (author_addr, from_addr, body)
+
+    if owner:
+      owner = self.services.user.LookupUserID(cnxn, owner, autocreate=True)
 
     if incident_id:
       incident_label = 'Incident-Id-' + incident_id
@@ -325,6 +329,20 @@ class InboundEmail(webapp2.RequestHandler):
     uia.Parse(cnxn, project.project_name, author_id, lines, self.services,
               strip_quoted_lines=True)
     uia.Run(cnxn, self.services, allow_edit=allow_edit)
+
+
+def _GetTrooperEmail():
+  # TODO(zhangtiff): Replace this with a Stubby call to Oncallator.
+  trooper_url = 'https://build.chromium.org/p/chromium/current_trooper.txt'
+
+  # Trooper response format: primary_trooper,secondary_trooper
+  resp = urllib.urlopen(trooper_url)
+
+  if resp.getcode() == 200:
+    # TODO(zhangtiff): Map this to a @chromium.org account.
+    return resp.read().split(',')[0] + '@google.com'
+
+  return None
 
 
 def _MakeErrorMessageReplyTask(
