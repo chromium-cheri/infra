@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d9dd864e_39db9daf",
+        "filename": "go/src/infra/libs/eventupload/eventupload.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1174915
+      },
+      "writtenOn": "2017-06-15T02:06:00Z",
+      "side": 1,
+      "message": "This \"option\" pattern is cool and useful, but it also has some drawbacks, such as:\n\n* It can be harder to read/understand.\n* The types which implement the option func do not show up in a single place in the generated GoDoc, so it\u0027s hard to know what is a valid value to pass in.\n* The options squat on the \"varargs real estate\"; if there\u0027s something you later want to use varargs for in NewBatchUploader, and your use case doesn\u0027t match your option type (e.g. you want to pass in a variable number of arguments that are not of type \"func(*BatchUploader) error\") then you would be out of luck because that vararg spot is taken.\n\nNone of these are deal-breakers but there is a simpler alternative: make your optional parameters exported fields on BatchUploader, and document that they must be set before calling a Start method. This Start method can be responsible for launching the goroutine that is currently launched on line 188. Now there is an obvious objection here, which is that users of this code may ignore the documentation and mistakenly try to set these optional fields after they call Start.  Taking the options as parameters to NewBatchUploader (your existing implementation) avoids this possibility. However, it is common in Go code to allow such situations to occur and rely on users \"doing the right thing\" (i.e. following the documentation) if it simplifies the API. I think that switching to the exported fields approach would be a net win here. Note: the \"option\" pattern was heavily used in the bigquery library, but we largely removed it in favour of the approach I am suggesting here. \n\nSo, I suggest that you:\n\n* remove SetTickc and CounterMetric, and instead have exported fields in BatchUploader called \"TickC\" (which you basically already have) and \"UploadMetricName\". Document that they must be set before Start is called to have any effect.\n* Move the latter half of NewBatchUploader (and the implementations from CounterMetric and SetTickc) into a method called Start.",
+      "range": {
+        "startLine": 172,
+        "startChar": 60,
+        "endLine": 172,
+        "endChar": 97
+      },
+      "revId": "acb9e4d0e77befaa2b0b193f000758a53ed0c64c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
