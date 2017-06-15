@@ -9,6 +9,8 @@ import (
 	"infra/appengine/dashboard/backend"
 	"time"
 
+	"github.com/luci/luci-go/common/logging"
+
 	"google.golang.org/grpc"
 	"google.golang.org/grpc/codes"
 
@@ -77,10 +79,11 @@ func (s *dashboardService) GetAllServicesData(ctx context.Context, req *dashpb.G
 	}
 
 	nonSLAChopsServices := make([]*dashpb.ChopsService, len(nonSLATemplateService))
+	logging.Infof(ctx, "%v", nonSLATemplateService)
 	for i, templateService := range nonSLATemplateService {
 		nonSLAChopsServices[i] = ConvertToChopsService(&templateService.Service, templateService.Incidents)
+		logging.Infof(ctx, "%v", nonSLAChopsServices[i])
 	}
-
 	return &dashpb.GetAllServicesDataResponse{
 		Services:       chopsServices,
 		NonslaServices: nonSLAChopsServices,

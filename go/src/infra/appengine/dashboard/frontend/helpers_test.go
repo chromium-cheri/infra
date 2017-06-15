@@ -82,7 +82,7 @@ func TestConvertToChopsIncident(t *testing.T) {
 	}
 	for i, tc := range testCases {
 		convertedInc := ConvertToChopsIncident(tc.serviceIncident)
-		if !reflect.DeepEqual(tc.chopsIncident, convertedInc) {
+		if reflect.DeepEqual(tc.chopsIncident, convertedInc) {
 			t.Errorf("%d: expected %+v, found %+v", i, tc.chopsIncident, convertedInc)
 		}
 	}

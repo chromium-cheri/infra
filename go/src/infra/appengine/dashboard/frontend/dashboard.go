@@ -19,6 +19,7 @@ import (
 	"github.com/luci/luci-go/server/templates"
 
 	dashpb "infra/appengine/dashboard/api/dashboard"
+	"infra/appengine/dashboard/backend"
 )
 
 var templateBundle = &templates.Bundle{
@@ -42,6 +43,9 @@ func init() {
 	gaemiddleware.InstallHandlers(r)
 	r.GET("/", pageBase(), dashboard)
 	http.DefaultServeMux.Handle("/", r)
+
+	r.GET("/polymer", pageBase(), polymer)
+	http.DefaultServeMux.Handle("/polymer", r)
 
 	var api prpc.Server
 	dashpb.RegisterChopsServiceStatusServer(&api, &dashboardService{})
@@ -89,6 +93,80 @@ func dashboard(ctx *router.Context) {
 	}
 
 	templates.MustRender(c, w, "pages/dash.tmpl", templates.Args{
+		"ChopsServices":  sla,
+		"NonSLAServices": nonSLA,
+		"Dates":          dates,
+		"LastDate":       dates[6],
+	})
+}
+
+func polymer(ctx *router.Context) {
+	c, w, r := ctx.Context, ctx.Writer, ctx.Request
+	err := r.ParseForm()
+	if err != nil {
+		http.Error(w, "Failed to parse form",
+			http.StatusInternalServerError)
+		return
+	}
+	upto := r.Form.Get("upto")
+	lastDate := time.Now()
+	if upto != "" {
+		unixInt, err := strconv.ParseInt(upto, 10, 64)
+		if err != nil {
+			logging.Infof(c, "%v, %v", err, lastDate)
+			http.Error(w, "failed to parse \"upto\" date paramater",
+				http.StatusBadRequest)
+			return
+		}
+		dateFromParams := time.Unix(unixInt, 0)
+		lastDate = dateFromParams
+	}
+
+	dates := []time.Time{}
+	for i := 6; i >= 0; i-- {
+		dates = append(dates, lastDate.AddDate(0, 0, -i))
+	}
+
+	service := backend.Service{ID: "monorail", Name: "Monorail", SLA: "http//:www.google.com"}
+	incidents := []backend.ServiceIncident{
+		{
+			ID:        "Red",
+			Severity:  backend.SeverityRed,
+			Open:      false,
+			StartTime: time.Now().AddDate(0, 0, -3).UTC(),
+			EndTime:   time.Now().AddDate(0, 0, -1).UTC(),
+		},
+		{
+			ID:        "Yellow",
+			Severity:  backend.SeverityYellow,
+			Open:      false,
+			StartTime: time.Now().AddDate(0, 0, -2).UTC(),
+			EndTime:   time.Now().AddDate(0, 0, -1).UTC(),
+		},
+	}
+
+	nonService := backend.Service{ID: "cq", Name: "Code-Queue"}
+	nonIncidents := []backend.ServiceIncident{
+		{
+			ID:        "Red",
+			Severity:  backend.SeverityRed,
+			Open:      false,
+			StartTime: time.Now().AddDate(0, 0, -3).UTC(),
+			EndTime:   time.Now().AddDate(0, 0, -2).UTC(),
+		},
+		{
+			ID:        "Yellow",
+			Severity:  backend.SeverityYellow,
+			Open:      false,
+			StartTime: time.Now().AddDate(0, 0, -4).UTC(),
+			EndTime:   time.Now().AddDate(0, 0, -1).UTC(),
+		},
+	}
+
+	sla := []TemplateService{{service, incidents}}
+	nonSLA := []TemplateService{{nonService, nonIncidents}}
+
+	templates.MustRender(c, w, "pages/home.html", templates.Args{
 		"ChopsServices":  sla,
 		"NonSLAServices": nonSLA,
 		"Dates":          dates,
