@@ -9,6 +9,7 @@ import (
 	"infra/appengine/dashboard/backend"
 	"time"
 
+	"github.com/luci/luci-go/common/logging"
 	"google.golang.org/grpc"
 	"google.golang.org/grpc/codes"
 
@@ -59,6 +60,7 @@ func (s *dashboardService) UpdateOpenIncidents(ctx context.Context, req *dashpb.
 
 func (s *dashboardService) GetAllServicesData(ctx context.Context, req *dashpb.GetAllServicesDataRequest) (*dashpb.GetAllServicesDataResponse, error) {
 	// Parse UptoTime field
+	logging.Infof(ctx, "%v", req)
 	var lastDate time.Time
 	if req.UptoTime == 0 {
 		lastDate = time.Now()
@@ -66,6 +68,7 @@ func (s *dashboardService) GetAllServicesData(ctx context.Context, req *dashpb.G
 		lastDate = time.Unix(req.UptoTime, 0)
 	}
 	firstDate := lastDate.AddDate(0, 0, -6)
+	logging.Infof(ctx, "%v", req.UptoTime)
 
 	slaTemplateService, nonSLATemplateService, err := createServicesPageData(ctx, firstDate, lastDate)
 	if err != nil {
@@ -80,7 +83,7 @@ func (s *dashboardService) GetAllServicesData(ctx context.Context, req *dashpb.G
 	for i, templateService := range nonSLATemplateService {
 		nonSLAChopsServices[i] = ConvertToChopsService(&templateService.Service, templateService.Incidents)
 	}
-
+	logging.Infof(ctx, "%v", nonSLAChopsServices)
 	return &dashpb.GetAllServicesDataResponse{
 		Services:       chopsServices,
 		NonslaServices: nonSLAChopsServices,
