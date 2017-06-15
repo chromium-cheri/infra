@@ -22,6 +22,30 @@
       "revId": "a33d8fb53c99c1be90942648de408ffa704cb5fb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "33fccc9d_c412b4ca",
+        "filename": "appengine/predator/analysis/test/chrome_crash_data_test.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1213290
+      },
+      "writtenOn": "2017-06-15T19:21:02Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "0d5539f9_b01d9ccc",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 43
+      },
+      "revId": "a33d8fb53c99c1be90942648de408ffa704cb5fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
