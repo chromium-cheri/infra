@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c24f724f_71d8d5db",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/elements/som-test-expectations/som-edit-expectation-form.html",
+        "patchSetId": 3
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2017-06-15T21:58:04Z",
+      "side": 1,
+      "message": "Looks like .test-name is declared multiple times? Merge with below.",
+      "range": {
+        "startLine": 33,
+        "startChar": 6,
+        "endLine": 33,
+        "endChar": 18
+      },
+      "revId": "e68be04736bfb87d5894745b2fb515ed15581916",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "007514cf_11dd992a",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/elements/som-test-expectations/som-edit-expectation-form.html",
+        "patchSetId": 3
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2017-06-15T21:58:04Z",
+      "side": 1,
+      "message": "See comment above on line 33.",
+      "range": {
+        "startLine": 57,
+        "startChar": 6,
+        "endLine": 57,
+        "endChar": 18
+      },
+      "revId": "e68be04736bfb87d5894745b2fb515ed15581916",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "22657956_2ffcc8be",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/elements/som-test-expectations/som-edit-expectation-form.html",
+        "patchSetId": 3
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2017-06-15T21:58:04Z",
+      "side": 1,
+      "message": "This link is missing the http:// part, so it just goes to Sheriff-o-Matic.",
+      "range": {
+        "startLine": 95,
+        "startChar": 20,
+        "endLine": 95,
+        "endChar": 27
+      },
+      "revId": "e68be04736bfb87d5894745b2fb515ed15581916",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "22c89fe3_424f5b8b",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/elements/som-test-expectations/som-edit-expectation-form.html",
+        "patchSetId": 3
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2017-06-15T21:58:04Z",
+      "side": 1,
+      "message": "_blank?",
+      "range": {
+        "startLine": 95,
+        "startChar": 37,
+        "endLine": 95,
+        "endChar": 41
+      },
+      "revId": "e68be04736bfb87d5894745b2fb515ed15581916",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5b72945e_2b24db0d",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/elements/som-test-expectations/som-test-expectations.html",
+        "patchSetId": 3
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2017-06-15T21:58:04Z",
+      "side": 1,
+      "message": "Huh, it looks like for some reason the modal option for paper-dialog makes it so that clicking on the area outside the modal doesn\u0027t close it. Perhaps change to with-backdrop? (Unless only being able to close with \"Cancel\" is preferred)",
+      "range": {
+        "startLine": 68,
+        "startChar": 34,
+        "endLine": 68,
+        "endChar": 39
+      },
+      "revId": "e68be04736bfb87d5894745b2fb515ed15581916",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
