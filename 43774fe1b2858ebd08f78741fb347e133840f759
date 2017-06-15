@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "49b9d61c_36ac0d85",
+        "filename": "appengine/monorail/features/filterrules_helpers.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1004426
+      },
+      "writtenOn": "2017-06-15T05:43:56Z",
+      "side": 1,
+      "message": "Consistency note: would it be a good idea to prefix all filter-rule generated fields with \u0027derived_\u0027? As it stands, the names issues.warnings and issues.errors suggest a property of the issue, without their filter-rule origin.",
+      "range": {
+        "startLine": 177,
+        "startChar": 8,
+        "endLine": 177,
+        "endChar": 14
+      },
+      "revId": "43774fe1b2858ebd08f78741fb347e133840f759",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
