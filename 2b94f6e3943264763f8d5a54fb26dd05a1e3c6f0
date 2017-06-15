@@ -188,6 +188,30 @@
       "revId": "2b94f6e3943264763f8d5a54fb26dd05a1e3c6f0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6cf28e68_10ac9656",
+        "filename": "appengine/predator/analysis/stacktrace.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1136109
+      },
+      "writtenOn": "2017-06-15T18:43:45Z",
+      "side": 1,
+      "message": "The raw_file_path means the raw path before we normalize it to ``file_path`` which is relative to the repo root path. An example: c:\\b\\c\\b\\win64_pgo\\src\\third_party\\angle\\src\\libangle\\renderer\\d3d\\d3d11\\clear11.cpp\n\n\nFor example, in clusterfuzz, it sometimes contains some information that can be used by ``ProjectClassifier`` like:\nhttps___googleplex-android.googlesource.com_a_platform_manifest.git/\ngoogleplex-android/\n\nWhich can help us determine whether the crash is an android-os crash or a chromium crash.\nSo if UMA sampling profiler data don\u0027t have those kind of information, we don\u0027t need this ``raw_file_path`` field. \n-----------------------------------------------------\n\nMike, predator gets the dep_path and repo_url from parsing the ``raw_file_path``(absolute path), if the path is already normalized, we won\u0027t be able to parse ``dep_path`` and ``repo_url`` from the normalized path. \n\nIf you have already done parsing the dependencies, you can just send ``dep_path`` and ``repo_url`` of every frame as well as the ``dependencies`` and ``dependency_rolls`` for the whole stacktrace, so predator don\u0027t need to parse the dependency anymore.\n\nClusterfuzz also send the ``dependencies`` and ``dependency_rolls``:\nhttps://docs.google.com/a/google.com/document/d/1fDhJ2suyTsCLXukJwNDqtTAx_hK0hjHrOuUFFR_jDtE/edit?usp\u003dsharing#heading\u003dh.lm05yfpzr5eu",
+      "parentUuid": "2b8c1dad_8ffc0f0b",
+      "range": {
+        "startLine": 69,
+        "startChar": 4,
+        "endLine": 69,
+        "endChar": 17
+      },
+      "revId": "2b94f6e3943264763f8d5a54fb26dd05a1e3c6f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
