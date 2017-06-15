@@ -48,6 +48,29 @@
     },
     {
       "key": {
+        "uuid": "793962f7_ba1eb56a",
+        "filename": "recipes/recipes/third_party_packages.resources/git_patches/0001-exec_cmd-self-resolution-and-relative-pathing.patch",
+        "patchSetId": 4
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-06-15T01:18:50Z",
+      "side": 1,
+      "message": "This is a clone of the current patch for the upstream-able code:\n\nhttps://github.com/danjacques/git/tree/runtime-prefix",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 70
+      },
+      "revId": "cef2ff5c65dc6636010e4fe2ce8077984497fb7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1b3eb3ed_b940920a",
         "filename": "recipes/recipes/third_party_packages.resources/git_patches/0002-Infra-specific-extensions.patch",
         "patchSetId": 4
