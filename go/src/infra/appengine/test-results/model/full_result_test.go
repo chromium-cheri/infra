@@ -59,6 +59,10 @@ func TestFullResult(t *testing.T) {
 				"Q": 11,
 			},
 			ChromiumRev: &chromiumrev,
+			TestLocations: &map[string]TestLocation{
+				"Foo.Bar": {
+				},
+			},
 		}
 
 		Convey("FullTestLeaf", func() {
