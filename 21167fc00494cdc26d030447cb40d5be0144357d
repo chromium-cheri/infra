@@ -46,6 +46,76 @@
       "revId": "21167fc00494cdc26d030447cb40d5be0144357d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "463816e3_c58f52bf",
+        "filename": "appengine/predator/analysis/uma_sampling_profiler_parser.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1136109
+      },
+      "writtenOn": "2017-06-15T20:48:51Z",
+      "side": 1,
+      "message": "Makes sense, about the `` StacktraceParser.FilterStackBuffer``, it should have been removed but somehow was forgotten. I am fine with removing the StacktraceParser interface.",
+      "parentUuid": "2b891c54_c7c13c26",
+      "range": {
+        "startLine": 12,
+        "startChar": 32,
+        "endLine": 12,
+        "endChar": 48
+      },
+      "revId": "21167fc00494cdc26d030447cb40d5be0144357d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b6c89705_3fd5759c",
+        "filename": "appengine/predator/analysis/uma_sampling_profiler_parser.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1136109
+      },
+      "writtenOn": "2017-06-15T20:48:51Z",
+      "side": 1,
+      "message": "For other parsers, the ``_ParseFrame`` part is a static method in StackFrame instead of a method in a parser, please make the code consistent.",
+      "range": {
+        "startLine": 51,
+        "startChar": 6,
+        "endLine": 51,
+        "endChar": 17
+      },
+      "revId": "21167fc00494cdc26d030447cb40d5be0144357d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9fbe8fa7_b71b404f",
+        "filename": "appengine/predator/analysis/uma_sampling_profiler_parser.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1136109
+      },
+      "writtenOn": "2017-06-15T20:48:51Z",
+      "side": 1,
+      "message": "raw_file_path should contain the dep_path, so as to parse the repo_url.\n\nOne alternative is letting UMA send us ``dep_path`` and ``repo_url``, so predator doesn\u0027t need to parse the ``raw_file_path`` anymore.",
+      "range": {
+        "startLine": 65,
+        "startChar": 4,
+        "endLine": 65,
+        "endChar": 17
+      },
+      "revId": "21167fc00494cdc26d030447cb40d5be0144357d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
