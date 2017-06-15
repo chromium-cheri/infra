@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0d5539f9_b01d9ccc",
+        "filename": "appengine/predator/analysis/test/chrome_crash_data_test.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1002120
+      },
+      "writtenOn": "2017-06-15T16:40:16Z",
+      "side": 0,
+      "message": "These are no longer needed.",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 43
+      },
+      "revId": "a33d8fb53c99c1be90942648de408ffa704cb5fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

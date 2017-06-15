@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "df7bd4a5_b63887c3",
+        "filename": "appengine/predator/analysis/chrome_crash_data.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1002120
+      },
+      "writtenOn": "2017-06-15T16:40:16Z",
+      "side": 1,
+      "message": "These members are no longer needed.",
+      "range": {
+        "startLine": 103,
+        "startChar": 0,
+        "endLine": 105,
+        "endChar": 37
+      },
+      "revId": "14bd188a23ea426b4a6961b2d970d203a3c24d97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "82b48150_effbedb4",
+        "filename": "appengine/predator/analysis/test/dependency_data_test.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1002120
+      },
+      "writtenOn": "2017-06-15T16:40:16Z",
+      "side": 1,
+      "message": "GetDependencies (and below)",
+      "range": {
+        "startLine": 42,
+        "startChar": 15,
+        "endLine": 42,
+        "endChar": 27
+      },
+      "revId": "14bd188a23ea426b4a6961b2d970d203a3c24d97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ed0cab97_ff9cc01a",
+        "filename": "appengine/predator/analysis/test/dependency_data_test.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1002120
+      },
+      "writtenOn": "2017-06-15T16:40:16Z",
+      "side": 1,
+      "message": "GetDependencyRolls (and below)",
+      "range": {
+        "startLine": 69,
+        "startChar": 20,
+        "endLine": 69,
+        "endChar": 36
+      },
+      "revId": "14bd188a23ea426b4a6961b2d970d203a3c24d97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
