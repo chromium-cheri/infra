@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6b49f5b8_b0b4bd80",
+        "filename": "appengine/findit/gae_libs/test/token_test.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-06-16T20:34:53Z",
+      "side": 1,
+      "message": "Can we add a test where ValidateAuthToken returns True? It would be very helpful for reference.",
+      "revId": "baf0ee4050e66ab26b3fed5532e373f877e7656c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "98b33001_fb102c53",
+        "filename": "appengine/findit/gae_libs/test/token_test.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-06-16T20:34:53Z",
+      "side": 1,
+      "message": "This would fail even if the token wasn\u0027t expired because of the length difference. So the test doesn\u0027t make sure that the expiration is the actual cause of the failure.",
+      "revId": "baf0ee4050e66ab26b3fed5532e373f877e7656c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
