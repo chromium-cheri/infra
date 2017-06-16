@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "268c360f_8697e721",
+        "filename": "go/src/infra/libs/testexpectations/parser.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2017-06-16T20:04:29Z",
+      "side": 1,
+      "message": "Move space after instead of before.",
+      "range": {
+        "startLine": 35,
+        "startChar": 51,
+        "endLine": 35,
+        "endChar": 52
+      },
+      "revId": "85a51205dadf5963515cbe9a879f5ecab07b7b5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
