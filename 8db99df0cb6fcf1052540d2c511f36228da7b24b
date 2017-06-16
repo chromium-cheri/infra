@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "121e0a60_c947ab29",
+        "filename": "go/src/infra/libs/eventupload/eventupload.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1174915
+      },
+      "writtenOn": "2017-06-16T00:39:03Z",
+      "side": 1,
+      "message": "You might want to give an example of what this might contain, so it\u0027s clear that it is the complete metric name (including all of the slash-separated components).",
+      "revId": "8db99df0cb6fcf1052540d2c511f36228da7b24b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8ba79032_1e6b9892",
+        "filename": "go/src/infra/libs/eventupload/eventupload.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1174915
+      },
+      "writtenOn": "2017-06-16T00:39:03Z",
+      "side": 1,
+      "message": "The user of this code doesn\u0027t need to know about the goroutine stuff.\n\nJust \"Start prepares the BatchUploader for use. It must be called before Stage.\"  would suffice, in conjunction with the following for NewBatchUploader:\n\n\"NewBatchUploader constructs a new BatchUploader, which may be optionally be further configured by setting its exported fields before calling Start. Its Close method should be called when it is no longer needed.\"\n\nOne other thing: you could actually simplify this further by starting the goroutine on the first call to Stage (i.e. rename \"Start\" to \"start\" and call if in stage after mu.Lock() and after checking whether some state indicates that start had not already been called (e.g. add a \"started\" bool, or initialize stopc in \"start\" instead of \"NewBatchUploader\" and check whether it is nil.  You would need the NewBatchUploader comment to read, in part, \"by setting its exported fields before the first call to Stage.\"\n\nI\u0027m OK with submitting this as-is, though, to save further effort.",
+      "revId": "8db99df0cb6fcf1052540d2c511f36228da7b24b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "675e1736_e6a87dc2",
+        "filename": "go/src/infra/libs/eventupload/eventupload.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1174915
+      },
+      "writtenOn": "2017-06-16T00:39:03Z",
+      "side": 1,
+      "message": "Hmm, BatchUloader is responsible for calling Stop on the Ticker that is created here. So, you need to store the a pointer to the ticker itself, not just store its channel in bu.TickC.  Then if that pointer is non-nil in BatchUploader.Close, you call Stop on it.",
+      "range": {
+        "startLine": 155,
+        "startChar": 18,
+        "endLine": 155,
+        "endChar": 27
+      },
+      "revId": "8db99df0cb6fcf1052540d2c511f36228da7b24b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "69f5448d_e32554a9",
+        "filename": "go/src/infra/libs/eventupload/eventupload_test.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1174915
+      },
+      "writtenOn": "2017-06-16T00:39:03Z",
+      "side": 1,
+      "message": "The reason that I use channels for this kind of thing, rather than taking a Ticker as a parameter, is because (a) the code using it (here, BatchUploader) doesn\u0027t need access to the whole Ticker, just the ticks on the channel, and (b) it is more convenient in tests to deal with channels than Tickers; it\u0027s easy to get them to behave exactly as you want (e.g. send a tick after some other event happens, rather than on a schedule).  Here, you can create a \"neverTickC\" as simply \"make(chan time.Time)\" and never send on it. If you want, add a comment pointing out that you never send on this channel.  If not for the fact that you are providing a default ticker when TickC is nil, you would just use nil for this, and it\u0027s perfectly legal to attempt to receive on a nil channel -- it will just block forever.  Note also that by not creating a Ticker here, you don\u0027t need to worry about calling Stop on it.",
+      "revId": "8db99df0cb6fcf1052540d2c511f36228da7b24b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
