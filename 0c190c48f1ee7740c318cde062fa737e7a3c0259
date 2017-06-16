@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "89dd023b_4ac01f88",
+        "filename": "appengine/findit/waterfall/swarming_util.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 762,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-06-16T16:44:04Z",
+      "side": 1,
+      "message": "nit: How about _GetBotWithFewestNamedCaches, or something more specific? Also, what is a \"named cache\"?",
+      "range": {
+        "startLine": 762,
+        "startChar": 4,
+        "endLine": 762,
+        "endChar": 17
+      },
+      "revId": "0c190c48f1ee7740c318cde062fa737e7a3c0259",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9a8cdc6e_b209879e",
+        "filename": "appengine/findit/waterfall/swarming_util.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 780,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-06-16T16:44:04Z",
+      "side": 1,
+      "message": "nit: Not sure if this saves anything but it looks like this can be done with a lambda?",
+      "range": {
+        "startLine": 779,
+        "startChar": 26,
+        "endLine": 780,
+        "endChar": 49
+      },
+      "revId": "0c190c48f1ee7740c318cde062fa737e7a3c0259",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "115483ba_8a2b0a33",
+        "filename": "appengine/findit/waterfall/swarming_util.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 790,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-06-16T16:44:04Z",
+      "side": 1,
+      "message": "what\u0027s 1000? can this be moved to a constant?",
+      "range": {
+        "startLine": 790,
+        "startChar": 25,
+        "endLine": 790,
+        "endChar": 29
+      },
+      "revId": "0c190c48f1ee7740c318cde062fa737e7a3c0259",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3c4c175f_3e2d77f1",
+        "filename": "appengine/findit/waterfall/swarming_util.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 834,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-06-16T16:44:04Z",
+      "side": 1,
+      "message": "how about \u0027id: %s\u0027 % selected_bot? same as below",
+      "range": {
+        "startLine": 834,
+        "startChar": 31,
+        "endLine": 834,
+        "endChar": 51
+      },
+      "revId": "0c190c48f1ee7740c318cde062fa737e7a3c0259",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "16d17eb3_0f30444d",
+        "filename": "appengine/findit/waterfall/test/swarming_util_test.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 1193,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-06-16T16:44:04Z",
+      "side": 1,
+      "message": "nit: too many spaces",
+      "range": {
+        "startLine": 1193,
+        "startChar": 19,
+        "endLine": 1193,
+        "endChar": 20
+      },
+      "revId": "0c190c48f1ee7740c318cde062fa737e7a3c0259",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "757d91e1_56511e88",
+        "filename": "appengine/findit/waterfall/test/swarming_util_test.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 1346,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-06-16T16:44:04Z",
+      "side": 1,
+      "message": "do you not want a space in here?",
+      "range": {
+        "startLine": 1346,
+        "startChar": 22,
+        "endLine": 1346,
+        "endChar": 29
+      },
+      "revId": "0c190c48f1ee7740c318cde062fa737e7a3c0259",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
