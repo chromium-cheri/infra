@@ -1,0 +1,29 @@
+<link rel="import" href="/bower_components/polymer/polymer.html">
+
+<dom-module id="incident-icons">
+  <template>
+    <style></style>
+    <link rel="stylesheet" type="text/css" href="/static/icons.css">
+    <span class="circle-container">
+      <i class="red circle"></i>
+    </span>
+  </template>
+  <script>
+    (function() {
+    'use strict';
+
+    class IncidentIcons extends Polymer.Element {
+      static get is() {return 'incident-icons'; }
+
+      static get properties() {
+        return {
+          incidents: {
+            type: Array,
+          },
+        }
+      }
+    }
+    customElements.define(IncidentIcons.is, IncidentIcons);
+    })();
+  </script>
+</dom-module>
