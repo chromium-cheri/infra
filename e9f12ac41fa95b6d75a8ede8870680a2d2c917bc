@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c162df5e_092f1c93",
+        "filename": "appengine/findit/waterfall/flake/recursive_flake_try_job_pipeline.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 462,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-06-16T17:14:48Z",
+      "side": 1,
+      "message": "This looks like it can be shared with recursive_flake_pipeline. Can you please add a todo here and reference bug 734114?",
+      "revId": "e9f12ac41fa95b6d75a8ede8870680a2d2c917bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8fa626b3_260cf008",
+        "filename": "appengine/findit/waterfall/flake/test/recursive_flake_pipeline_test.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-06-16T17:14:48Z",
+      "side": 1,
+      "message": "should these be moved to swarming_util_test instead?",
+      "range": {
+        "startLine": 94,
+        "startChar": 2,
+        "endLine": 102,
+        "endChar": 66
+      },
+      "revId": "e9f12ac41fa95b6d75a8ede8870680a2d2c917bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
