@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "c77540e8_88172264",
+        "filename": "appengine/findit/waterfall/flake/test/initialize_flake_pipeline_test.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-06-16T17:00:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1ebeb6c5_f2f62514",
+      "revId": "0191253cb1c00bd4052fc44e8cc4bf767fa01056",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9287e887_66bf816f",
         "filename": "appengine/findit/waterfall/flake/test/initialize_flake_pipeline_test.py",
         "patchSetId": 2
@@ -42,6 +60,30 @@
     },
     {
       "key": {
+        "uuid": "3814f9d4_633f6557",
+        "filename": "appengine/findit/waterfall/flake/test/initialize_flake_pipeline_test.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-06-16T17:00:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9287e887_66bf816f",
+      "range": {
+        "startLine": 105,
+        "startChar": 46,
+        "endLine": 105,
+        "endChar": 48
+      },
+      "revId": "0191253cb1c00bd4052fc44e8cc4bf767fa01056",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a29e7a09_81727e6f",
         "filename": "appengine/findit/waterfall/flake/test/initialize_flake_pipeline_test.py",
         "patchSetId": 2
@@ -56,6 +98,24 @@
       "revId": "0191253cb1c00bd4052fc44e8cc4bf767fa01056",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "14b8a625_f786a37e",
+        "filename": "appengine/findit/waterfall/flake/test/initialize_flake_pipeline_test.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-06-16T17:00:40Z",
+      "side": 1,
+      "message": "I thought a truthy assert here was more pythonic, but I can change it.",
+      "parentUuid": "a29e7a09_81727e6f",
+      "revId": "0191253cb1c00bd4052fc44e8cc4bf767fa01056",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
