@@ -22,6 +22,30 @@
       "revId": "80c49d55d828a98849846d161b08fa67c2213f7c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "29288efe_090fb2c6",
+        "filename": "appengine/predator/analysis/uma_sampling_profiler_data.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1213290
+      },
+      "writtenOn": "2017-06-16T20:38:20Z",
+      "side": 1,
+      "message": "I ran gpylint and it looks like there\u0027s a few more unused imports so I got rid of them too.",
+      "parentUuid": "8d0f526d_0e2462ce",
+      "range": {
+        "startLine": 6,
+        "startChar": 0,
+        "endLine": 6,
+        "endChar": 11
+      },
+      "revId": "80c49d55d828a98849846d161b08fa67c2213f7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
