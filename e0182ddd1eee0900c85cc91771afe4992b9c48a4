@@ -16,6 +16,24 @@
       "revId": "e0182ddd1eee0900c85cc91771afe4992b9c48a4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3d6c4211_07dd465d",
+        "filename": "appengine/predator/index.yaml",
+        "patchSetId": 2
+      },
+      "lineNbr": 360,
+      "author": {
+        "id": 1136109
+      },
+      "writtenOn": "2017-06-16T22:36:53Z",
+      "side": 1,
+      "message": "It is created by hand, since I decide it\u0027s not worth writing a script for it, but later if there will be more and more index like these to be added, I will add a script at that time.",
+      "parentUuid": "ef54f8a2_8beca331",
+      "revId": "e0182ddd1eee0900c85cc91771afe4992b9c48a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
