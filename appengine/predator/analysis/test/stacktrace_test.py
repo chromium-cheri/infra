@@ -21,9 +21,9 @@ class ProfilerStackFrameTest(AnalysisTestCase):
   def testParseFrameWithMissingFields(self):
     """Tests parsing a frame with the optional fields missing."""
     frame_dict = {
-        'difference': 0.01,
-        'log_change_factor': -8.1,
-        'responsible': False,
+        "difference": 0.01,
+        "log_change_factor": -8.1,
+        "responsible": False,
         # other fields are absent e.g. filename
     }
     deps = {'chrome/': Dependency('chrome/', 'https://repo', '1')}
@@ -45,14 +45,14 @@ class ProfilerStackFrameTest(AnalysisTestCase):
   def testParseFrame(self):
     """Tests successfully parsing a stacktrace with one frame."""
     frame_dict = {
-        'difference': 0.01,
-        'log_change_factor': -8.1,
-        'responsible': False,
-        'filename': 'chrome/app/chrome_exe_main_win.cc',
-        'function_name': 'wWinMain',
-        'function_start_line': 484,
-        'callee_lines': [{'line': 490, 'sample_fraction': 0.9},
-                         {'line': 511, 'sample_fraction': 0.1}]
+        "difference": 0.01,
+        "log_change_factor": -8.1,
+        "responsible": False,
+        "filename": "chrome/app/chrome_exe_main_win.cc",
+        "function_name": "wWinMain",
+        "function_start_line": 484,
+        "callee_lines": [{"line": 490, "sample_fraction": 0.9},
+                         {"line": 511, "sample_fraction": 0.1}]
 
     }
     deps = {'chrome/': Dependency('chrome/', 'https://repo', '1')}
