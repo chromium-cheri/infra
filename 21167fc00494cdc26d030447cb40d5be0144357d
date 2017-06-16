@@ -188,6 +188,30 @@
       "revId": "21167fc00494cdc26d030447cb40d5be0144357d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7d1091b9_892858f8",
+        "filename": "appengine/predator/analysis/uma_sampling_profiler_parser.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1136109
+      },
+      "writtenOn": "2017-06-16T18:03:15Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "ff8058d9_aea9a927",
+      "range": {
+        "startLine": 65,
+        "startChar": 4,
+        "endLine": 65,
+        "endChar": 17
+      },
+      "revId": "21167fc00494cdc26d030447cb40d5be0144357d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
