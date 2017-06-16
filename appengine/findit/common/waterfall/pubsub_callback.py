@@ -4,6 +4,7 @@
 
 import json
 
+from gae_libs import token
 from waterfall import waterfall_config
 
 
@@ -14,10 +15,8 @@ _DUMMY_TRY_JOB_TOPIC = 'projects/findit-for-me/topics/jobs'
 _DUMMY_SWARMING_TOPIC = 'projects/findit-for-me/topics/swarm'
 
 
-def GetVerificationToken():  # pragma: no cover
-  return waterfall_config.GetTryJobSettings().get(
-      'pubsub_token', _DUMMY_VERIFICATION_TOKEN)
-
+def GetVerificationToken(key_name, user_id, action_id):  # pragma: no cover
+  return token.GenerateAuthToken(key_name, user_id, action_id=action_id)
 
 def GetTryJobTopic():  # pragma: no cover
   return waterfall_config.GetTryJobSettings().get(
@@ -29,17 +28,21 @@ def GetSwarmingTopic():  # pragma: no cover
       'pubsub_swarming_topic', _DUMMY_SWARMING_TOPIC)
 
 
-def MakeTryJobPubsubCallback():  # pragma: no cover
+def MakeTryJobPubsubCallback(user_id):  # pragma: no cover
   """Creates callback for buildbucket to notify us of status changes."""
-  user_data = json.dumps({'Message-Type': 'BuildbucketStatusChange'})
+  user_data = json.dumps({'Message-Type': 'BuildbucketStatusChange',
+                          'User-Id': user_id})
   return {'topic': GetTryJobTopic(),
-          'auth_token': GetVerificationToken(),
+          'auth_token': GetVerificationToken(
+              'try_job_pubsub', 'try_job', user_id),
           'user_data': user_data}
 
 
-def MakeSwarmingPubsubCallback():  # pragma: no cover
+def MakeSwarmingPubsubCallback(user_id):  # pragma: no cover
   """Creates callback for swarming to notify us of status changes."""
-  user_data = json.dumps({'Message-Type': 'SwarmingTaskStatusChange'})
+  user_data = json.dumps({'Message-Type': 'SwarmingTaskStatusChange',
+                          'User-Id': user_id})
   return {'topic': GetSwarmingTopic(),
-          'auth_token': GetVerificationToken(),
+          'auth_token': GetVerificationToken(
+              'swarming_pubsub', 'swarming', user_id),
           'user_data': user_data}

@@ -4,7 +4,7 @@
 
 import calendar
 from datetime import datetime
-from datetime import time
+from datetime import time as time
 from datetime import timedelta
 
 
