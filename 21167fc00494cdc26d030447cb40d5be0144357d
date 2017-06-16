@@ -73,6 +73,30 @@
     },
     {
       "key": {
+        "uuid": "b766c755_4c0a8751",
+        "filename": "appengine/predator/analysis/uma_sampling_profiler_parser.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1213290
+      },
+      "writtenOn": "2017-06-16T01:05:58Z",
+      "side": 1,
+      "message": "I\u0027ve opened a bug report for this (https://bugs.chromium.org/p/chromium/issues/detail?id\u003d733854). I\u0027ve left it unassigned for now but once I get some time I\u0027ll assign it to myself and remove the interface (assuming no one else decides to in the meantime).",
+      "parentUuid": "463816e3_c58f52bf",
+      "range": {
+        "startLine": 12,
+        "startChar": 32,
+        "endLine": 12,
+        "endChar": 48
+      },
+      "revId": "21167fc00494cdc26d030447cb40d5be0144357d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b6c89705_3fd5759c",
         "filename": "appengine/predator/analysis/uma_sampling_profiler_parser.py",
         "patchSetId": 1
@@ -96,6 +120,30 @@
     },
     {
       "key": {
+        "uuid": "4e584372_6aa6e6a2",
+        "filename": "appengine/predator/analysis/uma_sampling_profiler_parser.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1213290
+      },
+      "writtenOn": "2017-06-16T01:05:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b6c89705_3fd5759c",
+      "range": {
+        "startLine": 51,
+        "startChar": 6,
+        "endLine": 51,
+        "endChar": 17
+      },
+      "revId": "21167fc00494cdc26d030447cb40d5be0144357d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9fbe8fa7_b71b404f",
         "filename": "appengine/predator/analysis/uma_sampling_profiler_parser.py",
         "patchSetId": 1
@@ -116,6 +164,30 @@
       "revId": "21167fc00494cdc26d030447cb40d5be0144357d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ff8058d9_aea9a927",
+        "filename": "appengine/predator/analysis/uma_sampling_profiler_parser.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1213290
+      },
+      "writtenOn": "2017-06-16T01:05:58Z",
+      "side": 1,
+      "message": "As I understand from the conversation on CL 534955, the raw_file_path will contain the dep_path, so we can parse it as you say. Also from that conversation it seems like UMA cannot easily send us the dep_path or repo_url, so we should continue to compute it on our end as we do.\n\nIf I\u0027ve misunderstood please let me know but for now I\u0027m going to mark this as resolved.",
+      "parentUuid": "9fbe8fa7_b71b404f",
+      "range": {
+        "startLine": 65,
+        "startChar": 4,
+        "endLine": 65,
+        "endChar": 17
+      },
+      "revId": "21167fc00494cdc26d030447cb40d5be0144357d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
