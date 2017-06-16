@@ -12,6 +12,8 @@ import (
 	"io/ioutil"
 	"log"
 	"os"
+	"strconv"
+	"time"
 
 	"cloud.google.com/go/bigquery"
 	"github.com/golang/protobuf/proto"
@@ -53,7 +55,20 @@ func tableDef(s string) *pb.TableDef {
 func updateFromTableDef(ctx context.Context, ts tableStore, td *pb.TableDef) error {
 	_, err := ts.getTableMetadata(ctx, td.DatasetId, td.TableId)
 	if errNotFound(err) {
-		err = ts.createTable(ctx, td.DatasetId, td.TableId)
+		var options []bigquery.CreateTableOption
+		if td.PartitionExpirationSeconds != 0 {
+			var d time.Duration
+			if td.PartitionExpirationSeconds != -1 {
+				i := int(td.PartitionExpirationSeconds)
+				s := strconv.Itoa(i) + "s"
+				d, err = time.ParseDuration(s)
+				if err != nil {
+					return err
+				}
+			}
+			options = append(options, bigquery.TimePartitioning{Expiration: d})
+		}
+		err = ts.createTable(ctx, td.DatasetId, td.TableId, options...)
 		if err != nil {
 			return err
 		}
