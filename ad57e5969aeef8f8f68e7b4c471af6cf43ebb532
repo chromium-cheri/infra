@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "e9045e13_d4e59cbc",
+        "filename": "appengine/findit/common/waterfall/buildbucket_client.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-06-16T17:28:51Z",
+      "side": 1,
+      "message": "I changed the parameter name, not sure if that\u0027s what you meant.",
+      "parentUuid": "5ffa28ab_a9a2c490",
+      "range": {
+        "startLine": 66,
+        "startChar": 33,
+        "endLine": 66,
+        "endChar": 47
+      },
+      "revId": "ad57e5969aeef8f8f68e7b4c471af6cf43ebb532",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2dbc62aa_986eb565",
         "filename": "appengine/findit/common/waterfall/buildbucket_client.py",
         "patchSetId": 4
@@ -96,6 +120,30 @@
     },
     {
       "key": {
+        "uuid": "e4291d24_634f57ad",
+        "filename": "appengine/findit/common/waterfall/buildbucket_client.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-06-16T17:28:51Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "44679e7b_d05d0eba",
+      "range": {
+        "startLine": 170,
+        "startChar": 55,
+        "endLine": 170,
+        "endChar": 74
+      },
+      "revId": "ad57e5969aeef8f8f68e7b4c471af6cf43ebb532",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c1f7c1ff_9a37f47f",
         "filename": "appengine/findit/common/waterfall/pubsub_callback.py",
         "patchSetId": 4
@@ -107,6 +155,30 @@
       "writtenOn": "2017-06-16T07:18:55Z",
       "side": 1,
       "message": "Can we just inline the function call the token.GenreateAuthToken ?",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 72
+      },
+      "revId": "ad57e5969aeef8f8f68e7b4c471af6cf43ebb532",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e76a9482_6dc86cca",
+        "filename": "appengine/findit/common/waterfall/pubsub_callback.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-06-16T17:28:51Z",
+      "side": 1,
+      "message": "I\u0027m not sure I understand this comment...",
+      "parentUuid": "c1f7c1ff_9a37f47f",
       "range": {
         "startLine": 18,
         "startChar": 0,
@@ -142,6 +214,30 @@
     },
     {
       "key": {
+        "uuid": "88fe3fbb_5890cf89",
+        "filename": "appengine/findit/common/waterfall/pubsub_callback.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-06-16T17:28:51Z",
+      "side": 1,
+      "message": "I have a separate CL https://chromium-review.googlesource.com/c/534598/ to add unittests",
+      "parentUuid": "a15923d6_830e6c7b",
+      "range": {
+        "startLine": 31,
+        "startChar": 42,
+        "endLine": 31,
+        "endChar": 62
+      },
+      "revId": "ad57e5969aeef8f8f68e7b4c471af6cf43ebb532",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3c4a2e81_68bb874a",
         "filename": "appengine/findit/common/waterfall/pubsub_callback.py",
         "patchSetId": 4
@@ -153,6 +249,30 @@
       "writtenOn": "2017-06-16T07:18:55Z",
       "side": 1,
       "message": "Same here.",
+      "range": {
+        "startLine": 41,
+        "startChar": 46,
+        "endLine": 41,
+        "endChar": 64
+      },
+      "revId": "ad57e5969aeef8f8f68e7b4c471af6cf43ebb532",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "406bf13f_46db4b31",
+        "filename": "appengine/findit/common/waterfall/pubsub_callback.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-06-16T17:28:51Z",
+      "side": 1,
+      "message": "This too",
+      "parentUuid": "3c4a2e81_68bb874a",
       "range": {
         "startLine": 41,
         "startChar": 46,
@@ -188,6 +308,30 @@
     },
     {
       "key": {
+        "uuid": "2a6c195a_c2196c16",
+        "filename": "appengine/findit/gae_libs/token.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-06-16T17:28:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a1c71c5c_61b27b01",
+      "range": {
+        "startLine": 18,
+        "startChar": 1,
+        "endLine": 19,
+        "endChar": 16
+      },
+      "revId": "ad57e5969aeef8f8f68e7b4c471af6cf43ebb532",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "52109573_f700fb92",
         "filename": "appengine/findit/gae_libs/token.py",
         "patchSetId": 4
@@ -208,6 +352,30 @@
       "revId": "ad57e5969aeef8f8f68e7b4c471af6cf43ebb532",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "949b9dfe_0fa78299",
+        "filename": "appengine/findit/gae_libs/token.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-06-16T17:28:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "52109573_f700fb92",
+      "range": {
+        "startLine": 52,
+        "startChar": 29,
+        "endLine": 52,
+        "endChar": 33
+      },
+      "revId": "ad57e5969aeef8f8f68e7b4c471af6cf43ebb532",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -251,6 +419,24 @@
     },
     {
       "key": {
+        "uuid": "ebca6a90_d25a3c80",
+        "filename": "appengine/findit/gae_libs/token.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-06-16T17:28:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c7a3e7ec_8f6ccb07",
+      "revId": "ad57e5969aeef8f8f68e7b4c471af6cf43ebb532",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "76415a44_149b79cb",
         "filename": "appengine/findit/handlers/swarming_push.py",
         "patchSetId": 4
@@ -271,6 +457,30 @@
       "revId": "ad57e5969aeef8f8f68e7b4c471af6cf43ebb532",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "43fed800_41f03626",
+        "filename": "appengine/findit/handlers/swarming_push.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-06-16T17:28:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "76415a44_149b79cb",
+      "range": {
+        "startLine": 40,
+        "startChar": 11,
+        "endLine": 40,
+        "endChar": 19
+      },
+      "revId": "ad57e5969aeef8f8f68e7b4c471af6cf43ebb532",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -297,6 +507,30 @@
     },
     {
       "key": {
+        "uuid": "142e473e_d056175a",
+        "filename": "appengine/findit/libs/time_util.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-06-16T17:28:51Z",
+      "side": 1,
+      "message": "Sorry, didn\u0027t noticed that function. Done.",
+      "parentUuid": "a25539e1_7dd1406f",
+      "range": {
+        "startLine": 126,
+        "startChar": 4,
+        "endLine": 126,
+        "endChar": 16
+      },
+      "revId": "ad57e5969aeef8f8f68e7b4c471af6cf43ebb532",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6059b558_b5d8c4d9",
         "filename": "appengine/findit/libs/time_util.py",
         "patchSetId": 4
@@ -311,6 +545,24 @@
       "revId": "ad57e5969aeef8f8f68e7b4c471af6cf43ebb532",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4e3cc4d7_a5d8f3ba",
+        "filename": "appengine/findit/libs/time_util.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-06-16T17:28:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6059b558_b5d8c4d9",
+      "revId": "ad57e5969aeef8f8f68e7b4c471af6cf43ebb532",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
