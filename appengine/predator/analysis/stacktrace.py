@@ -94,7 +94,6 @@ class ProfilerStackFrame(namedtuple('ProfilerStackFrame',
     if index is None:
       raise TypeError('The index must be an int')
 
-    callee_lines = tuple(callee_lines) if callee_lines else None
     return super(cls, ProfilerStackFrame).__new__(
         cls, int(index), difference, log_change_factor, responsible, dep_path,
         function, file_path, raw_file_path, repo_url, function_start_line,
@@ -129,7 +128,6 @@ class ProfilerStackFrame(namedtuple('ProfilerStackFrame',
       dep_path = None
       normalized_file_path = None
       repo_url = None
-
     function_name = frame_dict.get('function_name')
     function_start_line = frame_dict.get('function_start_line')
     callee_lines = frame_dict.get('callee_lines')
@@ -137,6 +135,7 @@ class ProfilerStackFrame(namedtuple('ProfilerStackFrame',
       callee_lines = [CalleeLine(callee_line_dict['line'],
                                  callee_line_dict['sample_fraction'])
                       for callee_line_dict in callee_lines]
+      callee_lines = tuple(callee_lines)
 
     frame_object = ProfilerStackFrame(index, difference, log_change_factor,
                                       responsible, dep_path, function_name,
@@ -146,6 +145,7 @@ class ProfilerStackFrame(namedtuple('ProfilerStackFrame',
     language_type = LanguageType.JAVA if is_java else LanguageType.CPP
 
     return frame_object, language_type
+
 
 
 class StackFrame(namedtuple('StackFrame',
