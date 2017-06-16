@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6f4eaefe_1085a522",
+        "filename": "infra/services/bugdroid/__main__.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2017-06-16T15:38:32Z",
+      "side": 1,
+      "message": "Importing the whole lib and also importing a specific object from the lib is kinda weird. I know you didn\u0027t actually change that, but maybe consolidate it anyway.",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 49
+      },
+      "revId": "2ac63abd6c4f1c25d261f55832ea7c1a4ed481b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
