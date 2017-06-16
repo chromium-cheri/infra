@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "21723d36_81fbeba0",
+        "filename": "appengine/findit/waterfall/test/trigger_base_swarming_task_pipeline_test.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-06-16T17:04:42Z",
+      "side": 1,
+      "message": "nit: 2 more spaces before this line",
+      "revId": "b15f77e4965dcda1f504f02a19820d2512dace33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "63d749ab_38975280",
+        "filename": "appengine/findit/waterfall/test/trigger_base_swarming_task_pipeline_test.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-06-16T17:04:42Z",
+      "side": 1,
+      "message": "how about use @mock.patch here?\n\n@mock.patch.object(pipeline, \u0027_GetSwarmingTask\u0027)\ndef testNeedSwarmingTaskWhenOneExistsButForceSpecified(self, mocked_fn):\n  ...\n  swarming_task \u003d WfSwarmingTask.Create(...)\n  swarming_task.stuffs\n\n  mocked_fn.return_value \u003d swarming_task\n  self.assertTrue(TriggerSwarmingTaskPipeline()._NeedANewSwarmingTask(force\u003dTrue))",
+      "range": {
+        "startLine": 55,
+        "startChar": 4,
+        "endLine": 56,
+        "endChar": 55
+      },
+      "revId": "b15f77e4965dcda1f504f02a19820d2512dace33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
