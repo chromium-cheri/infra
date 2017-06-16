@@ -45,6 +45,139 @@
       "revId": "dc96a639f18cc99cf86b3395723c880058f3b521",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "24cc52c4_c413b331",
+        "filename": "appengine/findit/common/waterfall/pubsub_callback.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-06-16T18:49:48Z",
+      "side": 1,
+      "message": "Yep, go ahead and remove these.",
+      "parentUuid": "f5705299_88606a45",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 61
+      },
+      "revId": "dc96a639f18cc99cf86b3395723c880058f3b521",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f1d1c89b_269f4142",
+        "filename": "appengine/findit/common/waterfall/pubsub_callback.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-06-16T18:49:48Z",
+      "side": 1,
+      "message": "As discussed, rename user_id to notification_id or something similar everywhere.",
+      "range": {
+        "startLine": 31,
+        "startChar": 29,
+        "endLine": 31,
+        "endChar": 36
+      },
+      "revId": "dc96a639f18cc99cf86b3395723c880058f3b521",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7520b9e7_25a41a3a",
+        "filename": "appengine/findit/handlers/swarming_push.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-06-16T18:49:48Z",
+      "side": 1,
+      "message": "User/Notification",
+      "range": {
+        "startLine": 45,
+        "startChar": 35,
+        "endLine": 45,
+        "endChar": 43
+      },
+      "revId": "dc96a639f18cc99cf86b3395723c880058f3b521",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9f555730_e882c7ca",
+        "filename": "appengine/findit/handlers/try_job_push.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-06-16T18:49:48Z",
+      "side": 1,
+      "message": "This should be User-Id (or Notification-Id if it has been renamed)",
+      "range": {
+        "startLine": 48,
+        "startChar": 35,
+        "endLine": 48,
+        "endChar": 47
+      },
+      "revId": "dc96a639f18cc99cf86b3395723c880058f3b521",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fe3a6ab8_0c8e3a0a",
+        "filename": "appengine/findit/libs/test/time_util_test.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-06-16T18:49:48Z",
+      "side": 1,
+      "message": "Why is this import added if nothing else changes in the file?",
+      "revId": "dc96a639f18cc99cf86b3395723c880058f3b521",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3ef622cb_37d01ebf",
+        "filename": "appengine/findit/libs/time_util.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-06-16T18:49:48Z",
+      "side": 1,
+      "message": "Why is this necessary?",
+      "range": {
+        "startLine": 7,
+        "startChar": 25,
+        "endLine": 7,
+        "endChar": 33
+      },
+      "revId": "dc96a639f18cc99cf86b3395723c880058f3b521",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
