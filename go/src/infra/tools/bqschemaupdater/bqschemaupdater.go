@@ -12,6 +12,7 @@ import (
 	"io/ioutil"
 	"log"
 	"os"
+	"time"
 
 	"cloud.google.com/go/bigquery"
 	"github.com/golang/protobuf/proto"
@@ -53,7 +54,15 @@ func tableDef(s string) *pb.TableDef {
 func updateFromTableDef(ctx context.Context, ts tableStore, td *pb.TableDef) error {
 	_, err := ts.getTableMetadata(ctx, td.DatasetId, td.TableId)
 	if errNotFound(err) {
-		err = ts.createTable(ctx, td.DatasetId, td.TableId)
+		var option bigquery.CreateTableOption
+		if td.PartitionExpiration != "" {
+			d, err := time.ParseDuration(td.PartitionExpiration)
+			if err != nil {
+				return err
+			}
+			option = bigquery.TimePartitioning{Expiration: d}
+		}
+		err = ts.createTable(ctx, td.DatasetId, td.TableId, option)
 		if err != nil {
 			return err
 		}

@@ -8,6 +8,7 @@ message TableDef {
   string name = 3;
   string description = 4;
   repeated FieldSchema fields = 5;
+  string partition_expiration = 6;
 }
 
 enum Type {
