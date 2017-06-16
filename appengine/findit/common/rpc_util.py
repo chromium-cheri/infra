@@ -18,7 +18,7 @@ def DownloadData(url, data, http_client):
   }
 
   status_code, response = http_client.Post(
-      url, json.dumps(data), headers=headers)
+      url, json.dumps(data), headers=headers, timeout_seconds=120)
   if status_code != 200 or not response:
     logging.error('Post request to %s failed' % url)
     return None
