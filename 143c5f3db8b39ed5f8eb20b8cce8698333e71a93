@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5b420c32_1d0aa8b8",
+        "filename": "go/src/infra/appengine/dashboard/frontend/dashboard.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1167775
+      },
+      "writtenOn": "2017-06-16T00:35:10Z",
+      "side": 1,
+      "message": "Creating temporary /polymer page for the polymer version of the dashboard.",
+      "revId": "143c5f3db8b39ed5f8eb20b8cce8698333e71a93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "533bf5a7_635fe2ae",
+        "filename": "go/src/infra/appengine/dashboard/frontend/elements/chopsdash-app.html",
+        "patchSetId": 9
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1167775
+      },
+      "writtenOn": "2017-06-16T00:35:10Z",
+      "side": 1,
+      "message": "Implemented here:\nhttps://chromium-review.googlesource.com/c/538136/",
+      "range": {
+        "startLine": 32,
+        "startChar": 8,
+        "endLine": 32,
+        "endChar": 35
+      },
+      "revId": "143c5f3db8b39ed5f8eb20b8cce8698333e71a93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
