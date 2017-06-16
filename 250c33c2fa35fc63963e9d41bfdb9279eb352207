@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "2d577395_c00471dd",
+        "filename": "go/src/infra/appengine/test-results/frontend/testflakiness.go",
+        "patchSetId": 22
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-06-16T14:22:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dabbe37a_0f512dc5",
+      "range": {
+        "startLine": 28,
+        "startChar": 2,
+        "endLine": 28,
+        "endChar": 27
+      },
+      "revId": "250c33c2fa35fc63963e9d41bfdb9279eb352207",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fcc053b8_4a22e112",
         "filename": "go/src/infra/appengine/test-results/frontend/testflakiness.go",
         "patchSetId": 22
@@ -45,6 +69,30 @@
       "revId": "250c33c2fa35fc63963e9d41bfdb9279eb352207",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8fc6769a_98e16483",
+        "filename": "go/src/infra/appengine/test-results/frontend/testflakiness.go",
+        "patchSetId": 22
+      },
+      "lineNbr": 325,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-06-16T14:22:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fcc053b8_4a22e112",
+      "range": {
+        "startLine": 325,
+        "startChar": 18,
+        "endLine": 325,
+        "endChar": 21
+      },
+      "revId": "250c33c2fa35fc63963e9d41bfdb9279eb352207",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "16d0d3ab_bb6bc7be",
+        "filename": "go/src/infra/appengine/test-results/frontend/testflakiness.go",
+        "patchSetId": 22
+      },
+      "lineNbr": 337,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-06-16T14:22:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c47e9243_1f5925eb",
+      "range": {
+        "startLine": 337,
+        "startChar": 57,
+        "endLine": 337,
+        "endChar": 69
+      },
+      "revId": "250c33c2fa35fc63963e9d41bfdb9279eb352207",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "28d68cc3_884aca17",
         "filename": "go/src/infra/appengine/test-results/frontend/testflakiness.go",
         "patchSetId": 22
@@ -91,6 +163,30 @@
       "revId": "250c33c2fa35fc63963e9d41bfdb9279eb352207",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7e8c45c9_f59ae08c",
+        "filename": "go/src/infra/appengine/test-results/frontend/testflakiness.go",
+        "patchSetId": 22
+      },
+      "lineNbr": 343,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-06-16T14:22:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "28d68cc3_884aca17",
+      "range": {
+        "startLine": 343,
+        "startChar": 24,
+        "endLine": 343,
+        "endChar": 45
+      },
+      "revId": "250c33c2fa35fc63963e9d41bfdb9279eb352207",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "6b70cb88_4f080536",
+        "filename": "go/src/infra/appengine/test-results/frontend/testflakiness.go",
+        "patchSetId": 22
+      },
+      "lineNbr": 352,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-06-16T14:22:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b32fb1df_4f501855",
+      "range": {
+        "startLine": 347,
+        "startChar": 1,
+        "endLine": 352,
+        "endChar": 2
+      },
+      "revId": "250c33c2fa35fc63963e9d41bfdb9279eb352207",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cd3fe2a7_b44bfaa9",
         "filename": "go/src/infra/appengine/test-results/frontend/testflakiness.go",
         "patchSetId": 22
@@ -137,6 +257,30 @@
       "revId": "250c33c2fa35fc63963e9d41bfdb9279eb352207",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "259ca2e4_cdcaa6fa",
+        "filename": "go/src/infra/appengine/test-results/frontend/testflakiness.go",
+        "patchSetId": 22
+      },
+      "lineNbr": 353,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-06-16T14:22:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cd3fe2a7_b44bfaa9",
+      "range": {
+        "startLine": 353,
+        "startChar": 1,
+        "endLine": 353,
+        "endChar": 7
+      },
+      "revId": "250c33c2fa35fc63963e9d41bfdb9279eb352207",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -186,6 +330,54 @@
     },
     {
       "key": {
+        "uuid": "be1ea32f_8742008e",
+        "filename": "go/src/infra/appengine/test-results/frontend/testflakiness.go",
+        "patchSetId": 22
+      },
+      "lineNbr": 477,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-06-16T14:22:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5aad01be_d6d27d8c",
+      "range": {
+        "startLine": 477,
+        "startChar": 2,
+        "endLine": 477,
+        "endChar": 27
+      },
+      "revId": "250c33c2fa35fc63963e9d41bfdb9279eb352207",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "94a9d32f_fe210900",
+        "filename": "go/src/infra/appengine/test-results/frontend/testflakiness.go",
+        "patchSetId": 22
+      },
+      "lineNbr": 477,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-06-16T14:22:09Z",
+      "side": 1,
+      "message": "There is only one g.Go, but it is called in a loop, so there will be multiple running processes in parallel. I don\u0027t worry about massively bursting this because AFAIK go will only run as many processes in parallel as there are cores (possibly +1).",
+      "parentUuid": "596ad76f_5ce758c8",
+      "range": {
+        "startLine": 477,
+        "startChar": 2,
+        "endLine": 477,
+        "endChar": 6
+      },
+      "revId": "250c33c2fa35fc63963e9d41bfdb9279eb352207",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "012e5126_868ad98f",
         "filename": "go/src/infra/appengine/test-results/frontend/testflakiness.go",
         "patchSetId": 22
@@ -197,6 +389,30 @@
       "writtenOn": "2017-06-15T15:35:30Z",
       "side": 1,
       "message": "This looks more like an interface than a struct.",
+      "range": {
+        "startLine": 537,
+        "startChar": 26,
+        "endLine": 537,
+        "endChar": 32
+      },
+      "revId": "250c33c2fa35fc63963e9d41bfdb9279eb352207",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "191fb3d5_9ec2f2f3",
+        "filename": "go/src/infra/appengine/test-results/frontend/testflakiness.go",
+        "patchSetId": 22
+      },
+      "lineNbr": 537,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-06-16T14:22:09Z",
+      "side": 1,
+      "message": "You proposed to make it a struct :-). It contains dependency injection entry points for mocking stuff in tests. Do you think I can name it differently to better reflect its purpose?",
+      "parentUuid": "012e5126_868ad98f",
       "range": {
         "startLine": 537,
         "startChar": 26,
