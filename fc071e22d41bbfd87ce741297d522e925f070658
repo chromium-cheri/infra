@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "80da85d1_2a8f6e76",
+        "filename": "go/src/infra/tools/bqschemaupdater/bqschemaupdater.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1174915
+      },
+      "writtenOn": "2017-06-16T02:00:44Z",
+      "side": 1,
+      "message": "this will explode if option is nil.\n\nTo handle this properly, do:\n\nvar options []bigquery.CreateTableOption\n// ...\n  options \u003d append(options, bigquery.TimePartitioning{Expiration: d})\n//...\n\nerr \u003d ts.createTable(ctx, td.DatasetId, td.TableId, options...)",
+      "range": {
+        "startLine": 65,
+        "startChar": 54,
+        "endLine": 65,
+        "endChar": 60
+      },
+      "revId": "fc071e22d41bbfd87ce741297d522e925f070658",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d085e51c_5d38e23e",
+        "filename": "go/src/infra/tools/bqschemaupdater/tabledef/table_def.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1174915
+      },
+      "writtenOn": "2017-06-16T02:00:44Z",
+      "side": 1,
+      "message": "I think we need some comments in here to describe what these fields mean; the rest are fairly self-explanatory, but partition_expiration is not.\n\nIn particular, the format of partition_expiration needs to be specified.  As of this CL, the format it \"whatever Go\u0027s time.ParseDuration function accepts\".  Protos shouldn\u0027t have this kind of language-dependence.  Instead, make this a number, and call it partition_expiration_seconds (or some other time unit if you think it appropriate).",
+      "range": {
+        "startLine": 11,
+        "startChar": 9,
+        "endLine": 11,
+        "endChar": 29
+      },
+      "revId": "fc071e22d41bbfd87ce741297d522e925f070658",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
