@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b7bffe55_b6f1b568",
+        "filename": "infra/services/bugdroid/bugdroid.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2017-06-16T15:40:58Z",
+      "side": 1,
+      "message": "logger ID (i.e. %(name)s)",
+      "range": {
+        "startLine": 40,
+        "startChar": 27,
+        "endLine": 40,
+        "endChar": 36
+      },
+      "revId": "8b89e4a1e4f47f41b6631e2e4a77a2076b43f0cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
