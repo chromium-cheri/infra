@@ -35,7 +35,7 @@ class HttpClientAppengine(RetryHttpClient):
     headers.update(self.authenticator.GetHttpHeadersFor(url))
 
     result = urlfetch.fetch(
-        url, payload=data, method=method, headers=headers, deadline=timeout,
+        url, payload=data, method=method, headers=headers, deadline=180,
         follow_redirects=self.follow_redirects, validate_certificate=True)
 
     if self._ShouldLogError(result.status_code):

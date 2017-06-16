@@ -88,7 +88,7 @@ class RetryHttpClient(object):
 
     return status_code, content
 
-  def Get(self, url, params=None, timeout_seconds=60,
+  def Get(self, url, params=None, timeout_seconds=120,
           max_retries=5, retry_backoff=1.5, headers=None):
     """Sends a GET request to the url with the given parameters and headers.
 
@@ -109,7 +109,7 @@ class RetryHttpClient(object):
         timeout_seconds=timeout_seconds, max_retries=max_retries,
         retry_backoff=retry_backoff, headers=headers)
 
-  def Post(self, url, data, timeout_seconds=60,
+  def Post(self, url, data, timeout_seconds=120,
            max_retries=5, retry_backoff=1.5, headers=None):
     """Sends a POST request to the url with the given parameters and headers.
 

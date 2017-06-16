@@ -73,6 +73,7 @@ class WfAnalysis(BaseBuildModel):
 
     if self.result_status in (
         result_status.FOUND_CORRECT,
+        result_status.PARTIALLY_CORRECT_FOUND,
         result_status.NOT_FOUND_CORRECT,
         result_status.FOUND_CORRECT_DUPLICATE):
       return True
