@@ -46,6 +46,30 @@
       "revId": "3a8e2706d658131370f0438801f6547ef2edde9a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f83ef905_45292ed9",
+        "filename": "go/src/infra/appengine/test-results/frontend/upload.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 321,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2017-06-16T13:33:14Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "84246964_64e4dab8",
+      "range": {
+        "startLine": 321,
+        "startChar": 2,
+        "endLine": 321,
+        "endChar": 34
+      },
+      "revId": "3a8e2706d658131370f0438801f6547ef2edde9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
