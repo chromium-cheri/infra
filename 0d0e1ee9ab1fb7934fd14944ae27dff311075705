@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "967ca037_a20169c2",
+        "filename": "appengine/monorail/schema/alter-table-log.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 1116,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2017-06-16T21:52:47Z",
+      "side": 1,
+      "message": "Good point. Changed, thanks. :D",
+      "parentUuid": "f75f3d27_7a195034",
+      "revId": "0d0e1ee9ab1fb7934fd14944ae27dff311075705",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9fcd62b2_403b84c0",
         "filename": "appengine/monorail/schema/project.sql",
         "patchSetId": 1
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "2ba73c2b_6f2a6400",
+        "filename": "appengine/monorail/schema/project.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2017-06-16T21:52:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9fcd62b2_403b84c0",
+      "revId": "0d0e1ee9ab1fb7934fd14944ae27dff311075705",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e6e85f9c_87efd304",
         "filename": "appengine/monorail/services/user_svc.py",
         "patchSetId": 1
@@ -50,6 +86,24 @@
       "revId": "0d0e1ee9ab1fb7934fd14944ae27dff311075705",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "59cb2ef9_53f61643",
+        "filename": "appengine/monorail/services/user_svc.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 491,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2017-06-16T21:52:47Z",
+      "side": 1,
+      "message": "Fixed. Thanks!",
+      "parentUuid": "e6e85f9c_87efd304",
+      "revId": "0d0e1ee9ab1fb7934fd14944ae27dff311075705",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
