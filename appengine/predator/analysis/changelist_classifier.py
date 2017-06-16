@@ -100,6 +100,7 @@ class ChangelistClassifier(object):
 
     for reverted_revision in reverted_revisions:
       if reverted_revision in revision_to_suspects:
+        print reverted_revision
         del revision_to_suspects[reverted_revision]
 
     return revision_to_suspects.values()
