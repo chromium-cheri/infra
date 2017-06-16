@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8d0f526d_0e2462ce",
+        "filename": "appengine/predator/analysis/uma_sampling_profiler_data.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1002120
+      },
+      "writtenOn": "2017-06-16T20:21:38Z",
+      "side": 1,
+      "message": "nit: no longer needed",
+      "range": {
+        "startLine": 6,
+        "startChar": 0,
+        "endLine": 6,
+        "endChar": 11
+      },
+      "revId": "80c49d55d828a98849846d161b08fa67c2213f7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
