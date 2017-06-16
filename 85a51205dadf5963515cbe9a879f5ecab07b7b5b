@@ -22,6 +22,30 @@
       "revId": "85a51205dadf5963515cbe9a879f5ecab07b7b5b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fa2ecb6e_e0409795",
+        "filename": "go/src/infra/libs/testexpectations/parser.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2017-06-16T21:50:57Z",
+      "side": 1,
+      "message": "Oh I intended that to be .Original (meaning, the .Original field on this struct).  I just removed the . since that makes conveys the same meaning but doesn\u0027t upset they eyes as much when parsing.",
+      "parentUuid": "268c360f_8697e721",
+      "range": {
+        "startLine": 35,
+        "startChar": 51,
+        "endLine": 35,
+        "endChar": 52
+      },
+      "revId": "85a51205dadf5963515cbe9a879f5ecab07b7b5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
