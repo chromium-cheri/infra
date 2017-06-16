@@ -202,6 +202,7 @@ func init() {
 	r.GET("/api/v1/bugqueue/:label/uncached/", protected, som.GetUncachedBugsHandler)
 	r.GET("/api/v1/revrange/:start/:end", basemw, som.GetRevRangeHandler)
 	r.GET("/api/v1/testexpectations", basemw, som.GetLayoutTestsHandler)
+	r.POST("/api/v1/testexpectation", basemw, som.PostLayoutExpectationHandler)
 	r.GET("/logos/:tree", protected, som.GetTreeLogoHandler)
 	r.GET("/alertdiff/:tree", protected, som.GetMiloDiffHandler)
 
