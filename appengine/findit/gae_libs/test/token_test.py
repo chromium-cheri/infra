@@ -25,9 +25,10 @@ class DummyHandler(base_handler.BaseHandler):
 
 
 class TokenTest(testing.AppengineTestCase):
-  app_module = webapp2.WSGIApplication([
-      ('/test-token', DummyHandler),
-  ], debug=True)
+  app_module = webapp2.WSGIApplication(
+      [
+          ('/test-token', DummyHandler),
+      ], debug=True)
 
   @mock.patch('os.urandom')
   def testGenerateRandomHexKey(self, mocked_urandom):
@@ -82,8 +83,10 @@ class TokenTest(testing.AppengineTestCase):
     mocked_GenerateXSRFToken.side_effect = ['token']
     response = self.test_app.get('/test-token?format=json')
     self.assertEqual(200, response.status_int)
-    self.assertEqual({'key': 'value', 'xsrf_token': 'token'},
-                     response.json_body)
+    self.assertEqual({
+        'key': 'value',
+        'xsrf_token': 'token'
+    }, response.json_body)
     mocked_GenerateXSRFToken.assert_not_called()
 
   @mock.patch('gae_libs.token.ValidateXSRFToken')
@@ -99,8 +102,8 @@ class TokenTest(testing.AppengineTestCase):
     mocked_ValidateXSRFToken.side_effect = [False]
     self.test_app.post(
         '/test-token?format=json', {'xsrf_token': 'token'}, status=403)
-    mocked_ValidateXSRFToken.assert_called_once_with(
-        'test@google.com', 'token', 'test')
+    mocked_ValidateXSRFToken.assert_called_once_with('test@google.com', 'token',
+                                                     'test')
 
   @mock.patch('gae_libs.token.ValidateXSRFToken')
   @mock.patch('gae_libs.http.auth_util.GetUserEmail', lambda: 'test@google.com')
@@ -108,6 +111,6 @@ class TokenTest(testing.AppengineTestCase):
     mocked_ValidateXSRFToken.side_effect = [True]
     response = self.test_app.post(
         '/test-token?format=json', {'xsrf_token': 'token'}, status=200)
-    mocked_ValidateXSRFToken.assert_called_once_with(
-        'test@google.com', 'token', 'test')
+    mocked_ValidateXSRFToken.assert_called_once_with('test@google.com', 'token',
+                                                     'test')
     self.assertEqual({'key': 'value'}, response.json_body)

@@ -57,8 +57,11 @@ class SwarmingPush(BaseHandler):
             target = swarming_task.callback_target or (
                 appengine_util.GetTargetNameForModule(
                     constants.WATERFALL_BACKEND))
-            taskqueue.add(method='GET', url=url, target=target,
-                          queue_name=constants.WATERFALL_ANALYSIS_QUEUE)
+            taskqueue.add(
+                method='GET',
+                url=url,
+                target=target,
+                queue_name=constants.WATERFALL_ANALYSIS_QUEUE)
             return {}
           else:
             logging.warning('The swarming task referenced by pubsub does not '

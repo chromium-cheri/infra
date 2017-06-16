@@ -11,7 +11,6 @@ from oauth2client import xsrfutil
 
 from gae_libs.http import auth_util
 
-
 _RANDOM_BYTE_LENGTH = 512
 
 
@@ -45,8 +44,10 @@ def GenerateXSRFToken(user_email, action_id=''):
 def ValidateXSRFToken(user_email, xsrf_token, action_id=''):
   """Returns True if the XSRF token is valid for the given user and action."""
   return xsrfutil.validate_token(
-      SecretKey.GetSecretKey('site'), xsrf_token,
-      user_id=user_email, action_id=action_id)
+      SecretKey.GetSecretKey('site'),
+      xsrf_token,
+      user_id=user_email,
+      action_id=action_id)
 
 
 class AddXSRFToken(object):
@@ -56,6 +57,7 @@ class AddXSRFToken(object):
     self._action_id = action_id
 
   def __call__(self, handler_method):
+
     def AddToken(handler, *args, **kwargs):
       result = handler_method(handler, *args, **kwargs)
       user_email = auth_util.GetUserEmail()
@@ -77,6 +79,7 @@ class VerifyXSRFToken(object):
     self._action_id = action_id
 
   def __call__(self, handler_method):
+
     def VerifyToken(handler, *args, **kwargs):
       user_email = auth_util.GetUserEmail()
       xsrf_token = str(handler.request.get('xsrf_token'))
@@ -86,4 +89,5 @@ class VerifyXSRFToken(object):
             'Invalid XSRF token. Please log in or refresh the page first.',
             return_code=403)
       return handler_method(handler, *args, **kwargs)
+
     return VerifyToken
