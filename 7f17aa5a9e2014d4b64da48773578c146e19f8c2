@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "e7406e17_ce233acf",
+        "filename": "appengine/predator/analysis/stacktrace.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1002120
+      },
+      "writtenOn": "2017-06-16T20:17:48Z",
+      "side": 1,
+      "message": "nit: to preserve empty list/tuple input\n\nif callee_lines is not None:\n  callee_lines \u003d tuple(callee_lines)",
+      "range": {
+        "startLine": 97,
+        "startChar": 0,
+        "endLine": 97,
+        "endChar": 64
+      },
+      "revId": "7f17aa5a9e2014d4b64da48773578c146e19f8c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "90608342_8c6a8df3",
         "filename": "appengine/predator/analysis/test/uma_sampling_profiler_parser_test.py",
         "patchSetId": 7
@@ -46,6 +69,29 @@
       "revId": "7f17aa5a9e2014d4b64da48773578c146e19f8c2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8315ffdb_b6737404",
+        "filename": "appengine/predator/analysis/uma_sampling_profiler_parser.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1002120
+      },
+      "writtenOn": "2017-06-16T20:17:48Z",
+      "side": 1,
+      "message": "nit: comment sentences should use proper capitalization and punctuation. Also, colon after the close paren (\"TODO(cweakliam):\").",
+      "range": {
+        "startLine": 43,
+        "startChar": 0,
+        "endLine": 43,
+        "endChar": 80
+      },
+      "revId": "7f17aa5a9e2014d4b64da48773578c146e19f8c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
