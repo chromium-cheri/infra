@@ -16,6 +16,24 @@
       "revId": "102fa40cb3d96cb0b370738e5bec389ea2daa4a8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "127095ee_4c34d161",
+        "filename": "appengine/predator/scripts/run_predator.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1136109
+      },
+      "writtenOn": "2017-06-16T22:34:29Z",
+      "side": 1,
+      "message": "Not very related, but this cl is to fix bug in run-predator, and this is a one-line change, so I make the change in this one cl.",
+      "parentUuid": "8375d6b0_f3588900",
+      "revId": "102fa40cb3d96cb0b370738e5bec389ea2daa4a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
