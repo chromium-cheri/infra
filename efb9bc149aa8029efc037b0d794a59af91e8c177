@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "54c9bfa4_1bd739a5",
+        "filename": "appengine/predator/analysis/dependency_data.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1136109
+      },
+      "writtenOn": "2017-06-16T20:55:51Z",
+      "side": 1,
+      "message": "nit: 2 lines above.",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 5
+      },
+      "revId": "efb9bc149aa8029efc037b0d794a59af91e8c177",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2b0064a7_7487664b",
+        "filename": "appengine/predator/analysis/dependency_data.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1136109
+      },
+      "writtenOn": "2017-06-16T20:55:51Z",
+      "side": 1,
+      "message": "We shouldn\u0027t cache the result if we are passing ``stacks_list`` to the method.\n\nThere are 2 options:\n1. You can either make stack_list as a property of ``DependencyData`` and cache here. In this case, ``DependencyData`` is the dependency data itself.\n\n2. Or rename ``DependencyData`` to something like ``DependencyAnalyzer``, and cache the ``_dependencies`` and ``_dependency_rolls`` in ``ChromeCrashData``. In this case, ``DependencyAnalyzer`` only analyzes and returns dependency data.",
+      "range": {
+        "startLine": 43,
+        "startChar": 0,
+        "endLine": 44,
+        "endChar": 31
+      },
+      "revId": "efb9bc149aa8029efc037b0d794a59af91e8c177",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b135cf8c_30eb01de",
+        "filename": "appengine/predator/analysis/dependency_data.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1136109
+      },
+      "writtenOn": "2017-06-16T20:55:51Z",
+      "side": 1,
+      "message": "nit: alignment.",
+      "range": {
+        "startLine": 55,
+        "startChar": 4,
+        "endLine": 55,
+        "endChar": 7
+      },
+      "revId": "efb9bc149aa8029efc037b0d794a59af91e8c177",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ac897a58_0a4f9e5b",
+        "filename": "appengine/predator/analysis/dependency_data.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1136109
+      },
+      "writtenOn": "2017-06-16T20:55:51Z",
+      "side": 1,
+      "message": "this should be stack_list? use the same name to avoid confusion.",
+      "range": {
+        "startLine": 58,
+        "startChar": 31,
+        "endLine": 58,
+        "endChar": 41
+      },
+      "revId": "efb9bc149aa8029efc037b0d794a59af91e8c177",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "40ee6006_caecdd95",
+        "filename": "appengine/predator/analysis/dependency_data.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1136109
+      },
+      "writtenOn": "2017-06-16T20:55:51Z",
+      "side": 1,
+      "message": "ditto.",
+      "range": {
+        "startLine": 60,
+        "startChar": 0,
+        "endLine": 61,
+        "endChar": 35
+      },
+      "revId": "efb9bc149aa8029efc037b0d794a59af91e8c177",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a785b437_b09ec297",
+        "filename": "appengine/predator/analysis/dependency_data.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1136109
+      },
+      "writtenOn": "2017-06-16T20:55:51Z",
+      "side": 1,
+      "message": "Change the name to .*RegressionVersion.* ?",
+      "range": {
+        "startLine": 97,
+        "startChar": 9,
+        "endLine": 97,
+        "endChar": 23
+      },
+      "revId": "efb9bc149aa8029efc037b0d794a59af91e8c177",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
