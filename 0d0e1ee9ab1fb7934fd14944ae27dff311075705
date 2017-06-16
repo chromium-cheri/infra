@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f75f3d27_7a195034",
+        "filename": "appengine/monorail/schema/alter-table-log.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 1116,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2017-06-16T20:36:58Z",
+      "side": 1,
+      "message": "For troopers, both the parent and child could be unique.  But, in the long term, we will support multiple child accounts mapping to the same parent.  So, parent_email should just be a KEY, not UNIQUE.",
+      "revId": "0d0e1ee9ab1fb7934fd14944ae27dff311075705",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9fcd62b2_403b84c0",
+        "filename": "appengine/monorail/schema/project.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2017-06-16T20:36:58Z",
+      "side": 1,
+      "message": "Same.",
+      "revId": "0d0e1ee9ab1fb7934fd14944ae27dff311075705",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e6e85f9c_87efd304",
+        "filename": "appengine/monorail/services/user_svc.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 491,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2017-06-16T20:36:58Z",
+      "side": 1,
+      "message": "go/pystyle says first line of docstring should be all one one line.  Let\u0027s delete the specific mentions of @chromium.org and @google.com, because the feature will eventually be used in more ways than that.  Same in two places in the Args and Returns sections.",
+      "revId": "0d0e1ee9ab1fb7934fd14944ae27dff311075705",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
