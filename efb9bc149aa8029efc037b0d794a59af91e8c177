@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "79cb6609_278a3148",
+        "filename": "appengine/predator/analysis/dependency_data.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1213290
+      },
+      "writtenOn": "2017-06-16T22:26:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "54c9bfa4_1bd739a5",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 5
+      },
+      "revId": "efb9bc149aa8029efc037b0d794a59af91e8c177",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2b0064a7_7487664b",
         "filename": "appengine/predator/analysis/dependency_data.py",
         "patchSetId": 4
@@ -45,6 +69,30 @@
       "revId": "efb9bc149aa8029efc037b0d794a59af91e8c177",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b482806e_e92df3f8",
+        "filename": "appengine/predator/analysis/dependency_data.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1213290
+      },
+      "writtenOn": "2017-06-16T22:26:34Z",
+      "side": 1,
+      "message": "I think option 2 will be the most straightforward. I tried to make the stacktrace a property of DependencyData before by passing it to the constructor, but that doesn\u0027t work because in order to pass the stacktrace it first had to be generated, and generating it requires using the DependencyData object (so it had to already be constructed).\n\nUnfortunately, because of how closely coupled these two objects are, all of the solutions for how to separate them seem a little inelegant. But I\u0027m not sure there\u0027s any good way around this, since we need to separate them to prevent significant duplication in UMASamplingProfilerData.",
+      "parentUuid": "2b0064a7_7487664b",
+      "range": {
+        "startLine": 43,
+        "startChar": 0,
+        "endLine": 44,
+        "endChar": 31
+      },
+      "revId": "efb9bc149aa8029efc037b0d794a59af91e8c177",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "dabb68af_ee966591",
+        "filename": "appengine/predator/analysis/dependency_data.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1213290
+      },
+      "writtenOn": "2017-06-16T22:26:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b135cf8c_30eb01de",
+      "range": {
+        "startLine": 55,
+        "startChar": 4,
+        "endLine": 55,
+        "endChar": 7
+      },
+      "revId": "efb9bc149aa8029efc037b0d794a59af91e8c177",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ac897a58_0a4f9e5b",
         "filename": "appengine/predator/analysis/dependency_data.py",
         "patchSetId": 4
@@ -91,6 +163,30 @@
       "revId": "efb9bc149aa8029efc037b0d794a59af91e8c177",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5074dfa8_76f4ad46",
+        "filename": "appengine/predator/analysis/dependency_data.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1213290
+      },
+      "writtenOn": "2017-06-16T22:26:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ac897a58_0a4f9e5b",
+      "range": {
+        "startLine": 58,
+        "startChar": 31,
+        "endLine": 58,
+        "endChar": 41
+      },
+      "revId": "efb9bc149aa8029efc037b0d794a59af91e8c177",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "d6ce9f15_c3b017cd",
+        "filename": "appengine/predator/analysis/dependency_data.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1213290
+      },
+      "writtenOn": "2017-06-16T22:26:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "40ee6006_caecdd95",
+      "range": {
+        "startLine": 60,
+        "startChar": 0,
+        "endLine": 61,
+        "endChar": 35
+      },
+      "revId": "efb9bc149aa8029efc037b0d794a59af91e8c177",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a785b437_b09ec297",
         "filename": "appengine/predator/analysis/dependency_data.py",
         "patchSetId": 4
@@ -137,6 +257,30 @@
       "revId": "efb9bc149aa8029efc037b0d794a59af91e8c177",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "66661305_324a0bd3",
+        "filename": "appengine/predator/analysis/dependency_data.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1213290
+      },
+      "writtenOn": "2017-06-16T22:26:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a785b437_b09ec297",
+      "range": {
+        "startLine": 97,
+        "startChar": 9,
+        "endLine": 97,
+        "endChar": 23
+      },
+      "revId": "efb9bc149aa8029efc037b0d794a59af91e8c177",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
