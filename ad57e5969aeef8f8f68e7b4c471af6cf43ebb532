@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "5ffa28ab_a9a2c490",
+        "filename": "appengine/findit/common/waterfall/buildbucket_client.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-06-16T07:18:55Z",
+      "side": 1,
+      "message": "If possible, pass this as user data or something more general. pipeline id is too specific to be in the API for buildbucket_client.",
+      "range": {
+        "startLine": 66,
+        "startChar": 33,
+        "endLine": 66,
+        "endChar": 47
+      },
+      "revId": "ad57e5969aeef8f8f68e7b4c471af6cf43ebb532",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2dbc62aa_986eb565",
         "filename": "appengine/findit/common/waterfall/buildbucket_client.py",
         "patchSetId": 4
@@ -49,6 +72,145 @@
     },
     {
       "key": {
+        "uuid": "25ce1b80_24263b6c",
+        "filename": "appengine/findit/common/waterfall/buildbucket_client.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-06-16T07:18:55Z",
+      "side": 1,
+      "message": "For periodic_bot_update, use the one Roberto suggested or just have a placeholder for that? If the validation doesn\u0027t pass, just ignore the notification?",
+      "parentUuid": "44679e7b_d05d0eba",
+      "range": {
+        "startLine": 170,
+        "startChar": 55,
+        "endLine": 170,
+        "endChar": 74
+      },
+      "revId": "ad57e5969aeef8f8f68e7b4c471af6cf43ebb532",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c1f7c1ff_9a37f47f",
+        "filename": "appengine/findit/common/waterfall/pubsub_callback.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-06-16T07:18:55Z",
+      "side": 1,
+      "message": "Can we just inline the function call the token.GenreateAuthToken ?",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 72
+      },
+      "revId": "ad57e5969aeef8f8f68e7b4c471af6cf43ebb532",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a15923d6_830e6c7b",
+        "filename": "appengine/findit/common/waterfall/pubsub_callback.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-06-16T07:18:55Z",
+      "side": 1,
+      "message": "Let\u0027s try to clean this up when the code is touched.",
+      "range": {
+        "startLine": 31,
+        "startChar": 42,
+        "endLine": 31,
+        "endChar": 62
+      },
+      "revId": "ad57e5969aeef8f8f68e7b4c471af6cf43ebb532",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3c4a2e81_68bb874a",
+        "filename": "appengine/findit/common/waterfall/pubsub_callback.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-06-16T07:18:55Z",
+      "side": 1,
+      "message": "Same here.",
+      "range": {
+        "startLine": 41,
+        "startChar": 46,
+        "endLine": 41,
+        "endChar": 64
+      },
+      "revId": "ad57e5969aeef8f8f68e7b4c471af6cf43ebb532",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a1c71c5c_61b27b01",
+        "filename": "appengine/findit/gae_libs/token.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-06-16T07:18:55Z",
+      "side": 1,
+      "message": "keep them in order?",
+      "range": {
+        "startLine": 18,
+        "startChar": 1,
+        "endLine": 19,
+        "endChar": 16
+      },
+      "revId": "ad57e5969aeef8f8f68e7b4c471af6cf43ebb532",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "52109573_f700fb92",
+        "filename": "appengine/findit/gae_libs/token.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-06-16T07:18:55Z",
+      "side": 1,
+      "message": "current utc time?",
+      "range": {
+        "startLine": 52,
+        "startChar": 29,
+        "endLine": 52,
+        "endChar": 33
+      },
+      "revId": "ad57e5969aeef8f8f68e7b4c471af6cf43ebb532",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "93dea3c1_d2c50664",
         "filename": "appengine/findit/gae_libs/token.py",
         "patchSetId": 4
@@ -83,6 +245,52 @@
       "writtenOn": "2017-06-13T21:58:30Z",
       "side": 1,
       "message": "comment ends with .",
+      "revId": "ad57e5969aeef8f8f68e7b4c471af6cf43ebb532",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "76415a44_149b79cb",
+        "filename": "appengine/findit/handlers/swarming_push.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-06-16T07:18:55Z",
+      "side": 1,
+      "message": "update this example?",
+      "range": {
+        "startLine": 40,
+        "startChar": 11,
+        "endLine": 40,
+        "endChar": 19
+      },
+      "revId": "ad57e5969aeef8f8f68e7b4c471af6cf43ebb532",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a25539e1_7dd1406f",
+        "filename": "appengine/findit/libs/time_util.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-06-16T07:18:55Z",
+      "side": 1,
+      "message": "Could we reuse GetUTCNowTimestamp or ConvertToTimestamp intead?",
+      "range": {
+        "startLine": 126,
+        "startChar": 4,
+        "endLine": 126,
+        "endChar": 16
+      },
       "revId": "ad57e5969aeef8f8f68e7b4c471af6cf43ebb532",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
