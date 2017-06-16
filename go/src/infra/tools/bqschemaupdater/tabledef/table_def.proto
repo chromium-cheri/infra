@@ -8,6 +8,11 @@ message TableDef {
   string name = 3;
   string description = 4;
   repeated FieldSchema fields = 5;
+  // The amount of time to keep the storage for a partition. If the value is
+  // -1, the data in the partitions do not expire. Setting this value creates a
+  // table that is partitioned by day. If this value is unset, the table will
+  // not be partitioned.
+  int64 partition_expiration_seconds = 6;
 }
 
 enum Type {
