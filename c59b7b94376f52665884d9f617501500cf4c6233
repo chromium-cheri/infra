@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dd69b2d7_ba056cf7",
+        "filename": "appengine/monorail/features/inboundemail.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2017-06-16T20:23:32Z",
+      "side": 1,
+      "message": "owner should be added to docstring args section.\nAlso, I see that you use owner as both the email address string and the user ID int.  It would be better to use separate variables, like the way that you would in a strongly typed language.  I\u0027d prefer that you rename both to owner_email and owner_id.  That is the convention that I have used in other places in the code.  I would use variable name \"owner\" for a User object.",
+      "revId": "c59b7b94376f52665884d9f617501500cf4c6233",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "842319c4_3adf85af",
+        "filename": "appengine/monorail/features/inboundemail.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2017-06-16T20:23:32Z",
+      "side": 1,
+      "message": "It should be Assigned if the owner_email is not None, otherwise something else, like Available.",
+      "revId": "c59b7b94376f52665884d9f617501500cf4c6233",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ca2bc7c7_ee7b578c",
+        "filename": "appengine/monorail/features/inboundemail.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2017-06-16T20:23:32Z",
+      "side": 1,
+      "message": "What if the trooper email is not found? owner_id still needs to be initialized to None.",
+      "revId": "c59b7b94376f52665884d9f617501500cf4c6233",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
