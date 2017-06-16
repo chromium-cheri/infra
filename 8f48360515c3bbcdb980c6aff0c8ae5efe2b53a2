@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bfedbbdf_d711f779",
+        "filename": "infra/services/bugdroid/.coveragerc",
+        "patchSetId": 1
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2017-06-16T15:34:56Z",
+      "side": 1,
+      "message": "Ouch. But yeah, this is a great thing to do, thanks.",
+      "range": {
+        "startLine": 5,
+        "startChar": 24,
+        "endLine": 5,
+        "endChar": 26
+      },
+      "revId": "8f48360515c3bbcdb980c6aff0c8ae5efe2b53a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
