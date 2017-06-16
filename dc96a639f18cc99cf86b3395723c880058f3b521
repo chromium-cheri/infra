@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9203dfcf_69aa9ad9",
+        "filename": "appengine/findit/common/waterfall/buildbucket_client.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-06-16T18:08:41Z",
+      "side": 1,
+      "message": "just out of curiosity, it seems \u0027\u0027 can become confusing after a while. Is there no way to put a special id that is more informative that specifies this is part of periodic_bot_update? not a big deal IMO",
+      "range": {
+        "startLine": 170,
+        "startChar": 55,
+        "endLine": 170,
+        "endChar": 74
+      },
+      "revId": "dc96a639f18cc99cf86b3395723c880058f3b521",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f5705299_88606a45",
+        "filename": "appengine/findit/common/waterfall/pubsub_callback.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-06-16T18:08:41Z",
+      "side": 1,
+      "message": "it looks like these are indeed in the config page now, so they can be removed? @robertocn can you please confirm this is ok to remove?",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 61
+      },
+      "revId": "dc96a639f18cc99cf86b3395723c880058f3b521",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
