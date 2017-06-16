@@ -3,6 +3,8 @@
 # found in the LICENSE file.
 
 from collections import namedtuple
+import copy
+import json
 import math
 import re
 
@@ -26,23 +28,13 @@ _DEFAULT_FORMAT_TYPE = CallStackFormatType.DEFAULT
 
 
 def _BlameUrl(stackframe, revision):
-  """The URL to the git blame of this stackframe's file."""
-  if not stackframe.repo_url or not stackframe.dep_path:
-    return None
-
-  return '%s/+blame/%s/%s' % (stackframe.repo_url, revision,
-                              stackframe.file_path)
+    if not stackframe.repo_url or not stackframe.dep_path:
+      return None
+    return '%s/+blame/%s/%s' % (stackframe.repo_url, revision,
+                                stackframe.file_path)
 
 
-class CalleeLine(namedtuple('CalleeLine', ['line', 'sample_fraction'])):
-  """A line in a function where the next function in the stack is invoked.
-
-  Attributes:
-    line (int): The line number where the next function is invoked.
-    sample_fraction (float): The fraction of stacks in the profiler sample where
-      that function is invoked. Number from 0 to 1.
-  """
-  pass
+CalleeLine = namedtuple('CalleeLine', ['line', 'sample_fraction'])
 
 
 class ProfilerStackFrame(namedtuple('ProfilerStackFrame',
@@ -74,9 +66,8 @@ class ProfilerStackFrame(namedtuple('ProfilerStackFrame',
     function (str): The name of the function in this frame.
     file_path (str): Normalized path of the file, with parts dep_path and parts
       before it stripped, for example, api.cc.
-    raw_file_path (str): Original path of the file, normalized to start from the
-      root of the Chromium repository, for example,
-      src/v8/src/heap/incremental-marking-job.cc.
+    raw_file_path (str): Normalized original path of the file, for example,
+      /b/build/slave/mac64/build/src/v8/src/heap/incremental-marking-job.cc.
     repo_url (str): Repo url of this frame.
     function_start_line (int): The line number for the first line of the
       function.
@@ -91,9 +82,8 @@ class ProfilerStackFrame(namedtuple('ProfilerStackFrame',
   def __new__(cls, index, difference, log_change_factor, responsible,
               dep_path=None, function=None, file_path=None, raw_file_path=None,
               repo_url=None, function_start_line=None, callee_lines=None):
-    if index is None:
+    if index is None: # pragma: no cover
       raise TypeError('The index must be an int')
-
     return super(cls, ProfilerStackFrame).__new__(
         cls, int(index), difference, log_change_factor, responsible, dep_path,
         function, file_path, raw_file_path, repo_url, function_start_line,
@@ -101,6 +91,51 @@ class ProfilerStackFrame(namedtuple('ProfilerStackFrame',
 
   def BlameUrl(self, revision):
     return _BlameUrl(self, revision)
+
+  @staticmethod
+  def Parse(frame_dict, index, deps):
+    """Convert frame dict into ``ProfilerStackFrame`` object.
+
+    Args:
+      frame_dict (dict): Dict representing a stack frame from UMA Sampling
+        Profiler.
+      index (int): Index (or depth) of the frame in the call stack.
+      deps (dict): Map dependency path to its corresponding Dependency.
+    Returns: ``ProfilerStackFrame`` object and ``LanguageType`` of the frame.
+    """
+    difference = frame_dict['difference']
+    log_change_factor = frame_dict['log_change_factor']
+    responsible = frame_dict['responsible']
+    is_java = False
+    # the following fields may not be present
+    raw_file_path = frame_dict.get('filename')
+    if raw_file_path:
+      is_java = raw_file_path.endswith('.java')
+      dep_path, normalized_file_path, repo_url = (
+          parse_util.GetDepPathAndNormalizedFilePath(raw_file_path,
+                                                     deps, is_java))
+    else:
+      dep_path = None
+      normalized_file_path = None
+      repo_url = None
+    function_name = frame_dict.get('function_name')
+    function_start_line = frame_dict.get('function_start_line')
+    callee_lines = frame_dict.get('callee_lines')
+    if callee_lines:
+      callee_lines = [CalleeLine(callee_line_dict['line'],
+                                 callee_line_dict['sample_fraction'])
+                      for callee_line_dict in callee_lines]
+      callee_lines = tuple(callee_lines)
+
+    frame_object = ProfilerStackFrame(index, difference, log_change_factor,
+                                      responsible, dep_path, function_name,
+                                      normalized_file_path, raw_file_path,
+                                      repo_url, function_start_line,
+                                      callee_lines)
+    language_type = LanguageType.JAVA if is_java else LanguageType.CPP
+
+    return frame_object, language_type
+
 
 
 class StackFrame(namedtuple('StackFrame',
