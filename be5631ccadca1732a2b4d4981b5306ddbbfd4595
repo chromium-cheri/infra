@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dc90668f_d849358b",
+        "filename": "appengine/findit/common/test/rotations_test.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-06-16T22:54:07Z",
+      "side": 1,
+      "message": "I don\u0027t know how YAPF works but some times it change a dict from one line to multiple lines and some times vise versa?",
+      "range": {
+        "startLine": 60,
+        "startChar": 0,
+        "endLine": 66,
+        "endChar": 14
+      },
+      "revId": "be5631ccadca1732a2b4d4981b5306ddbbfd4595",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cf801ee7_c0b15fd3",
+        "filename": "appengine/findit/findit_api.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 333,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-06-16T22:54:07Z",
+      "side": 1,
+      "message": "I\u0027m used to the original format. But if we don\u0027t mind the extra lines, this new format seems also fine.",
+      "range": {
+        "startLine": 320,
+        "startChar": 0,
+        "endLine": 333,
+        "endChar": 41
+      },
+      "revId": "be5631ccadca1732a2b4d4981b5306ddbbfd4595",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
