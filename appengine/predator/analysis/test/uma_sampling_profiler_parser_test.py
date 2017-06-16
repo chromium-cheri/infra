@@ -20,7 +20,6 @@ class UMASamplingProfilerParserTest(AnalysisTestCase):
     deps = {'chrome/': Dependency('chrome/', 'https://repo', '1')}
     self.assertIsNone(parser.Parse(stacks, deps))
 
-
   def testParseStacktrace(self):
     """Tests successfully parsing a stacktrace with two stacks."""
     parser = UMASamplingProfilerParser()
@@ -58,6 +57,7 @@ class UMASamplingProfilerParserTest(AnalysisTestCase):
 
     expected_crash_stack = stacktrace.stacks[0].frames[0]
     self.assertEqual(stacktrace.crash_stack.frames[0], expected_crash_stack)
+
     self.assertEqual(stacktrace.stacks[0].priority, float('inf'))
     self.assertEqual(stacktrace.stacks[0].language_type, LanguageType.CPP)
     self.assertEqual(stacktrace.stacks[0].format_type,
@@ -71,7 +71,6 @@ class UMASamplingProfilerParserTest(AnalysisTestCase):
         "log_change_factor": -8.1,
         "responsible": False,
         "filename": "chrome/app/chrome_exe_main_win.java",
-
     }]}]
     deps = {'chrome/': Dependency('chrome/', 'https://repo', '1')}
     stacktrace = parser.Parse(stacks, deps)
