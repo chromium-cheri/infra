@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4c4f9fbf_7f6152da",
+        "filename": "appengine/monorail/framework/test/servlet_test.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2017-06-16T21:58:34Z",
+      "side": 1,
+      "message": "is there any significance to this exact timestamp?",
+      "range": {
+        "startLine": 249,
+        "startChar": 45,
+        "endLine": 249,
+        "endChar": 55
+      },
+      "revId": "d8ec9e0f9ff3847dfe5ea59bc3ad3e623ba8f54c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
