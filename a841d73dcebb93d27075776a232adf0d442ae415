@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "025c7fde_467378fa",
+        "filename": "go/src/infra/libs/eventupload/eventupload.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1174915
+      },
+      "writtenOn": "2017-06-16T02:15:37Z",
+      "side": 1,
+      "message": "This should appear under, and in the same group as mu, per convention.  You can address this in a small followup cl.",
+      "range": {
+        "startLine": 165,
+        "startChar": 1,
+        "endLine": 165,
+        "endChar": 8
+      },
+      "revId": "a841d73dcebb93d27075776a232adf0d442ae415",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
