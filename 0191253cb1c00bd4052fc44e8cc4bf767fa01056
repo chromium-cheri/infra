@@ -2,6 +2,80 @@
   "comments": [
     {
       "key": {
+        "uuid": "1ebeb6c5_f2f62514",
+        "filename": "appengine/findit/waterfall/flake/test/initialize_flake_pipeline_test.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-06-16T07:58:21Z",
+      "side": 1,
+      "message": "instead of calling Save() here you can call put() instead so the version isn\u0027t changed",
+      "revId": "0191253cb1c00bd4052fc44e8cc4bf767fa01056",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9287e887_66bf816f",
+        "filename": "appengine/findit/waterfall/flake/test/initialize_flake_pipeline_test.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-06-16T07:58:21Z",
+      "side": 1,
+      "message": "use put() as mentioned above and check for 2 instead here",
+      "range": {
+        "startLine": 105,
+        "startChar": 46,
+        "endLine": 105,
+        "endChar": 48
+      },
+      "revId": "0191253cb1c00bd4052fc44e8cc4bf767fa01056",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a29e7a09_81727e6f",
+        "filename": "appengine/findit/waterfall/flake/test/initialize_flake_pipeline_test.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-06-16T07:58:21Z",
+      "side": 1,
+      "message": "analysis.data_points isn\u0027t a bool, so use assertEqual([], analysis.data_points) instead",
+      "revId": "0191253cb1c00bd4052fc44e8cc4bf767fa01056",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b92c1edd_04706d7c",
+        "filename": "appengine/findit/waterfall/flake/test/recursive_flake_pipeline_test.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 328,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-06-16T07:58:21Z",
+      "side": 1,
+      "message": "use lower_bound_build_number, upper_bound_build_number here. Also I thought we mentioned in the last attempt at this CL this scenario isn\u0027t designed to be possible, since force\u003dTrue is meant for \"start over\" analysis and upper/lower bounds are meant for user input, which is meant to update the current version of the analysis",
+      "revId": "0191253cb1c00bd4052fc44e8cc4bf767fa01056",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ad110b87_6cc95a04",
         "filename": "appengine/findit/waterfall/test/trigger_base_swarming_task_pipeline_test.py",
         "patchSetId": 2
@@ -37,6 +111,30 @@
       "side": 1,
       "message": "Curiously enough, they are passed in reverse order (reverse of what I assumed).",
       "parentUuid": "ad110b87_6cc95a04",
+      "range": {
+        "startLine": 55,
+        "startChar": 13,
+        "endLine": 55,
+        "endChar": 14
+      },
+      "revId": "0191253cb1c00bd4052fc44e8cc4bf767fa01056",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "91aeb4de_4e1bd3d7",
+        "filename": "appengine/findit/waterfall/test/trigger_base_swarming_task_pipeline_test.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-06-16T07:58:21Z",
+      "side": 1,
+      "message": "Yeah I think that\u0027s been the case in my observation too, not sure why it works that way",
+      "parentUuid": "e278b020_6e4538b0",
       "range": {
         "startLine": 55,
         "startChar": 13,
