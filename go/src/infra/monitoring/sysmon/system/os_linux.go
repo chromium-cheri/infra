@@ -5,6 +5,9 @@
 package system
 
 import (
+	"golang.org/x/net/context"
+	"os/exec"
+
 	"github.com/shirou/gopsutil/host"
 )
 
@@ -15,4 +18,13 @@ func osInformation() (string, string, error) {
 	}
 
 	return platform, version, nil
+}
+
+func model(c context.Context) (string, error) {
+	cmd := exec.CommandContext(c, "dmidecode", "-s", "system-product-name")
+	out, err := cmd.Output()
+	if err != nil {
+		return "", err
+	}
+	return string(out), nil
 }
