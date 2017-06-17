@@ -6,6 +6,7 @@ package system
 
 import (
 	"fmt"
+	"golang.org/x/net/context"
 	"strings"
 
 	"github.com/StackExchange/wmi"
@@ -85,4 +86,14 @@ func getOSVersion(major, minor string, productType uint32) string {
 		return "2016Server"
 	}
 	return "post2016Server"
+}
+
+func model(c context.Context) (string, error) {
+	cmd := exec.CommandContext(c, "wmic", "csproduct", "get", "name")
+	out, err := cmd.Output()
+	if err != nil {
+		return "", err
+	}
+	s := string(out)
+	return strings.TrimSpace(strings.TrimPrefix(s, "Name")), nil
 }
