@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c3cdadf1_22d1d58a",
+        "filename": "appengine/predator/common/utils.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1136109
+      },
+      "writtenOn": "2017-06-19T23:04:08Z",
+      "side": 1,
+      "message": "This is problematic, different instances have different property values.",
+      "range": {
+        "startLine": 12,
+        "startChar": 22,
+        "endLine": 13,
+        "endChar": 50
+      },
+      "revId": "81cb70f5e6c149850ee3cd977cef148f625e68a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
