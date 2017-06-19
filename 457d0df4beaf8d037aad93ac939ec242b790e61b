@@ -34,6 +34,24 @@
       "revId": "457d0df4beaf8d037aad93ac939ec242b790e61b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "62eabd73_4bd557ea",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/Makefile",
+        "patchSetId": 3
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2017-06-19T21:06:37Z",
+      "side": 1,
+      "message": "I\u0027d prefer to leave it out of the Makefile until a solution is in place, I guess?",
+      "parentUuid": "4ac8b400_9f244e58",
+      "revId": "457d0df4beaf8d037aad93ac939ec242b790e61b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
