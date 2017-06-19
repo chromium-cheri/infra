@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f434818d_9ac5e2c5",
+        "filename": "appengine/test_results/appengine_module/test_results/handlers/monitoring.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2017-06-19T12:52:10Z",
+      "side": 1,
+      "message": "i think unused.",
+      "range": {
+        "startLine": 7,
+        "startChar": 7,
+        "endLine": 7,
+        "endChar": 11
+      },
+      "revId": "650ec09d3502424448a79864000cdd1d9b911588",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c269341b_21146c1e",
+        "filename": "appengine/test_results/appengine_module/test_results/handlers/monitoring.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2017-06-19T12:52:10Z",
+      "side": 1,
+      "message": "6-long tuple for return is strongly asking for\nreturn collections.namedtuple(\u0027Request\u0027, \u0027master builder build_number test_type step_name file_json\u0027.split())(\n    master, builder, build_number, test_type, step_name, file_json)\n\nand then IMO code is better:\n\n req \u003d parse...()  # no underscores required!\n event.master_name \u003d req.master # aha, master from request!",
+      "range": {
+        "startLine": 55,
+        "startChar": 4,
+        "endLine": 55,
+        "endChar": 73
+      },
+      "revId": "650ec09d3502424448a79864000cdd1d9b911588",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4070ad19_ec83d81a",
+        "filename": "appengine/test_results/appengine_module/test_results/handlers/test/monitoring_test.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2017-06-19T12:52:10Z",
+      "side": 1,
+      "message": "is this intended? if so, perhaps deserves a line in CL description :)",
+      "range": {
+        "startLine": 117,
+        "startChar": 21,
+        "endLine": 117,
+        "endChar": 22
+      },
+      "revId": "650ec09d3502424448a79864000cdd1d9b911588",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3dea3532_cb0326f2",
+        "filename": "appengine/test_results/appengine_module/test_results/main.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2017-06-19T12:52:10Z",
+      "side": 1,
+      "message": "you might as well link to the CL here :)",
+      "range": {
+        "startLine": 38,
+        "startChar": 4,
+        "endLine": 38,
+        "endChar": 72
+      },
+      "revId": "650ec09d3502424448a79864000cdd1d9b911588",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
