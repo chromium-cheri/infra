@@ -33,7 +33,10 @@ import gae_event_mon
 from appengine_module.test_results.handlers import monitoring
 
 routes = [
-    ('/internal/monitoring/upload', monitoring.EventMonUploader),
+    ('/internal/monitoring/test_res/upload', monitoring.TestResMonUploader),
+    ('/internal/monitoring/test_loc/upload', monitoring.TestLocMonUploader),
+    # TODO(sergiyb): Remove after migrating Go module to a new endpoint.
+    ('/internal/monitoring/upload', monitoring.TestResMonUploader),
 ]
 
 app = webapp2.WSGIApplication(routes, debug=True)
