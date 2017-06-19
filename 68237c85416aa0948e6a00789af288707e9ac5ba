@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "44bfeaa9_33e3e1f0",
+        "filename": "go/src/infra/tools/bqschemaupdater/rawevents/cq.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1116444
+      },
+      "writtenOn": "2017-06-19T18:27:39Z",
+      "side": 1,
+      "message": "I\u0027d also like to know :-) It doesn\u0027t look like proto to me, more like a JSON without the outer {}. Any reason not to have it as actual proto?",
+      "parentUuid": "3aa0c751_2418e964",
+      "revId": "68237c85416aa0948e6a00789af288707e9ac5ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "bc789971_3f9cf23c",
         "filename": "go/src/infra/tools/bqschemaupdater/rawevents/cq.txt",
         "patchSetId": 2
@@ -53,6 +71,30 @@
       "writtenOn": "2017-06-19T17:09:51Z",
       "side": 1,
       "message": "perhaps UTC?",
+      "range": {
+        "startLine": 8,
+        "startChar": 2,
+        "endLine": 8,
+        "endChar": 70
+      },
+      "revId": "68237c85416aa0948e6a00789af288707e9ac5ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e4c3d145_f5d4cd82",
+        "filename": "go/src/infra/tools/bqschemaupdater/rawevents/cq.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1116444
+      },
+      "writtenOn": "2017-06-19T18:27:39Z",
+      "side": 1,
+      "message": "UNIX epoch is UTC.",
+      "parentUuid": "53105d0b_a9bfe7ef",
       "range": {
         "startLine": 8,
         "startChar": 2,
@@ -323,6 +365,30 @@
       "writtenOn": "2017-06-19T17:09:51Z",
       "side": 1,
       "message": "omg, we have this constant too somewhere?",
+      "range": {
+        "startLine": 78,
+        "startChar": 25,
+        "endLine": 78,
+        "endChar": 45
+      },
+      "revId": "68237c85416aa0948e6a00789af288707e9ac5ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b82f3f29_c921333a",
+        "filename": "go/src/infra/tools/bqschemaupdater/rawevents/cq.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1116444
+      },
+      "writtenOn": "2017-06-19T18:27:39Z",
+      "side": 1,
+      "message": "It\u0027s important for flakiness. A \"flaky\" presubmit is almost exclusively due to missing OWNERS LGTM, and presubmit failures are ignored in flakiness computations. But all the other bots would be genuinely flaky.",
+      "parentUuid": "265909dc_7a3c6aa1",
       "range": {
         "startLine": 78,
         "startChar": 25,
