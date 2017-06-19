@@ -16,6 +16,24 @@
       "revId": "7b64619deebfb0af8cef1d1845ef0a2c29bab109",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "af7db537_23feb237",
+        "filename": "infra/services/bugdroid/IssueTrackerManager.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131920
+      },
+      "writtenOn": "2017-06-19T05:35:56Z",
+      "side": 0,
+      "message": "There seems to be a copy of this (or maybe the original that this was copied from) in infra_internal/py_issue_tracker.  I have no idea what that is and I\u0027m just going to pretend I didn\u0027t see it.\nOther than that I can\u0027t find any other references to IssueTrackerManager.",
+      "parentUuid": "fe02e1b9_fb8689ff",
+      "revId": "7b64619deebfb0af8cef1d1845ef0a2c29bab109",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
