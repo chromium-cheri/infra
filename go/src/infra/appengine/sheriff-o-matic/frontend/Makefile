@@ -1,7 +1,8 @@
 .PHONY: test
 WCT_PATH = ./node_modules/web-component-tester/bin/wct
 VULCANIZE_PATH = ./node_modules/vulcanize/bin/vulcanize
-
+# TODO(seanmccullough): use CIPD instead of assuming the chromedriver install location
+CHROMEDRIVER_PATH = /usr/local/google/home/$(USER)/Downloads/chromedriver
 default: help
 
 help:
@@ -27,3 +28,5 @@ clean:
 test: deps
 	xvfb-run -a $(WCT_PATH)
 
+wct: deps
+	xvfb-run go run ../../../tools/wct/wct.go -chromedriver=$(CHROMEDRIVER_PATH) -base=.
