@@ -1,0 +1,129 @@
+{
+	"dataset_id": "raw_events",
+	"table_id": "cq",
+	"name": "CQ Events",
+	"description": "Events from commit queue. This was closely modeled after the JSON data that is sent to chromium-cq-status.appspot.com. All tags and certain fields, however, were excluded: owner, message, state, timestamp. Fields that have been renamed have noted this in their description.",
+	"fields": [
+		{
+			"name": "timestamp_millis",
+			"description": "Time of event, in milliseconds since the UNIX epoch.",
+			"type": "INTEGER",
+			"is_required": true
+		},
+		{
+			"name": "action",
+			"description": "Type of CQ event, e.g. PATCH_COMMITTED.",
+			"type": "STRING"
+		},
+		{
+			"name": "verifier",
+			"description": "Verifier which produced event, e.g. TRY_JOB.",
+			"type": "STRING"
+		},
+		{
+			"name": "project",
+			"description": "Project name",
+			"type": "STRING"
+		},
+		{
+			"name": "codereview_hostname",
+			"description": "Where issue/patchset is located.",
+			"type": "STRING"
+		},
+		{
+			"name": "cl_id",
+			"description": "CL id that is processed by CQ; at most 100 characters.",
+			"type": "STRING"
+		},
+		{
+			"name": "patchset",
+			"description": "Patchset ID that is processed by CQ; at most 100 characters.",
+			"type": "STRING"
+		},
+		{
+			"name": "attempt_start_usec",
+			"description": "Timestamp when the CQ attempt was started (user clicked on CQ bit). 'attempt_start_ts' in JSON",
+			"type": "INTEGER"
+		},
+		{
+			"name": "failure_reason",
+			"description": "Detailed reason provided on failure to commit. 'reason' in JSON",
+			"type": "RECORD",
+			"schema": [
+				{
+					"name": "verifier",
+					"description": "Verifier which produced event, e.g. TRY_JOB.",
+					"type": "STRING"
+				},
+				{
+					"name": "fail_type",
+					"description": "e.g. NOT_LGTM",
+					"type": "STRING"
+				},
+				{
+					"name": "failed_try_jobs",
+					"description": "Only used by try_job verifier. 'fail_details' in JSON",
+					"is_repeated": true,
+					"type": "RECORD",
+					"schema": [
+						{
+							"name": "bucket",
+							"type": "STRING"
+						},
+						{
+							"name": "builder",
+							"type": "STRING"
+						},
+						{
+							"name": "build_id",
+							"description": "'id' in Buildbucket, not reported in JSON",
+							"type": "INTEGER"
+						},
+						{
+							"name": "fail_type",
+							"description": "e.g. FAILED_PRESUBMIT_BOT",
+							"type": "STRING"
+						}
+					]
+				}
+			]
+		},
+		{
+			"name": "dry_run",
+			"description": "True if CQ attempt is a dry run.",
+			"type": "BOOLEAN"
+		},
+		{
+			"name": "triggered_try_jobs",
+			"description": "Tryjobs which were triggered. Used for VERIFIER_TRIGGER action. 'trybots' in JSON",
+			"type": "RECORD",
+			"is_repeated": true,
+			"schema": [
+				{
+					"name": "bucket",
+					"type": "STRING"
+				},
+				{
+					"name": "builder",
+					"type": "STRING"
+				}
+			]
+		},
+		{
+			"name": "files",
+			"description": "List of paths to files modified in the patch relative to checkout root.",
+			"type": "STRING",
+			"is_repeated": true
+		},
+		{
+			"name": "config_revision",
+			"description": "CQ config revision for this run.",
+			"type": "STRING"
+		},
+		{
+			"name": "insertID",
+			"description": "A unique ID for each row. BigQuery uses this property to detect duplicate insertion requests on a best-effort basis.",
+			"type": "STRING"
+		}
+	]
+}
