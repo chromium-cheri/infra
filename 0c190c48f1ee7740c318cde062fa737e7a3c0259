@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "959f7f05_cac9e8b5",
+        "filename": "appengine/findit/waterfall/swarming_util.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 762,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-06-19T18:55:20Z",
+      "side": 1,
+      "message": "Done.\nNamed cache is a swarming concept. It is basically a directory that gets preserved between runs if possible. \n\ne.g. The working directory for recipe runs for a given `builder` is always expected to be at /b/c/b/Linux (or something similar) But we may run different configurations of Linux and we don\u0027t want this to be either cleared out with every run (since this contains a checkout and a build and other state that we can reuse) But we also don\u0027t want to share it with other Linux configurations (as we may want to build with different parameters, or even checkout different repos)\n\nSo the solution that infra came with was to use named caches. Basically instead of creating /b/c/b/Linux, we create /b/caches/build_\u003chash of the builder/master combo\u003e  (Again, or something similar) and create a symlink called /b/c/b/Linux to that directory. That dir is the named cache, and it will be linked to the right place if the builder/master combo matches.\n\nObviously these take space, so there\u0027s a mechanism in place to remove the least recently used ones when the bot runs out of disk. Fortunately swarming exposes the available caches as a dimension, and since we own our pool, we can balance the space usage evenly among bots by using these caches as part of the selection criteria.",
+      "parentUuid": "89dd023b_4ac01f88",
+      "range": {
+        "startLine": 762,
+        "startChar": 4,
+        "endLine": 762,
+        "endChar": 17
+      },
+      "revId": "0c190c48f1ee7740c318cde062fa737e7a3c0259",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9a8cdc6e_b209879e",
         "filename": "appengine/findit/waterfall/swarming_util.py",
         "patchSetId": 1
@@ -36,6 +60,30 @@
       "writtenOn": "2017-06-16T16:44:04Z",
       "side": 1,
       "message": "nit: Not sure if this saves anything but it looks like this can be done with a lambda?",
+      "range": {
+        "startLine": 779,
+        "startChar": 26,
+        "endLine": 780,
+        "endChar": 49
+      },
+      "revId": "0c190c48f1ee7740c318cde062fa737e7a3c0259",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "43eb0cad_453c8899",
+        "filename": "appengine/findit/waterfall/swarming_util.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 780,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-06-19T18:55:20Z",
+      "side": 1,
+      "message": "I believe consensus in the python community is that list comprehensions are preferable to most lambdas.",
+      "parentUuid": "9a8cdc6e_b209879e",
       "range": {
         "startLine": 779,
         "startChar": 26,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "ccfff60e_7b301843",
+        "filename": "appengine/findit/waterfall/swarming_util.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 790,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-06-19T18:55:20Z",
+      "side": 1,
+      "message": "Just an arbitrarily high number. I originally thought of calling it MAX_CACHES_PER_HOST, but that would be misleading. Since I didn\u0027t have a good name for this and only use it in one place I thought of just using the number outright. Any ideas?",
+      "parentUuid": "115483ba_8a2b0a33",
+      "range": {
+        "startLine": 790,
+        "startChar": 25,
+        "endLine": 790,
+        "endChar": 29
+      },
+      "revId": "0c190c48f1ee7740c318cde062fa737e7a3c0259",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3c4c175f_3e2d77f1",
         "filename": "appengine/findit/waterfall/swarming_util.py",
         "patchSetId": 1
@@ -91,6 +163,30 @@
       "revId": "0c190c48f1ee7740c318cde062fa737e7a3c0259",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "904e85a8_05142a00",
+        "filename": "appengine/findit/waterfall/swarming_util.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 834,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-06-19T18:55:20Z",
+      "side": 1,
+      "message": "I believe + is preferred for simple concatenation of 2 strings for readability.\nhttps://google.github.io/styleguide/pyguide.html?showone\u003dStrings#Strings\n\nThe exception being when part of a block where more string formatting is happening and consistency is more important.",
+      "parentUuid": "3c4c175f_3e2d77f1",
+      "range": {
+        "startLine": 834,
+        "startChar": 31,
+        "endLine": 834,
+        "endChar": 51
+      },
+      "revId": "0c190c48f1ee7740c318cde062fa737e7a3c0259",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "9e801881_c3627513",
+        "filename": "appengine/findit/waterfall/test/swarming_util_test.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 1193,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-06-19T18:55:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "16d17eb3_0f30444d",
+      "range": {
+        "startLine": 1193,
+        "startChar": 19,
+        "endLine": 1193,
+        "endChar": 20
+      },
+      "revId": "0c190c48f1ee7740c318cde062fa737e7a3c0259",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "757d91e1_56511e88",
         "filename": "appengine/findit/waterfall/test/swarming_util_test.py",
         "patchSetId": 1
@@ -137,6 +257,30 @@
       "revId": "0c190c48f1ee7740c318cde062fa737e7a3c0259",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f0382820_a6c81e2b",
+        "filename": "appengine/findit/waterfall/test/swarming_util_test.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 1346,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-06-19T18:55:20Z",
+      "side": 1,
+      "message": "That is correct. Dimensions in swarming are strings of the form \u0027key:value\u0027 with no spaces around the colon.",
+      "parentUuid": "757d91e1_56511e88",
+      "range": {
+        "startLine": 1346,
+        "startChar": 22,
+        "endLine": 1346,
+        "endChar": 29
+      },
+      "revId": "0c190c48f1ee7740c318cde062fa737e7a3c0259",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
