@@ -22,6 +22,30 @@
       "revId": "8f48360515c3bbcdb980c6aff0c8ae5efe2b53a2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "859a2a17_fe7581fd",
+        "filename": "infra/services/bugdroid/__main__.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1131920
+      },
+      "writtenOn": "2017-06-19T06:05:10Z",
+      "side": 0,
+      "message": "Yep it re-raises the exception from the final retry: https://cs.chromium.org/chromium/infra/packages/infra_libs/infra_libs/httplib2_utils.py?l\u003d286\u0026rcl\u003d85a9d9bf1c532cf214a38b744acfa6e38a1cbc79",
+      "parentUuid": "86d9630b_d1ce83c0",
+      "range": {
+        "startLine": 162,
+        "startChar": 6,
+        "endLine": 163,
+        "endChar": 14
+      },
+      "revId": "8f48360515c3bbcdb980c6aff0c8ae5efe2b53a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
