@@ -108,6 +108,24 @@
     },
     {
       "key": {
+        "uuid": "25e15f01_8cbc4d27",
+        "filename": "go/src/infra/tools/wct/monkeypatch.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2017-06-19T21:28:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ecd53ffb_a4ce4832",
+      "revId": "457d0df4beaf8d037aad93ac939ec242b790e61b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "85d60ea6_d3a3381a",
         "filename": "go/src/infra/tools/wct/monkeypatch.js",
         "patchSetId": 3
@@ -122,6 +140,24 @@
       "revId": "457d0df4beaf8d037aad93ac939ec242b790e61b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7a71b05a_86497d60",
+        "filename": "go/src/infra/tools/wct/monkeypatch.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2017-06-19T21:28:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "85d60ea6_d3a3381a",
+      "revId": "457d0df4beaf8d037aad93ac939ec242b790e61b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
