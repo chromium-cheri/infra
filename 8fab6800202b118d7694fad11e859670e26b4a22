@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d36a4666_9eac8c23",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 11
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1172797
+      },
+      "writtenOn": "2017-06-19T22:32:01Z",
+      "side": 1,
+      "message": "Nit: extra space here, don\u0027t end with a period.",
+      "range": {
+        "startLine": 7,
+        "startChar": 51,
+        "endLine": 7,
+        "endChar": 52
+      },
+      "revId": "8fab6800202b118d7694fad11e859670e26b4a22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7482ffd4_17a483ac",
+        "filename": "go/src/infra/appengine/dashboard/frontend/third_party/bower.json",
+        "patchSetId": 11
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1172797
+      },
+      "writtenOn": "2017-06-19T22:32:01Z",
+      "side": 1,
+      "message": "I don\u0027t think a version should be 0.0.0, but I don\u0027t know Chrome conventions, so probably better to ask someone else. I would think to start with 0.0.1 at minimum.",
+      "range": {
+        "startLine": 3,
+        "startChar": 2,
+        "endLine": 3,
+        "endChar": 21
+      },
+      "revId": "8fab6800202b118d7694fad11e859670e26b4a22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
