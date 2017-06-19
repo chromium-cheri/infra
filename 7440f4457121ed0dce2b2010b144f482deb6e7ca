@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "5b54b143_b3ad6424",
+        "filename": "go/src/infra/appengine/test-results/frontend/handlers.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2017-06-19T12:42:47Z",
+      "side": 1,
+      "message": "ah, maybe plural bcz you intended to add another endpoint here?",
+      "parentUuid": "86066a81_a12d7095",
+      "range": {
+        "startLine": 31,
+        "startChar": 4,
+        "endLine": 31,
+        "endChar": 16
+      },
+      "revId": "7440f4457121ed0dce2b2010b144f482deb6e7ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f655fcba_62452aec",
         "filename": "go/src/infra/appengine/test-results/frontend/upload.go",
         "patchSetId": 2
