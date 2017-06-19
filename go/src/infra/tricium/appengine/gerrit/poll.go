@@ -1,34 +1,23 @@
-// Copyright 2016 The Chromium Authors. All rights reserved.
+// Copyright 2017 The Chromium Authors. All rights reserved.
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-// Package gerritpoller implements HTTP handlers for the gerrit-poller module.
-package gerritpoller
+package gerrit
 
 import (
-	"bytes"
-	"encoding/json"
 	"fmt"
-	"io/ioutil"
-	"net/http"
-	"net/url"
 	"sort"
-	"strconv"
 	"time"
 
 	"github.com/golang/protobuf/proto"
 	ds "github.com/luci/gae/service/datastore"
 	tq "github.com/luci/gae/service/taskqueue"
 	"github.com/luci/luci-go/common/logging"
-	"github.com/luci/luci-go/server/router"
 
-	"golang.org/x/build/gerrit"
+	gr "golang.org/x/build/gerrit"
 	"golang.org/x/net/context"
-	"golang.org/x/oauth2"
-	"golang.org/x/oauth2/google"
 
 	"google.golang.org/appengine"
-	"google.golang.org/appengine/urlfetch"
 
 	"infra/tricium/api/v1"
 	"infra/tricium/appengine/common"
@@ -93,22 +82,11 @@ func (f FileChangesByPath) Swap(i, j int)      { f[i], f[j] = f[j], f[i] }
 func (f FileChangesByPath) Less(i, j int) bool { return f[i].Path < f[j].Path }
 
 // byUpdateTime sorts changes based on update timestamps.
-type byUpdatedTime []gerrit.ChangeInfo
+type byUpdatedTime []gr.ChangeInfo
 
 func (c byUpdatedTime) Len() int           { return len(c) }
 func (c byUpdatedTime) Swap(i, j int)      { c[i], c[j] = c[j], c[i] }
 func (c byUpdatedTime) Less(i, j int) bool { return c[i].Updated.Time().Before(c[i].Updated.Time()) }
-
-func pollHandler(ctx *router.Context) {
-	c, w := ctx.Context, ctx.Writer
-	if err := poll(c); err != nil {
-		logging.WithError(err).Errorf(c, "failed to poll: %v", err)
-		w.WriteHeader(http.StatusInternalServerError)
-		return
-	}
-	logging.Debugf(c, "[gerrit-poller] Successfully completed poll")
-	w.WriteHeader(http.StatusOK)
-}
 
 // poll queries Gerrit for changes since the last poll.
 //
@@ -122,7 +100,7 @@ func pollHandler(ctx *router.Context) {
 // using the same last poll. This scenario would lead to duplicate tasks in the
 // service queue. This is OK because the service queue handler will check for exisiting
 // active runs for a change before moving tasks further along the pipeline.
-func poll(c context.Context) error {
+func poll(c context.Context, gerrit GerritAPI) error {
 	// TODO(emso): Get project/instance from luci-config
 	// Get last poll data for the given instance/project.
 	p := &GerritProject{ID: gerritProjectID(instance, project)}
@@ -162,12 +140,12 @@ func poll(c context.Context) error {
 	// Query for changes updated since last poll.
 	// Account for the fact that results may be truncated and we may need to send several
 	// queries to get the full list of changes.
-	var changes []gerrit.ChangeInfo
+	var changes []gr.ChangeInfo
 	// Use this counter to skip already seen changes when more than one page
 	// of results is requested.
 	s := 0
 	for {
-		chgs, more, err := queryChanges(c, p, s)
+		chgs, more, err := gerrit.QueryChanges(c, p.Instance, p.Project, p.LastPoll, s)
 		if err != nil {
 			return fmt.Errorf("failed to query for change: %v", err)
 		}
@@ -221,8 +199,8 @@ func poll(c context.Context) error {
 // updateTracking updates the tracking of the given Gerrit project based on the list of
 // updated changes. Returns a list of changes where the tracked revision and the current
 // revision differ.
-func updateTracking(c context.Context, p *GerritProject, changes []gerrit.ChangeInfo) ([]gerrit.ChangeInfo, error) {
-	var diff []gerrit.ChangeInfo
+func updateTracking(c context.Context, p *GerritProject, changes []gr.ChangeInfo) ([]gr.ChangeInfo, error) {
+	var diff []gr.ChangeInfo
 	// Get list of tracked changes.
 	pkey := ds.NewKey(c, "GerritProject", p.ID, 0, nil)
 	var tc []*GerritChange
@@ -305,7 +283,7 @@ func updateTracking(c context.Context, p *GerritProject, changes []gerrit.Change
 }
 
 // convertToChangeDetails converts the given list of changes to change details structs.
-func convertToChangeDetails(p *GerritProject, changes []gerrit.ChangeInfo) []*GerritChangeDetails {
+func convertToChangeDetails(p *GerritProject, changes []gr.ChangeInfo) []*GerritChangeDetails {
 	var tasks []*GerritChangeDetails
 	for _, c := range changes {
 		var fc []FileChangeDetails
@@ -334,53 +312,6 @@ func convertToChangeDetails(p *GerritProject, changes []gerrit.ChangeInfo) []*Ge
 	return tasks
 }
 
-// queryChanges sends one query for changes to Gerrit using the provided poll data and offset.
-// The poll data is assumed to correspond to the last seen change before this poll. Within one
-// poll, the offset is used to handle consecutive calls to this function.
-// A list of changes is returned in the same order as they were returned by Gerrit.
-// The result tuple includes a boolean value to indicate of the result was truncated and
-// more queries should be sent to get the full list of changes. For new queries within the same
-// poll, this function should be called again with an increased offset.
-func queryChanges(c context.Context, p *GerritProject, offset int) ([]gerrit.ChangeInfo, bool, error) {
-	var changes []gerrit.ChangeInfo
-	// Compose, connect and send.
-	url := composeChangesQueryURL(p, offset)
-	logging.Infof(c, "Using URL: %s", url)
-	req, err := http.NewRequest("GET", url, nil)
-	if err != nil {
-		return changes, false, err
-	}
-	req.Header.Set("Content-Type", "application/json")
-	req.Header.Set("Accept", "application/json")
-	client := &http.Client{
-		Transport: &oauth2.Transport{
-			Source: google.AppEngineTokenSource(c, scope),
-			Base:   &urlfetch.Transport{Context: c},
-		},
-	}
-	resp, err := client.Do(req)
-	if err != nil {
-		return changes, false, err
-	}
-	defer resp.Body.Close()
-	if resp.StatusCode != http.StatusOK {
-		return changes, false, err
-	}
-	// Read and convert response.
-	body, err := ioutil.ReadAll(resp.Body)
-	if err != nil {
-		return changes, false, err
-	}
-	// Remove the magic Gerrit prefix.
-	body = bytes.TrimPrefix(body, []byte(")]}'\n"))
-	if err = json.Unmarshal(body, &changes); err != nil {
-		return changes, false, err
-	}
-	// Check if changes were truncated.
-	more := len(changes) > 0 && changes[len(changes)-1].MoreChanges
-	return changes, more, nil
-}
-
 // enqueueServiceRequests enqueues service requests for the given change details.
 func enqueueServiceRequests(c context.Context, changes []*GerritChangeDetails) error {
 	for _, change := range changes {
@@ -405,19 +336,6 @@ func enqueueServiceRequests(c context.Context, changes []*GerritChangeDetails) e
 		logging.Debugf(c, "Converted change details (%v) to Tricium request (%v)", change, req)
 	}
 	return nil
-}
-
-// composeChangesQueryURL composes the URL used to query Gerrit for updated
-// changes after the timestamps given in the project poll information, together
-// with the given result offset (used to handle paging).
-func composeChangesQueryURL(p *GerritProject, offset int) string {
-	v := url.Values{}
-	v.Add("start", strconv.Itoa(offset))
-	v.Add("o", "CURRENT_REVISION")
-	v.Add("o", "CURRENT_FILES")
-	v.Add("q", fmt.Sprintf("project:%s after:\"%s\"", p.Project,
-		p.LastPoll.Format(timeStampLayout)))
-	return fmt.Sprintf("%s/changes/?%s", p.Instance, v.Encode())
 }
 
 // gerritProjectID constructs the ID used to store information about
