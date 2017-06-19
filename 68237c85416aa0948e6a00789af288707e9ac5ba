@@ -73,6 +73,24 @@
     },
     {
       "key": {
+        "uuid": "387f4d16_4754a0b8",
+        "filename": "go/src/infra/tools/bqschemaupdater/rawevents/cq.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1116444
+      },
+      "writtenOn": "2017-06-19T22:48:31Z",
+      "side": 1,
+      "message": "\u003e This is text format for protobuf. (https://developers.google.com/protocol-buffers/docs/reference/cpp/google.protobuf.text_format)\n\nAh, cool! Please keep it as proto then (MHO). Please add a link to the schema of this file (gitiles URL). I think you should also add a license header.\n\nI was confused about the format because I wasn\u0027t familiar with the short-hand list notation. We usually write lists as, e.g.\n\nfields: {\n  key: value  // no comma needed between values\n  ...\n}\n\nfields: { // this adds another entry to fields\n  ...\n}\n\nYou don\u0027t need to reformat it like that, just saying why it threw me off.",
+      "parentUuid": "a5c97495_09d51ae8",
+      "revId": "68237c85416aa0948e6a00789af288707e9ac5ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "bc789971_3f9cf23c",
         "filename": "go/src/infra/tools/bqschemaupdater/rawevents/cq.txt",
         "patchSetId": 2
@@ -108,6 +126,30 @@
       "side": 1,
       "message": "Yeah. This is copied from the proto. I think we can make simple changes like deleting unused fields and improving names, but I\u0027m concerned more complex changes might make debugging issues that arise during the migration more difficult.",
       "parentUuid": "bc789971_3f9cf23c",
+      "range": {
+        "startLine": 4,
+        "startChar": 39,
+        "endLine": 4,
+        "endChar": 132
+      },
+      "revId": "68237c85416aa0948e6a00789af288707e9ac5ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bbd8b01c_7381bd71",
+        "filename": "go/src/infra/tools/bqschemaupdater/rawevents/cq.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1116444
+      },
+      "writtenOn": "2017-06-19T22:48:31Z",
+      "side": 1,
+      "message": "+1 to limiting changes to the minimum. It\u0027s a huge migration as is.",
+      "parentUuid": "8106e10c_ea5e2b7f",
       "range": {
         "startLine": 4,
         "startChar": 39,
@@ -567,6 +609,30 @@
       "side": 1,
       "message": "Differentiate? Isn\u0027t that message a result of the user clicking then cq submit/try?",
       "parentUuid": "7a7eec8d_4d48fa2b",
+      "range": {
+        "startLine": 39,
+        "startChar": 50,
+        "endLine": 39,
+        "endChar": 57
+      },
+      "revId": "68237c85416aa0948e6a00789af288707e9ac5ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3e59cf85_4dab6d7a",
+        "filename": "go/src/infra/tools/bqschemaupdater/rawevents/cq.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1116444
+      },
+      "writtenOn": "2017-06-19T22:48:31Z",
+      "side": 1,
+      "message": "I believe tandrii refers to the difference between the moment the user clicks the CQ button, and the moment CQ actually prints \"Trying da patch\". Which in practice could be minutes if CQ is overloaded.",
+      "parentUuid": "7c00c212_a5cb8507",
       "range": {
         "startLine": 39,
         "startChar": 50,
