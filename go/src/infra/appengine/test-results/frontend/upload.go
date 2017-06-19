@@ -387,16 +387,16 @@ func updateFullResults(c context.Context, data io.Reader) error {
 			//FlatTests:    f.Tests.Flatten(delim),
 		})
 		if err != nil {
-			logging.WithError(err).Errorf(c, "taskqueue: %s", monitoringPath)
+			logging.WithError(err).Errorf(c, "taskqueue: %s", testResultMonPath)
 			return
 		}
 
 		h := make(http.Header)
 		h.Set("Content-Type", "application/json")
 
-		logging.Debugf(c, "adding taskqueue task for [%s], with payload size %d", monitoringPath, len(payload))
+		logging.Debugf(c, "adding taskqueue task for [%s], with payload size %d", testResultMonPath, len(payload))
 		if err := taskqueue.Add(c, monitoringQueueName, &taskqueue.Task{
-			Path:    monitoringPath,
+			Path:    testResultMonPath,
 			Payload: payload,
 			Header:  h,
 			Method:  "POST",
