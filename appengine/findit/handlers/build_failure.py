@@ -364,6 +364,9 @@ class BuildFailure(BaseHandler):
   def _ShowTriageHelpButton(self):
     return auth_util.IsCurrentUserAdmin()
 
+  def _ShowForceRerunButton(self):
+    return auth_util.IsCurrentUserAdmin()
+
   def _PrepareCommonDataForFailure(self, analysis):
     return {
         'master_name': analysis.master_name,
@@ -382,6 +385,7 @@ class BuildFailure(BaseHandler):
         'analysis_is_duplicate': analysis.is_duplicate,
         'triage_history': _GetTriageHistory(analysis),
         'show_triage_help_button': self._ShowTriageHelpButton(),
+        'show_force_rerun_button': self._ShowForceRerunButton(),
         'triage_reference_analysis_master_name':
             analysis.triage_reference_analysis_master_name,
         'triage_reference_analysis_builder_name':
