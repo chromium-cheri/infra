@@ -1,0 +1,245 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7b3a704e_46b2b301",
+        "filename": "go/src/infra/appengine/dashboard/frontend/elements/tree-status.html",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1172797
+      },
+      "writtenOn": "2017-06-19T22:00:48Z",
+      "side": 1,
+      "message": "Should add some test coverage as well.",
+      "revId": "9b3d5a7984a7a191ad4522c62b498924d1ba236f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6575752d_f2a310a2",
+        "filename": "go/src/infra/appengine/dashboard/frontend/elements/tree-status.html",
+        "patchSetId": 3
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1172797
+      },
+      "writtenOn": "2017-06-19T22:00:48Z",
+      "side": 1,
+      "message": "Nit: remove extra space.",
+      "revId": "9b3d5a7984a7a191ad4522c62b498924d1ba236f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c0a9eef4_fa482a19",
+        "filename": "go/src/infra/appengine/dashboard/frontend/elements/tree-status.html",
+        "patchSetId": 3
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1172797
+      },
+      "writtenOn": "2017-06-19T22:00:48Z",
+      "side": 1,
+      "message": "Nit: alphabetize CSS attributes",
+      "range": {
+        "startLine": 15,
+        "startChar": 8,
+        "endLine": 20,
+        "endChar": 19
+      },
+      "revId": "9b3d5a7984a7a191ad4522c62b498924d1ba236f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "97327076_e7a7cbc4",
+        "filename": "go/src/infra/appengine/dashboard/frontend/elements/tree-status.html",
+        "patchSetId": 3
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1172797
+      },
+      "writtenOn": "2017-06-19T22:00:48Z",
+      "side": 1,
+      "message": "_statusErrorJson should be declared as a property.",
+      "range": {
+        "startLine": 28,
+        "startChar": 20,
+        "endLine": 28,
+        "endChar": 36
+      },
+      "revId": "9b3d5a7984a7a191ad4522c62b498924d1ba236f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f6c427af_4add0667",
+        "filename": "go/src/infra/appengine/dashboard/frontend/elements/tree-status.html",
+        "patchSetId": 3
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1172797
+      },
+      "writtenOn": "2017-06-19T22:00:48Z",
+      "side": 1,
+      "message": "_statusJson should be declared as a property.",
+      "range": {
+        "startLine": 29,
+        "startChar": 23,
+        "endLine": 29,
+        "endChar": 34
+      },
+      "revId": "9b3d5a7984a7a191ad4522c62b498924d1ba236f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ebddec89_8189b6a4",
+        "filename": "go/src/infra/appengine/dashboard/frontend/elements/tree-status.html",
+        "patchSetId": 3
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1172797
+      },
+      "writtenOn": "2017-06-19T22:00:48Z",
+      "side": 1,
+      "message": "Nit: please indent this an extra two spaces.\nhttps://google.github.io/styleguide/jsguide.html#formatting-block-indentation",
+      "range": {
+        "startLine": 24,
+        "startChar": 6,
+        "endLine": 30,
+        "endChar": 42
+      },
+      "revId": "9b3d5a7984a7a191ad4522c62b498924d1ba236f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fc7178fe_bd7021c0",
+        "filename": "go/src/infra/appengine/dashboard/frontend/elements/tree-status.html",
+        "patchSetId": 3
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1172797
+      },
+      "writtenOn": "2017-06-19T22:00:48Z",
+      "side": 1,
+      "message": "Here (and below), please add a trailing comma \nhttps://google.github.io/styleguide/jsguide.html#features-arrays-trailing-comma",
+      "range": {
+        "startLine": 53,
+        "startChar": 53,
+        "endLine": 53,
+        "endChar": 54
+      },
+      "revId": "9b3d5a7984a7a191ad4522c62b498924d1ba236f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1716ba0a_f72c8449",
+        "filename": "go/src/infra/appengine/dashboard/frontend/elements/tree-status.html",
+        "patchSetId": 3
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1172797
+      },
+      "writtenOn": "2017-06-19T22:00:48Z",
+      "side": 1,
+      "message": "Nit: has an extra space of indentation.",
+      "range": {
+        "startLine": 67,
+        "startChar": 12,
+        "endLine": 69,
+        "endChar": 18
+      },
+      "revId": "9b3d5a7984a7a191ad4522c62b498924d1ba236f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f958ce59_a3eac736",
+        "filename": "go/src/infra/appengine/dashboard/frontend/elements/tree-status.html",
+        "patchSetId": 3
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1172797
+      },
+      "writtenOn": "2017-06-19T22:00:48Z",
+      "side": 1,
+      "message": "Nit: this could be written as\n\nreturn json ? json.generalState : \u0027\u0027;\n\nsimilarly in functions below.",
+      "range": {
+        "startLine": 74,
+        "startChar": 10,
+        "endLine": 77,
+        "endChar": 30
+      },
+      "revId": "9b3d5a7984a7a191ad4522c62b498924d1ba236f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7dabae0b_2485196f",
+        "filename": "go/src/infra/appengine/dashboard/frontend/elements/tree-status.html",
+        "patchSetId": 3
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1172797
+      },
+      "writtenOn": "2017-06-19T22:00:48Z",
+      "side": 1,
+      "message": "will \u0027json\u0027 always contain all 3 of these attributes? Is there any need to check?",
+      "range": {
+        "startLine": 84,
+        "startChar": 10,
+        "endLine": 84,
+        "endChar": 81
+      },
+      "revId": "9b3d5a7984a7a191ad4522c62b498924d1ba236f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c88c54cc_71981d41",
+        "filename": "go/src/infra/appengine/dashboard/frontend/elements/tree-status.html",
+        "patchSetId": 3
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1172797
+      },
+      "writtenOn": "2017-06-19T22:00:48Z",
+      "side": 1,
+      "message": "it *looks* like json will either be null or an object (with keys). I think you can simply return !!json (unless you know otherwise!)\n\nhttps://github.com/PolymerElements/iron-ajax/blob/master/iron-ajax.html#L509\nhttps://github.com/PolymerElements/iron-ajax/blob/master/iron-ajax.html#L528",
+      "range": {
+        "startLine": 95,
+        "startChar": 9,
+        "endLine": 95,
+        "endChar": 56
+      },
+      "revId": "9b3d5a7984a7a191ad4522c62b498924d1ba236f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
