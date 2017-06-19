@@ -1,0 +1,101 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bfc37a75_ec4fc7c9",
+        "filename": "go/src/infra/monitoring/sysmon/system/os_darwin.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1131920
+      },
+      "writtenOn": "2017-06-19T03:08:41Z",
+      "side": 1,
+      "message": "nit: convention elsewhere is to separate the stdlib imports from the others, so move this line down next to the howett.net/plist below",
+      "revId": "b34583eae4bae9955b7215820ef0b52d3e2174f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c2ecf37d_673af7e4",
+        "filename": "go/src/infra/monitoring/sysmon/system/os_linux.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1131920
+      },
+      "writtenOn": "2017-06-19T03:08:41Z",
+      "side": 1,
+      "message": "This needs root for me to read /dev/mem.  Will it work for sysmon that runs as chrome-bot?",
+      "range": {
+        "startLine": 24,
+        "startChar": 32,
+        "endLine": 24,
+        "endChar": 41
+      },
+      "revId": "b34583eae4bae9955b7215820ef0b52d3e2174f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "07665b05_b61ba560",
+        "filename": "go/src/infra/monitoring/sysmon/system/os_windows.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1131920
+      },
+      "writtenOn": "2017-06-19T03:08:41Z",
+      "side": 1,
+      "message": "I think this is the same data as Win32_ComputerSystem.Model, in which case you can do a WMI query like osInformation above, rather than running another process.\nhttps://msdn.microsoft.com/en-us/library/aa394102(v\u003dvs.85).aspx",
+      "revId": "b34583eae4bae9955b7215820ef0b52d3e2174f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "083dfd6c_bcaad2e2",
+        "filename": "go/src/infra/monitoring/sysmon/system/temperature.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1131920
+      },
+      "writtenOn": "2017-06-19T03:08:41Z",
+      "side": 1,
+      "message": "I\u0027d give getPowerEdgeTemps and getMacBookTemps the same signature as getTemps - i.e. make them return (temps, error).  Then you can just \"return getPowerEdgeTemps(c)\" here.",
+      "revId": "b34583eae4bae9955b7215820ef0b52d3e2174f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8ea41c22_e2cbb4c2",
+        "filename": "go/src/infra/monitoring/sysmon/system/temperature_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1131920
+      },
+      "writtenOn": "2017-06-19T03:08:41Z",
+      "side": 1,
+      "message": "nit: fix indentation here (spaces -\u003e tabs)",
+      "range": {
+        "startLine": 61,
+        "startChar": 0,
+        "endLine": 61,
+        "endChar": 16
+      },
+      "revId": "b34583eae4bae9955b7215820ef0b52d3e2174f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
