@@ -22,6 +22,30 @@
       "revId": "0e6865e3d0b0119d33de9c9ccd630f0f5f42f776",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "52fa7d9a_c3e3fbfd",
+        "filename": "appengine/findit/waterfall/flake/test/recursive_flake_try_job_pipeline_test.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-06-19T19:51:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4ff119ce_62006e94",
+      "range": {
+        "startLine": 6,
+        "startChar": 15,
+        "endLine": 6,
+        "endChar": 21
+      },
+      "revId": "0e6865e3d0b0119d33de9c9ccd630f0f5f42f776",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
