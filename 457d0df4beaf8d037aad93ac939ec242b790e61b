@@ -91,6 +91,24 @@
     },
     {
       "key": {
+        "uuid": "8b0b1e93_95cdcac7",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/Makefile",
+        "patchSetId": 3
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2017-06-19T21:31:01Z",
+      "side": 1,
+      "message": "No that I know of, but I\u0027m separately working on a CL to create a wpt CIPD package that includes both wct.go and chromedriver binaries for linux-amd64.",
+      "parentUuid": "69815211_7a3f2717",
+      "revId": "457d0df4beaf8d037aad93ac939ec242b790e61b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ecd53ffb_a4ce4832",
         "filename": "go/src/infra/tools/wct/monkeypatch.js",
         "patchSetId": 3
