@@ -37,6 +37,42 @@
     },
     {
       "key": {
+        "uuid": "a5c7f42e_17370fac",
+        "filename": "go/src/infra/tools/bqschemaupdater/rawevents/cq.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-06-19T21:55:45Z",
+      "side": 1,
+      "message": "Oh, Stephen tells me JSON is standard... I\u0027ll do that.",
+      "parentUuid": "44bfeaa9_33e3e1f0",
+      "revId": "68237c85416aa0948e6a00789af288707e9ac5ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a5c97495_09d51ae8",
+        "filename": "go/src/infra/tools/bqschemaupdater/rawevents/cq.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-06-19T21:55:45Z",
+      "side": 1,
+      "message": "This is text format for protobuf. (https://developers.google.com/protocol-buffers/docs/reference/cpp/google.protobuf.text_format)",
+      "parentUuid": "3aa0c751_2418e964",
+      "revId": "68237c85416aa0948e6a00789af288707e9ac5ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "bc789971_3f9cf23c",
         "filename": "go/src/infra/tools/bqschemaupdater/rawevents/cq.txt",
         "patchSetId": 2
@@ -48,6 +84,30 @@
       "writtenOn": "2017-06-19T17:09:51Z",
       "side": 1,
       "message": "this is sad :( That data is a dump of everything available, or at least so it looks today.\nhowever, i recently learned that event_mon data sent by CQ is actually itself modeled on cq status events.",
+      "range": {
+        "startLine": 4,
+        "startChar": 39,
+        "endLine": 4,
+        "endChar": 132
+      },
+      "revId": "68237c85416aa0948e6a00789af288707e9ac5ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8106e10c_ea5e2b7f",
+        "filename": "go/src/infra/tools/bqschemaupdater/rawevents/cq.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-06-19T21:55:45Z",
+      "side": 1,
+      "message": "Yeah. This is copied from the proto. I think we can make simple changes like deleting unused fields and improving names, but I\u0027m concerned more complex changes might make debugging issues that arise during the migration more difficult.",
+      "parentUuid": "bc789971_3f9cf23c",
       "range": {
         "startLine": 4,
         "startChar": 39,
@@ -107,6 +167,54 @@
     },
     {
       "key": {
+        "uuid": "4d016d3a_b6f4f65e",
+        "filename": "go/src/infra/tools/bqschemaupdater/rawevents/cq.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-06-19T21:55:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "53105d0b_a9bfe7ef",
+      "range": {
+        "startLine": 8,
+        "startChar": 2,
+        "endLine": 8,
+        "endChar": 70
+      },
+      "revId": "68237c85416aa0948e6a00789af288707e9ac5ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "369bacc7_b660669f",
+        "filename": "go/src/infra/tools/bqschemaupdater/rawevents/cq.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-06-19T21:55:45Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "e4c3d145_f5d4cd82",
+      "range": {
+        "startLine": 8,
+        "startChar": 2,
+        "endLine": 8,
+        "endChar": 70
+      },
+      "revId": "68237c85416aa0948e6a00789af288707e9ac5ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4706532e_5b61f0ae",
         "filename": "go/src/infra/tools/bqschemaupdater/rawevents/cq.txt",
         "patchSetId": 2
@@ -127,6 +235,30 @@
       "revId": "68237c85416aa0948e6a00789af288707e9ac5ba",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5e0deb05_d790b6a2",
+        "filename": "go/src/infra/tools/bqschemaupdater/rawevents/cq.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-06-19T21:55:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4706532e_5b61f0ae",
+      "range": {
+        "startLine": 23,
+        "startChar": 2,
+        "endLine": 23,
+        "endChar": 18
+      },
+      "revId": "68237c85416aa0948e6a00789af288707e9ac5ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -199,6 +331,78 @@
     },
     {
       "key": {
+        "uuid": "dab86b47_623764c1",
+        "filename": "go/src/infra/tools/bqschemaupdater/rawevents/cq.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-06-19T21:55:45Z",
+      "side": 1,
+      "message": "Ok. Is this currently the case for cq_name?",
+      "parentUuid": "7be883a3_5772e754",
+      "range": {
+        "startLine": 24,
+        "startChar": 52,
+        "endLine": 24,
+        "endChar": 53
+      },
+      "revId": "68237c85416aa0948e6a00789af288707e9ac5ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "66300fe4_90025e13",
+        "filename": "go/src/infra/tools/bqschemaupdater/rawevents/cq.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-06-19T21:55:45Z",
+      "side": 1,
+      "message": "What are you referring to?",
+      "parentUuid": "79a5a745_101ce964",
+      "range": {
+        "startLine": 24,
+        "startChar": 54,
+        "endLine": 24,
+        "endChar": 72
+      },
+      "revId": "68237c85416aa0948e6a00789af288707e9ac5ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "704cf6c5_7fec3e5f",
+        "filename": "go/src/infra/tools/bqschemaupdater/rawevents/cq.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-06-19T21:55:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8d3b9caf_de7f61a2",
+      "range": {
+        "startLine": 24,
+        "startChar": 16,
+        "endLine": 24,
+        "endChar": 20
+      },
+      "revId": "68237c85416aa0948e6a00789af288707e9ac5ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d023d80c_18c6d4d4",
         "filename": "go/src/infra/tools/bqschemaupdater/rawevents/cq.txt",
         "patchSetId": 2
@@ -216,6 +420,24 @@
     },
     {
       "key": {
+        "uuid": "cd4b55d7_0c6d7cb2",
+        "filename": "go/src/infra/tools/bqschemaupdater/rawevents/cq.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-06-19T21:55:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d023d80c_18c6d4d4",
+      "revId": "68237c85416aa0948e6a00789af288707e9ac5ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9078a504_26ab351b",
         "filename": "go/src/infra/tools/bqschemaupdater/rawevents/cq.txt",
         "patchSetId": 2
@@ -227,6 +449,30 @@
       "writtenOn": "2017-06-19T17:09:51Z",
       "side": 1,
       "message": "why not int? ditto for patchset. Gerrit and Rietveld provide us integers. Do you anticipate some other non-integer thing? OR is there is other consideration i missed?",
+      "range": {
+        "startLine": 30,
+        "startChar": 8,
+        "endLine": 30,
+        "endChar": 6
+      },
+      "revId": "68237c85416aa0948e6a00789af288707e9ac5ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "79488e95_84071fab",
+        "filename": "go/src/infra/tools/bqschemaupdater/rawevents/cq.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-06-19T21:55:45Z",
+      "side": 1,
+      "message": "The type was copied from the proto (http://google3/logs/proto/wireless/android/play/playlog/chrome_infra_log.proto?l\u003d63\u0026rcl\u003d152104033). I think it\u0027s possible the idea was to make it more future-proof?",
+      "parentUuid": "9078a504_26ab351b",
       "range": {
         "startLine": 30,
         "startChar": 8,
@@ -262,6 +508,30 @@
     },
     {
       "key": {
+        "uuid": "d8a017c8_baffcef1",
+        "filename": "go/src/infra/tools/bqschemaupdater/rawevents/cq.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-06-19T21:55:45Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "d16a27b4_1d5797d6",
+      "range": {
+        "startLine": 35,
+        "startChar": 8,
+        "endLine": 35,
+        "endChar": 14
+      },
+      "revId": "68237c85416aa0948e6a00789af288707e9ac5ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7a7eec8d_4d48fa2b",
         "filename": "go/src/infra/tools/bqschemaupdater/rawevents/cq.txt",
         "patchSetId": 2
@@ -273,6 +543,30 @@
       "writtenOn": "2017-06-19T17:09:51Z",
       "side": 1,
       "message": "WDYT about s/started/triggered?\nthis is to differentiate from the message CQ posts \"CQ is trying da patch\"...",
+      "range": {
+        "startLine": 39,
+        "startChar": 50,
+        "endLine": 39,
+        "endChar": 57
+      },
+      "revId": "68237c85416aa0948e6a00789af288707e9ac5ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7c00c212_a5cb8507",
+        "filename": "go/src/infra/tools/bqschemaupdater/rawevents/cq.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-06-19T21:55:45Z",
+      "side": 1,
+      "message": "Differentiate? Isn\u0027t that message a result of the user clicking then cq submit/try?",
+      "parentUuid": "7a7eec8d_4d48fa2b",
       "range": {
         "startLine": 39,
         "startChar": 50,
@@ -308,6 +602,30 @@
     },
     {
       "key": {
+        "uuid": "ca9d0005_a42b0c6f",
+        "filename": "go/src/infra/tools/bqschemaupdater/rawevents/cq.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-06-19T21:55:45Z",
+      "side": 1,
+      "message": "This is currently how we record failure reason. What would you suggest changing?",
+      "parentUuid": "b59ccb6d_4532fee9",
+      "range": {
+        "startLine": 48,
+        "startChar": 11,
+        "endLine": 48,
+        "endChar": 19
+      },
+      "revId": "68237c85416aa0948e6a00789af288707e9ac5ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "617baa7f_ea45126d",
         "filename": "go/src/infra/tools/bqschemaupdater/rawevents/cq.txt",
         "patchSetId": 2
@@ -331,6 +649,30 @@
     },
     {
       "key": {
+        "uuid": "680a97ce_7c4288fc",
+        "filename": "go/src/infra/tools/bqschemaupdater/rawevents/cq.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-06-19T21:55:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "617baa7f_ea45126d",
+      "range": {
+        "startLine": 64,
+        "startChar": 13,
+        "endLine": 64,
+        "endChar": 19
+      },
+      "revId": "68237c85416aa0948e6a00789af288707e9ac5ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "89d2e638_939ad5a2",
         "filename": "go/src/infra/tools/bqschemaupdater/rawevents/cq.txt",
         "patchSetId": 2
@@ -342,6 +684,30 @@
       "writtenOn": "2017-06-19T17:09:51Z",
       "side": 1,
       "message": "This isn\u0027t relevant to this CL immediately, but I want to avoid two information loss-making legacy conversion that CQ has to do today (in order to avoid breaking CQ status app). Instead, it\u0027d be great to have a easy scheme to copy-paste buildbucket error if any (cancelled or failed) OR cq error, which would be timed out waiting for buildbucket job to complete. WDYT?\n\nTwo conversions CQ does today:\nhttps://chrome-internal.googlesource.com/infra/infra_internal/+/73fb40e5/infra_internal/services/cq/buildbucket_util.py#25\nand\nhttps://chrome-internal.googlesource.com/infra/infra_internal/+/73fb40e5/infra_internal/services/cq/verification/try_job_utils.py#672",
+      "range": {
+        "startLine": 77,
+        "startChar": 13,
+        "endLine": 77,
+        "endChar": 22
+      },
+      "revId": "68237c85416aa0948e6a00789af288707e9ac5ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2b046ba7_f13e2e09",
+        "filename": "go/src/infra/tools/bqschemaupdater/rawevents/cq.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-06-19T21:55:45Z",
+      "side": 1,
+      "message": "That sounds good, but perhaps should be done separately from migrating cq events?",
+      "parentUuid": "89d2e638_939ad5a2",
       "range": {
         "startLine": 77,
         "startChar": 13,
@@ -401,6 +767,30 @@
     },
     {
       "key": {
+        "uuid": "aa31bc41_8b17fca6",
+        "filename": "go/src/infra/tools/bqschemaupdater/rawevents/cq.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-06-19T21:55:45Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "265909dc_7a3c6aa1",
+      "range": {
+        "startLine": 78,
+        "startChar": 25,
+        "endLine": 78,
+        "endChar": 45
+      },
+      "revId": "68237c85416aa0948e6a00789af288707e9ac5ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "091409e5_9840d7f5",
         "filename": "go/src/infra/tools/bqschemaupdater/rawevents/cq.txt",
         "patchSetId": 2
@@ -424,6 +814,30 @@
     },
     {
       "key": {
+        "uuid": "e8c7ac1c_d41e44df",
+        "filename": "go/src/infra/tools/bqschemaupdater/rawevents/cq.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-06-19T21:55:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "091409e5_9840d7f5",
+      "range": {
+        "startLine": 87,
+        "startChar": 24,
+        "endLine": 87,
+        "endChar": 46
+      },
+      "revId": "68237c85416aa0948e6a00789af288707e9ac5ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a5adac7c_f91a3afe",
         "filename": "go/src/infra/tools/bqschemaupdater/rawevents/cq.txt",
         "patchSetId": 2
@@ -435,6 +849,30 @@
       "writtenOn": "2017-06-19T17:09:51Z",
       "side": 1,
       "message": "hm, is this really necessary? what about non-global retries? See here for more \nhttps://chrome-internal.googlesource.com/infra/infra_internal/+/73fb40e5/infra_internal/services/cq/cq_client/cq.proto#258",
+      "range": {
+        "startLine": 90,
+        "startChar": 1,
+        "endLine": 94,
+        "endChar": 3
+      },
+      "revId": "68237c85416aa0948e6a00789af288707e9ac5ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8ba74011_77fbd22f",
+        "filename": "go/src/infra/tools/bqschemaupdater/rawevents/cq.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-06-19T21:55:45Z",
+      "side": 1,
+      "message": "Probably not. We don\u0027t copy it over or use it to create completed_cq_events.",
+      "parentUuid": "a5adac7c_f91a3afe",
       "range": {
         "startLine": 90,
         "startChar": 1,
@@ -470,6 +908,30 @@
     },
     {
       "key": {
+        "uuid": "17842642_ae685ab1",
+        "filename": "go/src/infra/tools/bqschemaupdater/rawevents/cq.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-06-19T21:55:45Z",
+      "side": 1,
+      "message": "We can add this after the migration.",
+      "parentUuid": "fd65c092_9d053945",
+      "range": {
+        "startLine": 96,
+        "startChar": 9,
+        "endLine": 96,
+        "endChar": 27
+      },
+      "revId": "68237c85416aa0948e6a00789af288707e9ac5ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1e41ca97_5b5a22f3",
         "filename": "go/src/infra/tools/bqschemaupdater/rawevents/cq.txt",
         "patchSetId": 2
@@ -484,6 +946,24 @@
       "revId": "68237c85416aa0948e6a00789af288707e9ac5ba",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ede7d227_e0804929",
+        "filename": "go/src/infra/tools/bqschemaupdater/rawevents/cq.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-06-19T21:55:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1e41ca97_5b5a22f3",
+      "revId": "68237c85416aa0948e6a00789af288707e9ac5ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -510,6 +990,30 @@
     },
     {
       "key": {
+        "uuid": "c6e4266e_aef44280",
+        "filename": "go/src/infra/tools/bqschemaupdater/rawevents/cq.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-06-19T21:55:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "077deb11_64d287ab",
+      "range": {
+        "startLine": 109,
+        "startChar": 3,
+        "endLine": 113,
+        "endChar": 4
+      },
+      "revId": "68237c85416aa0948e6a00789af288707e9ac5ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0aa3dbba_212d9829",
         "filename": "go/src/infra/tools/bqschemaupdater/rawevents/cq.txt",
         "patchSetId": 2
@@ -521,6 +1025,30 @@
       "writtenOn": "2017-06-19T17:09:51Z",
       "side": 1,
       "message": "is this actually necessary?\nreason why I don\u0027t want this: CQ doesn\u0027t care at all which files are touched, except for one hack that reports webkit (blink) as a subproject if third_party webkit was touched :(",
+      "range": {
+        "startLine": 116,
+        "startChar": 0,
+        "endLine": 121,
+        "endChar": 3
+      },
+      "revId": "68237c85416aa0948e6a00789af288707e9ac5ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6c114ce1_335f4fd7",
+        "filename": "go/src/infra/tools/bqschemaupdater/rawevents/cq.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-06-19T21:55:45Z",
+      "side": 1,
+      "message": "I think Dirk mentioned that we\u0027d remove subproject after we get layout tests on swarming. I think this can be a follow-up task.",
+      "parentUuid": "0aa3dbba_212d9829",
       "range": {
         "startLine": 116,
         "startChar": 0,
@@ -556,6 +1084,30 @@
     },
     {
       "key": {
+        "uuid": "ff828986_b45598f8",
+        "filename": "go/src/infra/tools/bqschemaupdater/rawevents/cq.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-06-19T21:55:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c07b15d9_926a758e",
+      "range": {
+        "startLine": 122,
+        "startChar": 1,
+        "endLine": 126,
+        "endChar": 3
+      },
+      "revId": "68237c85416aa0948e6a00789af288707e9ac5ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "56f45436_b5f0214c",
         "filename": "go/src/infra/tools/bqschemaupdater/rawevents/cq.txt",
         "patchSetId": 2
@@ -567,6 +1119,30 @@
       "writtenOn": "2017-06-19T17:09:51Z",
       "side": 1,
       "message": "cool!",
+      "range": {
+        "startLine": 134,
+        "startChar": 2,
+        "endLine": 134,
+        "endChar": 134
+      },
+      "revId": "68237c85416aa0948e6a00789af288707e9ac5ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "972b1422_2227c5dd",
+        "filename": "go/src/infra/tools/bqschemaupdater/rawevents/cq.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-06-19T21:55:45Z",
+      "side": 1,
+      "message": ":)",
+      "parentUuid": "56f45436_b5f0214c",
       "range": {
         "startLine": 134,
         "startChar": 2,
