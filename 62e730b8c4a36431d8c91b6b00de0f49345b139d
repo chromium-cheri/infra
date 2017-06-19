@@ -1,0 +1,165 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "405fbc0a_b7994731",
+        "filename": "appengine/predator/analysis/dependency_analyzer.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1136109
+      },
+      "writtenOn": "2017-06-19T18:07:30Z",
+      "side": 1,
+      "message": "We don\u0027t need these anymore.",
+      "range": {
+        "startLine": 38,
+        "startChar": 0,
+        "endLine": 39,
+        "endChar": 31
+      },
+      "revId": "62e730b8c4a36431d8c91b6b00de0f49345b139d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9f4d565c_90b11453",
+        "filename": "appengine/predator/analysis/dependency_analyzer.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1136109
+      },
+      "writtenOn": "2017-06-19T18:07:30Z",
+      "side": 1,
+      "message": "This looks more like a property of the class.",
+      "range": {
+        "startLine": 49,
+        "startChar": 24,
+        "endLine": 49,
+        "endChar": 55
+      },
+      "revId": "62e730b8c4a36431d8c91b6b00de0f49345b139d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "73e3f4d8_19503190",
+        "filename": "appengine/predator/analysis/test/chrome_crash_data_test.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1136109
+      },
+      "writtenOn": "2017-06-19T18:07:30Z",
+      "side": 1,
+      "message": "This is a little strange... can you do something like self.assertEqual(crash_data.dependencies, ...)?",
+      "range": {
+        "startLine": 102,
+        "startChar": 4,
+        "endLine": 102,
+        "endChar": 31
+      },
+      "revId": "62e730b8c4a36431d8c91b6b00de0f49345b139d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b4d9dba5_9084c6c7",
+        "filename": "appengine/predator/analysis/test/chrome_crash_data_test.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1136109
+      },
+      "writtenOn": "2017-06-19T18:07:30Z",
+      "side": 1,
+      "message": "ditto.",
+      "range": {
+        "startLine": 117,
+        "startChar": 4,
+        "endLine": 117,
+        "endChar": 35
+      },
+      "revId": "62e730b8c4a36431d8c91b6b00de0f49345b139d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "459361be_8c30f9ee",
+        "filename": "appengine/predator/analysis/test/stacktrace_test.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1136109
+      },
+      "writtenOn": "2017-06-19T18:07:30Z",
+      "side": 1,
+      "message": "Rebase?",
+      "range": {
+        "startLine": 48,
+        "startChar": 8,
+        "endLine": 48,
+        "endChar": 20
+      },
+      "revId": "62e730b8c4a36431d8c91b6b00de0f49345b139d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d6d3adf1_b41ee740",
+        "filename": "appengine/predator/analysis/test/uma_sampling_profiler_parser_test.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1136109
+      },
+      "writtenOn": "2017-06-19T18:07:30Z",
+      "side": 1,
+      "message": "Rebase? the priority should be 0",
+      "range": {
+        "startLine": 61,
+        "startChar": 52,
+        "endLine": 61,
+        "endChar": 64
+      },
+      "revId": "62e730b8c4a36431d8c91b6b00de0f49345b139d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2ec67f48_c487ac81",
+        "filename": "appengine/predator/analysis/uma_sampling_profiler_parser.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1136109
+      },
+      "writtenOn": "2017-06-19T18:07:30Z",
+      "side": 1,
+      "message": "ditto.",
+      "range": {
+        "startLine": 24,
+        "startChar": 14,
+        "endLine": 24,
+        "endChar": 15
+      },
+      "revId": "62e730b8c4a36431d8c91b6b00de0f49345b139d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
