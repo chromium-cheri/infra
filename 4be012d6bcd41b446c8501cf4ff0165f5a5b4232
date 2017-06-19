@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dc568066_d2d04d0f",
+        "filename": "go/src/infra/tools/bqschemaupdater/bqschemaupdater.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1174915
+      },
+      "writtenOn": "2017-06-19T06:02:50Z",
+      "side": 1,
+      "message": "If you follow my suggestion in the proto, you won\u0027t need to put this code in an if block (unless you want to guard against negative values).",
+      "revId": "4be012d6bcd41b446c8501cf4ff0165f5a5b4232",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a248bba0_2d97d842",
+        "filename": "go/src/infra/tools/bqschemaupdater/tabledef/table_def.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1174915
+      },
+      "writtenOn": "2017-06-19T06:02:50Z",
+      "side": 1,
+      "message": "I think there are too many concepts being squeezed into a single field here.\n\nWhat about separating partitioning from expiration?\n\n// Whether to partition the table by day.\nbool partition_table \u003d 6;\n\n// The lifetime for each partition. If zero, partitions do not expire. Ignored if partition_table is false.\nint64 partition_expiration_seconds \u003d 7;",
+      "range": {
+        "startLine": 11,
+        "startChar": 2,
+        "endLine": 14,
+        "endChar": 24
+      },
+      "revId": "4be012d6bcd41b446c8501cf4ff0165f5a5b4232",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
