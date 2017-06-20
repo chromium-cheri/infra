@@ -30,7 +30,7 @@ class DependencyAnalyzerTest(AnalysisTestCase):
     self.assertEqual(dep_data.regression_version_deps,
                      regression_version_deps)
 
-  def testRegressionVersionDepsReturnsCache(self):
+  def testCrashedVersionDepsReturnsCache(self):
     """Tests that ``regression_version_deps`` returns cached value."""
     dep_data = self._GetDummyDependencyAnalyzer()
     regression_version_deps = {
