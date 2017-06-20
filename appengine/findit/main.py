@@ -19,6 +19,7 @@ from handlers import check_trybot_mapping
 from handlers import collect_tree_closures
 from handlers import config
 from handlers import culprit
+from handlers import change_auto_revert_setting
 from handlers import failure_log
 from handlers import help_triage
 from handlers import home
@@ -91,6 +92,8 @@ waterfall_frontend_web_pages_handler_mappings = [
      collect_tree_closures.CollectTreeClosures),
     ('/waterfall/config', config.Configuration),
     ('/waterfall/culprit', culprit.Culprit),
+    ('/waterfall/change-auto-revert-setting',
+     change_auto_revert_setting.ChangeAutoRevertSetting),
     ('/waterfall/failure', build_failure.BuildFailure),
     ('/waterfall/failure-log', failure_log.FailureLog),
     ('/waterfall/flake', check_flake.CheckFlake),
