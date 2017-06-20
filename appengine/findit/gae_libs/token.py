@@ -142,7 +142,7 @@ class VerifyXSRFToken(object):
   def __call__(self, handler_method):
     def VerifyToken(handler, *args, **kwargs):
       user_email = auth_util.GetUserEmail()
-      xsrf_token = str(handler.request.get('xsrf_token'))
+      xsrf_token = str(handler.request.params.get('xsrf_token'))
       if (not user_email or
           not ValidateAuthToken(
               'site', user_email, xsrf_token, self._action_id)):
