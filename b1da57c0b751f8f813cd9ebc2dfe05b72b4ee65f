@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9989e0e7_12915f4c",
+        "filename": "appengine/findit/handlers/build_failure.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 368,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-06-20T00:00:36Z",
+      "side": 1,
+      "message": "since these are both admin-specific how about combine the \u0027show_triage_help_button\u0027 and \u0027show\u0027force_rerun_button\u0027 fields into something like \u0027show_admin_tools\u0027 or something?",
+      "range": {
+        "startLine": 364,
+        "startChar": 2,
+        "endLine": 368,
+        "endChar": 41
+      },
+      "revId": "b1da57c0b751f8f813cd9ebc2dfe05b72b4ee65f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
