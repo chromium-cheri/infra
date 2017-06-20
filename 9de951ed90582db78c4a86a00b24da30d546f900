@@ -1,0 +1,363 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4bd17264_93800da4",
+        "filename": "go/deps.lock",
+        "patchSetId": 5
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2017-06-20T23:35:36Z",
+      "side": 1,
+      "message": "Can you revert changes to this file? They seem unrelated.",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 4
+      },
+      "revId": "9de951ed90582db78c4a86a00b24da30d546f900",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6354dcc9_e78d4d04",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/elements/som-log-diff/som-log-diff.html",
+        "patchSetId": 5
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2017-06-20T23:35:36Z",
+      "side": 1,
+      "message": "[sorry!] style nit: two space indents, not four",
+      "revId": "9de951ed90582db78c4a86a00b24da30d546f900",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d5ba807d_b0ac954f",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/elements/som-log-diff/som-log-diff.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2017-06-20T23:35:36Z",
+      "side": 1,
+      "message": "notify: true",
+      "range": {
+        "startLine": 9,
+        "startChar": 16,
+        "endLine": 9,
+        "endChar": 27
+      },
+      "revId": "9de951ed90582db78c4a86a00b24da30d546f900",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6ac82359_c1455c37",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/elements/som-log-diff/som-log-diff.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2017-06-20T23:35:36Z",
+      "side": 1,
+      "message": "s/log1/buildNum1/g (same with log2). T",
+      "revId": "9de951ed90582db78c4a86a00b24da30d546f900",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f4e860da_bff29d8d",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/main.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2017-06-20T23:35:36Z",
+      "side": 1,
+      "message": "Use something like /_ah/queue/logdiff instead of /work/logdiff (using /_/ or /_ah/ is sort of like private fields in python). Some luci-related stuff assumes /_ah/queue/\u003cname\u003e by default and this would be more consistent.",
+      "revId": "9de951ed90582db78c4a86a00b24da30d546f900",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "37d77dcc_85f0ce91",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/analyze.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2017-06-20T23:35:36Z",
+      "side": 1,
+      "message": "can you remove these Debugf calls now?",
+      "revId": "9de951ed90582db78c4a86a00b24da30d546f900",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4d1be225_b266bbe9",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/analyze.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2017-06-20T23:35:36Z",
+      "side": 1,
+      "message": "did you intend to call enqueuePushTask twice in this function?",
+      "revId": "9de951ed90582db78c4a86a00b24da30d546f900",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "90a0f25d_fa536d40",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/analyze.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2017-06-20T23:35:36Z",
+      "side": 1,
+      "message": "This is going to generate a fair amount of tasks (esp for chromium.perf, who generates 100s of alerts on every run) - we should probably whitelist calls to just the chromium tree for now.\n\ncreate a const (logDiffWhitelist \u003d map[string]bool{\"chromium\": true}) and check it before calling this func.",
+      "revId": "9de951ed90582db78c4a86a00b24da30d546f900",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "41583b80_1f2bad2d",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/analyze.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2017-06-20T23:35:36Z",
+      "side": 1,
+      "message": "Use a more informative message, like \"error adding task to queue: %v\"",
+      "range": {
+        "startLine": 182,
+        "startChar": 26,
+        "endLine": 182,
+        "endChar": 35
+      },
+      "revId": "9de951ed90582db78c4a86a00b24da30d546f900",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9fe18228_c98f81eb",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/logdiff.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2017-06-20T23:35:36Z",
+      "side": 1,
+      "message": "will need to make this struct LogDiff and its fields should all be capitalized so they\u0027re exported (and datastore API can introspect them properly)",
+      "range": {
+        "startLine": 23,
+        "startChar": 5,
+        "endLine": 23,
+        "endChar": 12
+      },
+      "revId": "9de951ed90582db78c4a86a00b24da30d546f900",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2027d01b_aa86df9d",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/logdiff.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2017-06-20T23:35:36Z",
+      "side": 1,
+      "message": "LogDiffJSONHandler?",
+      "range": {
+        "startLine": 32,
+        "startChar": 5,
+        "endLine": 32,
+        "endChar": 19
+      },
+      "revId": "9de951ed90582db78c4a86a00b24da30d546f900",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bc8aec9b_552cef6d",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/logdiff.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2017-06-20T23:35:36Z",
+      "side": 1,
+      "message": "if you don\u0027t need ctx.Params, don\u0027t bother putting it in the RHS of this statement.",
+      "revId": "9de951ed90582db78c4a86a00b24da30d546f900",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d7480b0e_0de1c7a6",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/logdiff.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2017-06-20T23:35:36Z",
+      "side": 1,
+      "message": "// TODO: fill out the rest of this query based on values from ctx.Params",
+      "revId": "9de951ed90582db78c4a86a00b24da30d546f900",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9ce73068_6b774f30",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/logdiff.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2017-06-20T23:35:36Z",
+      "side": 1,
+      "message": "rm commented out code",
+      "revId": "9de951ed90582db78c4a86a00b24da30d546f900",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f3073a62_f78cf0a5",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/logdiff.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2017-06-20T23:35:36Z",
+      "side": 1,
+      "message": "checked in code should *always* deal with errors (very few exceptions), even if all we do is logging.Errorf(), indicate a 500 response and return. Here and below.",
+      "revId": "9de951ed90582db78c4a86a00b24da30d546f900",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4b05d856_0be3f1c4",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/logdiff.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2017-06-20T23:35:36Z",
+      "side": 1,
+      "message": "GetLogDiffHandler is showing inline logdiff in a separate page. (nit: comments should be sentences and end in a .)",
+      "revId": "9de951ed90582db78c4a86a00b24da30d546f900",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "874939e6_1a028cca",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/logdiff.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2017-06-20T23:35:36Z",
+      "side": 1,
+      "message": "LogDiffWorker?",
+      "range": {
+        "startLine": 67,
+        "startChar": 5,
+        "endLine": 67,
+        "endChar": 22
+      },
+      "revId": "9de951ed90582db78c4a86a00b24da30d546f900",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "482632c8_ad202685",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/logdiff.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2017-06-20T23:35:36Z",
+      "side": 1,
+      "message": "rm (also, not really an error :)",
+      "revId": "9de951ed90582db78c4a86a00b24da30d546f900",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ff45900a_7aca2f5e",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/logdiff.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2017-06-20T23:35:36Z",
+      "side": 1,
+      "message": "then do something with diffs? Put in datastore?",
+      "revId": "9de951ed90582db78c4a86a00b24da30d546f900",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
