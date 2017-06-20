@@ -22,6 +22,30 @@
       "revId": "4e2b1d46a2943ea5f08631412f2a044c624862a1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f4ff1ed4_0a1009b4",
+        "filename": "appengine/predator/analysis/stacktrace.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1213290
+      },
+      "writtenOn": "2017-06-20T14:31:17Z",
+      "side": 0,
+      "message": "Yes, I think so. Good catch.",
+      "parentUuid": "aa315d80_7554cb82",
+      "range": {
+        "startLine": 97,
+        "startChar": 4,
+        "endLine": 97,
+        "endChar": 64
+      },
+      "revId": "4e2b1d46a2943ea5f08631412f2a044c624862a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
