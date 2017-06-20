@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8da4ca60_f57fafbd",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2017-06-20T20:22:47Z",
+      "side": 1,
+      "message": "why not just `recipe_roll_tryjob` or `try_recipe_roll`?",
+      "revId": "c3357ffe6cf26141c56b18d677d3199ab6bde515",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "af796151_a30c793d",
+        "filename": "recipes/recipes/recipe_roll_tryjob_ng.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2017-06-20T20:22:47Z",
+      "side": 1,
+      "message": "So the idea is that this tryjob would be invoked once for each (immediate) downstream project? So a CL for recipe_engine would be checked against depot_tools, but not build, infra, etc.?",
+      "revId": "c3357ffe6cf26141c56b18d677d3199ab6bde515",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8d4d78a1_308907b1",
+        "filename": "recipes/recipes/recipe_roll_tryjob_ng.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2017-06-20T20:22:47Z",
+      "side": 1,
+      "message": "if the idea is to always read the json output, maybe set `ok_ret\u003d\u0027any\u0027`?",
+      "revId": "c3357ffe6cf26141c56b18d677d3199ab6bde515",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
