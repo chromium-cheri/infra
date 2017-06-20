@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "377e6108_97db60e1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2017-06-20T20:56:44Z",
+      "side": 1,
+      "message": "I don\u0027t think that other recipe is being run anywhere, if you want to just replace it wholesale.",
+      "parentUuid": "88492844_d5c95850",
+      "revId": "c3357ffe6cf26141c56b18d677d3199ab6bde515",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "af796151_a30c793d",
         "filename": "recipes/recipes/recipe_roll_tryjob_ng.py",
         "patchSetId": 1
@@ -72,6 +90,24 @@
     },
     {
       "key": {
+        "uuid": "a3103621_de3c7af7",
+        "filename": "recipes/recipes/recipe_roll_tryjob_ng.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2017-06-20T20:56:44Z",
+      "side": 1,
+      "message": "I like the approach you have here: it\u0027s simpler to just invoke the recipe once per pair of things (and the UI for the tryjobs will be more helpful).",
+      "parentUuid": "07df19cc_dbf0dbb3",
+      "revId": "c3357ffe6cf26141c56b18d677d3199ab6bde515",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "8d4d78a1_308907b1",
         "filename": "recipes/recipes/recipe_roll_tryjob_ng.py",
         "patchSetId": 1
@@ -101,6 +137,24 @@
       "side": 1,
       "message": "I considered that. Wouldn\u0027t this make the failed steps green though?\n\nMaybe it\u0027s not that important after all, but readability of the build result is something I consider.\n\nEither way, how could I check the return code of completed step?",
       "parentUuid": "8d4d78a1_308907b1",
+      "revId": "c3357ffe6cf26141c56b18d677d3199ab6bde515",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8cee04c5_c9b93400",
+        "filename": "recipes/recipes/recipe_roll_tryjob_ng.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2017-06-20T20:56:44Z",
+      "side": 1,
+      "message": "So in defer_results, you get the promise of the step result (so ret.get() will give you the result or raise an exception, if there was a StepFailure or something). Once you have the step result object, result.retcode (https://cs.chromium.org/chromium/infra/recipes-py/recipe_engine/types.py?dr\u003dCSs\u0026l\u003d171) is the returncode of the step.  The StepFailure also has this information on the .result attribute (https://cs.chromium.org/chromium/infra/recipes-py/recipe_engine/recipe_api.py?l\u003d385), i.e.\n\n  try:\n     ...\n  except api.step.StepFailure as ex:\n     ex.result.retcode\n\nThat said, it would be great to change the `test` command so that it always emits the result json, even when it fails (maybe it does that already?)",
+      "parentUuid": "5a9d8b89_9e0c1b48",
       "revId": "c3357ffe6cf26141c56b18d677d3199ab6bde515",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
