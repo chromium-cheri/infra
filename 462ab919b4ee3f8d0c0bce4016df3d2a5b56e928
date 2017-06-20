@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "eb760fef_446c995f",
+        "filename": "appengine/findit/ui/elements/findit-app.html",
+        "patchSetId": 1
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-06-20T23:59:29Z",
+      "side": 1,
+      "message": "This drop-down is not displayed to troopers. \n\nI think the easiest way for trooper to use this button is to include the url in the trooper playbook. Otherwise we may need to check trooper calendar which is a little bit over kill.",
+      "range": {
+        "startLine": 64,
+        "startChar": 0,
+        "endLine": 65,
+        "endChar": 121
+      },
+      "revId": "462ab919b4ee3f8d0c0bce4016df3d2a5b56e928",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
