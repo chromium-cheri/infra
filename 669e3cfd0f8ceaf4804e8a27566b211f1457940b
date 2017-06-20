@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b0725eba_d724e475",
+        "filename": "appengine/predator/scripts/delta_test/delta_test.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 267,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-06-20T22:00:16Z",
+      "side": 1,
+      "message": "move this to a separate function that takes test_path and turns it into the crashes dict",
+      "range": {
+        "startLine": 255,
+        "startChar": 0,
+        "endLine": 267,
+        "endChar": 35
+      },
+      "revId": "669e3cfd0f8ceaf4804e8a27566b211f1457940b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
