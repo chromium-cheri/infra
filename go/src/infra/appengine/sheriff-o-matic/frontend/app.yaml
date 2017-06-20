@@ -47,6 +47,11 @@ handlers:
   secure: always
   upload: static/google03daf1850f438695.html
 
+- url: /work/.*
+  script: _go_app
+  secure: always
+  login: admin
+
 - url: /.*
   script: _go_app
   secure: always

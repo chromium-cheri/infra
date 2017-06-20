@@ -13,6 +13,7 @@ import (
 	"infra/monitoring/messages"
 
 	"github.com/luci/gae/service/datastore"
+	tq "github.com/luci/gae/service/taskqueue"
 	"github.com/luci/gae/service/urlfetch"
 	"github.com/luci/luci-go/common/logging"
 	"github.com/luci/luci-go/common/tsmon/field"
@@ -20,6 +21,13 @@ import (
 	"github.com/luci/luci-go/server/auth"
 	"github.com/luci/luci-go/server/router"
 	dmp "github.com/sergi/go-diff/diffmatchpatch"
+	"net/url"
+	"strconv"
+	"strings"
+)
+
+const(
+	logdiffQueue = "logdiff"
 )
 
 var (
@@ -134,6 +142,10 @@ func GetAnalyzeHandler(ctx *router.Context) {
 		}
 	}
 
+	logging.Debugf(c, "Before enqueue\n")
+	enqueuePushTask(c, alerts)
+	logging.Debugf(c, "after enqueue\n")
+
 	alertCount.Set(c, int64(len(alerts)), tree)
 	logging.Debugf(c, "storing %d alerts for %s", len(alerts), tree)
 
@@ -144,10 +156,36 @@ func GetAnalyzeHandler(ctx *router.Context) {
 		logging.Errorf(c, "error storing alerts: %v", err)
 		errStatus(c, w, http.StatusInternalServerError, err.Error())
 	}
+	logging.Debugf(c, "Before enqueue\n")
+	enqueuePushTask(c, alerts)
+	logging.Debugf(c, "after enqueue\n")
 
 	// This is just to measure the tsmon metric for number of diffs.
 	_, _, _ = getMiloDiffs(c, tree)
 	w.Write([]byte("ok"))
+}
+
+func enqueuePushTask(ctx context.Context, alerts []messages.Alert) {
+	logging.Debugf(ctx, "Enqueuing")
+	for _, alert := range alerts {
+		if bf, ok := alert.Extension.(messages.BuildFailure); ok {
+			builders := bf.Builders
+			for _, builder := range builders {
+				params := strings.Split(builder.URL, "/")
+				values := url.Values{}
+				values.Set("lastFail", strconv.Itoa(int(builder.FirstFailure-1)))
+				values.Set("lastPass", strconv.Itoa(int(builder.LatestFailure)))
+				values.Set("master", params[4])
+				values.Set("builder", builder.Name)
+				t := tq.NewPOSTTask("/work/logdiff", values)
+				if err := tq.Add(ctx, logdiffQueue, t); err != nil {
+					logging.Errorf(ctx, "the error: %v", err)
+				}
+			}
+
+		}
+
+	}
 }
 
 func storeAlertsSummary(c context.Context, a *analyzer.Analyzer, tree string, alertsSummary *messages.AlertsSummary) error {
