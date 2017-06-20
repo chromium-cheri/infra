@@ -22,6 +22,30 @@
       "revId": "4a8834f689f3040bdd18f00b09b87e0491525816",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bdb95390_5d1c6af9",
+        "filename": "go/src/infra/appengine/test-results/frontend/handlers.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-06-20T12:31:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8592fcf8_090c148c",
+      "range": {
+        "startLine": 31,
+        "startChar": 50,
+        "endLine": 31,
+        "endChar": 60
+      },
+      "revId": "4a8834f689f3040bdd18f00b09b87e0491525816",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
