@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bd83bf7d_bcfa6a19",
+        "filename": "go/src/infra/libs/eventupload/eventupload.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1174915
+      },
+      "writtenOn": "2017-06-20T03:05:44Z",
+      "side": 1,
+      "message": "This is a bit invasive just to support test code. The same effect could be achieved by making mockUploader.uploaded a buffered channel instead of a slice, and receiving from that instead of testUploadConfirmC on line 94 of eventupload_test.go.",
+      "revId": "dc77c30bd20fcd3cf0ee81cebfd79ad24ce5f75d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
