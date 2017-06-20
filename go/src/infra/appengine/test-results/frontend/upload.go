@@ -281,20 +281,29 @@ func uploadTestFile(c context.Context, data io.Reader, filename string) error {
 	return datastore.Put(c, &tf)
 }
 
-func uploadTestLocations(c context.Context, testLocs *map[string]model.TestLocation) {
-	if serializedTestLocs, err := json.Marshal(testLocs); err != nil {
-		logging.WithError(err).Errorf(c, "Failed to serialize test_locations")
-	} else {
-		// TODO(sergiyb): Implement actual upload. For now we need to measure
-		// serialized size to determine whether we can pass this via taskqueue
-		// params and move all processing to a different handler or whether we have
-		// to do some processing as part of upload handler.
-		logging.Debugf(c, "Size of serialized test_locations dict is %d",
-			len(serializedTestLocs))
+func filterTestLocations(c context.Context, testLocs *map[string]model.TestLocation) *map[string]model.TestLocation {
+	if testLocs == nil {
+		return nil
 	}
+
+	// Filter test locations to only include changed locations. This does not use
+	// transactions so it's possible that we'll report same test location several
+	// times, but that's okay as long as we won't be reporting it each time a test
+	// is run.
+	filteredTestLocations := make(map[string]model.TestLocation)
+	for testName, newTestLoc := range *testLocs {
+		var oldTestLoc model.TestLocation
+		key := datastore.NewKey(c, "TestLocation", testName, 0, nil)
+		err := datastore.Get(c, key, &oldTestLoc)
+		if err != nil || newTestLoc.File != oldTestLoc.File || newTestLoc.Line != oldTestLoc.Line {
+			filteredTestLocations[testName] = newTestLoc
+		}
+	}
+
+	return &filteredTestLocations
 }
 
-func createTestResUploadTask(c context.Context, f *model.FullResult, p *UploadParams) {
+func createTestResAndLocUploadTasks(c context.Context, f *model.FullResult, p *UploadParams) {
 	payload, err := json.Marshal(struct {
 		Master      string       `json:"master"`
 		Builder     string       `json:"builder"`
@@ -316,9 +325,19 @@ func createTestResUploadTask(c context.Context, f *model.FullResult, p *UploadPa
 	h := make(http.Header)
 	h.Set("Content-Type", "application/json")
 
-	logging.Debugf(c, "adding taskqueue task for [%s], with payload size %d", testResultMonPath, len(payload))
+	logging.Debugf(c, "adding taskqueue task for [%s]", testResultMonPath)
 	if err := taskqueue.Add(c, monitoringQueueName, &taskqueue.Task{
 		Path:    testResultMonPath,
+		Payload: payload,
+		Header:  h,
+		Method:  "POST",
+	}); err != nil {
+		logging.WithError(err).Errorf(c, "Failed to add task queue task.")
+	}
+
+	logging.Debugf(c, "adding taskqueue task for [%s]", testLocationMonPath)
+	if err := taskqueue.Add(c, monitoringQueueName, &taskqueue.Task{
+		Path:    testLocationMonPath,
 		Payload: payload,
 		Header:  h,
 		Method:  "POST",
@@ -345,16 +364,9 @@ func updateFullResults(c context.Context, data io.Reader) error {
 		return statusError{err, http.StatusBadRequest}
 	}
 
-	wg := sync.WaitGroup{}
-	if f.TestLocations != nil {
-		testLocs := f.TestLocations
-		f.TestLocations = nil // remove test locations to reduce NDB storage costs
-		wg.Add(1)
-		go func() {
-			defer wg.Done()
-			uploadTestLocations(c, testLocs)
-		}()
-	}
+	// Remove test locations that were already reported from the struct to avoid
+	// storing them in NDB and in Dremel thereby reducing costs.
+	f.TestLocations = filterTestLocations(c, f.TestLocations)
 
 	if f.Builder != p.Builder {
 		err := errors.New("Builder in query params does not match uploaded JSON")
@@ -389,10 +401,11 @@ func updateFullResults(c context.Context, data io.Reader) error {
 		return statusError{err, code}
 	}
 
+	wg := sync.WaitGroup{}
 	wg.Add(1)
 	go func() {
 		defer wg.Done()
-		createTestResUploadTask(c, &f, p)
+		createTestResAndLocUploadTasks(c, &f, p)
 	}()
 
 	wg.Wait()
