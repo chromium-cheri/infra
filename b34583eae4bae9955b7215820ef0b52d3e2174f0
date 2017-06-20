@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "c98b1dfc_1ebd0ecd",
+        "filename": "go/src/infra/monitoring/sysmon/system/os_darwin.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1170419
+      },
+      "writtenOn": "2017-06-20T01:21:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bfc37a75_ec4fc7c9",
+      "revId": "b34583eae4bae9955b7215820ef0b52d3e2174f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c2ecf37d_673af7e4",
         "filename": "go/src/infra/monitoring/sysmon/system/os_linux.go",
         "patchSetId": 2
@@ -42,6 +60,30 @@
     },
     {
       "key": {
+        "uuid": "14ca2c0c_1b472bfc",
+        "filename": "go/src/infra/monitoring/sysmon/system/os_linux.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1170419
+      },
+      "writtenOn": "2017-06-20T01:21:39Z",
+      "side": 1,
+      "message": "Ahh, yeah it needs root. I found /sys/devices/virtual/dmi/id/product_name though, which is readable by all users and has the same info. Changed it to read that file instead.",
+      "parentUuid": "c2ecf37d_673af7e4",
+      "range": {
+        "startLine": 24,
+        "startChar": 32,
+        "endLine": 24,
+        "endChar": 41
+      },
+      "revId": "b34583eae4bae9955b7215820ef0b52d3e2174f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "07665b05_b61ba560",
         "filename": "go/src/infra/monitoring/sysmon/system/os_windows.go",
         "patchSetId": 2
@@ -53,6 +95,24 @@
       "writtenOn": "2017-06-19T03:08:41Z",
       "side": 1,
       "message": "I think this is the same data as Win32_ComputerSystem.Model, in which case you can do a WMI query like osInformation above, rather than running another process.\nhttps://msdn.microsoft.com/en-us/library/aa394102(v\u003dvs.85).aspx",
+      "revId": "b34583eae4bae9955b7215820ef0b52d3e2174f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3adee916_911b3095",
+        "filename": "go/src/infra/monitoring/sysmon/system/os_windows.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1170419
+      },
+      "writtenOn": "2017-06-20T01:21:39Z",
+      "side": 1,
+      "message": "You\u0027re totally right :) Used a WMI query instead.",
+      "parentUuid": "07665b05_b61ba560",
       "revId": "b34583eae4bae9955b7215820ef0b52d3e2174f0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -76,6 +136,24 @@
     },
     {
       "key": {
+        "uuid": "4e46e80f_b1e5b987",
+        "filename": "go/src/infra/monitoring/sysmon/system/temperature.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1170419
+      },
+      "writtenOn": "2017-06-20T01:21:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "083dfd6c_bcaad2e2",
+      "revId": "b34583eae4bae9955b7215820ef0b52d3e2174f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8ea41c22_e2cbb4c2",
         "filename": "go/src/infra/monitoring/sysmon/system/temperature_test.go",
         "patchSetId": 2
@@ -96,6 +174,30 @@
       "revId": "b34583eae4bae9955b7215820ef0b52d3e2174f0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f7f5fd6e_11986ce6",
+        "filename": "go/src/infra/monitoring/sysmon/system/temperature_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1170419
+      },
+      "writtenOn": "2017-06-20T01:21:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8ea41c22_e2cbb4c2",
+      "range": {
+        "startLine": 61,
+        "startChar": 0,
+        "endLine": 61,
+        "endChar": 16
+      },
+      "revId": "b34583eae4bae9955b7215820ef0b52d3e2174f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
