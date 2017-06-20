@@ -48,6 +48,30 @@
     },
     {
       "key": {
+        "uuid": "bee73f04_32eb6da3",
+        "filename": "appengine/predator/analysis/uma_sampling_profiler_data.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1002120
+      },
+      "writtenOn": "2017-06-20T14:26:05Z",
+      "side": 1,
+      "message": "No, we may want to investigate regressions between some canary and dev releases. It\u0027s sometimes the case that the dev for a given build number is only released after patching in some release blocker fixes. If those fixes introduced a regression, then the best way to track down which fix was responsible would be to compare the dev version to the canary version with the same build number.",
+      "parentUuid": "ada36e69_305b632d",
+      "range": {
+        "startLine": 55,
+        "startChar": 37,
+        "endLine": 55,
+        "endChar": 57
+      },
+      "revId": "4c8e14bc51526240859e868ca11f7f285c11b7dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "46108b6c_8bab3180",
         "filename": "appengine/predator/analysis/uma_sampling_profiler_data.py",
         "patchSetId": 4
