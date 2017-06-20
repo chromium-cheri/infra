@@ -12,7 +12,6 @@ from analysis.type_enums import LanguageType
 from analysis.uma_sampling_profiler_parser import UMASamplingProfilerParser
 from libs.deps.dependency import Dependency
 
-
 class UMASamplingProfilerParserTest(AnalysisTestCase):
 
   def testReturnNoneForEmptyStacktrace(self):
@@ -20,7 +19,6 @@ class UMASamplingProfilerParserTest(AnalysisTestCase):
     stacks = [{"frames": []}]
     deps = {'chrome/': Dependency('chrome/', 'https://repo', '1')}
     self.assertIsNone(parser.Parse(stacks, deps))
-
 
   def testParseStacktrace(self):
     """Tests successfully parsing a stacktrace with two stacks."""
@@ -59,6 +57,7 @@ class UMASamplingProfilerParserTest(AnalysisTestCase):
 
     expected_crash_stack = stacktrace.stacks[0].frames[0]
     self.assertEqual(stacktrace.crash_stack.frames[0], expected_crash_stack)
+
     self.assertEqual(stacktrace.stacks[0].priority, 0)
     self.assertEqual(stacktrace.stacks[0].language_type, LanguageType.CPP)
     self.assertEqual(stacktrace.stacks[0].format_type,
@@ -72,7 +71,6 @@ class UMASamplingProfilerParserTest(AnalysisTestCase):
         "log_change_factor": -8.1,
         "responsible": False,
         "filename": "chrome/app/chrome_exe_main_win.java",
-
     }]}]
     deps = {'chrome/': Dependency('chrome/', 'https://repo', '1')}
     stacktrace = parser.Parse(stacks, deps)

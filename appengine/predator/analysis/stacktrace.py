@@ -95,6 +95,7 @@ class ProfilerStackFrame(namedtuple('ProfilerStackFrame',
       raise TypeError('The index must be an int')
 
     callee_lines = tuple(callee_lines) if callee_lines else None
+
     return super(cls, ProfilerStackFrame).__new__(
         cls, int(index), difference, log_change_factor, responsible, dep_path,
         function, file_path, raw_file_path, repo_url, function_start_line,
@@ -129,7 +130,6 @@ class ProfilerStackFrame(namedtuple('ProfilerStackFrame',
       dep_path = None
       normalized_file_path = None
       repo_url = None
-
     function_name = frame_dict.get('function_name')
     function_start_line = frame_dict.get('function_start_line')
     callee_lines = frame_dict.get('callee_lines')

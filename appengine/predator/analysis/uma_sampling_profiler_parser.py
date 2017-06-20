@@ -2,15 +2,17 @@
 # Use of this source code is governed by a BSD-style license that can be
 # found in the LICENSE file.
 
+from analysis import parse_util
+from analysis.stacktrace import CalleeLine
 from analysis.stacktrace import CallStackBuffer
 from analysis.stacktrace import ProfilerStackFrame
 from analysis.stacktrace import StacktraceBuffer
 from analysis.stacktrace_parser import StacktraceParser
-
+from analysis.type_enums import LanguageType
 
 class UMASamplingProfilerParser(StacktraceParser):
 
-  def Parse(self, stacks, deps):  # pylint: disable=W0221
+  def Parse(self, stacks, deps): # pylint: disable=W0221
     """Parse the list of stacks provided by UMA into a ``Stacktrace`` object.
 
     Args:
@@ -23,7 +25,7 @@ class UMASamplingProfilerParser(StacktraceParser):
               'log_change_factor': -8.1878,
               'responsible': false,
               'filename': 'chrome/app/chrome_exe_main_win.cc',
-              'function_name': 'wWinMain',
+              'function_name': "wWinMain',
               'function_start_line': 484,
               'callee_lines': [{'line': 490, 'sample_fraction': 0.9},
                                {'line': 511, 'sample_fraction': 0.1}]
@@ -50,5 +52,4 @@ class UMASamplingProfilerParser(StacktraceParser):
       if callstack_buffer:
         callstack_buffer.language_type = language_type
         stacktrace_buffer.AddFilteredStack(callstack_buffer)
-
     return stacktrace_buffer.ToStacktrace()
