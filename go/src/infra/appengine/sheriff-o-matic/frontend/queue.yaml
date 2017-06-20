@@ -1,0 +1,5 @@
+queue:
+- name: changetestexpectations
+  target: analyzer
+  rate: 5/s
+
