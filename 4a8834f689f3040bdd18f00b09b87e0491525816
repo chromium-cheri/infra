@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8592fcf8_090c148c",
+        "filename": "go/src/infra/appengine/test-results/frontend/handlers.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2017-06-20T11:35:25Z",
+      "side": 1,
+      "message": "nit: this isn\u0027t monitoring path, but monitoring endpoint path. \nFTR: At first I thought it\u0027s somehow related to metric name in ts_mon.",
+      "range": {
+        "startLine": 31,
+        "startChar": 50,
+        "endLine": 31,
+        "endChar": 60
+      },
+      "revId": "4a8834f689f3040bdd18f00b09b87e0491525816",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

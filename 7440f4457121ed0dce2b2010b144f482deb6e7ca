@@ -73,6 +73,30 @@
     },
     {
       "key": {
+        "uuid": "053245bc_e387cd31",
+        "filename": "go/src/infra/appengine/test-results/frontend/handlers.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2017-06-20T11:35:25Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "a000ec63_e5ae8d14",
+      "range": {
+        "startLine": 31,
+        "startChar": 4,
+        "endLine": 31,
+        "endChar": 16
+      },
+      "revId": "7440f4457121ed0dce2b2010b144f482deb6e7ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f655fcba_62452aec",
         "filename": "go/src/infra/appengine/test-results/frontend/upload.go",
         "patchSetId": 2
@@ -108,6 +132,30 @@
       "side": 1,
       "message": "This is just scheduling a task. Actual sending happens in a Python handler. Moved to a separate func.",
       "parentUuid": "f655fcba_62452aec",
+      "range": {
+        "startLine": 361,
+        "startChar": 2,
+        "endLine": 405,
+        "endChar": 3
+      },
+      "revId": "7440f4457121ed0dce2b2010b144f482deb6e7ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c62054c7_6246d7d7",
+        "filename": "go/src/infra/appengine/test-results/frontend/upload.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 405,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2017-06-20T11:35:25Z",
+      "side": 1,
+      "message": "yeah, by sending i meant schduling to send :)",
+      "parentUuid": "048f8846_a34c5ef0",
       "range": {
         "startLine": 361,
         "startChar": 2,
