@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d960d992_353210ec",
+        "filename": "go/src/infra/tools/bqschemaupdater/rawevents/cq.json",
+        "patchSetId": 3
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-06-20T08:46:46Z",
+      "side": 1,
+      "message": "This was enum before. How are we going to guarantee that it will only take valid values?",
+      "range": {
+        "startLine": 16,
+        "startChar": 12,
+        "endLine": 16,
+        "endChar": 18
+      },
+      "revId": "5eefbd9f9a63b7714ff09c19dcafcad4692bf4e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9eb22837_720cdbea",
+        "filename": "go/src/infra/tools/bqschemaupdater/rawevents/cq.json",
+        "patchSetId": 3
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-06-20T08:46:46Z",
+      "side": 1,
+      "message": "IMHO this should stay cq_name. Project in LUCI world means the whole repository, while we can have several CQs per repo.",
+      "range": {
+        "startLine": 24,
+        "startChar": 12,
+        "endLine": 24,
+        "endChar": 19
+      },
+      "revId": "5eefbd9f9a63b7714ff09c19dcafcad4692bf4e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7b538fd9_ef7b2fae",
+        "filename": "go/src/infra/tools/bqschemaupdater/rawevents/cq.json",
+        "patchSetId": 3
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-06-20T08:46:46Z",
+      "side": 1,
+      "message": "FYI: I am adding a new event here: http://cl/159225654",
+      "revId": "5eefbd9f9a63b7714ff09c19dcafcad4692bf4e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
