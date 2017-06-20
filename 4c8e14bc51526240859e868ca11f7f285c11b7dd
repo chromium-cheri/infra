@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2310cdd3_8f58e147",
+        "filename": "appengine/predator/analysis/uma_sampling_profiler_data.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1136109
+      },
+      "writtenOn": "2017-06-20T00:11:56Z",
+      "side": 1,
+      "message": "nit: indent and single quote.",
+      "range": {
+        "startLine": 48,
+        "startChar": 7,
+        "endLine": 48,
+        "endChar": 8
+      },
+      "revId": "4c8e14bc51526240859e868ca11f7f285c11b7dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ada36e69_305b632d",
+        "filename": "appengine/predator/analysis/uma_sampling_profiler_data.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1136109
+      },
+      "writtenOn": "2017-06-20T00:11:56Z",
+      "side": 1,
+      "message": "Can we assume that the 2 versions are always from the same channel, if so, we can move this ``channel`` out as a top-level key.",
+      "range": {
+        "startLine": 55,
+        "startChar": 37,
+        "endLine": 55,
+        "endChar": 57
+      },
+      "revId": "4c8e14bc51526240859e868ca11f7f285c11b7dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "46108b6c_8bab3180",
+        "filename": "appengine/predator/analysis/uma_sampling_profiler_data.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1136109
+      },
+      "writtenOn": "2017-06-20T00:11:56Z",
+      "side": 1,
+      "message": "mind adding comments explaining these 2?",
+      "range": {
+        "startLine": 58,
+        "startChar": 8,
+        "endLine": 59,
+        "endChar": 39
+      },
+      "revId": "4c8e14bc51526240859e868ca11f7f285c11b7dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3a0fe500_ae3aa54d",
+        "filename": "appengine/predator/analysis/uma_sampling_profiler_data.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1136109
+      },
+      "writtenOn": "2017-06-20T00:11:56Z",
+      "side": 1,
+      "message": "Please rebase.",
+      "range": {
+        "startLine": 79,
+        "startChar": 28,
+        "endLine": 79,
+        "endChar": 42
+      },
+      "revId": "4c8e14bc51526240859e868ca11f7f285c11b7dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
