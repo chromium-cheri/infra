@@ -204,12 +204,15 @@ func init() {
 	r.GET("/api/v1/testexpectations", basemw, som.GetLayoutTestsHandler)
 	r.GET("/logos/:tree", protected, som.GetTreeLogoHandler)
 	r.GET("/alertdiff/:tree", protected, som.GetMiloDiffHandler)
+	r.GET("/api/v1/logdiff/:master/:builder/:log1/:log2", protected, som.LogDiffHandler)
+	r.GET("/logdiff/:master/:builder/:log1/:log2", protected, som.GetLogDiffHandler)
 
 	// Non-public endpoints.
 	r.GET("/_cron/refresh/bugqueue/:label", basemw, som.RefreshBugQueueHandler)
 	r.GET("/_cron/annotations/flush_old/", basemw, som.FlushOldAnnotationsHandler)
 	r.GET("/_cron/annotations/refresh/", basemw, som.RefreshAnnotationsHandler)
 	r.POST("/_/clientmon", basemw, som.PostClientMonHandler)
+	r.POST("/work/logdiff", basemw, som.GetDiffJobHandler)
 
 	// Ingore reqeuests from builder-alerts rather than 404.
 	r.GET("/alerts", gaemiddleware.BaseProd(), noopHandler)
@@ -228,6 +231,8 @@ func init() {
 	http.DefaultServeMux.Handle("/logos/", r)
 	http.DefaultServeMux.Handle("/alerts", r)
 	http.DefaultServeMux.Handle("/alertdiff/", r)
+	http.DefaultServeMux.Handle("/logdiff/", r)
+	http.DefaultServeMux.Handle("/work/", r)
 
 	http.DefaultServeMux.Handle("/", rootRouter)
 }
