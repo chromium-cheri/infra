@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "e1d06cfb_ec634f73",
+        "filename": "appengine/findit/common/test/rotations_test.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-06-20T18:32:28Z",
+      "side": 1,
+      "message": "+1",
+      "parentUuid": "dc90668f_d849358b",
+      "range": {
+        "startLine": 60,
+        "startChar": 0,
+        "endLine": 66,
+        "endChar": 14
+      },
+      "revId": "be5631ccadca1732a2b4d4981b5306ddbbfd4595",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "cf801ee7_c0b15fd3",
         "filename": "appengine/findit/findit_api.py",
         "patchSetId": 1
@@ -36,6 +60,30 @@
       "writtenOn": "2017-06-16T22:54:07Z",
       "side": 1,
       "message": "I\u0027m used to the original format. But if we don\u0027t mind the extra lines, this new format seems also fine.",
+      "range": {
+        "startLine": 320,
+        "startChar": 0,
+        "endLine": 333,
+        "endChar": 41
+      },
+      "revId": "be5631ccadca1732a2b4d4981b5306ddbbfd4595",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "803dce38_4d58c7e7",
+        "filename": "appengine/findit/findit_api.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 333,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-06-20T18:32:28Z",
+      "side": 1,
+      "message": "I think this does eat a lot of lines but maybe worth getting used to? It\u0027s a lot easier to see what each argument is",
+      "parentUuid": "cf801ee7_c0b15fd3",
       "range": {
         "startLine": 320,
         "startChar": 0,

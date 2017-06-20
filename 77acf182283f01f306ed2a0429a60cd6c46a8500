@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6eae1679_55db0f9f",
+        "filename": "appengine/findit/common/constants.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-06-20T18:32:28Z",
+      "side": 0,
+      "message": "I think 2 empty lines should be preserved at the module level?",
+      "revId": "77acf182283f01f306ed2a0429a60cd6c46a8500",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8c7e1718_22c036a2",
+        "filename": "appengine/findit/findit_api.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-06-20T18:32:28Z",
+      "side": 0,
+      "message": "wait so when are there supposed to be 1 vs 2 empty lines? It appears if it\u0027s a comment then 1 empty line, but if it\u0027s code then 2?",
+      "revId": "77acf182283f01f306ed2a0429a60cd6c46a8500",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
