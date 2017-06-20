@@ -22,6 +22,30 @@
       "revId": "008d9cd59baa35020f6eebaa5e172d059f72072d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fe7eb0ed_fa40cebb",
+        "filename": "appengine/predator/analysis/chromecrash_parser.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1213290
+      },
+      "writtenOn": "2017-06-20T13:39:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "940cb0b0_a35fa0f9",
+      "range": {
+        "startLine": 20,
+        "startChar": 23,
+        "endLine": 20,
+        "endChar": 25
+      },
+      "revId": "008d9cd59baa35020f6eebaa5e172d059f72072d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
