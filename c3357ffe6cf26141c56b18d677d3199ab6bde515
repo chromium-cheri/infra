@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "88492844_d5c95850",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1002740
+      },
+      "writtenOn": "2017-06-20T20:30:52Z",
+      "side": 1,
+      "message": "It\u0027s a fine name, and already taken: https://chromium.googlesource.com/infra/infra/+/e1c5dbf660936f3a89526e33244d5ca4d8bad36e/recipes/recipes/recipe_roll_tryjob.py\n\nAnd this is my favorite _ng suffix back in action again. ;-p\n\nThis helps answer the other question what is this trying to do: improve above recipe, addressing https://bugs.chromium.org/p/chromium/issues/detail?id\u003d644609 (and any other issues preventing it from being used for recipe CQ).",
+      "parentUuid": "8da4ca60_f57fafbd",
+      "revId": "c3357ffe6cf26141c56b18d677d3199ab6bde515",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "af796151_a30c793d",
         "filename": "recipes/recipes/recipe_roll_tryjob_ng.py",
         "patchSetId": 1
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "07df19cc_dbf0dbb3",
+        "filename": "recipes/recipes/recipe_roll_tryjob_ng.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1002740
+      },
+      "writtenOn": "2017-06-20T20:30:52Z",
+      "side": 1,
+      "message": "\u003e So the idea is that this tryjob would be invoked once for each (immediate) downstream project?\n\nYup, although I don\u0027t have strong philosophical opinions on this.\n\n\u003e So a CL for recipe_engine would be checked against depot_tools, but not build, infra, etc.?\n\nIt would, just in different builds/builders.\n\nOne of the reasons for this is we\u0027d likely need to keep build_limited results internal. On the other hand, I see no reason not to keep results for public repos public.\n\nI guess we could also make downstream_projects a list. I\u0027m not sure yet which version would be better - thought I\u0027d start small and experiment.",
+      "parentUuid": "af796151_a30c793d",
+      "revId": "c3357ffe6cf26141c56b18d677d3199ab6bde515",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "8d4d78a1_308907b1",
         "filename": "recipes/recipes/recipe_roll_tryjob_ng.py",
         "patchSetId": 1
@@ -47,6 +83,24 @@
       "writtenOn": "2017-06-20T20:22:47Z",
       "side": 1,
       "message": "if the idea is to always read the json output, maybe set `ok_ret\u003d\u0027any\u0027`?",
+      "revId": "c3357ffe6cf26141c56b18d677d3199ab6bde515",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5a9d8b89_9e0c1b48",
+        "filename": "recipes/recipes/recipe_roll_tryjob_ng.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1002740
+      },
+      "writtenOn": "2017-06-20T20:30:52Z",
+      "side": 1,
+      "message": "I considered that. Wouldn\u0027t this make the failed steps green though?\n\nMaybe it\u0027s not that important after all, but readability of the build result is something I consider.\n\nEither way, how could I check the return code of completed step?",
+      "parentUuid": "8d4d78a1_308907b1",
       "revId": "c3357ffe6cf26141c56b18d677d3199ab6bde515",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
