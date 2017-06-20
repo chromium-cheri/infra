@@ -48,6 +48,54 @@
     },
     {
       "key": {
+        "uuid": "3b742d3d_ca134eb5",
+        "filename": "appengine/findit/handlers/build_failure.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 368,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-06-20T00:09:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9989e0e7_12915f4c",
+      "range": {
+        "startLine": 364,
+        "startChar": 2,
+        "endLine": 368,
+        "endChar": 41
+      },
+      "revId": "b1da57c0b751f8f813cd9ebc2dfe05b72b4ee65f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e5bc6313_ee9683f0",
+        "filename": "appengine/findit/handlers/build_failure.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 368,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-06-20T00:09:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6ea99343_1735bf87",
+      "range": {
+        "startLine": 367,
+        "startChar": 0,
+        "endLine": 368,
+        "endChar": 41
+      },
+      "revId": "b1da57c0b751f8f813cd9ebc2dfe05b72b4ee65f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "29836ced_d16da704",
         "filename": "appengine/findit/templates/build_failure.html",
         "patchSetId": 1
@@ -59,6 +107,24 @@
       "writtenOn": "2017-06-20T00:01:05Z",
       "side": 1,
       "message": "If possible, I suggest we move the button up, maybe at the right up corner of the page or something.",
+      "revId": "b1da57c0b751f8f813cd9ebc2dfe05b72b4ee65f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9ba8b33b_75585aaa",
+        "filename": "appengine/findit/templates/build_failure.html",
+        "patchSetId": 1
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-06-20T00:09:01Z",
+      "side": 1,
+      "message": "I have no idea how to preview this, so I rather have it next to an item that I already know its location for now.",
+      "parentUuid": "29836ced_d16da704",
       "revId": "b1da57c0b751f8f813cd9ebc2dfe05b72b4ee65f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
