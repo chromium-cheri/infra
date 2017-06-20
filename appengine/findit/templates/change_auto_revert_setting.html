@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<head>
+  <link rel="shortcut icon" href="/favicon.ico" type="image/x-icon">
+  <title>Change Auto Revert Setting</title>
+  <meta charset="utf-8">
+  <link rel="stylesheet" href="/common.css">
+  <script src="/bower_components/webcomponentsjs/webcomponents-lite.js"></script>
+  <link rel="import" href="/ui/elements/findit-app.html">
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.2.1/jquery.min.js"></script>
+</head>
+<body>
+  {% if auto_revert_on %}
+    <h1>Auto Revert is On.</h1>
+  {% else %}
+    <h1>Auto Revert is Off.</h1>
+  {% endif %}
+  <br><br>
+  <form id="change-auto-revert-setting-form" action="/waterfall/change-auto-revert-setting" method="post">
+    <input type="hidden" name="xsrf_token" value="{{xsrf_token}}"/>
+    <button type="submit" id="save-button">Change Auto Revert Setting</button>
+  </form>
+
+</body>
