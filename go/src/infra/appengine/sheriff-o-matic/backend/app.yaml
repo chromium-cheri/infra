@@ -9,6 +9,11 @@ handlers:
   secure: always
   login: admin
 
+- url: /work/.*
+  script: _go_app
+  secure: always
+  login: admin
+
 skip_files:
 - ^(.*/)?#.*#$
 - ^(.*/)?.*~$

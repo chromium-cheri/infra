@@ -34,6 +34,8 @@ func init() {
 	basemw := base()
 	gaemiddleware.InstallHandlers(r)
 	r.GET("/_cron/analyze/:tree", basemw, som.GetAnalyzeHandler)
+	r.POST("/work/logdiff", basemw, som.GetDiffJobHandler)
 
 	http.DefaultServeMux.Handle("/", r)
+	http.DefaultServeMux.Handle("/work/", r)
 }

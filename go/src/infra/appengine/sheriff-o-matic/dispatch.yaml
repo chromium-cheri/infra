@@ -2,6 +2,10 @@ dispatch:
   - url: "*/_cron/analyze/*"
     service: analyzer
 
+  - url: "*/work/*"
+    service: analyzer
+
   - url: "*/*"
     service: default
+
 
