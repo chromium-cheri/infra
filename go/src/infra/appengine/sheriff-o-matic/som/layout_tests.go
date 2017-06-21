@@ -12,6 +12,7 @@ import (
 
 	te "infra/libs/testexpectations"
 
+	"github.com/luci/gae/service/datastore"
 	"github.com/luci/gae/service/taskqueue"
 	"github.com/luci/luci-go/common/logging"
 	"github.com/luci/luci-go/server/auth"
@@ -38,6 +39,12 @@ type byTestName []*shortExp
 func (a byTestName) Len() int           { return len(a) }
 func (a byTestName) Swap(i, j int)      { a[i], a[j] = a[j], a[i] }
 func (a byTestName) Less(i, j int) bool { return a[i].TestName < a[j].TestName }
+
+type QueuedUpdate struct {
+	ID        string `gae:"$id"`
+	Requester string
+	ChangeID  string
+}
 
 // GetLayoutTestsHandler returns a JSON summary of webkit layout tests and
 // their expected results.
@@ -100,13 +107,14 @@ func LayoutTestExpectationChangeWorker(ctx *router.Context) {
 		return
 	}
 
+	reviewer := r.FormValue("requester")
+
 	stmt := &te.ExpectationStatement{
 		TestName:     newExp.TestName,
 		Expectations: newExp.Expectations,
 		Modifiers:    newExp.Modifiers,
 		Bugs:         newExp.Bugs,
 	}
-
 	logging.Infof(c, "new expectation: %+v", stmt)
 
 	if err := fs.UpdateExpectation(stmt); err != nil {
@@ -129,8 +137,6 @@ func LayoutTestExpectationChangeWorker(ctx *router.Context) {
 
 	logging.Infof(c, "created CL: %s editing %d files", changeID, len(fs.ToCL()))
 
-	reviewer := r.FormValue("requester")
-
 	if _, _, err := client.Changes.AddReviewer(changeID, &gerrit.ReviewerInput{
 		Reviewer: reviewer,
 	}); err != nil {
@@ -138,6 +144,24 @@ func LayoutTestExpectationChangeWorker(ctx *router.Context) {
 	}
 
 	if _, err := client.Changes.PublishDraftChange(changeID, "NONE"); err != nil {
+		errStatus(c, w, http.StatusInternalServerError, err.Error())
+		return
+	}
+
+	updateID := r.FormValue("updateID")
+	queuedUpdate := &QueuedUpdate{
+		ID: updateID,
+	}
+
+	if err := datastore.RunInTransaction(c, func(c context.Context) error {
+		if err := datastore.Get(c, queuedUpdate); err != nil {
+			errStatus(c, w, http.StatusInternalServerError, err.Error())
+			return err
+		}
+
+		queuedUpdate.ChangeID = changeID
+		return datastore.Put(c, queuedUpdate)
+	}, nil); err != nil {
 		errStatus(c, w, http.StatusInternalServerError, err.Error())
 		return
 	}
@@ -161,8 +185,25 @@ func PostLayoutTestExpectationChangeHandler(ctx *router.Context) {
 	}
 
 	user := auth.CurrentIdentity(c)
+
+	queuedUpdate := &QueuedUpdate{
+		Requester: user.Email(),
+	}
+
+	if err := datastore.RunInTransaction(c, func(c context.Context) error {
+		if err := datastore.AllocateIDs(c, queuedUpdate); err != nil {
+			logging.Errorf(c, "allocating id: %v", err)
+			return err
+		}
+		return datastore.Put(c, queuedUpdate)
+	}, nil); err != nil {
+		errStatus(c, w, http.StatusInternalServerError, err.Error())
+		return
+	}
+
 	params := url.Values{}
 	params.Set("requester", user.Email())
+	params.Set("updateID", queuedUpdate.ID)
 	body, err := json.Marshal(newExp)
 	if err != nil {
 		errStatus(c, w, http.StatusInternalServerError, err.Error())
@@ -177,5 +218,47 @@ func PostLayoutTestExpectationChangeHandler(ctx *router.Context) {
 		return
 	}
 
-	w.Write([]byte("ok"))
+	/// write out some kind of reloadable token. Task name from tq?
+	resp := map[string]interface{}{
+		"QueuedRequestID": queuedUpdate.ID,
+	}
+
+	respBytes, err := json.Marshal(resp)
+	if err != nil {
+		errStatus(c, w, http.StatusInternalServerError, err.Error())
+		return
+	}
+
+	w.Write(respBytes)
+}
+
+func GetTestExpectationCLStatusHandler(ctx *router.Context) {
+	c, w, p := ctx.Context, ctx.Writer, ctx.Params
+
+	c, cancelFunc := context.WithTimeout(c, 60*time.Second)
+	defer cancelFunc()
+
+	updateID := p.ByName("id")
+	logging.Debugf(c, "fetching update ID %v", updateID)
+
+	queuedUpdate := &QueuedUpdate{
+		ID: updateID,
+	}
+
+	if err := datastore.Get(c, queuedUpdate); err != nil {
+		errStatus(c, w, http.StatusInternalServerError, err.Error())
+		return
+	}
+
+	resp := map[string]interface{}{
+		"ChangeID": queuedUpdate.ChangeID,
+	}
+
+	respBytes, err := json.Marshal(resp)
+	if err != nil {
+		errStatus(c, w, http.StatusInternalServerError, err.Error())
+		return
+	}
+
+	w.Write(respBytes)
 }
