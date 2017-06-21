@@ -16,6 +16,24 @@
       "revId": "636ead6b4a37f99fef9a55e288fabd7457a92032",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "24a853df_a51d587d",
+        "filename": "appengine/predator/analysis/changelist_classifier.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1123509
+      },
+      "writtenOn": "2017-06-21T22:06:59Z",
+      "side": 1,
+      "message": "Answered my own question while reviewing https://chromium-review.googlesource.com/c/541998. Disregard the previous comment.",
+      "parentUuid": "5afea830_e51601d8",
+      "revId": "636ead6b4a37f99fef9a55e288fabd7457a92032",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
