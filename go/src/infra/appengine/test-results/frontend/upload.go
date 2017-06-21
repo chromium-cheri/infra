@@ -6,8 +6,8 @@ package frontend
 
 import (
 	"bytes"
+	"compress/gzip"
 	"encoding/json"
-	"errors"
 	"io"
 	"mime/multipart"
 	"net/http"
@@ -19,6 +19,7 @@ import (
 
 	"github.com/luci/gae/service/datastore"
 	"github.com/luci/gae/service/taskqueue"
+	"github.com/luci/luci-go/common/errors"
 	"github.com/luci/luci-go/common/logging"
 	"github.com/luci/luci-go/server/auth"
 	"github.com/luci/luci-go/server/router"
@@ -281,16 +282,57 @@ func uploadTestFile(c context.Context, data io.Reader, filename string) error {
 	return datastore.Put(c, &tf)
 }
 
-func uploadTestLocations(c context.Context, testLocs *map[string]model.TestLocation) {
-	if serializedTestLocs, err := json.Marshal(testLocs); err != nil {
-		logging.WithError(err).Errorf(c, "Failed to serialize test_locations")
-	} else {
-		// TODO(sergiyb): Implement actual upload. For now we need to measure
-		// serialized size to determine whether we can pass this via taskqueue
-		// params and move all processing to a different handler or whether we have
-		// to do some processing as part of upload handler.
-		logging.Debugf(c, "Size of serialized test_locations dict is %d",
-			len(serializedTestLocs))
+func createTestLocUploadTask(c context.Context, f *model.FullResult, p *UploadParams, locs *map[string]model.TestLocation) {
+	serializedLocs, err := json.Marshal(locs)
+	if err != nil {
+		return
+	}
+
+	var buf bytes.Buffer
+	w := gzip.NewWriter(&buf)
+	if _, err := w.Write(serializedLocs); err != nil {
+		return
+	}
+	if err = w.Close(); err != nil {
+		return
+	}
+
+	payload, err := json.Marshal(struct {
+		Master              string       `json:"master"`
+		Builder             string       `json:"builder"`
+		BuildNumber         model.Number `json:"build_number"`
+		TestType            string       `json:"test_type"`
+		StepName            string       `json:"step_name"`
+		CompressedLocations []byte       `json:"compressed_locations"`
+	}{
+		Master:              p.Master,
+		Builder:             p.Builder,
+		BuildNumber:         f.BuildNumber,
+		TestType:            p.TestType,
+		StepName:            p.StepName,
+		CompressedLocations: buf.Bytes(),
+	})
+	if err != nil {
+		logging.WithError(err).Errorf(c, "taskqueue: %s", testResultMonPath)
+		return
+	}
+
+	if len(payload) > 102400 { // 100KB is the max task queue payload size
+		logging.Infof(c, "Task queue payload is too large: %d bytes", len(payload))
+		return
+	}
+
+	h := make(http.Header)
+	h.Set("Content-Type", "application/json")
+
+	logging.Debugf(c, "adding taskqueue task for [%s]", testLocationFilterPath)
+	if err := taskqueue.Add(c, monitoringQueueName, &taskqueue.Task{
+		Path:    testLocationFilterPath,
+		Payload: payload,
+		Header:  h,
+		Method:  "POST",
+	}); err != nil {
+		logging.WithError(err).Errorf(c, "Failed to add task queue task.")
 	}
 }
 
@@ -316,7 +358,7 @@ func createTestResUploadTask(c context.Context, f *model.FullResult, p *UploadPa
 	h := make(http.Header)
 	h.Set("Content-Type", "application/json")
 
-	logging.Debugf(c, "adding taskqueue task for [%s], with payload size %d", testResultMonPath, len(payload))
+	logging.Debugf(c, "adding taskqueue task for [%s]", testResultMonPath)
 	if err := taskqueue.Add(c, monitoringQueueName, &taskqueue.Task{
 		Path:    testResultMonPath,
 		Payload: payload,
@@ -339,22 +381,23 @@ func updateFullResults(c context.Context, data io.Reader) error {
 	dec := json.NewDecoder(tee)
 	p := GetUploadParams(c)
 
-	var f model.FullResult
-	if err := dec.Decode(&f); err != nil {
+	f := &model.FullResult{}
+	if err := dec.Decode(f); err != nil {
 		logging.WithError(err).Errorf(c, "updateFullResults: unmarshal JSON")
 		return statusError{err, http.StatusBadRequest}
 	}
 
+	// Do not store test locations in datastore.
+	testLocations := f.TestLocations
+	f.TestLocations = nil
+
+	// Schedule a task reporting test locations to Dremel.
 	wg := sync.WaitGroup{}
-	if f.TestLocations != nil {
-		testLocs := f.TestLocations
-		f.TestLocations = nil // remove test locations to reduce NDB storage costs
-		wg.Add(1)
-		go func() {
-			defer wg.Done()
-			uploadTestLocations(c, testLocs)
-		}()
-	}
+	wg.Add(1)
+	go func() {
+		defer wg.Done()
+		createTestLocUploadTask(c, f, p, testLocations)
+	}()
 
 	if f.Builder != p.Builder {
 		err := errors.New("Builder in query params does not match uploaded JSON")
@@ -392,7 +435,7 @@ func updateFullResults(c context.Context, data io.Reader) error {
 	wg.Add(1)
 	go func() {
 		defer wg.Done()
-		createTestResUploadTask(c, &f, p)
+		createTestResUploadTask(c, f, p)
 	}()
 
 	wg.Wait()

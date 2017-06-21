@@ -47,6 +47,7 @@ type FullResult struct {
 
 // TestLocation describes a location of a single test.
 type TestLocation struct {
+	ID   string `gae:"$id" json:"-"`
 	File string `json:"file"`
 	Line int    `json:"line"`
 }
