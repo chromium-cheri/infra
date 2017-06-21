@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a3a0a5c5_70096ad7",
+        "filename": "infra/services/bugdroid/.coveragerc",
+        "patchSetId": 2
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2017-06-21T16:08:41Z",
+      "side": 1,
+      "message": "Ah, you raise the floor here; ignore my comment on the earlier CL.",
+      "revId": "261594f661826addaeb088035625345976e23245",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3cc9ddc6_e6f09b65",
+        "filename": "infra/services/bugdroid/poll.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2017-06-21T16:08:41Z",
+      "side": 1,
+      "message": "Do you think it might also be worth having a metric field for \"number of bugs referenced in this commit\"? That way we could do a better job of correlating the two metrics you add in this change.",
+      "revId": "261594f661826addaeb088035625345976e23245",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
