@@ -4,6 +4,7 @@ import (
 	"encoding/json"
 	"fmt"
 	"net/http"
+	"net/url"
 	"sort"
 	"time"
 
@@ -11,11 +12,16 @@ import (
 
 	te "infra/libs/testexpectations"
 
+	"github.com/luci/gae/service/taskqueue"
 	"github.com/luci/luci-go/common/logging"
 	"github.com/luci/luci-go/server/auth"
 	"github.com/luci/luci-go/server/router"
 
 	gerrit "github.com/andygrunwald/go-gerrit"
+)
+
+const (
+	changeQueue = "changetestexpectations"
 )
 
 type shortExp struct {
@@ -73,22 +79,27 @@ func GetLayoutTestsHandler(ctx *router.Context) {
 	fmt.Fprintf(w, "%v\n", string(b))
 }
 
-// PostLayoutExpectationHandler generates a Gerrit changelist to change
-// test expectations based on the fields POSTed to it.
-func PostLayoutExpectationHandler(ctx *router.Context) {
+// LayoutTestExpectationChangeWorker generates a Gerrit changelist to change
+// test expectations based on the fields POSTed to it. It should be registered
+// as a GAE task queue worker.
+func LayoutTestExpectationChangeWorker(ctx *router.Context) {
 	c, w, r := ctx.Context, ctx.Writer, ctx.Request
 
-	c, cancelFunc := context.WithTimeout(c, 60*time.Second)
+	c, cancelFunc := context.WithTimeout(c, 600*time.Second)
 	defer cancelFunc()
 
 	fs, err := te.LoadAll(c)
 	if err != nil {
+		logging.Errorf(c, err.Error())
 		errStatus(c, w, http.StatusInternalServerError, err.Error())
 		return
 	}
 
 	newExp := &shortExp{}
-	if err := json.NewDecoder(r.Body).Decode(newExp); err != nil {
+	logging.Errorf(c, "change: %+v", r.FormValue("change"))
+	logging.Errorf(c, "request: %+v", r)
+	if err := json.Unmarshal([]byte(r.FormValue("change")), newExp); err != nil {
+		logging.Errorf(c, err.Error())
 		errStatus(c, w, http.StatusInternalServerError, err.Error())
 		return
 	}
@@ -103,12 +114,14 @@ func PostLayoutExpectationHandler(ctx *router.Context) {
 	logging.Infof(c, "new expectation: %+v", stmt)
 
 	if err := fs.UpdateExpectation(stmt); err != nil {
+		logging.Errorf(c, err.Error())
 		errStatus(c, w, http.StatusInternalServerError, err.Error())
 		return
 	}
 
-	client, err := getGerritClient(c, "https://chromium-review.googlesource.com")
+	client, err := getGerritClient(c)
 	if err != nil {
+		logging.Errorf(c, err.Error())
 		errStatus(c, w, http.StatusInternalServerError, err.Error())
 		return
 	}
@@ -116,27 +129,65 @@ func PostLayoutExpectationHandler(ctx *router.Context) {
 	logging.Infof(c, "creating a CL editing %d files", len(fs.ToCL()))
 	changeID, err := createCL(client, "chromium/src", "master", fmt.Sprintf("update %s expecations", stmt.TestName), fs.ToCL())
 	if err != nil {
+		logging.Errorf(c, err.Error())
 		errStatus(c, w, http.StatusInternalServerError, err.Error())
 		return
 	}
 
 	logging.Infof(c, "created CL: %s editing %d files", changeID, len(fs.ToCL()))
 
-	user := auth.CurrentIdentity(c)
-
-	// TODO(seanmccullough): better reviewer-choosing logic.
-	reviewer := user.Email()
+	reviewer := r.FormValue("requester")
 
 	if _, _, err := client.Changes.AddReviewer(changeID, &gerrit.ReviewerInput{
 		Reviewer: reviewer,
 	}); err != nil {
+		logging.Errorf(c, err.Error())
 		errStatus(c, w, http.StatusInternalServerError, err.Error())
 	}
 
 	if _, err := client.Changes.PublishDraftChange(changeID, "NONE"); err != nil {
+		logging.Errorf(c, err.Error())
 		errStatus(c, w, http.StatusInternalServerError, err.Error())
 		return
 	}
 
 	w.Write([]byte(changeID))
+}
+
+// PostLayoutTestExpectationChangeHandler enqueues an asynchronous task to
+// create a Gerrit changelist to change test expectations based on the fields
+// POSTed to it.
+func PostLayoutTestExpectationChangeHandler(ctx *router.Context) {
+	c, w, r := ctx.Context, ctx.Writer, ctx.Request
+
+	c, cancelFunc := context.WithTimeout(c, 60*time.Second)
+	defer cancelFunc()
+
+	newExp := &shortExp{}
+	if err := json.NewDecoder(r.Body).Decode(newExp); err != nil {
+		logging.Errorf(c, err.Error())
+		errStatus(c, w, http.StatusInternalServerError, err.Error())
+		return
+	}
+
+	user := auth.CurrentIdentity(c)
+	params := url.Values{}
+	params.Set("requester", user.Email())
+	body, err := json.Marshal(newExp)
+	if err != nil {
+		logging.Errorf(c, err.Error())
+		errStatus(c, w, http.StatusInternalServerError, err.Error())
+		return
+	}
+
+	params.Set("change", string(body))
+	task := taskqueue.NewPOSTTask("/_ah/queue/changetestexpectations", params)
+
+	if err := taskqueue.Add(c, changeQueue, task); err != nil {
+		logging.Errorf(c, err.Error())
+		errStatus(c, w, http.StatusInternalServerError, err.Error())
+		return
+	}
+
+	w.Write([]byte("ok"))
 }
