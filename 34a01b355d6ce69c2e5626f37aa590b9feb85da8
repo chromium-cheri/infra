@@ -22,6 +22,30 @@
       "revId": "34a01b355d6ce69c2e5626f37aa590b9feb85da8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "99db393e_a6803c1f",
+        "filename": "appengine/findit/waterfall/swarming_util.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 835,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-06-21T18:28:39Z",
+      "side": 1,
+      "message": "Good point, I believe tryjob will always have either .revision or .properties[\u0027bad_revision\u0027], if both of those are missing that\u0027s probably a bug, I am adding a check to log an error if that is the case.\n\ni.e. the call should implicitly default to None",
+      "parentUuid": "7ad49753_0fc600cc",
+      "range": {
+        "startLine": 835,
+        "startChar": 34,
+        "endLine": 835,
+        "endChar": 71
+      },
+      "revId": "34a01b355d6ce69c2e5626f37aa590b9feb85da8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
