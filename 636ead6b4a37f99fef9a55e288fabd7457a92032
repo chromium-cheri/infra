@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5afea830_e51601d8",
+        "filename": "appengine/predator/analysis/changelist_classifier.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1123509
+      },
+      "writtenOn": "2017-06-21T22:04:37Z",
+      "side": 1,
+      "message": "Are there immediate plans to use this? If not, it\u0027s probably better to leave it out for now for simplicity. Seems easy enough to toss back in later.\n\nIf there are filters in the works that will depend on it, this seems fine.",
+      "revId": "636ead6b4a37f99fef9a55e288fabd7457a92032",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
