@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "1d2746e8_74618ad4",
+        "filename": "appengine/findit/handlers/change_auto_revert_setting.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-06-21T22:34:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "25be078f_693bbecd",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 54
+      },
+      "revId": "68147670a8a586b44ccab74955e759b7c6f99c4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "75ade4e7_14aa292f",
         "filename": "appengine/findit/handlers/change_auto_revert_setting.py",
         "patchSetId": 2
@@ -36,6 +60,30 @@
       "writtenOn": "2017-06-21T01:51:34Z",
       "side": 1,
       "message": "Shouldn\u0027t we be checking this first and bailing out if the user is not an admin?",
+      "range": {
+        "startLine": 36,
+        "startChar": 4,
+        "endLine": 36,
+        "endChar": 37
+      },
+      "revId": "68147670a8a586b44ccab74955e759b7c6f99c4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dfac6bc4_62d3c0b3",
+        "filename": "appengine/findit/handlers/change_auto_revert_setting.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-06-21T22:34:07Z",
+      "side": 1,
+      "message": "This button is more for troopers to use and they are not admins.",
+      "parentUuid": "75ade4e7_14aa292f",
       "range": {
         "startLine": 36,
         "startChar": 4,
@@ -68,6 +116,30 @@
       "revId": "68147670a8a586b44ccab74955e759b7c6f99c4a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fe5e3496_578c6e05",
+        "filename": "appengine/findit/templates/change_auto_revert_setting.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-06-21T22:34:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d8fc2a6a_a5214ea6",
+      "range": {
+        "startLine": 20,
+        "startChar": 43,
+        "endLine": 20,
+        "endChar": 70
+      },
+      "revId": "68147670a8a586b44ccab74955e759b7c6f99c4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
