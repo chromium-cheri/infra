@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dc5dff21_0e319e30",
+        "filename": "appengine/predator/analysis/suspect_filters.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-06-21T18:46:12Z",
+      "side": 1,
+      "message": "nit: remove extra line",
+      "revId": "c007a135caf063fcaed281d89236d71d226ca319",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c4c57052_89464a48",
+        "filename": "appengine/predator/analysis/suspect_filters.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-06-21T18:46:12Z",
+      "side": 1,
+      "message": "I\u0027m not sure I understand what this sentence means?",
+      "revId": "c007a135caf063fcaed281d89236d71d226ca319",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b64c9a32_41e8bfaa",
+        "filename": "appengine/predator/analysis/suspect_filters.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-06-21T18:46:12Z",
+      "side": 1,
+      "message": "move this to a dedicated function",
+      "range": {
+        "startLine": 94,
+        "startChar": 4,
+        "endLine": 99,
+        "endChar": 33
+      },
+      "revId": "c007a135caf063fcaed281d89236d71d226ca319",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
