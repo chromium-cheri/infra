@@ -164,6 +164,30 @@
       "revId": "b9ab2bbec53eff3558c5e4f502cce5be0fc76bf8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0ecdaea3_a116dca5",
+        "filename": "go/src/infra/appengine/test-results/frontend/upload_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2017-06-21T14:29:22Z",
+      "side": 1,
+      "message": "disclaimer: I am new to this code, so take this with a grain of salt.\n\nMy human associative \"on-the-die\" cache is very small: I can\u0027t fit all the vars defined between lines 43 and 186, but it gets worse on line 187 ```Convey(\"with non-whitelisted master\", func()``` because I have to undo all vars defined in the preceding Convey() blcok (ie lines 88..186). \n\nFor example of the thing that slowed me down: where does \u0026buf on line 105 come from?\n\nAnyways, I realize that Go is very verbose and that perhaps you prefer So(...) to raw Golang\u0027s t.LogF and t.Fail(), but I\u0027d perhaps put stuff that say prepares the form to post in a different method, shrinking lines 78..108 to just a func call taking master, builder, testtype, which afaiu is the only thing differing between two convet blocks.",
+      "parentUuid": "8ddeb349_469efe81",
+      "range": {
+        "startLine": 88,
+        "startChar": 3,
+        "endLine": 88,
+        "endChar": 45
+      },
+      "revId": "b9ab2bbec53eff3558c5e4f502cce5be0fc76bf8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
