@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "87b34530_b2ef4169",
+        "filename": "go/src/infra/appengine/test-results/masters/masters.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-06-21T14:01:59Z",
+      "side": 0,
+      "message": "It\u0027s not reporting to test-results, so I\u0027ve removed it.",
+      "parentUuid": "b788a1e4_ec8137fb",
+      "range": {
+        "startLine": 90,
+        "startChar": 22,
+        "endLine": 90,
+        "endChar": 26
+      },
+      "revId": "737657009e7d02774fd16dcbc594ec65b5d3c555",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "65d2553b_308a5b90",
         "filename": "go/src/infra/appengine/test-results/masters/masters.go",
         "patchSetId": 4
@@ -45,6 +69,30 @@
       "revId": "737657009e7d02774fd16dcbc594ec65b5d3c555",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "de14df65_8c53cc9d",
+        "filename": "go/src/infra/appengine/test-results/masters/masters.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-06-21T14:01:59Z",
+      "side": 0,
+      "message": "ditto",
+      "parentUuid": "65d2553b_308a5b90",
+      "range": {
+        "startLine": 95,
+        "startChar": 1,
+        "endLine": 96,
+        "endChar": 26
+      },
+      "revId": "737657009e7d02774fd16dcbc594ec65b5d3c555",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
