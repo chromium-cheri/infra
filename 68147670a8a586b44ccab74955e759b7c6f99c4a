@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "25be078f_693bbecd",
+        "filename": "appengine/findit/handlers/change_auto_revert_setting.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-06-21T01:51:34Z",
+      "side": 1,
+      "message": "I rather have this be set explicitly to True or False from a parameter rather than a toggle. Specifically, two people could both click the button at around the same time and end up with a weird result.",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 54
+      },
+      "revId": "68147670a8a586b44ccab74955e759b7c6f99c4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "75ade4e7_14aa292f",
+        "filename": "appengine/findit/handlers/change_auto_revert_setting.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-06-21T01:51:34Z",
+      "side": 1,
+      "message": "Shouldn\u0027t we be checking this first and bailing out if the user is not an admin?",
+      "range": {
+        "startLine": 36,
+        "startChar": 4,
+        "endLine": 36,
+        "endChar": 37
+      },
+      "revId": "68147670a8a586b44ccab74955e759b7c6f99c4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d8fc2a6a_a5214ea6",
+        "filename": "appengine/findit/templates/change_auto_revert_setting.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-06-21T01:51:34Z",
+      "side": 1,
+      "message": "We should have to buttons: Switch on and Switch off. (And make one disabled as appropriate.)\n\nOR if we have only one button, we should dynamically set the text to switch on/switch off.",
+      "range": {
+        "startLine": 20,
+        "startChar": 43,
+        "endLine": 20,
+        "endChar": 70
+      },
+      "revId": "68147670a8a586b44ccab74955e759b7c6f99c4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
