@@ -16,6 +16,189 @@
       "revId": "f470f6c12f66f12e9687587815e5794b0056b164",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "98410763_9180954b",
+        "filename": "go/src/infra/appengine/dashboard/frontend/bower.json",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1172797
+      },
+      "writtenOn": "2017-06-21T19:53:06Z",
+      "side": 1,
+      "message": "@andybons probably more familiar with this particular question.",
+      "parentUuid": "9b8406d4_7479b7b7",
+      "revId": "f470f6c12f66f12e9687587815e5794b0056b164",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "24146f3c_d3121a8f",
+        "filename": "go/src/infra/appengine/dashboard/frontend/bower.json",
+        "patchSetId": 7
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1172797
+      },
+      "writtenOn": "2017-06-21T19:53:06Z",
+      "side": 1,
+      "message": "The test related dependencies should be in a \"devDependencies\" section.",
+      "range": {
+        "startLine": 15,
+        "startChar": 2,
+        "endLine": 21,
+        "endChar": 4
+      },
+      "revId": "f470f6c12f66f12e9687587815e5794b0056b164",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6fa45edf_2259ffe3",
+        "filename": "go/src/infra/appengine/dashboard/frontend/test/tree-status_test.html",
+        "patchSetId": 7
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1172797
+      },
+      "writtenOn": "2017-06-21T19:53:06Z",
+      "side": 1,
+      "message": "Nit: I think this would read a little more clearly if there was a space before/after the test-fixture.",
+      "revId": "f470f6c12f66f12e9687587815e5794b0056b164",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "96f67788_501e18db",
+        "filename": "go/src/infra/appengine/dashboard/frontend/test/tree-status_test.html",
+        "patchSetId": 7
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1172797
+      },
+      "writtenOn": "2017-06-21T19:53:06Z",
+      "side": 1,
+      "message": "Nit, would probably just say \u0027tree-status\u0027",
+      "revId": "f470f6c12f66f12e9687587815e5794b0056b164",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "642d0764_cd1710ad",
+        "filename": "go/src/infra/appengine/dashboard/frontend/test/tree-status_test.html",
+        "patchSetId": 7
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1172797
+      },
+      "writtenOn": "2017-06-21T19:53:06Z",
+      "side": 1,
+      "message": "Looks like you need to add a teardown function: \n\ntearDown: function () {\n  this.server.restore();\n},\n\nhttp://sinonjs.org/releases/v2.1.0/fake-xhr-and-server/",
+      "revId": "f470f6c12f66f12e9687587815e5794b0056b164",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "95a23f53_d7134a19",
+        "filename": "go/src/infra/appengine/dashboard/frontend/test/tree-status_test.html",
+        "patchSetId": 7
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1172797
+      },
+      "writtenOn": "2017-06-21T19:53:06Z",
+      "side": 1,
+      "message": "Nit: remove the empty line.",
+      "revId": "f470f6c12f66f12e9687587815e5794b0056b164",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d0d4549b_91a8a0c3",
+        "filename": "go/src/infra/appengine/dashboard/frontend/test/tree-status_test.html",
+        "patchSetId": 7
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1172797
+      },
+      "writtenOn": "2017-06-21T19:53:06Z",
+      "side": 1,
+      "message": "Nit: can break this string up so that it doesn\u0027t wrap: \n\nI\u0027m not 100% sure the width that chrome uses (80 or 100ch).\n\n            \u0027{\"general_state\": \"open\", \"username\": \"test@gmail.com\", \u0027 +\n                \u0027\"message\": \"test open\", \"date\": \"day\"}\u0027,",
+      "range": {
+        "startLine": 35,
+        "startChar": 12,
+        "endLine": 35,
+        "endChar": 109
+      },
+      "revId": "f470f6c12f66f12e9687587815e5794b0056b164",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a77d2eec_3d25dbc2",
+        "filename": "go/src/infra/appengine/dashboard/frontend/test/tree-status_test.html",
+        "patchSetId": 7
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1172797
+      },
+      "writtenOn": "2017-06-21T19:53:06Z",
+      "side": 1,
+      "message": "Is there a test closed with something other than unknown?",
+      "revId": "f470f6c12f66f12e9687587815e5794b0056b164",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3842a431_32585480",
+        "filename": "go/src/infra/appengine/dashboard/frontend/test/tree-status_test.html",
+        "patchSetId": 7
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1172797
+      },
+      "writtenOn": "2017-06-21T19:53:06Z",
+      "side": 1,
+      "message": "Nit: remove the empty line.",
+      "revId": "f470f6c12f66f12e9687587815e5794b0056b164",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b2ced8fd_48cf7f80",
+        "filename": "go/src/infra/appengine/dashboard/frontend/test/tree-status_test.html",
+        "patchSetId": 7
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1172797
+      },
+      "writtenOn": "2017-06-21T19:53:06Z",
+      "side": 1,
+      "message": "Please remove the empty lines.",
+      "revId": "f470f6c12f66f12e9687587815e5794b0056b164",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
