@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "10a7f8f4_8ad7708d",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/analyze.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1210049
+      },
+      "writtenOn": "2017-06-21T20:47:00Z",
+      "side": 1,
+      "message": "I think ranging here is fine since I just need fields from it to form URL encoded values.",
+      "parentUuid": "d10ad3b2_27ae78b8",
+      "range": {
+        "startLine": 167,
+        "startChar": 27,
+        "endLine": 167,
+        "endChar": 35
+      },
+      "revId": "0224d0f5ad40de3b565f3b814ede3c0541da39eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "97f6b3e5_a2f390c4",
         "filename": "go/src/infra/appengine/sheriff-o-matic/som/analyze.go",
         "patchSetId": 3
