@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "1dc5a573_a0ed8c49",
+        "filename": "appengine/chromium_try_flakes/handlers/migrate.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-06-21T14:23:57Z",
+      "side": 1,
+      "message": "Also check that there are no FlakeType entities, i.e.\n\n  if Issue.query().count(1) \u003e 0 or FlakeType.query().count(1) \u003e 0:\n    self.response.out.write(\u0027Found Issue or FlakeType entities in datastore. Please remove them before trying to migrate data again.\u0027)\n    self.response.set_status(400)\n    return",
+      "parentUuid": "4c5fe1bc_9eec2a75",
+      "revId": "dfd1b6b7a5b9bb27c9849412c7b78ee3599f6078",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "56097ce5_a219c597",
         "filename": "appengine/chromium_try_flakes/handlers/migrate.py",
         "patchSetId": 3
