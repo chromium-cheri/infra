@@ -6,6 +6,7 @@ import logging
 
 from analysis.linear.model import UnnormalizedLogLinearModel
 from analysis.suspect import Suspect
+from analysis.suspect_filters import FilterIgnoredRevisions
 from analysis.suspect_filters import FilterLessLikelySuspects
 
 # The ratio of the probabilities of 2 suspects.
@@ -35,7 +36,7 @@ class ChangelistClassifier(object):
     self._model = UnnormalizedLogLinearModel(meta_feature, meta_weight)
     # Filters that apply to suspects before computing features and ranking
     # scores.
-    self._before_ranking_filters = []
+    self._before_ranking_filters = [FilterIgnoredRevisions(get_repository)]
     # Filters that apply to suspects after computing features and ranking
     # scores, which need to use information got from features like
     # ``confidence``.
