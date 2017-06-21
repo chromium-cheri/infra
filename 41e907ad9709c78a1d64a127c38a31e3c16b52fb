@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "aa0d390a_6dc37de1",
+        "filename": "appengine/predator/analysis/changelist_classifier.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1123509
+      },
+      "writtenOn": "2017-06-21T22:17:51Z",
+      "side": 1,
+      "message": "When I saw this in the previous CL I wasn\u0027t sure if it was needed, as it should be easy enough to figure out what each of these does reading comments where they\u0027re defined, but figured there was no harm in having it. If you prefer keeping these, please also add a comment explaining the new filter added above to keep it consistent. No strong preference one way or the other, but it should be the same in both cases.",
+      "revId": "41e907ad9709c78a1d64a127c38a31e3c16b52fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "795f7b2d_39a1e6e7",
+        "filename": "appengine/predator/analysis/suspect_filters.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1123509
+      },
+      "writtenOn": "2017-06-21T22:17:51Z",
+      "side": 1,
+      "message": "Is this cached? If not, it likely should be for this case.",
+      "revId": "41e907ad9709c78a1d64a127c38a31e3c16b52fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0c1ef041_a6ae514c",
+        "filename": "appengine/predator/analysis/suspect_filters.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1123509
+      },
+      "writtenOn": "2017-06-21T22:17:51Z",
+      "side": 1,
+      "message": "I\u0027m assuming not, but out of curiosity did this ever happen during testing? I\u0027m a bit worried about only warning here and giving potentially inconsistent results (or missing the error), but don\u0027t expect it to be an issue so maybe it\u0027s not worth worrying about.",
+      "revId": "41e907ad9709c78a1d64a127c38a31e3c16b52fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
