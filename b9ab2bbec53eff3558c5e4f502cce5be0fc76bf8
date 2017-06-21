@@ -96,6 +96,30 @@
     },
     {
       "key": {
+        "uuid": "cdecdfe1_df7d9758",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-06-21T14:02:27Z",
+      "side": 1,
+      "message": "Marking this comment as resolved",
+      "parentUuid": "845f7c02_b1982553",
+      "range": {
+        "startLine": 9,
+        "startChar": 48,
+        "endLine": 9,
+        "endChar": 68
+      },
+      "revId": "b9ab2bbec53eff3558c5e4f502cce5be0fc76bf8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c2fabdb7_6c67c74f",
         "filename": "go/src/infra/appengine/test-results/frontend/upload_test.go",
         "patchSetId": 4
