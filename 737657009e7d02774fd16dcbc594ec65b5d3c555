@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b788a1e4_ec8137fb",
+        "filename": "go/src/infra/appengine/test-results/masters/masters.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2017-06-21T13:02:38Z",
+      "side": 0,
+      "message": "so is this gone now?",
+      "range": {
+        "startLine": 90,
+        "startChar": 22,
+        "endLine": 90,
+        "endChar": 26
+      },
+      "revId": "737657009e7d02774fd16dcbc594ec65b5d3c555",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "65d2553b_308a5b90",
+        "filename": "go/src/infra/appengine/test-results/masters/masters.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2017-06-21T13:02:38Z",
+      "side": 0,
+      "message": "why is client.v8 removed? it still exists",
+      "range": {
+        "startLine": 95,
+        "startChar": 1,
+        "endLine": 96,
+        "endChar": 26
+      },
+      "revId": "737657009e7d02774fd16dcbc594ec65b5d3c555",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

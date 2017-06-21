@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "335593b6_946a4194",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2017-06-21T13:02:38Z",
+      "side": 1,
+      "message": "maybe \"Enforce whitelist\"  or \"Ensure whitelist\" given that whitelist itself was there before.",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 9
+      },
+      "revId": "b9ab2bbec53eff3558c5e4f502cce5be0fc76bf8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cb169cc9_be5dc79d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2017-06-21T13:02:38Z",
+      "side": 1,
+      "message": "tbh not sure why this is related to this CL. Just cleanup bcz you could?",
+      "range": {
+        "startLine": 9,
+        "startChar": 48,
+        "endLine": 9,
+        "endChar": 68
+      },
+      "revId": "b9ab2bbec53eff3558c5e4f502cce5be0fc76bf8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c2fabdb7_6c67c74f",
+        "filename": "go/src/infra/appengine/test-results/frontend/upload_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2017-06-21T13:02:38Z",
+      "side": 1,
+      "message": "i found this really difficult to follow; consider refactoring into smaller funcs.",
+      "range": {
+        "startLine": 88,
+        "startChar": 3,
+        "endLine": 88,
+        "endChar": 45
+      },
+      "revId": "b9ab2bbec53eff3558c5e4f502cce5be0fc76bf8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
