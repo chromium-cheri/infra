@@ -188,6 +188,30 @@
       "revId": "b9ab2bbec53eff3558c5e4f502cce5be0fc76bf8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a9643f9e_f9c8780e",
+        "filename": "go/src/infra/appengine/test-results/frontend/upload_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-06-21T15:57:29Z",
+      "side": 1,
+      "message": "Done. The point of Convey is that you don\u0027t have to use separate funcs to do that, but I agree it makes reading code harder.",
+      "parentUuid": "0ecdaea3_a116dca5",
+      "range": {
+        "startLine": 88,
+        "startChar": 3,
+        "endLine": 88,
+        "endChar": 45
+      },
+      "revId": "b9ab2bbec53eff3558c5e4f502cce5be0fc76bf8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
