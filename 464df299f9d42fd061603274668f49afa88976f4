@@ -22,6 +22,30 @@
       "revId": "464df299f9d42fd061603274668f49afa88976f4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9b53773b_ac64fbcb",
+        "filename": "go/src/infra/appengine/dashboard/frontend/third_party/bower.json",
+        "patchSetId": 4
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1167775
+      },
+      "writtenOn": "2017-06-21T19:30:22Z",
+      "side": 1,
+      "message": "a node_modules folder appeared at some point but I don\u0027t know what download brought it there. I\u0027ve deleted it since.\n \nKeeping \"bower_components\" and \"test\" for now.",
+      "parentUuid": "400e3760_911f4a4b",
+      "range": {
+        "startLine": 9,
+        "startChar": 4,
+        "endLine": 13,
+        "endChar": 11
+      },
+      "revId": "464df299f9d42fd061603274668f49afa88976f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
