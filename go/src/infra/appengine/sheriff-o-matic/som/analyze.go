@@ -3,7 +3,10 @@ package som
 import (
 	"fmt"
 	"net/http"
+	"net/url"
 	"sort"
+	"strconv"
+	"strings"
 	"time"
 
 	"golang.org/x/net/context"
@@ -13,6 +16,7 @@ import (
 	"infra/monitoring/messages"
 
 	"github.com/luci/gae/service/datastore"
+	tq "github.com/luci/gae/service/taskqueue"
 	"github.com/luci/gae/service/urlfetch"
 	"github.com/luci/luci-go/common/logging"
 	"github.com/luci/luci-go/common/tsmon/field"
@@ -20,6 +24,10 @@ import (
 	"github.com/luci/luci-go/server/auth"
 	"github.com/luci/luci-go/server/router"
 	dmp "github.com/sergi/go-diff/diffmatchpatch"
+)
+
+const (
+	logdiffQueue = "logdiff"
 )
 
 var (
@@ -144,10 +152,34 @@ func GetAnalyzeHandler(ctx *router.Context) {
 		logging.Errorf(c, "error storing alerts: %v", err)
 		errStatus(c, w, http.StatusInternalServerError, err.Error())
 	}
-
+	if tree == "chromium" {
+		enqueuePushTask(c, alerts)
+	}
 	// This is just to measure the tsmon metric for number of diffs.
 	_, _, _ = getMiloDiffs(c, tree)
 	w.Write([]byte("ok"))
+}
+
+func enqueuePushTask(ctx context.Context, alerts []messages.Alert) {
+	for _, alert := range alerts {
+		if bf, ok := alert.Extension.(messages.BuildFailure); ok {
+			builders := bf.Builders
+			for _, builder := range builders {
+				params := strings.Split(builder.URL, "/")
+				values := url.Values{}
+				values.Set("lastFail", strconv.Itoa(int(builder.FirstFailure-1)))
+				values.Set("lastPass", strconv.Itoa(int(builder.LatestFailure)))
+				values.Set("master", params[4])
+				values.Set("builder", builder.Name)
+				t := tq.NewPOSTTask("/_ah/queue/logdiff", values)
+				if err := tq.Add(ctx, logdiffQueue, t); err != nil {
+					logging.Errorf(ctx, "error enqueuing task: %v", err)
+				}
+			}
+
+		}
+
+	}
 }
 
 func storeAlertsSummary(c context.Context, a *analyzer.Analyzer, tree string, alertsSummary *messages.AlertsSummary) error {
