@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4c5fe1bc_9eec2a75",
+        "filename": "appengine/chromium_try_flakes/handlers/migrate.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-06-21T14:19:11Z",
+      "side": 1,
+      "message": "You might want to check if any Issue entities are already present in the datastore and fail with an error - this is to make sure that we do not re-run this migration without wiping out Issue entities first.",
+      "revId": "dfd1b6b7a5b9bb27c9849412c7b78ee3599f6078",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "56097ce5_a219c597",
+        "filename": "appengine/chromium_try_flakes/handlers/migrate.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-06-21T14:19:11Z",
+      "side": 1,
+      "message": "nit: iteritems",
+      "range": {
+        "startLine": 65,
+        "startChar": 58,
+        "endLine": 65,
+        "endChar": 63
+      },
+      "revId": "dfd1b6b7a5b9bb27c9849412c7b78ee3599f6078",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
