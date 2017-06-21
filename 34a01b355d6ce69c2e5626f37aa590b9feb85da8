@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7ad49753_0fc600cc",
+        "filename": "appengine/findit/waterfall/swarming_util.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 835,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-06-21T18:10:31Z",
+      "side": 1,
+      "message": "Is there a default value that you might want to use in this call?",
+      "range": {
+        "startLine": 835,
+        "startChar": 34,
+        "endLine": 835,
+        "endChar": 71
+      },
+      "revId": "34a01b355d6ce69c2e5626f37aa590b9feb85da8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
