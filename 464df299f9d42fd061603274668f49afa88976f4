@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "400e3760_911f4a4b",
+        "filename": "go/src/infra/appengine/dashboard/frontend/third_party/bower.json",
+        "patchSetId": 4
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1172797
+      },
+      "writtenOn": "2017-06-21T19:22:50Z",
+      "side": 1,
+      "message": "Looks like this was the default in the bower documenation. Not sure if you actually have all of those things or not? Based in the other change, I see a test directory but not tests. Are there node modules in addition to bower components?",
+      "range": {
+        "startLine": 9,
+        "startChar": 4,
+        "endLine": 13,
+        "endChar": 11
+      },
+      "revId": "464df299f9d42fd061603274668f49afa88976f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
