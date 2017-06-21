@@ -1,0 +1,147 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d10ad3b2_27ae78b8",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/analyze.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2017-06-21T18:32:14Z",
+      "side": 1,
+      "message": "Do you need a separate builder variable, instead of just ranging over bf.Builders?",
+      "range": {
+        "startLine": 167,
+        "startChar": 27,
+        "endLine": 167,
+        "endChar": 35
+      },
+      "revId": "0224d0f5ad40de3b565f3b814ede3c0541da39eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "97f6b3e5_a2f390c4",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/analyze.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2017-06-21T18:32:14Z",
+      "side": 1,
+      "message": "this is brittle, but we don\u0027t have a better way to get the master name from AlertedBuilder as far as I can tell. Can you add \"TODO(seanmccullough): Add master information to AlertedBuilder.\"?",
+      "range": {
+        "startLine": 172,
+        "startChar": 4,
+        "endLine": 172,
+        "endChar": 35
+      },
+      "revId": "0224d0f5ad40de3b565f3b814ede3c0541da39eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7cf047e4_f56d4f05",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/analyze.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2017-06-21T18:32:14Z",
+      "side": 1,
+      "message": "nit: rm extra blank line, here and on 181",
+      "revId": "0224d0f5ad40de3b565f3b814ede3c0541da39eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "97c7d5e3_6a80fa01",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/logdiff.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2017-06-21T18:32:14Z",
+      "side": 1,
+      "message": "you might get presubmit lint warnings about these fields not being documented. You can comment above each like so:\n// Master is the name of the buildbot master.",
+      "revId": "0224d0f5ad40de3b565f3b814ede3c0541da39eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5e5a150f_ded610d5",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/logdiff.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2017-06-21T18:32:14Z",
+      "side": 1,
+      "message": "Also send a 500 response to the client and return before exiting this block.",
+      "revId": "0224d0f5ad40de3b565f3b814ede3c0541da39eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d616039b_96725343",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/logdiff.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2017-06-21T18:32:14Z",
+      "side": 1,
+      "message": "buildNum1 (also change :log1 to :buildNum1 when you register the handler for this).",
+      "range": {
+        "startLine": 52,
+        "startChar": 36,
+        "endLine": 52,
+        "endChar": 40
+      },
+      "revId": "0224d0f5ad40de3b565f3b814ede3c0541da39eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d6c4e7ce_4900e91a",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/logdiff.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2017-06-21T18:32:14Z",
+      "side": 1,
+      "message": "Is this supposed to do something with the diffs now? At least leave a // TODO(renjietang): comment.",
+      "range": {
+        "startLine": 120,
+        "startChar": 1,
+        "endLine": 121,
+        "endChar": 0
+      },
+      "revId": "0224d0f5ad40de3b565f3b814ede3c0541da39eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
