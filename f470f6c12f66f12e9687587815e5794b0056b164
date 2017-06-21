@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9b8406d4_7479b7b7",
+        "filename": "go/src/infra/appengine/dashboard/frontend/bower.json",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1167775
+      },
+      "writtenOn": "2017-06-21T19:33:10Z",
+      "side": 1,
+      "message": "Moved this out of third_party/ directory, because web-component-tester needs to be in the frontend/ directory in order to run polymer tests.. \n(Unless, it\u0027s preferable to keep this in third_party/ and there\u0027s a way to do that while still being able to run tests?)",
+      "revId": "f470f6c12f66f12e9687587815e5794b0056b164",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
