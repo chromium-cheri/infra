@@ -71,6 +71,30 @@
     },
     {
       "key": {
+        "uuid": "5defc61c_d2407926",
+        "filename": "appengine/predator/common/model/uma_sampling_profiler_analysis.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1213290
+      },
+      "writtenOn": "2017-06-22T22:34:36Z",
+      "side": 1,
+      "message": "I agree that the data is quite different, and it doesn\u0027t make that much sense semantically to have it inherit from the existing classes to fit the model of a \u0027crash\u0027. However, this was a very deliberate choice on my part, and I do think this is the best way to approach it, at least for now.\n\nBy making sure that my data structures match the existing ones, I can be sure that they will be compatible with all of the existing code. If I designed them from scratch, I would have to make all sorts of guesses about what fields they may or may not need in order to be compatible. There are also parts of the existing code that expect a \u0027crash\u0027 data type, so I would have to change all those too in order to ensure my classes would work.\n\nSince we haven\u0027t started to use these classes with real data yet, I think it would be premature to design them from the ground up based on what we expect will be best for the project (as our expectations could turn out to be wrong). I think the best approach is to keep them totally compatible for now, and once the project has started properly and we have a better understanding of the problem, we can gradually refactor them into whatever new representation turns out to be most sensible for our needs.",
+      "parentUuid": "148ab02c_0571aec9",
+      "range": {
+        "startLine": 19,
+        "startChar": 34,
+        "endLine": 19,
+        "endChar": 47
+      },
+      "revId": "cac7ef08397c962e6112d1f2d00b8d034bab3ec9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "feb6fd80_0f56d10b",
         "filename": "appengine/predator/common/model/uma_sampling_profiler_analysis.py",
         "patchSetId": 1
