@@ -33,6 +33,24 @@
       "revId": "261594f661826addaeb088035625345976e23245",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e6ac0b3c_bdc83332",
+        "filename": "infra/services/bugdroid/poll.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1131920
+      },
+      "writtenOn": "2017-06-22T01:33:09Z",
+      "side": 1,
+      "message": "I\u0027m not sure that would really work as a field on this metric.  Maybe a separate distribution metric?\nWhat would you want to use that information for?",
+      "parentUuid": "3cc9ddc6_e6f09b65",
+      "revId": "261594f661826addaeb088035625345976e23245",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
