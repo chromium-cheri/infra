@@ -148,6 +148,30 @@
     },
     {
       "key": {
+        "uuid": "952ca540_104a763b",
+        "filename": "appengine/findit/waterfall/flake/lookback_algorithm.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-06-22T21:43:37Z",
+      "side": 1,
+      "message": "sure sg.",
+      "parentUuid": "0e95f11c_c4eb6984",
+      "range": {
+        "startLine": 247,
+        "startChar": 2,
+        "endLine": 252,
+        "endChar": 0
+      },
+      "revId": "5284db6743bbd2f33e2fb016ce2808772ac637a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d9431064_fe90c5fc",
         "filename": "appengine/findit/waterfall/flake/lookback_algorithm.py",
         "patchSetId": 1
@@ -183,6 +207,30 @@
       "side": 1,
       "message": "The idea is we may want to introduce a feature to choose to bisect or not depending on how long the regression range is. In general, we don\u0027t want to bisect ranges that are too long since it may result in overlooking massive ranges that may contain the culprit whereas exponential search would yield a more detailed report. If we have this function we can always add other flags to it and mock it for testing too",
       "parentUuid": "d9431064_fe90c5fc",
+      "range": {
+        "startLine": 280,
+        "startChar": 0,
+        "endLine": 283,
+        "endChar": 51
+      },
+      "revId": "5284db6743bbd2f33e2fb016ce2808772ac637a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "961381f3_8020e9ff",
+        "filename": "appengine/findit/waterfall/flake/lookback_algorithm.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 283,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-06-22T21:43:37Z",
+      "side": 1,
+      "message": "It\u0027s an if statement encapsulated in a function. Is the function used more than once? Seems like premature refactoring.",
+      "parentUuid": "77adedd0_ae901cca",
       "range": {
         "startLine": 280,
         "startChar": 0,
