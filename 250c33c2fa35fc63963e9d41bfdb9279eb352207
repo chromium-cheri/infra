@@ -402,6 +402,30 @@
     },
     {
       "key": {
+        "uuid": "56c40290_b3a1d7c1",
+        "filename": "go/src/infra/appengine/test-results/frontend/testflakiness.go",
+        "patchSetId": 22
+      },
+      "lineNbr": 477,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-06-22T14:38:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "979d4d0d_aa7ec13e",
+      "range": {
+        "startLine": 477,
+        "startChar": 2,
+        "endLine": 477,
+        "endChar": 6
+      },
+      "revId": "250c33c2fa35fc63963e9d41bfdb9279eb352207",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "012e5126_868ad98f",
         "filename": "go/src/infra/appengine/test-results/frontend/testflakiness.go",
         "patchSetId": 22
@@ -461,6 +485,30 @@
       "side": 1,
       "message": "Both work, but a struct of just function pointers looks odd. I think an interface fits better, with prod and testing versions of the struct. This will make it clear that half-prod, half-testing options are not valid.",
       "parentUuid": "191fb3d5_9ec2f2f3",
+      "range": {
+        "startLine": 537,
+        "startChar": 26,
+        "endLine": 537,
+        "endChar": 32
+      },
+      "revId": "250c33c2fa35fc63963e9d41bfdb9279eb352207",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cfb20598_12adbced",
+        "filename": "go/src/infra/appengine/test-results/frontend/testflakiness.go",
+        "patchSetId": 22
+      },
+      "lineNbr": 537,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-06-22T14:38:37Z",
+      "side": 1,
+      "message": "I\u0027ve tried changing it to the interface, but then I can\u0027t use it as a receiver type:\n\n  ./testflakiness.go:306: invalid receiver type *testFlakinessService (testFlakinessService is an interface type)\n\nCan you please give me an example of how this would look like?",
+      "parentUuid": "f446c11f_62f0eaf0",
       "range": {
         "startLine": 537,
         "startChar": 26,
