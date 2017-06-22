@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "de572f4a_7fe5d594",
+        "filename": "appengine/findit/waterfall/flake/lookback_algorithm.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-06-22T18:42:51Z",
+      "side": 1,
+      "message": "Should we make sure that lower bound is lower than upper bound? I think we correctly check this elsewhere, but might be worth it to check it again here because the risk of not checking is that the result may be outside such bounds.",
+      "revId": "5284db6743bbd2f33e2fb016ce2808772ac637a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6998a613_17826a56",
+        "filename": "appengine/findit/waterfall/flake/lookback_algorithm.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-06-22T18:42:51Z",
+      "side": 1,
+      "message": "Consider replacing this for the more pythonic:\n`for i, data_point in enumerate(data_points):`",
+      "revId": "5284db6743bbd2f33e2fb016ce2808772ac637a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
