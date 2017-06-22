@@ -1,0 +1,28 @@
+<link rel="import" href="/bower_components/polymer/polymer.html">
+<dom-module id="service-row">
+  <template>
+    <style></style>
+    <span>
+      <template is="dom-repeat" items="{{incidents}}">
+        <incident-icon incident=[[item]]></incident-icon>
+      </template>
+    </span>
+  </template>
+  <script>
+    (function() {
+      'use strict';
+      class IncidentIcons extends Polymer.Element {
+        static get is() {return 'incident-icons'; }
+
+        static get properties() {
+          return {
+            incidents: {
+              type: Array,
+            },
+          }
+        }
+      }
+    customElements.define(IncidentIcons.is, IncidentIcons);
+    })();
+  </script>
+</dom-module>
