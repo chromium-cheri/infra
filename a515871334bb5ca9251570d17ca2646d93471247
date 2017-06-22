@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "06f254fa_a41bae4a",
+        "filename": "appengine/findit/templates/change_auto_revert_setting.html",
+        "patchSetId": 3
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-06-22T22:33:27Z",
+      "side": 1,
+      "message": "I know very little about javascript/jquery. Will this make sure that the code runs after the page loads? I worry that the #submit_button target might not exist at the moment this runs.",
+      "revId": "a515871334bb5ca9251570d17ca2646d93471247",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
