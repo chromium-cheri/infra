@@ -51,6 +51,24 @@
       "revId": "261594f661826addaeb088035625345976e23245",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "21bd91fd_ad72425f",
+        "filename": "infra/services/bugdroid/poll.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2017-06-22T15:46:19Z",
+      "side": 1,
+      "message": "I was just thinking that there are a lot of reasons that the two metrics defined in this CL would disagree:\n* many commits reference no bug\n* many commits reference more than one bug\n* something is going wrong in bugdroid\n\nHaving something export the number of bugs referenced by the commit would make it easier to correct for the first two cases, and allow us to isolate (and alert on) the third case.",
+      "parentUuid": "e6ac0b3c_bdc83332",
+      "revId": "261594f661826addaeb088035625345976e23245",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
