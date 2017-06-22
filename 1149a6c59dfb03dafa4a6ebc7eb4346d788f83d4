@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "30687a00_9055dc4a",
+        "filename": "appengine/predator/analysis/linear/changelist_features/min_distance.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1136109
+      },
+      "writtenOn": "2017-06-22T21:32:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0c88c82b_06f16236",
+      "revId": "1149a6c59dfb03dafa4a6ebc7eb4346d788f83d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "805ce32b_ab78b126",
         "filename": "appengine/predator/analysis/linear/changelist_features/top_frame_index.py",
         "patchSetId": 4
@@ -39,6 +57,30 @@
       "revId": "1149a6c59dfb03dafa4a6ebc7eb4346d788f83d4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ce309521_c0a643ff",
+        "filename": "appengine/predator/analysis/linear/changelist_features/top_frame_index.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1136109
+      },
+      "writtenOn": "2017-06-22T21:32:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "805ce32b_ab78b126",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 23
+      },
+      "revId": "1149a6c59dfb03dafa4a6ebc7eb4346d788f83d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
