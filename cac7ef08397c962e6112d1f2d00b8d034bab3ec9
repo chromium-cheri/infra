@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "148ab02c_0571aec9",
+        "filename": "appengine/predator/common/model/uma_sampling_profiler_analysis.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1136109
+      },
+      "writtenOn": "2017-06-22T21:04:58Z",
+      "side": 1,
+      "message": "After a second review of https://chromium-review.googlesource.com/c/536156/\n\nI am thinking we don\u0027t need to inherit from ``CrashData`` and ``CrashAnalysis``, since the Uma sampling profiler data is quite different from crash data. You can define the ``*Data`` and ``*Analysis`` of your own, and even your own version of ``CrashReport``. As long as predator_for_uma_sampling can handle those data type, and the features of changelist_classifier can take your version of ``CrashReport``, there should be no problem.",
+      "range": {
+        "startLine": 19,
+        "startChar": 34,
+        "endLine": 19,
+        "endChar": 47
+      },
+      "revId": "cac7ef08397c962e6112d1f2d00b8d034bab3ec9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bb955c0f_459d2ccd",
+        "filename": "appengine/predator/common/model/uma_sampling_profiler_analysis.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1136109
+      },
+      "writtenOn": "2017-06-22T21:04:58Z",
+      "side": 1,
+      "message": "If you don\u0027t plan to query by this property, add indexed\u003dFalse.",
+      "range": {
+        "startLine": 22,
+        "startChar": 17,
+        "endLine": 22,
+        "endChar": 37
+      },
+      "revId": "cac7ef08397c962e6112d1f2d00b8d034bab3ec9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1fe2a628_3fac4388",
+        "filename": "appengine/predator/common/model/uma_sampling_profiler_analysis.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1136109
+      },
+      "writtenOn": "2017-06-22T21:04:58Z",
+      "side": 1,
+      "message": "The purpose of ToJson is to generate the original message pushed from UMA. \nSo that when we Re-initialize, we can do ``*Analysis-\u003ejson message-\u003e*Data-\u003eInitialize *Analysis``.",
+      "range": {
+        "startLine": 103,
+        "startChar": 6,
+        "endLine": 103,
+        "endChar": 12
+      },
+      "revId": "cac7ef08397c962e6112d1f2d00b8d034bab3ec9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
