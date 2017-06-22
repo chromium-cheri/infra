@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4ac87ceb_c801822d",
+        "filename": "recipes/recipes/recipe_roll_tryjob_ng.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2017-06-22T20:39:38Z",
+      "side": 1,
+      "message": "Let\u0027s just put this in the existing recipe, not introduce a new one, please.",
+      "revId": "3ff66d9b8c50c1c030dbd7b5b8c5bae5f14963ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "63fcb680_1b09a06c",
+        "filename": "recipes/recipes/recipe_roll_tryjob_ng.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2017-06-22T20:39:38Z",
+      "side": 1,
+      "message": "recipe_engine/file is the more better version, build/file going away soon",
+      "revId": "3ff66d9b8c50c1c030dbd7b5b8c5bae5f14963ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f50e5fdb_bcfb370a",
+        "filename": "recipes/recipes/recipe_roll_tryjob_ng.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2017-06-22T20:39:38Z",
+      "side": 1,
+      "message": "Please add some descriptive help text to these properties. I would at least note that \"upstream_project\" is the project you\u0027re planning to patch, and downstream_project can be any project which includes upstream_project in its recipes.cfg",
+      "revId": "3ff66d9b8c50c1c030dbd7b5b8c5bae5f14963ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c4e7bc57_b1f02225",
+        "filename": "recipes/recipes/recipe_roll_tryjob_ng.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2017-06-22T20:39:38Z",
+      "side": 1,
+      "message": "Can we add some step text to this that says something like \"Landing this upstream patch will require code changes in $downstream_repo\"?",
+      "revId": "3ff66d9b8c50c1c030dbd7b5b8c5bae5f14963ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
