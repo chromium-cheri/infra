@@ -1,0 +1,95 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "51db675b_152d50ed",
+        "filename": "go/src/infra/tricium/appengine/gerrit/gerrit.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2017-06-22T14:46:11Z",
+      "side": 1,
+      "message": "API? Then it\u0027s gerrit.API which is cool and you can implement gerrit.Client.\n\nRest is just a property of the API but it\u0027s not the defining one.",
+      "range": {
+        "startLine": 31,
+        "startChar": 3,
+        "endLine": 31,
+        "endChar": 10
+      },
+      "revId": "21c4f481805c373e009d41e41defe605019020f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4a721d23_91f7efb8",
+        "filename": "go/src/infra/tricium/appengine/gerrit/gerrit.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2017-06-22T14:46:11Z",
+      "side": 1,
+      "message": "no need to comment, since the struct is not public.",
+      "revId": "21c4f481805c373e009d41e41defe605019020f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "40f8cea7_e05cbf44",
+        "filename": "go/src/infra/tricium/appengine/gerrit/gerrit.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2017-06-22T14:46:11Z",
+      "side": 1,
+      "message": "optional style nit: I generally prefer all methods to be grouped together.",
+      "revId": "21c4f481805c373e009d41e41defe605019020f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "39616366_004db50c",
+        "filename": "go/src/infra/tricium/appengine/gerrit/poll.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2017-06-22T14:46:11Z",
+      "side": 1,
+      "message": "Nice use of this pattern.",
+      "revId": "21c4f481805c373e009d41e41defe605019020f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ce657b78_69cb4cf1",
+        "filename": "go/src/infra/tricium/appengine/gerrit/poll.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2017-06-22T14:46:11Z",
+      "side": 1,
+      "message": "} else if err !\u003d ds.ErrNoSuchEntity {",
+      "revId": "21c4f481805c373e009d41e41defe605019020f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
