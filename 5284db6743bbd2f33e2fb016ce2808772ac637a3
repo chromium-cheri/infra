@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "3b9d3d83_f2b987f6",
+        "filename": "appengine/findit/waterfall/flake/lookback_algorithm.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-06-22T20:32:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d04cdaf7_599dc25e",
+      "range": {
+        "startLine": 225,
+        "startChar": 4,
+        "endLine": 225,
+        "endChar": 28
+      },
+      "revId": "5284db6743bbd2f33e2fb016ce2808772ac637a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "de572f4a_7fe5d594",
         "filename": "appengine/findit/waterfall/flake/lookback_algorithm.py",
         "patchSetId": 1
@@ -39,6 +63,24 @@
       "revId": "5284db6743bbd2f33e2fb016ce2808772ac637a3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ee8e5f3d_c242eb26",
+        "filename": "appengine/findit/waterfall/flake/lookback_algorithm.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-06-22T20:32:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "de572f4a_7fe5d594",
+      "revId": "5284db6743bbd2f33e2fb016ce2808772ac637a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -82,6 +124,30 @@
     },
     {
       "key": {
+        "uuid": "0e95f11c_c4eb6984",
+        "filename": "appengine/findit/waterfall/flake/lookback_algorithm.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-06-22T20:32:09Z",
+      "side": 1,
+      "message": "Would this result in the equivalent to Roberto\u0027s suggestion for i, data_point in enumerate(data_points)?",
+      "parentUuid": "a4944627_dffd5d76",
+      "range": {
+        "startLine": 247,
+        "startChar": 2,
+        "endLine": 252,
+        "endChar": 0
+      },
+      "revId": "5284db6743bbd2f33e2fb016ce2808772ac637a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d9431064_fe90c5fc",
         "filename": "appengine/findit/waterfall/flake/lookback_algorithm.py",
         "patchSetId": 1
@@ -105,6 +171,30 @@
     },
     {
       "key": {
+        "uuid": "77adedd0_ae901cca",
+        "filename": "appengine/findit/waterfall/flake/lookback_algorithm.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 283,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-06-22T20:32:09Z",
+      "side": 1,
+      "message": "The idea is we may want to introduce a feature to choose to bisect or not depending on how long the regression range is. In general, we don\u0027t want to bisect ranges that are too long since it may result in overlooking massive ranges that may contain the culprit whereas exponential search would yield a more detailed report. If we have this function we can always add other flags to it and mock it for testing too",
+      "parentUuid": "d9431064_fe90c5fc",
+      "range": {
+        "startLine": 280,
+        "startChar": 0,
+        "endLine": 283,
+        "endChar": 51
+      },
+      "revId": "5284db6743bbd2f33e2fb016ce2808772ac637a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "867e61af_e854441a",
         "filename": "appengine/findit/waterfall/flake/test/lookback_algorithm_test.py",
         "patchSetId": 1
@@ -125,6 +215,30 @@
       "revId": "5284db6743bbd2f33e2fb016ce2808772ac637a3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "abe74898_a51b9cdc",
+        "filename": "appengine/findit/waterfall/flake/test/lookback_algorithm_test.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 346,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-06-22T20:32:09Z",
+      "side": 1,
+      "message": "For build numbers and commits the \u003c 0 cases shouldn\u0027t happen, so adding an assert that both are \u003e 0 so later parts of the code don\u0027t explode because of this returning a negative number",
+      "parentUuid": "867e61af_e854441a",
+      "range": {
+        "startLine": 343,
+        "startChar": 2,
+        "endLine": 346,
+        "endChar": 74
+      },
+      "revId": "5284db6743bbd2f33e2fb016ce2808772ac637a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
