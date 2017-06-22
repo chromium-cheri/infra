@@ -2,6 +2,52 @@
   "comments": [
     {
       "key": {
+        "uuid": "f3325a67_22de6414",
+        "filename": "appengine/predator/common/model/test/uma_sampling_profiler_analysis_test.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1002120
+      },
+      "writtenOn": "2017-06-22T22:33:26Z",
+      "side": 1,
+      "message": "The order of fields in this URL is subject to Python dictionary ordering which is not guaranteed to be the same from run to run. For that reason, and to make it easier to change if and when we update the URLs in UMA, we should test by inverting the construction process and checking the base URL and the dictionary representing the parameter.",
+      "range": {
+        "startLine": 112,
+        "startChar": 0,
+        "endLine": 112,
+        "endChar": 54
+      },
+      "revId": "cac7ef08397c962e6112d1f2d00b8d034bab3ec9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6c999165_8c5d1212",
+        "filename": "appengine/predator/common/model/uma_sampling_profiler_analysis.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1002120
+      },
+      "writtenOn": "2017-06-22T22:33:26Z",
+      "side": 1,
+      "message": "We can change this to just uma.googleplex.com now.",
+      "range": {
+        "startLine": 13,
+        "startChar": 13,
+        "endLine": 13,
+        "endChar": 50
+      },
+      "revId": "cac7ef08397c962e6112d1f2d00b8d034bab3ec9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "148ab02c_0571aec9",
         "filename": "appengine/predator/common/model/uma_sampling_profiler_analysis.py",
         "patchSetId": 1
@@ -25,6 +71,29 @@
     },
     {
       "key": {
+        "uuid": "feb6fd80_0f56d10b",
+        "filename": "appengine/predator/common/model/uma_sampling_profiler_analysis.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1002120
+      },
+      "writtenOn": "2017-06-22T22:33:26Z",
+      "side": 1,
+      "message": "We\u0027ll need to store the platform state here too.",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 45
+      },
+      "revId": "cac7ef08397c962e6112d1f2d00b8d034bab3ec9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "bb955c0f_459d2ccd",
         "filename": "appengine/predator/common/model/uma_sampling_profiler_analysis.py",
         "patchSetId": 1
@@ -41,6 +110,121 @@
         "startChar": 17,
         "endLine": 22,
         "endChar": 37
+      },
+      "revId": "cac7ef08397c962e6112d1f2d00b8d034bab3ec9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e00ba0a4_891b609c",
+        "filename": "appengine/predator/common/model/uma_sampling_profiler_analysis.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1002120
+      },
+      "writtenOn": "2017-06-22T22:33:26Z",
+      "side": 1,
+      "message": "Can you maintain the same field order as in UmaSamnplingProfilerData?",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 44
+      },
+      "revId": "cac7ef08397c962e6112d1f2d00b8d034bab3ec9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c30fd878_affe16f0",
+        "filename": "appengine/predator/common/model/uma_sampling_profiler_analysis.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1002120
+      },
+      "writtenOn": "2017-06-22T22:33:26Z",
+      "side": 1,
+      "message": "This value should be sourced from the process type information, according to the proto enum definition here: https://cs.chromium.org/chromium/src/components/metrics/proto/execution_context.proto",
+      "range": {
+        "startLine": 68,
+        "startChar": 28,
+        "endLine": 68,
+        "endChar": 29
+      },
+      "revId": "cac7ef08397c962e6112d1f2d00b8d034bab3ec9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1ea15f2e_bf35189c",
+        "filename": "appengine/predator/common/model/uma_sampling_profiler_analysis.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1002120
+      },
+      "writtenOn": "2017-06-22T22:33:26Z",
+      "side": 1,
+      "message": "To properly support this field we\u0027ll need to provide the series of dates for each version as part of the input data, and make some changes to the dashboard to support all the date configurations we will be providing to Predator.\n\nThe dashboard changes are non-trivial, so I think the best approach for now is to just leave this field out and let the dashboard set the dates based on its defaults.",
+      "range": {
+        "startLine": 69,
+        "startChar": 0,
+        "endLine": 69,
+        "endChar": 33
+      },
+      "revId": "cac7ef08397c962e6112d1f2d00b8d034bab3ec9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8b9b570c_0b782063",
+        "filename": "appengine/predator/common/model/uma_sampling_profiler_analysis.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1002120
+      },
+      "writtenOn": "2017-06-22T22:33:26Z",
+      "side": 1,
+      "message": "Several changes are needed here:\n - both parts of this data should come from self.chrome_releases\n - the channel needs to be translated to an integer according to {\u0027canary\u0027: 1, \u0027dev\u0027: 2, \u0027beta\u0027: 3, \u0027stable\u0027: 4}\n - the ordering of releases in the URL is opposite from the UmaSamplingProfilerData representation, so this should reference self.chrome_releases[1] and self.chrome_releases[0] below",
+      "range": {
+        "startLine": 70,
+        "startChar": 38,
+        "endLine": 70,
+        "endChar": 76
+      },
+      "revId": "cac7ef08397c962e6112d1f2d00b8d034bab3ec9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "67610186_ff8d4021",
+        "filename": "appengine/predator/common/model/uma_sampling_profiler_analysis.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1002120
+      },
+      "writtenOn": "2017-06-22T22:33:26Z",
+      "side": 1,
+      "message": "This can be moved into the above dictionary literal.",
+      "range": {
+        "startLine": 80,
+        "startChar": 0,
+        "endLine": 80,
+        "endChar": 28
       },
       "revId": "cac7ef08397c962e6112d1f2d00b8d034bab3ec9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
