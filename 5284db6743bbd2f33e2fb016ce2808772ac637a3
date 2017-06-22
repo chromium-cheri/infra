@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "d04cdaf7_599dc25e",
+        "filename": "appengine/findit/waterfall/flake/lookback_algorithm.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-06-22T19:41:50Z",
+      "side": 1,
+      "message": "Nit: This looks like a more general function, bisectPoint -\u003e a + (b - a) / 2? Maybe we could turn this into something reusable?",
+      "range": {
+        "startLine": 225,
+        "startChar": 4,
+        "endLine": 225,
+        "endChar": 28
+      },
+      "revId": "5284db6743bbd2f33e2fb016ce2808772ac637a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "de572f4a_7fe5d594",
         "filename": "appengine/findit/waterfall/flake/lookback_algorithm.py",
         "patchSetId": 1
@@ -30,6 +53,98 @@
       "writtenOn": "2017-06-22T18:42:51Z",
       "side": 1,
       "message": "Consider replacing this for the more pythonic:\n`for i, data_point in enumerate(data_points):`",
+      "revId": "5284db6743bbd2f33e2fb016ce2808772ac637a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a4944627_dffd5d76",
+        "filename": "appengine/findit/waterfall/flake/lookback_algorithm.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-06-22T19:41:50Z",
+      "side": 1,
+      "message": "Nit: Consider using for pt in data_points + index to do this loop.",
+      "range": {
+        "startLine": 247,
+        "startChar": 2,
+        "endLine": 252,
+        "endChar": 0
+      },
+      "revId": "5284db6743bbd2f33e2fb016ce2808772ac637a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d9431064_fe90c5fc",
+        "filename": "appengine/findit/waterfall/flake/lookback_algorithm.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 283,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-06-22T19:41:50Z",
+      "side": 1,
+      "message": "This function doesn\u0027t do much, and is only used once as far as I can tell. Just put this inline.",
+      "range": {
+        "startLine": 280,
+        "startChar": 0,
+        "endLine": 283,
+        "endChar": 51
+      },
+      "revId": "5284db6743bbd2f33e2fb016ce2808772ac637a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "867e61af_e854441a",
+        "filename": "appengine/findit/waterfall/flake/test/lookback_algorithm_test.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 346,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-06-22T19:41:50Z",
+      "side": 1,
+      "message": "Test this with more fail cases. (x, y) x \u003e y, x \u003d\u003d y, x \u003c 0, y \u003c 0, etc.",
+      "range": {
+        "startLine": 343,
+        "startChar": 2,
+        "endLine": 346,
+        "endChar": 74
+      },
+      "revId": "5284db6743bbd2f33e2fb016ce2808772ac637a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6ae2101d_b5588806",
+        "filename": "appengine/findit/waterfall/flake/test/lookback_algorithm_test.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 348,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-06-22T19:41:50Z",
+      "side": 1,
+      "message": "Same here, test failure cases too.",
+      "range": {
+        "startLine": 348,
+        "startChar": 6,
+        "endLine": 348,
+        "endChar": 24
+      },
       "revId": "5284db6743bbd2f33e2fb016ce2808772ac637a3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
