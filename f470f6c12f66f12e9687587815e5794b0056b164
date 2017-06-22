@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "0a3c98fe_3f83f2be",
+        "filename": "go/src/infra/appengine/dashboard/frontend/bower.json",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1167775
+      },
+      "writtenOn": "2017-06-22T00:30:48Z",
+      "side": 1,
+      "message": "Asked @seanmcculough. third_party/ is for backend stuff or things that can build on a builder. Polymer tests do not run on builders, yet.\nso keeping bower.json in frontend/ would be appropriate.",
+      "parentUuid": "98410763_9180954b",
+      "revId": "f470f6c12f66f12e9687587815e5794b0056b164",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "24146f3c_d3121a8f",
         "filename": "go/src/infra/appengine/dashboard/frontend/bower.json",
         "patchSetId": 7
