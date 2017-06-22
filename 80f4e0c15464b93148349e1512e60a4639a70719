@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1d134c87_0980ae75",
+        "filename": "appengine/predator/analysis/linear/changelist_features/file_path_idf.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1123509
+      },
+      "writtenOn": "2017-06-22T17:57:39Z",
+      "side": 1,
+      "message": "Nit: spacing",
+      "range": {
+        "startLine": 17,
+        "startChar": 18,
+        "endLine": 17,
+        "endChar": 19
+      },
+      "revId": "80f4e0c15464b93148349e1512e60a4639a70719",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5d6780bd_5aef4d7c",
+        "filename": "appengine/predator/analysis/linear/changelist_features/file_path_idf.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1123509
+      },
+      "writtenOn": "2017-06-22T17:57:39Z",
+      "side": 1,
+      "message": "Since this is easy to understand it\u0027s fine to leave it as-is, but this could probably be avoided with max and key\u003dlambda ComputeIdf(file_path, self._inverted_index_table) if the join was pushed into the list comprehension above.",
+      "revId": "80f4e0c15464b93148349e1512e60a4639a70719",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
