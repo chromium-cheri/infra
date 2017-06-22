@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "04acacc4_074c840d",
+        "filename": "go/src/infra/appengine/dashboard/frontend/elements/tree-status.html",
+        "patchSetId": 10
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1172797
+      },
+      "writtenOn": "2017-06-22T00:39:21Z",
+      "side": 1,
+      "message": "Based on the patterns I\u0027ve seen, this should be loaded only once at the app level, and not at the individual element level. I think it can be removed here, and then added in whatever app this is used in.  It does still need to be added to the test file.",
+      "range": {
+        "startLine": 2,
+        "startChar": 0,
+        "endLine": 2,
+        "endChar": 82
+      },
+      "revId": "90aa297df99a0dc7af545645f65b2c2d5c189e74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
