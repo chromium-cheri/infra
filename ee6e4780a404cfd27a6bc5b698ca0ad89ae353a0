@@ -16,6 +16,24 @@
       "revId": "ee6e4780a404cfd27a6bc5b698ca0ad89ae353a0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cbeeb466_5cafc4ef",
+        "filename": "appengine/findit/waterfall/flake/lookback_algorithm.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-06-23T17:44:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dbb905ec_89dedc91",
+      "revId": "ee6e4780a404cfd27a6bc5b698ca0ad89ae353a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
