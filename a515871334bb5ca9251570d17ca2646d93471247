@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "00b9c35f_3d4e8d52",
+        "filename": "appengine/findit/handlers/change_auto_revert_setting.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-06-23T18:28:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e452226d_11d03b79",
+      "range": {
+        "startLine": 39,
+        "startChar": 16,
+        "endLine": 39,
+        "endChar": 39
+      },
+      "revId": "a515871334bb5ca9251570d17ca2646d93471247",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "444b2a63_03c23ce4",
         "filename": "appengine/findit/handlers/change_auto_revert_setting.py",
         "patchSetId": 3
@@ -45,6 +69,30 @@
       "revId": "a515871334bb5ca9251570d17ca2646d93471247",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8f099cdf_d8678ec8",
+        "filename": "appengine/findit/handlers/change_auto_revert_setting.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-06-23T18:28:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "444b2a63_03c23ce4",
+      "range": {
+        "startLine": 50,
+        "startChar": 36,
+        "endLine": 50,
+        "endChar": 37
+      },
+      "revId": "a515871334bb5ca9251570d17ca2646d93471247",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "3f999159_8d2e4746",
+        "filename": "appengine/findit/handlers/test/change_auto_revert_setting_test.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-06-23T18:28:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "96a92999_de106dfe",
+      "range": {
+        "startLine": 58,
+        "startChar": 70,
+        "endLine": 58,
+        "endChar": 71
+      },
+      "revId": "a515871334bb5ca9251570d17ca2646d93471247",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "98c1b3c6_182d3ba4",
         "filename": "appengine/findit/main.py",
         "patchSetId": 3
@@ -82,6 +154,30 @@
       "writtenOn": "2017-06-23T18:18:28Z",
       "side": 1,
       "message": "nit: this sounds a bit too general, so how about \"toggle-auto-revert\", since this only turns it on and off? You can leave it as is if you plan to add other auto revert settings can can be changed through this handler in the future",
+      "range": {
+        "startLine": 85,
+        "startChar": 17,
+        "endLine": 85,
+        "endChar": 23
+      },
+      "revId": "a515871334bb5ca9251570d17ca2646d93471247",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "21554934_7469e856",
+        "filename": "appengine/findit/main.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-06-23T18:28:16Z",
+      "side": 1,
+      "message": "I\u0027ll keep it as is, just in case.",
+      "parentUuid": "98c1b3c6_182d3ba4",
       "range": {
         "startLine": 85,
         "startChar": 17,
