@@ -33,7 +33,8 @@ var (
 	devStatus = metric.NewString("dev/mobile/status",
 		"operational state of device",
 		nil,
-		field.String("device_id"))
+		field.String("device_id"),
+		field.String("imei"))
 	devType = metric.NewString("dev/mobile/type",
 		"device hardware or type",
 		nil,
@@ -143,7 +144,7 @@ func updateFromFile(c context.Context, f deviceStatusFile) {
 		battTemp.Set(c, d.Battery.GetTemperature(), name)
 		battCharge.Set(c, d.Battery.Level, name)
 		devOS.Set(c, d.Build.ID, name)
-		devStatus.Set(c, d.GetStatus(), name)
+		devStatus.Set(c, d.GetStatus(), name, d.IMEI)
 		devType.Set(c, d.Build.GetName(), name)
 		devUptime.Set(c, d.Uptime, name)
 		memFree.Set(c, d.Mem.Avail, name)
