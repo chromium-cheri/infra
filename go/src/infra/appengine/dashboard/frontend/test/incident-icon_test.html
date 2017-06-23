@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<title>iconTest</title>
+<meta charset="utf-8">
+<link rel="import" href="/../bower_components/iron-test-helpers/iron-test-helpers.html">
+<link rel="import" href="/../elements/incident-icon.html">
+<script src="/../bower_components/webcomponentsjs/webcomponents-lite.js"></script>
+<script src="/../bower_components/web-component-tester/browser.js"></script>
+
+<test-fixture id="icon-test">
+  <template>
+    <incident-icon></incident-icon>
+  </template>
+</test-fixture>
+
+<script>
+  (function() {
+    'use strict';
+
+    suite('incident-icon', function() {
+      var element;
+      setup(function(){
+        element = fixture('icon-test');
+        element.dates = [];
+        let lastDate = new Date(1498089600000); // 22/06/2017 GMT
+        for (let i = 6; i >= 0; i--) {
+          let date = new Date(lastDate);
+          date.setDate(lastDate.getDate() - i);
+          element.dates.push(date);
+        }
+        element.incident = {severity: "RED",
+                              start_time: "1497668723", // 17/06/2017 3:05:23 GMT
+                              end_time: "1497762370",}; // 18/06/2017 5:6:10 GMT
+      });
+
+      test('incident within time range', function(done) {
+        flush(function () {
+          assert.equal(element._iconColor, "RED");
+          assert.equal(element._iconStyle, "RED");
+          done();
+        });
+      });
+    });
+  })();
+</script>
