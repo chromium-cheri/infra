@@ -170,6 +170,21 @@
     }
 
 
+    function rerunAnalysis(e) {
+      host = window.location.host
+      $.get('../process/rerun-analysis?client_id={{client}}&key={{key}}', function(data) {
+        if (data['success']) {
+          location.reload();
+        } else {
+          alert('Failed to rerun analysis.');
+        }
+      }).error(function(xhr) {
+        // Replace the whole page with errors from server side.
+        document.body.outerHTML = xhr.responseText;
+      });
+      e.preventDefault();
+    }
+
     //Action after clicking save button.
     function saveCulprits(e) {
       e.preventDefault();
@@ -220,6 +235,7 @@
       $('#culprit_components').val(culprit_components);
       $('#note').val(note);
       $('#save-button').click(saveCulprits);
+      $('#rerun-button').click(rerunAnalysis);
     })
   </script>
 </head>
@@ -238,8 +254,9 @@
     {% endif %}
     Platform: {{platform}}<br>
     Request time: {{request_time}}<br>
-    <br>
   </div>
+
+  <button type="submit" id="rerun-button">Rerun analysis</button><br><br>
 
   <div>
     <b> Stacktrace: </b>
