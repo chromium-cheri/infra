@@ -22,6 +22,30 @@
       "revId": "5af2194b2f7970c92a36cafd791e2c3c59159d50",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7245cc67_e79b1b69",
+        "filename": "go/src/infra/appengine/dashboard/frontend/test/incident-icon_test.html",
+        "patchSetId": 8
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1172797
+      },
+      "writtenOn": "2017-06-23T22:36:37Z",
+      "side": 1,
+      "message": "It seems like it should be fine since you are using epoch milliseconds, which is not time zone specific.",
+      "parentUuid": "e121a7a1_d15d3eb5",
+      "range": {
+        "startLine": 8,
+        "startChar": 0,
+        "endLine": 8,
+        "endChar": 91
+      },
+      "revId": "5af2194b2f7970c92a36cafd791e2c3c59159d50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
