@@ -518,6 +518,30 @@
       "revId": "250c33c2fa35fc63963e9d41bfdb9279eb352207",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0cfbbb0c_5aad68df",
+        "filename": "go/src/infra/appengine/test-results/frontend/testflakiness.go",
+        "patchSetId": 22
+      },
+      "lineNbr": 537,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-06-23T02:41:23Z",
+      "side": 1,
+      "message": "\"testFlakinessService\" is the interface, so you\u0027d need a struct to implement it, such as \"prodTestFlakinessService\". That\u0027s the struct that you would declare interface methods on.",
+      "parentUuid": "cfb20598_12adbced",
+      "range": {
+        "startLine": 537,
+        "startChar": 26,
+        "endLine": 537,
+        "endChar": 32
+      },
+      "revId": "250c33c2fa35fc63963e9d41bfdb9279eb352207",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

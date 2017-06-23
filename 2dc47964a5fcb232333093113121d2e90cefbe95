@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7672b2e6_900e7705",
+        "filename": "go/src/infra/appengine/test-results/frontend/testflakiness.go",
+        "patchSetId": 28
+      },
+      "lineNbr": 527,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-06-23T02:41:23Z",
+      "side": 1,
+      "message": "Declare the MultiRunner here.",
+      "range": {
+        "startLine": 527,
+        "startChar": 1,
+        "endLine": 527,
+        "endChar": 42
+      },
+      "revId": "2dc47964a5fcb232333093113121d2e90cefbe95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b33d2ebe_18d58746",
+        "filename": "go/src/infra/appengine/test-results/frontend/testflakiness.go",
+        "patchSetId": 28
+      },
+      "lineNbr": 534,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-06-23T02:41:23Z",
+      "side": 1,
+      "message": "Have these each accept the MultiRunner instance and operate on it directly.",
+      "range": {
+        "startLine": 529,
+        "startChar": 4,
+        "endLine": 534,
+        "endChar": 58
+      },
+      "revId": "2dc47964a5fcb232333093113121d2e90cefbe95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
