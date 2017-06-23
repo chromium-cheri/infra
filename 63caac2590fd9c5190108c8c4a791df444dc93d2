@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ae26e938_4f918551",
+        "filename": "cr-buildbucket.cfg",
+        "patchSetId": 1
+      },
+      "lineNbr": 329,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2017-06-23T11:13:38Z",
+      "side": 1,
+      "message": "i wouldn\u0027t copy this over bcz: \na) it doesn\u0027t matter for your purpose, afais \nb) pool may change and this comment would be outdated and confusing.",
+      "range": {
+        "startLine": 326,
+        "startChar": 6,
+        "endLine": 329,
+        "endChar": 38
+      },
+      "revId": "63caac2590fd9c5190108c8c4a791df444dc93d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
