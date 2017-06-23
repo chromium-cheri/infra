@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e121a7a1_d15d3eb5",
+        "filename": "go/src/infra/appengine/dashboard/frontend/test/incident-icon_test.html",
+        "patchSetId": 8
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1167775
+      },
+      "writtenOn": "2017-06-23T18:31:35Z",
+      "side": 1,
+      "message": "These tests are dependent on time zone. Is that okay?",
+      "range": {
+        "startLine": 8,
+        "startChar": 0,
+        "endLine": 8,
+        "endChar": 91
+      },
+      "revId": "5af2194b2f7970c92a36cafd791e2c3c59159d50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
