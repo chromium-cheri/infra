@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "9f72c146_d0f7665e",
+        "filename": "appengine/predator/common/model/test/uma_sampling_profiler_analysis_test.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1213290
+      },
+      "writtenOn": "2017-06-23T16:58:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f3325a67_22de6414",
+      "range": {
+        "startLine": 112,
+        "startChar": 0,
+        "endLine": 112,
+        "endChar": 54
+      },
+      "revId": "cac7ef08397c962e6112d1f2d00b8d034bab3ec9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6c999165_8c5d1212",
         "filename": "appengine/predator/common/model/uma_sampling_profiler_analysis.py",
         "patchSetId": 1
@@ -45,6 +69,30 @@
       "revId": "cac7ef08397c962e6112d1f2d00b8d034bab3ec9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b3f15e0b_ef773938",
+        "filename": "appengine/predator/common/model/uma_sampling_profiler_analysis.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1213290
+      },
+      "writtenOn": "2017-06-23T16:58:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6c999165_8c5d1212",
+      "range": {
+        "startLine": 13,
+        "startChar": 13,
+        "endLine": 13,
+        "endChar": 50
+      },
+      "revId": "cac7ef08397c962e6112d1f2d00b8d034bab3ec9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -118,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "b47097bf_65f354fe",
+        "filename": "appengine/predator/common/model/uma_sampling_profiler_analysis.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1213290
+      },
+      "writtenOn": "2017-06-23T16:58:21Z",
+      "side": 1,
+      "message": "``CrashAnalysis`` already stores the platform, so I don\u0027t think it\u0027s necessary to store it in the customized data as well.",
+      "parentUuid": "feb6fd80_0f56d10b",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 45
+      },
+      "revId": "cac7ef08397c962e6112d1f2d00b8d034bab3ec9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "bb955c0f_459d2ccd",
         "filename": "appengine/predator/common/model/uma_sampling_profiler_analysis.py",
         "patchSetId": 1
@@ -129,6 +201,30 @@
       "writtenOn": "2017-06-22T21:04:58Z",
       "side": 1,
       "message": "If you don\u0027t plan to query by this property, add indexed\u003dFalse.",
+      "range": {
+        "startLine": 22,
+        "startChar": 17,
+        "endLine": 22,
+        "endChar": 37
+      },
+      "revId": "cac7ef08397c962e6112d1f2d00b8d034bab3ec9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dadbf4d8_9cb33251",
+        "filename": "appengine/predator/common/model/uma_sampling_profiler_analysis.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1213290
+      },
+      "writtenOn": "2017-06-23T16:58:21Z",
+      "side": 1,
+      "message": "I left them all at the default since I wasn\u0027t sure how to decide which should/shouldn\u0027t be indexed. Is there a rule of thumb for that? Or just wait and see which ones we end up wanting to query by?",
+      "parentUuid": "bb955c0f_459d2ccd",
       "range": {
         "startLine": 22,
         "startChar": 17,
@@ -164,6 +260,30 @@
     },
     {
       "key": {
+        "uuid": "f6684b0d_165082e8",
+        "filename": "appengine/predator/common/model/uma_sampling_profiler_analysis.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1213290
+      },
+      "writtenOn": "2017-06-23T16:58:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e00ba0a4_891b609c",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 44
+      },
+      "revId": "cac7ef08397c962e6112d1f2d00b8d034bab3ec9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c30fd878_affe16f0",
         "filename": "appengine/predator/common/model/uma_sampling_profiler_analysis.py",
         "patchSetId": 1
@@ -184,6 +304,30 @@
       "revId": "cac7ef08397c962e6112d1f2d00b8d034bab3ec9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ff81e371_107fd903",
+        "filename": "appengine/predator/common/model/uma_sampling_profiler_analysis.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1213290
+      },
+      "writtenOn": "2017-06-23T16:58:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c30fd878_affe16f0",
+      "range": {
+        "startLine": 68,
+        "startChar": 28,
+        "endLine": 68,
+        "endChar": 29
+      },
+      "revId": "cac7ef08397c962e6112d1f2d00b8d034bab3ec9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -210,6 +354,30 @@
     },
     {
       "key": {
+        "uuid": "b5e0ca70_8b020c59",
+        "filename": "appengine/predator/common/model/uma_sampling_profiler_analysis.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1213290
+      },
+      "writtenOn": "2017-06-23T16:58:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1ea15f2e_bf35189c",
+      "range": {
+        "startLine": 69,
+        "startChar": 0,
+        "endLine": 69,
+        "endChar": 33
+      },
+      "revId": "cac7ef08397c962e6112d1f2d00b8d034bab3ec9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8b9b570c_0b782063",
         "filename": "appengine/predator/common/model/uma_sampling_profiler_analysis.py",
         "patchSetId": 1
@@ -230,6 +398,30 @@
       "revId": "cac7ef08397c962e6112d1f2d00b8d034bab3ec9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9431eb06_7d850e44",
+        "filename": "appengine/predator/common/model/uma_sampling_profiler_analysis.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1213290
+      },
+      "writtenOn": "2017-06-23T16:58:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8b9b570c_0b782063",
+      "range": {
+        "startLine": 70,
+        "startChar": 38,
+        "endLine": 70,
+        "endChar": 76
+      },
+      "revId": "cac7ef08397c962e6112d1f2d00b8d034bab3ec9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -256,6 +448,30 @@
     },
     {
       "key": {
+        "uuid": "60ce90ff_051abfe8",
+        "filename": "appengine/predator/common/model/uma_sampling_profiler_analysis.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1213290
+      },
+      "writtenOn": "2017-06-23T16:58:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "67610186_ff8d4021",
+      "range": {
+        "startLine": 80,
+        "startChar": 0,
+        "endLine": 80,
+        "endChar": 28
+      },
+      "revId": "cac7ef08397c962e6112d1f2d00b8d034bab3ec9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1fe2a628_3fac4388",
         "filename": "appengine/predator/common/model/uma_sampling_profiler_analysis.py",
         "patchSetId": 1
@@ -276,6 +492,30 @@
       "revId": "cac7ef08397c962e6112d1f2d00b8d034bab3ec9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9e362fc8_b9437156",
+        "filename": "appengine/predator/common/model/uma_sampling_profiler_analysis.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1213290
+      },
+      "writtenOn": "2017-06-23T16:58:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1fe2a628_3fac4388",
+      "range": {
+        "startLine": 103,
+        "startChar": 6,
+        "endLine": 103,
+        "endChar": 12
+      },
+      "revId": "cac7ef08397c962e6112d1f2d00b8d034bab3ec9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
