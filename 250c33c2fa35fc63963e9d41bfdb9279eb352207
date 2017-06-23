@@ -566,6 +566,30 @@
       "revId": "250c33c2fa35fc63963e9d41bfdb9279eb352207",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "792a1150_2eecae1e",
+        "filename": "go/src/infra/appengine/test-results/frontend/testflakiness.go",
+        "patchSetId": 22
+      },
+      "lineNbr": 537,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-06-23T18:43:44Z",
+      "side": 1,
+      "message": "Is \"someOtherFunc\" a generic method that takes a \"fooService\", or a method attached to a specific \"fooService\" instance?\n\nIf it\u0027s a generic method, you just pass the fooService instance as a parameter:\n\nfunc someOtherFunc(fs fooService) {\n  fs.Bar()\n}\n\nIf it\u0027s a method on a specific struct, the \"?????\" would be an instance of that struct.",
+      "parentUuid": "96712bfe_86206a57",
+      "range": {
+        "startLine": 537,
+        "startChar": 26,
+        "endLine": 537,
+        "endChar": 32
+      },
+      "revId": "250c33c2fa35fc63963e9d41bfdb9279eb352207",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
