@@ -542,6 +542,30 @@
       "revId": "250c33c2fa35fc63963e9d41bfdb9279eb352207",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "96712bfe_86206a57",
+        "filename": "go/src/infra/appengine/test-results/frontend/testflakiness.go",
+        "patchSetId": 22
+      },
+      "lineNbr": 537,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-06-23T11:01:19Z",
+      "side": 1,
+      "message": "Sorry, I still don\u0027t get it. IIUC you are suggesting the following:\n\n  // in foo.go\n  type fooService interface {\n    Bar(int) error\n  }\n\n  type prodFooService struct {}\n  func (p *prodFooService) Bar() error {\n    // production code\n  }\n\n  func someFunc() {\n    p :\u003d prodFooService{}\n    p.someOtherFunc()\n  }\n\n  func (f *?????) someOtherFunc() {\n    f.Bar(42)\n  }\n\n  // in foo_test.go\n  type mockFooService struct{}\n  func (m *mockFooService) Bar() error {\n    // mock code\n  }\n\n  func TestSomeOtherFunc() {\n    m :\u003d mockFooService{}\n    m.someOtherFunc()\n  }\n\nIt\u0027s not clear to me what should be used in place of ?????. It can\u0027t be the interface - see the error above. I\u0027d appreciate if you wrote some code - it would make it much easier for me to understand what you mean...",
+      "parentUuid": "0cfbbb0c_5aad68df",
+      "range": {
+        "startLine": 537,
+        "startChar": 26,
+        "endLine": 537,
+        "endChar": 32
+      },
+      "revId": "250c33c2fa35fc63963e9d41bfdb9279eb352207",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
