@@ -1,0 +1,109 @@
+<link rel="import" href="/../bower_components/polymer/polymer.html">
+<dom-module id="incident-icon">
+  <template>
+    <style>
+      .incident {
+        left: var(--incident-left);
+        width: var(--incident-width);
+      }
+    </style>
+    <link rel="stylesheet" type="text/css" href="/static/icons.css">
+    <span id="jsIncident" class="incident">
+      <div>
+      <i id="jsLeft" class$="left [[_iconColor]]"></i>
+      <i class$="center [[_iconColor]]"></i>
+      <i id="jsRight" class$="right [[_iconColor]]"></i>
+      </div>
+    </span>
+  </template>
+  <script>
+    (function() {
+      'use strict';
+
+      class IncidentIcon extends Polymer.Element {
+        static get is() {return 'incident-icon'; }
+
+        ready() {
+          super.ready();
+        }
+
+        static get properties() {
+          return {
+            _iconColor: {
+              type: String,
+              computed: '_computeColor(incident)',
+            },
+            incident: {
+              type: Object,
+              value: {start_time: 0, end_time: 0, severity: 'yellow'},
+            },
+            // Array of Date objects
+            dates: {
+              type: Array,
+              value: [],
+            },
+          }
+        }
+
+        static get observers() {
+          return [
+            '_computeStyle(incident, dates)'
+          ]
+        }
+
+        _computeColor(incident) {
+          return incident.severity.toLowerCase();
+        }
+
+        // This calculates the width and left start position (percentages)
+        // that the icon should have based on the start/end_time of the
+        // incident and which time period the dashboard is currently displaying.
+        // If the incident started before or ended after the visible time span,
+        // the left/right end icons should not be shown and the icon should
+        // instead start/end with the middle icon, to represent the incident
+        // going onto the next week.
+        _computeStyle(incident, dates) {
+          let startPosition = this.getDatePosition(incident.start_time, dates);
+          if (startPosition === undefined) {
+            startPosition = 0; // start_time is before first date on the dashboard.
+            this.$.jsLeft.style.display = 'none';
+          }
+          else {
+            this.$.jsLeft.style.display = 'table-cell';
+          }
+
+          let endPosition = this.getDatePosition(incident.end_time, dates);
+          if (endPosition === undefined) {
+            endPosition = 100; // end_time is after last date on the dashboard.
+            this.$.jsRight.style.display = 'none';
+          }
+          else {
+            this.$.jsRight.style.display = 'table-cell';
+          }
+          this.updateStyles({
+            '--incident-left': `${startPosition}%`,
+            '--incident-width': `${endPosition - startPosition}%`,
+          });
+        }
+
+        // getDatePosition returns a start position of an incident
+        // based on thet start_time unix and where that time falls
+        // within the given dates.
+        getDatePosition(incidentUnix, dates) {
+          let position;
+          let incidentDate = new Date(incidentUnix * 1000);
+          let time = incidentDate.getHours();
+          dates.forEach((date, i) => {
+            if (date.setHours(0, 0, 0) === incidentDate.setHours(0, 0, 0)) {
+              position = i / 7;
+              position = (position + time / 168) * 100;
+            }
+          });
+          return position;
+        }
+      }
+
+      customElements.define(IncidentIcon.is, IncidentIcon);
+    })();
+  </script>
+</dom-module>
