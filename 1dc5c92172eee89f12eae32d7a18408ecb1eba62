@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "91a49871_fed20c34",
+        "filename": "appengine/findit/waterfall/send_notification_to_irc_pipeline.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-06-24T03:46:51Z",
+      "side": 1,
+      "message": "nit: Why are only 2 of the four parameters saved as constants?",
+      "revId": "1dc5c92172eee89f12eae32d7a18408ecb1eba62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d52504e4_fc7caa49",
+        "filename": "appengine/findit/waterfall/send_notification_to_irc_pipeline.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-06-24T03:46:51Z",
+      "side": 1,
+      "message": "What happens if send message raises an exception?",
+      "range": {
+        "startLine": 47,
+        "startChar": 8,
+        "endLine": 47,
+        "endChar": 19
+      },
+      "revId": "1dc5c92172eee89f12eae32d7a18408ecb1eba62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "652030e0_cd9485b4",
+        "filename": "appengine/findit/waterfall/test/send_notification_to_irc_pipeline_test.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-06-24T03:46:51Z",
+      "side": 1,
+      "message": "Is there a way to verify that the message contained the right data?",
+      "revId": "1dc5c92172eee89f12eae32d7a18408ecb1eba62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
