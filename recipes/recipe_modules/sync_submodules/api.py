@@ -35,7 +35,8 @@ class AbsolutePath(config_types.BasePath):
 class SyncSubmodulesApi(recipe_api.RecipeApi):
   def __call__(self, source, dest, source_ref='refs/heads/master',
                dest_ref='refs/heads/master', extra_submodules=None,
-               deps_path_prefix=None):
+               deps_path_prefix=None, enable_recursedeps=False,
+               recurse_deps_dir=None):
     """
     Args:
       source: URL of the git repository to mirror.
@@ -46,6 +47,7 @@ class SyncSubmodulesApi(recipe_api.RecipeApi):
           submodules.
       deps_path_prefix: path prefix used to filter out DEPS. DEPS with the
           prefix are included.
+      enable_recursedeps: allow recursedeps to be collated into submodules
     """
 
     if extra_submodules is None:  # pragma: nocover
@@ -95,6 +97,8 @@ class SyncSubmodulesApi(recipe_api.RecipeApi):
         self.resource('deps2submodules.py'),
         '--path-prefix', deps_path_prefix,
         self.m.path.join(checkout_dir, 'DEPS'),
+        '--enable-recursedeps', enable_recursedeps,
+        '--recurse-deps-dir', recurse_deps_dir or self.m.path['start_dir']
     ]
     for extra_submodule in extra_submodules:
       deps2submodules_cmd.extend(['--extra-submodule', extra_submodule])

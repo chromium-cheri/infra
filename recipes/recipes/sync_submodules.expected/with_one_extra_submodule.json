@@ -176,6 +176,10 @@
       "--path-prefix",
       "src/",
       "[HACK]/foo_builder/DEPS",
+      "--enable-recursedeps",
+      "False",
+      "--recurse-deps-dir",
+      "[START_DIR]",
       "--extra-submodule",
       "src/out=https://www.example.com"
     ],
