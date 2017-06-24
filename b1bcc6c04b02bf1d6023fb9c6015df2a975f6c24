@@ -1,0 +1,136 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2d43cc09_408269d2",
+        "filename": "recipes/recipe_modules/sync_submodules/resources/deps2submodules.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1142197
+      },
+      "writtenOn": "2017-06-24T02:08:40Z",
+      "side": 1,
+      "message": "Some DEPS files enable \u0027use_relative_paths\u0027 like:\nhttps://cc.corp.google.com/clankium/src/third_party/android_tools/DEPS?l\u003d1\n\nThis adds dep_name with prefix_path if using relative paths, so that all dep_name would be in same format as \u0027relative path to the source dir\u0027, which match the names showing by LAYOUT_REPO, like \u0027src\u0027, \u0027src/third_party\u0027, \u0027src/third_party/angle\u0027.",
+      "range": {
+        "startLine": 53,
+        "startChar": 4,
+        "endLine": 53,
+        "endChar": 23
+      },
+      "revId": "b1bcc6c04b02bf1d6023fb9c6015df2a975f6c24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c2d63349_c1f1e4fc",
+        "filename": "recipes/recipe_modules/sync_submodules/resources/deps2submodules.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1142197
+      },
+      "writtenOn": "2017-06-24T02:08:40Z",
+      "side": 1,
+      "message": "Breadth first search each recurse deps level by keeping the recursedeps_dict. Next level recursedeps depname--depfile dict (if exists any) will replace the current dict, loop until no deeper level deps.",
+      "range": {
+        "startLine": 122,
+        "startChar": 2,
+        "endLine": 122,
+        "endChar": 24
+      },
+      "revId": "b1bcc6c04b02bf1d6023fb9c6015df2a975f6c24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1e600d82_bd425c6a",
+        "filename": "recipes/recipe_modules/sync_submodules/resources/deps2submodules.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1142197
+      },
+      "writtenOn": "2017-06-24T02:08:40Z",
+      "side": 1,
+      "message": "Write submods level by level, from source dep submodules to deepest recurse dep submodules.",
+      "range": {
+        "startLine": 184,
+        "startChar": 0,
+        "endLine": 184,
+        "endChar": 32
+      },
+      "revId": "b1bcc6c04b02bf1d6023fb9c6015df2a975f6c24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "df3d7392_8d3d56d0",
+        "filename": "recipes/recipe_modules/sync_submodules/resources/deps2submodules.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1142197
+      },
+      "writtenOn": "2017-06-24T02:08:40Z",
+      "side": 1,
+      "message": "\u0027--recurse-deps-dir\u0027 provides the directory path where the recursedeps files store at on the bot. This enables collecting submodules for recursedeps, otherwise won\u0027t collect for recursedeps if not provide this.",
+      "range": {
+        "startLine": 247,
+        "startChar": 23,
+        "endLine": 247,
+        "endChar": 41
+      },
+      "revId": "b1bcc6c04b02bf1d6023fb9c6015df2a975f6c24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e014cf39_53ebbdd7",
+        "filename": "recipes/recipe_modules/sync_submodules/resources/deps2submodules.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 1142197
+      },
+      "writtenOn": "2017-06-24T02:08:40Z",
+      "side": 1,
+      "message": "Extra submodules deps could be the same level of the source deps, so add the extra_submodule to the first level of deps list.",
+      "revId": "b1bcc6c04b02bf1d6023fb9c6015df2a975f6c24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "320ef29e_8da6729e",
+        "filename": "recipes/recipes/sync_submodules_with_recurse.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1142197
+      },
+      "writtenOn": "2017-06-24T02:08:40Z",
+      "side": 1,
+      "message": "Take the \u0027start_dir\u0027 as recurse deps directory where the recursedeps repos and DEPS files are checked out.",
+      "range": {
+        "startLine": 29,
+        "startChar": 31,
+        "endLine": 29,
+        "endChar": 40
+      },
+      "revId": "b1bcc6c04b02bf1d6023fb9c6015df2a975f6c24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
