@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f87b9561_60cbc12a",
+        "filename": "go/src/infra/appengine/test-results/frontend/testflakiness.go",
+        "patchSetId": 32
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-06-26T14:22:55Z",
+      "side": 1,
+      "message": "Curious why you are using this instead of: https://godoc.org/cloud.google.com/go/bigquery",
+      "range": {
+        "startLine": 33,
+        "startChar": 1,
+        "endLine": 33,
+        "endChar": 45
+      },
+      "revId": "56b49b8c59765e36c18493dc26650d329e85f319",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bcf224d6_018649e0",
+        "filename": "go/src/infra/appengine/test-results/frontend/testflakiness.go",
+        "patchSetId": 32
+      },
+      "lineNbr": 330,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-06-26T14:22:55Z",
+      "side": 1,
+      "message": "You have multiple timeouts - 30 seconds here, 1 minute below for BigQuery. Where are these numbers coming from? Should you just set one timeout at the beginning of your handler and let that propagate here and elsewhere?",
+      "range": {
+        "startLine": 329,
+        "startChar": 1,
+        "endLine": 330,
+        "endChar": 19
+      },
+      "revId": "56b49b8c59765e36c18493dc26650d329e85f319",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e25e4628_a9e0c712",
+        "filename": "go/src/infra/appengine/test-results/frontend/testflakiness.go",
+        "patchSetId": 32
+      },
+      "lineNbr": 559,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-06-26T14:22:55Z",
+      "side": 1,
+      "message": "This should be a luci-config parameter so you can set up a \"-dev\" instance that doesn\u0027t rely on prod.",
+      "range": {
+        "startLine": 559,
+        "startChar": 11,
+        "endLine": 559,
+        "endChar": 34
+      },
+      "revId": "56b49b8c59765e36c18493dc26650d329e85f319",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8cf79dd1_0cfa4e37",
+        "filename": "go/src/infra/appengine/test-results/frontend/testflakiness.go",
+        "patchSetId": 32
+      },
+      "lineNbr": 571,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-06-26T14:22:55Z",
+      "side": 1,
+      "message": "If you use the standard BigQuery library (https://godoc.org/cloud.google.com/go/bigquery), the timeout should be automatically inferred from the Context deadline, rather than explicitly set.\n\nIf there is a reason not to use standard BQ library, you should still not set the timeout here; instead, you should set it via \"WithContext\" at the call site:\n\nbq.Jobs.Query \u003d\u003e bq.Jobs.Query(...).WithContext(ctx)\n\nBut I think the higher-level library is more correct.",
+      "range": {
+        "startLine": 571,
+        "startChar": 1,
+        "endLine": 571,
+        "endChar": 26
+      },
+      "revId": "56b49b8c59765e36c18493dc26650d329e85f319",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "47d68253_5714ab68",
+        "filename": "go/src/infra/appengine/test-results/frontend/testflakiness.go",
+        "patchSetId": 32
+      },
+      "lineNbr": 796,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-06-26T14:22:55Z",
+      "side": 1,
+      "message": "This would be better as:\n\ngroups :\u003d make([]Group, 0, len(teamGroups) + len(dirGroups) + len(suiteGroups))\nreturn append(append(append(groups, teamGroups...), dirGroups...), suiteGroups...), err\n\nThis would preallocate the correct amount, instead of iteratively allocating as you build the final product.",
+      "range": {
+        "startLine": 796,
+        "startChar": 1,
+        "endLine": 796,
+        "endChar": 64
+      },
+      "revId": "56b49b8c59765e36c18493dc26650d329e85f319",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

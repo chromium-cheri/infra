@@ -614,6 +614,30 @@
       "revId": "250c33c2fa35fc63963e9d41bfdb9279eb352207",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "df050860_06c437ac",
+        "filename": "go/src/infra/appengine/test-results/frontend/testflakiness.go",
+        "patchSetId": 22
+      },
+      "lineNbr": 537,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-06-26T14:22:55Z",
+      "side": 1,
+      "message": "Passing the interface as a parameter is the right thing to do here, and was what the content of my previous reply implemented.\n\nI wish you hadn\u0027t TBR\u0027d this, as I think a final pass with all of the changes would have been beneficial. If something like this is blocking you and code review comments aren\u0027t helping, I\u0027d recommend setting up a meeting to discuss outstanding issues.",
+      "parentUuid": "7cc7c761_36e0c691",
+      "range": {
+        "startLine": 537,
+        "startChar": 26,
+        "endLine": 537,
+        "endChar": 32
+      },
+      "revId": "250c33c2fa35fc63963e9d41bfdb9279eb352207",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
