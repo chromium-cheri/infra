@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "5c49c8af_eb67520e",
+        "filename": "appengine/findit/handlers/flake/check_flake.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 300,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-06-26T23:52:13Z",
+      "side": 1,
+      "message": "Done, slightly reworded so the key will be at the end.",
+      "parentUuid": "37c21064_6155b586",
+      "range": {
+        "startLine": 300,
+        "startChar": 26,
+        "endLine": 300,
+        "endChar": 29
+      },
+      "revId": "517f16dee48b76572b77b88fdfb34ac57eb21252",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1a7520e2_7f2c8b76",
         "filename": "appengine/findit/waterfall/flake/initialize_flake_pipeline.py",
         "patchSetId": 7
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "8de5b10e_b4a7f75a",
+        "filename": "appengine/findit/waterfall/flake/initialize_flake_pipeline.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-06-26T23:52:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1a7520e2_7f2c8b76",
+      "range": {
+        "startLine": 165,
+        "startChar": 18,
+        "endLine": 165,
+        "endChar": 19
+      },
+      "revId": "517f16dee48b76572b77b88fdfb34ac57eb21252",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5c72716e_a6c643e3",
         "filename": "appengine/findit/waterfall/flake/initialize_flake_pipeline.py",
         "patchSetId": 7
@@ -68,6 +116,30 @@
       "revId": "517f16dee48b76572b77b88fdfb34ac57eb21252",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "73e5ed7c_1cd61882",
+        "filename": "appengine/findit/waterfall/flake/initialize_flake_pipeline.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-06-26T23:52:13Z",
+      "side": 1,
+      "message": "Less helpful imo, but changed. Looking into the future, and for debugging purposes, it\u0027d be nice to have somethign we could query in a database. analysis.key is something we\u0027ll always have. b64 encoding isn\u0027t a big deal. When debugging you can just decode it.",
+      "parentUuid": "5c72716e_a6c643e3",
+      "range": {
+        "startLine": 186,
+        "startChar": 62,
+        "endLine": 186,
+        "endChar": 74
+      },
+      "revId": "517f16dee48b76572b77b88fdfb34ac57eb21252",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
