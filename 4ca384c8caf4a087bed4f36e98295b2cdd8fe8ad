@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "78eba3eb_df01bbc8",
+        "filename": "appengine/predator/common/model/test/uma_sampling_profiler_analysis_test.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1136109
+      },
+      "writtenOn": "2017-06-26T23:33:23Z",
+      "side": 1,
+      "message": "nit: returns",
+      "range": {
+        "startLine": 21,
+        "startChar": 7,
+        "endLine": 21,
+        "endChar": 13
+      },
+      "revId": "4ca384c8caf4a087bed4f36e98295b2cdd8fe8ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b4ac6958_9c7db4da",
+        "filename": "appengine/predator/common/model/test/uma_sampling_profiler_analysis_test.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1136109
+      },
+      "writtenOn": "2017-06-26T23:33:23Z",
+      "side": 1,
+      "message": "nit: tests.",
+      "range": {
+        "startLine": 93,
+        "startChar": 7,
+        "endLine": 93,
+        "endChar": 11
+      },
+      "revId": "4ca384c8caf4a087bed4f36e98295b2cdd8fe8ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

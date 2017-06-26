@@ -143,6 +143,30 @@
     },
     {
       "key": {
+        "uuid": "835bc133_c6c95bd7",
+        "filename": "appengine/predator/common/model/uma_sampling_profiler_analysis.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1136109
+      },
+      "writtenOn": "2017-06-26T23:33:23Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "5defc61c_d2407926",
+      "range": {
+        "startLine": 19,
+        "startChar": 34,
+        "endLine": 19,
+        "endChar": 47
+      },
+      "revId": "cac7ef08397c962e6112d1f2d00b8d034bab3ec9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "feb6fd80_0f56d10b",
         "filename": "appengine/predator/common/model/uma_sampling_profiler_analysis.py",
         "patchSetId": 1
@@ -225,6 +249,30 @@
       "side": 1,
       "message": "I left them all at the default since I wasn\u0027t sure how to decide which should/shouldn\u0027t be indexed. Is there a rule of thumb for that? Or just wait and see which ones we end up wanting to query by?",
       "parentUuid": "bb955c0f_459d2ccd",
+      "range": {
+        "startLine": 22,
+        "startChar": 17,
+        "endLine": 22,
+        "endChar": 37
+      },
+      "revId": "cac7ef08397c962e6112d1f2d00b8d034bab3ec9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a292ec91_06338238",
+        "filename": "appengine/predator/common/model/uma_sampling_profiler_analysis.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1136109
+      },
+      "writtenOn": "2017-06-26T23:33:23Z",
+      "side": 1,
+      "message": "It\u0027s ok to leave it here and change them later if necessary.",
+      "parentUuid": "dadbf4d8_9cb33251",
       "range": {
         "startLine": 22,
         "startChar": 17,
