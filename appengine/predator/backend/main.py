@@ -21,8 +21,8 @@ gae_ts_mon.initialize(pipeline_backend_application)
 backend_handler_mappings = [
     ('/process/update-component-config',
      update_component_config.UpdateComponentConfig),
+    ('/process/rerun-analyses', rerun_analyses.RerunAnalyses),
     ('/process/rerun-analysis', rerun_analysis.RerunAnalysis),
-    ('/process/rerun-analyses', rerun_analyses.RerunAnalyses)
     ('/process/update-inverted-index',
      update_inverted_index.UpdateInvertedIndex),
 ]
