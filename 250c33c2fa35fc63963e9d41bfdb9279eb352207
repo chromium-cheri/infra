@@ -590,6 +590,30 @@
       "revId": "250c33c2fa35fc63963e9d41bfdb9279eb352207",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7cc7c761_36e0c691",
+        "filename": "go/src/infra/appengine/test-results/frontend/testflakiness.go",
+        "patchSetId": 22
+      },
+      "lineNbr": 537,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-06-26T11:02:04Z",
+      "side": 1,
+      "message": "It\u0027s a method on the struct. But if I change the struct to interface, Go compiler complains that I can\u0027t define methods on interfaces. If I define it on the specific struct implementing the interface, I won\u0027t be able to use mock struct in tests. So to me it looks like the only way to solve this is either keep the struct of pointers as before or pass the interface as a parameter.\n\nI am going to go with the latter and land this CL already. It\u0027s been in review for quite some time and is starting to block my progress on the project. Feel free to continue writing comments on this CL and I\u0027ll address them in a follow up CL.",
+      "parentUuid": "792a1150_2eecae1e",
+      "range": {
+        "startLine": 537,
+        "startChar": 26,
+        "endLine": 537,
+        "endChar": 32
+      },
+      "revId": "250c33c2fa35fc63963e9d41bfdb9279eb352207",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
