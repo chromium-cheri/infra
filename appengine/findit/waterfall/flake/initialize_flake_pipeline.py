@@ -152,6 +152,9 @@ def ScheduleAnalysisIfNeeded(
         normalized_test.build_number, normalized_test.step_name,
         HttpClientAppengine(), 'step_metadata')
 
+    logging.info('starting recursive flake pipeline for analysis: %s',
+                 analysis.key)
+
     pipeline_job = RecursiveFlakePipeline(
         analysis.key.urlsafe(),
         normalized_test.build_number,

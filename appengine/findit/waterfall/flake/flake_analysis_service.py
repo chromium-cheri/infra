@@ -217,7 +217,9 @@ def ScheduleAnalysisForFlake(request,
   assert len(request.build_steps), 'At least 1 build step is needed!'
 
   if not IsAuthorizedUser(user_email, is_admin):
-    logging.info('user:%s, admin:%s', user_email, is_admin)
+    logging.info(
+        'Schedule failed because of permissions error. user:%s, admin:%s',
+        user_email, is_admin)
     return None
   request.user_emails = [user_email]
 
@@ -255,8 +257,9 @@ def ScheduleAnalysisForFlake(request,
           key=request.name, version=version_number)
       request.analyses.append(analysis.key)
       request.put()
-      logging.info('A new analysis was triggered successfully: %s',
-                   analysis.key)
+      logging.info('A new analysis was triggered successfully' +
+                   'with key:\n %s \nand urlsafe key:\n %s', analysis.key,
+                   analysis.key.urlsafe())
       monitoring.flakes.increment({
           'operation': 'analyze',
           'trigger': trigger_action,
