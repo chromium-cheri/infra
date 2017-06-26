@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "c5cf4f34_20f19aa3",
+        "filename": "go/src/infra/tricium/appengine/gerrit/gerrit.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1159394
+      },
+      "writtenOn": "2017-06-26T15:07:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "51db675b_152d50ed",
+      "range": {
+        "startLine": 31,
+        "startChar": 3,
+        "endLine": 31,
+        "endChar": 10
+      },
+      "revId": "21c4f481805c373e009d41e41defe605019020f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4a721d23_91f7efb8",
         "filename": "go/src/infra/tricium/appengine/gerrit/gerrit.go",
         "patchSetId": 12
@@ -42,6 +66,24 @@
     },
     {
       "key": {
+        "uuid": "fecaebab_356c903f",
+        "filename": "go/src/infra/tricium/appengine/gerrit/gerrit.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1159394
+      },
+      "writtenOn": "2017-06-26T15:07:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4a721d23_91f7efb8",
+      "revId": "21c4f481805c373e009d41e41defe605019020f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "40f8cea7_e05cbf44",
         "filename": "go/src/infra/tricium/appengine/gerrit/gerrit.go",
         "patchSetId": 12
@@ -53,6 +95,24 @@
       "writtenOn": "2017-06-22T14:46:11Z",
       "side": 1,
       "message": "optional style nit: I generally prefer all methods to be grouped together.",
+      "revId": "21c4f481805c373e009d41e41defe605019020f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6849c9c7_e7e7dc59",
+        "filename": "go/src/infra/tricium/appengine/gerrit/gerrit.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1159394
+      },
+      "writtenOn": "2017-06-26T15:07:27Z",
+      "side": 1,
+      "message": "I assume you mean the API methods and the composeChangesQueryURL function. Reordering.",
+      "parentUuid": "40f8cea7_e05cbf44",
       "revId": "21c4f481805c373e009d41e41defe605019020f9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -76,6 +136,24 @@
     },
     {
       "key": {
+        "uuid": "7119095e_553ba6a0",
+        "filename": "go/src/infra/tricium/appengine/gerrit/poll.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1159394
+      },
+      "writtenOn": "2017-06-26T15:07:27Z",
+      "side": 1,
+      "message": "Thanks :)",
+      "parentUuid": "39616366_004db50c",
+      "revId": "21c4f481805c373e009d41e41defe605019020f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ce657b78_69cb4cf1",
         "filename": "go/src/infra/tricium/appengine/gerrit/poll.go",
         "patchSetId": 12
@@ -90,6 +168,24 @@
       "revId": "21c4f481805c373e009d41e41defe605019020f9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "873bb658_4f6f828d",
+        "filename": "go/src/infra/tricium/appengine/gerrit/poll.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1159394
+      },
+      "writtenOn": "2017-06-26T15:07:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ce657b78_69cb4cf1",
+      "revId": "21c4f481805c373e009d41e41defe605019020f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
