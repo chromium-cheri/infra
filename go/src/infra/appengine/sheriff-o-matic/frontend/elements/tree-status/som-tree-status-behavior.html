@@ -1,0 +1,21 @@
+<script>
+  'use strict';
+  const StatusApps = {
+    'chromium': 'https://chromium-status.appspot.com',
+    'chromeos': 'https://chromiumos-status.appspot.com',
+    'trooper': 'https://infra-status.appspot.com/',
+  };
+
+  let TreeStatusBehavior = {
+    hasStatusApp: function(treeName) {
+      return treeName in StatusApps;
+    },
+
+    getStatusApp: function(treeName) {
+      if (this.hasStatusApp(treeName)) {
+        return StatusApps[treeName];
+      }
+      return null;
+    },
+  };
+</script>
