@@ -82,6 +82,7 @@ class IRCClient(object):
     receiver = receiver or self._channel_name
     self._irc.sendall('PRIVMSG {receiver} :{message}\r\n'.format(
         receiver=receiver, message=message))
+    print message
     logging.info('Message sent to %s: %s', receiver, message)
 
   def Disconnect(self):
