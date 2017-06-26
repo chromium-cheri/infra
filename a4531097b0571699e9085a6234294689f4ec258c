@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "968d6018_9c883821",
+        "filename": "appengine/findit/waterfall/flake/flake_analysis_service.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-06-26T23:33:10Z",
+      "side": 1,
+      "message": "Nit: because user is not authorized?",
+      "range": {
+        "startLine": 221,
+        "startChar": 25,
+        "endLine": 221,
+        "endChar": 53
+      },
+      "revId": "a4531097b0571699e9085a6234294689f4ec258c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "577a4bc1_ef84ef88",
+        "filename": "appengine/findit/waterfall/flake/initialize_flake_pipeline.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-06-26T23:33:10Z",
+      "side": 1,
+      "message": "How about \"Flake analysis for %s has been initialized\" % analysis.key?\n\nBecause recursive flake pipeline is .. recursive, this will just be the first recursive flake pipeline for the analysis.",
+      "range": {
+        "startLine": 154,
+        "startChar": 0,
+        "endLine": 156,
+        "endChar": 30
+      },
+      "revId": "a4531097b0571699e9085a6234294689f4ec258c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
