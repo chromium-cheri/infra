@@ -25,6 +25,40 @@
     },
     {
       "key": {
+        "uuid": "a27b3a9f_1750d9b3",
+        "filename": "appengine/findit/libs/irc_client.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-06-26T21:48:06Z",
+      "side": 1,
+      "message": "nit: remove",
+      "revId": "8d67a70c385dce4b2cb8c2187bf51d56c6d7d69c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7c0e0fd4_200f0e40",
+        "filename": "appengine/findit/waterfall/send_notification_to_irc_pipeline.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-06-26T21:48:06Z",
+      "side": 1,
+      "message": "nit: _GenerateMessage?",
+      "revId": "8d67a70c385dce4b2cb8c2187bf51d56c6d7d69c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5621f0b1_c67891e0",
         "filename": "appengine/findit/waterfall/send_notification_to_irc_pipeline.py",
         "patchSetId": 3
@@ -36,6 +70,29 @@
       "writtenOn": "2017-06-26T21:47:34Z",
       "side": 1,
       "message": "Shouldn\u0027t be hard to add coverage for this.",
+      "revId": "8d67a70c385dce4b2cb8c2187bf51d56c6d7d69c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9aa1067a_30066975",
+        "filename": "appengine/findit/waterfall/send_notification_to_irc_pipeline.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-06-26T21:48:06Z",
+      "side": 1,
+      "message": "Is there any way to create a test for this?",
+      "range": {
+        "startLine": 57,
+        "startChar": 26,
+        "endLine": 57,
+        "endChar": 44
+      },
       "revId": "8d67a70c385dce4b2cb8c2187bf51d56c6d7d69c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
