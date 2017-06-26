@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "37c21064_6155b586",
+        "filename": "appengine/findit/handlers/flake/check_flake.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 300,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-06-26T23:31:14Z",
+      "side": 1,
+      "message": "since the rerun hasn\u0027t happened yet, how about \u0027Analysis with key %s has been reset and will be triggered\u0027?",
+      "range": {
+        "startLine": 300,
+        "startChar": 26,
+        "endLine": 300,
+        "endChar": 29
+      },
+      "revId": "517f16dee48b76572b77b88fdfb34ac57eb21252",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1a7520e2_7f2c8b76",
+        "filename": "appengine/findit/waterfall/flake/initialize_flake_pipeline.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-06-26T23:31:14Z",
+      "side": 1,
+      "message": "nit: Starting",
+      "range": {
+        "startLine": 165,
+        "startChar": 18,
+        "endLine": 165,
+        "endChar": 19
+      },
+      "revId": "517f16dee48b76572b77b88fdfb34ac57eb21252",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5c72716e_a6c643e3",
+        "filename": "appengine/findit/waterfall/flake/initialize_flake_pipeline.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-06-26T23:31:14Z",
+      "side": 1,
+      "message": "analysis.key will have a test name that\u0027s base64 encoded. why not add a logging statement similar to line 181, or better yet create a logging function inside MasterFlakeAnalysis to generate the master/builder/build number/etc string in a human-readable format for you?",
+      "range": {
+        "startLine": 186,
+        "startChar": 62,
+        "endLine": 186,
+        "endChar": 74
+      },
+      "revId": "517f16dee48b76572b77b88fdfb34ac57eb21252",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
