@@ -16,6 +16,24 @@
       "revId": "0c1473a1a4c158b6a141471e1dd08acb982b6526",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ff1636c5_48ffbf19",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/elements/som-input-styles.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2017-06-26T21:38:26Z",
+      "side": 1,
+      "message": "This prevents the checkbox from changing size when it\u0027s part of a flex container. The checkbox would get squashed here without this since flex-shrink causes children in a flex container to shrink in size if other children become big enough to need more space.",
+      "parentUuid": "0af9eeab_e043172a",
+      "revId": "0c1473a1a4c158b6a141471e1dd08acb982b6526",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
