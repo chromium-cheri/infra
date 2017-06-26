@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0af9eeab_e043172a",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/elements/som-input-styles.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2017-06-26T21:14:10Z",
+      "side": 1,
+      "message": "is this related to crbug.com/736399 or does this fix a different issue?",
+      "revId": "0c1473a1a4c158b6a141471e1dd08acb982b6526",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
