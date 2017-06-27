@@ -19,6 +19,8 @@ from model import result_status
 from model.flake.flake_culprit import FlakeCulprit
 from model.flake.flake_try_job import FlakeTryJob
 from model.flake.flake_try_job_data import FlakeTryJobData
+from waterfall import swarming_util
+from waterfall import waterfall_config
 from waterfall.flake import confidence
 from waterfall.flake import lookback_algorithm
 from waterfall.flake.lookback_algorithm import NormalizedDataPoint
@@ -26,10 +28,7 @@ from waterfall.flake.process_flake_try_job_result_pipeline import (
     ProcessFlakeTryJobResultPipeline)
 from waterfall.flake.schedule_flake_try_job_pipeline import (
     ScheduleFlakeTryJobPipeline)
-from waterfall.flake.update_flake_bug_pipeline import UpdateFlakeBugPipeline
 from waterfall.monitor_try_job_pipeline import MonitorTryJobPipeline
-from waterfall import swarming_util
-from waterfall import waterfall_config
 
 
 _GIT_REPO = CachedGitilesRepository(
@@ -245,7 +244,6 @@ class RecursiveFlakeTryJobPipeline(BasePipeline):
   def finalized(self):
     self._LogUnexpectedAbort()
 
-
   # Arguments number differs from overridden method - pylint: disable=W0221
   def run(self, urlsafe_flake_analysis_key, commit_position, revision,
           lower_bound_commit_position, upper_bound_commit_position,
@@ -427,7 +425,6 @@ class NextCommitPositionPipeline(BasePipeline):
     if try_job_data.error:
       UpdateAnalysisUponCompletion(
           flake_analysis, None, analysis_status.ERROR, try_job_data.error)
-      yield UpdateFlakeBugPipeline(flake_analysis.key.urlsafe())
       return
 
     algorithm_settings = flake_analysis.algorithm_parameters.get(
@@ -453,8 +450,6 @@ class NextCommitPositionPipeline(BasePipeline):
           culprit_revision, suspected_commit_position, confidence_score)
       UpdateAnalysisUponCompletion(
           flake_analysis, culprit, analysis_status.COMPLETED, None)
-
-      yield UpdateFlakeBugPipeline(flake_analysis.key.urlsafe())
       return
 
     next_revision = suspected_build_data_point.GetRevisionAtCommitPosition(
