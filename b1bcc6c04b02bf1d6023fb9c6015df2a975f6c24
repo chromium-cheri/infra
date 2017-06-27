@@ -25,6 +25,47 @@
     },
     {
       "key": {
+        "uuid": "0dfb8ea1_398f2296",
+        "filename": "recipes/recipe_modules/sync_submodules/resources/deps2submodules.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1181690
+      },
+      "writtenOn": "2017-06-27T02:03:58Z",
+      "side": 1,
+      "message": "This is a one-liner; should it be a function at all?",
+      "parentUuid": "2d43cc09_408269d2",
+      "range": {
+        "startLine": 53,
+        "startChar": 4,
+        "endLine": 53,
+        "endChar": 23
+      },
+      "revId": "b1bcc6c04b02bf1d6023fb9c6015df2a975f6c24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "da63e28b_e888aaa6",
+        "filename": "recipes/recipe_modules/sync_submodules/resources/deps2submodules.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1181690
+      },
+      "writtenOn": "2017-06-27T02:03:58Z",
+      "side": 1,
+      "message": "This use of a heterogeneous list (or tuple) for the values returned by GetDepsContent concerns me (especially for ones near the end). How hard would it be to switch to a dict, with GetDepsContent returning a deep copy of local_scope?\n\nI wonder why it wasn\u0027t a dict to begin with...",
+      "revId": "b1bcc6c04b02bf1d6023fb9c6015df2a975f6c24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c2d63349_c1f1e4fc",
         "filename": "recipes/recipe_modules/sync_submodules/resources/deps2submodules.py",
         "patchSetId": 3
@@ -42,6 +83,47 @@
         "endLine": 122,
         "endChar": 24
       },
+      "revId": "b1bcc6c04b02bf1d6023fb9c6015df2a975f6c24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3d17dc73_b1cf8e71",
+        "filename": "recipes/recipe_modules/sync_submodules/resources/deps2submodules.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1181690
+      },
+      "writtenOn": "2017-06-27T02:03:58Z",
+      "side": 1,
+      "message": "Interesting. This implementation is a little confusing to a reader but I don\u0027t immediately have a suggestion as to how to better restructure it.",
+      "parentUuid": "c2d63349_c1f1e4fc",
+      "range": {
+        "startLine": 122,
+        "startChar": 2,
+        "endLine": 122,
+        "endChar": 24
+      },
+      "revId": "b1bcc6c04b02bf1d6023fb9c6015df2a975f6c24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "449f51e3_3945f06d",
+        "filename": "recipes/recipe_modules/sync_submodules/resources/deps2submodules.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1181690
+      },
+      "writtenOn": "2017-06-27T02:03:58Z",
+      "side": 1,
+      "message": "I\u0027m curious about your choice of structure here and how things are grouped. Why is this a list of dicts rather than a single dict? Each dict in the list appears to consist of all of the deps at that depth of the deps tree rather than the deps from a single deps entry.",
       "revId": "b1bcc6c04b02bf1d6023fb9c6015df2a975f6c24",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -71,6 +153,23 @@
     },
     {
       "key": {
+        "uuid": "4c3596ac_78ce975a",
+        "filename": "recipes/recipe_modules/sync_submodules/resources/deps2submodules.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1181690
+      },
+      "writtenOn": "2017-06-27T02:03:58Z",
+      "side": 1,
+      "message": "Does this mean that a dep at a lower point in the DEPS tree would supersede a dep at the same path higher in the tree? Should this be an error case?",
+      "revId": "b1bcc6c04b02bf1d6023fb9c6015df2a975f6c24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "df3d7392_8d3d56d0",
         "filename": "recipes/recipe_modules/sync_submodules/resources/deps2submodules.py",
         "patchSetId": 3
@@ -82,6 +181,30 @@
       "writtenOn": "2017-06-24T02:08:40Z",
       "side": 1,
       "message": "\u0027--recurse-deps-dir\u0027 provides the directory path where the recursedeps files store at on the bot. This enables collecting submodules for recursedeps, otherwise won\u0027t collect for recursedeps if not provide this.",
+      "range": {
+        "startLine": 247,
+        "startChar": 23,
+        "endLine": 247,
+        "endChar": 41
+      },
+      "revId": "b1bcc6c04b02bf1d6023fb9c6015df2a975f6c24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "24ce04a1_2aefbc6b",
+        "filename": "recipes/recipe_modules/sync_submodules/resources/deps2submodules.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1181690
+      },
+      "writtenOn": "2017-06-27T02:03:58Z",
+      "side": 1,
+      "message": "nit: you don\u0027t need the default here; None is the default if no explicit default is provided. (It\u0027s the default default, I guesss?)",
+      "parentUuid": "df3d7392_8d3d56d0",
       "range": {
         "startLine": 247,
         "startChar": 23,
@@ -111,6 +234,40 @@
     },
     {
       "key": {
+        "uuid": "616e29c2_044d608d",
+        "filename": "recipes/recipes/sync_submodules_with_recurse.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1181690
+      },
+      "writtenOn": "2017-06-27T02:03:58Z",
+      "side": 1,
+      "message": "I\u0027m not sure about hard-coding these in general -- ideally, this script should not need to know anything specific about the DEPS files it\u0027s handling. This requires a little too much prior knowledge about how chromium DEPS are structured.",
+      "revId": "b1bcc6c04b02bf1d6023fb9c6015df2a975f6c24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "de7a9adc_768426fd",
+        "filename": "recipes/recipes/sync_submodules_with_recurse.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1181690
+      },
+      "writtenOn": "2017-06-27T02:03:58Z",
+      "side": 1,
+      "message": "I don\u0027t think this should be in an upstream recipe.",
+      "revId": "b1bcc6c04b02bf1d6023fb9c6015df2a975f6c24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "320ef29e_8da6729e",
         "filename": "recipes/recipes/sync_submodules_with_recurse.py",
         "patchSetId": 3
@@ -128,6 +285,23 @@
         "endLine": 29,
         "endChar": 40
       },
+      "revId": "b1bcc6c04b02bf1d6023fb9c6015df2a975f6c24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f3fe2e20_66a1c6c0",
+        "filename": "recipes/recipes/sync_submodules_with_recurse.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1181690
+      },
+      "writtenOn": "2017-06-27T02:03:58Z",
+      "side": 1,
+      "message": "I wonder if we could just do this w/ bot_update?",
       "revId": "b1bcc6c04b02bf1d6023fb9c6015df2a975f6c24",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
