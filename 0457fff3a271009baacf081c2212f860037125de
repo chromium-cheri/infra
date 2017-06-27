@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fd323251_7824df71",
+        "filename": "appengine/predator/common/model/uma_sampling_profiler_analysis.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1002120
+      },
+      "writtenOn": "2017-06-27T11:47:38Z",
+      "side": 1,
+      "message": "nit: _PROCESS_ID would be a bit more concise\n\nAlso, please add a comment mentioning the codesearch URL for execution_context.proto as the source of these values.",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 20
+      },
+      "revId": "0457fff3a271009baacf081c2212f860037125de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "53c1b51e_4be6cfb6",
+        "filename": "appengine/predator/common/model/uma_sampling_profiler_analysis.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1002120
+      },
+      "writtenOn": "2017-06-27T11:47:38Z",
+      "side": 1,
+      "message": "nit: similarly, _CHANNEL_ID here",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 15
+      },
+      "revId": "0457fff3a271009baacf081c2212f860037125de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
