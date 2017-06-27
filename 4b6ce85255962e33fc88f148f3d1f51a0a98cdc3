@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ab13d516_4b1f46cf",
+        "filename": "appengine/findit/waterfall/flake/initialize_flake_try_job_pipeline.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-06-27T18:09:58Z",
+      "side": 1,
+      "message": "This function should probably be refactored into MasterFlakeAnalysis itself if you\u0027re using it in multiple files. Doesn\u0027t really make sense to me to have this pipeline call into a module-level function of another pipeline.",
+      "range": {
+        "startLine": 20,
+        "startChar": 4,
+        "endLine": 20,
+        "endChar": 32
+      },
+      "revId": "4b6ce85255962e33fc88f148f3d1f51a0a98cdc3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bde9f428_1e31f12e",
+        "filename": "appengine/findit/waterfall/flake/initialize_flake_try_job_pipeline.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-06-27T18:09:58Z",
+      "side": 1,
+      "message": "Docstring.",
+      "range": {
+        "startLine": 90,
+        "startChar": 6,
+        "endLine": 90,
+        "endChar": 35
+      },
+      "revId": "4b6ce85255962e33fc88f148f3d1f51a0a98cdc3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b074ed3b_af7c3c76",
+        "filename": "appengine/findit/waterfall/flake/initialize_flake_try_job_pipeline.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-06-27T18:09:58Z",
+      "side": 1,
+      "message": "Clean up these pylint disables?",
+      "range": {
+        "startLine": 92,
+        "startChar": 1,
+        "endLine": 93,
+        "endChar": 43
+      },
+      "revId": "4b6ce85255962e33fc88f148f3d1f51a0a98cdc3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fbfe6845_445749a6",
+        "filename": "appengine/findit/waterfall/flake/initialize_flake_try_job_pipeline.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-06-27T18:09:58Z",
+      "side": 1,
+      "message": "Out of date docstring.",
+      "range": {
+        "startLine": 96,
+        "startChar": 6,
+        "endLine": 96,
+        "endChar": 60
+      },
+      "revId": "4b6ce85255962e33fc88f148f3d1f51a0a98cdc3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cb68a1fd_9e2ce8ad",
+        "filename": "appengine/findit/waterfall/flake/initialize_flake_try_job_pipeline.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-06-27T18:09:58Z",
+      "side": 1,
+      "message": "Can you add some whitespace and comments to make this readable?",
+      "range": {
+        "startLine": 128,
+        "startChar": 6,
+        "endLine": 154,
+        "endChar": 13
+      },
+      "revId": "4b6ce85255962e33fc88f148f3d1f51a0a98cdc3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "06aa4bb0_292b5988",
+        "filename": "appengine/findit/waterfall/flake/test/initialize_flake_try_job_pipeline_test.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-06-27T18:09:58Z",
+      "side": 1,
+      "message": "class MockBuildInfo:",
+      "range": {
+        "startLine": 29,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 26
+      },
+      "revId": "4b6ce85255962e33fc88f148f3d1f51a0a98cdc3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
