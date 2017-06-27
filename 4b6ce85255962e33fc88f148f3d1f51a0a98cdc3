@@ -117,6 +117,29 @@
     },
     {
       "key": {
+        "uuid": "82237455_36b8a191",
+        "filename": "appengine/findit/waterfall/flake/initialize_flake_try_job_pipeline.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-06-27T20:53:34Z",
+      "side": 1,
+      "message": "I am not fully sure this I understand this correctly, but, could we instead make these the return value of this pipeline and use it in the caller? (instead of importing UpdateAnalysisUponCompletion)",
+      "range": {
+        "startLine": 172,
+        "startChar": 12,
+        "endLine": 172,
+        "endChar": 56
+      },
+      "revId": "4b6ce85255962e33fc88f148f3d1f51a0a98cdc3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "06aa4bb0_292b5988",
         "filename": "appengine/findit/waterfall/flake/test/initialize_flake_try_job_pipeline_test.py",
         "patchSetId": 2
@@ -128,6 +151,30 @@
       "writtenOn": "2017-06-27T18:09:58Z",
       "side": 1,
       "message": "class MockBuildInfo:",
+      "range": {
+        "startLine": 29,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 26
+      },
+      "revId": "4b6ce85255962e33fc88f148f3d1f51a0a98cdc3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "92f284ee_da2f9d9a",
+        "filename": "appengine/findit/waterfall/flake/test/initialize_flake_try_job_pipeline_test.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-06-27T20:53:34Z",
+      "side": 1,
+      "message": "MOCK_INFO makes sense if the attributes are expected to be constant. It would be better to make this a regular class with a constructor to avoid race conditions with the tests. (As it is implemented this is a singleton and there may be a race condition where the tests are running in parallel and they access the class attributes)",
+      "parentUuid": "06aa4bb0_292b5988",
       "range": {
         "startLine": 29,
         "startChar": 0,
