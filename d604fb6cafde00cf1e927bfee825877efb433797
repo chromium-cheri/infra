@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "48afb23a_60e5a980",
+        "filename": "go/src/infra/appengine/dashboard/frontend/elements/incident-icon.html",
+        "patchSetId": 12
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1167775
+      },
+      "writtenOn": "2017-06-27T21:46:06Z",
+      "side": 1,
+      "message": "I tried viewing the element with position: relative and position: absolute. The element looks exactly the same in both cases and behave as intended. \n\nI think \"position: relative\" was added to icon.css for some other reason for the older version of the dashboard and the thing that makes this element behave as intended is the \".incident\" having \"display: table\" and the left, right, center icons having \"display: table-cell\".",
+      "parentUuid": "c164a53f_5c6e6c05",
+      "revId": "d604fb6cafde00cf1e927bfee825877efb433797",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "82c57e03_10cb2bd3",
         "filename": "go/src/infra/appengine/dashboard/frontend/elements/incident-icon.html",
         "patchSetId": 12
@@ -80,6 +98,24 @@
       "revId": "d604fb6cafde00cf1e927bfee825877efb433797",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2568984d_28e2ef62",
+        "filename": "go/src/infra/appengine/dashboard/frontend/elements/incident-icon.html",
+        "patchSetId": 12
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1167775
+      },
+      "writtenOn": "2017-06-27T21:46:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "520ab5c7_c5b0f274",
+      "revId": "d604fb6cafde00cf1e927bfee825877efb433797",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -272,6 +308,30 @@
     },
     {
       "key": {
+        "uuid": "4b8cc5d1_cf25a819",
+        "filename": "go/src/infra/appengine/dashboard/frontend/elements/incident-icon.html",
+        "patchSetId": 12
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1167775
+      },
+      "writtenOn": "2017-06-27T21:46:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7144e9f4_276abc56",
+      "range": {
+        "startLine": 78,
+        "startChar": 12,
+        "endLine": 78,
+        "endChar": 50
+      },
+      "revId": "d604fb6cafde00cf1e927bfee825877efb433797",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "19b905b1_d975f99f",
         "filename": "go/src/infra/appengine/dashboard/frontend/elements/incident-icon.html",
         "patchSetId": 12
@@ -292,6 +352,30 @@
       "revId": "d604fb6cafde00cf1e927bfee825877efb433797",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "294ab0b9_1b34e609",
+        "filename": "go/src/infra/appengine/dashboard/frontend/elements/incident-icon.html",
+        "patchSetId": 12
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1167775
+      },
+      "writtenOn": "2017-06-27T21:46:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "19b905b1_d975f99f",
+      "range": {
+        "startLine": 89,
+        "startChar": 8,
+        "endLine": 91,
+        "endChar": 34
+      },
+      "revId": "d604fb6cafde00cf1e927bfee825877efb433797",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -318,6 +402,30 @@
     },
     {
       "key": {
+        "uuid": "45667bb7_bb011356",
+        "filename": "go/src/infra/appengine/dashboard/frontend/elements/incident-icon.html",
+        "patchSetId": 12
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1167775
+      },
+      "writtenOn": "2017-06-27T21:46:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c374083f_c9d5031e",
+      "range": {
+        "startLine": 98,
+        "startChar": 29,
+        "endLine": 98,
+        "endChar": 30
+      },
+      "revId": "d604fb6cafde00cf1e927bfee825877efb433797",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "78978e0e_aeb0d1ed",
         "filename": "go/src/infra/appengine/dashboard/frontend/elements/incident-icon.html",
         "patchSetId": 12
@@ -338,6 +446,30 @@
       "revId": "d604fb6cafde00cf1e927bfee825877efb433797",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6bf3d5d8_e417ef68",
+        "filename": "go/src/infra/appengine/dashboard/frontend/elements/incident-icon.html",
+        "patchSetId": 12
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1167775
+      },
+      "writtenOn": "2017-06-27T21:46:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "78978e0e_aeb0d1ed",
+      "range": {
+        "startLine": 99,
+        "startChar": 44,
+        "endLine": 99,
+        "endChar": 47
+      },
+      "revId": "d604fb6cafde00cf1e927bfee825877efb433797",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
