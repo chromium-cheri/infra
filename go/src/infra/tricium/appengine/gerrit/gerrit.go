@@ -85,6 +85,9 @@ func (gerritServer) QueryChanges(c context.Context, host, project string, lastTi
 	}
 	req.Header.Set("Content-Type", "application/json")
 	req.Header.Set("Accept", "application/json")
+
+	c, _ = context.WithTimeout(c, 60*time.Second)
+
 	transport, err := auth.GetRPCTransport(c, auth.AsSelf, auth.WithScopes(scope))
 	if err != nil {
 		return changes, false, err

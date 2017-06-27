@@ -41,16 +41,20 @@ const repo = "https://chromium-review.googlesource.com/playground/gerrit-tricium
 // via the Tricium UI.
 func (r *TriciumServer) Analyze(c context.Context, req *tricium.AnalyzeRequest) (*tricium.AnalyzeResponse, error) {
 	if req.Project == "" {
+		logging.Errorf(c, "missing project field in Analyze request")
 		return nil, grpc.Errorf(codes.InvalidArgument, "missing project")
 	}
 	if len(req.Paths) == 0 {
+		logging.Errorf(c, "missing paths field in Analyze request")
 		return nil, grpc.Errorf(codes.InvalidArgument, "missing paths to analyze")
 	}
 	if req.Consumer == tricium.Consumer_GERRIT {
 		if req.GerritChange == "" {
+			logging.Errorf(c, "missing Gerrit change field in Analyze request")
 			return nil, grpc.Errorf(codes.InvalidArgument, "missing Gerrit change")
 		}
 		if req.GerritRevision == "" {
+			logging.Errorf(c, "missing Gerrit revision field in Analyze request")
 			return nil, grpc.Errorf(codes.InvalidArgument, "missing Gerrit revision")
 		}
 	}
