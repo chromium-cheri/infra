@@ -3,7 +3,10 @@ package som
 import (
 	"fmt"
 	"net/http"
+	"net/url"
 	"sort"
+	"strconv"
+	"strings"
 	"time"
 
 	"golang.org/x/net/context"
@@ -13,6 +16,7 @@ import (
 	"infra/monitoring/messages"
 
 	"github.com/luci/gae/service/datastore"
+	tq "github.com/luci/gae/service/taskqueue"
 	"github.com/luci/gae/service/urlfetch"
 	"github.com/luci/luci-go/common/logging"
 	"github.com/luci/luci-go/common/tsmon/field"
@@ -20,6 +24,10 @@ import (
 	"github.com/luci/luci-go/server/auth"
 	"github.com/luci/luci-go/server/router"
 	dmp "github.com/sergi/go-diff/diffmatchpatch"
+)
+
+const (
+	logdiffQueue = "logdiff"
 )
 
 var (
@@ -144,10 +152,48 @@ func GetAnalyzeHandler(ctx *router.Context) {
 		logging.Errorf(c, "error storing alerts: %v", err)
 		errStatus(c, w, http.StatusInternalServerError, err.Error())
 	}
-
+	if tree == "chromium" {
+		err := enqueuePushTask(c, alerts)
+		if err != nil {
+			errStatus(c, w, http.StatusInternalServerError, err.Error())
+		}
+	}
 	// This is just to measure the tsmon metric for number of diffs.
 	_, _, _ = getMiloDiffs(c, tree)
 	w.Write([]byte("ok"))
+}
+
+func enqueuePushTask(ctx context.Context, alerts []messages.Alert) error {
+	for _, alert := range alerts {
+		if bf, ok := alert.Extension.(messages.BuildFailure); ok {
+			for _, builder := range bf.Builders {
+				params := strings.Split(builder.URL, "/")
+				buildNum1 := builder.FirstFailure - 1
+				buildNum2 := builder.LatestFailure
+				// This is checking if there's redundant data in datastore already
+				var diffs []*LogDiff
+				q := datastore.NewQuery("LogDiff")
+				q = q.Eq("Master", params[4]).Eq("Builder", builder.Name).Eq("BuildNum1", buildNum1).Eq("BuildNum2", buildNum2)
+				datastore.GetAll(ctx, q, &diffs)
+				if len(diffs) != 0 {
+					continue
+				}
+
+				values := url.Values{}
+				values.Set("lastPass", strconv.Itoa(int(buildNum1)))
+				values.Set("lastFail", strconv.Itoa(int(buildNum2)))
+				// TODO(seanmccullough): add master name in AlertedBuilder
+				values.Set("master", params[4])
+				values.Set("builder", builder.Name)
+				t := tq.NewPOSTTask("/_ah/queue/logdiff", values)
+				if err := tq.Add(ctx, logdiffQueue, t); err != nil {
+					logging.Errorf(ctx, "error enqueuing task: %v", err)
+					return err
+				}
+			}
+		}
+	}
+	return nil
 }
 
 func storeAlertsSummary(c context.Context, a *analyzer.Analyzer, tree string, alertsSummary *messages.AlertsSummary) error {
