@@ -666,6 +666,112 @@ def _ConvertCLFailureMapToList(cl_failure_map):
   return suspected_cls
 
 
+def AnalyzeCompileFailure(failure_info, change_logs, failure_signals):
+  """Analyzes the given failure signals, and figure out culprit CLs.
+
+  Args:
+    failure_info (dict): Output of pipeline DetectFirstFailurePipeline.
+    change_logs (dict): Output of pipeline PullChangelogPipeline.
+    failure_signals (dict): Output of pipeline ExtractSignalPipeline.
+
+  Returns:
+    A dict with the following form:
+    {
+        'step_name': 'compile',
+        'supported': True
+        'first_failure': 230,
+        'last_pass': 229,
+        'suspected_cls': [],
+    }
+    And a list of suspected_cls format as below:
+    [
+        {
+            'build_numer': 230
+            'repo_name': 'chromium',
+            'revision': 'a_git_hash',
+            'commit_position': None,
+            'url': None,
+            'touched_failure_files': [
+              'add a/b/x.cc',
+              'modify a/b/y.cc',
+              'modify e/f/z.cc',
+              ...
+            ]
+        },
+        ...
+    ]
+  """
+  analysis_result = {}
+  if not failure_info['failure'] or not failure_info['chromium_revision']:
+    return analysis_result
+
+  # Bail out on other failure
+  if failure_info.get('failure_type') != failure_type.COMPILE:
+    return analysis_result
+
+  def CreateCLInfoDict(failure_files, build_number, change_log):
+    cl_info = {
+        'build_number': build_number,
+        'repo_name': 'chromium',
+        'revision': change_log['revision'],
+        'commit_position': change_log.get('commit_position'),
+        'url':
+            change_log.get('code_review_url') or change_log.get('commit_url'),
+        'touched_failure_files': failure_files,
+    }
+
+    return cl_info
+
+  master_name = failure_info['master_name']
+  failed_steps = failure_info['failed_steps']
+
+  assert len(failed_steps) == 1
+  assert 'compile' in failed_steps
+  step_name = 'compile'
+  step_failure_info = failed_steps[step_name]
+  analysis_result = {
+      'step_name': step_name,
+      'first_failure': step_failure_info['first_failure'],
+      'last_pass': step_failure_info.get('last_pass'),
+      'suspected_cls': [],
+      'supported':
+          waterfall_config.StepIsSupportedForMaster(step_name, master_name)
+  }
+  # TODO(yichunli) get new signal
+  # The output format of new signal is in bottom of design doc
+  new_parsed_signal = failure_signals[step_name]['new_parsed_signal']
+  # TODO(yichunli) find exact start build number that doesn't pass compile step
+  if step_failure_info.get('last_pass') is not None:
+    start_build_number = step_failure_info.get('last_pass') + 1
+  else:
+    start_build_number = step_failure_info['first_failure']
+
+  failed_build_number = step_failure_info['current_failure']
+  builds = failure_info['builds']
+  if analysis_result['supported']:
+    for build_number in range(start_build_number, failed_build_number+1):
+      for revision in builds[str(build_number)]['blame_list']:
+        touched_files = change_logs[revision]['touched_files']
+        failure_files = []
+        for touched_file in touched_files:
+          change_type = touched_file['change_type']
+          if (change_type in (ChangeType.ADD, ChangeType.COPY,
+                              ChangeType.RENAME, ChangeType.MODIFY)):
+            file_path = touched_file['new_path']
+          if change_type in (ChangeType.DELETE, ChangeType.RENAME):
+            file_path = touched_file['old_path']
+          file_path = '../../'+file_path
+          if file_path in new_parsed_signal['transistive_deps']:
+            failure_files.append(change_type + ' ' + file_path)
+
+        if failure_files:
+          new_suspected_cl_dict = CreateCLInfoDict(
+              failure_files, build_number, change_logs[revision])
+          analysis_result['suspected_cls'].append(new_suspected_cl_dict)
+
+  return analysis_result
+
+
 def AnalyzeBuildFailure(failure_info, change_logs, deps_info, failure_signals):
   """Analyzes the given failure signals, and figure out culprit CLs.
 
