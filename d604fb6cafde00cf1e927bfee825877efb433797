@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "c164a53f_5c6e6c05",
+        "filename": "go/src/infra/appengine/dashboard/frontend/elements/incident-icon.html",
+        "patchSetId": 12
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1172797
+      },
+      "writtenOn": "2017-06-27T20:08:37Z",
+      "side": 1,
+      "message": "Doesn\u0027t this have to be position absolute for this to work? It looks like its position: relative in icons.css",
+      "revId": "d604fb6cafde00cf1e927bfee825877efb433797",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "82c57e03_10cb2bd3",
         "filename": "go/src/infra/appengine/dashboard/frontend/elements/incident-icon.html",
         "patchSetId": 12
@@ -43,6 +60,23 @@
         "endLine": 17,
         "endChar": 11
       },
+      "revId": "d604fb6cafde00cf1e927bfee825877efb433797",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "520ab5c7_c5b0f274",
+        "filename": "go/src/infra/appengine/dashboard/frontend/elements/incident-icon.html",
+        "patchSetId": 12
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1172797
+      },
+      "writtenOn": "2017-06-27T20:08:37Z",
+      "side": 1,
+      "message": "could this be _iconColorClass?",
       "revId": "d604fb6cafde00cf1e927bfee825877efb433797",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -93,6 +127,30 @@
       "revId": "d604fb6cafde00cf1e927bfee825877efb433797",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4efc09f5_f8ede1d0",
+        "filename": "go/src/infra/appengine/dashboard/frontend/elements/incident-icon.html",
+        "patchSetId": 12
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1172797
+      },
+      "writtenOn": "2017-06-27T20:08:37Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "9cf44afa_e43aa6a9",
+      "range": {
+        "startLine": 67,
+        "startChar": 14,
+        "endLine": 67,
+        "endChar": 41
+      },
+      "revId": "d604fb6cafde00cf1e927bfee825877efb433797",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -183,6 +241,99 @@
         "startChar": 12,
         "endLine": 78,
         "endChar": 50
+      },
+      "revId": "d604fb6cafde00cf1e927bfee825877efb433797",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7144e9f4_276abc56",
+        "filename": "go/src/infra/appengine/dashboard/frontend/elements/incident-icon.html",
+        "patchSetId": 12
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1172797
+      },
+      "writtenOn": "2017-06-27T20:08:37Z",
+      "side": 1,
+      "message": "something like..\n\nthis.$.jsRight.classList.add(\u0027hidden\u0027);\nthis.$.jsRight.classList.remove(\u0027hidden\u0027);\n\n.hidden {\n   display: none;\n}\n\n.left \n.right {\n   display: table-cell;\n}",
+      "parentUuid": "1c756770_2cc9c265",
+      "range": {
+        "startLine": 78,
+        "startChar": 12,
+        "endLine": 78,
+        "endChar": 50
+      },
+      "revId": "d604fb6cafde00cf1e927bfee825877efb433797",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "19b905b1_d975f99f",
+        "filename": "go/src/infra/appengine/dashboard/frontend/elements/incident-icon.html",
+        "patchSetId": 12
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1172797
+      },
+      "writtenOn": "2017-06-27T20:08:37Z",
+      "side": 1,
+      "message": "Nit: these description can be in JSdoc format. also can describe what format dates are in.",
+      "range": {
+        "startLine": 89,
+        "startChar": 8,
+        "endLine": 91,
+        "endChar": 34
+      },
+      "revId": "d604fb6cafde00cf1e927bfee825877efb433797",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c374083f_c9d5031e",
+        "filename": "go/src/infra/appengine/dashboard/frontend/elements/incident-icon.html",
+        "patchSetId": 12
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1172797
+      },
+      "writtenOn": "2017-06-27T20:08:37Z",
+      "side": 1,
+      "message": "can you define these constants so that they are not magic numbers?",
+      "range": {
+        "startLine": 98,
+        "startChar": 29,
+        "endLine": 98,
+        "endChar": 30
+      },
+      "revId": "d604fb6cafde00cf1e927bfee825877efb433797",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "78978e0e_aeb0d1ed",
+        "filename": "go/src/infra/appengine/dashboard/frontend/elements/incident-icon.html",
+        "patchSetId": 12
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1172797
+      },
+      "writtenOn": "2017-06-27T20:08:37Z",
+      "side": 1,
+      "message": "and here",
+      "range": {
+        "startLine": 99,
+        "startChar": 44,
+        "endLine": 99,
+        "endChar": 47
       },
       "revId": "d604fb6cafde00cf1e927bfee825877efb433797",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
