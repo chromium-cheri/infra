@@ -2,6 +2,103 @@
   "comments": [
     {
       "key": {
+        "uuid": "7174fd20_03231d12",
+        "filename": "recipes/recipe_modules/sync_submodules/api.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1131920
+      },
+      "writtenOn": "2017-06-27T04:46:15Z",
+      "side": 1,
+      "message": "Instead of having the list of subrepositories hardcoded in the calling recipe, and passing recurse_deps_dir into here, it might be cleaner to insert a step here, after the source checkout, that goes and looks in checkout_dir + \u0027/DEPS\u0027 and checks out all the other DEPS files that are referenced by it.\n\nAlternatively don\u0027t do any checkouts at all in the recipe.  Make deps2submodules do the checkouts instead, since it has to look in the DEPS file anyway.\n\nYou might not even have to do full checkouts.  Consider using \"--depth 1\" with git clone - that\u0027ll only check out the most recent revision and will be much faster.  Even better, you can avoid checking out anything by doing a --bare git clone, then doing \"git show HEAD:DEPS\" to get the contents of the DEPS file.  See https://stackoverflow.com/questions/2839018/git-equivalent-of-svn-cat-with-remote-repository",
+      "range": {
+        "startLine": 84,
+        "startChar": 0,
+        "endLine": 86,
+        "endChar": 76
+      },
+      "revId": "b1bcc6c04b02bf1d6023fb9c6015df2a975f6c24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8b044786_ee7df74e",
+        "filename": "recipes/recipe_modules/sync_submodules/api.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1131920
+      },
+      "writtenOn": "2017-06-27T04:46:15Z",
+      "side": 1,
+      "message": "nit: add a trailing comma",
+      "revId": "b1bcc6c04b02bf1d6023fb9c6015df2a975f6c24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "65be9262_a12641c0",
+        "filename": "recipes/recipe_modules/sync_submodules/resources/deps2submodules.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1131920
+      },
+      "writtenOn": "2017-06-27T04:46:15Z",
+      "side": 1,
+      "message": "You should import packages and modules only: https://google.github.io/styleguide/pyguide.html#Imports\nSo change this to \"import collections\" and then use \"collections.OrderedDict\" below.",
+      "revId": "b1bcc6c04b02bf1d6023fb9c6015df2a975f6c24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a13eb33c_e624620a",
+        "filename": "recipes/recipe_modules/sync_submodules/resources/deps2submodules.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1131920
+      },
+      "writtenOn": "2017-06-27T04:46:15Z",
+      "side": 1,
+      "message": "You don\u0027t need the .iteritems() on a list",
+      "range": {
+        "startLine": 30,
+        "startChar": 30,
+        "endLine": 30,
+        "endChar": 39
+      },
+      "revId": "b1bcc6c04b02bf1d6023fb9c6015df2a975f6c24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c9a9b07d_a6728d76",
+        "filename": "recipes/recipe_modules/sync_submodules/resources/deps2submodules.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1131920
+      },
+      "writtenOn": "2017-06-27T04:46:15Z",
+      "side": 1,
+      "message": "nit: 2 newlines between top-level definitions",
+      "revId": "b1bcc6c04b02bf1d6023fb9c6015df2a975f6c24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2d43cc09_408269d2",
         "filename": "recipes/recipe_modules/sync_submodules/resources/deps2submodules.py",
         "patchSetId": 3
@@ -36,6 +133,47 @@
       "writtenOn": "2017-06-27T02:03:58Z",
       "side": 1,
       "message": "This is a one-liner; should it be a function at all?",
+      "parentUuid": "2d43cc09_408269d2",
+      "range": {
+        "startLine": 53,
+        "startChar": 4,
+        "endLine": 53,
+        "endChar": 23
+      },
+      "revId": "b1bcc6c04b02bf1d6023fb9c6015df2a975f6c24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6a4ca6f1_c77fef5a",
+        "filename": "recipes/recipe_modules/sync_submodules/resources/deps2submodules.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1131920
+      },
+      "writtenOn": "2017-06-27T04:46:15Z",
+      "side": 1,
+      "message": "nit: this should be named _AddPrefixToDepname.  Same below.",
+      "revId": "b1bcc6c04b02bf1d6023fb9c6015df2a975f6c24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2bb4d8b4_ce4ffd80",
+        "filename": "recipes/recipe_modules/sync_submodules/resources/deps2submodules.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1131920
+      },
+      "writtenOn": "2017-06-27T04:46:15Z",
+      "side": 1,
+      "message": "People working on this code in the future won\u0027t see your comment here :)  Add it to the function\u0027s docstring.  Same elsewhere.",
       "parentUuid": "2d43cc09_408269d2",
       "range": {
         "startLine": 53,
@@ -245,6 +383,24 @@
       "writtenOn": "2017-06-27T02:03:58Z",
       "side": 1,
       "message": "I\u0027m not sure about hard-coding these in general -- ideally, this script should not need to know anything specific about the DEPS files it\u0027s handling. This requires a little too much prior knowledge about how chromium DEPS are structured.",
+      "revId": "b1bcc6c04b02bf1d6023fb9c6015df2a975f6c24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "42d8a6d6_f8492ed2",
+        "filename": "recipes/recipes/sync_submodules_with_recurse.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1131920
+      },
+      "writtenOn": "2017-06-27T04:46:15Z",
+      "side": 1,
+      "message": "+1 don\u0027t hardcode this list here.",
+      "parentUuid": "616e29c2_044d608d",
       "revId": "b1bcc6c04b02bf1d6023fb9c6015df2a975f6c24",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
