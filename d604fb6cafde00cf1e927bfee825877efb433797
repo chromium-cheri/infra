@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "a2ae01bc_c8f26963",
+        "filename": "go/src/infra/appengine/dashboard/frontend/elements/incident-icon.html",
+        "patchSetId": 12
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1167775
+      },
+      "writtenOn": "2017-06-27T19:31:38Z",
+      "side": 1,
+      "message": "Sorry for lack of context. I\u0027ve added a mock UI (mock.png).\nThe three icons (left, center, and right) are meant to make up one incident icon. The left and right are supposed to be the rounded ends and the center is a solid rectangle that will be stretched so that the overall length of the icon represents the time span of an incident. \n\nthe stylesheet icons.css (https://cs.chromium.org/chromium/infra/go/src/infra/appengine/dashboard/frontend/static/icons.css) make the left and right icons half circles.\n\n\nSometimes we don\u0027t want to display the left(or right) icon because an incident began(or ended) before (or after) the first (or last) date shown on the dashboard. So we set the display to none.",
+      "parentUuid": "82c57e03_10cb2bd3",
+      "range": {
+        "startLine": 11,
+        "startChar": 3,
+        "endLine": 17,
+        "endChar": 11
+      },
+      "revId": "d604fb6cafde00cf1e927bfee825877efb433797",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3360fa90_9dd3ff5f",
         "filename": "go/src/infra/appengine/dashboard/frontend/elements/incident-icon.html",
         "patchSetId": 12
@@ -36,6 +60,30 @@
       "writtenOn": "2017-06-27T18:19:56Z",
       "side": 1,
       "message": "how about if !startPosition (since if it\u0027s 0 you set it to 0 anyway).",
+      "range": {
+        "startLine": 67,
+        "startChar": 14,
+        "endLine": 67,
+        "endChar": 41
+      },
+      "revId": "d604fb6cafde00cf1e927bfee825877efb433797",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9cf44afa_e43aa6a9",
+        "filename": "go/src/infra/appengine/dashboard/frontend/elements/incident-icon.html",
+        "patchSetId": 12
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1167775
+      },
+      "writtenOn": "2017-06-27T19:31:38Z",
+      "side": 1,
+      "message": "Here I am checking if startPosition \u003d\u003d\u003d undefined because when getDatePosition does return 0, it means that the incident still started after/on the first date on the dashboard. In this case I don\u0027t want to set the display of left to none. I want a full icon with both left and right rounded ends to be shown. The only time I want to set display to none is when getDatePosition returns undefined because the start date of an incident did not match any date in dates. In this case I want the icon to suddenly be cutoff and have no rounded left edge, to show that the incident started at an earlier time that is not shown on the dashboard.\n\nWhen startPosition \u003d\u003d\u003d undefined, I still set it to 0 so I can use it to calculate the width and left starting position.",
+      "parentUuid": "3360fa90_9dd3ff5f",
       "range": {
         "startLine": 67,
         "startChar": 14,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "5a23d20c_c515079a",
+        "filename": "go/src/infra/appengine/dashboard/frontend/elements/incident-icon.html",
+        "patchSetId": 12
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1167775
+      },
+      "writtenOn": "2017-06-27T19:31:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5f8c2492_7ebdc3a4",
+      "range": {
+        "startLine": 68,
+        "startChar": 31,
+        "endLine": 68,
+        "endChar": 83
+      },
+      "revId": "d604fb6cafde00cf1e927bfee825877efb433797",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1929189f_6e0fe40a",
         "filename": "go/src/infra/appengine/dashboard/frontend/elements/incident-icon.html",
         "patchSetId": 12
@@ -82,6 +154,30 @@
       "writtenOn": "2017-06-27T18:19:56Z",
       "side": 1,
       "message": "How about adding/removing a style instead (and below).",
+      "range": {
+        "startLine": 78,
+        "startChar": 12,
+        "endLine": 78,
+        "endChar": 50
+      },
+      "revId": "d604fb6cafde00cf1e927bfee825877efb433797",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1c756770_2cc9c265",
+        "filename": "go/src/infra/appengine/dashboard/frontend/elements/incident-icon.html",
+        "patchSetId": 12
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1167775
+      },
+      "writtenOn": "2017-06-27T19:31:38Z",
+      "side": 1,
+      "message": "what does adding/removing a style mean here?",
+      "parentUuid": "1929189f_6e0fe40a",
       "range": {
         "startLine": 78,
         "startChar": 12,
@@ -114,6 +210,30 @@
       "revId": "d604fb6cafde00cf1e927bfee825877efb433797",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9d846049_dd730df0",
+        "filename": "go/src/infra/appengine/dashboard/frontend/test/incident-icon_test.html",
+        "patchSetId": 12
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1167775
+      },
+      "writtenOn": "2017-06-27T19:31:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d59b714f_c2de0771",
+      "range": {
+        "startLine": 41,
+        "startChar": 69,
+        "endLine": 41,
+        "endChar": 83
+      },
+      "revId": "d604fb6cafde00cf1e927bfee825877efb433797",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

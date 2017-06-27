@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4256a6d0_7dca3905",
+        "filename": "go/src/infra/appengine/dashboard/frontend/mock.png",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1167775
+      },
+      "writtenOn": "2017-06-27T19:31:38Z",
+      "side": 1,
+      "message": "incident-icon elements are supposed to be the red or yellow ovals under the dates. The width and position should match the time span over which each incident occurred. \n\nThe yellow incident-icon under 2017-06-10 is an example of an element with a hidden left end because that incident started before 2017-06-10.",
+      "revId": "5a9d151084a95db09a136524eeff09172d38bec1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
