@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "602d2db1_5c6a4530",
+        "filename": "infra/services/bugdroid/monorail_client.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2017-06-27T15:30:57Z",
+      "side": 1,
+      "message": "It looks like SSLError usually does have a message associated with it (https://hg.python.org/cpython/file/2.7/Lib/ssl.py#l370), should we log that message here as well?",
+      "range": {
+        "startLine": 68,
+        "startChar": 0,
+        "endLine": 68,
+        "endChar": 78
+      },
+      "revId": "0a97dfbde6c70f6109887ca0278a71403033b651",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
