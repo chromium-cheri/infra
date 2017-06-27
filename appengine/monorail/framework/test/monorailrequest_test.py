@@ -91,7 +91,7 @@ class MonorailRequestUnitTest(unittest.TestCase):
   def tearDown(self):
     self.mox.UnsetStubs()
 
-  def testGetIntParam_ConvertsQueryParamToInt(self):
+  def testGetIntParamConvertsQueryParamToInt(self):
     notice_id = 12345
     mr = testing_helpers.MakeMonorailRequest(
         path='/foo?notice=%s' % notice_id)
@@ -100,7 +100,7 @@ class MonorailRequestUnitTest(unittest.TestCase):
     self.assert_(isinstance(value, int))
     self.assertEqual(notice_id, value)
 
-  def testGetIntParam_ConvertsQueryParamToLong(self):
+  def testGetIntParamConvertsQueryParamToLong(self):
     notice_id = 12345678901234567890
     mr = testing_helpers.MakeMonorailRequest(
         path='/foo?notice=%s' % notice_id)
@@ -109,7 +109,7 @@ class MonorailRequestUnitTest(unittest.TestCase):
     self.assertTrue(isinstance(value, long))
     self.assertEqual(notice_id, value)
 
-  def testGetIntListParam_NoParam(self):
+  def testGetIntListParamNoParam(self):
     mr = monorailrequest.MonorailRequest()
     mr.ParseRequest(
         webapp2.Request.blank('servlet'), self.services, self.profiler)
@@ -117,7 +117,7 @@ class MonorailRequestUnitTest(unittest.TestCase):
     self.assertEquals(mr.GetIntListParam('ids', default_value=['test']),
                       ['test'])
 
-  def testGetIntListParam_OneValue(self):
+  def testGetIntListParamOneValue(self):
     mr = monorailrequest.MonorailRequest()
     mr.ParseRequest(
         webapp2.Request.blank('servlet?ids=11'), self.services, self.profiler)
@@ -125,7 +125,7 @@ class MonorailRequestUnitTest(unittest.TestCase):
     self.assertEquals(mr.GetIntListParam('ids', default_value=['test']),
                       [11])
 
-  def testGetIntListParam_MultiValue(self):
+  def testGetIntListParamMultiValue(self):
     mr = monorailrequest.MonorailRequest()
     mr.ParseRequest(
         webapp2.Request.blank('servlet?ids=21,22,23'), self.services,
@@ -134,19 +134,23 @@ class MonorailRequestUnitTest(unittest.TestCase):
     self.assertEquals(mr.GetIntListParam('ids', default_value=['test']),
                       [21, 22, 23])
 
-  def testGetIntListParam_BogusValue(self):
+  def testGetIntListParamBogusValue(self):
     mr = monorailrequest.MonorailRequest()
-    with self.assertRaises(monorailrequest.InputException):
-      mr.ParseRequest(
-          webapp2.Request.blank('servlet?ids=not_an_int'), self.services,
-          self.profiler)
+    mr.ParseRequest(
+        webapp2.Request.blank('servlet?ids=not_an_int'), self.services,
+        self.profiler)
+    self.assertEquals(mr.GetIntListParam('ids'), None)
+    self.assertEquals(mr.GetIntListParam('ids', default_value=['test']),
+                      ['test'])
 
-  def testGetIntListParam_Malformed(self):
+  def testGetIntListParamMalformed(self):
     mr = monorailrequest.MonorailRequest()
-    with self.assertRaises(monorailrequest.InputException):
-      mr.ParseRequest(
-          webapp2.Request.blank('servlet?ids=31,32,,'), self.services,
-          self.profiler)
+    mr.ParseRequest(
+        webapp2.Request.blank('servlet?ids=31,32,,'), self.services,
+        self.profiler)
+    self.assertEquals(mr.GetIntListParam('ids'), None)
+    self.assertEquals(mr.GetIntListParam('ids', default_value=['test']),
+                      ['test'])
 
   def testDefaultValuesNoUrl(self):
     """If request has no param, default param values should be used."""
