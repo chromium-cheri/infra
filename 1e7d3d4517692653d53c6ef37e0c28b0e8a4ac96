@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "c354b68f_7cd47b0c",
+        "filename": "appengine/findit/handlers/flake/check_flake.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 300,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-06-28T21:03:26Z",
+      "side": 1,
+      "message": "Good catch!",
+      "parentUuid": "c1a9acfb_c9bc6cfc",
+      "range": {
+        "startLine": 300,
+        "startChar": 6,
+        "endLine": 300,
+        "endChar": 30
+      },
+      "revId": "1e7d3d4517692653d53c6ef37e0c28b0e8a4ac96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4dcaf142_56a39807",
         "filename": "appengine/findit/handlers/flake/test/check_flake_test.py",
         "patchSetId": 2
@@ -36,6 +60,30 @@
       "writtenOn": "2017-06-28T17:18:02Z",
       "side": 1,
       "message": "shouldn\u0027t this be RUNNING?",
+      "range": {
+        "startLine": 890,
+        "startChar": 56,
+        "endLine": 890,
+        "endChar": 65
+      },
+      "revId": "1e7d3d4517692653d53c6ef37e0c28b0e8a4ac96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f7bf124b_0e8a5cee",
+        "filename": "appengine/findit/handlers/flake/test/check_flake_test.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 890,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-06-28T21:03:26Z",
+      "side": 1,
+      "message": "No. Since this is just testing the interaction of check flake handlers, and not a complete E2E test. The state I get here should be exactly the state I put into it.",
+      "parentUuid": "4dcaf142_56a39807",
       "range": {
         "startLine": 890,
         "startChar": 56,
