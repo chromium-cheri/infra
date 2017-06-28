@@ -887,3 +887,4 @@ class CheckFlakeTest(wf_testcase.WaterfallTestCase):
                                    step_name, test_name, 1, True)
       self.assertNotEqual(original_key, analysis.key)
       self.assertEqual(analysis.version_number, 2)
+      self.assertEqual(analysis.status, analysis_status.COMPLETED)

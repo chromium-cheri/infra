@@ -294,7 +294,11 @@ class CheckFlake(BaseHandler):
       step_name = analysis.original_step_name
       test_name = analysis.original_test_name
       bug_id = analysis.bug_id
+      # Store the state, and carry it over to the post-reset analysis.
+      status = analysis.status
       analysis.Reset()
+      # Restore state
+      analysis.status = status
       analysis.Save()
 
       logging.info(
