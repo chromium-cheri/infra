@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "bdb8b4bd_8661aec2",
+        "filename": "go/src/infra/libs/eventupload/eventupload_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-06-28T15:31:45Z",
+      "side": 1,
+      "message": ":D",
+      "parentUuid": "d69b5f43_61fb317a",
+      "revId": "11daa026839f8d5f62003e1aa6af249626b12cc6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d2ada315_618c518e",
         "filename": "go/src/infra/libs/eventupload/eventupload_test.go",
         "patchSetId": 2
@@ -42,6 +60,30 @@
     },
     {
       "key": {
+        "uuid": "07c07280_a5536816",
+        "filename": "go/src/infra/libs/eventupload/eventupload_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-06-28T15:31:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d2ada315_618c518e",
+      "range": {
+        "startLine": 24,
+        "startChar": 36,
+        "endLine": 28,
+        "endChar": 1
+      },
+      "revId": "11daa026839f8d5f62003e1aa6af249626b12cc6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6d027b3e_a16404c0",
         "filename": "go/src/infra/libs/eventupload/eventupload_test.go",
         "patchSetId": 2
@@ -59,6 +101,24 @@
     },
     {
       "key": {
+        "uuid": "954071ce_788c4908",
+        "filename": "go/src/infra/libs/eventupload/eventupload_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-06-28T15:31:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6d027b3e_a16404c0",
+      "revId": "11daa026839f8d5f62003e1aa6af249626b12cc6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "899fb42a_5d1d2076",
         "filename": "go/src/infra/libs/eventupload/eventupload_test.go",
         "patchSetId": 2
@@ -73,6 +133,24 @@
       "revId": "11daa026839f8d5f62003e1aa6af249626b12cc6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c9967399_f2420069",
+        "filename": "go/src/infra/libs/eventupload/eventupload_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-06-28T15:31:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "899fb42a_5d1d2076",
+      "revId": "11daa026839f8d5f62003e1aa6af249626b12cc6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
