@@ -16,6 +16,24 @@
       "revId": "9b5784a00a6ddc74b014b1179eb698f59b569603",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "066417a5_6be47509",
+        "filename": "infra/tools/restart/restart.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 306,
+      "author": {
+        "id": 1148599
+      },
+      "writtenOn": "2017-06-28T23:31:35Z",
+      "side": 1,
+      "message": "I\u0027d still want to have the comment, since it might not be obvious why we need to send mail, if we set the commit bit.",
+      "parentUuid": "7d3da9ca_298dbd26",
+      "revId": "9b5784a00a6ddc74b014b1179eb698f59b569603",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
