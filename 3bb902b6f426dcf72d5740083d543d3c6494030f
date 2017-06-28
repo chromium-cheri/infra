@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d5fb47d6_64c50881",
+        "filename": "go/src/infra/appengine/dashboard/frontend/elements/incident-icon.html",
+        "patchSetId": 15
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1172797
+      },
+      "writtenOn": "2017-06-28T21:43:56Z",
+      "side": 1,
+      "message": "Nit: the text can take up more space prior to wrapping",
+      "range": {
+        "startLine": 98,
+        "startChar": 11,
+        "endLine": 100,
+        "endChar": 34
+      },
+      "revId": "3bb902b6f426dcf72d5740083d543d3c6494030f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d8cc2194_059bf267",
+        "filename": "go/src/infra/appengine/dashboard/frontend/elements/incident-icon.html",
+        "patchSetId": 15
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1172797
+      },
+      "writtenOn": "2017-06-28T21:43:56Z",
+      "side": 1,
+      "message": "Nit: this should go on next line.",
+      "range": {
+        "startLine": 102,
+        "startChar": 72,
+        "endLine": 102,
+        "endChar": 10
+      },
+      "revId": "3bb902b6f426dcf72d5740083d543d3c6494030f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eceba5e0_734f4f2e",
+        "filename": "go/src/infra/appengine/dashboard/frontend/test/incident-icon_test.html",
+        "patchSetId": 15
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1172797
+      },
+      "writtenOn": "2017-06-28T21:43:56Z",
+      "side": 1,
+      "message": "Nit: These can wrap to next line (so don\u0027t exceed 80ch), and below.",
+      "range": {
+        "startLine": 58,
+        "startChar": 48,
+        "endLine": 58,
+        "endChar": 86
+      },
+      "revId": "3bb902b6f426dcf72d5740083d543d3c6494030f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
