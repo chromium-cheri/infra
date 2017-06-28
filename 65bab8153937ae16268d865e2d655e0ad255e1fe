@@ -62,6 +62,30 @@
       "revId": "65bab8153937ae16268d865e2d655e0ad255e1fe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dbe6d799_a3ede3d0",
+        "filename": "appengine/findit/waterfall/build_failure_analysis.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 742,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-06-28T21:03:22Z",
+      "side": 1,
+      "message": "After offline discussion, I have written down the steps for the changes:\nhttps://docs.google.com/a/google.com/document/d/1X057hYAU51izHY9719z7Wo2vSDcsRgeig1zgRxDnCCA/edit?usp\u003dsharing\n\nPlease take a look and if you have more questions, please ask.",
+      "parentUuid": "4310079c_03188d73",
+      "range": {
+        "startLine": 742,
+        "startChar": 22,
+        "endLine": 742,
+        "endChar": 69
+      },
+      "revId": "65bab8153937ae16268d865e2d655e0ad255e1fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
