@@ -31,6 +31,15 @@ const (
 	// testResultMonPath is the event_mon monitoring endpoint path. It should be
 	// kept in sync with the Python implementation.
 	testResultMonPath = "/internal/monitoring/test_res/upload"
+
+	// testLocationMonPath is the event_mon monitoring endpoint path. It should be
+	// kept in sync with the Python implementation.
+	testLocationMonPath = "/internal/monitoring/test_loc/upload"
+
+	// testLocationFilterPath is the endpoint path to which test locations are
+	// sent to be filtered before they are set to testLocationMonPath to be
+	// uploaded to Dremel.
+	testLocationFilterPath = "/internal/test_loc/filter"
 )
 
 func init() {
