@@ -294,8 +294,10 @@ class CheckFlake(BaseHandler):
       step_name = analysis.original_step_name
       test_name = analysis.original_test_name
       bug_id = analysis.bug_id
+      status = analysis.status
       analysis.Reset()
       analysis.Save()
+      analysis.status = status
     else:
       # If the key hasn't been specified, then we get the information from
       # other URL parameters.
