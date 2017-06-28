@@ -446,6 +446,30 @@
       "revId": "4b6ce85255962e33fc88f148f3d1f51a0a98cdc3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "78029f78_06f0dd7d",
+        "filename": "appengine/findit/waterfall/flake/test/initialize_flake_try_job_pipeline_test.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-06-28T20:44:27Z",
+      "side": 1,
+      "message": "My recommendation is the following:\nrename to MockInfo\nadd the __init__,\nbelow instead of return_value\u003dMOCK_INFO, do return_value\u003dMockInfo()  (Note the parentheses)",
+      "parentUuid": "70c568b4_f37354fe",
+      "range": {
+        "startLine": 29,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 26
+      },
+      "revId": "4b6ce85255962e33fc88f148f3d1f51a0a98cdc3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
