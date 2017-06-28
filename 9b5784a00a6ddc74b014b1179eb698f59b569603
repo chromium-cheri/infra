@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7d3da9ca_298dbd26",
+        "filename": "infra/tools/restart/restart.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 306,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2017-06-28T23:27:52Z",
+      "side": 1,
+      "message": "If you passed \u0027--send-mail\u0027 you wouldn\u0027t need the comment",
+      "revId": "9b5784a00a6ddc74b014b1179eb698f59b569603",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
