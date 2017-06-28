@@ -41,7 +41,8 @@ cron:
 
 - description: Process new flakes from chrome_infra.cq_flaky_failures
   url: /cron/process_new_flakes
+  schedule: every 20000 hours
 
 - description: Migrate Flakes to FlakeTypes and Issues
   url: /migrate
-  schedule: every 2000 hours
+  schedule: every 20000 hours
