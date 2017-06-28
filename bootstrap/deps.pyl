@@ -113,6 +113,11 @@
     'gs': '8c6401edab67c15dd52beda9ccce2294d478b3c7.tar.gz',
     'version': '0.24.1'
   },
+  'google_cloud_dataflow': {
+    'build': '0',
+    'gs': 'b3969be1988f55d13d90ca8e72f84debf410964e.tar.gz',
+    'version': '2.0.0'
+  },
   'httplib2': {
     'version': '0.9',
     'build': '0',
