@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d69b5f43_61fb317a",
+        "filename": "go/src/infra/libs/eventupload/eventupload_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1174915
+      },
+      "writtenOn": "2017-06-28T00:15:33Z",
+      "side": 1,
+      "message": "Nice :)",
+      "revId": "11daa026839f8d5f62003e1aa6af249626b12cc6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d2ada315_618c518e",
+        "filename": "go/src/infra/libs/eventupload/eventupload_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1174915
+      },
+      "writtenOn": "2017-06-28T00:15:33Z",
+      "side": 1,
+      "message": "This can be:\n\n{\n  return make(mockUploader, 1)\n}\n\nat which point, maybe you can just inline it.",
+      "range": {
+        "startLine": 24,
+        "startChar": 36,
+        "endLine": 28,
+        "endChar": 1
+      },
+      "revId": "11daa026839f8d5f62003e1aa6af249626b12cc6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6d027b3e_a16404c0",
+        "filename": "go/src/infra/libs/eventupload/eventupload_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1174915
+      },
+      "writtenOn": "2017-06-28T00:15:33Z",
+      "side": 1,
+      "message": "FYI, I would usually do:\n\nvar fes []fakeEvent\n\nsince there is no real reason to allocate an empty slice at this point, but it\u0027s up to you.",
+      "revId": "11daa026839f8d5f62003e1aa6af249626b12cc6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "899fb42a_5d1d2076",
+        "filename": "go/src/infra/libs/eventupload/eventupload_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1174915
+      },
+      "writtenOn": "2017-06-28T00:15:33Z",
+      "side": 1,
+      "message": "You don\u0027t really need to close these channels; there will not be any resource leak if you don\u0027t.  You only need to close a channel to signal to receivers on the other end that there are no more items to be received (you particularly need to do this if you are going to receive items from the channel by ranging over it), but since there will be nothing receiving from this channel by the time this deferred close is called, it serves no purpose.",
+      "revId": "11daa026839f8d5f62003e1aa6af249626b12cc6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
