@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7e966157_faf75cf8",
+        "filename": "go/src/infra/appengine/dashboard/frontend/elements/incident-icon.html",
+        "patchSetId": 16
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2017-06-28T23:34:06Z",
+      "side": 1,
+      "message": "looks like you have some tabs in this line while everything else is spaces",
+      "revId": "ed9da5b240a316168dd70ca5305bb801b6975f1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c0613492_5355523e",
+        "filename": "go/src/infra/appengine/dashboard/frontend/mock.png",
+        "patchSetId": 16
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2017-06-28T23:34:06Z",
+      "side": 1,
+      "message": "This looks great! Usually we wouldn\u0027t check this in, though. Normally we\u0027d upload it to some image hosting service and then link to it from the commit description, or embed it into the design doc and link to that design doc from the commit description or from a bug referenced by the commit description.",
+      "revId": "ed9da5b240a316168dd70ca5305bb801b6975f1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
