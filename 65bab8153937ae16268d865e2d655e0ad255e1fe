@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "34e65e6b_a64a120c",
+        "filename": "appengine/findit/waterfall/build_failure_analysis.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 728,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-06-28T18:35:12Z",
+      "side": 1,
+      "message": "This assertion should be removed.\n\nEven though only compile failure is what we care, it doesn\u0027t mean only compile in failed_steps. for example https://luci-milo.appspot.com/buildbot/chromium.chromiumos/Linux%20ChromiumOS%20Builder%20(dbg)/88740: Failure reason is also red.\n\nWe can and maybe should remove failure reason from failed steps. But maybe later some other step is added and also need to be ignored.",
+      "revId": "65bab8153937ae16268d865e2d655e0ad255e1fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c5c528c8_f3a6609b",
+        "filename": "appengine/findit/waterfall/build_failure_analysis.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 731,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-06-28T18:35:12Z",
+      "side": 1,
+      "message": "change to \n  step_name \u003d \u0027compile\u0027\n  step_failure_info \u003d failed_steps.get(step_name)\n\nAnd return if not step_failure_info. So that the analysis can continue.",
+      "range": {
+        "startLine": 729,
+        "startChar": 0,
+        "endLine": 731,
+        "endChar": 45
+      },
+      "revId": "65bab8153937ae16268d865e2d655e0ad255e1fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4310079c_03188d73",
+        "filename": "appengine/findit/waterfall/build_failure_analysis.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 742,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-06-28T18:35:12Z",
+      "side": 1,
+      "message": "This is not what I expected. \n\nMy suggestion was:\n1. In ExtractSignalPipeline, Add files in transistive_deps to signals. You may need to tweak the signal format a little bit, like:\n {  \n   \"compile\":{  \n      \"files\":{  \n         \"file1\":{\n           \"lines\": [  \n              0\n           ],\n           \"source\": [\"stout\"]}, # this is a file from stout\n         \"file2\":{\n           \"lines\": [],\n           \"source\": [\"ninja\"]}, # this is a file from ninja\n         \"file3\":{\n           \"lines\": [  \n              0, 123\n           ],\n           \"source\": [\"stout\", \"ninja\"]}, # this is a file from stout\n      },\n      \"keywords\":{  },\n      \"failed_output_nodes\":[...]\n   }\n}\n\n2. In build_failure_analysis, you don\u0027t need to add this new function, but you can use AnalyzeBuildFailure, just change some part to add new hint for source ninja.",
+      "range": {
+        "startLine": 742,
+        "startChar": 22,
+        "endLine": 742,
+        "endChar": 69
+      },
+      "revId": "65bab8153937ae16268d865e2d655e0ad255e1fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
