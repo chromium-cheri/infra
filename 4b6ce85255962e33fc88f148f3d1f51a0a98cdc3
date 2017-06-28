@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "2d7b68ee_4d275475",
+        "filename": "appengine/findit/waterfall/flake/initialize_flake_try_job_pipeline.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-06-28T08:38:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8fbd9ba6_9045973c",
+      "range": {
+        "startLine": 1,
+        "startChar": 12,
+        "endLine": 1,
+        "endChar": 16
+      },
+      "revId": "4b6ce85255962e33fc88f148f3d1f51a0a98cdc3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ab13d516_4b1f46cf",
         "filename": "appengine/findit/waterfall/flake/initialize_flake_try_job_pipeline.py",
         "patchSetId": 2
@@ -45,6 +69,30 @@
       "revId": "4b6ce85255962e33fc88f148f3d1f51a0a98cdc3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "56fa4e5e_1bdb3832",
+        "filename": "appengine/findit/waterfall/flake/initialize_flake_try_job_pipeline.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-06-28T08:38:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ab13d516_4b1f46cf",
+      "range": {
+        "startLine": 20,
+        "startChar": 4,
+        "endLine": 20,
+        "endChar": 32
+      },
+      "revId": "4b6ce85255962e33fc88f148f3d1f51a0a98cdc3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "89736472_40710e1e",
+        "filename": "appengine/findit/waterfall/flake/initialize_flake_try_job_pipeline.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-06-28T08:38:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bde9f428_1e31f12e",
+      "range": {
+        "startLine": 90,
+        "startChar": 6,
+        "endLine": 90,
+        "endChar": 35
+      },
+      "revId": "4b6ce85255962e33fc88f148f3d1f51a0a98cdc3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b074ed3b_af7c3c76",
         "filename": "appengine/findit/waterfall/flake/initialize_flake_try_job_pipeline.py",
         "patchSetId": 2
@@ -91,6 +163,30 @@
       "revId": "4b6ce85255962e33fc88f148f3d1f51a0a98cdc3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "46eb29fa_df95e8ab",
+        "filename": "appengine/findit/waterfall/flake/initialize_flake_try_job_pipeline.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-06-28T08:38:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b074ed3b_af7c3c76",
+      "range": {
+        "startLine": 92,
+        "startChar": 1,
+        "endLine": 93,
+        "endChar": 43
+      },
+      "revId": "4b6ce85255962e33fc88f148f3d1f51a0a98cdc3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "77773a26_c1f551a7",
+        "filename": "appengine/findit/waterfall/flake/initialize_flake_try_job_pipeline.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-06-28T08:38:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fbfe6845_445749a6",
+      "range": {
+        "startLine": 96,
+        "startChar": 6,
+        "endLine": 96,
+        "endChar": 60
+      },
+      "revId": "4b6ce85255962e33fc88f148f3d1f51a0a98cdc3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "63215090_4ed101fa",
         "filename": "appengine/findit/waterfall/flake/initialize_flake_try_job_pipeline.py",
         "patchSetId": 2
@@ -137,6 +257,30 @@
       "revId": "4b6ce85255962e33fc88f148f3d1f51a0a98cdc3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a779dd83_3a2f8077",
+        "filename": "appengine/findit/waterfall/flake/initialize_flake_try_job_pipeline.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-06-28T08:38:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "63215090_4ed101fa",
+      "range": {
+        "startLine": 119,
+        "startChar": 20,
+        "endLine": 120,
+        "endChar": 37
+      },
+      "revId": "4b6ce85255962e33fc88f148f3d1f51a0a98cdc3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -163,6 +307,30 @@
     },
     {
       "key": {
+        "uuid": "5d1c7be8_86aab48d",
+        "filename": "appengine/findit/waterfall/flake/initialize_flake_try_job_pipeline.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-06-28T08:38:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cb68a1fd_9e2ce8ad",
+      "range": {
+        "startLine": 128,
+        "startChar": 6,
+        "endLine": 154,
+        "endChar": 13
+      },
+      "revId": "4b6ce85255962e33fc88f148f3d1f51a0a98cdc3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "82237455_36b8a191",
         "filename": "appengine/findit/waterfall/flake/initialize_flake_try_job_pipeline.py",
         "patchSetId": 2
@@ -183,6 +351,30 @@
       "revId": "4b6ce85255962e33fc88f148f3d1f51a0a98cdc3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7cf022e1_e718c7db",
+        "filename": "appengine/findit/waterfall/flake/initialize_flake_try_job_pipeline.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-06-28T08:38:44Z",
+      "side": 1,
+      "message": "Changed to a simple update in master_flake_analysis.py",
+      "parentUuid": "82237455_36b8a191",
+      "range": {
+        "startLine": 172,
+        "startChar": 12,
+        "endLine": 172,
+        "endChar": 56
+      },
+      "revId": "4b6ce85255962e33fc88f148f3d1f51a0a98cdc3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -221,6 +413,30 @@
       "side": 1,
       "message": "MOCK_INFO makes sense if the attributes are expected to be constant. It would be better to make this a regular class with a constructor to avoid race conditions with the tests. (As it is implemented this is a singleton and there may be a race condition where the tests are running in parallel and they access the class attributes)",
       "parentUuid": "06aa4bb0_292b5988",
+      "range": {
+        "startLine": 29,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 26
+      },
+      "revId": "4b6ce85255962e33fc88f148f3d1f51a0a98cdc3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "70c568b4_f37354fe",
+        "filename": "appengine/findit/waterfall/flake/test/initialize_flake_try_job_pipeline_test.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-06-28T08:38:44Z",
+      "side": 1,
+      "message": "I\u0027m not sure I understand what the recommended way to do this is?\n\nSo when defining an __init__ in MOCK_INFO it causes code coverage to break throughout the file so I\u0027ll keep this as is unless there\u0027s a better suggestion?",
+      "parentUuid": "92f284ee_da2f9d9a",
       "range": {
         "startLine": 29,
         "startChar": 0,
