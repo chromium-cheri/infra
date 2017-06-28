@@ -2,10 +2,38 @@
 
 <title>Log Diff</title>
 
-<script src="../bower_components/webcomponentsjs/webcomponents-lite.min.js"></script>
-<link rel="import" href="../elements/som-log-diff/som-log-diff.html">
+<script src="../../../../bower_components/webcomponentsjs/webcomponents-lite.min.js"></script>
+<link rel="import" href="../../../../elements/som-log-diff/som-log-diff.html">
+
+<style>
+table {
+  font-family: arial, sans-serif;
+  border-collapse: collapse;
+  width: 100%;
+}
+
+td, th {
+  border: 1px solid #dddddd;
+  text-align:left;
+  padding: 8px;
+}
+</style>
 
 <body>
-    <som-log-diff></som-log-diff>
+  <table>
+    <tr>
+      <th>Master</th>
+      <th>Builder</th>
+      <th>Most Recent Failing Log</th>
+      <th>Last Passing Log</th>
+    </tr>
+    <tr>
+      <td>{{.master}}</td>
+      <td>{{.builder}}</td>
+      <td>{{.buildNum1}}</td>
+      <td>{{.buildNum2}}</td>
+    </tr>
+  </table>
+  <som-log-diff master="{{.master}}" builder="{{.builder}}" build-num1="{{.buildNum1}}" build-num2="{{.buildNum2}}"></som-log-diff>
 </body>
 
