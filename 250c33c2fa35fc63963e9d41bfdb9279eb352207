@@ -638,6 +638,30 @@
       "revId": "250c33c2fa35fc63963e9d41bfdb9279eb352207",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "19747153_b7f82851",
+        "filename": "go/src/infra/appengine/test-results/frontend/testflakiness.go",
+        "patchSetId": 22
+      },
+      "lineNbr": 537,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-06-28T12:52:56Z",
+      "side": 1,
+      "message": "It\u0027s quite challenging to work efficiently from EMEA since review round-trips take ~24 hours. Scheduling meetings is equally hard without impacting work-life balance, e.g. I try to only schedule MTV-EMEA meetings on Mondays and waiting till next Monday may mean even longer delays. Therefore, I do use TBR occasionally to unblock myself.\n\nIn this particular CL, I was under impression that I\u0027ve already addressed all major pieces of feedback and only nit-style comments were remained unaddressed, therefore concluded that landing as-is is not too bad and fixing nits can be done in a follow-up CL. I wasn\u0027t aware that you had further major comments. Sorry for that.\n\nThis code is still not used in by anything (unless someone accesses relevant endpoints manually), so let\u0027s continue discussing your comments on the follow CL. In parallel I can work on UI that will use this endpoint, but won\u0027t land it until I\u0027ve addressed your comments.",
+      "parentUuid": "df050860_06c437ac",
+      "range": {
+        "startLine": 537,
+        "startChar": 26,
+        "endLine": 537,
+        "endChar": 32
+      },
+      "revId": "250c33c2fa35fc63963e9d41bfdb9279eb352207",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

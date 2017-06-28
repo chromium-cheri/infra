@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "1e60b338_7cfcc426",
+        "filename": "go/src/infra/appengine/test-results/frontend/testflakiness.go",
+        "patchSetId": 32
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-06-28T12:52:56Z",
+      "side": 1,
+      "message": "Haven\u0027t heard of it before. I am somewhat worried about\n\n  Note: This package is in beta. Some backwards-incompatible changes may occur.\n\nRewrite will be quite painful since all my mocking code expects \"google.golang.org/api/bigquery/v2\". Therefore, unless you feel strongly about it, I\u0027d rather keep using \"google.golang.org/api/bigquery/v2\" for now.",
+      "parentUuid": "f87b9561_60cbc12a",
+      "range": {
+        "startLine": 33,
+        "startChar": 1,
+        "endLine": 33,
+        "endChar": 45
+      },
+      "revId": "56b49b8c59765e36c18493dc26650d329e85f319",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "bcf224d6_018649e0",
         "filename": "go/src/infra/appengine/test-results/frontend/testflakiness.go",
         "patchSetId": 32
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "42f84d3f_f5e1959d",
+        "filename": "go/src/infra/appengine/test-results/frontend/testflakiness.go",
+        "patchSetId": 32
+      },
+      "lineNbr": 330,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-06-28T12:52:56Z",
+      "side": 1,
+      "message": "Not sure why I picked 30 seconds, but I have set a global deadline for entire handler to be 60 seconds.",
+      "parentUuid": "bcf224d6_018649e0",
+      "range": {
+        "startLine": 329,
+        "startChar": 1,
+        "endLine": 330,
+        "endChar": 19
+      },
+      "revId": "56b49b8c59765e36c18493dc26650d329e85f319",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e25e4628_a9e0c712",
         "filename": "go/src/infra/appengine/test-results/frontend/testflakiness.go",
         "patchSetId": 32
@@ -59,6 +107,30 @@
       "writtenOn": "2017-06-26T14:22:55Z",
       "side": 1,
       "message": "This should be a luci-config parameter so you can set up a \"-dev\" instance that doesn\u0027t rely on prod.",
+      "range": {
+        "startLine": 559,
+        "startChar": 11,
+        "endLine": 559,
+        "endChar": 34
+      },
+      "revId": "56b49b8c59765e36c18493dc26650d329e85f319",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "91ebf7b9_7799999b",
+        "filename": "go/src/infra/appengine/test-results/frontend/testflakiness.go",
+        "patchSetId": 32
+      },
+      "lineNbr": 559,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-06-28T12:52:56Z",
+      "side": 1,
+      "message": "I\u0027ve never used luci-config in my projects. Is there some example code showing how it can be used for this purpose?",
+      "parentUuid": "e25e4628_a9e0c712",
       "range": {
         "startLine": 559,
         "startChar": 11,
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "cf22ccf0_b33a3edf",
+        "filename": "go/src/infra/appengine/test-results/frontend/testflakiness.go",
+        "patchSetId": 32
+      },
+      "lineNbr": 571,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-06-28T12:52:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8cf79dd1_0cfa4e37",
+      "range": {
+        "startLine": 571,
+        "startChar": 1,
+        "endLine": 571,
+        "endChar": 26
+      },
+      "revId": "56b49b8c59765e36c18493dc26650d329e85f319",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "47d68253_5714ab68",
         "filename": "go/src/infra/appengine/test-results/frontend/testflakiness.go",
         "patchSetId": 32
@@ -114,6 +210,30 @@
       "revId": "56b49b8c59765e36c18493dc26650d329e85f319",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ad416ae4_b5f42a9b",
+        "filename": "go/src/infra/appengine/test-results/frontend/testflakiness.go",
+        "patchSetId": 32
+      },
+      "lineNbr": 796,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-06-28T12:52:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "47d68253_5714ab68",
+      "range": {
+        "startLine": 796,
+        "startChar": 1,
+        "endLine": 796,
+        "endChar": 64
+      },
+      "revId": "56b49b8c59765e36c18493dc26650d329e85f319",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
