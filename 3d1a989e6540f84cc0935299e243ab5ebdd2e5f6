@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a5980106_0266eaef",
+        "filename": "appengine/findit/waterfall/extract_signal_pipeline.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-06-29T22:10:55Z",
+      "side": 1,
+      "message": "Lines 142 ~ 162 are for getting stdout log for a failure. we need to do that in here as well.",
+      "revId": "3d1a989e6540f84cc0935299e243ab5ebdd2e5f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
