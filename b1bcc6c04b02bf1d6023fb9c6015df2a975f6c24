@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "17a094c9_cc751b83",
+        "filename": "recipes/recipe_modules/sync_submodules/api.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1142197
+      },
+      "writtenOn": "2017-06-29T07:04:55Z",
+      "side": 1,
+      "message": "Great suggestion! With your advise, only git clone the latest revision and get the single DEPS file contents, could be much faster than clone all the git repos, also save bot disk. Thanks for this valuable comment!",
+      "parentUuid": "7174fd20_03231d12",
+      "range": {
+        "startLine": 84,
+        "startChar": 0,
+        "endLine": 86,
+        "endChar": 76
+      },
+      "revId": "b1bcc6c04b02bf1d6023fb9c6015df2a975f6c24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "8b044786_ee7df74e",
         "filename": "recipes/recipe_modules/sync_submodules/api.py",
         "patchSetId": 3
@@ -42,6 +66,24 @@
     },
     {
       "key": {
+        "uuid": "91d07af0_8ace3340",
+        "filename": "recipes/recipe_modules/sync_submodules/api.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1142197
+      },
+      "writtenOn": "2017-06-29T07:04:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8b044786_ee7df74e",
+      "revId": "b1bcc6c04b02bf1d6023fb9c6015df2a975f6c24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "65be9262_a12641c0",
         "filename": "recipes/recipe_modules/sync_submodules/resources/deps2submodules.py",
         "patchSetId": 3
@@ -56,6 +98,24 @@
       "revId": "b1bcc6c04b02bf1d6023fb9c6015df2a975f6c24",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f88ec7d3_c046372d",
+        "filename": "recipes/recipe_modules/sync_submodules/resources/deps2submodules.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1142197
+      },
+      "writtenOn": "2017-06-29T07:04:55Z",
+      "side": 1,
+      "message": "Ack. Done.",
+      "parentUuid": "65be9262_a12641c0",
+      "revId": "b1bcc6c04b02bf1d6023fb9c6015df2a975f6c24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -82,6 +142,30 @@
     },
     {
       "key": {
+        "uuid": "f35fc805_8533df26",
+        "filename": "recipes/recipe_modules/sync_submodules/resources/deps2submodules.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1142197
+      },
+      "writtenOn": "2017-06-29T07:04:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a13eb33c_e624620a",
+      "range": {
+        "startLine": 30,
+        "startChar": 30,
+        "endLine": 30,
+        "endChar": 39
+      },
+      "revId": "b1bcc6c04b02bf1d6023fb9c6015df2a975f6c24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c9a9b07d_a6728d76",
         "filename": "recipes/recipe_modules/sync_submodules/resources/deps2submodules.py",
         "patchSetId": 3
@@ -96,6 +180,24 @@
       "revId": "b1bcc6c04b02bf1d6023fb9c6015df2a975f6c24",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "46434bcb_09fa8fc5",
+        "filename": "recipes/recipe_modules/sync_submodules/resources/deps2submodules.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1142197
+      },
+      "writtenOn": "2017-06-29T07:04:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c9a9b07d_a6728d76",
+      "revId": "b1bcc6c04b02bf1d6023fb9c6015df2a975f6c24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -187,6 +289,48 @@
     },
     {
       "key": {
+        "uuid": "b730d6e7_44a4105f",
+        "filename": "recipes/recipe_modules/sync_submodules/resources/deps2submodules.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1142197
+      },
+      "writtenOn": "2017-06-29T07:04:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6a4ca6f1_c77fef5a",
+      "revId": "b1bcc6c04b02bf1d6023fb9c6015df2a975f6c24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1c3f5f65_91f7ba47",
+        "filename": "recipes/recipe_modules/sync_submodules/resources/deps2submodules.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1142197
+      },
+      "writtenOn": "2017-06-29T07:04:55Z",
+      "side": 1,
+      "message": "@jbudorick This function is one-liner, but it is used several places; it is a DEPS specific step, so a doc/comment is needed for it so people can know the meaning. That\u0027s why I added it as a function. \nIs it necessary to do so for this step? If it is super minor then I should remove it...\n\n@dsansome Ack",
+      "parentUuid": "2bb4d8b4_ce4ffd80",
+      "range": {
+        "startLine": 53,
+        "startChar": 4,
+        "endLine": 53,
+        "endChar": 23
+      },
+      "revId": "b1bcc6c04b02bf1d6023fb9c6015df2a975f6c24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "da63e28b_e888aaa6",
         "filename": "recipes/recipe_modules/sync_submodules/resources/deps2submodules.py",
         "patchSetId": 3
@@ -198,6 +342,24 @@
       "writtenOn": "2017-06-27T02:03:58Z",
       "side": 1,
       "message": "This use of a heterogeneous list (or tuple) for the values returned by GetDepsContent concerns me (especially for ones near the end). How hard would it be to switch to a dict, with GetDepsContent returning a deep copy of local_scope?\n\nI wonder why it wasn\u0027t a dict to begin with...",
+      "revId": "b1bcc6c04b02bf1d6023fb9c6015df2a975f6c24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "22f4bbf7_e9063bd0",
+        "filename": "recipes/recipe_modules/sync_submodules/resources/deps2submodules.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1142197
+      },
+      "writtenOn": "2017-06-29T07:04:55Z",
+      "side": 1,
+      "message": "Yes I agree that GetDepsContent returning list of values is confusing.. I will change return value of GetDepsContent to be a copy dict of local dict.",
+      "parentUuid": "da63e28b_e888aaa6",
       "revId": "b1bcc6c04b02bf1d6023fb9c6015df2a975f6c24",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -251,6 +413,30 @@
     },
     {
       "key": {
+        "uuid": "ecc73857_12505f9c",
+        "filename": "recipes/recipe_modules/sync_submodules/resources/deps2submodules.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1142197
+      },
+      "writtenOn": "2017-06-29T07:04:55Z",
+      "side": 1,
+      "message": "Sorry that I should have added a more detailed docstring here. Explained more below and will expand the docstring.",
+      "parentUuid": "3d17dc73_b1cf8e71",
+      "range": {
+        "startLine": 122,
+        "startChar": 2,
+        "endLine": 122,
+        "endChar": 24
+      },
+      "revId": "b1bcc6c04b02bf1d6023fb9c6015df2a975f6c24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "449f51e3_3945f06d",
         "filename": "recipes/recipe_modules/sync_submodules/resources/deps2submodules.py",
         "patchSetId": 3
@@ -262,6 +448,24 @@
       "writtenOn": "2017-06-27T02:03:58Z",
       "side": 1,
       "message": "I\u0027m curious about your choice of structure here and how things are grouped. Why is this a list of dicts rather than a single dict? Each dict in the list appears to consist of all of the deps at that depth of the deps tree rather than the deps from a single deps entry.",
+      "revId": "b1bcc6c04b02bf1d6023fb9c6015df2a975f6c24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "64917a8d_0bb176ed",
+        "filename": "recipes/recipe_modules/sync_submodules/resources/deps2submodules.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1142197
+      },
+      "writtenOn": "2017-06-29T07:04:55Z",
+      "side": 1,
+      "message": "Yes. This is the key of enabling recursedeps submodule solution based on our discussion with @emso. Eventually the .gitmodule file would have result as:\n[submodule 1 of source deps]\n[submodule 2 of source deps]\n...\n[submodule 1 of recurse dep \u0027a\u0027 in first level]\n[submodule 2 of recurse dep \u0027a\u0027 in first level]\n[submodule 1 of recurse dep \u0027b\u0027 in first level]\n[submodule 2 of recurse dep \u0027b\u0027 in first level]\n...\n[submodule 1 of recurse dep \u0027aa\u0027 in second level]\n[submodule 2 of recurse dep \u0027aa\u0027 in second level]\n[submodule 1 of recurse dep \u0027bb\u0027 in second level]\n[submodule 2 of recurse dep \u0027bb\u0027 in second level]\n...\n\nNote that WriteGitmodules will sort the submodules, so should have a submods_list here to keep dict of each recursedeps level separately in a list, and each dict in the list keeps the submodules in one level point. So that WriteGitmodules could write the submodules from highest level to lowest level sequently.\n\nThat\u0027s why I chose the structure \u003clist of dicts\u003e and make use of breath first search. Does this make sense?",
+      "parentUuid": "449f51e3_3945f06d",
       "revId": "b1bcc6c04b02bf1d6023fb9c6015df2a975f6c24",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -302,6 +506,24 @@
       "writtenOn": "2017-06-27T02:03:58Z",
       "side": 1,
       "message": "Does this mean that a dep at a lower point in the DEPS tree would supersede a dep at the same path higher in the tree? Should this be an error case?",
+      "revId": "b1bcc6c04b02bf1d6023fb9c6015df2a975f6c24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fcc3af1d_4c67cdbf",
+        "filename": "recipes/recipe_modules/sync_submodules/resources/deps2submodules.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1142197
+      },
+      "writtenOn": "2017-06-29T07:04:55Z",
+      "side": 1,
+      "message": "Here I handled the recursedeps like this: if there is deps submodule e.g. \u0027src/build\u0027 collected in the source deps, and then \u0027src/build\u0027 appears again in the next recursedeps level, I will remove the submodule from the first place, and then add it at the lower point in .gitmodule. This is because I think a descendant recursedeps should be always run later than the ancestor deps. \n\nDo you think it is reasonable, or the sequence is wrong? Or should keep the same submodules multiple times whenever it appears at any recursedeps levels (so that \u0027adds\u0027 should be a list instead of dict)?",
+      "parentUuid": "4c3596ac_78ce975a",
       "revId": "b1bcc6c04b02bf1d6023fb9c6015df2a975f6c24",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -352,6 +574,30 @@
       "revId": "b1bcc6c04b02bf1d6023fb9c6015df2a975f6c24",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2f1841b5_48ccdee2",
+        "filename": "recipes/recipe_modules/sync_submodules/resources/deps2submodules.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1142197
+      },
+      "writtenOn": "2017-06-29T07:04:55Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "24ce04a1_2aefbc6b",
+      "range": {
+        "startLine": 247,
+        "startChar": 23,
+        "endLine": 247,
+        "endChar": 41
+      },
+      "revId": "b1bcc6c04b02bf1d6023fb9c6015df2a975f6c24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -407,6 +653,24 @@
     },
     {
       "key": {
+        "uuid": "59760db5_8f129a6a",
+        "filename": "recipes/recipes/sync_submodules_with_recurse.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1142197
+      },
+      "writtenOn": "2017-06-29T07:04:55Z",
+      "side": 1,
+      "message": "I agree with both of your concern, recipe should not know too much DEPS specific details. Based on Dave\u0027s comment on the other file, we are going to move the git checkout recurse dep file part into deps2submodule.py script instead hardcoded here.",
+      "parentUuid": "42d8a6d6_f8492ed2",
+      "revId": "b1bcc6c04b02bf1d6023fb9c6015df2a975f6c24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "de7a9adc_768426fd",
         "filename": "recipes/recipes/sync_submodules_with_recurse.py",
         "patchSetId": 3
@@ -421,6 +685,24 @@
       "revId": "b1bcc6c04b02bf1d6023fb9c6015df2a975f6c24",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "31cc8d23_7c034edd",
+        "filename": "recipes/recipes/sync_submodules_with_recurse.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1142197
+      },
+      "writtenOn": "2017-06-29T07:04:55Z",
+      "side": 1,
+      "message": "Ack. Same as above.",
+      "parentUuid": "de7a9adc_768426fd",
+      "revId": "b1bcc6c04b02bf1d6023fb9c6015df2a975f6c24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -458,6 +740,24 @@
       "writtenOn": "2017-06-27T02:03:58Z",
       "side": 1,
       "message": "I wonder if we could just do this w/ bot_update?",
+      "revId": "b1bcc6c04b02bf1d6023fb9c6015df2a975f6c24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f544631a_012ffd36",
+        "filename": "recipes/recipes/sync_submodules_with_recurse.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1142197
+      },
+      "writtenOn": "2017-06-29T07:04:55Z",
+      "side": 1,
+      "message": "Will remove these steps. Same as above.",
+      "parentUuid": "f3fe2e20_66a1c6c0",
       "revId": "b1bcc6c04b02bf1d6023fb9c6015df2a975f6c24",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
