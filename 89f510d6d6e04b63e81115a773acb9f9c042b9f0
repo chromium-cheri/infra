@@ -16,6 +16,24 @@
       "revId": "89f510d6d6e04b63e81115a773acb9f9c042b9f0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "239d2629_6332cb72",
+        "filename": "recipes/recipes/wpt_export.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2017-06-29T23:16:11Z",
+      "side": 0,
+      "message": "Thanks for asking about this -- for some reason I was assuming that they were not necessary.\n\nNow adding back. I\u0027d like to add the same thing to the import recipe though for consistency, does that sound OK?",
+      "parentUuid": "9896545f_d93e7e96",
+      "revId": "89f510d6d6e04b63e81115a773acb9f9c042b9f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
