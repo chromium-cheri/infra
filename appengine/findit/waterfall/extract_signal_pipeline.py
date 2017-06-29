@@ -143,9 +143,13 @@ class ExtractSignalPipeline(BasePipeline):
             raise pipeline.Retry('Failed to pull log of step %s of master %s' %
                                  (step_name, master_name))
           try:
+            if step_name == 'compile':
+              log_type = 'ninja_stdout'
+            else:
+              log_type = 'stdout'
             failure_log = buildbot.GetStepLog(master_name, builder_name,
                                               build_number, step_name,
-                                              self.HTTP_CLIENT)
+                                              self.HTTP_CLIENT, log_type)
           except ResponseTooLargeError:  # pragma: no cover.
             logging.exception('Log of step "%s" is too large for urlfetch.',
                               step_name)
