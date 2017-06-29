@@ -2,6 +2,40 @@
   "comments": [
     {
       "key": {
+        "uuid": "4a452d90_f807c326",
+        "filename": "recipes/recipe_modules/sync_submodules/resources/deps2submodules.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1181690
+      },
+      "writtenOn": "2017-06-29T23:00:40Z",
+      "side": 1,
+      "message": "Thanks for adding the comment here.",
+      "revId": "71af701f89a727c2b0e3ceae862f4af467909406",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7d5bd4d1_33728aa3",
+        "filename": "recipes/recipe_modules/sync_submodules/resources/deps2submodules.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1181690
+      },
+      "writtenOn": "2017-06-29T23:00:40Z",
+      "side": 1,
+      "message": "nit: depname, depsfilename \u003d dep",
+      "revId": "71af701f89a727c2b0e3ceae862f4af467909406",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "37d3f488_51268265",
         "filename": "recipes/recipe_modules/sync_submodules/resources/deps2submodules.py",
         "patchSetId": 4
