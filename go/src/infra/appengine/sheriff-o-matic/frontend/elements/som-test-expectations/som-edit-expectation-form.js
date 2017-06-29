@@ -17,6 +17,8 @@
       },
       expectationValues: {
         type: Array,
+        // TODO(seanmccullough): remove Rebaseline* values once
+        // crbug.com/738152 is fixed.
         value: [
           'Crash',
           'Failure',
@@ -25,8 +27,6 @@
           'Slow',
           'Skip',
           'Timeout',
-          'WontFix',
-          'Missing',
           'NeedsRebaseline',
           'NeedsManualRebaseline',
         ],
@@ -44,9 +44,6 @@
           'Win7',
           'Win10',
           'Linux',
-          'Linux32',
-          'Precise',
-          'Trusty',
           'Android',
           'Release',
           'Debug',
