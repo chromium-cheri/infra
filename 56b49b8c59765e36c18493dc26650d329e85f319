@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "42f835dd_513ad0f8",
+        "filename": "go/src/infra/appengine/test-results/frontend/testflakiness.go",
+        "patchSetId": 32
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-06-29T16:24:20Z",
+      "side": 1,
+      "message": "I understand that. However, I still think you should do it.\n\nATM you\u0027re using the low-level API that the higher-level \"bigquery\" package uses. That API is part of a larger Google Cloud API generation and release process for other Google Cloud libraries. It, too, may change how it works internally at any time. However, its API is oriented towards coordinated usage with the higher-level APIs, and those would be adapted alongside changes to the lower-level APIs with deep knowledge of how those APIs work and how the change works.\n\nFor an example of those, note how you didn\u0027t realize that you should use \".Context(ctx)\" in your BQ call. This is something the higher-level API makes explicit, and implicitly translates into The Right Thing when using the lower-level API. If the lower-level API ever changes how it uses Context or how any of its methods behave, the higher-level API will adapt and your code will break.\n\nOther reasons include:\n- If there were to be a generic BigQuery mock package (think like luci/gae) or lesser forms of that (general mocks), it would be done at the higher-level package API.\n- Other Infra projects are using the higher-level API.\n- It implements some higher-level abstraction that is useful to clients, rather than a raw call API.\n- It protects you from mistakes (such as Context) more than the lower-level API does.\n\nThough it is in beta, it is also probably won\u0027t change too much. LUCI used a lot of higher-level beta Go APIs (Storage, Cloud Datastore, PubSub, Logging), and while breaking changes weren\u0027t exactly painless, they were infrequent and not really a big deal.",
+      "parentUuid": "1e60b338_7cfcc426",
+      "range": {
+        "startLine": 33,
+        "startChar": 1,
+        "endLine": 33,
+        "endChar": 45
+      },
+      "revId": "56b49b8c59765e36c18493dc26650d329e85f319",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "bcf224d6_018649e0",
         "filename": "go/src/infra/appengine/test-results/frontend/testflakiness.go",
         "patchSetId": 32
@@ -131,6 +155,30 @@
       "side": 1,
       "message": "I\u0027ve never used luci-config in my projects. Is there some example code showing how it can be used for this purpose?",
       "parentUuid": "e25e4628_a9e0c712",
+      "range": {
+        "startLine": 559,
+        "startChar": 11,
+        "endLine": 559,
+        "endChar": 34
+      },
+      "revId": "56b49b8c59765e36c18493dc26650d329e85f319",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5a227f2e_de519d67",
+        "filename": "go/src/infra/appengine/test-results/frontend/testflakiness.go",
+        "patchSetId": 32
+      },
+      "lineNbr": 559,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-06-29T16:24:20Z",
+      "side": 1,
+      "message": "It\u0027s actually pretty easy. You will probably want some help, but we have a nice layer in place for datastore config caching and usage.\n\nA simple example is: https://chromium.googlesource.com/infra/infra/+/master/go/src/infra/experimental/appengine/buildbucket-viewer/frontend/settings.go\n\nBasically:\n1) Add your project to config service repo.\n2) Create a protobuf for your config.\n3) Write a text proto version of that config, and commit it to your project (1).\n4) Write a helper function in your code to load the config using the \"luci_config\" package: https://godoc.org/github.com/luci/luci-go/luci_config/\n5) (Optional) add a cron to enable datastore caching and enable via /admin/config endpoint.",
+      "parentUuid": "91ebf7b9_7799999b",
       "range": {
         "startLine": 559,
         "startChar": 11,
