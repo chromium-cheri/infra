@@ -22,6 +22,30 @@
       "revId": "0a97dfbde6c70f6109887ca0278a71403033b651",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "759f5035_0f20800c",
+        "filename": "infra/services/bugdroid/monorail_client.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1131920
+      },
+      "writtenOn": "2017-06-29T01:11:49Z",
+      "side": 1,
+      "message": "Yes, we are!  logging.exception logs the exception as well as the message you pass in!",
+      "parentUuid": "602d2db1_5c6a4530",
+      "range": {
+        "startLine": 68,
+        "startChar": 0,
+        "endLine": 68,
+        "endChar": 78
+      },
+      "revId": "0a97dfbde6c70f6109887ca0278a71403033b651",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
