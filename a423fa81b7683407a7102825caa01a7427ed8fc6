@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "0a04599a_dbd7b96f",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/elements/som-test-expectations/som-edit-expectation-form.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2017-06-29T23:23:45Z",
+      "side": 1,
+      "message": "Yep, NeedsManualRebaseline can still be checked in so that is a possible thing that may occur in TestExpectations now.",
+      "parentUuid": "7cc3418b_4cc56ba3",
+      "revId": "a423fa81b7683407a7102825caa01a7427ed8fc6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3f9faa86_22a6ea95",
         "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/elements/som-test-expectations/som-edit-expectation-form.js",
         "patchSetId": 1
