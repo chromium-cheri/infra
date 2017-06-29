@@ -176,6 +176,8 @@
       "--path-prefix",
       "src/",
       "[HACK]/foo_builder/DEPS",
+      "--enable-recurse-deps",
+      "False",
       "--extra-submodule",
       "src/foo=https://www.foo.com",
       "--extra-submodule",

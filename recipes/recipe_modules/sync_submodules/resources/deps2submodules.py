@@ -6,6 +6,7 @@
 """Read DEPS and use the information to update git submodules"""
 
 import argparse
+import collections
 import logging
 import os
 import re
@@ -19,35 +20,89 @@ SHA1_RE = re.compile(r'[0-9a-fA-F]{40}')
 SHA1_REF_RE = re.compile(r'^([0-9a-fA-F]{40})\s+refs/[\w/]+\s*')
 
 
-def SanitizeDeps(submods, path_prefix):
+def SanitizeDeps(submods_list, path_prefix):
   """
   Look for conflicts (primarily nested submodules) in submodule data.  In the
   case of a conflict, the higher-level (shallower) submodule takes precedence.
   Modifies the submods argument in-place.
   """
-  ret = {}
-  for name, value in submods.iteritems():
-    if not name.startswith(path_prefix):
-      logging.warning('Dropping submodule "%s", because it is outside the '
-                      'working directory "%s"', name, path_prefix)
-      continue
-    # Strip the prefix from the submodule name.
-    name = name[len(path_prefix):]
+  ret_list = []
+  for submods in submods_list:
+    ret = {}
+    for name, value in submods.iteritems():
+      if not name.startswith(path_prefix):
+        logging.warning('Dropping submodule "%s", because it is outside the '
+                        'working directory "%s"', name, path_prefix)
+        continue
+      # Strip the prefix from the submodule name.
+      name = name[len(path_prefix):]
 
-    parts = name.split('/')[:-1]
-    while parts:
-      may_conflict = path_prefix + '/'.join(parts)
-      if may_conflict in submods:
-        logging.warning('Dropping submodule "%s", because it is nested in '
-                        'submodule "%s"', name, may_conflict)
-        break
-      parts.pop()
+      parts = name.split('/')[:-1]
+      while parts:
+        may_conflict = path_prefix + '/'.join(parts)
+        if may_conflict in submods:
+          logging.warning('Dropping submodule "%s", because it is nested in '
+                          'submodule "%s"', name, may_conflict)
+          break
+        parts.pop()
+      else:
+        ret[name] = value
+    ret_list.append(ret)
+  return ret_list
+
+
+def _AddPrefixToDepname(dep_name, prefix_path):
+  """
+  Some DEPS files enable 'use_relative_paths', which enables the names of 'deps'
+  in those files relative to the directory. The dep_name should be relative to
+  the source directory when convert to submodule name. This func fixes the
+  relative dep_name path by adding a prefix path on it.
+  """
+  return os.path.normpath(os.path.join(prefix_path or ".", dep_name))
+
+
+def _GetRecurseDepsDict(deps_content, submods, prefix_path="."):
+  """
+  Collect a dict of the recurse deps name, with recurse dep repo url and
+  file name. Fix recurse deps name if deps_content using relative paths.
+
+  Return: { dep_name : [repo_url, file_name], ... }
+  """
+  recursedeps = deps_content['recursedeps']
+  recursedeps_path_dict = {} # { dep_name: [repo_url, file_name], ...}
+  for dep in recursedeps:
+    depname = dep
+    depsfilename = 'DEPS'
+    if isinstance(dep, tuple): # (depname, depsfilename)
+      depname = dep[0]
+      depsfilename = dep[1]
+    if deps_content['use_relative_paths']:
+      depname = _AddPrefixToDepname(depname, prefix_path)
+    if depname in submods:
+      repo_url = submods[depname][1]
+      recursedeps_path_dict[depname] = [repo_url, depsfilename]
     else:
-      ret[name] = value
-  return ret
+      logging.warning('Could not find repo url for recursedep %s', depname)
+
+  return recursedeps_path_dict
 
 
-def CollateDeps(deps_content):
+def _CheckoutAndGetDepsFile(dep_name, repo_url, file_name, deps_dir):
+  """
+  Check out git repo and save a deps file. The deps file directory will be
+  created as 'deps_dir/dep_name'. Return the path of the checked out
+  deps file.
+  """
+  deps_file_dir = os.path.join(deps_dir, dep_name)
+  deps_file_path = os.path.join(deps_file_dir, file_name)
+  subprocess.check_call(['git', 'clone', '--deps=1', '--bare', repo_url,
+                         deps_file_dir])
+  subprocess.check_call(['git', 'show', 'HEAD:%s', '>', deps_file_path],
+                        file_name, cwd=deps_file_dir)
+  return deps_file_path
+
+
+def CollateCurrentDeps(deps_content, prefix_path="."):
   """
   Take the output of deps_utils.GetDepsContent and return a hash of:
 
@@ -57,13 +112,59 @@ def CollateDeps(deps_content):
   submods = {}
   # Non-OS-specific DEPS always override OS-specific deps. This is an interim
   # hack until there is a better way to handle OS-specific DEPS.
-  for (deps_os, val) in deps_content[1].iteritems():
+  for (deps_os, val) in deps_content['deps_os'].iteritems():
     for (dep, url) in val.iteritems():
-      submod_data = submods.setdefault(dep, [[]] + spliturl(url))
+      fix_dep_name = _AddPrefixToDepname(dep, prefix_path)
+      submod_data = submods.setdefault(fix_dep_name, [[]] + spliturl(url))
       submod_data[0].append(deps_os)
-  for (dep, url) in deps_content[0].iteritems():
-    submods[dep] = [['all']] + spliturl(url)
+  for (dep, url) in deps_content['deps'].iteritems():
+    fix_dep_name = _AddPrefixToDepname(dep, prefix_path)
+    submods[fix_dep_name] = [['all']] + spliturl(url)
   return submods
+
+
+def CollateDeps(deps_file, enable_recurse_deps):
+  """
+  Collate submodules by taking the output of deps_utils.GetDepsContent for
+  deps_file and its recurse deps files. If recurse deps are enabled, with
+  breadth first going through each deps level, keep a dict of submodule
+  hashes of one level, and return a list of those dict from highest deps
+  level to lowest level:
+
+  [
+   { submod_name : [ [ submod_os, ... ], submod_url, submod_sha1 ], ... },
+   { submod_name : [ [ submod_os, ... ], submod_url, submod_sha1 ], ... },
+   ...
+  ]
+  """
+  deps_content = GetDepsContent(deps_file)
+  submods = CollateCurrentDeps(deps_content)
+
+  submods_list = []
+  submods_list.append(submods)
+  if not enable_recurse_deps:
+    return submods_list
+
+  recursedeps_dict = _GetRecurseDepsDict(deps_content, submods)
+  while recursedeps_dict: # Breadth first going through each recurse deps level
+    submods = {}
+    next_recursedeps_dict = {}
+    for dep_name, (repo_url, file_name) in recursedeps_dict.iteritems():
+      recurse_deps_file_path = _CheckoutAndGetDepsFile(
+                                   dep_name, repo_url, file_name,
+                                   os.path.dirname(deps_file))
+      recurse_deps_file_content = GetDepsContent(recurse_deps_file_path)
+      prefix = "."
+      if recurse_deps_file_content['use_relative_paths']:
+        prefix = dep_name
+      submods.update(CollateCurrentDeps(recurse_deps_file_content, prefix))
+      fix_next_recursedeps_dict = _GetRecurseDepsDict(
+          recurse_deps_file_content, submods, dep_name)
+      next_recursedeps_dict.update(fix_next_recursedeps_dict)
+    recursedeps_dict = next_recursedeps_dict
+    submods_list.append(submods)
+
+  return submods_list
 
 
 def AddExtraSubmodules(deps, extra_submodules):
@@ -102,37 +203,39 @@ def ResolveRef(url, ref):
   return sha1
 
 
-def WriteGitmodules(submods):
+def WriteGitmodules(submods_list):
   """
   Take the output of CollateDeps, use it to write a .gitmodules file and
   return a map of submodule name -> sha1 to be added to the git index.
   """
-  adds = {}
+  adds = collections.OrderedDict()
   with open('.gitmodules', 'w') as fh:
-    for name, (os_name, url, sha1) in sorted(submods.iteritems()):
-      if not url:
-        continue
-
-      if url.startswith('svn://'):
-        logging.warning('Skipping svn url %s', url)
-        continue
-
-      print >> fh, '[submodule "%s"]' % name
-      print >> fh, '\tpath = %s' % name
-      print >> fh, '\turl = %s' % url
-      print >> fh, '\tos = %s' % ','.join(os_name)
-
-      if not sha1:
-        sha1 = 'master'
-
-      # Resolve the ref to a sha1 hash.
-      if not SHA1_RE.match(sha1):
-        sha1 = ResolveRef(url, sha1)
-        if sha1 is None:
+    for submods in submods_list:
+      for name, (os_name, url, sha1) in sorted(submods.iteritems()):
+        if not url:
           continue
 
-      logging.info('Added submodule %s revision %s', name, sha1)
-      adds[name] = sha1
+        if url.startswith('svn://'):
+          logging.warning('Skipping svn url %s', url)
+          continue
+
+        print >> fh, '[submodule "%s"]' % name
+        print >> fh, '\tpath = %s' % name
+        print >> fh, '\turl = %s' % url
+        print >> fh, '\tos = %s' % ','.join(os_name)
+
+        if not sha1:
+          sha1 = 'master'
+
+        # Resolve the ref to a sha1 hash.
+        if not SHA1_RE.match(sha1):
+          sha1 = ResolveRef(url, sha1)
+          if sha1 is None:
+            continue
+
+        logging.info('Added submodule %s revision %s', name, sha1)
+        adds.pop(name, None)
+        adds[name] = sha1
   subprocess.check_call(['git', 'add', '.gitmodules'])
   return adds
 
@@ -170,16 +273,19 @@ def main():
                       help='path and URL of an extra submodule to add, '
                       'separated by an equals sign')
   parser.add_argument('deps_file', default='DEPS', nargs='?')
+  parser.add_argument('--enable-recurse-deps', default=False,
+                      help='Enable collecting submodules for recursedeps.')
   options = parser.parse_args()
 
   if not options.path_prefix.endswith('/'):
     parser.error("--path-prefix '%s' must end with a '/'" % options.path_prefix)
 
-  deps = CollateDeps(GetDepsContent(options.deps_file))
-  deps = AddExtraSubmodules(deps, options.extra_submodule)
-  deps = SanitizeDeps(deps, options.path_prefix)
+  deps_list = CollateDeps(options.deps_file, options.enable_recurse_deps)
+  extra_deps = AddExtraSubmodules(deps_list[0], options.extra_submodule)
+  deps_list[0].update(extra_deps)
+  deps_list = SanitizeDeps(deps_list, options.path_prefix)
 
-  adds = WriteGitmodules(deps)
+  adds = WriteGitmodules(deps_list)
   RemoveObsoleteSubmodules()
   for submod_path, submod_sha1 in adds.iteritems():
     subprocess.check_call(['git', 'update-index', '--add',
