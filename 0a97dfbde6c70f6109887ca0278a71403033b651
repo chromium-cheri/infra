@@ -46,6 +46,30 @@
       "revId": "0a97dfbde6c70f6109887ca0278a71403033b651",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0f9c2f32_33f16088",
+        "filename": "infra/services/bugdroid/monorail_client.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2017-06-29T16:14:54Z",
+      "side": 1,
+      "message": "...that\u0027s total magic. How did I not know that about the builtin logging library? TIL, thanks!",
+      "parentUuid": "759f5035_0f20800c",
+      "range": {
+        "startLine": 68,
+        "startChar": 0,
+        "endLine": 68,
+        "endChar": 78
+      },
+      "revId": "0a97dfbde6c70f6109887ca0278a71403033b651",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
