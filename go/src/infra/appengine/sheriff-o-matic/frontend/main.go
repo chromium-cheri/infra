@@ -205,14 +205,15 @@ func init() {
 	r.POST("/api/v1/testexpectation", protected, som.PostLayoutExpectationHandler)
 	r.GET("/logos/:tree", protected, som.GetTreeLogoHandler)
 	r.GET("/alertdiff/:tree", protected, som.GetMiloDiffHandler)
-	r.GET("/api/v1/logdiff/:tree", protected, som.LogDiffHandler)
-	r.GET("/logdiff/:tree", protected, som.GetLogDiffHandler)
+	r.GET("/api/v1/logdiff/:master/:builder/:buildNum1/:buildNum2", protected, som.LogDiffJSONHandler)
+	r.GET("/logdiff/:master/:builder/:buildNum1/:buildNum2", protected, som.GetLogDiffHandler)
 
 	// Non-public endpoints.
 	r.GET("/_cron/refresh/bugqueue/:label", basemw, som.RefreshBugQueueHandler)
 	r.GET("/_cron/annotations/flush_old/", basemw, som.FlushOldAnnotationsHandler)
 	r.GET("/_cron/annotations/refresh/", basemw, som.RefreshAnnotationsHandler)
 	r.POST("/_/clientmon", basemw, som.PostClientMonHandler)
+	r.POST("/_ah/queue/logdiff", basemw, som.LogdiffWorker)
 
 	// Ingore reqeuests from builder-alerts rather than 404.
 	r.GET("/alerts", gaemiddleware.BaseProd(), noopHandler)
