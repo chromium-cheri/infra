@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fee8571b_e0b9f396",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/elements/som-test-expectations/som-edit-expectation-form.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2017-06-29T22:28:52Z",
+      "side": 0,
+      "message": "WontFix currently only occurs in NeverFixTests, and I assume the SOM expectation editing functionality won\u0027t include that?",
+      "revId": "defb5c64da203d5987adc3f0db6afb36bba009db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

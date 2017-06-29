@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ac70ac78_d1b1b7f2",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/elements/som-test-expectations/som-edit-expectation-form.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2017-06-29T22:28:52Z",
+      "side": 1,
+      "message": "As of right now, Rebaseline and NeedsRebaseline should never be checked in, so perhaps those could be removed here as well? Or they could be removed later.",
+      "revId": "a423fa81b7683407a7102825caa01a7427ed8fc6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3f9faa86_22a6ea95",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/elements/som-test-expectations/som-edit-expectation-form.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2017-06-29T22:28:52Z",
+      "side": 1,
+      "message": "Note: these values are listed at:\nhttps://cs.chromium.org/chromium/src/third_party/WebKit/Tools/Scripts/webkitpy/layout_tests/models/test_expectations.py?q\u003d_configuration_tokens_list\u0026dr\u003dC\u0026l\u003d286",
+      "revId": "a423fa81b7683407a7102825caa01a7427ed8fc6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
