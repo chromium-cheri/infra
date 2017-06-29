@@ -210,6 +210,30 @@
       "revId": "9403451960994e679900ad378c53b8995b1e807f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3aca0869_01b2dbf8",
+        "filename": "go/src/infra/appengine/dashboard/frontend/test/service-row_test.html",
+        "patchSetId": 6
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1172797
+      },
+      "writtenOn": "2017-06-29T22:51:16Z",
+      "side": 1,
+      "message": "It looks like it\u0027s wrapping on a new line.",
+      "parentUuid": "5c787738_4f4aa216",
+      "range": {
+        "startLine": 49,
+        "startChar": 81,
+        "endLine": 49,
+        "endChar": 82
+      },
+      "revId": "9403451960994e679900ad378c53b8995b1e807f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
