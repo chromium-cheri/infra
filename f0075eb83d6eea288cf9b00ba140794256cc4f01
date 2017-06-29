@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3b6ef1d4_4fc17476",
+        "filename": "go/src/infra/appengine/dashboard/frontend/elements/service-row.html",
+        "patchSetId": 4
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1172797
+      },
+      "writtenOn": "2017-06-29T00:20:43Z",
+      "side": 1,
+      "message": "should have quotes around",
+      "range": {
+        "startLine": 8,
+        "startChar": 32,
+        "endLine": 8,
+        "endChar": 40
+      },
+      "revId": "f0075eb83d6eea288cf9b00ba140794256cc4f01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "82e3d2b9_a428d40b",
+        "filename": "go/src/infra/appengine/dashboard/frontend/elements/service-row.html",
+        "patchSetId": 4
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1172797
+      },
+      "writtenOn": "2017-06-29T00:20:43Z",
+      "side": 1,
+      "message": "and here",
+      "range": {
+        "startLine": 8,
+        "startChar": 47,
+        "endLine": 8,
+        "endChar": 56
+      },
+      "revId": "f0075eb83d6eea288cf9b00ba140794256cc4f01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

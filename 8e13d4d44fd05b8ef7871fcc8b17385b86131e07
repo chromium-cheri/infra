@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8de3e36d_f5b0c487",
+        "filename": "go/src/infra/appengine/dashboard/frontend/elements/service-row.html",
+        "patchSetId": 3
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1172797
+      },
+      "writtenOn": "2017-06-29T00:20:43Z",
+      "side": 1,
+      "message": "Is this shared across all instances of the element? If not, should be \nvalue() { return []; },",
+      "range": {
+        "startLine": 24,
+        "startChar": 14,
+        "endLine": 24,
+        "endChar": 24
+      },
+      "revId": "8e13d4d44fd05b8ef7871fcc8b17385b86131e07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4afe4c56_55cdcc8f",
+        "filename": "go/src/infra/appengine/dashboard/frontend/elements/service-row.html",
+        "patchSetId": 3
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1172797
+      },
+      "writtenOn": "2017-06-29T00:20:43Z",
+      "side": 1,
+      "message": "Same question here.",
+      "range": {
+        "startLine": 29,
+        "startChar": 14,
+        "endLine": 29,
+        "endChar": 24
+      },
+      "revId": "8e13d4d44fd05b8ef7871fcc8b17385b86131e07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
