@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "37d3f488_51268265",
+        "filename": "recipes/recipe_modules/sync_submodules/resources/deps2submodules.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1131920
+      },
+      "writtenOn": "2017-06-29T07:32:02Z",
+      "side": 1,
+      "message": "nit: A tuple is more Pythonic here since you\u0027re always only going to have 2, and they\u0027re different types of thing (both strings, but one\u0027s a URL, one\u0027s a filename).\nUpdate the docstring too.",
+      "range": {
+        "startLine": 83,
+        "startChar": 39,
+        "endLine": 83,
+        "endChar": 63
+      },
+      "revId": "71af701f89a727c2b0e3ceae862f4af467909406",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "af01231d_de7990bf",
+        "filename": "recipes/recipe_modules/sync_submodules/resources/deps2submodules.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1131920
+      },
+      "writtenOn": "2017-06-29T07:32:02Z",
+      "side": 1,
+      "message": "You don\u0027t really need to do the checkout in a named directory.  Create a temporary directory with tempfile.mkdtemp and delete it afterwards:\n\ncheckout_dir \u003d tempfile.mkdtemp()\ntry:\n  subprocess.check_call(...)\n  ...\nfinally:\n  shutil.rmtree(checkout_dir)",
+      "range": {
+        "startLine": 92,
+        "startChar": 43,
+        "endLine": 93,
+        "endChar": 32
+      },
+      "revId": "71af701f89a727c2b0e3ceae862f4af467909406",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cbb6ff3d_42b340f8",
+        "filename": "recipes/recipe_modules/sync_submodules/resources/deps2submodules.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1131920
+      },
+      "writtenOn": "2017-06-29T07:32:02Z",
+      "side": 1,
+      "message": "s/deps/depth/\n\n... make sure you test this actually works by running it on your workstation :)",
+      "range": {
+        "startLine": 98,
+        "startChar": 44,
+        "endLine": 98,
+        "endChar": 48
+      },
+      "revId": "71af701f89a727c2b0e3ceae862f4af467909406",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2ab4ec94_ae5295dd",
+        "filename": "recipes/recipe_modules/sync_submodules/resources/deps2submodules.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1131920
+      },
+      "writtenOn": "2017-06-29T07:32:02Z",
+      "side": 1,
+      "message": "This won\u0027t work - redirects with \u003e are handled by the shell (usually bash), but you\u0027re not running git through a shell here, you\u0027re starting it directly.\n\nInstead consider using subprocess.check_output and returning the contents of the DEPS file, rather than the filename.",
+      "range": {
+        "startLine": 100,
+        "startChar": 51,
+        "endLine": 100,
+        "endChar": 70
+      },
+      "revId": "71af701f89a727c2b0e3ceae862f4af467909406",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2c1f1adf_e09e9184",
+        "filename": "recipes/recipes/sync_submodules_with_recurse.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131920
+      },
+      "writtenOn": "2017-06-29T07:32:02Z",
+      "side": 1,
+      "message": "Instead of making this a new recipe, just add another \"enable_recuse_deps\" property to the existing recipe.",
+      "revId": "71af701f89a727c2b0e3ceae862f4af467909406",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
