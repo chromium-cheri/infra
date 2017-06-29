@@ -132,20 +132,43 @@ class ExtractSignalPipeline(BasePipeline):
       else:
         # TODO: do test-level analysis instead of step-level.
         # TODO: Use swarming test result instead of archived gtest results
-        gtest_result = buildbot.GetGtestResultLog(master_name, builder_name,
-                                                  build_number, step_name)
-        if gtest_result:
-          failure_log = _GetReliableTestFailureLog(gtest_result)
+        if step_name != 'compile':
+          gtest_result = buildbot.GetGtestResultLog(master_name, builder_name,
+                                                    build_number, step_name)
+          if gtest_result:
+            failure_log = _GetReliableTestFailureLog(gtest_result)
 
-        if gtest_result is None or failure_log == 'invalid':
-          if not lock_util.WaitUntilDownloadAllowed(
-              master_name):  # pragma: no cover
-            raise pipeline.Retry('Failed to pull log of step %s of master %s' %
-                                 (step_name, master_name))
+          if gtest_result is None or failure_log == 'invalid':
+            if not lock_util.WaitUntilDownloadAllowed(
+                master_name):  # pragma: no cover
+              raise pipeline.Retry('Failed to pull log of step %s of master %s'
+                                   % (step_name, master_name))
+            try:
+              failure_log = buildbot.GetStepLog(master_name, builder_name,
+                                                build_number, step_name,
+                                                self.HTTP_CLIENT)
+            except ResponseTooLargeError:  # pragma: no cover.
+              logging.exception('Log of step "%s" is too large for urlfetch.',
+                                step_name)
+              # If the stdio log of a step is too large, we don't want to pull
+              # it again in next run, because that might lead to DDoS to the
+              # master.
+              # TODO: Use archived stdio logs in Google Storage instead.
+              failure_log = 'Stdio log is too large for urlfetch.'
+
+            if not failure_log:  # pragma: no cover
+              raise pipeline.Retry(
+                  'Failed to pull stdio of step %s of master %s'
+                  % (step_name, master_name))
+        else:
           try:
             failure_log = buildbot.GetStepLog(master_name, builder_name,
                                               build_number, step_name,
-                                              self.HTTP_CLIENT)
+                                              self.HTTP_CLIENT, 'ninja_output')
+            if not failure_log:
+              failure_log = buildbot.GetStepLog(master_name, builder_name,
+                                                build_number, step_name,
+                                                self.HTTP_CLIENT)
           except ResponseTooLargeError:  # pragma: no cover.
             logging.exception('Log of step "%s" is too large for urlfetch.',
                               step_name)
