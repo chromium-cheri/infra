@@ -105,7 +105,6 @@
     "cmd": [
       "git",
       "config",
-      "--global",
       "user.name",
       "Chromium WPT Sync"
     ],
@@ -117,7 +116,6 @@
     "cmd": [
       "git",
       "config",
-      "--global",
       "user.email",
       "blink-w3c-test-autoroller@chromium.org"
     ],
@@ -133,7 +131,7 @@
       "--credentials-json",
       "/creds/github/wpt-export.json"
     ],
-    "name": "create PR or merge in-flight PR"
+    "name": "Export Chromium -> WPT"
   },
   {
     "name": "$result",
