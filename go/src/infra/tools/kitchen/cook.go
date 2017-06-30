@@ -246,7 +246,7 @@ func (c *cookRun) pathModuleProperties() (map[string]string, error) {
 // validates them and add some extra properties to describe current build
 // environment.
 // May mutate some properties.
-func (c *cookRun) prepareProperties(env environ.Env) (map[string]interface{}, error) {
+func (c *cookRun) prepareProperties(ctx context.Context, env environ.Env) (map[string]interface{}, error) {
 	props, err := parseProperties(c.Properties, c.PropertiesFile)
 	if err != nil {
 		return nil, errors.Annotate(err, "could not parse properties").Err()
@@ -279,6 +279,17 @@ func (c *cookRun) prepareProperties(env environ.Env) (map[string]interface{}, er
 
 	if p := c.stepModuleProperties(); p != nil {
 		props["$recipe_engine/step"] = p
+	}
+
+	// Load and process "$kitchen" properties.
+	if kitchenParams, ok := props["$kitchen"].(map[string]interface{}); ok {
+		if v, ok := kitchenParams["apply_patch_ref_to_recipes"].(bool); ok && v {
+			if err := c.applyPatchRefToRecipes(props); err != nil {
+				log.Infof(ctx, "Could not apply 'patch_ref' to recipe revision: %q", err)
+			} else {
+				log.Infof(ctx, "Applying 'patch_ref' to recipe revision: %q", c.Revision)
+			}
+		}
 	}
 
 	// Use "generic" infra path config. See
@@ -369,7 +380,7 @@ func (c *cookRun) run(ctx context.Context, args []string, env environ.Env) *buil
 
 	// Prepare recipe properties. Print them too.
 	var err error
-	if c.rr.properties, err = c.prepareProperties(env); err != nil {
+	if c.rr.properties, err = c.prepareProperties(ctx, env); err != nil {
 		return fail(err)
 	}
 	propsJSON, err := json.MarshalIndent(c.rr.properties, "", "  ")
@@ -476,6 +487,26 @@ func (c *cookRun) updateEnv(env environ.Env) {
 	for _, v := range []string{"TEMPDIR", "TMPDIR", "TEMP", "TMP", "MAC_CHROMIUM_TMPDIR"} {
 		env.Set(v, c.TempDir)
 	}
+}
+
+func (c *cookRun) applyPatchRefToRecipes(props map[string]interface{}) error {
+	repository, ok := props["repository"].(string)
+	if !ok {
+		return errors.New("missing 'repository'")
+	}
+
+	trimDotGit := func(v string) string { return strings.TrimSuffix(v, ".git") }
+	if trimDotGit(c.RepositoryURL) != trimDotGit(repository) {
+		return errors.Reason("repositories don't match (%q != %q)", repository, c.RepositoryURL).Err()
+	}
+
+	patchRef, ok := props["patch_ref"].(string)
+	if !ok {
+		return errors.New("missing 'patch_ref'")
+	}
+
+	c.Revision = patchRef
+	return nil
 }
 
 func parseProperties(properties map[string]interface{}, propertiesFile string) (result map[string]interface{}, err error) {
