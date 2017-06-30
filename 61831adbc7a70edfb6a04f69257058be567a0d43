@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "15c28400_8bd01dac",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/elements/pages/som-help.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2017-06-30T16:36:44Z",
+      "side": 1,
+      "message": "Seems unrelated to tooltips. Did you mean to include this?",
+      "revId": "61831adbc7a70edfb6a04f69257058be567a0d43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
