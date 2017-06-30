@@ -1,0 +1,54 @@
+<link rel="import" href="/bower_components/polymer/polymer.html">
+<link rel="import" href="/bower_components/paper-datatable-api/paper-datatable-api.html">
+<link rel="import" href="/bower_components/paper-datatable-api/paper-datatable-api-column.html">
+<link rel="import" href="/bower_components/iron-flex-layout/iron-flex-layout-classes.html">
+
+<dom-module id="status-table">
+  <template>
+    <style include="iron-flex iron-flex-alignment"></style>
+    <style>
+      div.layout > div {
+        width: 600px;
+      }
+    </style>
+    <div class="layout horizontal center-justified">
+      <div>
+        <paper-datatable-api data$="[[incidents]]">
+          <paper-datatable-api-column header="Current Status" property="name">
+            <template>
+              <span>[[value]</span>
+            </template>
+          </paper-datatable-api-column>
+          <paper-datatable-api-column header="Previous Incidents" property="incidents">
+            <template>
+              <div></div><!--Replace with
+                             <service-row incidents=[[value]] dates=[[dates]]></service-row>
+                         -->
+            </template>
+          </paper-datatable-api-column>
+        </paper-datatable-api>
+      </div>
+    </div>
+  </template>
+  <script>
+    'use strict';
+
+    class StatusTable extends Polymer.Element {
+      static get is() { return 'status-table'; }
+
+      static get properties() {
+        return {
+          incidents: {
+            type: Array,
+            value: () => {return [];},
+          },
+          dates: {
+            type: Array,
+            value: [].
+          },
+        }
+      }
+    }
+    customElements.define(StatusTable.is, StatusTable);
+  </script>
+</dom-module>
