@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "94065754_a7d1f366",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2017-06-30T22:26:38Z",
+      "side": 1,
+      "message": "with puppet, right? Else, please file a bug for Infra\u003eLabs to do so with puppet ASAP.",
+      "range": {
+        "startLine": 10,
+        "startChar": 29,
+        "endLine": 12,
+        "endChar": 14
+      },
+      "revId": "132aa593b7b6a345f091f86e6e6578545307b6d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
