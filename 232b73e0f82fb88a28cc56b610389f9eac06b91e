@@ -16,6 +16,24 @@
       "revId": "232b73e0f82fb88a28cc56b610389f9eac06b91e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ec1dd9a4_70258bb7",
+        "filename": "recipes/recipe_modules/sync_submodules/resources/deps2submodules.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1142197
+      },
+      "writtenOn": "2017-06-30T21:51:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f8639fa6_86e5fd7f",
+      "revId": "232b73e0f82fb88a28cc56b610389f9eac06b91e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

@@ -284,6 +284,30 @@
     },
     {
       "key": {
+        "uuid": "2cc8836b_719eee60",
+        "filename": "recipes/recipe_modules/sync_submodules/resources/deps2submodules.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1142197
+      },
+      "writtenOn": "2017-06-30T21:51:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0067ec36_44c38173",
+      "range": {
+        "startLine": 100,
+        "startChar": 51,
+        "endLine": 100,
+        "endChar": 70
+      },
+      "revId": "71af701f89a727c2b0e3ceae862f4af467909406",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2c1f1adf_e09e9184",
         "filename": "recipes/recipes/sync_submodules_with_recurse.py",
         "patchSetId": 4
