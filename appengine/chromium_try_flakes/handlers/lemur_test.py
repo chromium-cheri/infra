@@ -8,9 +8,14 @@ import logging
 import urllib2
 import webapp2
 
+from google.appengine.ext import ndb
+
 from common import data_interface, monorail_interface
-from model.flake import FlakeType, Issue
+from model.flake import FlakeType, Issue, UpdatesLeftToday
 from handlers.update_issues import update_issue_ids
+
+
+MAX_UPDATES_PER_DAY = 10
 
 
 class FlakeInfo(object):
@@ -45,14 +50,25 @@ def _count_flakes_since_last_update(flakes_list, last_update):
   return flakes_count
 
 
-def _get_updates_and_new_flakes(flakes_data):
+def _project_has_updates_left(project, updates_left):
+  if not updates_left[project]:
+    return False
+  updates_left[project] -= 1
+  return True
+
+
+def _get_updates_and_new_flakes(flakes_data, updates_left):
   query_futures = []
   new_flakes_by_project = defaultdict(list)
-  for (project, step_name, test_name, config), flakes in flakes_data.items():
+
+  flakes_data_items = sorted(flakes_data.items())
+  for (project, step_name, test_name, config), flakes in flakes_data_items:
     flake_types = FlakeType.query(FlakeType.project == project,
                                   FlakeType.step_name == step_name,
                                   FlakeType.test_name == test_name,
                                   FlakeType.config == config).fetch(1)
+
+    last_updated = max(_get_flake_timestamp(flake) for flake in flakes)
 
     if flake_types:
       flake_type = flake_types[0]
@@ -63,25 +79,37 @@ def _get_updates_and_new_flakes(flakes_data):
       flake_info = FlakeInfo(flake_type=flake_type, flakes_count=flakes_count)
       query_future = Issue.query(
           Issue.flake_type_keys == flake_type.key).fetch_async()
-      query_futures.append((query_future, flake_info))
-    else:
+      query_futures.append((query_future, flake_info, last_updated))
+    # If project is in new_flakes_by_project, we have already counted the
+    # update (when it was inserted).
+    # If it isn't then we should check if the project can be updated (and
+    # update the count).
+    elif (project in new_flakes_by_project
+          or _project_has_updates_left(project, updates_left)):
       flakes_count = len(flakes)
       flake_type = FlakeType(project=project, step_name=step_name,
                              test_name=test_name, config=config,
-                             last_updated=datetime.datetime.min)
+                             last_updated=last_updated)
+      flake_type.put()
       flake_info = FlakeInfo(flake_type=flake_type, flakes_count=flakes_count)
-      new_flakes_by_project[flake_type.project].append(flake_info)
-
-    flake_type.last_updated = max(
-        _get_flake_timestamp(flake) for flake in flakes)
-    flake_type.put()
+      new_flakes_by_project[project].append(flake_info)
 
   new_flakes_by_issue = defaultdict(list)
-  for query_future, flake_info in query_futures:
+  for query_future, flake_info, last_updated in query_futures:
     for issue in query_future.get_result():
-      new_flakes_by_issue[issue.key].append(flake_info)
+      # If issue.key is in new_flakes_by_issue, we have already counted the
+      # update (when it was inserted).
+      # If it isn't then we should check if the project can be updated (and
+      # update the count).
+      if (issue.key in new_flakes_by_issue or
+          _project_has_updates_left(issue.project, updates_left)):
+        new_flakes_by_issue[issue.key].append(flake_info)
+        # We wait until here to update the flake_type, since if we don't want to
+        # ignore the new flakes if the project didn't have any updates left.
+        flake_info.flake_type.last_updated = last_updated
+        flake_info.flake_type.put()
 
-  return new_flakes_by_project, new_flakes_by_issue
+  return new_flakes_by_project, new_flakes_by_issue, updates_left
 
 
 def _create_issue(project, new_flakes):
@@ -92,10 +120,39 @@ def _create_issue(project, new_flakes):
   issue.put()
 
 
+def _get_updates_left():
+  updates_left = defaultdict(lambda: MAX_UPDATES_PER_DAY)
+  updates_left_today_query = UpdatesLeftToday.query().fetch()
+
+  for updates_left_today in updates_left_today_query:
+    if updates_left_today.today.date() != datetime.datetime.utcnow().date():
+      updates_left_today.updates_left = MAX_UPDATES_PER_DAY
+      updates_left_today.today = datetime.datetime.utcnow()
+      updates_left_today.put()
+    updates_left[updates_left_today.project] = updates_left_today.updates_left
+
+  return updates_left
+
+
+def _update_updates_left_today(updates_left_per_project):
+  for project, updates_left in updates_left_per_project.iteritems():
+    updates_left_today_key = ndb.Key('UpdatesLeftToday', project)
+    if updates_left_today_key.get():
+      updates_left_today = updates_left_today_key.get()
+      updates_left_today.updates_left = updates_left
+    else:
+      UpdatesLeftToday(project=project,
+                       updates_left=updates_left,
+                       today=datetime.datetime.utcnow(),
+                       key=updates_left_today_key).put()
+
+
 def process_new_flakes():
+  updates_left = _get_updates_left()
   flakes_data = data_interface.get_flakes_data()
-  new_flakes_by_project, new_flakes_by_issue = (
-      _get_updates_and_new_flakes(flakes_data))
+
+  new_flakes_by_project, new_flakes_by_issue, updates_left = (
+      _get_updates_and_new_flakes(flakes_data, updates_left))
 
   new_flakes_by_issue = update_issue_ids(new_flakes_by_issue)
 
@@ -107,6 +164,7 @@ def process_new_flakes():
   for project, new_flakes in new_flakes_by_project.items():
     _create_issue(project, sorted(new_flakes))
 
+  _update_updates_left_today(updates_left)
 
 class ProcessNewFlakes(webapp2.RequestHandler):
   def get(self):

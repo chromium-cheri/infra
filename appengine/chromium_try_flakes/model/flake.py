@@ -81,6 +81,12 @@ class FlakeUpdate(ndb.Model):
   time_updated = ndb.DateTimeProperty(auto_now_add=True)
 
 
+class UpdatesLeftToday(ndb.Model):
+  project = ndb.StringProperty(required=True)
+  updates_left = ndb.IntegerProperty(required=True)
+  today = ndb.DateTimeProperty(required=True)
+
+
 class FlakeType(ndb.Model):
   project = ndb.StringProperty(required=True)
   step_name = ndb.StringProperty(required=True)
