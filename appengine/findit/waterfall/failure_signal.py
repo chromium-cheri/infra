@@ -14,6 +14,11 @@ class FailureSignal(object):
     self.keywords = collections.defaultdict(int)
     self.failed_targets = []  # A list of dict.
     self.failed_output_nodes = []  # A list of string.
+    self.rule = [] # A list of string.
+
+  def AddRule(self, rule):
+    if rule not in self.rule:
+      self.rule.append(rule)
 
   def AddFile(self, file_path, line_number=None):
     line_numbers = self.files[file_path]
@@ -47,6 +52,7 @@ class FailureSignal(object):
     self.failed_output_nodes = list(
         set(self.failed_output_nodes + other_signal.get('failed_output_nodes',
                                                         [])))
+    self.rule = list(set(self.rule + other_signal.get('rule', [])))
 
   def ToDict(self):
     json_dict = {
@@ -57,6 +63,8 @@ class FailureSignal(object):
       json_dict['failed_targets'] = self.failed_targets
     if self.failed_output_nodes:
       json_dict['failed_output_nodes'] = self.failed_output_nodes
+    if self.rule:
+      json_dict['rule'] = self.rule
     return json_dict
 
   @staticmethod
@@ -66,6 +74,7 @@ class FailureSignal(object):
     signal.keywords.update(data.get('keywords', {}))
     signal.failed_targets = data.get('failed_targets', [])
     signal.failed_output_nodes = data.get('failed_output_nodes', [])
+    signal.rule = data.get('rule', [])
     return signal
 
   def PrettyPrint(self):  # pragma: no cover
@@ -88,3 +97,5 @@ class FailureSignal(object):
           print '  Source: %s' % source
     if self.failed_output_nodes:
       print '  Failed output nodes: %s' % ','.join(self.failed_output_nodes)
+    if self.rule:
+      print ' Rule: %s' % self.rule
