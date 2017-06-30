@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "6ae62147_e905c028",
+        "filename": "recipes/recipes/wpt_export.expected/wpt-export.json",
+        "patchSetId": 1
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2017-06-30T00:51:15Z",
+      "side": 0,
+      "message": "This probably needs to be updated",
+      "revId": "89f510d6d6e04b63e81115a773acb9f9c042b9f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9896545f_d93e7e96",
         "filename": "recipes/recipes/wpt_export.py",
         "patchSetId": 1
@@ -34,6 +51,24 @@
       "revId": "89f510d6d6e04b63e81115a773acb9f9c042b9f0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3d31afa8_7386c16d",
+        "filename": "recipes/recipes/wpt_export.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2017-06-30T00:51:15Z",
+      "side": 0,
+      "message": "It looks like the wpt-importer shares vm101-m1 with GAE SDK CIPD Packager:\nhttps://build.chromium.org/p/chromium.infra.cron/buildslaves/vm101-m1\n\nDo you think that\u0027d create any problems?",
+      "parentUuid": "239d2629_6332cb72",
+      "revId": "89f510d6d6e04b63e81115a773acb9f9c042b9f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
