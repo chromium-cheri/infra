@@ -34,16 +34,16 @@ def GetDepsContent(deps_path):
       'hooks': [],
       'vars': {},
       'recursedeps': [],
+      'use_relative_paths': False,
   }
   exec(content, global_scope, local_scope)
-  local_scope.setdefault('deps', {})
-  local_scope.setdefault('deps_os', {})
-  local_scope.setdefault('include_rules', [])
-  local_scope.setdefault('skip_child_includes', [])
-  local_scope.setdefault('hooks', [])
-  local_scope.setdefault('vars', {})
-  local_scope.setdefault('recursedeps', [])
-
-  return (local_scope['deps'], local_scope['deps_os'],
-          local_scope['include_rules'], local_scope['skip_child_includes'],
-          local_scope['hooks'], local_scope['vars'], local_scope['recursedeps'])
+  return {
+    'deps': local_scope.get('deps', {}),
+    'deps_os': local_scope.get('deps_os', {}),
+    'include_rules': local_scope.get('include_rules', []),
+    'skip_child_includes': local_scope.get('skip_child_includes', []),
+    'hooks': local_scope.get('hooks', []),
+    'vars': local_scope.get('vars', {}),
+    'recursedeps': local_scope.get('recursedeps', []),
+    'use_relative_paths': local_scope.get('use_relative_paths', False),
+    }

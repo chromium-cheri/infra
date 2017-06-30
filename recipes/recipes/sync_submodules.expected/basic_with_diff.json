@@ -175,7 +175,11 @@
       "RECIPE_MODULE[infra::sync_submodules]/resources/deps2submodules.py",
       "--path-prefix",
       "src/",
-      "[HACK]/foo_builder/DEPS"
+      "[HACK]/foo_builder/DEPS",
+      "--enable-recurse-deps",
+      "False",
+      "--disable-path-prefix",
+      "False"
     ],
     "cwd": "[START_DIR]/overlay",
     "name": "deps2submodules"
