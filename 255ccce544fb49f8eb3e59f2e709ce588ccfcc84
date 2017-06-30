@@ -124,6 +124,24 @@
       "revId": "255ccce544fb49f8eb3e59f2e709ce588ccfcc84",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9201e6dd_64c72095",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/logdiff.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2017-06-30T20:31:56Z",
+      "side": 1,
+      "message": "to expand on this a bit: what about keeping all of the diffs from the original raw text, and tagging each diff line with any filtering regexp\u0027s it matches. (say, add a new \"MatchedFilters []string\" field to the diff struct). So one regexp for timestamp, one regexp for tmp dir etc. If a diff line matches the time stamp regexp then MatchFilters \u003d [\"timestamp\"].\n\nThen on the client side when rendering the diffs, either highlight or leave plain each diff depending on what heuristic filters the user wants to apply.",
+      "parentUuid": "cbbf78ee_c8b62d07",
+      "revId": "255ccce544fb49f8eb3e59f2e709ce588ccfcc84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
