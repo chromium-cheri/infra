@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "68ac36ff_cb5a4a35",
+        "filename": "recipes/recipe_modules/sync_submodules/resources/deps2submodules.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1142197
+      },
+      "writtenOn": "2017-06-30T01:59:24Z",
+      "side": 1,
+      "message": "NP!",
+      "parentUuid": "4a452d90_f807c326",
+      "revId": "71af701f89a727c2b0e3ceae862f4af467909406",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7d5bd4d1_33728aa3",
         "filename": "recipes/recipe_modules/sync_submodules/resources/deps2submodules.py",
         "patchSetId": 4
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "afba72e8_fdad1075",
+        "filename": "recipes/recipe_modules/sync_submodules/resources/deps2submodules.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1142197
+      },
+      "writtenOn": "2017-06-30T01:59:24Z",
+      "side": 1,
+      "message": "Oh thanks for noticing the nit!",
+      "parentUuid": "7d5bd4d1_33728aa3",
+      "revId": "71af701f89a727c2b0e3ceae862f4af467909406",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "37d3f488_51268265",
         "filename": "recipes/recipe_modules/sync_submodules/resources/deps2submodules.py",
         "patchSetId": 4
@@ -47,6 +83,30 @@
       "writtenOn": "2017-06-29T07:32:02Z",
       "side": 1,
       "message": "nit: A tuple is more Pythonic here since you\u0027re always only going to have 2, and they\u0027re different types of thing (both strings, but one\u0027s a URL, one\u0027s a filename).\nUpdate the docstring too.",
+      "range": {
+        "startLine": 83,
+        "startChar": 39,
+        "endLine": 83,
+        "endChar": 63
+      },
+      "revId": "71af701f89a727c2b0e3ceae862f4af467909406",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e1b7105b_729c3447",
+        "filename": "recipes/recipe_modules/sync_submodules/resources/deps2submodules.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1142197
+      },
+      "writtenOn": "2017-06-30T01:59:24Z",
+      "side": 1,
+      "message": "Yeah that makes sense. I will change it to a tuple.",
+      "parentUuid": "37d3f488_51268265",
       "range": {
         "startLine": 83,
         "startChar": 39,
@@ -82,6 +142,30 @@
     },
     {
       "key": {
+        "uuid": "eb43c0a3_27286858",
+        "filename": "recipes/recipe_modules/sync_submodules/resources/deps2submodules.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1142197
+      },
+      "writtenOn": "2017-06-30T01:59:24Z",
+      "side": 1,
+      "message": "This is a good suggestion. Temporary directory makes more sense here.",
+      "parentUuid": "af01231d_de7990bf",
+      "range": {
+        "startLine": 92,
+        "startChar": 43,
+        "endLine": 93,
+        "endChar": 32
+      },
+      "revId": "71af701f89a727c2b0e3ceae862f4af467909406",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "cbb6ff3d_42b340f8",
         "filename": "recipes/recipe_modules/sync_submodules/resources/deps2submodules.py",
         "patchSetId": 4
@@ -93,6 +177,30 @@
       "writtenOn": "2017-06-29T07:32:02Z",
       "side": 1,
       "message": "s/deps/depth/\n\n... make sure you test this actually works by running it on your workstation :)",
+      "range": {
+        "startLine": 98,
+        "startChar": 44,
+        "endLine": 98,
+        "endChar": 48
+      },
+      "revId": "71af701f89a727c2b0e3ceae862f4af467909406",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8d34a25c_60466c9c",
+        "filename": "recipes/recipe_modules/sync_submodules/resources/deps2submodules.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1142197
+      },
+      "writtenOn": "2017-06-30T01:59:24Z",
+      "side": 1,
+      "message": "Oops should have tested it before uploaded...\nCorrected this and tested. Done!",
+      "parentUuid": "cbb6ff3d_42b340f8",
       "range": {
         "startLine": 98,
         "startChar": 44,
@@ -128,6 +236,30 @@
     },
     {
       "key": {
+        "uuid": "bf2bc62d_d6579669",
+        "filename": "recipes/recipe_modules/sync_submodules/resources/deps2submodules.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1142197
+      },
+      "writtenOn": "2017-06-30T01:59:24Z",
+      "side": 1,
+      "message": "You are right! I will change it to return the file content by using subprocess.check_output. To take the output of deps_utils.GetDepsContent, I think it still needs to save the content into a DEPS text file in the temporary directory, to pass it into GetDepsContent.",
+      "parentUuid": "2ab4ec94_ae5295dd",
+      "range": {
+        "startLine": 100,
+        "startChar": 51,
+        "endLine": 100,
+        "endChar": 70
+      },
+      "revId": "71af701f89a727c2b0e3ceae862f4af467909406",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2c1f1adf_e09e9184",
         "filename": "recipes/recipes/sync_submodules_with_recurse.py",
         "patchSetId": 4
@@ -142,6 +274,24 @@
       "revId": "71af701f89a727c2b0e3ceae862f4af467909406",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7bc4c62f_8abd1f63",
+        "filename": "recipes/recipes/sync_submodules_with_recurse.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1142197
+      },
+      "writtenOn": "2017-06-30T01:59:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2c1f1adf_e09e9184",
+      "revId": "71af701f89a727c2b0e3ceae862f4af467909406",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
