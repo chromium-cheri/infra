@@ -16,6 +16,24 @@
       "revId": "61831adbc7a70edfb6a04f69257058be567a0d43",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "89d499e6_1ad6bc60",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/elements/pages/som-help.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2017-06-30T17:55:56Z",
+      "side": 1,
+      "message": "Ahh yeah. I forgot to include it in the commit message, but I did also add a bit more text to the help page.",
+      "parentUuid": "15c28400_8bd01dac",
+      "revId": "61831adbc7a70edfb6a04f69257058be567a0d43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
