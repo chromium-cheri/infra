@@ -24,6 +24,33 @@ from recipe_engine.recipe_api import Property
 REPO_URL='https://chromium.googlesource.com/chromium/tools/depot_tools.git'
 DOC_UPLOAD_URL='gs://chrome-infra-docs/flat/depot_tools/docs/'
 
+GCLIENT_FILES = [
+	'download_from_google_storage',
+	'download_from_google_storage.bat',
+	'download_from_google_storage.py',
+	'fix_encoding.py',
+	'gclient',
+	'gclient.bat',
+	'gclient_completion.sh',
+	'gclient_eval.py',
+	'gclient-new-workdir.py',
+	'gclient.py',
+	'gclient_scm.py',
+	'gclient_utils.py',
+	'git_cache.py',
+	'gsutil.py',
+	'scm.py',
+	'setup_color.py',
+	'subcommand.py',
+	'subprocess2.py',
+	'third_party/__init__.py',
+]
+GCLIENT_DIRS = [
+  'third_party/colorama',
+  'third_party/repo',
+  'third_party/schema',
+]
+
 PROPERTIES = {
   'revision': Property(
     kind=str, help='The revision of depot_tools to check out'),
@@ -67,13 +94,13 @@ def RunSteps(api, revision):
 
   # TODO(crbug.com/638337): cipd module doesn't allow `create` to work in this
   # way.
-  def create(pkg_dir, step_title, platform, refs=()):
+  def create(pkg_dir, pkg_name, step_title, platform, refs=()):
     """Pushes given package directory up to CIPD with provided refs."""
     cmd = [
       'cipd',
       'create',
       '-in', pkg_dir,
-      '-name', 'infra/depot_tools/git_installer/%s' % platform,
+      '-name', 'infra/depot_tools/%s/%s' % (pkg_name, platform),
       '-service-account-json',
       api.cipd.default_bot_service_account_credentials,
     ]
@@ -98,12 +125,25 @@ def RunSteps(api, revision):
       api.gsutil.download(
         'chrome-infra', 'PortableGit-%s-64-bit.7z.exe' % version, outfile,
         name='fetch 64-bit git installer (v%s)' % version)
-      create(git_cipd_dir, step_title, 'windows-amd64', refs)
+      create(git_cipd_dir, 'git_installer', step_title, 'windows-amd64', refs)
 
       api.gsutil.download(
         'chrome-infra', 'PortableGit-%s-32-bit.7z.exe' % version, outfile,
         name='fetch 32-bit git installer (v%s)' % version)
-      create(git_cipd_dir, step_title, 'windows-386', refs)
+      create(git_cipd_dir, 'git_installer', step_title, 'windows-386', refs)
+
+  with api.step.nest('gclient package'):
+    with api.tempfile.temp_dir('gclient') as gclient_dir:
+      api.step('third_party', ['mkdir', gclient_dir.join('third_party')])
+      for fname in GCLIENT_FILES:
+        api.file.copy(
+            'copy %s' % fname, api.path['checkout'].join(fname),
+            gclient_dir.join(fname))
+      for fname in GCLIENT_DIRS:
+        api.file.copytree(
+            'copy %s' % fname, api.path['checkout'].join(fname),
+            gclient_dir.join(fname))
+      create(gclient_dir, 'gclient', 'upload gclient', 'universal')
 
 
   bs_win = api.path['checkout'].join('bootstrap', 'win')

@@ -213,6 +213,423 @@
     "name": "gsutil upload docs"
   },
   {
+    "cmd": [],
+    "name": "gclient package"
+  },
+  {
+    "cmd": [
+      "mkdir",
+      "[TMP_BASE]/gclient_tmp_1/third_party"
+    ],
+    "name": "gclient package.third_party",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@1@@@"
+    ]
+  },
+  {
+    "cmd": [
+      "python",
+      "-u",
+      "RECIPE_MODULE[recipe_engine::file]/resources/fileutil.py",
+      "--json-output",
+      "/path/to/tmp/json",
+      "copy",
+      "[START_DIR]/depot_tools/download_from_google_storage",
+      "[TMP_BASE]/gclient_tmp_1/download_from_google_storage"
+    ],
+    "infra_step": true,
+    "name": "gclient package.copy download_from_google_storage",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@1@@@"
+    ]
+  },
+  {
+    "cmd": [
+      "python",
+      "-u",
+      "RECIPE_MODULE[recipe_engine::file]/resources/fileutil.py",
+      "--json-output",
+      "/path/to/tmp/json",
+      "copy",
+      "[START_DIR]/depot_tools/download_from_google_storage.bat",
+      "[TMP_BASE]/gclient_tmp_1/download_from_google_storage.bat"
+    ],
+    "infra_step": true,
+    "name": "gclient package.copy download_from_google_storage.bat",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@1@@@"
+    ]
+  },
+  {
+    "cmd": [
+      "python",
+      "-u",
+      "RECIPE_MODULE[recipe_engine::file]/resources/fileutil.py",
+      "--json-output",
+      "/path/to/tmp/json",
+      "copy",
+      "[START_DIR]/depot_tools/download_from_google_storage.py",
+      "[TMP_BASE]/gclient_tmp_1/download_from_google_storage.py"
+    ],
+    "infra_step": true,
+    "name": "gclient package.copy download_from_google_storage.py",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@1@@@"
+    ]
+  },
+  {
+    "cmd": [
+      "python",
+      "-u",
+      "RECIPE_MODULE[recipe_engine::file]/resources/fileutil.py",
+      "--json-output",
+      "/path/to/tmp/json",
+      "copy",
+      "[START_DIR]/depot_tools/fix_encoding.py",
+      "[TMP_BASE]/gclient_tmp_1/fix_encoding.py"
+    ],
+    "infra_step": true,
+    "name": "gclient package.copy fix_encoding.py",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@1@@@"
+    ]
+  },
+  {
+    "cmd": [
+      "python",
+      "-u",
+      "RECIPE_MODULE[recipe_engine::file]/resources/fileutil.py",
+      "--json-output",
+      "/path/to/tmp/json",
+      "copy",
+      "[START_DIR]/depot_tools/gclient",
+      "[TMP_BASE]/gclient_tmp_1/gclient"
+    ],
+    "infra_step": true,
+    "name": "gclient package.copy gclient",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@1@@@"
+    ]
+  },
+  {
+    "cmd": [
+      "python",
+      "-u",
+      "RECIPE_MODULE[recipe_engine::file]/resources/fileutil.py",
+      "--json-output",
+      "/path/to/tmp/json",
+      "copy",
+      "[START_DIR]/depot_tools/gclient.bat",
+      "[TMP_BASE]/gclient_tmp_1/gclient.bat"
+    ],
+    "infra_step": true,
+    "name": "gclient package.copy gclient.bat",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@1@@@"
+    ]
+  },
+  {
+    "cmd": [
+      "python",
+      "-u",
+      "RECIPE_MODULE[recipe_engine::file]/resources/fileutil.py",
+      "--json-output",
+      "/path/to/tmp/json",
+      "copy",
+      "[START_DIR]/depot_tools/gclient_completion.sh",
+      "[TMP_BASE]/gclient_tmp_1/gclient_completion.sh"
+    ],
+    "infra_step": true,
+    "name": "gclient package.copy gclient_completion.sh",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@1@@@"
+    ]
+  },
+  {
+    "cmd": [
+      "python",
+      "-u",
+      "RECIPE_MODULE[recipe_engine::file]/resources/fileutil.py",
+      "--json-output",
+      "/path/to/tmp/json",
+      "copy",
+      "[START_DIR]/depot_tools/gclient_eval.py",
+      "[TMP_BASE]/gclient_tmp_1/gclient_eval.py"
+    ],
+    "infra_step": true,
+    "name": "gclient package.copy gclient_eval.py",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@1@@@"
+    ]
+  },
+  {
+    "cmd": [
+      "python",
+      "-u",
+      "RECIPE_MODULE[recipe_engine::file]/resources/fileutil.py",
+      "--json-output",
+      "/path/to/tmp/json",
+      "copy",
+      "[START_DIR]/depot_tools/gclient-new-workdir.py",
+      "[TMP_BASE]/gclient_tmp_1/gclient-new-workdir.py"
+    ],
+    "infra_step": true,
+    "name": "gclient package.copy gclient-new-workdir.py",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@1@@@"
+    ]
+  },
+  {
+    "cmd": [
+      "python",
+      "-u",
+      "RECIPE_MODULE[recipe_engine::file]/resources/fileutil.py",
+      "--json-output",
+      "/path/to/tmp/json",
+      "copy",
+      "[START_DIR]/depot_tools/gclient.py",
+      "[TMP_BASE]/gclient_tmp_1/gclient.py"
+    ],
+    "infra_step": true,
+    "name": "gclient package.copy gclient.py",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@1@@@"
+    ]
+  },
+  {
+    "cmd": [
+      "python",
+      "-u",
+      "RECIPE_MODULE[recipe_engine::file]/resources/fileutil.py",
+      "--json-output",
+      "/path/to/tmp/json",
+      "copy",
+      "[START_DIR]/depot_tools/gclient_scm.py",
+      "[TMP_BASE]/gclient_tmp_1/gclient_scm.py"
+    ],
+    "infra_step": true,
+    "name": "gclient package.copy gclient_scm.py",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@1@@@"
+    ]
+  },
+  {
+    "cmd": [
+      "python",
+      "-u",
+      "RECIPE_MODULE[recipe_engine::file]/resources/fileutil.py",
+      "--json-output",
+      "/path/to/tmp/json",
+      "copy",
+      "[START_DIR]/depot_tools/gclient_utils.py",
+      "[TMP_BASE]/gclient_tmp_1/gclient_utils.py"
+    ],
+    "infra_step": true,
+    "name": "gclient package.copy gclient_utils.py",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@1@@@"
+    ]
+  },
+  {
+    "cmd": [
+      "python",
+      "-u",
+      "RECIPE_MODULE[recipe_engine::file]/resources/fileutil.py",
+      "--json-output",
+      "/path/to/tmp/json",
+      "copy",
+      "[START_DIR]/depot_tools/git_cache.py",
+      "[TMP_BASE]/gclient_tmp_1/git_cache.py"
+    ],
+    "infra_step": true,
+    "name": "gclient package.copy git_cache.py",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@1@@@"
+    ]
+  },
+  {
+    "cmd": [
+      "python",
+      "-u",
+      "RECIPE_MODULE[recipe_engine::file]/resources/fileutil.py",
+      "--json-output",
+      "/path/to/tmp/json",
+      "copy",
+      "[START_DIR]/depot_tools/gsutil.py",
+      "[TMP_BASE]/gclient_tmp_1/gsutil.py"
+    ],
+    "infra_step": true,
+    "name": "gclient package.copy gsutil.py",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@1@@@"
+    ]
+  },
+  {
+    "cmd": [
+      "python",
+      "-u",
+      "RECIPE_MODULE[recipe_engine::file]/resources/fileutil.py",
+      "--json-output",
+      "/path/to/tmp/json",
+      "copy",
+      "[START_DIR]/depot_tools/scm.py",
+      "[TMP_BASE]/gclient_tmp_1/scm.py"
+    ],
+    "infra_step": true,
+    "name": "gclient package.copy scm.py",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@1@@@"
+    ]
+  },
+  {
+    "cmd": [
+      "python",
+      "-u",
+      "RECIPE_MODULE[recipe_engine::file]/resources/fileutil.py",
+      "--json-output",
+      "/path/to/tmp/json",
+      "copy",
+      "[START_DIR]/depot_tools/setup_color.py",
+      "[TMP_BASE]/gclient_tmp_1/setup_color.py"
+    ],
+    "infra_step": true,
+    "name": "gclient package.copy setup_color.py",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@1@@@"
+    ]
+  },
+  {
+    "cmd": [
+      "python",
+      "-u",
+      "RECIPE_MODULE[recipe_engine::file]/resources/fileutil.py",
+      "--json-output",
+      "/path/to/tmp/json",
+      "copy",
+      "[START_DIR]/depot_tools/subcommand.py",
+      "[TMP_BASE]/gclient_tmp_1/subcommand.py"
+    ],
+    "infra_step": true,
+    "name": "gclient package.copy subcommand.py",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@1@@@"
+    ]
+  },
+  {
+    "cmd": [
+      "python",
+      "-u",
+      "RECIPE_MODULE[recipe_engine::file]/resources/fileutil.py",
+      "--json-output",
+      "/path/to/tmp/json",
+      "copy",
+      "[START_DIR]/depot_tools/subprocess2.py",
+      "[TMP_BASE]/gclient_tmp_1/subprocess2.py"
+    ],
+    "infra_step": true,
+    "name": "gclient package.copy subprocess2.py",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@1@@@"
+    ]
+  },
+  {
+    "cmd": [
+      "python",
+      "-u",
+      "RECIPE_MODULE[recipe_engine::file]/resources/fileutil.py",
+      "--json-output",
+      "/path/to/tmp/json",
+      "copy",
+      "[START_DIR]/depot_tools/third_party/__init__.py",
+      "[TMP_BASE]/gclient_tmp_1/third_party/__init__.py"
+    ],
+    "infra_step": true,
+    "name": "gclient package.copy third_party/__init__.py",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@1@@@"
+    ]
+  },
+  {
+    "cmd": [
+      "python",
+      "-u",
+      "RECIPE_MODULE[recipe_engine::file]/resources/fileutil.py",
+      "--json-output",
+      "/path/to/tmp/json",
+      "copytree",
+      "[START_DIR]/depot_tools/third_party/colorama",
+      "[TMP_BASE]/gclient_tmp_1/third_party/colorama"
+    ],
+    "infra_step": true,
+    "name": "gclient package.copy third_party/colorama",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@1@@@"
+    ]
+  },
+  {
+    "cmd": [
+      "python",
+      "-u",
+      "RECIPE_MODULE[recipe_engine::file]/resources/fileutil.py",
+      "--json-output",
+      "/path/to/tmp/json",
+      "copytree",
+      "[START_DIR]/depot_tools/third_party/repo",
+      "[TMP_BASE]/gclient_tmp_1/third_party/repo"
+    ],
+    "infra_step": true,
+    "name": "gclient package.copy third_party/repo",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@1@@@"
+    ]
+  },
+  {
+    "cmd": [
+      "python",
+      "-u",
+      "RECIPE_MODULE[recipe_engine::file]/resources/fileutil.py",
+      "--json-output",
+      "/path/to/tmp/json",
+      "copytree",
+      "[START_DIR]/depot_tools/third_party/schema",
+      "[TMP_BASE]/gclient_tmp_1/third_party/schema"
+    ],
+    "infra_step": true,
+    "name": "gclient package.copy third_party/schema",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@1@@@"
+    ]
+  },
+  {
+    "cmd": [
+      "cipd",
+      "create",
+      "-in",
+      "[TMP_BASE]/gclient_tmp_1",
+      "-name",
+      "infra/depot_tools/gclient/universal",
+      "-service-account-json",
+      "/creds/service_accounts/service-account-cipd-builder.json"
+    ],
+    "name": "gclient package.create installer package (upload gclient)",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@1@@@"
+    ]
+  },
+  {
+    "cmd": [
+      "python",
+      "-u",
+      "RECIPE_MODULE[recipe_engine::shutil]/resources/rmtree.py",
+      "[TMP_BASE]/gclient_tmp_1"
+    ],
+    "infra_step": true,
+    "name": "gclient package.rmtree [TMP_BASE]/gclient_tmp_1",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@1@@@"
+    ]
+  },
+  {
     "cmd": [
       "python",
       "-u",
@@ -256,7 +673,7 @@
       "----",
       "cp",
       "gs://chrome-infra/PortableGit-1.2.3-64-bit.7z.exe",
-      "[TMP_BASE]/git_installer_tmp_1/git-installer.exe"
+      "[TMP_BASE]/git_installer_tmp_2/git-installer.exe"
     ],
     "infra_step": true,
     "name": "gsutil fetch 64-bit git installer (v1.2.3)"
@@ -266,7 +683,7 @@
       "cipd",
       "create",
       "-in",
-      "[TMP_BASE]/git_installer_tmp_1",
+      "[TMP_BASE]/git_installer_tmp_2",
       "-name",
       "infra/depot_tools/git_installer/windows-amd64",
       "-service-account-json",
@@ -288,7 +705,7 @@
       "----",
       "cp",
       "gs://chrome-infra/PortableGit-1.2.3-32-bit.7z.exe",
-      "[TMP_BASE]/git_installer_tmp_1/git-installer.exe"
+      "[TMP_BASE]/git_installer_tmp_2/git-installer.exe"
     ],
     "infra_step": true,
     "name": "gsutil fetch 32-bit git installer (v1.2.3)"
@@ -298,7 +715,7 @@
       "cipd",
       "create",
       "-in",
-      "[TMP_BASE]/git_installer_tmp_1",
+      "[TMP_BASE]/git_installer_tmp_2",
       "-name",
       "infra/depot_tools/git_installer/windows-386",
       "-service-account-json",
@@ -315,10 +732,10 @@
       "python",
       "-u",
       "RECIPE_MODULE[recipe_engine::shutil]/resources/rmtree.py",
-      "[TMP_BASE]/git_installer_tmp_1"
+      "[TMP_BASE]/git_installer_tmp_2"
     ],
     "infra_step": true,
-    "name": "rmtree [TMP_BASE]/git_installer_tmp_1"
+    "name": "rmtree [TMP_BASE]/git_installer_tmp_2"
   },
   {
     "cmd": [
@@ -330,7 +747,7 @@
       "----",
       "cp",
       "gs://chrome-infra/PortableGit-2.2.3-64-bit.7z.exe",
-      "[TMP_BASE]/git_installer_tmp_2/git-installer.exe"
+      "[TMP_BASE]/git_installer_tmp_3/git-installer.exe"
     ],
     "infra_step": true,
     "name": "gsutil fetch 64-bit git installer (v2.2.3)"
@@ -340,7 +757,7 @@
       "cipd",
       "create",
       "-in",
-      "[TMP_BASE]/git_installer_tmp_2",
+      "[TMP_BASE]/git_installer_tmp_3",
       "-name",
       "infra/depot_tools/git_installer/windows-amd64",
       "-service-account-json",
@@ -362,7 +779,7 @@
       "----",
       "cp",
       "gs://chrome-infra/PortableGit-2.2.3-32-bit.7z.exe",
-      "[TMP_BASE]/git_installer_tmp_2/git-installer.exe"
+      "[TMP_BASE]/git_installer_tmp_3/git-installer.exe"
     ],
     "infra_step": true,
     "name": "gsutil fetch 32-bit git installer (v2.2.3)"
@@ -372,7 +789,7 @@
       "cipd",
       "create",
       "-in",
-      "[TMP_BASE]/git_installer_tmp_2",
+      "[TMP_BASE]/git_installer_tmp_3",
       "-name",
       "infra/depot_tools/git_installer/windows-386",
       "-service-account-json",
@@ -389,10 +806,10 @@
       "python",
       "-u",
       "RECIPE_MODULE[recipe_engine::shutil]/resources/rmtree.py",
-      "[TMP_BASE]/git_installer_tmp_2"
+      "[TMP_BASE]/git_installer_tmp_3"
     ],
     "infra_step": true,
-    "name": "rmtree [TMP_BASE]/git_installer_tmp_2"
+    "name": "rmtree [TMP_BASE]/git_installer_tmp_3"
   },
   {
     "name": "$result",
