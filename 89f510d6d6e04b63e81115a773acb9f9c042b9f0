@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "affd6af5_2ede4b71",
+        "filename": "recipes/recipes/wpt_export.expected/wpt-export.json",
+        "patchSetId": 1
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2017-06-30T15:51:05Z",
+      "side": 0,
+      "message": "Should be updated in latest patchset.",
+      "parentUuid": "6ae62147_e905c028",
+      "revId": "89f510d6d6e04b63e81115a773acb9f9c042b9f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9896545f_d93e7e96",
         "filename": "recipes/recipes/wpt_export.py",
         "patchSetId": 1
@@ -69,6 +87,24 @@
       "revId": "89f510d6d6e04b63e81115a773acb9f9c042b9f0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "123bea01_4738751e",
+        "filename": "recipes/recipes/wpt_export.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2017-06-30T15:51:05Z",
+      "side": 0,
+      "message": "I\u0027m not sure -- to be safe, it\u0027s probably better to just keep it as it is :-)",
+      "parentUuid": "3d31afa8_7386c16d",
+      "revId": "89f510d6d6e04b63e81115a773acb9f9c042b9f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
