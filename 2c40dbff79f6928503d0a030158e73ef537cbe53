@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "80e7212c_0a668e55",
+        "filename": "appengine/findit/waterfall/analyze_build_failure_pipeline.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-06-30T23:44:29Z",
+      "side": 1,
+      "message": "Can we distinguish at this point whether the heuristic or the tryjob part were aborted?",
+      "revId": "2c40dbff79f6928503d0a030158e73ef537cbe53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
