@@ -5,24 +5,150 @@ import (
 	"html/template"
 	"net/http"
 	"net/url"
+	"strconv"
 
 	"infra/monitoring/client"
 	"infra/monitoring/messages"
 
 	"github.com/aryann/difflib"
+	"github.com/luci/gae/service/datastore"
 	"github.com/luci/gae/service/urlfetch"
-	"github.com/luci/luci-go/common/logging"
+	"github.com/luci/luci-go/common/tsmon/field"
+	"github.com/luci/luci-go/common/tsmon/metric"
 	"github.com/luci/luci-go/server/auth"
 	"github.com/luci/luci-go/server/router"
 
+	"bytes"
+	"compress/zlib"
 	"encoding/json"
+	"github.com/luci/gae/service/info"
+	"github.com/luci/luci-go/common/logging"
+	"regexp"
 )
 
-// LogDiffHandler will write log diff JSON as an API
-func LogDiffHandler(ctx *router.Context) {
-	c, w, _ := ctx.Context, ctx.Writer, ctx.Params
-	masURL, _ := url.Parse("chromium.webkit")
+const (
+	productionAnalyticsID = "UA-55762617-1"
+)
+
+var (
+	timestampRE = regexp.MustCompile("\\[[0-9]:[0-9][0-9]:[0-9][0-9]\\]")
+	diffSize    = metric.NewInt("sheriff_o_matic/analyzer/diff_size", "diff size over time", nil, field.String("diffsize"))
+)
+
+// LogDiff is the entity that will be stored in datastore.
+type LogDiff struct {
+	// Diffs is the log diff object that will be used to construct the logdiff page.
+	Diffs []byte `gae:",noindex"`
+	// Master is the master name of these logs.
+	Master string
+	// Builder is the builder name of these logs.
+	Builder string
+	// BuildNum1 is the build number of the first log to be diffed.
+	BuildNum1 int64
+	// BuildNum2 is the build number of the second log to be diffed.
+	BuildNum2 int64
+}
+
+// LogDiffJSONHandler will write log diff JSON as an API.
+func LogDiffJSONHandler(ctx *router.Context) {
+	c, w, p := ctx.Context, ctx.Writer, ctx.Params
+	master := p.ByName("master")
+	builder := p.ByName("builder")
+	lo1, err := strconv.Atoi(p.ByName("buildNum1"))
+	if err != nil {
+		errStatus(c, w, http.StatusInternalServerError, fmt.Sprintf("error converting string to integer: %v", err))
+		return
+	}
+	lo2, err := strconv.Atoi(p.ByName("buildNum2"))
+	if err != nil {
+		errStatus(c, w, http.StatusInternalServerError, fmt.Sprintf("error converting string to integer: %v", err))
+		return
+	}
+	buildNum1 := int64(lo1)
+	buildNum2 := int64(lo2)
+	var diffs []*LogDiff
+	q := datastore.NewQuery("LogDiff")
+	q = q.Limit(1)
+	q = q.Eq("Master", master).Eq("Builder", builder).Eq("BuildNum1", buildNum1).Eq("BuildNum2", buildNum2)
+	err = datastore.GetAll(c, q, &diffs)
+	if err != nil {
+		errStatus(c, w, http.StatusInternalServerError, fmt.Sprintf("error retrieving diffs from datastore: %v", err))
+		return
+	}
+
+	data := diffs[0].Diffs
+	buffer := bytes.NewBuffer(data)
+	reader, err := zlib.NewReader(buffer)
+	tmp := new(bytes.Buffer)
+	tmp.ReadFrom(reader)
+	if err != nil {
+		errStatus(c, w, http.StatusInternalServerError, fmt.Sprintf("error decompressing logdiff: %v", err))
+		return
+	}
+
+	w.Header().Set("Content-Type", "application/json")
+	w.Write(tmp.Bytes())
+	reader.Close()
+}
+
+// GetLogDiffHandler is showing inline logdiff in a separate page.
+func GetLogDiffHandler(ctx *router.Context) {
+	c, w, p := ctx.Context, ctx.Writer, ctx.Params
+	rawURL := p.ByName("master")
+	builder := p.ByName("builder")
+	lo1, err := strconv.Atoi(p.ByName("buildNum1"))
+	if err != nil {
+		errStatus(c, w, http.StatusInternalServerError, fmt.Sprintf("error converting string to integer: %v", err))
+		return
+	}
+	lo2, err := strconv.Atoi(p.ByName("buildNum2"))
+	if err != nil {
+		errStatus(c, w, http.StatusInternalServerError, fmt.Sprintf("error converting string to integer: %v", err))
+		return
+	}
+	buildNum1 := int64(lo1)
+	buildNum2 := int64(lo2)
+	diffPage := template.Must(template.ParseFiles("./log-index.html"))
+	data := map[string]interface{}{
+		"master":         rawURL,
+		"builder":        builder,
+		"buildNum1":      buildNum1,
+		"buildNum2":      buildNum2,
+		"IsDevAppServer": info.IsDevAppServer(c),
+		"AnalyticsID":    productionAnalyticsID,
+	}
+	err = diffPage.Execute(w, data)
+	if err != nil {
+		errStatus(c, w, http.StatusInternalServerError, fmt.Sprintf("error rendering log-index: %v", err))
+		return
+	}
+}
+
+// LogdiffWorker is performing diff and storing on tasks in logdiff queue.
+func LogdiffWorker(ctx *router.Context) {
+	c, w, r := ctx.Context, ctx.Writer, ctx.Request
+	master := r.FormValue("master")
+	builder := r.FormValue("builder")
+	lastPass := r.FormValue("lastPass")
+	lastFail := r.FormValue("lastFail")
+	masURL, err := url.Parse(master)
+	if err != nil {
+		errStatus(c, w, http.StatusInternalServerError, fmt.Sprintf("error parsing url: %v", err))
+		return
+	}
 	Master := &messages.MasterLocation{URL: *masURL}
+	lo1, err := strconv.Atoi(lastFail)
+	if err != nil {
+		errStatus(c, w, http.StatusInternalServerError, fmt.Sprintf("error converting string to integer: %v", err))
+		return
+	}
+	lo2, err := strconv.Atoi(lastPass)
+	if err != nil {
+		errStatus(c, w, http.StatusInternalServerError, fmt.Sprintf("error converting string to integer: %v", err))
+		return
+	}
+	buildNum1 := int64(lo1)
+	buildNum2 := int64(lo2)
 	reader := client.GetReader(c)
 	if reader == nil {
 		transport, err := auth.GetRPCTransport(c, auth.AsSelf)
@@ -40,26 +166,38 @@ func LogDiffHandler(ctx *router.Context) {
 		memcachingReader := client.NewMemcacheReader(miloReader)
 		c = client.WithReader(c, memcachingReader)
 	}
-	res1, err1 := client.StdioForStep(c, Master, "WebKit Mac10.11 (dbg)", "steps", 9098)
-	res2, err2 := client.StdioForStep(c, Master, "WebKit Mac10.11 (dbg)", "steps", 9099)
+	res1, err1 := client.StdioForStep(c, Master, builder, "steps", buildNum1)
+	res2, err2 := client.StdioForStep(c, Master, builder, "steps", buildNum2)
 	if err1 != nil {
-		logging.Errorf(c, "error getting gatekeeper rules: %v", err1)
+		errStatus(c, w, http.StatusInternalServerError, fmt.Sprintf("error fetching log: %v", err))
+		return
 	}
 	if err2 != nil {
-		logging.Errorf(c, "error getting gatekeeper rules: %v", err2)
+		errStatus(c, w, http.StatusInternalServerError, fmt.Sprintf("error fetching log: %v", err))
+		return
+	}
+
+	for i, line := range res1 {
+		res1[i] = timestampRE.ReplaceAllString(line, "")
+	}
+	for i, line := range res2 {
+		res2[i] = timestampRE.ReplaceAllString(line, "")
 	}
 	diffs := difflib.Diff(res1, res2)
-	data, _ := json.Marshal(diffs)
-	w.Header().Set("Content-Type", "application/json")
-	w.Write(data)
-}
-
-// GetLogDiffHandler is showing inline logdiff in a separate page
-func GetLogDiffHandler(ctx *router.Context) {
-	c, w := ctx.Context, ctx.Writer
-	diffPage := template.Must(template.ParseFiles("./log-index.html"))
-	err := diffPage.Execute(w, nil)
+	diffSize.Set(c, int64(len(diffs)), "diffSize")
+	data, err := json.Marshal(diffs)
 	if err != nil {
-		logging.Errorf(c, "while rendering index: %s", err)
+		errStatus(c, w, http.StatusInternalServerError, fmt.Sprintf("error marshaling JSON for logdiff: %v", err))
+		return
+	}
+
+	var buffer bytes.Buffer
+	writer := zlib.NewWriter(&buffer)
+	writer.Write(data)
+	writer.Close()
+
+	err = datastore.Put(c, &LogDiff{buffer.Bytes(), master, builder, buildNum1, buildNum2})
+	if err != nil {
+		logging.Errorf(c, "error putting data into datastore: %v", err)
 	}
 }
