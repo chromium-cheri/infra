@@ -270,7 +270,8 @@ class _Justification(object):
                     file_path_in_log,
                     score,
                     num_file_name_occurrences,
-                    changed_line_numbers=None):
+                    changed_line_numbers=None,
+                    rule=None):
     """Adds a suspected file change.
 
     Args:
@@ -282,6 +283,7 @@ class _Justification(object):
           name (not including directory part) in the commit.
       changed_line_numbers (list): List of lines which are verified in both
           failure log and git blame.
+      rule: List of string indicating rule of failure edge from ninja output
     """
     if num_file_name_occurrences == 1:
       changed_src_file_path = os.path.basename(changed_src_file_path)
@@ -298,6 +300,10 @@ class _Justification(object):
       else:
         hint = '%s %s (and it was in log)' % (change_action,
                                               changed_src_file_path)
+      if rule and ('CXX' in rule or 'CC' in rule):
+        score = 6
+        hint[-1] = ' '
+        hint += 'and from ninja deps)'
 
     self._hints[hint] += score
     self._score += score
@@ -344,7 +350,7 @@ class _Justification(object):
 
 def _CheckFile(touched_file, file_path_in_log, justification,
                file_name_occurrences, line_numbers, repo_info,
-               suspected_revision):
+               suspected_revision, rule=None):
   """Checks if the given files are related and updates the justification.
 
   Args:
@@ -379,7 +385,7 @@ def _CheckFile(touched_file, file_path_in_log, justification,
     if score:
       justification.AddFileChange(
           'modified', changed_src_file_path, file_path_in_log, score,
-          file_name_occurrences.get(file_name), changed_line_numbers)
+          file_name_occurrences.get(file_name), changed_line_numbers, rule)
 
   if change_type in (ChangeType.ADD, ChangeType.COPY, ChangeType.RENAME):
     changed_src_file_path = touched_file['new_path']
@@ -394,7 +400,8 @@ def _CheckFile(touched_file, file_path_in_log, justification,
     if score:
       justification.AddFileChange('added', changed_src_file_path,
                                   file_path_in_log, score,
-                                  file_name_occurrences.get(file_name))
+                                  file_name_occurrences.get(file_name),
+                                  rule)
 
   if change_type in (ChangeType.DELETE, ChangeType.RENAME):
     changed_src_file_path = touched_file['old_path']
@@ -409,7 +416,8 @@ def _CheckFile(touched_file, file_path_in_log, justification,
     if score:
       justification.AddFileChange('deleted', changed_src_file_path,
                                   file_path_in_log, score,
-                                  file_name_occurrences.get(file_name))
+                                  file_name_occurrences.get(file_name),
+                                  rule)
 
 
 def _StripChromiumRootDirectory(file_path):
@@ -609,7 +617,7 @@ def _CheckFiles(failure_signal, change_log, deps_info):
     for touched_file in change_log['touched_files']:
       _CheckFile(touched_file, file_path_in_log, justification,
                  file_name_occurrences, line_numbers, repo_info,
-                 change_log['revision'])
+                 change_log['revision'], failure_signal.rule)
 
     _CheckFileInDependencyRolls(file_path_in_log, rolls, justification,
                                 line_numbers)
