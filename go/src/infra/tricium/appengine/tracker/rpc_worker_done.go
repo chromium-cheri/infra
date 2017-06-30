@@ -234,7 +234,7 @@ func workerDone(c context.Context, req *admin.WorkerDoneRequest, isolator common
 			if err != nil {
 				return fmt.Errorf("failed to encode ReportResults request: %v", err)
 			}
-			t := tq.NewPOSTTask("/gerrit-reporter/internal/results", nil)
+			t := tq.NewPOSTTask("/gerrit/internal/report-results", nil)
 			t.Payload = b
 			if err = tq.Add(c, common.GerritReporterQueue, t); err != nil {
 				return fmt.Errorf("failed to enqueue reporter results request: %v", err)
@@ -245,7 +245,7 @@ func workerDone(c context.Context, req *admin.WorkerDoneRequest, isolator common
 			if err != nil {
 				return fmt.Errorf("failed to encode ReportCompleted request: %v", err)
 			}
-			t := tq.NewPOSTTask("/gerrit-reporter/internal/completed", nil)
+			t := tq.NewPOSTTask("/gerrit/internal/report-completed", nil)
 			t.Payload = b
 			if err = tq.Add(c, common.GerritReporterQueue, t); err != nil {
 				return fmt.Errorf("failed to enqueue reporter complete request: %v", err)

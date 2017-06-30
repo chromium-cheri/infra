@@ -25,7 +25,7 @@ import (
 )
 
 const (
-	gerritScope = "https://www.googleapis.com/auth/gerritcodereview"
+	scope = "https://www.googleapis.com/auth/gerritcodereview"
 )
 
 // API specifies the Gerrit REST API tuned to the needs of Tricium.
@@ -85,6 +85,9 @@ func (gerritServer) QueryChanges(c context.Context, host, project string, lastTi
 	}
 	req.Header.Set("Content-Type", "application/json")
 	req.Header.Set("Accept", "application/json")
+
+	c, _ = context.WithTimeout(c, 60*time.Second)
+
 	transport, err := auth.GetRPCTransport(c, auth.AsSelf, auth.WithScopes(scope))
 	if err != nil {
 		return changes, false, err
@@ -167,7 +170,7 @@ func (gerritServer) setReview(c context.Context, host, change, revision string, 
 	if err != nil {
 		return fmt.Errorf("failed to marshal ReviewInput: %v", err)
 	}
-	url := fmt.Sprintf("%s/changes/%s/revision/%s/review", host, change, revision)
+	url := fmt.Sprintf("%s/a/changes/%s/revisions/%s/review", host, change, revision)
 	logging.Infof(c, "Using Gerrit Set Review URL: %s", url)
 	req, err := http.NewRequest("POST", url, bytes.NewReader(data))
 	if err != nil {
@@ -175,19 +178,19 @@ func (gerritServer) setReview(c context.Context, host, change, revision string, 
 	}
 	req.Header.Set("Content-Type", "application/json")
 	req.Header.Set("Accept", "application/json")
-	t, err := auth.GetRPCTransport(c, auth.AsSelf, auth.WithScopes(gerritScope))
+	c, _ = context.WithTimeout(c, 60*time.Second)
+	transport, err := auth.GetRPCTransport(c, auth.AsSelf, auth.WithScopes(scope))
 	if err != nil {
-		return fmt.Errorf("failed to create oauth client: %v", err)
-
+		return err
 	}
-	client := &http.Client{Transport: t}
+	client := &http.Client{Transport: transport}
 	resp, err := client.Do(req)
 	if err != nil {
 		return err
 	}
 	defer resp.Body.Close()
 	if resp.StatusCode != http.StatusOK {
-		return fmt.Errorf("failed to connect to Gerrit: %v", err)
+		return fmt.Errorf("failed to connect to Gerrit, code: %d, %v", resp.StatusCode, err)
 	}
 	return nil
 }
