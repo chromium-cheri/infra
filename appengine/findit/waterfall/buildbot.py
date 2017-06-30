@@ -376,7 +376,11 @@ def GetStepLog(master_name,
     else:
       return None
 
-  if log_type.lower() == 'step_metadata':  # pragma: no branch
-    return json.loads(data) if data else None
+  if log_type.lower() != 'stdout':  # pragma: no branch
+    try:
+      return json.loads(data) if data else None
+    except ValueError:
+      logging.error('Failed to json load data for %s. Data is: %s.' % (
+          log_type, data))
 
   return data
