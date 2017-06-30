@@ -1,0 +1,800 @@
+[submodule "src"]
+	path = src
+	url = https://chromium.googlesource.com/chromium/src.git
+	os = all
+[submodule "src-internal"]
+	path = src-internal
+	url = https://chrome-internal.googlesource.com/chrome/src-internal.git
+	os = all
+[submodule "src/third_party/android_tools_internal"]
+	path = src/third_party/android_tools_internal
+	url = https://chrome-internal.googlesource.com/clank/third_party/android_tools.git
+	os = all
+[submodule "src/breakpad/src"]
+	path = src/breakpad/src
+	url = https://chromium.googlesource.com/breakpad/breakpad/src.git
+	os = all
+[submodule "src/buildtools"]
+	path = src/buildtools
+	url = https://chromium.googlesource.com/chromium/buildtools.git
+	os = all
+[submodule "src/chrome/app/theme/default_100_percent/google_chrome"]
+	path = src/chrome/app/theme/default_100_percent/google_chrome
+	url = https://chrome-internal.googlesource.com/chrome/theme/default_100_percent/google_chrome.git
+	os = all
+[submodule "src/chrome/app/theme/default_200_percent/google_chrome"]
+	path = src/chrome/app/theme/default_200_percent/google_chrome
+	url = https://chrome-internal.googlesource.com/chrome/theme/default_200_percent/google_chrome.git
+	os = all
+[submodule "src/chrome/app/theme/google_chrome"]
+	path = src/chrome/app/theme/google_chrome
+	url = https://chrome-internal.googlesource.com/chrome/theme/google_chrome.git
+	os = all
+[submodule "src/chrome/browser/autofill/internal"]
+	path = src/chrome/browser/autofill/internal
+	url = https://chrome-internal.googlesource.com/chrome/autofill.git
+	os = all
+[submodule "src/chrome/browser/google/linkdoctor_internal"]
+	path = src/chrome/browser/google/linkdoctor_internal
+	url = https://chrome-internal.googlesource.com/chrome/linkdoctor.git
+	os = all
+[submodule "src/chrome/browser/internal"]
+	path = src/chrome/browser/internal
+	url = https://chrome-internal.googlesource.com/chrome/browser_internal.git
+	os = all
+[submodule "src/chrome/browser/resources/chromeos/quickoffice"]
+	path = src/chrome/browser/resources/chromeos/quickoffice
+	url = https://chrome-internal.googlesource.com/quickoffice/crx.git
+	os = unix
+[submodule "src/chrome/browser/resources/media_router_internal"]
+	path = src/chrome/browser/resources/media_router_internal
+	url = https://chrome-internal.googlesource.com/cloudview-team/media-router.git
+	os = all
+[submodule "src/chrome/browser/resources/settings_internal"]
+	path = src/chrome/browser/resources/settings_internal
+	url = https://chrome-internal.googlesource.com/chrome/browser/resources/settings_internal.git
+	os = all
+[submodule "src/chrome/browser/spellchecker/internal"]
+	path = src/chrome/browser/spellchecker/internal
+	url = https://chrome-internal.googlesource.com/chrome/spellchecker/internal.git
+	os = all
+[submodule "src/chrome/installer/mac/internal"]
+	path = src/chrome/installer/mac/internal
+	url = https://chrome-internal.googlesource.com/chrome/installer/mac/internal.git
+	os = all
+[submodule "src/chrome/installer/mac/third_party/xz/xz"]
+	path = src/chrome/installer/mac/third_party/xz/xz
+	url = https://chromium.googlesource.com/chromium/deps/xz.git
+	os = mac
+[submodule "src/chrome/test/data/firefox3_profile/searchplugins"]
+	path = src/chrome/test/data/firefox3_profile/searchplugins
+	url = https://chrome-internal.googlesource.com/chrome/data/osdd/firefox3_profile_searchplugins.git
+	os = all
+[submodule "src/chrome/test/data/firefox3_searchplugins"]
+	path = src/chrome/test/data/firefox3_searchplugins
+	url = https://chrome-internal.googlesource.com/chrome/data/osdd/firefox3_searchplugins.git
+	os = all
+[submodule "src/chrome/test/data/gpu/vt"]
+	path = src/chrome/test/data/gpu/vt
+	url = https://chrome-internal.googlesource.com/chrome/data/vectortown_endurance/vectortownstatic-20121022.git
+	os = all
+[submodule "src/chrome/test/data/osdd"]
+	path = src/chrome/test/data/osdd
+	url = https://chrome-internal.googlesource.com/chrome/data/osdd/chrome.git
+	os = all
+[submodule "src/chrome/test/data/pdf_private"]
+	path = src/chrome/test/data/pdf_private
+	url = https://chrome-internal.googlesource.com/chrome/data/pdf_private.git
+	os = all
+[submodule "src/chrome/test/data/perf/canvas_bench"]
+	path = src/chrome/test/data/perf/canvas_bench
+	url = https://chromium.googlesource.com/chromium/canvas_bench.git
+	os = all
+[submodule "src/chrome/test/data/perf/frame_rate/content"]
+	path = src/chrome/test/data/perf/frame_rate/content
+	url = https://chromium.googlesource.com/chromium/frame_rate/content.git
+	os = all
+[submodule "src/chrome/test/data/perf/frame_rate/private"]
+	path = src/chrome/test/data/perf/frame_rate/private
+	url = https://chrome-internal.googlesource.com/chrome/data/frame_rate_tests.git
+	os = all
+[submodule "src/chrome/test/data/perf/private"]
+	path = src/chrome/test/data/perf/private
+	url = https://chrome-internal.googlesource.com/chrome/data/perf_tests.git
+	os = all
+[submodule "src/chrome/test/media_router/internal"]
+	path = src/chrome/test/media_router/internal
+	url = https://chrome-internal.googlesource.com/chrome/test/media_router/internal.git
+	os = all
+[submodule "src/chrome/tools/memory"]
+	path = src/chrome/tools/memory
+	url = https://chrome-internal.googlesource.com/chrome/tools/memory.git
+	os = win
+[submodule "src/components/ntp_tiles/resources/internal"]
+	path = src/components/ntp_tiles/resources/internal
+	url = https://chrome-internal.googlesource.com/chrome/components/ntp_tiles/resources.git
+	os = all
+[submodule "src/components/resources/default_100_percent/google_chrome"]
+	path = src/components/resources/default_100_percent/google_chrome
+	url = https://chrome-internal.googlesource.com/chrome/components/default_100_percent/google_chrome.git
+	os = all
+[submodule "src/components/resources/default_200_percent/google_chrome"]
+	path = src/components/resources/default_200_percent/google_chrome
+	url = https://chrome-internal.googlesource.com/chrome/components/default_200_percent/google_chrome.git
+	os = all
+[submodule "src/content/test/data/plugin"]
+	path = src/content/test/data/plugin
+	url = https://chrome-internal.googlesource.com/chrome/data/chrome_plugin_tests.git
+	os = all
+[submodule "src/data/autodiscovery"]
+	path = src/data/autodiscovery
+	url = https://chrome-internal.googlesource.com/chrome/data/autodiscovery.git
+	os = all
+[submodule "src/data/dom_perf"]
+	path = src/data/dom_perf
+	url = https://chrome-internal.googlesource.com/chrome/data/dom_perf.git
+	os = all
+[submodule "src/data/mach_ports"]
+	path = src/data/mach_ports
+	url = https://chrome-internal.googlesource.com/chrome/data/mach_ports.git
+	os = all
+[submodule "src/data/memory_test"]
+	path = src/data/memory_test
+	url = https://chrome-internal.googlesource.com/chrome/data/memory_test.git
+	os = all
+[submodule "src/data/mozilla_js_tests"]
+	path = src/data/mozilla_js_tests
+	url = https://chrome-internal.googlesource.com/chrome/data/mozilla_js_tests.git
+	os = all
+[submodule "src/data/page_cycler"]
+	path = src/data/page_cycler
+	url = https://chrome-internal.googlesource.com/chrome/data/page_cycler.git
+	os = all
+[submodule "src/data/selenium_core"]
+	path = src/data/selenium_core
+	url = https://chrome-internal.googlesource.com/chrome/data/selenium_core.git
+	os = all
+[submodule "src/data/tab_switching"]
+	path = src/data/tab_switching
+	url = https://chrome-internal.googlesource.com/chrome/data/tab_switching.git
+	os = all
+[submodule "src/google_apis/internal"]
+	path = src/google_apis/internal
+	url = https://chrome-internal.googlesource.com/chrome/google_apis/internal.git
+	os = all
+[submodule "src/internal_gyp"]
+	path = src/internal_gyp
+	url = https://chrome-internal.googlesource.com/chrome/gypi.git
+	os = all
+[submodule "src/ios/third_party/earl_grey/src"]
+	path = src/ios/third_party/earl_grey/src
+	url = https://chromium.googlesource.com/external/github.com/google/EarlGrey.git
+	os = ios
+[submodule "src/ios/third_party/fishhook/src"]
+	path = src/ios/third_party/fishhook/src
+	url = https://chromium.googlesource.com/external/github.com/facebook/fishhook.git
+	os = ios
+[submodule "src/ios/third_party/gcdwebserver/src"]
+	path = src/ios/third_party/gcdwebserver/src
+	url = https://chromium.googlesource.com/external/github.com/swisspol/GCDWebServer.git
+	os = ios
+[submodule "src/ios/third_party/material_components_ios/src"]
+	path = src/ios/third_party/material_components_ios/src
+	url = https://chromium.googlesource.com/external/github.com/material-components/material-components-ios.git
+	os = ios
+[submodule "src/ios/third_party/material_font_disk_loader_ios/src"]
+	path = src/ios/third_party/material_font_disk_loader_ios/src
+	url = https://chromium.googlesource.com/external/github.com/material-foundation/material-font-disk-loader-ios.git
+	os = ios
+[submodule "src/ios/third_party/material_roboto_font_loader_ios/src"]
+	path = src/ios/third_party/material_roboto_font_loader_ios/src
+	url = https://chromium.googlesource.com/external/github.com/material-foundation/material-roboto-font-loader-ios.git
+	os = ios
+[submodule "src/ios/third_party/material_sprited_animation_view_ios/src"]
+	path = src/ios/third_party/material_sprited_animation_view_ios/src
+	url = https://chromium.googlesource.com/external/github.com/material-foundation/material-sprited-animation-view-ios.git
+	os = ios
+[submodule "src/ios/third_party/material_text_accessibility_ios/src"]
+	path = src/ios/third_party/material_text_accessibility_ios/src
+	url = https://chromium.googlesource.com/external/github.com/material-foundation/material-text-accessibility-ios.git
+	os = ios
+[submodule "src/ios/third_party/ochamcrest/src"]
+	path = src/ios/third_party/ochamcrest/src
+	url = https://chromium.googlesource.com/external/github.com/hamcrest/OCHamcrest.git
+	os = ios
+[submodule "src/media/cdm/api"]
+	path = src/media/cdm/api
+	url = https://chromium.googlesource.com/chromium/cdm.git
+	os = all
+[submodule "src/native_client"]
+	path = src/native_client
+	url = https://chromium.googlesource.com/native_client/src/native_client.git
+	os = all
+[submodule "src/remoting/android/internal"]
+	path = src/remoting/android/internal
+	url = https://chrome-internal.googlesource.com/chrome/remoting/android/internal.git
+	os = android
+[submodule "src/remoting/host/installer/linux/internal"]
+	path = src/remoting/host/installer/linux/internal
+	url = https://chrome-internal.googlesource.com/chrome/remoting/host/installer/linux/internal.git
+	os = unix
+[submodule "src/remoting/internal"]
+	path = src/remoting/internal
+	url = https://chrome-internal.googlesource.com/chrome/app-streaming.git
+	os = all
+[submodule "src/remoting/test/internal"]
+	path = src/remoting/test/internal
+	url = https://chrome-internal.googlesource.com/chrome/remoting/test/internal.git
+	os = all
+[submodule "src/remoting/tools/internal"]
+	path = src/remoting/tools/internal
+	url = https://chrome-internal.googlesource.com/chrome/remoting/tools/internal.git
+	os = all
+[submodule "src/remoting/webapp/app_remoting/internal"]
+	path = src/remoting/webapp/app_remoting/internal
+	url = https://chrome-internal.googlesource.com/chrome/remoting/webapp/app_remoting/internal.git
+	os = all
+[submodule "src/sdch/open-vcdiff"]
+	path = src/sdch/open-vcdiff
+	url = https://chromium.googlesource.com/external/github.com/google/open-vcdiff.git
+	os = all
+[submodule "src/skia/tools/clusterfuzz-data"]
+	path = src/skia/tools/clusterfuzz-data
+	url = https://chrome-internal.googlesource.com/chrome/tools/clusterfuzz-data.git
+	os = all
+[submodule "src/third_party/SPIRV-Tools/src"]
+	path = src/third_party/SPIRV-Tools/src
+	url = https://chromium.googlesource.com/external/github.com/KhronosGroup/SPIRV-Tools.git
+	os = all
+[submodule "src/third_party/WebKit/Source/devtools/devtools-node-modules"]
+	path = src/third_party/WebKit/Source/devtools/devtools-node-modules
+	url = https://chromium.googlesource.com/external/github.com/ChromeDevTools/devtools-node-modules
+	os = unix
+[submodule "src/third_party/adobe/flash/binaries/ppapi/linux"]
+	path = src/third_party/adobe/flash/binaries/ppapi/linux
+	url = https://chrome-internal.googlesource.com/chrome/deps/adobe/flash/binaries/ppapi/linux.git
+	os = unix
+[submodule "src/third_party/adobe/flash/binaries/ppapi/linux_x64"]
+	path = src/third_party/adobe/flash/binaries/ppapi/linux_x64
+	url = https://chrome-internal.googlesource.com/chrome/deps/adobe/flash/binaries/ppapi/linux_x64.git
+	os = unix
+[submodule "src/third_party/adobe/flash/binaries/ppapi/mac_64"]
+	path = src/third_party/adobe/flash/binaries/ppapi/mac_64
+	url = https://chrome-internal.googlesource.com/chrome/deps/adobe/flash/binaries/ppapi/mac_64.git
+	os = mac
+[submodule "src/third_party/adobe/flash/binaries/ppapi/win"]
+	path = src/third_party/adobe/flash/binaries/ppapi/win
+	url = https://chrome-internal.googlesource.com/chrome/deps/adobe/flash/binaries/ppapi/win.git
+	os = win
+[submodule "src/third_party/adobe/flash/binaries/ppapi/win_x64"]
+	path = src/third_party/adobe/flash/binaries/ppapi/win_x64
+	url = https://chrome-internal.googlesource.com/chrome/deps/adobe/flash/binaries/ppapi/win_x64.git
+	os = win
+[submodule "src/third_party/adobe/flash/symbols/ppapi/linux"]
+	path = src/third_party/adobe/flash/symbols/ppapi/linux
+	url = https://chrome-internal.googlesource.com/chrome/deps/adobe/flash/symbols/ppapi/linux.git
+	os = unix
+[submodule "src/third_party/adobe/flash/symbols/ppapi/linux_x64"]
+	path = src/third_party/adobe/flash/symbols/ppapi/linux_x64
+	url = https://chrome-internal.googlesource.com/chrome/deps/adobe/flash/symbols/ppapi/linux_x64.git
+	os = unix
+[submodule "src/third_party/adobe/flash/symbols/ppapi/mac_64"]
+	path = src/third_party/adobe/flash/symbols/ppapi/mac_64
+	url = https://chrome-internal.googlesource.com/chrome/deps/adobe/flash/symbols/ppapi/mac_64.git
+	os = mac
+[submodule "src/third_party/adobe/flash/symbols/ppapi/win"]
+	path = src/third_party/adobe/flash/symbols/ppapi/win
+	url = https://chrome-internal.googlesource.com/chrome/deps/adobe/flash/symbols/ppapi/win.git
+	os = win
+[submodule "src/third_party/adobe/flash/symbols/ppapi/win_x64"]
+	path = src/third_party/adobe/flash/symbols/ppapi/win_x64
+	url = https://chrome-internal.googlesource.com/chrome/deps/adobe/flash/symbols/ppapi/win_x64.git
+	os = win
+[submodule "src/third_party/amd"]
+	path = src/third_party/amd
+	url = https://chrome-internal.googlesource.com/chrome/deps/amd.git
+	os = win
+[submodule "src/third_party/android_protobuf/src"]
+	path = src/third_party/android_protobuf/src
+	url = https://chromium.googlesource.com/external/android_protobuf.git
+	os = android
+[submodule "src/third_party/android_tools"]
+	path = src/third_party/android_tools
+	url = https://chromium.googlesource.com/android_tools.git
+	os = android
+[submodule "src/third_party/angle"]
+	path = src/third_party/angle
+	url = https://chromium.googlesource.com/angle/angle.git
+	os = all
+[submodule "src/third_party/apache-portable-runtime/src"]
+	path = src/third_party/apache-portable-runtime/src
+	url = https://chromium.googlesource.com/external/apache-portable-runtime.git
+	os = android
+[submodule "src/third_party/bidichecker"]
+	path = src/third_party/bidichecker
+	url = https://chromium.googlesource.com/external/bidichecker/lib.git
+	os = all
+[submodule "src/third_party/bison"]
+	path = src/third_party/bison
+	url = https://chromium.googlesource.com/chromium/deps/bison.git
+	os = win
+[submodule "src/third_party/boringssl/src"]
+	path = src/third_party/boringssl/src
+	url = https://boringssl.googlesource.com/boringssl.git
+	os = all
+[submodule "src/third_party/catapult"]
+	path = src/third_party/catapult
+	url = https://chromium.googlesource.com/external/github.com/catapult-project/catapult.git
+	os = all
+[submodule "src/third_party/ced/src"]
+	path = src/third_party/ced/src
+	url = https://chromium.googlesource.com/external/github.com/google/compact_enc_det.git
+	os = all
+[submodule "src/third_party/chromite"]
+	path = src/third_party/chromite
+	url = https://chromium.googlesource.com/chromiumos/chromite.git
+	os = unix
+[submodule "src/third_party/cld_2/src"]
+	path = src/third_party/cld_2/src
+	url = https://chromium.googlesource.com/external/github.com/CLD2Owners/cld2.git
+	os = all
+[submodule "src/third_party/cld_3/src"]
+	path = src/third_party/cld_3/src
+	url = https://chromium.googlesource.com/external/github.com/google/cld_3.git
+	os = all
+[submodule "src/third_party/colorama/src"]
+	path = src/third_party/colorama/src
+	url = https://chromium.googlesource.com/external/colorama.git
+	os = all
+[submodule "src/third_party/cros_system_api"]
+	path = src/third_party/cros_system_api
+	url = https://chromium.googlesource.com/chromiumos/platform/system_api.git
+	os = unix
+[submodule "src/third_party/custom_tabs_client/src"]
+	path = src/third_party/custom_tabs_client/src
+	url = https://chromium.googlesource.com/external/github.com/GoogleChrome/custom-tabs-client.git
+	os = android
+[submodule "src/third_party/cygwin"]
+	path = src/third_party/cygwin
+	url = https://chromium.googlesource.com/chromium/deps/cygwin.git
+	os = win
+[submodule "src/third_party/depot_tools"]
+	path = src/third_party/depot_tools
+	url = https://chromium.googlesource.com/chromium/tools/depot_tools.git
+	os = all
+[submodule "src/third_party/directxsdk"]
+	path = src/third_party/directxsdk
+	url = https://chrome-internal.googlesource.com/chrome/deps/directxsdk.git
+	os = win
+[submodule "src/third_party/dom_distiller_js/dist"]
+	path = src/third_party/dom_distiller_js/dist
+	url = https://chromium.googlesource.com/external/github.com/chromium/dom-distiller-dist.git
+	os = all
+[submodule "src/third_party/elfutils/src"]
+	path = src/third_party/elfutils/src
+	url = https://chromium.googlesource.com/external/elfutils.git
+	os = android
+[submodule "src/third_party/errorprone/lib"]
+	path = src/third_party/errorprone/lib
+	url = https://chromium.googlesource.com/chromium/third_party/errorprone.git
+	os = android
+[submodule "src/third_party/ffmpeg"]
+	path = src/third_party/ffmpeg
+	url = https://chromium.googlesource.com/chromium/third_party/ffmpeg.git
+	os = all
+[submodule "src/third_party/findbugs"]
+	path = src/third_party/findbugs
+	url = https://chromium.googlesource.com/chromium/deps/findbugs.git
+	os = android
+[submodule "src/third_party/flac"]
+	path = src/third_party/flac
+	url = https://chromium.googlesource.com/chromium/deps/flac.git
+	os = all
+[submodule "src/third_party/flatbuffers/src"]
+	path = src/third_party/flatbuffers/src
+	url = https://chromium.googlesource.com/external/github.com/google/flatbuffers.git
+	os = all
+[submodule "src/third_party/fontconfig/src"]
+	path = src/third_party/fontconfig/src
+	url = https://chromium.googlesource.com/external/fontconfig.git
+	os = unix
+[submodule "src/third_party/freetype/src"]
+	path = src/third_party/freetype/src
+	url = https://chromium.googlesource.com/chromium/src/third_party/freetype2.git
+	os = all
+[submodule "src/third_party/gestures/gestures"]
+	path = src/third_party/gestures/gestures
+	url = https://chromium.googlesource.com/chromiumos/platform/gestures.git
+	os = unix
+[submodule "src/third_party/gles2_conform"]
+	path = src/third_party/gles2_conform
+	url = https://chrome-internal.googlesource.com/chrome/deps/gles2_conform.git
+	os = all
+[submodule "src/third_party/glslang/src"]
+	path = src/third_party/glslang/src
+	url = https://chromium.googlesource.com/external/github.com/google/glslang.git
+	os = all
+[submodule "src/third_party/gnu_binutils"]
+	path = src/third_party/gnu_binutils
+	url = https://chromium.googlesource.com/native_client/deps/third_party/gnu_binutils.git
+	os = win
+[submodule "src/third_party/google_toolbox_for_mac/src"]
+	path = src/third_party/google_toolbox_for_mac/src
+	url = https://chromium.googlesource.com/external/github.com/google/google-toolbox-for-mac.git
+	os = mac,ios
+[submodule "src/third_party/googlemac"]
+	path = src/third_party/googlemac
+	url = https://chrome-internal.googlesource.com/chrome/deps/googlemac.git
+	os = mac
+[submodule "src/third_party/googletest/src"]
+	path = src/third_party/googletest/src
+	url = https://chromium.googlesource.com/external/github.com/google/googletest.git
+	os = all
+[submodule "src/third_party/gperf"]
+	path = src/third_party/gperf
+	url = https://chromium.googlesource.com/chromium/deps/gperf.git
+	os = win
+[submodule "src/third_party/gvr-android-sdk/src"]
+	path = src/third_party/gvr-android-sdk/src
+	url = https://chromium.googlesource.com/external/github.com/googlevr/gvr-android-sdk.git
+	os = android
+[submodule "src/third_party/hunspell_dictionaries"]
+	path = src/third_party/hunspell_dictionaries
+	url = https://chromium.googlesource.com/chromium/deps/hunspell_dictionaries.git
+	os = all
+[submodule "src/third_party/icu"]
+	path = src/third_party/icu
+	url = https://chromium.googlesource.com/chromium/deps/icu.git
+	os = all
+[submodule "src/third_party/jsoncpp/source"]
+	path = src/third_party/jsoncpp/source
+	url = https://chromium.googlesource.com/external/github.com/open-source-parsers/jsoncpp.git
+	os = all
+[submodule "src/third_party/jsr-305/src"]
+	path = src/third_party/jsr-305/src
+	url = https://chromium.googlesource.com/external/jsr-305.git
+	os = android
+[submodule "src/third_party/junit/src"]
+	path = src/third_party/junit/src
+	url = https://chromium.googlesource.com/external/junit.git
+	os = android
+[submodule "src/third_party/khronos_glcts"]
+	path = src/third_party/khronos_glcts
+	url = https://chrome-internal.googlesource.com/chrome/deps/khronos_glcts.git
+	os = all
+[submodule "src/third_party/leakcanary/src"]
+	path = src/third_party/leakcanary/src
+	url = https://chromium.googlesource.com/external/github.com/square/leakcanary.git
+	os = android
+[submodule "src/third_party/leveldatabase/src"]
+	path = src/third_party/leveldatabase/src
+	url = https://chromium.googlesource.com/external/leveldb.git
+	os = all
+[submodule "src/third_party/libFuzzer/src"]
+	path = src/third_party/libFuzzer/src
+	url = https://chromium.googlesource.com/chromium/llvm-project/llvm/lib/Fuzzer.git
+	os = all
+[submodule "src/third_party/libaddressinput/src"]
+	path = src/third_party/libaddressinput/src
+	url = https://chromium.googlesource.com/external/libaddressinput.git
+	os = all
+[submodule "src/third_party/libdrm/src"]
+	path = src/third_party/libdrm/src
+	url = https://chromium.googlesource.com/chromiumos/third_party/libdrm.git
+	os = unix
+[submodule "src/third_party/libevdev/src"]
+	path = src/third_party/libevdev/src
+	url = https://chromium.googlesource.com/chromiumos/platform/libevdev.git
+	os = unix
+[submodule "src/third_party/libjpeg_turbo"]
+	path = src/third_party/libjpeg_turbo
+	url = https://chromium.googlesource.com/chromium/deps/libjpeg_turbo.git
+	os = all
+[submodule "src/third_party/liblouis/src"]
+	path = src/third_party/liblouis/src
+	url = https://chromium.googlesource.com/external/liblouis-github.git
+	os = unix
+[submodule "src/third_party/libphonenumber/dist"]
+	path = src/third_party/libphonenumber/dist
+	url = https://chromium.googlesource.com/external/libphonenumber.git
+	os = all
+[submodule "src/third_party/libprotobuf-mutator/src"]
+	path = src/third_party/libprotobuf-mutator/src
+	url = https://chromium.googlesource.com/external/github.com/google/libprotobuf-mutator.git
+	os = all
+[submodule "src/third_party/libsrtp"]
+	path = src/third_party/libsrtp
+	url = https://chromium.googlesource.com/chromium/deps/libsrtp.git
+	os = all
+[submodule "src/third_party/libsync/src"]
+	path = src/third_party/libsync/src
+	url = https://chromium.googlesource.com/aosp/platform/system/core/libsync.git
+	os = unix
+[submodule "src/third_party/libvpx/source/libvpx"]
+	path = src/third_party/libvpx/source/libvpx
+	url = https://chromium.googlesource.com/webm/libvpx.git
+	os = all
+[submodule "src/third_party/libwebm/source"]
+	path = src/third_party/libwebm/source
+	url = https://chromium.googlesource.com/webm/libwebm.git
+	os = all
+[submodule "src/third_party/libyuv"]
+	path = src/third_party/libyuv
+	url = https://chromium.googlesource.com/libyuv/libyuv.git
+	os = all
+[submodule "src/third_party/lighttpd"]
+	path = src/third_party/lighttpd
+	url = https://chromium.googlesource.com/chromium/deps/lighttpd.git
+	os = win,mac
+[submodule "src/third_party/lss"]
+	path = src/third_party/lss
+	url = https://chromium.googlesource.com/linux-syscall-support.git
+	os = unix,android
+[submodule "src/third_party/material_design_icons/src"]
+	path = src/third_party/material_design_icons/src
+	url = https://chromium.googlesource.com/external/github.com/google/material-design-icons.git
+	os = ios
+[submodule "src/third_party/mesa/src"]
+	path = src/third_party/mesa/src
+	url = https://chromium.googlesource.com/chromium/deps/mesa.git
+	os = all
+[submodule "src/third_party/mingw-w64/mingw/bin"]
+	path = src/third_party/mingw-w64/mingw/bin
+	url = https://chromium.googlesource.com/native_client/deps/third_party/mingw-w64/mingw/bin.git
+	os = win
+[submodule "src/third_party/minigbm/src"]
+	path = src/third_party/minigbm/src
+	url = https://chromium.googlesource.com/chromiumos/platform/minigbm.git
+	os = unix
+[submodule "src/third_party/minizip/src"]
+	path = src/third_party/minizip/src
+	url = https://chromium.googlesource.com/external/github.com/nmoinvaz/minizip
+	os = unix
+[submodule "src/third_party/mockito/src"]
+	path = src/third_party/mockito/src
+	url = https://chromium.googlesource.com/external/mockito/mockito.git
+	os = android
+[submodule "src/third_party/nacl_sdk_binaries"]
+	path = src/third_party/nacl_sdk_binaries
+	url = https://chromium.googlesource.com/chromium/deps/nacl_sdk_binaries.git
+	os = win
+[submodule "src/third_party/netty-tcnative/src"]
+	path = src/third_party/netty-tcnative/src
+	url = https://chromium.googlesource.com/external/netty-tcnative.git
+	os = android
+[submodule "src/third_party/netty4/src"]
+	path = src/third_party/netty4/src
+	url = https://chromium.googlesource.com/external/netty4.git
+	os = android
+[submodule "src/third_party/openh264/src"]
+	path = src/third_party/openh264/src
+	url = https://chromium.googlesource.com/external/github.com/cisco/openh264
+	os = all
+[submodule "src/third_party/openmax_dl"]
+	path = src/third_party/openmax_dl
+	url = https://chromium.googlesource.com/external/webrtc/deps/third_party/openmax.git
+	os = all
+[submodule "src/third_party/pdfium"]
+	path = src/third_party/pdfium
+	url = https://pdfium.googlesource.com/pdfium.git
+	os = all
+[submodule "src/third_party/pefile"]
+	path = src/third_party/pefile
+	url = https://chromium.googlesource.com/external/pefile.git
+	os = win
+[submodule "src/third_party/perl"]
+	path = src/third_party/perl
+	url = https://chromium.googlesource.com/chromium/deps/perl.git
+	os = win
+[submodule "src/third_party/psyco_win32"]
+	path = src/third_party/psyco_win32
+	url = https://chromium.googlesource.com/chromium/deps/psyco_win32.git
+	os = win
+[submodule "src/third_party/pyelftools"]
+	path = src/third_party/pyelftools
+	url = https://chromium.googlesource.com/chromiumos/third_party/pyelftools.git
+	os = unix
+[submodule "src/third_party/pyftpdlib/src"]
+	path = src/third_party/pyftpdlib/src
+	url = https://chromium.googlesource.com/external/pyftpdlib.git
+	os = all
+[submodule "src/third_party/pywebsocket/src"]
+	path = src/third_party/pywebsocket/src
+	url = https://chromium.googlesource.com/external/github.com/google/pywebsocket.git
+	os = all
+[submodule "src/third_party/re2/src"]
+	path = src/third_party/re2/src
+	url = https://chromium.googlesource.com/external/github.com/google/re2.git
+	os = all
+[submodule "src/third_party/requests/src"]
+	path = src/third_party/requests/src
+	url = https://chromium.googlesource.com/external/github.com/kennethreitz/requests.git
+	os = android
+[submodule "src/third_party/robolectric/robolectric"]
+	path = src/third_party/robolectric/robolectric
+	url = https://chromium.googlesource.com/external/robolectric.git
+	os = android
+[submodule "src/third_party/scons-2.0.1"]
+	path = src/third_party/scons-2.0.1
+	url = https://chromium.googlesource.com/native_client/src/third_party/scons-2.0.1.git
+	os = all
+[submodule "src/third_party/sfntly/src"]
+	path = src/third_party/sfntly/src
+	url = https://chromium.googlesource.com/external/github.com/googlei18n/sfntly.git
+	os = all
+[submodule "src/third_party/shaderc/src"]
+	path = src/third_party/shaderc/src
+	url = https://chromium.googlesource.com/external/github.com/google/shaderc.git
+	os = all
+[submodule "src/third_party/skia"]
+	path = src/third_party/skia
+	url = https://skia.googlesource.com/skia.git
+	os = all
+[submodule "src/third_party/smhasher/src"]
+	path = src/third_party/smhasher/src
+	url = https://chromium.googlesource.com/external/smhasher.git
+	os = all
+[submodule "src/third_party/snappy/src"]
+	path = src/third_party/snappy/src
+	url = https://chromium.googlesource.com/external/github.com/google/snappy.git
+	os = all
+[submodule "src/third_party/swiftshader"]
+	path = src/third_party/swiftshader
+	url = https://swiftshader.googlesource.com/SwiftShader.git
+	os = all
+[submodule "src/third_party/ub-uiautomator/lib"]
+	path = src/third_party/ub-uiautomator/lib
+	url = https://chromium.googlesource.com/chromium/third_party/ub-uiautomator.git
+	os = android
+[submodule "src/third_party/usrsctp/usrsctplib"]
+	path = src/third_party/usrsctp/usrsctplib
+	url = https://chromium.googlesource.com/external/github.com/sctplab/usrsctp
+	os = all
+[submodule "src/third_party/visualmetrics/src"]
+	path = src/third_party/visualmetrics/src
+	url = https://chromium.googlesource.com/external/github.com/WPO-Foundation/visualmetrics.git
+	os = all
+[submodule "src/third_party/wayland-protocols/src"]
+	path = src/third_party/wayland-protocols/src
+	url = https://chromium.googlesource.com/external/anongit.freedesktop.org/git/wayland/wayland-protocols.git
+	os = unix
+[submodule "src/third_party/wayland/src"]
+	path = src/third_party/wayland/src
+	url = https://chromium.googlesource.com/external/anongit.freedesktop.org/git/wayland/wayland.git
+	os = unix
+[submodule "src/third_party/wds/src"]
+	path = src/third_party/wds/src
+	url = https://chromium.googlesource.com/external/github.com/01org/wds
+	os = unix
+[submodule "src/third_party/webdriver/pylib"]
+	path = src/third_party/webdriver/pylib
+	url = https://chromium.googlesource.com/external/selenium/py.git
+	os = all
+[submodule "src/third_party/webgl/src"]
+	path = src/third_party/webgl/src
+	url = https://chromium.googlesource.com/external/khronosgroup/webgl.git
+	os = all
+[submodule "src/third_party/webpagereplay"]
+	path = src/third_party/webpagereplay
+	url = https://chromium.googlesource.com/external/github.com/chromium/web-page-replay.git
+	os = all
+[submodule "src/third_party/webrtc"]
+	path = src/third_party/webrtc
+	url = https://chromium.googlesource.com/external/webrtc/trunk/webrtc.git
+	os = all
+[submodule "src/third_party/widevine/cdm/chromeos"]
+	path = src/third_party/widevine/cdm/chromeos
+	url = https://chrome-internal.googlesource.com/chrome/deps/widevine/cdm/chromeos.git
+	os = unix
+[submodule "src/third_party/widevine/cdm/linux"]
+	path = src/third_party/widevine/cdm/linux
+	url = https://chrome-internal.googlesource.com/chrome/deps/widevine/cdm/linux.git
+	os = unix
+[submodule "src/third_party/widevine/cdm/mac"]
+	path = src/third_party/widevine/cdm/mac
+	url = https://chrome-internal.googlesource.com/chrome/deps/widevine/cdm/mac.git
+	os = mac
+[submodule "src/third_party/widevine/cdm/win"]
+	path = src/third_party/widevine/cdm/win
+	url = https://chrome-internal.googlesource.com/chrome/deps/widevine/cdm/win.git
+	os = win
+[submodule "src/third_party/widevine/scripts"]
+	path = src/third_party/widevine/scripts
+	url = https://chrome-internal.googlesource.com/chrome/deps/widevine/scripts.git
+	os = all
+[submodule "src/third_party/widevine/test/license_server"]
+	path = src/third_party/widevine/test/license_server
+	url = https://chrome-internal.googlesource.com/chrome/deps/widevine/test/license_server.git
+	os = unix
+[submodule "src/third_party/wix"]
+	path = src/third_party/wix
+	url = https://chrome-internal.googlesource.com/chrome/deps/wix/v3_5_2519.git
+	os = win
+[submodule "src/third_party/xdg-utils"]
+	path = src/third_party/xdg-utils
+	url = https://chromium.googlesource.com/chromium/deps/xdg-utils.git
+	os = unix
+[submodule "src/third_party/yasm/binaries"]
+	path = src/third_party/yasm/binaries
+	url = https://chromium.googlesource.com/chromium/deps/yasm/binaries.git
+	os = win
+[submodule "src/third_party/yasm/source/patched-yasm"]
+	path = src/third_party/yasm/source/patched-yasm
+	url = https://chromium.googlesource.com/chromium/deps/yasm/patched-yasm.git
+	os = all
+[submodule "src/tools/gyp"]
+	path = src/tools/gyp
+	url = https://chromium.googlesource.com/external/gyp.git
+	os = all
+[submodule "src/tools/page_cycler/acid3"]
+	path = src/tools/page_cycler/acid3
+	url = https://chromium.googlesource.com/chromium/deps/acid3.git
+	os = all
+[submodule "src/tools/perf/data"]
+	path = src/tools/perf/data
+	url = https://chrome-internal.googlesource.com/chrome/tools/perf/data.git
+	os = all
+[submodule "src/tools/swarming_client"]
+	path = src/tools/swarming_client
+	url = https://chromium.googlesource.com/external/swarming.client.git
+	os = all
+[submodule "src/ui/file_manager/internal"]
+	path = src/ui/file_manager/internal
+	url = https://chrome-internal.googlesource.com/chrome/file_manager.git
+	os = unix
+[submodule "src/v8"]
+	path = src/v8
+	url = https://chromium.googlesource.com/v8/v8.git
+	os = all
+[submodule "src/webkit/data/bmp_decoder"]
+	path = src/webkit/data/bmp_decoder
+	url = https://chrome-internal.googlesource.com/chrome/data/bmp_decoder.git
+	os = all
+[submodule "src/webkit/data/ico_decoder"]
+	path = src/webkit/data/ico_decoder
+	url = https://chrome-internal.googlesource.com/chrome/data/ico_decoder.git
+	os = all
+[submodule "src/webkit/data/test_shell/plugins"]
+	path = src/webkit/data/test_shell/plugins
+	url = https://chrome-internal.googlesource.com/chrome/data/webkit_plugin_tests.git
+	os = all
+[submodule "src/buildtools/clang_format/script"]
+	path = src/buildtools/clang_format/script
+	url = https://chromium.googlesource.com/chromium/llvm-project/cfe/tools/clang-format.git
+	os = all
+[submodule "src/buildtools/third_party/libc++/trunk"]
+	path = src/buildtools/third_party/libc++/trunk
+	url = https://chromium.googlesource.com/chromium/llvm-project/libcxx.git
+	os = all
+[submodule "src/buildtools/third_party/libc++abi/trunk"]
+	path = src/buildtools/third_party/libc++abi/trunk
+	url = https://chromium.googlesource.com/chromium/llvm-project/libcxxabi.git
+	os = all
+[submodule "src/buildtools/third_party/libunwind/trunk"]
+	path = src/buildtools/third_party/libunwind/trunk
+	url = https://chromium.googlesource.com/external/llvm.org/libunwind.git
+	os = all
+[submodule "src/third_party/android_tools/ndk"]
+	path = src/third_party/android_tools/ndk
+	url = https://chromium.googlesource.com/android_ndk.git
+	os = all
+[submodule "src/third_party/deqp/src"]
+	path = src/third_party/deqp/src
+	url = https://android.googlesource.com/platform/external/deqp
+	os = win,unix
+[submodule "src/third_party/glslang-angle/src"]
+	path = src/third_party/glslang-angle/src
+	url = https://android.googlesource.com/platform/external/shaderc/glslang
+	os = win,unix
+[submodule "src/third_party/spirv-headers/src"]
+	path = src/third_party/spirv-headers/src
+	url = https://android.googlesource.com/platform/external/shaderc/spirv-headers
+	os = win,unix
+[submodule "src/third_party/spirv-tools-angle/src"]
+	path = src/third_party/spirv-tools-angle/src
+	url = https://android.googlesource.com/platform/external/shaderc/spirv-tools
+	os = win,unix
+[submodule "src/third_party/vulkan-validation-layers/src"]
+	path = src/third_party/vulkan-validation-layers/src
+	url = https://android.googlesource.com/platform/external/vulkan-validation-layers
+	os = win,unix
