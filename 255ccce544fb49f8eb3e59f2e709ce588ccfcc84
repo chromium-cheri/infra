@@ -1,0 +1,129 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d2edf089_2a0ca0b2",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/Makefile",
+        "patchSetId": 9
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2017-06-30T18:39:01Z",
+      "side": 1,
+      "message": "probably should add this to deploy-prod too",
+      "revId": "255ccce544fb49f8eb3e59f2e709ce588ccfcc84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "acd7c80b_ccf6a95c",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/backend/app.yaml",
+        "patchSetId": 9
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2017-06-30T18:39:01Z",
+      "side": 1,
+      "message": "you might need to rebase, since this is in master now.",
+      "revId": "255ccce544fb49f8eb3e59f2e709ce588ccfcc84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1a3c2652_fdf6c481",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/analyze.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2017-06-30T18:39:01Z",
+      "side": 1,
+      "message": "call this enqueueLogDiffTasks (since we need to differentiate with multiple task queues now).",
+      "range": {
+        "startLine": 166,
+        "startChar": 5,
+        "endLine": 166,
+        "endChar": 20
+      },
+      "revId": "255ccce544fb49f8eb3e59f2e709ce588ccfcc84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "870951b1_221cdec8",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/analyze.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2017-06-30T18:39:01Z",
+      "side": 1,
+      "message": "This code might need to be wrapped in a transaction that starts with the datastore query, and \nends after tq.Add. See http://godoc.org/github.com/luci/gae/service/datastore#RunInTransaction\n\nOtherwise you could still end up with duplicate logdiff tasks.  It\u0027s also okay to make a helper function that does this inner loop body on a single messages.Builder.  You\u0027ll have fewer levels of indentation :)",
+      "revId": "255ccce544fb49f8eb3e59f2e709ce588ccfcc84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ed3c131a_c39108b9",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/logdiff.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2017-06-30T18:39:01Z",
+      "side": 1,
+      "message": "explicitly check the err value",
+      "revId": "255ccce544fb49f8eb3e59f2e709ce588ccfcc84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7662fa52_b4365887",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/logdiff.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2017-06-30T18:39:01Z",
+      "side": 1,
+      "message": "You can hoist this out of the worker func since it\u0027s basically a constant.\n\nvar (\n  timestampRE \u003d regexp.Compile(\"\\\\[[0-9]:[0-9][0-9]:[0-9][0-9]\\\\]\")\n)\n\nSee https://golang.org/pkg/regexp/#MustCompile - it\u0027ll panic rather than return an error, and is intended for situations just like this.",
+      "revId": "255ccce544fb49f8eb3e59f2e709ce588ccfcc84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cbbf78ee_c8b62d07",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/logdiff.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2017-06-30T18:39:01Z",
+      "side": 1,
+      "message": "Does it make more sense to do the heuristic filtering on the input text rather than the output diff lines? All of the timestamps will be removed from the logs, if I understand this correctly. We probably want to keep the timestamps in the output text, just not render them as actually being diffs.",
+      "revId": "255ccce544fb49f8eb3e59f2e709ce588ccfcc84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
