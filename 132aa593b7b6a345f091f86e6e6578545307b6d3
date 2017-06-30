@@ -22,6 +22,30 @@
       "revId": "132aa593b7b6a345f091f86e6e6578545307b6d3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1cf553be_6af89dc0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2017-06-30T22:30:42Z",
+      "side": 1,
+      "message": "I didn\u0027t do it with puppet, but that does sound better.\n\nWe should see to it that the credentials are put there by puppet on the exporter slave as well.\n\n(I\u0027ll leave this CL uncommitted and this comment unresolved until I file a bug.)",
+      "parentUuid": "94065754_a7d1f366",
+      "range": {
+        "startLine": 10,
+        "startChar": 29,
+        "endLine": 12,
+        "endChar": 14
+      },
+      "revId": "132aa593b7b6a345f091f86e6e6578545307b6d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
