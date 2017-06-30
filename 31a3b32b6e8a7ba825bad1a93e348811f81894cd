@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "93651f62_a7e13518",
+        "filename": "go/src/infra/tools/bqschemaupdater/aggregated/cq_attempts.json",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1174915
+      },
+      "writtenOn": "2017-06-30T00:16:44Z",
+      "side": 1,
+      "message": "This would ideally be an INTEGER, but I guess that it\u0027s a float in the existing table and you want to avoid too many changes during the migration.  It might be worth adding TODOs (using some standard format that you can search for) to capture issues like this that you want to go back and fix before switching over to BQ as the datastore of record.",
+      "range": {
+        "startLine": 8,
+        "startChar": 12,
+        "endLine": 8,
+        "endChar": 17
+      },
+      "revId": "31a3b32b6e8a7ba825bad1a93e348811f81894cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
