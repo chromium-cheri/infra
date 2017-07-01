@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3155b20f_ccd72d32",
+        "filename": "appengine/chromium_try_flakes/model/flake.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-07-01T03:21:44Z",
+      "side": 1,
+      "message": "I\u0027d instead recommend to create entities each time you create/update an issue and then count their number in the last 24 hours, e.g. https://chromium.googlesource.com/infra/infra/+/master/appengine/chromium_try_flakes/handlers/flake_issues.py#390 and https://chromium.googlesource.com/infra/infra/+/master/appengine/chromium_try_flakes/handlers/flake_issues.py#158.",
+      "range": {
+        "startLine": 84,
+        "startChar": 6,
+        "endLine": 84,
+        "endChar": 22
+      },
+      "revId": "2efc545ce0a547017b6d66d515644f01fdb1f9ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
