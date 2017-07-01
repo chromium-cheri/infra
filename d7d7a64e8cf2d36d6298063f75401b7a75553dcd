@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "90ff238c_830bd47e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-07-01T01:12:58Z",
+      "side": 1,
+      "message": "Update commit message",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 22
+      },
+      "revId": "d7d7a64e8cf2d36d6298063f75401b7a75553dcd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "90d43bfc_6c3e7f7c",
+        "filename": "appengine/findit/waterfall/extractors.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-07-01T01:12:58Z",
+      "side": 1,
+      "message": "failure_log or ninja_output?",
+      "range": {
+        "startLine": 234,
+        "startChar": 37,
+        "endLine": 234,
+        "endChar": 52
+      },
+      "revId": "d7d7a64e8cf2d36d6298063f75401b7a75553dcd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7e71f206_62ec96cd",
+        "filename": "appengine/findit/waterfall/extractors.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-07-01T01:12:58Z",
+      "side": 1,
+      "message": "bot_name, master_name",
+      "range": {
+        "startLine": 234,
+        "startChar": 53,
+        "endLine": 234,
+        "endChar": 75
+      },
+      "revId": "d7d7a64e8cf2d36d6298063f75401b7a75553dcd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7e531268_d179324a",
+        "filename": "appengine/findit/waterfall/extractors.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 320,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-07-01T01:12:58Z",
+      "side": 1,
+      "message": "I have a CL https://chromium-review.googlesource.com/c/558194/ so the failure_log has been json loaded before.",
+      "range": {
+        "startLine": 320,
+        "startChar": 17,
+        "endLine": 320,
+        "endChar": 40
+      },
+      "revId": "d7d7a64e8cf2d36d6298063f75401b7a75553dcd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6a2a969f_f1244b8a",
+        "filename": "appengine/findit/waterfall/failure_signal.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-07-01T01:12:58Z",
+      "side": 1,
+      "message": "rules?\n\nYou need to confirm with Robbie or someone else if it\u0027s possible that both CXX/CC and Link failure happen in the same build. And if it\u0027s possible, we may need to consider ignore Link failure in this case and only focus on CXX/CC failure(s).",
+      "range": {
+        "startLine": 17,
+        "startChar": 9,
+        "endLine": 17,
+        "endChar": 13
+      },
+      "revId": "d7d7a64e8cf2d36d6298063f75401b7a75553dcd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
