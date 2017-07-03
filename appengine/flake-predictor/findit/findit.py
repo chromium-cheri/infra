@@ -1,0 +1,37 @@
+# Copyright 2017 The Chromium Authors. All rights reserved.
+# Use of this source code is governed by a BSD-style license that can be
+# found in the LICENSE file.
+
+"""Provides API wrapper for FindIt"""
+
+import httplib2
+
+from endpoints_client import endpoints
+
+from google.appengine.api import app_identity
+
+
+DISCOVERY_URL = ('https://findit-for-me%s.appspot.com/_ah/api/discovery/v1/'
+                 'apis/{api}/{apiVersion}/rest')
+
+class FindItAPI(object):
+  """ A wrapper around the FindIt api. """
+  def __init__(self):
+    app_id = app_identity.get_application_id()
+    if app_id.endswith('-staging'):
+      discovery_url = DISCOVERY_URL % '-staging'
+    else:
+      discovery_url = DISCOVERY_URL % ''
+
+    self.client = endpoints.build_client(
+        'findit', 'v1', discovery_url, http=httplib2.Http(timeout=60))
+
+  def flakeRerunRequest(self, test):
+    """ Make a request to findIt API and return the response """
+    body = {}
+    body['master_name'] = test['master_name']
+    body['builder_name'] = test['builder_name']
+    body['build_number'] = test['build_number']
+    body['step_name'] = test['step_name']
+    body['test_name'] = test['test_name']
+    return endpoints.retry_request(self.client.flakeRerunRequest(body=body))
