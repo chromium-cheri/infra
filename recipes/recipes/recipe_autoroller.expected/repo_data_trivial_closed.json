@@ -390,8 +390,20 @@
   {
     "cmd": [
       "git",
+      "add",
+      "."
+    ],
+    "cwd": "[CACHE]/recipe_autoroller/build",
+    "infra_step": true,
+    "name": "build.git add",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@1@@@"
+    ]
+  },
+  {
+    "cmd": [
+      "git",
       "commit",
-      "-a",
       "-m",
       "roll recipes.cfg"
     ],

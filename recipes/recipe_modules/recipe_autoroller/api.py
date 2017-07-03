@@ -337,7 +337,8 @@ class RecipeAutorollerApi(recipe_api.RecipeApi):
       roll_step.presentation.status = self.m.step.FAILURE
 
     with self.m.context(cwd=workdir):
-      self.m.git('commit', '-a', '-m', 'roll recipes.cfg')
+      self.m.git('add', '.')
+      self.m.git('commit', '-m', 'roll recipes.cfg')
       self.m.git_cl.upload(
           commit_message, upload_args, name='git cl upload')
       issue_step = self.m.git(
