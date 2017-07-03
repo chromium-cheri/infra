@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "12f53403_d66eeb73",
+        "filename": "appengine/chromium_try_flakes/handlers/lemur_test.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-07-03T13:37:32Z",
+      "side": 1,
+      "message": "You should only put it if we actually update/create an issue, e.g. only if this function returns true on line 60. Otherwise issues that are not actually updated/created may keep the quota exhausted and we won\u0027t be posting any updates at all...",
+      "range": {
+        "startLine": 58,
+        "startChar": 2,
+        "endLine": 58,
+        "endChar": 39
+      },
+      "revId": "c9ea6edfa225a2b515187781292207d930171907",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e80500a2_b159c4cf",
+        "filename": "appengine/chromium_try_flakes/handlers/lemur_test.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-07-03T13:37:32Z",
+      "side": 1,
+      "message": "This shouldn\u0027t be necessary due to sorting by project on line 68, should it? Instead, add a test that fails when sorting is removed and add a comment on line 68 explaining why sorting is needed.",
+      "range": {
+        "startLine": 87,
+        "startChar": 4,
+        "endLine": 88,
+        "endChar": 36
+      },
+      "revId": "c9ea6edfa225a2b515187781292207d930171907",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "36e3ea73_db0d3aa8",
+        "filename": "appengine/chromium_try_flakes/handlers/lemur_test.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-07-03T13:37:32Z",
+      "side": 1,
+      "message": "I don\u0027t think this is correct. We should count all issue update separately and a created issue for new issues counted above should not grant free quota for updates here either.",
+      "range": {
+        "startLine": 104,
+        "startChar": 6,
+        "endLine": 105,
+        "endChar": 38
+      },
+      "revId": "c9ea6edfa225a2b515187781292207d930171907",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
