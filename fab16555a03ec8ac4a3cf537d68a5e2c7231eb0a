@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "55ca159d_c81ecd12",
+        "filename": "appengine/chromium_try_flakes/handlers/lemur_test.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-07-03T16:49:17Z",
+      "side": 1,
+      "message": "Please add a comment here explaining that we create a single issue for all new flakes, hence a single update needs to be added. It may be obvious to me and you, but to someone new to this code, this comment would be invaluable.",
+      "range": {
+        "startLine": 108,
+        "startChar": 0,
+        "endLine": 109,
+        "endChar": 34
+      },
+      "revId": "fab16555a03ec8ac4a3cf537d68a5e2c7231eb0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2ed707d5_8f2aa2d3",
+        "filename": "appengine/chromium_try_flakes/handlers/lemur_test.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-07-03T16:49:17Z",
+      "side": 1,
+      "message": "This is somewhat confusing. Perhaps better like this:\n\n      # We wait until here to update the FlakeType entity\u0027s last_updated field,\n      # since we don\u0027t want to mark new flakes as updated if the project had no\n      # updates left.",
+      "range": {
+        "startLine": 122,
+        "startChar": 0,
+        "endLine": 123,
+        "endChar": 65
+      },
+      "revId": "fab16555a03ec8ac4a3cf537d68a5e2c7231eb0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

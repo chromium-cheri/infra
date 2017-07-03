@@ -96,6 +96,30 @@
     },
     {
       "key": {
+        "uuid": "cd2e25dd_5ca70b18",
+        "filename": "appengine/chromium_try_flakes/handlers/lemur_test.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-07-03T16:49:17Z",
+      "side": 1,
+      "message": "Indeed, it wouldn\u0027t help, I think I was confused by the code...",
+      "parentUuid": "bd4ae582_e27723f4",
+      "range": {
+        "startLine": 87,
+        "startChar": 4,
+        "endLine": 88,
+        "endChar": 36
+      },
+      "revId": "c9ea6edfa225a2b515187781292207d930171907",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "36e3ea73_db0d3aa8",
         "filename": "appengine/chromium_try_flakes/handlers/lemur_test.py",
         "patchSetId": 2
@@ -140,6 +164,30 @@
       "revId": "c9ea6edfa225a2b515187781292207d930171907",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ca1235a1_e142dac2",
+        "filename": "appengine/chromium_try_flakes/handlers/lemur_test.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-07-03T16:49:17Z",
+      "side": 1,
+      "message": "Thanks, much better!",
+      "parentUuid": "0163f4fa_abed9b0a",
+      "range": {
+        "startLine": 104,
+        "startChar": 6,
+        "endLine": 105,
+        "endChar": 38
+      },
+      "revId": "c9ea6edfa225a2b515187781292207d930171907",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
