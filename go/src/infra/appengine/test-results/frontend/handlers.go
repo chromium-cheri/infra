@@ -33,6 +33,15 @@ const (
 	// testResultMonPath is the event_mon monitoring endpoint path. It should be
 	// kept in sync with the Python implementation.
 	testResultMonPath = "/internal/monitoring/test_res/upload"
+
+	// testLocationMonPath is the event_mon monitoring endpoint path. It should be
+	// kept in sync with the Python implementation.
+	testLocationMonPath = "/internal/monitoring/test_loc/upload"
+
+	// testLocationFilterPath is the endpoint path to which test locations are
+	// sent to be filtered before they are sent to testLocationMonPath, which
+	// uploads them to event_mon.
+	testLocationFilterPath = "/internal/test_loc/filter"
 )
 
 func init() {
