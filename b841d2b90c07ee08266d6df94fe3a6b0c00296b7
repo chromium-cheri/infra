@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "93bffad7_a4e1881d",
+        "filename": "appengine/findit/README",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-07-05T17:43:45Z",
+      "side": 1,
+      "message": "I don\u0027t know if this applies still.",
+      "parentUuid": "6ebb5113_497eac21",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 3
+      },
+      "revId": "b841d2b90c07ee08266d6df94fe3a6b0c00296b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f6d94a9b_836c845a",
         "filename": "appengine/findit/README",
         "patchSetId": 2
@@ -36,6 +60,24 @@
       "writtenOn": "2017-06-29T00:20:38Z",
       "side": 1,
       "message": "Can we also add the command for roll back here?\n\nOr maybe we should do as other team, send email to chrome-infra to include old and new version",
+      "revId": "b841d2b90c07ee08266d6df94fe3a6b0c00296b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0aa79946_d2ad1644",
+        "filename": "appengine/findit/README",
+        "patchSetId": 2
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-07-05T17:43:45Z",
+      "side": 1,
+      "message": "The command for rollback is shown every time that make migrate is run.",
+      "parentUuid": "f6d94a9b_836c845a",
       "revId": "b841d2b90c07ee08266d6df94fe3a6b0c00296b7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
