@@ -1,0 +1,95 @@
+'use strict'
+
+class TableFooter extends Polymer.Element {
+  static get is() { return 'table-footer'; }
+
+  ready() {
+    super.ready();
+  }
+
+  static get properties() {
+    return {
+      latestDate: {
+        type: Number,
+        notify: true,
+      },
+      tsNext: {
+	type: Number,
+	computed:' _computeTsNext(latestDate)',
+      },
+      tsPrev: {
+	type: Number,
+	computed: '_computeTsPrev(latestDate)',
+      },
+      prevButtonEnabled: {
+	type: Boolean,
+	computed: '_computePrevButtonEnabled(tsPrev)',
+      },
+      nextButtonEnabled: {
+	type: Boolean,
+	computed: '_computeNextButtonEnabled(tsNext)',
+      },
+    }
+  }
+
+  _computeTsPrev(latestDate) {
+    // last day of the first week this dashboard started collecting data.
+    const endOfFirstWeek = 1495584000000;
+    const endOfSecondWeek = 1496275199000;
+    let dateCenterLocal = new Date(latestDate);
+    let prev;
+    if (latestDate > endOfFirstWeek && latestDate <= endOfSecondWeek) {
+      prev = endOfFirstWeek;
+    } else if (latestDate > endOfSecondWeek) {
+      prev = this._getTimeStamps(dateCenterLocal, -7);
+    }
+    return prev;
+  }
+
+  _computeTsNext(latestDate) {
+    let dateCenterLocal = new Date(latestDate);
+    let next;
+    if (!this._sameDay(dateCenterLocal, new Date())) {
+      next = this._getTimeStamps(dateCenterLocal, 7);
+    }
+    return next;
+  }
+
+  _computePrevButtonEnabled(tsPrev) {
+    return (tsPrev !== undefined);
+  }
+
+  _computeNextButtonEnabled(tsNext) {
+    return (tsNext !== undefined);
+  }
+
+  _prevPage() {
+    this.latestDate = this.tsPrev;
+  }
+
+  _nextPage() {
+    this.latestDate = this.tsNext;
+  }
+
+  _getTimeStamps(baseDate, diff) {
+    let date = new Date(baseDate);
+    date.setDate(date.getDate() + diff);
+    // A link should never take the user to a page showing days that haven't
+    // happend yet.
+    if (date > new Date()) {
+      date = new Date();
+    }
+    date.setHours(23, 59, 59, 0);
+    return date.getTime();
+  }
+
+  // sameDate should be used to check if two Date objects occur within
+  // the same day. Simply comparing the two objects would be too granular
+  // as Date objects also include the time within a day.
+  _sameDay(dateOne, dateTwo) {
+    return dateOne.getFullYear() === dateTwo.getFullYear() &&
+    dateOne.getMonth() === dateTwo.getMonth() &&
+    dateOne.getDate() === dateTwo.getDate();
+  }
+}
+customElements.define(TableFooter.is, TableFooter);
