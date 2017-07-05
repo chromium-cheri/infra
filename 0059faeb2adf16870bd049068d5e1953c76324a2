@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "58a12af3_efe0d0c0",
+        "filename": "appengine/findit/handlers/swarmbucket_performance.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-07-05T22:35:26Z",
+      "side": 1,
+      "message": "yapf keeps removing it.",
+      "parentUuid": "db44d24a_8e514b96",
+      "revId": "0059faeb2adf16870bd049068d5e1953c76324a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f4067149_c3ec4eed",
         "filename": "appengine/findit/handlers/swarmbucket_performance.py",
         "patchSetId": 4
@@ -42,6 +60,30 @@
     },
     {
       "key": {
+        "uuid": "67d2f233_64f9a60a",
+        "filename": "appengine/findit/handlers/swarmbucket_performance.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-07-05T22:35:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f4067149_c3ec4eed",
+      "range": {
+        "startLine": 47,
+        "startChar": 0,
+        "endLine": 47,
+        "endChar": 26
+      },
+      "revId": "0059faeb2adf16870bd049068d5e1953c76324a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "77d744eb_962b54e9",
         "filename": "appengine/findit/handlers/swarmbucket_performance.py",
         "patchSetId": 4
@@ -53,6 +95,30 @@
       "writtenOn": "2017-07-05T20:04:50Z",
       "side": 1,
       "message": "Should we limit to the completed ones only?",
+      "range": {
+        "startLine": 75,
+        "startChar": 0,
+        "endLine": 79,
+        "endChar": 46
+      },
+      "revId": "0059faeb2adf16870bd049068d5e1953c76324a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3e54dc8d_52712f27",
+        "filename": "appengine/findit/handlers/swarmbucket_performance.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-07-05T22:35:26Z",
+      "side": 1,
+      "message": "We want to see those that are in progress too. (From the ui of this handler we should be able to request a run for a new job if the job has not been created, but not if it has already started)",
+      "parentUuid": "77d744eb_962b54e9",
       "range": {
         "startLine": 75,
         "startChar": 0,
@@ -82,6 +148,24 @@
     },
     {
       "key": {
+        "uuid": "5aca9006_44151525",
+        "filename": "appengine/findit/handlers/swarmbucket_performance.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-07-05T22:35:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0b0110ea_2ba9e82f",
+      "revId": "0059faeb2adf16870bd049068d5e1953c76324a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "eece1b4e_0e65ebc9",
         "filename": "appengine/findit/handlers/swarmbucket_performance.py",
         "patchSetId": 4
@@ -93,6 +177,30 @@
       "writtenOn": "2017-07-05T20:04:50Z",
       "side": 1,
       "message": "Since we want to compare, if not matching_job_found, maybe we just don\u0027t include this try job?",
+      "range": {
+        "startLine": 118,
+        "startChar": 0,
+        "endLine": 119,
+        "endChar": 42
+      },
+      "revId": "0059faeb2adf16870bd049068d5e1953c76324a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2f853a40_949cdf9a",
+        "filename": "appengine/findit/handlers/swarmbucket_performance.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-07-05T22:35:26Z",
+      "side": 1,
+      "message": "We want this job, because this is the one that will have the button to request a new run on buildbot.",
+      "parentUuid": "eece1b4e_0e65ebc9",
       "range": {
         "startLine": 118,
         "startChar": 0,
