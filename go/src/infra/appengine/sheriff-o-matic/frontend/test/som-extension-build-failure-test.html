@@ -1,7 +1,7 @@
 <meta charset="utf-8">
-<script src="/bower_components/webcomponentsjs/webcomponents.min.js"></script>
-<script src="/bower_components/web-component-tester/browser.js"></script>
-<link rel="import" href="/bower_components/iron-test-helpers/iron-test-helpers.html">
+<script src="../../bower_components/webcomponentsjs/webcomponents.min.js"></script>
+<script src="../../bower_components/web-component-tester/browser.js"></script>
+<link rel="import" href="../../bower_components/iron-test-helpers/iron-test-helpers.html">
 <link rel="import" href="/elements/som-extension-build-failure/som-extension-build-failure.html">
 <test-fixture id="basic">
   <template>
@@ -134,7 +134,7 @@
           ],
         },
         suspected_cls: [
-          {revision: '1234', confidence: 0},
+          {revision: '1234', confidence: 0, commmit_position: 123},
         ],
       };
       flush(() => {
@@ -154,10 +154,10 @@
           ],
         },
         suspected_cls: [
-          {revision: '1234', confidence: 0},
-          {revision: '1234', confidence: 0},
-          {revision: '12345', confidence: 0},
-          {revision: '1234', confidence: 0},
+          {revision: '1234', confidence: 0, commmit_position: 123},
+          {revision: '1234', confidence: 0, commmit_position: 123},
+          {revision: '12345', confidence: 0, commmit_position: 125},
+          {revision: '1234', confidence: 0, commmit_position: 123},
         ],
       };
 
