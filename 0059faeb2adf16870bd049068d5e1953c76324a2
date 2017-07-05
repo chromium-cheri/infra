@@ -1,0 +1,107 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "db44d24a_8e514b96",
+        "filename": "appengine/findit/handlers/swarmbucket_performance.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-07-05T20:04:50Z",
+      "side": 1,
+      "message": "Nit: add an empty line below",
+      "revId": "0059faeb2adf16870bd049068d5e1953c76324a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f4067149_c3ec4eed",
+        "filename": "appengine/findit/handlers/swarmbucket_performance.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-07-05T20:04:50Z",
+      "side": 1,
+      "message": "Use waterfall_master, waterfall_builder instead of m, b?",
+      "range": {
+        "startLine": 47,
+        "startChar": 0,
+        "endLine": 47,
+        "endChar": 26
+      },
+      "revId": "0059faeb2adf16870bd049068d5e1953c76324a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "77d744eb_962b54e9",
+        "filename": "appengine/findit/handlers/swarmbucket_performance.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-07-05T20:04:50Z",
+      "side": 1,
+      "message": "Should we limit to the completed ones only?",
+      "range": {
+        "startLine": 75,
+        "startChar": 0,
+        "endLine": 79,
+        "endChar": 46
+      },
+      "revId": "0059faeb2adf16870bd049068d5e1953c76324a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0b0110ea_2ba9e82f",
+        "filename": "appengine/findit/handlers/swarmbucket_performance.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-07-05T20:04:50Z",
+      "side": 1,
+      "message": "since you need to get the builder one more time in _FindJobPairs, how about save the builder in the relevant_try_job_data?",
+      "revId": "0059faeb2adf16870bd049068d5e1953c76324a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eece1b4e_0e65ebc9",
+        "filename": "appengine/findit/handlers/swarmbucket_performance.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-07-05T20:04:50Z",
+      "side": 1,
+      "message": "Since we want to compare, if not matching_job_found, maybe we just don\u0027t include this try job?",
+      "range": {
+        "startLine": 118,
+        "startChar": 0,
+        "endLine": 119,
+        "endChar": 42
+      },
+      "revId": "0059faeb2adf16870bd049068d5e1953c76324a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
