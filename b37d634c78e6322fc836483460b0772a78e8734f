@@ -119,6 +119,29 @@
       "revId": "b37d634c78e6322fc836483460b0772a78e8734f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ef7b8874_34bc4136",
+        "filename": "infra/tools/dockerbuild/wheel.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2017-07-05T22:26:00Z",
+      "side": 1,
+      "message": "bind is dumb",
+      "range": {
+        "startLine": 214,
+        "startChar": 12,
+        "endLine": 214,
+        "endChar": 16
+      },
+      "revId": "b37d634c78e6322fc836483460b0772a78e8734f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
