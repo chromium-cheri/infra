@@ -105,6 +105,23 @@
       "revId": "b841d2b90c07ee08266d6df94fe3a6b0c00296b7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "16fda2d1_10c30cd4",
+        "filename": "appengine/findit/makefile",
+        "patchSetId": 2
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2017-07-05T18:21:20Z",
+      "side": 1,
+      "message": "use gae.py instead. That\u0027s actually the most important part of this whole CL, since that standardizes version names.",
+      "revId": "b841d2b90c07ee08266d6df94fe3a6b0c00296b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
