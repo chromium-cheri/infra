@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3e8e7504_4204e78e",
+        "filename": "appengine/findit/waterfall/create_revert_cl_pipeline.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-07-05T22:20:47Z",
+      "side": 1,
+      "message": "This is not important, but it seems that building a url like this is exactly what this method does: https://cs.chromium.org/chromium/infra/appengine/findit/waterfall/buildbot.py?rcl\u003d3977763ef1c3682c51ef9903596fe8506401b6ff\u0026l\u003d184\n\nShould we be using that instead?\n\nAgain, we don\u0027t have to do it that way, but maybe we should consider it.",
+      "revId": "8126e10445d3d5ad7a80f2fce5857aac5f59600b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ccc33d56_0423f102",
+        "filename": "appengine/findit/waterfall/test/create_revert_cl_pipeline_test.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-07-05T22:20:47Z",
+      "side": 1,
+      "message": "Are we not testing that we get a url back?",
+      "revId": "8126e10445d3d5ad7a80f2fce5857aac5f59600b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
