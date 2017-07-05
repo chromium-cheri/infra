@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7aeec4fb_249cfda9",
+        "filename": "go/src/infra/appengine/dashboard/frontend/elements/incident-icon.html",
+        "patchSetId": 10
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1172797
+      },
+      "writtenOn": "2017-07-05T15:45:59Z",
+      "side": 1,
+      "message": "looks like there\u0027s a tab, also line wrapping.",
+      "range": {
+        "startLine": 69,
+        "startChar": 68,
+        "endLine": 69,
+        "endChar": 80
+      },
+      "revId": "ea9805d8bb8bc2eeda56883d8c69b785da7377db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e935fe25_61e492ae",
+        "filename": "go/src/infra/appengine/dashboard/frontend/elements/service-row.html",
+        "patchSetId": 10
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1172797
+      },
+      "writtenOn": "2017-07-05T15:45:59Z",
+      "side": 1,
+      "message": "Nit: add space inside of braces before/after this",
+      "range": {
+        "startLine": 23,
+        "startChar": 26,
+        "endLine": 23,
+        "endChar": 36
+      },
+      "revId": "ea9805d8bb8bc2eeda56883d8c69b785da7377db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
