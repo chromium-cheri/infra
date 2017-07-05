@@ -62,7 +62,13 @@ class CreateRevertCLPipelineTest(wf_testcase.WaterfallTestCase):
     cl_info.owner_email = 'abc@chromium.org'
     mock_fn.return_value = cl_info
 
-    WfSuspectedCL.Create(repo_name, revision, 123).put()
+    culprit = WfSuspectedCL.Create(repo_name, revision, 123)
+    culprit.builds = {
+      'm/b/1': {
+          'status': None
+      }
+    }
+    culprit.put()
     pipeline = CreateRevertCLPipeline('m', 'b', 123, repo_name, revision)
     revert_status = pipeline.run('m', 'b', 123, repo_name, revision)
 
