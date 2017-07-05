@@ -1,0 +1,124 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f67a6b16_e59c8bba",
+        "filename": "infra/tools/dockerbuild/README.md",
+        "patchSetId": 10
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2017-07-05T22:20:33Z",
+      "side": 1,
+      "message": ":",
+      "range": {
+        "startLine": 4,
+        "startChar": 78,
+        "endLine": 4,
+        "endChar": 0
+      },
+      "revId": "b37d634c78e6322fc836483460b0772a78e8734f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b45e5a54_b4469d89",
+        "filename": "infra/tools/dockerbuild/README.md",
+        "patchSetId": 10
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2017-07-05T22:20:33Z",
+      "side": 1,
+      "message": "ing",
+      "range": {
+        "startLine": 65,
+        "startChar": 65,
+        "endLine": 65,
+        "endChar": 73
+      },
+      "revId": "b37d634c78e6322fc836483460b0772a78e8734f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e7c76d66_3a8cd604",
+        "filename": "infra/tools/dockerbuild/__main__.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2017-07-05T22:20:33Z",
+      "side": 1,
+      "message": "need more stuff here, it shows up in --help",
+      "revId": "b37d634c78e6322fc836483460b0772a78e8734f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8b03e4ad_3e10ff65",
+        "filename": "infra/tools/dockerbuild/resources/Dockerfile-NOTES",
+        "patchSetId": 10
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2017-07-05T22:20:33Z",
+      "side": 1,
+      "message": "delete?",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 3
+      },
+      "revId": "b37d634c78e6322fc836483460b0772a78e8734f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fd478854_fd70ac9a",
+        "filename": "infra/tools/dockerbuild/resources/Dockerfile.template",
+        "patchSetId": 10
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2017-07-05T22:20:33Z",
+      "side": 1,
+      "message": "$$",
+      "revId": "b37d634c78e6322fc836483460b0772a78e8734f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8ff2ffde_d5b6ff9f",
+        "filename": "infra/tools/dockerbuild/resources/install-04-cross-cffi.sh",
+        "patchSetId": 10
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2017-07-05T22:20:33Z",
+      "side": 1,
+      "message": "del",
+      "revId": "b37d634c78e6322fc836483460b0772a78e8734f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
