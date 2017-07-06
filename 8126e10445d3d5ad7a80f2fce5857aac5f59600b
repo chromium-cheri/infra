@@ -87,6 +87,24 @@
       "revId": "8126e10445d3d5ad7a80f2fce5857aac5f59600b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f630c3ad_10f4ee40",
+        "filename": "appengine/findit/waterfall/test/create_revert_cl_pipeline_test.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-07-06T21:08:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bbe9cb54_3019990e",
+      "revId": "8126e10445d3d5ad7a80f2fce5857aac5f59600b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
