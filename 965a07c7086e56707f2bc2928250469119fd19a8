@@ -1,0 +1,123 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "32e85574_b4b7749a",
+        "filename": "appengine/flake-predictor/test_pipeline.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-07-06T15:41:00Z",
+      "side": 1,
+      "message": "You could use aenum for this. Here is an example: https://chrome-internal.googlesource.com/infra/infra_internal/+/master/infra_internal/services/cq/pending_manager/base.py#346",
+      "revId": "965a07c7086e56707f2bc2928250469119fd19a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5dd62feb_dba984a6",
+        "filename": "appengine/flake-predictor/test_pipeline.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-07-06T15:41:00Z",
+      "side": 1,
+      "message": "Will these eventually be the fields for a bigquery table?",
+      "revId": "965a07c7086e56707f2bc2928250469119fd19a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "46246c30_293bef84",
+        "filename": "appengine/flake-predictor/test_pipeline.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-07-06T15:41:00Z",
+      "side": 1,
+      "message": "I think this could be simpler. Remove CSVAccumulator and make create_accumulator return an empty list. Add input will append to that list, merge_accumulators will concatenate lists, and extract output will concat the header to the front of the list and perform the csv_format operation.",
+      "revId": "965a07c7086e56707f2bc2928250469119fd19a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ab713d72_e69e8d21",
+        "filename": "appengine/flake-predictor/test_pipeline.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-07-06T15:41:00Z",
+      "side": 1,
+      "message": "Could this be a boolean instead?",
+      "revId": "965a07c7086e56707f2bc2928250469119fd19a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fc9d0928_8de920df",
+        "filename": "appengine/flake-predictor/test_pipeline.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-07-06T15:41:00Z",
+      "side": 1,
+      "message": "Does this have to be \"label\" for some reason? Or could it be something more descriptive like \"is_flakey\": True or False.",
+      "revId": "965a07c7086e56707f2bc2928250469119fd19a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8f6f50f2_02b13bd6",
+        "filename": "appengine/flake-predictor/test_pipeline.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-07-06T15:41:00Z",
+      "side": 1,
+      "message": "Since you\u0027ll be using event data, I would make this in the chrome-infra-events project. That way you don\u0027t have to go through all of the logistics around setting up a project with the appropriate billing group, etc.",
+      "revId": "965a07c7086e56707f2bc2928250469119fd19a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ce94cfd5_3a272ac6",
+        "filename": "appengine/flake-predictor/test_pipeline.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-07-06T15:41:00Z",
+      "side": 1,
+      "message": "I\u0027m creating a couple of abstractions for the beam API. See https://chromium-review.googlesource.com/c/556303/. For this, specifically see BQRead.",
+      "revId": "965a07c7086e56707f2bc2928250469119fd19a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
