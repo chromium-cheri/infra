@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b5384ca9_25b58fae",
+        "filename": "go/src/infra/appengine/dashboard/frontend/bower.json",
+        "patchSetId": 5
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1167775
+      },
+      "writtenOn": "2017-07-06T00:53:03Z",
+      "side": 1,
+      "message": "The element I will be using to create the entire table. Importing now so I can use the api\u0027s icons in my table-footer element.",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 61
+      },
+      "revId": "b38abb38ca2cec618a6b1b4c49a1fdfa3226aac3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "201804f3_40d15a33",
+        "filename": "go/src/infra/appengine/dashboard/frontend/elements/table-footer.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1167775
+      },
+      "writtenOn": "2017-07-06T00:53:03Z",
+      "side": 1,
+      "message": "Each table will pass a latestDate number to a table-footer element. The table will observe any changes in the latestDate value and use it to change the data shown.",
+      "revId": "b38abb38ca2cec618a6b1b4c49a1fdfa3226aac3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
