@@ -214,6 +214,24 @@
       "revId": "255ccce544fb49f8eb3e59f2e709ce588ccfcc84",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b12d5fd4_b9af4561",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/logdiff.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2017-07-06T21:22:00Z",
+      "side": 1,
+      "message": "One could store not just the name of the regex filter but also the posistions (char start/end pairs) it occurs in the log line. That\u0027s a bit more to store per diff, but would that solve this problem?",
+      "parentUuid": "ca85b6dc_00c59ddc",
+      "revId": "255ccce544fb49f8eb3e59f2e709ce588ccfcc84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

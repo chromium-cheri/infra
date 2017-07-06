@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e8a94e04_b4904c2c",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/analyze.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2017-07-06T21:22:00Z",
+      "side": 1,
+      "message": "need to move this check up above the datastore.GetAll call on 177.  Otherwise some other goroutine can write something that matches that query *after* you check, but before you enqueue a redundant task that create another set of diffs.\n\nThis still leaves open the possibility of having two workers running on the same task because there\u0027s no notion of \"worker has *started* this diff but isn\u0027t finished yet, so still don\u0027t bother creating a new task yet\"\n\nSo do something like add a field in \"LogDiff\" called \"RunStatus string\", and go ahead and set it to \"started\" and save it right here in this transition after you\u0027ve enqueued the task.  Even though there\u0027s no data in it yet you don\u0027t want someone else to start a duplicate.",
+      "revId": "d6ca73bc07cd62779de7cddd28107472bcb84c69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f19503c3_dbc46d45",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/logdiff.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2017-07-06T21:22:00Z",
+      "side": 1,
+      "message": "Add something like \"RunStatus string\" here in this struct so you can set it and datastore.Put it inside that transaction inside analyze.go, after you\u0027ve queried to make sure it hasn\u0027t been created yet.",
+      "revId": "d6ca73bc07cd62779de7cddd28107472bcb84c69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5a8279b7_e09cea41",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/logdiff.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2017-07-06T21:22:00Z",
+      "side": 1,
+      "message": "and instead of datastore.Put with a *new* \u0026LogDiff{}, you can read the one that was already stored by your code in analyze.go, update the RunStatus field to \"done\" (or whatever you like) and then datastore.Put it.",
+      "revId": "d6ca73bc07cd62779de7cddd28107472bcb84c69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
