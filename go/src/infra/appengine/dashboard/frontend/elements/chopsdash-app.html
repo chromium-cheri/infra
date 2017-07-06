@@ -1,0 +1,78 @@
+<link rel="import" href="/bower_components/polymer/polymer.html">
+<link rel="import" href="/bower_components/app-layout/app-header-layout/app-header-layout.html">
+<link rel="import" href="/bower_components/app-layout/app-header/app-header.html">
+<link rel="import" href="/bower_components/app-layout/app-toolbar/app-toolbar.html">
+<link rel="import" href="/bower_components/iron-ajax/iron-ajax.html">
+<link rel="import" href="/elements/status-table.html">
+
+<dom-module id="chopsdash-app">
+  <template>
+    <style>
+      app-header {
+        background-color: #4285f4;
+        color: #fff;
+      }
+    </style>
+    <iron-ajax
+      id="ajax"
+      url="/prpc/dashboard.ChopsServiceStatus/GetAllServicesData"
+      method="POST"
+      content-type="application/json"
+      accept="json"
+      json-prefix=")]}'"
+      handle-as="json"
+      last-response="{{ajaxResponse}}"
+      ></iron-ajax>
+    <app-header-layout>
+      <app-header slot="header" fixed>
+        <app-toolbar>
+          <div main-title>Chrome Operations Status Dashboard</div>
+        </app-toolbar>
+      </app-header>
+      <div>
+        <tree-status></tree-status>
+        <status-table dates="{{dates}}" services="{{nonSLAServices}}"></status-table>
+      </div>
+    </app-header-layout>
+  </template>
+  <script>
+    'use strict';
+
+    class ChopsdashApp extends Polymer.Element {
+      static get is() { return 'chopsdash-app'; }
+
+      ready() {
+        super.ready();
+        this.$.ajax.body = JSON.stringify({uptoTime: 1498287599});
+        this.$.ajax.generateRequest();
+      }
+
+      static get properties() {
+        return {
+          nonSLAServices: {
+            type: Array,
+            computed: 'computeNonSLAServices(ajaxResponse)'
+          },
+          dates: {
+            type: Array,
+            value: () => {
+              let values = [];
+              let lastDate = new Date(1498287599000);
+              for (let i = 6; i >= 0; i--) {
+                let date = new Date(lastDate);
+                date.setDate(lastDate.getDate() - i);
+                values.push(date);
+              }
+              return values;
+            },
+          },
+        }
+      }
+      computeNonSLAServices(jsonData) {
+        console.log(jsonData.nonslaServices);
+        return jsonData.nonslaServices;
+      }
+    }
+    customElements.define(ChopsdashApp.is, ChopsdashApp);
+  </script>
+</dom-module>
