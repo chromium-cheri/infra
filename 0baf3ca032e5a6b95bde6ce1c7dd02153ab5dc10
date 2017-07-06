@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ed742b00_8a512025",
+        "filename": "appengine/findit/templates/swarmbucket_performance.html",
+        "patchSetId": 1
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-07-06T21:37:25Z",
+      "side": 1,
+      "message": "Update name?",
+      "range": {
+        "startLine": 4,
+        "startChar": 9,
+        "endLine": 4,
+        "endChar": 26
+      },
+      "revId": "0baf3ca032e5a6b95bde6ce1c7dd02153ab5dc10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "42846323_af3442ae",
+        "filename": "appengine/findit/templates/swarmbucket_performance.html",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-07-06T21:37:25Z",
+      "side": 1,
+      "message": "Use Post instead of Get?",
+      "range": {
+        "startLine": 27,
+        "startChar": 13,
+        "endLine": 27,
+        "endChar": 24
+      },
+      "revId": "0baf3ca032e5a6b95bde6ce1c7dd02153ab5dc10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "60a30043_a13c571a",
+        "filename": "appengine/findit/templates/swarmbucket_performance.html",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-07-06T21:37:25Z",
+      "side": 1,
+      "message": "Is this a residue from try-job-dashboard?",
+      "range": {
+        "startLine": 40,
+        "startChar": 29,
+        "endLine": 40,
+        "endChar": 67
+      },
+      "revId": "0baf3ca032e5a6b95bde6ce1c7dd02153ab5dc10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "87d3c220_9f5c42c2",
+        "filename": "appengine/findit/templates/swarmbucket_performance.html",
+        "patchSetId": 1
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-07-06T21:37:25Z",
+      "side": 1,
+      "message": "Is a \u0027\u003d\u0027 missing here?",
+      "range": {
+        "startLine": 107,
+        "startChar": 165,
+        "endLine": 107,
+        "endChar": 167
+      },
+      "revId": "0baf3ca032e5a6b95bde6ce1c7dd02153ab5dc10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
