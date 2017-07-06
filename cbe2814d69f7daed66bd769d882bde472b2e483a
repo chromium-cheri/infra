@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "58083ca9_86079519",
+        "filename": "go/src/infra/appengine/dashboard/frontend/elements/incident-icon.html",
+        "patchSetId": 5
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1167775
+      },
+      "writtenOn": "2017-07-06T23:54:57Z",
+      "side": 0,
+      "message": "removed because incident-icon inside a table only works when its position is relative.",
+      "range": {
+        "startLine": 11,
+        "startChar": 8,
+        "endLine": 11,
+        "endChar": 37
+      },
+      "revId": "cbe2814d69f7daed66bd769d882bde472b2e483a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
