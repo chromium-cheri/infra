@@ -10,8 +10,13 @@
     "test"
   ],
   "dependencies": {
+    "app-layout": "PolymerElements/app-layout#^2.0.0",
     "iron-ajax": "PolymerElements/iron-ajax#2.0.2",
+    "iron-flex-layout": "PolymerElements/iron-flex-layout#2.0.0",
+    "iron-icons": "PolymerElements/iron-icons",
+    "paper-datatable-api": "RoXuS/paper-datatable-api#2.0.1",
     "polymer": "Polymer/polymer#^2.0.0",
+    "vaadin-grid": "vaadin/vaadin-grid#^3.0.0",
     "webcomponentsjs": "webcomponents/webcomponentsjs#^1.0.1"
   },
   "devDependencies": {
