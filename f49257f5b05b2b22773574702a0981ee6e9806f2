@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "26bf655e_7e637d50",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/analyze.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2017-07-06T22:40:03Z",
+      "side": 1,
+      "message": "you should do a datastore.Put here (even though the diff isn\u0027t done yet) before you exit the transaction just to mark that it\u0027s in progress.",
+      "revId": "f49257f5b05b2b22773574702a0981ee6e9806f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
