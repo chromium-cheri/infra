@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0b447628_1b5305e4",
+        "filename": "appengine/findit/findit_api.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 778,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-07-06T21:04:15Z",
+      "side": 1,
+      "message": "nit: in this line queued will always be True, better use the constant True instead. (makes easier to follow\")",
+      "range": {
+        "startLine": 778,
+        "startChar": 22,
+        "endLine": 778,
+        "endChar": 28
+      },
+      "revId": "97cc4bfa00d5512c924f53e364b812bdef4541de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8c986160_5326b891",
+        "filename": "appengine/findit/waterfall/flake/trigger_flake_swarming_task_service_pipeline.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-07-06T21:04:15Z",
+      "side": 1,
+      "message": "Isn\u0027t this duplicating common/acl.py?",
+      "revId": "97cc4bfa00d5512c924f53e364b812bdef4541de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
