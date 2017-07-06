@@ -69,6 +69,24 @@
       "revId": "8126e10445d3d5ad7a80f2fce5857aac5f59600b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bbe9cb54_3019990e",
+        "filename": "appengine/findit/waterfall/test/create_revert_cl_pipeline_test.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-07-06T20:49:53Z",
+      "side": 1,
+      "message": "Shouldn\u0027t we verify that the revert reason includes a link to the sample build?",
+      "parentUuid": "448d149b_5656d748",
+      "revId": "8126e10445d3d5ad7a80f2fce5857aac5f59600b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
