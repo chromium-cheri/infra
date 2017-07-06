@@ -16,6 +16,24 @@
       "revId": "059fa47684e800e1837cd8a439f7da39f005a330",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "562688b0_4a9d53cc",
+        "filename": "doc/users/contacting_troopers.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-07-06T09:28:52Z",
+      "side": 1,
+      "message": "Note that these instructions are also for developers working on Chromium outside of Google. I am not sure they can page us directly. They can, however, ping us on Hangouts. Also I think general Google instructions are aimed at projects with far larger user base, i.e. tens of millions to billions, whereas P0 issues for Chrome Infra are affecting at most 3-4 thousand developers, therefore I am not sure if general Google instructions should be applied here.\n\nIf your only concern is that 30 minutes is too long, I\u0027d be happy to change it to \"immediately\" in a follow-up CL.",
+      "parentUuid": "545802dd_81a7300e",
+      "revId": "059fa47684e800e1837cd8a439f7da39f005a330",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
