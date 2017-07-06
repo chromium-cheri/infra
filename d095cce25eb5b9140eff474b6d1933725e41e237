@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7427c431_10c041f6",
+        "filename": "doc/users/event_pipeline.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2017-07-06T22:40:28Z",
+      "side": 1,
+      "message": "IMHO, think link is frightening and confusing. Also, it doesn\u0027t list any associations between accounts and services, it\u0027s just a listing of all accounts we deploy with puppet.\n\nAnd finally, GAE apps (and GCE machines to some extent) have accounts already (no need for puppet changes).\n\nI think it\u0027s better to not link to puppet here.",
+      "range": {
+        "startLine": 51,
+        "startChar": 3,
+        "endLine": 52,
+        "endChar": 133
+      },
+      "revId": "d095cce25eb5b9140eff474b6d1933725e41e237",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e723c77a_664e7bb3",
+        "filename": "doc/users/event_pipeline.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2017-07-06T22:40:28Z",
+      "side": 1,
+      "message": "any special reason it can\u0027t be \"BigQuery Data Editor\"? (asking out of principle: https://en.wikipedia.org/wiki/Principle_of_least_privilege)",
+      "range": {
+        "startLine": 54,
+        "startChar": 34,
+        "endLine": 54,
+        "endChar": 53
+      },
+      "revId": "d095cce25eb5b9140eff474b6d1933725e41e237",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e4e8c1dd_d8ea099c",
+        "filename": "doc/users/event_pipeline.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2017-07-06T22:40:28Z",
+      "side": 1,
+      "message": "Looks like it is only you currently :) You are the only owner of this project, and only owners can modify IAM policies.",
+      "range": {
+        "startLine": 57,
+        "startChar": 39,
+        "endLine": 57,
+        "endChar": 59
+      },
+      "revId": "d095cce25eb5b9140eff474b6d1933725e41e237",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fdf842ff_83b2ba73",
+        "filename": "doc/users/event_pipeline.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2017-07-06T22:40:28Z",
+      "side": 1,
+      "message": "strictly speaking, \"... created a new private key for an account\"\n\nWe deploy private keys with puppet. Sometimes we rotate them (add new one, delete old one), without actually touching the account itself (single account can have multiple private keys associated with it).",
+      "range": {
+        "startLine": 58,
+        "startChar": 15,
+        "endLine": 58,
+        "endChar": 28
+      },
+      "revId": "d095cce25eb5b9140eff474b6d1933725e41e237",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b562d005_982082f1",
+        "filename": "doc/users/event_pipeline.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2017-07-06T22:40:28Z",
+      "side": 1,
+      "message": "We should do it only for Cloud Projects that have mdb.chrome-labs@google.com (or mdb.chrome-troopers@google.com) as Owners, so we can efficiently rotate all credentials deployed by Puppet without depending on response time of owners of each individual Cloud Project.",
+      "range": {
+        "startLine": 59,
+        "startChar": 18,
+        "endLine": 59,
+        "endChar": 24
+      },
+      "revId": "d095cce25eb5b9140eff474b6d1933725e41e237",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6f243573_7512c2e5",
+        "filename": "doc/users/event_pipeline.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2017-07-06T22:40:28Z",
+      "side": 1,
+      "message": "I\u0027m probably asking too much, but it would be better to create a doc page in puppet repo (or just add a section to https://chrome-internal.googlesource.com/infra/puppet/+/master/README.md), and link to it instead.\n\nThe section can have exact same instructions for now (reference to the old doc, and to the script, plus, perhaps, requirements for Cloud Project ownership).\n\nThat way we won\u0027t be duplicating instructions for adding a private key later, in some other doc.\n\nPlease...",
+      "range": {
+        "startLine": 59,
+        "startChar": 27,
+        "endLine": 60,
+        "endChar": 7
+      },
+      "revId": "d095cce25eb5b9140eff474b6d1933725e41e237",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
