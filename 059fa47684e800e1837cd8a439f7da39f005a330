@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "545802dd_81a7300e",
+        "filename": "doc/users/contacting_troopers.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2017-07-06T09:19:37Z",
+      "side": 1,
+      "message": "P0 should page the trooper immediately. If Monorail doesn\u0027t support paging the trooper for an unassigned P0 bug, then we should guide our users to contact the trooper immediately.\n\nJust for a reference from other google products,\n\n* http://wiki/Nonconf/BuganizerIssuePriSevDefinitions,\n\nCritical issue in the production or staging environment. P0 implies \"drop everything and fix\". No work around available.\"\n\n* Geo\u0027s SRE handbook (http://shortn/_QoNN8zwpJa)\n\nFor urgent matters (P0) please page the oncaller as well to ensure immediate attention (see Contact the Oncall Engineer section here for details).",
+      "revId": "059fa47684e800e1837cd8a439f7da39f005a330",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
