@@ -14,6 +14,11 @@
 			"name": "action",
 			"description": "Type of CQ event, e.g. PATCH_COMMITTED.",
 			"type": "STRING"
+		},
+		{
+			"name": "cq_name",
+			"description": "Name of the CQ that sends this event.",
+			"type": "STRING"
 		}
 	]
 }
