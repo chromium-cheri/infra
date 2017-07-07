@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "6f0738ef_eb952461",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/analyze.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2017-07-07T00:03:04Z",
+      "side": 1,
+      "message": "and you\u0027re sure this is the right name for the master?",
+      "range": {
+        "startLine": 178,
+        "startChar": 24,
+        "endLine": 178,
+        "endChar": 33
+      },
+      "revId": "f49257f5b05b2b22773574702a0981ee6e9806f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "26bf655e_7e637d50",
         "filename": "go/src/infra/appengine/sheriff-o-matic/som/analyze.go",
         "patchSetId": 12
@@ -13,6 +36,41 @@
       "writtenOn": "2017-07-06T22:40:03Z",
       "side": 1,
       "message": "you should do a datastore.Put here (even though the diff isn\u0027t done yet) before you exit the transaction just to mark that it\u0027s in progress.",
+      "revId": "f49257f5b05b2b22773574702a0981ee6e9806f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "df43111f_41a89514",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/analyze.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2017-07-07T00:03:04Z",
+      "side": 1,
+      "message": "datastore.Put(\u0026LogDiff{nil, master, builder, buildNum1, buildNum2}), check for nil etc before returning from the RunInTransaction func parameter.",
+      "parentUuid": "26bf655e_7e637d50",
+      "revId": "f49257f5b05b2b22773574702a0981ee6e9806f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a8839e82_be638552",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/logdiff.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2017-07-07T00:03:04Z",
+      "side": 1,
+      "message": "and here instead of just datastore.Put(...), do a datastore.Query like you did in analyze.go. With *that* LogDiff instance, set logdiff.Data \u003d buffer.Bytes(), *then* store with just datastore.Put(c, logDiff).\n\nYou may need to create a distinct ID field for LogDiff record (see QueuedUpdate: https://cs.chromium.org/chromium/infra/go/src/infra/appengine/sheriff-o-matic/som/layout_tests.go?l\u003d48 and how it gets an ID for new entities on https://cs.chromium.org/chromium/infra/go/src/infra/appengine/sheriff-o-matic/som/layout_tests.go?l\u003d233 when it creates them)",
       "revId": "f49257f5b05b2b22773574702a0981ee6e9806f2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
