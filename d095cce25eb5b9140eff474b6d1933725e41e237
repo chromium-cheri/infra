@@ -143,6 +143,30 @@
     },
     {
       "key": {
+        "uuid": "66f0afb5_c9bf8b03",
+        "filename": "doc/users/event_pipeline.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2017-07-07T00:03:23Z",
+      "side": 1,
+      "message": "No... Not sure what chrome-troopers@prod.google.com is doing there. It\u0027s not even a group.\n\nThe better thing to do is make mdb.chrome-troopers@google.com an Owner (\"mdb.\" is important here! \"chrome-troopers@google.com\" is totally different thing). Then everyone in mdb/chrome-troopers will be able to make IAM changes.",
+      "parentUuid": "0776b964_726ab416",
+      "range": {
+        "startLine": 57,
+        "startChar": 39,
+        "endLine": 57,
+        "endChar": 59
+      },
+      "revId": "d095cce25eb5b9140eff474b6d1933725e41e237",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "fdf842ff_83b2ba73",
         "filename": "doc/users/event_pipeline.md",
         "patchSetId": 1
@@ -281,6 +305,30 @@
       "revId": "d095cce25eb5b9140eff474b6d1933725e41e237",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8af1fa29_158b1db1",
+        "filename": "doc/users/event_pipeline.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2017-07-07T00:03:23Z",
+      "side": 1,
+      "message": "Thanks :)",
+      "parentUuid": "f46c43e1_6efa8bfb",
+      "range": {
+        "startLine": 59,
+        "startChar": 27,
+        "endLine": 60,
+        "endChar": 7
+      },
+      "revId": "d095cce25eb5b9140eff474b6d1933725e41e237",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

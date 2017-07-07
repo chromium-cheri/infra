@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8ebd2dbf_e2b06e8e",
+        "filename": "doc/users/event_pipeline.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2017-07-07T00:03:23Z",
+      "side": 1,
+      "message": "This doesn\u0027t work in general (what if you are OOO?).\n\nBetter to make mdb.chrome-troopers own the project, and instead of \"ask someone for help\", have a link to prefilled Monorail ticket.\n\nUnfortunately, no one triages such tickets, so \"ask someone for help\" is probably good enough...",
+      "range": {
+        "startLine": 56,
+        "startChar": 39,
+        "endLine": 56,
+        "endChar": 52
+      },
+      "revId": "6a40231d6a7aa5238cc6a801484b17e5e445bbe7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
