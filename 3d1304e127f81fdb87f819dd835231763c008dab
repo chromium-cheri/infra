@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "373f3b72_352327ec",
+        "filename": "appengine/findit/waterfall/flake/trigger_flake_swarming_task_service_pipeline.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-07-07T22:29:11Z",
+      "side": 1,
+      "message": "Let\u0027s use the arg name for kwargs. i.e. `log_type\u003d\u0027step_metadata\u0027`",
+      "revId": "3d1304e127f81fdb87f819dd835231763c008dab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
