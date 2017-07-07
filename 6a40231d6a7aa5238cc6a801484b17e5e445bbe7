@@ -22,6 +22,30 @@
       "revId": "6a40231d6a7aa5238cc6a801484b17e5e445bbe7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b03e5a15_ebe4e1f0",
+        "filename": "doc/users/event_pipeline.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-07-07T00:14:06Z",
+      "side": 1,
+      "message": "Done. I\u0027ve added the mdb group as an owner, but I am going to say \"ask someone on chrome infra for help\" vs. \"ask a trooper\" because I don\u0027t want to encourage contacting troopers outside the proper channels. It looks like the monorail template for contacting troopers is internal only, otherwise I would link to that.",
+      "parentUuid": "8ebd2dbf_e2b06e8e",
+      "range": {
+        "startLine": 56,
+        "startChar": 39,
+        "endLine": 56,
+        "endChar": 52
+      },
+      "revId": "6a40231d6a7aa5238cc6a801484b17e5e445bbe7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
