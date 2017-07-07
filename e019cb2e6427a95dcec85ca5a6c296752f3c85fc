@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "1673c3a3_2ed0c6f4",
+        "filename": "appengine/findit/waterfall/extract_signal_pipeline.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1211941
+      },
+      "writtenOn": "2017-07-07T21:26:19Z",
+      "side": 1,
+      "message": "I don\u0027t much know what this check is. But Findit still can get \u0027ninja_output\u0027 right?\n\nThere is some optimization that if step is \u0027compile\u0027, we could ignore some function, just last my last CL patch. But It\u0027ll introduce many duplicate codes which is not beautiful. So I decide to keep original workflow. If it takes longer time than we think, we can optimize it later",
+      "parentUuid": "e3adeb70_3cadf24a",
+      "range": {
+        "startLine": 141,
+        "startChar": 0,
+        "endLine": 144,
+        "endChar": 58
+      },
+      "revId": "e019cb2e6427a95dcec85ca5a6c296752f3c85fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ed5a020e_32b18936",
         "filename": "appengine/findit/waterfall/extract_signal_pipeline.py",
         "patchSetId": 3
@@ -36,6 +60,30 @@
       "writtenOn": "2017-06-30T21:07:46Z",
       "side": 1,
       "message": "If failure is a non compile and non swarming gtest, failure_log seems to be referenced before defined.",
+      "range": {
+        "startLine": 151,
+        "startChar": 45,
+        "endLine": 151,
+        "endChar": 56
+      },
+      "revId": "e019cb2e6427a95dcec85ca5a6c296752f3c85fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b2fc23d8_5c739137",
+        "filename": "appengine/findit/waterfall/extract_signal_pipeline.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1211941
+      },
+      "writtenOn": "2017-07-07T21:26:19Z",
+      "side": 1,
+      "message": "Only if step_name is non compile, failure_log isn\u0027t defined. In this case python won\u0027t check logic after \u0027or\u0027 statement.",
+      "parentUuid": "ed5a020e_32b18936",
       "range": {
         "startLine": 151,
         "startChar": 45,

@@ -16,6 +16,24 @@
       "revId": "3d1a989e6540f84cc0935299e243ab5ebdd2e5f6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d51a727f_c95308f1",
+        "filename": "appengine/findit/waterfall/extract_signal_pipeline.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1211941
+      },
+      "writtenOn": "2017-07-07T21:26:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a5980106_0266eaef",
+      "revId": "3d1a989e6540f84cc0935299e243ab5ebdd2e5f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
