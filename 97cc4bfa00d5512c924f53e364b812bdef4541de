@@ -2,6 +2,92 @@
   "comments": [
     {
       "key": {
+        "uuid": "3017531d_45d76cf8",
+        "filename": "appengine/findit/findit_api.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 724,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-07-07T03:36:00Z",
+      "side": 1,
+      "message": "Add a docstring? And also mention this will only support main waterfall flakes currently.",
+      "revId": "97cc4bfa00d5512c924f53e364b812bdef4541de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4bddb1e1_094bce06",
+        "filename": "appengine/findit/findit_api.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 730,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-07-07T03:36:00Z",
+      "side": 1,
+      "message": "Looks like this part can be in a separate function",
+      "range": {
+        "startLine": 725,
+        "startChar": 0,
+        "endLine": 730,
+        "endChar": 77
+      },
+      "revId": "97cc4bfa00d5512c924f53e364b812bdef4541de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "98df7863_ae3d30df",
+        "filename": "appengine/findit/findit_api.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 753,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-07-07T03:36:00Z",
+      "side": 1,
+      "message": "if we only have a failed run, should we rerun?",
+      "range": {
+        "startLine": 753,
+        "startChar": 11,
+        "endLine": 753,
+        "endChar": 16
+      },
+      "revId": "97cc4bfa00d5512c924f53e364b812bdef4541de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aa9e0e4b_23fb1cdf",
+        "filename": "appengine/findit/findit_api.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 772,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-07-07T03:36:00Z",
+      "side": 1,
+      "message": "Nit: remove",
+      "range": {
+        "startLine": 772,
+        "startChar": 35,
+        "endLine": 772,
+        "endChar": 38
+      },
+      "revId": "97cc4bfa00d5512c924f53e364b812bdef4541de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0b447628_1b5305e4",
         "filename": "appengine/findit/findit_api.py",
         "patchSetId": 1
@@ -36,6 +122,52 @@
       "writtenOn": "2017-07-06T21:04:15Z",
       "side": 1,
       "message": "Isn\u0027t this duplicating common/acl.py?",
+      "revId": "97cc4bfa00d5512c924f53e364b812bdef4541de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "363cea6f_feb55398",
+        "filename": "appengine/findit/waterfall/flake/trigger_flake_swarming_task_service_pipeline.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-07-07T03:36:00Z",
+      "side": 1,
+      "message": "missing log_type\u003d\u0027step_metadata\u0027",
+      "range": {
+        "startLine": 34,
+        "startChar": 1,
+        "endLine": 35,
+        "endChar": 58
+      },
+      "revId": "97cc4bfa00d5512c924f53e364b812bdef4541de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "02a25b87_d0e2694e",
+        "filename": "appengine/findit/waterfall/flake/trigger_flake_swarming_task_service_pipeline.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-07-07T03:36:00Z",
+      "side": 1,
+      "message": "So we do get the results of those tasks?",
+      "range": {
+        "startLine": 69,
+        "startChar": 0,
+        "endLine": 71,
+        "endChar": 26
+      },
       "revId": "97cc4bfa00d5512c924f53e364b812bdef4541de",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
