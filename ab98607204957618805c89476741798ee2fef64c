@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "eb66e84f_1cfff315",
+        "filename": "appengine/findit/makefile",
+        "patchSetId": 5
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2017-07-07T22:35:24Z",
+      "side": 1,
+      "message": "I kinda sorta object to the existence of this command -- developers should be using the normal git and gclient tools that we give them.",
+      "range": {
+        "startLine": 123,
+        "startChar": 0,
+        "endLine": 123,
+        "endChar": 6
+      },
+      "revId": "ab98607204957618805c89476741798ee2fef64c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6be93c8a_501baf6a",
+        "filename": "appengine/findit/makefile",
+        "patchSetId": 5
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2017-07-07T22:35:24Z",
+      "side": 1,
+      "message": "This is dangerous. Because update performs a \"git pull\", running \"make fetch-revisions\" will result not only in fetching origin/master, but merging it into your current development branch as well. That seems like a really bad idea for something that sounds as innocuous as \"fetch-revisions\".",
+      "range": {
+        "startLine": 132,
+        "startChar": 22,
+        "endLine": 132,
+        "endChar": 28
+      },
+      "revId": "ab98607204957618805c89476741798ee2fef64c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "794355f9_94e58573",
+        "filename": "appengine/findit/makefile",
+        "patchSetId": 5
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2017-07-07T22:35:24Z",
+      "side": 1,
+      "message": "\u0027gae.py active\u0027 can get this for you",
+      "revId": "ab98607204957618805c89476741798ee2fef64c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "20882c75_6564d85a",
+        "filename": "appengine/findit/makefile",
+        "patchSetId": 5
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2017-07-07T22:35:24Z",
+      "side": 1,
+      "message": "none of the files cleaned by this (and deposited by the fetch-revisions subcommands) are in .gitignore. This seems messy and weird. Why write them to files instead of just printing them to stdout? If you are going to write them to disk, why not gitignore them?",
+      "revId": "ab98607204957618805c89476741798ee2fef64c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
