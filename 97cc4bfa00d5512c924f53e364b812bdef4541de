@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "e1f9e017_b8d1929e",
+        "filename": "appengine/findit/findit_api.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 724,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-07-07T22:06:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3017531d_45d76cf8",
+      "revId": "97cc4bfa00d5512c924f53e364b812bdef4541de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4bddb1e1_094bce06",
         "filename": "appengine/findit/findit_api.py",
         "patchSetId": 1
@@ -39,6 +57,30 @@
       "revId": "97cc4bfa00d5512c924f53e364b812bdef4541de",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ec2d483a_ae71e750",
+        "filename": "appengine/findit/findit_api.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 730,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-07-07T22:06:25Z",
+      "side": 1,
+      "message": "AnalyzeFlake does it this way too so I think it\u0027s not necessary to move this to a separate function?",
+      "parentUuid": "4bddb1e1_094bce06",
+      "range": {
+        "startLine": 725,
+        "startChar": 0,
+        "endLine": 730,
+        "endChar": 77
+      },
+      "revId": "97cc4bfa00d5512c924f53e364b812bdef4541de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -65,6 +107,30 @@
     },
     {
       "key": {
+        "uuid": "abeb755c_8dc92a10",
+        "filename": "appengine/findit/findit_api.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 753,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-07-07T22:06:25Z",
+      "side": 1,
+      "message": "for now we had better not rerun in case there\u0027s something actually wrong it gives us the chance to investigate",
+      "parentUuid": "98df7863_ae3d30df",
+      "range": {
+        "startLine": 753,
+        "startChar": 11,
+        "endLine": 753,
+        "endChar": 16
+      },
+      "revId": "97cc4bfa00d5512c924f53e364b812bdef4541de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "aa9e0e4b_23fb1cdf",
         "filename": "appengine/findit/findit_api.py",
         "patchSetId": 1
@@ -85,6 +151,30 @@
       "revId": "97cc4bfa00d5512c924f53e364b812bdef4541de",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bcf1f1f8_21264d3b",
+        "filename": "appengine/findit/findit_api.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 772,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-07-07T22:06:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aa9e0e4b_23fb1cdf",
+      "range": {
+        "startLine": 772,
+        "startChar": 35,
+        "endLine": 772,
+        "endChar": 38
+      },
+      "revId": "97cc4bfa00d5512c924f53e364b812bdef4541de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -111,6 +201,30 @@
     },
     {
       "key": {
+        "uuid": "fa060831_536829ab",
+        "filename": "appengine/findit/findit_api.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 778,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-07-07T22:06:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0b447628_1b5305e4",
+      "range": {
+        "startLine": 778,
+        "startChar": 22,
+        "endLine": 778,
+        "endChar": 28
+      },
+      "revId": "97cc4bfa00d5512c924f53e364b812bdef4541de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8c986160_5326b891",
         "filename": "appengine/findit/waterfall/flake/trigger_flake_swarming_task_service_pipeline.py",
         "patchSetId": 1
@@ -125,6 +239,24 @@
       "revId": "97cc4bfa00d5512c924f53e364b812bdef4541de",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4427a5c0_f9a19234",
+        "filename": "appengine/findit/waterfall/flake/trigger_flake_swarming_task_service_pipeline.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-07-07T22:06:25Z",
+      "side": 1,
+      "message": "good point, swapped for acl.",
+      "parentUuid": "8c986160_5326b891",
+      "revId": "97cc4bfa00d5512c924f53e364b812bdef4541de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -151,6 +283,30 @@
     },
     {
       "key": {
+        "uuid": "a424cfa5_1ea15a38",
+        "filename": "appengine/findit/waterfall/flake/trigger_flake_swarming_task_service_pipeline.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-07-07T22:06:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "363cea6f_feb55398",
+      "range": {
+        "startLine": 34,
+        "startChar": 1,
+        "endLine": 35,
+        "endChar": 58
+      },
+      "revId": "97cc4bfa00d5512c924f53e364b812bdef4541de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "02a25b87_d0e2694e",
         "filename": "appengine/findit/waterfall/flake/trigger_flake_swarming_task_service_pipeline.py",
         "patchSetId": 1
@@ -171,6 +327,30 @@
       "revId": "97cc4bfa00d5512c924f53e364b812bdef4541de",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b9c8d8b7_7b137ced",
+        "filename": "appengine/findit/waterfall/flake/trigger_flake_swarming_task_service_pipeline.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-07-07T22:06:25Z",
+      "side": 1,
+      "message": "ProcessFlakeSwarmingTaskResultPipeline should save it back to the FlakeSwarmingTask entity. Until we implement pubsub callbacks the calling code is responsible for requesting the FlakeSwarmingTask entity to get it\u0027s data",
+      "parentUuid": "02a25b87_d0e2694e",
+      "range": {
+        "startLine": 69,
+        "startChar": 0,
+        "endLine": 71,
+        "endChar": 26
+      },
+      "revId": "97cc4bfa00d5512c924f53e364b812bdef4541de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
