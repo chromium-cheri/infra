@@ -48,6 +48,30 @@
     },
     {
       "key": {
+        "uuid": "c752d0c1_4493814a",
+        "filename": "go/src/infra/appengine/dashboard/frontend/elements/table-footer.html",
+        "patchSetId": 5
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1167775
+      },
+      "writtenOn": "2017-07-07T18:38:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "248bd084_376939e5",
+      "range": {
+        "startLine": 10,
+        "startChar": 8,
+        "endLine": 16,
+        "endChar": 19
+      },
+      "revId": "b38abb38ca2cec618a6b1b4c49a1fdfa3226aac3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f5ad0db7_be7cdc35",
         "filename": "go/src/infra/appengine/dashboard/frontend/elements/table-footer.html",
         "patchSetId": 5
@@ -71,6 +95,30 @@
     },
     {
       "key": {
+        "uuid": "45339b80_d2379e42",
+        "filename": "go/src/infra/appengine/dashboard/frontend/elements/table-footer.html",
+        "patchSetId": 5
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1167775
+      },
+      "writtenOn": "2017-07-07T18:38:30Z",
+      "side": 1,
+      "message": "Yup, Done",
+      "parentUuid": "f5ad0db7_be7cdc35",
+      "range": {
+        "startLine": 27,
+        "startChar": 32,
+        "endLine": 27,
+        "endChar": 53
+      },
+      "revId": "b38abb38ca2cec618a6b1b4c49a1fdfa3226aac3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "52a58154_68d22946",
         "filename": "go/src/infra/appengine/dashboard/frontend/elements/table-footer.html",
         "patchSetId": 5
@@ -91,6 +139,30 @@
       "revId": "b38abb38ca2cec618a6b1b4c49a1fdfa3226aac3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0d5059e0_aa11b2b7",
+        "filename": "go/src/infra/appengine/dashboard/frontend/elements/table-footer.html",
+        "patchSetId": 5
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1167775
+      },
+      "writtenOn": "2017-07-07T18:38:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "52a58154_68d22946",
+      "range": {
+        "startLine": 28,
+        "startChar": 73,
+        "endLine": 28,
+        "endChar": 112
+      },
+      "revId": "b38abb38ca2cec618a6b1b4c49a1fdfa3226aac3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -134,6 +206,30 @@
     },
     {
       "key": {
+        "uuid": "87a67206_da0da8a0",
+        "filename": "go/src/infra/appengine/dashboard/frontend/elements/table-footer.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1167775
+      },
+      "writtenOn": "2017-07-07T18:38:30Z",
+      "side": 1,
+      "message": "May 24th is the end of the first week I started collecting data. I am using this to prevent users from navigating to any time before this week.",
+      "parentUuid": "9c0b147f_af15843d",
+      "range": {
+        "startLine": 44,
+        "startChar": 27,
+        "endLine": 44,
+        "endChar": 40
+      },
+      "revId": "b38abb38ca2cec618a6b1b4c49a1fdfa3226aac3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4ef2b578_4270e06d",
         "filename": "go/src/infra/appengine/dashboard/frontend/elements/table-footer.js",
         "patchSetId": 5
@@ -154,6 +250,30 @@
       "revId": "b38abb38ca2cec618a6b1b4c49a1fdfa3226aac3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a7d461dc_1518b2bb",
+        "filename": "go/src/infra/appengine/dashboard/frontend/elements/table-footer.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1167775
+      },
+      "writtenOn": "2017-07-07T18:38:30Z",
+      "side": 1,
+      "message": "Changed to Boolean(tsPrev). !tsPrev would return the opposite of what I want.",
+      "parentUuid": "4ef2b578_4270e06d",
+      "range": {
+        "startLine": 71,
+        "startChar": 12,
+        "endLine": 71,
+        "endChar": 32
+      },
+      "revId": "b38abb38ca2cec618a6b1b4c49a1fdfa3226aac3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -180,6 +300,30 @@
     },
     {
       "key": {
+        "uuid": "ab8c77ac_1a68bbd6",
+        "filename": "go/src/infra/appengine/dashboard/frontend/elements/table-footer.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1167775
+      },
+      "writtenOn": "2017-07-07T18:38:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3885c361_6c3eb55c",
+      "range": {
+        "startLine": 78,
+        "startChar": 2,
+        "endLine": 78,
+        "endChar": 11
+      },
+      "revId": "b38abb38ca2cec618a6b1b4c49a1fdfa3226aac3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1ede45d7_434ab8f8",
         "filename": "go/src/infra/appengine/dashboard/frontend/elements/table-footer.js",
         "patchSetId": 5
@@ -200,6 +344,30 @@
       "revId": "b38abb38ca2cec618a6b1b4c49a1fdfa3226aac3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bf64506a_e3f79783",
+        "filename": "go/src/infra/appengine/dashboard/frontend/elements/table-footer.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1167775
+      },
+      "writtenOn": "2017-07-07T18:38:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1ede45d7_434ab8f8",
+      "range": {
+        "startLine": 105,
+        "startChar": 2,
+        "endLine": 105,
+        "endChar": 10
+      },
+      "revId": "b38abb38ca2cec618a6b1b4c49a1fdfa3226aac3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
