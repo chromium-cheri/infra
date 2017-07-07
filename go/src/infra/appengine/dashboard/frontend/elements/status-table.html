@@ -1,0 +1,62 @@
+<link rel="import" href="/bower_components/polymer/polymer.html">
+<link rel="import" href="/bower_components/vaadin-grid/vaadin-grid.html">
+<link rel="import" href="/bower_components/vaadin-grid/vaadin-grid-column.html">
+<link rel="import" href="/bower_components/iron-flex-layout/iron-flex-layout-classes.html">
+<link rel="import" href="/elements/service-row.html">
+
+<dom-module id="status-table">
+  <template>
+    <style include="iron-flex iron-flex-alignment"></style>
+    <style>
+      div.layout > div {
+        width: 800px;
+      }
+    </style>
+    <div class="layout horizontal center-justified">
+      <div>
+        <vaadin-grid items="[[services]]">
+
+          <vaadin-grid-column width="20%" flex-grow="0">
+            <template class="header">Current Status</template>
+            <template>
+              <span>[[item.name]]</span>
+            </template>
+          </vaadin-grid-column>
+
+          <vaadin-grid-column>
+            <template class="header">Previous Incidents</template>
+            <template>
+              <service-row incidents=[[item.incidents]] dates={{dates}}></service-row>
+            </template>
+          </vaadin-grid-column>
+
+        </vaadin-grid>
+      </div>
+    </div>
+  </template>
+  <script>
+    'use strict';
+
+    class StatusTable extends Polymer.Element {
+      static get is() { return 'status-table'; }
+
+      ready() {
+        super.ready();
+      }
+
+      static get properties() {
+        return {
+          services: {
+            type: Array,
+            value: () => { return []; },
+          },
+          dates: {
+            type: Array,
+            value: [], // dates should always be the same for all status-tables.
+          },
+        }
+      }
+    }
+    customElements.define(StatusTable.is, StatusTable);
+  </script>
+</dom-module>
