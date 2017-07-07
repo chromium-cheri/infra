@@ -132,6 +132,24 @@
     },
     {
       "key": {
+        "uuid": "911611bd_682cd3bb",
+        "filename": "appengine/findit/README",
+        "patchSetId": 2
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-07-07T23:06:14Z",
+      "side": 1,
+      "message": "What if we deployed the new version but later a trooper wants to roll back?",
+      "parentUuid": "0aa79946_d2ad1644",
+      "revId": "b841d2b90c07ee08266d6df94fe3a6b0c00296b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "16fda2d1_10c30cd4",
         "filename": "appengine/findit/makefile",
         "patchSetId": 2
