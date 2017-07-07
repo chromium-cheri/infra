@@ -1,0 +1,136 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e5828ebb_ddf19ac6",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/elements/som-log-diff/som-log-diff.html",
+        "patchSetId": 13
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2017-07-07T21:26:24Z",
+      "side": 1,
+      "message": "style nit: in html element attributes, no spaces between name\u003d\"value\"\nhere and below",
+      "range": {
+        "startLine": 27,
+        "startChar": 8,
+        "endLine": 27,
+        "endChar": 11
+      },
+      "revId": "ed1fc28815871220aeb7290e433f8a85f948e05d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "009b8b00_d5df657c",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/elements/som-log-diff/som-log-diff.html",
+        "patchSetId": 13
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2017-07-07T21:26:24Z",
+      "side": 1,
+      "message": "[[item.Payload]] (unless you really want two-way data binding here, but I don\u0027t see how a \u003cp\u003e tag could allow the user to change it).",
+      "range": {
+        "startLine": 38,
+        "startChar": 28,
+        "endLine": 38,
+        "endChar": 44
+      },
+      "revId": "ed1fc28815871220aeb7290e433f8a85f948e05d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dbf58ac2_01b56e60",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/elements/som-log-diff/som-log-diff.html",
+        "patchSetId": 13
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2017-07-07T21:26:24Z",
+      "side": 1,
+      "message": "[[ ]] here too (and below). Properties that are the result of expression evaluations can\u0027t really be two-way bound as far as I can tell.",
+      "range": {
+        "startLine": 41,
+        "startChar": 25,
+        "endLine": 41,
+        "endChar": 27
+      },
+      "revId": "ed1fc28815871220aeb7290e433f8a85f948e05d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0cdefd44_5666ffbf",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/logdiff.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2017-07-07T21:26:24Z",
+      "side": 1,
+      "message": "check for len(diffs) \u003e 0 before this section, and return early with a 404 since we don\u0027t even know of a logdiff request currently being processed for this pair of builds.",
+      "revId": "ed1fc28815871220aeb7290e433f8a85f948e05d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bd181a68_1b34ed75",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/logdiff.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2017-07-07T21:26:24Z",
+      "side": 1,
+      "message": "unnecessary since it\u0027s the last statement in the func, but probably fine to leave in here.",
+      "range": {
+        "startLine": 135,
+        "startChar": 2,
+        "endLine": 135,
+        "endChar": 8
+      },
+      "revId": "ed1fc28815871220aeb7290e433f8a85f948e05d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1649f3cf_c3129706",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/logdiff.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2017-07-07T21:26:24Z",
+      "side": 1,
+      "message": "I shuffle these two lines together with the err checks. If the first one fails, why continue with the second?  \n\nAlso add a TODO: to make these StdioForStep requests in concurrent goroutines.",
+      "range": {
+        "startLine": 183,
+        "startChar": 0,
+        "endLine": 186,
+        "endChar": 2
+      },
+      "revId": "ed1fc28815871220aeb7290e433f8a85f948e05d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
