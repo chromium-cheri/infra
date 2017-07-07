@@ -167,6 +167,30 @@
     },
     {
       "key": {
+        "uuid": "ce9e1fbe_ae9cfdf6",
+        "filename": "doc/users/event_pipeline.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1128941
+      },
+      "writtenOn": "2017-07-07T00:07:55Z",
+      "side": 1,
+      "message": "Oops, my bad. I requested mdb.chrome-troopers@google.com as an editor, not an owner. (we got the group right but not the right role)",
+      "parentUuid": "66f0afb5_c9bf8b03",
+      "range": {
+        "startLine": 57,
+        "startChar": 39,
+        "endLine": 57,
+        "endChar": 59
+      },
+      "revId": "d095cce25eb5b9140eff474b6d1933725e41e237",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "fdf842ff_83b2ba73",
         "filename": "doc/users/event_pipeline.md",
         "patchSetId": 1
