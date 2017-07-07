@@ -187,21 +187,21 @@ staging and prod environments.
 &mdash; **def [RunSteps](/recipes/recipes/infra_repo_trybot.py#19)(api):**
 ### *recipes* / [isolate\_go\_perf](/recipes/recipes/isolate_go_perf.py)
 
-[DEPS](/recipes/recipes/isolate_go_perf.py#5): [build/perf\_dashboard][build/recipe_modules/perf_dashboard], [depot\_tools/bot\_update][depot_tools/recipe_modules/bot_update], [depot\_tools/depot\_tools][depot_tools/recipe_modules/depot_tools], [depot\_tools/gclient][depot_tools/recipe_modules/gclient], [depot\_tools/git][depot_tools/recipe_modules/git], [depot\_tools/gsutil][depot_tools/recipe_modules/gsutil], [recipe\_engine/context][recipe_engine/recipe_modules/context], [recipe\_engine/file][recipe_engine/recipe_modules/file], [recipe\_engine/path][recipe_engine/recipe_modules/path], [recipe\_engine/platform][recipe_engine/recipe_modules/platform], [recipe\_engine/properties][recipe_engine/recipe_modules/properties], [recipe\_engine/python][recipe_engine/recipe_modules/python], [recipe\_engine/raw\_io][recipe_engine/recipe_modules/raw_io], [recipe\_engine/shutil][recipe_engine/recipe_modules/shutil], [recipe\_engine/step][recipe_engine/recipe_modules/step], [recipe\_engine/time][recipe_engine/recipe_modules/time]
+[DEPS](/recipes/recipes/isolate_go_perf.py#5): [build/perf\_dashboard][build/recipe_modules/perf_dashboard], [depot\_tools/bot\_update][depot_tools/recipe_modules/bot_update], [depot\_tools/depot\_tools][depot_tools/recipe_modules/depot_tools], [depot\_tools/gclient][depot_tools/recipe_modules/gclient], [depot\_tools/git][depot_tools/recipe_modules/git], [depot\_tools/gsutil][depot_tools/recipe_modules/gsutil], [recipe\_engine/context][recipe_engine/recipe_modules/context], [recipe\_engine/file][recipe_engine/recipe_modules/file], [recipe\_engine/path][recipe_engine/recipe_modules/path], [recipe\_engine/platform][recipe_engine/recipe_modules/platform], [recipe\_engine/properties][recipe_engine/recipe_modules/properties], [recipe\_engine/python][recipe_engine/recipe_modules/python], [recipe\_engine/raw\_io][recipe_engine/recipe_modules/raw_io], [recipe\_engine/step][recipe_engine/recipe_modules/step], [recipe\_engine/time][recipe_engine/recipe_modules/time]
 
-&mdash; **def [RunSteps](/recipes/recipes/isolate_go_perf.py#32)(api):**
+&mdash; **def [RunSteps](/recipes/recipes/isolate_go_perf.py#31)(api):**
 
-&mdash; **def [build\_isolate](/recipes/recipes/isolate_go_perf.py#76)(api):**
+&mdash; **def [build\_isolate](/recipes/recipes/isolate_go_perf.py#75)(api):**
 
-&mdash; **def [download\_test\_data](/recipes/recipes/isolate_go_perf.py#101)(api):**
+&mdash; **def [download\_test\_data](/recipes/recipes/isolate_go_perf.py#100)(api):**
 
-&mdash; **def [get\_file\_size](/recipes/recipes/isolate_go_perf.py#140)(api, name, path):**
+&mdash; **def [get\_file\_size](/recipes/recipes/isolate_go_perf.py#139)(api, name, path):**
 
 Returns file size if file exists, else None
 
-&mdash; **def [post\_to\_perf\_dashboard](/recipes/recipes/isolate_go_perf.py#115)(api, taken_seconds, revision, tstamp_iso_str, tstamp_unix):**
+&mdash; **def [post\_to\_perf\_dashboard](/recipes/recipes/isolate_go_perf.py#114)(api, taken_seconds, revision, tstamp_iso_str, tstamp_unix):**
 
-&mdash; **def [upload\_isolate](/recipes/recipes/isolate_go_perf.py#88)(api, isolate):**
+&mdash; **def [upload\_isolate](/recipes/recipes/isolate_go_perf.py#87)(api, isolate):**
 ### *recipes* / [lkgr\_finder](/recipes/recipes/lkgr_finder.py)
 
 [DEPS](/recipes/recipes/lkgr_finder.py#8): [depot\_tools/bot\_update][depot_tools/recipe_modules/bot_update], [depot\_tools/gclient][depot_tools/recipe_modules/gclient], [depot\_tools/gitiles][depot_tools/recipe_modules/gitiles], [depot\_tools/gsutil][depot_tools/recipe_modules/gsutil], [recipe\_engine/path][recipe_engine/recipe_modules/path], [recipe\_engine/properties][recipe_engine/recipe_modules/properties], [recipe\_engine/python][recipe_engine/recipe_modules/python], [recipe\_engine/raw\_io][recipe_engine/recipe_modules/raw_io], [recipe\_engine/step][recipe_engine/recipe_modules/step], [recipe\_engine/url][recipe_engine/recipe_modules/url]
