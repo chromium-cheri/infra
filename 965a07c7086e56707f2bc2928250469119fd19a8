@@ -36,6 +36,24 @@
     },
     {
       "key": {
+        "uuid": "d2c70848_304c3df1",
+        "filename": "appengine/flake-predictor/test_pipeline.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1225419
+      },
+      "writtenOn": "2017-07-07T15:51:09Z",
+      "side": 1,
+      "message": "They are a combination of the fields from BigQuery and the fields I add in the pipeline. The order is important because the TensorFlow model expects them to be in a certain order.",
+      "parentUuid": "5dd62feb_dba984a6",
+      "revId": "965a07c7086e56707f2bc2928250469119fd19a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "46246c30_293bef84",
         "filename": "appengine/flake-predictor/test_pipeline.py",
         "patchSetId": 1
@@ -47,6 +65,24 @@
       "writtenOn": "2017-07-06T15:41:00Z",
       "side": 1,
       "message": "I think this could be simpler. Remove CSVAccumulator and make create_accumulator return an empty list. Add input will append to that list, merge_accumulators will concatenate lists, and extract output will concat the header to the front of the list and perform the csv_format operation.",
+      "revId": "965a07c7086e56707f2bc2928250469119fd19a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fae93a05_ba0852b7",
+        "filename": "appengine/flake-predictor/test_pipeline.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1225419
+      },
+      "writtenOn": "2017-07-07T15:51:09Z",
+      "side": 1,
+      "message": "Ah okay I see, that simplifies things. Will do",
+      "parentUuid": "46246c30_293bef84",
       "revId": "965a07c7086e56707f2bc2928250469119fd19a8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -70,6 +106,24 @@
     },
     {
       "key": {
+        "uuid": "1a0e4d66_2f443e07",
+        "filename": "appengine/flake-predictor/test_pipeline.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1225419
+      },
+      "writtenOn": "2017-07-07T15:51:09Z",
+      "side": 1,
+      "message": "Probably! I can change it. Though I am not sure this feature will make it into the completed model",
+      "parentUuid": "ab713d72_e69e8d21",
+      "revId": "965a07c7086e56707f2bc2928250469119fd19a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "fc9d0928_8de920df",
         "filename": "appengine/flake-predictor/test_pipeline.py",
         "patchSetId": 1
@@ -81,6 +135,24 @@
       "writtenOn": "2017-07-06T15:41:00Z",
       "side": 1,
       "message": "Does this have to be \"label\" for some reason? Or could it be something more descriptive like \"is_flakey\": True or False.",
+      "revId": "965a07c7086e56707f2bc2928250469119fd19a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fcc1f505_a3e6e486",
+        "filename": "appengine/flake-predictor/test_pipeline.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1225419
+      },
+      "writtenOn": "2017-07-07T15:51:09Z",
+      "side": 1,
+      "message": "I put it as label because it will be the label of each data point I feed into TensorFlow but it can be named differently. label is canonical to ML so that\u0027s why I called it that but it might be more readable with another name.",
+      "parentUuid": "fc9d0928_8de920df",
       "revId": "965a07c7086e56707f2bc2928250469119fd19a8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -104,6 +176,24 @@
     },
     {
       "key": {
+        "uuid": "ff83c4df_003d8066",
+        "filename": "appengine/flake-predictor/test_pipeline.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1225419
+      },
+      "writtenOn": "2017-07-07T15:51:09Z",
+      "side": 1,
+      "message": "We already did all that \u003e.\u003c\n\nThe actual TensorFlow model will be hosted on the app so we needed to do it either way. The cron job that schedules the pipeline will also probably be on the app as well.",
+      "parentUuid": "8f6f50f2_02b13bd6",
+      "revId": "965a07c7086e56707f2bc2928250469119fd19a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ce94cfd5_3a272ac6",
         "filename": "appengine/flake-predictor/test_pipeline.py",
         "patchSetId": 1
@@ -115,6 +205,24 @@
       "writtenOn": "2017-07-06T15:41:00Z",
       "side": 1,
       "message": "I\u0027m creating a couple of abstractions for the beam API. See https://chromium-review.googlesource.com/c/556303/. For this, specifically see BQRead.",
+      "revId": "965a07c7086e56707f2bc2928250469119fd19a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ffb78bcb_dbfd37c1",
+        "filename": "appengine/flake-predictor/test_pipeline.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1225419
+      },
+      "writtenOn": "2017-07-07T15:51:09Z",
+      "side": 1,
+      "message": "Oh wow that does simplify things. And I can use this once you\u0027ve landed the cl?",
+      "parentUuid": "ce94cfd5_3a272ac6",
       "revId": "965a07c7086e56707f2bc2928250469119fd19a8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
