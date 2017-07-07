@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e276159d_67b7b6e5",
+        "filename": "appengine/findit/waterfall/flake/trigger_flake_swarming_task_service_pipeline.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-07-07T22:15:28Z",
+      "side": 1,
+      "message": "So the arguments for this function is master_name, builder_name, build_number, step_name, http_client, log_type)\n\nSorry I didn\u0027t noticed it last time.",
+      "range": {
+        "startLine": 31,
+        "startChar": 49,
+        "endLine": 31,
+        "endChar": 58
+      },
+      "revId": "f59e6dc7c1d171b5667b529ee16252147f2d2d83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
