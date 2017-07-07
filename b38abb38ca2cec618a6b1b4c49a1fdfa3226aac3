@@ -25,6 +25,75 @@
     },
     {
       "key": {
+        "uuid": "248bd084_376939e5",
+        "filename": "go/src/infra/appengine/dashboard/frontend/elements/table-footer.html",
+        "patchSetId": 5
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1172797
+      },
+      "writtenOn": "2017-07-07T16:56:10Z",
+      "side": 1,
+      "message": "Nit: alphabetize (here and below)",
+      "range": {
+        "startLine": 10,
+        "startChar": 8,
+        "endLine": 16,
+        "endChar": 19
+      },
+      "revId": "b38abb38ca2cec618a6b1b4c49a1fdfa3226aac3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f5ad0db7_be7cdc35",
+        "filename": "go/src/infra/appengine/dashboard/frontend/elements/table-footer.html",
+        "patchSetId": 5
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1172797
+      },
+      "writtenOn": "2017-07-07T16:56:10Z",
+      "side": 1,
+      "message": "Should these be 1 way data bindings? (here and below?)",
+      "range": {
+        "startLine": 27,
+        "startChar": 32,
+        "endLine": 27,
+        "endChar": 53
+      },
+      "revId": "b38abb38ca2cec618a6b1b4c49a1fdfa3226aac3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "52a58154_68d22946",
+        "filename": "go/src/infra/appengine/dashboard/frontend/elements/table-footer.html",
+        "patchSetId": 5
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1172797
+      },
+      "writtenOn": "2017-07-07T16:56:10Z",
+      "side": 1,
+      "message": "Nit: can wrap to next line (4 spaces indentation). Here and below.",
+      "range": {
+        "startLine": 28,
+        "startChar": 73,
+        "endLine": 28,
+        "endChar": 112
+      },
+      "revId": "b38abb38ca2cec618a6b1b4c49a1fdfa3226aac3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "201804f3_40d15a33",
         "filename": "go/src/infra/appengine/dashboard/frontend/elements/table-footer.js",
         "patchSetId": 5
@@ -36,6 +105,98 @@
       "writtenOn": "2017-07-06T00:53:03Z",
       "side": 1,
       "message": "Each table will pass a latestDate number to a table-footer element. The table will observe any changes in the latestDate value and use it to change the data shown.",
+      "revId": "b38abb38ca2cec618a6b1b4c49a1fdfa3226aac3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9c0b147f_af15843d",
+        "filename": "go/src/infra/appengine/dashboard/frontend/elements/table-footer.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1172797
+      },
+      "writtenOn": "2017-07-07T16:56:10Z",
+      "side": 1,
+      "message": "Should these be hard coded? Don\u0027t they change each week?",
+      "range": {
+        "startLine": 44,
+        "startChar": 27,
+        "endLine": 44,
+        "endChar": 40
+      },
+      "revId": "b38abb38ca2cec618a6b1b4c49a1fdfa3226aac3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4ef2b578_4270e06d",
+        "filename": "go/src/infra/appengine/dashboard/frontend/elements/table-footer.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1172797
+      },
+      "writtenOn": "2017-07-07T16:56:10Z",
+      "side": 1,
+      "message": "Does this need to be an undefined check or can it be !tsPrev?",
+      "range": {
+        "startLine": 71,
+        "startChar": 12,
+        "endLine": 71,
+        "endChar": 32
+      },
+      "revId": "b38abb38ca2cec618a6b1b4c49a1fdfa3226aac3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3885c361_6c3eb55c",
+        "filename": "go/src/infra/appengine/dashboard/frontend/elements/table-footer.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1172797
+      },
+      "writtenOn": "2017-07-07T16:56:10Z",
+      "side": 1,
+      "message": "Maybe call this something like _goToPrevPage (\u0026 _goToNextPage) to help describe the action?",
+      "range": {
+        "startLine": 78,
+        "startChar": 2,
+        "endLine": 78,
+        "endChar": 11
+      },
+      "revId": "b38abb38ca2cec618a6b1b4c49a1fdfa3226aac3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1ede45d7_434ab8f8",
+        "filename": "go/src/infra/appengine/dashboard/frontend/elements/table-footer.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1172797
+      },
+      "writtenOn": "2017-07-07T16:56:10Z",
+      "side": 1,
+      "message": "maybe rename to _isSameDay?",
+      "range": {
+        "startLine": 105,
+        "startChar": 2,
+        "endLine": 105,
+        "endChar": 10
+      },
       "revId": "b38abb38ca2cec618a6b1b4c49a1fdfa3226aac3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
