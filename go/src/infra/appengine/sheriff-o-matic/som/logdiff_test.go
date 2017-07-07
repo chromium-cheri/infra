@@ -20,7 +20,7 @@ import (
 	. "github.com/smartystreets/goconvey/convey"
 )
 
-func TestLogDiffHandler(t *testing.T) {
+func TestLogDiffJSONHandler(t *testing.T) {
 	Convey("ok request", t, func() {
 		c := gaetesting.TestingContext()
 		c = info.SetFactory(c, func(ic context.Context) info.RawInterface {
@@ -38,7 +38,7 @@ func TestLogDiffHandler(t *testing.T) {
 			Request: makeGetRequest(),
 			Params:  makeParams("tree", "chromium"),
 		}
-		LogDiffHandler(ctx)
+		LogDiffJSONHandler(ctx)
 		So(w.Code, ShouldEqual, http.StatusOK)
 	})
 }
