@@ -16,6 +16,47 @@
       "revId": "833f3245b7055a8b850a7cb0b9ba2d206338ad87",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7dcef2bc_cc3a8d94",
+        "filename": "README.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2017-07-10T18:57:08Z",
+      "side": 1,
+      "message": "It actually is strictly necessary for the sake of correct coverage computation; thanks for documenting it.",
+      "parentUuid": "906c2405_b8a81964",
+      "revId": "833f3245b7055a8b850a7cb0b9ba2d206338ad87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b8a79597_18ddf60e",
+        "filename": "README.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2017-07-10T18:57:08Z",
+      "side": 1,
+      "message": "technically this should be \u003cpath-to-package\u003e, since modules are individual files while packages are trees like \"infra\" or \"appengine/foo\".",
+      "range": {
+        "startLine": 51,
+        "startChar": 25,
+        "endLine": 51,
+        "endChar": 31
+      },
+      "revId": "833f3245b7055a8b850a7cb0b9ba2d206338ad87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
