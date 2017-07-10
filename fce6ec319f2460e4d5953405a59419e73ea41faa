@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "50826460_7966788e",
+        "filename": "recipes/recipes/recipe_roll_tryjob.expected/diff_test_fail.json",
+        "patchSetId": 1
+      },
+      "lineNbr": 346,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2017-07-10T17:30:10Z",
+      "side": 1,
+      "message": "maybe propose a `: ack` for the footer and add quotes so that folks can easily distinguish what text they need to add.",
+      "range": {
+        "startLine": 346,
+        "startChar": 58,
+        "endLine": 346,
+        "endChar": 59
+      },
+      "revId": "fce6ec319f2460e4d5953405a59419e73ea41faa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "055659b6_b7168acd",
+        "filename": "recipes/recipes/recipe_roll_tryjob.expected/diff_train_fail_ack.json",
+        "patchSetId": 1
+      },
+      "lineNbr": 379,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2017-07-10T17:30:10Z",
+      "side": 1,
+      "message": "it is a bit weird that it\u0027s a list",
+      "range": {
+        "startLine": 379,
+        "startChar": 57,
+        "endLine": 379,
+        "endChar": 64
+      },
+      "revId": "fce6ec319f2460e4d5953405a59419e73ea41faa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
