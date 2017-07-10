@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "1473e029_fc9ff688",
+        "filename": "appengine/test_results/appengine_module/test_results/handlers/monitoring.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-07-10T14:38:12Z",
+      "side": 1,
+      "message": "Ack :-)",
+      "parentUuid": "86f09269_9a9ca4e7",
+      "range": {
+        "startLine": 40,
+        "startChar": 55,
+        "endLine": 40,
+        "endChar": 61
+      },
+      "revId": "89c08a838284d4f5d8d852965293ac0e21ded8a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e2544806_4179a68d",
         "filename": "appengine/test_results/appengine_module/test_results/handlers/monitoring.py",
         "patchSetId": 2
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "03d3ea1f_6ed5bd00",
+        "filename": "appengine/test_results/appengine_module/test_results/handlers/monitoring.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-07-10T14:38:12Z",
+      "side": 1,
+      "message": "Not yet, but I\u0027ll likely add some on the Dremel end in future. Filed https://crbug.com/740554 to make sure that I won\u0027t forget. I\u0027m not sure if it\u0027s possible to monitor datastore failures on the AppEngine side after the request handler has finished.",
+      "parentUuid": "e2544806_4179a68d",
+      "range": {
+        "startLine": 42,
+        "startChar": 21,
+        "endLine": 42,
+        "endChar": 62
+      },
+      "revId": "89c08a838284d4f5d8d852965293ac0e21ded8a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "170258c7_60b0dd80",
         "filename": "appengine/test_results/appengine_module/test_results/model/testlocation.py",
         "patchSetId": 2
@@ -68,6 +116,30 @@
       "revId": "89c08a838284d4f5d8d852965293ac0e21ded8a5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c2c6fb09_05ce3779",
+        "filename": "appengine/test_results/appengine_module/test_results/model/testlocation.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-07-10T14:38:12Z",
+      "side": 1,
+      "message": "Hm, not sure. I just copied it from some other file that was in the repo already. I think 3-liner is probably enough.",
+      "parentUuid": "170258c7_60b0dd80",
+      "range": {
+        "startLine": 3,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 70
+      },
+      "revId": "89c08a838284d4f5d8d852965293ac0e21ded8a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
