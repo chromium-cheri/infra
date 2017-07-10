@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d3e8aa10_c1ebb1b5",
+        "filename": "appengine/flake-predictor/test_pipeline.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-07-10T14:35:38Z",
+      "side": 1,
+      "message": "Typo?",
+      "revId": "e85e39503e0440e978f732484fdda4deeeb23cc5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "173f4864_90165847",
+        "filename": "appengine/flake-predictor/test_pipeline.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-07-10T14:35:38Z",
+      "side": 1,
+      "message": "Combine the comment below into this comment. Something like this:\n\nAdd \"label\" to each element, where 1 means flaky and 0 means not flaky. Elements containing \"PASS\" or \"SKIP\" in their test_result will be marked flaky. \"label\" is used by TensorFlow to (fill in the details)...",
+      "revId": "e85e39503e0440e978f732484fdda4deeeb23cc5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
