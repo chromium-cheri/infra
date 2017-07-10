@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d67531c0_dcbfbe78",
+        "filename": "go/src/infra/appengine/dashboard/frontend/elements/incident-icon.html",
+        "patchSetId": 8
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1167775
+      },
+      "writtenOn": "2017-07-10T20:09:51Z",
+      "side": 1,
+      "message": "css for .container in /static/icon.css has a little padding",
+      "range": {
+        "startLine": 14,
+        "startChar": 4,
+        "endLine": 14,
+        "endChar": 26
+      },
+      "revId": "6e965327de2fc447278c6f9ab82743e2ad25e740",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

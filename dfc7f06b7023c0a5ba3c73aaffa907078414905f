@@ -73,6 +73,30 @@
     },
     {
       "key": {
+        "uuid": "754df88d_900d4c1d",
+        "filename": "go/src/infra/appengine/dashboard/frontend/bower.json",
+        "patchSetId": 6
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1167775
+      },
+      "writtenOn": "2017-07-10T20:09:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "00e051ec_9fc87080",
+      "range": {
+        "startLine": 18,
+        "startChar": 3,
+        "endLine": 18,
+        "endChar": 47
+      },
+      "revId": "dfc7f06b7023c0a5ba3c73aaffa907078414905f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ccc0ef7e_89f150fe",
         "filename": "go/src/infra/appengine/dashboard/frontend/elements/status-table.html",
         "patchSetId": 6
