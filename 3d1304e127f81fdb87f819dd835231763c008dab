@@ -16,6 +16,24 @@
       "revId": "3d1304e127f81fdb87f819dd835231763c008dab",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "44e5fd42_84209f50",
+        "filename": "appengine/findit/waterfall/flake/trigger_flake_swarming_task_service_pipeline.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-07-10T19:22:33Z",
+      "side": 1,
+      "message": "This actually fails presubmit due to \"E: 39,18: Argument \u0027log_type\u0027 passed by position and keyword in function call (redundant-keyword-arg)\n\" so I\u0027ll keep it as it is.",
+      "parentUuid": "373f3b72_352327ec",
+      "revId": "3d1304e127f81fdb87f819dd835231763c008dab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
