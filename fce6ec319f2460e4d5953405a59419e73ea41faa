@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "fba52dcd_7dfd1a63",
+        "filename": "recipes/recipes/recipe_roll_tryjob.expected/diff_test_fail.json",
+        "patchSetId": 1
+      },
+      "lineNbr": 346,
+      "author": {
+        "id": 1002740
+      },
+      "writtenOn": "2017-07-10T17:36:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "50826460_7966788e",
+      "range": {
+        "startLine": 346,
+        "startChar": 58,
+        "endLine": 346,
+        "endChar": 59
+      },
+      "revId": "fce6ec319f2460e4d5953405a59419e73ea41faa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "055659b6_b7168acd",
         "filename": "recipes/recipes/recipe_roll_tryjob.expected/diff_train_fail_ack.json",
         "patchSetId": 1
@@ -36,6 +60,30 @@
       "writtenOn": "2017-07-10T17:30:10Z",
       "side": 1,
       "message": "it is a bit weird that it\u0027s a list",
+      "range": {
+        "startLine": 379,
+        "startChar": 57,
+        "endLine": 379,
+        "endChar": 64
+      },
+      "revId": "fce6ec319f2460e4d5953405a59419e73ea41faa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0d5ab154_099afc2f",
+        "filename": "recipes/recipes/recipe_roll_tryjob.expected/diff_train_fail_ack.json",
+        "patchSetId": 1
+      },
+      "lineNbr": 379,
+      "author": {
+        "id": 1002740
+      },
+      "writtenOn": "2017-07-10T17:36:07Z",
+      "side": 1,
+      "message": "Suggestions welcome.\n\nAlso refer to https://codereview.chromium.org/1915833003/ .",
+      "parentUuid": "055659b6_b7168acd",
       "range": {
         "startLine": 379,
         "startChar": 57,
