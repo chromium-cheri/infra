@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c630045c_b6075821",
+        "filename": "appengine/flake-predictor/get_output_snippet.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-07-11T14:22:23Z",
+      "side": 1,
+      "message": "Please write some tests for this.",
+      "revId": "d2c38cffe48cfe869c6e852ea7498860feae091b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "951d1e65_3eb93e6d",
+        "filename": "appengine/flake-predictor/get_output_snippet.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-07-11T14:22:23Z",
+      "side": 1,
+      "message": "Although I don\u0027t how this will be used yet, this API does not allow fetching results about multiple tests from the same file. So if you needed to fetched information about 10 tests, you\u0027d have to download the file 10 times.\n\nCan you please explain how you are planning to use this?",
+      "revId": "d2c38cffe48cfe869c6e852ea7498860feae091b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6561847e_9ad96273",
+        "filename": "appengine/flake-predictor/get_output_snippet.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-07-11T14:22:23Z",
+      "side": 1,
+      "message": "nit: entirely",
+      "range": {
+        "startLine": 42,
+        "startChar": 28,
+        "endLine": 42,
+        "endChar": 36
+      },
+      "revId": "d2c38cffe48cfe869c6e852ea7498860feae091b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c43b6864_7570b365",
+        "filename": "appengine/flake-predictor/get_output_snippet.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-07-11T14:22:23Z",
+      "side": 1,
+      "message": "I haven\u0027t seen \\ used much, so please split the string into two instead:\n\n  snippet \u003d snippet.replace(\u0027[\u0027, \u0027\u0027).replace(\u0027]\u0027, \u0027\u0027).replace(\u0027\"\u0027, \u0027\u0027)\n  snippet \u003d snippet.replace(\u0027(\u0027, \u0027\u0027).replace(\u0027)\u0027, \u0027\u0027)",
+      "range": {
+        "startLine": 43,
+        "startChar": 71,
+        "endLine": 43,
+        "endChar": 72
+      },
+      "revId": "d2c38cffe48cfe869c6e852ea7498860feae091b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
