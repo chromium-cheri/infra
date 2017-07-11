@@ -12,6 +12,7 @@ import (
 	"strings"
 	"time"
 
+	"github.com/luci/gae/service/datastore"
 	"github.com/luci/gae/service/info"
 	"github.com/luci/gae/service/memcache"
 
@@ -32,6 +33,7 @@ import (
 	"golang.org/x/oauth2/google"
 	bigquery "google.golang.org/api/bigquery/v2"
 	"google.golang.org/appengine"
+	"google.golang.org/appengine/log"
 )
 
 const teamsQuery = `
@@ -807,4 +809,30 @@ func testFlakinessGroupsHandler(ctx *router.Context) {
 			return getFlakinessGroups(aeCtx, bq)
 		},
 	)
+}
+
+func removeRecordedTestLocsHandler(ctx *router.Context) {
+	c := appengine.WithContext(ctx.Context, ctx.Request)
+	locQuery := datastore.NewQuery("TestLocation").KeysOnly(true)
+	numEntities, err := datastore.Count(c, locQuery)
+	if err != nil {
+		writeError(ctx, err, "remoteRecordedTestLocsHandler", "failed to count TestLocation entities")
+		return
+	}
+	log.Debugf(c, "Found %d TestLocation entities", numEntities)
+
+	keys := make([]*datastore.Key, numEntities)
+	if err = datastore.GetAll(c, locQuery, &keys); err != nil {
+		writeError(ctx, err, "remoteRecordedTestLocsHandler", "failed to retrieve TestLocation keys")
+		return
+	}
+	log.Debugf(c, "Retrieved %d TestLocation entity keys", len(keys))
+
+	if err = datastore.Delete(c, keys); err != nil {
+		writeError(ctx, err, "remoteRecordedTestLocsHandler", "failed to delete TestLocation entities")
+		return
+	}
+	log.Debugf(c, "Deleted %d TestLocation entities", len(keys))
+
+	fmt.Fprintln(ctx.Writer, "OK")
 }

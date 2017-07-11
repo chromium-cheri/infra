@@ -51,6 +51,7 @@ func init() {
 	r.GET("/home", getMW, polymerHandler)
 	r.GET("/flakiness", getMW, polymerHandler)
 	r.GET("/flakiness/*path", getMW, polymerHandler)
+	r.GET("/remove_recorded_test_locs", getMW, removeRecordedTestLocsHandler)
 
 	// TODO(sergiyb): This endpoint may return JSON if supplied parameters select
 	// exactly one test file, but normally returns HTML. Consider separating JSON
