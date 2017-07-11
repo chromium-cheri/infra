@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "44d27627_8eac097a",
+        "filename": "appengine/test_results/appengine_module/test_results/handlers/monitoring.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-07-11T09:46:43Z",
+      "side": 1,
+      "message": "It does. But it also helps me make sure that test locations are processed in the same order and thus I can read the logs and try to make sense of them.",
+      "parentUuid": "de5c56d0_0f2d8721",
+      "range": {
+        "startLine": 31,
+        "startChar": 17,
+        "endLine": 31,
+        "endChar": 24
+      },
+      "revId": "b0b37c1ec9e5e62ec2ce8aa598644034e4b3d45e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "38392b97_a0949e38",
         "filename": "appengine/test_results/appengine_module/test_results/handlers/monitoring.py",
         "patchSetId": 1
@@ -36,6 +60,30 @@
       "writtenOn": "2017-07-11T08:46:20Z",
       "side": 1,
       "message": "ha!",
+      "range": {
+        "startLine": 55,
+        "startChar": 14,
+        "endLine": 56,
+        "endChar": 39
+      },
+      "revId": "b0b37c1ec9e5e62ec2ce8aa598644034e4b3d45e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "54adaf56_a96402e4",
+        "filename": "appengine/test_results/appengine_module/test_results/handlers/monitoring.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-07-11T09:46:43Z",
+      "side": 1,
+      "message": "Ack :-)",
+      "parentUuid": "38392b97_a0949e38",
       "range": {
         "startLine": 55,
         "startChar": 14,
