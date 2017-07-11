@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d9c5d846_2837966b",
+        "filename": "cr-buildbucket.cfg",
+        "patchSetId": 2
+      },
+      "lineNbr": 314,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-07-11T00:12:21Z",
+      "side": 1,
+      "message": "please explain why do we need a separate bucket, as opposed to using the existing luci.infra.try\n\n---\n\nassuming a separate bucket is warranted indeed:\n\nwhat is the criteria to decide which of two buckets should be used for a new builder?\n\nplease add comments to both luci.infra.try and luci.infra.recipe_engine.try that help answering these questions and prevent one from adding a builder to luci.infra.try because they didn\u0027t notice luci.infra.recipe_engine.try",
+      "revId": "344097b8ce7a1a5478fc3390749d5f85e770db5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
