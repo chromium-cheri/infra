@@ -2,6 +2,80 @@
   "comments": [
     {
       "key": {
+        "uuid": "e41db470_15ae2bfe",
+        "filename": "appengine/findit/README",
+        "patchSetId": 5
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2017-07-11T01:45:38Z",
+      "side": 1,
+      "message": "you are using markdown semantic but the file doesn\u0027t have .md extension, please rename.",
+      "range": {
+        "startLine": 1,
+        "startChar": 2,
+        "endLine": 1,
+        "endChar": 13
+      },
+      "revId": "ab98607204957618805c89476741798ee2fef64c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e1f1ddcc_60cdccdc",
+        "filename": "appengine/findit/README",
+        "patchSetId": 5
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2017-07-11T01:45:38Z",
+      "side": 1,
+      "message": "I recommend against installing nodejs system wide, the version in Debian is generally old.",
+      "revId": "ab98607204957618805c89476741798ee2fef64c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b3911353_f030c3f6",
+        "filename": "appengine/findit/makefile",
+        "patchSetId": 5
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2017-07-11T01:45:38Z",
+      "side": 1,
+      "message": "See https://github.com/luci/luci-py/blob/master/appengine/swarming/ui/Makefile as an example. Even there I\u0027m unhappy about a few things in the file referenced above:\n- hardcoding of instance URLs but it doesn\u0027t matter in your case since this code base is not deployed to multiple instances\n- lack of versioning of npm packages, everytime is getting new random stuff and the build is not reproducible",
+      "revId": "ab98607204957618805c89476741798ee2fef64c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cd6da953_7ba8682d",
+        "filename": "appengine/findit/makefile",
+        "patchSetId": 5
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2017-07-11T01:45:38Z",
+      "side": 1,
+      "message": "gae.py switch already provide a UI, what do you gain by leaving files here?\nAlso, you can use \"gae.py upload -x\" to upload-and-switch as a single command if this is what you want. I feel the lines 56-66 are a lot of lines for \"gae.py upload -x\"",
+      "revId": "ab98607204957618805c89476741798ee2fef64c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "eb66e84f_1cfff315",
         "filename": "appengine/findit/makefile",
         "patchSetId": 5
@@ -37,6 +111,30 @@
       "side": 1,
       "message": "This is just replicating our current deployment process. Our shell script actually performs this on purpose to only release the tip of the tree.\n\nNote that this wasn\u0027t meant for us to use in our workflow, but only as a prerequesite to make deploy_prod.",
       "parentUuid": "eb66e84f_1cfff315",
+      "range": {
+        "startLine": 123,
+        "startChar": 0,
+        "endLine": 123,
+        "endChar": 6
+      },
+      "revId": "ab98607204957618805c89476741798ee2fef64c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "014e660a_054cd22e",
+        "filename": "appengine/findit/makefile",
+        "patchSetId": 5
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2017-07-11T01:45:38Z",
+      "side": 1,
+      "message": "I find it odd to not know in advance what you are going to deploy, because it pull just before. I generally do not deploy ToT on prod.",
+      "parentUuid": "446c5856_90a70949",
       "range": {
         "startLine": 123,
         "startChar": 0,
