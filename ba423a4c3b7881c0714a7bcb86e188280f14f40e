@@ -1,0 +1,159 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cef59904_00981226",
+        "filename": "go/src/infra/appengine/dashboard/frontend/elements/incident-icon.html",
+        "patchSetId": 9
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1172797
+      },
+      "writtenOn": "2017-07-11T00:04:27Z",
+      "side": 1,
+      "message": "Instead of declaring a property, this can also just be _computeColor(incident), then _iconColorClass can be removed from properties.",
+      "range": {
+        "startLine": 16,
+        "startChar": 38,
+        "endLine": 16,
+        "endChar": 53
+      },
+      "revId": "ba423a4c3b7881c0714a7bcb86e188280f14f40e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d003cddf_e2b46863",
+        "filename": "go/src/infra/appengine/dashboard/frontend/elements/status-table.html",
+        "patchSetId": 9
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1172797
+      },
+      "writtenOn": "2017-07-11T00:04:27Z",
+      "side": 1,
+      "message": "What do you end up using from iron-flex-layout?",
+      "range": {
+        "startLine": 7,
+        "startChar": 20,
+        "endLine": 7,
+        "endChar": 49
+      },
+      "revId": "ba423a4c3b7881c0714a7bcb86e188280f14f40e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a9965428_8ab5cb65",
+        "filename": "go/src/infra/appengine/dashboard/frontend/elements/status-table.html",
+        "patchSetId": 9
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1172797
+      },
+      "writtenOn": "2017-07-11T00:04:27Z",
+      "side": 1,
+      "message": "Is this meant to be a 2-way binding?",
+      "range": {
+        "startLine": 60,
+        "startChar": 44,
+        "endLine": 60,
+        "endChar": 63
+      },
+      "revId": "ba423a4c3b7881c0714a7bcb86e188280f14f40e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "00e866ee_a89d3b49",
+        "filename": "go/src/infra/appengine/dashboard/frontend/elements/status-table.html",
+        "patchSetId": 9
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1172797
+      },
+      "writtenOn": "2017-07-11T00:04:27Z",
+      "side": 1,
+      "message": "Nit: this can wrap to next line.\nAre these meant to be 2-way bindings?",
+      "range": {
+        "startLine": 68,
+        "startChar": 60,
+        "endLine": 68,
+        "endChar": 76
+      },
+      "revId": "ba423a4c3b7881c0714a7bcb86e188280f14f40e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0584a736_86e6fcb9",
+        "filename": "go/src/infra/appengine/dashboard/frontend/elements/status-table.html",
+        "patchSetId": 9
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1172797
+      },
+      "writtenOn": "2017-07-11T00:04:27Z",
+      "side": 1,
+      "message": "If these values are meant to be shared across all instances (vs a function returning an array), please add a comment.",
+      "range": {
+        "startLine": 93,
+        "startChar": 10,
+        "endLine": 100,
+        "endChar": 12
+      },
+      "revId": "ba423a4c3b7881c0714a7bcb86e188280f14f40e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3e1e7662_ee115abf",
+        "filename": "go/src/infra/appengine/dashboard/frontend/elements/status-table.html",
+        "patchSetId": 9
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1172797
+      },
+      "writtenOn": "2017-07-11T00:04:27Z",
+      "side": 1,
+      "message": "Nit: wrap line",
+      "range": {
+        "startLine": 111,
+        "startChar": 25,
+        "endLine": 111,
+        "endChar": 94
+      },
+      "revId": "ba423a4c3b7881c0714a7bcb86e188280f14f40e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "03480f10_4583a91f",
+        "filename": "go/src/infra/appengine/dashboard/frontend/static/icons.css",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1172797
+      },
+      "writtenOn": "2017-07-11T00:04:27Z",
+      "side": 1,
+      "message": "Is there a reason for using px instead of a scalable unit like em?",
+      "revId": "ba423a4c3b7881c0714a7bcb86e188280f14f40e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
