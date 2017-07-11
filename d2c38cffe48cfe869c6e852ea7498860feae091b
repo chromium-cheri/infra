@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "da3fb40e_7ab57182",
+        "filename": "appengine/flake-predictor/get_output_snippet.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1225419
+      },
+      "writtenOn": "2017-07-11T16:41:23Z",
+      "side": 1,
+      "message": "Okay I will look into writing tests for this.",
+      "parentUuid": "c630045c_b6075821",
+      "revId": "d2c38cffe48cfe869c6e852ea7498860feae091b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "951d1e65_3eb93e6d",
         "filename": "appengine/flake-predictor/get_output_snippet.py",
         "patchSetId": 1
@@ -30,6 +48,24 @@
       "writtenOn": "2017-07-11T14:22:23Z",
       "side": 1,
       "message": "Although I don\u0027t how this will be used yet, this API does not allow fetching results about multiple tests from the same file. So if you needed to fetched information about 10 tests, you\u0027d have to download the file 10 times.\n\nCan you please explain how you are planning to use this?",
+      "revId": "d2c38cffe48cfe869c6e852ea7498860feae091b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a241890b_0c5765e3",
+        "filename": "appengine/flake-predictor/get_output_snippet.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1225419
+      },
+      "writtenOn": "2017-07-11T16:41:23Z",
+      "side": 1,
+      "message": "I plan on calling this from dataflow where each test is processed as a separate element of a pcollection. As the script is right now, I\u0027m not ordering the data in any way and because each test is processed separately I wrote the script like this. You\u0027re right that this would mean the same file might be downloaded 10 times. \n\nI talked to Katie about this and she said its possible to split the data into groups so that we can retrieve the files only once for each group of tests but she isn\u0027t sure how to merge the groups back together.",
+      "parentUuid": "951d1e65_3eb93e6d",
       "revId": "d2c38cffe48cfe869c6e852ea7498860feae091b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -59,6 +95,30 @@
     },
     {
       "key": {
+        "uuid": "4197deda_dbb4407e",
+        "filename": "appengine/flake-predictor/get_output_snippet.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1225419
+      },
+      "writtenOn": "2017-07-11T16:41:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6561847e_9ad96273",
+      "range": {
+        "startLine": 42,
+        "startChar": 28,
+        "endLine": 42,
+        "endChar": 36
+      },
+      "revId": "d2c38cffe48cfe869c6e852ea7498860feae091b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c43b6864_7570b365",
         "filename": "appengine/flake-predictor/get_output_snippet.py",
         "patchSetId": 1
@@ -79,6 +139,30 @@
       "revId": "d2c38cffe48cfe869c6e852ea7498860feae091b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "20c59513_caac26a8",
+        "filename": "appengine/flake-predictor/get_output_snippet.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1225419
+      },
+      "writtenOn": "2017-07-11T16:41:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c43b6864_7570b365",
+      "range": {
+        "startLine": 43,
+        "startChar": 71,
+        "endLine": 43,
+        "endChar": 72
+      },
+      "revId": "d2c38cffe48cfe869c6e852ea7498860feae091b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
