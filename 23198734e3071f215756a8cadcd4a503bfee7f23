@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "30e253cb_7bcf38bb",
+        "filename": "appengine/findit/gae_libs/token.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-07-11T00:25:42Z",
+      "side": 1,
+      "message": "for this case and the one below in 93, how about return False directly to make the code easier to follow? and only introduce expired \u003d False at line 94 or something when it\u0027s actually subject to change?",
+      "range": {
+        "startLine": 87,
+        "startChar": 18,
+        "endLine": 87,
+        "endChar": 25
+      },
+      "revId": "23198734e3071f215756a8cadcd4a503bfee7f23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7cf73a94_a8fb4a9f",
+        "filename": "appengine/findit/gae_libs/token.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-07-11T00:25:42Z",
+      "side": 1,
+      "message": "remove",
+      "range": {
+        "startLine": 91,
+        "startChar": 3,
+        "endLine": 91,
+        "endChar": 20
+      },
+      "revId": "23198734e3071f215756a8cadcd4a503bfee7f23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2a376288_06bf7e12",
+        "filename": "appengine/findit/handlers/swarming_push.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-07-11T00:25:42Z",
+      "side": 1,
+      "message": "nit: so I see this one is set to 23 hours in config, update config to 24 or this to 23?",
+      "revId": "23198734e3071f215756a8cadcd4a503bfee7f23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "33914c91_eb8ae483",
+        "filename": "appengine/findit/handlers/swarming_push.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-07-11T00:25:42Z",
+      "side": 1,
+      "message": "does this need to be elif, or just if should be fine?",
+      "range": {
+        "startLine": 56,
+        "startChar": 6,
+        "endLine": 56,
+        "endChar": 10
+      },
+      "revId": "23198734e3071f215756a8cadcd4a503bfee7f23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b7188c28_7eaeccce",
+        "filename": "appengine/findit/handlers/try_job_push.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-07-11T00:25:42Z",
+      "side": 1,
+      "message": "same here, shouldn\u0027t just if be fine?",
+      "range": {
+        "startLine": 59,
+        "startChar": 6,
+        "endLine": 59,
+        "endChar": 10
+      },
+      "revId": "23198734e3071f215756a8cadcd4a503bfee7f23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
