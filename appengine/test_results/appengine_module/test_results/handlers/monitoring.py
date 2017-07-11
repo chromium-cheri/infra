@@ -27,7 +27,7 @@ class EventMonUploader(webapp2.RequestHandler):
        ts_mon.StringField('test_type')])
 
   @staticmethod
-  def _filter_new_locations(locations):
+  def _find_new_locations(locations):
     test_names = locations.keys()
     loc_entities = TestLocation.get_by_key_name(test_names)
     new_locations = {}
@@ -56,64 +56,45 @@ class EventMonUploader(webapp2.RequestHandler):
 
     return new_locations
 
-  def post(self):
-    if not self.request.body:
-      logging.error('Missing request payload')
-      self.response.set_status(400)
-      return
+  def add_test_locations(self, event):
+    # Find new test locations and report them if any.
+    test_locs = self.file_json.get('test_locations') or {}
+    new_test_locs = self._find_new_locations(test_locs)
+    if new_test_locs:
+      test_locations = event.proto.test_locations_event
+      test_locations.bucket_name = self.master
+      test_locations.builder_name = self.builder
+      test_locations.build_number = int(self.build_number)
+      test_locations.step_name = self.step_name
+      if 'seconds_since_epoch' in self.file_json:
+        test_locations.usec_since_epoch = long(
+            float(self.file_json['seconds_since_epoch']) * 1000 * 1000)
 
-    try:
-      payload = json.loads(self.request.body)
-    except ValueError:
-      logging.error('Failed to parse request payload as JSON')
-      self.response.set_status(400)
-      return
+      for name, loc in new_test_locs.iteritems():
+        location = test_locations.locations.add()
+        location.test_name = name
+        location.file = loc['file']
+        location.line = int(loc['line'])
 
-    # Retrieve test json from datastore based on task parameters.
-    master = payload.get('master')
-    builder = payload.get('builder')
-    build_number = payload.get('build_number')
-    test_type = payload.get('test_type')
-    step_name = payload.get('step_name')
-    if (not master or not builder or build_number is None or not test_type or
-        not step_name):
-      logging.error(
-          'Missing required parameters: (master=%s, builder=%s, '
-          'build_number=%s, test_type=%s, step_name=%s)' %
-          (master, builder, build_number, test_type, step_name))
-      self.response.set_status(400)
-      return
-
-    files = TestFile.get_files(
-        master, builder, test_type, build_number, 'full_results.json',
-        load_data=True, limit=1)
-    if not files:
-      logging.error('Failed to find full_results.json for (%s, %s, %s, %s)' % (
-                    master, builder, build_number, test_type))
-      self.response.set_status(404)
-      return
-    file_json = JsonResults.load_json(files[0].data)
-
-    # Create a proto event and send it to event_mon.
-    event = event_mon.Event('POINT')
+  def add_test_results(self, event):
     test_results = event.proto.test_results
-    test_results.master_name = master
-    test_results.builder_name = builder
-    test_results.build_number = int(build_number)
-    test_results.test_type = test_type
-    test_results.step_name = step_name
-    if 'interrupted' in file_json:
-      test_results.interrupted = file_json['interrupted']
-    if 'version' in file_json:
-      test_results.version = file_json['version']
-    if 'seconds_since_epoch' in file_json:
+    test_results.master_name = self.master
+    test_results.builder_name = self.builder
+    test_results.build_number = int(self.build_number)
+    test_results.test_type = self.test_type
+    test_results.step_name = self.step_name
+    if 'interrupted' in self.file_json:
+      test_results.interrupted = self.file_json['interrupted']
+    if 'version' in self.file_json:
+      test_results.version = self.file_json['version']
+    if 'seconds_since_epoch' in self.file_json:
       test_results.usec_since_epoch = long(
-          float(file_json['seconds_since_epoch']) * 1000 * 1000)
+          float(self.file_json['seconds_since_epoch']) * 1000 * 1000)
 
     def convert_test_result_type(json_val):
       self.num_test_results.increment({
-          'result_type': json_val, 'master': master, 'builder': builder,
-          'test_type': test_type})
+          'result_type': json_val, 'master': self.master,
+          'builder': self.builder, 'test_type': self.test_type})
       try:
         return (event_mon.protos.chrome_infra_log_pb2.TestResultsEvent.
                 TestResultType.Value(json_val.upper().replace('+', '_')))
@@ -121,7 +102,8 @@ class EventMonUploader(webapp2.RequestHandler):
         return event_mon.protos.chrome_infra_log_pb2.TestResultsEvent.UNKNOWN
 
     tests = util.flatten_tests_trie(
-        file_json.get('tests', {}), file_json.get('path_delimiter', '/'))
+        self.file_json.get('tests', {}),
+        self.file_json.get('path_delimiter', '/'))
     for name, test in tests.iteritems():
       test_result = test_results.tests.add()
       test_result.test_name = name
@@ -130,21 +112,51 @@ class EventMonUploader(webapp2.RequestHandler):
       test_result.expected.extend(
           convert_test_result_type(res) for res in test['expected'])
 
-    test_locations = event.proto.test_locations_event
-    test_locations.bucket_name = master
-    test_locations.builder_name = builder
-    test_locations.build_number = int(build_number)
-    test_locations.step_name = step_name
-    if 'seconds_since_epoch' in file_json:
-      test_locations.usec_since_epoch = long(
-          float(file_json['seconds_since_epoch']) * 1000 * 1000)
+  def parse_request(self):
+    if not self.request.body:
+      logging.error('Missing request payload')
+      self.response.set_status(400)
+      return False
 
-    test_locs_json = file_json.get('test_locations') or {}
-    test_locs_json = self._filter_new_locations(test_locs_json)
-    for name, loc in test_locs_json.iteritems():
-      location = test_locations.locations.add()
-      location.test_name = name
-      location.file = loc['file']
-      location.line = int(loc['line'])
+    try:
+      payload = json.loads(self.request.body)
+    except ValueError:
+      logging.error('Failed to parse request payload as JSON')
+      self.response.set_status(400)
+      return False
 
-    event.send()
+    # Retrieve test json from datastore based on task parameters.
+    self.master = payload.get('master')
+    self.builder = payload.get('builder')
+    self.build_number = payload.get('build_number')
+    self.test_type = payload.get('test_type')
+    self.step_name = payload.get('step_name')
+    if (not self.master or not self.builder or self.build_number is None or
+        not self.test_type or not self.step_name):
+      logging.error(
+          'Missing required parameters: (master=%s, builder=%s, '
+          'build_number=%s, test_type=%s, step_name=%s)' %
+          (self.master, self.builder, self.build_number, self.test_type,
+           self.step_name))
+      self.response.set_status(400)
+      return False
+
+    files = TestFile.get_files(
+        self.master, self.builder, self.test_type, self.build_number,
+        'full_results.json', load_data=True, limit=1)
+    if not files:
+      logging.error('Failed to find full_results.json for (%s, %s, %s, %s)' % (
+                    self.master, self.builder, self.build_number,
+                    self.test_type))
+      self.response.set_status(404)
+      return False
+
+    self.file_json = JsonResults.load_json(files[0].data)
+    return True
+
+  def post(self):
+    if self.parse_request():
+      event = event_mon.Event('POINT')
+      self.add_test_results(event)
+      self.add_test_locations(event)
+      event.send()
