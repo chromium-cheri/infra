@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5eee927d_85a686f8",
+        "filename": "go/src/infra/appengine/dashboard/frontend/elements/status-table.html",
+        "patchSetId": 10
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1172797
+      },
+      "writtenOn": "2017-07-11T23:06:59Z",
+      "side": 1,
+      "message": "Nit: this should be 4 spaces.",
+      "range": {
+        "startLine": 113,
+        "startChar": 10,
+        "endLine": 113,
+        "endChar": 12
+      },
+      "revId": "e4dcff651f27a691587c68c7af4b0550ea546c29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

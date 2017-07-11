@@ -363,6 +363,29 @@
       "revId": "ba423a4c3b7881c0714a7bcb86e188280f14f40e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "09389904_9c78700d",
+        "filename": "go/src/infra/appengine/dashboard/frontend/test/incident-icon_test.html",
+        "patchSetId": 9
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1172797
+      },
+      "writtenOn": "2017-07-11T23:06:59Z",
+      "side": 1,
+      "message": "You can still test for this: \n\nassert.equal(element._computeColor(incident), \u0027yellow\u0027); etc..",
+      "range": {
+        "startLine": 55,
+        "startChar": 8,
+        "endLine": 55,
+        "endChar": 56
+      },
+      "revId": "ba423a4c3b7881c0714a7bcb86e188280f14f40e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
