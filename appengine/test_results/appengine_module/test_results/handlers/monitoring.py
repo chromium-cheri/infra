@@ -28,7 +28,7 @@ class EventMonUploader(webapp2.RequestHandler):
 
   @staticmethod
   def _filter_new_locations(locations):
-    test_names = locations.keys()
+    test_names = sorted(locations.keys())
     loc_entities = TestLocation.get_by_key_name(test_names)
     new_locations = {}
     for i, loc_entity in enumerate(loc_entities):
@@ -51,7 +51,10 @@ class EventMonUploader(webapp2.RequestHandler):
         # will be rarely used and thus all test locations will be reported
         # promptly.
         if len(new_locations) >= 1000:
-          logging.warn('Ignoring new locations to avoid exceeding request size')
+          logging.warn(
+              'Found over 1000 new test locations after processing %d reported '
+              'locations from total %d. Ignoring the rest to avoid exceeding '
+              'request size.', i+1, len(loc_entities))
           break
 
     return new_locations
@@ -140,6 +143,9 @@ class EventMonUploader(webapp2.RequestHandler):
           float(file_json['seconds_since_epoch']) * 1000 * 1000)
 
     test_locs_json = file_json.get('test_locations') or {}
+    logging.debug(
+        'Filtering out new test locations reported from master %s, builder %s, '
+        'build %s, step_name %s', master, builder, build_number, step_name)
     test_locs_json = self._filter_new_locations(test_locs_json)
     for name, loc in test_locs_json.iteritems():
       location = test_locations.locations.add()
