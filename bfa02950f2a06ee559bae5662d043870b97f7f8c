@@ -22,6 +22,30 @@
       "revId": "bfa02950f2a06ee559bae5662d043870b97f7f8c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2a883b2e_0326415f",
+        "filename": "doc/users/event_pipeline.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-07-11T17:53:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "869336dc_639e1fca",
+      "range": {
+        "startLine": 76,
+        "startChar": 14,
+        "endLine": 76,
+        "endChar": 118
+      },
+      "revId": "bfa02950f2a06ee559bae5662d043870b97f7f8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
