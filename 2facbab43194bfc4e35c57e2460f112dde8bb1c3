@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "80979b38_2962ac4b",
+        "filename": "go/src/infra/appengine/dashboard/frontend/elements/table-footer.html",
+        "patchSetId": 6
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1167775
+      },
+      "writtenOn": "2017-07-11T02:19:19Z",
+      "side": 1,
+      "message": "Left over from experimenting. removed.",
+      "parentUuid": "3dd183ae_5e2d1ef1",
+      "range": {
+        "startLine": 8,
+        "startChar": 20,
+        "endLine": 8,
+        "endChar": 49
+      },
+      "revId": "2facbab43194bfc4e35c57e2460f112dde8bb1c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "59d8c4e7_8cee7cea",
         "filename": "go/src/infra/appengine/dashboard/frontend/elements/table-footer.js",
         "patchSetId": 6
@@ -45,6 +69,30 @@
       "revId": "2facbab43194bfc4e35c57e2460f112dde8bb1c3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a63289c9_bba287d8",
+        "filename": "go/src/infra/appengine/dashboard/frontend/elements/table-footer.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1167775
+      },
+      "writtenOn": "2017-07-11T02:19:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "59d8c4e7_8cee7cea",
+      "range": {
+        "startLine": 18,
+        "startChar": 18,
+        "endLine": 18,
+        "endChar": 19
+      },
+      "revId": "2facbab43194bfc4e35c57e2460f112dde8bb1c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "dd1f0cf4_32ba07a6",
+        "filename": "go/src/infra/appengine/dashboard/frontend/elements/table-footer.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1167775
+      },
+      "writtenOn": "2017-07-11T02:19:19Z",
+      "side": 1,
+      "message": "yes, done.",
+      "parentUuid": "4499fba6_f12160be",
+      "range": {
+        "startLine": 46,
+        "startChar": 8,
+        "endLine": 46,
+        "endChar": 23
+      },
+      "revId": "2facbab43194bfc4e35c57e2460f112dde8bb1c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2ef46448_f7a98172",
         "filename": "go/src/infra/appengine/dashboard/frontend/elements/table-footer.js",
         "patchSetId": 6
@@ -91,6 +163,30 @@
       "revId": "2facbab43194bfc4e35c57e2460f112dde8bb1c3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ca79f983_9f78653a",
+        "filename": "go/src/infra/appengine/dashboard/frontend/elements/table-footer.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1167775
+      },
+      "writtenOn": "2017-07-11T02:19:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2ef46448_f7a98172",
+      "range": {
+        "startLine": 51,
+        "startChar": 50,
+        "endLine": 51,
+        "endChar": 52
+      },
+      "revId": "2facbab43194bfc4e35c57e2460f112dde8bb1c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "3425b4e9_fc370d0c",
+        "filename": "go/src/infra/appengine/dashboard/frontend/elements/table-footer.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1167775
+      },
+      "writtenOn": "2017-07-11T02:19:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "57984609_ca6bb3b4",
+      "range": {
+        "startLine": 71,
+        "startChar": 11,
+        "endLine": 71,
+        "endChar": 26
+      },
+      "revId": "2facbab43194bfc4e35c57e2460f112dde8bb1c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f57af041_99bee45d",
         "filename": "go/src/infra/appengine/dashboard/frontend/elements/table-footer.js",
         "patchSetId": 6
@@ -128,6 +248,30 @@
       "writtenOn": "2017-07-10T23:55:35Z",
       "side": 1,
       "message": "It seems like the hours are always set the same, can you do this without getTime and just using the date instead?",
+      "range": {
+        "startLine": 94,
+        "startChar": 4,
+        "endLine": 95,
+        "endChar": 26
+      },
+      "revId": "2facbab43194bfc4e35c57e2460f112dde8bb1c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "29b95f31_671aa032",
+        "filename": "go/src/infra/appengine/dashboard/frontend/elements/table-footer.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1167775
+      },
+      "writtenOn": "2017-07-11T02:19:19Z",
+      "side": 1,
+      "message": "Not sure what you\u0027re suggesting. Are you saying there\u0027s a way to get the timestamp from the date granularity such that it zeros out the hours in the timestamp?\n\nAre you suggesting I use the date in Date form instead of using a timestamp? I decided to use timestamp here because I will be using this in an iron-ajax request to get the week of this timestamp\u0027s data. If I don\u0027t convert it to a timestamp here I would have to do it somewhere else.",
+      "parentUuid": "f57af041_99bee45d",
       "range": {
         "startLine": 94,
         "startChar": 4,
@@ -160,6 +304,30 @@
       "revId": "2facbab43194bfc4e35c57e2460f112dde8bb1c3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dcf39977_58d9789f",
+        "filename": "go/src/infra/appengine/dashboard/frontend/test/table-footer_test.html",
+        "patchSetId": 6
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1167775
+      },
+      "writtenOn": "2017-07-11T02:19:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "911c53ea_6861947a",
+      "range": {
+        "startLine": 31,
+        "startChar": 21,
+        "endLine": 31,
+        "endChar": 66
+      },
+      "revId": "2facbab43194bfc4e35c57e2460f112dde8bb1c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
