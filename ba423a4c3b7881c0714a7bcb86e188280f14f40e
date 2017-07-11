@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "d5f8a796_1c0976f5",
+        "filename": "go/src/infra/appengine/dashboard/frontend/elements/incident-icon.html",
+        "patchSetId": 9
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1167775
+      },
+      "writtenOn": "2017-07-11T01:46:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cef59904_00981226",
+      "range": {
+        "startLine": 16,
+        "startChar": 38,
+        "endLine": 16,
+        "endChar": 53
+      },
+      "revId": "ba423a4c3b7881c0714a7bcb86e188280f14f40e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fb835851_135e6ec0",
         "filename": "go/src/infra/appengine/dashboard/frontend/elements/incident-icon.html",
         "patchSetId": 9
@@ -45,6 +69,30 @@
       "revId": "ba423a4c3b7881c0714a7bcb86e188280f14f40e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7a0d778a_68929ce9",
+        "filename": "go/src/infra/appengine/dashboard/frontend/elements/incident-icon.html",
+        "patchSetId": 9
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1167775
+      },
+      "writtenOn": "2017-07-11T01:46:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fb835851_135e6ec0",
+      "range": {
+        "startLine": 109,
+        "startChar": 36,
+        "endLine": 109,
+        "endChar": 56
+      },
+      "revId": "ba423a4c3b7881c0714a7bcb86e188280f14f40e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "cea2a3af_5e0a4533",
+        "filename": "go/src/infra/appengine/dashboard/frontend/elements/status-table.html",
+        "patchSetId": 9
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1167775
+      },
+      "writtenOn": "2017-07-11T01:46:46Z",
+      "side": 1,
+      "message": "sorry, left over from experimenting. I don\u0027t need it for now.",
+      "parentUuid": "d003cddf_e2b46863",
+      "range": {
+        "startLine": 7,
+        "startChar": 20,
+        "endLine": 7,
+        "endChar": 49
+      },
+      "revId": "ba423a4c3b7881c0714a7bcb86e188280f14f40e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a9965428_8ab5cb65",
         "filename": "go/src/infra/appengine/dashboard/frontend/elements/status-table.html",
         "patchSetId": 9
@@ -91,6 +163,30 @@
       "revId": "ba423a4c3b7881c0714a7bcb86e188280f14f40e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a0c601c7_5823c4a7",
+        "filename": "go/src/infra/appengine/dashboard/frontend/elements/status-table.html",
+        "patchSetId": 9
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1167775
+      },
+      "writtenOn": "2017-07-11T01:46:46Z",
+      "side": 1,
+      "message": "no, fixed.",
+      "parentUuid": "a9965428_8ab5cb65",
+      "range": {
+        "startLine": 60,
+        "startChar": 44,
+        "endLine": 60,
+        "endChar": 63
+      },
+      "revId": "ba423a4c3b7881c0714a7bcb86e188280f14f40e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "5f17fd92_97772195",
+        "filename": "go/src/infra/appengine/dashboard/frontend/elements/status-table.html",
+        "patchSetId": 9
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1167775
+      },
+      "writtenOn": "2017-07-11T01:46:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "00e866ee_a89d3b49",
+      "range": {
+        "startLine": 68,
+        "startChar": 60,
+        "endLine": 68,
+        "endChar": 76
+      },
+      "revId": "ba423a4c3b7881c0714a7bcb86e188280f14f40e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0584a736_86e6fcb9",
         "filename": "go/src/infra/appengine/dashboard/frontend/elements/status-table.html",
         "patchSetId": 9
@@ -137,6 +257,30 @@
       "revId": "ba423a4c3b7881c0714a7bcb86e188280f14f40e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7a295e1a_60178b6f",
+        "filename": "go/src/infra/appengine/dashboard/frontend/elements/status-table.html",
+        "patchSetId": 9
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1167775
+      },
+      "writtenOn": "2017-07-11T01:46:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0584a736_86e6fcb9",
+      "range": {
+        "startLine": 93,
+        "startChar": 10,
+        "endLine": 100,
+        "endChar": 12
+      },
+      "revId": "ba423a4c3b7881c0714a7bcb86e188280f14f40e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -163,6 +307,30 @@
     },
     {
       "key": {
+        "uuid": "7b02df5c_6a6aad10",
+        "filename": "go/src/infra/appengine/dashboard/frontend/elements/status-table.html",
+        "patchSetId": 9
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1167775
+      },
+      "writtenOn": "2017-07-11T01:46:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3e1e7662_ee115abf",
+      "range": {
+        "startLine": 111,
+        "startChar": 25,
+        "endLine": 111,
+        "endChar": 94
+      },
+      "revId": "ba423a4c3b7881c0714a7bcb86e188280f14f40e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "03480f10_4583a91f",
         "filename": "go/src/infra/appengine/dashboard/frontend/static/icons.css",
         "patchSetId": 9
@@ -177,6 +345,24 @@
       "revId": "ba423a4c3b7881c0714a7bcb86e188280f14f40e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8e2000b6_a578c4f8",
+        "filename": "go/src/infra/appengine/dashboard/frontend/static/icons.css",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1167775
+      },
+      "writtenOn": "2017-07-11T01:46:46Z",
+      "side": 1,
+      "message": "I didn\u0027t know em was preferred. converted.",
+      "parentUuid": "03480f10_4583a91f",
+      "revId": "ba423a4c3b7881c0714a7bcb86e188280f14f40e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
