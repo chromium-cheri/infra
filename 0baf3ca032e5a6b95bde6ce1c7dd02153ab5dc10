@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "fcf6255f_71a39d97",
+        "filename": "appengine/findit/handlers/swarmbucket_performance.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-07-11T21:58:53Z",
+      "side": 1,
+      "message": "nit: whitespace",
+      "revId": "0baf3ca032e5a6b95bde6ce1c7dd02153ab5dc10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ed742b00_8a512025",
         "filename": "appengine/findit/templates/swarmbucket_performance.html",
         "patchSetId": 1
