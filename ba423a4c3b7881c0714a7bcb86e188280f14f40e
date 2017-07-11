@@ -25,6 +25,29 @@
     },
     {
       "key": {
+        "uuid": "fb835851_135e6ec0",
+        "filename": "go/src/infra/appengine/dashboard/frontend/elements/incident-icon.html",
+        "patchSetId": 9
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1172797
+      },
+      "writtenOn": "2017-07-11T00:05:06Z",
+      "side": 1,
+      "message": "I\u0027d prefer parseInt(incidentUnix, 10)",
+      "range": {
+        "startLine": 109,
+        "startChar": 36,
+        "endLine": 109,
+        "endChar": 56
+      },
+      "revId": "ba423a4c3b7881c0714a7bcb86e188280f14f40e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d003cddf_e2b46863",
         "filename": "go/src/infra/appengine/dashboard/frontend/elements/status-table.html",
         "patchSetId": 9
