@@ -27,7 +27,7 @@ class EventMonUploader(webapp2.RequestHandler):
        ts_mon.StringField('test_type')])
 
   @staticmethod
-  def _filter_new_locations(locations):
+  def _find_new_locations(locations):
     test_names = locations.keys()
     loc_entities = TestLocation.get_by_key_name(test_names)
     new_locations = {}
@@ -130,21 +130,24 @@ class EventMonUploader(webapp2.RequestHandler):
       test_result.expected.extend(
           convert_test_result_type(res) for res in test['expected'])
 
-    test_locations = event.proto.test_locations_event
-    test_locations.bucket_name = master
-    test_locations.builder_name = builder
-    test_locations.build_number = int(build_number)
-    test_locations.step_name = step_name
-    if 'seconds_since_epoch' in file_json:
-      test_locations.usec_since_epoch = long(
-          float(file_json['seconds_since_epoch']) * 1000 * 1000)
+    # Find new test locations and report them if any.
+    test_locs = file_json.get('test_locations') or {}
+    new_test_locs = self._find_new_locations(test_locs)
+    logging.debug('Found %d new locations', len(new_test_locs))
+    if new_test_locs:
+      test_locations = event.proto.test_locations_event
+      test_locations.bucket_name = master
+      test_locations.builder_name = builder
+      test_locations.build_number = int(build_number)
+      test_locations.step_name = step_name
+      if 'seconds_since_epoch' in file_json:
+        test_locations.usec_since_epoch = long(
+            float(file_json['seconds_since_epoch']) * 1000 * 1000)
 
-    test_locs_json = file_json.get('test_locations') or {}
-    test_locs_json = self._filter_new_locations(test_locs_json)
-    for name, loc in test_locs_json.iteritems():
-      location = test_locations.locations.add()
-      location.test_name = name
-      location.file = loc['file']
-      location.line = int(loc['line'])
+      for name, loc in new_test_locs.iteritems():
+        location = test_locations.locations.add()
+        location.test_name = name
+        location.file = loc['file']
+        location.line = int(loc['line'])
 
     event.send()
