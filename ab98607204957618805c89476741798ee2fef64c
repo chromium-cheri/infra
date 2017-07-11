@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "446c5856_90a70949",
+        "filename": "appengine/findit/makefile",
+        "patchSetId": 5
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-07-11T00:00:26Z",
+      "side": 1,
+      "message": "This is just replicating our current deployment process. Our shell script actually performs this on purpose to only release the tip of the tree.\n\nNote that this wasn\u0027t meant for us to use in our workflow, but only as a prerequesite to make deploy_prod.",
+      "parentUuid": "eb66e84f_1cfff315",
+      "range": {
+        "startLine": 123,
+        "startChar": 0,
+        "endLine": 123,
+        "endChar": 6
+      },
+      "revId": "ab98607204957618805c89476741798ee2fef64c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "6be93c8a_501baf6a",
         "filename": "appengine/findit/makefile",
         "patchSetId": 5
@@ -36,6 +60,30 @@
       "writtenOn": "2017-07-07T22:35:24Z",
       "side": 1,
       "message": "This is dangerous. Because update performs a \"git pull\", running \"make fetch-revisions\" will result not only in fetching origin/master, but merging it into your current development branch as well. That seems like a really bad idea for something that sounds as innocuous as \"fetch-revisions\".",
+      "range": {
+        "startLine": 132,
+        "startChar": 22,
+        "endLine": 132,
+        "endChar": 28
+      },
+      "revId": "ab98607204957618805c89476741798ee2fef64c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4fcdb047_f8e59d4c",
+        "filename": "appengine/findit/makefile",
+        "patchSetId": 5
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-07-11T00:00:26Z",
+      "side": 1,
+      "message": "I will remove this section to simplify this file. But I need buy-in from the \nFindit team, as they will be responsible to do a git pull \u0026\u0026 gclient sync right before the deployment.",
+      "parentUuid": "6be93c8a_501baf6a",
       "range": {
         "startLine": 132,
         "startChar": 22,
@@ -65,6 +113,24 @@
     },
     {
       "key": {
+        "uuid": "7a2974fc_2de25083",
+        "filename": "appengine/findit/makefile",
+        "patchSetId": 5
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-07-11T00:00:26Z",
+      "side": 1,
+      "message": "Cool! will use.",
+      "parentUuid": "794355f9_94e58573",
+      "revId": "ab98607204957618805c89476741798ee2fef64c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "20882c75_6564d85a",
         "filename": "appengine/findit/makefile",
         "patchSetId": 5
@@ -76,6 +142,24 @@
       "writtenOn": "2017-07-07T22:35:24Z",
       "side": 1,
       "message": "none of the files cleaned by this (and deposited by the fetch-revisions subcommands) are in .gitignore. This seems messy and weird. Why write them to files instead of just printing them to stdout? If you are going to write them to disk, why not gitignore them?",
+      "revId": "ab98607204957618805c89476741798ee2fef64c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c02acac4_fa5ba461",
+        "filename": "appengine/findit/makefile",
+        "patchSetId": 5
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-07-11T00:00:26Z",
+      "side": 1,
+      "message": "I am pretty new to makefiles, I thought I would use make\u0027s idea of \u0027run this rule to generate this file if it doesn\u0027t exist\u0027. Also, saving these values to files under .tmp was the simplest way I could think of to keep these around to compose the message in line 24. I think I tried using variables, but I couldn\u0027t get them to exist beyond a single make recipe.",
+      "parentUuid": "20882c75_6564d85a",
       "revId": "ab98607204957618805c89476741798ee2fef64c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true

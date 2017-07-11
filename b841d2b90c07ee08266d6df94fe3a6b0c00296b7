@@ -150,6 +150,24 @@
     },
     {
       "key": {
+        "uuid": "d7d7ddd5_f2dd1933",
+        "filename": "appengine/findit/README",
+        "patchSetId": 2
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-07-11T00:00:26Z",
+      "side": 1,
+      "message": "In that case they have to do it via the web interface, or simply checkout an old revision and do a regular deployment. (We are going to remove the automatic git pull \u0026\u0026 gclient sync from the make file) Please see the other comment and comment.",
+      "parentUuid": "911611bd_682cd3bb",
+      "revId": "b841d2b90c07ee08266d6df94fe3a6b0c00296b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "16fda2d1_10c30cd4",
         "filename": "appengine/findit/makefile",
         "patchSetId": 2
