@@ -84,7 +84,7 @@
         }
         else {
           this.$.jsRight.classList.remove('hidden');
-        }
+        } console.log(startPosition); console.log(endPosition - startPosition);
         this.updateStyles({
           '--incident-left': `${startPosition}%`,
           '--incident-width': `${endPosition - startPosition}%`,
@@ -103,13 +103,13 @@
         const TIME_INCREMENTS_PER_DAY = 168;
         let position;
         let incidentDate = new Date(parseInt(incidentUnix, 10) * 1000);
-        let time = incidentDate.getHours();
+        let time = incidentDate.getHours(); console.log(dates[6].setHours(0, 0, 0)); console.log(incidentDate.setHours(0, 0, 0));
         dates.forEach((date, i) => {
-          if (date.setHours(0, 0, 0) === incidentDate.setHours(0, 0, 0)) {
-            position = i / NUM_DAYS_DISPLAYED;
-            position = (position + time / TIME_INCREMENTS_PER_DAY) * 100;
+          if (date.setHours(0, 0, 0, 0) === incidentDate.setHours(0, 0, 0, 0)) {
+            position = i / NUM_DAYS_DISPLAYED; console.log(position);
+            position = (position + time / TIME_INCREMENTS_PER_DAY) * 100; console.log(position);
           }
-        });
+        }); console.log(position);
         return position;
       }
     }
