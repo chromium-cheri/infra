@@ -185,6 +185,18 @@ info](../master_auth.md) the bot will use to connect to buildbucket.
 By convention, the value is "service-account-\<project\>.json". If not
 set, it defaults to None.
 
+### default_remote_run_properties
+
+This is an *optional* field and should usually be set to
+`{ "path_config": "kitchen" }` if your builders are using remote_run
+(see below). Don't change this unless you know what you are doing :).
+
+### default_remote_run_repository
+
+This is an *optional* field but must be set if the `use_remote_run`
+field on the builder is set to true. If set, it must be a path to the
+repo containing ???.
+
 ### builder_defaults
 
 This is an *optional* field and may be set to a dict of keys and values.
@@ -333,6 +345,28 @@ stripped.  So categories will often be specified like `"0builders"`,
 
 If set, forcibly kill builds that run longer than this many seconds. If unset
 (or None), builds may run indefinitely.
+
+### use_remote_run
+
+This is an *optional* boolean field. If set to true, it tells buildbot
+to use the 'remote_run' factory to configure builds. Users should usually
+set this to true at this point.
+
+### repository
+
+This is an *optional* field that can be set to the repository the recipe
+is found in; if not set, then the master-wide `default_remote_run_repository`
+field will be used instead. One of these must be set if `use_remote_run`
+is set to true.
+
+### remote_run_use_gitiles
+
+This is an *optional* field and defaults to False.
+
+### no_output_timeout_s
+
+This is an *optional* field. If set, a build will be aborted if no output
+occurs for longer than the given number of seconds.
 
 ## Per-scheduler configurations
 
