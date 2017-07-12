@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "de8f8364_1a357dee",
+        "filename": "appengine/predator/analysis/linear/changelist_features/file_path_idf.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1213290
+      },
+      "writtenOn": "2017-07-12T20:38:31Z",
+      "side": 1,
+      "message": "The args here needs to be updated.",
+      "revId": "9e763444f2d1a5284f7775ade18dd4d4fe10a921",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9156afcd_c5f130a5",
+        "filename": "appengine/predator/analysis/linear/changelist_features/file_path_idf.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1213290
+      },
+      "writtenOn": "2017-07-12T20:38:31Z",
+      "side": 1,
+      "message": "This comment should be updated too.",
+      "revId": "9e763444f2d1a5284f7775ade18dd4d4fe10a921",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
