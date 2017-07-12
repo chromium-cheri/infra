@@ -22,6 +22,70 @@
       "revId": "4e76ab4c12f6eb0177236786bf6b4521c0119776",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6f9e62e7_30176b2d",
+        "filename": "cr-buildbucket.cfg",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2017-07-12T09:19:29Z",
+      "side": 1,
+      "message": "i take that back, it\u0027s not true. I got trusty 32-bit bot.\n\nplease change 12.04 to 14.04 here",
+      "parentUuid": "74e511dc_e8d5c426",
+      "range": {
+        "startLine": 38,
+        "startChar": 2,
+        "endLine": 38,
+        "endChar": 34
+      },
+      "revId": "4e76ab4c12f6eb0177236786bf6b4521c0119776",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "36e9bd24_3d252395",
+        "filename": "cr-buildbucket.cfg",
+        "patchSetId": 1
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2017-07-12T09:19:29Z",
+      "side": 1,
+      "message": "Trusty",
+      "revId": "4e76ab4c12f6eb0177236786bf6b4521c0119776",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b871bf79_28e5060a",
+        "filename": "cr-buildbucket.cfg",
+        "patchSetId": 1
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2017-07-12T09:19:29Z",
+      "side": 1,
+      "message": "14",
+      "range": {
+        "startLine": 239,
+        "startChar": 29,
+        "endLine": 239,
+        "endChar": 31
+      },
+      "revId": "4e76ab4c12f6eb0177236786bf6b4521c0119776",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
