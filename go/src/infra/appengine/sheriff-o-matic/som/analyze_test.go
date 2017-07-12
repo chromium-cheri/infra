@@ -21,6 +21,7 @@ import (
 	"github.com/luci/luci-go/common/clock"
 	"github.com/luci/luci-go/server/router"
 
+	"github.com/luci/luci-go/common/logging/gologger"
 	. "github.com/smartystreets/goconvey/convey"
 )
 
@@ -28,6 +29,7 @@ func newTestContext() context.Context {
 	ctx := gaetesting.TestingContext()
 	ta := datastore.GetTestable(ctx)
 	ta.Consistent(true)
+	ctx = gologger.StdConfig.Use(ctx)
 	return ctx
 }
 
