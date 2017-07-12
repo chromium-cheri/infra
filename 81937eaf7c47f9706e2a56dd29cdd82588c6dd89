@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "5631aa33_71c01911",
+        "filename": "appengine/test_results/appengine_module/test_results/handlers/monitoring.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-07-12T16:24:36Z",
+      "side": 1,
+      "message": "Hm. Based on [1] it looks like it just does it serially anyway... :-/... I hope it\u0027s done better on production AppEngine. Test also passes and https://stackoverflow.com/questions/9351835/batch-put-limits seems to suggest it\u0027s taken care of. I\u0027ll just leave it as is and revert if it starts to fail.\n\n[1]: https://github.com/GoogleCloudPlatform/datastore-ndb-python/blob/master/ndb/model.py#L3927",
+      "parentUuid": "19b601e6_de133fa3",
+      "range": {
+        "startLine": 67,
+        "startChar": 4,
+        "endLine": 67,
+        "endChar": 41
+      },
+      "revId": "81937eaf7c47f9706e2a56dd29cdd82588c6dd89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0e6fa3f7_40797dd0",
         "filename": "appengine/test_results/appengine_module/test_results/handlers/test/monitoring_test.py",
         "patchSetId": 3
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "954899fd_3f6fc770",
+        "filename": "appengine/test_results/appengine_module/test_results/handlers/test/monitoring_test.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-07-12T16:24:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0e6fa3f7_40797dd0",
+      "range": {
+        "startLine": 198,
+        "startChar": 4,
+        "endLine": 198,
+        "endChar": 46
+      },
+      "revId": "81937eaf7c47f9706e2a56dd29cdd82588c6dd89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "99aa7bda_73afcd3c",
         "filename": "appengine/test_results/appengine_module/test_results/model/testlocation.py",
         "patchSetId": 3
@@ -59,6 +107,30 @@
       "writtenOn": "2017-07-12T15:56:19Z",
       "side": 1,
       "message": "is this actually equilvanet defintion to before?",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 8,
+        "endChar": 30
+      },
+      "revId": "81937eaf7c47f9706e2a56dd29cdd82588c6dd89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4d80b9c8_290d327f",
+        "filename": "appengine/test_results/appengine_module/test_results/model/testlocation.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-07-12T16:24:36Z",
+      "side": 1,
+      "message": "Yes, why not?",
+      "parentUuid": "99aa7bda_73afcd3c",
       "range": {
         "startLine": 7,
         "startChar": 0,
