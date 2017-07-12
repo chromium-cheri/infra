@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f7ca99f0_20536b13",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/logdiff_test.go",
+        "patchSetId": 18
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2017-07-12T16:20:33Z",
+      "side": 1,
+      "message": "might as well move this into newTestContext so other tests can have their logs show up in goconvey too.",
+      "revId": "6beea50d41708e4693583d6a70d9839d20d84d60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "65425672_40b32779",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/logdiff_test.go",
+        "patchSetId": 18
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2017-07-12T16:20:33Z",
+      "side": 1,
+      "message": "why not just use zlib.Writer to generate the test data? Then you don\u0027t have to worry about its implementation details.",
+      "revId": "6beea50d41708e4693583d6a70d9839d20d84d60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
