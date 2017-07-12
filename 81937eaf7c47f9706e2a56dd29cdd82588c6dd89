@@ -140,6 +140,30 @@
       "revId": "81937eaf7c47f9706e2a56dd29cdd82588c6dd89",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6ca8a92a_fd86dba7",
+        "filename": "appengine/test_results/appengine_module/test_results/model/testlocation.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2017-07-12T17:07:28Z",
+      "side": 1,
+      "message": "dunno. I never dug into internals of db vs ndb.",
+      "parentUuid": "4d80b9c8_290d327f",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 8,
+        "endChar": 30
+      },
+      "revId": "81937eaf7c47f9706e2a56dd29cdd82588c6dd89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
