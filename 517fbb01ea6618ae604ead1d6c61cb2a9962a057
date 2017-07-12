@@ -22,6 +22,30 @@
       "revId": "517fbb01ea6618ae604ead1d6c61cb2a9962a057",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4ee1d168_86423757",
+        "filename": "appengine/findit/waterfall/flake/initialize_flake_pipeline.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-07-12T23:56:52Z",
+      "side": 1,
+      "message": "The status path refers to the parent pipeline. We want this set as the \"root\" RecursiveFlakeAnalysisPipeline, rather than being reset at every new RecursiveFlakeAnalysis pipeline.",
+      "parentUuid": "29108a3b_360de93d",
+      "range": {
+        "startLine": 180,
+        "startChar": 16,
+        "endLine": 180,
+        "endChar": 17
+      },
+      "revId": "517fbb01ea6618ae604ead1d6c61cb2a9962a057",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
