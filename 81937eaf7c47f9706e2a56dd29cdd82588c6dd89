@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "19b601e6_de133fa3",
+        "filename": "appengine/test_results/appengine_module/test_results/handlers/monitoring.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2017-07-12T15:56:19Z",
+      "side": 1,
+      "message": "i\u0027m not very familiar with ndb; are you sure it scales to ~1000 test locations?",
+      "range": {
+        "startLine": 67,
+        "startChar": 4,
+        "endLine": 67,
+        "endChar": 41
+      },
+      "revId": "81937eaf7c47f9706e2a56dd29cdd82588c6dd89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0e6fa3f7_40797dd0",
+        "filename": "appengine/test_results/appengine_module/test_results/handlers/test/monitoring_test.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2017-07-12T15:56:19Z",
+      "side": 1,
+      "message": "can you somehow wait for async put to finish to see that 1k locs were actually inserted into DB?",
+      "range": {
+        "startLine": 198,
+        "startChar": 4,
+        "endLine": 198,
+        "endChar": 46
+      },
+      "revId": "81937eaf7c47f9706e2a56dd29cdd82588c6dd89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "99aa7bda_73afcd3c",
+        "filename": "appengine/test_results/appengine_module/test_results/model/testlocation.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2017-07-12T15:56:19Z",
+      "side": 1,
+      "message": "is this actually equilvanet defintion to before?",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 8,
+        "endChar": 30
+      },
+      "revId": "81937eaf7c47f9706e2a56dd29cdd82588c6dd89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
