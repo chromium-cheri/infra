@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "04375655_851f5ef6",
+        "filename": "doc/users/services/buildbot/builders.pyl.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-07-12T01:25:08Z",
+      "side": 1,
+      "message": "AFAIK it\u0027s junk. Non-Kitchen \"remote_run\" will just override this value, and Kitchen \"remote_run\" uses its own value and accepts an empty property: https://chromium.googlesource.com/chromium/tools/build/+/421f6bb4b6e4d279301ae8dddbd0bae2d21cb106/scripts/slave/remote_run.py#450",
+      "parentUuid": "b553eda5_775013e8",
+      "revId": "e9aa30ec92b0bc649e6c4b840e0e74e18ac9190f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a2cccda6_e15d62f3",
         "filename": "doc/users/services/buildbot/builders.pyl.md",
         "patchSetId": 1
@@ -30,6 +48,24 @@
       "writtenOn": "2017-07-12T01:11:18Z",
       "side": 1,
       "message": "I think this is the repo the recipe is found in, right?\n\na) Can we default this to build.git?\nb) I\u0027m pretty sure this was added before I added support for the builder_defaults mixin, and I suggest we just get rid of this and use builder_defaults instead. Any objection?",
+      "revId": "e9aa30ec92b0bc649e6c4b840e0e74e18ac9190f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1e5540e7_25949b51",
+        "filename": "doc/users/services/buildbot/builders.pyl.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-07-12T01:25:08Z",
+      "side": 1,
+      "message": "a) Yes. Looks like there is no default, but I have no objection to you setting it: https://chromium.googlesource.com/chromium/tools/build/+/421f6bb4b6e4d279301ae8dddbd0bae2d21cb106/scripts/master/master_gen.py\n\nb) No objection, but I\u0027m not really familiar with that feature.",
+      "parentUuid": "a2cccda6_e15d62f3",
       "revId": "e9aa30ec92b0bc649e6c4b840e0e74e18ac9190f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "70395643_2cc4f14a",
+        "filename": "doc/users/services/buildbot/builders.pyl.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 353,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-07-12T01:25:08Z",
+      "side": 1,
+      "message": "Errr... not sure which \"builders.pyl\" consumers use \"remote_run\", but defaulting to true without actually verifying that things work in \"remote_run\" land could have consequences like broken builds and destroyed caches. If that\u0027s fine with you, let\u0027s do it.",
+      "parentUuid": "88376cc8_f019ee22",
+      "revId": "e9aa30ec92b0bc649e6c4b840e0e74e18ac9190f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "eb5976a6_829539f6",
         "filename": "doc/users/services/buildbot/builders.pyl.md",
         "patchSetId": 1
@@ -70,6 +124,24 @@
     },
     {
       "key": {
+        "uuid": "7b9b56f3_e5dc1324",
+        "filename": "doc/users/services/buildbot/builders.pyl.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 364,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-07-12T01:25:08Z",
+      "side": 1,
+      "message": "I believe we don\u0027t need this, and I believe we want to remove it.",
+      "parentUuid": "eb5976a6_829539f6",
+      "revId": "e9aa30ec92b0bc649e6c4b840e0e74e18ac9190f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "031430b2_882425b9",
         "filename": "doc/users/services/buildbot/builders.pyl.md",
         "patchSetId": 1
@@ -81,6 +153,24 @@
       "writtenOn": "2017-07-12T01:11:18Z",
       "side": 1,
       "message": "What\u0027s the default value here?",
+      "revId": "e9aa30ec92b0bc649e6c4b840e0e74e18ac9190f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "140c160a_896ce577",
+        "filename": "doc/users/services/buildbot/builders.pyl.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 369,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-07-12T01:25:08Z",
+      "side": 1,
+      "message": "Looks like it\u0027s configured here: https://chromium.googlesource.com/chromium/tools/build/+/421f6bb4b6e4d279301ae8dddbd0bae2d21cb106/scripts/master/master_gen.py#133\n\nI\u0027m reading this as \"whatever the user specified in their builder, or whatever BuildBot\u0027s default is failing that\".",
+      "parentUuid": "031430b2_882425b9",
       "revId": "e9aa30ec92b0bc649e6c4b840e0e74e18ac9190f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
