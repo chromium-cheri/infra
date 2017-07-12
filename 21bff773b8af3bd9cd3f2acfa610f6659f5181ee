@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "04f7ec4f_3815911b",
+        "filename": "go/src/infra/tools/cloudsqlhelper/main.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1128941
+      },
+      "writtenOn": "2017-07-12T23:07:56Z",
+      "side": 1,
+      "message": "Can you use $1 and extra args to ExecContext instead of doing your own substitution? Probably doesn\u0027t matter here but is good practice anyway.",
+      "revId": "21bff773b8af3bd9cd3f2acfa610f6659f5181ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "089d54fd_8d25ed6b",
+        "filename": "go/src/infra/tools/cloudsqlhelper/migrations.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1128941
+      },
+      "writtenOn": "2017-07-12T23:07:56Z",
+      "side": 1,
+      "message": "What about testing the functions in this file at least?",
+      "revId": "21bff773b8af3bd9cd3f2acfa610f6659f5181ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
