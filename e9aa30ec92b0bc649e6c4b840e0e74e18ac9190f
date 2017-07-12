@@ -72,6 +72,24 @@
     },
     {
       "key": {
+        "uuid": "065f997a_64506cb3",
+        "filename": "doc/users/services/buildbot/builders.pyl.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-07-12T16:59:47Z",
+      "side": 1,
+      "message": "+1 to (b), this is the right approach\n\ni am on the fence with (a). Buildbucket configs do not provide a default, it would be an mild inconsistency. Is there a lot of builders.pyl configs that set this field to build.git? If not, a default is not worth it",
+      "parentUuid": "1e5540e7_25949b51",
+      "revId": "e9aa30ec92b0bc649e6c4b840e0e74e18ac9190f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "88376cc8_f019ee22",
         "filename": "doc/users/services/buildbot/builders.pyl.md",
         "patchSetId": 1
@@ -104,6 +122,41 @@
       "revId": "e9aa30ec92b0bc649e6c4b840e0e74e18ac9190f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4d5f0f1f_4f7822cb",
+        "filename": "doc/users/services/buildbot/builders.pyl.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 353,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-07-12T16:59:47Z",
+      "side": 1,
+      "message": "migrating all of builders.pyl-based builders to remote_run may take a lot of effort. I\u0027d rather update builders.pyl to set use_remote_run\u003dFalse",
+      "parentUuid": "70395643_2cc4f14a",
+      "revId": "e9aa30ec92b0bc649e6c4b840e0e74e18ac9190f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "581cd6a6_850f7d69",
+        "filename": "doc/users/services/buildbot/builders.pyl.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 355,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-07-12T16:59:47Z",
+      "side": 1,
+      "message": "builder-level key \"repository\" is too abstract\nthese remote-run specific options should have been grouped in \"remote_run\" key\n\nno action needed in this CL",
+      "revId": "e9aa30ec92b0bc649e6c4b840e0e74e18ac9190f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -142,6 +195,24 @@
     },
     {
       "key": {
+        "uuid": "0aa4ba6f_f9290af6",
+        "filename": "doc/users/services/buildbot/builders.pyl.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 364,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-07-12T16:59:47Z",
+      "side": 1,
+      "message": "if true, it caused fetching the recipes via gitiles, not git. It was important when recipes were in src.git (which is huge). It less important in build.git. It is very important because we are moving to LUCI anyways\n\n+1 to removing",
+      "parentUuid": "7b9b56f3_e5dc1324",
+      "revId": "e9aa30ec92b0bc649e6c4b840e0e74e18ac9190f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "031430b2_882425b9",
         "filename": "doc/users/services/buildbot/builders.pyl.md",
         "patchSetId": 1
@@ -171,6 +242,24 @@
       "side": 1,
       "message": "Looks like it\u0027s configured here: https://chromium.googlesource.com/chromium/tools/build/+/421f6bb4b6e4d279301ae8dddbd0bae2d21cb106/scripts/master/master_gen.py#133\n\nI\u0027m reading this as \"whatever the user specified in their builder, or whatever BuildBot\u0027s default is failing that\".",
       "parentUuid": "031430b2_882425b9",
+      "revId": "e9aa30ec92b0bc649e6c4b840e0e74e18ac9190f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6b9ee767_c237ac6b",
+        "filename": "doc/users/services/buildbot/builders.pyl.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 369,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-07-12T16:59:47Z",
+      "side": 1,
+      "message": "i think the default must be \"no timeout\" instead of an implicit value",
+      "parentUuid": "140c160a_896ce577",
       "revId": "e9aa30ec92b0bc649e6c4b840e0e74e18ac9190f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
