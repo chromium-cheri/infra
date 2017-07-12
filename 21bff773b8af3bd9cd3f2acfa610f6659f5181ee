@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "0aee55e1_606cef75",
+        "filename": "go/src/infra/tools/cloudsqlhelper/main.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2017-07-12T23:30:53Z",
+      "side": 1,
+      "message": "I\u0027ve tried. MySQL doesn\u0027t support placeholders in this kind of statements for some reason. I think it requires table names to be provided directly.\n\nSo:\n\nselect * from table where id \u003d ?; -- works\nselect * from ? where id \u003d \u0027abc\u0027; -- doesn\u0027t work\n\nI think it\u0027s because table names are part of the \"structure\" of the query, not a parameter.",
+      "parentUuid": "04f7ec4f_3815911b",
+      "revId": "21bff773b8af3bd9cd3f2acfa610f6659f5181ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "089d54fd_8d25ed6b",
         "filename": "go/src/infra/tools/cloudsqlhelper/migrations.go",
         "patchSetId": 4
@@ -30,6 +48,24 @@
       "writtenOn": "2017-07-12T23:07:56Z",
       "side": 1,
       "message": "What about testing the functions in this file at least?",
+      "revId": "21bff773b8af3bd9cd3f2acfa610f6659f5181ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "37de0af8_736c16eb",
+        "filename": "go/src/infra/tools/cloudsqlhelper/migrations.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2017-07-12T23:30:53Z",
+      "side": 1,
+      "message": "Yes, I\u0027ll add tests for all easily testable functions.\n\nBut for example, testing WithLocalDBSocket is kind of complicated, since it launches subprocess, etc. It is doable, but I\u0027m not sure it\u0027s worth spending time...",
+      "parentUuid": "089d54fd_8d25ed6b",
       "revId": "21bff773b8af3bd9cd3f2acfa610f6659f5181ee",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
