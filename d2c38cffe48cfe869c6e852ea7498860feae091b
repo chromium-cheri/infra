@@ -55,6 +55,24 @@
     },
     {
       "key": {
+        "uuid": "1681290d_955c578d",
+        "filename": "appengine/flake-predictor/get_output_snippet.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1225419
+      },
+      "writtenOn": "2017-07-12T12:52:58Z",
+      "side": 1,
+      "message": "Wrote tests. ptal!",
+      "parentUuid": "1c3b1ec7_95985814",
+      "revId": "d2c38cffe48cfe869c6e852ea7498860feae091b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "951d1e65_3eb93e6d",
         "filename": "appengine/flake-predictor/get_output_snippet.py",
         "patchSetId": 1
