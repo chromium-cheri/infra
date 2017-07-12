@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b553eda5_775013e8",
+        "filename": "doc/users/services/buildbot/builders.pyl.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1003232
+      },
+      "writtenOn": "2017-07-12T01:11:18Z",
+      "side": 1,
+      "message": "@dnj - I don\u0027t really know what this does, or if it\u0027s needed. Can you clarify?",
+      "revId": "e9aa30ec92b0bc649e6c4b840e0e74e18ac9190f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a2cccda6_e15d62f3",
+        "filename": "doc/users/services/buildbot/builders.pyl.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1003232
+      },
+      "writtenOn": "2017-07-12T01:11:18Z",
+      "side": 1,
+      "message": "I think this is the repo the recipe is found in, right?\n\na) Can we default this to build.git?\nb) I\u0027m pretty sure this was added before I added support for the builder_defaults mixin, and I suggest we just get rid of this and use builder_defaults instead. Any objection?",
+      "revId": "e9aa30ec92b0bc649e6c4b840e0e74e18ac9190f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "88376cc8_f019ee22",
+        "filename": "doc/users/services/buildbot/builders.pyl.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 353,
+      "author": {
+        "id": 1003232
+      },
+      "writtenOn": "2017-07-12T01:11:18Z",
+      "side": 1,
+      "message": "Should we make it so that this just defaults to true and isn\u0027t configurable, once I\u0027ve migrated all of the builders.pyl-based builders to remote_run?",
+      "revId": "e9aa30ec92b0bc649e6c4b840e0e74e18ac9190f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eb5976a6_829539f6",
+        "filename": "doc/users/services/buildbot/builders.pyl.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 364,
+      "author": {
+        "id": 1003232
+      },
+      "writtenOn": "2017-07-12T01:11:18Z",
+      "side": 1,
+      "message": "Do we still need this? What did it do?",
+      "revId": "e9aa30ec92b0bc649e6c4b840e0e74e18ac9190f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "031430b2_882425b9",
+        "filename": "doc/users/services/buildbot/builders.pyl.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 369,
+      "author": {
+        "id": 1003232
+      },
+      "writtenOn": "2017-07-12T01:11:18Z",
+      "side": 1,
+      "message": "What\u0027s the default value here?",
+      "revId": "e9aa30ec92b0bc649e6c4b840e0e74e18ac9190f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
