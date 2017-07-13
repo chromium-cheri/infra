@@ -7,6 +7,7 @@ import gae_event_mon
 import webapp2
 
 from google.appengine.api import app_identity
+from handlers import erase_flake_types_and_issues
 from handlers import flake_issues
 from handlers import lemur_test
 from handlers import migrate
@@ -30,6 +31,7 @@ handlers = [
   (r'/lemur_update_cache', lemur_test.OnlyUpdateCache),
   (r'/lemur_process_flakes', lemur_test.OnlyProcessFlakes),
   (r'/migrate', migrate.Migrate),
+  (r'/erase_flake_types_and_issues', erase_flake_types_and_issues.Erase),
 ]
 
 def is_monitoring_enabled():
