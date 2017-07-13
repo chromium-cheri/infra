@@ -39,6 +39,9 @@ def EnableRemoteApi(app_id='findit-for-me'):  # pragma: no cover
   Args:
     app_id (str): The appengine ID without '.appspot.com', eg. findit-for-me.
   """
+  if app_id == 'findit-for-me':
+    script_util.SetUpSystemPaths()
+
   if hasattr(EnableRemoteApi, app_id):
     return
 
