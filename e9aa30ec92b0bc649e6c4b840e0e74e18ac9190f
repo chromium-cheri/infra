@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "578c6429_e4480002",
+        "filename": "doc/users/services/buildbot/builders.pyl.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1003232
+      },
+      "writtenOn": "2017-07-13T00:31:59Z",
+      "side": 1,
+      "message": "okay, will remove.",
+      "parentUuid": "04375655_851f5ef6",
+      "revId": "e9aa30ec92b0bc649e6c4b840e0e74e18ac9190f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a2cccda6_e15d62f3",
         "filename": "doc/users/services/buildbot/builders.pyl.md",
         "patchSetId": 1
@@ -84,6 +102,24 @@
       "side": 1,
       "message": "+1 to (b), this is the right approach\n\ni am on the fence with (a). Buildbucket configs do not provide a default, it would be an mild inconsistency. Is there a lot of builders.pyl configs that set this field to build.git? If not, a default is not worth it",
       "parentUuid": "1e5540e7_25949b51",
+      "revId": "e9aa30ec92b0bc649e6c4b840e0e74e18ac9190f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cc37003d_0baf2f51",
+        "filename": "doc/users/services/buildbot/builders.pyl.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1003232
+      },
+      "writtenOn": "2017-07-13T00:31:59Z",
+      "side": 1,
+      "message": "there aren\u0027t currently a lot of builders that set the default, but that\u0027s also because there aren\u0027t currently a lot of builders on builders.pyl + remote_run.\n\nHowever, I believe we concluded that we want to migrate everyone to remote_run as an intermediate step in the luci migration, and so I expect that number to be increasing.\n\nHowever, there are also a number of internal builders.pyl users who would have internal recipes, so maybe it\u0027s better to leave this without a default, at least for now.\n\nI will also remove the \"default\" field parts and just change the code to use mixins now that they\u0027re there.",
+      "parentUuid": "065f997a_64506cb3",
       "revId": "e9aa30ec92b0bc649e6c4b840e0e74e18ac9190f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -143,6 +179,24 @@
     },
     {
       "key": {
+        "uuid": "3cbbbf3d_d306e665",
+        "filename": "doc/users/services/buildbot/builders.pyl.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 353,
+      "author": {
+        "id": 1003232
+      },
+      "writtenOn": "2017-07-13T00:31:59Z",
+      "side": 1,
+      "message": "As noted above, I think we want to migrate everyone to remote_run\u003dtrue. However, to dnj@\u0027s point, we don\u0027t just want to do that blindly (hence the \"once I\u0027ve migrated ...\" part.",
+      "parentUuid": "4d5f0f1f_4f7822cb",
+      "revId": "e9aa30ec92b0bc649e6c4b840e0e74e18ac9190f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "581cd6a6_850f7d69",
         "filename": "doc/users/services/buildbot/builders.pyl.md",
         "patchSetId": 1
@@ -154,6 +208,24 @@
       "writtenOn": "2017-07-12T16:59:47Z",
       "side": 1,
       "message": "builder-level key \"repository\" is too abstract\nthese remote-run specific options should have been grouped in \"remote_run\" key\n\nno action needed in this CL",
+      "revId": "e9aa30ec92b0bc649e6c4b840e0e74e18ac9190f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e948bd56_30205297",
+        "filename": "doc/users/services/buildbot/builders.pyl.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 355,
+      "author": {
+        "id": 1003232
+      },
+      "writtenOn": "2017-07-13T00:31:59Z",
+      "side": 1,
+      "message": "Agreed. I\u0027ll rename this to remote_run_repository as part of cleaning things up in the mixins.",
+      "parentUuid": "581cd6a6_850f7d69",
       "revId": "e9aa30ec92b0bc649e6c4b840e0e74e18ac9190f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -213,6 +285,24 @@
     },
     {
       "key": {
+        "uuid": "f285787c_44862305",
+        "filename": "doc/users/services/buildbot/builders.pyl.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 364,
+      "author": {
+        "id": 1003232
+      },
+      "writtenOn": "2017-07-13T00:31:59Z",
+      "side": 1,
+      "message": "Okay, will remove.",
+      "parentUuid": "0aa4ba6f_f9290af6",
+      "revId": "e9aa30ec92b0bc649e6c4b840e0e74e18ac9190f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "031430b2_882425b9",
         "filename": "doc/users/services/buildbot/builders.pyl.md",
         "patchSetId": 1
@@ -260,6 +350,24 @@
       "side": 1,
       "message": "i think the default must be \"no timeout\" instead of an implicit value",
       "parentUuid": "140c160a_896ce577",
+      "revId": "e9aa30ec92b0bc649e6c4b840e0e74e18ac9190f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2640688a_44007caa",
+        "filename": "doc/users/services/buildbot/builders.pyl.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 369,
+      "author": {
+        "id": 1003232
+      },
+      "writtenOn": "2017-07-13T00:31:59Z",
+      "side": 1,
+      "message": "Ah, right, the default is \"no timeout\".",
+      "parentUuid": "6b9ee767_c237ac6b",
       "revId": "e9aa30ec92b0bc649e6c4b840e0e74e18ac9190f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
