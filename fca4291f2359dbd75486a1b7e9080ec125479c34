@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bca7dcec_d360aeb0",
+        "filename": "go/src/infra/appengine/infracron/infracron.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-07-13T19:07:23Z",
+      "side": 1,
+      "message": "I know it was mentioned that I might want to use the luci-go app engine resources managing context, but I wanted to double check that is actually necessary. This seems pretty simple.",
+      "revId": "fca4291f2359dbd75486a1b7e9080ec125479c34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
