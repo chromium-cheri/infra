@@ -22,6 +22,30 @@
       "revId": "4c1f3ee7b3b54a2a0fe88834f4a8670efc4bb0ab",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f13d9a8e_71093efb",
+        "filename": "appengine/predator/analysis/linear/changelist_features/min_distance.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1213290
+      },
+      "writtenOn": "2017-07-13T23:07:52Z",
+      "side": 1,
+      "message": "I like this approach, the change looks a bit cleaner now.",
+      "parentUuid": "39af99ac_320e8803",
+      "range": {
+        "startLine": 155,
+        "startChar": 0,
+        "endLine": 155,
+        "endChar": 56
+      },
+      "revId": "4c1f3ee7b3b54a2a0fe88834f4a8670efc4bb0ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
