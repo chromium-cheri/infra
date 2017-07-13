@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "076ef954_e29ec75e",
+        "filename": "appengine/flake-predictor/common/get_output_snippet.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1225419
+      },
+      "writtenOn": "2017-07-13T20:48:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8d6a1600_ab025c02",
+      "revId": "f523d3cfe2eca037a4e9969d4837911aadd2920c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "eff74f4e_1cc2f16f",
         "filename": "appengine/flake-predictor/common/get_output_snippet.py",
         "patchSetId": 3
@@ -39,6 +57,30 @@
       "revId": "f523d3cfe2eca037a4e9969d4837911aadd2920c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b9a343fd_d455322d",
+        "filename": "appengine/flake-predictor/common/get_output_snippet.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1225419
+      },
+      "writtenOn": "2017-07-13T20:48:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eff74f4e_1cc2f16f",
+      "range": {
+        "startLine": 29,
+        "startChar": 2,
+        "endLine": 29,
+        "endChar": 5
+      },
+      "revId": "f523d3cfe2eca037a4e9969d4837911aadd2920c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -82,6 +124,48 @@
     },
     {
       "key": {
+        "uuid": "24bbc8cd_e9d55f89",
+        "filename": "appengine/flake-predictor/common/get_output_snippet.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1225419
+      },
+      "writtenOn": "2017-07-13T20:48:46Z",
+      "side": 1,
+      "message": "Ah okay. I was actually debating whether or not I should put this here. Thanks for the input.",
+      "parentUuid": "1825da4d_03e13b75",
+      "revId": "f523d3cfe2eca037a4e9969d4837911aadd2920c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "248f69fb_e68a974e",
+        "filename": "appengine/flake-predictor/common/get_output_snippet.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1225419
+      },
+      "writtenOn": "2017-07-13T20:48:46Z",
+      "side": 1,
+      "message": "This may be one of my C++ habits :p. Done!",
+      "parentUuid": "ba372ec0_7595a033",
+      "range": {
+        "startLine": 36,
+        "startChar": 5,
+        "endLine": 36,
+        "endChar": 6
+      },
+      "revId": "f523d3cfe2eca037a4e9969d4837911aadd2920c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "34e3d56d_2b6d29a2",
         "filename": "appengine/flake-predictor/common/get_output_snippet.py",
         "patchSetId": 3
@@ -102,6 +186,30 @@
       "revId": "f523d3cfe2eca037a4e9969d4837911aadd2920c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a92498b0_0ab37612",
+        "filename": "appengine/flake-predictor/common/get_output_snippet.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1225419
+      },
+      "writtenOn": "2017-07-13T20:48:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "34e3d56d_2b6d29a2",
+      "range": {
+        "startLine": 73,
+        "startChar": 2,
+        "endLine": 75,
+        "endChar": 7
+      },
+      "revId": "f523d3cfe2eca037a4e9969d4837911aadd2920c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -128,6 +236,30 @@
     },
     {
       "key": {
+        "uuid": "c0899078_c792ef46",
+        "filename": "appengine/flake-predictor/common/test/get_output_snippet_test.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1225419
+      },
+      "writtenOn": "2017-07-13T20:48:46Z",
+      "side": 1,
+      "message": "Ah okay I didn\u0027t know this. Though I was planning to ask why other tests didn\u0027t do this and now I know! Thanks and done.",
+      "parentUuid": "adee4600_87145ed1",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 27
+      },
+      "revId": "f523d3cfe2eca037a4e9969d4837911aadd2920c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7a2d6c3b_9e0857ac",
         "filename": "appengine/flake-predictor/common/test/get_output_snippet_test.py",
         "patchSetId": 3
@@ -148,6 +280,30 @@
       "revId": "f523d3cfe2eca037a4e9969d4837911aadd2920c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ea099f9e_588db924",
+        "filename": "appengine/flake-predictor/common/test/get_output_snippet_test.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1225419
+      },
+      "writtenOn": "2017-07-13T20:48:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7a2d6c3b_9e0857ac",
+      "range": {
+        "startLine": 14,
+        "startChar": 6,
+        "endLine": 14,
+        "endChar": 7
+      },
+      "revId": "f523d3cfe2eca037a4e9969d4837911aadd2920c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -174,6 +330,30 @@
     },
     {
       "key": {
+        "uuid": "0265d1e8_bb273c8d",
+        "filename": "appengine/flake-predictor/common/test/get_output_snippet_test.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1225419
+      },
+      "writtenOn": "2017-07-13T20:48:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "69b3a6d0_2dfcb301",
+      "range": {
+        "startLine": 22,
+        "startChar": 23,
+        "endLine": 38,
+        "endChar": 7
+      },
+      "revId": "f523d3cfe2eca037a4e9969d4837911aadd2920c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ea1fd12e_58b6d5b9",
         "filename": "appengine/flake-predictor/common/test/get_output_snippet_test.py",
         "patchSetId": 3
@@ -194,6 +374,30 @@
       "revId": "f523d3cfe2eca037a4e9969d4837911aadd2920c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ce7c9481_ce459ec1",
+        "filename": "appengine/flake-predictor/common/test/get_output_snippet_test.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1225419
+      },
+      "writtenOn": "2017-07-13T20:48:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ea1fd12e_58b6d5b9",
+      "range": {
+        "startLine": 44,
+        "startChar": 2,
+        "endLine": 44,
+        "endChar": 26
+      },
+      "revId": "f523d3cfe2eca037a4e9969d4837911aadd2920c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -220,6 +424,30 @@
     },
     {
       "key": {
+        "uuid": "f58ac63d_603cd567",
+        "filename": "appengine/flake-predictor/common/test/get_output_snippet_test.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1225419
+      },
+      "writtenOn": "2017-07-13T20:48:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6bd54148_e2d9b859",
+      "range": {
+        "startLine": 45,
+        "startChar": 6,
+        "endLine": 45,
+        "endChar": 28
+      },
+      "revId": "f523d3cfe2eca037a4e9969d4837911aadd2920c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7aca7465_d69ee475",
         "filename": "appengine/flake-predictor/common/test/get_output_snippet_test.py",
         "patchSetId": 3
@@ -231,6 +459,30 @@
       "writtenOn": "2017-07-12T16:50:42Z",
       "side": 1,
       "message": "This will actually access GS. We should mock those calls - probably best to do so in setUp to make sure that no tests are touching production. We should also write checks verifying that we are using these methods correctly, e.g.\n\n  import mock\n  from google.client import storage, exceptions\n\n  def setUp(self):\n    self.client_mock \u003d mock.Mock(spec\u003dgoogle.cloud.storage.Client)\n    mock.patch(\u0027google.cloud.storage.Client\u0027, lambda: self.client_mock).start()\n\n  def tearDown(self):\n    mock.patch.stopall()\n\n  def test_get_non_existant_file(self):\n    ...\n    # Prepare mock calls.\n    bucket \u003d self.client_mock.get_bucket.return_value\n    blob \u003d bucket.return_value\n    blob.download_as_string.side_effect \u003d [exceptions.NotFound()]\n\n    snippet \u003d get_output_snippet.get_json_file(file_path)\n    self.assertEqual(snippet, None)\n\n    # Check that calls were made correctly.\n    self.client.get_bucket.assert_called_once_with(get_output_snippet.BUCKET)\n    bucket.blob.assert_called_once_with(file_path)\n    blob.download_as_string.assert_called_once_with()\n\nSee more details here: https://docs.python.org/3/library/unittest.mock.html",
+      "range": {
+        "startLine": 49,
+        "startChar": 14,
+        "endLine": 49,
+        "endChar": 46
+      },
+      "revId": "f523d3cfe2eca037a4e9969d4837911aadd2920c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "39c0fc8d_74597336",
+        "filename": "appengine/flake-predictor/common/test/get_output_snippet_test.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1225419
+      },
+      "writtenOn": "2017-07-13T20:48:46Z",
+      "side": 1,
+      "message": "I ended up switching from google.storage to cloudstorage. I believe I set up a proper testbed so it wouldn\u0027t be making real calls to gcs. It uploads to a fake bucket and reads files from there.",
+      "parentUuid": "7aca7465_d69ee475",
       "range": {
         "startLine": 49,
         "startChar": 14,
