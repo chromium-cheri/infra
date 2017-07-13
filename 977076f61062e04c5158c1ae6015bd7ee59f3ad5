@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d0451890_98a4d2ee",
+        "filename": "appengine/findit/local_libs/remote_api.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1136109
+      },
+      "writtenOn": "2017-07-13T18:24:17Z",
+      "side": 1,
+      "message": "I think this is kinda hacky. For remote_api itself to work, setting up the system paths is not needed, it is those scripts that need system paths set up, so we shouldn\u0027t do this here.\n\nThe remote_api.py here should be very general utility function (which can be used by other project), so we shouldn\u0027t add this findit-specific check here.\n\nI think a better solution is in whatever script needs set up system path, we do:\n\n_FINDIT_DIR \u003d os.path.realpath(os.path.join(\n    os.path.dirname(__file__), os.path.pardir, os.path.pardir))\nsys.path.insert(1, _FINDIT_DIR)\nfrom local_libs import script_util\nscript_util.SetUpSystemPaths(_FINDIT_DIR)\nfrom local_libs import remote_api",
+      "range": {
+        "startLine": 42,
+        "startChar": 2,
+        "endLine": 42,
+        "endChar": 31
+      },
+      "revId": "977076f61062e04c5158c1ae6015bd7ee59f3ad5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
