@@ -1,0 +1,211 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "99372dd8_48e3d0fd",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2017-07-13T21:45:41Z",
+      "side": 1,
+      "message": "there\u0027s no cron.yaml in this CL",
+      "range": {
+        "startLine": 9,
+        "startChar": 15,
+        "endLine": 9,
+        "endChar": 25
+      },
+      "revId": "88cf1717a2558e73d858e1bf3a6f1470db0f18bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4f85e446_8b38e1f8",
+        "filename": "go/src/infra/appengine/infracron/app.yaml",
+        "patchSetId": 3
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2017-07-13T21:45:41Z",
+      "side": 1,
+      "message": "secure: always\nrequire: admin\n\notherwise any random people on the internet would be able to trigger dataflow jobs",
+      "range": {
+        "startLine": 5,
+        "startChar": 0,
+        "endLine": 6,
+        "endChar": 17
+      },
+      "revId": "88cf1717a2558e73d858e1bf3a6f1470db0f18bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fb0c4096_552bbe5a",
+        "filename": "go/src/infra/appengine/infracron/infracron.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2017-07-13T21:45:41Z",
+      "side": 1,
+      "message": "copyright header",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 1
+      },
+      "revId": "88cf1717a2558e73d858e1bf3a6f1470db0f18bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0af90d50_7f30a235",
+        "filename": "go/src/infra/appengine/infracron/infracron.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2017-07-13T21:45:41Z",
+      "side": 1,
+      "message": "this name is very generic. Do you intend this to be generic application that does many kinds of crons?",
+      "range": {
+        "startLine": 1,
+        "startChar": 8,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "revId": "88cf1717a2558e73d858e1bf3a6f1470db0f18bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "642724fe_6938e0fd",
+        "filename": "go/src/infra/appengine/infracron/infracron.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2017-07-13T21:45:41Z",
+      "side": 1,
+      "message": "I assume this eventually be stored elsewhere as a configuration?",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 43
+      },
+      "revId": "88cf1717a2558e73d858e1bf3a6f1470db0f18bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "389b76ea_0900d45d",
+        "filename": "go/src/infra/appengine/infracron/infracron.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2017-07-13T21:45:41Z",
+      "side": 1,
+      "message": "the usual pattern is just using fields in svc:\n\nresp, err :\u003d svc.Projects.Templates.Create(project, req).Context(ctx).Do()",
+      "range": {
+        "startLine": 31,
+        "startChar": 1,
+        "endLine": 31,
+        "endChar": 49
+      },
+      "revId": "88cf1717a2558e73d858e1bf3a6f1470db0f18bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "59f4e1c5_8b01b328",
+        "filename": "go/src/infra/appengine/infracron/infracron.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2017-07-13T21:45:41Z",
+      "side": 1,
+      "message": "are there any documents for how this template is generated?",
+      "range": {
+        "startLine": 41,
+        "startChar": 2,
+        "endLine": 41,
+        "endChar": 9
+      },
+      "revId": "88cf1717a2558e73d858e1bf3a6f1470db0f18bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dd0dd59e_6455739a",
+        "filename": "go/src/infra/appengine/infracron/infracron.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2017-07-13T21:45:41Z",
+      "side": 1,
+      "message": "nit: this name is misleading, this is not a job, it\u0027s an instance of RPC request (aka \"call\"). \"Do\" doesn\u0027t do a job, it just launches the request.",
+      "range": {
+        "startLine": 43,
+        "startChar": 1,
+        "endLine": 43,
+        "endChar": 4
+      },
+      "revId": "88cf1717a2558e73d858e1bf3a6f1470db0f18bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "986e325f_f80d3fe9",
+        "filename": "go/src/infra/appengine/infracron/infracron.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2017-07-13T21:45:41Z",
+      "side": 1,
+      "message": "if you want this failed launch to be automatically retried by GAE, the request handler must return HTTP code !\u003d 200.",
+      "range": {
+        "startLine": 48,
+        "startChar": 2,
+        "endLine": 48,
+        "endChar": 8
+      },
+      "revId": "88cf1717a2558e73d858e1bf3a6f1470db0f18bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
