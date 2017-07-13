@@ -104,6 +104,10 @@ class ProfilerStackFrame(namedtuple('ProfilerStackFrame',
   def BlameUrl(self, revision):
     return _BlameUrl(self, revision)
 
+  @property
+  def crashed_line_numbers(self):
+    return (self.function_start_line,) if self.function_start_line else None
+
   @staticmethod
   def Parse(frame_dict, index, deps):
     """Convert frame dict into ``ProfilerStackFrame`` object.

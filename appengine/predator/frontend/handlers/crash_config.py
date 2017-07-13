@@ -106,13 +106,13 @@ def _ValidateUMASamplingProfilerConfig(uma_profiler_config):
 
   Args:
     uma_profiler_config (dict): A dictionary that provides configuration of
-      the UMA Sampling Profiler client. E.g.:
-      {
-        'analysis_result_pubsub_topic': (
-            'projects/google.com:findit-for-me/topics/'
-            'result-for-uma-sampling-profiler'),
-        'signature_blacklist_markers': ['black sig1', 'black sig2'],
-      }
+      the UMA Sampling Profiler client.
+  {
+    'analysis_result_pubsub_topic': (
+        'projects/google.com:findit-for-me/topics/'
+        'result-for-uma-sampling-profiler'),
+    'signature_blacklist_markers': ['black sig1', 'black sig2'],
+  }
   Return:
     True if uma_profiler_config has the correct format, False if not.
   """
