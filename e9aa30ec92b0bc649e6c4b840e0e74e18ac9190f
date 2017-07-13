@@ -371,6 +371,24 @@
       "revId": "e9aa30ec92b0bc649e6c4b840e0e74e18ac9190f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "176d9819_b8ed021d",
+        "filename": "doc/users/services/buildbot/builders.pyl.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 369,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-07-13T01:02:37Z",
+      "side": 1,
+      "message": "The default is 2400 timeout: https://chromium.googlesource.com/chromium/tools/build/+/421f6bb4b6e4d279301ae8dddbd0bae2d21cb106/scripts/master/factory/remote_run_factory.py#12\n\nAFAIK we do not ever want \"no timeout\" here.",
+      "parentUuid": "2640688a_44007caa",
+      "revId": "e9aa30ec92b0bc649e6c4b840e0e74e18ac9190f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
