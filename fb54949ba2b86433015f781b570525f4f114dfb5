@@ -25,6 +25,52 @@
     },
     {
       "key": {
+        "uuid": "d83f7a31_607cde06",
+        "filename": "appengine/predator/analysis/linear/changelist_features/min_distance.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1002120
+      },
+      "writtenOn": "2017-07-13T23:44:40Z",
+      "side": 1,
+      "message": "This import can be removed.",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 50
+      },
+      "revId": "fb54949ba2b86433015f781b570525f4f114dfb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9bf69e11_09ba09c9",
+        "filename": "appengine/predator/analysis/stacktrace.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1002120
+      },
+      "writtenOn": "2017-07-13T23:44:40Z",
+      "side": 1,
+      "message": "if self.function_start_line is not None\n\nself.function_start_line probably will never be 0, but it\u0027s a good idea to make the condition explicit just in case",
+      "range": {
+        "startLine": 109,
+        "startChar": 39,
+        "endLine": 109,
+        "endChar": 66
+      },
+      "revId": "fb54949ba2b86433015f781b570525f4f114dfb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "42d4a505_379b960e",
         "filename": "appengine/predator/frontend/handlers/crash_config.py",
         "patchSetId": 2
