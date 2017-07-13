@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9817974b_11fa181f",
+        "filename": "appengine/predator/analysis/linear/changelist_features/min_distance.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1136109
+      },
+      "writtenOn": "2017-07-13T23:44:23Z",
+      "side": 1,
+      "message": "nit: not used?",
+      "range": {
+        "startLine": 14,
+        "startChar": 32,
+        "endLine": 14,
+        "endChar": 18
+      },
+      "revId": "fb54949ba2b86433015f781b570525f4f114dfb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "42d4a505_379b960e",
+        "filename": "appengine/predator/frontend/handlers/crash_config.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1136109
+      },
+      "writtenOn": "2017-07-13T23:44:23Z",
+      "side": 1,
+      "message": "nit: indent?",
+      "range": {
+        "startLine": 110,
+        "startChar": 0,
+        "endLine": 110,
+        "endChar": 2
+      },
+      "revId": "fb54949ba2b86433015f781b570525f4f114dfb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
