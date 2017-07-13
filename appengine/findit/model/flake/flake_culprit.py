@@ -16,25 +16,14 @@ class FlakeCulprit(BaseSuspectedCL):
   # Url to the code review or change log associated with this change.
   url = ndb.StringProperty(indexed=False)
 
-  # The confidence in the culprit to have introduced the flakiness.
-  confidence = ndb.FloatProperty(indexed=False)
+  # A list of urlsafe-keys to MasterFlakeAnalysis entities for which this is the
+  # corresponding culprit to.
+  flake_analysis_urlsafe_keys = ndb.StringProperty(indexed=False, repeated=True)
 
   # Arguments number differs from overridden method - pylint: disable=W0221
   @classmethod
-  def Create(cls, repo_name, revision, commit_position, url,
-             confidence=None):  # pragma: no cover
+  def Create(cls, repo_name, revision, commit_position, url=None):
     instance = super(FlakeCulprit, cls).Create(repo_name, revision,
                                                commit_position)
     instance.url = url
-    instance.confidence = confidence
     return instance
-
-  def ToDict(self):
-    return {
-        'commit_position': self.commit_position,
-        'confidence': self.confidence,
-        'repo_name': self.repo_name,
-        'revision': self.revision,
-        'status': self.status,
-        'url': self.url,
-    }
