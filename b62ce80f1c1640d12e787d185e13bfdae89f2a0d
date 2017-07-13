@@ -69,6 +69,30 @@
       "revId": "b62ce80f1c1640d12e787d185e13bfdae89f2a0d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4738aa3e_22434f6c",
+        "filename": "go/src/infra/appengine/dashboard/frontend/elements/table-footer.html",
+        "patchSetId": 11
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1167775
+      },
+      "writtenOn": "2017-07-13T19:00:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ea02c5aa_df5922fe",
+      "range": {
+        "startLine": 26,
+        "startChar": 5,
+        "endLine": 41,
+        "endChar": 17
+      },
+      "revId": "b62ce80f1c1640d12e787d185e13bfdae89f2a0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
