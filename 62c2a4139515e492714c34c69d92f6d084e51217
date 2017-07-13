@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ec9c83bf_9b2f793c",
+        "filename": "appengine/predator/common/predator_for_uma_sampling_profiler.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1136109
+      },
+      "writtenOn": "2017-07-13T23:49:36Z",
+      "side": 1,
+      "message": "nit: import order.",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 41
+      },
+      "revId": "62c2a4139515e492714c34c69d92f6d084e51217",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
