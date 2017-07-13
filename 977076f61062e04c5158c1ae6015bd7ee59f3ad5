@@ -22,6 +22,30 @@
       "revId": "977076f61062e04c5158c1ae6015bd7ee59f3ad5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "288dc162_458e7ba0",
+        "filename": "appengine/findit/local_libs/remote_api.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-07-13T18:30:52Z",
+      "side": 1,
+      "message": "I don\u0027t agree. I have add check for findit-for-me only here, any other objects will not be affected. We have a lot local scripts to maintain.",
+      "parentUuid": "d0451890_98a4d2ee",
+      "range": {
+        "startLine": 42,
+        "startChar": 2,
+        "endLine": 42,
+        "endChar": 31
+      },
+      "revId": "977076f61062e04c5158c1ae6015bd7ee59f3ad5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
