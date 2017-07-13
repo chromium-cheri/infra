@@ -15,6 +15,9 @@ sys.path.insert(0, os.path.join(
 
 import apiclient.discovery
 import apiclient.errors
+
+print sys.path
+
 import oauth2client.appengine
 
 
