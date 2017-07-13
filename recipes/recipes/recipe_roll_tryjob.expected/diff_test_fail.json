@@ -368,6 +368,20 @@
     "cmd": [
       "python",
       "-u",
+      "[CACHE]/recipe_roll_tryjob/depot_tools/depot_tools/recipes.py",
+      "test",
+      "diff",
+      "--baseline",
+      "{}",
+      "--actual",
+      "{}"
+    ],
+    "name": "diff (train)"
+  },
+  {
+    "cmd": [
+      "python",
+      "-u",
       "import sys; sys.exit(1)"
     ],
     "name": "result",
