@@ -10,11 +10,10 @@
         padding: 0;
       }
       .card {
+        box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2), 0 6px 20px 0 rgba(0, 0, 0, 0.19);
         color: rgba(0, 0, 0, 0.87);
         font: 1.2em "Roboto Regular";
-      }
-      div.layout > div {
-        width: 800px;
+        padding: 24px;
       }
       .footer,
       th {
@@ -89,8 +88,12 @@
             type: Array,
             value: () => { return []; },
           },
-        // All dates shown on the dashboard should be the same across all
-        // elements on the page.
+          // All dates shown on the dashboard should be the same across all
+          // elements on the page.
+          latestDateTs: {
+            type: Number,
+            value: 0,
+          },
           formattedDates: {
             type: Array,
             value: [],
@@ -101,21 +104,28 @@
           },
         }
       }
+
       static get observers() {
         return [
-          '_computePrettyDates(dates.splices)',
+          '_computeDates(latestDateTs)',
         ]
       }
 
-      _computePrettyDates(datesSplices) {
-        if (datesSplices) {
-          let newDates = datesSplices.indexSplices[
-              datesSplices.indexSplices.length-1].object;
-          this.formattedDates = [];
-          newDates.forEach((date) => {
-            this.push('formattedDates',
-              (`${date.getFullYear()}-${date.getMonth()+1}-${date.getDate()}`));
-          });
+      _computeDates(latestDateTs) {
+        let lastDate;
+        if (!latestDateTs) {
+          lastDate = new Date();
+        } else {
+          lastDate = new Date(latestDateTs * 1000);
+        }
+        this.splice('dates', 0, this.dates.length);
+        this.splice('formattedDates', 0, this.formattedDates.length)
+        for (let i = 6; i >= 0; i--) {
+          let date = new Date(lastDate);
+          date.setDate(lastDate.getDate() - i);
+          this.push('dates', date)
+          this.push('formattedDates',
+            (`${date.getFullYear()}-${date.getMonth()+1}-${date.getDate()}`));
         }
       }
     }
