@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "33108f00_d4e5b33f",
+        "filename": "appengine/findit/README",
+        "patchSetId": 5
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-07-14T20:02:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e41db470_15ae2bfe",
+      "range": {
+        "startLine": 1,
+        "startChar": 2,
+        "endLine": 1,
+        "endChar": 13
+      },
+      "revId": "ab98607204957618805c89476741798ee2fef64c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e1f1ddcc_60cdccdc",
         "filename": "appengine/findit/README",
         "patchSetId": 5
@@ -36,6 +60,24 @@
       "writtenOn": "2017-07-11T01:45:38Z",
       "side": 1,
       "message": "I recommend against installing nodejs system wide, the version in Debian is generally old.",
+      "revId": "ab98607204957618805c89476741798ee2fef64c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ed550406_85892b70",
+        "filename": "appengine/findit/README",
+        "patchSetId": 5
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-07-14T20:02:33Z",
+      "side": 1,
+      "message": "I added a comment saying so.",
+      "parentUuid": "e1f1ddcc_60cdccdc",
       "revId": "ab98607204957618805c89476741798ee2fef64c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -59,6 +101,24 @@
     },
     {
       "key": {
+        "uuid": "34601f29_602a9ade",
+        "filename": "appengine/findit/makefile",
+        "patchSetId": 5
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-07-14T20:02:33Z",
+      "side": 1,
+      "message": "Added a todo and filed a bug to handle the versioning of packages.",
+      "parentUuid": "b3911353_f030c3f6",
+      "revId": "ab98607204957618805c89476741798ee2fef64c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cd6da953_7ba8682d",
         "filename": "appengine/findit/makefile",
         "patchSetId": 5
@@ -73,6 +133,24 @@
       "revId": "ab98607204957618805c89476741798ee2fef64c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bf153479_cede685d",
+        "filename": "appengine/findit/makefile",
+        "patchSetId": 5
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-07-14T20:02:33Z",
+      "side": 1,
+      "message": "Removed the use of files.",
+      "parentUuid": "cd6da953_7ba8682d",
+      "revId": "ab98607204957618805c89476741798ee2fef64c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -135,6 +213,30 @@
       "side": 1,
       "message": "I find it odd to not know in advance what you are going to deploy, because it pull just before. I generally do not deploy ToT on prod.",
       "parentUuid": "446c5856_90a70949",
+      "range": {
+        "startLine": 123,
+        "startChar": 0,
+        "endLine": 123,
+        "endChar": 6
+      },
+      "revId": "ab98607204957618805c89476741798ee2fef64c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "70a1b5ff_0577a828",
+        "filename": "appengine/findit/makefile",
+        "patchSetId": 5
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-07-14T20:02:33Z",
+      "side": 1,
+      "message": "Agreed. I will remove the code update.",
+      "parentUuid": "014e660a_054cd22e",
       "range": {
         "startLine": 123,
         "startChar": 0,
@@ -261,6 +363,24 @@
       "revId": "ab98607204957618805c89476741798ee2fef64c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "89b79ee7_c5967db8",
+        "filename": "appengine/findit/makefile",
+        "patchSetId": 5
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-07-14T20:02:33Z",
+      "side": 1,
+      "message": "Alright, no longer creating any files in make. PTAL",
+      "parentUuid": "c02acac4_fa5ba461",
+      "revId": "ab98607204957618805c89476741798ee2fef64c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
