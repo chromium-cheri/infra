@@ -9,7 +9,7 @@ from analysis.stacktrace import StacktraceBuffer
 
 class UMASamplingProfilerParser(object):
 
-  def Parse(self, stacks, deps):
+  def Parse(self, stacks, subtree_root_depth, deps):
     """Parse the list of stacks provided by UMA into a ``Stacktrace`` object.
 
     Args:
@@ -32,6 +32,9 @@ class UMASamplingProfilerParser(object):
         },
         ...
       ]
+      subtree_root_depth (int): Depth of the subtree root. Frames above this
+        depth will be filtered out so that the ``Stacktrace`` object consists
+        only of the subtree.
       deps (dict): Map dependency path to its corresponding Dependency.
 
     Returns:
@@ -42,7 +45,9 @@ class UMASamplingProfilerParser(object):
       # TODO(cweakliam) determine how best to calculate priority for a callstack
       # (or if I even need to)
       callstack_buffer = CallStackBuffer(priority=0)
-      for index, frame in enumerate(stack['frames']):
+      frames = stack['frames'][subtree_root_depth:]
+      for subtree_index, frame in enumerate(frames):
+        index = subtree_index + subtree_root_depth
         frame_object, language_type = ProfilerStackFrame.Parse(frame, index,
                                                                deps)
         callstack_buffer.frames.append(frame_object)
