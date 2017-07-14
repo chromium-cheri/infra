@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4936598b_b190b5e0",
+        "filename": "appengine/findit/model/flake/flake_culprit.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-07-14T18:21:59Z",
+      "side": 1,
+      "message": "how\u0027s this updated? You may handle this in a separate CL if you want.",
+      "range": {
+        "startLine": 14,
+        "startChar": 2,
+        "endLine": 14,
+        "endChar": 8
+      },
+      "revId": "ad71c22c99b0365d7a25241458da6fd0023b0f7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f705b48a_edfb9667",
+        "filename": "appengine/findit/model/flake/master_flake_analysis.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 321,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-07-14T18:21:59Z",
+      "side": 1,
+      "message": "Also add docstring for confidence_in_culprit?",
+      "revId": "ad71c22c99b0365d7a25241458da6fd0023b0f7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
