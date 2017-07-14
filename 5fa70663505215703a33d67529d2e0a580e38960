@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "0029d9f5_08b366c6",
+        "filename": "infra/tools/dockerbuild/dockcross.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 286,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-07-14T21:05:13Z",
+      "side": 1,
+      "message": "Prints the actual length if the assertion failed.",
+      "parentUuid": "b9f3f517_3dd82789",
+      "range": {
+        "startLine": 286,
+        "startChar": 24,
+        "endLine": 286,
+        "endChar": 34
+      },
+      "revId": "5fa70663505215703a33d67529d2e0a580e38960",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "6e43cdc0_071d7c67",
         "filename": "infra/tools/dockerbuild/wheel.py",
         "patchSetId": 2
@@ -36,6 +60,30 @@
       "writtenOn": "2017-07-14T17:08:45Z",
       "side": 1,
       "message": "Nit: Returns",
+      "range": {
+        "startLine": 165,
+        "startChar": 2,
+        "endLine": 165,
+        "endChar": 9
+      },
+      "revId": "5fa70663505215703a33d67529d2e0a580e38960",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aa2f01d5_492f7a5a",
+        "filename": "infra/tools/dockerbuild/wheel.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-07-14T21:05:13Z",
+      "side": 1,
+      "message": "Actually since I\u0027m installing through \"pip\" now I don\u0027t need this anymore!",
+      "parentUuid": "6e43cdc0_071d7c67",
       "range": {
         "startLine": 165,
         "startChar": 2,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "8b71a93b_cf739ce5",
+        "filename": "infra/tools/dockerbuild/wheel.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-07-14T21:05:13Z",
+      "side": 1,
+      "message": "Documented both functions.",
+      "parentUuid": "66fc8ba4_1f43f51e",
+      "range": {
+        "startLine": 189,
+        "startChar": 26,
+        "endLine": 189,
+        "endChar": 30
+      },
+      "revId": "5fa70663505215703a33d67529d2e0a580e38960",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7b1e66ca_01e860a3",
         "filename": "infra/tools/dockerbuild/wheel.py",
         "patchSetId": 2
@@ -85,6 +157,24 @@
       "revId": "5fa70663505215703a33d67529d2e0a580e38960",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "07e1ea2a_eccad0be",
+        "filename": "infra/tools/dockerbuild/wheel.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 515,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-07-14T21:05:13Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "7b1e66ca_01e860a3",
+      "revId": "5fa70663505215703a33d67529d2e0a580e38960",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
