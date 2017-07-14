@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1a3c83b0_b545ee5b",
+        "filename": "appengine/chromium_try_flakes/handlers/erase_flake_types_and_issues.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-07-14T12:43:50Z",
+      "side": 1,
+      "message": "This might hit the limit on the number of entities that can be removed in a single call. If I read https://cloud.google.com/datastore/docs/concepts/limits correctly, you can batch at most 500 entities. I\u0027d test it on staging server before committing this code.",
+      "range": {
+        "startLine": 14,
+        "startChar": 4,
+        "endLine": 14,
+        "endChar": 57
+      },
+      "revId": "78a5e9cce8613661b5cb67873e6f9723f88bf8bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0d5ad34e_1dc8ee6d",
+        "filename": "appengine/chromium_try_flakes/main.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-07-14T12:43:50Z",
+      "side": 1,
+      "message": "Please add this to app.yaml and make sure it\u0027s restricted to admins only.",
+      "range": {
+        "startLine": 34,
+        "startChar": 6,
+        "endLine": 34,
+        "endChar": 34
+      },
+      "revId": "78a5e9cce8613661b5cb67873e6f9723f88bf8bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
