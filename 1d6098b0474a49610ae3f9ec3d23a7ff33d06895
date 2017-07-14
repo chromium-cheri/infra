@@ -1,0 +1,312 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7fdd3e2a_a2cd23e6",
+        "filename": "appengine/chromium_try_flakes/endpoints_client/endpoints.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-07-14T13:03:31Z",
+      "side": 1,
+      "message": "please remove this debugging leftover from the CL",
+      "revId": "1d6098b0474a49610ae3f9ec3d23a7ff33d06895",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c4c77bc7_d0ba42ad",
+        "filename": "appengine/flake-predictor/.expect_tests_pretest.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-07-14T13:03:31Z",
+      "side": 1,
+      "message": "nit: 2017",
+      "range": {
+        "startLine": 1,
+        "startChar": 12,
+        "endLine": 1,
+        "endChar": 16
+      },
+      "revId": "1d6098b0474a49610ae3f9ec3d23a7ff33d06895",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0dcb7c00_0650f32f",
+        "filename": "appengine/flake-predictor/common/snippets.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-07-14T13:03:31Z",
+      "side": 1,
+      "message": "How does this work? Did you add cloudstorage to third_party to the third_party dir in the app and forgot to add it to the CL? Or do you modify sys.path somewhere to import it from infra/appengine/third_party?",
+      "revId": "1d6098b0474a49610ae3f9ec3d23a7ff33d06895",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ca4dd675_80f6d531",
+        "filename": "appengine/flake-predictor/common/snippets.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-07-14T13:03:31Z",
+      "side": 1,
+      "message": "What is this needed for?",
+      "revId": "1d6098b0474a49610ae3f9ec3d23a7ff33d06895",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7f5688f5_de6fb42f",
+        "filename": "appengine/flake-predictor/common/snippets.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-07-14T13:03:31Z",
+      "side": 1,
+      "message": "nit: remove space here and below",
+      "range": {
+        "startLine": 13,
+        "startChar": 5,
+        "endLine": 13,
+        "endChar": 6
+      },
+      "revId": "1d6098b0474a49610ae3f9ec3d23a7ff33d06895",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a58b25a2_f2595b1d",
+        "filename": "appengine/flake-predictor/common/snippets.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-07-14T13:03:31Z",
+      "side": 1,
+      "message": "Did you mean to finish this sentence?",
+      "range": {
+        "startLine": 16,
+        "startChar": 6,
+        "endLine": 16,
+        "endChar": 17
+      },
+      "revId": "1d6098b0474a49610ae3f9ec3d23a7ff33d06895",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c461ef39_a3eacc1c",
+        "filename": "appengine/flake-predictor/common/snippets.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-07-14T13:03:31Z",
+      "side": 1,
+      "message": "You should using logging.error for error messages. This way it will work both locally and on AppEngine.",
+      "revId": "1d6098b0474a49610ae3f9ec3d23a7ff33d06895",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f86e66d6_4367e52d",
+        "filename": "appengine/flake-predictor/common/snippets.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-07-14T13:03:31Z",
+      "side": 1,
+      "message": "You should using logging.error for error messages. This way it will work both locally and on AppEngine.",
+      "revId": "1d6098b0474a49610ae3f9ec3d23a7ff33d06895",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a984caee_c8d87d0d",
+        "filename": "appengine/flake-predictor/common/snippets.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-07-14T13:03:31Z",
+      "side": 1,
+      "message": "no need for indent here",
+      "range": {
+        "startLine": 39,
+        "startChar": 2,
+        "endLine": 39,
+        "endChar": 5
+      },
+      "revId": "1d6098b0474a49610ae3f9ec3d23a7ff33d06895",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5ba71f16_23822034",
+        "filename": "appengine/flake-predictor/common/snippets.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-07-14T13:03:31Z",
+      "side": 1,
+      "message": "This comment should be part of the docstring above.",
+      "revId": "1d6098b0474a49610ae3f9ec3d23a7ff33d06895",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1440826c_ff84f465",
+        "filename": "appengine/flake-predictor/common/snippets.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-07-14T13:03:31Z",
+      "side": 1,
+      "message": "You could combine these like so:\n\n  if test_name not in json_file.get(\u0027all_tests\u0027, {}):\n    return None",
+      "range": {
+        "startLine": 48,
+        "startChar": 2,
+        "endLine": 51,
+        "endChar": 15
+      },
+      "revId": "1d6098b0474a49610ae3f9ec3d23a7ff33d06895",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7a1edfe0_0c8cfa9a",
+        "filename": "appengine/flake-predictor/common/snippets.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-07-14T13:03:31Z",
+      "side": 1,
+      "message": "No need for else branch, since you are returning from if above.",
+      "revId": "1d6098b0474a49610ae3f9ec3d23a7ff33d06895",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9f09ec2d_5958cab0",
+        "filename": "appengine/flake-predictor/common/snippets.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-07-14T13:03:31Z",
+      "side": 1,
+      "message": "nit: indent more to match BUCKET",
+      "range": {
+        "startLine": 84,
+        "startChar": 29,
+        "endLine": 84,
+        "endChar": 36
+      },
+      "revId": "1d6098b0474a49610ae3f9ec3d23a7ff33d06895",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bc87a028_2d5b8463",
+        "filename": "appengine/flake-predictor/common/snippets.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-07-14T13:03:31Z",
+      "side": 1,
+      "message": "Shouldn\u0027t you check if returned snippet is None here? Better yet - add check inside process_snippet above and skip the check on line 88.",
+      "revId": "1d6098b0474a49610ae3f9ec3d23a7ff33d06895",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ee6192a3_b1f539ba",
+        "filename": "appengine/flake-predictor/main.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-07-14T13:03:31Z",
+      "side": 1,
+      "message": "Why do you need app_identity here?",
+      "revId": "1d6098b0474a49610ae3f9ec3d23a7ff33d06895",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ce8c5187_80496517",
+        "filename": "appengine/flake-predictor/third_party/__init__.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-07-14T13:03:31Z",
+      "side": 1,
+      "message": "Please review which of the modules are actually used in third_party by removing the one by one until something breaks :-). I am pretty sure you don\u0027t need test_results subfolder.",
+      "revId": "1d6098b0474a49610ae3f9ec3d23a7ff33d06895",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
