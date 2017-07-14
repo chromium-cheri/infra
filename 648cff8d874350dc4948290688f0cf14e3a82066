@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3c4ccd8d_293fbd51",
+        "filename": "appengine/findit/handlers/flake/list_flakes.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-07-14T00:21:29Z",
+      "side": 1,
+      "message": "not: too many spaces",
+      "range": {
+        "startLine": 99,
+        "startChar": 10,
+        "endLine": 99,
+        "endChar": 17
+      },
+      "revId": "648cff8d874350dc4948290688f0cf14e3a82066",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2f46243f_60ae965d",
+        "filename": "appengine/findit/handlers/flake/test/check_flake_test.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 647,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-07-14T00:21:29Z",
+      "side": 1,
+      "message": "Why not move this line up?",
+      "range": {
+        "startLine": 647,
+        "startChar": 0,
+        "endLine": 647,
+        "endChar": 18
+      },
+      "revId": "648cff8d874350dc4948290688f0cf14e3a82066",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "898b336c_ecda201b",
+        "filename": "appengine/findit/waterfall/flake/recursive_flake_try_job_pipeline.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-07-14T00:21:29Z",
+      "side": 1,
+      "message": "Maybe you can consider move this to a util module since both initialize_flake_try_job_pipeline and recursive_flake_try_job_pipeline are using it. Not a big deal though.",
+      "range": {
+        "startLine": 41,
+        "startChar": 4,
+        "endLine": 41,
+        "endChar": 17
+      },
+      "revId": "648cff8d874350dc4948290688f0cf14e3a82066",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "624b3682_dedccac4",
+        "filename": "appengine/findit/waterfall/flake/recursive_flake_try_job_pipeline.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-07-14T00:21:29Z",
+      "side": 1,
+      "message": "Nit: I\u0027ve seen both analysis_urlsafe_key and urlsafe_analysis_key. Could you unify the argument name?",
+      "range": {
+        "startLine": 41,
+        "startChar": 18,
+        "endLine": 41,
+        "endChar": 38
+      },
+      "revId": "648cff8d874350dc4948290688f0cf14e3a82066",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
