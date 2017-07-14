@@ -48,6 +48,54 @@
     },
     {
       "key": {
+        "uuid": "322774fa_2bf53bbb",
+        "filename": "appengine/predator/analysis/linear/changelist_features/min_distance.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1213290
+      },
+      "writtenOn": "2017-07-14T00:48:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d83f7a31_607cde06",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 50
+      },
+      "revId": "fb54949ba2b86433015f781b570525f4f114dfb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ce593988_c5ae50de",
+        "filename": "appengine/predator/analysis/linear/changelist_features/min_distance.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1213290
+      },
+      "writtenOn": "2017-07-14T00:48:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9817974b_11fa181f",
+      "range": {
+        "startLine": 14,
+        "startChar": 32,
+        "endLine": 14,
+        "endChar": 18
+      },
+      "revId": "fb54949ba2b86433015f781b570525f4f114dfb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9bf69e11_09ba09c9",
         "filename": "appengine/predator/analysis/stacktrace.py",
         "patchSetId": 2
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "8f2ffbf8_75e49d5c",
+        "filename": "appengine/predator/analysis/stacktrace.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1213290
+      },
+      "writtenOn": "2017-07-14T00:48:52Z",
+      "side": 1,
+      "message": "Good catch, I hadn\u0027t thought about that case.",
+      "parentUuid": "9bf69e11_09ba09c9",
+      "range": {
+        "startLine": 109,
+        "startChar": 39,
+        "endLine": 109,
+        "endChar": 66
+      },
+      "revId": "fb54949ba2b86433015f781b570525f4f114dfb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "42d4a505_379b960e",
         "filename": "appengine/predator/frontend/handlers/crash_config.py",
         "patchSetId": 2
@@ -91,6 +163,30 @@
       "revId": "fb54949ba2b86433015f781b570525f4f114dfb5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "69058e9a_92f1211b",
+        "filename": "appengine/predator/frontend/handlers/crash_config.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1213290
+      },
+      "writtenOn": "2017-07-14T00:48:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "42d4a505_379b960e",
+      "range": {
+        "startLine": 110,
+        "startChar": 0,
+        "endLine": 110,
+        "endChar": 2
+      },
+      "revId": "fb54949ba2b86433015f781b570525f4f114dfb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
