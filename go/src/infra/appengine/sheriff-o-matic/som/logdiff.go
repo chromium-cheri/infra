@@ -231,12 +231,10 @@ func LogdiffWorker(ctx *router.Context) {
 		memcachingReader := client.NewMemcacheReader(miloReader)
 		c = client.WithReader(c, memcachingReader)
 	}
-	//TODO(renjietang): make goroutine to fetch logs concurrently
-	res1, err := client.StdioForStep(c, Master, builder, "steps", buildNum1)
-	if err != nil {
-		errStatus(c, w, http.StatusInternalServerError, fmt.Sprintf("error fetching log: %v", err))
-		return
-	}
+	var res1 []string
+	go func() {
+		res1, err = client.StdioForStep(c, Master, builder, "steps", buildNum1)
+	}()
 	res2, err := client.StdioForStep(c, Master, builder, "steps", buildNum2)
 	if err != nil {
 		errStatus(c, w, http.StatusInternalServerError, fmt.Sprintf("error fetching log: %v", err))
