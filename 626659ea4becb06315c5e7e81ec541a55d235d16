@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a4a5a8e5_2ebad810",
+        "filename": "go/src/infra/appengine/infracron/infracron.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2017-07-14T18:12:14Z",
+      "side": 1,
+      "message": "strictly speaking this should be\n \nlog.Errorf(ctx, \"%s\", err.Error())\n\nOtherwise if err.Error() string contains \u0027%\u0027, it will produce unexpected results (it will try to use this string as format string)",
+      "range": {
+        "startLine": 33,
+        "startChar": 2,
+        "endLine": 33,
+        "endChar": 30
+      },
+      "revId": "626659ea4becb06315c5e7e81ec541a55d235d16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f0d9663f_ec7cd5c9",
+        "filename": "go/src/infra/appengine/infracron/infracron.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2017-07-14T18:12:14Z",
+      "side": 1,
+      "message": "same here",
+      "range": {
+        "startLine": 42,
+        "startChar": 2,
+        "endLine": 42,
+        "endChar": 30
+      },
+      "revId": "626659ea4becb06315c5e7e81ec541a55d235d16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0055e166_e8ee6719",
+        "filename": "go/src/infra/appengine/infracron/infracron.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2017-07-14T18:12:14Z",
+      "side": 1,
+      "message": "please log resp.Id (and other Job fields that may be useful for debugging)",
+      "range": {
+        "startLine": 45,
+        "startChar": 1,
+        "endLine": 45,
+        "endChar": 42
+      },
+      "revId": "626659ea4becb06315c5e7e81ec541a55d235d16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
