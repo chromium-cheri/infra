@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "291d5a04_27e7aa41",
+        "filename": "infra/tools/dockerbuild/dockcross.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 286,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-07-14T21:10:24Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "0029d9f5_08b366c6",
+      "range": {
+        "startLine": 286,
+        "startChar": 24,
+        "endLine": 286,
+        "endChar": 34
+      },
+      "revId": "5fa70663505215703a33d67529d2e0a580e38960",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6e43cdc0_071d7c67",
         "filename": "infra/tools/dockerbuild/wheel.py",
         "patchSetId": 2
@@ -96,6 +120,30 @@
     },
     {
       "key": {
+        "uuid": "3109f0c4_1b33b787",
+        "filename": "infra/tools/dockerbuild/wheel.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-07-14T21:10:24Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "aa2f01d5_492f7a5a",
+      "range": {
+        "startLine": 165,
+        "startChar": 2,
+        "endLine": 165,
+        "endChar": 9
+      },
+      "revId": "5fa70663505215703a33d67529d2e0a580e38960",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "66fc8ba4_1f43f51e",
         "filename": "infra/tools/dockerbuild/wheel.py",
         "patchSetId": 2
@@ -131,6 +179,30 @@
       "side": 1,
       "message": "Documented both functions.",
       "parentUuid": "66fc8ba4_1f43f51e",
+      "range": {
+        "startLine": 189,
+        "startChar": 26,
+        "endLine": 189,
+        "endChar": 30
+      },
+      "revId": "5fa70663505215703a33d67529d2e0a580e38960",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d34a1063_455ae020",
+        "filename": "infra/tools/dockerbuild/wheel.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-07-14T21:10:24Z",
+      "side": 1,
+      "message": "Looks good, thanks!",
+      "parentUuid": "8b71a93b_cf739ce5",
       "range": {
         "startLine": 189,
         "startChar": 26,
