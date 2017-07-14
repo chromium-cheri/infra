@@ -1,0 +1,234 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e44ae7bd_c97260d7",
+        "filename": "appengine/findit/handlers/step_by_step_comparison.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-07-14T20:18:36Z",
+      "side": 1,
+      "message": "Docstring or better function name.",
+      "range": {
+        "startLine": 17,
+        "startChar": 4,
+        "endLine": 17,
+        "endChar": 12
+      },
+      "revId": "65c36899265b9d5f152632be5df7d1b3dee476b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a6f7d99c_8e4ee7d7",
+        "filename": "appengine/findit/handlers/step_by_step_comparison.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-07-14T20:18:36Z",
+      "side": 1,
+      "message": "Docstring or better function name.",
+      "range": {
+        "startLine": 37,
+        "startChar": 4,
+        "endLine": 37,
+        "endChar": 14
+      },
+      "revId": "65c36899265b9d5f152632be5df7d1b3dee476b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "acb72f07_612e71e9",
+        "filename": "appengine/findit/handlers/step_by_step_comparison.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-07-14T20:18:36Z",
+      "side": 1,
+      "message": "Consider using a dictionary type here.Accessing arrays by hard-coded indices isn\u0027t readable and will cause problems when someone else needs to work on your code, or you come back to it in a few months.",
+      "range": {
+        "startLine": 46,
+        "startChar": 2,
+        "endLine": 46,
+        "endChar": 18
+      },
+      "revId": "65c36899265b9d5f152632be5df7d1b3dee476b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "222449cf_e85fb85c",
+        "filename": "appengine/findit/handlers/step_by_step_comparison.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-07-14T20:18:36Z",
+      "side": 1,
+      "message": "Docstring.",
+      "range": {
+        "startLine": 78,
+        "startChar": 4,
+        "endLine": 78,
+        "endChar": 14
+      },
+      "revId": "65c36899265b9d5f152632be5df7d1b3dee476b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eb0bc9c8_67fded4b",
+        "filename": "appengine/findit/handlers/step_by_step_comparison.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-07-14T20:18:36Z",
+      "side": 1,
+      "message": "Docstring or better function name.",
+      "range": {
+        "startLine": 92,
+        "startChar": 4,
+        "endLine": 92,
+        "endChar": 12
+      },
+      "revId": "65c36899265b9d5f152632be5df7d1b3dee476b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0b8a0f5c_6e75faaf",
+        "filename": "appengine/findit/handlers/step_by_step_comparison.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-07-14T20:18:36Z",
+      "side": 1,
+      "message": "result.append, and remove the none in the inline array definition.",
+      "range": {
+        "startLine": 101,
+        "startChar": 0,
+        "endLine": 101,
+        "endChar": 35
+      },
+      "revId": "65c36899265b9d5f152632be5df7d1b3dee476b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8327c9f0_40bb5292",
+        "filename": "appengine/findit/handlers/step_by_step_comparison.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-07-14T20:18:36Z",
+      "side": 1,
+      "message": "I suggest making a class or struct out of this to avoid accessing hard-coded indices. Can\u0027t tell what the function is doing at first glance.",
+      "range": {
+        "startLine": 93,
+        "startChar": 2,
+        "endLine": 102,
+        "endChar": 15
+      },
+      "revId": "65c36899265b9d5f152632be5df7d1b3dee476b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "64e6ede8_37292681",
+        "filename": "appengine/findit/handlers/step_by_step_comparison.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-07-14T20:18:36Z",
+      "side": 1,
+      "message": "Use default values here, or check for existence. Probably a good idea to handle error cases here as well.",
+      "range": {
+        "startLine": 109,
+        "startChar": 4,
+        "endLine": 110,
+        "endChar": 45
+      },
+      "revId": "65c36899265b9d5f152632be5df7d1b3dee476b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "361b15cc_54838a57",
+        "filename": "appengine/findit/handlers/step_by_step_comparison.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-07-14T20:18:36Z",
+      "side": 1,
+      "message": "I would strongly suggest that you encapsulate this logic inside a class so it\u0027s readable.",
+      "range": {
+        "startLine": 118,
+        "startChar": 0,
+        "endLine": 135,
+        "endChar": 27
+      },
+      "revId": "65c36899265b9d5f152632be5df7d1b3dee476b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9d58074a_2662bded",
+        "filename": "appengine/findit/handlers/test/step_by_step_comparison_test.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-07-14T20:18:36Z",
+      "side": 1,
+      "message": "Where are the asserts for these?",
+      "range": {
+        "startLine": 126,
+        "startChar": 4,
+        "endLine": 128,
+        "endChar": 31
+      },
+      "revId": "65c36899265b9d5f152632be5df7d1b3dee476b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
