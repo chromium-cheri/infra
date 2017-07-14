@@ -60,7 +60,7 @@ class Wheel(_Wheel):
 
   def default_filename(self):
     d = {
-        'name': self.spec.name,
+        'name': self.spec.name.replace('-', '_'),
         'version': self.spec.version,
         'pyversion': self.pyversion_str,
         'abi': self.abi,
@@ -119,9 +119,10 @@ class Builder(object):
         filename=None)
 
     # Determine our package's wheel filename. This incorporates "abi" and "arch"
-    # override maps, are a priori knowledge of the package repository's layout.
-    # This can differ from the local platform value if the package was valid and
-    # built for multiple platforms, which seems to happen on Mac a lot.
+    # override maps, which are a priori knowledge of the package repository's
+    # layout. This can differ from the local platform value if the package was
+    # valid and built for multiple platforms, which seems to happen on Mac a
+    # lot.
     return wheel._replace(
         filename=wheel._replace(
           plat=wheel.plat._replace(
@@ -153,9 +154,64 @@ class Builder(object):
     return pkg_path
 
 
+def fixup_setuptools(setup_py_path):
+  """Repairs "setup.py" so that it uses setuptools.
+
+  Some older packages still use "distutils"'s "setup" method, which does not
+  support wheel building. Since "setuptools" is a drop-in replacement, we will
+  parse the "setup.py" for these sources and repair them so that they use
+  "setuptools".
+
+  Retruns (bool): True if "setup.py" was modified, False if not.
+  """
+  output = []
+  modified = False
+  with open(setup_py_path, 'r') as fd:
+    for line in fd:
+      line = line.rstrip()
+      if 'setuptools' in line:
+        return False
+      if line == 'from distutils.core import setup':
+        line = 'from setuptools import setup'
+        modified = True
+      output.append(line)
+
+  if not modified:
+    return False
+
+  with open(setup_py_path, 'w') as fd:
+    for line in output:
+      fd.write(line)
+      fd.write('\n')
+  return True
+
+
+def check_run(system, dx, tdir, cmd, cwd=None):
+  if dx is None:
+    return system.check_run(cmd, cwd=cwd)
+  return dx.check_run(tdir, cmd, cwd=cwd)
+
+
+def check_run_script(system, dx, tdir, script, args=None, cwd=None):
+  with util.anonfile(tdir, text=True) as fd:
+    for line in script:
+      fd.write(line)
+      fd.write('\n')
+  os.chmod(fd.name, 0755)
+
+  util.LOGGER.debug('Running script (path=%s): %s', fd.name, script)
+  cmd = [fd.name]
+  if args:
+    cmd.extend(args)
+  return check_run(system, dx, tdir, cmd, cwd=cwd)
+
+
 def _build_package(system, wheel):
   with system.temp_subdir('%s_%s' % wheel.spec.tuple) as tdir:
-    system.check_run(
+    check_run(
+        system,
+        None,
+        tdir,
         [
           'pip',
           'download',
@@ -171,45 +227,43 @@ def _build_package(system, wheel):
     shutil.copy(wheel_path, system.wheel_dir)
 
 
-def _build_generic(system, wheel, src):
+def _build_source(system, wheel, src, universal=False):
   dx = system.dockcross_image(wheel.plat)
   with system.temp_subdir('%s_%s' % wheel.spec.tuple) as tdir:
-
     build_dir = system.repo.ensure(src, tdir)
-    dx.check_run(
-        tdir,
-        [
-          'python2.7',
-          'setup.py',
-          'bdist_wheel',
-          '--plat-name', wheel.plat.wheel_plat,
-        ],
-        run_args=[
-          '-w=%s' % (dx.workrel(tdir, build_dir),),
-        ])
+    fixup_setuptools(os.path.join(build_dir, 'setup.py'))
 
-    wheel_path = os.path.join(build_dir, 'dist', wheel.filename)
-    shutil.copy(wheel_path, system.wheel_dir)
+    bdist_wheel_opts = []
+    if universal:
+      bdist_wheel_opts.append('--universal')
+    else:
+      bdist_wheel_opts.append('--plat-name=%s' % (wheel.plat.wheel_plat,))
 
+    cmd = [
+      'pip',
+      'wheel',
+      '--no-deps',
+      '--only-binary=:all:',
+      '--wheel-dir', tdir,
+    ]
+    for opt in bdist_wheel_opts:
+      cmd += ['--build-option', opt]
+    cmd.append('.')
 
-def _build_universal(system, wheel, src):
-  with system.temp_subdir('%s_%s' % wheel.spec.tuple) as tdir:
-    build_dir = system.repo.ensure(src, tdir)
-    system.check_run(
-        [
-          sys.executable,
-          'setup.py',
-          'bdist_wheel',
-          '--universal',
-        ],
-        cwd=build_dir,
-    )
-    wheel_path = os.path.join(build_dir, 'dist', wheel.filename)
+    check_run(
+        system,
+        dx,
+        tdir, 
+        cmd,
+        cwd=build_dir)
+
+    wheel_path = os.path.join(tdir, wheel.filename)
     shutil.copy(wheel_path, system.wheel_dir)
 
 
 def _build_cryptography(system, wheel, src, openssl_src):
   dx = system.dockcross_image(wheel.plat)
+  assert dx, 'Docker image required for compilation.'
   with system.temp_subdir('%s_%s' % wheel.spec.tuple) as tdir:
     # Unpack "cryptography".
     crypt_dir = system.repo.ensure(src, tdir)
@@ -224,7 +278,9 @@ def _build_cryptography(system, wheel, src, openssl_src):
     # "Configure" must be run in the directory in which it builds, so we
     # `cd` into "openssl_dir" using dockcross "run_args".
     prefix = dx.workpath('prefix')
-    dx.check_run(
+    check_run_script(
+        system,
+        dx,
         tdir,
         [
           '#!/bin/bash',
@@ -242,17 +298,16 @@ def _build_cryptography(system, wheel, src, openssl_src):
           'make -j${NUM_CPU}',
           'make install',
         ],
-        script=True,
-        run_args=[
-          '-w=%s' % (dx.workrel(tdir, openssl_dir),),
-        ],
+        cwd=openssl_dir,
     )
 
     # Build "cryptography".
     d = {
       'prefix': prefix,
     }
-    dx.check_run(
+    check_run_script(
+        system,
+        dx,
         tdir,
         [
           '#!/bin/bash',
@@ -278,10 +333,8 @@ def _build_cryptography(system, wheel, src, openssl_src):
             '--force', 'bdist_wheel', '--plat-name', wheel.plat.wheel_plat,
           ]),
         ],
-        script=True,
-        run_args=[
-          '-w=%s' % (dx.workrel(tdir, crypt_dir),),
-        ])
+        cwd=crypt_dir,
+    )
 
     wheel_path = os.path.join(crypt_dir, 'dist', wheel.filename)
     shutil.copy(wheel_path, system.wheel_dir)
@@ -296,7 +349,7 @@ def BuildWheel(name, version, **kwargs):
   def build_fn(system, wheel):
     if wheel.plat.name in packaged:
       return _build_package(system, wheel)
-    return _build_generic(system, wheel, pypi_src)
+    return _build_source(system, wheel, pypi_src)
 
   return Builder(spec, build_fn, **kwargs)
 
@@ -354,7 +407,7 @@ def UniversalSource(name, pypi_version, pyversions=None, pypi_name=None,
   )
 
   def build_fn(system, wheel):
-    return _build_universal(system, wheel, pypi_src)
+    return _build_source(system, wheel, pypi_src, universal=True)
 
   return Builder(spec, build_fn, **kwargs)
 
@@ -385,14 +438,13 @@ SPECS = {s.spec.tag: s for s in (
       abi_map={
         'windows-x86': 'none',
         'windows-x64': 'none',
+        'mac-x64': 'none',
       },
       arch_map={
         'mac-x64': '.'.join([
           'macosx_10_6_intel',
           'macosx_10_9_intel',
           'macosx_10_9_x86_64',
-          'macosx_10_10_intel',
-          'macosx_10_10_x86_64',
         ]),
       },
   ),
@@ -460,6 +512,9 @@ SPECS = {s.spec.tag: s for s in (
       ],
   ),
 
+  BuildWheel('crcmod', '1.7', packaged=()),
+  BuildWheel('grpcio', '1.4.0'),
+
   Universal('appdirs', '1.4.3'),
   UniversalSource('Appium_Python_Client', '0.24',
                    pypi_name='Appium-Python-Client'),
@@ -469,6 +524,7 @@ SPECS = {s.spec.tag: s for s in (
   Universal('enum34', '1.1.6', pyversions=['py2', 'py3']),
   Universal('funcsigs', '1.0.2'),
   Universal('google_api_python_client', '1.6.2'),
+  UniversalSource('apache-beam', '2.0.0'),
   UniversalSource('httplib2', '0.10.3'),
   Universal('idna', '2.5'),
   Universal('ipaddress', '1.0.18', pyversions=['py2']),
