@@ -249,7 +249,8 @@ def _GetHardTimeoutSeconds(master_name, builder_name, reference_build_number,
   estimated_time_needed = estimated_execution_time * 2
 
   return min(
-      max(estimated_time_needed, _ONE_HOUR_IN_SECONDS), _MAX_TIMEOUT_SECONDS)
+      max(int(estimated_time_needed), _ONE_HOUR_IN_SECONDS),
+      _MAX_TIMEOUT_SECONDS)
 
 
 def _GetIterationsToRerun(user_specified_iterations, analysis):
