@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c0dc0bb8_ed65da7c",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/logdiff.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2017-07-14T19:38:46Z",
+      "side": 1,
+      "message": "Returning here will leak a goroutine. Line 239 is blocked waiting for someone to read from logchan, and that only happens on 251, which won\u0027t be reached in this case.",
+      "revId": "246b216b695194cd7aabaf2d79834f2ad833fec1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
