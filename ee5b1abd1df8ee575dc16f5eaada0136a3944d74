@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "7175d788_1e332ec3",
+        "filename": "go/src/infra/appengine/test-results/frontend/cron.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-07-14T12:40:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "17f581c5_81fc1b76",
+      "range": {
+        "startLine": 1,
+        "startChar": 13,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "revId": "ee5b1abd1df8ee575dc16f5eaada0136a3944d74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1d42cdf1_6c5fc06c",
         "filename": "go/src/infra/appengine/test-results/frontend/cron.go",
         "patchSetId": 3
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "477cd3a4_f781b24a",
+        "filename": "go/src/infra/appengine/test-results/frontend/cron.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-07-14T12:40:00Z",
+      "side": 1,
+      "message": "Added log.Warningf. The function is called from two sites and I wanted to avoid duplicating code that empties the slice. Besides if the err is not nil, the slice is left intact and the caller will retry again on the next loop.",
+      "parentUuid": "1d42cdf1_6c5fc06c",
+      "range": {
+        "startLine": 26,
+        "startChar": 42,
+        "endLine": 26,
+        "endChar": 53
+      },
+      "revId": "ee5b1abd1df8ee575dc16f5eaada0136a3944d74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7b2393cc_b1d5eeef",
         "filename": "go/src/infra/appengine/test-results/frontend/cron.go",
         "patchSetId": 3
@@ -59,6 +107,30 @@
       "writtenOn": "2017-07-14T03:16:18Z",
       "side": 1,
       "message": "You\u0027re using two different mechanisms here to delete keys: the first by doing it on a task queue task, the second by directly deleting entities in batches of 500.\nWouldn\u0027t it be cleaner to stick to one method?  It also seems wasteful to create so many task queue tasks, and do all the JSON serialization and deserialization.\n\n  keysToDelete :\u003d make([]*datastore.Key, 0, 500)\n  err :\u003d datastore.Run(ctx, q, func(tf *model.TestFile) error {\n    keysToDelete \u003d append(keysToDelete, tf.Key, tf.DataKeys..., tf.OldDataKeys)\n    if len(keysToDelete) \u003e\u003d 500) {\n      ...\n    }\n  }\n  if len(keysToDelete) \u003e\u003d 500) {\n    ...\n  }\n\nYou\u0027d need to add a magic Key field to TestResult:\n\n  Key *datastore.Key `gae:\"$key\"`",
+      "range": {
+        "startLine": 39,
+        "startChar": 2,
+        "endLine": 46,
+        "endChar": 3
+      },
+      "revId": "ee5b1abd1df8ee575dc16f5eaada0136a3944d74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "86955034_4ee54cad",
+        "filename": "go/src/infra/appengine/test-results/frontend/cron.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-07-14T12:40:00Z",
+      "side": 1,
+      "message": "Can datastore.Delete delete TestFile entity and fail to delete DataEntry entity? In this case we\u0027ll have dangling DataEntry entities that are not removed in case of an error. Having a task queue task guarantees that they will be deleted eventually due to retries.",
+      "parentUuid": "7b2393cc_b1d5eeef",
       "range": {
         "startLine": 39,
         "startChar": 2,
