@@ -7,8 +7,8 @@ import os
 from google.appengine.ext import vendor
 
 
-_THIS_DIR = os.path.dirname(os.path.realpath(__file__))
+_THIS_DIR = os.path.dirname(__file__)
 
 # Add all the first-party and thir-party libraries.
-vendor.add(os.path.join(_THIS_DIR, 'first_party'))
-vendor.add(os.path.join(_THIS_DIR, 'third_party'))
+vendor.add(os.path.realpath(os.path.join(_THIS_DIR, os.pardir, 'first_party')))
+vendor.add(os.path.realpath(os.path.join(_THIS_DIR, os.pardir, 'third_party')))
