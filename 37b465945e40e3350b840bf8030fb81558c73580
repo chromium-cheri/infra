@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "85aa0d89_82fa8f87",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/logdiff.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2017-07-14T20:53:44Z",
+      "side": 1,
+      "message": "this still leaks a goroutine when it returns here. #242 is trying to send on logchan and will block until someone tries to read from it.\n\nOne thing you can do to avoid this is to create another similar goroutine for res2, and have it send on the same logdiff channel as res1. You know you\u0027ll always have two results to read from logchan, so you can just for loop over or just use two \u003c- statements to read both results. \n\nIf you do this, you\u0027ll stop leaking the goroutine, but now you have a different problem: you won\u0027t know which order you\u0027ll receive the results from logchan in (res2 may arrive before res1, for instance). So you\u0027ll need to do some extra bookkeeping to sort that out. In the swarming example I linked to, it has two different fields on the chan struct type: one for Dead and one for Quarantined (both arrays of same type). Could do something similar for logerr (say, logerr.log1 and logerr.log2).",
+      "revId": "37b465945e40e3350b840bf8030fb81558c73580",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
