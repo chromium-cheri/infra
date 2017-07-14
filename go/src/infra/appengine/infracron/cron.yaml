@@ -1,0 +1,4 @@
+cron:
+- description: run cq_attempts dataflow pipeline
+  url: /dataflow/cq_attempts
+  schedule: every 24 hours
