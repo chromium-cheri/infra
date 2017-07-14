@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "138e5896_ab973a28",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/logdiff.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2017-07-14T18:04:50Z",
+      "side": 1,
+      "message": "With this change, there\u0027s no guarantee that res1 will be non-nil at this line. The goroutine at line 235 might still be running and waiting for StdioForStep to return when this Diff() call executes.\n\nThere are a few different ways to fix this, one of which is to use channels (One could also use https://golang.org/pkg/sync/ and locking primitives, but let\u0027s think about channels for now). You could change var res1 to be \"res1 :\u003d make(chan []string)\", then you can send on it inside the goroutine with \"res, err :\u003d client.Stdio...\" then \"res1 \u003c- res\". Then change this call on 243 to be Diff(\u003c-res1, res2) to make it block on the send from the goroutine.  \n\nHowever, that doesn\u0027t handle the case where you get an error result inside the goroutine.  Any ideas of how to address that?",
+      "revId": "2e2726b401b35f34c466977689116952ec7328a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
