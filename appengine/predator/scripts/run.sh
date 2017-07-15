@@ -9,6 +9,7 @@
 
 THIS_SCRIPT_DIR="$( cd "$( dirname "${BASH_SOURCE:-$0}" )" && pwd )"
 PREDATOR_DIR="${THIS_SCRIPT_DIR}/.."
+PREDATOR_APP_DIR="${THIS_SCRIPT_DIR}/../app"
 INFRA_DIR="${PREDATOR_DIR}/../.."
 GOOGLE_APP_ENGINE_DIR="${INFRA_DIR}/../google_appengine"
 has_realpath="$(which realpath 1>/dev/null 2>/dev/null && echo 0)"
@@ -19,8 +20,8 @@ if [[ ${has_realpath} == "0" ]]; then
 fi
 APP_CFG="${GOOGLE_APP_ENGINE_DIR}/appcfg.py"
 
-DEFAULT_MODULE="${PREDATOR_DIR}/app.yaml"
-BACKEND_MODULES="${PREDATOR_DIR}/backend-clusterfuzz.yaml ${PREDATOR_DIR}/backend-fracas.yaml ${PREDATOR_DIR}/backend-cracas.yaml ${PREDATOR_DIR}/backend-process.yaml"
+DEFAULT_MODULE="${PREDATOR_APP_DIR}/app.yaml"
+BACKEND_MODULES="${PREDATOR_APP_DIR}/backend-clusterfuzz.yaml ${PREDATOR_APP_DIR}/backend-fracas.yaml ${PREDATOR_APP_DIR}/backend-cracas.yaml ${PREDATOR_APP_DIR}/backend-process.yaml"
 
 
 if [[ -z "${USER}" ]]; then
