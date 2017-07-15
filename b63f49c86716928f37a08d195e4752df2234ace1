@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "959b848c_2eda8356",
+        "filename": "go/src/infra/appengine/dashboard/frontend/elements/status-table.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1172797
+      },
+      "writtenOn": "2017-07-15T01:53:03Z",
+      "side": 1,
+      "message": "This should go underneath the latestDateTs.",
+      "range": {
+        "startLine": 92,
+        "startChar": 9,
+        "endLine": 93,
+        "endChar": 34
+      },
+      "revId": "b63f49c86716928f37a08d195e4752df2234ace1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "312282b2_ea5176e1",
+        "filename": "go/src/infra/appengine/dashboard/frontend/elements/status-table.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1172797
+      },
+      "writtenOn": "2017-07-15T01:53:03Z",
+      "side": 1,
+      "message": "This can just be \n\nlet lastDate \u003d latestDateTs ? new Date(latestDateTs * 1000) : new Date();",
+      "range": {
+        "startLine": 116,
+        "startChar": 8,
+        "endLine": 121,
+        "endChar": 9
+      },
+      "revId": "b63f49c86716928f37a08d195e4752df2234ace1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f0247341_45d1cd3e",
+        "filename": "go/src/infra/appengine/dashboard/frontend/elements/status-table.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1172797
+      },
+      "writtenOn": "2017-07-15T01:53:03Z",
+      "side": 1,
+      "message": "Nit: can this be declared as a constant?",
+      "range": {
+        "startLine": 124,
+        "startChar": 21,
+        "endLine": 124,
+        "endChar": 22
+      },
+      "revId": "b63f49c86716928f37a08d195e4752df2234ace1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "48431241_bb3e7c02",
+        "filename": "go/src/infra/appengine/dashboard/frontend/elements/status-table.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1172797
+      },
+      "writtenOn": "2017-07-15T01:53:03Z",
+      "side": 1,
+      "message": "I don\u0027t think you need lastDate in new Date() since you reset it anyway, right?\n\nAlso, can combine the lines.\n\nlet date \u003d new Date().setDate(lastDate.getDate() - i);",
+      "range": {
+        "startLine": 125,
+        "startChar": 10,
+        "endLine": 126,
+        "endChar": 47
+      },
+      "revId": "b63f49c86716928f37a08d195e4752df2234ace1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a2252d46_7e34d8ce",
+        "filename": "go/src/infra/appengine/dashboard/frontend/elements/status-table.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1172797
+      },
+      "writtenOn": "2017-07-15T01:53:03Z",
+      "side": 1,
+      "message": "Missing semicolon.",
+      "range": {
+        "startLine": 127,
+        "startChar": 32,
+        "endLine": 127,
+        "endChar": 34
+      },
+      "revId": "b63f49c86716928f37a08d195e4752df2234ace1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4e1b995a_19000164",
+        "filename": "go/src/infra/appengine/dashboard/frontend/test/status-table_test.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1172797
+      },
+      "writtenOn": "2017-07-15T01:53:03Z",
+      "side": 1,
+      "message": "Should you test dates as well?",
+      "range": {
+        "startLine": 76,
+        "startChar": 8,
+        "endLine": 78,
+        "endChar": 11
+      },
+      "revId": "b63f49c86716928f37a08d195e4752df2234ace1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
