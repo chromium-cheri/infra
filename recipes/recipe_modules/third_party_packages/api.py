@@ -2,6 +2,7 @@
 # Use of this source code is governed by a BSD-style license that can be
 # found in the LICENSE file.
 
+from . import gcloud as tpp_gcloud
 from . import git as tpp_git
 from . import python as tpp_python
 from .support_prefix import SupportPrefix
@@ -33,6 +34,10 @@ class ThirdPartyPackagesApi(recipe_api.RecipeApi):
   @property
   def git(self):
     return self._get_singleton('git', lambda: tpp_git.GitApi(self))
+
+  @property
+  def gcloud(self):
+    return self._get_singleton('gcloud', lambda: tpp_gcloud.GcloudApi(self))
 
   def _get_singleton(self, name, fn):
     cur = self._singletons.get(name)
