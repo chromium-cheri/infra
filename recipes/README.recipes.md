@@ -35,6 +35,7 @@
   * [sheriff-o-matic-wct](#recipes-sheriff-o-matic-wct)
   * [sync_submodules](#recipes-sync_submodules)
   * [third_party_packages](#recipes-third_party_packages) &mdash; This recipe builds and packages third party software, such as Git.
+  * [third_party_packages:examples/gcloud](#recipes-third_party_packages_examples_gcloud)
   * [third_party_packages:examples/git](#recipes-third_party_packages_examples_git)
   * [third_party_packages:examples/misc](#recipes-third_party_packages_examples_misc)
   * [third_party_packages:examples/python](#recipes-third_party_packages_examples_python)
@@ -109,27 +110,29 @@ Args:
 
 [DEPS](/recipes/recipe_modules/third_party_packages/__init__.py#5): [depot\_tools/cipd][depot_tools/recipe_modules/cipd], [depot\_tools/git][depot_tools/recipe_modules/git], [depot\_tools/gitiles][depot_tools/recipe_modules/gitiles], [recipe\_engine/context][recipe_engine/recipe_modules/context], [recipe\_engine/file][recipe_engine/recipe_modules/file], [recipe\_engine/path][recipe_engine/recipe_modules/path], [recipe\_engine/platform][recipe_engine/recipe_modules/platform], [recipe\_engine/properties][recipe_engine/recipe_modules/properties], [recipe\_engine/python][recipe_engine/recipe_modules/python], [recipe\_engine/step][recipe_engine/recipe_modules/step], [recipe\_engine/url][recipe_engine/recipe_modules/url]
 
-#### **class [ThirdPartyPackagesApi](/recipes/recipe_modules/third_party_packages/api.py#12)([RecipeApi][recipe_engine/wkt/RecipeApi]):**
+#### **class [ThirdPartyPackagesApi](/recipes/recipe_modules/third_party_packages/api.py#13)([RecipeApi][recipe_engine/wkt/RecipeApi]):**
 
-&mdash; **def [\_\_init\_\_](/recipes/recipe_modules/third_party_packages/api.py#14)(self, \*args, \*\*kwargs):**
+&mdash; **def [\_\_init\_\_](/recipes/recipe_modules/third_party_packages/api.py#15)(self, \*args, \*\*kwargs):**
 
-&mdash; **def [create\_package](/recipes/recipe_modules/third_party_packages/api.py#87)(self, name, workdir, root, version, install_mode):**
+&mdash; **def [create\_package](/recipes/recipe_modules/third_party_packages/api.py#93)(self, name, workdir, root, version, install_mode):**
 
-&mdash; **def [does\_package\_exist](/recipes/recipe_modules/third_party_packages/api.py#82)(self, name, version):**
+&mdash; **def [does\_package\_exist](/recipes/recipe_modules/third_party_packages/api.py#88)(self, name, version):**
 
-&emsp; **@dry_run.setter**<br>&mdash; **def [dry\_run](/recipes/recipe_modules/third_party_packages/api.py#21)(self, v):**
+&emsp; **@dry_run.setter**<br>&mdash; **def [dry\_run](/recipes/recipe_modules/third_party_packages/api.py#22)(self, v):**
 
-&mdash; **def [ensure\_package](/recipes/recipe_modules/third_party_packages/api.py#34)(self, workdir, repo_url, package_name_prefix, install, tag, version, cipd_install_mode):**
+&mdash; **def [ensure\_package](/recipes/recipe_modules/third_party_packages/api.py#40)(self, workdir, repo_url, package_name_prefix, install, tag, version, cipd_install_mode):**
 
 Ensures that the specified CIPD package exists.
 
-&mdash; **def [get\_latest\_release\_tag](/recipes/recipe_modules/third_party_packages/api.py#58)(self, repo_url, prefix='v'):**
+&mdash; **def [get\_latest\_release\_tag](/recipes/recipe_modules/third_party_packages/api.py#64)(self, repo_url, prefix='v'):**
 
-&mdash; **def [package\_git](/recipes/recipe_modules/third_party_packages/api.py#31)(self):**
+&mdash; **def [package\_gcloud](/recipes/recipe_modules/third_party_packages/api.py#35)(self, platform_name=None, platform_bits=None):**
 
-&mdash; **def [package\_python](/recipes/recipe_modules/third_party_packages/api.py#28)(self):**
+&mdash; **def [package\_git](/recipes/recipe_modules/third_party_packages/api.py#32)(self):**
 
-&mdash; **def [support\_prefix](/recipes/recipe_modules/third_party_packages/api.py#25)(self, base):**
+&mdash; **def [package\_python](/recipes/recipe_modules/third_party_packages/api.py#29)(self):**
+
+&mdash; **def [support\_prefix](/recipes/recipe_modules/third_party_packages/api.py#26)(self, base):**
 ### *recipe_modules* / [wct](/recipes/recipe_modules/wct)
 
 [DEPS](/recipes/recipe_modules/wct/__init__.py#1): [depot\_tools/cipd][depot_tools/recipe_modules/cipd], [recipe\_engine/context][recipe_engine/recipe_modules/context], [recipe\_engine/path][recipe_engine/recipe_modules/path], [recipe\_engine/platform][recipe_engine/recipe_modules/platform], [recipe\_engine/step][recipe_engine/recipe_modules/step]
@@ -328,7 +331,7 @@ A continuous builder which runs recipe tests.
 
 This recipe builds and packages third party software, such as Git.
 
-&mdash; **def [GetDryRun](/recipes/recipes/third_party_packages.py#34)(api):**
+&mdash; **def [GetDryRun](/recipes/recipes/third_party_packages.py#37)(api):**
 
 Returns the "dry_run" property value.
 
@@ -336,9 +339,14 @@ To enable dry run, set "dry_run" to either be a string, specifying a specific
 package name to build, or a true value to perform a full dry run. If missing
 or a false value, this recipe will perform a production run.
 
-&mdash; **def [IsWhitelisted](/recipes/recipes/third_party_packages.py#44)(api, key):**
+&mdash; **def [IsWhitelisted](/recipes/recipes/third_party_packages.py#47)(api, key):**
 
 &mdash; **def [RunSteps](/recipes/recipes/third_party_packages.py#18)(api):**
+### *recipes* / [third\_party\_packages:examples/gcloud](/recipes/recipe_modules/third_party_packages/examples/gcloud.py)
+
+[DEPS](/recipes/recipe_modules/third_party_packages/examples/gcloud.py#8): [depot\_tools/cipd][depot_tools/recipe_modules/cipd], [third\_party\_packages](#recipe_modules-third_party_packages), [recipe\_engine/platform][recipe_engine/recipe_modules/platform], [recipe\_engine/properties][recipe_engine/recipe_modules/properties], [recipe\_engine/url][recipe_engine/recipe_modules/url]
+
+&mdash; **def [RunSteps](/recipes/recipe_modules/third_party_packages/examples/gcloud.py#34)(api, platform_name, platform_bits, dry_run):**
 ### *recipes* / [third\_party\_packages:examples/git](/recipes/recipe_modules/third_party_packages/examples/git.py)
 
 [DEPS](/recipes/recipe_modules/third_party_packages/examples/git.py#5): [depot\_tools/cipd][depot_tools/recipe_modules/cipd], [depot\_tools/gitiles][depot_tools/recipe_modules/gitiles], [third\_party\_packages](#recipe_modules-third_party_packages), [recipe\_engine/platform][recipe_engine/recipe_modules/platform], [recipe\_engine/properties][recipe_engine/recipe_modules/properties], [recipe\_engine/url][recipe_engine/recipe_modules/url]

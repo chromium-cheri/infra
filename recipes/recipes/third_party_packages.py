@@ -29,6 +29,9 @@ def RunSteps(api):
     if IsWhitelisted(api, 'git'):
       with api.step.nest('git'):
         api.third_party_packages.package_git()
+    if IsWhitelisted(api, 'gcloud'):
+      with api.step.nest('gcloud'):
+        api.third_party_packages.package_gcloud()
 
 
 def GetDryRun(api):
