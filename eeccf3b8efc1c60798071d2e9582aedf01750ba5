@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "058fa918_72ca8b8a",
+        "filename": "recipes/recipes/recipe_roll_tryjob.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2017-07-17T22:13:47Z",
+      "side": 1,
+      "message": "infra/cipd/authutil token\n\n\u0027infra/go/bin/authutil\u0027 requires building first (via \"go install ...\"). \u0027infra/cipd/authutil\u0027 is installed during runhooks.\n\n\u0027login\u0027 doesn\u0027t print token, it just runs login flow.",
+      "range": {
+        "startLine": 37,
+        "startChar": 6,
+        "endLine": 37,
+        "endChar": 33
+      },
+      "revId": "eeccf3b8efc1c60798071d2e9582aedf01750ba5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fd18d4fd_449b8786",
+        "filename": "recipes/recipes/recipe_roll_tryjob.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2017-07-17T22:13:47Z",
+      "side": 1,
+      "message": "should it be service_account variable?\n\nIt may be simpler to use auth_token property, if given, and then fallback to service_account if not. And then make default value of service_account property set to \u0027recipe-roll-tester\u0027. That way we don\u0027t need to modify buildbucket config to pass correct value of \u0027service_account\u0027 property.",
+      "range": {
+        "startLine": 86,
+        "startChar": 47,
+        "endLine": 86,
+        "endChar": 67
+      },
+      "revId": "eeccf3b8efc1c60798071d2e9582aedf01750ba5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
