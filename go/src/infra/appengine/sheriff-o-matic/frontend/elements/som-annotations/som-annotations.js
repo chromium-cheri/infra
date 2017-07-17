@@ -417,8 +417,7 @@
       if (!time) {
         return '';
       }
-      return new moment(Date(time).toLocaleString(false, {
-        timeZoneName: 'short'}));
+      return moment(new Date(time));
     },
 
     _removeComment: function(evt) {
