@@ -1,0 +1,65 @@
+# Copyright 2017 The Chromium Authors. All rights reserved.
+# Use of this source code is governed by a BSD-style license that can be
+# found in the LICENSE file.
+
+from recipe_engine.recipe_api import Property
+
+
+DEPS = [
+  'depot_tools/cipd',
+  'recipe_engine/platform',
+  'recipe_engine/properties',
+  'recipe_engine/url',
+  'third_party_packages',
+]
+
+
+PROPERTIES = {
+    'platform_name': Property(default=None, kind=str),
+    'platform_bits': Property(default=None, kind=int),
+}
+
+
+PLATFORMS = (
+    ('linux', 32, 'linux-386'),
+    ('linux', 64, 'linux-amd64'),
+    ('mac', 32, 'mac-386'),
+    ('mac', 64, 'mac-amd64'),
+    ('win', 32, 'windows-386'),
+    ('win', 64, 'windows-amd64'),
+)
+
+
+def RunSteps(api, platform_name, platform_bits):
+  api.third_party_packages.dry_run = False
+  api.third_party_packages.package_gcloud(
+      platform_name=api.properties.get('platform_name'),
+      platform_bits=api.properties.get('platform_bits'))
+
+
+
+def GenTests(api):
+  gcloud = api.third_party_packages.gcloud
+
+  for name, bits, platform in PLATFORMS:
+    package_name = gcloud.PACKAGE_TEMPLATE % {'platform': platform}
+    yield (
+        api.test('%s_%d' % (name, bits)) +
+        api.platform('linux', 32) +
+        api.properties(
+          platform_name=name,
+          platform_bits=bits,
+        ) +
+        api.step_data(
+            'cipd search %s version:1.2.3' % (package_name,),
+            api.cipd.example_search(package_name, instances=0))
+    )
+
+  package_name = gcloud.PACKAGE_TEMPLATE % {'platform': 'linux-386'}
+  yield (
+      api.test('exists') +
+      api.platform('linux', 32) +
+      api.step_data(
+          'cipd search %s version:1.2.3' % (package_name,),
+          api.cipd.example_search(package_name, instances=1))
+  )

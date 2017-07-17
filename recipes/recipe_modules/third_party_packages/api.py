@@ -2,6 +2,7 @@
 # Use of this source code is governed by a BSD-style license that can be
 # found in the LICENSE file.
 
+from . import gcloud as tpp_gcloud
 from . import git as tpp_git
 from . import python as tpp_python
 from .support_prefix import SupportPrefix
@@ -30,6 +31,11 @@ class ThirdPartyPackagesApi(recipe_api.RecipeApi):
 
   def package_git(self):
     tpp_git.package(self)
+
+  def package_gcloud(self, platform_name=None, platform_bits=None):
+    platform_name = platform_name or self.m.platform.name
+    platform_bits = platform_bits or self.m.platform.bits
+    tpp_gcloud.package(self, platform_name, platform_bits)
 
   def ensure_package(self, workdir, repo_url, package_name_prefix, install,
                      tag, version, cipd_install_mode):
