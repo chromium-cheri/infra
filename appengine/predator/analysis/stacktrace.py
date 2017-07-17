@@ -48,7 +48,7 @@ class CalleeLine(namedtuple('CalleeLine', ['line', 'sample_fraction'])):
 class ProfilerStackFrame(namedtuple('ProfilerStackFrame',
     ['index', 'difference', 'log_change_factor', 'responsible', 'dep_path',
      'function', 'file_path', 'raw_file_path', 'repo_url',
-     'function_start_line', 'callee_lines'])):
+     'function_start_line', 'line_numbers_old', 'line_numbers_new'])):
   """Represents a frame in a stacktrace produced by a performance profiler.
 
   Represents the difference in performance for a given stack frame between one
@@ -80,26 +80,30 @@ class ProfilerStackFrame(namedtuple('ProfilerStackFrame',
     repo_url (str): Repo url of this frame.
     function_start_line (int): The line number for the first line of the
       function.
-    callee_lines (tuple of CalleeLines): Lines in this function where the next
-    function in the stack are invoked, along with the fraction of samples
-    distributed between them. E.g.:
-      (CalleeLine(line=490, sample_fraction=0.9),
-       CalleeLine(line=511, sample_fraction=0.1))
+    line_numbers_old (tuple of CalleeLines): Lines in this function where the
+      next function in the stack are invoked, along with the fraction of samples
+      distributed between them (recorded in the old version of the code). E.g.:
+        (CalleeLine(line=490, sample_fraction=0.9),
+         CalleeLine(line=511, sample_fraction=0.1))
+    line_numbers_new (tuple of CalleeLines): Same as ``line_numbers_old``, but
+      recorded in the new version of the code.
   """
   __slots__ = ()
 
   def __new__(cls, index, difference, log_change_factor, responsible,
               dep_path=None, function=None, file_path=None, raw_file_path=None,
-              repo_url=None, function_start_line=None, callee_lines=None):
+              repo_url=None, function_start_line=None, line_numbers_old=None,
+              line_numbers_new=None):
     if index is None:
       raise TypeError('The index must be an int')
 
-    callee_lines = tuple(callee_lines) if callee_lines else None
+    line_numbers_old = tuple(line_numbers_old) if line_numbers_old else None
+    line_numbers_new = tuple(line_numbers_new) if line_numbers_new else None
 
     return super(cls, ProfilerStackFrame).__new__(
         cls, int(index), difference, log_change_factor, responsible, dep_path,
         function, file_path, raw_file_path, repo_url, function_start_line,
-        callee_lines)
+        line_numbers_old, line_numbers_new)
 
   def BlameUrl(self, revision):
     return _BlameUrl(self, revision)
@@ -139,17 +143,24 @@ class ProfilerStackFrame(namedtuple('ProfilerStackFrame',
 
     function_name = frame_dict.get('function_name')
     function_start_line = frame_dict.get('function_start_line')
-    callee_lines = frame_dict.get('callee_lines')
-    if callee_lines:
-      callee_lines = [CalleeLine(callee_line_dict['line'],
-                                 callee_line_dict['sample_fraction'])
-                      for callee_line_dict in callee_lines]
+    lines = frame_dict.get('lines')
+    if lines:
+      line_numbers_old, line_numbers_new = lines
+      line_numbers_old = [CalleeLine(line_dict['line'],
+                                     line_dict['sample_fraction'])
+                          for line_dict in line_numbers_old]
+      line_numbers_new = [CalleeLine(line_dict['line'],
+                                     line_dict['sample_fraction'])
+                          for line_dict in line_numbers_new]
+    else:
+      line_numbers_old = None
+      line_numbers_new = None
 
     frame_object = ProfilerStackFrame(index, difference, log_change_factor,
                                       responsible, dep_path, function_name,
                                       normalized_file_path, raw_file_path,
                                       repo_url, function_start_line,
-                                      callee_lines)
+                                      line_numbers_old, line_numbers_new)
     language_type = LanguageType.JAVA if is_java else LanguageType.CPP
 
     return frame_object, language_type
