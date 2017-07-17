@@ -22,6 +22,30 @@
       "revId": "712d0311518cce32608155fed93fc63cb2f54c9a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "db53c705_4b750f08",
+        "filename": "appengine/predator/analysis/stacktrace.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1213290
+      },
+      "writtenOn": "2017-07-17T17:04:59Z",
+      "side": 1,
+      "message": "Yeah I think you\u0027re right. In the context of the stackframe the \u0027callee\u0027 isn\u0027t necessary. I\u0027d like to keep the \u0027Callee\u0027 in \u0027CalleeLines\u0027 though, since it specifies that the class is used for function calls and not just any kind of line number.",
+      "parentUuid": "9733596f_74fb8a9c",
+      "range": {
+        "startLine": 83,
+        "startChar": 4,
+        "endLine": 83,
+        "endChar": 16
+      },
+      "revId": "712d0311518cce32608155fed93fc63cb2f54c9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
