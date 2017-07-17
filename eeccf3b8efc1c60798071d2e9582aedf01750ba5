@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "96048eac_2a8bc8e6",
+        "filename": "recipes/recipes/recipe_roll_tryjob.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1002740
+      },
+      "writtenOn": "2017-07-17T22:18:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "058fa918_72ca8b8a",
+      "range": {
+        "startLine": 37,
+        "startChar": 6,
+        "endLine": 37,
+        "endChar": 33
+      },
+      "revId": "eeccf3b8efc1c60798071d2e9582aedf01750ba5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fd18d4fd_449b8786",
         "filename": "recipes/recipes/recipe_roll_tryjob.py",
         "patchSetId": 1
@@ -45,6 +69,30 @@
       "revId": "eeccf3b8efc1c60798071d2e9582aedf01750ba5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4fa8edd8_dcfb9c87",
+        "filename": "recipes/recipes/recipe_roll_tryjob.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1002740
+      },
+      "writtenOn": "2017-07-17T22:18:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fd18d4fd_449b8786",
+      "range": {
+        "startLine": 86,
+        "startChar": 47,
+        "endLine": 86,
+        "endChar": 67
+      },
+      "revId": "eeccf3b8efc1c60798071d2e9582aedf01750ba5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
