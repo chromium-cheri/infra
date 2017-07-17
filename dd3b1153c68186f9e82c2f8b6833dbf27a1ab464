@@ -1,0 +1,107 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bc17f268_560d4345",
+        "filename": "appengine/findit/README.md",
+        "patchSetId": 7
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2017-07-17T18:38:24Z",
+      "side": 1,
+      "message": "Document how to deploy to -staging as well",
+      "revId": "dd3b1153c68186f9e82c2f8b6833dbf27a1ab464",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "72724c47_85fe5fd9",
+        "filename": "appengine/findit/makefile",
+        "patchSetId": 7
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2017-07-17T18:38:24Z",
+      "side": 1,
+      "message": "No deploy_staging as well?",
+      "range": {
+        "startLine": 29,
+        "startChar": 0,
+        "endLine": 29,
+        "endChar": 11
+      },
+      "revId": "dd3b1153c68186f9e82c2f8b6833dbf27a1ab464",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c36b1fd0_62c588e9",
+        "filename": "appengine/findit/makefile",
+        "patchSetId": 7
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2017-07-17T18:38:24Z",
+      "side": 1,
+      "message": "super nit: this heading should be above \u0027deploy_prod\u0027",
+      "range": {
+        "startLine": 62,
+        "startChar": 0,
+        "endLine": 62,
+        "endChar": 20
+      },
+      "revId": "dd3b1153c68186f9e82c2f8b6833dbf27a1ab464",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "57a1a199_c9ae2919",
+        "filename": "appengine/findit/makefile",
+        "patchSetId": 7
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2017-07-17T18:38:24Z",
+      "side": 1,
+      "message": "super nit: inconsistent spacing",
+      "revId": "dd3b1153c68186f9e82c2f8b6833dbf27a1ab464",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c9479e10_12304e41",
+        "filename": "appengine/findit/makefile",
+        "patchSetId": 7
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2017-07-17T18:38:24Z",
+      "side": 1,
+      "message": "super nit: \"deploy_prod\" uses underscore, \"polymer-check\" uses hyphen-minus.",
+      "range": {
+        "startLine": 88,
+        "startChar": 0,
+        "endLine": 88,
+        "endChar": 13
+      },
+      "revId": "dd3b1153c68186f9e82c2f8b6833dbf27a1ab464",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
