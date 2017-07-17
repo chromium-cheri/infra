@@ -16,6 +16,7 @@ from waterfall import build_util
 from waterfall import swarming_util
 from waterfall.flake import confidence
 from waterfall.flake import initialize_flake_try_job_pipeline
+from waterfall.flake import recursive_flake_try_job_pipeline
 from waterfall.flake.initialize_flake_try_job_pipeline import (
     InitializeFlakeTryJobPipeline)
 from waterfall.flake.recursive_flake_try_job_pipeline import (
@@ -209,11 +210,18 @@ class InitializeFlakeTryJobPipelineTest(wf_testcase.WaterfallTestCase):
 
   @mock.patch.object(
       initialize_flake_try_job_pipeline,
-      '_HasSufficientConfidenceToRunTryJobs',
-      return_value=True)
+      '_HasSufficientConfidenceToRunTryJobs')
   @mock.patch.object(
-      confidence, 'SteppinessForCommitPosition', return_value=0.8)
-  def testInitializeFlakeTryJopPipelineSingleCommit(self, *_):
+      confidence, 'SteppinessForCommitPosition')
+  @mock.patch.object(
+      recursive_flake_try_job_pipeline, 'UpdateCulprit')
+  @mock.patch.object(
+      MasterFlakeAnalysis, 'Update')
+  def testInitializeFlakeTryJopPipelineSingleCommit(
+      self, mocked_update_analysis, mocked_update_culprit, mocked_stepiness,
+      mocked_confidence):
+    mocked_confidence.return_value = True
+    mocked_stepiness.return_value = 0.8
     analysis = MasterFlakeAnalysis.Create('m', 'b', 123, 's', 't')
     analysis.suspected_flake_build_number = 100
     analysis.confidence_in_suspected_build = 0.7
@@ -238,11 +246,8 @@ class InitializeFlakeTryJobPipelineTest(wf_testcase.WaterfallTestCase):
     pipeline_job.start(queue_name=constants.DEFAULT_QUEUE)
     self.execute_queued_tasks()
 
-    culprit = ndb.Key(urlsafe=analysis.culprit_urlsafe_key).get()
-    self.assertIsNotNone(culprit)
-    self.assertEqual(1000, culprit.commit_position)
-    self.assertEqual([analysis.key.urlsafe()],
-                     culprit.flake_analysis_urlsafe_keys)
+    mocked_update_culprit.assert_called_once()
+    mocked_update_analysis.assert_called_once()
 
   @mock.patch.object(
       initialize_flake_try_job_pipeline,
