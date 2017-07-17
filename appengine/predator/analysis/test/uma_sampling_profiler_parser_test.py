@@ -5,7 +5,7 @@
 import json
 
 from analysis.analysis_testcase import AnalysisTestCase
-from analysis.stacktrace import CalleeLine
+from analysis.stacktrace import FunctionLine
 from analysis.stacktrace import ProfilerStackFrame
 from analysis.type_enums import CallStackFormatType
 from analysis.type_enums import LanguageType
