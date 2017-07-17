@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8aa1a375_4505ee8b",
+        "filename": "recipes/recipes/remote_execute_dataflow_workflow.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2017-07-17T21:29:57Z",
+      "side": 1,
+      "message": "copyright header",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 1
+      },
+      "revId": "ea24130069b000dea4e5e43806ac3ed794b39a0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2eef261b_069c307c",
+        "filename": "recipes/recipes/remote_execute_dataflow_workflow.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2017-07-17T21:29:57Z",
+      "side": 1,
+      "message": "nit: please use consistent alignment (2 or 4 spaces)",
+      "range": {
+        "startLine": 16,
+        "startChar": 3,
+        "endLine": 16,
+        "endChar": 6
+      },
+      "revId": "ea24130069b000dea4e5e43806ac3ed794b39a0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eacf91ca_efce074b",
+        "filename": "recipes/recipes/remote_execute_dataflow_workflow.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2017-07-17T21:29:57Z",
+      "side": 1,
+      "message": "need also api.gclient.runhooks() after that, I think",
+      "range": {
+        "startLine": 22,
+        "startChar": 2,
+        "endLine": 22,
+        "endChar": 34
+      },
+      "revId": "ea24130069b000dea4e5e43806ac3ed794b39a0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "993c96a3_396062c8",
+        "filename": "recipes/recipes/remote_execute_dataflow_workflow.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2017-07-17T21:29:57Z",
+      "side": 1,
+      "message": "nit: workflow_path \u003d workflow_path.join(*workflow.split(\u0027/\u0027))",
+      "range": {
+        "startLine": 24,
+        "startChar": 2,
+        "endLine": 25,
+        "endChar": 44
+      },
+      "revId": "ea24130069b000dea4e5e43806ac3ed794b39a0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fc6c211e_5237d379",
+        "filename": "recipes/recipes/remote_execute_dataflow_workflow.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2017-07-17T21:29:57Z",
+      "side": 1,
+      "message": "api.python(\u0027Remote execute\u0027, workflow_path, [\u0027--job_name\u0027, ....])\n\n(and add \u0027recipe_engine/python\u0027 to DEPS)",
+      "range": {
+        "startLine": 28,
+        "startChar": 2,
+        "endLine": 28,
+        "endChar": 10
+      },
+      "revId": "ea24130069b000dea4e5e43806ac3ed794b39a0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e819e483_8c1a011c",
+        "filename": "recipes/recipes/remote_execute_dataflow_workflow.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2017-07-17T21:29:57Z",
+      "side": 1,
+      "message": "you\u0027ll likely will need to modify this to accept a path to a service account key to use for accessing Google Storage and Cloud Dataflow, and pre-deploy this key on corresponding bots (with puppet).",
+      "range": {
+        "startLine": 29,
+        "startChar": 30,
+        "endLine": 35,
+        "endChar": 51
+      },
+      "revId": "ea24130069b000dea4e5e43806ac3ed794b39a0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
