@@ -22,6 +22,30 @@
       "revId": "cdb34b1ebf0abca5d561a450c29b6bef80a1090e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f394c1a6_af753fe4",
+        "filename": "appengine/predator/app/analysis",
+        "patchSetId": 4
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1136109
+      },
+      "writtenOn": "2017-07-17T20:52:27Z",
+      "side": 1,
+      "message": "This is to allow app/ to be a self-contained module.",
+      "parentUuid": "b8f8c33c_8c964433",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 12
+      },
+      "revId": "cdb34b1ebf0abca5d561a450c29b6bef80a1090e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
