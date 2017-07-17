@@ -6,7 +6,6 @@ import datetime
 
 from google.appengine.ext import ndb
 
-from handlers.migrate import Migrate
 import main
 from model.flake import Flake, FlakeOccurrence, FlakeType, FlakyRun, Issue
 from model.build_run import BuildRun
