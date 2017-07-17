@@ -140,6 +140,30 @@
       "revId": "ee5b1abd1df8ee575dc16f5eaada0136a3944d74",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4c811128_6b96037b",
+        "filename": "go/src/infra/appengine/test-results/frontend/cron.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1131920
+      },
+      "writtenOn": "2017-07-17T04:56:58Z",
+      "side": 1,
+      "message": "Yeah that\u0027s a possibility, I don\u0027t think it\u0027ll happen often enough to be a problem though.  You could do a couple of retries here to catch the transient errors.  I think the extra CPU cost of serialising and deserialising the JSON, and scheduling 729,292,334 tasks to delete one entity each, will cost more than a few dangling entities.\nEven better, add a time.Time field to the DataEntry entity as well, then you can delete them independently.\n\nIf you do decide to keep this task queue, please add a comment here explaining what it\u0027s doing, where the entities are being deleted, and why it\u0027s being done on a task queue.",
+      "parentUuid": "86955034_4ee54cad",
+      "range": {
+        "startLine": 39,
+        "startChar": 2,
+        "endLine": 46,
+        "endChar": 3
+      },
+      "revId": "ee5b1abd1df8ee575dc16f5eaada0136a3944d74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
