@@ -40,6 +40,14 @@ _BASE_COUNT_DOWN_SECONDS = 2 * 60
 # Tries to start the RecursiveFlakePipeline on peak hours at most 5 times.
 _MAX_RETRY_TIMES = 5
 
+# Variables that are used for dividing up the flake analysis work into multiple
+# steps.
+_TARGET_TIMEOUT = 60 * 60
+_DEFAULT_ITERATIONS = 100
+_DEFAULT_TIMEOUT_SECONDS = 120
+DATA_POINT_SAMPLE_SIZE = 5
+TIMEOUT_CUSHION_MULTIPLIER = 1.25
+
 # In order not to hog resources on the swarming server, set the timeout to a
 # non-configurable 3 hours.
 _ONE_HOUR_IN_SECONDS = 60 * 60
@@ -252,10 +260,45 @@ def _GetHardTimeoutSeconds(master_name, builder_name, reference_build_number,
       max(estimated_time_needed, _ONE_HOUR_IN_SECONDS), _MAX_TIMEOUT_SECONDS)
 
 
+def _CalculateNumberOfIterationsThisLoop(iterations, timeout_per_test):
+  """ Calculates the number of iterations that will run this loop.
+
+  Uses the total iterations, targettimeout, and the timeout per test to
+  calculate the appropriate amount of test iterations to run this loop. This
+  loop refers to the number of tests that will be bucketed and run on swarming
+  bots.
+  Args:
+    iterations (int): Total number of iterations left.
+    timeout_per_test (int): Time, in seconds, that each test will take.
+  Returns:
+    (int) Number of iterations to perform this loop
+  """
+  return min(iterations, int(_TARGET_TIMEOUT / timeout_per_test))
+
+
 def _GetIterationsToRerun(user_specified_iterations, analysis):
   return user_specified_iterations or analysis.algorithm_parameters.get(
       'swarming_rerun', {}).get('iterations_to_rerun',
                                 _DEFAULT_ITERATIONS_TO_RERUN)
+
+
+def CalculateFlakeTaskTimeout(flake_analysis):
+  # Check if there are no data points.
+  if not len(flake_analysis.data_points):
+    return _DEFAULT_TIMEOUT_SECONDS
+
+  pts = flake_analysis.data_points[-DATA_POINT_SAMPLE_SIZE:]
+  tasks = [
+      FlakeSwarmingTask.Get(flake_analysis.master_name,
+                            flake_analysis.builder_name, pt.build_number,
+                            flake_analysis.step_name, flake_analysis.test_name)
+      for pt in pts
+  ]
+  time_deltas = [task.completed_time - task.started_time for task in tasks]
+  time_seconds = [time_delta.seconds for time_delta in time_deltas]
+  total_time = sum(time_seconds)
+  return int(TIMEOUT_CUSHION_MULTIPLIER * total_time / min(
+      DATA_POINT_SAMPLE_SIZE, len(pts)))
 
 
 class RecursiveFlakePipeline(BasePipeline):
@@ -434,27 +477,37 @@ class RecursiveFlakePipeline(BasePipeline):
                    analysis.step_name, analysis.test_name,
                    actual_run_build_number, iterations, hard_timeout_seconds)
 
-      task_id = yield TriggerFlakeSwarmingTaskPipeline(
-          self.master_name,
-          self.builder_name,
-          actual_run_build_number,
-          self.step_name, [self.test_name],
-          iterations,
-          hard_timeout_seconds,
-          force=force)
-
+      # TODO (wylieb): Factor this out into its own pipeline.
+      # TODO (wylieb): Calculate the change in pass/fail percent.
       with pipeline.InOrder():
-        yield SaveLastAttemptedSwarmingTaskIdPipeline(
-            analysis_urlsafe_key, task_id, actual_run_build_number)
+        logging.info('IN PIPELINE INORDER')
+        while iterations > 0:
+          # Calculate the timeout per test, and use that to set the timeout
+          # for the current iteration loops
+          timeout_per_test = CalculateFlakeTaskTimeout(analysis)
+          iterations_this_loop = _CalculateNumberOfIterationsThisLoop(
+              iterations, timeout_per_test)
+          assert iterations_this_loop > 0
 
-        yield ProcessFlakeSwarmingTaskResultPipeline(
-            self.master_name, self.builder_name, actual_run_build_number,
-            self.step_name, task_id, self.triggering_build_number,
-            self.test_name, analysis.version_number)
-
-        yield UpdateFlakeAnalysisDataPointsPipeline(analysis_urlsafe_key,
-                                                    actual_run_build_number)
-
+          task_id = yield TriggerFlakeSwarmingTaskPipeline(
+              self.master_name,
+              self.builder_name,
+              actual_run_build_number,
+              self.step_name, [self.test_name],
+              iterations_this_loop,
+              _TARGET_TIMEOUT,
+              force=force)
+          yield SaveLastAttemptedSwarmingTaskIdPipeline(
+              analysis_urlsafe_key, task_id, actual_run_build_number)
+          yield ProcessFlakeSwarmingTaskResultPipeline(
+              self.master_name, self.builder_name, actual_run_build_number,
+              self.step_name, task_id, self.triggering_build_number,
+              self.test_name, analysis.version_number)
+          yield UpdateFlakeAnalysisDataPointsPipeline(analysis_urlsafe_key,
+                                                      actual_run_build_number)
+          iterations -= iterations_this_loop
+        # After we have run all the iterations, and aggregated the result
+        # do the next build number.
         yield NextBuildNumberPipeline(
             analysis.key.urlsafe(),
             actual_run_build_number,
