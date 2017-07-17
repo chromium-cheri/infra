@@ -6,7 +6,7 @@ import unittest
 
 import infra.dataflow.events.cq_attempts as job
 
-from infra.dataflow.events import aggregate_objects
+from infra.dataflow.events.common import aggregate_objects
 
 
 class TestCQAttemptAccumulator(unittest.TestCase):
