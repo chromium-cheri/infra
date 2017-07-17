@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dbac2698_fc01f59c",
+        "filename": "appengine/predator/analysis/stacktrace.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1002120
+      },
+      "writtenOn": "2017-07-17T21:15:34Z",
+      "side": 1,
+      "message": "We should probably say: where execution is occurring or the next function in the stack is invoked.",
+      "range": {
+        "startLine": 83,
+        "startChar": 63,
+        "endLine": 84,
+        "endChar": 44
+      },
+      "revId": "7adba5da48eca5c3ab4bcab5b640487cd82f90c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "145cebfc_32a9fe10",
+        "filename": "appengine/predator/analysis/stacktrace.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1002120
+      },
+      "writtenOn": "2017-07-17T21:15:34Z",
+      "side": 1,
+      "message": "nit: I think it\u0027s clearer to use lines[0] here, and lines[1] below: that\u0027s more explicit and doesn\u0027t reuse the same variables with different types",
+      "range": {
+        "startLine": 150,
+        "startChar": 36,
+        "endLine": 150,
+        "endChar": 45
+      },
+      "revId": "7adba5da48eca5c3ab4bcab5b640487cd82f90c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5f1c9416_6cf014f3",
+        "filename": "appengine/predator/analysis/test/uma_sampling_profiler_parser_test.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1002120
+      },
+      "writtenOn": "2017-07-17T21:15:34Z",
+      "side": 1,
+      "message": "nit: unused",
+      "range": {
+        "startLine": 8,
+        "startChar": 0,
+        "endLine": 8,
+        "endChar": 44
+      },
+      "revId": "7adba5da48eca5c3ab4bcab5b640487cd82f90c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
