@@ -6,7 +6,6 @@ import datetime
 
 from google.appengine.ext import ndb
 
-from handlers.migrate import Migrate
 import main
 from model.flake import Flake, FlakeOccurrence, FlakeType, FlakyRun, Issue
 from model.build_run import BuildRun
@@ -76,7 +75,8 @@ class MigrateTestCase(testing.AppengineTestCase):
 
     self.test_app.get('/migrate')
 
-    flake_types = FlakeType.query().fetch()
+    flake_types = sorted(FlakeType.query().fetch(),
+                         key=lambda flake_type: flake_type.step_name)
     self.assertEqual(len(flake_types), 2)
 
     flake_type_1 = flake_types[0]
@@ -133,7 +133,9 @@ class MigrateTestCase(testing.AppengineTestCase):
 
     self.test_app.get('/migrate')
 
-    flake_types = FlakeType.query().fetch()
+    flake_types = sorted(FlakeType.query().fetch(),
+                         key=lambda flake_type: flake_type.step_name)
+    self.assertEqual(len(flake_types), 2)
     self.assertEqual(len(flake_types), 2)
 
     flake_type_1 = flake_types[0]
@@ -190,7 +192,8 @@ class MigrateTestCase(testing.AppengineTestCase):
 
     self.test_app.get('/migrate')
 
-    flake_types = FlakeType.query().fetch()
+    flake_types = sorted(FlakeType.query().fetch(),
+                         key=lambda flake_type: flake_type.step_name)
     self.assertEqual(len(flake_types), 2)
 
     flake_type_1 = flake_types[0]

@@ -5,6 +5,9 @@ api_version: 1
 threadsafe: true
 
 handlers:
+- url: /erase_flake_types_and_issues
+  script: main.app
+  login: admin
 - url: /migrate
   script: main.app
   login: admin
