@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "78b28487_94b94a63",
+        "filename": "appengine/findit/makefile",
+        "patchSetId": 9
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2017-07-17T19:55:02Z",
+      "side": 1,
+      "message": "Why is this a variable, I feel this is early generalization.",
+      "revId": "d1fd6a03afc670787bde1efbb149289aa28ac77f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

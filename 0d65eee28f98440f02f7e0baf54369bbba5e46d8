@@ -363,6 +363,30 @@
       "revId": "0d65eee28f98440f02f7e0baf54369bbba5e46d8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cc93e7c0_75098be3",
+        "filename": "appengine/findit/makefile",
+        "patchSetId": 6
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2017-07-17T19:55:02Z",
+      "side": 1,
+      "message": "While I can understand that you want to keep temporary data when running locally, these two are not needed AFAIK.",
+      "parentUuid": "03a19327_b27fd66f",
+      "range": {
+        "startLine": 87,
+        "startChar": 3,
+        "endLine": 87,
+        "endChar": 27
+      },
+      "revId": "0d65eee28f98440f02f7e0baf54369bbba5e46d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
