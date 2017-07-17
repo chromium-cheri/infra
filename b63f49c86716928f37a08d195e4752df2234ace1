@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "75673514_1018d18f",
+        "filename": "go/src/infra/appengine/dashboard/frontend/elements/status-table.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1167775
+      },
+      "writtenOn": "2017-07-17T18:52:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "959b848c_2eda8356",
+      "range": {
+        "startLine": 92,
+        "startChar": 9,
+        "endLine": 93,
+        "endChar": 34
+      },
+      "revId": "b63f49c86716928f37a08d195e4752df2234ace1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "312282b2_ea5176e1",
         "filename": "go/src/infra/appengine/dashboard/frontend/elements/status-table.html",
         "patchSetId": 2
@@ -45,6 +69,30 @@
       "revId": "b63f49c86716928f37a08d195e4752df2234ace1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c52883aa_de3a1de9",
+        "filename": "go/src/infra/appengine/dashboard/frontend/elements/status-table.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1167775
+      },
+      "writtenOn": "2017-07-17T18:52:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "312282b2_ea5176e1",
+      "range": {
+        "startLine": 116,
+        "startChar": 8,
+        "endLine": 121,
+        "endChar": 9
+      },
+      "revId": "b63f49c86716928f37a08d195e4752df2234ace1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "0296d5e0_4e7c21b5",
+        "filename": "go/src/infra/appengine/dashboard/frontend/elements/status-table.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1167775
+      },
+      "writtenOn": "2017-07-17T18:52:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f0247341_45d1cd3e",
+      "range": {
+        "startLine": 124,
+        "startChar": 21,
+        "endLine": 124,
+        "endChar": 22
+      },
+      "revId": "b63f49c86716928f37a08d195e4752df2234ace1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "48431241_bb3e7c02",
         "filename": "go/src/infra/appengine/dashboard/frontend/elements/status-table.html",
         "patchSetId": 2
@@ -82,6 +154,30 @@
       "writtenOn": "2017-07-15T01:53:03Z",
       "side": 1,
       "message": "I don\u0027t think you need lastDate in new Date() since you reset it anyway, right?\n\nAlso, can combine the lines.\n\nlet date \u003d new Date().setDate(lastDate.getDate() - i);",
+      "range": {
+        "startLine": 125,
+        "startChar": 10,
+        "endLine": 126,
+        "endChar": 47
+      },
+      "revId": "b63f49c86716928f37a08d195e4752df2234ace1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "70b30f03_06c97ac3",
+        "filename": "go/src/infra/appengine/dashboard/frontend/elements/status-table.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1167775
+      },
+      "writtenOn": "2017-07-17T18:52:29Z",
+      "side": 1,
+      "message": "I need to create date based on lastDate because the setDate function only sets the date number and doesn\u0027t consider the month.\neg. the following: \n\nlastDate \u003d June 7\nlet date \u003d new Date(); // July 17\ndate.setDate(lastDate.getDate() - 7);\n\nresults in date \u003d June 30 when I actually want date \u003d May 31.\nI added a comment to explain this.\n\n\nAlso, if I combine the lines, date would equal the timestamp, not the Date object.",
+      "parentUuid": "48431241_bb3e7c02",
       "range": {
         "startLine": 125,
         "startChar": 10,
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "6d9db165_f40d4ec8",
+        "filename": "go/src/infra/appengine/dashboard/frontend/elements/status-table.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1167775
+      },
+      "writtenOn": "2017-07-17T18:52:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a2252d46_7e34d8ce",
+      "range": {
+        "startLine": 127,
+        "startChar": 32,
+        "endLine": 127,
+        "endChar": 34
+      },
+      "revId": "b63f49c86716928f37a08d195e4752df2234ace1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4e1b995a_19000164",
         "filename": "go/src/infra/appengine/dashboard/frontend/test/status-table_test.html",
         "patchSetId": 2
@@ -137,6 +257,30 @@
       "revId": "b63f49c86716928f37a08d195e4752df2234ace1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3a8706f1_4255383b",
+        "filename": "go/src/infra/appengine/dashboard/frontend/test/status-table_test.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1167775
+      },
+      "writtenOn": "2017-07-17T18:52:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4e1b995a_19000164",
+      "range": {
+        "startLine": 76,
+        "startChar": 8,
+        "endLine": 78,
+        "endChar": 11
+      },
+      "revId": "b63f49c86716928f37a08d195e4752df2234ace1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
