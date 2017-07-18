@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "f9b95673_1edc251a",
+        "filename": "appengine/chromium_try_flakes/endpoints_client/endpoints.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1225419
+      },
+      "writtenOn": "2017-07-18T10:02:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7fdd3e2a_a2cd23e6",
+      "revId": "1d6098b0474a49610ae3f9ec3d23a7ff33d06895",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c4c77bc7_d0ba42ad",
         "filename": "appengine/flake-predictor/.expect_tests_pretest.py",
         "patchSetId": 4
@@ -42,6 +60,30 @@
     },
     {
       "key": {
+        "uuid": "6d564d56_dccbf476",
+        "filename": "appengine/flake-predictor/.expect_tests_pretest.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1225419
+      },
+      "writtenOn": "2017-07-18T10:02:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c4c77bc7_d0ba42ad",
+      "range": {
+        "startLine": 1,
+        "startChar": 12,
+        "endLine": 1,
+        "endChar": 16
+      },
+      "revId": "1d6098b0474a49610ae3f9ec3d23a7ff33d06895",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0dcb7c00_0650f32f",
         "filename": "appengine/flake-predictor/common/snippets.py",
         "patchSetId": 4
@@ -53,6 +95,24 @@
       "writtenOn": "2017-07-14T13:03:31Z",
       "side": 1,
       "message": "How does this work? Did you add cloudstorage to third_party to the third_party dir in the app and forgot to add it to the CL? Or do you modify sys.path somewhere to import it from infra/appengine/third_party?",
+      "revId": "1d6098b0474a49610ae3f9ec3d23a7ff33d06895",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "56cc3db9_924ba631",
+        "filename": "appengine/flake-predictor/common/snippets.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1225419
+      },
+      "writtenOn": "2017-07-18T10:02:11Z",
+      "side": 1,
+      "message": "I added cloudstorage to the third_party dir in the app. It\u0027s in the cl, maybe you missed it?",
+      "parentUuid": "0dcb7c00_0650f32f",
       "revId": "1d6098b0474a49610ae3f9ec3d23a7ff33d06895",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -73,6 +133,24 @@
       "revId": "1d6098b0474a49610ae3f9ec3d23a7ff33d06895",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6cc0aa52_563a4080",
+        "filename": "appengine/flake-predictor/common/snippets.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1225419
+      },
+      "writtenOn": "2017-07-18T10:02:11Z",
+      "side": 1,
+      "message": "This was also a remnant from debugging the import errors that I accidentally left. I\u0027ve removed it!",
+      "parentUuid": "ca4dd675_80f6d531",
+      "revId": "1d6098b0474a49610ae3f9ec3d23a7ff33d06895",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -99,6 +177,30 @@
     },
     {
       "key": {
+        "uuid": "8f124f9f_f3b39bd1",
+        "filename": "appengine/flake-predictor/common/snippets.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1225419
+      },
+      "writtenOn": "2017-07-18T10:02:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7f5688f5_de6fb42f",
+      "range": {
+        "startLine": 13,
+        "startChar": 5,
+        "endLine": 13,
+        "endChar": 6
+      },
+      "revId": "1d6098b0474a49610ae3f9ec3d23a7ff33d06895",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a58b25a2_f2595b1d",
         "filename": "appengine/flake-predictor/common/snippets.py",
         "patchSetId": 4
@@ -119,6 +221,30 @@
       "revId": "1d6098b0474a49610ae3f9ec3d23a7ff33d06895",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "571a20c7_ed3ddfd3",
+        "filename": "appengine/flake-predictor/common/snippets.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1225419
+      },
+      "writtenOn": "2017-07-18T10:02:11Z",
+      "side": 1,
+      "message": "Yes I did XD. Fixed!",
+      "parentUuid": "a58b25a2_f2595b1d",
+      "range": {
+        "startLine": 16,
+        "startChar": 6,
+        "endLine": 16,
+        "endChar": 17
+      },
+      "revId": "1d6098b0474a49610ae3f9ec3d23a7ff33d06895",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -156,6 +282,24 @@
     },
     {
       "key": {
+        "uuid": "de1da990_22368930",
+        "filename": "appengine/flake-predictor/common/snippets.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1225419
+      },
+      "writtenOn": "2017-07-18T10:02:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f86e66d6_4367e52d",
+      "revId": "1d6098b0474a49610ae3f9ec3d23a7ff33d06895",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a984caee_c8d87d0d",
         "filename": "appengine/flake-predictor/common/snippets.py",
         "patchSetId": 4
@@ -179,6 +323,30 @@
     },
     {
       "key": {
+        "uuid": "d670d5fa_64e3c1df",
+        "filename": "appengine/flake-predictor/common/snippets.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1225419
+      },
+      "writtenOn": "2017-07-18T10:02:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a984caee_c8d87d0d",
+      "range": {
+        "startLine": 39,
+        "startChar": 2,
+        "endLine": 39,
+        "endChar": 5
+      },
+      "revId": "1d6098b0474a49610ae3f9ec3d23a7ff33d06895",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5ba71f16_23822034",
         "filename": "appengine/flake-predictor/common/snippets.py",
         "patchSetId": 4
@@ -193,6 +361,24 @@
       "revId": "1d6098b0474a49610ae3f9ec3d23a7ff33d06895",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eb70aae3_0b1a970d",
+        "filename": "appengine/flake-predictor/common/snippets.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1225419
+      },
+      "writtenOn": "2017-07-18T10:02:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5ba71f16_23822034",
+      "revId": "1d6098b0474a49610ae3f9ec3d23a7ff33d06895",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -219,6 +405,30 @@
     },
     {
       "key": {
+        "uuid": "9baa38ec_7921b7fa",
+        "filename": "appengine/flake-predictor/common/snippets.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1225419
+      },
+      "writtenOn": "2017-07-18T10:02:11Z",
+      "side": 1,
+      "message": "Oh I see, thanks and done",
+      "parentUuid": "1440826c_ff84f465",
+      "range": {
+        "startLine": 48,
+        "startChar": 2,
+        "endLine": 51,
+        "endChar": 15
+      },
+      "revId": "1d6098b0474a49610ae3f9ec3d23a7ff33d06895",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7a1edfe0_0c8cfa9a",
         "filename": "appengine/flake-predictor/common/snippets.py",
         "patchSetId": 4
@@ -233,6 +443,24 @@
       "revId": "1d6098b0474a49610ae3f9ec3d23a7ff33d06895",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1f5fa01d_17bd6dcd",
+        "filename": "appengine/flake-predictor/common/snippets.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1225419
+      },
+      "writtenOn": "2017-07-18T10:02:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7a1edfe0_0c8cfa9a",
+      "revId": "1d6098b0474a49610ae3f9ec3d23a7ff33d06895",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -259,6 +487,30 @@
     },
     {
       "key": {
+        "uuid": "d5eb2318_0096afd0",
+        "filename": "appengine/flake-predictor/common/snippets.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1225419
+      },
+      "writtenOn": "2017-07-18T10:02:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9f09ec2d_5958cab0",
+      "range": {
+        "startLine": 84,
+        "startChar": 29,
+        "endLine": 84,
+        "endChar": 36
+      },
+      "revId": "1d6098b0474a49610ae3f9ec3d23a7ff33d06895",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bc87a028_2d5b8463",
         "filename": "appengine/flake-predictor/common/snippets.py",
         "patchSetId": 4
@@ -270,6 +522,24 @@
       "writtenOn": "2017-07-14T13:03:31Z",
       "side": 1,
       "message": "Shouldn\u0027t you check if returned snippet is None here? Better yet - add check inside process_snippet above and skip the check on line 88.",
+      "revId": "1d6098b0474a49610ae3f9ec3d23a7ff33d06895",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a793b6b4_5e57ab62",
+        "filename": "appengine/flake-predictor/common/snippets.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1225419
+      },
+      "writtenOn": "2017-07-18T10:02:11Z",
+      "side": 1,
+      "message": "I was actually debating whether or not I wanted to check if the return snippet is None here. My thinking was that I might want all of the requested tests in the returned dictionary and then later check whether or not the data is None (in the dataflow script). For now I\u0027ve changed it but let me know what you think!\n\nThe check on line 88 still needs to happen since that is a separate function to get the data for a single test. For now, that function won\u0027t be used since I\u0027ll be using the batch function in the Dataflow script. I\u0027m not entirely sure if it will be used later, so it might be pertinent to delete it. wdyt?",
+      "parentUuid": "bc87a028_2d5b8463",
       "revId": "1d6098b0474a49610ae3f9ec3d23a7ff33d06895",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -293,6 +563,24 @@
     },
     {
       "key": {
+        "uuid": "e0e3cd97_6c8b1791",
+        "filename": "appengine/flake-predictor/main.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1225419
+      },
+      "writtenOn": "2017-07-18T10:02:11Z",
+      "side": 1,
+      "message": "This was a remnant from debugging the import errors that I didn\u0027t notice. It\u0027s been removed!",
+      "parentUuid": "ee6192a3_b1f539ba",
+      "revId": "1d6098b0474a49610ae3f9ec3d23a7ff33d06895",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ce8c5187_80496517",
         "filename": "appengine/flake-predictor/third_party/__init__.py",
         "patchSetId": 4
@@ -307,6 +595,24 @@
       "revId": "1d6098b0474a49610ae3f9ec3d23a7ff33d06895",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "03ede3fc_7fcc0bcf",
+        "filename": "appengine/flake-predictor/third_party/__init__.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1225419
+      },
+      "writtenOn": "2017-07-18T10:02:11Z",
+      "side": 1,
+      "message": "Okay! I left them in there because I wasn\u0027t sure if I would need them later but I was a little unsure about it. I can always add them back as I need them so this makes sense. \n\nDone!",
+      "parentUuid": "ce8c5187_80496517",
+      "revId": "1d6098b0474a49610ae3f9ec3d23a7ff33d06895",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

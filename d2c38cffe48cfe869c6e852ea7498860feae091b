@@ -126,6 +126,24 @@
     },
     {
       "key": {
+        "uuid": "941211cd_369f730f",
+        "filename": "appengine/flake-predictor/get_output_snippet.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1225419
+      },
+      "writtenOn": "2017-07-18T10:02:11Z",
+      "side": 1,
+      "message": "Just to update this comment with our decision: It is possible to process tests in batch so that we only open a file once. The tests will be grouped by master/builder/build_number/step. The output snippets will be retrieved in batch by step and then attached to the proper test. The Dataflow function will yield each test in a for loop so that the results will be flattened/no longer grouped.",
+      "parentUuid": "5d1b83cc_313a05d7",
+      "revId": "d2c38cffe48cfe869c6e852ea7498860feae091b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6561847e_9ad96273",
         "filename": "appengine/flake-predictor/get_output_snippet.py",
         "patchSetId": 1
