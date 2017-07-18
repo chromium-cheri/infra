@@ -1,0 +1,170 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "831e7f3f_60393b5a",
+        "filename": "appengine/findit/waterfall/flake/recursive_flake_pipeline.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-07-18T20:39:48Z",
+      "side": 1,
+      "message": "nit: you mean constants?",
+      "range": {
+        "startLine": 43,
+        "startChar": 2,
+        "endLine": 43,
+        "endChar": 11
+      },
+      "revId": "a638f22319f3f59b0656c5da5e0db1296dfa050b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "543af7e7_e19bd0ee",
+        "filename": "appengine/findit/waterfall/flake/recursive_flake_pipeline.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-07-18T20:39:48Z",
+      "side": 1,
+      "message": "these all sound like they should be configurable/set in wf_config.py",
+      "range": {
+        "startLine": 45,
+        "startChar": 0,
+        "endLine": 49,
+        "endChar": 33
+      },
+      "revId": "a638f22319f3f59b0656c5da5e0db1296dfa050b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "503b5a50_01487717",
+        "filename": "appengine/findit/waterfall/flake/recursive_flake_pipeline.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-07-18T20:39:48Z",
+      "side": 1,
+      "message": "nit: Drop \"ThisLoop\" from the name and just rely on \"this_loop\" in the variable name that calls this function which you already have. Same with in the docstring, since it just so happens this function is used in the context of a loop now but may not necessarily be true if any other refactoring goes on.",
+      "range": {
+        "startLine": 263,
+        "startChar": 4,
+        "endLine": 263,
+        "endChar": 40
+      },
+      "revId": "a638f22319f3f59b0656c5da5e0db1296dfa050b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "85440eb7_2085f38d",
+        "filename": "appengine/findit/waterfall/flake/recursive_flake_pipeline.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 270,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-07-18T20:39:48Z",
+      "side": 1,
+      "message": "nit: add an extra empty line, same with before the returns section",
+      "revId": "a638f22319f3f59b0656c5da5e0db1296dfa050b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d4d59cb5_420765cb",
+        "filename": "appengine/findit/waterfall/flake/recursive_flake_pipeline.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 276,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-07-18T20:39:48Z",
+      "side": 1,
+      "message": "should this be calculated as a float first then converted back to an int? Otherwise _TARGET_TIMEOUT and timeout_per_test are already ints making the int() outside redundant",
+      "range": {
+        "startLine": 276,
+        "startChar": 29,
+        "endLine": 276,
+        "endChar": 63
+      },
+      "revId": "a638f22319f3f59b0656c5da5e0db1296dfa050b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "66bba338_7695237d",
+        "filename": "appengine/findit/waterfall/flake/recursive_flake_pipeline.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 290,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-07-18T20:39:48Z",
+      "side": 1,
+      "message": "nit: Use full words for variable names when possible. Also, is it possible to make it more clear what [-_DATA_POINT_SIZE:] will actually give?",
+      "revId": "a638f22319f3f59b0656c5da5e0db1296dfa050b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a4e10b2c_19adcae7",
+        "filename": "appengine/findit/waterfall/flake/recursive_flake_pipeline.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 471,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-07-18T20:39:48Z",
+      "side": 1,
+      "message": "can you clarify what is \"this\" specifically? the thing inside the pipeline.inorder()?",
+      "revId": "a638f22319f3f59b0656c5da5e0db1296dfa050b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "009247a9_23c74b3b",
+        "filename": "appengine/findit/waterfall/flake/recursive_flake_pipeline.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 474,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-07-18T20:39:48Z",
+      "side": 1,
+      "message": "It looks like you\u0027re slicing the high iteration runs into separate separate swarming tasks then aggregating the results? I don\u0027t see code that does the aggregating?\n\nIf this is indeed the approach what if one of the partials completes and brings back flaky results? Shouldn\u0027t it quit there and call this data point flaky so nextbuildnumberpipeline can start immediately?\n\nIf this is the case I wonder if there\u0027s a better variable name than iterations and checking \u003e 0, possibly remaining_iterations or something.",
+      "range": {
+        "startLine": 474,
+        "startChar": 14,
+        "endLine": 474,
+        "endChar": 24
+      },
+      "revId": "a638f22319f3f59b0656c5da5e0db1296dfa050b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
