@@ -281,6 +281,30 @@
       "revId": "ea24130069b000dea4e5e43806ac3ed794b39a0a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4f1be212_8151716c",
+        "filename": "recipes/recipes/remote_execute_dataflow_workflow.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2017-07-18T02:46:18Z",
+      "side": 1,
+      "message": "There\u0027s a way to modify environment of the step. Unfortunately, I don\u0027t remember of top of my head how it works. I suspect that \n\napi.python(\n   ....., \n    env\u003d{\n      \u0027GOOGLE_APPLICATION_CREDENTIALS\u0027: api.service_account.get_json_path(\u0027dataflow-launcher\u0027)\n    })\n\nwould be sufficient\n\n(where \u0027service_account\u0027 is https://chromium.googlesource.com/chromium/tools/build/+/master/scripts/slave/recipe_modules/service_account/api.py, so you\u0027ll need to add it to DEPS too).\n\nThen we\u0027ll modify puppet configs to drop \u0027dataflow-launcher\u0027 service account on the corresponding bots.",
+      "parentUuid": "cef1d729_0563d850",
+      "range": {
+        "startLine": 29,
+        "startChar": 30,
+        "endLine": 35,
+        "endChar": 51
+      },
+      "revId": "ea24130069b000dea4e5e43806ac3ed794b39a0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
