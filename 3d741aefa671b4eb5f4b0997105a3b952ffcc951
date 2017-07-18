@@ -2,6 +2,63 @@
   "comments": [
     {
       "key": {
+        "uuid": "7e68c125_8f053188",
+        "filename": "recipes/recipe_modules/third_party_packages/examples/gcloud.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2017-07-18T22:46:30Z",
+      "side": 1,
+      "message": "dorkstring",
+      "revId": "3d741aefa671b4eb5f4b0997105a3b952ffcc951",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a0ba1ba6_4534374d",
+        "filename": "recipes/recipe_modules/third_party_packages/examples/gcloud.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2017-07-18T22:46:30Z",
+      "side": 1,
+      "message": "rm -rf everywhere",
+      "range": {
+        "startLine": 27,
+        "startChar": 4,
+        "endLine": 27,
+        "endChar": 27
+      },
+      "revId": "3d741aefa671b4eb5f4b0997105a3b952ffcc951",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "32777797_480853db",
+        "filename": "recipes/recipe_modules/third_party_packages/gcloud.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2017-07-18T22:46:30Z",
+      "side": 1,
+      "message": "isn\u0027t this framework common between all of these (i.e. figure out version, check to see if it\u0027s there, if not package and upload?)? Could we formulate this module as a couple callbacks instead? Or something?",
+      "revId": "3d741aefa671b4eb5f4b0997105a3b952ffcc951",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7c6a5201_1a537c30",
         "filename": "recipes/recipe_modules/third_party_packages/gcloud.py",
         "patchSetId": 6
@@ -19,6 +76,23 @@
         "endLine": 59,
         "endChar": 24
       },
+      "revId": "3d741aefa671b4eb5f4b0997105a3b952ffcc951",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "316aae91_2b3a3cca",
+        "filename": "recipes/recipe_modules/third_party_packages/resources/archive_util.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2017-07-18T22:46:30Z",
+      "side": 1,
+      "message": "isn\u0027t there a recipe module for this already?",
       "revId": "3d741aefa671b4eb5f4b0997105a3b952ffcc951",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
