@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7c6a5201_1a537c30",
+        "filename": "recipes/recipe_modules/third_party_packages/gcloud.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2017-07-18T22:29:40Z",
+      "side": 1,
+      "message": "sorry, I\u0027ll butt in into this CL, since I looked into repackaging gcloud before.\n\nThere are two additional complications we have to be aware of:\n1. Gcloud has its own internal package manager inside. We may want to install some additional packages before zipping it into cipd. Though looks like default set is mostly good: https://paste.googleplex.com/6738976744407040\n2. We need a way to disable self-update of gcloud instance installed via cipd package, or it will constantly annoy bots with \"do you want to update?\" question.",
+      "range": {
+        "startLine": 59,
+        "startChar": 4,
+        "endLine": 59,
+        "endChar": 24
+      },
+      "revId": "3d741aefa671b4eb5f4b0997105a3b952ffcc951",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
