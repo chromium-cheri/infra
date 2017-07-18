@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "aaf6d134_cdefd7bc",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2017-07-18T09:44:10Z",
+      "side": 1,
+      "message": "i think these lines two need to be swapped. You are essentially making a new dataflow top-level package, which is more important than adding a README.\n\nAlso, why do you need to do this?",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 53
+      },
+      "revId": "80ce770bd8a8e1f5d0c7ddcc17bfc2c5c0056bc8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "24a71306_1c3ca9f5",
+        "filename": "dataflow/.coveragerc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2017-07-18T09:44:10Z",
+      "side": 1,
+      "message": "remove this",
+      "range": {
+        "startLine": 2,
+        "startChar": 12,
+        "endLine": 2,
+        "endChar": 18
+      },
+      "revId": "80ce770bd8a8e1f5d0c7ddcc17bfc2c5c0056bc8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1939ffb0_ac630cd2",
+        "filename": "dataflow/setup.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2017-07-18T09:44:10Z",
+      "side": 1,
+      "message": "ok, i see now that you really are making a new package.",
+      "range": {
+        "startLine": 5,
+        "startChar": 0,
+        "endLine": 5,
+        "endChar": 17
+      },
+      "revId": "80ce770bd8a8e1f5d0c7ddcc17bfc2c5c0056bc8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "96234bcd_3660b933",
+        "filename": "dataflow/setup.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2017-07-18T09:44:10Z",
+      "side": 1,
+      "message": "please, prepare immediately a new CL adding your package into bootstrap/deps.pyl\nNote that you\u0027d probably need to prepare a new gsubtreed (file a bug for Infra\u003eGit\u003eAdmin) repo for your dataflow package s.t. it appears in \nhttps://chromium.googlesource.com/infra/infra/packages/ \n\n(assuming you move dataflow into `packages` dir of infra (see comment below).",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 1
+      },
+      "revId": "80ce770bd8a8e1f5d0c7ddcc17bfc2c5c0056bc8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "edd848c4_b3f3cdc4",
+        "filename": "test.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2017-07-18T09:44:10Z",
+      "side": 1,
+      "message": "imo, you should put your new package into packages.",
+      "range": {
+        "startLine": 114,
+        "startChar": 47,
+        "endLine": 114,
+        "endChar": 58
+      },
+      "revId": "80ce770bd8a8e1f5d0c7ddcc17bfc2c5c0056bc8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
