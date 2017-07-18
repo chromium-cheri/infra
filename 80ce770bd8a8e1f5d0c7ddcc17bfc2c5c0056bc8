@@ -94,6 +94,30 @@
     },
     {
       "key": {
+        "uuid": "abfcde2a_d6fcf666",
+        "filename": "dataflow/setup.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2017-07-18T09:45:52Z",
+      "side": 1,
+      "message": "the reason for new CL is that once you land this CL, you\u0027d effectively break all python packages which import infra.dataflow, thus blocking roll of infra into infra_internal (which will prevent breakage of CQ). So, you should be ready to land both this CL and deps.pyl CL as close to each other as possible, followed by roll of infra into infra_internal.",
+      "parentUuid": "96234bcd_3660b933",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 1
+      },
+      "revId": "80ce770bd8a8e1f5d0c7ddcc17bfc2c5c0056bc8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "edd848c4_b3f3cdc4",
         "filename": "test.py",
         "patchSetId": 2
