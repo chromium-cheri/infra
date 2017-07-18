@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "565ae45a_e97a9f51",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/elements/som-extension-build-failure/som-extension-build-failure.html",
+        "patchSetId": 3
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1210049
+      },
+      "writtenOn": "2017-07-18T02:03:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ef8eaadd_15d03dbf",
+      "revId": "e9b16bf259866f834b87e4392ff29684c7928d8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b9325523_e7865976",
         "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/elements/som-extension-build-failure/som-extension-build-failure.js",
         "patchSetId": 3
@@ -33,6 +51,24 @@
       "revId": "e9b16bf259866f834b87e4392ff29684c7928d8c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b0ec404f_44300beb",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/elements/som-extension-build-failure/som-extension-build-failure.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1210049
+      },
+      "writtenOn": "2017-07-18T02:03:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b9325523_e7865976",
+      "revId": "e9b16bf259866f834b87e4392ff29684c7928d8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

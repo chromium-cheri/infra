@@ -22,6 +22,30 @@
       "revId": "1c68422dcda663266e2e6808d58389720fe647fa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3f02df30_06672e47",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/logdiff_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 458,
+      "author": {
+        "id": 1210049
+      },
+      "writtenOn": "2017-07-18T02:03:33Z",
+      "side": 0,
+      "message": "It feels good to have shorter code. But it feels bad to delete my previous efforts. (－‸ლ)",
+      "parentUuid": "bd106e10_3e609c5d",
+      "range": {
+        "startLine": 458,
+        "startChar": 5,
+        "endLine": 458,
+        "endChar": 26
+      },
+      "revId": "1c68422dcda663266e2e6808d58389720fe647fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
