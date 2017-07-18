@@ -110,6 +110,7 @@ if not modules:
     ])
   else:
     modules.extend(['infra'])
+    modules.extend(['dataflow'])
     modules.extend(get_modules_with_coveragerc('packages'))
 
   # Test shared GAE code and individual GAE apps only on 64-bit Posix. This
