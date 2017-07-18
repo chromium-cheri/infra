@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "669b1543_5a2af8b6",
+        "filename": "recipes/recipes/remote_execute_dataflow_workflow.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-07-18T02:38:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8aa1a375_4505ee8b",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 1
+      },
+      "revId": "ea24130069b000dea4e5e43806ac3ed794b39a0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2eef261b_069c307c",
         "filename": "recipes/recipes/remote_execute_dataflow_workflow.py",
         "patchSetId": 2
@@ -45,6 +69,30 @@
       "revId": "ea24130069b000dea4e5e43806ac3ed794b39a0a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c37c850e_5b2a4db0",
+        "filename": "recipes/recipes/remote_execute_dataflow_workflow.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-07-18T02:38:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2eef261b_069c307c",
+      "range": {
+        "startLine": 16,
+        "startChar": 3,
+        "endLine": 16,
+        "endChar": 6
+      },
+      "revId": "ea24130069b000dea4e5e43806ac3ed794b39a0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "d65c0c4f_533d6ef5",
+        "filename": "recipes/recipes/remote_execute_dataflow_workflow.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-07-18T02:38:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eacf91ca_efce074b",
+      "range": {
+        "startLine": 22,
+        "startChar": 2,
+        "endLine": 22,
+        "endChar": 34
+      },
+      "revId": "ea24130069b000dea4e5e43806ac3ed794b39a0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "993c96a3_396062c8",
         "filename": "recipes/recipes/remote_execute_dataflow_workflow.py",
         "patchSetId": 2
@@ -91,6 +163,30 @@
       "revId": "ea24130069b000dea4e5e43806ac3ed794b39a0a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5acf1ee0_cce37ba2",
+        "filename": "recipes/recipes/remote_execute_dataflow_workflow.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-07-18T02:38:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "993c96a3_396062c8",
+      "range": {
+        "startLine": 24,
+        "startChar": 2,
+        "endLine": 25,
+        "endChar": 44
+      },
+      "revId": "ea24130069b000dea4e5e43806ac3ed794b39a0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "6698f486_c50e5699",
+        "filename": "recipes/recipes/remote_execute_dataflow_workflow.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-07-18T02:38:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fc6c211e_5237d379",
+      "range": {
+        "startLine": 28,
+        "startChar": 2,
+        "endLine": 28,
+        "endChar": 10
+      },
+      "revId": "ea24130069b000dea4e5e43806ac3ed794b39a0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e819e483_8c1a011c",
         "filename": "recipes/recipes/remote_execute_dataflow_workflow.py",
         "patchSetId": 2
@@ -128,6 +248,30 @@
       "writtenOn": "2017-07-17T21:29:57Z",
       "side": 1,
       "message": "you\u0027ll likely will need to modify this to accept a path to a service account key to use for accessing Google Storage and Cloud Dataflow, and pre-deploy this key on corresponding bots (with puppet).",
+      "range": {
+        "startLine": 29,
+        "startChar": 30,
+        "endLine": 35,
+        "endChar": 51
+      },
+      "revId": "ea24130069b000dea4e5e43806ac3ed794b39a0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cef1d729_0563d850",
+        "filename": "recipes/recipes/remote_execute_dataflow_workflow.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-07-18T02:38:24Z",
+      "side": 1,
+      "message": "Ok. The beam SDK uses the application default credentials (https://github.com/apache/beam/blob/master/sdks/python/apache_beam/internal/gcp/auth.py) exclusively it seems, so I think it makes sense to set the GOOGLE_APPLICATION_CREDENTIALS environment variable.\n\nI should do that here, correct? I can do what you said and pre-deploy the key file with puppet, and then run a step that sets that environment variable.",
+      "parentUuid": "e819e483_8c1a011c",
       "range": {
         "startLine": 29,
         "startChar": 30,
