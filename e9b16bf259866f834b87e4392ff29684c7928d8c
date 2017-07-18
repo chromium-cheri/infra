@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ef8eaadd_15d03dbf",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/elements/som-extension-build-failure/som-extension-build-failure.html",
+        "patchSetId": 3
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2017-07-18T01:30:01Z",
+      "side": 1,
+      "message": "Take out this link for now (boo, I know!). We should do some more iteration on the UI (great work figuring it out btw!) before unleashing it on sheriffs in tomorrow\u0027s release.",
+      "revId": "e9b16bf259866f834b87e4392ff29684c7928d8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b9325523_e7865976",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/elements/som-extension-build-failure/som-extension-build-failure.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2017-07-18T01:30:01Z",
+      "side": 1,
+      "message": "if no one else is going to call this function besides som-extension-build-failure, you should prefix the method with an underscore.",
+      "revId": "e9b16bf259866f834b87e4392ff29684c7928d8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bd106e10_3e609c5d",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/logdiff_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 458,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2017-07-18T01:30:01Z",
+      "side": 0,
+      "message": "feels good to delete code, eh? :)",
+      "range": {
+        "startLine": 458,
+        "startChar": 5,
+        "endLine": 458,
+        "endChar": 26
+      },
+      "revId": "1c68422dcda663266e2e6808d58389720fe647fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
