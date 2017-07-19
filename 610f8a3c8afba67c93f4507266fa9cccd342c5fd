@@ -1,0 +1,210 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "49ed69ef_79cf5f8f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-07-19T22:25:53Z",
+      "side": 1,
+      "message": "Nit: Extract",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 9
+      },
+      "revId": "610f8a3c8afba67c93f4507266fa9cccd342c5fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "67b7e2f4_7cba165b",
+        "filename": "appengine/findit/waterfall/build_failure_analysis.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 351,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-07-19T22:25:53Z",
+      "side": 1,
+      "message": "add docstring for the new argument",
+      "range": {
+        "startLine": 351,
+        "startChar": 35,
+        "endLine": 351,
+        "endChar": 52
+      },
+      "revId": "610f8a3c8afba67c93f4507266fa9cccd342c5fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a0384585_504b93d1",
+        "filename": "appengine/findit/waterfall/build_failure_analysis.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 403,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-07-19T22:25:53Z",
+      "side": 1,
+      "message": "If you use from_dependencies\u003dfrom_dependencies here, you don\u0027t need to pass in None for line numbers.\n\nSame below",
+      "range": {
+        "startLine": 402,
+        "startChar": 70,
+        "endLine": 403,
+        "endChar": 52
+      },
+      "revId": "610f8a3c8afba67c93f4507266fa9cccd342c5fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "df3a2a42_8ea9f675",
+        "filename": "appengine/findit/waterfall/build_failure_analysis.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 631,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-07-19T22:25:53Z",
+      "side": 1,
+      "message": "I don\u0027t see test case for this change?",
+      "revId": "610f8a3c8afba67c93f4507266fa9cccd342c5fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e267bad5_61a4c333",
+        "filename": "appengine/findit/waterfall/extract_signal_pipeline.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-07-19T22:25:53Z",
+      "side": 1,
+      "message": "Remove before committing the code",
+      "revId": "610f8a3c8afba67c93f4507266fa9cccd342c5fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "be698730_0fba2140",
+        "filename": "appengine/findit/waterfall/extract_signal_pipeline.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-07-19T22:25:53Z",
+      "side": 1,
+      "message": "remove",
+      "revId": "610f8a3c8afba67c93f4507266fa9cccd342c5fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f29dc161_731f6f40",
+        "filename": "appengine/findit/waterfall/extractors.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-07-19T22:25:53Z",
+      "side": 1,
+      "message": "I would use _ExtractStdout to handle this part",
+      "range": {
+        "startLine": 242,
+        "startChar": 0,
+        "endLine": 247,
+        "endChar": 39
+      },
+      "revId": "610f8a3c8afba67c93f4507266fa9cccd342c5fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1a24c03b_a49cafe6",
+        "filename": "appengine/findit/waterfall/extractors.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-07-19T22:25:53Z",
+      "side": 1,
+      "message": "I thought you mentioned we will not use new heuristics if we have any findings in old heuristics? So we should not add deps to files, right?",
+      "range": {
+        "startLine": 249,
+        "startChar": 0,
+        "endLine": 251,
+        "endChar": 51
+      },
+      "revId": "610f8a3c8afba67c93f4507266fa9cccd342c5fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "625443b5_a6891428",
+        "filename": "appengine/findit/waterfall/failure_signal.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-07-19T22:25:53Z",
+      "side": 1,
+      "message": "I think you\u0027d better give it another name, since in the dict you also save rule and failed output nodes.",
+      "range": {
+        "startLine": 17,
+        "startChar": 9,
+        "endLine": 17,
+        "endChar": 21
+      },
+      "revId": "610f8a3c8afba67c93f4507266fa9cccd342c5fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "065afc71_93437fa9",
+        "filename": "appengine/findit/waterfall/swarming_util.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 918,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-07-19T22:25:53Z",
+      "side": 1,
+      "message": "There is no change in this file? Why does it show up here?",
+      "revId": "610f8a3c8afba67c93f4507266fa9cccd342c5fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
