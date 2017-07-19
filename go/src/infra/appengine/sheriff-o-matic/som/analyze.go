@@ -172,6 +172,7 @@ func enqueueLogDiffTask(ctx context.Context, alerts []messages.Alert) error {
 					logging.Errorf(ctx, "err with getting data from datastore: %v", err)
 				}
 				if len(diffs) != 0 {
+					logging.Debugf(ctx, "skip adding task for %v %v %v %v (%v) because %d are already running", master, builder.Name, buildNum1, buildNum2, len(diffs))
 					continue
 				}
 				err = datastore.RunInTransaction(ctx, func(ctx context.Context) error {
@@ -186,12 +187,13 @@ func enqueueLogDiffTask(ctx context.Context, alerts []messages.Alert) error {
 					values.Set("master", master)
 					values.Set("builder", builder.Name)
 					values.Set("ID", data.ID)
+					logging.Debugf(ctx, "creating LogDiff task for %v %v %v %v (%v)", master, builder.Name, buildNum1, buildNum2, data.ID)
 					if err := datastore.Put(ctx, data); err != nil {
 						logging.Errorf(ctx, "storing data: %v", err)
 						return err
 					}
 					t := tq.NewPOSTTask("/_ah/queue/logdiff", values)
-
+					logging.Debugf(ctx, "LogDiff task name: %q", t.Name)
 					workerHost, err := info.ModuleHostname(ctx, "analyzer", "", "")
 					if err != nil {
 						logging.Errorf(ctx, "err routing worker to analyzer: %v", err)
@@ -206,6 +208,7 @@ func enqueueLogDiffTask(ctx context.Context, alerts []messages.Alert) error {
 					return nil
 				}, nil)
 				if err != nil {
+					logging.Errorf(ctx, "error committing enque task: %v", err)
 					return err
 				}
 			}

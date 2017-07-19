@@ -12,6 +12,7 @@ import (
 	"github.com/aryann/difflib"
 	"github.com/luci/gae/service/datastore"
 	"github.com/luci/gae/service/urlfetch"
+	"github.com/luci/luci-go/common/logging"
 	"github.com/luci/luci-go/common/tsmon/field"
 	"github.com/luci/luci-go/common/tsmon/metric"
 	"github.com/luci/luci-go/server/auth"
@@ -111,6 +112,8 @@ func LogdiffWorker(ctx *router.Context) {
 	lastPass := r.FormValue("lastPass")
 	lastFail := r.FormValue("lastFail")
 	masURL, err := url.Parse(master)
+	logging.Debugf(c, "Running LogDiff on %s %s %s %s", master, builder, lastPass, lastFail)
+
 	if err != nil {
 		errStatus(c, w, http.StatusInternalServerError, fmt.Sprintf("error parsing url: %v", err))
 		return
@@ -129,6 +132,7 @@ func LogdiffWorker(ctx *router.Context) {
 	buildNum1 := int64(lo1)
 	buildNum2 := int64(lo2)
 	reader := client.GetReader(c)
+	logging.Debugf(c, "client.GetReader: %v", reader)
 	if reader == nil {
 		transport, err := auth.GetRPCTransport(c, auth.AsSelf)
 		if err != nil {
@@ -154,8 +158,21 @@ func LogdiffWorker(ctx *router.Context) {
 		}
 	}()
 	res2, err := client.StdioForStep(c, Master, builder, "steps", buildNum2)
-
+	totSize := func(r []string) int {
+		s := 0
+		for _, line := range r {
+			s += len(line)
+		}
+		return s
+	}
+	size2 := totSize(res2)
+	logging.Debugf(c, "res2 size: %d", size2)
+	logdiffSize.Set(c, int64(size2), "chromium-build2")
 	res1 := <-logchan
+
+	size1 := totSize(res1.log)
+	logging.Debugf(c, "res1 size: %d", size1)
+	logdiffSize.Set(c, int64(size1), "chromium-build1")
 
 	if res1.err != nil {
 		errStatus(c, w, http.StatusInternalServerError, fmt.Sprintf("error fetching log: %v", res1.err))
@@ -166,8 +183,12 @@ func LogdiffWorker(ctx *router.Context) {
 		return
 	}
 	diffs := difflib.Diff(res1.log, res2)
-	logdiffSize.Set(c, int64(len(diffs)), "chromium")
+
+	logging.Debugf(c, "diff count: %d", len(diffs))
 	data, err := json.Marshal(diffs)
+	logdiffSize.Set(c, int64(len(data)), "chromium-json")
+	logging.Debugf(c, "logdiff json size: %d", len(data))
+
 	if err != nil {
 		errStatus(c, w, http.StatusInternalServerError, fmt.Sprintf("error marshaling JSON for logdiff: %v", err))
 		return
@@ -179,11 +200,13 @@ func LogdiffWorker(ctx *router.Context) {
 	writer.Close()
 
 	diff := &LogDiff{ID: r.FormValue("ID")}
+	logging.Debugf(c, "checking datastore for %v", diff)
 	if err := datastore.Get(c, diff); err != nil {
 		errStatus(c, w, http.StatusInternalServerError, fmt.Sprintf("error getting Logdiff shell: %v", err))
 		return
 	}
 	diff.Diffs = buffer.Bytes()
+	logging.Debugf(c, "compressed diff json size: %d", len(diff.Diffs))
 	diff.Complete = true
 	err = datastore.Put(c, diff)
 	if err != nil {
