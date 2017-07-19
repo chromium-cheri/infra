@@ -119,6 +119,24 @@
     },
     {
       "key": {
+        "uuid": "4f81dba9_4d61d75c",
+        "filename": "recipes/recipe_modules/third_party_packages/gcloud.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2017-07-19T21:57:28Z",
+      "side": 1,
+      "message": "That doesn\u0027t seem that different? The download+build step would be a function in either case.",
+      "parentUuid": "86e86fc3_8280544e",
+      "revId": "3d741aefa671b4eb5f4b0997105a3b952ffcc951",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7c6a5201_1a537c30",
         "filename": "recipes/recipe_modules/third_party_packages/gcloud.py",
         "patchSetId": 6
