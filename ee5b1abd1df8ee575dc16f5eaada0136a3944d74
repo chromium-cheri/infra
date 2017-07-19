@@ -164,6 +164,30 @@
       "revId": "ee5b1abd1df8ee575dc16f5eaada0136a3944d74",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b3ec82ba_f012d479",
+        "filename": "go/src/infra/appengine/test-results/frontend/cron.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-07-19T16:01:58Z",
+      "side": 1,
+      "message": "Done. Rewrote to delete DataEntry entities in the same task and just log errors if we fail. I\u0027ve also added\n\n  Created time.time\n\nfield into DataEntry entity as you suggested. With this new field, we can wait a year and then delete all entries that do not have it set. This will be a lot less expensive that going through all DataEntry entities and for each one checking whether they are part of some TestFile or not.",
+      "parentUuid": "4c811128_6b96037b",
+      "range": {
+        "startLine": 39,
+        "startChar": 2,
+        "endLine": 46,
+        "endChar": 3
+      },
+      "revId": "ee5b1abd1df8ee575dc16f5eaada0136a3944d74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
