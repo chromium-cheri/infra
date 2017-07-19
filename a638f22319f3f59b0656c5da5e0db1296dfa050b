@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "59b3ff56_9425e022",
+        "filename": "appengine/findit/waterfall/flake/recursive_flake_pipeline.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-07-19T00:29:12Z",
+      "side": 1,
+      "message": "Technically, I don\u0027t think python has constants :P. I\u0027ll change it though.",
+      "parentUuid": "831e7f3f_60393b5a",
+      "range": {
+        "startLine": 43,
+        "startChar": 2,
+        "endLine": 43,
+        "endChar": 11
+      },
+      "revId": "a638f22319f3f59b0656c5da5e0db1296dfa050b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "543af7e7_e19bd0ee",
         "filename": "appengine/findit/waterfall/flake/recursive_flake_pipeline.py",
         "patchSetId": 3
@@ -45,6 +69,30 @@
       "revId": "a638f22319f3f59b0656c5da5e0db1296dfa050b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "88b8af08_b49076da",
+        "filename": "appengine/findit/waterfall/flake/recursive_flake_pipeline.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-07-19T00:29:12Z",
+      "side": 1,
+      "message": "Added a TODO for this.",
+      "parentUuid": "543af7e7_e19bd0ee",
+      "range": {
+        "startLine": 45,
+        "startChar": 0,
+        "endLine": 49,
+        "endChar": 33
+      },
+      "revId": "a638f22319f3f59b0656c5da5e0db1296dfa050b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "807026fe_c5e945df",
+        "filename": "appengine/findit/waterfall/flake/recursive_flake_pipeline.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-07-19T00:29:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "503b5a50_01487717",
+      "range": {
+        "startLine": 263,
+        "startChar": 4,
+        "endLine": 263,
+        "endChar": 40
+      },
+      "revId": "a638f22319f3f59b0656c5da5e0db1296dfa050b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "85440eb7_2085f38d",
         "filename": "appengine/findit/waterfall/flake/recursive_flake_pipeline.py",
         "patchSetId": 3
@@ -85,6 +157,24 @@
       "revId": "a638f22319f3f59b0656c5da5e0db1296dfa050b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2b789fdd_4c85e618",
+        "filename": "appengine/findit/waterfall/flake/recursive_flake_pipeline.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 270,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-07-19T00:29:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "85440eb7_2085f38d",
+      "revId": "a638f22319f3f59b0656c5da5e0db1296dfa050b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -111,6 +201,30 @@
     },
     {
       "key": {
+        "uuid": "70ab5c7d_cfee8bf5",
+        "filename": "appengine/findit/waterfall/flake/recursive_flake_pipeline.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 276,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-07-19T00:29:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d4d59cb5_420765cb",
+      "range": {
+        "startLine": 276,
+        "startChar": 29,
+        "endLine": 276,
+        "endChar": 63
+      },
+      "revId": "a638f22319f3f59b0656c5da5e0db1296dfa050b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "66bba338_7695237d",
         "filename": "appengine/findit/waterfall/flake/recursive_flake_pipeline.py",
         "patchSetId": 3
@@ -125,6 +239,24 @@
       "revId": "a638f22319f3f59b0656c5da5e0db1296dfa050b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "82190ebc_10fda0dd",
+        "filename": "appengine/findit/waterfall/flake/recursive_flake_pipeline.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 290,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-07-19T00:29:12Z",
+      "side": 1,
+      "message": "Python slicing syntax -- added a short comment.",
+      "parentUuid": "66bba338_7695237d",
+      "revId": "a638f22319f3f59b0656c5da5e0db1296dfa050b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -145,6 +277,24 @@
     },
     {
       "key": {
+        "uuid": "d4840c36_f75a92e8",
+        "filename": "appengine/findit/waterfall/flake/recursive_flake_pipeline.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 471,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-07-19T00:29:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a4e10b2c_19adcae7",
+      "revId": "a638f22319f3f59b0656c5da5e0db1296dfa050b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "009247a9_23c74b3b",
         "filename": "appengine/findit/waterfall/flake/recursive_flake_pipeline.py",
         "patchSetId": 3
@@ -156,6 +306,30 @@
       "writtenOn": "2017-07-18T20:39:48Z",
       "side": 1,
       "message": "It looks like you\u0027re slicing the high iteration runs into separate separate swarming tasks then aggregating the results? I don\u0027t see code that does the aggregating?\n\nIf this is indeed the approach what if one of the partials completes and brings back flaky results? Shouldn\u0027t it quit there and call this data point flaky so nextbuildnumberpipeline can start immediately?\n\nIf this is the case I wonder if there\u0027s a better variable name than iterations and checking \u003e 0, possibly remaining_iterations or something.",
+      "range": {
+        "startLine": 474,
+        "startChar": 14,
+        "endLine": 474,
+        "endChar": 24
+      },
+      "revId": "a638f22319f3f59b0656c5da5e0db1296dfa050b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1f29a7e9_f2e7e2bf",
+        "filename": "appengine/findit/waterfall/flake/recursive_flake_pipeline.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 474,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-07-19T00:29:12Z",
+      "side": 1,
+      "message": "I added merging to the data points, so that multiple runs of the same build number will result in a merged data point (only one).\n\nNot sure what you mean if one completes and brings back flake results, can you please elaborate?",
+      "parentUuid": "009247a9_23c74b3b",
       "range": {
         "startLine": 474,
         "startChar": 14,
