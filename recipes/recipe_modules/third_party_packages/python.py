@@ -12,7 +12,7 @@ PACKAGE_PREFIX = 'infra/python/cpython/'
 
 # This version suffix serves to distinguish different revisions of Python built
 # with this recipe.
-PACKAGE_VERSION_SUFFIX = '.chromium7'
+PACKAGE_VERSION_SUFFIX = '.chromium8'
 
 class PythonApi(util.ModuleShim):
 
@@ -33,7 +33,8 @@ class PythonApi(util.ModuleShim):
     tag = self.get_latest_release_tag(REPO_URL, 'v2.')
     version = tag.lstrip('v') + PACKAGE_VERSION_SUFFIX
     workdir = self.m.path['start_dir'].join('python')
-    self.m.file.rmtree('rmtree workdir', workdir)
+    #self.m.file.rmtree('rmtree workdir', workdir)
+    # XXX ^^^
 
     def install(target_dir, _tag):
       # Some systems (e.g., Mac OSX) don't actually offer these libraries by
@@ -44,13 +45,19 @@ class PythonApi(util.ModuleShim):
       readline = support.ensure_readline()
       termcap = support.ensure_termcap()
       zlib = support.ensure_zlib()
-      libs = (readline, termcap, zlib)
+      sqlite = support.ensure_sqlite()
+      libs = (readline, termcap, zlib, sqlite)
 
       cppflags = []
       ldflags = []
       for lib in libs:
         cppflags += lib.cppflags
         ldflags += lib.ldflags
+
+      # "sqlite3" is a special module, installed directly via "setup.py" instead
+      # of Modules/Setup.local, so we need to link it statically into the Python
+      # binary manually.
+      ldflags.extend(sqlite.full_static)
 
       configure_env = {
         'CPPFLAGS': ' '.join(cppflags),
