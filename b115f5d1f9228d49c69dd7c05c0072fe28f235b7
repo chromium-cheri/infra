@@ -22,6 +22,30 @@
       "revId": "b115f5d1f9228d49c69dd7c05c0072fe28f235b7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f92be691_0f102e4b",
+        "filename": "recipes/recipes/goma_hello_world.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1151126
+      },
+      "writtenOn": "2017-07-19T01:28:47Z",
+      "side": 1,
+      "message": "goma backend holds specific set of compilers that goma is supporting.\nIf unknown compiler is used, goma backend tells client and client run compile locally.\nYour example build is this case.\n(confirmed by no_remote\u003d1 in postprocess_for_goma.goma_stat)\n\nAnd if local machine looks not busy, goma may run few compiles in local machine.\nThis feature can be disabled by specifying env var \u0027GOMA_USE_LOCAL\u003dfalse\u0027.\n\nIs it possible to use chromium\u0027s clang or something you actually use for compile in this test?\n\nWhat type of health check do you want to do?\n* confirm compiler_proxy running correctly\n* compile request surely success on goma backend",
+      "parentUuid": "d7b637ee_bd22ebeb",
+      "range": {
+        "startLine": 66,
+        "startChar": 6,
+        "endLine": 66,
+        "endChar": 80
+      },
+      "revId": "b115f5d1f9228d49c69dd7c05c0072fe28f235b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
