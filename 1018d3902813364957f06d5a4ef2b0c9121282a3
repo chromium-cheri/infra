@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b658da37_ce5d986c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2017-07-19T09:48:19Z",
+      "side": 1,
+      "message": "So, are you making dataflow a package *alongside* infra_libs (what I suggested)\nOR are you making it part of infra_libs?\n\nIt seems this patchset does the latter, which means that one would need to import it as \"import infra_libs.dataflow\". Isn\u0027t this what you tried to avoid in the first place? If not, perhaps I\u0027m still not quite grokking lines 9..15 below :(",
+      "range": {
+        "startLine": 7,
+        "startChar": 31,
+        "endLine": 7,
+        "endChar": 41
+      },
+      "revId": "1018d3902813364957f06d5a4ef2b0c9121282a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
