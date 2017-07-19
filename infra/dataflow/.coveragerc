@@ -1,5 +1,5 @@
 [run]
-include = ./infra/dataflow/events/*
+include = ./infra/dataflow/*
 
 [expect_tests]
 expected_coverage_min = 70
