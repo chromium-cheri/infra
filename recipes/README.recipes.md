@@ -112,8 +112,6 @@ Args:
 
 #### **class [ThirdPartyPackagesApi](/recipes/recipe_modules/third_party_packages/api.py#12)([RecipeApi][recipe_engine/wkt/RecipeApi]):**
 
-&mdash; **def [\_\_init\_\_](/recipes/recipe_modules/third_party_packages/api.py#14)(self, \*args, \*\*kwargs):**
-
 &mdash; **def [create\_package](/recipes/recipe_modules/third_party_packages/api.py#93)(self, name, workdir, root, version, install_mode):**
 
 &mdash; **def [does\_package\_exist](/recipes/recipe_modules/third_party_packages/api.py#89)(self, name, version):**
