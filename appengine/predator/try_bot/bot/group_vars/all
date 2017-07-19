@@ -1,0 +1,14 @@
+---
+
+# Increment the number when modifying the image.
+image_name: chromium-image-1
+
+project_id: 334904870007
+zone: us-central1-a
+
+service_account_email: 334904870007-compute@developer.gserviceaccount.com
+credentials_file: ~/.predator_secret/predator-for-me-b6705cd79b80.json
+
+size_gb: 100
+
+goma_dir: "{{lookup('env', 'GOMA_DIR')|default('~/goma', true)}}"
