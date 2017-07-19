@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d7b637ee_bd22ebeb",
+        "filename": "recipes/recipes/goma_hello_world.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2017-07-19T00:56:28Z",
+      "side": 1,
+      "message": "as far as I can tell, this always executes locally :( \n\nI wonder what should I pass here to force goma to send it to backends... I don\u0027t want to bring in gn/ninja machinery, the test won\u0027t be goma-only after that. (And TBH I have no idea how to use gn/ninja machinery from scratch like that).",
+      "range": {
+        "startLine": 66,
+        "startChar": 6,
+        "endLine": 66,
+        "endChar": 80
+      },
+      "revId": "b115f5d1f9228d49c69dd7c05c0072fe28f235b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
