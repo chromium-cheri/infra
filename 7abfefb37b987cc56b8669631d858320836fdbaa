@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3d77740f_2d0b8d35",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/logdiff.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1210049
+      },
+      "writtenOn": "2017-07-19T22:06:31Z",
+      "side": 1,
+      "message": "Shall we add a tsmon entry for this too?",
+      "revId": "7abfefb37b987cc56b8669631d858320836fdbaa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
