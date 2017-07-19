@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "1224a228_08d39308",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2017-07-19T18:53:34Z",
+      "side": 1,
+      "message": "At the risk of piling (pyling, heh) on, thirded. I think it should be in infra.git/packages/dataflow, to be an wholly independent package.",
+      "parentUuid": "528282cd_b5a1f6df",
+      "range": {
+        "startLine": 7,
+        "startChar": 31,
+        "endLine": 7,
+        "endChar": 41
+      },
+      "revId": "1018d3902813364957f06d5a4ef2b0c9121282a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b2816a59_48af1794",
         "filename": "/COMMIT_MSG",
         "patchSetId": 5
@@ -72,6 +96,30 @@
     },
     {
       "key": {
+        "uuid": "5c9702d0_a485ad1b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2017-07-19T18:53:34Z",
+      "side": 1,
+      "message": "No, the pipeline is being run In The Cloud (tm), so you have to use 100% standard python stuff like packages; our magic like vpython is irrelevant.",
+      "parentUuid": "b2816a59_48af1794",
+      "range": {
+        "startLine": 13,
+        "startChar": 35,
+        "endLine": 15,
+        "endChar": 9
+      },
+      "revId": "1018d3902813364957f06d5a4ef2b0c9121282a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c09ad532_a72daff2",
         "filename": "infra/dataflow/cq_attempts.py",
         "patchSetId": 5
@@ -83,6 +131,30 @@
       "writtenOn": "2017-07-19T17:33:36Z",
       "side": 1,
       "message": "I wonder, can this folder (infra/dataflow) be part of a separate python package? (e.g. packages/infra_dataflow)\n\nIIUC from the comments elsewhere, Dataflow works with actual Python packages, so turning it into a separate package should make things more standard. Is it correct?",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 1
+      },
+      "revId": "1018d3902813364957f06d5a4ef2b0c9121282a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0fc135b7_8285d13c",
+        "filename": "infra/dataflow/cq_attempts.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2017-07-19T18:53:34Z",
+      "side": 1,
+      "message": "Yep, I think this is how it should go.\n\n(Aside: You can click on \"File\" to leave a whole-file comment, instead of commenting on the first character.)",
+      "parentUuid": "c09ad532_a72daff2",
       "range": {
         "startLine": 1,
         "startChar": 0,
