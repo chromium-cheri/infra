@@ -14,6 +14,11 @@ class FailureSignal(object):
     self.keywords = collections.defaultdict(int)
     self.failed_targets = []  # A list of dict.
     self.failed_output_nodes = []  # A list of string.
+    self.dependencies = [] # A list of dict.
+
+  def AddDependency(self, dependency):
+    if dependency not in self.dependencies:
+      self.dependencies.append(dependency)
 
   def AddFile(self, file_path, line_number=None):
     line_numbers = self.files[file_path]
@@ -47,6 +52,9 @@ class FailureSignal(object):
     self.failed_output_nodes = list(
         set(self.failed_output_nodes + other_signal.get('failed_output_nodes',
                                                         [])))
+    new_dependencies = other_signal.get('dependencies', [])
+    for dependency in new_dependencies:
+      self.AddDependency(dependency)
 
   def ToDict(self):
     json_dict = {
@@ -57,6 +65,8 @@ class FailureSignal(object):
       json_dict['failed_targets'] = self.failed_targets
     if self.failed_output_nodes:
       json_dict['failed_output_nodes'] = self.failed_output_nodes
+    if self.dependencies:
+      json_dict['dependencies'] = self.dependencies
     return json_dict
 
   @staticmethod
@@ -66,6 +76,7 @@ class FailureSignal(object):
     signal.keywords.update(data.get('keywords', {}))
     signal.failed_targets = data.get('failed_targets', [])
     signal.failed_output_nodes = data.get('failed_output_nodes', [])
+    signal.dependencies = data.get('dependencies', [])
     return signal
 
   def PrettyPrint(self):  # pragma: no cover
@@ -88,3 +99,5 @@ class FailureSignal(object):
           print '  Source: %s' % source
     if self.failed_output_nodes:
       print '  Failed output nodes: %s' % ','.join(self.failed_output_nodes)
+    if self.dependencies:
+      print ' Dependencies: %s' % self.dependencies
