@@ -22,6 +22,76 @@
       "revId": "1018d3902813364957f06d5a4ef2b0c9121282a3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "528282cd_b5a1f6df",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1116444
+      },
+      "writtenOn": "2017-07-19T17:33:36Z",
+      "side": 1,
+      "message": "Indeed - infra_libs IMHO is already too fat and should be split into multiple packages. I would prefer creating a new package (e.g. packages/infra_dataflow) rather than adding more to infra_libs.",
+      "parentUuid": "b658da37_ce5d986c",
+      "range": {
+        "startLine": 7,
+        "startChar": 31,
+        "endLine": 7,
+        "endChar": 41
+      },
+      "revId": "1018d3902813364957f06d5a4ef2b0c9121282a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b2816a59_48af1794",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1116444
+      },
+      "writtenOn": "2017-07-19T17:33:36Z",
+      "side": 1,
+      "message": "I\u0027m curious, is there a way to use vpython for specifying dependencies? (including infra_libs if needed): https://github.com/luci/luci-go/tree/master/vpython",
+      "range": {
+        "startLine": 13,
+        "startChar": 35,
+        "endLine": 15,
+        "endChar": 9
+      },
+      "revId": "1018d3902813364957f06d5a4ef2b0c9121282a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c09ad532_a72daff2",
+        "filename": "infra/dataflow/cq_attempts.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1116444
+      },
+      "writtenOn": "2017-07-19T17:33:36Z",
+      "side": 1,
+      "message": "I wonder, can this folder (infra/dataflow) be part of a separate python package? (e.g. packages/infra_dataflow)\n\nIIUC from the comments elsewhere, Dataflow works with actual Python packages, so turning it into a separate package should make things more standard. Is it correct?",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 1
+      },
+      "revId": "1018d3902813364957f06d5a4ef2b0c9121282a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

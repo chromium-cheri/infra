@@ -214,6 +214,30 @@
     },
     {
       "key": {
+        "uuid": "f2c778d5_0f33b718",
+        "filename": "dataflow/setup.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1116444
+      },
+      "writtenOn": "2017-07-19T17:33:36Z",
+      "side": 1,
+      "message": "Actually, now that we have vpython, there is hardly any reason for gsubtreed for python packages, unless it\u0027s a requirement for Dataflow.\n\nFTR, the relevant gsubtreed config is https://chromium.googlesource.com/infra/infra/+/refs/gsubtreed-config/main/config.json, and the target repo should be created by git-admin.",
+      "parentUuid": "4003bfe3_6dfc00a4",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 1
+      },
+      "revId": "80ce770bd8a8e1f5d0c7ddcc17bfc2c5c0056bc8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "edd848c4_b3f3cdc4",
         "filename": "test.py",
         "patchSetId": 2
