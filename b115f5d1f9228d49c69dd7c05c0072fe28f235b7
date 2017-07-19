@@ -46,6 +46,30 @@
       "revId": "b115f5d1f9228d49c69dd7c05c0072fe28f235b7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9bc5f497_35f94391",
+        "filename": "recipes/recipes/goma_hello_world.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2017-07-19T01:37:06Z",
+      "side": 1,
+      "message": "\u003e Is it possible to use chromium\u0027s clang or something you actually use for compile in this test?\n\nI\u0027ll investigate this. I\u0027m not sure it will be easy :(\n\n\u003e What type of health check do you want to do?\n\nAt very least I want to confirm compiler_proxy can successfully contact Goma backends (i.e auth works). If I understand correctly, \u0027start_goma\u0027 step does this (there\u0027s a ping request happening inside somewhere).\n\n\u003e confirm compiler_proxy running correctly\n\nYep. I think this CL is good enough for that?\n\n\u003e compile request surely success on goma backend\n\nIdeally, yes. But looks like it will require a lot more work to pull clang binaries and the final recipe will be a lot more uglier.",
+      "parentUuid": "f92be691_0f102e4b",
+      "range": {
+        "startLine": 66,
+        "startChar": 6,
+        "endLine": 66,
+        "endChar": 80
+      },
+      "revId": "b115f5d1f9228d49c69dd7c05c0072fe28f235b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
