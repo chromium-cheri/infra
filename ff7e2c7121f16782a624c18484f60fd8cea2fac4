@@ -1,0 +1,336 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "40a56467_aaacf375",
+        "filename": "appengine/findit/model/flake/master_flake_analysis.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-07-19T22:46:51Z",
+      "side": 1,
+      "message": "why would the blamelist be different?",
+      "range": {
+        "startLine": 130,
+        "startChar": 4,
+        "endLine": 130,
+        "endChar": 14
+      },
+      "revId": "ff7e2c7121f16782a624c18484f60fd8cea2fac4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ee6dee38_2b02b902",
+        "filename": "appengine/findit/model/flake/master_flake_analysis.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 332,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-07-19T22:46:51Z",
+      "side": 1,
+      "message": "nit: how about \"UpdateDataPoint\"?",
+      "revId": "ff7e2c7121f16782a624c18484f60fd8cea2fac4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "89ff4c14_b699cce9",
+        "filename": "appengine/findit/model/flake/master_flake_analysis.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 341,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-07-19T22:46:51Z",
+      "side": 1,
+      "message": "better to use commit position if possible, since data points at the build level and revision level both have these but try job data points don\u0027t have build_numbers associated with them",
+      "revId": "ff7e2c7121f16782a624c18484f60fd8cea2fac4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "75bc68a0_7cfefc53",
+        "filename": "appengine/findit/model/flake/master_flake_analysis.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 345,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-07-19T22:46:51Z",
+      "side": 1,
+      "message": "remove",
+      "range": {
+        "startLine": 345,
+        "startChar": 3,
+        "endLine": 345,
+        "endChar": 25
+      },
+      "revId": "ff7e2c7121f16782a624c18484f60fd8cea2fac4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ec9be6fe_177eebcd",
+        "filename": "appengine/findit/model/flake/test/master_flake_analysis_test.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 318,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-07-19T22:46:51Z",
+      "side": 1,
+      "message": "add tests for \"Merge\" too. In general all functions defined should have a set of explicit unit tests",
+      "revId": "ff7e2c7121f16782a624c18484f60fd8cea2fac4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "04061a19_46c19714",
+        "filename": "appengine/findit/model/flake/test/master_flake_analysis_test.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 328,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-07-19T22:46:51Z",
+      "side": 1,
+      "message": "nit: for readability use \"r1\" and \"r2\" etc to make it clear they\u0027re also sorted in chronological order",
+      "range": {
+        "startLine": 328,
+        "startChar": 66,
+        "endLine": 328,
+        "endChar": 75
+      },
+      "revId": "ff7e2c7121f16782a624c18484f60fd8cea2fac4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6c52c881_4a556501",
+        "filename": "appengine/findit/waterfall/flake/recursive_flake_pipeline.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-07-19T22:46:51Z",
+      "side": 1,
+      "message": "Is there no way to move these to config in the same CL? I\u0027d like to end the practice of TODOs for config-related changes when they really aren\u0027t large changes",
+      "range": {
+        "startLine": 45,
+        "startChar": 0,
+        "endLine": 50,
+        "endChar": 33
+      },
+      "revId": "ff7e2c7121f16782a624c18484f60fd8cea2fac4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4ba35645_4bb58a85",
+        "filename": "appengine/findit/waterfall/flake/recursive_flake_pipeline.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-07-19T22:46:51Z",
+      "side": 1,
+      "message": "nit: There\u0027s no loop here, so just \"Calculates the number of iterations to run\" should be good enough.",
+      "revId": "ff7e2c7121f16782a624c18484f60fd8cea2fac4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a9db5002_754d248a",
+        "filename": "appengine/findit/waterfall/flake/recursive_flake_pipeline.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-07-19T22:46:51Z",
+      "side": 1,
+      "message": "nit: add a space",
+      "range": {
+        "startLine": 226,
+        "startChar": 29,
+        "endLine": 226,
+        "endChar": 42
+      },
+      "revId": "ff7e2c7121f16782a624c18484f60fd8cea2fac4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5daf4fb8_78a65d9a",
+        "filename": "appengine/findit/waterfall/flake/recursive_flake_pipeline.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-07-19T22:46:51Z",
+      "side": 1,
+      "message": "nit: number, same comment about \"this loop\". how about \"Uses the total iterations, target timeout, and timeout per test to run a flake swarming task ...\"",
+      "range": {
+        "startLine": 227,
+        "startChar": 28,
+        "endLine": 227,
+        "endChar": 34
+      },
+      "revId": "ff7e2c7121f16782a624c18484f60fd8cea2fac4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5143578e_208e93f7",
+        "filename": "appengine/findit/waterfall/flake/recursive_flake_pipeline.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-07-19T22:46:51Z",
+      "side": 1,
+      "message": "Add a docstring here. It appears from your logic here it estimates a timeout based on the average execution time of the past data points per iteration?",
+      "range": {
+        "startLine": 247,
+        "startChar": 4,
+        "endLine": 247,
+        "endChar": 29
+      },
+      "revId": "ff7e2c7121f16782a624c18484f60fd8cea2fac4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f343e658_aac16ab6",
+        "filename": "appengine/findit/waterfall/flake/recursive_flake_pipeline.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 439,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-07-19T22:46:51Z",
+      "side": 1,
+      "message": "what\u0027s this eventually going to be for?",
+      "range": {
+        "startLine": 439,
+        "startChar": 23,
+        "endLine": 439,
+        "endChar": 65
+      },
+      "revId": "ff7e2c7121f16782a624c18484f60fd8cea2fac4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "281f2ca2_803a7018",
+        "filename": "appengine/findit/waterfall/flake/recursive_flake_pipeline.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 441,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-07-19T22:46:51Z",
+      "side": 1,
+      "message": "For readability, start with\n\niterations \u003d _GetIterationsToRerun(...)\nremaining_iterations \u003d iterations\n...\nwhile remaining_iterations \u003e 0:\n  ...\n  iterations_to_rerun \u003d _CalculateNumberOfIterations(...)\n  ...\n  remaining_iterations -\u003d iterations_to_rerun",
+      "range": {
+        "startLine": 441,
+        "startChar": 14,
+        "endLine": 441,
+        "endChar": 24
+      },
+      "revId": "ff7e2c7121f16782a624c18484f60fd8cea2fac4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fab58501_8340e8bc",
+        "filename": "appengine/findit/waterfall/flake/recursive_flake_pipeline.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 447,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-07-19T22:46:51Z",
+      "side": 1,
+      "message": "I would move this logic to _CalculateNumberOfIterations to make it make sure it always returns something \u003e 0 and skip the assertion here",
+      "range": {
+        "startLine": 447,
+        "startChar": 9,
+        "endLine": 447,
+        "endChar": 41
+      },
+      "revId": "ff7e2c7121f16782a624c18484f60fd8cea2fac4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4f6243c2_ef49ccfd",
+        "filename": "appengine/findit/waterfall/flake/recursive_flake_pipeline.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 472,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-07-19T22:46:51Z",
+      "side": 1,
+      "message": "Is this log statement correct? \"Total iterations\" sounds like it should be increasing, yet iterations is actually decreasing?",
+      "revId": "ff7e2c7121f16782a624c18484f60fd8cea2fac4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a1757391_7700ea80",
+        "filename": "appengine/findit/waterfall/flake/test/recursive_flake_pipeline_test.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 1257,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-07-19T22:46:51Z",
+      "side": 1,
+      "message": "add tests for _CalculateNumberOfIterations too. In general all \"internal\" functions should have explicit unit tests as well and never relied on to be tested as a side effect of another function/calling code. This vastly improves the ease with which to understand someone else\u0027s code quickly and is helpful for refreshing memory on how a function is supposed to behave in the future",
+      "revId": "ff7e2c7121f16782a624c18484f60fd8cea2fac4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

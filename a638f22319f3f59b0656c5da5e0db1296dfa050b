@@ -339,6 +339,30 @@
       "revId": "a638f22319f3f59b0656c5da5e0db1296dfa050b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "730c5d0a_5030fe78",
+        "filename": "appengine/findit/waterfall/flake/recursive_flake_pipeline.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 474,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-07-19T22:46:51Z",
+      "side": 1,
+      "message": "So from what it looks like your code is doing is say iterations is 400 (way too high), so run fewer, say 100. Then trigger a run of 100, and seeing the desired number is 400, there are still 300 remaining, so trigger another 100, then another etc.\n\nIf the first triggering of 100 however completes in the first iteration of the loop (or second, etc) and its results are already flaky, there\u0027s no point to trigger the second/third/fourth set.\n\nAgain this is only from what I can tell what your code is doing.\n\nAlso I see you\u0027ve added a Merge function to MasterFlakeAnalysis but it isn\u0027t being called anywhere?",
+      "parentUuid": "1f29a7e9_f2e7e2bf",
+      "range": {
+        "startLine": 474,
+        "startChar": 14,
+        "endLine": 474,
+        "endChar": 24
+      },
+      "revId": "a638f22319f3f59b0656c5da5e0db1296dfa050b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
