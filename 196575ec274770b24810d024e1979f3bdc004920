@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1aa0b49a_0392a404",
+        "filename": "appengine/monorail/services/project_svc.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 420,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2017-07-19T21:25:51Z",
+      "side": 1,
+      "message": "$0.02: exists is shorter",
+      "range": {
+        "startLine": 420,
+        "startChar": 4,
+        "endLine": 420,
+        "endChar": 17
+      },
+      "revId": "196575ec274770b24810d024e1979f3bdc004920",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
