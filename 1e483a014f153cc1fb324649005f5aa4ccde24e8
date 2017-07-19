@@ -144,6 +144,30 @@
     },
     {
       "key": {
+        "uuid": "434aac63_26e14766",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/elements/som-alert-view/som-alert-view.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 326,
+      "author": {
+        "id": 1108834
+      },
+      "writtenOn": "2017-07-19T19:26:41Z",
+      "side": 1,
+      "message": "Yeah, I\u0027m guessing the compiler does the right thing, and even if it doesn\u0027t this code isn\u0027t important enough to sacrifice readability for whatever slight efficiency a single negation operation will cost. :)\n\nBut all of that being said, I don\u0027t feel like it\u0027s significantly harder to read to care much either way, and maybe for some people !(a \u0026\u0026 b) is easier to parse.  Was mainly making a two cents comment from my perspective.",
+      "parentUuid": "b89a422b_3c74b206",
+      "range": {
+        "startLine": 326,
+        "startChar": 10,
+        "endLine": 326,
+        "endChar": 57
+      },
+      "revId": "1e483a014f153cc1fb324649005f5aa4ccde24e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9ec17745_0bebeaff",
         "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/elements/som-alert-view/som-alert-view.js",
         "patchSetId": 2
