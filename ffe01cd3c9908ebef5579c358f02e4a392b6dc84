@@ -22,6 +22,30 @@
       "revId": "ffe01cd3c9908ebef5579c358f02e4a392b6dc84",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "97cfe1eb_797e83a8",
+        "filename": "infra/dataflow/cq_attempts.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-07-19T20:44:27Z",
+      "side": 0,
+      "message": "Answered this in a top level reply",
+      "parentUuid": "33af59f9_acba930e",
+      "range": {
+        "startLine": 11,
+        "startChar": 19,
+        "endLine": 11,
+        "endChar": 26
+      },
+      "revId": "ffe01cd3c9908ebef5579c358f02e4a392b6dc84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
