@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "db3d1703_eb68cb91",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2017-07-19T19:12:40Z",
+      "side": 1,
+      "message": "to",
+      "range": {
+        "startLine": 9,
+        "startChar": 37,
+        "endLine": 9,
+        "endChar": 38
+      },
+      "revId": "4a7b36c829939ddca964a7321aaf50b3262d1fc4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1baaf271_988b378e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2017-07-19T19:12:40Z",
+      "side": 1,
+      "message": "perhaps add \"until the initial cleanup of data is complete\"\notherwise, you might be basically doing \"while true: delete nothing\" making DS busy for no reason.",
+      "range": {
+        "startLine": 10,
+        "startChar": 38,
+        "endLine": 10,
+        "endChar": 50
+      },
+      "revId": "4a7b36c829939ddca964a7321aaf50b3262d1fc4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f3761d3b_c63cc2a3",
+        "filename": "go/src/infra/appengine/test-results/frontend/cron.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2017-07-19T19:12:40Z",
+      "side": 1,
+      "message": "nit/imo: i\u0027d use a positive statement like deletedSomething or progress instead so that \"nothingDeleted :\u003d false\" is easier to comprehend.\n\n\nprogress :\u003d false\n...\n    progress :\u003d true\n  ...\n  if !progress {",
+      "range": {
+        "startLine": 49,
+        "startChar": 1,
+        "endLine": 49,
+        "endChar": 15
+      },
+      "revId": "4a7b36c829939ddca964a7321aaf50b3262d1fc4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b102bdf0_0d25c3a7",
+        "filename": "go/src/infra/appengine/test-results/frontend/cron.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2017-07-19T19:12:40Z",
+      "side": 1,
+      "message": "in offline discussion: either do it right and delete in the right order, OR if as you say you really don\u0027t care about some leftovers, just don\u0027t log anything, let it run and if amount of data shrinks, you win at 0 cost (but don\u0027t forget to delete this code).\n\nof course, i personally prefer to do it cleanly.",
+      "range": {
+        "startLine": 51,
+        "startChar": 2,
+        "endLine": 53,
+        "endChar": 0
+      },
+      "revId": "4a7b36c829939ddca964a7321aaf50b3262d1fc4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2734261b_72e11740",
+        "filename": "go/src/infra/appengine/test-results/frontend/cron.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2017-07-19T19:12:40Z",
+      "side": 1,
+      "message": "the",
+      "range": {
+        "startLine": 68,
+        "startChar": 27,
+        "endLine": 68,
+        "endChar": 29
+      },
+      "revId": "4a7b36c829939ddca964a7321aaf50b3262d1fc4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
