@@ -315,6 +315,118 @@ Note:You can safely ignore the above warning unless this call should not happen.
     self._RunTest(failure_log, extractors.CompileStepExtractor,
                   expected_signal_json)
 
+  def testCompileStepExtractorExtractNinjaOutputJson(self):
+    failure_log = {
+        'failures':[
+            {
+                'output_nodes': ['obj/a/b/test.c.o'],
+                'rule': 'CXX',
+                'output': textwrap.dedent("""/b/build/goma/gomacc blabla\
+                                          ... -c ../../a/b/c.cc -o obj/a/b/test.c.o
+                                          ../../a/b/c.cc:307:44: error:\
+                                          no member 'kEnableExtensionInfoDialog' ...
+                                          1 error generated."""),
+                'dependencies': ['../../a/b/c.cc', '../../new/c.cc']
+            },
+            {
+                'output_nodes': ['obj/a/b/test.d.o'],
+                'rule': 'LINK',
+                'output': textwrap.dedent("""/b/build/goma/gomacc blabla\
+                                          ... -c ../../a/b/d.cc -o obj/a/b/test.d.o
+                                          ../../a/b/d.cc:123:44: error:\
+                                          no member 'kEnableExtensionInfoDialog' ...
+                                          blabla...
+                                          1 error generated."""),
+                'dependencies': ['../../a/b/d.cc', '../../new/c.cc',
+                                 '../../new/d.cc']
+            }
+        ]
+    }
+    expected_signal_json = {
+      'files': {
+        'a/b/c.cc': [307],
+        'new/c.cc': [],
+        'a/b/d.cc': [123],
+        'new/d.cc': []
+      },
+      'keywords': {},
+      'failed_output_nodes': [
+          'obj/a/b/test.c.o',
+          'obj/a/b/test.d.o',
+      ],
+      'dependencies': [{
+          'rule': 'CXX',
+          'output_nodes': ['obj/a/b/test.c.o'],
+          'dependencies': ["../../a/b/c.cc", "../../new/c.cc"]
+      }, {
+          'rule': 'LINK',
+          'output_nodes': ['obj/a/b/test.d.o'],
+          'dependencies': ["../../a/b/d.cc", "../../new/c.cc",
+                           '../../new/d.cc']
+      }]
+    }
+    self._RunTest(failure_log, extractors.CompileStepExtractor,
+                  expected_signal_json)
+
+  def testCompileStepExtractorExtractNinjaOutputJsonTargetsLinux(self):
+    failure_log = {
+        'failures': [
+            {
+                'output_nodes': ['obj/a/b/test.c.o'],
+                'rule': 'CXX',
+                'output': textwrap.dedent("""/b/build/goma/gomacc blabla\
+                                          ... -c ../../a/b/c.cc -o obj/a/b/test.c.o
+                                          ../../a/b/c.cc:307:44: error:\
+                                          no member 'kEnableExtensionInfoDialog' ...
+                                          1 error generated."""),
+                'dependencies': ['../../a/b/c.cc', '../../new/c.cc']
+            },
+            {
+                'output_nodes': ['obj/a/b/test.d.o'],
+                'rule': 'CXX',
+                'output': textwrap.dedent("""/b/build/goma/gomacc blabla\
+                                          ... -c ../../a/b/d.cc -o obj/a/b/test.d.o
+                                          ../../a/b/d.cc:123:44: error:\
+                                          no member 'kEnableExtensionInfoDialog' ...
+                                          blabla...
+                                          1 error generated."""),
+                'dependencies': ['../../a/b/d.cc', '../../new/c.cc',
+                                 '../../new/d.cc']
+            }
+        ]
+    }
+    expected_signal_json = {
+      'files': {
+        'a/b/c.cc': [307],
+        'new/c.cc': [],
+        'a/b/d.cc': [123],
+        'new/d.cc': []
+      },
+      'keywords': {},
+      'failed_targets': [{
+          'source': '../../a/b/c.cc',
+          'target': 'obj/a/b/test.c.o',
+      }, {
+          'source': '../../a/b/d.cc',
+          'target': 'obj/a/b/test.d.o',
+      }],
+      'failed_output_nodes': [
+          'obj/a/b/test.c.o',
+          'obj/a/b/test.d.o',
+      ],
+      'dependencies': [{
+          'rule': 'CXX',
+          'output_nodes': ['obj/a/b/test.c.o'],
+          'dependencies': ['../../a/b/c.cc', '../../new/c.cc'],
+      }, {
+          'rule': 'CXX',
+          'output_nodes': ['obj/a/b/test.d.o'],
+          'dependencies': ['../../a/b/d.cc', '../../new/c.cc', '../../new/d.cc']
+      }]
+    }
+    self._RunTest(failure_log, extractors.CompileStepExtractor,
+                  expected_signal_json, 'builder2', 'master2')
+
   def testCompileStepExtractorExtractFailedCompileTargetsLinux(self):
     failure_log = textwrap.dedent("""
         [1832/2467 | 117.498] CXX obj/a/b/test.file.o
