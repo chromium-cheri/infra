@@ -137,6 +137,24 @@
     },
     {
       "key": {
+        "uuid": "0c212c3c_97d39240",
+        "filename": "recipes/recipe_modules/third_party_packages/gcloud.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-07-19T22:20:16Z",
+      "side": 1,
+      "message": "I could refactor \"ensure_package\" to have an abstract steps:\n- Get latest version.\n- Acquire base source (Git checkout in some cases, direct download here)\n- Modify source as needed.\n- Build result package.\n- Maybe test result package.\n- Upload result package.\n\nOf all of these, the only steps that are in common across the board is \"build/upload result package\". Note that we already use custom code for Windows Git installer. I think implementing these in a way that works for everything through an intermediary is more trouble than it\u0027s worth, and will ugly up the code a lot.",
+      "parentUuid": "4f81dba9_4d61d75c",
+      "revId": "3d741aefa671b4eb5f4b0997105a3b952ffcc951",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7c6a5201_1a537c30",
         "filename": "recipes/recipe_modules/third_party_packages/gcloud.py",
         "patchSetId": 6
