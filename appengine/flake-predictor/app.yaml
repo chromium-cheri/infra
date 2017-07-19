@@ -1,0 +1,14 @@
+runtime: python27
+api_version: 1
+threadsafe: true
+
+handlers:
+- url: /.*
+  script: main.app
+<<<<<<< Updated upstream
+=======
+  
+libraries:
+- name: webapp2
+  version: latest
+>>>>>>> Stashed changes
