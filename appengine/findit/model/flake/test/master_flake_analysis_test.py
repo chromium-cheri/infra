@@ -315,3 +315,51 @@ class MasterFlakeAnalysisTest(TestCase):
     analysis.try_job_status = analysis_status.COMPLETED
     analysis.Update(try_job_status=analysis_status.COMPLETED)
     self.assertEqual(analysis_status.COMPLETED, analysis.try_job_status)
+
+  def testAppendOrMergeWithHit(self):
+    data_points = [
+        DataPoint.Create(
+            build_number=1,
+            pass_rate=1.0,
+            iterations=10,
+            blame_list=["aa", "bb"])
+    ]
+    new_data_point = DataPoint.Create(
+        build_number=1, pass_rate=0.5, iterations=10, blame_list=["bb", "cc"])
+
+    analysis = MasterFlakeAnalysis.Create('m', 'b', 123, 's', 't')
+    analysis.data_points = data_points
+    analysis.AppendOrMergeDataPoint(new_data_point)
+
+    expected = [
+        DataPoint.Create(
+            build_number=1,
+            pass_rate=0.75,
+            iterations=20,
+            blame_list=["aa", "bb", "cc"])
+    ]
+    self.assertEqual(analysis.data_points, expected)
+
+  def testAppendOrMergeWithMiss(self):
+    data_points = [
+        DataPoint.Create(
+            build_number=1,
+            pass_rate=1.0,
+            iterations=10,
+            blame_list=["aa", "bb"])
+    ]
+    new_data_point = DataPoint.Create(
+        build_number=2, pass_rate=0.5, iterations=10, blame_list=["bb", "cc"])
+
+    analysis = MasterFlakeAnalysis.Create('m', 'b', 123, 's', 't')
+    analysis.data_points = data_points
+    analysis.AppendOrMergeDataPoint(new_data_point)
+
+    expected = [
+        DataPoint.Create(
+            build_number=1,
+            pass_rate=1.0,
+            iterations=10,
+            blame_list=["aa", "bb"])
+    ]
+    self.assertEqual(analysis.data_points, expected)
