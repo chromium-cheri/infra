@@ -270,7 +270,8 @@ class _Justification(object):
                     file_path_in_log,
                     score,
                     num_file_name_occurrences,
-                    changed_line_numbers=None):
+                    changed_line_numbers=None,
+                    from_dependencies=False):
     """Adds a suspected file change.
 
     Args:
@@ -299,6 +300,9 @@ class _Justification(object):
         hint = '%s %s (and it was in log)' % (change_action,
                                               changed_src_file_path)
 
+    if from_dependencies:
+      score = 2
+      hint = hint[:-4] + 'depedencies found by ninja'
     self._hints[hint] += score
     self._score += score
 
@@ -344,7 +348,7 @@ class _Justification(object):
 
 def _CheckFile(touched_file, file_path_in_log, justification,
                file_name_occurrences, line_numbers, repo_info,
-               suspected_revision):
+               suspected_revision, from_dependencies=False):
   """Checks if the given files are related and updates the justification.
 
   Args:
@@ -379,7 +383,8 @@ def _CheckFile(touched_file, file_path_in_log, justification,
     if score:
       justification.AddFileChange(
           'modified', changed_src_file_path, file_path_in_log, score,
-          file_name_occurrences.get(file_name), changed_line_numbers)
+          file_name_occurrences.get(file_name), changed_line_numbers,
+          from_dependencies)
 
   if change_type in (ChangeType.ADD, ChangeType.COPY, ChangeType.RENAME):
     changed_src_file_path = touched_file['new_path']
@@ -394,7 +399,8 @@ def _CheckFile(touched_file, file_path_in_log, justification,
     if score:
       justification.AddFileChange('added', changed_src_file_path,
                                   file_path_in_log, score,
-                                  file_name_occurrences.get(file_name))
+                                  file_name_occurrences.get(file_name), None,
+                                  from_dependencies)
 
   if change_type in (ChangeType.DELETE, ChangeType.RENAME):
     changed_src_file_path = touched_file['old_path']
@@ -409,7 +415,8 @@ def _CheckFile(touched_file, file_path_in_log, justification,
     if score:
       justification.AddFileChange('deleted', changed_src_file_path,
                                   file_path_in_log, score,
-                                  file_name_occurrences.get(file_name))
+                                  file_name_occurrences.get(file_name), None,
+                                  from_dependencies)
 
 
 def _StripChromiumRootDirectory(file_path):
@@ -613,6 +620,15 @@ def _CheckFiles(failure_signal, change_log, deps_info):
 
     _CheckFileInDependencyRolls(file_path_in_log, rolls, justification,
                                 line_numbers)
+
+  if not justification.score and failure_signal.dependencies:
+    for dep in failure_signal.dependencies:
+      for dependencies_file in dep['dependencies']:
+        dependencies_file = _StripChromiumRootDirectory(dependencies_file)
+        for touched_file in change_log['touched_files']:
+          _CheckFile(touched_file, dependencies_file, justification,
+                     file_name_occurrences, None, repo_info,
+                     change_log['revision'], True)
 
   if not justification.score:
     return None
