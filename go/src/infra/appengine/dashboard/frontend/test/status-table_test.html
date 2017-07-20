@@ -16,11 +16,10 @@
 
   suite('status-table', function() {
     var element;
-    const baseDateTs = 1498114800; // 22/06/2017 PTZ
+    const baseDateTs = 1498114800000; // 22/06/2017 PTZ
     setup(function(){
       element = fixture('table-test');
       element.latestDateTs = baseDateTs;
-
       let service = {name: 'Monorail'}
       service.incidents = [
         {

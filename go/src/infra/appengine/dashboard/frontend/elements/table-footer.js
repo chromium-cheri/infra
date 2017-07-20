@@ -13,7 +13,7 @@ class TableFooter extends Polymer.Element {
     return {
       latestDate: {
         type: Number,
-        notify: true,
+	notify: true,
       },
       tsNext: {
         type: Number,
@@ -25,10 +25,12 @@ class TableFooter extends Polymer.Element {
       },
       prevButtonClass: {
         type: String,
+	value: 'hidden',
         computed: '_computePrevButtonClass(tsPrev)',
       },
       nextButtonClass: {
         type: String,
+	value: 'hidden',
         computed: '_computeNextButtonClass(tsNext)',
       },
     }
@@ -52,6 +54,7 @@ class TableFooter extends Polymer.Element {
     } else if (latestDate > endOfSecondWeek) {
       prev = this._getTimeStamps(dateCenterLocal, -WEEK_SPAN);
     }
+
     return prev;
   }
 
