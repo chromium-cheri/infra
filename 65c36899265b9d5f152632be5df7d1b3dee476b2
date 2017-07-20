@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "2429e415_2a83135a",
+        "filename": "appengine/findit/handlers/step_by_step_comparison.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-07-20T22:30:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e44ae7bd_c97260d7",
+      "range": {
+        "startLine": 17,
+        "startChar": 4,
+        "endLine": 17,
+        "endChar": 12
+      },
+      "revId": "65c36899265b9d5f152632be5df7d1b3dee476b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a6f7d99c_8e4ee7d7",
         "filename": "appengine/findit/handlers/step_by_step_comparison.py",
         "patchSetId": 1
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "22ac23ad_0f78d66c",
+        "filename": "appengine/findit/handlers/step_by_step_comparison.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-07-20T22:30:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a6f7d99c_8e4ee7d7",
+      "range": {
+        "startLine": 37,
+        "startChar": 4,
+        "endLine": 37,
+        "endChar": 14
+      },
+      "revId": "65c36899265b9d5f152632be5df7d1b3dee476b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "acb72f07_612e71e9",
         "filename": "appengine/findit/handlers/step_by_step_comparison.py",
         "patchSetId": 1
@@ -59,6 +107,30 @@
       "writtenOn": "2017-07-14T20:18:36Z",
       "side": 1,
       "message": "Consider using a dictionary type here.Accessing arrays by hard-coded indices isn\u0027t readable and will cause problems when someone else needs to work on your code, or you come back to it in a few months.",
+      "range": {
+        "startLine": 46,
+        "startChar": 2,
+        "endLine": 46,
+        "endChar": 18
+      },
+      "revId": "65c36899265b9d5f152632be5df7d1b3dee476b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "718b1885_75b23b84",
+        "filename": "appengine/findit/handlers/step_by_step_comparison.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-07-20T22:30:43Z",
+      "side": 1,
+      "message": "Refactored this function into a class.",
+      "parentUuid": "acb72f07_612e71e9",
       "range": {
         "startLine": 46,
         "startChar": 2,
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "1a3d501c_b9702ca5",
+        "filename": "appengine/findit/handlers/step_by_step_comparison.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-07-20T22:30:43Z",
+      "side": 1,
+      "message": "If we sort by name, then we won\u0027t be able to follow what the tryjob is doing, and the steps are already sorted chronologically.",
+      "parentUuid": "e0b5df15_b3f02cb2",
+      "range": {
+        "startLine": 49,
+        "startChar": 0,
+        "endLine": 50,
+        "endChar": 34
+      },
+      "revId": "65c36899265b9d5f152632be5df7d1b3dee476b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "222449cf_e85fb85c",
         "filename": "appengine/findit/handlers/step_by_step_comparison.py",
         "patchSetId": 1
@@ -114,6 +210,30 @@
       "revId": "65c36899265b9d5f152632be5df7d1b3dee476b2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a631654f_805247ed",
+        "filename": "appengine/findit/handlers/step_by_step_comparison.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-07-20T22:30:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "222449cf_e85fb85c",
+      "range": {
+        "startLine": 78,
+        "startChar": 4,
+        "endLine": 78,
+        "endChar": 14
+      },
+      "revId": "65c36899265b9d5f152632be5df7d1b3dee476b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -140,6 +260,30 @@
     },
     {
       "key": {
+        "uuid": "0d1b63f1_1d9422a4",
+        "filename": "appengine/findit/handlers/step_by_step_comparison.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-07-20T22:30:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eb0bc9c8_67fded4b",
+      "range": {
+        "startLine": 92,
+        "startChar": 4,
+        "endLine": 92,
+        "endChar": 12
+      },
+      "revId": "65c36899265b9d5f152632be5df7d1b3dee476b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0b8a0f5c_6e75faaf",
         "filename": "appengine/findit/handlers/step_by_step_comparison.py",
         "patchSetId": 1
@@ -163,6 +307,30 @@
     },
     {
       "key": {
+        "uuid": "d29f683f_bf1aa142",
+        "filename": "appengine/findit/handlers/step_by_step_comparison.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-07-20T22:30:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0b8a0f5c_6e75faaf",
+      "range": {
+        "startLine": 101,
+        "startChar": 0,
+        "endLine": 101,
+        "endChar": 35
+      },
+      "revId": "65c36899265b9d5f152632be5df7d1b3dee476b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8327c9f0_40bb5292",
         "filename": "appengine/findit/handlers/step_by_step_comparison.py",
         "patchSetId": 1
@@ -174,6 +342,30 @@
       "writtenOn": "2017-07-14T20:18:36Z",
       "side": 1,
       "message": "I suggest making a class or struct out of this to avoid accessing hard-coded indices. Can\u0027t tell what the function is doing at first glance.",
+      "range": {
+        "startLine": 93,
+        "startChar": 2,
+        "endLine": 102,
+        "endChar": 15
+      },
+      "revId": "65c36899265b9d5f152632be5df7d1b3dee476b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5025b8f8_95c7141a",
+        "filename": "appengine/findit/handlers/step_by_step_comparison.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-07-20T22:30:43Z",
+      "side": 1,
+      "message": "Made into a named tuple",
+      "parentUuid": "8327c9f0_40bb5292",
       "range": {
         "startLine": 93,
         "startChar": 2,
@@ -209,6 +401,30 @@
     },
     {
       "key": {
+        "uuid": "7a214d73_b00da297",
+        "filename": "appengine/findit/handlers/step_by_step_comparison.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-07-20T22:30:43Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "9270ad10_637dc66c",
+      "range": {
+        "startLine": 105,
+        "startChar": 6,
+        "endLine": 105,
+        "endChar": 26
+      },
+      "revId": "65c36899265b9d5f152632be5df7d1b3dee476b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "64e6ede8_37292681",
         "filename": "appengine/findit/handlers/step_by_step_comparison.py",
         "patchSetId": 1
@@ -229,6 +445,30 @@
       "revId": "65c36899265b9d5f152632be5df7d1b3dee476b2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0a4f67ab_d7472a51",
+        "filename": "appengine/findit/handlers/step_by_step_comparison.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-07-20T22:30:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "64e6ede8_37292681",
+      "range": {
+        "startLine": 109,
+        "startChar": 4,
+        "endLine": 110,
+        "endChar": 45
+      },
+      "revId": "65c36899265b9d5f152632be5df7d1b3dee476b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -255,6 +495,30 @@
     },
     {
       "key": {
+        "uuid": "081ac6a8_87ed5fc6",
+        "filename": "appengine/findit/handlers/step_by_step_comparison.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-07-20T22:30:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "361b15cc_54838a57",
+      "range": {
+        "startLine": 118,
+        "startChar": 0,
+        "endLine": 135,
+        "endChar": 27
+      },
+      "revId": "65c36899265b9d5f152632be5df7d1b3dee476b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9d58074a_2662bded",
         "filename": "appengine/findit/handlers/test/step_by_step_comparison_test.py",
         "patchSetId": 1
@@ -275,6 +539,30 @@
       "revId": "65c36899265b9d5f152632be5df7d1b3dee476b2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "07aafdc0_5550761c",
+        "filename": "appengine/findit/handlers/test/step_by_step_comparison_test.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-07-20T22:30:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9d58074a_2662bded",
+      "range": {
+        "startLine": 126,
+        "startChar": 4,
+        "endLine": 128,
+        "endChar": 31
+      },
+      "revId": "65c36899265b9d5f152632be5df7d1b3dee476b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
