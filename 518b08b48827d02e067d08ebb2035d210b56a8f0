@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "e655c3b2_e137441c",
+        "filename": "go/src/infra/appengine/dashboard/frontend/elements/chopsdash-app.html",
+        "patchSetId": 5
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1167775
+      },
+      "writtenOn": "2017-07-20T22:34:59Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "5cf499d9_d74df225",
+      "revId": "518b08b48827d02e067d08ebb2035d210b56a8f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "891c0523_b36cfcd6",
         "filename": "go/src/infra/appengine/dashboard/frontend/elements/chopsdash-app.html",
         "patchSetId": 5
@@ -42,6 +60,30 @@
     },
     {
       "key": {
+        "uuid": "ad3fe3f1_8b194403",
+        "filename": "go/src/infra/appengine/dashboard/frontend/elements/chopsdash-app.html",
+        "patchSetId": 5
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1167775
+      },
+      "writtenOn": "2017-07-20T22:34:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "891c0523_b36cfcd6",
+      "range": {
+        "startLine": 80,
+        "startChar": 10,
+        "endLine": 80,
+        "endChar": 22
+      },
+      "revId": "518b08b48827d02e067d08ebb2035d210b56a8f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f2c36d2f_01065a0c",
         "filename": "go/src/infra/appengine/dashboard/frontend/elements/chopsdash-app.html",
         "patchSetId": 5
@@ -59,6 +101,24 @@
     },
     {
       "key": {
+        "uuid": "224bd340_e494abe1",
+        "filename": "go/src/infra/appengine/dashboard/frontend/elements/chopsdash-app.html",
+        "patchSetId": 5
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1167775
+      },
+      "writtenOn": "2017-07-20T22:34:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f2c36d2f_01065a0c",
+      "revId": "518b08b48827d02e067d08ebb2035d210b56a8f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6e3a761c_fa0029d7",
         "filename": "go/src/infra/appengine/dashboard/frontend/elements/status-table.html",
         "patchSetId": 5
@@ -70,6 +130,30 @@
       "writtenOn": "2017-07-20T21:57:43Z",
       "side": 1,
       "message": "[[latestDateTs]] (unless you want table-footer to be able to change status-table\u0027s latestDateTs property, which seems unlikely)",
+      "range": {
+        "startLine": 74,
+        "startChar": 41,
+        "endLine": 74,
+        "endChar": 57
+      },
+      "revId": "518b08b48827d02e067d08ebb2035d210b56a8f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "97b6c611_367553b1",
+        "filename": "go/src/infra/appengine/dashboard/frontend/elements/status-table.html",
+        "patchSetId": 5
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1167775
+      },
+      "writtenOn": "2017-07-20T22:34:59Z",
+      "side": 1,
+      "message": "This was intended. table-footer handles calculating the timestamps of the next/previous weeks. When table-footer has a change in latestDate, status-table should know, and when status-table knows, chopsdash-app should know so that it calls generateRequest and retrieves appropriate data for the next/previous week.",
+      "parentUuid": "6e3a761c_fa0029d7",
       "range": {
         "startLine": 74,
         "startChar": 41,
