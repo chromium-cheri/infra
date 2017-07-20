@@ -23,7 +23,7 @@ from google.appengine.api import users
 from google.appengine.ext import ndb
 
 import apiclient.errors
-from findit import findit
+import findit_api.findit as findit
 import gae_ts_mon
 from issue_tracker import issue_tracker_api, issue
 from model.flake import (
