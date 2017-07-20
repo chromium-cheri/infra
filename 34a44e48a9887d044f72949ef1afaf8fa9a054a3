@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "267231e4_910835d5",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/elements/som-alert-behavior.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2017-07-20T00:08:42Z",
+      "side": 1,
+      "message": "I think AlertBehavior is a slightly vague name. Perhaps rename something like TimeBehavior? \n\n(We could expand this later since we do currently have a few other random functions to manipulate timestamps scattered around the codebase.)",
+      "range": {
+        "startLine": 2,
+        "startChar": 4,
+        "endLine": 2,
+        "endChar": 17
+      },
+      "revId": "34a44e48a9887d044f72949ef1afaf8fa9a054a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7c23c7b7_1b70814c",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/elements/som-alert-view/som-alert-view.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2017-07-20T00:08:42Z",
+      "side": 1,
+      "message": "I think a small amount of padding-top here would help make it easier to scan the search bar.",
+      "revId": "34a44e48a9887d044f72949ef1afaf8fa9a054a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "039d0f47_434e6a18",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/elements/som-alert-view/som-alert-view.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2017-07-20T00:08:42Z",
+      "side": 1,
+      "message": "I think making the filter input a bit larger might be nice. Perhaps something like width: 60% or so?",
+      "revId": "34a44e48a9887d044f72949ef1afaf8fa9a054a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
