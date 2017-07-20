@@ -1,13 +1,12 @@
 <link rel="import" href="../../bower_components/polymer/polymer.html">
 
-<link rel="import" href="../../bower_components/iron-flex-layout/classes/iron-flex-layout.html">
+<link rel="import" href="../../bower_components/app-layout/app-layout.html">
+
 <link rel="import" href="../../bower_components/iron-icons/iron-icons.html">
 <link rel="import" href="../../bower_components/iron-location/iron-location.html">
 <link rel="import" href="../../bower_components/iron-pages/iron-pages.html">
-<link rel="import" href="../../bower_components/paper-drawer-panel/paper-drawer-panel.html">
-<link rel="import" href="../../bower_components/paper-header-panel/paper-header-panel.html">
 <link rel="import" href="../../bower_components/paper-spinner/paper-spinner.html">
-<link rel="import" href="../../bower_components/paper-toolbar/paper-toolbar.html">
+<link rel="import" href="../../bower_components/app-toolbar/app-toolbar.html">
 
 <link rel="import" href="../../elements/som-header-styles.html">
 <link rel="import" href="../../elements/som-utility-styles.html">
@@ -30,21 +29,30 @@
     <style include="som-header-styles"></style>
     <style include="som-utility-styles"></style>
     <style>
-      iron-pages {
-        @apply(--layout-vertical);
-        min-height: 100%;
+      app-drawer {
+        border-right: 1px solid #ddd;
       }
-      paper-toolbar {
-        --paper-toolbar-background: black;
-        z-index: 99;
+      app-drawer-layout {
+        --app-drawer-layout-content-transition: margin 0.1s;
       }
-      paper-toolbar a {
+      app-toolbar {
+        background: #000;
+        color: #fff;
+        font-size: 16px;
+        display: flex;
+        flex-direction: row;
+        justify-content: space-between;
+      }
+      app-toolbar a {
         color: #fff;
       }
-      paper-header-panel[main] {
-        --paper-header-panel-body: {
-          background: #eee;
-        }
+      iron-icon {
+        flex-shrink: 0;
+      }
+      iron-pages {
+        display: flex;
+        flex-direction: column;
+        min-height: 100%;
       }
       #alertView {
         padding-bottom: 5em;
@@ -56,66 +64,25 @@
         padding: 0 2px;
         cursor: pointer;
       }
-      .error {
-        margin-top: 0;
-      }
-      .last-updated {
-        min-width: 200px;
-      }
-      .last-updated, .user-name {
+      #lastUpdated, #username {
         text-align: right;
         padding-right: 1em;
       }
-      .last-updated, .user-name {
+      #lastUpdated, #username {
         text-align: right;
         padding-right: 1em;
       }
-      .page-body {
-        display: flex;
-        flex-direction: column;
-        align-items: stretch;
-        justify-content: flex-start;
-        background: white;
-        border-left: 1px solid #ddd;
-        min-height: 100%;
-        flex-grow: 1;
+      #lastUpdatedTimeShort {
+        display: none;
       }
-      .page-body-padded {
-        padding: 1em 16px;
-      }
-      .som-title {
+      #somTitle {
+        padding: 0 8px;
         font-weight: bold;
       }
-      .som-title img {
+      #somTitle img {
         max-width: 30px;
         max-height: 30px;
         vertical-align: middle;
-      }
-      .title {
-        font-size: big;
-      }
-      @media (max-width: 1024px) {
-        .last-updated, .user-name {
-          padding-right: 0.5em;
-          font-size: 0.9em;
-          line-height: 100%;
-        }
-        .user-name {
-          @apply(--layout-flex);
-        }
-      }
-      @media (max-width: 540px) {
-        .last-updated, .user-name {
-          font-size: 0.8em;
-          min-width: 10%;
-          text-align: left;
-        }
-        #fetchingAlerts {
-          display: none;
-        }
-        #tree-title {
-          display: none;
-        }
       }
       #testExpectations {
         display: flex;
@@ -123,50 +90,100 @@
         flex-grow: 1;
         min-height: 100%;
       }
+      .error {
+        margin-top: 0;
+      }
+      .pageBody {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        justify-content: flex-start;
+        background: #fff;
+        min-height: 100%;
+        flex-grow: 1;
+      }
+      .pageBodyPadded {
+        padding: 1em 16px;
+      }
+      .toolbarSection {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        padding: 0 4px;
+      }
+      @media (max-width: 800px) {
+        .toolbarSection {
+          font-size: 0.8em;
+          min-width: 10%;
+          text-align: left;
+        }
+        #lastUpdatedTime {
+          display: none;
+        }
+        #lastUpdatedTimeShort {
+          display: inline;;
+        }
+        #fetchingAlerts {
+          display: none;
+        }
+        #somTitle {
+          display: none;
+        }
+        #treeTitle {
+          display: none;
+        }
+      }
     </style>
     <iron-location id="url" path="{{_path}}" url-space-regex="^(?!(/_ah/|/auth/))"></iron-location>
-    <paper-drawer-panel responsive-width="1024px">
-      <paper-header-panel drawer>
-        <paper-toolbar>
-          <span class="som-title">
-            <template is="dom-if" if="[[_treeLogo]]">
-              <a href="/[[_tree.name]]"><img src="[[_treeLogo]]" alt="[[_tree.name]]" title="[[_tree.name]]" /></a>
-            </template>
-            Sheriff-o-Matic
-          </span>
-        </paper-toolbar>
-        <som-drawer
-            id="drawer"
-            path="{{_path}}"
-            static-pages="[[_staticPages]]"
-            link-style="{{linkStyle}}"
-            tree="[[_tree]]"
-            trees="{{_trees}}"
-            collapse-by-default="{{collapseByDefault}}"
-            ></som-drawer>
-      </paper-header-panel>
-      <paper-header-panel main id="mainHeaderPanel">
-        <paper-toolbar>
-          <div class="layout horizontal flex">
-            <iron-icon icon="menu" paper-drawer-toggle></iron-icon>
-            <div class="flex title" id="tree-title">[[_pathIdentifier]]</div>
-            <div class="flex last-updated">
+    <app-header-layout>
+      <app-header fixed effects="waterfall" slot="header" id="mainHeaderPanel">
+        <app-toolbar>
+          <div class="toolbarSection">
+            <iron-icon icon="menu" on-tap="_toggleDrawer"></iron-icon>
+            <span id="somTitle">
+              <template is="dom-if" if="[[_treeLogo]]">
+                <a href="/[[_tree.name]]"><img src="[[_treeLogo]]" alt="[[_tree.name]]" title="[[_tree.name]]" /></a>
+              </template>
+              Sheriff-o-Matic
+            </span>
+            <div id="treeTitle">
+              [[_pathIdentifier]]
+            </div>
+          </div>
+          <div class="toolbarSection">
+            <div id="lastUpdated">
               Last updated: <span hidden$="[[!_lastUpdated]]" id="lastUpdatedTime">
                 <span class="line">[[_lastUpdated.time]]</span>
                 <span class="line">([[_lastUpdated.relativeTime]])</span>
               </span>
+              <span hidden$="[[!_lastUpdated]]" id="lastUpdatedTimeShort" title$="[[_lastUpdated.time]]">
+                [[_lastUpdated.relativeTime]]
+              </span>
               <span hidden$="[[_lastUpdated]]" id="lastUpdatedUnknown">Unknown</span>
             </div>
-            <div class="horizontal user-name">
+            <div id="username">
               [[user]] (<a href$="[[logoutUrl]]">Log Out </a>)
             </div>
             <iron-icon id="refresh" on-tap="_refresh" icon="refresh"></iron-icon>
+            <paper-spinner id="fetchingAlerts" active="[[_fetchingAlerts]]"></paper-spinner>
           </div>
-          <paper-spinner id="fetchingAlerts" active="[[_fetchingAlerts]]"></paper-spinner>
-        </paper-toolbar>
+        </app-toolbar>
+      </app-header>
+      <app-drawer-layout id="drawerLayout">
+        <app-drawer slot="drawer">
+          <som-drawer
+              id="drawer"
+              path="{{_path}}"
+              static-pages="[[_staticPages]]"
+              link-style="{{linkStyle}}"
+              tree="[[_tree]]"
+              trees="{{_trees}}"
+              collapse-by-default="{{collapseByDefault}}"
+              ></som-drawer>
+        </app-drawer>
         <iron-pages attr-for-selected='id' selected="[[_selectedPage]]">
           <template is="dom-if" if="[[_showAlertView]]">
-            <som-alert-view id="alertView" class="page-body"
+            <som-alert-view id="alertView" class="pageBody"
               alerts-times="{{alertsTimes}}"
               examined-alert-key="[[_examinedAlertKey]]"
               logdiff-key = "[[_logdiffAlertKey]]"
@@ -177,19 +194,19 @@
               link-style="[[linkStyle]]"
               collapse-by-default="[[collapseByDefault]]"></som-alert-view>
           </template>
-          <som-help id="helpSOM" class="page-body page-body-padded"></som-help>
+          <som-help id="helpSOM" class="pageBody pageBodyPadded"></som-help>
           <template is="dom-if" if="[[_showRotationCalendar]]">
-            <som-rotation-calendar id="rotationCalendar" class="page-body page-body-padded"></som-rotation-calendar>
+            <som-rotation-calendar id="rotationCalendar" class="pageBody pageBodyPadded"></som-rotation-calendar>
           </template>
           <template is="dom-if" if="[[_showTestExpectations]]">
-            <som-test-expectations class="page-body" id="testExpectations"></som-test-expectations>
+            <som-test-expectations class="pageBody" id="testExpectations"></som-test-expectations>
           </template>
           <template is="dom-if" if="[[_showTreeStatus]]">
-            <som-all-status class="page-body page-body-padded" id="treeStatus" trees="[[_trees]]"></som-all-status>
+            <som-all-status class="pageBody pageBodyPadded" id="treeStatus" trees="[[_trees]]"></som-all-status>
           </template>
         </iron-pages>
-      </paper-header-panel>
-    </paper-drawer-panel>
+      </app-drawer-layout>
+    </app-header-layout>
   </template>
   <script src="som-app.js"></script>
 </dom-module>
