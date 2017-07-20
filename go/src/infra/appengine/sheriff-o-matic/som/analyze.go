@@ -172,42 +172,53 @@ func enqueueLogDiffTask(ctx context.Context, alerts []messages.Alert) error {
 					logging.Errorf(ctx, "err with getting data from datastore: %v", err)
 				}
 				if len(diffs) != 0 {
+					logging.Debugf(ctx, "skip adding task for %v %v %v (%v) because %d are already running. First one done? %v", master, builder.Name, buildNum1, buildNum2, len(diffs), diffs[0].Complete)
 					continue
 				}
-				err = datastore.RunInTransaction(ctx, func(ctx context.Context) error {
-					data := &LogDiff{nil, master, builder.Name, buildNum1, buildNum2, "", false}
-					if err := datastore.AllocateIDs(ctx, data); err != nil {
-						logging.Errorf(ctx, "error allocating id: %v", err)
+				data := &LogDiff{"", nil, master, builder.Name, buildNum1, buildNum2, false}
+				err = datastore.RunInTransaction(ctx, func(txctx context.Context) error {
+					if err := datastore.AllocateIDs(txctx, data); err != nil {
+						logging.Errorf(txctx, "error allocating id: %v", err)
 						return err
 					}
-					values := url.Values{}
-					values.Set("lastFail", strconv.Itoa(int(buildNum1)))
-					values.Set("lastPass", strconv.Itoa(int(buildNum2)))
-					values.Set("master", master)
-					values.Set("builder", builder.Name)
-					values.Set("ID", data.ID)
-					if err := datastore.Put(ctx, data); err != nil {
-						logging.Errorf(ctx, "storing data: %v", err)
+					logging.Debugf(txctx, "creating LogDiff task for %v %v %v %v (%v)", master, builder.Name, buildNum1, buildNum2, []byte(data.ID))
+					if err := datastore.Put(txctx, data); err != nil {
+						logging.Errorf(txctx, "storing data: %v", err)
 						return err
 					}
-					t := tq.NewPOSTTask("/_ah/queue/logdiff", values)
+					logging.Debugf(txctx, "LogDiff ID after .Put: %v", []byte(data.ID))
 
-					workerHost, err := info.ModuleHostname(ctx, "analyzer", "", "")
-					if err != nil {
-						logging.Errorf(ctx, "err routing worker to analyzer: %v", err)
-						return err
-					}
-					t.Header["HOST"] = []string{workerHost}
-
-					if err := tq.Add(ctx, logdiffQueue, t); err != nil {
-						logging.Errorf(ctx, "error enqueuing task: %v", err)
-						return err
-					}
 					return nil
 				}, nil)
+
+				logging.Debugf(ctx, "LogDiff ID after RunInTransaction: %v", []byte(data.ID))
+
 				if err != nil {
+					logging.Errorf(ctx, "error committing enque task: %v", err)
 					return err
 				}
+
+				values := url.Values{}
+				values.Set("lastFail", strconv.Itoa(int(buildNum1)))
+				values.Set("lastPass", strconv.Itoa(int(buildNum2)))
+				values.Set("master", master)
+				values.Set("builder", builder.Name)
+				values.Set("ID", data.ID)
+
+				t := tq.NewPOSTTask("/_ah/queue/logdiff", values)
+				logging.Debugf(ctx, "LogDiff task name: %q", t.Name)
+				workerHost, err := info.ModuleHostname(ctx, "analyzer", "", "")
+				if err != nil {
+					logging.Errorf(ctx, "err routing worker to analyzer: %v", err)
+					return err
+				}
+				t.Header["HOST"] = []string{workerHost}
+
+				if err := tq.Add(ctx, logdiffQueue, t); err != nil {
+					logging.Errorf(ctx, "error enqueuing task: %v", err)
+					return err
+				}
+
 			}
 		}
 	}
