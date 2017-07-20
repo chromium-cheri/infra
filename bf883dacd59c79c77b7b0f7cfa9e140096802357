@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "c2788701_fd61bdd5",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/elements/som-alert-view/som-alert-view.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 318,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2017-07-20T18:01:20Z",
+      "side": 1,
+      "message": "\"An arrow function does not create its own this, the this value of the enclosing execution context is used.\" ref: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Functions/Arrow_functions\n\nSo in this (heh) case, I believe you can just do .then((resp) \u003d\u003e {this._alertsParsePromise(resp)})...\n\nAnd if that works, _alertsParsePromise might be better named \"_handleAlertsResponse\" or similar.",
+      "parentUuid": "fed2717a_ac010f86",
+      "revId": "bf883dacd59c79c77b7b0f7cfa9e140096802357",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "8a984a0b_d43621cf",
         "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/main.go",
         "patchSetId": 1
