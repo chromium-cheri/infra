@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "74d99fdf_3f2c3155",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1211941
+      },
+      "writtenOn": "2017-07-20T16:08:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "49ed69ef_79cf5f8f",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 9
+      },
+      "revId": "610f8a3c8afba67c93f4507266fa9cccd342c5fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "67b7e2f4_7cba165b",
         "filename": "appengine/findit/waterfall/build_failure_analysis.py",
         "patchSetId": 6
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "f0e10200_3c3fd374",
+        "filename": "appengine/findit/waterfall/build_failure_analysis.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 351,
+      "author": {
+        "id": 1211941
+      },
+      "writtenOn": "2017-07-20T16:08:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "67b7e2f4_7cba165b",
+      "range": {
+        "startLine": 351,
+        "startChar": 35,
+        "endLine": 351,
+        "endChar": 52
+      },
+      "revId": "610f8a3c8afba67c93f4507266fa9cccd342c5fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a0384585_504b93d1",
         "filename": "appengine/findit/waterfall/build_failure_analysis.py",
         "patchSetId": 6
@@ -68,6 +116,30 @@
       "revId": "610f8a3c8afba67c93f4507266fa9cccd342c5fd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "063352b9_53114103",
+        "filename": "appengine/findit/waterfall/build_failure_analysis.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 403,
+      "author": {
+        "id": 1211941
+      },
+      "writtenOn": "2017-07-20T16:08:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a0384585_504b93d1",
+      "range": {
+        "startLine": 402,
+        "startChar": 70,
+        "endLine": 403,
+        "endChar": 52
+      },
+      "revId": "610f8a3c8afba67c93f4507266fa9cccd342c5fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -105,6 +177,24 @@
     },
     {
       "key": {
+        "uuid": "ae3beaff_fb966a0e",
+        "filename": "appengine/findit/waterfall/extract_signal_pipeline.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1211941
+      },
+      "writtenOn": "2017-07-20T16:08:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e267bad5_61a4c333",
+      "revId": "610f8a3c8afba67c93f4507266fa9cccd342c5fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "be698730_0fba2140",
         "filename": "appengine/findit/waterfall/extract_signal_pipeline.py",
         "patchSetId": 6
@@ -122,6 +212,24 @@
     },
     {
       "key": {
+        "uuid": "129faa86_a6796f47",
+        "filename": "appengine/findit/waterfall/extract_signal_pipeline.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1211941
+      },
+      "writtenOn": "2017-07-20T16:08:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "be698730_0fba2140",
+      "revId": "610f8a3c8afba67c93f4507266fa9cccd342c5fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f29dc161_731f6f40",
         "filename": "appengine/findit/waterfall/extractors.py",
         "patchSetId": 6
@@ -133,6 +241,30 @@
       "writtenOn": "2017-07-19T22:25:53Z",
       "side": 1,
       "message": "I would use _ExtractStdout to handle this part",
+      "range": {
+        "startLine": 242,
+        "startChar": 0,
+        "endLine": 247,
+        "endChar": 39
+      },
+      "revId": "610f8a3c8afba67c93f4507266fa9cccd342c5fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c2ab5d4a_11c80c7f",
+        "filename": "appengine/findit/waterfall/extractors.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1211941
+      },
+      "writtenOn": "2017-07-20T16:08:49Z",
+      "side": 1,
+      "message": "_ExtractStdout can\u0027t parse \u0027output\u0027 part here, because \u0027output\u0027 doesn\u0027t include \u0027FAILED: failed_node\u0027 line.",
+      "parentUuid": "f29dc161_731f6f40",
       "range": {
         "startLine": 242,
         "startChar": 0,
@@ -168,6 +300,30 @@
     },
     {
       "key": {
+        "uuid": "a06538f1_187e4930",
+        "filename": "appengine/findit/waterfall/extractors.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 1211941
+      },
+      "writtenOn": "2017-07-20T16:08:49Z",
+      "side": 1,
+      "message": "Ah u\u0027r right, I should remove this",
+      "parentUuid": "1a24c03b_a49cafe6",
+      "range": {
+        "startLine": 249,
+        "startChar": 0,
+        "endLine": 251,
+        "endChar": 51
+      },
+      "revId": "610f8a3c8afba67c93f4507266fa9cccd342c5fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "625443b5_a6891428",
         "filename": "appengine/findit/waterfall/failure_signal.py",
         "patchSetId": 6
@@ -179,6 +335,30 @@
       "writtenOn": "2017-07-19T22:25:53Z",
       "side": 1,
       "message": "I think you\u0027d better give it another name, since in the dict you also save rule and failed output nodes.",
+      "range": {
+        "startLine": 17,
+        "startChar": 9,
+        "endLine": 17,
+        "endChar": 21
+      },
+      "revId": "610f8a3c8afba67c93f4507266fa9cccd342c5fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8917a100_85b14ecd",
+        "filename": "appengine/findit/waterfall/failure_signal.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1211941
+      },
+      "writtenOn": "2017-07-20T16:08:49Z",
+      "side": 1,
+      "message": "How about failed_edges?",
+      "parentUuid": "625443b5_a6891428",
       "range": {
         "startLine": 17,
         "startChar": 9,
