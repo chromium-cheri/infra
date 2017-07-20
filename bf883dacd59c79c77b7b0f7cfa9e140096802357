@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "ce7fed68_a5fc0cb3",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/elements/som-alert-view/som-alert-view.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 318,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2017-07-20T18:13:35Z",
+      "side": 1,
+      "message": "Sean beat me to it. :D But yes, I think doing something like (resp) \u003d\u003e {this._alertsParsePromise(resp)} is a bit easier to reason about.",
+      "parentUuid": "c2788701_fd61bdd5",
+      "revId": "bf883dacd59c79c77b7b0f7cfa9e140096802357",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "8a984a0b_d43621cf",
         "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/main.go",
         "patchSetId": 1
@@ -66,6 +84,47 @@
       "side": 1,
       "message": "Yes",
       "parentUuid": "8a984a0b_d43621cf",
+      "revId": "bf883dacd59c79c77b7b0f7cfa9e140096802357",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "17dfea93_e39945a8",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2017-07-20T18:13:35Z",
+      "side": 1,
+      "message": "I think this should be fine.",
+      "parentUuid": "8a984a0b_d43621cf",
+      "revId": "bf883dacd59c79c77b7b0f7cfa9e140096802357",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "da7c1e6a_1781a2e3",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/alerts.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2017-07-20T18:13:35Z",
+      "side": 1,
+      "message": "Maybe make the comments for these three functions different.",
+      "range": {
+        "startLine": 161,
+        "startChar": 0,
+        "endLine": 161,
+        "endChar": 52
+      },
       "revId": "bf883dacd59c79c77b7b0f7cfa9e140096802357",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
