@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "547657a9_66fc9376",
+        "filename": "go/src/infra/appengine/dashboard/frontend/elements/incident-icon.html",
+        "patchSetId": 3
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2017-07-20T18:45:07Z",
+      "side": 1,
+      "message": "Probably not a big deal, but this would be more efficient if you change it to be a variable and set it before the forEach loop, instead of recalculating it every time around.",
+      "range": {
+        "startLine": 108,
+        "startChar": 44,
+        "endLine": 108,
+        "endChar": 77
+      },
+      "revId": "bbadb83cb0737d0616615493ffb0f1220fe807f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "682066b4_4cb00479",
+        "filename": "go/src/infra/appengine/dashboard/frontend/elements/status-table.html",
+        "patchSetId": 3
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2017-07-20T18:45:07Z",
+      "side": 1,
+      "message": "indent comment two spaces",
+      "revId": "bbadb83cb0737d0616615493ffb0f1220fe807f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
