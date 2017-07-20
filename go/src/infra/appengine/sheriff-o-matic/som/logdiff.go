@@ -6,12 +6,15 @@ import (
 	"net/url"
 	"strconv"
 
+	"golang.org/x/net/context"
+
 	"infra/monitoring/client"
 	"infra/monitoring/messages"
 
 	"github.com/aryann/difflib"
 	"github.com/luci/gae/service/datastore"
 	"github.com/luci/gae/service/urlfetch"
+	"github.com/luci/luci-go/common/logging"
 	"github.com/luci/luci-go/common/tsmon/field"
 	"github.com/luci/luci-go/common/tsmon/metric"
 	"github.com/luci/luci-go/server/auth"
@@ -32,6 +35,8 @@ var (
 
 // LogDiff is the entity that will be stored in datastore.
 type LogDiff struct {
+	// ID is for GAE purpose
+	ID string `gae:"$id"`
 	// Diffs is the log diff object that will be used to construct the logdiff page.
 	Diffs []byte `gae:",noindex"`
 	// Master is the master name of these logs.
@@ -42,8 +47,6 @@ type LogDiff struct {
 	BuildNum1 int64
 	// BuildNum2 is the build number of the second log to be diffed.
 	BuildNum2 int64
-	// ID is for GAE purpose
-	ID string `gae:"$id"`
 	// Complete is recording completeness
 	Complete bool
 }
@@ -53,7 +56,7 @@ type logerr struct {
 	err error
 }
 
-// LogDiffJSONHandler will write log diff JSON as an API.
+// LogDiffJSONHandler will return log diff JSON as an API.
 func LogDiffJSONHandler(ctx *router.Context) {
 	c, w, p := ctx.Context, ctx.Writer, ctx.Params
 	master := p.ByName("master")
@@ -111,6 +114,8 @@ func LogdiffWorker(ctx *router.Context) {
 	lastPass := r.FormValue("lastPass")
 	lastFail := r.FormValue("lastFail")
 	masURL, err := url.Parse(master)
+	logging.Debugf(c, "Running LogDiff on %s %s %s %s", master, builder, lastPass, lastFail)
+
 	if err != nil {
 		errStatus(c, w, http.StatusInternalServerError, fmt.Sprintf("error parsing url: %v", err))
 		return
@@ -129,6 +134,7 @@ func LogdiffWorker(ctx *router.Context) {
 	buildNum1 := int64(lo1)
 	buildNum2 := int64(lo2)
 	reader := client.GetReader(c)
+	logging.Debugf(c, "client.GetReader: %v", reader)
 	if reader == nil {
 		transport, err := auth.GetRPCTransport(c, auth.AsSelf)
 		if err != nil {
@@ -154,8 +160,21 @@ func LogdiffWorker(ctx *router.Context) {
 		}
 	}()
 	res2, err := client.StdioForStep(c, Master, builder, "steps", buildNum2)
-
+	totSize := func(r []string) int {
+		s := 0
+		for _, line := range r {
+			s += len(line)
+		}
+		return s
+	}
+	size2 := totSize(res2)
+	logging.Debugf(c, "res2 size: %d", size2)
+	logdiffSize.Set(c, int64(size2), "chromium-build2")
 	res1 := <-logchan
+
+	size1 := totSize(res1.log)
+	logging.Debugf(c, "res1 size: %d", size1)
+	logdiffSize.Set(c, int64(size1), "chromium-build1")
 
 	if res1.err != nil {
 		errStatus(c, w, http.StatusInternalServerError, fmt.Sprintf("error fetching log: %v", res1.err))
@@ -166,8 +185,12 @@ func LogdiffWorker(ctx *router.Context) {
 		return
 	}
 	diffs := difflib.Diff(res1.log, res2)
-	logdiffSize.Set(c, int64(len(diffs)), "chromium")
+
+	logging.Debugf(c, "diff count: %d", len(diffs))
 	data, err := json.Marshal(diffs)
+	logdiffSize.Set(c, int64(len(data)), "chromium-json")
+	logging.Debugf(c, "logdiff json size: %d", len(data))
+
 	if err != nil {
 		errStatus(c, w, http.StatusInternalServerError, fmt.Sprintf("error marshaling JSON for logdiff: %v", err))
 		return
@@ -179,15 +202,24 @@ func LogdiffWorker(ctx *router.Context) {
 	writer.Close()
 
 	diff := &LogDiff{ID: r.FormValue("ID")}
-	if err := datastore.Get(c, diff); err != nil {
-		errStatus(c, w, http.StatusInternalServerError, fmt.Sprintf("error getting Logdiff shell: %v", err))
-		return
-	}
-	diff.Diffs = buffer.Bytes()
-	diff.Complete = true
-	err = datastore.Put(c, diff)
+	logging.Debugf(c, "checking datastore for ID %v", []byte(diff.ID))
+
+	err = datastore.RunInTransaction(c, func(ctx context.Context) error {
+		if err := datastore.Get(ctx, diff); err != nil {
+			return err
+		}
+		diff.Diffs = buffer.Bytes()
+		logging.Debugf(ctx, "compressed diff json size: %d", len(diff.Diffs))
+		logdiffSize.Set(c, int64(len(diff.Diffs)), "chromium-json-compressed")
+		diff.Complete = true
+		err = datastore.Put(ctx, diff)
+		if err != nil {
+			return err
+		}
+		return nil
+	}, nil)
+
 	if err != nil {
-		errStatus(c, w, http.StatusInternalServerError, fmt.Sprintf("error storing Logdiff: %v", err))
-		return
+		errStatus(c, w, http.StatusInternalServerError, fmt.Sprintf("error storing Logdiff txn: %v", err))
 	}
 }
