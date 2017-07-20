@@ -119,6 +119,24 @@
     },
     {
       "key": {
+        "uuid": "76806783_82537562",
+        "filename": "appengine/flake-predictor/common/snippets.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-07-20T12:06:39Z",
+      "side": 1,
+      "message": "Hm. Not sure how I missed it last time, but indeed it\u0027s there.",
+      "parentUuid": "56cc3db9_924ba631",
+      "revId": "1d6098b0474a49610ae3f9ec3d23a7ff33d06895",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ca4dd675_80f6d531",
         "filename": "appengine/flake-predictor/common/snippets.py",
         "patchSetId": 4
@@ -546,6 +564,24 @@
     },
     {
       "key": {
+        "uuid": "f1fbec95_2a319bb8",
+        "filename": "appengine/flake-predictor/common/snippets.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-07-20T12:06:39Z",
+      "side": 1,
+      "message": "It\u0027s fine to keep None values, but you need to make sure that process_error wouldn\u0027t fail if None was passed in. In particular re.sub will throw TypeError if you pass None to it, so perhaps you can just add a simple check in the beginning:\n\n  if snippet is None:\n    return None\n\nRe the get_processed_output_snippet, unless you have a clear use for it, I\u0027d also recommend deleting it. Dead code is not useful, but still requires testing, updating during refactoring and confuses readers.",
+      "parentUuid": "a793b6b4_5e57ab62",
+      "revId": "1d6098b0474a49610ae3f9ec3d23a7ff33d06895",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ee6192a3_b1f539ba",
         "filename": "appengine/flake-predictor/main.py",
         "patchSetId": 4
@@ -578,6 +614,23 @@
       "revId": "1d6098b0474a49610ae3f9ec3d23a7ff33d06895",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7209ff90_59605799",
+        "filename": "appengine/flake-predictor/main.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-07-20T12:06:39Z",
+      "side": 1,
+      "message": "You should keep this line and the one before MainPage class. We use 2-line indent between file-level definitions.",
+      "revId": "1d6098b0474a49610ae3f9ec3d23a7ff33d06895",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     },
     {
       "key": {
