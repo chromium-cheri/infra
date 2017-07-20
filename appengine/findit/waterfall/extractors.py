@@ -230,7 +230,32 @@ class CompileStepExtractor(Extractor):
 
     return failed_output_nodes
 
-  def Extract(self, failure_log, test_name, step_name, bot_name, master_name):
+  def _ExtractNinjaOutputJson(self, ninja_output, bot_name, master_name):
+    signal = FailureSignal()
+    strict_regex = waterfall_config.EnableStrictRegexForCompileLinkFailures(
+        master_name, bot_name)
+    failed_output_nodes = []
+    for failure in ninja_output['failures']:
+      lines = failure['output'].split('\n')
+      del failure['output']
+      clean_dependencies = []
+      for dep in failure['dependencies']:
+        clean_dependencies.append(
+            extractor_util.NormalizeFilePath(dep))
+      failure['dependencies'] = clean_dependencies
+      signal.AddEdge(failure)
+      if strict_regex:
+        self.ExtractFailedOutputNodes(lines[0], signal)
+      else:
+        self.GetFailedTarget(lines[0], signal)
+      for line in lines[1:]:
+        self.ExtractFiles(line, signal)
+      failed_output_nodes.extend(failure['output_nodes'])
+
+    signal.failed_output_nodes = sorted(set(failed_output_nodes))
+    return signal
+
+  def _ExtractStdout(self, failure_log, bot_name, master_name):
     signal = FailureSignal()
     failure_started = False
     is_build_command_line = False
@@ -290,6 +315,13 @@ class CompileStepExtractor(Extractor):
           self.ExtractFiles(line, signal)
 
     signal.failed_output_nodes = sorted(set(failed_output_nodes))
+    return signal
+
+  def Extract(self, failure_log, test_name, step_name, bot_name, master_name):
+    if isinstance(failure_log, dict):
+      signal = self._ExtractNinjaOutputJson(failure_log, bot_name, master_name)
+    else:
+      signal = self._ExtractStdout(failure_log, bot_name, master_name)
     return signal
 
 

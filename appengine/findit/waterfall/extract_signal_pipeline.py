@@ -138,14 +138,21 @@ class ExtractSignalPipeline(BasePipeline):
           failure_log = _GetReliableTestFailureLog(gtest_result)
 
         if gtest_result is None or failure_log == 'invalid':
-          if not lock_util.WaitUntilDownloadAllowed(
-              master_name):  # pragma: no cover
-            raise pipeline.Retry('Failed to pull log of step %s of master %s' %
-                                 (step_name, master_name))
           try:
-            failure_log = buildbot.GetStepLog(master_name, builder_name,
-                                              build_number, step_name,
-                                              self.HTTP_CLIENT)
+            if step_name == 'compile':
+              failure_log = buildbot.GetStepLog(master_name, builder_name,
+                                                build_number, step_name,
+                                                self.HTTP_CLIENT,
+                                                'ninja_output')
+            if step_name != 'compile' or not failure_log:
+              if not lock_util.WaitUntilDownloadAllowed(
+                  master_name):  # pragma: no cover
+                raise pipeline.Retry(('Failed to pull log of step %s',
+                                      ' of master %s') %
+                                     (step_name, master_name))
+              failure_log = buildbot.GetStepLog(master_name, builder_name,
+                                                build_number, step_name,
+                                                self.HTTP_CLIENT)
           except ResponseTooLargeError:  # pragma: no cover.
             logging.exception('Log of step "%s" is too large for urlfetch.',
                               step_name)
@@ -164,7 +171,10 @@ class ExtractSignalPipeline(BasePipeline):
           step = WfStep.Create(master_name, builder_name, build_number,
                                step_name)
 
-        step.log_data = _ExtractStorablePortionOfLog(failure_log)
+        if type(failure_log) is dict:
+          step.log_data = _ExtractStorablePortionOfLog(json.dumps(failure_log))
+        else:
+          step.log_data = _ExtractStorablePortionOfLog(failure_log)
 
         try:
           step.put()
