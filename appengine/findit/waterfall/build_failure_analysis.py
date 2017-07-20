@@ -270,7 +270,8 @@ class _Justification(object):
                     file_path_in_log,
                     score,
                     num_file_name_occurrences,
-                    changed_line_numbers=None):
+                    changed_line_numbers=None,
+                    from_dependencies=False):
     """Adds a suspected file change.
 
     Args:
@@ -299,8 +300,12 @@ class _Justification(object):
         hint = '%s %s (and it was in log)' % (change_action,
                                               changed_src_file_path)
 
+    if from_dependencies:
+      self._score = 2
+      hint = hint[:-4] + 'depedencies found by ninja)'
+    else:
+      self._score += score
     self._hints[hint] += score
-    self._score += score
 
   def AddDEPSRoll(self, change_action, dep_path, dep_repo_url, dep_new_revision,
                   dep_old_revision, file_path_in_log, score,
@@ -344,7 +349,7 @@ class _Justification(object):
 
 def _CheckFile(touched_file, file_path_in_log, justification,
                file_name_occurrences, line_numbers, repo_info,
-               suspected_revision):
+               suspected_revision, from_dependencies=False):
   """Checks if the given files are related and updates the justification.
 
   Args:
@@ -357,6 +362,8 @@ def _CheckFile(touched_file, file_path_in_log, justification,
         appears in failure log.
     repo_info (dict): The repo_url and revision for the build cycle.
     suspected_revision (str): Git hash revision of the suspected CL.
+    from_dependencies: A boolean indicating if file_path_in_log is from
+        dependencies given by ninja output.
   """
   change_type = touched_file['change_type']
 
@@ -379,7 +386,8 @@ def _CheckFile(touched_file, file_path_in_log, justification,
     if score:
       justification.AddFileChange(
           'modified', changed_src_file_path, file_path_in_log, score,
-          file_name_occurrences.get(file_name), changed_line_numbers)
+          file_name_occurrences.get(file_name), changed_line_numbers,
+          from_dependencies)
 
   if change_type in (ChangeType.ADD, ChangeType.COPY, ChangeType.RENAME):
     changed_src_file_path = touched_file['new_path']
@@ -394,7 +402,8 @@ def _CheckFile(touched_file, file_path_in_log, justification,
     if score:
       justification.AddFileChange('added', changed_src_file_path,
                                   file_path_in_log, score,
-                                  file_name_occurrences.get(file_name))
+                                  file_name_occurrences.get(file_name),
+                                  from_dependencies = from_dependencies)
 
   if change_type in (ChangeType.DELETE, ChangeType.RENAME):
     changed_src_file_path = touched_file['old_path']
@@ -409,7 +418,8 @@ def _CheckFile(touched_file, file_path_in_log, justification,
     if score:
       justification.AddFileChange('deleted', changed_src_file_path,
                                   file_path_in_log, score,
-                                  file_name_occurrences.get(file_name))
+                                  file_name_occurrences.get(file_name),
+                                  from_dependencies = from_dependencies)
 
 
 def _StripChromiumRootDirectory(file_path):
@@ -613,6 +623,15 @@ def _CheckFiles(failure_signal, change_log, deps_info):
 
     _CheckFileInDependencyRolls(file_path_in_log, rolls, justification,
                                 line_numbers)
+
+  if not justification.score and failure_signal.failed_edges:
+    for failed_edge in failure_signal.failed_edges:
+      for dependency in failed_edge['dependencies']:
+        dependency = _StripChromiumRootDirectory(dependency)
+        for touched_file in change_log['touched_files']:
+          _CheckFile(touched_file, dependency, justification,
+                     file_name_occurrences, None, repo_info,
+                     change_log['revision'], True)
 
   if not justification.score:
     return None

@@ -187,6 +187,71 @@ class BuildFailureAnalysisTest(wf_testcase.WaterfallTestCase):
     self.assertFalse(build_failure_analysis._IsRelated('a', 'b'))
     self.assertFalse(build_failure_analysis._IsRelated('a', 'a'))
 
+  def testCheckFilesFromdependencies(self):
+    failure_signal_json = {
+        'files': {
+        },
+        'failed_edges': [{
+            'dependencies': [
+                'src/a/b/f1.cc',
+                'd/e/a2_test.cc',
+                'b/c/f2.cc',
+                'd/e/f3.h',
+                'x/y/f4.py',
+                'f5_impl.cc'
+            ]
+        }]
+    }
+    change_log_json = {
+        'revision':
+            'rev',
+        'touched_files': [
+            {
+                'change_type': ChangeType.ADD,
+                'old_path': '/dev/null',
+                'new_path': 'a/b/f1.cc'
+            },
+            {
+                'change_type': ChangeType.ADD,
+                'old_path': '/dev/null',
+                'new_path': 'd/e/a2.cc'
+            },
+            {
+                'change_type': ChangeType.MODIFY,
+                'old_path': 'a/b/c/f2.h',
+                'new_path': 'a/b/c/f2.h'
+            },
+            {
+                'change_type': ChangeType.MODIFY,
+                'old_path': 'd/e/f3.h',
+                'new_path': 'd/e/f3.h'
+            },
+            {
+                'change_type': ChangeType.DELETE,
+                'old_path': 'x/y/f4.py',
+                'new_path': '/dev/null'
+            },
+            {
+                'change_type': ChangeType.DELETE,
+                'old_path': 'h/f5.h',
+                'new_path': '/dev/null'
+            },
+            {
+                'change_type': ChangeType.RENAME,
+                'old_path': 't/y/x.cc',
+                'new_path': 's/z/x.cc'
+            },
+        ]
+    }
+    deps_info = {}
+
+    justification = build_failure_analysis._CheckFiles(
+        FailureSignal.FromDict(failure_signal_json), change_log_json, deps_info)
+    self.assertIsNotNone(justification)
+    # The score is 2 because:
+    # CL only touches dependencies
+    self.assertEqual(2, justification['score'])
+
   def testCheckFilesAgainstSuspectedCL(self):
     failure_signal_json = {
         'files': {
