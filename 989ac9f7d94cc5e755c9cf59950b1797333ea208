@@ -1,0 +1,135 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8a6c618f_447ed2c3",
+        "filename": "appengine/flake-predictor/common/snippets.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-07-20T14:41:33Z",
+      "side": 1,
+      "message": "missing copyright header",
+      "revId": "989ac9f7d94cc5e755c9cf59950b1797333ea208",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4d71e940_1e53ba86",
+        "filename": "appengine/flake-predictor/common/snippets.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-07-20T14:41:33Z",
+      "side": 1,
+      "message": "You can move it into try-except block above instead of doing an extra cloudstorage.stat call.",
+      "range": {
+        "startLine": 23,
+        "startChar": 2,
+        "endLine": 23,
+        "endChar": 41
+      },
+      "revId": "989ac9f7d94cc5e755c9cf59950b1797333ea208",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "27464b95_69fad274",
+        "filename": "appengine/flake-predictor/common/test/snippets_test.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-07-20T14:41:33Z",
+      "side": 1,
+      "message": "Since this is only used in test test_get_json_file and the rest are using self.sample_json, I\u0027d actually just define this as a parsed dict and then use json.dumps in test_get_json_file, i.e.\n\n  SAMPLE_FILE \u003d {\n    \u0027all_tests\u0027: [\u0027test\u0027],\n    \u0027per_iteration_data\u0027: [{\n      \u0027test\u0027: [{\n        \u0027output_snippet\u0027 : \u0027[RUN] test: pass [1:2:3/4.5:WARN:m] : () [] \u003d\u0027,\n      }],\n    }],\n  }\n\n  ...\n\n  def test_get_json_file(self):\n    ...\n    f.write(json.dumps(SAMPLE_FILE))\n\nYou can then get rid of self.sample_json and just use SAMPLE_FILE everywhere when it was used before.",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 33,
+        "endChar": 3
+      },
+      "revId": "989ac9f7d94cc5e755c9cf59950b1797333ea208",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d5bb933f_c136d3df",
+        "filename": "appengine/flake-predictor/common/test/snippets_test.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-07-20T14:41:33Z",
+      "side": 1,
+      "message": "This is only used in a single test, please just inline it.",
+      "revId": "989ac9f7d94cc5e755c9cf59950b1797333ea208",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0c2e2f70_72ef317e",
+        "filename": "appengine/flake-predictor/common/test/snippets_test.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-07-20T14:41:33Z",
+      "side": 1,
+      "message": "This is used in just 3 tests out of 10 and is short enough. Probably best to inline it as well.",
+      "revId": "989ac9f7d94cc5e755c9cf59950b1797333ea208",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e9e92b22_06ba206c",
+        "filename": "appengine/flake-predictor/common/test/snippets_test.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-07-20T14:41:33Z",
+      "side": 1,
+      "message": "This should call\n\n  super(GetOutputSnippetTest, self).setUp()",
+      "revId": "989ac9f7d94cc5e755c9cf59950b1797333ea208",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "efefc413_f3038ac2",
+        "filename": "appengine/flake-predictor/common/test/snippets_test.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-07-20T14:41:33Z",
+      "side": 1,
+      "message": "This should call\n\n  super(GetOutputSnippetTest, self).tearDown()",
+      "revId": "989ac9f7d94cc5e755c9cf59950b1797333ea208",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
