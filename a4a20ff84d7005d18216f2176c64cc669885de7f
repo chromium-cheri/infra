@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c9965028_9e11a650",
+        "filename": "recipes/recipes/goma_hello_world.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1107806
+      },
+      "writtenOn": "2017-07-20T04:42:15Z",
+      "side": 1,
+      "message": "Just comment on this, and you might not need actions.\nI am not sure how apt packages are updated in swarming build bots but if there is possibility packages are updated automatically, there could be a possibility that system gcc is not registered in goma backend.  system gcc is manually white-listed.",
+      "revId": "a4a20ff84d7005d18216f2176c64cc669885de7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
