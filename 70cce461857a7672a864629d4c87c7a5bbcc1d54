@@ -42,6 +42,30 @@
     },
     {
       "key": {
+        "uuid": "4eb02ec9_a3104451",
+        "filename": "appengine/findit/waterfall/flake/send_notification_for_flake_culprit_pipeline.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-07-20T22:31:50Z",
+      "side": 1,
+      "message": "No, it\u0027s in a followup CL that will be sent out very soon :)",
+      "parentUuid": "0639c3f7_610f881e",
+      "range": {
+        "startLine": 20,
+        "startChar": 50,
+        "endLine": 20,
+        "endChar": 63
+      },
+      "revId": "70cce461857a7672a864629d4c87c7a5bbcc1d54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7ebd091d_284c5b69",
         "filename": "appengine/findit/waterfall/flake/send_notification_for_flake_culprit_pipeline.py",
         "patchSetId": 4
@@ -65,6 +89,30 @@
     },
     {
       "key": {
+        "uuid": "586c63eb_032ef960",
+        "filename": "appengine/findit/waterfall/flake/send_notification_for_flake_culprit_pipeline.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-07-20T22:31:50Z",
+      "side": 1,
+      "message": "good call :)",
+      "parentUuid": "7ebd091d_284c5b69",
+      "range": {
+        "startLine": 24,
+        "startChar": 38,
+        "endLine": 24,
+        "endChar": 45
+      },
+      "revId": "70cce461857a7672a864629d4c87c7a5bbcc1d54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e9c6bcb2_69b831af",
         "filename": "appengine/findit/waterfall/flake/send_notification_for_flake_culprit_pipeline.py",
         "patchSetId": 4
@@ -82,6 +130,24 @@
     },
     {
       "key": {
+        "uuid": "84d80ac9_e093f528",
+        "filename": "appengine/findit/waterfall/flake/send_notification_for_flake_culprit_pipeline.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-07-20T22:31:50Z",
+      "side": 1,
+      "message": "That\u0027s correct, worst case is if it\u0027s not then this will simply return False.",
+      "parentUuid": "e9c6bcb2_69b831af",
+      "revId": "70cce461857a7672a864629d4c87c7a5bbcc1d54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "62fcb21d_7f89f668",
         "filename": "appengine/findit/waterfall/flake/send_notification_for_flake_culprit_pipeline.py",
         "patchSetId": 4
@@ -93,6 +159,24 @@
       "writtenOn": "2017-07-20T18:22:49Z",
       "side": 1,
       "message": "Question: is this ready?",
+      "revId": "70cce461857a7672a864629d4c87c7a5bbcc1d54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "af380621_61b027cd",
+        "filename": "appengine/findit/waterfall/flake/send_notification_for_flake_culprit_pipeline.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-07-20T22:31:50Z",
+      "side": 1,
+      "message": "This would need to be updated in config before deploying a new version. Without it, this will always return False (None will never be \u003e any number)",
+      "parentUuid": "62fcb21d_7f89f668",
       "revId": "70cce461857a7672a864629d4c87c7a5bbcc1d54",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true

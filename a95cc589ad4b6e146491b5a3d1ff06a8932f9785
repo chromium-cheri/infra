@@ -22,6 +22,30 @@
       "revId": "a95cc589ad4b6e146491b5a3d1ff06a8932f9785",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8dbc084f_522f24d0",
+        "filename": "appengine/findit/model/test/base_suspected_cl_test.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-07-20T22:31:50Z",
+      "side": 1,
+      "message": "Indeed, I think this is correct though. As it turns out unittest isn\u0027t needed anymore so I\u0027ll get rid of it.",
+      "parentUuid": "337de4b6_361c7d2e",
+      "range": {
+        "startLine": 5,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 15
+      },
+      "revId": "a95cc589ad4b6e146491b5a3d1ff06a8932f9785",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
