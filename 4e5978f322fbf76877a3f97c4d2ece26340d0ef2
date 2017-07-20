@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "776ae2a4_54d83abf",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/logdiff.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2017-07-20T20:37:16Z",
+      "side": 1,
+      "message": "Other engineers who need to read this later (me, for instance ;) would benefit from a comment about why this block of code exists. How is the merged result different from the input diffs?\n\nAlso, if this block was in its own func, it would be much easier to unit test.",
+      "revId": "4e5978f322fbf76877a3f97c4d2ece26340d0ef2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
