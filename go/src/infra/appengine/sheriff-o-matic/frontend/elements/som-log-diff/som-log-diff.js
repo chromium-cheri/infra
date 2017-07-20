@@ -79,6 +79,10 @@
       return '- ' + payload;
     },
 
+    _computeCommon: function(payload) {
+      return '  ' + payload;
+    },
+
     computeURL: function(key) {
       return "/api/v1/logdiff/" + key;
     },
