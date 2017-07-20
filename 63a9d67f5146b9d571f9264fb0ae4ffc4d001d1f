@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "b4da5f54_ecab99ca",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/elements/som-log-diff/som-log-diff.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2017-07-20T17:51:35Z",
+      "side": 1,
+      "message": "For example, here you could do + [[item.Payload]], so you wouldn\u0027t need the compute function.",
+      "range": {
+        "startLine": 39,
+        "startChar": 25,
+        "endLine": 39,
+        "endChar": 54
+      },
+      "revId": "63a9d67f5146b9d571f9264fb0ae4ffc4d001d1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "195a32ce_f7f2be9c",
         "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/elements/som-log-diff/som-log-diff.js",
         "patchSetId": 2
@@ -36,6 +59,30 @@
       "writtenOn": "2017-07-20T17:49:14Z",
       "side": 1,
       "message": "It\u0027s to indent the first line so that it lines up with the rest.",
+      "parentUuid": "195a32ce_f7f2be9c",
+      "range": {
+        "startLine": 83,
+        "startChar": 13,
+        "endLine": 83,
+        "endChar": 17
+      },
+      "revId": "63a9d67f5146b9d571f9264fb0ae4ffc4d001d1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3b6f1502_4488551e",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/elements/som-log-diff/som-log-diff.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2017-07-20T17:51:35Z",
+      "side": 1,
+      "message": "Oh, I see! If you want, instead of using compute functions to prepend -, +, or blank to your strings, you could directly just include those parts in the tag body. I think that would be a bit more simple.",
       "parentUuid": "195a32ce_f7f2be9c",
       "range": {
         "startLine": 83,
