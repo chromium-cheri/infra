@@ -33,13 +33,13 @@
 
     <template is="dom-repeat" items="[[_diffLines]]">
       <template is="dom-if" if="[[isCommon(item.Delta)]]">
-        <p class="common">[[item.Payload]]</p>
+        <pre class="common">[[_computeCommon(item.Payload)]]</pre>
       </template>
       <template is="dom-if" if="[[isAdd(item.Delta)]]">
-        <p class="add">[[_computeAdd(item.Payload)]]</p>
+        <pre class="add">[[_computeAdd(item.Payload)]]</pre>
       </template>
       <template is="dom-if" if="[[isDel(item.Delta)]]">
-        <p class="del">[[_computeDel(item.Payload)]]</p>
+        <pre class="del">[[_computeDel(item.Payload)]]</pre>
       </template>
     </template>
   </template>
