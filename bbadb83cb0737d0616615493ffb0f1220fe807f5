@@ -25,6 +25,29 @@
     },
     {
       "key": {
+        "uuid": "d01f4f25_d0afcdee",
+        "filename": "go/src/infra/appengine/dashboard/frontend/elements/status-table.html",
+        "patchSetId": 3
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2017-07-20T18:45:49Z",
+      "side": 1,
+      "message": "Rename this to something like _updateDates perhaps? Since it\u0027s not really a compute function.",
+      "range": {
+        "startLine": 111,
+        "startChar": 12,
+        "endLine": 111,
+        "endChar": 24
+      },
+      "revId": "bbadb83cb0737d0616615493ffb0f1220fe807f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "682066b4_4cb00479",
         "filename": "go/src/infra/appengine/dashboard/frontend/elements/status-table.html",
         "patchSetId": 3
