@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "195a32ce_f7f2be9c",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/elements/som-log-diff/som-log-diff.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2017-07-20T17:46:35Z",
+      "side": 1,
+      "message": "What are these spaces for?",
+      "range": {
+        "startLine": 83,
+        "startChar": 13,
+        "endLine": 83,
+        "endChar": 17
+      },
+      "revId": "63a9d67f5146b9d571f9264fb0ae4ffc4d001d1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
