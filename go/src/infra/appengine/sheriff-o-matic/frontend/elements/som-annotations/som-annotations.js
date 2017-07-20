@@ -35,12 +35,7 @@
         },
       },
       _bugErrorMessage: String,
-      _fileBugInput: {
-        type: Object,
-        value: function() {
-          return this.$.bug;
-        },
-      },
+      _fileBugInput: Object,
       collapseByDefault: Boolean,
       _commentInFlight: Boolean,
       _commentsErrorMessage: String,
@@ -54,12 +49,7 @@
         type: Boolean,
         computed: '_computeCommentsHidden(_commentsModelAnnotation)',
       },
-      _commentTextInput: {
-        type: Object,
-        value: function() {
-          return this.$.commentText;
-        }
-      },
+      _commentTextInput: Object,
       _defaultSnoozeTime: {
         type: Number,
         computed: '_computeDefaultSnoozeTime(tree.name)',
@@ -84,12 +74,7 @@
       _snoozeErrorMessage: String,
       _snoozeModel: Object,
       _snoozeCallback: Function,
-      _snoozeTimeInput: {
-        type: Object,
-        value: function() {
-          return this.$.snoozeTime;
-        }
-      },
+      _snoozeTimeInput: Object,
       tree: {
         type: Object,
         value: function() {
@@ -102,6 +87,10 @@
     },
 
     ready: function() {
+      this._fileBugInput = this.$.bug;
+      this._commentTextInput = this.$.commentText;
+      this._snoozeTimeInput = this.$.snoozeTime;
+
       this.fetchAnnotations();
     },
 

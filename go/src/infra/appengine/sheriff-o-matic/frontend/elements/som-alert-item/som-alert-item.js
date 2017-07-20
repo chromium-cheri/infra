@@ -104,13 +104,12 @@
       },
       _startTime:
           {type: String, computed: '_formatTimestamp(alert.start_time)'},
-      _groupNameInput: {
-        type: Object,
-        value: function() {
-          return this.$.groupName;
-        }
-      },
+      _groupNameInput: Object,
       collapseByDefault: Boolean,
+    },
+
+    ready() {
+      this._groupNameInput = this.$.groupName;
     },
 
     _alertChecked(isChecked) {
