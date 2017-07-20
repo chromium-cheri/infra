@@ -582,6 +582,24 @@
     },
     {
       "key": {
+        "uuid": "58945892_f5009bda",
+        "filename": "appengine/flake-predictor/common/snippets.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1225419
+      },
+      "writtenOn": "2017-07-20T14:11:46Z",
+      "side": 1,
+      "message": "Okay I will be deleting it then (along with corresponding tests)!",
+      "parentUuid": "f1fbec95_2a319bb8",
+      "revId": "1d6098b0474a49610ae3f9ec3d23a7ff33d06895",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ee6192a3_b1f539ba",
         "filename": "appengine/flake-predictor/main.py",
         "patchSetId": 4
