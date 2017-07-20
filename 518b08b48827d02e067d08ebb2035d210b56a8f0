@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5cf499d9_d74df225",
+        "filename": "go/src/infra/appengine/dashboard/frontend/elements/chopsdash-app.html",
+        "patchSetId": 5
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2017-07-20T21:57:43Z",
+      "side": 1,
+      "message": "Heads-up: I think we\u0027re going to try to refactor and make cross-project shared elements for some of these things like \u003ctree-status\u003e that appear in multiple ChOps apps. I\u0027ll share a draft design doc about it with you next week.",
+      "revId": "518b08b48827d02e067d08ebb2035d210b56a8f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "891c0523_b36cfcd6",
+        "filename": "go/src/infra/appengine/dashboard/frontend/elements/chopsdash-app.html",
+        "patchSetId": 5
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2017-07-20T21:57:43Z",
+      "side": 1,
+      "message": "ChOpsDashApp?",
+      "range": {
+        "startLine": 80,
+        "startChar": 10,
+        "endLine": 80,
+        "endChar": 22
+      },
+      "revId": "518b08b48827d02e067d08ebb2035d210b56a8f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f2c36d2f_01065a0c",
+        "filename": "go/src/infra/appengine/dashboard/frontend/elements/chopsdash-app.html",
+        "patchSetId": 5
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2017-07-20T21:57:43Z",
+      "side": 1,
+      "message": "separate from above w/ newline? or bunch the others together too so it\u0027s consistent.",
+      "revId": "518b08b48827d02e067d08ebb2035d210b56a8f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6e3a761c_fa0029d7",
+        "filename": "go/src/infra/appengine/dashboard/frontend/elements/status-table.html",
+        "patchSetId": 5
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2017-07-20T21:57:43Z",
+      "side": 1,
+      "message": "[[latestDateTs]] (unless you want table-footer to be able to change status-table\u0027s latestDateTs property, which seems unlikely)",
+      "range": {
+        "startLine": 74,
+        "startChar": 41,
+        "endLine": 74,
+        "endChar": 57
+      },
+      "revId": "518b08b48827d02e067d08ebb2035d210b56a8f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
