@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "912938ae_9fb94b13",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/elements/som-alert-behavior.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1108834
+      },
+      "writtenOn": "2017-07-20T00:20:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "267231e4_910835d5",
+      "range": {
+        "startLine": 2,
+        "startChar": 4,
+        "endLine": 2,
+        "endChar": 17
+      },
+      "revId": "34a44e48a9887d044f72949ef1afaf8fa9a054a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7c23c7b7_1b70814c",
         "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/elements/som-alert-view/som-alert-view.html",
         "patchSetId": 2
@@ -42,6 +66,24 @@
     },
     {
       "key": {
+        "uuid": "cd42981e_d88c6abe",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/elements/som-alert-view/som-alert-view.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1108834
+      },
+      "writtenOn": "2017-07-20T00:20:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7c23c7b7_1b70814c",
+      "revId": "34a44e48a9887d044f72949ef1afaf8fa9a054a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "039d0f47_434e6a18",
         "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/elements/som-alert-view/som-alert-view.html",
         "patchSetId": 2
@@ -56,6 +98,24 @@
       "revId": "34a44e48a9887d044f72949ef1afaf8fa9a054a3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ce77c371_7903cb97",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/elements/som-alert-view/som-alert-view.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1108834
+      },
+      "writtenOn": "2017-07-20T00:20:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "039d0f47_434e6a18",
+      "revId": "34a44e48a9887d044f72949ef1afaf8fa9a054a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
