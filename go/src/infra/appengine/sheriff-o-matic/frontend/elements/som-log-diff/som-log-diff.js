@@ -37,6 +37,10 @@
         type: String,
         computed: '_computeURL(key)',
       },
+      _open: {
+        type: Array,
+        computed: '_initializeCollapse(_diffLines)',
+      },
     },
 
     _computeMaster: function(key) {
@@ -67,12 +71,29 @@
       return delta === 0;
     },
 
-    _isAdd: function (delta) {
+    _isAdd: function(delta) {
       return delta === 2;
     },
 
     _computeURL: function(key) {
       return "/api/v1/logdiff/" + key;
+    },
+
+    _defaultOpen: function(payload) {
+      let lines = payload.split('\n');
+      return lines.length < 10;
+    },
+
+    _changeStatus: function(index) {
+      this._open[index] = !this._open[index];
+    },
+
+    _initializeCollapse(diffLines) {
+      var ret = [];
+      for (let i = 0; i < diffLines.length; i++) {
+        ret.push(false);
+      }
+      return ret;
     },
   });
 })();
