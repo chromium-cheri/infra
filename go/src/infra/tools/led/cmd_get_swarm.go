@@ -113,24 +113,26 @@ func GetFromSwarmingTask(ctx context.Context, authOpts auth.Options, host, taskI
 			return err
 		}
 		if len(rslt.BotDimensions) == 0 {
-			logging.Warningf(ctx, "could not pin bot ID, task is %q", rslt.State)
-		} else {
-			didIt := false
-			for _, d := range rslt.BotDimensions {
-				if d.Key == "id" {
-					pool := jd.U.Dimensions["pool"]
-					jd.U.Dimensions = map[string]string{
-						"id":   d.Value[0],
-						"pool": pool,
-					}
-					logging.Infof(ctx, "pinning swarming bot: done: %q", d.Value[0])
-					didIt = true
-					break
+			return errors.Reason("could not pin bot ID, task is %q", rslt.State).Err()
+		}
+
+		didIt := false
+		for _, d := range rslt.BotDimensions {
+			if d.Key == "id" {
+				pool, hadPool := jd.U.Dimensions["pool"]
+				jd.U.Dimensions = map[string]string{
+					"id": d.Value[0],
 				}
+				if hadPool {
+					jd.U.Dimensions["pool"] = pool
+				}
+				logging.Infof(ctx, "pinning swarming bot: done: %q", d.Value[0])
+				didIt = true
+				break
 			}
-			if !didIt {
-				logging.Warningf(ctx, "could not pin bot ID (bot ID not found)")
-			}
+		}
+		if !didIt {
+			return errors.New("could not pin bot ID (bot ID not found)")
 		}
 	}
 

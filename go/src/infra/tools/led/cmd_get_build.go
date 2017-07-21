@@ -57,7 +57,7 @@ type cmdGetBuild struct {
 	buildID    int64
 }
 
-func (c *cmdGetBuild) validateFlags(ctx context.Context, args []string) (authOpts auth.Options, bucket, builder string, err error) {
+func (c *cmdGetBuild) validateFlags(ctx context.Context, args []string) (authOpts auth.Options, err error) {
 	if len(args) != 1 {
 		err = errors.Reason("unexpected positional arguments: %q", args).Err()
 		return
@@ -72,11 +72,10 @@ func (c *cmdGetBuild) validateFlags(ctx context.Context, args []string) (authOpt
 		return
 	}
 
-	authOpts, err = c.authFlags.Options()
-	return
+	return c.authFlags.Options()
 }
 
-func (c *cmdGetBuild) grabBuildDefinition(ctx context.Context, bucket, builder string, authOpts auth.Options) error {
+func (c *cmdGetBuild) grabBuildDefinition(ctx context.Context, authOpts auth.Options) error {
 	logging.Infof(ctx, "getting build definition")
 	authenticator := auth.NewAuthenticator(ctx, auth.SilentLogin, authOpts)
 	authClient, err := authenticator.Client()
@@ -84,6 +83,9 @@ func (c *cmdGetBuild) grabBuildDefinition(ctx context.Context, bucket, builder s
 		return err
 	}
 	bbucket, err := buildbucket.New(authClient)
+	if err != nil {
+		return err
+	}
 	bbucket.BasePath = fmt.Sprintf("https://%s/api/buildbucket/v1/", c.bbHost)
 
 	answer, err := bbucket.Get(c.buildID).Do()
@@ -95,11 +97,14 @@ func (c *cmdGetBuild) grabBuildDefinition(ctx context.Context, bucket, builder s
 	swarmingTaskID := ""
 	swarmingHostname := ""
 	for _, t := range answer.Build.Tags {
-		if strings.HasPrefix(t, "swarming_task_id:") {
-			toks := strings.SplitN(t, ":", 2)
+		toks := strings.SplitN(t, ":", 2)
+		if len(toks) != 2 {
+			continue
+		}
+		switch toks[0] {
+		case "swarming_task_id":
 			swarmingTaskID = toks[1]
-		} else if strings.HasPrefix(t, "swarming_hostname:") {
-			toks := strings.SplitN(t, ":", 2)
+		case "swarming_hostname":
 			swarmingHostname = toks[1]
 		}
 		if swarmingTaskID != "" && swarmingHostname != "" {
@@ -119,14 +124,14 @@ func (c *cmdGetBuild) grabBuildDefinition(ctx context.Context, bucket, builder s
 
 func (c *cmdGetBuild) Run(a subcommands.Application, args []string, env subcommands.Env) int {
 	ctx := c.logCfg.Set(cli.GetContext(a, c, env))
-	authOpts, bucket, builder, err := c.validateFlags(ctx, args)
+	authOpts, err := c.validateFlags(ctx, args)
 	if err != nil {
 		logging.Errorf(ctx, "bad arguments: %s\n\n", err)
 		c.GetFlags().Usage()
 		return 1
 	}
 
-	if err := c.grabBuildDefinition(ctx, bucket, builder, authOpts); err != nil {
+	if err := c.grabBuildDefinition(ctx, authOpts); err != nil {
 		errors.Log(ctx, err)
 		return 1
 	}
