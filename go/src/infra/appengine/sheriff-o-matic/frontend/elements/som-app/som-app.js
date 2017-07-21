@@ -3,6 +3,7 @@
 
   Polymer({
     is: 'som-app',
+    behaviors: [TimeBehavior],
     properties: {
       alertsTimes: Object,
       _editedTestName: {
@@ -231,6 +232,15 @@
 
     _computeShowTreeStatus: function(selectedPage) {
       return selectedPage == 'treeStatus';
+    },
+
+    _toggleDrawer: function() {
+      let drawerLayout = this.$.drawerLayout;
+      if (drawerLayout.forceNarrow || !drawerLayout.narrow) {
+        drawerLayout.forceNarrow = !drawerLayout.forceNarrow;
+      } else {
+        drawerLayout.drawer.toggle();
+      }
     },
   });
 })();
