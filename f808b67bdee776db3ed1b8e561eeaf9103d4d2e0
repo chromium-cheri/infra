@@ -1,0 +1,107 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b67b424e_928f4e70",
+        "filename": "appengine/findit/handlers/step_by_step_comparison.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-07-21T00:50:48Z",
+      "side": 1,
+      "message": "How about renaming it to _GetStepNames?",
+      "revId": "f808b67bdee776db3ed1b8e561eeaf9103d4d2e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4a505101_49eb8b6c",
+        "filename": "appengine/findit/handlers/step_by_step_comparison.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-07-21T00:50:48Z",
+      "side": 1,
+      "message": "should we try to catch ValueError here?",
+      "revId": "f808b67bdee776db3ed1b8e561eeaf9103d4d2e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b5e4ecb3_444d980b",
+        "filename": "appengine/findit/handlers/step_by_step_comparison.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-07-21T00:50:48Z",
+      "side": 1,
+      "message": "How about sending self.left_steps.pop(0), self.right_steps.pop(0) or None to _MoveTopsToResult?",
+      "range": {
+        "startLine": 77,
+        "startChar": 31,
+        "endLine": 77,
+        "endChar": 64
+      },
+      "revId": "f808b67bdee776db3ed1b8e561eeaf9103d4d2e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1fa07fe9_a33d77a1",
+        "filename": "appengine/findit/handlers/step_by_step_comparison.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-07-21T00:50:48Z",
+      "side": 1,
+      "message": "Since you\u0027re checking their existence, you don\u0027t really need a default value here.",
+      "range": {
+        "startLine": 165,
+        "startChar": 0,
+        "endLine": 166,
+        "endChar": 49
+      },
+      "revId": "f808b67bdee776db3ed1b8e561eeaf9103d4d2e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6c4662a4_bf497017",
+        "filename": "appengine/findit/handlers/step_by_step_comparison.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-07-21T00:50:48Z",
+      "side": 1,
+      "message": "How about swarmbucket_try_job and buildbot_try_job instead of try_job_a and try_job_b?",
+      "range": {
+        "startLine": 169,
+        "startChar": 16,
+        "endLine": 169,
+        "endChar": 39
+      },
+      "revId": "f808b67bdee776db3ed1b8e561eeaf9103d4d2e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
