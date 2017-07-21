@@ -16,6 +16,24 @@
       "revId": "f8d42cd75092b0fa6bc3134f085b0744e6f27cec",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4758af33_5ce4b91d",
+        "filename": "go/src/infra/appengine/dashboard/frontend/elements/chopsdash-app.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1167775
+      },
+      "writtenOn": "2017-07-21T22:18:07Z",
+      "side": 1,
+      "message": "yes, right now it should be empty because there are no services that have an SLA, so in line 53, [[services.length]] is false.",
+      "parentUuid": "35255d6e_d4391321",
+      "revId": "f8d42cd75092b0fa6bc3134f085b0744e6f27cec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
