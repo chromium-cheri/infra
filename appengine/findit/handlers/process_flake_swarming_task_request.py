@@ -27,4 +27,4 @@ class ProcessFlakeSwarmingTaskRequest(BaseHandler):
         test_name,
         iterations_to_rerun,
         user_email,
-        queue_name=constants.WATERFALL_FLAKE_SWARMING_TASK_REQUEST_QUEUE)
+        queue_name=constants.WATERFALL_FLAKE_ANALYSIS_REQUEST_QUEUE)
