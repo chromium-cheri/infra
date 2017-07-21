@@ -22,6 +22,30 @@
       "revId": "1096352e420beb110c6706c52fdd4b0733c73562",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "74bb1174_a87015aa",
+        "filename": "go/src/infra/tools/led/job.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2017-07-21T00:59:59Z",
+      "side": 0,
+      "message": "yep. it\u0027s much easier to think about this way; none of these tags should affect the task itself, and they all have the potential to cause the task to end up on someone\u0027s searches that it shouldn\u0027t.",
+      "parentUuid": "25ff8dad_0e237af6",
+      "range": {
+        "startLine": 79,
+        "startChar": 5,
+        "endLine": 84,
+        "endChar": 24
+      },
+      "revId": "1096352e420beb110c6706c52fdd4b0733c73562",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
