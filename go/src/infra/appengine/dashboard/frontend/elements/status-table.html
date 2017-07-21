@@ -62,11 +62,8 @@
           </tr>
           <template is="dom-repeat" items="[[services]]">
             <tr>
-              <td>[[item.name]]</td>
-              <td colspan="7">
-                <service-row incidents="[[item.incidents]]"
-                  dates="[[dates]]"></service-row>
-              </td>
+              <service-row service="[[item]]"
+                           dates="[[dates]]"></service-row>
             </tr>
           </template>
           <tr class="footer">

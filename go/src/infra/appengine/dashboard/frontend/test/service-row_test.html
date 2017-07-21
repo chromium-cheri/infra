@@ -22,9 +22,9 @@
       for (let i = 6; i >= 0; i--) {
         let date = new Date(lastDate);
         date.setDate(lastDate.getDate() - i);
-        element.dates.push(date);
+        element.push('dates', date);
       }
-      element.incidents = [
+      let incidents = [
         {
           severity: 'RED',
           start_time: '1496693923',
@@ -36,20 +36,27 @@
         },{
           severity: 'YELLOW',
           start_time: '1497793923',
-          end_time: '1497783570',
+          open: 'true',
         },
       ];
+      element.service = {name: 'Swarming', incidents: incidents};
+
+
+
+
     });
 
     test('test properties are passed', function(done) {
       flush(function() {
         let row = element.shadowRoot.querySelector('span');
-        assert.equal(row.querySelectorAll('incident-icon').length, 3);
+        assert.equal(row.querySelectorAll('incident-icon').length, 2);
         row.querySelectorAll(
             'incident-icon').forEach((incidentIcon, index) => {
-              assert.equal(incidentIcon.incident, element.incidents[index]);
+              assert.equal(incidentIcon.incident, element.previousIncidents[index]);
               assert.equal(incidentIcon.dates, element.dates);
-            });
+        });
+        assert.equal(element.currentIncidentLevels.length, 1);
+        assert.equal(element.currentIncidentLevels[0], 'yellow');
         done();
       });
     });

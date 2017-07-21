@@ -3,11 +3,14 @@
 
 <dom-module id="service-row">
   <template>
-    <span>
-      <template is="dom-repeat" items="{{incidents}}">
-        <incident-icon incident="[[item]]" dates="[[dates]]"></incident-icon>
-      </template>
-    </span>
+    <td>[[service.name]]</td>
+    <td colspan="7">
+      <span>
+        <template is="dom-repeat" items="[[previousIncidents]]">
+          <incident-icon incident="[[item]]" dates="[[dates]]"></incident-icon>
+        </template>
+      </span>
+    </td>
   </template>
   <script>
     'use strict';
@@ -18,7 +21,16 @@
       static get properties() {
         return {
           // Array of ChopsIncident objects.
-          incidents: {
+          service: {
+            type: Object,
+            value: {name: 'default', incidents: []},
+            observer: '_computeIncidents',
+          },
+          currentIncidentLevels: {
+            type: Array,
+            value: () => { return []; },
+          },
+          previousIncidents: {
             type: Array,
             value: () => { return []; },
           },
@@ -28,6 +40,18 @@
             value: [],
           },
         }
+      }
+      _computeIncidents() {
+        this.splice('previousIncidents', 0, this.previousIncidents.length);
+        this.splice('currentIncidentLevels', 0, this.currentIncidentLevels.length);
+        this.service['incidents'].forEach(incident => {
+          if (incident['open']) {
+            this.push('currentIncidentLevels', incident.severity.toLowerCase());
+          } else {
+            this.push('previousIncidents', incident);
+          }
+        });
+        if (!this.currentIncidentLevels.length) { this.push('currentIncidentLevels', 'green'); }
       }
     }
     customElements.define(ServiceRow.is, ServiceRow);

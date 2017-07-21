@@ -79,7 +79,7 @@
         });
         element.dates.reverse().forEach((date, i) => {
           let ts = new Date(baseDateTs);
-          assert.equal(ts.setDate(ts.getDate() -i), date.getTime());
+          assert.equal(ts.setDate(ts.getDate() -i+1), date.getTime());
         });
         done();
       });
