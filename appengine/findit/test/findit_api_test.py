@@ -26,6 +26,7 @@ from waterfall import build_util
 from waterfall import suspected_cl_util
 from waterfall import waterfall_config
 from waterfall.flake import step_mapper
+from waterfall.flake import triggering_sources
 
 
 class FinditApiTest(testing.EndpointsTestCase):
@@ -1378,7 +1379,8 @@ class FinditApiTest(testing.EndpointsTestCase):
     self.assertEqual({
         'completed': False,
         'task_id': task_id,
-        'timeout_seconds': str(timeout_seconds)
+        'timeout_seconds': str(timeout_seconds),
+        'triggering_source': str(triggering_sources.FINDIT_PIPELINE)
     }, response.json_body)
 
   @mock.patch.object(step_mapper, 'FindMatchingWaterfallStep')
@@ -1430,7 +1432,8 @@ class FinditApiTest(testing.EndpointsTestCase):
         'total_reruns': str(total_reruns),
         'pass_count': str(passes),
         'fail_count': str(failures),
-        'timeout_seconds': str(timeout_seconds)
+        'timeout_seconds': str(timeout_seconds),
+        'triggering_source': str(triggering_sources.FINDIT_PIPELINE),
     }, response.json_body)
 
   @mock.patch.object(step_mapper, 'FindMatchingWaterfallStep')
@@ -1479,7 +1482,8 @@ class FinditApiTest(testing.EndpointsTestCase):
         'task_id': task_id,
         'completed': False,
         'error': True,
-        'timeout_seconds': str(timeout_seconds)
+        'timeout_seconds': str(timeout_seconds),
+        'triggering_source': str(triggering_sources.FINDIT_PIPELINE),
     }, response.json_body)
 
   @mock.patch.object(step_mapper, 'FindMatchingWaterfallStep')
@@ -1513,6 +1517,7 @@ class FinditApiTest(testing.EndpointsTestCase):
         'step_name': step_name,
         'test_name': test_name,
         'total_reruns': total_reruns,
+        'triggering_source': str(triggering_sources.FINDIT_API)
     }
 
     response = self.call_api('TriggerFlakeSwarmingTask', body=flake_request)

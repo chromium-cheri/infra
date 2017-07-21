@@ -177,6 +177,8 @@ class _FlakeSwarmingTaskResponse(messages.Message):
   timeout_seconds = messages.IntegerField(8, required=False)
   # Whether or not the requested swarming task is supported/can be performed.
   supported = messages.BooleanField(9, required=False)
+  # The original triggering source of the task.
+  triggering_source = messages.IntegerField(10, required=False)
 
 
 @Cached(
@@ -216,7 +218,7 @@ def _AsyncProcessFlakeSwarmingTaskRequest(master_name, builder_name,
       url=constants.WATERFALL_PROCESS_FLAKE_SWARMING_TASK_REQUEST_URL,
       payload=payload,
       target=target,
-      queue_name=constants.WATERFALL_FLAKE_SWARMING_TASK_REQUEST_QUEUE)
+      queue_name=constants.WATERFALL_FLAKE_ANALYSIS_REQUEST_QUEUE)
 
 
 # Create a Cloud Endpoints API.
@@ -772,7 +774,8 @@ class FindItApi(remote.Service):
             total_reruns=task.tries,
             pass_count=task.successes,
             fail_count=task.tries - task.successes,
-            timeout_seconds=task.timeout_seconds)
+            timeout_seconds=task.timeout_seconds,
+            triggering_source=task.triggering_source)
       elif error:
         # In case there's an error, do not rerun the swarming task to allow for
         # investigation.
@@ -780,13 +783,15 @@ class FindItApi(remote.Service):
             task_id=task.task_id,
             completed=False,
             error=True,
-            timeout_seconds=task.timeout_seconds)
+            timeout_seconds=task.timeout_seconds,
+            triggering_source=task.triggering_source)
       else:
         if task.task_id is not None:  # The task is in progress.
           return _FlakeSwarmingTaskResponse(
               completed=False,
               task_id=task.task_id,
-              timeout_seconds=task.timeout_seconds)
+              timeout_seconds=task.timeout_seconds,
+              triggering_source=task.triggering_source)
         else:  # The task is still pending.
           return _FlakeSwarmingTaskResponse(queued=task.queued)
     else:
