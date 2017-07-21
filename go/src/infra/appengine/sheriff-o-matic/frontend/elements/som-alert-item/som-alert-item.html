@@ -1,7 +1,6 @@
 <link rel="import" href="../../bower_components/polymer/polymer.html">
 
 <link rel="import" href="../../bower_components/iron-collapse/iron-collapse.html">
-<link rel="import" href="../../bower_components/iron-flex-layout/iron-flex-layout-classes.html">
 <link rel="import" href="../../bower_components/iron-icons/editor-icons.html">
 <link rel="import" href="../../bower_components/iron-icons/iron-icons.html">
 
@@ -20,7 +19,6 @@
 <dom-module id="som-alert-item">
   <template>
     <style include="som-input-styles"></style>
-    <style include="iron-flex iron-flex-alignment"></style>
     <style>
       paper-input {
         display: inline-block;
@@ -175,7 +173,7 @@
               class="no-toggle"
               checked="{{checked::change}}"
               title="Select alerts to apply annotation changes to multiple alerts at once." />
-            <span id="resolvedTitle" hidden="[[!alert.resolved]]">Resolved:&nbsp;</span>
+            <span id="resolvedTitle" hidden$="[[!alert.resolved]]">Resolved:&nbsp;</span>
             <template is="dom-if" if="[[_hasUngroup]]">
               <iron-a11y-keys target="[[_groupNameInput]]" keys="enter" on-keys-pressed="_updateGroupName"></iron-a11y-keys>
               Group:
@@ -184,7 +182,7 @@
               ([[alert.alerts.length]] alerts)
             </template>
             <template is="dom-if" if="[[!_hasUngroup]]">
-              <span id="snoozeTitle" hidden="[[!annotation.snoozed]]">Snoozed ([[_snoozeTimeLeft]]): </span>
+              <span id="snoozeTitle" hidden$="[[!annotation.snoozed]]">Snoozed ([[_snoozeTimeLeft]]): </span>
               <span id="alertTitle">[[alert.title]]</span>
             </template>
             <div id="handleLink" hidden$="[[!_helpLinkForAlert(alert)]]">
@@ -202,8 +200,8 @@
             </template>
           </div>
         </div>
-        <div class="horizontal layout end">
-          <span id="expand-tip" class="layout end">
+        <div>
+          <span id="expand-tip">
             Click to expand
           </span>
           <div class="alert-times">
@@ -211,9 +209,9 @@
           </div>
         </div>
       </div>
-      <div id="collapse" hidden$="[[_isCollapsed]]" class="alert-expanded layout horizontal wrap">
-        <div class="alert-controls layout horizontal center flex-child">
-          <div class="layout vertical alert-controls-links">
+      <div id="collapse" hidden$="[[_isCollapsed]]" class="alert-expanded">
+        <div class="alert-controls">
+          <div class="alert-controls-links">
             <a href$="[[treeName]]/examine/[[alert.key]]"
               hidden$="[[examining]]">Examine</a>
             <a href$="[[treeName]]" hidden$="[[!examining]]">[[treeName]]</a>
@@ -228,38 +226,48 @@
               <iron-icon class="file-bug-icon" icon="bug-report"></iron-icon>
               Link/File Bug
             </button>
-            <button id="snooze" on-tap="_snooze" hidden$="[[annotation.snoozed]]"
-              title="Snooze this alert to temporarily move it out of view.">
-              <iron-icon class="snooze-icon" icon="alarm-off"></iron-icon>
-              Snooze
-            </button>
-            <button id="unsnooze" on-tap="_snooze" hidden$="[[!annotation.snoozed]]"
-              title="Unsnooze this alert to bring it back into view.">
-              <iron-icon class="unsnooze-icon" icon="alarm"></iron-icon>
-              Unsnooze
-            </button>
+            <template is="dom-if" if="[[!annotation.snoozed]]">
+              <button id="snooze" on-tap="_snooze"
+                title="Snooze this alert to temporarily move it out of view.">
+                <iron-icon class="snooze-icon" icon="alarm-off"></iron-icon>
+                Snooze
+              </button>
+            </template>
+            <template is="dom-if" if="[[annotation.snoozed]]">
+              <button id="unsnooze" on-tap="_snooze"
+                title="Unsnooze this alert to bring it back into view.">
+                <iron-icon class="unsnooze-icon" icon="alarm"></iron-icon>
+                Unsnooze
+              </button>
+            </template>
             <button id="group" on-tap="_group" alt="Group"
               title="Group multiple alerts together to show that they are related.">
               <iron-icon class="group-icon" icon="editor:merge-type"></iron-icon>
               Group
             </button>
-            <button id="ungroup" on-tap="_ungroup" alt="Ungroup" hidden$="[[!_hasUngroup]]"
-              title="Ungroup this group to split it up into separate alerts.">
-              <iron-icon class="ungroup-icon" icon="close"></iron-icon>
-              Ungroup
-            </button>
-            <button id="resolve" on-tap="_resolve" alt="Resolve" hidden$="[[!_hasResolve]]"
-              title="Resolving this alert will remove it from the view.">
-              <iron-icon class="ungroup-icon" icon="check"></iron-icon>
-              Resolve
-            </button>
-            <button id="unresolve" on-tap="_unresolve" alt="Unresolve" hidden$="[[!_hasUnresolve]]"
-              title="Unresolving this alert will return it to the view.">
-              Unresolve
-            </button>
+            <template is="dom-if" if="[[_hasUngroup]]">
+              <button id="ungroup" on-tap="_ungroup" alt="Ungroup"
+                title="Ungroup this group to split it up into separate alerts.">
+                <iron-icon class="ungroup-icon" icon="close"></iron-icon>
+                Ungroup
+              </button>
+            </template>
+            <template is="dom-if" if="[[_hasResolve]]">
+              <button id="resolve" on-tap="_resolve" alt="Resolve"
+                title="Resolving this alert will remove it from the view.">
+                <iron-icon class="ungroup-icon" icon="check"></iron-icon>
+                Resolve
+              </button>
+            </template>
+            <template is="dom-if" if="[[_hasUnresolve]]">
+              <button id="unresolve" on-tap="_unresolve" alt="Unresolve"
+                title="Unresolving this alert will return it to the view.">
+                Unresolve
+              </button>
+            </template>
           </div>
         </div>
-        <div class="alert-info flex">
+        <div class="alert-info">
           <iron-collapse id="alertCollapse" hidden$="[[!_haveSubAlerts(alert)]]" opened>
             <paper-radio-group class="sub-alert-list" on-tap="_expandAlertCollapse" attr-for-selected="value" selected="{{selectedAlert}}">
               <paper-radio-button value="">
