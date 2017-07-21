@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "16599915_59c3c890",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/elements/som-log-diff/som-log-diff.html",
+        "patchSetId": 4
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2017-07-21T23:38:12Z",
+      "side": 1,
+      "message": "Add cursor: pointer; to this, so users notice this is clickable.",
+      "range": {
+        "startLine": 27,
+        "startChar": 6,
+        "endLine": 27,
+        "endChar": 24
+      },
+      "revId": "3cf01518cd521e18da0190903c82b43b2f1b284b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6ea26c12_83defb3f",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/elements/som-log-diff/som-log-diff.html",
+        "patchSetId": 4
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2017-07-21T23:38:12Z",
+      "side": 1,
+      "message": "Nit: Trailing space",
+      "range": {
+        "startLine": 29,
+        "startChar": 24,
+        "endLine": 29,
+        "endChar": 25
+      },
+      "revId": "3cf01518cd521e18da0190903c82b43b2f1b284b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "11d19b92_4abfccd5",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/elements/som-log-diff/som-log-diff.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2017-07-21T23:38:12Z",
+      "side": 1,
+      "message": "Rename to something line _computeCollapseText maybe.",
+      "range": {
+        "startLine": 87,
+        "startChar": 4,
+        "endLine": 87,
+        "endChar": 20
+      },
+      "revId": "3cf01518cd521e18da0190903c82b43b2f1b284b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3269a6a6_f687ac6b",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/elements/som-log-diff/som-log-diff.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2017-07-21T23:38:12Z",
+      "side": 1,
+      "message": "Perhaps factor this out into a separate function and reuse the new function in _defaultOpen?",
+      "range": {
+        "startLine": 88,
+        "startChar": 37,
+        "endLine": 88,
+        "endChar": 63
+      },
+      "revId": "3cf01518cd521e18da0190903c82b43b2f1b284b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
