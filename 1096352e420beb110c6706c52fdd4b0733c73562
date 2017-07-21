@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "8730b74e_55075b93",
+        "filename": "go/src/infra/tools/led/cmd_get_build.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2017-07-21T01:14:26Z",
+      "side": 1,
+      "message": "oops copypasta",
+      "parentUuid": "f79df9e5_813580a6",
+      "range": {
+        "startLine": 60,
+        "startChar": 96,
+        "endLine": 60,
+        "endChar": 118
+      },
+      "revId": "1096352e420beb110c6706c52fdd4b0733c73562",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "575c2c3e_f9ae7c99",
         "filename": "go/src/infra/tools/led/cmd_get_build.go",
         "patchSetId": 1
@@ -45,6 +69,30 @@
       "revId": "1096352e420beb110c6706c52fdd4b0733c73562",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9537ff73_af95ffea",
+        "filename": "go/src/infra/tools/led/cmd_get_build.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2017-07-21T01:14:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "575c2c3e_f9ae7c99",
+      "range": {
+        "startLine": 79,
+        "startChar": 62,
+        "endLine": 79,
+        "endChar": 86
+      },
+      "revId": "1096352e420beb110c6706c52fdd4b0733c73562",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "a86eacc8_53502b1d",
+        "filename": "go/src/infra/tools/led/cmd_get_build.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2017-07-21T01:14:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a51b9eec_ce8d5e9d",
+      "range": {
+        "startLine": 86,
+        "startChar": 10,
+        "endLine": 86,
+        "endChar": 13
+      },
+      "revId": "1096352e420beb110c6706c52fdd4b0733c73562",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8bf83f9f_bd18dcab",
         "filename": "go/src/infra/tools/led/cmd_get_build.go",
         "patchSetId": 1
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "90a994aa_149f787a",
+        "filename": "go/src/infra/tools/led/cmd_get_build.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2017-07-21T01:14:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8bf83f9f_bd18dcab",
+      "range": {
+        "startLine": 99,
+        "startChar": 3,
+        "endLine": 99,
+        "endChar": 36
+      },
+      "revId": "1096352e420beb110c6706c52fdd4b0733c73562",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "45d2720a_22f0ef27",
         "filename": "go/src/infra/tools/led/cmd_get_swarm.go",
         "patchSetId": 1
@@ -105,6 +201,30 @@
       "writtenOn": "2017-07-21T01:04:38Z",
       "side": 1,
       "message": "Is this more useful than the generic \"!didIt\" error?",
+      "range": {
+        "startLine": 115,
+        "startChar": 2,
+        "endLine": 117,
+        "endChar": 4
+      },
+      "revId": "1096352e420beb110c6706c52fdd4b0733c73562",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "edcd5148_c0689963",
+        "filename": "go/src/infra/tools/led/cmd_get_swarm.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2017-07-21T01:14:26Z",
+      "side": 1,
+      "message": "yes, this happens when the task is e.g. expired",
+      "parentUuid": "45d2720a_22f0ef27",
       "range": {
         "startLine": 115,
         "startChar": 2,
@@ -140,6 +260,30 @@
     },
     {
       "key": {
+        "uuid": "ec34d0bc_9405b826",
+        "filename": "go/src/infra/tools/led/cmd_get_swarm.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2017-07-21T01:14:26Z",
+      "side": 1,
+      "message": "yes, it\u0027s guaranteed",
+      "parentUuid": "63c12464_d0697518",
+      "range": {
+        "startLine": 123,
+        "startChar": 14,
+        "endLine": 123,
+        "endChar": 24
+      },
+      "revId": "1096352e420beb110c6706c52fdd4b0733c73562",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5eab22e7_60560ce0",
         "filename": "go/src/infra/tools/led/cmd_get_swarm.go",
         "patchSetId": 1
@@ -163,6 +307,30 @@
     },
     {
       "key": {
+        "uuid": "109249e4_c1f4ed80",
+        "filename": "go/src/infra/tools/led/cmd_get_swarm.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2017-07-21T01:14:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5eab22e7_60560ce0",
+      "range": {
+        "startLine": 124,
+        "startChar": 14,
+        "endLine": 124,
+        "endChar": 18
+      },
+      "revId": "1096352e420beb110c6706c52fdd4b0733c73562",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c0733745_d202b24b",
         "filename": "go/src/infra/tools/led/cmd_get_swarm.go",
         "patchSetId": 1
@@ -174,6 +342,30 @@
       "writtenOn": "2017-07-21T01:04:38Z",
       "side": 1,
       "message": "Should show task here, too?",
+      "range": {
+        "startLine": 132,
+        "startChar": 50,
+        "endLine": 132,
+        "endChar": 55
+      },
+      "revId": "1096352e420beb110c6706c52fdd4b0733c73562",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "21f79abd_09d2d06f",
+        "filename": "go/src/infra/tools/led/cmd_get_swarm.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2017-07-21T01:14:26Z",
+      "side": 1,
+      "message": "it\u0027s logged once at the top for all of these messages",
+      "parentUuid": "c0733745_d202b24b",
       "range": {
         "startLine": 132,
         "startChar": 50,
@@ -206,6 +398,30 @@
       "revId": "1096352e420beb110c6706c52fdd4b0733c73562",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1881e555_ab890d55",
+        "filename": "go/src/infra/tools/led/cmd_get_swarm.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2017-07-21T01:14:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aa8a9496_0be161ca",
+      "range": {
+        "startLine": 135,
+        "startChar": 1,
+        "endLine": 135,
+        "endChar": 2
+      },
+      "revId": "1096352e420beb110c6706c52fdd4b0733c73562",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
