@@ -23,9 +23,9 @@ from google.appengine.api import users
 from google.appengine.ext import ndb
 
 import apiclient.errors
-from findit import findit
+from findit_api import findit_api
 import gae_ts_mon
-from issue_tracker import issue_tracker_api, issue
+from monorail_api import issue_tracker_api, issue
 from model.flake import (
     Flake, FlakeOccurrence, FlakeUpdate, FlakeUpdateSingleton, FlakyRun)
 from model.build_run import BuildRun
@@ -238,7 +238,7 @@ class ProcessIssue(webapp2.RequestHandler):
   @ndb.non_transactional
   def _report_flakes_to_findit(flake, flaky_runs):
     try:
-      findit.FindItAPI().flake(flake, flaky_runs)
+      findit_api.FindItAPI().flake(flake, flaky_runs)
     except (httplib.HTTPException, apiclient.errors.Error):
       logging.warning('Failed to send flakes to FindIt', exc_info=True)
 

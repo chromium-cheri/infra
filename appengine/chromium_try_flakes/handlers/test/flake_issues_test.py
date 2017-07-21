@@ -129,10 +129,10 @@ class FlakeIssuesTestCase(testing.AppengineTestCase):
     self.mock_api = MockIssueTrackerAPI()
     self.mock_findit = mock.Mock()
     self.patchers = [
-        mock.patch('issue_tracker.issue_tracker_api.IssueTrackerAPI',
+        mock.patch('monorail_api.issue_tracker_api.IssueTrackerAPI',
                    lambda *args, **kwargs: self.mock_api),
-        mock.patch('issue_tracker.issue.Issue', MockIssue),
-        mock.patch('findit.findit.FindItAPI', self.mock_findit),
+        mock.patch('monorail_api.issue.Issue', MockIssue),
+        mock.patch('findit_api.findit_api.FindItAPI', self.mock_findit),
     ]
     for patcher in self.patchers:
       patcher.start()
@@ -1132,7 +1132,7 @@ class TestOverrideIssueID(testing.AppengineTestCase):
 
     self.mock_api = MockIssueTrackerAPI()
     self.patchers = [
-        mock.patch('issue_tracker.issue_tracker_api.IssueTrackerAPI',
+        mock.patch('monorail_api.issue_tracker_api.IssueTrackerAPI',
                    lambda *args, **kwargs: self.mock_api),
     ]
     for patcher in self.patchers:
