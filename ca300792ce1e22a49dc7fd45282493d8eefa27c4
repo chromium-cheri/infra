@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "54a019c6_3bcfc179",
+        "filename": "appengine/findit/common/constants.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-07-21T04:08:59Z",
+      "side": 0,
+      "message": "What\u0027s wrong with using a new queue for swarming task requests?\n\nI think the new queue doesn\u0027t work is because you forgot to update queue.yaml",
+      "revId": "ca300792ce1e22a49dc7fd45282493d8eefa27c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
