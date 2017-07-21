@@ -8,7 +8,7 @@ import mock
 from google.appengine.datastore import datastore_stub_util
 
 import gae_ts_mon
-from findit import findit
+from findit_api import findit_api
 import main
 from model.build_run import BuildRun, PatchsetBuilderRuns
 from model.flake import Flake, FlakyRun, FlakeOccurrence
@@ -71,7 +71,7 @@ class FindItAPITestCase(testing.AppengineTestCase):
 
   def test_creates_flake_request_correctly(self):
     flake, occurrences = self._create_flake()
-    api = findit.FindItAPI()
+    api = findit_api.FindItAPI()
     api.flake(flake, occurrences)
     self.assertEquals(self.client.flake.call_count, 1)
     self.assertDictEqual(self.client.flake.call_args[1]['body'], {
@@ -97,7 +97,7 @@ class FindItAPITestCase(testing.AppengineTestCase):
   @mock.patch('google.appengine.api.app_identity.get_application_id',
               lambda: 'x-staging')
   def test_uses_staging_instance(self):
-    findit.FindItAPI()
+    findit_api.FindItAPI()
     self.assertEquals(self.build_client.call_count, 1)
     self.assertEquals(self.build_client.call_args[0][0], 'findit')
     self.assertEquals(self.build_client.call_args[0][1], 'v1')
@@ -106,7 +106,7 @@ class FindItAPITestCase(testing.AppengineTestCase):
         'appspot.com/_ah/api/discovery/v1/apis/{api}/{apiVersion}/rest')
 
   def test_uses_prod_instance_by_default(self):
-    findit.FindItAPI()
+    findit_api.FindItAPI()
     self.assertEquals(self.build_client.call_count, 1)
     self.assertEquals(self.build_client.call_args[0][0], 'findit')
     self.assertEquals(self.build_client.call_args[0][1], 'v1')
