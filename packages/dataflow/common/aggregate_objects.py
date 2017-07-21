@@ -32,8 +32,18 @@ class CQAttempt(BigQueryObject):
   """
   def __init__(self):
     self.attempt_start_msec = None
+
     self.first_start_msec = None
+    self.patch_committed_msec = None
+    self.patch_started_to_commit_msec = None
+    self.first_stop_msec = None
+
     self.last_start_msec = None
+    self.last_stop_msec = None
+
+    self.committed = False
+    self.was_throttled = False
+    self.waited_for_tree = False
 
   @staticmethod
   def get_bigquery_attributes():
@@ -41,16 +51,9 @@ class CQAttempt(BigQueryObject):
         'attempt_start_msec',
         'first_start_msec',
         'last_start_msec',
+        'committed',
+        'first_stop_msec',
+        'last_stop_msec',
+        'was_throttled',
+        'waited_for_tree',
     ]
-
-  def update_first_start(self, new_timestamp):
-    if new_timestamp is None:
-      return
-    if self.first_start_msec is None or new_timestamp < self.first_start_msec:
-      self.first_start_msec = new_timestamp
-
-  def update_last_start(self, new_timestamp):
-    if new_timestamp is None:
-      return
-    if self.last_start_msec is None or new_timestamp > self.first_start_msec:
-      self.last_start_msec = new_timestamp
