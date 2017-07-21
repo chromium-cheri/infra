@@ -67,12 +67,25 @@
       return delta === 0;
     },
 
-    _isAdd: function (delta) {
+    _isAdd: function(delta) {
       return delta === 2;
     },
 
     _computeURL: function(key) {
       return "/api/v1/logdiff/" + key;
     },
+
+    _defaultOpen: function(payload) {
+      let lines = payload.split('\n');
+      return lines.length < 10;
+    },
+
+    _changeStatus: function(evt) {
+      evt.target.nextElementSibling.toggle();
+    },
+
+    _computeNumLines(payload) {
+      return '● Collapse/Expand (' + payload.split('\n').length + ' common lines)';
+    }
   });
 })();
