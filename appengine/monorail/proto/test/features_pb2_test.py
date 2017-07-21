@@ -49,4 +49,4 @@ class FeaturesPb2Test(unittest.TestCase):
     self.assertEqual(None, item_2.rank)
     self.assertEqual(None, item_2.adder_id)
     self.assertEqual('', item_2.note)
-    self.assertIsNotNone(item_2.date_added)
+    self.assertEqual(0, item_2.date_added)
