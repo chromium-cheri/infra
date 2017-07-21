@@ -24,6 +24,7 @@ Predator has 2 dashboards for Fracas and Cracas.
 * [scripts](scripts): Utility scripts to run locally on developer's workstation.
 * [first\_party](first_party): Libraries from sibling infra AppEngine app that Predator depends on, specifically including a few libs from [Findit](../findit).
 * [third\_party](third_party): Third-party libraries that Predator depends on.
+* [try_bot](try_bot): Predator try bot is service that are hosted in GCE instances, it uses clusterfuzz-tools to find culprits for chrome crashes.
 
 # Contributions
 We welcome all contributions! Please refer to [DEV.md](DEV.md) for more info.
