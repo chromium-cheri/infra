@@ -116,9 +116,10 @@ PROPERTIES = {
   'mastername': Property(),
   'buildername': Property(),
   'buildnumber': Property(default=-1, kind=int),
+  'sys_bin_path': Property(default=None, kind=str),
 }
 
-def RunSteps(api, mastername, buildername, buildnumber):
+def RunSteps(api, mastername, buildername, buildnumber, sys_bin_path):
   if buildername.startswith('infra-internal-continuous'):
     project_name = 'infra_internal'
     repo_name = 'https://chrome-internal.googlesource.com/infra/infra_internal'
@@ -129,14 +130,38 @@ def RunSteps(api, mastername, buildername, buildnumber):
     raise ValueError(
         'This recipe is not intended for builder %s. ' % buildername)
 
-  api.gclient.set_config(project_name)
-  bot_update_step = api.bot_update.ensure_checkout()
-  api.gclient.runhooks()
+  sys_bin_path = sys_bin_path or (
+      'C:\\infra-system\\bin\\python.exe' if api.platform.is_win
+      else '/opt/infra-system/bin/python')
+  api.path.mock_add_paths(sys_bin_path)
+  assert api.path.exists(sys_bin_path), (
+      'System binary path does not exist: %r' % (sys_bin_path,))
 
-  # Whatever is checked out by bot_update. It is usually equal to
-  # api.properties['revision'] except when the build was triggered manually
-  # ('revision' property is missing in that case).
-  rev = bot_update_step.presentation.properties['got_revision']
+  # Prepened the system binary path to PATH so that all Python invocations will
+  # use the system Python. This will ensure that packages built will be built
+  # aginst the system Python's paths.
+  #
+  # This is needed by the "infra_python" CIPD package, which incorporates the
+  # checkout's VirtualEnv into its packages. This, in turn, results in the CIPD
+  # package containing a reference to the Python that was used to create it. In
+  # order to control for this, we ensure that the Python is a system Python,
+  # which resides at a fixed path.
+  api.gclient.set_config(project_name)
+  with api.context(env_prefixes={'PATH': [sys_bin_path]}):
+    bot_update_step = api.bot_update.ensure_checkout()
+    api.gclient.runhooks()
+
+    # Whatever is checked out by bot_update. It is usually equal to
+    # api.properties['revision'] except when the build was triggered manually
+    # ('revision' property is missing in that case).
+    rev = bot_update_step.presentation.properties['got_revision']
+
+    build_main(api, mastername, buildername, buildnumber, project_name,
+               repo_name, rev)
+
+
+def build_main(api, mastername, buildername, buildnumber, project_name,
+               repo_name, rev):
 
   with api.step.defer_results():
     with api.context(cwd=api.path['checkout']):
