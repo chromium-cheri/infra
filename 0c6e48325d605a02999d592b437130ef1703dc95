@@ -16,6 +16,24 @@
       "revId": "0c6e48325d605a02999d592b437130ef1703dc95",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "650a1b12_1c3db398",
+        "filename": "appengine/findit/findit_api.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 639,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-07-24T21:58:58Z",
+      "side": 1,
+      "message": "It\u0027s better only to allow authorized users to query IMO so yes",
+      "parentUuid": "d7b00c35_1c3dd94a",
+      "revId": "0c6e48325d605a02999d592b437130ef1703dc95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

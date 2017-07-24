@@ -60,6 +60,30 @@
     },
     {
       "key": {
+        "uuid": "3843c1ab_a948ca68",
+        "filename": "appengine/findit/findit_api.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 750,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-07-24T21:58:58Z",
+      "side": 1,
+      "message": "The latest patchset has this used inline in the call to _AsyncProcessFlakeSwarmingTaskRequest",
+      "parentUuid": "ab3092ed_6325881d",
+      "range": {
+        "startLine": 750,
+        "startChar": 19,
+        "endLine": 750,
+        "endChar": 39
+      },
+      "revId": "6563b6e7521d9963028be9290ad5008670a3da9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dee0c5c7_a1065b5d",
         "filename": "appengine/findit/test/findit_api_test.py",
         "patchSetId": 3
