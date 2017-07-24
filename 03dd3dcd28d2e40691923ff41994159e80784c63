@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b73ff7c0_d9b73408",
+        "filename": "packages/dataflow/README.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2017-07-24T17:18:09Z",
+      "side": 1,
+      "message": "don\u0027t need to escape this one too?",
+      "range": {
+        "startLine": 13,
+        "startChar": 76,
+        "endLine": 13,
+        "endChar": 77
+      },
+      "revId": "03dd3dcd28d2e40691923ff41994159e80784c63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
