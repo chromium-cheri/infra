@@ -345,6 +345,13 @@ func updateFullResults(c context.Context, data io.Reader) error {
 		return statusError{err, http.StatusBadRequest}
 	}
 
+	// event_mon does not support timestamps larger than 9999-12-31 23:59:59
+	if f.SecondsEpoch <= 0 || f.SecondsEpoch >= 253402300799 {
+		err := errors.New("Invalid value for seconds_since_epoch")
+		logging.WithError(err).Errorf(c, "updateFullResults: validate input")
+		return statusError{err, http.StatusBadRequest}
+	}
+
 	logging.Debugf(c, "Processing full_results.json for master %s, builder %s, "+
 		"build %d, test type %s", p.Master, f.Builder, f.BuildNumber, p.TestType)
 
