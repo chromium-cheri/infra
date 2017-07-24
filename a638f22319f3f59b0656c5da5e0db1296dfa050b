@@ -363,6 +363,30 @@
       "revId": "a638f22319f3f59b0656c5da5e0db1296dfa050b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a3792035_e5d693ee",
+        "filename": "appengine/findit/waterfall/flake/recursive_flake_pipeline.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 474,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-07-24T17:49:03Z",
+      "side": 1,
+      "message": "I see. I think stgao@ categorized that (correctly I think) that was an optimization to be built on top of something that fixes the timeouts.\n\nThis cl is meant only to fix the timeouts in the simplest way possible.",
+      "parentUuid": "730c5d0a_5030fe78",
+      "range": {
+        "startLine": 474,
+        "startChar": 14,
+        "endLine": 474,
+        "endChar": 24
+      },
+      "revId": "a638f22319f3f59b0656c5da5e0db1296dfa050b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
