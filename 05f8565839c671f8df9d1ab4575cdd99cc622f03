@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8bb1973b_6b8ac0e6",
+        "filename": "appengine/findit/handlers/flake/flake_culprit.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-07-24T20:32:50Z",
+      "side": 1,
+      "message": "Full word here?",
+      "range": {
+        "startLine": 11,
+        "startChar": 22,
+        "endLine": 11,
+        "endChar": 26
+      },
+      "revId": "05f8565839c671f8df9d1ab4575cdd99cc622f03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1daf46c2_266c5e88",
+        "filename": "appengine/findit/handlers/flake/flake_culprit.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-07-24T20:32:50Z",
+      "side": 1,
+      "message": "analysis.__dict__?",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 3
+      },
+      "revId": "05f8565839c671f8df9d1ab4575cdd99cc622f03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4c42e906_5e2ee6ab",
+        "filename": "appengine/findit/handlers/flake/flake_culprit.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-07-24T20:32:50Z",
+      "side": 1,
+      "message": "Full word here? And everywhere else.",
+      "range": {
+        "startLine": 31,
+        "startChar": 23,
+        "endLine": 31,
+        "endChar": 28
+      },
+      "revId": "05f8565839c671f8df9d1ab4575cdd99cc622f03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0d422f40_ad79126b",
+        "filename": "appengine/findit/templates/flake/flake-culprit.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-07-24T20:32:50Z",
+      "side": 1,
+      "message": "Might want to add this to a config? Hard-coding email addresses is a bit weird.",
+      "range": {
+        "startLine": 49,
+        "startChar": 279,
+        "endLine": 49,
+        "endChar": 369
+      },
+      "revId": "05f8565839c671f8df9d1ab4575cdd99cc622f03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
