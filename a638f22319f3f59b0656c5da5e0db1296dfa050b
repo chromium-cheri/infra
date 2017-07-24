@@ -387,6 +387,30 @@
       "revId": "a638f22319f3f59b0656c5da5e0db1296dfa050b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "84ad299a_632c4e8b",
+        "filename": "appengine/findit/waterfall/flake/recursive_flake_pipeline.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 474,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-07-24T18:36:08Z",
+      "side": 1,
+      "message": "So as it is this CL just does the breaking down and introduces a merge function, but doesn\u0027t use the merge? Without the merge and calling this code as-is UpdateFlakeAnalysisDataPointsPipeline will introduce duplicate points to the analysis which we don\u0027t want, since it handles creating a data point and appending it to master_flake_analysis.",
+      "parentUuid": "a3792035_e5d693ee",
+      "range": {
+        "startLine": 474,
+        "startChar": 14,
+        "endLine": 474,
+        "endChar": 24
+      },
+      "revId": "a638f22319f3f59b0656c5da5e0db1296dfa050b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
