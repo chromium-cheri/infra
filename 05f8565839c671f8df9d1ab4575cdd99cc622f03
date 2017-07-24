@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "0d404bf0_1e87d70c",
+        "filename": "appengine/findit/handlers/flake/flake_culprit.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-07-24T21:52:35Z",
+      "side": 1,
+      "message": "This is consistent with the regular culprit.py page so I\u0027ll leave it as is.",
+      "parentUuid": "8bb1973b_6b8ac0e6",
+      "range": {
+        "startLine": 11,
+        "startChar": 22,
+        "endLine": 11,
+        "endChar": 26
+      },
+      "revId": "05f8565839c671f8df9d1ab4575cdd99cc622f03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1daf46c2_266c5e88",
         "filename": "appengine/findit/handlers/flake/flake_culprit.py",
         "patchSetId": 2
@@ -45,6 +69,30 @@
       "revId": "05f8565839c671f8df9d1ab4575cdd99cc622f03",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "845e7562_dd9e0373",
+        "filename": "appengine/findit/handlers/flake/flake_culprit.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-07-24T21:52:35Z",
+      "side": 1,
+      "message": "That I believe will include a lot of other non json serializable objects such as data points etc which we\u0027d better leave out of the response.",
+      "parentUuid": "1daf46c2_266c5e88",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 3
+      },
+      "revId": "05f8565839c671f8df9d1ab4575cdd99cc622f03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
