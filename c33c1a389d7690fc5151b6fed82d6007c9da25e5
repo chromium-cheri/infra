@@ -22,6 +22,30 @@
       "revId": "c33c1a389d7690fc5151b6fed82d6007c9da25e5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ea3314c8_f52f1f0d",
+        "filename": "go/src/infra/appengine/test-results/frontend/upload.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 349,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-07-24T16:14:16Z",
+      "side": 1,
+      "message": "You are totally right. I forgot that we convert seconds to microseconds somewhere along the way to Dremel. Since I\u0027ve copied this value from Dremel it\u0027s in microseconds, but should be in seconds since epoch.\n\nAs for the error, they most likely use milliseconds, thus the error. We should return 400 in this case, so that users know that are uploading incorrect value.",
+      "parentUuid": "af2ac59a_98d69dfd",
+      "range": {
+        "startLine": 349,
+        "startChar": 45,
+        "endLine": 349,
+        "endChar": 63
+      },
+      "revId": "c33c1a389d7690fc5151b6fed82d6007c9da25e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
