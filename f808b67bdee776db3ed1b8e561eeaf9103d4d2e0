@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "9408f92f_2eb6202c",
+        "filename": "appengine/findit/handlers/step_by_step_comparison.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-07-24T19:02:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b67b424e_928f4e70",
+      "revId": "f808b67bdee776db3ed1b8e561eeaf9103d4d2e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4a505101_49eb8b6c",
         "filename": "appengine/findit/handlers/step_by_step_comparison.py",
         "patchSetId": 2
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "cd2955ce_a726bae0",
+        "filename": "appengine/findit/handlers/step_by_step_comparison.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-07-24T19:02:28Z",
+      "side": 1,
+      "message": "There is not much we can do if that exception is raised. Do you think we should catch it, log an error and then raise it again?",
+      "parentUuid": "4a505101_49eb8b6c",
+      "revId": "f808b67bdee776db3ed1b8e561eeaf9103d4d2e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b5e4ecb3_444d980b",
         "filename": "appengine/findit/handlers/step_by_step_comparison.py",
         "patchSetId": 2
@@ -47,6 +83,30 @@
       "writtenOn": "2017-07-21T00:50:48Z",
       "side": 1,
       "message": "How about sending self.left_steps.pop(0), self.right_steps.pop(0) or None to _MoveTopsToResult?",
+      "range": {
+        "startLine": 77,
+        "startChar": 31,
+        "endLine": 77,
+        "endChar": 64
+      },
+      "revId": "f808b67bdee776db3ed1b8e561eeaf9103d4d2e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4e5e3378_9ce5d9ec",
+        "filename": "appengine/findit/handlers/step_by_step_comparison.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-07-24T19:02:28Z",
+      "side": 1,
+      "message": "I don\u0027t follow, could you clarify?",
+      "parentUuid": "b5e4ecb3_444d980b",
       "range": {
         "startLine": 77,
         "startChar": 31,
@@ -82,6 +142,30 @@
     },
     {
       "key": {
+        "uuid": "921400fb_4b9b15e5",
+        "filename": "appengine/findit/handlers/step_by_step_comparison.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-07-24T19:02:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1fa07fe9_a33d77a1",
+      "range": {
+        "startLine": 165,
+        "startChar": 0,
+        "endLine": 166,
+        "endChar": 49
+      },
+      "revId": "f808b67bdee776db3ed1b8e561eeaf9103d4d2e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6c4662a4_bf497017",
         "filename": "appengine/findit/handlers/step_by_step_comparison.py",
         "patchSetId": 2
@@ -102,6 +186,30 @@
       "revId": "f808b67bdee776db3ed1b8e561eeaf9103d4d2e0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b170b55e_a5bb0a59",
+        "filename": "appengine/findit/handlers/step_by_step_comparison.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-07-24T19:02:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6c4662a4_bf497017",
+      "range": {
+        "startLine": 169,
+        "startChar": 16,
+        "endLine": 169,
+        "endChar": 39
+      },
+      "revId": "f808b67bdee776db3ed1b8e561eeaf9103d4d2e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
