@@ -90,6 +90,24 @@
     },
     {
       "key": {
+        "uuid": "e7dcdc55_bfb7d402",
+        "filename": "appengine/findit/handlers/step_by_step_comparison.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-07-24T20:04:02Z",
+      "side": 1,
+      "message": "The HandleGet already catches value error and returns a 400 (instead of 500)",
+      "parentUuid": "6dff043e_26f17e05",
+      "revId": "f808b67bdee776db3ed1b8e561eeaf9103d4d2e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b5e4ecb3_444d980b",
         "filename": "appengine/findit/handlers/step_by_step_comparison.py",
         "patchSetId": 2
@@ -149,6 +167,30 @@
       "side": 1,
       "message": "You\u0027re doing the pop operation in _MoveTopsToResult, I\u0027m just thinking this can be done outside of _MoveTopsToResult and you already know if left or right exists or not.",
       "parentUuid": "4e5e3378_9ce5d9ec",
+      "range": {
+        "startLine": 77,
+        "startChar": 31,
+        "endLine": 77,
+        "endChar": 64
+      },
+      "revId": "f808b67bdee776db3ed1b8e561eeaf9103d4d2e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "de0d6163_63cc00cc",
+        "filename": "appengine/findit/handlers/step_by_step_comparison.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-07-24T20:04:02Z",
+      "side": 1,
+      "message": "I see, I thinking the popping is best done inside the move method because it makes it easier to read. Also, I would be repeating the pop in every call to _MoveTopsToResults.",
+      "parentUuid": "79da00b5_d103567c",
       "range": {
         "startLine": 77,
         "startChar": 31,
