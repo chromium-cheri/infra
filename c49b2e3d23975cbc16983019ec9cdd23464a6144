@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "64866588_9878bcf5",
+        "filename": "appengine/findit/model/flake/master_flake_analysis.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-07-24T23:55:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f5207b6b_573e5d0d",
+      "revId": "c49b2e3d23975cbc16983019ec9cdd23464a6144",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ded45c54_257ad6c9",
         "filename": "appengine/findit/model/flake/master_flake_analysis.py",
         "patchSetId": 7
@@ -33,6 +51,24 @@
       "revId": "c49b2e3d23975cbc16983019ec9cdd23464a6144",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f0d53214_8c69f3cd",
+        "filename": "appengine/findit/model/flake/master_flake_analysis.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 327,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-07-24T23:55:59Z",
+      "side": 1,
+      "message": "Good point.",
+      "parentUuid": "ded45c54_257ad6c9",
+      "revId": "c49b2e3d23975cbc16983019ec9cdd23464a6144",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
