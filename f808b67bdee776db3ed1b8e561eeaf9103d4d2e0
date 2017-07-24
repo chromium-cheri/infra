@@ -72,6 +72,24 @@
     },
     {
       "key": {
+        "uuid": "6dff043e_26f17e05",
+        "filename": "appengine/findit/handlers/step_by_step_comparison.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-07-24T19:50:50Z",
+      "side": 1,
+      "message": "Yeah I agree it doesn\u0027t benefit us much for catching the error, probably avoid a 500 page when this error happens? I think it\u0027s OK if we don\u0027t catch it.",
+      "parentUuid": "cd2955ce_a726bae0",
+      "revId": "f808b67bdee776db3ed1b8e561eeaf9103d4d2e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b5e4ecb3_444d980b",
         "filename": "appengine/findit/handlers/step_by_step_comparison.py",
         "patchSetId": 2
@@ -107,6 +125,30 @@
       "side": 1,
       "message": "I don\u0027t follow, could you clarify?",
       "parentUuid": "b5e4ecb3_444d980b",
+      "range": {
+        "startLine": 77,
+        "startChar": 31,
+        "endLine": 77,
+        "endChar": 64
+      },
+      "revId": "f808b67bdee776db3ed1b8e561eeaf9103d4d2e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "79da00b5_d103567c",
+        "filename": "appengine/findit/handlers/step_by_step_comparison.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-07-24T19:50:50Z",
+      "side": 1,
+      "message": "You\u0027re doing the pop operation in _MoveTopsToResult, I\u0027m just thinking this can be done outside of _MoveTopsToResult and you already know if left or right exists or not.",
+      "parentUuid": "4e5e3378_9ce5d9ec",
       "range": {
         "startLine": 77,
         "startChar": 31,
