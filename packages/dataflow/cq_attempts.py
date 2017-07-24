@@ -25,6 +25,11 @@ class CombineEventsToAttempt(beam.CombineFn):
     self.max_timestamp_fields = set([
         'last_start_msec',
     ])
+    # Fields that are copied from event to attempt. Values for these fields are
+    # the same for all events for a given attempt.
+    self.consistent_fields = set([
+        'cq_name',
+    ])
 
   @staticmethod
   def choose_min(old, new):
@@ -63,6 +68,12 @@ class CombineEventsToAttempt(beam.CombineFn):
              attempt.attempt_start_msec == attempt_start_msec)
       attempt.attempt_start_msec = attempt_start_msec
 
+      for field in self.consistent_fields:
+        attempt_value = attempt.__dict__.get(field)
+        event_value = event.__dict__.get(field)
+        assert(attempt_value is None or attempt_value  == event_value)
+        attempt.__dict__[field] = event_value
+
       affected_fields = self.action_affects_fields[event.action]
       for field in affected_fields:
         if field in self.min_timestamp_fields:
@@ -75,7 +86,7 @@ class CombineEventsToAttempt(beam.CombineFn):
 
 
 def main():
-  q = ('SELECT timestamp_millis, action, attempt_start_usec '
+  q = ('SELECT timestamp_millis, action, attempt_start_usec, cq_name '
        'FROM `chrome-infra-events.raw_events.cq` '
        'WHERE timestamp_micros(attempt_start_usec) > '
        '  timestamp_sub(current_timestamp, interval 24 hour)')
