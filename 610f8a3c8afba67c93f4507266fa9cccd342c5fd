@@ -277,6 +277,30 @@
     },
     {
       "key": {
+        "uuid": "5bf15bc3_de094713",
+        "filename": "appengine/findit/waterfall/extractors.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-07-24T22:57:40Z",
+      "side": 1,
+      "message": "OK... Not sure if you can refactor the code a bit so we can reuse. but that\u0027s OK we can do it later.",
+      "parentUuid": "c2ab5d4a_11c80c7f",
+      "range": {
+        "startLine": 242,
+        "startChar": 0,
+        "endLine": 247,
+        "endChar": 39
+      },
+      "revId": "610f8a3c8afba67c93f4507266fa9cccd342c5fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1a24c03b_a49cafe6",
         "filename": "appengine/findit/waterfall/extractors.py",
         "patchSetId": 6
@@ -359,6 +383,30 @@
       "side": 1,
       "message": "How about failed_edges?",
       "parentUuid": "625443b5_a6891428",
+      "range": {
+        "startLine": 17,
+        "startChar": 9,
+        "endLine": 17,
+        "endChar": 21
+      },
+      "revId": "610f8a3c8afba67c93f4507266fa9cccd342c5fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "007b263f_21ca62df",
+        "filename": "appengine/findit/waterfall/failure_signal.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-07-24T22:57:40Z",
+      "side": 1,
+      "message": "SG",
+      "parentUuid": "8917a100_85b14ecd",
       "range": {
         "startLine": 17,
         "startChar": 9,

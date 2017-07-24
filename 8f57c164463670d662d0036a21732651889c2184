@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "68644ad2_a918762f",
+        "filename": "appengine/findit/waterfall/build_failure_analysis.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 627,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-07-24T22:57:40Z",
+      "side": 1,
+      "message": "In this implementation, you actually use new heuristics when old heuristics doesn\u0027t suspect this CL. So for case like regression range is r1-r3, old heuristics suspects r2 and new heuristics suspects r3, we will get both r2 and r3 as suspects.",
+      "range": {
+        "startLine": 627,
+        "startChar": 2,
+        "endLine": 627,
+        "endChar": 61
+      },
+      "revId": "8f57c164463670d662d0036a21732651889c2184",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e98a76f7_c83861d9",
+        "filename": "appengine/findit/waterfall/extract_signal_pipeline.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-07-24T22:57:40Z",
+      "side": 1,
+      "message": "I think ninja_output should not be too large? we can move this try only for getting stout.",
+      "range": {
+        "startLine": 141,
+        "startChar": 10,
+        "endLine": 141,
+        "endChar": 14
+      },
+      "revId": "8f57c164463670d662d0036a21732651889c2184",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c868814d_93aed9cd",
+        "filename": "appengine/findit/waterfall/extract_signal_pipeline.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-07-24T22:57:40Z",
+      "side": 1,
+      "message": "I don\u0027t think we need to _ExtractStorablePortionOfLog for ninja_outputs. you can directly save json.dumps(failure_log) to step.log_data.\n\nBut there is one case you need to pay attention: when we want to rerun this analysis. Since the log has been saved in step.log_data, we will use the saved log to extract signals. but it\u0027s in string format. then in https://chromium-review.googlesource.com/c/557889/9/appengine/findit/waterfall/extractors.py#320 we will use _ExtractStdout while we should use _ExtractNinjaOutputJson",
+      "revId": "8f57c164463670d662d0036a21732651889c2184",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
