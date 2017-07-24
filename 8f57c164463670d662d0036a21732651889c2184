@@ -2,6 +2,57 @@
   "comments": [
     {
       "key": {
+        "uuid": "355c34e9_2a40ca5f",
+        "filename": "appengine/findit/waterfall/build_failure_analysis.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 305,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-07-24T23:17:00Z",
+      "side": 1,
+      "message": "Add a small comment re: the characters you are truncating from hint. Consider using replace instead.",
+      "revId": "8f57c164463670d662d0036a21732651889c2184",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "13a41935_d3dfafbf",
+        "filename": "appengine/findit/waterfall/build_failure_analysis.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 352,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-07-24T23:17:00Z",
+      "side": 1,
+      "message": "Nit: When you have default args in a function break it out, one arg per line, like the definition of AddFileChange. This is important for readability because the function signature now has a variable number of arguments. Consider running `git cl format --full --python` to automatically do this. (Note that you may need to install yapf for this to work, ping me offline if you need help)",
+      "revId": "8f57c164463670d662d0036a21732651889c2184",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "78bf5584_1e043a4a",
+        "filename": "appengine/findit/waterfall/build_failure_analysis.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 406,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-07-24T23:17:00Z",
+      "side": 1,
+      "message": "No spaces around equal operator for keyword/default args.",
+      "revId": "8f57c164463670d662d0036a21732651889c2184",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "68644ad2_a918762f",
         "filename": "appengine/findit/waterfall/build_failure_analysis.py",
         "patchSetId": 9
@@ -48,6 +99,23 @@
     },
     {
       "key": {
+        "uuid": "21f3c61c_df9ff300",
+        "filename": "appengine/findit/waterfall/extract_signal_pipeline.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-07-24T23:17:00Z",
+      "side": 1,
+      "message": "Nit: I recommend isinstance(failure_log, dict) in general for type checking. The reason is, if we later modified buildbot.GetStepLog to return an OrderedDict or some other class derived from dict, this should still work.",
+      "revId": "8f57c164463670d662d0036a21732651889c2184",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c868814d_93aed9cd",
         "filename": "appengine/findit/waterfall/extract_signal_pipeline.py",
         "patchSetId": 9
@@ -59,6 +127,91 @@
       "writtenOn": "2017-07-24T22:57:40Z",
       "side": 1,
       "message": "I don\u0027t think we need to _ExtractStorablePortionOfLog for ninja_outputs. you can directly save json.dumps(failure_log) to step.log_data.\n\nBut there is one case you need to pay attention: when we want to rerun this analysis. Since the log has been saved in step.log_data, we will use the saved log to extract signals. but it\u0027s in string format. then in https://chromium-review.googlesource.com/c/557889/9/appengine/findit/waterfall/extractors.py#320 we will use _ExtractStdout while we should use _ExtractNinjaOutputJson",
+      "revId": "8f57c164463670d662d0036a21732651889c2184",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "72e3e827_badaca84",
+        "filename": "appengine/findit/waterfall/extractors.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-07-24T23:17:00Z",
+      "side": 1,
+      "message": "Why not .splitlines()? It should be more robust than .split(\u0027\\n\u0027)",
+      "revId": "8f57c164463670d662d0036a21732651889c2184",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0a5b7191_f72c987d",
+        "filename": "appengine/findit/waterfall/extractors.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-07-24T23:17:00Z",
+      "side": 1,
+      "message": "Add a one-liner comment about why you are skipping the first line.",
+      "revId": "8f57c164463670d662d0036a21732651889c2184",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6b8bad7d_42ee01fe",
+        "filename": "appengine/findit/waterfall/extractors.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-07-24T23:17:00Z",
+      "side": 1,
+      "message": "# Sorting and de-duplicating nodes because ....",
+      "revId": "8f57c164463670d662d0036a21732651889c2184",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d7cfb2e6_9d03714c",
+        "filename": "appengine/findit/waterfall/failure_signal.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-07-24T23:17:00Z",
+      "side": 1,
+      "message": "This shouldn\u0027t be a problem, but, if we are checking for existence and then appending, wouldn\u0027t it make more sense to make failed_edges a set?\n\nOr do we care about the ordering?",
+      "revId": "8f57c164463670d662d0036a21732651889c2184",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1339903e_b446b2e9",
+        "filename": "appengine/findit/waterfall/failure_signal.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-07-24T23:17:00Z",
+      "side": 1,
+      "message": "If we are printing a list of dicts, should we format it with json.dumps(self.failed_edges, indent\u003d4)?",
       "revId": "8f57c164463670d662d0036a21732651889c2184",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
