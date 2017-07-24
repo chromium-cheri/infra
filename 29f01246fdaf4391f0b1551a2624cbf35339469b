@@ -257,6 +257,30 @@
       "revId": "29f01246fdaf4391f0b1551a2624cbf35339469b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1dfdab21_4aaa7bf1",
+        "filename": "appengine/findit/waterfall/flake/recursive_flake_pipeline.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-07-24T23:41:39Z",
+      "side": 1,
+      "message": "that was used in the old function deleted by this CL. In that case, remove the old one from config.py in favor of this new one",
+      "parentUuid": "2f8f3f9a_c9e41f38",
+      "range": {
+        "startLine": 251,
+        "startChar": 9,
+        "endLine": 251,
+        "endChar": 33
+      },
+      "revId": "29f01246fdaf4391f0b1551a2624cbf35339469b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

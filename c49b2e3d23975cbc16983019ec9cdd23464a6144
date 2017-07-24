@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f5207b6b_573e5d0d",
+        "filename": "appengine/findit/model/flake/master_flake_analysis.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-07-24T23:41:39Z",
+      "side": 1,
+      "message": "nit: unnecessary \"the\" and comma",
+      "revId": "c49b2e3d23975cbc16983019ec9cdd23464a6144",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ded45c54_257ad6c9",
+        "filename": "appengine/findit/model/flake/master_flake_analysis.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 327,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-07-24T23:41:39Z",
+      "side": 1,
+      "message": "nit: How about make this find based on data point?\n\ne.g.\n\ndef FindMatchingDataPointWithCommitPosition(self, commit_position)\n\nThis way it can be more versatile should later on we need this function for other stuff where we only have a commit position but not a whole data point to go along with it\n\nThen include a docstring",
+      "revId": "c49b2e3d23975cbc16983019ec9cdd23464a6144",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
