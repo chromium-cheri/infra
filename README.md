@@ -1,5 +1,7 @@
 # infra.git repository
 
+WOOT
+
 Welcome to the Chrome Infra repository!
 
 Wondering where to start? Check out [General Chrome Infrastructure
