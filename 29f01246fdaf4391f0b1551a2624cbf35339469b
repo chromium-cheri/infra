@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "12f9241e_3d08d132",
+        "filename": "appengine/findit/model/flake/master_flake_analysis.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-07-24T19:24:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "69f64e76_c96773fc",
+      "range": {
+        "startLine": 129,
+        "startChar": 37,
+        "endLine": 129,
+        "endChar": 45
+      },
+      "revId": "29f01246fdaf4391f0b1551a2624cbf35339469b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "03ea8c4e_e5566bed",
         "filename": "appengine/findit/model/flake/master_flake_analysis.py",
         "patchSetId": 6
@@ -42,6 +66,24 @@
     },
     {
       "key": {
+        "uuid": "161683ef_6316dffe",
+        "filename": "appengine/findit/model/flake/master_flake_analysis.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-07-24T19:24:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "03ea8c4e_e5566bed",
+      "revId": "29f01246fdaf4391f0b1551a2624cbf35339469b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7b6d550f_70883036",
         "filename": "appengine/findit/model/flake/master_flake_analysis.py",
         "patchSetId": 6
@@ -53,6 +95,30 @@
       "writtenOn": "2017-07-24T18:36:08Z",
       "side": 1,
       "message": "nit: \"UpdateDataPoint\" to be more concise",
+      "range": {
+        "startLine": 326,
+        "startChar": 6,
+        "endLine": 326,
+        "endChar": 28
+      },
+      "revId": "29f01246fdaf4391f0b1551a2624cbf35339469b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d4abb77f_bfc1ba13",
+        "filename": "appengine/findit/model/flake/master_flake_analysis.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 326,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-07-24T19:24:08Z",
+      "side": 1,
+      "message": "Blarg. I don\u0027t know about this one. Append or merge is exactly what the function does. I get that it\u0027s not concise, but update data point seems a little ambiguous.",
+      "parentUuid": "7b6d550f_70883036",
       "range": {
         "startLine": 326,
         "startChar": 6,
@@ -88,6 +154,30 @@
     },
     {
       "key": {
+        "uuid": "a90a787c_349fbf8c",
+        "filename": "appengine/findit/model/flake/master_flake_analysis.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 330,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-07-24T19:24:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fba821d9_ad356c0e",
+      "range": {
+        "startLine": 330,
+        "startChar": 23,
+        "endLine": 330,
+        "endChar": 0
+      },
+      "revId": "29f01246fdaf4391f0b1551a2624cbf35339469b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f499e558_f7ad6cd1",
         "filename": "appengine/findit/model/flake/master_flake_analysis.py",
         "patchSetId": 6
@@ -102,6 +192,24 @@
       "revId": "29f01246fdaf4391f0b1551a2624cbf35339469b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2c814465_a9e46248",
+        "filename": "appengine/findit/model/flake/master_flake_analysis.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 338,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-07-24T19:24:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f499e558_f7ad6cd1",
+      "revId": "29f01246fdaf4391f0b1551a2624cbf35339469b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -125,6 +233,30 @@
       "revId": "29f01246fdaf4391f0b1551a2624cbf35339469b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2f8f3f9a_c9e41f38",
+        "filename": "appengine/findit/waterfall/flake/recursive_flake_pipeline.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-07-24T19:24:08Z",
+      "side": 1,
+      "message": "Looks like that config setting is unused. I\u0027d prefer to keep this one; keep all the usages of these parameters local to the analysis itself.",
+      "parentUuid": "151f9afa_dc9f876f",
+      "range": {
+        "startLine": 251,
+        "startChar": 9,
+        "endLine": 251,
+        "endChar": 33
+      },
+      "revId": "29f01246fdaf4391f0b1551a2624cbf35339469b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
