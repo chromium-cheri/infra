@@ -15,6 +15,30 @@
 		{
 			"name": "last_start_msec",
 			"type": "INTEGER"
+		},
+		{
+			"name": "first_stop_msec",
+			"type": "INTEGER"
+		},
+		{
+			"name": "last_stop_msec",
+			"type": "INTEGER"
+		},
+		{
+			"name": "committed",
+			"type": "BOOLEAN"
+		},
+		{
+			"name": "was_throttled",
+			"type": "BOOLEAN"
+		},
+		{
+			"name": "waited_for_tree",
+			"type": "BOOLEAN"
+		},
+		{
+			"name": "cq_name",
+			"type": "STRING"
 		}
 	]
 }
