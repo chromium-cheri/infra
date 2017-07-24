@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "421b5deb_947f1573",
+        "filename": "build/packages/infra_python.yaml",
+        "patchSetId": 4
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2017-07-24T20:32:16Z",
+      "side": 1,
+      "message": "Please add \u0027builders\u0027 section similar to https://chromium.googlesource.com/infra/infra/+/master/build/packages/authutil.yaml#3\n\nOtherwise multiple builders (e.g OSX flavors) will try to upload same package, and it may not end well if these packages are not byte-to-byte identical.",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 39
+      },
+      "revId": "cb1ad290dd1d1f4d833ced3974b2f6a8e1be8efb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "66f4ff9d_0838606a",
+        "filename": "recipes/recipes/infra_continuous.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2017-07-24T20:32:16Z",
+      "side": 1,
+      "message": "this will have to be done in https://chromium.googlesource.com/infra/infra/+/master/recipes/recipes/infra_repo_trybot.py#81 too",
+      "range": {
+        "startLine": 133,
+        "startChar": 2,
+        "endLine": 133,
+        "endChar": 14
+      },
+      "revId": "cb1ad290dd1d1f4d833ced3974b2f6a8e1be8efb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
