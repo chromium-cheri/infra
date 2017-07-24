@@ -22,6 +22,30 @@
       "revId": "b2751187bca5803fd7d72ce001a40348ef8e0c7e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f7e57adb_5d675ba1",
+        "filename": "go/src/infra/appengine/test-results/frontend/cron.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-07-24T16:59:19Z",
+      "side": 1,
+      "message": "But would they share the same outer runner to limit parallel runs to 50?",
+      "parentUuid": "f08a52d9_e84913c4",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 4
+      },
+      "revId": "b2751187bca5803fd7d72ce001a40348ef8e0c7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
