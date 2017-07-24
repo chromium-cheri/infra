@@ -123,6 +123,20 @@ class DataPoint(ndb.Model):
 
     return blamed_cls
 
+  def Merge(self, data_point):
+    """Merge a data point into this.
+
+    Recalculates the iterations, and passrate.
+
+    data_point (DataPoint): Data point that will be merged into this
+    """
+    old_passed_tests = self.pass_rate * self.iterations
+    merge_passed_tests = data_point.pass_rate * data_point.iterations
+    new_iterations = self.iterations + data_point.iterations
+    new_pass_rate = (old_passed_tests + merge_passed_tests) / new_iterations
+    self.pass_rate = new_pass_rate
+    self.iterations = new_iterations
+
 
 class MasterFlakeAnalysis(BaseAnalysis, BaseBuildModel, VersionedModel,
                           TriagedModel):
@@ -308,6 +322,23 @@ class MasterFlakeAnalysis(BaseAnalysis, BaseBuildModel, VersionedModel,
   def RemoveDataPointWithCommitPosition(self, commit_position):
     self.data_points = filter(lambda x: x.commit_position != commit_position,
                               self.data_points)
+
+  def AppendOrMergeDataPoint(self, data_point):
+    """Append or merge a data point into data_points.
+
+    If there's already a data point from the same build number, merge the data.
+    If not, then append
+    Args:
+      data_point (DataPoint): Data point to append or merge.
+    """
+
+    def point_matches(pt):
+      return pt.commit_position == data_point.commit_position
+
+    matching_points = filter(point_matches, self.data_points)
+    if matching_points:
+      point_to_merge_into = matching_points[0]
+      point_to_merge_into.Merge(data_point)
 
   def Update(self, **kwargs):
     """Updates fields according to what's specified in kwargs.
