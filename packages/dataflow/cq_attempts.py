@@ -63,7 +63,7 @@ class CombineEventsToAttempt(beam.CombineFn):
              attempt.attempt_start_msec == attempt_start_msec)
       attempt.attempt_start_msec = attempt_start_msec
 
-      affected_fields = self.action_affects_fields[event.action]
+      affected_fields = self.action_affects_fields.get(event.action, [])
       for field in affected_fields:
         if field in self.min_timestamp_fields:
           attempt.__dict__[field] = self.choose_min(attempt.__dict__.get(field),
@@ -75,13 +75,17 @@ class CombineEventsToAttempt(beam.CombineFn):
 
 
 def main():
-  q = ('SELECT timestamp_millis, action, attempt_start_usec '
-       'FROM `chrome-infra-events.raw_events.cq` '
-       'WHERE timestamp_micros(attempt_start_usec) > '
-       '  timestamp_sub(current_timestamp, interval 24 hour)')
+  one_day_ago_usec = time.time() * 1000000 - 24 * 60 * 60 * 1000000
+  one_day_ago_msec = one_day_ago_usec / 1000
+  delete_query = ('DELETE FROM `chrome-infra-events.aggregated.cq_attempts` '
+                  'WHERE attempt_start_msec > %d' % one_day_ago_msec)
+  select_query = ('SELECT timestamp_millis, action, attempt_start_usec '
+                  'FROM `chrome-infra-events.raw_events.cq` '
+                  'WHERE attempt_start_usec > %d' % one_day_ago_usec)
   p = chops_beam.EventsPipeline()
+  _ = (p | "truncate cq_attempts" >> chops_beam.BQRead(delete_query))
   _ = (p
-   | chops_beam.BQRead(q)
+   | chops_beam.BQRead(select_query)
    | beam.Map(lambda e: (e['attempt_start_usec'], e))
    | beam.GroupByKey()
    | beam.CombinePerKey(CombineEventsToAttempt())
