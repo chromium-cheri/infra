@@ -97,6 +97,7 @@
     checkAll: function(evt) {
       let checked = evt.target.checked;
       let alerts = this.getElementsByClassName('alert-item');
+      console.log(alerts);
       for (let i = 0; i < alerts.length; i++) {
         alerts[i].checked = checked;
       }
