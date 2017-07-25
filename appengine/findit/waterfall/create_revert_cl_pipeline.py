@@ -85,7 +85,7 @@ def _RevertCulprit(repo_name, revision, pipeline_id):
 
   culprit = _UpdateCulprit(repo_name, revision)
   # 0. Gets information about this culprit.
-  culprit_info = (suspected_cl_util.GetCulpritInfo(repo_name, revision))
+  culprit_info = suspected_cl_util.GetCulpritInfo(repo_name, revision)
 
   culprit_commit_position = culprit_info['commit_position']
   culprit_change_id = culprit_info['review_change_id']
