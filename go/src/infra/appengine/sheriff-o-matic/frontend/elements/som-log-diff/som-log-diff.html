@@ -24,6 +24,22 @@
         height: auto;
         overflow: auto;
       }
+      .add.different {
+        background-color: #a1e4a6;
+      }
+      .del.different {
+        background-color: #fdacac;
+      }
+      .chunked {
+        font-family: monospace;
+        display: block;
+        font-size: 0;
+        overflow: auto;
+        white-space: nowrap;
+      }
+      .chunked span {
+        font-size: initial;
+      }
       .collapse-button {
         cursor: pointer;
         background-color: #FFFF00;
@@ -39,26 +55,35 @@
     ></iron-ajax>
 
     <template is="dom-repeat" items="[[_diffLines]]">
-      <template is="dom-if" if="[[_isCommon(item.Delta)]]">
-        <template is="dom-if" if="[[_defaultOpen(item.Payload)]]">
-          <pre class="common">  [[item.Payload]]</pre>
+     <template is="dom-if" if="[[item.LineByLine]]">
+        <template is="dom-repeat" items="[[item.Lines]]" as="line">
+          <div class="chunked">
+            <template is="dom-repeat" items="[[line]]" as="chunk">
+              <span class$="[[_classForChunk(chunk, item.Delta)]]">[[chunk.Value]]</span>
+            </template>
+          </div>
         </template>
-        <template is="dom-if" if="[[!_defaultOpen(item.Payload)]]">
-          <span class="collapse-button" on-tap="_changeStatus">
-            [[_computeButtonText(item.Payload)]]
-          </span>
-          <iron-collapse id="collapseLines" class="collapse" no-animation>
+      </template>
+      <template is="dom-if" if="[[!item.LineByLine]]">
+        <template is="dom-if" if="[[_isCommon(item.Delta)]]">
+          <template is="dom-if" if="[[_defaultOpen(item.Payload)]]">
             <pre class="common">  [[item.Payload]]</pre>
-          </iron-collapse>
+          </template>
+          <template is="dom-if" if="[[!_defaultOpen(item.Payload)]]">
+            <span class="collapse-button" on-tap="_changeStatus">
+              [[_computeButtonText(item.Payload)]]
+            </span>
+            <iron-collapse id="collapseLines" class="collapse" no-animation>
+              <pre class="common">  [[item.Payload]]</pre>
+            </iron-collapse>
+          </template>
         </template>
-      </template>
-      <template is="dom-if" if="[[_isAdd(item.Delta)]]">
-        <pre class="add">+ [[item.Payload]]</pre>
-      </template>
-      <template is="dom-if" if="[[_isDel(item.Delta)]]">
-        <pre class="del">- [[item.Payload]]</pre>
+        <template is="dom-if" if="[[!_isCommon(item.Delta)]]">
+          <pre class$="[[_classForDelta(item.Delta)]]">[[item.Payload]]</pre>
+        </template>
       </template>
     </template>
   </template>
   <script src="som-log-diff.js"></script>
+  <script src="../../bower_components/jsdiff/diff.min.js"></script>
 </dom-module>

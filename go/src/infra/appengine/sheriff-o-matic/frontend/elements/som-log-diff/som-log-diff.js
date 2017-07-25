@@ -11,8 +11,9 @@
       _diffLines: {
         type: Array,
         default: function () {
-        return [];
+          return [];
         },
+        observer: '_diffLinesChanged',
       },
       key: {
         type: String,
@@ -37,6 +38,76 @@
         type: String,
         computed: '_computeURL(key)',
       },
+    },
+
+    _diffLinesChanged: function() {
+      // Look for runs of consecutive -s or +s adjacent to equally long
+      // runs of their opposite deltas.
+      let diffs = this._diffLines;
+      let lastDelta, lastLen, lastDiff;
+      diffs.forEach((diff) => {
+        let len = diff.Payload.split('\n').length;
+
+        if ((diff.Delta != 0) &&
+            (lastDelta != 0) &&
+            (diff.Delta != lastDelta) &&
+            (len == lastLen)) {
+          diff.LineByLine = true;
+          if (lastDiff) {
+            lastDiff.LineByLine = true;
+          }
+          this._addLineDiffs(diff, lastDiff);
+        } else {
+          //if (diff.Delta == 1) {
+          //  diff.Payload = '- ' + diff.Payload;
+          //} else if (diff.Delta == 2) {
+           // diff.Payload = '+ ' + diff.Payload;
+         // }
+        }
+        lastDelta = diff.Delta;
+        lastLen = len;
+        lastDiff = diff.Delta == 0 ? undefined : diff;
+      });
+    },
+
+    _addLineDiffs: function(a, b) {
+       let aLines = a.Payload.split('\n');
+       let bLines = b.Payload.split('\n');
+       aLines.forEach((aLine, i) => {
+         let bLine = bLines[i];
+         if (i > 0) {
+           // hack: getting rid of the + and - prefixes since we know they're
+           // going to be different.
+           aLine = aLine.substr(1);
+           bLine = bLine.substr(1);
+         }
+         let charDiffs = JsDiff.diffChars(aLine, bLine);
+         aLine = [{Value: '+ '}];
+         bLine = [{Value: '- '}];
+         charDiffs.forEach((diff) => {
+           if (diff.added) {
+             bLine.push({Different: true, Value: diff.value});
+           } else if (diff.removed) {
+             aLine.push({Different: true, Value: diff.value});
+           } else {
+             aLine.push({Value: diff.value});
+             bLine.push({Value: diff.value});
+           }
+         });
+         aLines[i] = aLine;
+         bLines[i] = bLine;
+       });
+       a.Lines = aLines;
+       b.Lines = bLines;
+    },
+
+    _classForChunk: function(chunk, delta) {
+      let c = chunk.Different ? 'different ' : '';
+      return c + this._classForDelta(delta);
+    },
+
+    _classForDelta: function(delta) {
+      return ['common', 'del', 'add'][delta];
     },
 
     _computeMaster: function(key) {
