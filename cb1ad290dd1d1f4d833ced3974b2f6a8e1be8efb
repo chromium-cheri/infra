@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "24af643c_97945ec4",
+        "filename": "build/packages/infra_python.yaml",
+        "patchSetId": 4
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-07-25T08:18:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "421b5deb_947f1573",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 39
+      },
+      "revId": "cb1ad290dd1d1f4d833ced3974b2f6a8e1be8efb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "66f4ff9d_0838606a",
         "filename": "recipes/recipes/infra_continuous.py",
         "patchSetId": 4
@@ -45,6 +69,30 @@
       "revId": "cb1ad290dd1d1f4d833ced3974b2f6a8e1be8efb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "983ab1d1_48102493",
+        "filename": "recipes/recipes/infra_continuous.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-07-25T08:18:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "66f4ff9d_0838606a",
+      "range": {
+        "startLine": 133,
+        "startChar": 2,
+        "endLine": 133,
+        "endChar": 14
+      },
+      "revId": "cb1ad290dd1d1f4d833ced3974b2f6a8e1be8efb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
