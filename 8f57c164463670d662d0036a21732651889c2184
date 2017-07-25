@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "3edb177b_01bf6d0b",
+        "filename": "appengine/findit/waterfall/build_failure_analysis.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 305,
+      "author": {
+        "id": 1211941
+      },
+      "writtenOn": "2017-07-25T05:10:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "355c34e9_2a40ca5f",
+      "revId": "8f57c164463670d662d0036a21732651889c2184",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "13a41935_d3dfafbf",
         "filename": "appengine/findit/waterfall/build_failure_analysis.py",
         "patchSetId": 9
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "577498d5_3d481b87",
+        "filename": "appengine/findit/waterfall/build_failure_analysis.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 352,
+      "author": {
+        "id": 1211941
+      },
+      "writtenOn": "2017-07-25T05:10:27Z",
+      "side": 1,
+      "message": "Thanks for information!",
+      "parentUuid": "13a41935_d3dfafbf",
+      "revId": "8f57c164463670d662d0036a21732651889c2184",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "78bf5584_1e043a4a",
         "filename": "appengine/findit/waterfall/build_failure_analysis.py",
         "patchSetId": 9
@@ -50,6 +86,24 @@
       "revId": "8f57c164463670d662d0036a21732651889c2184",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e93a8496_ad9c848a",
+        "filename": "appengine/findit/waterfall/build_failure_analysis.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 406,
+      "author": {
+        "id": 1211941
+      },
+      "writtenOn": "2017-07-25T05:10:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "78bf5584_1e043a4a",
+      "revId": "8f57c164463670d662d0036a21732651889c2184",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -76,6 +130,30 @@
     },
     {
       "key": {
+        "uuid": "1eedd918_ee53497e",
+        "filename": "appengine/findit/waterfall/build_failure_analysis.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 627,
+      "author": {
+        "id": 1211941
+      },
+      "writtenOn": "2017-07-25T05:10:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "68644ad2_a918762f",
+      "range": {
+        "startLine": 627,
+        "startChar": 2,
+        "endLine": 627,
+        "endChar": 61
+      },
+      "revId": "8f57c164463670d662d0036a21732651889c2184",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e98a76f7_c83861d9",
         "filename": "appengine/findit/waterfall/extract_signal_pipeline.py",
         "patchSetId": 9
@@ -99,6 +177,30 @@
     },
     {
       "key": {
+        "uuid": "ce02bd42_5de597eb",
+        "filename": "appengine/findit/waterfall/extract_signal_pipeline.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1211941
+      },
+      "writtenOn": "2017-07-25T05:10:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e98a76f7_c83861d9",
+      "range": {
+        "startLine": 141,
+        "startChar": 10,
+        "endLine": 141,
+        "endChar": 14
+      },
+      "revId": "8f57c164463670d662d0036a21732651889c2184",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "21f3c61c_df9ff300",
         "filename": "appengine/findit/waterfall/extract_signal_pipeline.py",
         "patchSetId": 9
@@ -116,6 +218,24 @@
     },
     {
       "key": {
+        "uuid": "d7d5df45_b0f6b4b7",
+        "filename": "appengine/findit/waterfall/extract_signal_pipeline.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1211941
+      },
+      "writtenOn": "2017-07-25T05:10:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "21f3c61c_df9ff300",
+      "revId": "8f57c164463670d662d0036a21732651889c2184",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c868814d_93aed9cd",
         "filename": "appengine/findit/waterfall/extract_signal_pipeline.py",
         "patchSetId": 9
@@ -127,6 +247,24 @@
       "writtenOn": "2017-07-24T22:57:40Z",
       "side": 1,
       "message": "I don\u0027t think we need to _ExtractStorablePortionOfLog for ninja_outputs. you can directly save json.dumps(failure_log) to step.log_data.\n\nBut there is one case you need to pay attention: when we want to rerun this analysis. Since the log has been saved in step.log_data, we will use the saved log to extract signals. but it\u0027s in string format. then in https://chromium-review.googlesource.com/c/557889/9/appengine/findit/waterfall/extractors.py#320 we will use _ExtractStdout while we should use _ExtractNinjaOutputJson",
+      "revId": "8f57c164463670d662d0036a21732651889c2184",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "480a4c92_f74395ba",
+        "filename": "appengine/findit/waterfall/extract_signal_pipeline.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1211941
+      },
+      "writtenOn": "2017-07-25T05:10:27Z",
+      "side": 1,
+      "message": "if failure_log is always str, then we have to add additional flag to let it not run _ExtractStorablePortionOfLog function. But I think this function doesn\u0027t introduce much overhead, so it\u0027s fine to call this function for ninja_output. For another reason, we can\u0027t guarantee that size of ninja_output won\u0027t be over-sized since the output part is large sometimes.",
+      "parentUuid": "c868814d_93aed9cd",
       "revId": "8f57c164463670d662d0036a21732651889c2184",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -150,6 +288,24 @@
     },
     {
       "key": {
+        "uuid": "b1d9ba6c_a8b0d3c5",
+        "filename": "appengine/findit/waterfall/extractors.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 1211941
+      },
+      "writtenOn": "2017-07-25T05:10:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "72e3e827_badaca84",
+      "revId": "8f57c164463670d662d0036a21732651889c2184",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0a5b7191_f72c987d",
         "filename": "appengine/findit/waterfall/extractors.py",
         "patchSetId": 9
@@ -161,6 +317,24 @@
       "writtenOn": "2017-07-24T23:17:00Z",
       "side": 1,
       "message": "Add a one-liner comment about why you are skipping the first line.",
+      "revId": "8f57c164463670d662d0036a21732651889c2184",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5c57ec1c_cf60b599",
+        "filename": "appengine/findit/waterfall/extractors.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 1211941
+      },
+      "writtenOn": "2017-07-25T05:10:27Z",
+      "side": 1,
+      "message": "Here I just form the same parsing process: https://cs.chromium.org/chromium/infra/appengine/findit/waterfall/extractors.py?l\u003d259\nFor failure info:\nFAILED: xxx\nline 0\nline 1\n.....\n\nIt calls ExtractFiles() from line 1.",
+      "parentUuid": "0a5b7191_f72c987d",
       "revId": "8f57c164463670d662d0036a21732651889c2184",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -184,6 +358,24 @@
     },
     {
       "key": {
+        "uuid": "d304676a_872027ea",
+        "filename": "appengine/findit/waterfall/extractors.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 1211941
+      },
+      "writtenOn": "2017-07-25T05:10:27Z",
+      "side": 1,
+      "message": "Because in https://cs.chromium.org/chromium/infra/appengine/findit/waterfall/extractors.py?l\u003d292 it does the same thing?\n\nHahaha, actually I don\u0027t know the specific reason. The function here is just do the same thing in _ExtractStdout. Maybe I should merge things together, since they are the same (if I\u0027m not busy)",
+      "parentUuid": "6b8bad7d_42ee01fe",
+      "revId": "8f57c164463670d662d0036a21732651889c2184",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d7cfb2e6_9d03714c",
         "filename": "appengine/findit/waterfall/failure_signal.py",
         "patchSetId": 9
@@ -195,6 +387,24 @@
       "writtenOn": "2017-07-24T23:17:00Z",
       "side": 1,
       "message": "This shouldn\u0027t be a problem, but, if we are checking for existence and then appending, wouldn\u0027t it make more sense to make failed_edges a set?\n\nOr do we care about the ordering?",
+      "revId": "8f57c164463670d662d0036a21732651889c2184",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9b24632a_06ce87b1",
+        "filename": "appengine/findit/waterfall/failure_signal.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1211941
+      },
+      "writtenOn": "2017-07-25T05:10:27Z",
+      "side": 1,
+      "message": "Yeah this could be set here, but I want to make type of failed_edges field be same to others (like failed_targets here).",
+      "parentUuid": "d7cfb2e6_9d03714c",
       "revId": "8f57c164463670d662d0036a21732651889c2184",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -215,6 +425,24 @@
       "revId": "8f57c164463670d662d0036a21732651889c2184",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "31025e03_04e1854b",
+        "filename": "appengine/findit/waterfall/failure_signal.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1211941
+      },
+      "writtenOn": "2017-07-25T05:10:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1339903e_b446b2e9",
+      "revId": "8f57c164463670d662d0036a21732651889c2184",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
