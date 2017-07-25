@@ -48,6 +48,11 @@ class Rietveld(codereview.CodeReview):
   def GetCodeReviewUrl(self, change_id):
     return 'https://%s/%s/' % (self._server_hostname, change_id)
 
+  def GetChangeIdFromReviewUrl(self, review_url):
+    if review_url[-1] == '/':
+      review_url = review_url[:-1]
+    return review_url.split('/')[-1]
+
   def _GetXsrfToken(self):
     """Returns the xsrf token for follow-up requests."""
     headers = {
@@ -234,3 +239,6 @@ class Rietveld(codereview.CodeReview):
   def GetChangeIdForReview(self, review_url):  # pragma: no cover
     u = urlparse.urlparse(review_url)
     return u.path.split('/')[-1]
+
+  def SubmitRevert(self, _):
+    logging.error('Should not auto submit rietveld reverts.')

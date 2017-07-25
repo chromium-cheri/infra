@@ -114,6 +114,9 @@ class Gerrit(codereview.CodeReview):
   def GetCodeReviewUrl(self, change_id):
     return 'https://%s/q/%s' % (self._server_hostname, change_id)
 
+  def GetChangeIdFromReviewUrl(self, review_url):
+    return review_url.split('/')[-1]
+
   def PostMessage(self, change_id, message, should_email=True):
     parts = ['changes', change_id, 'revisions', 'current', 'review']
     body = {'message': message}
@@ -131,6 +134,11 @@ class Gerrit(codereview.CodeReview):
       return reverting_change['change_id']
     except (TypeError, KeyError):
       return None
+
+  def SubmitRevert(self, change_id):
+    parts = ['changes', change_id, 'submit']
+    submitted_change = self._Post(parts)
+    return bool(submitted_change)
 
   def AddReviewers(self, change_id, reviewers, message=None):
     current_reviewers = self.GetClDetails(change_id).reviewers

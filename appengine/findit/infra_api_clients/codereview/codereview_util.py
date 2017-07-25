@@ -14,11 +14,20 @@ def GetCodeReviewForReview(review_server_host, code_review_settings=None):
   if not review_server_host:
     return None
 
-  settings = code_review_settings or {}
-  if review_server_host in settings.get('rietveld_hosts',
-                                        ['codereview.chromium.org']):
+  if IsCodeReviewRietveld(review_server_host, code_review_settings):
     return Rietveld(review_server_host)
-  elif review_server_host in settings.get('gerrit_hosts',
-                                          ['chromium-review.googlesource.com']):
+  elif IsCodeReviewGerrit(review_server_host, code_review_settings):
     return Gerrit(review_server_host)
   return None
+
+
+def IsCodeReviewRietveld(review_server_host, code_review_settings=None):
+  settings = code_review_settings or {}
+  return review_server_host in settings.get('rietveld_hosts',
+                                            ['codereview.chromium.org'])
+
+
+def IsCodeReviewGerrit(review_server_host, code_review_settings=None):
+  settings = code_review_settings or {}
+  return review_server_host in settings.get(
+      'gerrit_hosts', ['chromium-review.googlesource.com'])
