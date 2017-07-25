@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e62116ba_cc1a5ed2",
+        "filename": "packages/dataflow/cq_attempts.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2017-07-25T22:46:07Z",
+      "side": 1,
+      "message": "I understand the comment above, but it doesn\u0027t make it clear to me why we\u0027re deleting data. Why are we doing that?",
+      "revId": "da520f2ff98a619f8bee2e5cd3169dd1ed7abd82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
