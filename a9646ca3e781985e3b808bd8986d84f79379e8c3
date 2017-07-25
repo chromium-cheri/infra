@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "980b8f42_fd21b56a",
+        "filename": "go/src/infra/appengine/luci-migration/comparetool/compare.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-07-25T14:05:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8960dff4_147c3e0e",
+      "revId": "a9646ca3e781985e3b808bd8986d84f79379e8c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "518bd650_bedfb2b0",
         "filename": "go/src/infra/appengine/luci-migration/comparetool/compare.go",
         "patchSetId": 3
@@ -39,6 +57,30 @@
       "revId": "a9646ca3e781985e3b808bd8986d84f79379e8c3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2ee73db9_d4cfc9b1",
+        "filename": "go/src/infra/appengine/luci-migration/comparetool/compare.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-07-25T14:05:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "518bd650_bedfb2b0",
+      "range": {
+        "startLine": 79,
+        "startChar": 16,
+        "endLine": 79,
+        "endChar": 32
+      },
+      "revId": "a9646ca3e781985e3b808bd8986d84f79379e8c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -65,6 +107,30 @@
     },
     {
       "key": {
+        "uuid": "912cddb5_600a2d0f",
+        "filename": "go/src/infra/appengine/luci-migration/comparetool/compare.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-07-25T14:05:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eb7ba5a4_9ede2315",
+      "range": {
+        "startLine": 90,
+        "startChar": 43,
+        "endLine": 90,
+        "endChar": 48
+      },
+      "revId": "a9646ca3e781985e3b808bd8986d84f79379e8c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8635b41c_64b551aa",
         "filename": "go/src/infra/appengine/luci-migration/comparetool/compare.go",
         "patchSetId": 3
@@ -76,6 +142,24 @@
       "writtenOn": "2017-07-21T22:26:49Z",
       "side": 1,
       "message": "linage is used for both cr\u0027s lhs and rhs, but nil is one. Maybe this code happens to run correctly now (incidentally), but it appears fragile to me, confusing at least\n\nI recommend separating lhs and rhs linages to different maps. Consider \n\ntype comparisonSide struct {\n  root *miloProto.Step\n  linage linage\n}\n\nand then use it for lhs and rhs fields in comparisonResult\n\n---\n\nmaybe add stepOrder to comparisonSide too, otherwise currently stepOrder is implicitly based on lhs because indexStep happens to be called for lhs first",
+      "revId": "a9646ca3e781985e3b808bd8986d84f79379e8c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "49995771_cbc9da12",
+        "filename": "go/src/infra/appengine/luci-migration/comparetool/compare.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-07-25T14:05:01Z",
+      "side": 1,
+      "message": "I don\u0027t think it\u0027s incidental. Step pointers are considered unique (and will be due to proto unmarshalling), and this is OK. \"nil\" is not going to be used here.\n\nstepOrder is supposed to be unified, b/c we have to order the results in a single list.",
+      "parentUuid": "8635b41c_64b551aa",
       "revId": "a9646ca3e781985e3b808bd8986d84f79379e8c3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -99,6 +183,24 @@
     },
     {
       "key": {
+        "uuid": "ba7067cd_ea5f581d",
+        "filename": "go/src/infra/appengine/luci-migration/comparetool/compare.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-07-25T14:05:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "119f00c6_8755a8cd",
+      "revId": "a9646ca3e781985e3b808bd8986d84f79379e8c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d53aba0f_870a201d",
         "filename": "go/src/infra/appengine/luci-migration/comparetool/main.go",
         "patchSetId": 3
@@ -110,6 +212,24 @@
       "writtenOn": "2017-07-21T22:26:49Z",
       "side": 1,
       "message": "unused?",
+      "revId": "a9646ca3e781985e3b808bd8986d84f79379e8c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "676e936e_52525461",
+        "filename": "go/src/infra/appengine/luci-migration/comparetool/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-07-25T14:05:01Z",
+      "side": 1,
+      "message": "oops, copy/paste",
+      "parentUuid": "d53aba0f_870a201d",
       "revId": "a9646ca3e781985e3b808bd8986d84f79379e8c3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -139,6 +259,30 @@
     },
     {
       "key": {
+        "uuid": "8f64d31f_1d33aa45",
+        "filename": "go/src/infra/appengine/luci-migration/comparetool/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-07-25T14:05:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cd25a03f_bf0049a4",
+      "range": {
+        "startLine": 155,
+        "startChar": 49,
+        "endLine": 155,
+        "endChar": 60
+      },
+      "revId": "a9646ca3e781985e3b808bd8986d84f79379e8c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e4e3bd68_bc199c9f",
         "filename": "go/src/infra/appengine/luci-migration/comparetool/main.go",
         "patchSetId": 3
@@ -159,6 +303,30 @@
       "revId": "a9646ca3e781985e3b808bd8986d84f79379e8c3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1ee9ae8d_6411aede",
+        "filename": "go/src/infra/appengine/luci-migration/comparetool/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-07-25T14:05:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e4e3bd68_bc199c9f",
+      "range": {
+        "startLine": 196,
+        "startChar": 45,
+        "endLine": 196,
+        "endChar": 49
+      },
+      "revId": "a9646ca3e781985e3b808bd8986d84f79379e8c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -185,6 +353,30 @@
     },
     {
       "key": {
+        "uuid": "e0ba2736_9fc06e61",
+        "filename": "go/src/infra/appengine/luci-migration/comparetool/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-07-25T14:05:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "be834ecf_11207742",
+      "range": {
+        "startLine": 255,
+        "startChar": 59,
+        "endLine": 255,
+        "endChar": 77
+      },
+      "revId": "a9646ca3e781985e3b808bd8986d84f79379e8c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "42bd62ab_20312fd0",
         "filename": "go/src/infra/appengine/luci-migration/comparetool/report.go",
         "patchSetId": 3
@@ -196,6 +388,24 @@
       "writtenOn": "2017-07-21T22:26:49Z",
       "side": 1,
       "message": "inline this call: there is only one read of this variable and you don\u0027t have to do it in L36 case",
+      "revId": "a9646ca3e781985e3b808bd8986d84f79379e8c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b78ed9c4_dbdfb55f",
+        "filename": "go/src/infra/appengine/luci-migration/comparetool/report.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-07-25T14:05:01Z",
+      "side": 1,
+      "message": "I want to calculate this before locking.",
+      "parentUuid": "42bd62ab_20312fd0",
       "revId": "a9646ca3e781985e3b808bd8986d84f79379e8c3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -225,6 +435,30 @@
     },
     {
       "key": {
+        "uuid": "593d1c6a_ad4dfe42",
+        "filename": "go/src/infra/appengine/luci-migration/comparetool/report.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-07-25T14:05:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c3a026b9_0e3b879c",
+      "range": {
+        "startLine": 55,
+        "startChar": 41,
+        "endLine": 55,
+        "endChar": 54
+      },
+      "revId": "a9646ca3e781985e3b808bd8986d84f79379e8c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "58b95e49_3c1a661a",
         "filename": "go/src/infra/appengine/luci-migration/comparetool/report.go",
         "patchSetId": 3
@@ -236,6 +470,24 @@
       "writtenOn": "2017-07-21T22:26:49Z",
       "side": 1,
       "message": "this sorts steps smallest-delta-to-largest? maybe do vice versa?",
+      "revId": "a9646ca3e781985e3b808bd8986d84f79379e8c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e2efc9f0_e978ccee",
+        "filename": "go/src/infra/appengine/luci-migration/comparetool/report.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-07-25T14:05:01Z",
+      "side": 1,
+      "message": "*shrug* when viewing CLI, it outputs the largest last, which is where the screen is scrolled to, so I think this is easier. Caller can always invert if they want.",
+      "parentUuid": "58b95e49_3c1a661a",
       "revId": "a9646ca3e781985e3b808bd8986d84f79379e8c3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
