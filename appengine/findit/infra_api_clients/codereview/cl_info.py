@@ -143,10 +143,15 @@ class ClInfo(object):
     }
 
   def GetPatchsetIdByRevision(self, revision):
+    commit = self.GetCommitInfoByRevision(revision)
+    if commit:
+      return commit.patchset_id
+    return None
+
+  def GetCommitInfoByRevision(self, revision):
     for commit in self.commits:
       if commit.revision == revision:
-        return commit.patchset_id
-    return None
+        return commit
 
   def GetRevertCLsByRevision(self, revision):
     patchset_id = self.GetPatchsetIdByRevision(revision)
