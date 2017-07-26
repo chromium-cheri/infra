@@ -71,6 +71,30 @@
     },
     {
       "key": {
+        "uuid": "67a64e4f_7ccbf97e",
+        "filename": "appengine/findit/waterfall/flake/recursive_flake_pipeline.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-07-26T21:21:38Z",
+      "side": 1,
+      "message": "Sorry 20 is a random number I gave as I\u0027m not familiar with this part... \n\nI think we need to have some default value but I\u0027m afraid if the iteration number is too big the analysis will exceed timeout.\n\nI\u0027ll leave it to you two to decide the best default here. Or fix the root cause for iterations to be 0?",
+      "parentUuid": "1ddfbce8_6f141bcf",
+      "range": {
+        "startLine": 242,
+        "startChar": 13,
+        "endLine": 242,
+        "endChar": 43
+      },
+      "revId": "207bd080389952eb2b4f77de0db1e9b2024446ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "bed8250a_41b4b555",
         "filename": "appengine/findit/waterfall/flake/recursive_flake_pipeline.py",
         "patchSetId": 2
