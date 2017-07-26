@@ -63,6 +63,10 @@
         },
       },
       _bugs: Array,
+      _categories: {
+        type: Array,
+        computed: '_computeCategories(_alerts, _isTrooperPage)',
+      },
       _checkedAlerts: {
         type: Array,
         value: function() {
@@ -1000,18 +1004,18 @@
     },
 
     _handleChecked: function(evt) {
-      let categoryElements = this.getElementsByClassName('alert-category');
+      let categories = this._categories;
       let checked = [];
-      for (let i = 0; i < categoryElements.length; i++) {
-        checked = checked.concat(categoryElements[i].checkedAlerts);
+      for (let i = 0; i < categories.length; i++) {
+        checked = checked.concat(this.$$('#alertCategory' + i).checkedAlerts);
       }
       this._checkedAlerts = checked;
     },
 
     _uncheckAll: function(evt) {
-      let categoryElements = this.getElementsByClassName('alert-category');
-      for (let i = 0; i < categoryElements.length; i++) {
-        categoryElements[i].uncheckAll();
+      let categories = this._categories;
+      for (let i = 0; i < categories.length; i++) {
+        this.$$('#alertCategory' + i).uncheckAll();
       }
     },
   });
