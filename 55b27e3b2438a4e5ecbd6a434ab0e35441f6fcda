@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c7a7408b_7d7f2743",
+        "filename": "go/src/infra/appengine/test-results/frontend/static/dashboards/js/flakiness_dashboard.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 1592,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2017-07-26T16:00:12Z",
+      "side": 1,
+      "message": "You could also phrase this as:\n\n\"Remove this when all layout tests are using swarming (crbug.com/524758)\"",
+      "revId": "55b27e3b2438a4e5ecbd6a434ab0e35441f6fcda",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "61af6caa_19d8b7f1",
+        "filename": "go/src/infra/appengine/test-results/frontend/static/dashboards/js/flakiness_dashboard.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 1595,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2017-07-26T16:00:12Z",
+      "side": 1,
+      "message": "Bikeshedding: an un-abbreviated name (\"builders\") might be more readable and consistent.",
+      "revId": "55b27e3b2438a4e5ecbd6a434ab0e35441f6fcda",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
