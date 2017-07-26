@@ -1,0 +1,169 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f681562b_59c2a62e",
+        "filename": "appengine/chromium_try_flakes/handlers/flake_issues.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-07-26T17:16:18Z",
+      "side": 1,
+      "message": "Not sure if this change was intention, but please either alight \"if\" on the next line with \"flaky_run\" on this line or revert this change.",
+      "revId": "399086fbb6e71ceffbd9fb0ee0e043a5a64bbcdf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ba17b033_1b6620e4",
+        "filename": "appengine/chromium_try_flakes/handlers/test/flake_issues_test.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 850,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-07-26T17:16:18Z",
+      "side": 1,
+      "message": "This is a private function, please add _ prefix to the name.",
+      "range": {
+        "startLine": 850,
+        "startChar": 6,
+        "endLine": 850,
+        "endChar": 24
+      },
+      "revId": "399086fbb6e71ceffbd9fb0ee0e043a5a64bbcdf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7b5b5f3c_2533e775",
+        "filename": "appengine/chromium_try_flakes/handlers/test/flake_issues_test.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 862,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-07-26T17:16:18Z",
+      "side": 1,
+      "message": "Please try inlining this function into _create_flake, but if any tests fail after that - feel free to leave as is.",
+      "revId": "399086fbb6e71ceffbd9fb0ee0e043a5a64bbcdf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "24e1c34b_a9ace8df",
+        "filename": "appengine/chromium_try_flakes/handlers/test/flake_issues_test.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 863,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-07-26T17:16:18Z",
+      "side": 1,
+      "message": "nit: please remove trailing whitespace (here and below)",
+      "revId": "399086fbb6e71ceffbd9fb0ee0e043a5a64bbcdf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a6f6b0a3_419aab26",
+        "filename": "appengine/chromium_try_flakes/handlers/test/flake_issues_test.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 875,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-07-26T17:16:18Z",
+      "side": 1,
+      "message": "nit: remove",
+      "revId": "399086fbb6e71ceffbd9fb0ee0e043a5a64bbcdf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bb54f273_0a636422",
+        "filename": "appengine/chromium_try_flakes/handlers/test/flake_issues_test.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 898,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-07-26T17:16:18Z",
+      "side": 1,
+      "message": "Please assert that call_args[1] and call_args[2] are correct too.",
+      "revId": "399086fbb6e71ceffbd9fb0ee0e043a5a64bbcdf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4d4b76f0_882f68dc",
+        "filename": "appengine/chromium_try_flakes/handlers/test/flake_issues_test.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 910,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-07-26T17:16:18Z",
+      "side": 1,
+      "message": "IMHO this mock is unnecessary for this test.",
+      "revId": "399086fbb6e71ceffbd9fb0ee0e043a5a64bbcdf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "358391ed_610826cd",
+        "filename": "appengine/chromium_try_flakes/handlers/test/flake_issues_test.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 915,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-07-26T17:16:18Z",
+      "side": 1,
+      "message": "IMHO these lines are testing same behavior as lines above. Probably was copied from the test above and should be removed.",
+      "range": {
+        "startLine": 912,
+        "startChar": 0,
+        "endLine": 915,
+        "endChar": 51
+      },
+      "revId": "399086fbb6e71ceffbd9fb0ee0e043a5a64bbcdf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1fccdf63_0c3ad603",
+        "filename": "appengine/third_party/findit_api/findit_api.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-07-26T17:16:18Z",
+      "side": 1,
+      "message": "Please add a docstring and document each argument including how build_steps should be structured.",
+      "revId": "399086fbb6e71ceffbd9fb0ee0e043a5a64bbcdf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
