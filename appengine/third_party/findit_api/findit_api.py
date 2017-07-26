@@ -27,21 +27,10 @@ class FindItAPI(object):
     self.client = endpoints.build_client(
         'findit', 'v1', discovery_url, http=httplib2.Http(timeout=60))
 
-  def flake(self, flake, flaky_runs):
+  def flake(self, name, is_step, issue_id, build_steps):
     body = {}
-    body['name'] = flake.name
-    body['is_step'] = flake.is_step
-    body['bug_id'] = flake.issue_id
-    body['build_steps'] = []
-    for flaky_run in flaky_runs:
-      failure_run = flaky_run.failure_run.get()
-      patchset_build_run = flaky_run.failure_run.parent().get()
-      for occurrence in flaky_run.flakes:
-        if occurrence.failure == flake.name:
-          body['build_steps'].append({
-            'master_name': patchset_build_run.master,
-            'builder_name': patchset_build_run.builder,
-            'build_number': failure_run.buildnumber,
-            'step_name': occurrence.name
-          })
+    body['name'] = name
+    body['is_step'] = is_step
+    body['bug_id'] = issue_id
+    body['build_steps'] = build_steps
     endpoints.retry_request(self.client.flake(body=body))

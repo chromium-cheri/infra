@@ -129,10 +129,10 @@ class FlakeIssuesTestCase(testing.AppengineTestCase):
     self.mock_api = MockIssueTrackerAPI()
     self.mock_findit = mock.Mock()
     self.patchers = [
-        mock.patch('issue_tracker.issue_tracker_api.IssueTrackerAPI',
+        mock.patch('monorail_api.issue_tracker_api.IssueTrackerAPI',
                    lambda *args, **kwargs: self.mock_api),
-        mock.patch('issue_tracker.issue.Issue', MockIssue),
-        mock.patch('findit.findit.FindItAPI', self.mock_findit),
+        mock.patch('monorail_api.issue.Issue', MockIssue),
+        mock.patch('findit_api.findit_api.FindItAPI', self.mock_findit),
     ]
     for patcher in self.patchers:
       patcher.start()
@@ -847,20 +847,36 @@ class FlakeIssuesTestCase(testing.AppengineTestCase):
     self.assertEqual(ProcessIssue._find_flakiness_period_occurrences(flake),
                      [run_day_ago.get(), run_hour_ago.get()])
 
+  def create_occurrences(self, flake):
+    occ1 = flake.occurrences[0].get()
+    occ1.flakes = [FlakeOccurrence(name='step1', failure='foo.bar'),]
+    occ1.put()
+    occ2 = flake.occurrences[1].get()
+    occ2.flakes = [
+        FlakeOccurrence(name='step2', failure='foo.bar'),
+        FlakeOccurrence(name='step3', failure='step3'),
+    ]
+    occ2.put()
+    occ3 = flake.occurrences[2].get()
+    occ3.flakes = [FlakeOccurrence(name='step4', failure='foo.bar'),]
+    occ3.put()
+    
   def test_sends_new_flakes_to_findit(self):
     flake_method = mock.Mock()
     self.mock_findit.return_value.flake = flake_method
 
     flake = self._create_flake()
+    self.create_occurrences(flake)
     flake.put()
     with mock.patch('handlers.flake_issues.MIN_REQUIRED_FLAKY_RUNS', 2):
       response = self.test_app.post('/issues/process/%s' % flake.key.urlsafe())
       self.assertEqual(200, response.status_int)
 
+    print ('Len flake occurrences %i' % len(flake.occurrences))
     self.assertEquals(flake_method.call_count, 1)
     call_args = flake_method.call_args[0]
-    self.assertEquals(call_args[0].name, 'foo.bar')
-    self.assertEquals(len(call_args[1]), 2)
+    self.assertEquals(call_args[0], 'foo.bar')
+    self.assertEquals(len(call_args[3]), 2)
 
   def test_sends_new_occurrences_to_findit(self):
     flake_method = mock.Mock()
@@ -868,6 +884,7 @@ class FlakeIssuesTestCase(testing.AppengineTestCase):
 
     issue = self.mock_api.create(MockIssue({}))
     flake = self._create_flake()
+    self.create_occurrences(flake)
     flake.num_reported_flaky_runs = 2
     flake.issue_id = issue.id
     flake.put()
@@ -877,17 +894,25 @@ class FlakeIssuesTestCase(testing.AppengineTestCase):
 
     self.assertEquals(flake_method.call_count, 1)
     call_args = flake_method.call_args[0]
-    self.assertEquals(call_args[0].name, 'foo.bar')
-    self.assertEquals(len(call_args[1]), 1)
+    self.assertEquals(call_args[0], 'foo.bar')
+    self.assertEquals(len(call_args[3]), 1)
 
   def test_does_not_throw_exceptions_on_request_error_to_findit(self):
+    flake = self._create_flake()
     self.mock_findit.return_value.flake.side_effect = httplib.HTTPException()
-    ProcessIssue._report_flakes_to_findit(None, None)
+    ProcessIssue._report_flakes_to_findit(flake, [])
 
     self.mock_findit.return_value.flake.side_effect = HttpError(
         mock.Mock(status=503), '') 
-    ProcessIssue._report_flakes_to_findit(None, None)
+    ProcessIssue._report_flakes_to_findit(flake, [])
 
+  def test_does_not_throw_exceptions_on_no_flake_data_findit(self):
+    self.mock_findit.return_value.flake.side_effect = httplib.HTTPException()
+    ProcessIssue._report_flakes_to_findit(None, [])
+
+    self.mock_findit.return_value.flake.side_effect = HttpError(
+        mock.Mock(status=503), '') 
+    ProcessIssue._report_flakes_to_findit(None, [])
 
 class CreateFlakyRunTestCase(testing.AppengineTestCase):
   app_module = main.app
@@ -1132,7 +1157,7 @@ class TestOverrideIssueID(testing.AppengineTestCase):
 
     self.mock_api = MockIssueTrackerAPI()
     self.patchers = [
-        mock.patch('issue_tracker.issue_tracker_api.IssueTrackerAPI',
+        mock.patch('monorail_api.issue_tracker_api.IssueTrackerAPI',
                    lambda *args, **kwargs: self.mock_api),
     ]
     for patcher in self.patchers:
