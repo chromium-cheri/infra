@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c028a9d6_586d44ab",
+        "filename": "appengine/findit/waterfall/detect_first_failure_pipeline.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 349,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-07-26T04:50:14Z",
+      "side": 1,
+      "message": "nit: use .lower() to be safe",
+      "revId": "f037e13d0c2bfda5d458332f6d962d3af9c2c271",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
