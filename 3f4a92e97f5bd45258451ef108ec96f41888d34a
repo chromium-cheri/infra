@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "31536afc_cdaaae25",
+        "filename": "appengine/findit/waterfall/buildbot.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 383,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-07-26T18:25:18Z",
+      "side": 1,
+      "message": "can be simplified to if log_type.lower() not in [\u0027stout\u0027, \u0027ninja_output]",
+      "range": {
+        "startLine": 383,
+        "startChar": 2,
+        "endLine": 383,
+        "endChar": 72
+      },
+      "revId": "3f4a92e97f5bd45258451ef108ec96f41888d34a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6b3e12dc_c5352464",
+        "filename": "appengine/findit/waterfall/extractors.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-07-26T18:25:18Z",
+      "side": 1,
+      "message": "Can be simplified to clean_dependencies \u003d map(            extractor_util.NormalizeFilePath, failure[\u0027dependencies\u0027])",
+      "range": {
+        "startLine": 242,
+        "startChar": 0,
+        "endLine": 245,
+        "endChar": 50
+      },
+      "revId": "3f4a92e97f5bd45258451ef108ec96f41888d34a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
