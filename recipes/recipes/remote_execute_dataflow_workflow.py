@@ -28,10 +28,15 @@ def RunSteps(api, workflow, job_name):
   api.gclient.set_config('infra')
   api.bot_update.ensure_checkout()
   api.gclient.runhooks()
+
   workflow_path = api.path['checkout']
   workflow_path = workflow_path.join(*workflow.split('/'))
   setup_path = api.path['checkout'].join('packages', 'dataflow', 'setup.py')
   python_path = api.path['checkout'].join('ENV', 'bin', 'python')
+
+  api.step('Run setup for dataflow.common', [python_path, setup_path,
+                                             'install'])
+
   env = {'GOOGLE_APPLICATION_CREDENTIALS':
          api.service_account.get_json_path('dataflow-launcher')}
   with api.context(env=env):

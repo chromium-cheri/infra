@@ -69,6 +69,14 @@
   {
     "cmd": [
       "[START_DIR]/infra/ENV/bin/python",
+      "[START_DIR]/infra/packages/dataflow/setup.py",
+      "install"
+    ],
+    "name": "Run setup for dataflow.common"
+  },
+  {
+    "cmd": [
+      "[START_DIR]/infra/ENV/bin/python",
       "[START_DIR]/infra/packages/dataflow/cq_attempts.py",
       "--job_name",
       "cq-attempts",
