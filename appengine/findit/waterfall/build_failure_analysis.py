@@ -270,7 +270,8 @@ class _Justification(object):
                     file_path_in_log,
                     score,
                     num_file_name_occurrences,
-                    changed_line_numbers=None):
+                    changed_line_numbers=None,
+                    from_dependencies=False):
     """Adds a suspected file change.
 
     Args:
@@ -282,6 +283,8 @@ class _Justification(object):
           name (not including directory part) in the commit.
       changed_line_numbers (list): List of lines which are verified in both
           failure log and git blame.
+      from_dependencies: Boolean representing if file_path_in_log is from
+          dependencies found by ninja.
     """
     if num_file_name_occurrences == 1:
       changed_src_file_path = os.path.basename(changed_src_file_path)
@@ -299,8 +302,13 @@ class _Justification(object):
         hint = '%s %s (and it was in log)' % (change_action,
                                               changed_src_file_path)
 
-    self._hints[hint] += score
-    self._score += score
+    if from_dependencies:
+      self._score = 2
+      hint = hint.replace('in log', 'in dependencies found by ninja')
+      self._hints[hint] = self._score
+    else:
+      self._score += score
+      self._hints[hint] += score
 
   def AddDEPSRoll(self, change_action, dep_path, dep_repo_url, dep_new_revision,
                   dep_old_revision, file_path_in_log, score,
@@ -344,7 +352,8 @@ class _Justification(object):
 
 def _CheckFile(touched_file, file_path_in_log, justification,
                file_name_occurrences, line_numbers, repo_info,
-               suspected_revision):
+               suspected_revision,
+               from_dependencies=False):
   """Checks if the given files are related and updates the justification.
 
   Args:
@@ -357,6 +366,8 @@ def _CheckFile(touched_file, file_path_in_log, justification,
         appears in failure log.
     repo_info (dict): The repo_url and revision for the build cycle.
     suspected_revision (str): Git hash revision of the suspected CL.
+    from_dependencies: A boolean indicating if file_path_in_log is from
+        dependencies given by ninja output.
   """
   change_type = touched_file['change_type']
 
@@ -379,7 +390,8 @@ def _CheckFile(touched_file, file_path_in_log, justification,
     if score:
       justification.AddFileChange(
           'modified', changed_src_file_path, file_path_in_log, score,
-          file_name_occurrences.get(file_name), changed_line_numbers)
+          file_name_occurrences.get(file_name), changed_line_numbers,
+          from_dependencies)
 
   if change_type in (ChangeType.ADD, ChangeType.COPY, ChangeType.RENAME):
     changed_src_file_path = touched_file['new_path']
@@ -394,7 +406,8 @@ def _CheckFile(touched_file, file_path_in_log, justification,
     if score:
       justification.AddFileChange('added', changed_src_file_path,
                                   file_path_in_log, score,
-                                  file_name_occurrences.get(file_name))
+                                  file_name_occurrences.get(file_name),
+                                  from_dependencies=from_dependencies)
 
   if change_type in (ChangeType.DELETE, ChangeType.RENAME):
     changed_src_file_path = touched_file['old_path']
@@ -409,7 +422,8 @@ def _CheckFile(touched_file, file_path_in_log, justification,
     if score:
       justification.AddFileChange('deleted', changed_src_file_path,
                                   file_path_in_log, score,
-                                  file_name_occurrences.get(file_name))
+                                  file_name_occurrences.get(file_name),
+                                  from_dependencies=from_dependencies)
 
 
 def _StripChromiumRootDirectory(file_path):
@@ -614,6 +628,49 @@ def _CheckFiles(failure_signal, change_log, deps_info):
     _CheckFileInDependencyRolls(file_path_in_log, rolls, justification,
                                 line_numbers)
 
+  if not justification.score:
+    return None
+  else:
+    return justification.ToDict()
+
+
+def _CheckNinjaDependencies(failure_signal, change_log, deps_info):
+  """Checks ninja dependencies in change log of a CL against the failure signal.
+
+  Args:
+    failure_signal (FailureSignal): The failure signal of a failed step or test.
+    change_log (dict): The change log of a CL as returned by
+        common.change_log.ChangeLog.ToDict().
+    deps_info (dict): Output of pipeline ExtractDEPSInfoPipeline.
+
+  Returns:
+    A dict as returned by _Justification.ToDict() if the CL is suspected for the
+    failure; otherwise None.
+  """
+  # Use a dict to map each file name of the touched files to their occurrences.
+  file_name_occurrences = defaultdict(int)
+  for touched_file in change_log['touched_files']:
+    change_type = touched_file['change_type']
+    if (change_type in (ChangeType.ADD, ChangeType.COPY, ChangeType.RENAME,
+                        ChangeType.MODIFY)):
+      file_name = os.path.basename(touched_file['new_path'])
+      file_name_occurrences[file_name] += 1
+
+    if change_type in (ChangeType.DELETE, ChangeType.RENAME):
+      file_name = os.path.basename(touched_file['old_path'])
+      file_name_occurrences[file_name] += 1
+
+  justification = _Justification()
+
+  repo_info = deps_info.get('deps', {}).get('src/', {})
+
+  for failed_edge in failure_signal.failed_edges:
+    for dependency in failed_edge.get('dependencies'):
+      dependency = _StripChromiumRootDirectory(dependency)
+      for touched_file in change_log['touched_files']:
+        _CheckFile(touched_file, dependency, justification,
+                   file_name_occurrences, None, repo_info,
+                   change_log['revision'], True)
   if not justification.score:
     return None
   else:
@@ -826,6 +883,20 @@ def AnalyzeBuildFailure(failure_info, change_logs, deps_info, failure_signals):
           step_analysis_result['suspected_cls'].append(new_suspected_cl_dict)
 
           if not is_test_level:
+            _SaveFailureToMap(cl_failure_map, new_suspected_cl_dict, step_name,
+                              None, max(justification_dict['hints'].values()))
+
+        if not step_analysis_result['suspected_cls'] and not is_test_level:
+          for revision in builds[str(build_number)]['blame_list']:
+            failure_signal = FailureSignal.FromDict(failure_signals[step_name])
+            justification_dict = _CheckNinjaDependencies(
+                failure_signal, change_logs[revision], deps_info)
+            if not justification_dict:
+              continue
+            new_suspected_cl_dict = CreateCLInfoDict(
+                justification_dict, build_number, change_logs[revision])
+            step_analysis_result['suspected_cls'].append(new_suspected_cl_dict)
+
             _SaveFailureToMap(cl_failure_map, new_suspected_cl_dict, step_name,
                               None, max(justification_dict['hints'].values()))
 
