@@ -22,8 +22,6 @@ from waterfall.flake.initialize_flake_try_job_pipeline import (
 from waterfall.flake.recursive_flake_pipeline import _NormalizeDataPoints
 from waterfall.flake.recursive_flake_pipeline import NextBuildNumberPipeline
 from waterfall.flake.recursive_flake_pipeline import RecursiveFlakePipeline
-from waterfall.flake.recursive_flake_pipeline import (
-    DEFAULT_TARGET_TIMEOUT_SECONDS)
 from waterfall.flake.recursive_flake_try_job_pipeline import (
     RecursiveFlakeTryJobPipeline)
 from waterfall.flake.save_last_attempted_swarming_task_id_pipeline import (
@@ -117,7 +115,7 @@ class RecursiveFlakePipelineTest(wf_testcase.WaterfallTestCase):
         'task_id',
         expected_args=[
             master_name, builder_name, run_build_number, step_name, [test_name],
-            100, 60 * 60
+            100, 1000
         ],
         expected_kwargs={'force': False})
 
@@ -1270,6 +1268,38 @@ class RecursiveFlakePipelineTest(wf_testcase.WaterfallTestCase):
     self.assertEqual(
         recursive_flake_pipeline._CalculateNumberOfIterations(
             analysis, iterations, timeout_per_test), 60)
+
+  def testCalculateNumberOfIterationsWithZeroCalculated(self):
+    analysis = MasterFlakeAnalysis.Create('m', 'b', 123, 's', 't')
+    analysis.algorithm_parameters = {
+        'swarming_rerun': {
+            'target_timeout_seconds': 3600
+        }
+    }
+    analysis.put()
+
+    iterations = 0
+    timeout_per_test = 1
+    self.assertEqual(
+        recursive_flake_pipeline._CalculateNumberOfIterations(
+            analysis, iterations, timeout_per_test),
+        recursive_flake_pipeline._DEFAULT_ITERATIONS_PER_SEGMENT)
+
+  def testCalculateNumberOfIterationsWithDivisionByZero(self):
+    analysis = MasterFlakeAnalysis.Create('m', 'b', 123, 's', 't')
+    analysis.algorithm_parameters = {
+        'swarming_rerun': {
+            'target_timeout_seconds': 3600
+        }
+    }
+    analysis.put()
+
+    iterations = 0
+    timeout_per_test = 0
+    self.assertEqual(
+        recursive_flake_pipeline._CalculateNumberOfIterations(
+            analysis, iterations, timeout_per_test),
+        recursive_flake_pipeline._DEFAULT_ITERATIONS_PER_SEGMENT)
 
   @mock.patch.object(FlakeSwarmingTask, 'Get')
   def testCalculateFlakeTaskTimeoutWithAnalysisLessDataPoints(

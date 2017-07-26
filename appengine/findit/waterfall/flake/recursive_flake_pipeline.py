@@ -40,10 +40,12 @@ _BASE_COUNT_DOWN_SECONDS = 2 * 60
 # Tries to start the RecursiveFlakePipeline on peak hours at most 5 times.
 _MAX_RETRY_TIMES = 5
 
-DEFAULT_TARGET_TIMEOUT_SECONDS = 60 * 60
-DEFAULT_TIMEOUT_PER_TEST_SECONDS = 120
-DEFAULT_DATA_POINT_SAMPLE_SIZE = 5
-DEFAULT_TIMEOUT_CUSHION_MULTIPLIER = 1.25
+# One hour in seconds.
+_DEFAULT_TARGET_TIMEOUT_SECONDS = 60 * 60
+_DEFAULT_TIMEOUT_PER_TEST_SECONDS = 120
+_DEFAULT_DATA_POINT_SAMPLE_SIZE = 5
+_DEFAULT_TIMEOUT_CUSHION_MULTIPLIER = 1.25
+_DEFAULT_ITERATIONS_PER_SEGMENT = 30
 
 
 def _UpdateAnalysisResults(analysis,
@@ -231,10 +233,16 @@ def _CalculateNumberOfIterations(analysis, iterations, timeout_per_test):
     (int) Number of iterations to perform this loop
   """
   target_timeout = analysis.algorithm_parameters.get('swarming_rerun', {}).get(
-      'target_timeout_seconds', DEFAULT_TARGET_TIMEOUT_SECONDS)
+      'target_timeout_seconds', _DEFAULT_TARGET_TIMEOUT_SECONDS)
+  if not timeout_per_test:
+    timeout_per_test = _DEFAULT_TIMEOUT_PER_TEST_SECONDS
   iterations_this_loop = min(iterations, target_timeout / timeout_per_test)
-  assert iterations_this_loop > 0
-  return iterations_this_loop
+  logging.info('_CalculateNumberOfIterations found iterations to be %d for ' +
+               'min(%d, %d / %d', iterations_this_loop, iterations,
+               target_timeout, timeout_per_test)
+  return (iterations_this_loop 
+      if iterations_this_loop > 0 
+      else _DEFAULT_ITERATIONS_PER_SEGMENT)
 
 
 def _GetIterationsToRerun(user_specified_iterations, analysis):
@@ -248,10 +256,10 @@ def CalculateFlakeTaskTimeout(analysis):
   # Check if there are no data points.
   if not len(analysis.data_points):
     return analysis.algorithm_parameters.get('swarming_rerun', {}).get(
-        'timeout_per_test_seconds', DEFAULT_TIMEOUT_PER_TEST_SECONDS)
+        'timeout_per_test_seconds', _DEFAULT_TIMEOUT_PER_TEST_SECONDS)
 
   sample_size = analysis.algorithm_parameters.get('swarming_rerun', {}).get(
-      'data_point_sample_size', DEFAULT_DATA_POINT_SAMPLE_SIZE)
+      'data_point_sample_size', _DEFAULT_DATA_POINT_SAMPLE_SIZE)
   # Gets list tail of DATA_POINT_SAMPLE_SIZE.
   points = analysis.data_points[-sample_size:]
   tasks = [
@@ -265,7 +273,7 @@ def CalculateFlakeTaskTimeout(analysis):
 
   cushion_multiplier = analysis.algorithm_parameters.get(
       'swarming_rerun', {}).get('timeout_cushion_multiplier',
-                                DEFAULT_TIMEOUT_CUSHION_MULTIPLIER)
+                                _DEFAULT_TIMEOUT_CUSHION_MULTIPLIER)
   return int(cushion_multiplier * total_time / min(sample_size, len(points)))
 
 
@@ -441,9 +449,6 @@ class RecursiveFlakePipeline(BasePipeline):
                    analysis.step_name, analysis.test_name,
                    actual_run_build_number, iterations)
 
-      target_timeout = analysis.algorithm_parameters.get(
-          'swarming_rerun', {}).get('target_timeout_seconds',
-                                    DEFAULT_TARGET_TIMEOUT_SECONDS)
       remaining_iterations = iterations
       # TODO (wylieb): Factor out InOrder content into its own pipeline.
       # TODO (wylieb): Sample the pass/fail percent and decide how to continue.
@@ -454,6 +459,7 @@ class RecursiveFlakePipeline(BasePipeline):
           timeout_per_test = CalculateFlakeTaskTimeout(analysis)
           iterations_this_loop = _CalculateNumberOfIterations(
               analysis, iterations, timeout_per_test)
+          total_time_seconds = timeout_per_test * iterations_this_loop
 
           task_id = yield TriggerFlakeSwarmingTaskPipeline(
               self.master_name,
@@ -461,7 +467,7 @@ class RecursiveFlakePipeline(BasePipeline):
               actual_run_build_number,
               self.step_name, [self.test_name],
               iterations_this_loop,
-              target_timeout,
+              total_time_seconds,
               force=force)
           yield SaveLastAttemptedSwarmingTaskIdPipeline(
               analysis_urlsafe_key, task_id, actual_run_build_number)
