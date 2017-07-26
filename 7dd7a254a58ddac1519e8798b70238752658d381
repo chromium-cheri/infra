@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "81962490_7ce557d3",
+        "filename": "build/packages/infra_python.yaml",
+        "patchSetId": 8
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2017-07-26T03:39:14Z",
+      "side": 1,
+      "message": "I think this shouldn\u0027t be here (but \u0027uses_python_env\u0027 should be added back)?",
+      "range": {
+        "startLine": 16,
+        "startChar": 4,
+        "endLine": 16,
+        "endChar": 27
+      },
+      "revId": "7dd7a254a58ddac1519e8798b70238752658d381",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cc2ef38d_7a62b72b",
+        "filename": "recipes/recipes/infra_repo_trybot.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2017-07-26T03:39:14Z",
+      "side": 1,
+      "message": "system",
+      "range": {
+        "startLine": 83,
+        "startChar": 42,
+        "endLine": 83,
+        "endChar": 49
+      },
+      "revId": "7dd7a254a58ddac1519e8798b70238752658d381",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
