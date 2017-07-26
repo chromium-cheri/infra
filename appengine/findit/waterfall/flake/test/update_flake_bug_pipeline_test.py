@@ -4,7 +4,7 @@
 
 import mock
 
-from issue_tracker import Issue
+from monorail_api import Issue
 
 from libs import analysis_status
 from model.flake.flake_culprit import FlakeCulprit

@@ -5,7 +5,7 @@
 import calendar
 import urllib2
 
-from issue_tracker import IssueTrackerAPI, Issue as MonorailIssue
+from monorail_api import IssueTrackerAPI, Issue as MonorailIssue
 
 PROJECT_CONFIG = {
     'chromium': {

@@ -7,8 +7,8 @@
 import httplib2
 
 from endpoints_client import endpoints
-from issue_tracker.issue import Issue
-from issue_tracker.comment import Comment
+from monorail_api.issue import Issue
+from monorail_api.comment import Comment
 
 from google.appengine.api import app_identity
 

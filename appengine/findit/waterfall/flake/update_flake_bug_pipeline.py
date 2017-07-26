@@ -6,7 +6,7 @@ import logging
 
 from google.appengine.ext import ndb
 
-from issue_tracker import IssueTrackerAPI
+from monorail_api import IssueTrackerAPI
 
 from gae_libs.pipeline_wrapper import BasePipeline
 from waterfall import monitoring

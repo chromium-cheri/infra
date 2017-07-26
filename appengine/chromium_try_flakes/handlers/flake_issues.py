@@ -23,9 +23,9 @@ from google.appengine.api import users
 from google.appengine.ext import ndb
 
 import apiclient.errors
-from findit import findit
+from findit_api import findit_api
 import gae_ts_mon
-from issue_tracker import issue_tracker_api, issue
+from monorail_api import issue_tracker_api, issue
 from model.flake import (
     Flake, FlakeOccurrence, FlakeUpdate, FlakeUpdateSingleton, FlakyRun)
 from model.build_run import BuildRun
@@ -235,10 +235,32 @@ class ProcessIssue(webapp2.RequestHandler):
     ndb.put_multi(new_flaky_runs)
 
   @staticmethod
+  def get_build_steps(flake, flaky_runs):
+    build_steps = []
+    for flaky_run in flaky_runs:
+      failure_run = flaky_run.failure_run.get()
+      patchset_build_run = flaky_run.failure_run.parent().get()
+      for occurrence in flaky_run.flakes:
+        if occurrence.failure == flake.name:
+          build_steps.append({
+              'master_name': patchset_build_run.master,
+              'builder_name': patchset_build_run.builder,
+              'build_number': failure_run.buildnumber,
+              'step_name': occurrence.name
+          })
+    return build_steps
+
+  @staticmethod
   @ndb.non_transactional
   def _report_flakes_to_findit(flake, flaky_runs):
+    if flake is None:
+      logging.warning('Failed to send flakes to FindIt', exc_info=True)
+      return
+
     try:
-      findit.FindItAPI().flake(flake, flaky_runs)
+      build_steps = ProcessIssue.get_build_steps(flake, flaky_runs)
+      findit_api.FindItAPI().flake(
+          flake.name, flake.is_step, flake.issue_id, build_steps)
     except (httplib.HTTPException, apiclient.errors.Error):
       logging.warning('Failed to send flakes to FindIt', exc_info=True)
 
