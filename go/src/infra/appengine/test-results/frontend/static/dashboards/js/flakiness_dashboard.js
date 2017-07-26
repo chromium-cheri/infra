@@ -1588,7 +1588,11 @@ function postHeightChangedMessage()
 
 function _currentBuilders()
 {
-    return builders.getBuilders(g_history.crossDashboardState.testType);
+    var bldrs = builders.getBuilders(g_history.crossDashboardState.testType);
+    // TODO(sergiyb): Remove this hack. See https://crbug.com/748195 for more details.
+    if (g_history.crossDashboardState.testType == "webkit_layout_tests")
+      bldrs = bldrs.concat(builders.getBuilders("webkit_tests"));
+    return bldrs
 }
 
 if (window != parent)
